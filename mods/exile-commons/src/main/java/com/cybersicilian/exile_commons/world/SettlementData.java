@@ -42,6 +42,7 @@ public final class SettlementData extends SavedData {
         public final String dimension;
         public final BlockPos center;
         final StoreCount shelves = new StoreCount();
+        final FinanceNotices notices = new FinanceNotices();
         com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
@@ -231,6 +232,7 @@ public final class SettlementData extends SavedData {
 
     /** A result is carried by the character. No public news until they return. */
     public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin,boolean testimony) {
+        if(!EconomyLink.financeAccess().localEvidence()) return false;
         String officer="p"+actor;
         for(Town town:towns.values()) if(town.finance.writs.carries(officer)) {
             var draft=town.finance.draft();
@@ -245,25 +247,39 @@ public final class SettlementData extends SavedData {
     /** Only local facts cross the module boundary. Settlement of stores cover
      * remains in custody until the next authoritative treasury close. */
     public void incident(Town town, com.cybersicilian.exile_commons.finance.Perils.Cause cause, long day, long lost) {
-        var draft=town.finance.draft();
-        if(com.cybersicilian.exile_commons.finance.Perils.record(draft,cause,day,lost)) {
-            town.finance=draft;
+        var access=EconomyLink.financeAccess();
+        if(town.notices.loss(access,cause,day,lost)) {
             setDirty();
+            if(access.writable()) flushFinance();
         }
     }
 
-    /** A death notice is authoritative. A resident missing after a migration is not dead. */
+    /** Only a death notice proves death. Migration never distributes an estate. */
     public void settleInvestor(UUID deceased, UUID heir, boolean player) {
-        String from="n"+deceased, to=heir==null?"treasury":(player?"p":"n")+heir;
-        var staged=new HashMap<Town,com.cybersicilian.exile_commons.finance.Exchange>();
-        for(Town town:towns.values()) if(town.finance.hasEstate(from)) {
-            var draft=town.finance.draft();
-            draft.inherit(from,to);
-            if(draft.census()!=town.finance.census()) throw new IllegalStateException("Unbalanced estate");
-            staged.put(town,draft);
+        var access=EconomyLink.financeAccess();
+        if(!access.localEvidence()) return;
+        boolean any=false;
+        for(Town town:towns.values()) any|=town.notices.death(access,town.finance,deceased,heir,player);
+        if(any) {
+            setDirty();
+            if(access.writable()) flushFinance();
         }
-        staged.forEach((t,b)->t.finance=b);
-        if(!staged.isEmpty()) setDirty();
+    }
+
+    boolean flushFinance() {
+        var access=EconomyLink.financeAccess();
+        if(!access.writable()) return false;
+        var staged=new HashMap<Town,com.cybersicilian.exile_commons.finance.Exchange>();
+        for(Town town:towns.values()) if(town.notices.pending())
+            staged.put(town,town.notices.stage(access,town.finance));
+        if(staged.isEmpty()) return false;
+        EconomyLink.financeAccess().requireSettlement();
+        staged.forEach((t,b)->{
+            t.finance=b;
+            t.notices.delivered();
+        });
+        setDirty();
+        return true;
     }
 
     private void rosterChanged() {
@@ -604,6 +620,7 @@ public final class SettlementData extends SavedData {
         CompoundTag accounts = new CompoundTag();
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
+        if (t.notices.pending()) tag.putByteArray("financeNotices", t.notices.save());
         tag.putByteArray("finance", t.finance.save().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag returns = new CompoundTag();
         t.specialistReturnDay.forEach(returns::putLong);
@@ -715,6 +732,7 @@ public final class SettlementData extends SavedData {
         if (tag.contains("shipmentReturn")) t.returning = CarryTransfer.Returning.load(tag.getCompound("shipmentReturn"));
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
+        if (tag.contains("financeNotices")) t.notices.restore(tag.getByteArray("financeNotices"));
         if (tag.contains("finance")) t.finance = com.cybersicilian.exile_commons.finance.Exchange.load(
                 new String(tag.getByteArray("finance"), java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag accounts = tag.getCompound("accounts");

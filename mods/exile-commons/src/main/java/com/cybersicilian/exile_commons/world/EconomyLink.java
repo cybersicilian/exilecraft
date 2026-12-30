@@ -96,6 +96,17 @@ public final class EconomyLink {
         String token = "";
     }
 
+    private static final FinanceAccess.Session custody=new FinanceAccess.Session();
+
+    static FinanceAccess financeAccess() {
+        if(custody.hosted()) return FinanceAccess.HOSTED;
+        return custody.observe(SimSetup.target().isPresent(),SimSetup.annalEnabled(),SimSetup.annal().isPresent(),BUSY.get());
+    }
+
+    static void hostedSelected() {
+        custody.observe(true,false,false,false);
+    }
+
     static boolean financeBusy() {
         return SimSetup.annalEnabled() && BUSY.get();
     }
@@ -138,6 +149,7 @@ public final class EconomyLink {
 
     @SubscribeEvent
     static void onStopped(ServerStoppedEvent e) {
+        custody.stopped();
         if (SimSetup.annalEnabled()) BUSY.set(false);
         SpacetimeLink l = link;
         link = null;
@@ -166,13 +178,14 @@ public final class EconomyLink {
             localRound(server, data, snapshot, captured);
             return;
         }
+        SimSetup.Target at = SimSetup.target().orElse(null);
+        if (at != null) hostedSelected();
         String deltas = EconomySync.deltas(captured, BASE).toString();
         String name = server.getWorldData().getLevelName();
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
         OUT.execute(() -> {
             try {
                 Settings s = settings(file);
-                SimSetup.Target at = SimSetup.target().orElse(null);
                 if (!s.live || at == null || refused != null) {
                     idle = true;
                     server.execute(() -> standDown(server));

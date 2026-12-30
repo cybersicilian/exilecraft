@@ -109,7 +109,7 @@ final class EconomyExport {
         for (var item : daily.getAsJsonArray("towns")) {
             JsonObject row = item.getAsJsonObject();
             data.town(java.util.UUID.fromString(row.get("id").getAsString())).ifPresent(t -> {
-                if (t.finance.day == day) row.add("filings", com.google.gson.JsonParser.parseString(t.finance.bulletin()));
+                if (t.finance.day == day && EconomyLink.financeAccess().publishable()) row.add("filings", com.google.gson.JsonParser.parseString(t.finance.bulletin()));
             });
         }
         String today = PRETTY.toJson(daily);

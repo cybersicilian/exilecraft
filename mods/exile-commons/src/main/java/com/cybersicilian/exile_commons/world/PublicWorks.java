@@ -18,6 +18,7 @@ final class PublicWorks {
     record Gap(Need need,String good,double units) {}
 
     static void close(SettlementData data,long day) {
+        if(!CountingHouse.local()) return;
         List<TownTrade.Shipment> manifest=new ArrayList<>(TownLinks.lastHaul());
         List<SettlementData.Town> towns=new ArrayList<>();
         data.towns().forEach(towns::add);

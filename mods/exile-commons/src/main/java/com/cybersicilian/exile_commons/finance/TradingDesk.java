@@ -76,7 +76,8 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice) {
+        public boolean readOnly() { return notice!=null && !notice.isEmpty(); }
         public boolean equityOnly() { return house && account==0; }
         public String encode() {
             String json=JSON.toJson(this);
@@ -111,6 +112,10 @@ public final class TradingDesk {
         return view(b,principal,account,town,ledger,heirs,receiving,false);
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,int receiving,boolean officer) {
+        return view(b,principal,account,town,ledger,heirs,receiving,officer,"");
+    }
+    public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,
+                                 int receiving,boolean officer,String notice) {
         boolean house=HouseBooks.house(principal);
         require(!house || officer,"House office required");
         require(account==0 || b.manages(principal,account),"Director only");
@@ -144,7 +149,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who));
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice);
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */

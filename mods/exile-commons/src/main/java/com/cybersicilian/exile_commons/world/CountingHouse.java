@@ -10,7 +10,6 @@ import com.cybersicilian.exile_commons.finance.MarketDay;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.SleeperRegister;
-import com.cybersicilian.exile_core.sim.SimSetup;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.*;
 import com.cybersicilian.exile.rules.names.TownVoice;
@@ -23,13 +22,19 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /** The active character signs at the local counter. Never accept a principal or town from chat. */
 final class CountingHouse {
-    private record Signature(UUID token,UUID town,long revision,long balance,String order,String result,int deadline) {}
+    record Signature(UUID token,UUID town,long revision,long balance,String order,String result,int deadline) {}
     private static final Map<ServerPlayer,Signature> pending=new WeakHashMap<>();
+    // Preview and signature both consume the previous receipt. On refusal it
+    // must not become valid again when a checkpoint finishes.
+    static Signature beginOrder(ServerPlayer p) {
+        Signature sig=pending.remove(p);
+        EconomyLink.financeAccess().requireSettlement();
+        return sig;
+    }
     private static final String PREFIX="/finance ";
     private static String key(UUID id) { return "p"+id; }
     static boolean local() {
-        // Annal restores visible balances from this save. A hosted delta mirror never owns them.
-        return SimSetup.target().isEmpty() && !EconomyLink.financeBusy();
+        return EconomyLink.financeAccess().writable();
     }
     static void register(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("finance")
@@ -54,7 +59,9 @@ final class CountingHouse {
         UUID office=office(p);
         Exchange.require(w.house==null || w.house.equals(office),"House office expired. Reopen the Ledger");
         String principal=w.house==null?key(w.character):com.cybersicilian.exile_commons.finance.HouseBooks.key(w.house);
-        var view=TradingDesk.view(b,principal,w.account,town,balance,heirs,w.receiving,office!=null);
+        var access=EconomyLink.financeAccess();
+        if(!access.writable()) w.stop();
+        var view=TradingDesk.view(b,principal,w.account,town,balance,heirs,w.receiving,office!=null,access.notice);
         return DeskNet.send(p,w,b,view,msg,receipt);
     }
     static int use(ServerPlayer p,String input,DeskNet.Window w) {
@@ -63,6 +70,12 @@ final class CountingHouse {
             var data=SettlementData.get(p.server);
             var t=data.townAt(p.serverLevel(),p.blockPosition()).orElseThrow(()->new IllegalArgumentException("Visit a town first"));
             UUID id=Characters.id(p);
+            var access=EconomyLink.financeAccess();
+            if(access.writable()) data.flushFinance();
+            else {
+                pending.remove(p);
+                if(w!=null) w.stop();
+            }
             Exchange book=t.finance;
             if(w!=null) {
                 Exchange.require(w.valid(id,t.settlement.id,p.server.getTickCount()),"Window expired. Reopen the local Ledger.");
@@ -92,7 +105,10 @@ final class CountingHouse {
                     Exchange.require(w.account==0 && w.house==null,"Use your personal account");
                     pending.remove(p);
                     w.stop();
-                    if(input.endsWith(" on")) w.offerNumber();
+                    if(input.endsWith(" on")) {
+                        access.requireSettlement();
+                        w.offerNumber();
+                    }
                     statement(p,w,book,t.settlement.name,balance,"","");
                     return 1;
                 }
@@ -120,6 +136,10 @@ final class CountingHouse {
                 if(page>1) action(p,"← Previous Page","page "+(page-1),true);
                 if(page<pages) action(p,"Next Page → "+(page+1)+" / "+pages,"page "+(page+1),true);
                 action(p,"Stocks, Options and Contracts","desk",true);
+                if(!access.writable()) {
+                    p.sendSystemMessage(Component.literal(access.notice));
+                    return 1;
+                }
                 action(p,"↓ Deposit","deposit 10",false);
                 action(p,"↑ Withdraw","withdraw 10",false);
                 action(p,"⚒ Charter an Expedition","found venture 2",false);
@@ -144,7 +164,7 @@ final class CountingHouse {
                     "Policy covers expeditions, except disputed toll claims below a quarter premium. Credit names a beneficiary on exercise."));
                 return 1;
             }
-            Signature sig=pending.remove(p);
+            Signature sig=beginOrder(p);
             boolean signing=input.startsWith("sign ");
             if(signing) {
                 Exchange.require(sig!=null && input.equals("sign "+sig.token) && sig.deadline>=p.server.getTickCount()
@@ -153,10 +173,6 @@ final class CountingHouse {
             }
             var draft=book.tradingDraft(p.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
-            if(order.startsWith("expand ")) Exchange.require(local(),"Local construction required");
-            if(order.contains(" evening ")) Exchange.require(local(),"Local workshop required");
-            if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
-            if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
             if(order.startsWith("will ")) {
                 String name=order.substring(5);
                 var roster=SleeperRegister.get(p.server).find(p.getUUID());
@@ -185,7 +201,7 @@ final class CountingHouse {
             var market=t.settlement.market;
             if(spotOrder.startsWith("stock ")||spotOrder.startsWith("deliver ")) {
                 String[] parts=spotOrder.split(" +");
-                Exchange.require(parts.length==3 && local(),"Local market required. Try stock grain 1");
+                Exchange.require(parts.length==3,"Try stock grain 1");
                 good=parts[1];
                 var commodity=DailyTick.goods.get(good).orElseThrow(()->new IllegalArgumentException("No local quote"));
                 long qty=Long.parseLong(parts[2]);
@@ -222,6 +238,7 @@ final class CountingHouse {
                 return 1;
             }
             Exchange.require(sig.result.equals(seal),"Quote changed. Preview again");
+            EconomyLink.financeAccess().requireSettlement();
             if(good!=null) {
                 market.addTreasury(cost);
                 FinanceStock.apply(t.shelves,market,Map.of(good,delta));
@@ -248,7 +265,7 @@ final class CountingHouse {
 
     static void retail(SettlementData.Town t,UUID keeper,long gross) {
         String who="n"+keeper;
-        if(!t.finance.shops.hasKeeper(who) || !local()) return;
+        if(!local() || !t.finance.shops.hasKeeper(who)) return;
         var market=t.settlement.market;
         var draft=t.finance.draft();
         long share=draft.shops.sale(draft,who,gross,market.treasury());
@@ -315,11 +332,13 @@ final class CountingHouse {
     }
     static boolean dawn(MinecraftServer server,SettlementData data,long day,Map<UUID,Map<String,Double>> crops,
                         List<TownTrade.Shipment> freight) {
-        if(EconomyLink.financeBusy()) return false; // retry after the in-flight Annal checkpoint
+        // Guard the freight-aware entry itself. A partial close would still settle
+        // contracts and estates even with all outside purses set to zero.
+        if(!local()) return false;
+        boolean changed=data.flushFinance();
         boolean pendingDay=false;
         for(var town:data.towns()) if(town.finance.day<day) { pendingDay=true; break; }
-        if(!pendingDay) return false;
-        boolean owned=local(),changed=false;
+        if(!pendingDay) return changed;
         var post=new PostalNetwork();
         Map<UUID,List<TownTrade.Shipment>> arrivals=new HashMap<>();
         for(var load:freight) arrivals.computeIfAbsent(load.to(),id->new ArrayList<>()).add(load);
@@ -331,7 +350,7 @@ final class CountingHouse {
             try {
                 var s=t.settlement;
                 var b=t.finance.draft();
-                if(owned) b.houses.reconcile(b,id->com.cybersicilian.exile_core.company.CompanyRegister.get(server).all().get(id)
+                b.houses.reconcile(b,id->com.cybersicilian.exile_core.company.CompanyRegister.get(server).all().get(id)
                     .filter(g->g.kind()==com.cybersicilian.exile.rules.company.Company.Kind.HOUSE).isPresent());
                 if(!b.heirs.isEmpty()) {
                     var registry=SleeperRegister.get(server);
@@ -340,8 +359,8 @@ final class CountingHouse {
                            registry.sleeper(UUID.fromString(e.getValue().substring(1))).isPresent()) b.inherit(e.getKey(),e.getValue());
                 }
                 MarketDay m=new MarketDay(b);
-                m.local=owned;
-                m.crownSeat=owned && TownTrade.law().crownSeat(s.id);
+                m.local=true;
+                m.crownSeat=TownTrade.law().crownSeat(s.id);
                 m.harvest=crops.getOrDefault(s.id,Map.of());
                 for(var load:arrivals.getOrDefault(s.id,List.of())) {
                     m.freight(load.commodity(),load.units(),load.received());
@@ -352,20 +371,18 @@ final class CountingHouse {
                 m.workshops=s.rooms.getOrDefault(com.cybersicilian.exile_commons.room.RoomType.WORKSHOP,0);
                 m.shrine=s.rooms.entrySet().stream().anyMatch(room->room.getValue()>0 &&
                     room.getKey().is(com.cybersicilian.exile_commons.room.RoomType.SHRINE));
-                if(owned) com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);
+                com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);
                 m.shortage=DailyTick.goods.all().stream().filter(g->g.food()).mapToDouble(g->s.market.stock(g.id())).sum()<s.population();
-                m.treasury=owned?s.market.treasury():0;
+                m.treasury=s.market.treasury();
                 Map<String,Long> before=new HashMap<>();
                 for(var g:DailyTick.goods.all()) {
                     long price=s.market.price(g,s.target(g));
                     if(price<=0 || price>1_000_000) continue;
                     m.prices.put(g.id(),price);
-                    if(owned) {
-                        before.put(g.id(),Math.max(0L,(long)s.market.stock(g.id())-s.keep(g)));
-                        FinanceStock.bind(m.lots,s.market,g,s.target(g),before.get(g.id()));
-                        if(g.food() || g.id().equals("tools"))
-                            m.needed.put(g.id(),Math.max(0L,(long)(s.keep(g)-s.market.stock(g.id()))));
-                    }
+                    before.put(g.id(),Math.max(0L,(long)s.market.stock(g.id())-s.keep(g)));
+                    FinanceStock.bind(m.lots,s.market,g,s.target(g),before.get(g.id()));
+                    if(g.food() || g.id().equals("tools"))
+                        m.needed.put(g.id(),Math.max(0L,(long)(s.keep(g)-s.market.stock(g.id()))));
                 }
                 m.stock.putAll(before);
                 for(var q:s.people) if(!q.isChild(s.day)) {
@@ -381,11 +398,11 @@ final class CountingHouse {
                         default -> 0;
                     });
                     int regard=q.relationships.values().stream().mapToInt(Integer::intValue).sum();
-                    m.people.add(new MarketDay.Resident("n"+q.id,owned?q.purse:0,
+                    m.people.add(new MarketDay.Resident("n"+q.id,q.purse,
                         s.wage(q,DailyTick.professions,DailyTick.goods),(int)q.needs.mood(),
                         q.needs.food>=60 && q.housed,Objects.toString(q.profession,""),regard));
                 }
-                if(owned) DailyTick.level(server,t.dimension).ifPresent(level->
+                DailyTick.level(server,t.dimension).ifPresent(level->
                     TownShops.keepers(level,t).forEach((keeper,kind)->m.counters.put(kind.id(),"n"+keeper)));
                 int roads=0;
                 for(var link:TownLinks.linksOf(data,s.id)) {
@@ -402,13 +419,12 @@ final class CountingHouse {
                 boolean thunder=day==server.overworld().getDayTime()/24_000L && server.overworld().isThundering();
                 m.run(new MarketDay.Conditions(day,(long)s.safetyWithGuards(),thunder,
                         Settlement.SHUT.test(s),roads,s.id.getLeastSignificantBits()));
-                if(owned) {
-                    s.market.addTreasury(m.treasury-s.market.treasury());
-                    before.replaceAll((g,n)->m.stock.get(g)-n);
-                    FinanceStock.apply(t.shelves,s.market,before);
-                    post.register(s.id,m);
-                    for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
-                }
+                EconomyLink.financeAccess().requireSettlement();
+                s.market.addTreasury(m.treasury-s.market.treasury());
+                before.replaceAll((g,n)->m.stock.get(g)-n);
+                FinanceStock.apply(t.shelves,s.market,before);
+                post.register(s.id,m);
+                for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 t.finance=b;
                 changed=true;
                 data.setDirty();
@@ -416,7 +432,7 @@ final class CountingHouse {
                 ExileCommons.LOG.warn("Finance day {} was not settled: {}",day,ex.getMessage());
             }
         }
-        if(changed && owned) {
+        if(changed && local()) {
             PublicWorks.close(data,day);
             correspondents(data,day,post);
         }

@@ -24,6 +24,7 @@ public final class HarvestReceipts {
     }
 
     public static void gathered(ServerLevel level,BlockPos hall,Map<String,Long> items) {
+        if(!EconomyLink.financeAccess().localEvidence()) return;
         var data=SettlementData.get(level.getServer());
         long day=level.getServer().overworld().getDayTime()/24000L;
         data.townAt(level,hall).filter(t->t.center.equals(hall)).ifPresent(t->{

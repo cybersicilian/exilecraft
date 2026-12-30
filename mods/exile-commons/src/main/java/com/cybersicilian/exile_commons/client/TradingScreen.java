@@ -278,7 +278,7 @@ public final class TradingScreen extends Screen {
             case Contracts -> contracts();
             case Portfolio -> portfolio();
         }
-        String foot=message.isEmpty()?Exchange.BANK+" · "+Exchange.SIGN:message;
+        String foot=state.readOnly()?state.notice():message.isEmpty()?Exchange.BANK+" · "+Exchange.SIGN:message;
         line(2,h-10,w-4,foot,RED_INK);
     }
     private void stocks() {
@@ -299,6 +299,12 @@ public final class TradingScreen extends Screen {
         }
         paint.add(()->chart(s.tape(),third-8));
         line(1,148,w-2,"Earnings "+s.earnings()+" · dividends paid "+s.paid()+" · "+(s.director()?"Director":"Holder register"),INK);
+        if(state.readOnly()) {
+            button(0,162,w/2-1,"View Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
+            button(w/2+1,162,w/2-1,"Open Orders",()->{ tab=Tab.Portfolio; category=1; show(Sheet.MAIN); });
+            wrap(state.notice(),186,2);
+            return;
+        }
         if(!s.closed()) {
             int size=w/3;
             button(0,162,size-2,"Buy",()->ticket(Products.order(state,s,true)));
@@ -333,9 +339,9 @@ public final class TradingScreen extends Screen {
         if(!d.evidence().isEmpty()) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
         if(d.margin()>0) title="! +"+d.margin()+" "+title;
         if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
-        return new Row(title,d.action().isEmpty()?"Terms":d.action(),()->{
+        return new Row(title,state.readOnly() || d.action().isEmpty()?"Terms":d.action(),()->{
             selected=d;
-            if(d.option() && !d.instruction().isEmpty()) preview(d.instruction());
+            if(!state.readOnly() && d.option() && !d.instruction().isEmpty()) preview(d.instruction());
             else { sheet=Sheet.DETAILS; rebuildWidgets(); }
         });
     }
@@ -346,10 +352,10 @@ public final class TradingScreen extends Screen {
             return;
         }
         int n=w/2;
-        button(0,79,n-1,"Write Call",()->ticket(Products.option(state,stock(),true)));
-        button(n+1,79,n-1,"Write Put",()->ticket(Products.option(state,stock(),false)));
+        if(!state.readOnly()) button(0,79,n-1,"Write Call",()->ticket(Products.option(state,stock(),true)));
+        if(!state.readOnly()) button(n+1,79,n-1,"Write Put",()->ticket(Products.option(state,stock(),false)));
         table("Type · Lot @ Strike · Premium · Expiry",state.claims().stream().filter(c->c.option() && c.asset().equals(stock().asset()))
-            .map(this::row).toList(),101,"No open calls or puts for this class.");
+            .map(this::row).toList(),state.readOnly()?80:101,"No open calls or puts for this class.");
     }
     private void categories(String... labels) {
         int size=w/labels.length;
@@ -360,39 +366,40 @@ public final class TradingScreen extends Screen {
     }
     private void contracts() {
         if(state.equityOnly()) {
-            button(0,58,w,"House Capital and Charters",()->show(Sheet.NEW));
+            if(!state.readOnly()) button(0,58,w,"House Capital and Charters",()->show(Sheet.NEW));
             button(0,79,w,"Manage a Charter",()->show(Sheet.ACCOUNTS));
             wrap(HouseBooks.NOTICE,104,7);
             return;
         }
         categories("Offers","Bond Sales","Goods","My Deeds","Estates");
         boolean personal=state.account()==0;
-        button(0,78,personal?w-123:w,"+ New Contract or Charter",()->show(Sheet.NEW));
-        if(personal) {
+        if(!state.readOnly()) button(0,78,personal?w-123:w,"+ New Contract or Charter",()->show(Sheet.NEW));
+        if(personal && !state.readOnly()) {
             boolean open=state.receiving()>0;
             button(w-121,78,121,open?"Stop · #"+state.receiving():"Receive Offer",
                 open?"Desk #"+state.receiving()+" · Share this number locally for one personal forward. Click to stop.":
                 "Get a temporary number for one private forward. This never accepts an offer.",
                 ()->send(open?"receive off":"receive on"));
         }
+        int topY=state.readOnly()?79:100;
         if(category==4) {
             table("Receiver · Lot × Available @ Price",state.lots().stream().map(lot->
-                new Row(lot.label(),"Buy",()->ticket(Products.receiver(lot)))).toList(),100,"No goods for sale by a receiver.");
+                new Row(lot.label(),"Buy",state.readOnly()?null:()->ticket(Products.receiver(lot)))).toList(),topY,"No goods for sale by a receiver.");
             return;
         }
         if(category==2) {
             List<Row> rows=new ArrayList<>();
             for(var e:new TreeMap<>(state.quotes()).entrySet()) rows.add(new Row(e.getKey()+" @ "+e.getValue()+
-                    " · held "+state.stores().getOrDefault(e.getKey(),0L),"Buy",()->ticket(Products.goods(state,"stock",e.getKey())),
-                    state.stores().getOrDefault(e.getKey(),0L)>0?()->ticket(Products.goods(state,"deliver",e.getKey())):null));
-            table("Local Fixings · Vault",rows,100,"No local fixing");
+                    " · held "+state.stores().getOrDefault(e.getKey(),0L),"Buy",state.readOnly()?null:()->ticket(Products.goods(state,"stock",e.getKey())),
+                    !state.readOnly() && state.stores().getOrDefault(e.getKey(),0L)>0?()->ticket(Products.goods(state,"deliver",e.getKey())):null));
+            table("Local Fixings · Vault",rows,topY,"No local fixing");
             return;
         }
         table("Contract · Lot @ Face · Fee · Day",state.claims().stream().filter(d->switch(category) {
             case 0 -> !d.live() && !d.writer();
             case 1 -> d.ask()>0;
             default -> d.holder() || d.writer();
-        }).map(this::row).toList(),100,"No matching contracts at this branch.");
+        }).map(this::row).toList(),topY,"No matching contracts at this branch.");
     }
     private void portfolio() {
         categories("Positions","Orders","Risk","Receipts","News","Returns");
@@ -404,17 +411,17 @@ public final class TradingScreen extends Screen {
                 var s=state.stocks().get(i);
                 int index=i;
                 if(s.owned()>0) rows.add(new Row(s.asset()+" · "+s.owned()+
-                    (s.asset().substring(1).equals(""+state.account())?" unissued / ":" held / ")+s.free()+" free · "+price(s),"Trade",()->{
+                    (s.asset().substring(1).equals(""+state.account())?" unissued / ":" held / ")+s.free()+" free · "+price(s),state.readOnly()?"View":"Trade",()->{
                     tab=Tab.Stocks; choose(index);
                 }));
             }
             for(var d:state.claims()) if(d.writer() || d.holder()) rows.add(row(d));
         } else if(category==1) {
             for(var o:state.orders()) rows.add(new Row((o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.limit()+
-                " #"+o.venue()+" · day "+o.day(),"Cancel",()->preview("cancel "+o.id())));
+                " #"+o.venue()+" · day "+o.day(), "Cancel",state.readOnly()?null:()->preview("cancel "+o.id())));
             for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
         } else if(category==2) {
-            Products.succession(state).ifPresent(form->{
+            if(!state.readOnly()) Products.succession(state).ifPresent(form->{
                 if(state.trustee()>0) rows.add(new Row("Trustee #"+state.trustee()+" · 1 bead held","Revoke",()->preview(form.verb())));
                 else rows.add(new Row("Estate · open orders pass to heirs","Appoint",()->ticket(form)));
             });
@@ -456,6 +463,10 @@ public final class TradingScreen extends Screen {
             Row row=rows.get(i+page*size);
             int rowY=y+13+20*i;
             if(i%2==0) shade(rowY);
+            if(row.run()==null) {
+                line(3,rowY+5,w-6,row.text(),INK);
+                continue;
+            }
             boolean pair=row.sell()!=null;
             line(3,rowY+5,w-(pair?99:78),row.text(),INK);
             button(w-(pair?94:73),rowY,pair?46:73,row.action(),row.action()+" · "+row.text(),row.run());
@@ -557,6 +568,10 @@ public final class TradingScreen extends Screen {
         });
         line(2,25,w-4,"Deed #"+selected.id()+" · "+(selected.writer()?"Writer":selected.holder()?"Holder":"Available"),RED_INK);
         wrap(selected.terms()+"\n"+Products.risk(selected.kind()),41,12);
+        if(state.readOnly()) {
+            line(2,h-16,w-4,state.notice(),RED_INK);
+            return;
+        }
         var forms=Products.actions(state,selected);
         for(int i=0;i<forms.size();i++) {
             var form=forms.get(i);
