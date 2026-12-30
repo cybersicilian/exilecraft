@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -349,6 +349,27 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS treasury charter, bank service, no government identity, hidden realm and wrong charter rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CROWN="1"))
+        if outfit:
+            report["day"]=2
+            local=dict(town,filings=outfit)
+            e=project(dict(day=2,towns=[local,dict(local,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==4 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("private","n-maker","n-crew","hidden","STRIKE","GRANT","feature"))
+            notice=entries[0]["project"]
+            assert notice["trial"]==dict(day=2,ore=2) and notice["lender"]==8 and notice["principal"]==6
+            rations={k:v for k,v in notice.items() if k!="trial"}|dict(need="QUARANTINE",good="grain")
+            assert put([entries[0]|dict(project=rations)])==204
+            for bad in (dict(need="TOOLS"),dict(need="QUARANTINE",good="grain"),dict(received=500),dict(trial=False),
+                        dict(trial=dict(day=3,ore=0)),dict(trial=dict(day=1,ore=2)),dict(trial=dict(day=2,ore=False)),
+                        dict(trial=dict(day=2,ore=1)),dict(trial=dict(day=2,ore=2,site=17))):
+                altered=outfit[0]|dict(project=notice|bad)
+                assert put([altered|dict(market=0)])==400
+                assert "finance" not in project(dict(day=2,towns=[dict(town,filings=[altered])]),report,{})
+            assert put(entries)==204
+            print("PASS bank loan, funded supply and actual ore split without a survey, wrong dates and invented returns rejected",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,OUTFIT="1"))
         if output:
             report["day"]=3
             record=dict(town,filings=output)
@@ -531,4 +552,5 @@ if __name__ == '__main__':
               next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None),
               next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("YIELD ")), None))
+              next((json.loads(line[6:]) for line in lines if line.startswith("YIELD ")), None),
+              next((json.loads(line[7:]) for line in lines if line.startswith("OUTFIT ")), None))

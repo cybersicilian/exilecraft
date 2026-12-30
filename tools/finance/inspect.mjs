@@ -158,6 +158,26 @@ try {
       await p.close();
       continue;
     }
+    if(process.env.OUTFIT){
+      await p.locator("[name=book]").selectOption("Works");
+      const row=p.locator("#worksList [data-project]:visible");
+      assert.equal(await row.count(),1);
+      const text=await row.innerText();
+      for(const value of ["Outfitting Commission","2 / 2","Day 2","1 tool used","2 extra ore","1 to the town","6 advanced","7 beads","Day 8"])assert(text.includes(value),text);
+      await p.locator("[name=q]").fill("grain");
+      assert.equal(await row.count(),0);
+      await p.locator("[name=q]").fill("outfitting");
+      assert.equal(await row.count(),1);
+      await p.locator("[name=q]").fill("");
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await row.getByRole("link").focus();
+      if(out)await p.screenshot({path:out+"/outfit-"+width+".png",fullPage:true});
+      await p.keyboard.press("Enter");
+      await p.waitForURL(/market=Salt(%20|\+)Bay/);
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.YIELD){
       await p.locator("[name=book]").selectOption("Claims");
       const row=p.locator("#claimsList [data-claim]:visible");

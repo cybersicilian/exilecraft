@@ -260,6 +260,29 @@ class MarketTest(unittest.TestCase):
         self.town["filings"]=[f | dict(incidents=[hit]*5)]
         self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_outfit_and_quarantine(self):
+        a=dict(need="OUTFIT",good="tools",units=2,received=1500,day=6,principal=6,interest=1,end=13,
+               lender=4,status="FUNDED",repaid=0)
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
+        def publish(notice):
+            self.town["filings"]=[f | dict(project=notice)]
+            return project(self.raw,self.report,{}).get("finance",[])
+        rations=a|dict(need="QUARANTINE",good="fish")
+        result=dict(day=8,ore=2)
+        for notice in (rations,a,a|dict(trial=result),a|dict(trial=dict(day=7,ore=0))):
+            self.assertEqual(publish(notice)[0]["project"],notice)
+        for bad in (None,[],result|dict(x=1),dict(day=6,ore=0),dict(day=13,ore=0),
+                    dict(day=True,ore=2),dict(day=7,ore=1),dict(day=7,ore=False)):
+            self.assertFalse(publish(a|dict(trial=bad)))
+        for bad in (rations,a|dict(need="TOOLS"),a|dict(good="ore"),a|dict(received=980)):
+            self.assertFalse(publish(bad|dict(trial=result)))
+        self.raw["day"]=14
+        closed=a|dict(status="DEFAULT",repaid=2,trial=result)
+        self.assertEqual(publish(closed)[0]["project"],closed)
+        self.assertFalse(publish(closed|dict(trial=dict(day=13,ore=2))))
+
     def test_public_works(self):
         notice = dict(need="FOOD",good="grain",units=4,received=3400,day=6,principal=9,
                       interest=1,end=13,lender=0,status="FUNDED",repaid=0)

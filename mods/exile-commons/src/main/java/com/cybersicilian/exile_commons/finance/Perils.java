@@ -10,7 +10,7 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET, WRECK, LABOUR;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET, WRECK, LABOUR, GRANT, STRIKE;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid,Harvests.Comparison harvest) {}
@@ -52,6 +52,9 @@ public final class Perils {
     boolean active(long day,Cause cause) {
         long observed=seen.getOrDefault(cause,-10L);
         return observed<=day && day-observed<7;
+    }
+    boolean assay(long day) {
+        return active(day,Cause.GRANT) && Objects.equals(seen.get(Cause.GRANT),seen.get(Cause.STRIKE));
     }
     boolean unrest(long day) {
         return active(day,Cause.CONTEST) || active(day,Cause.WAR) || active(day,Cause.SACK)
@@ -105,8 +108,12 @@ public final class Perils {
             break;
         }
         r.seen.put(cause,day);
-        r.log.add(new Entry(cause,day,lost,paid,harvest));
-        if(r.log.size()>4) r.log.removeFirst();
+        // A concession on a neighbouring tract is private. Only what this
+        // town actually borrows, receives or spends can appear in a filing.
+        if(cause!=Cause.GRANT && cause!=Cause.STRIKE) {
+            r.log.add(new Entry(cause,day,lost,paid,harvest));
+            if(r.log.size()>4) r.log.removeFirst();
+        }
         b.revision=incrementExact(b.revision);
         b.audit();
         require(b.census()==before,"Unbalanced indemnity");

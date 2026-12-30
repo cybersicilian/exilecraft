@@ -334,14 +334,22 @@ def filings(town, day, goods):
         if 'project' not in f:
             return True
         a = f['project']
-        if f['kind'] != 'HOARD' or not isinstance(a, dict) or set(a) != {
+        if f['kind'] != 'HOARD' or not isinstance(a, dict) or set(a)-{'trial'} != {
                 'need','good','units','received','day','principal','interest','end','lender','status','repaid'}:
             return False
         allowed = {'FOOD': ('grain','produce','meals','fish','meat'), 'REPAIR': ('stone','timber'),
                    'ROAD': ('ingots','stone','create_parts'), 'TOOLS': ('tools',)}
+        allowed.update(QUARANTINE=allowed['FOOD'], OUTFIT=allowed['TOOLS'])
+        def trial():
+            if 'trial' not in a:
+                return True
+            result=a['trial']
+            return (a['need']=='OUTFIT' and a['received']>=1000 and isinstance(result,dict)
+                    and set(result)=={'day','ore'} and count(result['day'],day)
+                    and a['day']<result['day']<a['end'] and count(result['ore'],2) and result['ore'] in (0,2))
         return (isinstance(a['need'], str) and a['good'] in allowed.get(a['need'], ())
                 and count(a['units'],12) and count(a['received'],a['units']*1000) and a['received'] > 0
-                and count(a['day'],day) and count(a['end'],day+7) and a['end']==a['day']+7
+                and count(a['day'],day) and count(a['end'],day+7) and a['end']==a['day']+7 and trial()
                 and count(a['principal'],10**6) and count(a['interest'],a['principal']) and a['interest'] > 0
                 and count(a['lender'],999999999) and count(a['repaid'],a['principal']+a['interest'])
                 and ((a['status']=='FUNDED' and a['repaid']==0 and a['end']>day)

@@ -57,7 +57,31 @@ public final class CheckWorks {
         assert TradingDesk.view(book,"p-owner",2,"Town",0,List.of()).stores().getOrDefault("ingots",0L)==(accepts?0L:1L);
         assert book.census()+close.treasury+close.purses.get("n-smith")==701;
     }
+    private static void emergency() {
+        var place=village(2026);
+        var book=new Exchange();
+        book.day=6;
+        place.market.setStock("grain",1.25);
+        place.market.setStock("tools",1);
+        var baseline=PublicWorks.gaps(place,List.of(),book,goods);
+        assert baseline.stream().noneMatch(g->Set.of("grain","tools").contains(g.good()));
+        assert Perils.record(book,Perils.Cause.PLAGUE,6,0);
+        assert Perils.record(book,Perils.Cause.GRANT,6,0);
+        var needs=PublicWorks.gaps(place,List.of(),book,goods);
+        assert needs.contains(new PublicWorks.Gap(Projects.Need.QUARANTINE,"grain",0.75));
+        assert needs.contains(new PublicWorks.Gap(Projects.Need.OUTFIT,"tools",1));
+        place.market.setStock("grain",2);
+        place.market.setStock("tools",2);
+        assert PublicWorks.gaps(place,List.of(),book,goods).equals(baseline);
+        book.day=13;
+        place.market.setStock("grain",1.25);
+        place.market.setStock("tools",1);
+        assert PublicWorks.gaps(place,List.of(),book,goods).equals(baseline);
+        System.out.println("PASS municipal food and tool gaps reflect actual stores, emergency expiry and no demand at target");
+    }
+
     public static void main(String[] args) {
+        emergency();
         matchedPricing(true);
         matchedPricing(false);
         System.out.println("PASS actual market ask and bid on fractional stores, missing bid leaves the ingot with the producer");

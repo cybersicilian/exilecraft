@@ -357,6 +357,7 @@ public final class MarketDay {
             var writ=f.kind==Trade.VENTURE?Salvage.choose(b,f,lots,wage+toll+cost):null;
             var cause=f.kind==Trade.VENTURE?
                 hazards.draw(new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)):null;
+            if(f.kind==Trade.VENTURE) b.projects.trial(b,f,cause==null);
             if(cause!=null) {
                 Underwriting.loss(b,f,cause);
                 Salvage.close(b,writ,f,worker.id,0);

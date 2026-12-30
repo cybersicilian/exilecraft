@@ -183,6 +183,7 @@ public final class Exchange {
     }
     void audit() {
         ground.audit(this);
+        projects.audit(this);
         branches.audit(this);
         remittances.audit(this);
         intelligence.audit(this);

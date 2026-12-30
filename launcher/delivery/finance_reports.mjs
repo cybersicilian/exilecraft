@@ -5,7 +5,7 @@ const risks={
   WILDFIRE:["Wildfire"],FLOOD:["Flood"],TORNADO:["Tornado"],SACK:["Sacking"],
   WAR:["War Declared",...titleReport],CONTEST:["Contested Succession",...titleReport],
   REVOLT:["Revolt",...titleReport],PARTITION:["Title Divided",...titleReport],
-  PLAGUE:["Plague","Fall of town","Hazard pay for returning workers"],
+  PLAGUE:["Plague","Health register","Higher wages for returning crews. Towns can borrow to stock two days of provisions."],
   BEAST:["Beast Raid","Town watch","Higher expedition risk for seven days. “Please retain the tooth as proof of service.”"],
   LEAN:["Lean Season","Crop calendar","Shops can hedge produce costs before stocks run low."],
   BASKET:["Food Price Surge","Market board","A basket of grain, produce and a prepared meal costs at least 25% more than a week ago. Banks cut new loan limits for three days. “Bread has outbid the smith.”"],
@@ -128,4 +128,18 @@ export function validIndemnity(a,day,row,integer){
      !integer(c.limit,1,1e12)||!integer(c.premium,1,1e6)||!integer(c.paid,0,1e6))return false;
   const net=c.bounty-Math.floor(c.bounty/4)-(a.award-a.wages);
   return c.paid===(a.result!=="PEST"&&c.premium*4>=c.limit?Math.min(net,c.limit):0);
+}
+
+// Publication stops at the local loan and the crew’s return. No land patent,
+// site, crew identity or source of the survey belongs on the public tape.
+export function validTrial(a,day,row,integer){
+  if(!Object.hasOwn(a,"trial"))return true;
+  const r=a.trial;
+  return a.need==="OUTFIT"&&a.received>=1000&&row(r,["day","ore"])&&
+    integer(r.day,a.day+1,Math.min(a.end-1,day))&&[0,2].includes(r.ore);
+}
+export function trialResult(a,fmt){
+  if(!a.trial)return "";
+  const result=a.trial.ore?"2 extra ore · 1 to the town, 1 to the crew.":"No ore. “The bond survives the pick.”";
+  return `<small>Day ${fmt(a.trial.day)} · 1 tool used<br>${result}</small>`;
 }

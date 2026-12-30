@@ -88,7 +88,7 @@ final class Gazette {
                 case MILL -> "Survey · Mill recorded. One extra processing slot needs an extra lot, wage and toll.";
                 case LEAN -> "Crop calendar · Lean season. Check the local produce book before promising meals.";
                 case WAR,CONTEST,REVOLT,PARTITION -> "Title register · "+e.cause()+". Bankers suspend new treasury loans through day "+(e.day()+6)+".";
-                case PLAGUE -> "Plague · Workers seek hazard pay through day "+(e.day()+6)+".";
+                case PLAGUE -> "Health register · Plague. Two extra beads per shift through day "+(e.day()+6)+". The council seeks a second day of food.";
                 case SACK -> "Sack · "+e.lost()+" units lost. Tithe: Arson is covered. Arson with a flag is foreign policy.";
                 default -> e.cause()+" · "+e.lost()+" units lost · indemnity "+e.paid();
             };

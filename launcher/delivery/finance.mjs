@@ -1,4 +1,4 @@
-import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork, validIndemnity} from "./finance_reports.mjs";
+import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork, validIndemnity, validTrial, trialResult} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -111,11 +111,13 @@ export function validFinance(e,{list,row,integer}){
     if(Object.hasOwn(f,"incidents")&&(f.kind!=="HOARD"||!list(f.incidents,4,a=>validLoss(a,e.day,row,integer))))return false;
     if(Object.hasOwn(f,"project")){
       const a=f.project;
-      if(f.kind!=="HOARD"||!row(a,["need","good","units","received","day","principal","interest","end","lender","status","repaid"])||
+      const fields=["need","good","units","received","day","principal","interest","end","lender","status","repaid"];
+      if(a&&Object.hasOwn(a,"trial"))fields.push("trial");
+      if(f.kind!=="HOARD"||!row(a,fields)||
           typeof a.need!=="string"||!Object.hasOwn(causes,a.need)||!causes[a.need].goods.includes(a.good)||
           !integer(a.units,1,12)||!integer(a.received,1,a.units*1000)||!integer(a.day,0,e.day)||a.end!==a.day+7||
           !integer(a.principal,1,1e6)||!integer(a.interest,1,a.principal)||!integer(a.lender,0,999999999)||
-          !integer(a.repaid,0,a.principal+a.interest))return false;
+          !integer(a.repaid,0,a.principal+a.interest)||!validTrial(a,e.day,row,integer))return false;
       if(a.end>e.day?a.status!=="FUNDED"||a.repaid!==0:a.status!==(a.repaid===a.principal+a.interest?"REPAID":"DEFAULT"))return false;
     }
     const holdings=new Set();
@@ -374,8 +376,11 @@ function filterFilings(form,term){
 }
 export const filingClient=filterFilings.toString();
 
+const provisions=["grain","produce","meals","fish","meat"];
 const causes={
-  FOOD:{title:"Food Relief",goods:["grain","produce","meals","fish","meat"]},
+  FOOD:{title:"Food Relief",goods:provisions},
+  QUARANTINE:{title:"Quarantine Provisions",goods:provisions},
+  OUTFIT:{title:"Outfitting Commission",goods:["tools"]},
   ROAD:{title:"Road Materials",goods:["stone","ingots","create_parts"]},
   REPAIR:{title:"Housing Materials",goods:["stone","timber"]},
   TOOLS:{title:"Tool Shortage",goods:["tools"]}
@@ -387,7 +392,7 @@ function publicWorks(f,filings,market){
   const source=!a.lender?"Private subscription":lender?nameOf(lender)+" №"+lender.id:"Local institution";
   const due=a.principal+a.interest;
   return `<p><b>${causes[a.need].title} · Day ${fmt(a.day)}</b><br>
-    ${fmt(a.received/1000)} of ${a.units} ${a.good.replaceAll("_"," ")} reached the stores.
+    ${fmt(a.received/1000)} of ${a.units} ${a.good.replaceAll("_"," ")} reached the stores. ${trialResult(a,fmt)}
     ${source} advanced ${fmt(a.principal)} beads. ${fmt(due)} due on day ${fmt(a.end)}.
     ${a.status==="DEFAULT"?`Default · recovered ${fmt(a.repaid)}. “We are assured the mayor’s intentions were excellent.”`:
       a.status==="REPAID"?"Repaid in full.":"Repayment pending."}
@@ -407,7 +412,7 @@ function worksTable(filings,markets){
         <span role="cell"><b>${causes[a.need].title}</b> · Day ${fmt(a.day)}
           <small>${market}</small><a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></span>
         <span role="cell"><i>Delivered</i>${fmt(a.received/1000)} / ${fmt(a.units)}
-          <small>${a.good.replaceAll("_"," ")}</small></span>
+          <small>${a.good.replaceAll("_"," ")}</small>${trialResult(a,fmt)}</span>
         <span role="cell"><i>Lender</i>${lender}<small>${fmt(a.principal)} advanced</small></span>
         <span role="cell"><i>Due</i>${fmt(a.principal+a.interest)} beads<small>Day ${fmt(a.end)}</small></span>
         <span role="cell"><b>${result}</b><small>${fmt(a.repaid)} repaid</small></span>
