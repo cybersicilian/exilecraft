@@ -2671,12 +2671,12 @@
   "how": "Strip timber for bark to leach into tannin. Peel a mature cork oak for extra cork."
  },
  "logging.coppicing": {
-  "needs": "",
-  "how": "Fell a tree and leave the stump: it regrows a trunk."
+  "needs": "an axe on a low stump",
+  "how": "Alt + Use · Cut back a bare rooted stump to start a new shoot."
  },
  "logging.crown_drop": {
-  "needs": "an axe",
-  "how": "Fell a tree from the top: its crown drops first with leaves, fruit and nests."
+  "needs": "an axe at the crown",
+  "how": "Alt + Use · Cut back a leafy branch before felling the trunk."
  },
  "logging.curved_timber": {
   "needs": "a saw",
@@ -2712,7 +2712,7 @@
  },
  "logging.notch": {
   "needs": "an axe",
-  "how": "Chop a notch on the side of a log and the tree falls that way."
+  "how": "Crouch and use an axe on the side of the trunk, then chop the marked block. The tree falls toward the mark."
  },
  "logging.old_growth": {
   "needs": "honeycomb",
@@ -2728,7 +2728,7 @@
  },
  "logging.sawdust": {
   "needs": "a saw",
-  "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
+  "how": "Finish a log on a sawhorse to collect two portions of sawdust with your planks."
  },
  "logging.seed_pocket": {
   "needs": "leaves and podzol",
@@ -2740,11 +2740,11 @@
  },
  "logging.thinning": {
   "needs": "an axe",
-  "how": "Fell the weakest trees in a grove and the rest grow faster."
+  "how": "Compare the trunks in a grove. Cut a thinnest trunk at its rooted base to speed its neighbours’ growth."
  },
  "logging.timber": {
   "needs": "an axe",
-  "how": "Works by itself: when a tree you fell topples, nearby animals, townsfolk and friends step clear."
+  "how": "When a tree topples, animals, townsfolk and party members can step clear. Crouch to hold your ground."
  },
  "logging.windbreak": {
   "needs": "saplings",
@@ -4371,7 +4371,7 @@
  },
  "trade.beloved": {
   "needs": "",
-  "how": "Works by itself: no townsperson ever refuses you service."
+  "how": "You can trade despite a personal refusal. Shops still need staff, stock and open hours."
  },
  "trade.caravans": {
   "needs": "a pack carrier",
@@ -4379,7 +4379,7 @@
  },
  "trade.fence": {
   "needs": "broken or salvaged goods",
-  "how": "Sell broken and salvaged goods to a merchant."
+  "how": "Take worn or salvaged gear to a merchant. You keep the better offer if you know Master Trader."
  },
  "trade.guild_founder": {
   "needs": "a banner and a market good",
@@ -4398,12 +4398,12 @@
   "how": "Crouch and give a shopkeeper a bead for a 1% share of sales. Return empty-handed and crouch to collect."
  },
  "trade.ledger_keeping": {
-  "needs": "",
-  "how": "Works by itself: the Ledger tracks prices you've seen."
+  "needs": "any market good",
+  "how": "Alt + Use · Hold a good to compare its recorded buy and sell prices per item."
  },
  "trade.master_trader": {
   "needs": "",
-  "how": "Works by itself: any merchant buys any kind of goods."
+  "how": "Offer unmarked goods to a merchant. Currency, filled containers and stolen goods still follow the counter’s rules."
  },
  "trade.mediator": {
   "needs": "",
@@ -4414,8 +4414,8 @@
   "how": "Works by itself: townsfolk you've helped bring you their requests first."
  },
  "trade.persuade": {
-  "needs": "",
-  "how": "Once a day, talk a refusal of service into a yes."
+  "needs": "a townsperson",
+  "how": "Alt + Use · Choose a resident to win over for the day."
  },
  "trade.sharp_eye": {
   "needs": "",

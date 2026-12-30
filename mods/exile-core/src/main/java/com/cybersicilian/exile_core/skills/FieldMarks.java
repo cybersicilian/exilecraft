@@ -139,6 +139,10 @@ public final class FieldMarks extends SavedData {
                 c -> c.p.onClimbable() && c.edit(), FieldMarks::pick);
         add("fencing.chalk_sign", "chalk or white dye", "Leave a sign by the fence.",
                 c -> c.edit() && c.hand(".*chalk|white_dye") && near(c.p,Mob.class,14).stream().anyMatch(PerkAction::town), c -> place(c,"fence",1,168000));
+        add("logging.crown_drop", "an axe at the crown", "Cut back a leafy branch before felling the trunk.",
+                LoggingPerks::canPrune, LoggingPerks::prune);
+        add("logging.coppicing", "an axe on a low stump", "Cut back a bare rooted stump to start a new shoot.",
+                LoggingPerks::canCoppice, LoggingPerks::coppice);
         add("foraging.leave_the_root", "a small flower, fern or mushroom", "Pick the plant and leave its root. Keep the spot clear for two days.",
                 c -> c.edit() && WildSurvey.rooted(c.s), FieldMarks::root);
         add("foraging.turn_a_stone", "stone, log or branch", "Search the cover for a critter and follow its trail.",

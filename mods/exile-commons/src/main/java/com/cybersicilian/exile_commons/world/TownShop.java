@@ -170,7 +170,7 @@ public final class TownShop {
         UUID who = Characters.id(player);
         for (Townsperson p : town.settlement.people) {
             Entity body = level.getEntity(p.id);
-            if (body == null || !body.isAlive() || (!TradePerks.beloved(player) && !Regard.trades(p.relationship(who))) || closed(level, town, p)) continue;
+            if (body == null || !body.isAlive() || (!TradePerks.serves(player,p.id) && !Regard.trades(p.relationship(who))) || closed(level, town, p)) continue;
             if (body instanceof TownspersonEntity e) {
                 if (e.isBound() || e.isBaby() || e.isSleeping() || e.refusesTalk(level, player)
                         || e.getTradingPlayer() != null && e.getTradingPlayer() != player
@@ -197,7 +197,7 @@ public final class TownShop {
         Stall stall = Stall.empty(level.getGameTime());
         Settlement s = town.settlement;
         UUID who = customer == null ? null : Characters.id(customer);
-        if (who != null && !TradePerks.beloved(customer) && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
+        if (who != null && !TradePerks.serves(customer,p.id) && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
         // Their mood, and their regard for this customer (Settlement.priceFactor), move their prices (#1801, #2508).
         double markup = markup(customer) * (who == null ? Mood.priceFactor(p.needs.mood()) : s.priceFactor(p, who));
         // Shakedown (Intimidation 45): whoever shook this keeper down today buys at a third off (law/CrimePerks).
@@ -394,7 +394,7 @@ public final class TownShop {
             if (e.getTradingPlayer() != null && e.getTradingPlayer() != player) {
                 return Optional.of(Component.translatable("exile_commons.talk.busy"));
             }
-            if (!TradePerks.beloved(player) && !Regard.trades(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID()))
+            if (!TradePerks.serves(player,e.getUUID()) && !Regard.trades(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID()))
                     .map(p -> p.relationship(Characters.id(player))).orElse(0))) {
                 return Optional.of(Component.translatable("exile_commons.talk.wont_trade"));
             }
@@ -409,7 +409,7 @@ public final class TownShop {
                     && !closed(level, home.get(), shopkeeper.get());
             if (e.getOffers().isEmpty() && !counter) {
                 e.setTradingPlayer(null);
-                // Why there is nothing: out of their goods, no coin to buy, no shop room of their own (2026-12-11);
+                // Why there is nothing: out of their goods, no beads to buy, no shop room of their own (2026-12-11);
                 // a roster shop's keeper says when they expect more (#2281).
                 return Optional.of(shopkeeper.map(p -> {
                     net.minecraft.network.chat.MutableComponent why = TownChatter.whyEmpty(home.get(), p, e.getRandom()).copy();

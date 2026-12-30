@@ -157,7 +157,7 @@
       "notch", "crown_drop", "domino", "stump_puller", "lumberlord"
     ],
     "sawyer": [
-      {"id": "sawdust", "name": "Sawdust", "text": "the sawdust from your bucking packs into tinder and fuel bricks"},
+      {"id": "sawdust", "name": "Sawdust", "text": "save sawdust from each hand-sawn log for fuel"},
       {"id": "froe_work", "name": "Froe Work", "text": "split a log into shingles and fence rails with a froe, no saw needed"},
       "quarter_sawing", "bark_stripper", "fine_grain", "pitch_kiln", "curved_timber"
     ],

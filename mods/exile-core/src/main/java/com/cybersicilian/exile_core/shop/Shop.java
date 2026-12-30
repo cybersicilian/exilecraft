@@ -140,6 +140,7 @@ public final class Shop {
         MerchantOffers offers = m.getOffers();
         int[] uses = new int[offers.size()];
         for (int i = 0; i < uses.length; i++) uses[i] = offers.get(i).getUses();
+        com.cybersicilian.exile_core.skills.MarketBook.offers(player,m);
         ToClient.send(player, new Uses(m.containerId, uses, m.getTraderXp()));
     }
 

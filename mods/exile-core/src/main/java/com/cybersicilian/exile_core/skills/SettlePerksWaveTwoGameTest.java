@@ -25,7 +25,8 @@ public final class SettlePerksWaveTwoGameTest {
     public static void tradeHagglerPerksQuoteAndDiscount(GameTestHelper h) {
         // Trade perks are for real players only (NicheActs.real turns away a FakePlayer), so these two log in.
         ServerPlayer trader = trader(h, "haggler",
-                TradePerks.HARD_BARGAIN, TradePerks.BARTER, TradePerks.FENCE, TradePerks.MASTER_TRADER);
+                TradePerks.HARD_BARGAIN, TradePerks.BARTER, TradePerks.FENCE, TradePerks.MASTER_TRADER,
+                TradePerks.LEDGER_KEEPING, TradePerks.PERSUADE);
         ServerPlayer plain = trader(h, "plain_buyer");
         try {
 
@@ -41,6 +42,16 @@ public final class SettlePerksWaveTwoGameTest {
 
         ItemStack dirt = new ItemStack(Items.DIRT, 4);
         h.assertTrue(TradePerks.fallbackQuote(trader, dirt).isPresent(), "Master Trader should quote any unmarked good");
+        MarketBook.record(trader,dirt,8,true);
+        MarketBook.record(trader,dirt,12,true);
+        MarketBook.sold(trader,dirt,dirt.copyWithCount(2),10);
+        var row = PerkAction.state(trader).getCompound(MarketBook.KEY).getCompound("minecraft:dirt");
+        h.assertTrue(row.getDouble("buy_best")==2 && row.getDouble("buy")==3 && row.getDouble("sell")==5,
+                "Keep best and latest asks distinct from actual bids for a partial stack");
+        h.assertTrue(TradePerks.fallbackQuote(trader,wornPick).orElseThrow().copper()>=TradePerks.baseFairUnit(wornPick),
+                "Fence cannot lower a Master Trader quote");
+        h.assertTrue(!TradePerks.waives(trader,java.util.UUID.randomUUID(),true)
+                && !PerkAction.active(trader,"appeal"),"An enquiry cannot spend a daily appeal");
         h.assertTrue(TradePerks.fairPrice(trader, dirt) > 0, "Sharp Eye fairPrice should appraise stack value");
         } finally {
             com.cybersicilian.exile_core.api.MockPlayers.leave(trader);

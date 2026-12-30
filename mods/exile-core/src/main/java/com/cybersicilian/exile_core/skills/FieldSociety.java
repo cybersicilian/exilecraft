@@ -165,6 +165,10 @@ public final class FieldSociety {
                 PerkAction::ally, Teaching::show);
         add("teaching.field_trip", "friends by a forge, reef, field or enchanting table", "Explain this place to your party.",
                 c -> Teaching.place(c) != null, Teaching::explain);
+        add("trade.ledger_keeping", "any market good", "Hold a good to compare its recorded buy and sell prices per item.",
+                c -> !c.h.isEmpty() && Purse.value(c.h)==0, MarketBook::read);
+        add("trade.persuade", "a townsperson", "Choose a resident to win over for the day.",
+                FieldSociety::speaker, TradePerks::persuade);
         add("trade.walk_away", "a merchant", "Walk away to get one better price.",
                 c -> speaker(c) && c.mob instanceof Merchant && !(c.mob instanceof net.minecraft.world.entity.npc.WanderingTrader), c -> { c.data.remove("discount"); c.data.putUUID("dealer",c.mob.getUUID()); return c.buff("walk",300); });
         add("trade.job_lot", "market goods in both hands", "Negotiate one price for both stacks together.",

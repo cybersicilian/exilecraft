@@ -57,7 +57,7 @@
           "text": "shout as a tree goes and animals, townsfolk and friends step out of its way",
           "level": 5,
           "needs": "an axe",
-          "how": "Works by itself: when a tree you fell topples, nearby animals, townsfolk and friends step clear."
+          "how": "When a tree topples, animals, townsfolk and party members can step clear. Crouch to hold your ground."
         },
         {
           "id": "limbing",
@@ -73,15 +73,15 @@
           "text": "cut a notch and the tree lands exactly on your mark",
           "level": 15,
           "needs": "an axe",
-          "how": "Chop a notch on the side of a log and the tree falls that way."
+          "how": "Crouch and use an axe on the side of the trunk, then chop the marked block. The tree falls toward the mark."
         },
         {
           "id": "crown_drop",
           "name": "Crown Drop",
-          "text": "drop a tree's crown first for leaves, fruit and nests",
+          "text": "prune a crown for leaf drops, sticks and a chance at nest contents before felling the tree",
           "level": 25,
-          "needs": "an axe",
-          "how": "Fell a tree from the top: its crown drops first with leaves, fruit and nests."
+          "needs": "an axe at the crown",
+          "how": "Alt + Use · Cut back a leafy branch before felling the trunk."
         },
         {
           "id": "domino",
@@ -116,10 +116,10 @@
         {
           "id": "sawdust",
           "name": "Sawdust",
-          "text": "sawing a log on the sawhorse also gives sawdust",
+          "text": "save sawdust from each hand-sawn log for fuel",
           "level": 5,
           "needs": "a saw",
-          "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
+          "how": "Finish a log on a sawhorse to collect two portions of sawdust with your planks."
         },
         {
           "id": "froe_work",
@@ -181,7 +181,7 @@
           "text": "fell the weakest trees of a grove and the rest grow faster",
           "level": 5,
           "needs": "an axe",
-          "how": "Fell the weakest trees in a grove and the rest grow faster."
+          "how": "Compare the trunks in a grove. Cut a thinnest trunk at its rooted base to speed its neighbours’ growth."
         },
         {
           "id": "windbreak",
@@ -210,10 +210,10 @@
         {
           "id": "coppicing",
           "name": "Coppicing",
-          "text": "stumps you leave regrow a trunk",
+          "text": "grow another shoot from a rooted stump instead of pulling it for wood",
           "level": 40,
-          "needs": "",
-          "how": "Fell a tree and leave the stump: it regrows a trunk."
+          "needs": "an axe on a low stump",
+          "how": "Alt + Use · Cut back a bare rooted stump to start a new shoot."
         },
         {
           "id": "old_growth",

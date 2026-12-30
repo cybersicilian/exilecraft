@@ -386,7 +386,16 @@ public final class CounterTrade {
         }
         Quotes current = new Quotes(m.containerId, copper, kind);
         Quotes update = current.since(SENT.get(m));
-        if (update.changed != 0 && ToClient.send(p, update)) SENT.put(m, current);
+        if (!SENT.containsKey(m)) com.cybersicilian.exile_core.skills.MarketBook.offers(p,m);
+        if (update.changed != 0 && ToClient.send(p, update)) {
+            if (com.cybersicilian.exile_core.skills.MarketBook.keeps(p)) {
+                for (int i=0; i<QUOTED && FIRST_QUOTED+i<m.slots.size(); i++)
+                    // A counter may only bid for part of a stack. Use a single or the actual sale quantity.
+                    if (copper[i]>0 && (kind[i]==MARKET || kind[i]==BUYS) && m.getSlot(FIRST_QUOTED+i).getItem().getCount()==1)
+                        com.cybersicilian.exile_core.skills.MarketBook.record(p,m.getSlot(FIRST_QUOTED+i).getItem(),copper[i],false);
+            }
+            SENT.put(m,current);
+        }
         Haggling.sendTerms(p, m);   // whether prices here can be talked down (#2280)
     }
 

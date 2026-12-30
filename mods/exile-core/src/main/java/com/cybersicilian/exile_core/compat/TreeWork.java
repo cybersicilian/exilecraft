@@ -89,6 +89,18 @@ public final class TreeWork {
         catch (Throwable ignored) { return false; }
     }
 
+    /** Let a rooted stump put out a single thin shoot without changing its species or soil. */
+    public static boolean shoot(ServerLevel level, BlockPos stump) {
+        BlockPos root = stump.below();
+        var stem = level.getBlockState(stump);
+        if (radius(stem) <= 1 || !level.isEmptyBlock(stump.above()) || stopped(level,root)
+                || speciesAt(level,root) == null || SET_RADIUS == null) return false;
+        try {
+            int radius = (int) SET_RADIUS.invoke(stem.getBlock(),level,stump.above(),1,Direction.DOWN);
+            return radius == 1;
+        } catch (Throwable ignored) { return false; }
+    }
+
     /** Only families that support thick trunks may claim neighbouring shell cells. */
     public static int limit(ServerLevel level, BlockPos base) {
         Object species = speciesAt(level, base.below());

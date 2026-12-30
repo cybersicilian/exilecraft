@@ -100,18 +100,18 @@
         {
           "id": "fence",
           "name": "Fence",
-          "text": "sell broken and salvaged goods",
+          "text": "sell worn, broken or salvaged gear for gem beads",
           "level": 65,
           "needs": "broken or salvaged goods",
-          "how": "Sell broken and salvaged goods to a merchant."
+          "how": "Take worn or salvaged gear to a merchant. You keep the better offer if you know Master Trader."
         },
         {
           "id": "master_trader",
           "name": "Master Trader",
-          "text": "any merchant buys any kind of goods",
+          "text": "sell unmarked goods outside a merchant’s usual trade",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: any merchant buys any kind of goods."
+          "how": "Offer unmarked goods to a merchant. Currency, filled containers and stolen goods still follow the counter’s rules."
         }
       ]
     },
@@ -146,10 +146,10 @@
         {
           "id": "persuade",
           "name": "Persuade",
-          "text": "talk a refusal of service into a yes, once a day",
+          "text": "win over one resident each day for better standing and a day of service",
           "level": 25,
-          "needs": "",
-          "how": "Once a day, talk a refusal of service into a yes."
+          "needs": "a townsperson",
+          "how": "Alt + Use · Choose a resident to win over for the day."
         },
         {
           "id": "patron",
@@ -170,10 +170,10 @@
         {
           "id": "beloved",
           "name": "Beloved",
-          "text": "no townsperson ever refuses you service",
+          "text": "townsfolk serve you despite bad standing, grime or sickness",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: no townsperson ever refuses you service."
+          "how": "You can trade despite a personal refusal. Shops still need staff, stock and open hours."
         }
       ]
     },
@@ -200,10 +200,10 @@
         {
           "id": "ledger_keeping",
           "name": "Ledger Keeping",
-          "text": "the Ledger tracks prices you've seen",
+          "text": "remember the last and best prices you saw for buying and selling each good",
           "level": 15,
-          "needs": "",
-          "how": "Works by itself: the Ledger tracks prices you've seen."
+          "needs": "any market good",
+          "how": "Alt + Use · Hold a good to compare its recorded buy and sell prices per item."
         },
         {
           "id": "caravans",

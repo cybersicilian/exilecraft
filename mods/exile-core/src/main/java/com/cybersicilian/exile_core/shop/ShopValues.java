@@ -172,6 +172,8 @@ public final class ShopValues {
             stack.setCount(0);
             return v;
         }
+        ItemStack beforeSale = com.cybersicilian.exile_core.skills.MarketBook.keeps(player)
+                ? stack.copy() : ItemStack.EMPTY;
         Optional<Fence> fence = fenceOf(player, m);
         if (fence.isPresent()) {
             long got = ShopPrice.marked(stack) ? lifted(player, fence.get().sell(player, stack)) : fence.get().sell(player, stack);
@@ -180,6 +182,7 @@ public final class ShopValues {
                 if (got > 0) stack.setCount(0);
             }
             Purse.add(player, got);
+            com.cybersicilian.exile_core.skills.MarketBook.sold(player,beforeSale,stack,got);
             return got;
         }
         if (ShopPrice.marked(stack)) {
@@ -210,6 +213,7 @@ public final class ShopValues {
                 paid += got;
             }
         }
+        com.cybersicilian.exile_core.skills.MarketBook.sold(player,beforeSale,stack,paid);
         return paid;
     }
 

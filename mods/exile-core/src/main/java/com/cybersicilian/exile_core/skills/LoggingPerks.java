@@ -55,8 +55,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   <li><b>Quarter-Sawing</b> ({@link #QUARTER_SAWING}): sneak while finishing a log on a sawhorse to buck it
  *       quarter-sawn (marked grain plus an extra plank).</li>
  *   <li><b>Pitch Kiln</b> ({@link #PITCH_KILN}): distil resin or root wood into pitch and wood tar.</li>
- *   <li><b>Coppicing</b> ({@link #COPPICING}): sneak-felling a base log rooted on dirt sprouts a matching sapling
- *       shoot from the stump.</li>
+ *   <li><b>Coppicing</b> ({@link #COPPICING}) turns a low stump into a new shoot of its own species.</li>
  *   <li><b>Windbreak</b> ({@link #WINDBREAK}): a row of 3+ planted trees shelters crops and homes within 8 blocks from
  *       wind and storm.</li>
  * </ul>
@@ -89,7 +88,6 @@ public final class LoggingPerks {
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onStrip);
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onLeafDrops);
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(LoggingPerks::onCoppiceBreak);
         GroveCare.init();
         TreeFellPerks.init();
         Joinery.init();
@@ -284,49 +282,62 @@ public final class LoggingPerks {
                 .or(() -> BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(ns, fallback))).orElse(oak);
     }
 
-    /** Coppicing (sneak-felling base log -> sapling shoot) and Crown Drop (felling top crown -> fruit, leaves & nests). */
-    private static void onCoppiceBreak(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        BlockState state = e.getState();
-        if (!state.is(BlockTags.LOGS) && !state.is(TreeFellPerks.BRANCHES)) return;
-        ServerLevel level = p.serverLevel();
-        BlockPos pos = e.getPos();
+    private static boolean cutting(PerkAction c) {
+        return c.edit() && (c.s.is(TreeFellPerks.BRANCHES) || c.s.is(BlockTags.LOGS))
+                && c.h.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.AXE_DIG);
+    }
 
-        // Crown Drop: breaking an upper log/branch surrounded by canopy drops the crown's fruit, sticks, and nests first
-        if (ExileSkills.has(p, CROWN_DROP) && hasCanopy(level, pos)) {
-            int dropped = 0;
-            for (BlockPos q : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 2, 2))) {
-                if (dropped >= 12) break;
-                if (level.getBlockState(q).is(BlockTags.LEAVES)) {
-                    level.destroyBlock(q, true, p);
-                    dropped++;
-                }
-            }
-            if (dropped > 0) {
-                Block.popResource(level, pos, new ItemStack(Items.STICK, Math.min(4, dropped / 2)));
-                if (level.random.nextFloat() < 0.35F) Block.popResource(level, pos, new ItemStack(Items.APPLE));
-                if (level.random.nextFloat() < 0.25F) {
-                    // The nest also supplies a vanilla egg, which hatches a chicken.
-                    var plumage = new ItemStack(Items.FEATHER, 2);
-                    PerkAction.mark(plumage,"birdType","minecraft:chicken");
-                    Block.popResource(level, pos, plumage);
-                    Block.popResource(level, pos, new ItemStack(Items.EGG));
-                }
-                level.playSound(null, pos, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 0.9F, 0.95F);
-                ExileXp.awardFirst(p, Skill.LOGGING, 4.0, "crown_drop:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
-            }
+    static boolean canPrune(PerkAction c) {
+        return cutting(c) && hasCanopy(c.l,c.b);
+    }
+
+    static boolean prune(PerkAction c) {
+        var level = c.l;
+        var pos = c.b;
+        int dropped = 0;
+        for (var q : BlockSense.near(level,pos,2,s -> s.is(BlockTags.LEAVES),125)) {
+            if (q.getY() < pos.getY() || !PerkAction.allowed(c.p,q)
+                    || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,q,c.p)) continue;
+            var s = level.getBlockState(q);
+            var permanent = net.minecraft.world.level.block.LeavesBlock.PERSISTENT;
+            if (s.hasProperty(permanent) && s.getValue(permanent)) continue;
+            if (c.p.gameMode.destroyBlock(q) && ++dropped >= 12) break;
         }
+        if (dropped == 0) return false;
+        c.h.hurtAndBreak(1,c.p,net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        Block.popResource(level,pos,new ItemStack(Items.STICK,Math.clamp(dropped/2,1,4)));
+        if (dropped >= 4 && level.random.nextFloat() < .25F) {
+            var plumage = new ItemStack(Items.FEATHER,2);
+            PerkAction.mark(plumage,"birdType","minecraft:chicken");
+            Block.popResource(level,pos,plumage);
+            Block.popResource(level,pos,new ItemStack(Items.EGG));
+        }
+        level.playSound(null,pos,SoundEvents.AZALEA_LEAVES_BREAK,SoundSource.BLOCKS,.9F,.95F);
+        ExileXp.awardFirst(c.p,Skill.LOGGING,4,"crown_drop:"+BuiltInRegistries.BLOCK.getKey(c.s.getBlock()));
+        return true;
+    }
 
-        if (!p.isSecondaryUseActive() || !state.is(BlockTags.LOGS) || state.is(TreeFellPerks.BRANCHES) || !ExileSkills.has(p, COPPICING)) return;
-        if (!level.getBlockState(pos.below()).is(BlockTags.DIRT)) return;
-        Block sapling = saplingFor(state);
-        if (sapling == null) return;
-        e.setCanceled(true);
-        Block.popResource(level, pos, new ItemStack(state.getBlock().asItem()));
-        level.setBlockAndUpdate(pos, sapling.defaultBlockState());
-        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 5, 0.25, 0.2, 0.25, 0);
-        level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);
-        ExileXp.awardFirst(p, Skill.LOGGING, 3.0, "coppice:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+    static boolean canCoppice(PerkAction c) {
+        if (!cutting(c) || !c.l.isEmptyBlock(c.b.above()) || !PerkAction.allowed(c.p,c.b.above())) return false;
+        if (c.s.is(TreeFellPerks.BRANCHES)) return c.l.getBlockState(c.b.below()).is(TreeFellPerks.ROOTY)
+                && com.cybersicilian.exile_core.compat.TreeWork.radius(c.s)>1;
+        return c.l.getBlockState(c.b.below()).is(BlockTags.DIRT) && saplingFor(c.s) != null;
+    }
+
+    static boolean coppice(PerkAction c) {
+        if (c.s.is(TreeFellPerks.BRANCHES)) {
+            if (com.cybersicilian.exile_core.lockpick.Locks.keepsOut(c.l,c.b.above(),c.p)
+                    || !com.cybersicilian.exile_core.compat.TreeWork.shoot(c.l,c.b)) return false;
+            c.h.hurtAndBreak(1,c.p,net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        } else {
+            Block sapling = saplingFor(c.s);
+            if (sapling == null || !sapling.defaultBlockState().canSurvive(c.l,c.b)
+                    || c.l.getBlockEntity(c.b)!=null || !c.p.gameMode.destroyBlock(c.b)) return false;
+            if (!c.l.isEmptyBlock(c.b) || !c.l.setBlockAndUpdate(c.b,sapling.defaultBlockState())) return false;
+        }
+        c.l.sendParticles(ParticleTypes.HAPPY_VILLAGER,c.b.getX()+.5,c.b.getY()+1.2,c.b.getZ()+.5,5,.25,.2,.25,0);
+        ExileXp.awardFirst(c.p,Skill.LOGGING,3,"coppice:"+BuiltInRegistries.BLOCK.getKey(c.s.getBlock()));
+        return true;
     }
 
     private static boolean hasCanopy(ServerLevel level, BlockPos pos) {
@@ -338,13 +349,13 @@ public final class LoggingPerks {
         return leaves >= 2;
     }
 
-    /** Finds the matching sapling block for a log block, falling back to oak sapling for unrecognized woods. */
+    /** Do not change an unknown wood to another species. */
     static Block saplingFor(BlockState logState) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(logState.getBlock());
         String wood = woodName(id.getPath());
         Block found = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), wood + "_sapling")).orElse(null);
         if (found != null) return found;
-        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.withDefaultNamespace(wood + "_sapling")).orElse(Blocks.OAK_SAPLING);
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.withDefaultNamespace(wood + "_sapling")).orElse(null);
     }
 
     public static boolean shelteredByWindbreak(ServerLevel level, BlockPos pos) {

@@ -31,14 +31,13 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  *   <li><b>Warm Greeting</b>: a townsperson you have never dealt with starts one regard level warmer toward you
  *       (neutral strangers start friendly), while you are awake in the world ({@link #greeting}).</li>
  *   <li><b>Beloved</b> waives service refusals while preserving stock and availability.</li>
- *   <li><b>Persuade</b>: once a day, any refusal is talked into a yes; that townsperson serves you until the next
- *       day.</li>
- *   <li><b>Sharp Eye</b>: every item tooltip shows a fair price in copper (from carried price slips or base
+ *   <li><b>Persuade</b> gives one chosen resident a warmer regard and waives their refusals for a day.</li>
+ *   <li><b>Sharp Eye</b>: every item tooltip shows a fair price in garnet beads (from carried price slips or base
  *       appraisal).</li>
  *   <li><b>Barter</b>: trading goods for goods over the counter without coin gives a {@value #BARTER_BONUS_PCT}%
  *       credit bonus.</li>
  *   <li><b>Hard Bargain</b> permits another negotiation on a settled offer.</li>
- *   <li><b>Fence</b>: sell broken and salvaged gear over any merchant's counter for salvage copper.</li>
+ *   <li><b>Fence</b>: sell broken and salvaged gear over any merchant's counter for salvage beads.</li>
  *   <li><b>Master Trader</b>: any merchant buys any unmarked kind of goods at a universal fair price.</li>
  * </ul>
  */
@@ -50,9 +49,9 @@ public final class TradePerks {
             CARAVANS = "trade.caravans", INVESTOR = "trade.investor",
             GUILD_TIES = "trade.guild_ties", GUILD_FOUNDER = "trade.guild_founder";
     static final long DAY = 24000;
-    /** Maximum concession when goods can cover the price without coins. */
+    /** Maximum concession when goods can cover the price without beads. */
     public static final int BARTER_BONUS_PCT = 15;
-    private static final String PERSUADED = "exile_persuaded", PRICES_KEY = "exile_seen_prices";
+    private static final String PERSUADED = "exile_persuaded";
 
     private TradePerks() {}
 
@@ -75,19 +74,11 @@ public final class TradePerks {
         return NicheActs.real(p) && ExileSkills.has(p, GUILD_TIES) ? 1 : 0;
     }
 
-    /** Ledger Keeping: records a seen market price for {@code itemId} in the player's persistent ledger. */
-    public static void recordPrice(ServerPlayer p, String itemId, long copper) {
-        if (!NicheActs.real(p) || !ExileSkills.has(p, LEDGER_KEEPING) || copper <= 0) return;
-        CompoundTag seen = p.getPersistentData().getCompound(PRICES_KEY);
-        seen.putLong(itemId, copper);
-        p.getPersistentData().put(PRICES_KEY, seen);
-    }
-
     public static int seenPricesCount(ServerPlayer p) {
-        return p.getPersistentData().getCompound(PRICES_KEY).size();
+        return MarketBook.size(p);
     }
 
-    /** Mediator, Caravans, Investor, Patron, and Ledger Keeping entity interactions. */
+    /** Mediator, Caravans, Investor and Patron entity interactions. */
     private static void onEntityUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
         if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
                 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
@@ -95,18 +86,6 @@ public final class TradePerks {
         net.minecraft.world.entity.Entity target = e.getTarget();
         ItemStack held = p.getMainHandItem();
 
-        // Ledger Keeping: record merchant offers when talking to a villager
-        if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v) {
-            if (ExileSkills.has(p, LEDGER_KEEPING)) {
-                for (var offer : v.getOffers()) {
-                    ItemStack out = offer.getResult();
-                    if (!out.isEmpty()) {
-                        recordPrice(p, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(out.getItem()).toString(),
-                                Math.max(1L, offer.getBaseCostA().getCount()));
-                    }
-                }
-            }
-        }
         if (!p.isSecondaryUseActive()) return;
 
         if (target instanceof net.minecraft.world.entity.Mob body && FieldSociety.host != null) {
@@ -155,23 +134,26 @@ public final class TradePerks {
         com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 8.0, "guild:" + pos.asLong());
     }
 
-    /**
-     * Whether a refusal from townsperson {@code person} is set aside for {@code p}. {@code liking} is true when the refusal
-     * is about how they feel about the player.
-     */
+    /** One deliberate appeal, never spent by a roster scan or a closed menu. */
+    static boolean persuade(PerkAction c) {
+        if (PerkAction.active(c.p,"appeal") || !FieldSociety.host.favour(c.p,c.mob,2)) return false;
+        PerkAction.start(c.p,"appeal",DAY);
+        c.data.putUUID("persuaded_resident",c.mob.getUUID());
+        return c.say(PerkAction.label(c.mob)+" · won over for the day");
+    }
+
+    public static boolean serves(@Nullable Player customer, UUID person) {
+        if (beloved(customer)) return true;
+        if (!(customer instanceof ServerPlayer p) || !ExileSkills.has(p,PERSUADE)) return false;
+        var d = PerkAction.state(p);
+        if (PerkAction.active(p,"appeal") && d.hasUUID("persuaded_resident") && d.getUUID("persuaded_resident").equals(person))
+            return true;
+        // Honour an outstanding promise made with the older daily allowance.
+        return p.getPersistentData().getCompound(PERSUADED).getLong(person.toString()) > p.level().getGameTime();
+    }
+
     public static boolean waives(ServerPlayer p, UUID person, boolean liking) {
-        if (!NicheActs.real(p)) return false;
-        if (beloved(p)) return true;
-        if (!ExileSkills.has(p, PERSUADE)) return false;
-        CompoundTag root = p.getPersistentData();
-        CompoundTag talked = root.getCompound(PERSUADED);
-        long now = p.level().getGameTime();
-        String key = person.toString();
-        if (talked.contains(key) && now < talked.getLong(key)) return true;
-        if (!NicheActs.rationed(p, "persuade", (int) DAY)) return false;
-        talked.putLong(key, now + DAY);
-        root.put(PERSUADED, talked);
-        return true;
+        return NicheActs.real(p) && serves(p,person);
     }
 
     /**
@@ -231,7 +213,7 @@ public final class TradePerks {
 
     /**
      * Fence and Master Trader fallback quote for unmarked goods that no offer or town market bought.
-     * Fence buys broken/damaged gear for salvage copper; Master Trader lets any merchant buy any unmarked item.
+     * Fence buys broken/damaged gear for salvage beads; Master Trader lets any merchant buy any unmarked item.
      */
     public static Optional<ShopValues.Quote> fallbackQuote(ServerPlayer p, ItemStack stack) {
         if (stack.isEmpty() || !NicheActs.real(p) || ShopPrice.marked(stack) || Purse.value(stack) > 0) {
@@ -240,7 +222,9 @@ public final class TradePerks {
         if (ExileSkills.has(p, FENCE) && (com.cybersicilian.exile_core.gear.BrokenGear.isBroken(stack)
                 || stack.isDamageableItem() && stack.isDamaged()
                 || stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains("exile_salvaged"))) {
-            return Optional.of(new ShopValues.Quote(salvageCopper(stack), false));
+            long offer = salvageCopper(stack);
+            if (ExileSkills.has(p, MASTER_TRADER)) offer = Math.max(offer,baseFairUnit(stack)*stack.getCount());
+            return Optional.of(new ShopValues.Quote(offer, false));
         }
         if (ExileSkills.has(p, MASTER_TRADER)) {
             long unit = baseFairUnit(stack);
@@ -249,7 +233,7 @@ public final class TradePerks {
         return Optional.empty();
     }
 
-    /** Salvage copper paid for a broken or worn item under {@link #FENCE}. */
+    /** Salvage beads paid for a broken or worn item under {@link #FENCE}. */
     public static long salvageCopper(ItemStack stack) {
         int max = Math.max(1, stack.getMaxDamage());
         double kept = Math.max(0.0, 1.0 - (double) stack.getDamageValue() / max);
@@ -258,11 +242,11 @@ public final class TradePerks {
         return each * stack.getCount();
     }
 
-    /** Universal base fair price per unit in copper, scaled by item rarity and durability. */
+    /** Universal base fair price per unit in garnet beads, scaled by item rarity and durability. */
     public static long baseFairUnit(ItemStack stack) {
         if (stack.isEmpty()) return 0;
-        long coin = Purse.value(stack);
-        if (coin > 0) return coin;
+        long beads = Purse.value(stack);
+        if (beads > 0) return beads;
         Rarity r = stack.getRarity();
         long base = switch (r) {
             case COMMON -> 2L;
@@ -283,8 +267,8 @@ public final class TradePerks {
     /** Fair price shown by Sharp Eye: carried price slip price if known, else base fair estimate for the stack. */
     public static long fairPrice(@Nullable Player player, ItemStack stack) {
         if (stack.isEmpty()) return 0;
-        long coin = Purse.value(stack);
-        if (coin > 0) return coin * stack.getCount();
+        long beads = Purse.value(stack);
+        if (beads > 0) return beads * stack.getCount();
         if (player != null) {
             for (PriceSlip slip : PriceSlip.carried(player)) {
                 for (PriceSlip.Price entry : slip.prices()) {
