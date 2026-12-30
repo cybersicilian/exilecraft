@@ -19,6 +19,25 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @KeepsState.Exempt("Breaking it unforms the machine and puts back the block it was, with that block's own data (FormedBlock).")
 public final class FormedPartBlockEntity extends BlockEntity {
+    // Lazily shared by every lookup of this physical module, never stored on the network side.
+    private boolean demand;
+    boolean demand() { return demand; }
+    void demand(boolean next) {
+        if (demand==next) return;
+        demand=next;
+        setChanged();
+        if (level!=null) level.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());
+    }
+    private long fitRevision;
+    long fitRevision() { return fitRevision; }
+    void refitted() { fitRevision++; demand(false); }
+
+    @Nullable private FrameRates rates;
+    FrameRates rates(MachineFrame frame) {
+        if (rates==null) rates=new FrameRates(this,frame.units);
+        return rates;
+    }
+
     private BlockPos toMaster = BlockPos.ZERO;
     private BlockState original = Blocks.AIR.defaultBlockState();
     @Nullable private CompoundTag originalData;
@@ -45,6 +64,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (demand) tag.putBoolean("charge_request",true);
         writeShared(tag);
         if (originalData != null) tag.put("data", originalData.copy());
     }
@@ -52,6 +72,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        demand=tag.getBoolean("charge_request");
         toMaster = BlockPos.of(tag.getLong("master"));
         original = FormedParts.readState(registries, tag.getCompound("original"));
         originalData = FormedParts.optional(tag, "data");

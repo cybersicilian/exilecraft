@@ -83,6 +83,13 @@ public final class MachineSettings {
     /** Whether any of the host's {@link PanelHost#signalCells} has a redstone signal coming in. */
     public static boolean powered(PanelHost machine) {
         Level level = machine.level();
+        PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
+        if (target instanceof FormedMasterBlockEntity m) {
+            for (var offset : m.frameOffsets()) {
+                if (com.cybersicilian.exile_core.multiblock.form.FrameTelemetry.demand(level,m.controllerPos().offset(offset)))
+                    return true;
+            }
+        }
         for (BlockPos cell : machine.signalCells()) {
             if (level.isLoaded(cell) && level.hasNeighborSignal(cell)) return true;
         }

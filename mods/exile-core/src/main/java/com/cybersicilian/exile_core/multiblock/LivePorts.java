@@ -29,6 +29,9 @@ public final class LivePorts {
         default int insertion(IItemHandler h,int slot) { return Integer.MAX_VALUE; }
         default void inserted(IItemHandler h,int slot,int count) {}
         default int extraction() { return Integer.MAX_VALUE; }
+        default void extracted(int amount) {}
+        default int discharge() { return Integer.MAX_VALUE; }
+        default void discharged(int amount) {}
         default int fluid(IFluidHandler h) { return Integer.MAX_VALUE; }
         default void filled(int amount) {}
         default int power(IEnergyStorage h) { return Integer.MAX_VALUE; }
@@ -63,7 +66,10 @@ public final class LivePorts {
             if (n<=0) return ItemStack.EMPTY;
             return slot(i,ItemStack.EMPTY,h -> {
                 int allowed=Math.min(n,limits.extraction());
-                return eject.getAsBoolean() && allowed>0?h.extractItem(i,allowed,simulate):ItemStack.EMPTY;
+                if (!eject.getAsBoolean() || allowed<=0) return ItemStack.EMPTY;
+                var result=h.extractItem(i,allowed,simulate);
+                if (!simulate && !result.isEmpty()) limits.extracted(result.getCount());
+                return result;
             });
         }
     }
@@ -107,6 +113,15 @@ public final class LivePorts {
                 return accepted;
             });
         }
-        public int extractEnergy(int n, boolean sim) { return n <= 0 ? 0 : face.use(0, h -> h.extractEnergy(n, sim)); }
+        public int extractEnergy(int n, boolean sim) {
+            if (n<=0) return 0;
+            return face.use(0,h -> {
+                int allowed=Math.min(n,limits.discharge());
+                if (allowed<=0) return 0;
+                int taken=h.extractEnergy(allowed,sim);
+                if (!sim && taken>0) limits.discharged(taken);
+                return taken;
+            });
+        }
     }
 }

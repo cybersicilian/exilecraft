@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["SPS","PCP","SPS"],"key":{"S":{"tag":"c:screws"},"P":{"tag":"c:plates/bronze"},"C":{"item":"exile_core:bronze_machine_core"}},"result":{"id":"exile_core:bronze_machine_frame","count":2}}

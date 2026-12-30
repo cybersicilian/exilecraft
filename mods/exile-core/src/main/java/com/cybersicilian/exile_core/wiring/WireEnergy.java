@@ -53,11 +53,10 @@ final class WireEnergy {
                 if (!look.toBlock(c, d) || !be.mode(c, d).extracts()) continue;
                 IEnergyStorage src = own(level, d);
                 if (src == null || !src.canExtract()) continue;
-                int offer = src.extractEnergy(budget(level, c, d), true);
-                if (offer <= 0) continue;
-                int fits = deliver(level, c, offer, d, true);
-                if (fits <= 0) continue;
-                spend(c, d, deliver(level, c, src.extractEnergy(fits, false), d, false));
+                int limit = budget(level, c, d);
+                // Two service arms may expose the same receiver. Never sum uncommitted quotes.
+                int offer = limit > 0 ? Math.min(limit, src.extractEnergy(limit, true)) : 0;
+                if (offer > 0) spend(c, d, deliver(level, c, offer, d, false, src));
             }
         }
     }
@@ -94,7 +93,7 @@ final class WireEnergy {
     private void spend(WireColour c, Direction d, int fe) { used[c.ordinal() * 6 + d.get3DDataValue()] += fe; }
 
     /** Gives up to {@code amount} to colour {@code c}'s takers, never back to where it came in ({@code from}). */
-    private int deliver(Level level, WireColour c, int amount, Direction from, boolean simulate) {
+    private int deliver(Level level, WireColour c, int amount, Direction from, boolean simulate, @Nullable IEnergyStorage sourcePort) {
         List<WireGrid.End> ends = ends(level, c);
         if (ends.isEmpty() || amount <= 0) return 0;
         int left = amount;
@@ -104,8 +103,11 @@ final class WireEnergy {
             if (e.side() == from && e.wire().equals(be.getBlockPos())) continue;
             IEnergyStorage to = far(level, e);
             if (to == null || !to.canReceive()) continue;
-            int accepted = to.receiveEnergy(left, simulate);
+            int accepted = sourcePort == null ? to.receiveEnergy(left, simulate)
+                    : PowerTransfer.pull(sourcePort, to, left);
             left -= accepted;
+            // A second simulated target can be another view of this same store.
+            if (simulate && accepted > 0) break;
             if (!simulate && accepted > 0 && WorkEvidence.sample(level.getGameTime(), lastCredit)) {
                 var source = be.getBlockPos().relative(from);
                 if (source.distSqr(e.block()) >= 64) {
@@ -169,13 +171,14 @@ final class WireEnergy {
         @Override
         public int receiveEnergy(int amount, boolean simulate) {
             Level level = be.getLevel();
-            if (level == null || level.isClientSide || amount <= 0 || breaker(level)) return 0;
+            if (be.isRemoved() || level == null || level.isClientSide || amount <= 0 || breaker(level)) return 0;
             WireLook look = be.look();
             int taken = 0;
             for (WireColour c : WireColour.values()) {
                 if (taken >= amount) break;
                 if (!look.toBlock(c, side) || !be.mode(c, side).extracts()) continue;
-                int sent = deliver(level, c, Math.min(amount - taken, budget(level, c, side)), side, simulate);
+                int sent = deliver(level, c, Math.min(amount - taken, budget(level, c, side)), side, simulate, null);
+                if (simulate && sent > 0) break;
                 if (!simulate) spend(c, side, sent);
                 taken += sent;
             }

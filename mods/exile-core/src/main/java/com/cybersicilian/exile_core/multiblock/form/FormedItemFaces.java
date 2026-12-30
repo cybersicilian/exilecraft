@@ -46,9 +46,20 @@ public final class FormedItemFaces {
 
         @SubscribeEvent
         public static void capabilities(RegisterCapabilitiesEvent e) {
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FormRegistry.PART_BE.get(), (be, side) -> at(be.getLevel(), be.getBlockPos()));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FormRegistry.PART_BE.get(), (be, side) -> routed(be,side));
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FormRegistry.MASTER_BE.get(), (be, side) -> at(be.getLevel(), be.getBlockPos()));
         }
+    }
+
+    @Nullable
+    private static IItemHandler routed(FormedPartBlockEntity be, net.minecraft.core.Direction side) {
+        var level=be.getLevel();
+        if (!(be.getBlockState().getBlock() instanceof FrameSocket)) return at(level,be.getBlockPos());
+        var port=FramePort.resolve(level,be.getBlockPos(),side,FrameSocket.Role.INPUT,FrameSocket.Role.OUTPUT);
+        if (port==null) return null;
+        var handler=at(level,port.target());
+        return handler==null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler,port::open), () -> port.state().getValue(FrameSocket.ROLE)==FrameSocket.Role.INPUT,
+                () -> port.state().getValue(FrameSocket.ROLE)==FrameSocket.Role.OUTPUT, port.rates());
     }
 
     @Nullable

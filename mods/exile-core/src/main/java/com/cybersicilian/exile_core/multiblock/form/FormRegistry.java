@@ -35,8 +35,10 @@ public final class FormRegistry {
     public static final DeferredBlock<FormedPartBlock> PART = BLOCKS.registerBlock("formed_part", FormedPartBlock::new, props());
     public static final DeferredBlock<FormedMasterBlock> MASTER = BLOCKS.registerBlock("formed_master", FormedMasterBlock::new, props());
 
+    public static final DeferredBlock<FrameSocket> SOCKET = BLOCKS.registerBlock("fitted_machine_frame", FrameSocket::new, props());
+
     public static final Supplier<BlockEntityType<FormedPartBlockEntity>> PART_BE = BLOCK_ENTITIES.register("formed_part",
-            () -> BlockEntityType.Builder.of(FormedPartBlockEntity::new, PART.get()).build(null));
+            () -> BlockEntityType.Builder.of(FormedPartBlockEntity::new, PART.get(), SOCKET.get()).build(null));
     public static final Supplier<BlockEntityType<FormedMasterBlockEntity>> MASTER_BE = BLOCK_ENTITIES.register("formed_master",
             () -> BlockEntityType.Builder.of(FormedMasterBlockEntity::new, MASTER.get()).build(null));
 
@@ -48,6 +50,7 @@ public final class FormRegistry {
 
     public static void init(IEventBus modBus) {
         WorkingParts.init(modBus);
+        MachineFrame.init(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FormTable.INSTANCE));

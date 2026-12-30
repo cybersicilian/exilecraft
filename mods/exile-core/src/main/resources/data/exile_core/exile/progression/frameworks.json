@@ -36,6 +36,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:brass_machine_frame",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:brass_processing_upgrade",
       "act": 1,
       "change": "keep",
@@ -84,6 +92,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:bronze_machine_frame",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:bronze_processing_upgrade",
       "act": 3,
       "change": "keep",
@@ -125,6 +141,14 @@
     },
     {
       "id": "exile_core:cobalt_machine_core",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_machine_frame",
       "act": 5,
       "change": "keep",
       "skill": "engineering",

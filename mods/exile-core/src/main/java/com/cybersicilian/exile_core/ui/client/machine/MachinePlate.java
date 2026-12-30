@@ -32,7 +32,12 @@ public final class MachinePlate {
     /** Draws the plate; the pose is at the controller cell's corner, world axes (the master renderer's). */
     public static void draw(FormedMasterBlockEntity be, PoseStack pose, MultiBufferSource buffers) {
         Optional<MachinePlates.Plate> found = MachinePlates.of(be.data());
-        if (found.isPresent() && be.getLevel() != null) draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers, be.body().state());
+        if (found.isEmpty() || be.getLevel()==null) return;
+        draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers, be.body().state());
+        for (var tile:com.cybersicilian.exile_core.multiblock.panel.PanelWall.extensions(be,found.get())) {
+            if (seen(be.getBlockPos(),tile))
+                WorldCabinet.draw(be.getLevel(),be.getBlockPos(),tile,pose,buffers,be.body().state(),null);
+        }
     }
 
     /**

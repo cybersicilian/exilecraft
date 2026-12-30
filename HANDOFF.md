@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 13:27 MST, by codex-mcp-client: Ritual Cairn Tempest uses rising chalices, positional audio, a compact cast display and a cosmetic fork. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 14:13 MST, by codex-mcp-client: #3845 Machine Frames. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-30 · Machine Frames [#3845](https://github.com/cybersicilian/exilecraft/issues/3845).** [Four opt-in patterns, signals, checks and replay](docs/multiblocks/machine-interfaces.md). Focused Java compile, 21 factory tests and two simulation tests passed. The 1,944-tick trace uses component stores. Full candidate, GameTests, gameplay, Oritech and CelesTech saves, and simulation versus live traces remain open. Respect #3838 and #3751 priorities.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 134.** Four fatal-hit controls on .9 each credited two deaths and made two graves. First Aid finished the death inside the damage handler. The .10 source skips the outer death branch only after credit in that hit. Run FatalHitGameTest and count graves and contents after a rescue on the combined build. Keep the world rules unchanged.
 
@@ -134,6 +136,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
+- Agents, L, #3845 — Extend the four Machine Frame profiles and compare real transfers to the retained simulation cases through the serial test owner.
 - Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
 - Blocked, M, #3833 — On the shared P01 retry, trace Settle through the first deposit, four paid sites and four staffed posts. Check reload and the two Woodlot seams.
@@ -289,6 +292,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) — [Coverage](https://github.com/cybersicilian/exilecraft/issues/3846), [ports and simulation](https://github.com/cybersicilian/exilecraft/issues/3847), [controls](https://github.com/cybersicilian/exilecraft/issues/3848), [acceptance](https://github.com/cybersicilian/exilecraft/issues/3849).
 - [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
 - [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Verify the hot pool, basins and board instructions on both profiles.
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Check empty founding, districts, worker priorities, drafts, paid construction, permissions, rooms, reload and away growth. See [Three Scales of Play](docs/plans/three-scales.md).
@@ -494,6 +498,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-30 12:36 MST** · codex-mcp-client · `main` `8986e81`→`5afd326` (1 commit) · `h-587fb8` — Show machine names in Jade on controllers and formed parts. Isolated Java probe passed 73 definitions at both targets plus four fallback cases. **Next:** Check a controller and a formed part against the panel title in the next #3838 client. No Gradle or game run. **Decided:** Use MachinePanels.name and Jade’s themed object title with loadedMaster so looking at a part needs no new packets or chunk loads.
 - **2026-12-30 11:03 MST** · codex-mcp-client · `main` at `c3c4826`, no commits · `h-e7633b` — Ritual Cairn chalices #3789. Reworked four in-world cups and pulse, added matching full and empty pixel sprites. Verified offline previews, 17 altar tests, generator checks, static analysis of three Java files. No build. **Next:** Check all four chalices, stem pulse during pipe fill and liquid height after bottle withdrawals on next coordinated #3789 play run. **Decided:** Use the same sprites at integer scales in the book. Keep the existing pipe sockets and public storage states.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 14:13 MST** · codex-mcp-client · `h-b3b420` — #3845 Machine Frames. **Next:** Run FrameSocketGameTest and WireGameTest on the next authorized matching candidate behind #3751 / #3838 with the #3774 owner. **Issues:** opened #3845, #3846, #3847, #3848, #3849.
 - **2026-12-30 10:41 MST** · codex-mcp-client · `h-7eb4b1` — #3838 .10 intake. **Next:** Reconcile the remaining #3749 reviews with both active editors.
 - **2026-12-30 10:35 MST** · codex-mcp-client · `h-abd200` — Ritual Cairn #3712 #3789. **Next:** At the next coordinated play check under #3789 inspect all six leaves, set Bloom and Forked Sky, verify the personal offhand debit and that existing well stacks stay put.
 - **2026-12-30 10:34 MST** · codex-mcp-client · `h-da3f81` — #3834 #3823 #3838 .10 House. **Next:** Intake #3838 must use the updated supervisor before staging five packs.
