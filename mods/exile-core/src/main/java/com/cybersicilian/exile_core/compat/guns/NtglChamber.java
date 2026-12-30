@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.guns;
 
 import com.cybersicilian.exile.rules.Ammo;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -105,13 +106,13 @@ public final class NtglChamber {
     public static boolean canWrap(ServerPlayer p,ItemStack gun,ItemStack round) {
         var d = data(p,gun);
         return room(d) && single(WeaponStateHelper.getCurrentAmmo(d),round)
-                && (wrapped(round) || p.getInventory().items.stream().anyMatch(s -> s.is(Items.PAPER)));
+                && (wrapped(round) || p.getInventory().items.stream().anyMatch(RoleMaterials::blankSheet));
     }
 
     public static boolean wrap(ServerPlayer p,ItemStack gun,ItemStack round) {
         if (!canWrap(p,gun,round)) return false;
         if (!wrapped(round)) {
-            var paper=p.getInventory().items.stream().filter(s -> s.is(Items.PAPER)).findFirst().orElse(ItemStack.EMPTY);
+            var paper=p.getInventory().items.stream().filter(RoleMaterials::blankSheet).findFirst().orElse(ItemStack.EMPTY);
             if (paper.isEmpty()) return false;
             paper.consume(1,p);
         }

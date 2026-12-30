@@ -358,10 +358,10 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   database runs takes its last day from the database (#2862): each market hour tallies what its people asked and got
   of each good (`econ::life::Tally`, the `asked`/`got` columns of `econ_market`), dawn turns the day into `met`, and
   the game reads `met` back and counts the streak on the database's day.
-- **Price slips** (#2125, built, not yet seen in a world): use a book and quill on a market stall and a sheet of paper
-  from your pack becomes a slip (Commons `economy/PriceSlips`): the town's name, the day, and each good the town deals
-  in at today's price. A slip is plain paper with Core's `exile_core:price_slip` component (`shop/PriceSlip`), named
-  for its town, its tooltip giving its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
+- **Price Slips** (#2125). Use a Book and Quill on a market stall or board to copy the town’s prices.
+  Commons `economy/PriceSlips` takes one blank sheet of parchment or paper from loose inventory first, then
+  a worn pack. It skips named sheets and existing records. The slip keeps the sheet’s material and stores
+  the town, day and prices in Core’s `exile_core:price_slip` component (`shop/PriceSlip`). Its tooltip gives its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
   backpack or box you carry) under "Prices on your slips" (`ledger/client/PriceNews`): each good with the town where
   it sold dearest and the one where it sold cheapest, and how many days old each figure is, widest gap first; a
   town's newest slip stands for it. The market board (#2123) copies through the same call. Prices
@@ -546,7 +546,7 @@ Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
 
 ## Finance and the Eternal Hoard
 
-Crouch and use the top of a Town Ledger or a market board. You can also crouch and show paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
+Crouch and use the top of a Town Ledger or a market board. You can also crouch and show parchment or paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
 
 **The Counting House.** Select **Personal** to switch to a charter you direct. The selected account supplies cash and collateral. **Stocks** shows common and preferred issues, the latest sixteen prints and the best three price levels on each side. Choose a security, then **Buy** or **Sell**. Change quantities and limits with the step controls. An unmatched order stays in custody. **Portfolio** shows positions, resting orders, exposed contracts and the latest sixteen receipts. Use **Orders** to cancel. The cash totals cover recorded trades, dividends and option premiums since the account began keeping records.
 

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.progress;
 
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.SculkShriekerBlock;
@@ -53,7 +53,7 @@ final class FieldTrial {
 
     private static void mark(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || p instanceof FakePlayer
-                || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown() || !e.getItemStack().is(Items.PAPER)
+                || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown() || !RoleMaterials.writingSurface(e.getItemStack())
                 || !p.mayBuild() || !p.serverLevel().mayInteract(p, e.getPos())) return;
         var level = p.serverLevel();
         var pos = e.getPos();

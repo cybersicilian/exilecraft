@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemySolver;
 import com.cybersicilian.exile.rules.alchemy.AlchemyStep;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +24,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.IEventBus;
@@ -34,7 +34,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * Remembered brews (#1220): every brew a player bottles is remembered on them ({@link AlchemyMemory} in
  * {@link AlchemyData}), so a discovery is never steered twice. Bookmarked ones are repeated with an empty hand on a
- * fresh cauldron of their base; any one can be repeated, bookmarked or written out to a card (for paper) from the
+ * fresh cauldron of their base; any one can be repeated, bookmarked or written out to a card (for a blank sheet) from the
  * Ledger's Alchemy page. Repeating is the recipe card's own repeat ({@link AlchemistCauldronBlockEntity#repeat}):
  * ingredients from the inventory, the card's small hand XP. Memory is per player; a card is how you share one.
  */
@@ -168,12 +168,12 @@ public final class RememberedBrews {
         return best;
     }
 
-    /** Writes a remembered recipe out to a card, for a sheet of paper from the inventory (free in creative). */
+    /** Writes a remembered recipe out to a card, for one blank writing sheet from the inventory (free in creative). */
     private static boolean writeCard(ServerPlayer p, AlchemyRecipeCard card) {
         boolean creative = p.getAbilities().instabuild;
         var craft = p.inventoryMenu.getCraftSlots();
-        if (!creative && p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.PAPER), 0, craft) < 1) return false;
-        if (!creative) p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.PAPER), 1, craft);
+        if (!creative && p.getInventory().clearOrCountMatchingItems(RoleMaterials::blankSheet, 1, craft) != 1)
+            return false;
         ItemStack out = RecipeCardItem.stack(card);
         if (!p.getInventory().add(out)) p.drop(out, false);
         return true;

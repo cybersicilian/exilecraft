@@ -216,11 +216,12 @@
     },
     {
       "id": "stockman", "name": "Stockman", "group": "adventurer", "head_start": ["husbandry", "hunting"],
-      "kit_text": "two leads, wheat and bones",
+      "kit_text": "two leads, wheat, alfalfa and bones",
       "kit": [
         {"id": "minecraft:bone", "count": 6},
         {"id": "minecraft:lead", "count": 2},
-        {"id": "minecraft:wheat", "count": 12}],
+        {"id": "minecraft:wheat", "count": 6},
+        {"id": "pamhc2crops:alfalfaitem", "count": 6}],
       "boon": "loyal_beasts",
       "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from 50% farther away, or about 28% farther if you are a Kobold. Stock Still only halves their range."
     },
@@ -259,11 +260,11 @@
     },
     {
       "id": "caravan_guard", "name": "Caravan guard", "group": "adventurer", "head_start": ["caravaneering", "navigation"],
-      "kit_text": "a compass, a lead and bread",
+      "kit_text": "a compass, a lead and four ash flatbreads",
       "kit": [
         {"id": "minecraft:compass", "count": 1},
         {"id": "minecraft:lead", "count": 1},
-        {"id": "minecraft:bread", "count": 3}],
+        {"id": "exile_core:ash_flatbread", "count": 4}],
       "boon": "road_hardened",
       "flaw": "rootless", "flaw_text": "Rootless. A bed brings you back once per sleep. Stamina refills at half speed while moving under cover."
     },
@@ -289,10 +290,11 @@
     },
     {
       "id": "homesteader", "name": "Homesteader", "group": "trade", "head_start": ["farming", "cooking"],
-      "kit_text": "a flint kama, wheat seeds and bone meal",
+      "kit_text": "a flint kama, wheat and cabbage seeds, and bone meal",
       "kit": [
         {"id": "tconstruct:kama", "count": 1, "materials": ["tconstruct:flint"]},
-        {"id": "minecraft:wheat_seeds", "count": 8},
+        {"id": "minecraft:wheat_seeds", "count": 4},
+        {"id": "farmersdelight:cabbage_seeds", "count": 4},
         {"id": "minecraft:bone_meal", "count": 4}],
       "boon": "thick_skin",
       "flaw": "picky_eater", "flaw_text": "Picky eater. You won't eat the same food twice in a row."
@@ -335,10 +337,10 @@
     },
     {
       "id": "con_artist", "name": "Con artist", "group": "rogue", "head_start": ["lying", "forgery"],
-      "kit_text": "a book and quill and a sheaf of paper",
+      "kit_text": "a book and quill and eight sheets of parchment",
       "kit": [
         {"id": "minecraft:writable_book", "count": 1},
-        {"id": "minecraft:paper", "count": 8}],
+        {"id": "exile_core:parchment", "count": 8}],
       "boon": "silver_tongue",
       "flaw": "squeamish", "flaw_text": "Squeamish. Killing an animal up close leaves you sick and weak for 10 seconds."
     },
@@ -362,11 +364,11 @@
     },
     {
       "id": "gourmand", "name": "Gourmand", "group": "oddball", "head_start": ["eating", "licking"],
-      "kit_text": "a cake, two loaves and two apples",
+      "kit_text": "a cake, three ash flatbreads and two apples",
       "kit": [
         {"id": "minecraft:apple", "count": 2},
         {"id": "minecraft:cake", "count": 1},
-        {"id": "minecraft:bread", "count": 2}],
+        {"id": "exile_core:ash_flatbread", "count": 3}],
       "boon": "always_room",
       "flaw": "picky_eater", "flaw_text": "Picky eater. You won't eat the same food twice in a row."
     },

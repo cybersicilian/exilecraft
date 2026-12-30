@@ -12,6 +12,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -48,8 +49,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Forgery (#1501, docs/progression/skills-niche-6.md § Forgery): a forged paper, made at a writing desk and shown to a
- * guard. Sneak-use paper on a lectern or one of the study's desks ({@code #exile_core:workshop/arcana/desk}) with ink
- * in the other hand: the paper and the ink are spent and a forged paper comes of it, made out to the town where the
+ * guard. Sneak-use blank parchment or paper on a lectern or one of the study's desks ({@code #exile_core:workshop/arcana/desk}) with ink
+ * in the other hand. The sheet and ink become a forged paper made out to the town where the
  * forger's heat is hottest (no heat anywhere, nothing to forge). Making it trains Forgery
  * ({@code exile_commons:forge_paper}, a level for the heat's severity). The paper carries what it copies: the town,
  * the hand that made it (the forger's level and chance bonus then) and whether it is a Masterwork.
@@ -111,7 +112,7 @@ public final class Forgery {
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getHand() != InteractionHand.MAIN_HAND) return;
-        if (!p.isShiftKeyDown() || !p.getMainHandItem().is(Items.PAPER) || !ink(p.getOffhandItem())) return;
+        if (!p.isShiftKeyDown() || !RoleMaterials.blankSheet(p.getMainHandItem()) || !ink(p.getOffhandItem())) return;
         if (!desk(e.getLevel().getBlockState(e.getPos()))) return;
         forge(p, e.getPos());
         e.setCanceled(true);
@@ -137,7 +138,7 @@ public final class Forgery {
         for (Standing st : Law.standings(level, who)) {
             Optional<SettlementData.Town> town = towns.town(st.town());
             if (st.heat() <= 0 || town.isEmpty()) continue;
-            if (!p.getMainHandItem().is(Items.PAPER) || !ink(p.getOffhandItem())) break;
+            if (!RoleMaterials.blankSheet(p.getMainHandItem()) || !ink(p.getOffhandItem())) break;
             p.getMainHandItem().shrink(1);
             p.getOffhandItem().shrink(1);
             int hand = level(p);
@@ -150,7 +151,7 @@ public final class Forgery {
             return Optional.of(paper);
         }
         // Nobody after them: a forger of Trade Writ makes a toll writ, good at any toll post.
-        if (ExileSkills.has(p, TRADE_WRIT) && p.getMainHandItem().is(Items.PAPER) && ink(p.getOffhandItem())) {
+        if (ExileSkills.has(p, TRADE_WRIT) && RoleMaterials.blankSheet(p.getMainHandItem()) && ink(p.getOffhandItem())) {
             p.getMainHandItem().shrink(1);
             p.getOffhandItem().shrink(1);
             int hand = level(p);

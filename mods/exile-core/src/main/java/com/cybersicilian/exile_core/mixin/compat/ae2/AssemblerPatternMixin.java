@@ -6,12 +6,12 @@ import appeng.util.inv.AppEngInternalInventory;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.cybersicilian.exile_core.compat.PatternSlot;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Unique;
@@ -71,7 +71,7 @@ abstract class AssemblerPatternMixin implements PatternSlot {
             spare = hand.copyWithCount(1);
             be.getPersistentData().put(EXILE$SPARE, spare.save(p.registryAccess()));
             if (!p.getAbilities().instabuild) hand.shrink(1);
-        } else if (hand.is(Items.PAPER)) {
+        } else if (RoleMaterials.writingSurface(hand)) {
             be.getPersistentData().remove(EXILE$SPARE);
             if (!p.getInventory().add(spare)) p.drop(spare, false);
         } else if (hand.isEmpty()) {
