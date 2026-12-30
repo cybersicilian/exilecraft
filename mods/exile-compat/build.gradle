@@ -115,6 +115,8 @@ dependencies {
     // Steam 'n' Rails and Pantographs & Wires. The compatibility plugin requires both.
     compileOnly 'maven.modrinth:L3Jv0QZI:HOPX5oro'
     compileOnly 'maven.modrinth:VzdCnMqW:CbRqaEft'
+    // Wire connector data implements DragonLib's INBTSerializable. Match pack/mods/dragonlib.pw.toml.
+    compileOnly 'maven.modrinth:sbIsGaOV:y30Bx41r'
     // Deep Seas exposes the existing server setting for diver pressure.
     compileOnly 'maven.modrinth:mva5q4qZ:ZL3n46XL'
     // Accessories 1.1.0-beta.54 (project jtmvUHXj, version dy9BbDEy: the file pack/mods/accessories.pw.toml pins), only

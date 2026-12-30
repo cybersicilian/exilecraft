@@ -490,6 +490,8 @@ dependencies {
     testImplementation 'com.google.code.gson:gson:2.11.0' // DecorPalette.parse reads JSON
     testImplementation 'io.netty:netty-transport:4.1.97.Final' // MockClientSinkTest, same as the 1.21.1 game
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Language.loadDefault reads the vanilla English table from ModDev's separate resource jar.
+    testRuntimeOnly files(tasks.named('createMinecraftArtifacts')).filter { it.name.endsWith('-minecraft-resources.jar') }
 }
 
 // GameplayDiscovery uses Player overloads and a real CompoundTag save round trip.
