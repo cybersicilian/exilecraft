@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 14:13 MST, by codex-mcp-client: #3845 Machine Frames. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 14:15 MST, by codex-mcp-client: Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
 **2026-12-30 · Machine Frames [#3845](https://github.com/cybersicilian/exilecraft/issues/3845).** [Four opt-in patterns, signals, checks and replay](docs/multiblocks/machine-interfaces.md). Focused Java compile, 21 factory tests and two simulation tests passed. The 1,944-tick trace uses component stores. Full candidate, GameTests, gameplay, Oritech and CelesTech saves, and simulation versus live traces remain open. Respect #3838 and #3751 priorities.
 
@@ -493,20 +495,17 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-30 13:27 MST** · codex-mcp-client · `main` `5e57b52`→`1bd2134` (6 commits) · `h-480a56` — Ritual Cairn Tempest uses rising chalices, positional audio, a compact cast display and a cosmetic fork. Resource checks, isolated motion tests and Java source analysis passed. No game build. **Next:** Capture a live Tempest under #3789. Check pipe and bottle transfers, cancellation, timing with links, sound distance and hidden flashes. **Decided:** Drive short cues by actual channel ticks and emit the fork only after weather succeeds. Leave camera and lighting under player control.
-- **2026-12-30 13:11 MST** · codex-mcp-client · `main` at `5e57b52`, no commits · `h-2bef00` — Use the mounted Work dials for passive cabinets, with calibrated pointers at distance. Suppress duplicate floating look and click gauges. Instrument definitions, six sheets and 188 isolated checks passed. **Next:** In #3821 / #3838 check the front and outer cells, crank, crouch, and walk through the detail and mechanism ranges. No Gradle build or game launch. **Decided:** Use the synced plate for public readings. Preserve next-step prompts, refusals, crouch slips and fallback cues without a cabinet.
-- **2026-12-30 12:36 MST** · codex-mcp-client · `main` `8986e81`→`5afd326` (1 commit) · `h-587fb8` — Show machine names in Jade on controllers and formed parts. Isolated Java probe passed 73 definitions at both targets plus four fallback cases. **Next:** Check a controller and a formed part against the panel title in the next #3838 client. No Gradle or game run. **Decided:** Use MachinePanels.name and Jade’s themed object title with loadedMaster so looking at a part needs no new packets or chunk loads.
-- **2026-12-30 11:03 MST** · codex-mcp-client · `main` at `c3c4826`, no commits · `h-e7633b` — Ritual Cairn chalices #3789. Reworked four in-world cups and pulse, added matching full and empty pixel sprites. Verified offline previews, 17 altar tests, generator checks, static analysis of three Java files. No build. **Next:** Check all four chalices, stem pulse during pipe fill and liquid height after bottle withdrawals on next coordinated #3789 play run. **Decided:** Use the same sprites at integer scales in the book. Keep the existing pipe sockets and public storage states.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 14:15 MST** · codex-mcp-client · `h-92ff0a` — Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. **Next:** Use the #3838 combined build for the guide’s fresh and migrated gameplay checks.
 - **2026-12-30 14:13 MST** · codex-mcp-client · `h-b3b420` — #3845 Machine Frames. **Next:** Run FrameSocketGameTest and WireGameTest on the next authorized matching candidate behind #3751 / #3838 with the #3774 owner. **Issues:** opened #3845, #3846, #3847, #3848, #3849.
+- **2026-12-30 13:27 MST** · codex-mcp-client · `h-480a56` — Ritual Cairn Tempest uses rising chalices, positional audio, a compact cast display and a cosmetic fork. **Next:** Capture a live Tempest under #3789.
+- **2026-12-30 13:11 MST** · codex-mcp-client · `h-2bef00` — Use the mounted Work dials for passive cabinets, with calibrated pointers at distance. **Next:** In #3821 / #3838 check the front and outer cells, crank, crouch, and walk through the detail and mechanism ranges.
+- **2026-12-30 12:36 MST** · codex-mcp-client · `h-587fb8` — Show machine names in Jade on controllers and formed parts. **Next:** Check a controller and a formed part against the panel title in the next #3838 client.
+- **2026-12-30 12:11 MST** · me · `h-ffe168` — #3832: verified the four existing tofu recipe overrides against the pinned jar and added a six-route effective-data test. **Next:** Run the combined #3751/#3798 reload on the coordinated build; inspect logs for malformed Tofabbit recipes and exercise all six cooking routes.
+- **2026-12-30 11:03 MST** · codex-mcp-client · `h-e7633b` — Ritual Cairn chalices #3789. **Next:** Check all four chalices, stem pulse during pipe fill and liquid height after bottle withdrawals on next coordinated #3789 play run.
 - **2026-12-30 10:41 MST** · codex-mcp-client · `h-7eb4b1` — #3838 .10 intake. **Next:** Reconcile the remaining #3749 reviews with both active editors.
 - **2026-12-30 10:35 MST** · codex-mcp-client · `h-abd200` — Ritual Cairn #3712 #3789. **Next:** At the next coordinated play check under #3789 inspect all six leaves, set Bloom and Forked Sky, verify the personal offhand debit and that existing well stacks stay put.
 - **2026-12-30 10:34 MST** · codex-mcp-client · `h-da3f81` — #3834 #3823 #3838 .10 House. **Next:** Intake #3838 must use the updated supervisor before staging five packs.
-- **2026-12-30 10:09 MST** · codex-mcp-client · `h-acccad` — #3709 FramedBlocks trial saved 14.89 MiB in the .9 census replay but doubled cache read time. **Next:** Keep direct reads in the next layout.
-- **2026-12-30 09:01 MST** · codex-mcp-client · `h-1352e8` — #3709 Checked the Alex’s Mobs pickaxe handler on 958,911 keys. **Next:** Verify real keys, pack overrides, rendering, GC, frame times and process memory via #3750.
-- **2026-12-30 08:59 MST** · codex-mcp-client · `h-989170` — #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. **Next:** Retest StaticTreesGameTest and RecipeRulesGameTest with matching packaged data once authorized.
-- **2026-12-30 08:45 MST** · codex-mcp-client · `h-5aa9c6` — #3838 #3751 613a15d4b8 adds optional Ars Additions and Goety structure targets. **Next:** Check maps, loot and copied saves in paired play.
-- **2026-12-30 08:41 MST** · codex-mcp-client · `h-055763` — #3709 Checked 159,384 model files and one-pass lookup across two supplier mixes. **Next:** Measure actual cache misses, reload, physical memory and frame times via #3750.
 <!-- /composite:deltas -->
 
 ## Updating this document
