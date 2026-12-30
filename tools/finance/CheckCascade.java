@@ -64,7 +64,7 @@ public final class CheckCascade {
         var draft=failed.draft();
         String order=ticket(failed);
         draft.act("p-buyer",0,failed.revision,order);
-        assert TradingDesk.review(failed,draft,"p-buyer",order,0,0).contains("1 ore × 8 = 8");
+        assert TradingDesk.review(failed,draft,"p-buyer",order,0,0).contains("1 ore × "+DeskMoney.amount(8)+" = "+DeskMoney.amount(8));
         assert draft.cash("p-buyer")==32 && draft.get("p-buyer","ore")==1;
         assert ReceiverSales.list(draft).isEmpty();
         try { draft.act("p-buyer",0,draft.revision,order); throw new AssertionError(); }

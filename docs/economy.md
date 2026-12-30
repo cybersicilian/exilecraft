@@ -756,6 +756,10 @@ If the keeper dies, paid but uncollected beads go to the customer's local Ledger
 
 Town duties and construction take precedence. Paid desk work competes with the remaining employers for fed workers. **Portfolio → News** reports recent work by role. **Latest Notices** in the Economy Explorer shows the last paid assignment on the institution's filing. Vellum regrets the cost of employing the living. They regularly ask for lunch.
 
+**Financing a Shift.** Open the charter account and choose **Contracts → New Contract → Debt → Corporate Bond**. Enter principal, interest and days. The offer raises nothing until someone accepts. The charter owes the whole amount by the due date, even if nobody shows up for work. Leave room for the reserve, upcoming debts, wages, inputs and clearing. An issuer under a ground lease may owe rent too.
+
+**Shift Receipts.** In **Stocks → Register → Shift**, read the last paid ordinary shift. Look for the day, goods made, purchases, wages, clearing and net change in the till. A firm can use goods bought earlier or sell from storage. Its sale puts stock in the town. Open **Trade Routes** to follow the next leg. A cart may arrive light.
+
 **Hiring Hall.** When funded shifts outnumber available hands, a charter can offer up to two extra beads per lot. It needs supplies, an affordable wage and a local customer. The worker keeps the premium. A worker already on duty cannot work the shift. An idle employer can lose access to cautious banks’ unsecured credit until it resumes work or three days pass. Find unfilled shifts under **Risks and Claims**.
 
 **Outside Hires.** After a missed shift, check **Portfolio → Risk → Post** on the charter account. The posting desk takes one bead now. An ordinary letter must reach a worker in another town. A bed, a better life and an open route still matter. If the applicant moves, finds housing and works the shift within seven days, the employer pays the premium. The fee stands even if the applicant stays home. The Explorer reports the shift and wages without naming the worker.

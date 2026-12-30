@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static com.cybersicilian.exile_commons.finance.Contracts.*;
@@ -19,9 +21,9 @@ public final class Expeditions {
     static boolean hunt(Deal d) { return d.kind()==Kind.WRIT && HUNT.equals(d.asset()); }
     static String huntTerms(Deal d) {
         long full=d.face(),half=full/2;
-        return "Patron locks "+full+" until day "+d.end()+". Venture pays "+d.fee()+" to sign. Your first new Great Hunt here binds this writ. "+
-            "Named hunter lands the last blow at Act IV or higher · "+full+" less "+full/4+" wages. "+
-            "Lesser quarry or another killer · "+half+" less "+half/4+" wages. File here in time or lose the fee. The reeve pays separately.";
+        return "Patron locks "+amount(full)+" until day "+d.end()+". Venture pays "+amount(d.fee())+" to sign. Your first new Great Hunt here binds this writ. "+
+            "Named hunter lands the last blow at Act IV or higher · "+amount(full)+" less "+amount(full/4)+" wages. "+
+            "Lesser quarry or another killer · "+amount(half)+" less "+amount(half/4)+" wages. File here in time or lose the fee. The reeve pays separately.";
     }
     private static boolean hunted(Outcome out) {
         return out==Outcome.QUARRY || out==Outcome.PEST || out==Outcome.RIVAL;

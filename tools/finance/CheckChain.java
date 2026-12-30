@@ -20,7 +20,7 @@ public final class CheckChain {
         String order=t.instruction(new int[]{t.fields().getFirst().initial(),units,strike,total,days});
         assert order.equals("offer "+(call?"call ":"put ")+key+" "+units+" "+strike+" "+total+" "+days);
         String review=sign(person,(account==0?"":"manage "+account+" ")+order);
-        assert review.contains("premium "+total+" total") && review.contains("writer locks");
+        assert review.contains("premium "+DeskMoney.amount(total)+" total") && review.contains("writer locks");
     }
     public static void main(String[] args) {
         book=new Exchange();
@@ -46,14 +46,14 @@ public final class CheckChain {
         assert market.rows(ALL).size()==4 && market.rows(13).size()==3;
         assert market.rows(13).getFirst().terms().strike()==3;
         assert market.rows(13).getFirst().face(true,false).equals("—");
-        assert market.rows(13).getFirst().face(false,false).equals("Buy 3");
+        assert market.rows(13).getFirst().face(false,false).equals("Buy "+DeskMoney.amount(3));
         Series quoted=market.rows(13).get(1);
         assert quoted.calls().size()==2 && quoted.puts().size()==1 && quoted.terms().units()==1;
         assert quoted.calls().getFirst().premium()==2 && quoted.calls().getLast().premium()==3;
-        assert quoted.face(true,false).equals("2 · From 2 ›");
-        assert quoted.face(false,true).equals("Terms 1");
-        assert quoted.hint(false,false).contains("writer locks 4 beads");
-        assert market.rows(13).get(2).terms().units()==2 && market.rows(13).get(2).face(true,false).equals("Buy 1");
+        assert quoted.face(true,false).equals("2 · From "+DeskMoney.amount(2)+" ›");
+        assert quoted.face(false,true).equals("Terms "+DeskMoney.amount(1));
+        assert quoted.hint(false,false).contains("writer locks "+DeskMoney.amount(4));
+        assert market.rows(13).get(2).terms().units()==2 && market.rows(13).get(2).face(true,false).equals("Buy "+DeskMoney.amount(1));
         assert chain(buyer,0,"p2",View.OFFERS).rows(ALL).size()==1;
         assert chain(buyer,0,"c5",View.OFFERS).rows(ALL).isEmpty();
         assert chain(buyer,0,"c2",View.MINE).rows(ALL).isEmpty();
@@ -61,13 +61,13 @@ public final class CheckChain {
         assert chain(FIRST,5,"c2",View.OFFERS).rows(13).size()==1;
         System.out.println("PASS class, date, strike and quantity, price priority at equal size, authenticated own side, absent quotes, read-only labels");
         Claim call=quoted.calls().getFirst();
-        assert sign(buyer,call.instruction()).contains("premium 2 total");
+        assert sign(buyer,call.instruction()).contains("premium "+DeskMoney.amount(2)+" total");
         assert chain(buyer,0,"c2",View.OFFERS).rows(13).get(1).calls().size()==1;
         Series own=chain(buyer,0,"c2",View.MINE).rows(13).getFirst();
-        assert own.face(true,false).equals("Exercise 2");
+        assert own.face(true,false).equals("Exercise "+DeskMoney.amount(2));
         Series written=chain(SECOND,8,"c2",View.MINE).rows(13).getFirst();
-        assert written.face(true,false).equals("Terms 2");
-        assert written.face(false,false).equals("Close 1");
+        assert written.face(true,false).equals("Terms "+DeskMoney.amount(2));
+        assert written.face(false,false).equals("Close "+DeskMoney.amount(1));
         String filing=book.bulletin();
         assert !filing.contains("p-private");
         String approval=sign(buyer,own.calls().getFirst().instruction());

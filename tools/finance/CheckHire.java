@@ -18,7 +18,7 @@ public final class CheckHire {
             var old=b.draft();
             String action="manage 2 "+request;
             b.act(who,0,b.revision,action);
-            assert TradingDesk.review(old,b,who,action,0,0).contains("up to 10");
+            assert TradingDesk.review(old,b,who,action,0,0).contains("up to "+DeskMoney.amount(10));
             if(test.equals("cancelled")) b.act(who,0,b.revision,"manage 2 unhire now");
             if(test.equals("new chief")) b.firm(2).director="p-next";
         }

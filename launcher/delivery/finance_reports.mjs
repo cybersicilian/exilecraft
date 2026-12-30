@@ -119,6 +119,33 @@ export function validTransfer(f,day,integer,row){
     integer(r.principal,1,1e12)&&integer(r.price,1,1e6)&&r.price===Math.ceil(r.principal*3/4)&&
     integer(r.promised,r.principal+1,r.principal+1e6);
 }
+const recipes={FACTORY:["ore","ingots"],WORKSHOP:["timber","furniture"],SHOP:["produce","meals"],TRADER:["produce","meals"]};
+export function validBatch(f,day,integer,row){
+  const r=f.batch;
+  return Object.hasOwn(recipes,f.kind)&&row(r,["day","lots","bought","inputs","wages","sold","gross","rent"])&&
+    integer(r.day,0,day)&&integer(r.lots,1,11)&&integer(r.bought,0,r.lots)&&
+    integer(r.inputs,r.bought,f.inputs)&&(r.bought>0||r.inputs===0)&&integer(r.wages,r.lots,Math.min(14*r.lots,f.wages))&&
+    integer(r.sold,0,100)&&integer(r.gross,r.sold,f.income)&&(r.sold>0||r.gross===0)&&
+    integer(r.rent,0,Math.min(Math.ceil(r.gross/10),f.fees-r.lots));
+}
+export function batchReport(f,schedule,link,market){
+  const r=f.batch;
+  if(!r)return "";
+  const [input,output]=recipes[f.kind];
+  const goods=id=>link(r.lots+" "+(r.lots===1?id.replace(/s$/,""):id),id);
+  const rows=[["Town Sales × "+r.sold,r.gross],["Inputs × "+r.bought,-r.inputs],
+    ["Wages",-r.wages],["Clearing",-r.lots]];
+  if(r.rent)rows.push(["Ground Rent",-r.rent]);
+  rows.push(["Cash Change",r.gross-r.inputs-r.wages-r.lots-r.rent]);
+  const stored=r.bought<r.lots||r.sold!==r.lots?" Includes stored goods.":"";
+  const routes="?view=routes&amp;market="+encodeURIComponent(market);
+  return `<div class="batch"><div><b>${seal(f.kind)}Production · Day ${r.day}</b>
+    <p>${goods(input)} → ${goods(output)}</p>
+    <small>Included in accounts.${stored} Town sales stop at the gate.</small>
+    <a class="batchRoute" href="${routes}">${seal("TRADER")}Trade Routes ↗</a></div>
+    ${schedule("Last Shift",["Beads"],rows)}
+  </div>`;
+}
 export function validRecruitment(f,day,integer,row){
   const r=f.recruitment;
   return ["SHOP","WORKSHOP","TRADER","FACTORY","VENTURE"].includes(f.kind)&&f.fees>0&&

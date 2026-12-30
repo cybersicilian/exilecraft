@@ -17,7 +17,7 @@ public final class OptionChain {
         }
     }
     public record Terms(long day,long strike,long units) {
-        public String description() { return "Day "+day+" · "+units+" at "+strike+" each"; }
+        public String description() { return "Day "+day+" · "+units+" at "+DeskMoney.amount(strike)+" each"; }
     }
     public record Series(Terms terms,List<Claim> calls,List<Claim> puts) {
         public List<Claim> side(boolean call) { return call?calls:puts; }
@@ -26,8 +26,8 @@ public final class OptionChain {
             if(side.isEmpty()) return "—";
             Claim first=side.getFirst();
             if(side.size()>1) return first.writer() || first.live()?side.size()+" Deeds ›":
-                side.size()+" · From "+first.premium()+" ›";
-            return action(first,readOnly)+" "+first.premium();
+                side.size()+" · From "+DeskMoney.amount(first.premium())+" ›";
+            return action(first,readOnly)+" "+DeskMoney.amount(first.premium());
         }
         public String hint(boolean call,boolean readOnly) {
             var side=side(call);

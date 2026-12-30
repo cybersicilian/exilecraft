@@ -1,7 +1,7 @@
 """Feed the actual Java probe's final JSON line through the public exporter and local HTTPS Worker."""
 import json
 from browser_walk import browser_walk
-from check_events import sale, press_receipt, staff_receipt, bridge_receipt, recruit_receipt
+from check_events import sale, press_receipt, staff_receipt, bridge_receipt, recruit_receipt, factory_receipt
 from pathlib import Path
 import secrets
 import sys
@@ -14,7 +14,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None, press=None, estate=None, relay=None, recruit=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None, press=None, estate=None, relay=None, recruit=None, factory=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -195,6 +195,10 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 show(site,"CASCADE")
+        if factory:
+            report["day"]=9
+            factory_receipt(town,factory,report,project,put)
+            if inspect: show(site,"FACTORY")
         if recruit:
             report["day"]=6
             recruit_receipt(town,recruit,report,project,put)

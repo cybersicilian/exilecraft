@@ -387,6 +387,21 @@ def filings(town, day, goods):
                 and r['price']==(r['principal']*3+3)//4 and r['price']<=10**6
                 and 0<r['promised']-r['principal']<=10**6)
 
+    def batch(f):
+        """The last ordinary shift is included in the cumulative accounts."""
+        if 'batch' not in f:
+            return True
+        r=f['batch']
+        if not (isinstance(r,dict) and set(r)=={'day','lots','bought','inputs','wages','sold','gross','rent'}
+                and f['kind'] in ('SHOP','TRADER','FACTORY','WORKSHOP') and all(count(n) for n in r.values())):
+            return False
+        lots=r['lots']
+        return (r['day']<=day and 1<=lots<=11 and r['bought']<=lots
+                and r['bought']<=r['inputs']<=f['inputs'] and (r['bought']>0 or r['inputs']==0)
+                and lots<=r['wages']<=min(14*lots,f['wages']) and r['sold']<=100
+                and r['sold']<=r['gross']<=f['income'] and (r['sold']>0 or r['gross']==0)
+                and r['rent']<=min((r['gross']+9)//10,f['fees']-lots))
+
     def recruitment(f):
         if 'recruitment' not in f:
             return True
@@ -457,7 +472,7 @@ def filings(town, day, goods):
     seen = set()
     accepted=[]
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift','meeting','transfer','bridge','recruitment'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift','meeting','transfer','bridge','recruitment','batch'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -471,7 +486,7 @@ def filings(town, day, goods):
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
-                and recruitment(f) and transfer(f) and shift(f) and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
+                and batch(f) and recruitment(f) and transfer(f) and shift(f) and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms'])) and bridge(f)):
             seen.add(f['id'])

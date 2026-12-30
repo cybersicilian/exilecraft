@@ -41,7 +41,7 @@ public final class CheckHearing {
         int paid=early && premium*4>=cap?Math.min(9,cap):0;
         if(early) {
             var text=TradingDesk.review(before,b,OFFICER,"file 9",0,0);
-            assert text.contains("net loss 9") && text.contains("pays "+paid);
+            assert text.contains("net loss "+DeskMoney.amount(9)) && text.contains("pays "+DeskMoney.amount(paid));
         } else assert Underwriting.proof(b,b.deals.get(8))==null;
         if(automatic) {
             b.day=5;
@@ -68,7 +68,7 @@ public final class CheckHearing {
         Exchange ordinary=book.draft();
         ordinary.act(OFFICER,0,ordinary.revision,"file 5");
         assert ordinary.cash(TOWN)==8 && ordinary.firm(2).earnings()==8;
-        assert TradingDesk.review(book,ordinary,OFFICER,"file 5",0,0).contains("saves 3");
+        assert TradingDesk.review(book,ordinary,OFFICER,"file 5",0,0).contains("saves "+DeskMoney.amount(3));
         var s=TradingDesk.read(TradingDesk.view(book,OFFICER,0,"Port",0,List.of()).encode());
         var form=Products.create(s,"c2").stream().filter(f->f.label().equals("Salvage Hearing")).findFirst().orElseThrow();
         String order=CheckDesk.defaults(form);
@@ -79,7 +79,7 @@ public final class CheckHearing {
         assert decision.cash(HOARD)==2 && decision.firm(1).earnings()==2;
         assert decision.cash(PATRON)==2 && decision.census()==ordinary.census() && decision.census()==37;
         String receipt=TradingDesk.review(book,decision,OFFICER,order,0,0);
-        assert receipt.contains("court fee 1") && receipt.contains("11 net");
+        assert receipt.contains("court fee "+DeskMoney.amount(1)) && receipt.contains(DeskMoney.amount(11)+" net");
         denied(decision.draft(),OFFICER);
         String report=decision.bulletin();
         assert report.contains("HEARING") && !report.contains("testimony") && !report.contains(OFFICER);

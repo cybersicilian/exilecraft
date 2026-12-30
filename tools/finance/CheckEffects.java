@@ -152,13 +152,13 @@ public final class CheckEffects {
         assert snapshot.reports().stream().anyMatch(line->line.contains("Town watch"));
         assert !snapshot.encode().contains(owner);
         var deed=snapshot.claims().stream().filter(x->x.id()==d.id()).findFirst().orElseThrow();
-        assert deed.action().equals("Claim") && deed.terms().contains("Beast raid") && deed.terms().contains("pays 8");
+        assert deed.action().equals("Claim") && deed.terms().contains("Beast raid") && deed.terms().contains("pays "+DeskMoney.amount(8));
         String cmd="manage "+v.id+" "+Products.actions(snapshot,deed).getFirst().verb();
         if(npc) new InstitutionalOrders(b,new MarketDay.Conditions(4,80,false,false,0,7)).trade();
         else {
             var after=b.draft();
             after.act(owner,0,b.revision,cmd);
-            assert TradingDesk.review(b,after,owner,cmd,0,0).contains("pays 8");
+            assert TradingDesk.review(b,after,owner,cmd,0,0).contains("pays "+DeskMoney.amount(8));
             b=after;
         }
         assert !b.deals.containsKey(d.id()) && b.cash(v.key())==47 && b.census()==total;

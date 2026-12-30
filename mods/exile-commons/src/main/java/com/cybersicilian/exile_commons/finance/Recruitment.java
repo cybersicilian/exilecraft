@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static java.lang.Math.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
@@ -13,10 +15,10 @@ import static com.cybersicilian.exile_commons.finance.Contracts.*;
  */
 public final class Recruitment {
     public record Terms(long day,int desk,long bonus) {
-        public String label() { return "Vacancy · +"+bonus+" per lot"; }
+        public String label() { return "Vacancy · +"+amount(bonus)+" per lot"; }
         public String review() {
-            return "Pay desk #"+desk+" one bead now to advertise through day "+(day+7)+
-                ". The first outside hire earns "+bonus+" extra per lot. The fee stands even if nobody arrives.";
+            return "Pay desk #"+desk+" "+amount(1)+" now to advertise through day "+(day+7)+
+                ". The first outside hire earns "+amount(bonus)+" extra per lot. The fee stands even if nobody arrives.";
         }
     }
     record Receipt(long posted,long bonus,long hired,long wages) {

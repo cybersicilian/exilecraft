@@ -59,7 +59,7 @@ public class CheckLabour {
         verify(denied,false,2,1,0,0);
         var b=funded.book;
         assert b.save().equals(close(true,false,false,true,false).book.save());
-        assert b.statements.get("f"+funded.forge).stream().anyMatch(s->s.contains("2 hiring premium"));
+        assert b.statements.get("f"+funded.forge).stream().anyMatch(s->s.contains(DeskMoney.amount(2)+" hiring premium"));
         assert Gazette.reports(b).stream().anyMatch(s->s.contains("Hiring hall"));
         if(args.length>0) System.out.println("LABOUR "+b.bulletin());
         System.out.println("PASS same household and cash supply, secured bank advance wins smith, doubles wages and replaces meals with ingots");

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static com.cybersicilian.exile_commons.finance.MarketDay.Resident;
@@ -82,7 +84,7 @@ final class Improvements {
     }
     static String terms(Firm f) {
         var o=f.work;
-        return o==null?"":"Hold "+o.budget()+" beads for one "+material(f.kind)+" at most "+o.ceiling+
+        return o==null?"":"Hold "+amount(o.budget())+" for one "+material(f.kind)+" at most "+amount(o.ceiling)+
                 ", four for labour and one for a permit. Needs a free worker. Unspent funds return by day "+o.end+".";
     }
 }

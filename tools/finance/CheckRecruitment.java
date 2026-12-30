@@ -83,7 +83,7 @@ public final class CheckRecruitment {
         var draft=b.draft();
         draft.act("p-chair",0,b.revision,instruction);
         String terms=TradingDesk.review(b,draft,"p-chair",instruction,0,0);
-        assert terms.contains("one bead now") && terms.contains("2 extra") && terms.contains("nobody arrives");
+        assert terms.contains(DeskMoney.amount(1)+" now") && terms.contains(DeskMoney.amount(2)+" extra") && terms.contains("nobody arrives");
         assert draft.cash(HOARD)==7 && draft.cash(HOME)==15;
         assert TradingDesk.view(draft,"p-chair",2,"Foundry",0,List.of()).posting()==null;
         var saved=draft.save();

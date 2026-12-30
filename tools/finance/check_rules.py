@@ -25,6 +25,7 @@ EXPORTS = {
     "CheckCredit": ("CREDIT ", 1),
     "CheckCrown": ("CROWN ", 1),
     "CheckEstateMarket": ("ESTATE ", 1),
+    "CheckFactoryFinance": ("FACTORY ", 1),
     "CheckFrontier": ("OUTFIT ", 1),
     "CheckGround": ("GROUND ", 1),
     "CheckHearing": ("COURT ", 1),

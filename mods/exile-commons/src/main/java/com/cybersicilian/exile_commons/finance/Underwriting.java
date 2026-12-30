@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static com.cybersicilian.exile_commons.finance.Contracts.*;
 import static com.cybersicilian.exile_commons.finance.BranchRecord.Result.*;
@@ -81,17 +83,17 @@ final class Underwriting {
         Evidence e=proof(b,d);
         if(e==null) return "";
         String reason=switch(e.cause) {
-            case EMPTY -> "Empty tomb · net loss "+e.loss;
+            case EMPTY -> "Empty tomb · net loss "+DeskMoney.amount(e.loss);
             case PEST -> "Act below IV · nuisance schedule";
-            case RIVAL -> "Final blow uncredited · net loss "+e.loss;
+            case RIVAL -> "Final blow uncredited · net loss "+DeskMoney.amount(e.loss);
             case LEVY -> "Armed tax collector";
             case WILDS -> "Wilderness loss";
             case BEAST -> "Beast raid";
             case LEGACY -> "Old register";
         };
-        String exclusion=e.cause==Cause.PEST?" · never covered, pays 0":
-            e.cause==Cause.RIVAL?" · no rival rider, pays 0":e.cause==Cause.EMPTY?" · no prize rider, pays 0":" · toll exclusion, pays 0";
-        return reason+" · day "+e.day+(excluded(d,e)?exclusion:" · pays "+benefit(d,e));
+        String exclusion=e.cause==Cause.PEST?" · never covered, pays "+DeskMoney.amount(0):
+            e.cause==Cause.RIVAL?" · no rival rider, pays "+DeskMoney.amount(0):e.cause==Cause.EMPTY?" · no prize rider, pays "+DeskMoney.amount(0):" · toll exclusion, pays "+DeskMoney.amount(0);
+        return reason+" · day "+e.day+(excluded(d,e)?exclusion:" · pays "+DeskMoney.amount(benefit(d,e)));
     }
     static BranchRecord.Result adjudicate(Exchange b,Deal d) {
         Evidence e=proof(b,d);

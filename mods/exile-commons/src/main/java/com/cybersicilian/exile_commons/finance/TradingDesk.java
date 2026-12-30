@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static java.lang.Math.*;
@@ -14,12 +16,12 @@ public final class TradingDesk {
     public record Week(long start,long end,long cash) {
         public String change() { return String.format(Locale.ROOT,"%+.1f%%",100.0*(end-start+cash)/start); }
         public String details() {
-            return "Seven-day return "+change()+" · "+start+" → "+end+" plus "+cash+
+            return "Seven-day return "+change()+" · "+amount(start)+" → "+amount(end)+" plus "+amount(cash)+
                 " in cash dividends per share after the first day. Before fees. Uses closes on both dates. Your own fills can differ.";
         }
     }
     public record Stock(String asset,String name,Trade kind,long issued,long owned,long free,long paid,long earnings,
-                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape,Week week,Ballot.Notice board) {}
+                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape,Week week,Ballot.Notice board,ShiftReceipt batch) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day,int venue) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
                         String issuer,int writerFirm,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid,boolean receiver) {
@@ -55,7 +57,7 @@ public final class TradingDesk {
         }
         private String security() {
             String lot=units+" "+asset;
-            String custody=collateral>0?" · "+collateral+" beads in escrow":"";
+            String custody=collateral>0?" · "+amount(collateral)+" in escrow":"";
             return switch(Contracts.Kind.valueOf(kind)) {
                 case LOAN,MORTGAGE,CONVERTIBLE -> " · pledged "+lot;
                 case SHORT -> live?custody+" · return "+lot:" · held "+lot;
@@ -64,30 +66,30 @@ public final class TradingDesk {
             };
         }
         public String terms() {
-            String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
-            if(kind.equals("CALAMITY")) terms=(asset.equals("cargo")?"Sea Cargo · cash invoices":"Town Stores · units lost")+" up to "+strike+" · day "+end;
-            if(kind.equals("WRIT") && asset.equals("ore")) terms="Ore Writ · 3 fresh ore · bounty "+strike+" · day "+end;
-            if(kind.equals("WRIT") && asset.equals("hunt")) terms="Great Hunt · bounty "+strike+" · day "+end;
-            if(prepaid>0) terms+=" · principal paid "+prepaid+" · still due "+(units*strike+premium-prepaid);
+            String terms=kind+" · "+units+(asset.equals(CASH)?"":" "+asset)+" @ "+amount(strike)+" · day "+end;
+            if(kind.equals("CALAMITY")) terms=(asset.equals("cargo")?"Sea Cargo · cash invoices":"Town Stores · units lost")+" up to "+amount(strike)+" · day "+end;
+            if(kind.equals("WRIT") && asset.equals("ore")) terms="Ore Writ · 3 fresh ore · bounty "+amount(strike)+" · day "+end;
+            if(kind.equals("WRIT") && asset.equals("hunt")) terms="Great Hunt · bounty "+amount(strike)+" · day "+end;
+            if(prepaid>0) terms+=" · principal paid "+amount(prepaid)+" · still due "+amount(units*strike+premium-prepaid);
             if(!evidence.isEmpty()) terms+=" · "+evidence;
-            if(counter>0) terms+=" · counter "+counter+" each plus "+counterFee;
+            if(counter>0) terms+=" · counter "+amount(counter)+" each plus "+amount(counterFee);
             if(!option()) {
                 if(debt()) {
-                    if(prepaid==0) terms+=" · "+(units*strike+premium)+" due";
-                    terms+=" · interest "+premium;
-                    if(ask>0) terms+=" · listed for "+ask+" · "+this.yield(ask);
+                    if(prepaid==0) terms+=" · "+amount(units*strike+premium)+" due";
+                    terms+=" · interest "+amount(premium);
+                    if(ask>0) terms+=" · listed for "+amount(ask)+" · "+this.yield(ask);
                     else if(!live) terms+=" · "+this.yield(units*strike);
-                } else terms+=" · fee "+premium;
+                } else terms+=" · fee "+amount(premium);
                 return terms+" · "+issuer+security()+
-                    (margin==0?"":" · add "+margin+(deadline<0?"":" before day "+deadline));
+                    (margin==0?"":" · add "+amount(margin)+(deadline<0?"":" before day "+deadline));
             }
             long face=multiplyExact(units,strike);
             boolean call=kind.equals("CALL");
-            String cover=call?units+" shares":face+" beads";
-            String risk=writer?(call?"Delivery caps upside. Shares can fall to zero.":"Net loss up to "+max(0,face-premium)+" if assigned.") :
-                "Premium at risk. Exercise "+(call?"costs "+face+" beads.":"requires "+units+" shares.");
-            return terms+" · premium "+premium+" total · writer locks "+cover+". "+risk+
-                " Buyer net if exercised at value V = "+(call?"V − ":"")+face+(call?"":" − V")+" − "+premium+
+            String cover=call?units+" shares":amount(face);
+            String risk=writer?(call?"Delivery caps upside. Shares can fall to zero.":"Net loss up to "+amount(Math.max(0,face-premium))+" if assigned.") :
+                "Premium at risk. Exercise "+(call?"costs "+amount(face)+".":"requires "+units+" shares.");
+            return terms+" · premium "+amount(premium)+" total · writer locks "+cover+". "+risk+
+                " Buyer net if exercised at value V = "+(call?"V − ":"")+amount(face)+(call?"":" − V")+" − "+amount(premium)+
                 " (V is the whole lot).";
         }
     }
@@ -100,9 +102,9 @@ public final class TradingDesk {
         }
     }
     public record ShopRight(String counter,int percent,long ready,long accrued) {
-        public String label() { return percent+"% · "+ready+" ready · "+counter; }
+        public String label() { return percent+"% · "+amount(ready)+" ready · "+counter; }
         public String details() {
-            return counter+" · "+percent+"% of gross sales. "+ready+" whole beads available. "+
+            return counter+" · "+percent+"% of gross sales. "+amount(ready)+" available. "+
                 accrued+" hundredths still awaiting payment.\nWith Investor, crouch and use an empty hand at the keeper. "+
                 "A move carries the account. Death ends future payments. No voting or resale.";
         }
@@ -207,7 +209,8 @@ public final class TradingDesk {
                     b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,
                     f.scale,f.work==null?0:f.work.budget(),
                     Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks,b.history.week(b,asset),
-                    prefix.equals("c")?f.ballot.notice(b,f,who,owners,notice!=null && !notice.isEmpty()):null));
+                    prefix.equals("c")?f.ballot.notice(b,f,who,owners,notice!=null && !notice.isEmpty()):null,
+                    prefix.equals("c")?f.batch:null));
         }
         var orders=b.orders.values().stream().filter(o->o.who().equals(who))
                 .map(o->new Resting(o.id(),o.asset(),o.bid(),o.units(),o.price(),o.day(),o.venue())).toList();
@@ -233,6 +236,52 @@ public final class TradingDesk {
             account==0?null:Recruitment.pending(b,b.firm(account)));
     }
 
+    /** A readable receipt for an already validated instruction. Never pass
+     * a resolved private recipient here. The order itself stays server-side. */
+    public static String summary(String order) {
+        String[] a=order.trim().split(" +");
+        a[0]=a[0].toLowerCase(Locale.ROOT);
+        if(a[0].equals("manage")) {
+            String[] part=order.trim().split(" +",3);
+            return "Charter #"+part[1]+" · "+summary(part[2]);
+        }
+        String action=a[0].substring(0,1).toUpperCase(Locale.ROOT)+a[0].substring(1);
+        return switch(a[0]) {
+            case "buy","sell" -> action+" "+a[2]+" "+a[1]+" @ "+amount(number(a[3]))+
+                (a.length>4 && !a[4].equals("best")?" · Desk #"+a[4]:"");
+            case "stock","deliver" -> (a[0].equals("stock")?"Buy ":"Deliver ")+a[2]+" "+a[1];
+            case "deposit","withdraw","relief","subscribe","rumour" -> action+" · "+amount(number(a[1]));
+            case "found" -> "Found "+Trade.valueOf(a[1].toUpperCase(Locale.ROOT)).title;
+            case "offer" -> Products.label(Contracts.Kind.valueOf(a[1].toUpperCase(Locale.ROOT)));
+            case "assign" -> "Assign Deed #"+a[1]+" to Charter #"+a[2];
+            case "margin" -> "Add "+amount(number(a[2]))+" · Deed #"+a[1];
+            case "staff" -> "Hire "+DeskStaff.Role.valueOf(a[1].toUpperCase(Locale.ROOT)).title;
+            case "evening" -> "Hire Evening Crew";
+            case "unhire" -> "Cancel Evening Crew";
+            case "unstaff" -> "Cancel Assignment";
+            case "buyground" -> "Buy Ground Lease";
+            case "listground" -> "List Ground Lease · "+amount(number(a[1]));
+            case "unlistground" -> "Withdraw Ground Listing";
+            case "sponsor" -> "Sponsor "+a[1].replace('_',' ');
+            case "branch" -> "Authorize Branch Lending";
+            case "bridge" -> "Issue Bridge Bond";
+            case "recruit" -> "Advertise Vacancy";
+            case "merge" -> "Merge Charter #"+a[2]+" Into #"+a[1];
+            case "retain","expand","halt","dividend","elect" -> action+" · Charter #"+a[1];
+            case "invite","forward" -> "Private Forward";
+            case "receiver" -> "Buy Estate Goods";
+            case "cancel" -> "Cancel Order #"+a[1];
+            case "will" -> "Name Heir · "+order.trim().split(" +",2)[1];
+            case "trustee" -> "Appoint Trustee #"+a[1];
+            case "revoke" -> "Revoke Trustee";
+            case "dispatch" -> "Sealed Dispatch";
+            case "short" -> "Borrow and Sell · Deed #"+a[1];
+            case "cover" -> "Buy to Cover · Deed #"+a[1];
+            case "recall","unsubscribe" -> action;
+            default -> action+" · Deed #"+a[1];
+        };
+    }
+
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
     public static String review(Exchange before,Exchange after,String who,String order,long ledger,long nextLedger) {
         if(order.startsWith("manage ")) {
@@ -241,8 +290,9 @@ public final class TradingDesk {
             return "Charter #"+parts[1]+" · "+review(before,after,"f"+parts[1],parts[2],ledger,nextLedger);
         }
         String[] a=order.split(" ");
-        String title=order.substring(0,1).toUpperCase(Locale.ROOT)+order.substring(1);
-        String impact="Ledger "+ledger+" → "+nextLedger+" · vault "+before.cash(who)+" → "+after.cash(who);
+        String title=summary(order);
+        String impact=(ledger==nextLedger?"":"Ledger "+amount(ledger)+" → "+amount(nextLedger)+" · ")+
+            (who.startsWith("f")?"Firm Cash ":"Vault ")+amount(before.cash(who))+" → "+amount(after.cash(who));
         String note=after.warning(order);
         switch(a[0]) {
             case "sell","buy" -> {
@@ -252,10 +302,10 @@ public final class TradingDesk {
                 for(Firm desk:after.firms.values()) fees+=desk.commissions-before.firms.get(desk.id).commissions;
                 if(before.intelligence.exposed(before,who) && before.security(a[1]).kind==Trade.VENTURE)
                     note+=" A fill before publication forfeits your six-bead deposit.";
-                note+=" Seller fee on these fills "+fees+".";
+                note+=" Seller fee on these fills "+amount(fees)+".";
                 if(rest!=null) {
                     Firm desk=after.firm(rest.venue());
-                    note+=" Remaining at desk #"+desk.id+". Secondary seller pays one per "+Venues.divisor(desk)+" beads per share, rounded down.";
+                    note+=" Remaining at desk #"+desk.id+". Secondary seller pays "+amount(1)+" per "+amount(Venues.divisor(desk))+" per share, rounded down.";
                 }
                 impact+="\nFilled "+(number(a[2])-open)+" · resting "+open+" · free "+a[1]+" "+
                     before.get(who,a[1])+" → "+after.get(who,a[1]);
@@ -266,32 +316,33 @@ public final class TradingDesk {
                 note=c.terms()+(c.option()?"":"\n"+Products.risk(c.kind())+
                     (a[0].equals("take") || a[0].equals("offer")?" "+note:""));
                 if(d.kind()==Contracts.Kind.WRIT) note=c.terms()+"\n"+after.warning(order);
-                if(d.kind()!=Contracts.Kind.CALAMITY && d.kind()!=Contracts.Kind.WRIT) impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
+                if(!d.asset().equals(CASH) && d.kind()!=Contracts.Kind.CALAMITY && d.kind()!=Contracts.Kind.WRIT)
+                    impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
                 if(a[0].equals("offer") && !d.debt()) note+=d.kind()==Contracts.Kind.WRIT?" The fee arrives only if taken.":" Premium arrives only if taken.";
                 if(c.option() && !a[0].equals("close")) note+="\n"+c.payoff().summary();
-                if(d.debt()) note+=" Total due "+d.balance()+" by day "+d.end()+".";
-                if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
+                if(d.debt() && a[0].equals("offer")) note+=" No funding until both sides sign.";
+                if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+amount(d.face())+" now.";
                 if(a[0].equals("exercise")) note+=" Exercise ends the deed.";
             }
             case "buyground","listground","unlistground" -> {
                 var deed=after.ground.view(after,who);
                 impact+="\n"+deed.label();
-                if(a[0].equals("buyground")) note="Pay "+a[1]+" beads. "+deed.terms();
+                if(a[0].equals("buyground")) note="Pay "+amount(number(a[1]))+". "+deed.terms();
             }
             case "file","hearing" -> {
                 var d=before.deals.get((int)number(a[1]));
                 var result=after.writs.last(d.holder());
                 boolean tribunal=result.result()==Expeditions.Outcome.HEARING;
                 long net=result.award()-result.wages()-result.restitution()-result.fee()-(tribunal?1:0);
-                note="Award "+result.award()+" − wages "+result.wages()+" − family claim "+result.restitution()+
-                    " − signing fee "+result.fee()+(tribunal?" − court fee 1":"")+" = "+net+" net for the venture.";
+                note="Award "+amount(result.award())+" − wages "+amount(result.wages())+" − family claim "+amount(result.restitution())+
+                    " − signing fee "+amount(result.fee())+(tribunal?" − court fee "+amount(1):"")+" = "+amount(net)+" net for the venture.";
                 if(Expeditions.hunt(d))
                     note=(result.result()==Expeditions.Outcome.PEST?"Under Act IV · nuisance schedule":
                         result.result()==Expeditions.Outcome.RIVAL?"Final blow uncredited":"Hunter credited")+
-                        ". Refund "+(d.face()-result.award())+" to patron. "+note;
+                        ". Refund "+amount((d.face()-result.award()))+" to patron. "+note;
                 if(before.writs.hearing(before,who)) {
                     long saved=result.award()/3-result.award()/6-1;
-                    note+=" A hearing saves "+saved+" after fees.";
+                    note+=" A hearing saves "+amount(saved)+" after fees.";
                 }
                 var company=after.firms.get(Integer.parseInt(d.holder().substring(1)));
                 if(Expeditions.partial(result.result()) && company.evidence!=null &&
@@ -307,28 +358,28 @@ public final class TradingDesk {
             }
             case "redeem" -> {
                 var d=before.deals.get((int)number(a[1]));
-                note="Return "+d.face()+" now. Forfeit "+d.fee()+" interest. This closes the deposit.";
+                note="Return "+amount(d.face())+" now. Forfeit "+amount(d.fee())+" interest. This closes the deposit.";
             }
             case "instalment" -> {
                 var d=after.deals.get((int)number(a[1]));
-                note="Pay "+a[2]+" principal now. Still due "+d.balance()+" by day "+d.end()+
-                     ", including "+d.fee()+" fixed interest. The pledge stays locked. "+d.schedule(after.day);
+                note="Pay "+amount(number(a[2]))+" principal now. Still due "+amount(d.balance())+" by day "+d.end()+
+                     ", including "+amount(d.fee())+" fixed interest. The pledge stays locked. "+d.schedule(after.day);
             }
             case "repay" -> {
                 var d=before.deals.get((int)number(a[1]));
-                note="Pay "+d.balance()+" now, including "+d.fee()+" interest. Release "+d.units()+" "+d.asset()+" from the pledge.";
+                note="Pay "+amount(d.balance())+" now, including "+amount(d.fee())+" interest. Release "+d.units()+" "+d.asset()+" from the pledge.";
             }
             case "counter","agree","decline","retract" -> {
                 int id=(int)number(a[1]);
                 var d=before.deals.get(id);
                 var c=(a[0].equals("counter")?after:before).counters.get(id);
-                note=d.units()+" "+d.asset()+" × "+c.price()+" plus "+c.fee()+" fee · "+c.cost(d)+
+                note=d.units()+" "+d.asset()+" × "+amount(c.price())+" plus "+amount(c.fee())+" fee · "+amount(c.cost(d))+
                     " total · delivery day "+d.end()+". "+note;
             }
             case "forward","invite" -> {
                 var d=after.deals.get(before.next);
                 note=(a[0].equals("invite")?"Private to visiting desk #":"Private to charter #")+a[1]+". Lock "+d.units()+" "+d.asset()+" now. If accepted, receive "+
-                    d.fee()+" on signing and "+d.face()+" at delivery on day "+d.end()+".";
+                    amount(d.fee())+" on signing and "+amount(d.face())+" at delivery on day "+d.end()+".";
             }
             case "purchase" -> {
                 var d=before.deals.get((int)number(a[1]));
@@ -337,14 +388,14 @@ public final class TradingDesk {
             }
             case "assign" -> {
                 var d=before.deals.get((int)number(a[1]));
-                note="Give the entire "+d.balance()+" claim and its recovery rights to charter #"+a[2]+" for no payment.";
+                note="Give the entire "+amount(d.balance())+" claim and its recovery rights to charter #"+a[2]+" for no payment.";
             }
-            case "list" -> note="Accept "+a[2]+" beads on sale. The buyer keeps repayment and collateral rights.";
+            case "list" -> note="Accept "+amount(number(a[2]))+" on sale. The buyer keeps repayment and collateral rights.";
             case "short" -> {
                 var d=after.deals.get((int)number(a[1]));
                 var sale=after.shortSales.get(d.id());
-                note="Borrow and sell "+d.units()+" "+d.asset()+" for "+sale.gross()+" · commission "+sale.commission()+
-                    " · loan fee "+d.fee()+" · lock "+d.face()+" margin. Return shares by day "+d.end()+
+                note="Borrow and sell "+d.units()+" "+d.asset()+" for "+amount(sale.gross())+" · commission "+amount(sale.commission())+
+                    " · loan fee "+amount(d.fee())+" · lock "+amount(d.face())+" margin. Return shares by day "+d.end()+
                     ". A rising price can require more margin. No seller is guaranteed. Default forfeits collateral.";
             }
             case "cover" -> {
@@ -352,15 +403,15 @@ public final class TradingDesk {
                 var plan=ShortCover.quote(before,d);
                 note=plan.terms(d);
                 var sale=before.shortSales.get(d.id());
-                if(sale!=null && plan.units()==d.units()) note+=" Net after fees "+sale.net(d,plan.cost())+".";
+                if(sale!=null && plan.units()==d.units()) note+=" Net after fees "+amount(sale.net(d,plan.cost()))+".";
                 else note+=" No paired return calculated for this lot.";
             }
             case "receiver" -> {
                 int id=(int)number(a[1]);
                 long units=number(a[3]);
                 var sale=ReceiverSales.quote(before,id,a[2]);
-                impact+="\nEstate #"+id+" · "+units+" "+sale.good()+" × "+sale.each()+" = "+units*sale.each()+
-                        " beads. Free units "+before.get(who,a[2])+" → "+after.get(who,a[2]);
+                impact+="\nEstate #"+id+" · "+units+" "+sale.good()+" × "+amount(sale.each())+" = "+amount(units*sale.each())+
+                        ". Free units "+before.get(who,a[2])+" → "+after.get(who,a[2]);
             }
             case "stock","deliver" -> {
                 note="Physical stock · "+a[1]+" "+before.get(who,a[1])+" → "+after.get(who,a[1])+". Final at this quote.";
@@ -368,8 +419,8 @@ public final class TradingDesk {
             case "expand","halt" -> {
                 var f=before.firm((int)number(a[1]));
                 var next=after.firm(f.id);
-                impact+="\nCharter #"+f.id+" · free cash "+before.free(f)+" → "+after.free(next);
-                if(next.work==null) note="Cancel the build. Return "+f.work.budget()+" to this charter.";
+                impact+="\nCharter #"+f.id+" · free cash "+amount(before.free(f))+" → "+amount(after.free(next));
+                if(next.work==null) note="Cancel the build. Return "+amount(f.work.budget())+" to this charter.";
                 else note=Improvements.terms(next);
             }
             case "recruit" -> {
@@ -386,7 +437,7 @@ public final class TradingDesk {
                 Firm bank=before.firm(Integer.parseInt(who.substring(1)));
                 long now=Math.min(number(a[1]),Banking.headroom(before,bank)/2);
                 if(before.branches.owed(bank.id) || before.perils.unrest(before.day) || bank.missed>0) now=0;
-                impact+="\nAvailable for this instruction today "+now+". No cash moves until matched.";
+                impact+="\nAvailable for this instruction today "+amount(now)+". No cash moves until matched.";
                 note+=" A late remittance can leave depositors unpaid.";
             }
             case "retain" -> note="Suspend automatic dividends until a distribution is ordered.";
@@ -397,11 +448,11 @@ public final class TradingDesk {
             }
             case "cancel" -> {
                 var o=before.orders.get((int)number(a[1]));
-                note="Release "+(o.bid()?o.price()*o.units()+" beads":o.units()+" "+o.asset())+" from the resting order.";
+                note="Release "+(o.bid()?amount(o.price()*o.units()):o.units()+" "+o.asset())+" from the resting order.";
             }
             case "dividend" -> {
                 int id=(int)number(a[1]);
-                impact+="\nTotal paid "+(after.firm(id).paid-before.firm(id).paid);
+                impact+="\nTotal paid "+amount(after.firm(id).paid-before.firm(id).paid);
             }
             default -> { }
         }

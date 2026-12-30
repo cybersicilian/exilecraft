@@ -23,7 +23,7 @@ public final class CheckHunt {
         var prior=b.draft();
         b.act(PATRON,0,b.revision,order);
         var terms=TradingDesk.review(prior,b,PATRON,order,0,0);
-        assert terms.contains("Act IV") && terms.contains("24 less 6") && terms.contains("12 less 3") && terms.contains("Venture pays 2");
+        assert terms.contains("Act IV") && terms.contains(DeskMoney.amount(24)+" less "+DeskMoney.amount(6)) && terms.contains(DeskMoney.amount(12)+" less "+DeskMoney.amount(3)) && terms.contains("Venture pays "+DeskMoney.amount(2));
         if(early) b.act(OFFICER,0,b.revision,"manage 2 take 8");
         var company=TradingDesk.view(b,OFFICER,2,"Ash",0,List.of());
         var ticket=company.claims().stream().filter(c->c.id()==9).findFirst().orElseThrow();
@@ -66,8 +66,8 @@ public final class CheckHunt {
         b.act(OFFICER,0,b.revision,order);
         var review=TradingDesk.review(before,b,OFFICER,order,0,0);
         int award=ruling.equals("QUARRY")?24:12;
-        assert review.contains("Award "+award) && review.contains("Refund "+(24-award)) : review;
-        if(award==12 && early) assert review.contains("pays "+indemnity):review;
+        assert review.contains("Award "+DeskMoney.amount(award)) && review.contains("Refund "+DeskMoney.amount(24-award)) : review;
+        if(award==12 && early) assert review.contains("pays "+DeskMoney.amount(indemnity)):review;
         assert !b.deals.containsKey(9) && !b.writs.carries(OFFICER);
         var finished=b.draft();
         CheckFinance.reject(()->finished.act(OFFICER,0,finished.revision,order));

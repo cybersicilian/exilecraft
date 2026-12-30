@@ -28,7 +28,7 @@ public final class ShopOfferCheck {
         Runnable take=()->hand[0]-=100;
         var offer=ShopOffer.quote(LOCAL,A,keeper,100,market.treasury());
         var review=offer.review("Sprig");
-        assert review.contains("one gem bead") && review.contains("100 garnets") && review.contains("0% → 1%") && review.contains("No sales") && review.contains("Sprig");
+        assert review.contains("Pay "+com.cybersicilian.exile_commons.finance.DeskMoney.amount(100)) && !review.contains("100 garnets") && review.contains("0% → 1%") && review.contains("No sales") && review.contains("Sprig");
         assert keeper.haggles.isEmpty() && book.revision==0 && market.treasury()==2;
         refused(()->book.requireTradingDay(9,false));
         refused(()->book.requireTradingDay(8,true));

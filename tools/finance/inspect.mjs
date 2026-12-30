@@ -22,7 +22,7 @@ async function walk(browser,site,flags){
       await p.close();
       continue;
     }
-    if(flags.STAFF||flags.PRESS||flags.ESTATE||flags.RELAY||flags.RECRUIT){
+    if(flags.STAFF||flags.PRESS||flags.ESTATE||flags.RELAY||flags.RECRUIT||flags.FACTORY){
       await eventWalk(p,flags,out,width);
       assert.deepEqual(errors,[]);
       await p.close();

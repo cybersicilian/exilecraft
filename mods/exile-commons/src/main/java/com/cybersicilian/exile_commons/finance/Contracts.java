@@ -36,7 +36,7 @@ final class Contracts {
             Deal signed=live()?this:sign("",today);
             for(long next=today+1;next<=end;next++) {
                 long amount=signed.dueOn(next);
-                if(amount>0) return "Daily principal · next "+amount+" on day "+next+
+                if(amount>0) return "Daily principal · next "+DeskMoney.amount(amount)+" on day "+next+
                     " · interest at maturity. A missed payment makes the full balance due.";
             }
             return "";
@@ -282,8 +282,13 @@ final class Contracts {
         if(MarketGround.asset(d.asset)) b.ground.secure(b,d);
         var borrower=Refinancing.issuer(b,d);
         require(borrower==null || Refinancing.current(b,borrower),"The deposit gap changed");
-        if(d.debt()) b.pay(who,d.writer,d.face());
-        else {
+        if(d.debt()) {
+            b.pay(who,d.writer,d.face());
+            String terms=d.kind+" #"+d.id+" · "+DeskMoney.amount(d.face());
+            String due=" · "+DeskMoney.amount(d.balance())+" due day "+d.end;
+            b.entry(d.writer,terms+" received"+due);
+            b.entry(who,terms+" advanced"+due);
+        } else {
             if(d.kind==Kind.WRIT) b.writs.depart(b,d,who);
             if(d.kind==Kind.CALAMITY) require(who.equals(TOWN),"Only the town owns these stores");
             if(d.kind==Kind.POLICY) {

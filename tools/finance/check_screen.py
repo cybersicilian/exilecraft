@@ -162,7 +162,7 @@ def main():
     client = RULES.parent/'client'
     with tempfile.TemporaryDirectory(prefix="finance-screen-") as temp:
         source = Path(temp)
-        files = list(RULES.glob("*.java"))
+        files = list(RULES.glob("*.java"))+[ROOT/"tools/finance/CheckFactoryFinance.java"]
         files.extend(client/f"{name}.java" for name in ("TradingScreen", "TradingPanel", "OptionPanel", "ContractPanel", "DeskIcon", "DeskRows"))
         files.extend([ROOT/"libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/Coins.java",
                       ROOT/"mods/exile-core/src/main/java/com/cybersicilian/exile_core/purse/BeadText.java"])
@@ -338,6 +338,7 @@ public class ScreenWalk {
             assert screen.getFocused()!=null:controls();
             var row=ContractMenu.rows(state(),"c1",group).stream().filter(r->r.form().verb().equals(verb)).findFirst().orElseThrow();
             seek("Draft · "+row.form().label()+" ·");
+            if(kind==Kind.BOND) assert find("Review").description.contains("If Funded  +2 garnet beads   →   Owe 3 garnet beads");
             quiet(); press("Review"); sign(verb,kind==Kind.CALL || kind==Kind.PUT);
         }
         if(kind==Kind.CALAMITY) {
@@ -466,12 +467,31 @@ public class ScreenWalk {
         own(RUNNER,0); deal("Buy to Cover","cover");
         assert book.get("f2","c5")==1 && !book.deals.containsKey(id) && book.census()==total;
     }
+    static void shift() {
+        book=CheckFactoryFinance.factory(false,3);
+        int id=book.deals.keySet().iterator().next();
+        open(CheckFactoryFinance.LENDER,0,false);
+        key(GLFW_KEY_1+2); seek("Take · "); press("Take"); sign("take "+id,false);
+        assert book.cash("f2")==18 && book.cash(CheckFactoryFinance.LENDER)==0;
+        var m=CheckFactoryFinance.hiring(book,500,0);
+        m.prices.putAll(Map.of("ore",8L,"ingots",21L));
+        m.stock.putAll(Map.of("ore",1L,"ingots",0L));
+        CheckFactoryFinance.close(book,m,7);
+        open(CheckFactoryFinance.OWNER,2,false);
+        key(GLFW_KEY_RIGHT_BRACKET); press("Ownership, Shifts and Director Election");
+        seek("Shift · Day 7");
+        var g=new GuiGraphics();
+        screen.render(g,0,0,0);
+        String text=g.lines.toString();
+        assert text.contains("1 ore") && text.contains("1 ingot") && text.contains(DeskMoney.amount(11)):text;
+        back(); back(); quiet();
+    }
     static void dividends() {
         book=equipped();
         long total=book.census();
         book.pay(RUNNER,"f2",12); income(book,"f2",12);
         open(BANKER,0,false); key(GLFW_KEY_RIGHT_BRACKET);
-        press("Ownership and Director Election"); back();
+        press("Ownership, Shifts and Director Election"); back();
         var before=book.cash(BANKER);
         press("Dividend"); sign("dividend 2",false);
         assert book.cash(BANKER)>before && book.census()==total;
@@ -539,7 +559,7 @@ public class ScreenWalk {
                 }
             }
             for(var task:List.<Runnable>of(ScreenWalk::stocks,ScreenWalk::borrowedSale,ScreenWalk::bargain,
-                    ScreenWalk::dividends,ScreenWalk::closed)) try { task.run(); }
+                    ScreenWalk::dividends,ScreenWalk::shift,ScreenWalk::closed)) try { task.run(); }
             catch(RuntimeException|AssertionError failure) {
                 failure.printStackTrace();
                 PacketDistributor.receive();

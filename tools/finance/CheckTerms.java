@@ -29,7 +29,7 @@ public final class CheckTerms {
         int id=offer();
         assert get(buyer,0).claims().isEmpty();
         String proposal="manage 5 counter "+id+" 4 1";
-        assert sign(buyer,proposal).contains("9 total");
+        assert sign(buyer,proposal).contains(DeskMoney.amount(9)+" total");
         assert book.cash(lock(id))==9 && book.get(lock(id),"ore")==2;
         CheckFinance.reject(()->sign(buyer,proposal));
         CheckFinance.reject(()->sign(buyer,"manage 5 take "+id));

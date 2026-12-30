@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import com.google.gson.Gson;
 import java.util.*;
 import static java.lang.Math.*;
@@ -42,6 +44,7 @@ public final class Exchange {
         Refinancing.Bill bill;
         Recruitment.Terms vacant;
         Recruitment.Receipt recruitment;
+        ShiftReceipt batch;
         String director, clerk;
         long probate, proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         // Null on older registers and until the first measured vacancy.
@@ -232,6 +235,7 @@ public final class Exchange {
             f.ballot.reconcile(this,f);
             Improvements.audit(this,f);
             DeskStaff.audit(this,f);
+            ShiftReceipt.audit(this,f);
             EstateMarket.audit(this,f);
             Refinancing.audit(this,f);
             require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
@@ -494,7 +498,7 @@ public final class Exchange {
     public String bulletin() { return Gazette.publish(this); }
     public String receipt(String who) {
         var assets=new StringJoiner(" · ");
-        assets.add(cash(who)+" beads");
+        assets.add(amount(cash(who)));
         holdings.getOrDefault(who,Map.of()).forEach((asset,n)->{
             if(!asset.equals(CASH)) assets.add(n+" × "+asset);
         });
@@ -504,26 +508,26 @@ public final class Exchange {
         String[] a=instruction.split(" +");
         if(a[0].equals("manage")) a=Arrays.copyOfRange(a,2,a.length);
         return switch(a[0]) {
-            case "buy" -> "Up to "+multiplyExact(number(a[2]),number(a[3]))+" beads committed. Unfilled bids lock cash. Shares can lose all value.";
+            case "buy" -> "Up to "+amount(multiplyExact(number(a[2]),number(a[3])))+" committed. Unfilled bids lock cash. Shares can lose all value.";
             case "sell" -> "Up to "+a[2]+" shares leave your free register. Unfilled lots stay locked until cancelled or expired.";
-            case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+
+            case "found" -> "Two founder shares cost "+amount(multiplyExact(2,number(a[2])))+". Filing costs "+amount(1)+" at charter #"+(a.length==4?a[3]:"1")+". "+
                 (InstitutionalOrders.input(Trade.valueOf(a[1].toUpperCase(Locale.ROOT))).isEmpty()?"":
                     "Competing shifts may pay up to two extra beads per lot. ")+DISCLOSURE;
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
                 if(Salvage.ore(d)) yield Salvage.terms(d.face(),d.fee());
                 if(Expeditions.hunt(d)) yield Expeditions.huntTerms(d);
-                if(d.kind()==Contracts.Kind.WRIT) yield "Bounty "+d.face()+" locked until day "+d.end()+". Venture pays "+d.fee()+" on signing. Report a new restless dead resolution here. No prize after combat halves the award. Officer takes a quarter, prior kin claims a third on recovered heirlooms. No report, no award.";
+                if(d.kind()==Contracts.Kind.WRIT) yield "Bounty "+amount(d.face())+" locked until day "+d.end()+". Venture pays "+amount(d.fee())+" on signing. Report a new restless dead resolution here. No prize after combat halves the award. Officer takes a quarter, prior kin claims a third on recovered heirlooms. No report, no award.";
                 if(d.kind()==Contracts.Kind.CALAMITY && d.asset().equals(Perils.CARGO))
-                    yield "Lock "+d.face()+" until day "+d.end()+". If bought, earn "+d.fee()+". First insured shipwreck from next dawn pays the town up to its cash invoice. Credit and routine losses excluded.";
-                if(d.kind()==Contracts.Kind.CALAMITY) yield "Lock "+d.face()+" until day "+d.end()+". If the town buys, earn "+d.fee()+" and pay one bead per unit destroyed in the first flood, wildfire or tornado with losses. War and plague excluded.";
-                if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+d.face()+" · initial margin "+ceilDiv(d.face(),4L)+
-                    " · fee "+d.fee()+" · full payment on day "+d.end()+". A missed call closes the lot at the local fixing.";
-                if(d.kind()==Contracts.Kind.SHORT) yield "Loan of "+d.units()+" "+d.asset()+" · fee "+d.fee()+
-                    " · collateral "+d.face()+". Meet margin by next dawn or face recall. Return shares by day "+d.end()+".";
-                yield "Face "+d.face()+" · due day "+d.end()+" · "+(d.debt()?
-                    "Repayment "+addExact(d.face(),d.fee())+" subject to default. Pledged assets can be seized.":
-                    "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
+                    yield "Lock "+amount(d.face())+" until day "+d.end()+". If bought, earn "+amount(d.fee())+". First insured shipwreck from next dawn pays the town up to its cash invoice. Credit and routine losses excluded.";
+                if(d.kind()==Contracts.Kind.CALAMITY) yield "Lock "+amount(d.face())+" until day "+d.end()+". If the town buys, earn "+amount(d.fee())+" and pay one bead per unit destroyed in the first flood, wildfire or tornado with losses. War and plague excluded.";
+                if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+amount(d.face())+" · initial margin "+amount(ceilDiv(d.face(),4L))+
+                    " · fee "+amount(d.fee())+" · full payment on day "+d.end()+". A missed call closes the lot at the local fixing.";
+                if(d.kind()==Contracts.Kind.SHORT) yield "Loan of "+d.units()+" "+d.asset()+" · fee "+amount(d.fee())+
+                    " · collateral "+amount(d.face())+". Meet margin by next dawn or face recall. Return shares by day "+d.end()+".";
+                yield "Face "+amount(d.face())+" · due day "+d.end()+" · "+(d.debt()?
+                    "Repayment "+amount(addExact(d.face(),d.fee()))+" subject to default. Any pledged assets can be seized.":
+                    "Fee "+amount(d.fee())+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
             }
             case "stock","deliver" -> "Final delivery against the signed town quote.";
             case "trustee" -> Trustees.TERMS;
@@ -535,14 +539,14 @@ public final class Exchange {
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
             case "dispatch" -> Intelligence.TERMS;
-            case "buyground" -> "Pay "+a[1]+" beads for the remaining lease. "+MarketGround.TERMS;
-            case "listground" -> "Allow a buyer to take the remaining lease for "+a[1]+" beads, including all future rent.";
+            case "buyground" -> "Pay "+amount(number(a[1]))+" for the remaining lease. "+MarketGround.TERMS;
+            case "listground" -> "Allow a buyer to take the remaining lease for "+amount(number(a[1]))+", including all future rent.";
             case "unlistground" -> "Withdraw the unfilled sale. The lease remains yours.";
             case "receiver" -> "Purchase loose goods from a closed charter. Payment is final. Depositors rank ahead of bonds.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
             case "staff" -> DeskStaff.Role.valueOf(a[1].toUpperCase(Locale.ROOT)).review(number(a[2]),addExact(day,7));
             case "unstaff" -> "Withdraw the unused assignment at no cost. Completed trades and wages stand.";
-            case "evening" -> "One extra shift within seven days, up to "+a[1]+" beads total. Hire a free worker, rent a workshop for one and buy one input. Needs a staffed day shift and a profitable local bid. No charge until filled.";
+            case "evening" -> "One extra shift within seven days, up to "+amount(number(a[1]))+" total. Hire a free worker, rent a workshop for one and buy one input. Needs a staffed day shift and a profitable local bid. No charge until filled.";
             case "unhire" -> "Withdraw the pending evening request. No charge.";
             case "expand" -> Improvements.terms(firm((int)number(a[1])));
             case "halt" -> "Cancel before construction. Return the entire building fund to the charter.";
@@ -550,11 +554,11 @@ public final class Exchange {
             case "relief" -> "A permanent gift to the town treasury.";
             case "purchase" -> {
                 var d=deals.get((int)number(a[1]));
-                yield "Cost "+basis.get(d.id())+" · promised "+(d.face()+d.fee())+" on day "+d.end()+
+                yield "Cost "+amount(basis.get(d.id()))+" · promised "+amount((d.face()+d.fee()))+" on day "+d.end()+
                     ". The debt may default. A resale does not pay the borrower twice.";
             }
             case "list" -> "A buyer keeps the claim and collateral rights. Your proceeds arrive only on sale.";
-            case "branch" -> "Authorize one external bond up to "+a[1]+" beads, subject to the branch reserve. One to fourteen days. Delivery, road closures and default can delay or prevent recovery. No fixed yield.";
+            case "branch" -> "Authorize one external bond up to "+amount(number(a[1]))+", subject to the branch reserve. One to fourteen days. Delivery, road closures and default can delay or prevent recovery. No fixed yield.";
             case "recall" -> "Revoke the unfilled branch instruction. A signed advance remains due.";
             case "redeem" -> "Withdraw principal now. Forfeit all promised interest. A cash shortage can prevent withdrawal.";
             case "instalment" -> "Reduce principal now. Interest stays fixed. Pledged shares remain locked until final payment.";

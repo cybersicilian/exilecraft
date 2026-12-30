@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static java.lang.Math.*;
@@ -29,15 +31,15 @@ public final class Performance {
                          String status,Long change,long bidSize,long netBid) {
         private String gain() {
             if(change==null) return status;
-            return (change>0?"↑ +":change<0?"↓ ":"= ")+change+
+            return (change>0?"↑ +":change<0?"↓ ":"= ")+amount(change)+
                 (paid>0?String.format(Locale.ROOT," (%+.1f%%)",100.0*change/paid):"")+" · "+status;
         }
         public String row() { return asset+" · "+gain(); }
         public String details() {
             return row()+"\n"+(start<0?"No recorded cost history.":"Recorded since day "+start+
-                " · paid "+paid+" · net sales "+receipts+" · dividends "+dividends+".")+
+                " · paid "+amount(paid)+" · net sales "+amount(receipts)+" · dividends "+amount(dividends)+".")+
                 "\nHolding "+owned+" · "+(bidSize==0?"No executable bid for free stock.":
-                    "Current bids cover "+bidSize+" free shares for "+netBid+" after fees. Bids can change.")+
+                    "Current bids cover "+bidSize+" free shares for "+amount(netBid)+" after fees. Bids can change.")+
                 "\nShare return includes founder fees and dividends. Option premiums and borrowing costs are separate. "+
                 "Open shares use the last trade, up to two days old. A mark is an estimate. Unmatched holdings have no return.";
         }

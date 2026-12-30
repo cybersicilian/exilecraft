@@ -358,6 +358,23 @@ class MarketTest(unittest.TestCase):
         self.town['x']=-15
         self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_last_shift_discloses_only_local_settled_flows(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        slip=dict(day=10,lots=1,bought=1,inputs=8,wages=1,sold=1,gross=21,rent=0)
+        f=dict(id=2,kind="FACTORY",cash=12,reserve=2,income=21,wages=1,inputs=8,fees=1,debt=0,
+               dividends=0,newsDay=12,news="RETURN",failed=False,common=q,preferred=q,terms=[],batch=slip)
+        def rows(**changed):
+            self.town["filings"]=[dict(f,batch=slip | changed)]
+            return project(self.raw,self.report,{}).get("finance",[])
+        self.raw["towns"].append(dict(self.town,x=32,id="hidden",filings=[dict(f,id=3)]))
+        self.assertEqual(rows(),[dict(f,market=0)])
+        for fields in [dict(day=13),dict(gross=22),dict(wages=2),dict(bought=2),dict(lots=True),
+                       dict(lots=2),dict(rent=1),dict(bought=0),dict(sold=0),dict(worker="n-far")]:
+            self.assertFalse(rows(**fields))
+        self.assertEqual(len(rows(sold=0,gross=0,inputs=0,bought=0)),1)
+        self.raw["towns"]=[self.raw["towns"][1]]
+        self.assertFalse(rows())
+
     def test_board_requires_visible_live_local_parent(self):
         q = dict(issued=0, bid=0, ask=0, depth=0, tape=[])
         f = dict(id=2, kind="FACTORY", cash=9, reserve=2, income=2, wages=0, inputs=0, fees=0, debt=0,

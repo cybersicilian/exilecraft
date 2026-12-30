@@ -226,9 +226,14 @@ public final class TradingScreen extends TradingPanel {
         return money(t.price())+" · d"+t.day()+(state.day()-t.day()>2?" · stale":"");
     }
     private void main() {
-        int col=w/4;
+        // Reserve the true label width before splitting spare room. Long
+        // labels should not lose letters just because a shorter tab got spare space.
+        int needed=Arrays.stream(Tab.values()).mapToInt(t->font.width(t.name())+25).sum();
+        int free=w-needed, cursor=0;
         for(var t:Tab.values()) {
-            int x=t.ordinal()*col;
+            int x=cursor;
+            int col=t==Tab.Portfolio?w-x:free<0?w/4:font.width(t.name())+25+free/4;
+            cursor+=col;
             pictured(of(t.name(),PORTFOLIO),x,21,col-2,t.name(),t.name()+" · "+(t.ordinal()+1),()->{ tab=t; category=0; message=""; show(Sheet.MAIN); }).active=!waiting && t!=tab;
             if(t==tab) paint.add(()->canvas.fill(left+x,top+39,left+x+col-2,top+41,RED_INK));
         }
@@ -275,7 +280,7 @@ public final class TradingScreen extends TradingPanel {
         }
         paint.add(()->chart(s.tape(),third-8));
         line(1,148,w-101,"Net "+money(s.earnings())+" · paid "+money(s.paid())+(s.director()?" · Director":""),INK);
-        if(state.common(s).board()!=null) button(w-96,143,96,"Register ›","Ownership and Director Election",()->show(Sheet.BOARD));
+        if(state.common(s).board()!=null) button(w-96,143,96,"Register ›","Ownership, Shifts and Director Election",()->show(Sheet.BOARD));
         if(state.readOnly()) {
             button(0,162,w/2-1,"View Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
             button(w/2+1,162,w/2-1,"Open Orders",()->{ tab=Tab.Portfolio; category=1; show(Sheet.MAIN); });
@@ -350,6 +355,12 @@ public final class TradingScreen extends TradingPanel {
             "The charter’s own unissued shares never vote. Selling your last common share ends your vote and nomination. "+
             "Changing a nomination releases its supporters. A majority replaces the director immediately."+
             "\n“Two heads, one vote. See Schedule Hydra for the exception.”";
+        if(common.batch()!=null) {
+            var run=common.batch();
+            rows.add(new Row(of(common.kind().name(),WORKSHOP),"Day "+run.day()+" · "+run.flow(common.kind()),"Shift",()->{
+                returnTo=Sheet.BOARD; message=run.detail(common.kind()); reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+            }));
+        }
         for(var choice:n.choices()) {
             boolean view=state.readOnly() || choice.signed();
             rows.add(new Row(choice.label(),state.readOnly()?"Read":choice.action(),()->{
@@ -537,12 +548,14 @@ public final class TradingScreen extends TradingPanel {
         line(21,24,w-22,ticket.label()+" · "+account()+" · "+money(state.vault()),RED_INK);
         wrap(draft.hint(),37,3);
         boolean valid=true;
+        int row=0;
         for(int i=0;i<draft.size();i++) {
             Field f=ticket.fields().get(i);
             if(f.numeric() && draft.get(i)<=0) valid=false;
-            int y=68+20*i;
+            if(f.label().equals("Currency") && f.choices().equals(List.of("beads"))) continue;
+            int y=68+20*row;
             int index=i;
-            if(i%2==0) shade(y);
+            if(row++%2==0) shade(y);
             line(2,y+5,w/2-10,f.label(),INK);
             if(!f.numeric() && f.choices().isEmpty()) {
                 line(w/2,y+5,w/2,"Unavailable",RED_INK);
@@ -561,7 +574,10 @@ public final class TradingScreen extends TradingPanel {
                     sheet=Sheet.ENTRY; rebuildWidgets();
                     focus(f.numeric()?1:firstRow+draft.get(index)%TicketInput.rows(h,25));
                 });
-            } else line(x+24,y+5,w-x-48,f.caption(draft.get(i)),INK);
+            } else {
+                line(x+24,y+5,w-x-24,f.caption(draft.get(i)),INK);
+                continue;
+            }
             for(int direction:new int[]{-1,1}) {
                 String hint=f.label()+" · "+f.caption(draft.get(i))+(direction<0?" · Decrease":" · Increase");
                 int slot=buttons.size();
@@ -572,8 +588,14 @@ public final class TradingScreen extends TradingPanel {
                 }).active=!waiting && (f.numeric()?f.max()>1 && (direction>0?draft.get(index)<f.max():draft.get(index)>1):f.choices().size()>1);
             }
         }
+        int end=68+20*row;
+        String effect=draft.effect();
+        if(!effect.isEmpty() && end+14<=h-23) {
+            if(font.width(effect)<=w-4) line(2,end+4,w-4,effect,RED_INK);
+            else if(end+24<=h-23) wrap(effect,end+2,2);
+        }
         button(0,h-22,w/2-1,"Step ×"+step,()->{step=step==100000?1:step*10; rebuildWidgets();});
-        button(w/2+1,h-22,w/2-1,"Review",()->preview(draft.instruction())).active=valid && !waiting;
+        button(w/2+1,h-22,w/2-1,"Review","Review"+(effect.isEmpty()?"":" · "+effect),()->preview(draft.instruction())).active=valid && !waiting;
     }
     private void exitEntry() {
         page=entryPage; sheet=Sheet.TICKET; input=null;
@@ -606,7 +628,7 @@ public final class TradingScreen extends TradingPanel {
             return;
         }
         line(1,26,w-2,input.prompt(),RED_INK);
-        line(1,41,w-2,(field.tender()?"Garnets · ":"")+"1 – "+field.max()+" · Draft Only",INK);
+        line(1,41,w-2,"1 – "+field.max()+" · Draft Only",INK);
         int width=min(w,270)/3, x=(w-width*3)/2;
         for(int i=0;i<12;i++) {
             int n=i<9?i+1:i==9?-2:i==10?0:-1;

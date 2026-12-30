@@ -62,8 +62,7 @@ final class OptionPanel {
                 List<Claim> offers=series.side(call);
                 if(offers.isEmpty()) p.line(x+side/2-3,y+5,side/2,"—",INK);
                 else {
-                    String price=offers.size()==1?action(offers.getFirst(),s.readOnly())+" "+
-                        TradingPanel.money(offers.getFirst().premium()):series.face(call,s.readOnly());
+                    String price=series.face(call,s.readOnly());
                     p.button(x,y,side-1,price,series.hint(call,s.readOnly()),()->{
                         if(offers.size()==1) inspect.accept(offers.getFirst());
                         else { selected=series; calls=call; compare.run(); }
