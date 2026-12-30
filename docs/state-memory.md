@@ -1155,6 +1155,70 @@ the reader with controlled frames. Its projections apply to the two
 partial layouts on Java 21 only. None of these savings can be added
 to the full-trait estimate.
 
+### Keeping Tool and Piston Reads Direct
+
+For a future trial that prioritizes frame times, test the note instrument
+alone first. Leave all three private #3709 alternatives off today. They
+replace one another and the earlier trait layouts. No setting in published
+.9 enables them. The Java 21 comparison used the same 34 state hooks and
+census as the [two-byte comparison](#keeping-predicates-on-the-state).
+
+| Private alternative | State | With slots | Heap growth saved, MiB | Main tradeoff |
+|---|---:|---:|---:|---|
+| Lookup by packed byte | 112 B | 104 B | 36.74 | Less decoding work, extra array load |
+| Pack just five booleans | 120 B | 112 B | 18.38 | Direct enum reads, slower tool checks |
+| Note instrument alone | 120 B | 112 B | 18.38 | One changed getter, slower instrument reads |
+
+The heap columns use slots off with 2,405,090 synthetic states and
+2,404,646 open property wrappers. Turning on deferred views raised each
+trial's shallow size by eight bytes, erasing the smaller layouts' advantage
+when all maps are opened. Each memory comparison used two JVMs per
+layout in opposite orders. For the note-only patch, median physical growth
+fell from 316.90 to 292.53 MiB. Stock grew by 327.60 MiB in the separate
+lookup comparison despite identical median heap growth. Use the heap and
+field measurements to compare layouts. These are isolated processes.
+
+The note-only patch replaces the private final reference with a byte
+at its original assignment after the color callback. Zero means null.
+The getter returns the exact enum member. No code is serialized. In a
+fresh VM, null encoding and decoding did not initialize the instrument
+enum, its lookup array, SoundEvents or the outer StateTraits class.
+The transformed methods matched stock instruction traces except for
+the constructor and instrument getter. Ten modified inputs were rejected.
+Each layout preserved all seven results before and after input mutation
+in 4,608 combinations with slots on and off using the stand-in enum.
+The separate selection check read the pinned enum definition.
+
+Across 819 archives with 193,578 mod class entries plus the merged
+NeoForge jar, three classes directly referenced that getter in their
+constant pools. They were NoteBlock, Zeta's BlockUtils and Exilecraft's
+MiningPerks for Hollow Knock. This does not establish frequency or
+exclude indirect calls, field access through reflection or later rewrites.
+
+Each timing set rotated stock, the previous packed layout and two new
+layouts across 24 measured rounds in two tiered JVMs. Each round used
+262,144 accesses. The two sets ran separately. Values are median paired
+CPU changes versus the same round's stock, with positive values slower.
+
+| Shuffled access | Packed A | Lookup A | Booleans A | Packed B | Note B | Booleans B |
+|---|---:|---:|---:|---:|---:|---:|
+| Mixed renderer and interaction | −3.5% | −3.3% | −3.5% | −2.8% | −0.6% | −4.1% |
+| Destroy speed and tool | +7.6% | +8.6% | +8.3% | +14.1% | −0.4% | +7.9% |
+| Lava, liquid and piston | +48.1% | +15.3% | −0.7% | +62.8% | +2.1% | +2.0% |
+| Instrument ordinal | +53.1% | +38.2% | −0.1% | +59.4% | +68.2% | +2.1% |
+| Instrument identity | — | — | — | +61.2% | +60.6% | +0.3% |
+
+In set B the note-only version took 2.254 → 3.591 ms for the full
+shuffled identity loop and lost every pair. This tests only the BASEDRUM
+comparison. The mixed test split 12/24, and the separate offset and
+particle loop was 4.3% slower in the median. The fixture cannot establish
+an FPS gain. Before use check actual loader ordering, note placement
+and sound, Hollow Knock, reload, rejoin, physical memory and frame-time
+tails on the same route after #3750. Keep the control if performance drops.
+
+Private evidence and independent patches are in
+`work/lookup9/evidence.zip`. Run `python3 -B verify.py` after extraction.
+
 ### Measuring state cache occupancy
 
 Run separately from frame comparisons on an operator-approved build containing
