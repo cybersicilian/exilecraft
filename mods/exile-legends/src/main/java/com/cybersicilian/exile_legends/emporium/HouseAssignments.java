@@ -30,7 +30,8 @@ final class HouseAssignments {
             String cue = active ? d.objective() : d.record(i);
             if (active && d.farm() && d.bank!=0) where = "Ned’s Pond · " + BlockPos.of(d.bank).toShortString();
             else if (active && !d.farm() && !HouseStages.inside(d,p.blockPosition())) {
-                cue = "Use the staff register in the archive.";
+                cue = p.level().dimension()==HouseOfBoul.LEVEL && BoulCity.visiting(p,data)
+                        ? "Staff Register · "+BoulCity.ward(d.q).name : "Use the staff register in the archive.";
                 if (data.arch!=null) where = "Twisted Arch · " + data.arch.toShortString();
             }
             lines.add(new Diary.Line(active ? Diary.Kind.ACTIVE : Diary.Kind.DONE,null,
@@ -47,6 +48,16 @@ final class HouseAssignments {
     static void enter(ServerPlayer p, Docket d) {
         if (d.done()) { read(p,Provenance.catalogue(true)); return; }
         if (d.farm()) { read(p,"Take the arch outside.\n"+d.objective()); return; }
+        // Deep trials call enter again. Keep the original register until the player comes back.
+        var pos=p.blockPosition();
+        var room=WardRooms.at(pos);
+        if (room!=null || BoulCity.inside(pos) || HouseRooms.ARCHIVE.closerThan(pos,25)) {
+            var data=HouseData.get(p.server);
+            var file=data.files.get(Characters.id(p));
+            file.fromStreet=BoulCity.inside(pos);
+            file.origin=room!=null ? room.ward : file.fromStreet ? BoulCity.ward(d.q) : null;
+            data.setDirty();
+        }
         HouseStages.build(p.serverLevel(),d);
         move(p,HouseStages.base(d).offset(0,1,12));
         if (d.deep() || d.playing()) return;
@@ -67,7 +78,22 @@ final class HouseAssignments {
         p.setDeltaMovement(Vec3.ZERO);
         p.resetFallDistance();
     }
-    private static void back(ServerPlayer p) { move(p,HouseRooms.REGISTER.south(3)); }
+    private static void back(ServerPlayer p) {
+        var data=HouseData.get(p.server);
+        var file=data.files.get(Characters.id(p));
+        var origin=file.origin;
+        boolean street=file.fromStreet;
+        file.origin=null;
+        file.fromStreet=false;
+        data.setDirty();
+        if (origin!=null && BoulCity.enabled(p.serverLevel())) {
+            if (street) WardRooms.street(p,origin);
+            else WardRooms.enter(p,origin);
+        } else {
+            HouseRooms.furnish(p.serverLevel(),data);
+            move(p,HouseRooms.REGISTER.south(3));
+        }
+    }
 
     static boolean present(ServerPlayer p, HouseData data) {
         var trip = data.visits.get(p.getUUID());
@@ -151,8 +177,12 @@ final class HouseAssignments {
         d.finish(WorldCalendar.today(p.server));
         data.setDirty();
         if (p.level().dimension()==HouseOfBoul.LEVEL) back(p);
-        if (q==10) sound(p,HouseRooms.REGISTER,SoundEvents.WOODEN_DOOR_CLOSE);
-        else read(p,line+"\n\nStaff register · "+d.task().title());
+        if (q==10) sound(p,p.blockPosition(),SoundEvents.WOODEN_DOOR_CLOSE);
+        else {
+            String next=p.level().dimension()==HouseOfBoul.LEVEL && BoulCity.visiting(p,data)
+                    ? BoulCity.ward(d.q).name : "Staff Register";
+            read(p,line+"\n\n"+next+" · "+d.task().title());
+        }
     }
 
     static void tick(MinecraftServer server, HouseData data) {

@@ -17,6 +17,8 @@ final class HouseData extends SavedData {
     record Journey(String dimension, BlockPos from, float yaw, BlockPos door) {}
     static final class File {
         Docket docket = new Docket();
+        BoulCity.Ward origin;
+        boolean fromStreet;
         Step step = Step.BLANK;
         String town = "";
         final long[] days = new long[HouseRules.CASES.size()];
@@ -76,6 +78,10 @@ final class HouseData extends SavedData {
             row.putString("step", file.step.name());
             row.put("motions",file.docket.save());
             row.putString("town", file.town);
+            if (file.origin!=null) {
+                row.putString("ward",file.origin.name());
+                if (file.fromStreet) row.putBoolean("street",true);
+            }
             row.putLongArray("days", file.days);
             cases.add(row);
         });
@@ -105,6 +111,8 @@ final class HouseData extends SavedData {
             catch (IllegalArgumentException unknown) { continue; }
             file.docket = Docket.read(row.getCompound("motions"));
             file.town = row.getString("town");
+            if (row.contains("ward")) file.origin=WardRooms.saved(row.getString("ward"));
+            file.fromStreet=file.origin!=null && row.getBoolean("street");
             long[] days = row.getLongArray("days");
             System.arraycopy(days, 0, file.days, 0, Math.min(days.length, file.days.length));
             data.files.put(row.getUUID("character"), file);

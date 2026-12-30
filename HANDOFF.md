@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. Verify the six leaves and offhand costs in play.
 
-**2026-12-30 · House of Boul #3834 · .10** · [City pack and sea traffic](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). 85a280282d passed 41 Java and 25 supervisor tests plus both staging layouts. Update the supervisor before staging five packs. #3838 owns paired activation, shipping and return checks.
+**2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Update the supervisor before staging five packs. #3838 reserved N10-3838-P01. In-game acceptance pending.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 161.** The .9 control reproduced two active copies and free short uses. The .10 source charges the first active tick and allows one sigil. Run the short activation and duplicate GameTests with Neo Vitae 1.1.54 in the next combined check. The .9 omission trials remain private.
 
@@ -156,7 +156,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3824 — Check spine labels, covered faces, 64 and 18 slots, old saves, hoppers, restart and drops.
 
-- Agents, L, #3834 — Finish district interiors and shop boundary. Verify .10 arrival, return and sea traffic with #3838.
+- Agents, L, #3834 — Verify both saves, rooms, freight, sky and shop returns on the #3838 pair.
 - Human, M, #3823 — Check arch, eleven assignments, shared sky, cameos and private function in play.
 
 - Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
@@ -492,7 +492,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
-[23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
+[00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-30 10:41 MST** · codex-mcp-client · `main` `ef1c190`→`1f3b477` (20 commits) · `h-7eb4b1` — #3838 .10 intake. Landed fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Verified all 22 submitted rows resolved in b7a407d69. At 1f3b47794, 214 of 442 source reviews resolved. House 85a280282 passed two local upgrade and rejection tests. #3751 client 96 passed locally, 42 partial. **Next:** Reconcile the remaining #3749 reviews with both active editors. Reuse the #3751 copied-stock reopen and nine individual omissions, verify #134 death and #161 sigil retests. Run night10/audit.py and check_cut.py. Pair Common, Core, Legends, supervisor and finance delivery. Keep #3838 unpinned. **Decided:** Keep hosted writes disabled. Source-only, no build, launches, adoption or release. Review tracker o-96af530bc47f.
@@ -504,13 +504,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-30 08:59 MST** · codex-mcp-client · `h-989170` — #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. **Next:** Retest StaticTreesGameTest and RecipeRulesGameTest with matching packaged data once authorized.
 - **2026-12-30 08:45 MST** · codex-mcp-client · `h-5aa9c6` — #3838 #3751 613a15d4b8 adds optional Ars Additions and Goety structure targets. **Next:** Check maps, loot and copied saves in paired play.
 - **2026-12-30 08:41 MST** · codex-mcp-client · `h-055763` — #3709 Checked 159,384 model files and one-pass lookup across two supplier mixes. **Next:** Measure actual cache misses, reload, physical memory and frame times via #3750.
-- **2026-12-30 08:20 MST** · codex-mcp-client · `h-fa461a` — #3709 Tested two lossless sprite layouts across seven address accessors. **Next:** Check live model reads and raw pointer lifetimes via #3750.
-- **2026-12-30 07:38 MST** · codex-mcp-client · `h-ceb6f4` — Starfall Wiki #3841 live at 71dad888d2. **Next:** Complete for #3838. **Issues:** opened #3841; closed #3841.
-- **2026-12-30 07:32 MST** · codex-mcp-client · `h-c3ce8a` — #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. **Next:** Check source reads, state occupancy, frame times and physical RAM via #3750.
-- **2026-12-30 07:09 MST** · codex-mcp-client · `h-a4d47b` — #3709 Checked generated sprites. **Next:** Verify source IDs, uploads and frames via #3750.
-- **2026-12-30 00:16 MST** · codex-mcp-client · `h-1f886d` — #3709 Replayed cutout sharing and checked .9 state counts. **Next:** Measure frames and RAM via #3750.
-- **2026-12-30 00:00 MST** · codex-mcp-client · `h-221145` — #3827 Map 674b2119d2 verifies 27,392 rows. **Next:** #3838 combined slot only.
-- **2026-12-30 00:00 MST** · codex-mcp-client · `h-e4dd2e` — #3709 Tested codec rows privately. **Next:** Check real codecs and frames via #3750.
 <!-- /composite:deltas -->
 
 ## Updating this document

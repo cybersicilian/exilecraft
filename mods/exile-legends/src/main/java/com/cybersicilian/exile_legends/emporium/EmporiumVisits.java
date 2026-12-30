@@ -188,14 +188,63 @@ public final class EmporiumVisits {
             close(data);
             return;
         }
-        data.returns.put(player.getUUID(), new Return(v.door.dimension(), v.door.x() + 0.5 + back.x * 1.2,
-                v.door.y(), v.door.z() + 0.5 + back.z * 1.2, yaw));
-        v.entered = true;
+        arrive(player,shop,v,data,new Return(v.door.dimension(),v.door.x()+.5+back.x*1.2,
+                v.door.y(),v.door.z()+.5+back.z*1.2,yaw));
+    }
+
+    // The Exchange cannot roll a door or pre-empt a private invitation. A solo opener can take
+    // the long way around while their ordinary visit is still waiting for its first shopper.
+    static boolean exchangeAllowed(Visit visit, UUID shopper, long now, boolean occupied, boolean reserved) {
+        if (visit==null || !visit.door.dimension().equals("minecraft:overworld")) return false;
+        if (visit.entered) return occupied;
+        return !reserved && visit.opener.equals(shopper) && now>=visit.openedAt && now-visit.openedAt<=UNVISITED_TICKS;
+    }
+
+    static boolean exchangeOpen(ServerPlayer p) {
+        var server=p.server;
+        var data=EmporiumData.get(server);
+        var v=data.visit;
+        if (v==null || !data.built || !BoulCity.enabled(p.serverLevel())
+                || DoorRules.banned(data.bans.get(p.getUUID()),WorldCalendar.today(server))
+                || Acts.of(p)<EmporiumSettings.settings().firstAct()) return false;
+        var shop=server.getLevel(EmporiumRoom.DIMENSION);
+        var house=HouseData.get(server);
+        if (shop==null || !BoulCity.visiting(p,house) || !house.files.containsKey(
+                com.cybersicilian.exile_core.character.Characters.id(p))) return false;
+        boolean reserved=HouseRules.privateDoor(v.seed) && !house.spent && house.invitation==v.seed;
+        var world=server.overworld();
+        if (!exchangeAllowed(v,p.getUUID(),world.getGameTime(),!shop.players().isEmpty(),reserved)) return false;
+        // Do not force a remote chunk to load. The existing visit remains authoritative while unloaded.
+        var door=pos(v.door);
+        if (!world.isLoaded(door)) return true;
+        var state=world.getBlockState(door);
+        return state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.OPEN);
+    }
+
+    static void fromExchange(ServerPlayer p) {
+        var room=WardRooms.plan(BoulCity.Ward.MARKET);
+        if (p.level().dimension()!=HouseOfBoul.LEVEL || !room.contains(p.blockPosition())) return;
+        if (!exchangeOpen(p)) {
+            HouseAssignments.read(p,"The shutters are down.");
+            return;
+        }
+        var data=EmporiumData.get(p.server);
+        var shop=p.server.getLevel(EmporiumRoom.DIMENSION);
+        var at=room.base.offset(0,1,-8);
+        arrive(p,shop,data.visit,data,new Return(HouseOfBoul.LEVEL.location().toString(),
+                at.getX()+.5,at.getY(),at.getZ()+.5,0));
+    }
+
+    private static void arrive(ServerPlayer player, ServerLevel shop, Visit v, EmporiumData data, Return back) {
+        BlockPos in=EmporiumRoom.ARRIVE;
+        if (!player.teleportTo(shop,in.getX()+.5,in.getY(),in.getZ()+.5,Set.<RelativeMovement>of(),180F,0F)) return;
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        data.returns.put(player.getUUID(),back);
+        v.entered=true;
         data.setDirty();
-        BlockPos in = EmporiumRoom.ARRIVE;
         ARRIVING.add(player.getUUID());
-        player.teleportTo(shop, in.getX() + 0.5, in.getY(), in.getZ() + 0.5, Set.<RelativeMovement>of(), 180F, 0F);
-        shop.playSound(null, in, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 1.0F, 1.6F);
+        shop.playSound(null,in,SoundEvents.NOTE_BLOCK_BELL.value(),SoundSource.BLOCKS,1.0F,1.6F);
     }
 
     /** Back out in front of the door they came through; where they respawn when that's gone. */
@@ -203,19 +252,45 @@ public final class EmporiumVisits {
         MinecraftServer server = player.getServer();
         if (server == null) return;
         EmporiumData data = EmporiumData.get(server);
-        BoulMarket.forget(player);
-        Return r = data.returns.remove(player.getUUID());
-        data.setDirty();
-        ServerLevel to = r == null ? null : level(server, r.dimension());
-        if (to != null) {
-            player.teleportTo(to, r.x(), r.y(), r.z(), Set.<RelativeMovement>of(), r.yaw(), 0F);
-            return;
+        Return r=data.returns.get(player.getUUID());
+        ServerLevel to=r==null ? null : level(server,r.dimension());
+        Vec3 landing=r==null ? null : new Vec3(r.x(),r.y(),r.z());
+        float yaw=r==null ? player.getYRot() : r.yaw();
+        if (to!=null && to.dimension()==HouseOfBoul.LEVEL) {
+            // The outer arch trip belongs to HouseData and survives this nested shop visit.
+            var house=HouseData.get(server);
+            var trip=house.visits.get(player.getUUID());
+            var market=WardRooms.plan(BoulCity.Ward.MARKET);
+            if (trip==null || trip.door()!=null || !market.contains(BlockPos.containing(landing))) to=null;
+            else {
+                WardRooms.build(to,market);
+                landing=HouseOfBoul.safe(to,BlockPos.containing(landing));
+                if (landing==null) landing=HouseOfBoul.safe(to,market.entry);
+                if (landing==null) {
+                    HouseOfBoul.leave(player,house);
+                    if (EmporiumRoom.inside(player.serverLevel())) return;
+                    forget(player,data);
+                    return;
+                }
+            }
         }
-        ServerLevel home = server.getLevel(player.getRespawnDimension());
-        BlockPos at = player.getRespawnPosition();
-        if (home == null) home = server.overworld();
-        if (at == null) at = home.getSharedSpawnPos();
-        player.teleportTo(home, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.<RelativeMovement>of(), player.getYRot(), 0F);
+        if (to==null) {
+            to=server.getLevel(player.getRespawnDimension());
+            if (to==null || EmporiumRoom.inside(to) || to.dimension()==HouseOfBoul.LEVEL) to=server.overworld();
+            var at=to.dimension()==player.getRespawnDimension() ? player.getRespawnPosition() : null;
+            landing=Vec3.atBottomCenterOf(at==null ? to.getSharedSpawnPos() : at);
+        }
+        if (!player.teleportTo(to,landing.x,landing.y,landing.z,Set.<RelativeMovement>of(),yaw,0F)) return;
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        forget(player,data);
+    }
+
+    private static void forget(ServerPlayer player,EmporiumData data) {
+        BoulMarket.forget(player);
+        ARRIVING.remove(player.getUUID());
+        data.returns.remove(player.getUUID());
+        data.setDirty();
     }
 
     /** A player came back into a world where they were last in the shop, and the shop has since shut: out they go. */

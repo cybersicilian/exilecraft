@@ -23,7 +23,7 @@ final class BoulCity {
     static final BlockPos CENTRE=new BlockPos(0,64,-512);
     static final BlockPos ARCH=CENTRE.offset(0,1,34), ARRIVAL=ARCH.north(3);
     static final BlockPos WAREHOUSE=CENTRE.east(128);
-    private static final BlockPos COUNTER=WAREHOUSE.offset(0,1,17);
+    static final BlockPos COUNTER=WAREHOUSE.offset(0,1,17);
     static final BlockPos LINK=HouseRooms.REGISTER.east(3);
     static final BlockPos REGISTER=ARRIVAL.west(4);
     static final List<BlockPos> SCOPES=List.of(CENTRE.offset(-3,1,23),CENTRE.offset(3,1,23),
@@ -85,48 +85,52 @@ final class BoulCity {
     }
     static boolean visiting(ServerPlayer p,HouseData data) {
         var journey=data.visits.get(p.getUUID());
-        return journey!=null && journey.door()==null && (inside(p.blockPosition()) || inWarehouse(p.blockPosition()));
+        return journey!=null && journey.door()==null && (inside(p.blockPosition()) || inWarehouse(p.blockPosition())
+                || WardRooms.at(p.blockPosition())!=null);
     }
     static void move(ServerPlayer p,BlockPos pos,float yaw) {
-        p.teleportTo(p.serverLevel(),pos.getX()+.5,pos.getY(),pos.getZ()+.5,java.util.Set.of(),yaw,0);
+        var landing=HouseOfBoul.safe(p.serverLevel(),pos);
+        if (landing==null || !p.teleportTo(p.serverLevel(),landing.x,landing.y,landing.z,java.util.Set.of(),yaw,0)) return;
         p.setDeltaMovement(Vec3.ZERO);
         p.resetFallDistance();
     }
     static boolean use(ServerPlayer p,HouseData data,BlockPos pos) {
         var f=data.files.get(com.cybersicilian.exile_core.character.Characters.id(p));
-        if (f==null || !pos.closerToCenterThan(p.getEyePosition(),6)) return false;
+        if (!pos.closerToCenterThan(p.getEyePosition(),6)) return false;
+        if (visiting(p,data)) {
+            var room=WardRooms.at(p.blockPosition());
+            if (room!=null) {
+                WardRooms.use(p,data,room,pos);
+                return true;
+            }
+            if (TwistedArch.touches(ARCH,pos)) { HouseOfBoul.leave(p,data); return true; }
+            if (pos.equals(COUNTER)) {
+                WardRooms.enter(p,Ward.MARKET);
+                return true;
+            }
+        }
+        if (f==null) return false;
         if (pos.equals(LINK) && enabled(p.serverLevel())) {
             build(p.serverLevel());
             move(p,ARRIVAL,180);
             return true;
         }
         if (!visiting(p,data)) return false;
-        if (pos.equals(COUNTER)) {
-            move(p,Ward.MARKET.local(3,1,0),180);
-            return true;
-        }
         if (pos.equals(Ward.MARKET.sign(8))) {
-            warehouse(p.serverLevel());
-            move(p,COUNTER.north(2),180);
+            stores(p);
             return true;
         }
-        if (TwistedArch.touches(ARCH,pos)) { HouseOfBoul.leave(p,data); return true; }
         if (pos.equals(REGISTER)) {
-            HouseRooms.furnish(p.serverLevel(),data);
-            move(p,HouseRooms.EXIT.north(2),180);
-            HouseCases.arrive(p,data);
+            WardRooms.archive(p,data);
             return true;
         }
         if (SCOPES.contains(pos)) { WorldOrrery.inspect(p,pos); return true; }
         for (Ward w:Ward.values()) {
             if (pos.equals(w.desk())) {
-                if (w==Ward.LIBRARY) {
-                    HouseRooms.furnish(p.serverLevel(),data);
-                    move(p,HouseRooms.EXIT.north(2),180);
-                    HouseCases.arrive(p,data);
-                } else if (f.step==HouseRules.Step.FILED && !f.docket.done() && ward(f.docket.q)==w)
-                    HouseAssignments.enter(p,f.docket);
-                else HouseAssignments.read(p,w.name+"\n"+String.join("\n",w.signs));
+                var docket=HouseAssignments.docket(p,data);
+                if (p.isShiftKeyDown() && WardRooms.active(docket,w)) HouseAssignments.enter(p,docket);
+                else if (p.isShiftKeyDown() && w==Ward.LIBRARY) WardRooms.archive(p,data);
+                else WardRooms.enter(p,w);
                 return true;
             }
             for (int i=0;i<w.signs.size();i++) if (pos.equals(w.sign(i))) {
@@ -152,6 +156,13 @@ final class BoulCity {
             if (!visiting(p,data)) { BELLS.remove(p); continue; }
             long age=l.getGameTime()-arrival(p);
             if (inWarehouse(p.blockPosition())) continue;
+            var room=WardRooms.at(p.blockPosition());
+            if (room!=null) {
+                if (l.getGameTime()%20==0 && WardRooms.active(HouseAssignments.docket(p,data),room.ward))
+                    for (var stop:room.stops) if (stop.use()==WardPlan.Use.CASES)
+                        HouseAssignments.sparkle(p,room.base.offset(stop.at()));
+                continue;
+            }
             if (arrival(p)>=0 && strike(age))
                 p.playNotifySound(net.minecraft.sounds.SoundEvents.BELL_BLOCK,
                         net.minecraft.sounds.SoundSource.AMBIENT,.28F,.55F);
@@ -165,6 +176,10 @@ final class BoulCity {
         }
     }
 
+    static void stores(ServerPlayer p) {
+        warehouse(p.serverLevel());
+        move(p,COUNTER.north(2),180);
+    }
     private static void warehouse(ServerLevel l) {
         if (l.getBlockState(COUNTER).is(HouseFitting.DIRECTORY.block())) return;
         HouseRooms.hall(l,WAREHOUSE,14,19);
