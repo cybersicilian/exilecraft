@@ -22,20 +22,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -102,12 +98,9 @@ public final class OddJobsWaveSevenPerks {
             WRIT_KEY = "exile_forged_trade_writ",
             CARE_PACKAGE_KEY = "exile_gift_care_package",
             RIBBON_KEY = "exile_gift_ribbon",
-            KEEPSAKE_FROM_KEY = "exile_gift_keepsake_from",
-            DOGGY_BAG_KEY = "exile_freeload_doggy_bag";
+            KEEPSAKE_FROM_KEY = "exile_gift_keepsake_from";
 
-    private static final String DINE_DASH_DAY = "exile_dine_dash_day",
-            SOB_STORY_DAY = "exile_sob_story_day",
-            NEXT_STEW_DAY = "exile_next_day_stew_day",
+    private static final String NEXT_STEW_DAY = "exile_next_day_stew_day",
             HOST_VISITS_KEY = "exile_host_visits";
 
     private OddJobsWaveSevenPerks() {}
@@ -116,7 +109,6 @@ public final class OddJobsWaveSevenPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onItemUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onFinishUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onTarget);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onTick);
     }
@@ -257,22 +249,8 @@ public final class OddJobsWaveSevenPerks {
             return;
         }
 
-        // Freeloading: Sob Story & Dine and Dash on villagers/tavern keepers
+        // Hosting: visits at a resident
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            long day = level.getDayTime() / 24000L;
-            if (ExileSkills.has(p, SOB_STORY) && p.getPersistentData().getLong(SOB_STORY_DAY) != day) {
-                p.getPersistentData().putLong(SOB_STORY_DAY, day);
-                ItemStack loan = new ItemStack(Items.GOLD_NUGGET, 2);
-                if (!p.getInventory().add(loan)) p.drop(loan, false);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("freeloading"), 4.0, "sob_story:" + day);
-            }
-            if (ExileSkills.has(p, DINE_AND_DASH) && p.getPersistentData().getLong(DINE_DASH_DAY) != day) {
-                p.getPersistentData().putLong(DINE_DASH_DAY, day);
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1));
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("freeloading"), 5.0, "dine_and_dash:" + day);
-            }
             if (ExileSkills.has(p, WELCOME_MAT)) {
                 int visits = p.getPersistentData().getInt(HOST_VISITS_KEY) + 1;
                 p.getPersistentData().putInt(HOST_VISITS_KEY, visits);
@@ -304,18 +282,6 @@ public final class OddJobsWaveSevenPerks {
                     break;
                 }
                 return;
-            }
-            // Freeloading: Doggy Bag & Guilt Trip when interacting with a friend carrying food
-            if (ExileSkills.has(p, DOGGY_BAG) && friend.getMainHandItem().has(DataComponents.FOOD)) {
-                ItemStack portion = friend.getMainHandItem().copyWithCount(1);
-                CustomData.update(DataComponents.CUSTOM_DATA, portion, tag -> tag.putBoolean(DOGGY_BAG_KEY, true));
-                if (!p.getInventory().add(portion)) p.drop(portion, false);
-                Cue.done(level, friend.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("freeloading"), 4.0, "doggy_bag");
-            }
-            if (ExileSkills.has(p, GUILT_TRIP)) {
-                p.addEffect(new MobEffectInstance(MobEffects.SATURATION, 40, 0));
-                ExileXp.awardFirst(p, Skill.named("freeloading"), 5.0, "guilt_trip");
             }
         }
     }
@@ -358,20 +324,6 @@ public final class OddJobsWaveSevenPerks {
             if (ExileSkills.has(p, ARE_WE_THERE_YET)) {
                 Cue.done(level, p.blockPosition());
                 ExileXp.awardFirst(p, Skill.named("hitchhiking"), 4.0, "are_we_there_yet");
-            }
-        }
-    }
-
-    private static void onFinishUse(LivingEntityUseItemEvent.Finish event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ItemStack stack = event.getItem();
-        // Freeloading: Seconds — eating near a friend grants an extra saturation pulse
-        if (stack.has(DataComponents.FOOD) && ExileSkills.has(p, SECONDS)) {
-            boolean nearFriend = !p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(10.0),
-                    other -> other != p && other.isAlive()).isEmpty();
-            if (nearFriend) {
-                p.getFoodData().eat(2, 0.4f);
-                ExileXp.awardFirst(p, Skill.named("freeloading"), 4.0, "seconds:" + (p.serverLevel().getDayTime() / 24000L));
             }
         }
     }

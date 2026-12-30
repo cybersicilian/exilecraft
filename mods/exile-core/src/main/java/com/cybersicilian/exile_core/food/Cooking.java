@@ -95,6 +95,7 @@ public final class Cooking {
         FoodStacks.stampCooked(output, level, grade, cookLevel);
         CookingPerks.remedy(cook, output);   // Remedy Cook (#2421)
         Food food = FoodStacks.food(output);
+        if (level==cook.serverLevel()) TableSpread.extra(cook,output,food);
         FoodTier tier = food == null ? FoodTier.RAW : food.tier();
         FoodTable.Entry row = FoodTable.INSTANCE.entry(output.getItem());
         double xp = Cuisine.cookingXp(baseXp != null ? baseXp : row == null ? null : row.xp(), tier, ExileFood.CFG);

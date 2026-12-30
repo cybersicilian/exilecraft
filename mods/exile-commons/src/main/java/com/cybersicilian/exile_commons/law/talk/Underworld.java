@@ -20,7 +20,7 @@ import net.minecraft.world.item.Items;
  *   <li><b>Back Room</b> (65): the town's fence hides you; the watch looks away while you stay near, two minutes at most.</li>
  * </ul>
  */
-final class Underworld {
+public final class Underworld {
     static final String GUY = LawTalk.PREFIX + "know_a_guy", HIDE = LawTalk.PREFIX + "back_room";
     /** How near the tavern someone stands to keep it, and how long the pointed-to town shows on the card: a day. */
     static final double TAVERN_REACH = 12;
@@ -62,9 +62,13 @@ final class Underworld {
 
     /** Whoever stands at the town's tavern and isn't on the watch keeps it. */
     static boolean keepsTavern(Ask a) {
-        BlockPos tavern = a.town().tavern;
-        return tavern != null && !a.entity().isGuard()
-                && a.entity().blockPosition().distSqr(tavern) <= TAVERN_REACH * TAVERN_REACH;
+        return keepsTavern(a.town(),a.entity());
+    }
+
+    public static boolean keepsTavern(SettlementData.Town town,com.cybersicilian.exile_commons.world.TownspersonEntity resident) {
+        BlockPos tavern = town.tavern;
+        return tavern != null && !resident.isGuard()
+                && resident.blockPosition().distSqr(tavern) <= TAVERN_REACH * TAVERN_REACH;
     }
 
     static boolean isFence(Ask a) {

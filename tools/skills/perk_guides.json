@@ -1184,8 +1184,8 @@
   "how": "Pick up or hold food to smell spoilage or contamination. Check the tooltip for days remaining."
  },
  "eating.spread": {
-  "needs": "a dish and a table",
-  "how": "Set a dish on a table; everyone who eats from it gets its table effect."
+  "needs": "a fresh dish with a table effect and a table",
+  "how": "Crouch and use a dish with a table effect on a table. For five minutes each guest can use an empty hand to take a share."
  },
  "emberskin.flare": {
   "needs": "",
@@ -1421,11 +1421,11 @@
  },
  "falling.soft_target": {
   "needs": "",
-  "how": "Land on a mob and it takes the fall."
+  "how": "Aim for a vulnerable foe below you. If it takes no damage you still take the fall."
  },
  "falling.spring_heels": {
   "needs": "a bed, hay, wool or slime",
-  "how": "Land on a bed, hay bale, wool or slime to bounce most of the way back up."
+  "how": "Land upright on a bed, hay bale, wool or slime. Hold crouch to stay down."
  },
  "falling.walk_it_off": {
   "needs": "",
@@ -1493,11 +1493,11 @@
  },
  "fasting.break_fast": {
   "needs": "a meal",
-  "how": "Eat a meal after a day's fast to heal every limb."
+  "how": "Play a full day without eating, then eat. Skipping the night or logging out does not advance the fast."
  },
  "fasting.grumbling": {
   "needs": "",
-  "how": "Below a quarter of your calories, a townsperson within 8 blocks gives you bread, once a day."
+  "how": "Below a quarter of your calories, an awake townsperson who can see you within eight blocks offers bread once a day."
  },
  "fasting.hollow": {
   "needs": "",
@@ -1551,24 +1551,24 @@
   "how": "Fences buy stolen artifacts from you; they turn them away from anyone else."
  },
  "fermentation.blend": {
-  "needs": "two finished batches of one kind",
-  "how": "Mix two finished batches of one kind in a keg to carry both effects."
+  "needs": "two different wines or two keg drinks with distinct benefits",
+  "how": "Alt + Use · Hold one in each hand at a keg or fermentation barrel. Spend both for one drink with both benefits."
  },
  "fermentation.bottle_conditioning": {
-  "needs": "bottles",
-  "how": "Fill bottles from a batch and they keep improving on the shelf for a week."
+  "needs": "a finished drink with a timed benefit",
+  "how": "Take a finished drink from a keg or fermentation barrel by hand. Its timed benefits last 10% longer per day, up to 70%."
  },
  "fermentation.cellar_sense": {
-  "needs": "",
-  "how": "Look at a keg to see which room suits its ferment."
+  "needs": "a home or keg",
+  "how": "Alt + Use · Use an empty hand at home to compare rooms and recipes. At a keg, hold a sample to find a suitable vessel."
  },
  "fermentation.house_style": {
-  "needs": "",
-  "how": "Sell batches to a tavern and it asks for yours by name as a standing order."
+  "needs": "a tavern merchant and a drink you bottled",
+  "how": "Alt + Use · Sell your own drink to start a daily order. Return empty-handed to ask which drink the keeper wants."
  },
  "fermentation.skim": {
-  "needs": "a keg or wine barrel",
-  "how": "Right-click a spoiling keg to lift the batch out before it sours."
+  "needs": "an empty hand and a spoiling batch",
+  "how": "Alt + Use · Rescue a spoiling stack before it rots. Each stack gains one extra day, once."
  },
  "firemaking.bank_the_fire": {
   "needs": "a campfire",
@@ -1739,24 +1739,24 @@
   "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of beads, once; seen through, it is fraud."
  },
  "freeloading.dine_and_dash": {
-  "needs": "a tavern tab",
-  "how": "Walk out on a tavern tab, once a day."
+  "needs": "a tavern merchant",
+  "how": "Alt + Use · Open a tab or use this merchant’s tab, then leave the tavern within one minute before it is settled."
  },
  "freeloading.doggy_bag": {
-  "needs": "a friend's dish",
-  "how": "Take a portion of a friend's dish to go."
+  "needs": "an empty bowl and a party member’s spread",
+  "how": "Use an empty bowl at a party member’s spread. Packing a serving counts as taking it."
  },
  "freeloading.guilt_trip": {
-  "needs": "a friend cooking nearby",
-  "how": "Works by itself: a friend who cooks while you're near makes one more portion, for you."
+  "needs": "an empty bowl and a party cook",
+  "how": "Hold an empty bowl in sight of a party cook within six blocks. When a dish is ready the nearest waiting guest gets a portion."
  },
  "freeloading.seconds": {
-  "needs": "a friend's dish",
-  "how": "Eat twice from a friend's spread."
+  "needs": "a party member’s spread",
+  "how": "Use an empty hand twice on a party member’s spread while at least two servings remain."
  },
  "freeloading.sob_story": {
-  "needs": "a townsfolk who likes you",
-  "how": "Tell a townsfolk who likes you a sob story; they lend you beads you never repay."
+  "needs": "a friendly resident with two garnets",
+  "how": "Alt + Use · Ask for two garnet beads. Once a day, with no repayment."
  },
  "gardening.cutting": {
   "needs": "shears",
@@ -3498,8 +3498,8 @@
   "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 blocks."
  },
  "rummaging.pawn": {
-  "needs": "a tavern keeper",
-  "how": "Sell loot to any tavern keeper, no questions asked."
+  "needs": "loot and a tavern keeper",
+  "how": "Alt + Use · Sell one held item to a tavern keeper for gem beads, even if marked."
  },
  "running_away.distraction": {
   "needs": "an item",
@@ -4247,11 +4247,11 @@
  },
  "tax_evasion.bankruptcy": {
   "needs": "a guard",
-  "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
+  "how": "Ask a guard to clear this holding’s fines, bribe IOU and shop or tavern credit once per year. You become Suspect. Bank contracts remain due."
  },
  "tax_evasion.cash_only": {
   "needs": "",
-  "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
+  "how": "Sell to a fence. You keep the full price in hotbar beads. Overflow goes to your purse."
  },
  "tax_evasion.charitable_foundation": {
   "needs": "beads on the town's ledger",
@@ -4346,8 +4346,8 @@
   "how": "Throw two spears at once."
  },
  "tidying.assigned_seating": {
-  "needs": "a chest",
-  "how": "Name a chest for one item and that item goes nowhere else in your home."
+  "needs": "an item and a chest at home",
+  "how": "Alt + Use · Send this kind of item here at home. Repeat to release it."
  },
  "tidying.dust_off": {
   "needs": "a chest that holds the item's kind",
@@ -4358,8 +4358,8 @@
   "how": "Craft at home and it takes what it needs straight from nearby chests."
  },
  "tidying.matching_set": {
-  "needs": "chests of a kind standing together",
-  "how": "Place chests of a kind together and they sort as one."
+  "needs": "touching chests of one kind",
+  "how": "Alt + Use · Sort the whole row together."
  },
  "tidying.stocktake": {
   "needs": "",
@@ -6254,23 +6254,23 @@
  },
  "falling.tuck": {
   "needs": "",
-  "how": "Hold crouch while falling."
+  "how": "Crouch and fall straight down. If you know Breakfall, moving sideways while crouched favours a roll."
  },
  "falling.look_out_below": {
-  "needs": "",
-  "how": "Alt + Use · Shout to warn allies below."
+  "needs": "a fall of over two blocks and a party member below",
+  "how": "Alt + Use · Warn allies in your landing path. Crouching allies hold their ground."
  },
  "fasting.tighten_the_belt": {
-  "needs": "",
-  "how": "Alt + Use · Tighten your belt to quiet hunger for an hour."
+  "needs": "some calories left, below a quarter full",
+  "how": "Alt + Use · Tighten your belt to walk at full speed for one game hour. Eating ends it. Starvation still hurts."
  },
  "fasting.water_fast": {
-  "needs": "water",
-  "how": "Drink water while fasting."
+  "needs": "a water bottle and some calories left",
+  "how": "Drink water while hungry to quiet your stomach and travel at resting calorie cost for two minutes."
  },
  "freeloading.hover": {
-  "needs": "a cook",
-  "how": "Alt + Use · Ask for a taste."
+  "needs": "an awake cook or baker",
+  "how": "Alt + Use · Ask the cook for a taste. A cook offers one each day."
  },
  "freeloading.borrow_a_cup": {
   "needs": "a door with someone home",
@@ -6497,7 +6497,7 @@
   "how": "Alt + Use · Sweep loose items into one place."
  },
  "tidying.straighten": {
-  "needs": "a frame or sign",
+  "needs": "a crooked frame, painting or sign",
   "how": "Alt + Use · Square it up."
  },
  "undertaking.lay_out": {

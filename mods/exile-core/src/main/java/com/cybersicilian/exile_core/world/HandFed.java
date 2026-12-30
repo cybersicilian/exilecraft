@@ -59,6 +59,8 @@ public final class HandFed {
         }
         IItemHandler top = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
         ItemStack taken = take(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN), false, false);
+        if (!taken.isEmpty() && player instanceof net.minecraft.server.level.ServerPlayer server)
+            com.cybersicilian.exile_core.food.larder.CellarDrink.bottled(server,pos,taken);
         if (taken.isEmpty() && stir && !take(top, true, true).isEmpty()) {
             if (level instanceof ServerLevel server) Cue.stirred(server, pos);
             Beats.beat(player, WorkBeat.STIR, "kitchen");   // the body's beat (#2884)

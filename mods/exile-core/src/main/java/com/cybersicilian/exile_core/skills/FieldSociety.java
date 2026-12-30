@@ -120,8 +120,20 @@ public final class FieldSociety {
                 FieldSociety::summon);
         add("fencing.hand_sign", "a fence", "Signal for the back shelf.",
                 c -> speaker(c), c -> host.deal(c.p,c.mob,"fence"));
-        add("freeloading.hover", "a cook", "Ask for a taste.",
-                c -> speaker(c), c -> handout(c,true));
+        add("freeloading.hover", "an awake cook or baker", "Ask the cook for a taste. A cook offers one each day.",
+                c -> speaker(c) && !active(c.mob,"sample") && !host.story(c.p,c.mob,"sample").isEmpty(),
+                c -> {
+            if (!ready(c.mob,"sample",24000)) return false;
+            if (!host.deal(c.p,c.mob,"sample")) { state(c.mob).remove("sample"); return false; }
+            give(c.p,new ItemStack(Items.BREAD));
+            return true;
+        });
+        add("freeloading.sob_story", "a friendly resident with two garnets", "Ask for two garnet beads. Once a day, with no repayment.",
+                c -> speaker(c) && !active(c.p,"sobStory") && !host.story(c.p,c.mob,"sob").isEmpty(), c -> {
+            if (active(c.p,"sobStory") || !host.deal(c.p,c.mob,"sob")) return false;
+            start(c.p,"sobStory",24000);
+            return c.say("+"+Purse.format(2));
+        });
         add("freeloading.borrow_a_cup", "a door with someone home", "Knock for sugar or hold a bucket offhand for milk.",
                 c -> c.block && c.s.getBlock() instanceof DoorBlock, c -> FieldVisits.knock(c,false));
         add("gossip.did_you_hear", "a neighbour", "Exchange a named paper or news you heard for a different story.",
@@ -245,6 +257,21 @@ public final class FieldSociety {
         }
     }
 
+    /** Only the current character's trade tally or tavern tab. Bank contracts live separately. */
+    public static Optional<UUID> creditor(ServerPlayer p) {
+        var d=state(p);
+        return d.getLong("debt")>0 && d.hasUUID("creditor") ? Optional.of(d.getUUID("creditor")) : Optional.empty();
+    }
+
+    public static void discharge(ServerPlayer p,UUID resident) {
+        if (creditor(p).filter(resident::equals).isEmpty()) return;
+        var d=state(p);
+        var keeper=p.serverLevel().getEntity(resident);
+        if (!d.getBoolean("tab") && keeper!=null) state(keeper).remove("tally"+Characters.id(p));
+        for (String key:List.of("debt","creditor","leftCounter","onLoan","tab","grace","dashUntil","dashRoom",
+                "dashHost","dashWorld","dashDebt")) d.remove(key);
+    }
+
     static boolean borrow(PerkAction c,boolean drink) {
         if(c.data.getLong("debt")>0 || !(c.mob instanceof Merchant trader) || trader.getTradingPlayer()!=null) return false;
         for(var offer:trader.getOffers()) {
@@ -267,11 +294,6 @@ public final class FieldSociety {
             state(c.mob).putBoolean("met"+Characters.id(c.p),true); host.favour(c.p,c.mob,1);
         }
         return true;
-    }
-    static boolean handout(PerkAction c,boolean taste) {
-        for(Mob m:near(c.p,Mob.class,6)) if(town(m) && (!taste || kind(m).contains("cook") || tavern(c)) && ready(m,"sample",24000)) {
-            give(c.p,new ItemStack(taste?Items.BREAD:Items.SUGAR)); return true;
-        } return false;
     }
     static boolean guard(Mob m) { return kind(m).contains("guard") || m.getMainHandItem().is(ItemTags.SWORDS); }
     static boolean summon(PerkAction c) {
@@ -359,6 +381,7 @@ public final class FieldSociety {
         if(active(p,"arms") && near(p,ServerPlayer.class,2).stream().anyMatch(q->q.isSprinting() && Fellows.sameParty(p,q)) && hug(p,1)) d.remove("arms");
         if(active(p,"watchHome")) FieldVisits.observe(p);
         TavernPerks.morning(p,d);
+        TavernPerks.leave(p,d);
         if(d.getLong("debt")>0) {
             boolean tab = d.getBoolean("tab");
             Entity keeper = d.hasUUID("creditor") ? p.serverLevel().getEntity(d.getUUID("creditor")) : null;
@@ -369,7 +392,10 @@ public final class FieldSociety {
                     && !(FeatKit.feat(p,"borrower") && d.getString("onLoan").equals(name(p.getMainHandItem())));
             if (due && Purse.pay(p,d.getLong("debt"))) {
                 if (!tab) state(keeper).remove("tally"+Characters.id(p));
-                if (tab) p.displayClientMessage(Component.literal("Tab paid · " + Purse.format(d.getLong("debt"))), true);
+                if (tab) {
+                    d.remove("dashUntil");
+                    p.displayClientMessage(Component.literal("Tab paid · " + Purse.format(d.getLong("debt"))), true);
+                }
                 d.remove("debt");
                 d.remove("leftCounter");
             }

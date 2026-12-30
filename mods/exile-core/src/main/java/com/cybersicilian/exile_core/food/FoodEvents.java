@@ -16,6 +16,7 @@ import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.PaceTable;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.cybersicilian.exile_core.skills.RestPerks;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -28,7 +29,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -158,7 +158,7 @@ public final class FoodEvents {
 
     /** Baseline only. Work spends its own costs on top of this. */
     public static double burnPerSecond(ServerPlayer player, boolean exerting) {
-        return PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0));
+        return PaceTable.current().burn(REST_PER_SECOND * (exerting && !RestPerks.onWater(player) ? EXERTION : 1.0));
     }
 
     @SubscribeEvent
@@ -188,7 +188,7 @@ public final class FoodEvents {
         }
 
         setModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SLOW_ID,
-                -Cuisine.slowdown(data.calories().fraction(), ExileFood.CFG), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                RestPerks.steady(player) ? 0 : -Cuisine.slowdown(data.calories().fraction(), ExileFood.CFG), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         setModifier(player.getAttribute(Attributes.MAX_HEALTH), HEARTS_ID,
                 state.varietyHearts() * 2.0, AttributeModifier.Operation.ADD_VALUE);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());

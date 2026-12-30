@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.house.Buildings;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -24,6 +25,15 @@ final class TavernPerks {
     private TavernPerks() {}
 
     static void init() {
+        add(OddJobsWaveNinePerks.PAWN,"loot and a tavern keeper","Sell one held item to a tavern keeper for gem beads, even if marked.",
+                c -> FieldSociety.speaker(c) && !c.h.isEmpty() && !FieldSociety.host.story(c.p,c.mob,"pawn").isBlank(),
+                c -> {
+                    if (!FieldSociety.host.deal(c.p,c.mob,"pawn")) return false;
+                    ExileXp.awardFirst(c.p,Skill.named("rummaging"),5.0,"pawn");
+                    return true;
+                });
+        add("freeloading.dine_and_dash", "a tavern merchant", "Open a tab or use this merchant’s tab, then leave the tavern within one minute before it is settled.",
+                TavernPerks::canDash,TavernPerks::dash);
         add("carousing.on_the_house", "an empty hand and a tavern merchant", "Ask for a free mug. Each tavern serves you once per local day.",
                 c -> c.h.isEmpty() && counter(c) && !served(c, false), c -> {
                     if (served(c, true)) return false;
@@ -60,6 +70,47 @@ final class TavernPerks {
         start(c.p, "grace", 200);
         give(c.p, OddJobsWaveFivePerks.makeTavernMug());
         return c.say("Tab · " + Purse.format(2));
+    }
+
+    private static boolean canDash(PerkAction c) {
+        if (!counter(c) || active(c.p,"dashDay") || active(c.p,"dashUntil")) return false;
+        return c.data.getLong("debt")==0 || c.data.getBoolean("tab") && c.data.hasUUID("creditor")
+                && c.data.getUUID("creditor").equals(c.mob.getUUID());
+    }
+
+    private static boolean dash(PerkAction c) {
+        if (!canDash(c)) return false;
+        var room=venue(c);
+        if (room==null || c.data.getLong("debt")==0 && !tab(c)) return false;
+        c.data.putLong("dashRoom",room.key());
+        c.data.putLong("dashDebt",c.data.getLong("debt"));
+        c.data.putUUID("dashHost",c.mob.getUUID());
+        c.data.putString("dashWorld",c.l.dimension().location().toString());
+        start(c.p,"dashUntil",1200);
+        return c.say("Leave before the tab is paid");
+    }
+
+    /** A different character, creditor, loan or dimension cannot spend this opportunity. */
+    static void leave(ServerPlayer p,CompoundTag d) {
+        if (!d.contains("dashUntil")) return;
+        if (!active(p,"dashUntil") || !p.isAlive() || p.isSpectator() || !has(p,OddJobsWaveSevenPerks.DINE_AND_DASH)
+                || !d.getBoolean("tab") || d.getLong("debt")<=0 || d.getLong("debt")!=d.getLong("dashDebt")
+                || !d.hasUUID("creditor") || !d.hasUUID("dashHost") || !d.getUUID("creditor").equals(d.getUUID("dashHost"))
+                || !p.level().dimension().location().toString().equals(d.getString("dashWorld"))) {
+            d.remove("dashUntil");
+            return;
+        }
+        if (!(p.serverLevel().getEntity(d.getUUID("creditor")) instanceof Mob keeper)
+                || !keeper.isAlive() || p.distanceToSqr(keeper)>64*64 || p.distanceToSqr(keeper)<9) return;
+        if (Buildings.venue(p,"tavern").filter(room -> room.key()==d.getLong("dashRoom")).isPresent()) return;
+        if (!ready(p,"dashDay",24000)) return;
+        long skipped=d.getLong("debt");
+        d.remove("debt");
+        d.remove("tab");
+        d.remove("creditor");
+        d.remove("dashUntil");
+        p.displayClientMessage(Component.literal("Tab skipped · "+Purse.format(skipped)),true);
+        ExileXp.awardFirst(p,Skill.named("freeloading"),5.0,"dine_and_dash:"+p.level().getGameTime()/24000);
     }
 
     private static boolean served(PerkAction c, boolean take) {

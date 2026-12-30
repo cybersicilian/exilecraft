@@ -177,11 +177,13 @@ public final class ShopValues {
         Optional<Fence> fence = fenceOf(player, m);
         if (fence.isPresent()) {
             long got = ShopPrice.marked(stack) ? lifted(player, fence.get().sell(player, stack)) : fence.get().sell(player, stack);
+            boolean inHand = got > 0 && ExileSkills.has(player,"tax_evasion.cash_only");
             if (got == 0 && !ShopPrice.marked(stack)) {
                 got = com.cybersicilian.exile_core.skills.TradePerks.fallbackQuote(player, stack).map(Quote::copper).orElse(0L);
                 if (got > 0) stack.setCount(0);
             }
-            Purse.add(player, got);
+            if (inHand) Purse.payInHand(player,got);
+            else Purse.add(player, got);
             com.cybersicilian.exile_core.skills.MarketBook.sold(player,beforeSale,stack,got);
             return got;
         }

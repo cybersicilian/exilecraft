@@ -127,7 +127,10 @@ public final class WrittenFeatVerbs {
                 return;
             }
             if (exempt) Stamina.restore(p, Stamina.ROLL_COST);
-            else reserve.eat(f.calories());
+            else {
+                reserve.eat(f.calories());
+                com.cybersicilian.exile_core.skills.RestPerks.ate(p);
+            }
             FlawVerbs.rememberBite(p, held);
             Item item = held.getItem();
             if (!p.getAbilities().instabuild) held.shrink(1);

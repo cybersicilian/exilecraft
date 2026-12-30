@@ -426,6 +426,8 @@ public final class RecipeRack {
         if (station.equals(StationKind.GRAND_ASSEMBLY_TABLE.id()) && level instanceof net.minecraft.server.level.ServerLevel server)
             ServiceWork.shelves(server, pos, reach, places);
         places.addAll(StationRooms.shelves(level, pos));   // a shop's or study's shelves, however far along the room (#1187, #1185)
+        // A home chest can supply a card even when the station's ordinary reach is shorter.
+        com.cybersicilian.exile_core.skills.HomeChests.supply(player, pos, places, out);
         Set<BlockPos> skip = new HashSet<>();
         for (BlockPos at : places) {
             if (skip.contains(at)) continue;

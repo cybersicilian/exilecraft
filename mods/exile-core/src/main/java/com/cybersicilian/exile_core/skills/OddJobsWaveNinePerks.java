@@ -311,7 +311,7 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-        // Property: Show Round, Rent Holiday, Notice; Rummaging: Pawn on villagers
+        // Property: Show Round, Rent Holiday, Notice
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
             if (ExileSkills.has(p, SHOW_ROUND)) {
                 v.getNavigation().moveTo(p, 1.0);
@@ -324,16 +324,6 @@ public final class OddJobsWaveNinePerks {
             }
             if (ExileSkills.has(p, NOTICE)) {
                 ExileXp.awardFirst(p, Skill.named("property"), 5.0, "notice");
-            }
-            if (ExileSkills.has(p, PAWN) && !held.isEmpty()) {
-                held.shrink(1);
-                ItemStack coin = new ItemStack(Items.GOLD_NUGGET, 2);
-                if (!p.getInventory().add(coin)) p.drop(coin, false);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("rummaging"), 5.0, "pawn");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
             }
         }
     }

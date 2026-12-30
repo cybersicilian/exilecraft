@@ -9,27 +9,17 @@ import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -74,13 +64,8 @@ final class FieldMovement {
             push(c.p,side.scale(.65));
             return true;
         });
-        add("falling.look_out_below", "", "Shout to warn allies below.",
-                c -> c.p.fallDistance>2, c -> {
-            sound(c.p,SoundEvents.GOAT_SCREAMING_AMBIENT,1);
-            for(var ally:near(c.p,ServerPlayer.class,12)) if(ally.getY()<c.p.getY() && Fellows.sameParty(c.p,ally))
-                push(ally,c.p.getLookAngle().cross(new Vec3(0,1,0)).normalize().scale(.5));
-            return true;
-        });
+        add("falling.look_out_below", "a fall of over two blocks and a party member below", "Warn allies in your landing path. Crouching allies hold their ground.",
+                c -> c.p.fallDistance>2 && !below(c.p).isEmpty(), FieldMovement::warn);
         add("gliding.wind_sock", "dust or sand", "Scatter dust to reveal rising air.",
                 c -> c.hand(".*dust|sand|redstone"), c -> {
             c.h.shrink(1);
@@ -135,6 +120,33 @@ final class FieldMovement {
         add("watchkeeping.shade_the_lantern", "a lantern", "Shade it to see in the dark.",
                 c -> c.hand(".*lantern") && LocalSky.nightAt(c.l,c.p.blockPosition()), c -> { fx(c.p,MobEffects.NIGHT_VISION,600); return true; });
     }
+    private static List<ServerPlayer> below(ServerPlayer p) {
+        return near(p,ServerPlayer.class,12).stream().filter(a -> a.getY()<p.getY()
+                && a.position().subtract(p.position()).horizontalDistanceSqr()<=2.25
+                && Fellows.sameParty(p,a) && p.hasLineOfSight(a)).toList();
+    }
+
+    private static boolean warn(PerkAction c) {
+        var allies=below(c.p);
+        if (c.p.fallDistance<=2 || allies.isEmpty()) return false;
+        sound(c.p,SoundEvents.GOAT_SCREAMING_AMBIENT,1);
+        for (var ally : allies) {
+            Cue.mark(ally,c.p.blockPosition());
+            if (ally.isShiftKeyDown() || !ally.onGround() || ally.isPassenger() || ally.isSleeping()) continue;
+            var side=c.p.getDirection().getClockWise();
+            for (var direction : List.of(side,side.getOpposite())) {
+                var at=ally.blockPosition().relative(direction);
+                if (!c.l.hasChunkAt(at) || !c.l.getWorldBorder().isWithinBounds(at) || !TrapSurvey.safe(c.l,at)) continue;
+                Vec3 step=at.getBottomCenter().subtract(ally.position()).multiply(1,0,1);
+                if (at.getBottomCenter().subtract(c.p.position()).horizontalDistanceSqr()<1
+                        || !c.l.noCollision(ally,ally.getBoundingBox().expandTowards(step))) continue;
+                push(ally,step.scale(.45));
+                break;
+            }
+        }
+        return true;
+    }
+
     static Vec3 wind(ServerLevel l) {
         double angle=l.getGameTime()/2400.0;
         return new Vec3(Math.sin(angle),0,Math.cos(angle)).scale(l.isRaining()?4:2);

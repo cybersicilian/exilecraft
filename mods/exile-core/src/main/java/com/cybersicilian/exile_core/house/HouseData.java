@@ -95,6 +95,7 @@ public final class HouseData extends SavedData {
         public List<Room> rooms = List.of();
         /** A room they rent ({@link Leases}), the first of {@link #rooms}: the building isn't theirs, only that room. */
         public boolean lodging;
+        final Map<String, BlockPos> seats = new HashMap<>();
         /** Front doors, packed as in {@link Room#plan}. */
         public int[] frontDoors = new int[0];
         /** What a Realtor made of its rooms, newest last. */
@@ -142,6 +143,11 @@ public final class HouseData extends SavedData {
             t.putIntArray("bounds", bounds);
             t.putIntArray("front", frontDoors);
             if (lodging) t.putBoolean("lodging", true);
+            if (!seats.isEmpty()) {
+                CompoundTag saved = new CompoundTag();
+                seats.forEach((key, pos) -> saved.putLong(key, pos.asLong()));
+                t.put("seats", saved);
+            }
             ListTag r = new ListTag();
             rooms.forEach(room -> r.add(room.save()));
             t.put("rooms", r);
@@ -159,6 +165,9 @@ public final class HouseData extends SavedData {
             h.bounds = t.getIntArray("bounds");
             h.frontDoors = t.getIntArray("front");
             h.lodging = t.getBoolean("lodging");
+            CompoundTag saved = t.getCompound("seats");
+            for (String key : saved.getAllKeys())
+                if (saved.contains(key, Tag.TAG_LONG)) h.seats.put(key, BlockPos.of(saved.getLong(key)));
             List<Room> rooms = new ArrayList<>();
             ListTag r = t.getList("rooms", Tag.TAG_COMPOUND);
             for (int i = 0; i < r.size(); i++) rooms.add(Room.load(r.getCompound(i)));

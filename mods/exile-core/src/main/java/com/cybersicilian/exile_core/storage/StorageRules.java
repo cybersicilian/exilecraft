@@ -55,7 +55,8 @@ public final class StorageRules {
 
     /** The chest and barrel {@code canPlaceItem} hooks: false when the rule refuses the stack here. */
     public static boolean refuses(Container c, ItemStack stack) {
-        return StorageConfig.itemsOnly() && isPlaceable(stack) && isItemsOnly(c);
+        return StorageConfig.itemsOnly() && isPlaceable(stack) && isItemsOnly(c)
+                || com.cybersicilian.exile_core.house.ChestSeats.refuses(c, stack);
     }
 
     /** A replacement can differ in wear, but must keep the selected seed line, name and other properties. */
@@ -80,9 +81,10 @@ public final class StorageRules {
         if (c instanceof StorageBoxBlockEntity box) return !box.canPlaceItem(slot.getContainerSlot(), stack);
         // A Work Crate takes blocks too, but only while it stands against a station (docs/station-work.md).
         if (c instanceof com.cybersicilian.exile_core.work.WorkCrateBlockEntity crate) return !crate.canPlaceItem(slot.getContainerSlot(), stack);
+        // Route item reservations through the same physical half as a hopper or a sort.
+        if (c instanceof CompoundContainer || c instanceof net.minecraft.world.level.block.entity.ChestBlockEntity)
+            return !c.canPlaceItem(slot.getContainerSlot(), stack);
         if (!StorageConfig.itemsOnly() || !isPlaceable(stack)) return false;
-        // A double chest delegates canPlaceItem to its halves, which the chest hook answers.
-        if (c instanceof CompoundContainer) return !c.canPlaceItem(slot.getContainerSlot(), stack);
         return isItemsOnly(c);
     }
 }

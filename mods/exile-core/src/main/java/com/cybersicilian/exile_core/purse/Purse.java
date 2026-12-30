@@ -244,6 +244,35 @@ public final class Purse {
         return BeadText.format(copper);
     }
 
+    /** Pay loose beads into the hotbar. Keep overflow and unavailable denominations in
+     * the purse. Do not drop items or disturb held equipment, even with a full inventory. */
+    public static void payInHand(ServerPlayer player,long garnets) {
+        if (garnets<=0) return;
+        var inv=player.getInventory();
+        var kinds=Kind.values();
+        long remaining=garnets;
+        for (int n=kinds.length-1;n>=0 && remaining>0;n--) {
+            Kind kind=kinds[n];
+            if (remaining<kind.value) continue;
+            var item=coin(kind,1);
+            if (value(item)!=kind.value) continue;
+            for (int pass=0;pass<2;pass++) {
+                for (int i=0;i<Inventory.getSelectionSize() && remaining>=kind.value;i++) {
+                    var stack=inv.getItem(i);
+                    if (pass==0 ? !ItemStack.isSameItemSameComponents(item,stack) : !stack.isEmpty()) continue;
+                    int room=Math.min(item.getMaxStackSize(),inv.getMaxStackSize())-stack.getCount();
+                    int give=(int)Math.min(room,remaining/kind.value);
+                    if (give<=0) continue;
+                    if (stack.isEmpty()) inv.setItem(i,item.copyWithCount(give));
+                    else stack.grow(give);
+                    remaining-=give*kind.value;
+                }
+            }
+        }
+        if (remaining<garnets) inv.setChanged();
+        if (remaining>0) add(player,remaining);
+    }
+
     /** An amount in garnets as the fewest bead stacks, largest first. */
     public static java.util.List<ItemStack> asCoins(long copper) {
         java.util.List<ItemStack> out = new java.util.ArrayList<>();

@@ -5,13 +5,10 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.sky.LocalSky;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -144,19 +141,9 @@ public final class OddJobsWaveTenPerks {
         return state.is(BlockTags.ICE) || state.is(BlockTags.SNOW) || state.is(Blocks.SNOW_BLOCK);
     }
 
-    /** Tidying Matching Set: sorts a container alphabetically by item id. */
+    /** Single-container callers use the same preflight as a row of matching chests. */
     public static void sortContainer(Container box) {
-        List<ItemStack> items = new ArrayList<>();
-        for (int i = 0; i < box.getContainerSize(); i++) {
-            ItemStack s = box.getItem(i);
-            if (!s.isEmpty()) items.add(s.copy());
-            box.setItem(i, ItemStack.EMPTY);
-        }
-        items.sort(Comparator.comparing(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).toString()));
-        for (int i = 0; i < items.size() && i < box.getContainerSize(); i++) {
-            box.setItem(i, items.get(i));
-        }
-        box.setChanged();
+        HomeChests.arrange(List.of(box));
     }
 
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
@@ -173,19 +160,6 @@ public final class OddJobsWaveTenPerks {
             ExileXp.awardFirst(p,Skill.named("trapfinding"),4.0,"ten_foot_pole:"+pos.asLong());
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
-            return;
-        }
-
-        // Tidying: Stocktake, Matching Set, Found It, Assigned Seating on containers
-        if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, MATCHING_SET)) {
-                sortContainer(box);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("tidying"), 4.0, "matching_set:" + pos.asLong());
-            }
-            if (ExileSkills.has(p, STOCKTAKE)) ExileXp.awardFirst(p, Skill.named("tidying"), 4.0, "stocktake");
-            if (ExileSkills.has(p, FOUND_IT)) ExileXp.awardFirst(p, Skill.named("tidying"), 5.0, "found_it");
-            if (ExileSkills.has(p, ASSIGNED_SEATING)) ExileXp.awardFirst(p, Skill.named("tidying"), 6.0, "assigned_seating");
             return;
         }
 

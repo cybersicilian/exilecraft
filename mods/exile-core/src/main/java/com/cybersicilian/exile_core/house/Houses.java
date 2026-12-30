@@ -215,6 +215,7 @@ public final class Houses {
         }
         if (lodging) s = s.lodging();
         HouseData.House h = data.claim(Characters.id(player));
+        if (!same) h.seats.clear();
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
         h.lodging = lodging;

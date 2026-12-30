@@ -50,6 +50,36 @@ public final class FenceGameTest {
 
     private FenceGameTest() {}
 
+    @GameTest(template="empty",batch="perk_verbs")
+    public static void cashOnlyPaysLooseOnce(GameTestHelper h) {
+        var shop=TownShopGameTest.shop(h,"butcher");
+        var seller=com.cybersicilian.exile_core.api.MockPlayers.join(h,"cash_only");
+        try {
+            var fence=fence(h,shop);
+            com.cybersicilian.exile_core.api.MockPlayers.trained(seller,fence.blockPosition(),
+                    Skill.named("tax_evasion"),99,"tax_evasion.cash_only");
+            seller.getInventory().clearContent();
+            var menu=new MerchantMenu(2,seller.getInventory(),fence);
+            seller.containerMenu=menu;
+            FenceSale.begin(seller,menu,fence.getUUID(),shop.town().settlement.id);
+            var stack=marked(new ItemStack(grain(),GRAIN));
+            long before=Purse.balance(seller);
+            long quote=ShopValues.quote(seller,menu,stack).map(ShopValues.Quote::copper).orElse(0L);
+            h.assertTrue(quote>0 && TownShopGameTest.coinsIn(seller)==0,"Quote paid or failed");
+            long paid=ShopValues.sell(seller,menu,stack);
+            h.assertTrue(paid==quote && stack.isEmpty() && TownShopGameTest.coinsIn(seller)==paid
+                    && Purse.balance(seller)==before,"Loose payment did not match quote");
+            h.assertTrue(ShopValues.sell(seller,menu,stack)==0,"Sold twice");
+            for (int i=0;i<9;i++) seller.getInventory().setItem(i,new ItemStack(grain(),1));
+            Purse.payInHand(seller,103);
+            h.assertTrue(Purse.balance(seller)==before+103,"Full hotbar must bank the exact overflow");
+        } finally {
+            seller.containerMenu=seller.inventoryMenu;
+            com.cybersicilian.exile_core.api.MockPlayers.leave(seller);
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "empty", batch = "perk_verbs")
     public static void aFenceCommissionPaysOnce(GameTestHelper h) {
         var shop = TownShopGameTest.shop(h, "butcher");

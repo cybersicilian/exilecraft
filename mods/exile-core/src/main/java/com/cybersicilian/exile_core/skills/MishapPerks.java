@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.particles.ParticleTypes;
@@ -118,12 +117,11 @@ public final class MishapPerks {
             return;
         }
         if (!ExileSkills.has(p, SOFT_TARGET)) return;
-        List<LivingEntity> under = p.level().getEntitiesOfClass(LivingEntity.class,
-                p.getBoundingBox().expandTowards(0, -0.6, 0), le -> le != p && le.isAlive());
-        if (under.isEmpty()) return;
+        var under = p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().expandTowards(0,-0.6,0),
+                m -> m.getY()<p.getY() && foe(p,m)).stream()
+                .min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         float damage = (e.getDistance() - SAFE_FALL) * e.getDamageMultiplier();
-        under.get(0).hurt(p.damageSources().playerAttack(p), damage);
-        e.setCanceled(true);
+        if (under!=null && damage>0 && under.hurt(p.damageSources().playerAttack(p),damage)) e.setCanceled(true);
     }
 
     /** A shallow nine-block impact bowl in exposed terrain, using normal player breaking and claim checks. */

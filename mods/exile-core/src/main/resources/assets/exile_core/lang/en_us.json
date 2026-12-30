@@ -12200,6 +12200,7 @@
   "exile_core.ponder.skill_stargazing.header": "Stargazing",
   "exile_core.ponder.skill_stargazing.text_1": "Earn Stargazing XP for looking at the night sky through a spyglass.",
   "exile_core.ponder.skill_stargazing.text_2": "At level 20: Tell the Time: one look at the sky gives you the exact hour.",
+  "exile_core.tidying.stock": "At Home · %s × %s",
   "exile_core.stargazing.calendar.note": "The moon, tonight on: %s",
   "exile_core.ponder.skill_storm_chasing.header": "Storm Chasing",
   "exile_core.ponder.skill_storm_chasing.text_1": "Earn Storm Chasing XP for standing out in thunderstorms, more for lightning close by.",

@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -100,8 +99,6 @@ public final class OddJobsWaveSixPerks {
             PINNED_KEY = "exile_curating_pinned",
             LOANED_FROM_KEY = "exile_curating_loaned_from",
             BLENDED_KEY = "exile_ferment_blended",
-            CONDITIONED_DAY_KEY = "exile_ferment_bottled_day",
-            HOUSE_STYLE_KEY = "exile_ferment_house_style",
             CAKE_FILE_KEY = "exile_cake_file";
     private static final String BAKER = "exile_cake_baker", PARTY = "exile_cake_party";
 
@@ -229,50 +226,6 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Fermentation: Skim / Cellar Sense / Bottle Conditioning / Blend / House Style on kegs/barrels
-        if (p.isSecondaryUseActive() && isFermentBlock(state)) {
-            if (ExileSkills.has(p, SKIM) && held.isEmpty()) {
-                level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.7f, 1.3f);
-                level.sendParticles(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.2, 0.2, 0.2, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 4.0, "skim:" + (level.getDayTime() / 24000L));
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, CELLAR_SENSE) && !level.canSeeSky(pos.above())) {
-                level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 10, 0.4, 0.3, 0.4, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 4.0, "cellar_sense");
-            }
-            if (ExileSkills.has(p, BOTTLE_CONDITIONING) && (held.is(Items.GLASS_BOTTLE) || held.is(Items.POTION) || held.is(Items.HONEY_BOTTLE))) {
-                long day = level.getDayTime() / 24000L;
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putLong(CONDITIONED_DAY_KEY, day));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 5.0, "bottle_conditioning:" + day);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, BLEND) && !held.isEmpty() && !p.getOffhandItem().isEmpty()) {
-                String offId = BuiltInRegistries.ITEM.getKey(p.getOffhandItem().getItem()).toString();
-                markBlended(held, offId);
-                p.getOffhandItem().shrink(1);
-                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.1f);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 6.0, "blend");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, HOUSE_STYLE) && !held.isEmpty()) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putString(HOUSE_STYLE_KEY, p.getScoreboardName()));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 7.0, "house_style");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-            }
-        }
     }
 
     private static void onBlockBreak(BlockEvent.BreakEvent event) {

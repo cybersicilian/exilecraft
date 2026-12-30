@@ -85,8 +85,8 @@
           "name": "Pawn",
           "text": "any tavern keeper buys loot, no questions asked",
           "level": 65,
-          "needs": "a tavern keeper",
-          "how": "Sell loot to any tavern keeper, no questions asked."
+          "needs": "loot and a tavern keeper",
+          "how": "Alt + Use · Sell one held item to a tavern keeper for gem beads, even if marked."
         },
         {
           "id": "jackpot",
