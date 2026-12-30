@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 18:46 MST, by codex-mcp-client: #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 18:58 MST, by codex-mcp-client: #3709 Public ZIP replay matched 638,527 files across 418 active jars and reduced retained heap by 65 MiB. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -128,7 +128,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Archive indexes](docs/compact-archives.md#read-only-archive-indexes), [model and state trials](docs/state-memory.md) off.
+**2026-12-29 · #3709** · [Read-only model archives](docs/compact-archives.md#public-zip-interfaces), [state and model trials](docs/state-memory.md) off.
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -515,6 +515,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 18:58 MST** · codex-mcp-client · `h-b2d8e3` — #3709 Public ZIP replay matched 638,527 files across 418 active jars and reduced retained heap by 65 MiB. **Next:** Check cold mounts, loader integration, physical memory and frame times after #3750.
 - **2026-12-29 18:46 MST** · codex-mcp-client · `h-0e2aed` — #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. **Next:** Verify corrected previews against real trades in the combined client, including storage and local orders; keep #3829 open.
 - **2026-12-29 18:45 MST** · codex-mcp-client · `h-e949a3` — #3821 Dusk instruments cover 92 plans. **Next:** Pair after .9 for play, ports, audio and Tinkers.
 - **2026-12-29 18:29 MST** · codex-mcp-client · `h-8b2a8d` — #3709 tested 418 published .8 jar indexes. **Next:** Check supported read-only loader integration.

@@ -305,6 +305,103 @@ of finding resources. It leaves model contents and class loading order
 untouched in the design. Do not subtract the isolated results from the
 Mac gameplay baseline.
 
+## Public ZIP Interfaces
+
+The second private #3709 prototype changes one mount site in the pinned
+SecureJarHandler 3.0.8. The new code uses public Java APIs without
+modifying the JDK, opening its ZIP module or changing any mod archive.
+The original loader still needs its existing method-handle access.
+
+The outer union still resolves overlays, filters and paths. After Java's
+normal ZIP mount succeeds, the trial walks the mounted tree once, keeps
+the order and timestamps, and stores each filename component in a single
+string with offsets and parent indexes. Hash hits compare every component.
+A subtree limit skips descendants when listing a directory. The original
+filesystem closes only after the trial has constructed the replacement.
+A ZipFile reads the entry data. The trial uses a read-only seekable byte
+channel per opened file, like the original in-memory read path.
+
+Only the exact 418 active inputs in the previous replay could participate.
+The patch accepted 404 jars. Thirteen had fewer than 32 central directory
+entries. Ars Nouveau 5.13.5 had six copies each of LICENSE.txt and
+NOTICE.txt under META-INF. It retained the original path because the
+number of distinct explicit entries did not match the archive. Nested
+and other non-default filesystem paths, unlisted files and changed file
+metadata do not qualify.
+
+### Reducing Lookup Work
+
+The first version parsed paths twice. It saved about 65 MiB of heap but
+raised allocation for 55,352 successful existence checks from 25.64 MiB
+to 61.13 MiB. The revised patch also changes the union's backing path
+lookup. It attaches the normalized path's existing components to the
+private mount and reuses the already formatted name. A directory child
+gets a new array. On the pinned UnionPath, getName and getFileName write
+to fresh arrays. The original component array is not changed.
+
+The first version matched the full byte digest through the outer union.
+The revised version passed an independent JarContents check across all
+418 archives. All 16,911 per-archive package entries and 275 service
+records matched. The test sampled a class in 403 jars, a model in 257
+and a nested archive in 72. It compared selected resources and nested
+entry counts. Six archives contained signature metadata. The experiment
+does not establish signature verification in a running mod loader.
+
+Additional fixture checks covered four simultaneous readers, overlay
+priority, filtered directory enumeration, version-specific selection,
+Unicode names, colliding hash codes, empty and implicit directories,
+a direct buffer seek, rejected directory creation and two bypasses.
+A jar outside the input list and one with a repeated path separator
+kept their original mounts.
+
+### Cost of the Public Interface
+
+The final traversal matched the original loader's order and bytes for
+638,527 files (2,794,626,026 bytes), including 138,149 classes and
+138,610 model JSON files. All 55,767 directories matched. The content
+digest starts with f1cb2b8bbc6ae7e3 and the metadata digest starts with
+50ef72ad3941b990. Compare implicit directory timestamps relative to their
+own mount. Every benchmark went from five to 423 descriptors and back.
+
+Each row averages two fresh JVMs per policy after traversal. The process
+columns are absolute macOS physical footprints in MiB. Heap is the
+increase in used heap after collection relative to that JVM's warmup.
+
+Heap limits | Stock heap | Trial heap | Stock process | Trial process
+--- | ---: | ---: | ---: | ---:
+96–480 MiB | 200.69 | 135.62 | 448.84 | 353.65
+480 MiB fixed | 200.72 | 135.85 | 518.64 | 522.31
+
+With flexible commitment the process used 93.77 and 96.63 MiB less.
+Growth from each warmed baseline fell by 108.27 and 111.45 MiB because
+the trial started about 15 MiB higher. With fixed commitment the process
+used **2.27 and 5.06 MiB more**. Right after mounting the fixed-heap
+trial was already 253–255 MiB higher than stock. The 65 MiB reduction
+in retained heap did not reliably reduce physical memory.
+
+The cost comes early. Building the additional index raised main-thread
+mount CPU from 0.51–0.65 s to 2.31–2.49 s and cumulative allocation from
+215 to 1,128 MiB. Traversal and sampling then took 1.84–2.00 s versus
+2.79–4.17 s and allocated 1,399 versus 1,600 MiB. Existence checks on
+55,352 prepared paths allocated 15.76 MiB versus 25.64 MiB. Regular
+file checks allocated 19.85 versus 41.53 MiB. These are cumulative
+allocations, not additional retained savings. The full scan need not
+occur during a normal launch.
+
+Keep the patch private. The next useful comparison would build the
+compact index once per unchanged archive and measure cold and repeated
+launches separately. Verify invalidation, file replacement, signed
+reads and module loading through the real loader before considering
+deployment. Compare frame times, reload, physical footprint and GC in
+play after #3750. This experiment only changes how the loader finds
+classes and models. It neither defers class initialization nor changes
+baked geometry. Its savings overlap the earlier ZIP experiment.
+
+Trial sources, checks and pinned input references are in
+work/zippublic/evidence.zip. Run `python3 -B verify.py` in a fresh
+extraction. REPLAY describes the isolated runs. No release defaults
+or content changed.
+
 ## Combined build checks
 
 Rebuild both exile-earlywindow and exile-core. Check both profiles for the startup line
