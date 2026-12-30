@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 20:21 MST, by codex-mcp-client: #3709 .9 mixed registry supplier replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 20:33 MST, by codex-mcp-client: Manufacturing #3827 passed all 15 source rows through 6ea9c7a0e5. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Three Scales of Play](docs/plans/three-scales.md)** · Local `f92998549f` and `fd4118ed21` follow the pinned .9 cut. The Command Post now plans streets, reserves draft lots and directs citizen construction. Supply orders, jobs, reserves and the Survey Desk Council share the local accounts. 202 targeted Java tests, three finance and works checks, two native restart tests and nine offline plan classifications passed. No Gradle build or launch. Use matched Command protocol 11 and provider for #3833 and #3828.
 
-**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · Fourteen recipe families and Joinery share fitted recipes and finite shop stock. Run `python3 -B tools/progression/check_manufacturing.py` with local pins. The combined settlement, Ledger and assembly checks stay with #3798.
+**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · All 15 families passed the source replay through `6ea9c7a0e5`. Published .9 lacks the hook and hanging sign fix in `528fc57056` and the later finishes. Check the next pack with `pack/tools/verify_manufacturing.py`.
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
@@ -160,7 +160,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Blocked, M, #3833 — In a paired build after .9, follow one draft through a paid citizen build and room survey.
 - Blocked, M, #3828 — In that build, follow one workshop shortage from an Export Post through a seasonal ruling.
 
-- Blocked, M, #3827 — Run AssemblyGameTest and ManufacturingGameTest, buy a casement, fulfil an order and recheck shelves after dawn in #3798.
+- Blocked, M, #3827 — Run AssemblyGameTest and ManufacturingGameTest in the next combined build. Verify stock across dawn and reload.
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
@@ -314,7 +314,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Confirm drafts, permissions, loaded citizen work, shared stock, reload and away growth. Start with StampGameTest.
 - [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify Export Post sales, Trade, survey desks and one recorded ruling. See [Three Scales of Play](docs/plans/three-scales.md).
 
-- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) — [Making, Buying and Manufacturing](docs/progression/manufacturing.md) covers the hand, powered, market and recovery checks. Verify loaded variants and local and linked stock through a real restock in #3798.
+- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) — [Source results and package differences](https://github.com/cybersicilian/exilecraft/issues/3827#issuecomment-8208723395). Buy the door and casement parts, check the Ledger, run a driven line and track a paid restock and shipment using the [settlement checklist](docs/progression/manufacturing.md#combined-settlement-verification).
 
 - [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
 
@@ -517,6 +517,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 20:33 MST** · codex-mcp-client · `h-aa538b` — Manufacturing #3827 passed all 15 source rows through 6ea9c7a0e5. **Next:** Check the next combined package, both GameTest suites and settlement stock through dawn and reload on #3827.
 - **2026-12-29 20:21 MST** · codex-mcp-client · `h-17d176` — #3709 .9 mixed registry supplier replay. **Next:** After #3750 clearance compare published flags first, loader sync, rejoin, GC, physical footprint and frames.
 - **2026-12-29 20:13 MST** · codex-mcp-client · `h-dcb37f` — Starfall Wiki #3835 is live with recipe graphs and searchable ingredient tags. **Next:** No release work required. **Issues:** opened #3835; closed #3835.
 - **2026-12-29 19:57 MST** · codex-mcp-client · `h-49d190` — #3709 .9 Compact filled 4 GiB at startup. **Next:** Compare bakeKeys and bakeVariants together against Compact on the same route after clearance.
