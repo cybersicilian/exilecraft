@@ -1109,23 +1109,23 @@
  },
  "dodging.bullet_time": {
   "needs": "",
-  "how": "Once a fight, slow everything for two seconds."
+  "how": "Roll through a foe’s attack. Visible foes and their incoming shots within 16 blocks slow down. Break contact to regain the opening."
  },
  "dodging.dance_partner": {
   "needs": "",
-  "how": "Dodge a swing and you end up behind the foe."
+  "how": "Look at the attacker as you roll through its swing. You need solid footing and a clear path behind it."
  },
  "dodging.friendly_fire": {
   "needs": "",
-  "how": "Works by itself: a shot that misses you can hit the foe behind you."
+  "how": "Line up another foe within eight blocks behind you and roll as the arrow hits. Walls and bystanders block the shot."
  },
  "dodging.matador": {
   "needs": "",
-  "how": "Step aside from a charging mob and it slams into whatever is behind you."
+  "how": "Line up the obstacle just behind you and roll aside as the charge hits."
  },
  "dodging.taunt": {
   "needs": "",
-  "how": "Works by itself: a foe that misses you twice running staggers itself."
+  "how": "Roll through two of the same foe’s swings within five seconds. A landed blow breaks the streak."
  },
  "doing_time.cellmate": {
   "needs": "",
@@ -5357,8 +5357,8 @@
   "how": "Crouch just before a projectile lands."
  },
  "dodging.feint": {
-  "needs": "a foe winding up",
-  "how": "Alt + Use · Step aside and send the swing past you."
+  "needs": "a nearby aggressive foe targeting you",
+  "how": "Alt + Use · Step aside just before a swing. The foe strikes at the false step instead."
  },
  "fermentation.sniff_the_bung": {
   "needs": "a working keg",

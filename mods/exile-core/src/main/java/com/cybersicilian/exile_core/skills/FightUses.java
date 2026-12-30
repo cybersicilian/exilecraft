@@ -7,12 +7,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** A fight ends after five quiet seconds with no pursuit. Only track players with spent abilities. */
-final class FightUses {
+public final class FightUses {
+    private FightUses() {}
     private static final WeakHashMap<ServerPlayer, FightUses> LIVE = new WeakHashMap<>();
     private final Set<String> spent = new HashSet<>();
     private long lastContact;
 
-    static boolean spend(ServerPlayer p, String perk) {
+    /** Spend this perk once in the current encounter, including actions implemented by compatibility mods. */
+    public static boolean spend(ServerPlayer p, String perk) {
         FightUses fight = LIVE.computeIfAbsent(p, ignored -> new FightUses());
         if (!fight.spent.add(perk)) return false;
         fight.lastContact = p.level().getGameTime();

@@ -60,15 +60,16 @@ final class FieldMovement {
         });
         add("agility.chalk_up", "chalk or white dye", "Chalk your grip before climbing.",
                 c -> c.hand(".*chalk|white_dye"), c -> { c.h.shrink(1); return c.buff("grip",12000); });
-        add("dodging.feint", "a foe winding up", "Step aside and send the swing past you.",
-                c -> c.mob!=null && c.mob.getTarget()==c.p && c.mob.swinging && readyToDodge(c), c -> {
+        add("dodging.feint", "a nearby aggressive foe targeting you", "Step aside just before a swing. The foe strikes at the false step instead.",
+                c -> c.mob!=null && c.mob.getTarget()==c.p && readyToDodge(c) && MishapPerks.foe(c.p,c.mob), c -> {
             Vec3 side=Vec3.directionFromRotation(0,c.p.getYRot()+90);
             Vec3 decoy=c.p.getEyePosition().add(side.scale(-3));
             if (!c.l.noCollision(c.p,c.p.getBoundingBox().move(side.scale(.65)))) return false;
             c.mob.getLookControl().setLookAt(decoy.x,decoy.y,decoy.z,180,90);
             c.mob.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,decoy);
-            state(c.mob).putUUID("feintTarget",c.p.getUUID());
-            start(c.mob,"feint",Math.max(1,6-c.mob.swingTime));
+            state(c.mob).putUUID("feintTarget",Characters.id(c.p));
+            // Ordinary melee goals swing and hit in the same call. Allow a short prediction before contact.
+            start(c.mob,"feint",12);
             start(c.p,"dodged",50);
             push(c.p,side.scale(.65));
             return true;
@@ -239,7 +240,7 @@ final class FieldMovement {
     private static void damage(LivingIncomingDamageEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
         if (e.getSource().getDirectEntity() instanceof Mob m && m==e.getSource().getEntity() && m.swinging
-                && active(m,"feint") && state(m).hasUUID("feintTarget") && state(m).getUUID("feintTarget").equals(p.getUUID())) {
+                && active(m,"feint") && state(m).hasUUID("feintTarget") && state(m).getUUID("feintTarget").equals(Characters.id(p))) {
             state(m).remove("feintTarget");
             e.setCanceled(true);
             return;

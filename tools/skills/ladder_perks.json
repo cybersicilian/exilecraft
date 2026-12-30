@@ -565,7 +565,7 @@
   "dodging": {
     "slippery": [
       {"id": "duck", "name": "Duck", "text": "crouch as an arrow reaches you and it passes over your head"},
-      {"id": "feint", "name": "Feint", "text": "start a dodge one way and a foe already swinging swings that way"},
+      {"id": "feint", "name": "Feint", "text": "bait one close swing and step to the other side"},
       "taunt", "matador", "friendly_fire", "dance_partner", "bullet_time"
     ]
   },

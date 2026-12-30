@@ -29,6 +29,11 @@ public final class OneDodgeGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void tauntNeedsTwoUnbrokenMisses(GameTestHelper helper) {
+        if (!skipped(helper)) OneDodgeChecks.tauntNeedsTwoUnbrokenMisses(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void aRollThatEvadesAHitTrainsDodging(GameTestHelper helper) {
         if (!skipped(helper)) OneDodgeChecks.aRollThatEvadesAHitTrainsDodging(helper);
     }

@@ -93,6 +93,22 @@ final class OneDodgeChecks {
         helper.succeed();
     }
 
+    static void tauntNeedsTwoUnbrokenMisses(GameTestHelper h) {
+        var foe = h.spawn(EntityType.ZOMBIE, new BlockPos(1,2,1));
+        var target = h.spawn(EntityType.COW, new BlockPos(2,2,1));
+        var one = java.util.UUID.randomUUID();
+        var two = java.util.UUID.randomUUID();
+        h.assertTrue(!DodgePerks.secondMiss(foe,one,10), "first miss");
+        h.assertTrue(!DodgePerks.secondMiss(foe,one,10), "same impact twice");
+        h.assertTrue(!DodgePerks.secondMiss(foe,two,20), "different dodger");
+        h.assertTrue(!DodgePerks.secondMiss(foe,two,121), "more than five seconds");
+        h.assertTrue(target.hurt(h.getLevel().damageSources().mobAttack(foe),2), "control blow landed");
+        h.assertTrue(!DodgePerks.secondMiss(foe,two,126), "landed hit broke streak");
+        h.assertTrue(DodgePerks.secondMiss(foe,two,226), "two consecutive misses at five seconds");
+        h.assertTrue(!DodgePerks.secondMiss(foe,two,230), "stagger spent the streak");
+        h.succeed();
+    }
+
     static void aRollThatEvadesAHitTrainsDodging(GameTestHelper helper) {
         Zombie foe = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
         foe.setNoAi(true);

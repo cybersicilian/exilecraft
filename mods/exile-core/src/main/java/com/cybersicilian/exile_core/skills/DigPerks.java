@@ -95,7 +95,7 @@ public final class DigPerks {
         }
     }
 
-    private static boolean loose(BlockState s) {
+    static boolean loose(BlockState s) {
         return s.is(Blocks.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.COARSE_DIRT)
                 || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND) || s.is(Blocks.GRAVEL);
     }

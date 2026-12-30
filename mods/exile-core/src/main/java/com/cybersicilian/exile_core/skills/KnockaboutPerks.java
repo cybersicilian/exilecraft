@@ -10,11 +10,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
@@ -33,7 +31,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li><b>Lich's Drain</b>: a spell (magic damage) that hurts a living foe mends you by a quarter of the harm. The
  *       undead give nothing back.</li>
- *   <li><b>Digging's Mole</b>: at a sprint, dirt and sand break four times as fast.</li>
+ *   <li><b>Digging's Mole</b>: sprint with a shovel to cut loose ground quickly and clear headroom (DigPerks).</li>
  *   <li><b>Cursed's Hexed Ground</b>: stand still two seconds and the block under you is hexed (one at a time); a foe
  *       that steps on it stumbles, slowed and weakened.</li>
  *   <li><b>Improvised Armour's Clang</b>: a hit on junk armour stuns nearby small foes (under 1.2 blocks tall) with
@@ -73,7 +71,8 @@ public final class KnockaboutPerks {
     /** Mole. The server decides the break. */
     private static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
         BlockState state = e.getState();
-        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isSprinting() || !(state.is(BlockTags.DIRT) || state.is(BlockTags.SAND))
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isSprinting() || !DigPerks.loose(state)
+                || !p.getMainHandItem().canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHOVEL_DIG)
                 || !ExileSkills.has(p, MOLE)) return;
         e.setNewSpeed(e.getNewSpeed() * MOLE_SPEED);
     }
