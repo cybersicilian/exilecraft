@@ -13,6 +13,7 @@
     "RoofRunnerMixin",
     "QuietLooseMixin",
     "SpellImpactAccess",
+    "IllagerCastAccess",
     "LineArrowMixin",
     "SmokeCoverMixin",
     "BookcaseOcclusionMixin",

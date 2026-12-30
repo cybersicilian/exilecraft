@@ -72,10 +72,10 @@
         {
           "id": "mend_in_passing",
           "name": "Mend in Passing",
-          "text": "finish a piece at a station and the tool in your hand mends a little",
+          "text": "finish a craft at a bench with a damaged tool in hand to mend it",
           "level": 5,
           "needs": "a tool in hand and a station",
-          "how": "Finish a piece at a station and the tool in your hand mends a little."
+          "how": "Hold the tool as you take the result from a crafting station. Hand crafting in your pack gives no repair."
         },
         {
           "id": "off_the_bench",
@@ -107,7 +107,7 @@
           "text": "train Artisan skills five times without walking off and you have Haste for a minute",
           "level": 40,
           "needs": "a station",
-          "how": "Make five things in a row at one bench without walking off; you get Haste for a minute."
+          "how": "Train Artisan skills five times within four blocks of where you began. Use the next minute of Haste to dig or dismantle."
         },
         {
           "id": "left_to_set",

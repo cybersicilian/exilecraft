@@ -64,34 +64,34 @@
         {
           "id": "tick_it_off",
           "name": "Tick It Off",
-          "text": "the first of any thing you pick up is ticked in your Ledger",
+          "text": "your Ledger records each new find and a compass leads back to where you first picked it up",
           "level": 5,
-          "needs": "",
-          "how": "Pick things up."
+          "needs": "a find and an off-hand compass",
+          "how": "Alt + Use · Trace this kind of item to your first pickup."
         },
         {
           "id": "swap_doubles",
           "name": "Swap Doubles",
-          "text": "offer a spare to another collector for one you lack",
+          "text": "trade spares with a fellow collector when each of you has a piece the other lacks",
           "level": 10,
-          "needs": "a duplicate and a fellow collector",
-          "how": "Alt + Use · Exchange held duplicates when both agree."
+          "needs": "a duplicate, a free slot and a collector in your party",
+          "how": "Alt + Use · Both offer a stack of spares within ten seconds. Trade one each, with space in both packs."
         },
         {
           "id": "eye_for_it",
           "name": "Eye for It",
-          "text": "a dropped item of a kind you have never picked up glows within 16 blocks",
+          "text": "dropped items missing from your collection glow within 16 blocks",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: items you've never picked up glow when they fall within 16 blocks."
+          "how": "Look for the glow around a new find. A pickup or a trade ticks it off for this character."
         },
         {
           "id": "shelf_space",
           "name": "Shelf Space",
-          "text": "set an item on any flat block as a display",
+          "text": "display a piece upright on a flat surface with its frame hidden",
           "level": 25,
           "needs": "an item, an off-hand item frame and a flat surface",
-          "how": "Alt + Use · Place one item in a display frame."
+          "how": "Alt + Use · Set the piece on a shelf and hide the frame."
         },
         {
           "id": "clear_the_shelves",
@@ -104,10 +104,10 @@
         {
           "id": "missing_piece",
           "name": "Missing Piece",
-          "text": "the Ledger shows which piece of a set you still lack, and where its kind is found",
+          "text": "open the Ledger page for a piece missing from your set, then check the next gap",
           "level": 65,
-          "needs": "one piece of a tagged set",
-          "how": "Alt + Use · Find a missing piece and its source."
+          "needs": "a piece of a set",
+          "how": "Alt + Use · Open the missing piece’s Ledger page. Repeat to cycle through gaps."
         },
         {
           "id": "handle_with_care",

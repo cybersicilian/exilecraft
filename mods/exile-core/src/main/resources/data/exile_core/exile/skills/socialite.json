@@ -82,7 +82,7 @@
         {
           "id": "wave",
           "name": "Wave",
-          "text": "wave at someone and they wave back, and know your face next time",
+          "text": "introduce yourself with a wave to earn a little trust the first time a resident meets you",
           "level": 5,
           "needs": "a townsperson",
           "how": "Alt + Use · Wave and introduce yourself."

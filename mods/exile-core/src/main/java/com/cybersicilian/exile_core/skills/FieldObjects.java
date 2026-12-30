@@ -45,17 +45,19 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 
 final class FieldObjects {
     static void init() {
-        NeoForge.EVENT_BUS.addListener(FieldObjects::collect);
+        NeoForge.EVENT_BUS.addListener(CollectionBook::collect);
         NeoForge.EVENT_BUS.addListener(FieldObjects::use);
         NeoForge.EVENT_BUS.addListener(FieldObjects::enchant);
         NeoForge.EVENT_BUS.addListener(FieldObjects::grind);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
-        add("collector.swap_doubles", "a duplicate and a fellow collector", "Exchange held duplicates when both agree.",
-                c -> c.ally() && c.h.getCount()>1 && has((ServerPlayer)c.target,"collector.swap_doubles"), c -> swap(c));
-        add("collector.shelf_space", "an item, an off-hand item frame and a flat surface", "Place one item in a display frame.",
+        add("collector.tick_it_off", "a find and an off-hand compass", "Trace this kind of item to your first pickup.",
+                c -> c.o.is(Items.COMPASS) && !c.h.isEmpty(), CollectionBook::trace);
+        add("collector.swap_doubles", "a duplicate, a free slot and a collector in your party", "Both offer a stack of spares within ten seconds. Trade one each, with space in both packs.",
+                c -> c.ally() && c.h.getCount()>1 && has((ServerPlayer)c.target,"collector.swap_doubles"), CollectionBook::swap);
+        add("collector.shelf_space", "an item, an off-hand item frame and a flat surface", "Set the piece on a shelf and hide the frame.",
                 c -> c.edit() && c.face==Direction.UP && !c.h.isEmpty() && c.o.is(Items.ITEM_FRAME), c -> display(c));
-        add("collector.missing_piece", "one piece of a tagged set", "Find a missing piece and its source.",
-                c -> !c.h.isEmpty(), c -> missing(c));
+        add("collector.missing_piece", "a piece of a set", "Open the missing piece’s Ledger page. Repeat to cycle through gaps.",
+                c -> !c.h.isEmpty(), CollectionBook::missing);
         add("criminal.loose_board", "a plank floor", "Stash a stack underfoot. Return empty-handed.",
                 c -> c.edit() && c.s.is(BlockTags.PLANKS), c -> cache(c,"board"));
         add("curating.label", "paper and a display", "Label the piece with its origin.",
@@ -123,44 +125,10 @@ final class FieldObjects {
                 c -> c.edit(), c -> sort(c));
     }
 
-    private static String id(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).toString(); }
-    private static void collect(ItemEntityPickupEvent.Post e) {
-        if(!(e.getPlayer() instanceof ServerPlayer p) || !has(p,"collector.tick_it_off")) return;
-        ItemStack item=e.getOriginalStack();
-        var d=state(p);
-        if(!d.contains("collection")) d.put("collection",new CompoundTag());
-        var seen=d.getCompound("collection");
-        if(seen.contains(id(item))) return;
-        seen.putBoolean(id(item),true);
-        LedgerNotes.add(p.server,Characters.id(p),"%s",List.of(Component.literal("✓ "+label(item))));
-    }
-    private static boolean missing(PerkAction c) {
-        var seen=c.data.getCompound("collection");
-        for(var key:c.h.getTags().toList()) {
-            var set=BuiltInRegistries.ITEM.getTag(key).orElse(null);
-            if(set==null || set.size()<2 || set.size()>80) continue;
-            for(var part:set) {
-                var item=new ItemStack(part);
-                if(!seen.contains(id(item)) && !c.p.getInventory().contains(item)) {
-                    c.show(item); return FieldWays.note(c,label(item)+" · "+key.location());
-                }
-            }
-        }
-        return false;
-    }
-    private static boolean swap(PerkAction c) {
-        ServerPlayer q=(ServerPlayer)c.target; var other=q.getMainHandItem();
-        if(other.getCount()<2 || c.h.is(other.getItem())) return false;
-        var d=state(q);
-        if(!active(q,"trade") || !d.getString("offer").equals(c.p.getStringUUID()+id(other)+id(c.h))) {
-            c.data.putString("offer",q.getStringUUID()+id(c.h)+id(other)); start(c.p,"trade",200);
-            Cue.show(q,c.p.blockPosition(),c.h,1); return true;
-        }
-        d.remove("trade"); var mine=c.h.split(1); give(c.p,other.split(1)); give(q,mine); return true;
-    }
     private static boolean display(PerkAction c) {
         var f=new ItemFrame(c.l,c.b.above(),Direction.UP);
         if(!f.survives() || !allowed(c.p,c.b.above()) || !c.l.addFreshEntity(f)) return false;
+        f.setInvisible(true);
         c.o.shrink(1); f.setItem(c.h.split(1)); return true;
     }
     private static boolean card(PerkAction c) {

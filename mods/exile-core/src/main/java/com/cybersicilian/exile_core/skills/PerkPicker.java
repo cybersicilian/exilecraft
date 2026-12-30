@@ -172,6 +172,15 @@ final class PerkPicker extends Screen {
     }
     static void open(List<String> rows) {
         if(rows.isEmpty()) return;
+        if (rows.getFirst().equals("#missing") && rows.size() == 2) {
+            var id = net.minecraft.resources.ResourceLocation.tryParse(rows.get(1));
+            if (id != null && Minecraft.getInstance().screen == null)
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> {
+                    var open = com.cybersicilian.exile_core.ledger.client.LedgerRecipes.making(item.getDefaultInstance());
+                    if (open != null) open.run();
+                });
+            return;
+        }
         if(rows.getFirst().equals("#pins")) {
             pins.clear();
             for(String row:rows.subList(1,rows.size())) {

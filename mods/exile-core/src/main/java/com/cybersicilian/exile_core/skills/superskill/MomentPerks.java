@@ -11,13 +11,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.monster.SpellcasterIllager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -104,11 +102,12 @@ public final class MomentPerks {
 
     /** Counterspell: hit an evoker or illusioner while it readies a spell and the spell fizzles. */
     @SubscribeEvent
-    public void onHit(LivingIncomingDamageEvent e) {
-        if (!(e.getEntity() instanceof SpellcasterIllager caster) || !caster.isCastingSpell()
+    public void onHit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getNewDamage() <= 0 || !(e.getEntity() instanceof SpellcasterIllager caster) || !caster.isCastingSpell()
                 || !SuperPerks.has(e.getSource().getEntity(), COUNTERSPELL)) return;
         // Stopping the running goals drops the wind-up; the spell goal set its own cooldown when it started.
         caster.goalSelector.getAvailableGoals().stream().filter(g -> g.isRunning()).toList().forEach(g -> g.stop());
+        ((com.cybersicilian.exile_core.mixin.IllagerCastAccess) caster).exile$castTicks(0);
         caster.level().playSound(null, caster.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 0.8F, 1.4F);
     }
 }

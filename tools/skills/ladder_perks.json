@@ -36,7 +36,7 @@
   },
   "artisan": {
     "mastery": [
-      {"id": "mend_in_passing", "name": "Mend in Passing", "text": "finish a piece at a station and the tool in your hand mends a little"},
+      {"id": "mend_in_passing", "name": "Mend in Passing", "text": "finish a craft at a bench with a damaged tool in hand to mend it"},
       {"id": "off_the_bench", "name": "Off the Bench", "text": "a townsperson who watches you finish a piece may offer to buy it on the spot"},
       "absorbed",
       {"id": "offcuts", "name": "Offcuts", "text": "a piece you make leaves a scrap another Artisan skill can use: rind for the dye vat, slag for the potter's glaze"},
@@ -59,11 +59,11 @@
   "magic": {
     "mastery": [
       {"id": "prickle", "name": "Prickle", "text": "your skin prickles when a spell is cast within 16 blocks, and you know which way"},
-      {"id": "fine_print", "name": "Fine Print", "text": "you see what a brew, scroll or enchantment does, and its catch, before you use it"},
+      {"id": "fine_print", "name": "Fine Print", "text": "check a draught against your tolerance, preview a scroll or test enchantments against gear before you commit"},
       "backlash",
       {"id": "shed", "name": "Shed", "text": "sneak a moment on bare ground and one bad effect on you drains into it, once a minute"},
       "unbind",
-      {"id": "counterspell", "name": "Counterspell", "text": "strike a caster while it readies a spell and the spell fizzles"},
+      {"id": "counterspell", "name": "Counterspell", "text": "a hit during an evoker or illusioner’s wind-up interrupts its spell"},
       "steal_blessing"
     ]
   },
@@ -74,7 +74,7 @@
       "hard_hat",
       {"id": "spoil_heap", "name": "Spoil Heap", "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand"},
       "straight_in_the_bin",
-      {"id": "tailings", "name": "Tailings", "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements"},
+      {"id": "tailings", "name": "Tailings", "text": "wash spoil beside water for sand to melt into glass or clay for the potter"},
       "controlled_blast"
     ]
   },
@@ -435,7 +435,7 @@
       "soft_hooves",
       {"id": "foster", "name": "Foster", "text": "give an orphaned young to a grown animal of its kind and she raises it as her own"},
       "mend_beast",
-      {"id": "messenger_bird", "name": "Messenger Bird", "text": "send a bird you have tamed to anyone in your group with one item tied to its leg"},
+      {"id": "messenger_bird", "name": "Messenger Bird", "text": "send one item by tame bird to a party member within 96 blocks"},
       "rise_up"
     ]
   },
@@ -753,7 +753,7 @@
   },
   "socialite": {
     "mastery": [
-      {"id": "wave", "name": "Wave", "text": "wave at someone and they wave back, and know your face next time"},
+      {"id": "wave", "name": "Wave", "text": "introduce yourself with a wave to earn a little trust the first time a resident meets you"},
       {"id": "introduce", "name": "Introduce", "text": "bring two people face to face and they know each other's names from then on"},
       "catch",
       {"id": "vouch", "name": "Vouch", "text": "stand beside a friend when they meet a stranger, and the stranger takes them as they take you"},
@@ -799,7 +799,7 @@
   "wayfarer": {
     "mastery": [
       {"id": "milestone", "name": "Milestone", "text": "scratch a mark on a stone you pass, and it tells the next traveller how far the last town lies"},
-      {"id": "beaten_path", "name": "Beaten Path", "text": "cross a field or a wood and the way you took shows for those who follow you"},
+      {"id": "beaten_path", "name": "Beaten Path", "text": "leave a visible trail behind you that your party can follow even after you move out of sight"},
       "hit_the_ground_running",
       {"id": "road_song", "name": "Road Song", "text": "sing as you travel and beasts of burden keep pace with you"},
       "safe_passage",
@@ -1159,10 +1159,10 @@
   },
   "scholar": {
     "mastery": [
-      {"id": "margin_notes", "name": "Margin Notes", "text": "write down what you see through the spyglass and it is kept in the Ledger"},
-      {"id": "cite", "name": "Cite", "text": "show a book to a townsperson and they believe what it says"},
+      {"id": "margin_notes", "name": "Margin Notes", "text": "sight a distant block through a spyglass to log its position and get a bearing"},
+      {"id": "cite", "name": "Cite", "text": "cite a written book to gain a resident’s trust once a day"},
       "known_quantity",
-      {"id": "compare", "name": "Compare", "text": "hold two things and see how they differ"},
+      {"id": "compare", "name": "Compare", "text": "weigh the condition and fair value of two items side by side"},
       "weak_point",
       {"id": "footnote", "name": "Footnote", "text": "leave a note on a place that only readers of your Ledger see"},
       "word_of_warning"
@@ -1205,7 +1205,7 @@
   },
   "survivor": {
     "mastery": [
-      {"id": "make_do", "name": "Make Do", "text": "use a stick, a bone or a stone in place of a missing tool, once"},
+      {"id": "make_do", "name": "Make Do", "text": "spend a stick, bone or flint for one missing tool stroke at a work station"},
       {"id": "sleep_rough", "name": "Sleep Rough", "text": "sleep on bare ground with no bed, and wake at dawn"},
       "camp_cure",
       {"id": "signal_fire", "name": "Signal Fire", "text": "green wood on a fire sends up smoke your allies can see from afar"},
@@ -1286,12 +1286,12 @@
   },
   "collector": {
     "mastery": [
-      {"id": "tick_it_off", "name": "Tick It Off", "text": "the first of any thing you pick up is ticked in your Ledger"},
-      {"id": "swap_doubles", "name": "Swap Doubles", "text": "offer a spare to another collector for one you lack"},
+      {"id": "tick_it_off", "name": "Tick It Off", "text": "your Ledger records each new find and a compass leads back to where you first picked it up"},
+      {"id": "swap_doubles", "name": "Swap Doubles", "text": "trade spares with a fellow collector when each of you has a piece the other lacks"},
       "eye_for_it",
-      {"id": "shelf_space", "name": "Shelf Space", "text": "set an item on any flat block as a display"},
+      {"id": "shelf_space", "name": "Shelf Space", "text": "display a piece upright on a flat surface with its frame hidden"},
       "clear_the_shelves",
-      {"id": "missing_piece", "name": "Missing Piece", "text": "the Ledger shows which piece of a set you still lack, and where its kind is found"},
+      {"id": "missing_piece", "name": "Missing Piece", "text": "open the Ledger page for a piece missing from your set, then check the next gap"},
       "handle_with_care"
     ]
   },

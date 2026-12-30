@@ -94,7 +94,7 @@ public final class FieldcraftPerks {
 
     /** Per player: the crouch last listened through, the last animal watched and when weather was last shown. */
     private static final class Watch {
-        long signAt = Long.MIN_VALUE;
+        long signAt = -WITHIN_THE_HOUR;
         int watched = -1;
     }
 
@@ -306,8 +306,8 @@ public final class FieldcraftPerks {
         if (!steady || level.getGameTime() - w.signAt < WITHIN_THE_HOUR) return;
         w.signAt = level.getGameTime();
         Item sign = WeatherAndSensePerks.forecast(level, seen.blockPosition(), WITHIN_THE_HOUR);
-        if (sign == Items.SUNFLOWER) return;   // a calm beast says nothing
         Cue.show(p, seen.blockPosition().above(), new ItemStack(sign));
+        if (sign == Items.SUNFLOWER) return;
         level.sendParticles(p, ParticleTypes.SPLASH, false, seen.getX(), seen.getY() + seen.getBbHeight(), seen.getZ(), 6, 0.3, 0.1, 0.3, 0);
         ExileXp.awardFirst(p, Skill.named("naturalist"), 3.0, "weather_sign");
     }

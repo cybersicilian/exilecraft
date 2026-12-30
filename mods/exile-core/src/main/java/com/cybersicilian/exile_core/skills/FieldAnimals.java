@@ -127,16 +127,33 @@ final class FieldAnimals {
                 state(c.mob).putUUID("mother",mother.getUUID()); glance(c.p,mother); return true;
             } return false;
         });
-        add("naturalist.messenger_bird", "a tamed bird and one item", "Send one item to your nearest party member.",
+        add("naturalist.messenger_bird", "a tamed bird and one item", "Send to the nearest ally, or hold paper bearing a party member’s name off hand.",
                 c -> !c.h.isEmpty() && c.mob instanceof TamableAnimal t && t.isOwnedBy(c.p) && bird(t), c -> {
-            for(var friend:Fellows.partyNear(c.p,c.p.position(),96)) if(friend!=c.p) {
-                if(c.mob.isPassenger()) c.mob.stopRiding();
-                ((TamableAnimal)c.mob).setOrderedToSit(false);
-                var parcel=c.p.drop(c.h.copyWithCount(1),false);
-                if(parcel==null) return false;
-                c.h.shrink(1); parcel.setTarget(friend.getUUID()); parcel.startRiding(c.mob,true);
-                state(c.mob).putUUID("deliver",friend.getUUID()); start(c.mob,"flight",600); return true;
-            } return false;
+            if (c.mob.isVehicle() || active(c.mob,"flight")) return false;
+            String name = c.o.is(Items.PAPER) && c.o.has(DataComponents.CUSTOM_NAME) ? label(c.o) : "";
+            var partners = Fellows.partyNear(c.p,c.p.position(),96).stream()
+                    .filter(p -> p != c.p && p.isAlive())
+                    .filter(p -> name.isEmpty() || p.getGameProfile().getName().equalsIgnoreCase(name)
+                            || label(p).equalsIgnoreCase(name))
+                    .sorted(Comparator.comparingDouble(p -> p.distanceToSqr(c.p))).toList();
+            if (partners.isEmpty() || !name.isEmpty() && partners.size() != 1) return false;
+            var friend = partners.getFirst();
+            var parcel = new ItemEntity(c.l, c.mob.getX(), c.mob.getY(), c.mob.getZ(), c.h.copyWithCount(1));
+            parcel.setTarget(friend.getUUID());
+            if (!parcel.startRiding(c.mob,true) || !c.l.addFreshEntity(parcel)) {
+                parcel.stopRiding();
+                parcel.discard();
+                return false;
+            }
+            if (c.mob.isPassenger()) c.mob.stopRiding();
+            ((TamableAnimal)c.mob).setOrderedToSit(false);
+            c.h.shrink(1);
+            var order = state(c.mob);
+            order.putUUID("deliver",friend.getUUID());
+            order.putUUID("sender",c.p.getUUID());
+            order.putUUID("parcel",parcel.getUUID());
+            start(c.mob,"flight",600);
+            return c.say("→ " + label(friend));
         });
         add("pest_control.find_the_hole", "vermin droppings", "Follow the trail back to the nest entrance.",
                 c -> c.block, PestTrails::follow);
@@ -315,9 +332,18 @@ final class FieldAnimals {
         }
         if(d.hasUUID("deliver")) {
             var t=l.getPlayerByUUID(d.getUUID("deliver"));
-            if(t==null || m.distanceTo(t)<2 || !active(m,"flight")) {
-                for(Entity parcel:m.getPassengers()) if(parcel instanceof ItemEntity) parcel.stopRiding();
+            boolean arrived = t != null && t.isAlive() && !t.isSpectator() && m.distanceTo(t)<2;
+            if (arrived || t == null || !t.isAlive() || t.isSpectator() || !active(m,"flight")) {
+                for (Entity passenger : m.getPassengers()) if (passenger instanceof ItemEntity parcel
+                        && (!d.hasUUID("parcel") || d.getUUID("parcel").equals(parcel.getUUID()))) {
+                    parcel.stopRiding();
+                    if (!arrived && d.hasUUID("sender")) parcel.setTarget(d.getUUID("sender"));
+                    parcel.setNoPickUpDelay();
+                }
                 d.remove("deliver");
+                d.remove("sender");
+                d.remove("parcel");
+                d.remove("flight");
             } else m.getNavigation().moveTo(t,1.4);
         }
     }

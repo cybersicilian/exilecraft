@@ -57,6 +57,12 @@ public final class FieldLab {
         e.getSlot().setChanged();
         sound(p,SoundEvents.LEVER_CLICK,1.25f);
     }
+    static ItemStack sediment(ItemStack input) {
+        if (input.is(net.neoforged.neoforge.common.Tags.Items.COBBLESTONES)) return new ItemStack(Items.SAND);
+        if (input.is(net.neoforged.neoforge.common.Tags.Items.GRAVELS)) return new ItemStack(Items.CLAY_BALL);
+        return ItemStack.EMPTY;
+    }
+
     static void init() {
         ThrownReagents.init();
         NeoForge.EVENT_BUS.addListener(FieldLab::puddle);
@@ -77,6 +83,17 @@ public final class FieldLab {
             if(!c.l.addFreshEntity(pool)) return false;
             return c.make(new ItemStack(Items.GLASS_BOTTLE));
         });
+        add("industrialist.tailings", "four cobblestone or gravel and an off-hand bowl by water", "Wash four cobblestone into sand or four gravel into a ball of clay.",
+                c -> c.o.is(Items.BOWL) && c.h.getCount() >= 4 && FieldCraft.byWater(c) && !sediment(c.h).isEmpty(),
+                c -> {
+                    ItemStack result = sediment(c.h);
+                    c.h.shrink(4);
+                    c.show(result);
+                    give(c.p, result);
+                    return true;
+                });
+        add("magic.fine_print", "a brew, potion, scroll or enchanted item", "Read the effects and risks. Hold gear off hand to test enchantments.",
+                c -> FinePrint.readable(c.h), FinePrint::inspect);
         add("chemistry.second_wash", "spent ash from a leaching tub", "Wash in a second tub.",
                 c -> c.edit() && c.at("leaching_tub") && marked(c.h,"ash") && !read(c.h,"ash").equals(c.b.toShortString()), c -> c.make(new ItemStack(Items.BONE_MEAL)));
         add("chemistry.skim_the_dross", "a rod and a hot crucible", "Skim the slag before pouring.",

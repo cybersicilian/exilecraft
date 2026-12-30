@@ -90,7 +90,7 @@
           "text": "look at any animal and its manner tells you whether rain or storm comes within the hour",
           "level": 10,
           "needs": "",
-          "how": "Works by itself: watch an animal for a moment."
+          "how": "Watch one animal for two seconds. A sunflower means clear skies and a lightning rod warns of a storm. Check once an hour."
         },
         {
           "id": "soft_hooves",
@@ -119,18 +119,18 @@
         {
           "id": "messenger_bird",
           "name": "Messenger Bird",
-          "text": "send a bird you have tamed to anyone in your group with one item tied to its leg",
+          "text": "send one item by tame bird to a party member within 96 blocks",
           "level": 65,
           "needs": "a tamed bird and one item",
-          "how": "Alt + Use · Send one item to your nearest party member."
+          "how": "Alt + Use · Send to the nearest ally, or hold paper bearing a party member’s name off hand."
         },
         {
           "id": "rise_up",
           "name": "Rise Up",
-          "text": "when a foe hurts you, every wolf, bear, bee and other beast that fights within 16 blocks turns on it",
+          "text": "when you take damage, nearby adult wolves, bears, bees and other neutral beasts turn on your attacker",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: when a foe hurts you, beasts that fight within 16 blocks turn on it."
+          "how": "Fight within 16 blocks of neutral beasts. They rally once a second. Seated pets and the attacker’s own animals stay out."
         }
       ]
     }

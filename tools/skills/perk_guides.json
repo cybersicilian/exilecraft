@@ -333,7 +333,7 @@
  },
  "architect.taken_down_whole": {
   "needs": "a home you've claimed",
-  "how": "Break blocks inside your own home and they come away whole."
+  "how": "Break a window or a wall in your home. Ores, containers and multi-part fittings keep their usual drops."
  },
  "arson.backdraft": {
   "needs": "",
@@ -365,7 +365,7 @@
  },
  "artisan.in_the_swing": {
   "needs": "a station",
-  "how": "Make five things in a row at one bench without walking off; you get Haste for a minute."
+  "how": "Train Artisan skills five times within four blocks of where you began. Use the next minute of Haste to dig or dismantle."
  },
  "artisan.left_to_set": {
   "needs": "clay for a partly formed piece or an empty hand at a partly turned crank",
@@ -373,7 +373,7 @@
  },
  "artisan.mend_in_passing": {
   "needs": "a tool in hand and a station",
-  "how": "Finish a piece at a station and the tool in your hand mends a little."
+  "how": "Hold the tool as you take the result from a crafting station. Hand crafting in your pack gives no repair."
  },
  "artisan.off_the_bench": {
   "needs": "a buyer and the item they bid on",
@@ -757,7 +757,7 @@
  },
  "collector.eye_for_it": {
   "needs": "",
-  "how": "Works by itself: items you've never picked up glow when they fall within 16 blocks."
+  "how": "Look for the glow around a new find. A pickup or a trade ticks it off for this character."
  },
  "collector.handle_with_care": {
   "needs": "",
@@ -2463,8 +2463,8 @@
   "how": "Stand on a chest or other container and break blocks; their drops go into it."
  },
  "industrialist.tailings": {
-  "needs": "a digging tool",
-  "how": "Works by itself: what you mine, fell or strip leaves a trace dust."
+  "needs": "four cobblestone or gravel and an off-hand bowl by water",
+  "how": "Alt + Use · Wash four cobblestone into sand or four gravel into a ball of clay."
  },
  "insomnia.coffee_run": {
   "needs": "a coffee",
@@ -2819,8 +2819,8 @@
   "how": "Hit an evoker or illusioner while it raises its arms to cast, and the spell fizzles."
  },
  "magic.fine_print": {
-  "needs": "a brew, scroll or enchanted item",
-  "how": "Look at a brew, scroll or enchanted item to read what it does and its catch."
+  "needs": "a brew, potion, scroll or enchanted item",
+  "how": "Alt + Use · Read the effects and risks. Hold gear off hand to test enchantments."
  },
  "magic.prickle": {
   "needs": "",
@@ -3008,7 +3008,7 @@
  },
  "naturalist.rise_up": {
   "needs": "",
-  "how": "Works by itself: when a foe hurts you, beasts that fight within 16 blocks turn on it."
+  "how": "Fight within 16 blocks of neutral beasts. They rally once a second. Seated pets and the attacker’s own animals stay out."
  },
  "naturalist.soft_hooves": {
   "needs": "an animal to ride or lead",
@@ -4159,7 +4159,7 @@
  },
  "survivor.left_for_dead": {
   "needs": "",
-  "how": "Crouch when hurt under a quarter health; hostiles within 16 blocks lose you for 5 seconds, once a minute."
+  "how": "Take a hit while crouching. Foes within 16 blocks lose you until you strike or five seconds pass."
  },
  "survivor.too_stubborn": {
   "needs": "",
@@ -4770,7 +4770,7 @@
  },
  "wayfarer.fellow_travellers": {
   "needs": "",
-  "how": "Works by itself: a traveller with Safe Passage within 16 blocks of you covers you too."
+  "how": "Keep travellers close to you. Distant foes overlook even those on foot."
  },
  "wayfarer.hit_the_ground_running": {
   "needs": "",
@@ -5174,7 +5174,7 @@
  },
  "naturalist.weather_sign": {
   "needs": "",
-  "how": "Works by itself: watch an animal for a moment."
+  "how": "Watch one animal for two seconds. A sunflower means clear skies and a lightning rod warns of a storm. Check once an hour."
  },
  "naturalist.foster": {
   "needs": "a baby animal",
@@ -5182,7 +5182,7 @@
  },
  "naturalist.messenger_bird": {
   "needs": "a tamed bird and one item",
-  "how": "Alt + Use · Send one item to your nearest party member."
+  "how": "Alt + Use · Send to the nearest ally, or hold paper bearing a party member’s name off hand."
  },
  "siegecraft.sponge_the_bore": {
   "needs": "wet sponge",
@@ -5658,7 +5658,7 @@
  },
  "wayfarer.beaten_path": {
   "needs": "",
-  "how": "Walk across open country."
+  "how": "Walk ahead. Party members near your tracks can follow them for up to three minutes."
  },
  "wayfarer.road_song": {
   "needs": "",
@@ -6078,15 +6078,15 @@
  },
  "scholar.margin_notes": {
   "needs": "spyglass",
-  "how": "Alt + Use · Save an observation in your Ledger."
+  "how": "Alt + Use · Save the block in your Ledger and follow the bearing for one minute."
  },
  "scholar.cite": {
   "needs": "a written book",
-  "how": "Alt + Use · Use a citation to win trust."
+  "how": "Alt + Use · Show a signed book with a passage in it to a townsperson."
  },
  "scholar.compare": {
   "needs": "an item in each hand",
-  "how": "Alt + Use · Compare condition and worth."
+  "how": "Alt + Use · Compare remaining uses and the gem beads each piece is worth."
  },
  "scholar.footnote": {
   "needs": "named paper",
@@ -6134,7 +6134,7 @@
  },
  "survivor.make_do": {
   "needs": "a stick, bone or flint",
-  "how": "Alt + Use · Spend it to make one tool stroke."
+  "how": "Alt + Use · Use one piece for an axe, shovel, pick or shears stroke at a station."
  },
  "survivor.sleep_rough": {
   "needs": "",
@@ -6229,20 +6229,20 @@
   "how": "Stumble next to a wall, a fence or a table."
  },
  "collector.tick_it_off": {
-  "needs": "",
-  "how": "Pick things up."
+  "needs": "a find and an off-hand compass",
+  "how": "Alt + Use · Trace this kind of item to your first pickup."
  },
  "collector.swap_doubles": {
-  "needs": "a duplicate and a fellow collector",
-  "how": "Alt + Use · Exchange held duplicates when both agree."
+  "needs": "a duplicate, a free slot and a collector in your party",
+  "how": "Alt + Use · Both offer a stack of spares within ten seconds. Trade one each, with space in both packs."
  },
  "collector.shelf_space": {
   "needs": "an item, an off-hand item frame and a flat surface",
-  "how": "Alt + Use · Place one item in a display frame."
+  "how": "Alt + Use · Set the piece on a shelf and hide the frame."
  },
  "collector.missing_piece": {
-  "needs": "one piece of a tagged set",
-  "how": "Alt + Use · Find a missing piece and its source."
+  "needs": "a piece of a set",
+  "how": "Alt + Use · Open the missing piece’s Ledger page. Repeat to cycle through gaps."
  },
  "doing_time.tally_marks": {
   "needs": "a cell wall",

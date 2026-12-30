@@ -88,10 +88,10 @@
         {
           "id": "fine_print",
           "name": "Fine Print",
-          "text": "you see what a brew, scroll or enchantment does, and its catch, before you use it",
+          "text": "check a draught against your tolerance, preview a scroll or test enchantments against gear before you commit",
           "level": 10,
-          "needs": "a brew, scroll or enchanted item",
-          "how": "Look at a brew, scroll or enchanted item to read what it does and its catch."
+          "needs": "a brew, potion, scroll or enchanted item",
+          "how": "Alt + Use · Read the effects and risks. Hold gear off hand to test enchantments."
         },
         {
           "id": "backlash",
@@ -120,7 +120,7 @@
         {
           "id": "counterspell",
           "name": "Counterspell",
-          "text": "strike a caster while it readies a spell and the spell fizzles",
+          "text": "a hit during an evoker or illusioner’s wind-up interrupts its spell",
           "level": 65,
           "needs": "",
           "how": "Hit an evoker or illusioner while it raises its arms to cast, and the spell fizzles."

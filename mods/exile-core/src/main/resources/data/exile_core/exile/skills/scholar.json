@@ -64,18 +64,18 @@
         {
           "id": "margin_notes",
           "name": "Margin Notes",
-          "text": "write down what you see through the spyglass and it is kept in the Ledger",
+          "text": "sight a distant block through a spyglass to log its position and get a bearing",
           "level": 5,
           "needs": "spyglass",
-          "how": "Alt + Use · Save an observation in your Ledger."
+          "how": "Alt + Use · Save the block in your Ledger and follow the bearing for one minute."
         },
         {
           "id": "cite",
           "name": "Cite",
-          "text": "show a book to a townsperson and they believe what it says",
+          "text": "cite a written book to gain a resident’s trust once a day",
           "level": 10,
           "needs": "a written book",
-          "how": "Alt + Use · Use a citation to win trust."
+          "how": "Alt + Use · Show a signed book with a passage in it to a townsperson."
         },
         {
           "id": "known_quantity",
@@ -88,10 +88,10 @@
         {
           "id": "compare",
           "name": "Compare",
-          "text": "hold two things and see how they differ",
+          "text": "weigh the condition and fair value of two items side by side",
           "level": 25,
           "needs": "an item in each hand",
-          "how": "Alt + Use · Compare condition and worth."
+          "how": "Alt + Use · Compare remaining uses and the gem beads each piece is worth."
         },
         {
           "id": "weak_point",

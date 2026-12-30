@@ -144,8 +144,15 @@ public final class FieldSociety {
                 c -> c.h.isEmpty(), c -> Overachiever.handUp(c.p));
         add("plundering.kick_in", "a door or gate in a camp", "Kick open an unlocked entrance.",
                 c -> c.edit() && CrimeActs.inCamp(c.l,c.b) && c.s.hasProperty(BlockStateProperties.OPEN), c -> open(c));
-        add("scholar.cite", "a written book", "Use a citation to win trust.",
-                c -> speaker(c) && c.h.has(DataComponents.WRITTEN_BOOK_CONTENT), c -> ready(c.mob,"cite",24000) && host.favour(c.p,c.mob,3));
+        add("scholar.cite", "a written book", "Show a signed book with a passage in it to a townsperson.",
+                c -> speaker(c) && c.h.has(DataComponents.WRITTEN_BOOK_CONTENT), c -> {
+                    String key = "cite" + Characters.id(c.p);
+                    var book = c.h.get(DataComponents.WRITTEN_BOOK_CONTENT);
+                    if (book.pages().isEmpty() || book.pages().stream().allMatch(page -> page.raw().getString().isBlank())
+                            || active(c.mob,key) || !host.favour(c.p,c.mob,3)) return false;
+                    start(c.mob,key,24000);
+                    return true;
+                });
         add("socialite.wave", "a townsperson", "Wave and introduce yourself.",
                 c -> speaker(c), c -> wave(c));
         add("socialite.introduce", "two townsfolk", "Introduce the two neighbours.",

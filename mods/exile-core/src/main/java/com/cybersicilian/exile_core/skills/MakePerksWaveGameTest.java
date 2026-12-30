@@ -146,8 +146,13 @@ public final class MakePerksWaveGameTest {
 
         // Super & Fight Wave 1 helpers
         ItemStack pot = new ItemStack(Items.POTION);
-        h.assertTrue(SuperAndFightWaveOnePerks.readFinePrint(pot) && SuperAndFightWaveOnePerks.isFinePrintRead(pot),
-                "Magic Fine Print stamps brew as read");
+        ItemStack before = pot.copy();
+        h.assertTrue(FinePrint.readable(pot) && ItemStack.matches(pot, before)
+                && FinePrint.readable(ArcanaCraftPerks.makeScroll()) && !FinePrint.readable(new ItemStack(Items.STICK)),
+                "Fine Print accepts magic without altering the stack");
+        h.assertTrue(FieldLab.sediment(new ItemStack(Items.COBBLESTONE)).is(Items.SAND)
+                && FieldLab.sediment(new ItemStack(Items.GRAVEL)).is(Items.CLAY_BALL)
+                && FieldLab.sediment(new ItemStack(Items.SAND)).isEmpty(), "spoil yields and no sand loop");
         h.assertTrue(SuperAndFightWaveOnePerks.isFocusTool(new ItemStack(Items.BLAZE_ROD)), "Blaze rod counts as focus tool");
         h.assertFalse(SuperAndFightWaveOnePerks.isHeavyWeapon(new ItemStack(Items.IRON_AXE)), "Iron Grip only accepts hammers");
 

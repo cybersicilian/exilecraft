@@ -142,7 +142,7 @@ public final class FieldCraft {
         });
         add("salvage.strip_wire", "a broken machine", "Salvage one length of wire.",
                 c -> BrokenGear.isBroken(c.h) || c.hand("broken_.*(motor|machine|generator)"), c -> c.make(TradePerks.reclaimed(item("createaddition:copper_wire","immersiveengineering:wire_copper","exile_core:red_wire"))));
-        add("survivor.make_do", "a stick, bone or flint", "Spend it to make one tool stroke.",
+        add("survivor.make_do", "a stick, bone or flint", "Use one piece for an axe, shovel, pick or shears stroke at a station.",
                 c -> c.edit() && c.hand("stick|bone|flint") && c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.work.Workable.Station, c -> {
             var station=(com.cybersicilian.exile_core.work.Workable.Station)c.l.getBlockEntity(c.b);
             for(Item i:List.of(Items.STONE_AXE,Items.STONE_SHOVEL,Items.STONE_PICKAXE,Items.SHEARS))

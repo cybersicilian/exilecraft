@@ -101,13 +101,19 @@ final class FieldWays {
                 c -> true, c -> { sound(c.p,SoundEvents.BELL_BLOCK,1); party(c,c.p.blockPosition()); return true; });
         add("plundering.all_clear", "a clear campfire", "Signal that camp is clear.",
                 c -> c.block && CampfireBlock.isLitCampfire(c.s) && near(c.p,net.minecraft.world.entity.monster.Monster.class,16).isEmpty(), c -> { party(c,c.b); return true; });
-        add("scholar.margin_notes", "spyglass", "Save an observation in your Ledger.",
+        add("scholar.margin_notes", "spyglass", "Save the block in your Ledger and follow the bearing for one minute.",
                 c -> c.h.is(Items.SPYGLASS), c -> {
-            var hit=c.p.pick(96,1,false); var at=BlockPos.containing(hit.getLocation());
-            if(!c.l.hasChunkAt(at)) return false;
-            return note(c,name(c.l.getBlockState(at))+" · "+at.toShortString());
+            var hit=c.p.pick(96,1,false);
+            if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK) return false;
+            var at=block.getBlockPos();
+            if (!c.l.hasChunkAt(at)) return false;
+            var blockName = c.l.getBlockState(at).getBlock().getName();
+            LedgerNotes.add(c.p.server,Characters.id(c.p),"%s",
+                    List.of(blockName.copy().append(" · " + at.toShortString())));
+            NavigationPerks.lead(c.p,at,1200);
+            return true;
         });
-        add("scholar.compare", "an item in each hand", "Compare condition and worth.",
+        add("scholar.compare", "an item in each hand", "Compare remaining uses and the gem beads each piece is worth.",
                 c -> !c.h.isEmpty() && !c.o.isEmpty(), c -> {
             Cue.read(c.p,List.of(compare(c.h),compare(c.o))); return true;
         });
@@ -139,7 +145,11 @@ final class FieldWays {
         add("wayfarer.road_song", "", "Sing to keep pack animals moving.",
                 c -> true, c -> { sound(c.p,SoundEvents.NOTE_BLOCK_FLUTE.value(),1); return c.buff("roadSong",600); });
     }
-    static Component compare(ItemStack s) { return Component.literal(label(s)+" · "+(s.getMaxDamage()-s.getDamageValue())+" / "+s.getMaxDamage()+" · "+TradePerks.baseFairUnit(s)); }
+    static Component compare(ItemStack s) {
+        String wear = s.isDamageableItem() ? " · " + (s.getMaxDamage()-s.getDamageValue()) + "/" + s.getMaxDamage() : "";
+        return s.getHoverName().copy().append(wear + " · " +
+                com.cybersicilian.exile_core.purse.Purse.format(TradePerks.baseFairUnit(s)));
+    }
     static boolean note(PerkAction c,String text) {
         LedgerNotes.add(c.p.server,Characters.id(c.p),"%s",List.of(Component.literal(text+" · "+c.b.toShortString())));
         Cue.done(c.l,c.b); return true;
@@ -189,6 +199,18 @@ final class FieldWays {
             while(!path.isEmpty() && (path.getFirst().level!=l || path.getFirst().expires<l.getGameTime() || path.size()>=360)) path.removeFirst();
             if(p.onGround() && (path.isEmpty() || path.getLast().at.distanceToSqr(p.position())>2))
                 path.add(new Step(p.position().add(0,.1,0),l.getGameTime()+(active(p,"thread")?12000:3600),l));
+            if (has(p,"wayfarer.beaten_path") && p.tickCount%20 == 0) {
+                for (ServerPlayer ally : Fellows.partyAwake(p)) {
+                    if (ally == p || ally.level()!=l || ally.distanceToSqr(p)<256) continue;
+                    int visible=0;
+                    for (var step : path.reversed()) {
+                        if (step.at.distanceToSqr(ally.position())>=256 || step.at.distanceToSqr(p.position())<256) continue;
+                        var v=step.at;
+                        l.sendParticles(ally,ParticleTypes.COMPOSTER,true,v.x,v.y,v.z,1,0,0,0,0);
+                        if (++visible==24) break;
+                    }
+                }
+            }
             int count=0;
             for(var step:path.reversed()) if(step.at.distanceToSqr(p.position())<256 && ++count<=24) {
                 var v=step.at;

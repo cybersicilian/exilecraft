@@ -112,10 +112,10 @@
         {
           "id": "tailings",
           "name": "Tailings",
-          "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements",
+          "text": "wash spoil beside water for sand to melt into glass or clay for the potter",
           "level": 65,
-          "needs": "a digging tool",
-          "how": "Works by itself: what you mine, fell or strip leaves a trace dust."
+          "needs": "four cobblestone or gravel and an off-hand bowl by water",
+          "how": "Alt + Use · Wash four cobblestone into sand or four gravel into a ball of clay."
         },
         {
           "id": "controlled_blast",

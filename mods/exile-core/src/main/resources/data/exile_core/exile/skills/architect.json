@@ -101,10 +101,10 @@
         {
           "id": "taken_down_whole",
           "name": "Taken Down Whole",
-          "text": "blocks you break in your own home come away whole, glass and all, ores aside",
+          "text": "recover glass and other ordinary building blocks intact when you take down your home",
           "level": 40,
           "needs": "a home you've claimed",
-          "how": "Break blocks inside your own home and they come away whole."
+          "how": "Break a window or a wall in your home. Ores, containers and multi-part fittings keep their usual drops."
         },
         {
           "id": "course_by_course",
