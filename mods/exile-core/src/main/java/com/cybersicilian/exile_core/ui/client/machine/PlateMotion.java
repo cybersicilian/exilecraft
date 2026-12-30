@@ -4,7 +4,9 @@ import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentResponse.bounded;
 import static java.lang.Math.*;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Gauge;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates.Lever;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates.Plate;
 import java.util.function.Consumer;
@@ -16,7 +18,9 @@ final class PlateMotion {
     final InstrumentBook book;
     private final Material body;
     private final Layout layout;
-    private final InstrumentResponse[] needles=new InstrumentResponse[3];
+    private final InstrumentResponse[] needles=new InstrumentResponse[MachinePlates.MAX_GAUGES];
+    private final Gauge[] readings=new Gauge[MachinePlates.MAX_GAUGES];
+    private final PanelMeters.Faceplate[] scales=new PanelMeters.Faceplate[MachinePlates.MAX_GAUGES];
     private final InstrumentResponse lever,progress;
     private Kind state;
     private Lever run;
@@ -46,6 +50,18 @@ final class PlateMotion {
         return new InstrumentResponse(part,book.materials().getOrDefault(part.travel().material(),body),value);
     }
 
+    // The third public reading shares the second instrument's calibrated travel.
+    static Part gaugePart(Layout layout,int i) { return layout.get(i==0?"gauge.0":"gauge.1"); }
+
+    PanelMeters.Faceplate scale(int i,Gauge gauge) {
+        if (!gauge.equals(readings[i])) {
+            readings[i]=gauge;
+            scales[i]=PanelMeters.faceplate(gauge,0);
+        }
+        return scales[i];
+    }
+
+    Travel travel(int i) { return gaugePart(layout,i).travel(); }
     double needle(int i) { return bounded(needles[i].x); }
     double progress() { return bounded(progress.x); }
     double lever() { return bounded(lever.x); }
@@ -64,7 +80,7 @@ final class PlateMotion {
         if (moving && !wasMoving) started=now;
         for (int i=0;i<min(needles.length,plate.gauges().size());i++) {
             double v=bounded(plate.gauges().get(i).share());
-            if (needles[i]==null) needles[i]=response(layout.get("gauge."+min(1,i)),v);
+            if (needles[i]==null) needles[i]=response(gaugePart(layout,i),v);
             needles[i].to(v);
             needles[i].advance(dt);
         }

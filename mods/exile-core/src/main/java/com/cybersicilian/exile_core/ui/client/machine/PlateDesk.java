@@ -102,11 +102,8 @@ final class PlateDesk {
 
     private void meter(WorldInk ink,int index,Area box) {
         if (index>=meters.count()) return;
-        ink.recess(box);
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        var face=new Area(box.x()+5,box.y()+3,box.w()-10,box.h()-7);
-        meters.dial(ink,input.motion,input.motion.layout.get("gauge."+index),index,face,true);
-        ink.pane(face.x()+10,face.y()+11,face.w()-20,face.h()-24,ink.depth()+.77);
+        var part=input.motion.layout.get("gauge."+index);
+        PanelMeters.mounted(ink,box,meters.plate(index),part.travel(),input.motion.value(part));
         var name=Component.translatable(data.gauges().get(index).label()).append(" · ").append(meters.plate(index).figure());
         Runnable more=deck.has(METERS)?()->change(METERS):null;
         hits.add(new Hit(box,cell(box,name,input.motion.notes.gauge(null,data.gauges().get(index)),more),null,-1));

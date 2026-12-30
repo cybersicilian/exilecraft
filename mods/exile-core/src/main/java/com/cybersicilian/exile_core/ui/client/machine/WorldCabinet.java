@@ -33,20 +33,18 @@ final class WorldCabinet {
     private static boolean rendering;
     private WorldCabinet() {}
 
-    /** Returns false for the distant dial-only level of detail. */
-    static boolean draw(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
+    static void draw(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
                         Kind state,PlateOperator operator) {
         var mc=Minecraft.getInstance();
-        if (mc.level!=level || rendering) return false;
+        if (mc.level!=level || rendering) return;
         var cell=origin.offset(plate.control());
         var eye=mc.gameRenderer.getMainCamera().getPosition().subtract(Vec3.atCenterOf(cell));
         var face=plate.face();
         var mount=plate.mount();
-        if (eye.x*face.getStepX()+eye.z*face.getStepZ()<.49-mount.inset()) return true;
+        if (eye.x*face.getStepX()+eye.z*face.getStepZ()<.49-mount.inset()) return;
         var book=InstrumentAssets.current();
         var world=book.world();
         double range=eye.length();
-        if (range>world.mechanisms() && operator==null) return false;
         boolean close=operator!=null || range<=world.detail();
         var across=face.getCounterClockWise();
         double lateral=(eye.x*across.getStepX()+eye.z*across.getStepZ())/max(.06,range);
@@ -63,14 +61,29 @@ final class WorldCabinet {
             var ink=new WorldInk(mc.font,pose,buffers,mesh,world.finish(plate.era()),MachinePlate.material(plate.era()),
                     light,close,lateral,-eye.y/max(.06,range));
             if (operator!=null) operator.render(ink);
-            else glance(mc,ink,origin,cell,plate,state!=null?state:plate.glance().state(),book);
+            else {
+                Kind kind=state!=null?state:plate.glance().state();
+                if (range>world.mechanisms()) distant(mc,ink,origin,plate,kind,book);
+                else glance(mc,ink,origin,cell,plate,kind,book);
+            }
             mesh.emit(pose.last(),buffers);
         } finally {
             mesh.reset();
             pose.popPose();
             rendering=false;
         }
-        return true;
+    }
+
+    private static void distant(Minecraft mc,WorldInk ink,BlockPos origin,Plate plate,Kind kind,InstrumentBook book) {
+        var rig=InstrumentAssets.resolve(book,mc,origin,plate.glance().title());
+        var layout=book.layouts().get(rig.layout());
+        ink.style(book.craft().select(plate.era(),rig.id()));
+        cabinet(ink,plate.era(),kind,plate.glance().stroke()/255.,false);
+        int n=min(MAX_GAUGES,plate.gauges().size());
+        for (int i=0;i<n;i++) {
+            var travel=PlateMotion.gaugePart(layout,i).travel();
+            PanelMeters.distant(ink,distantGauge(n,i),travel,InstrumentResponse.bounded(plate.gauges().get(i).share()));
+        }
     }
 
     private static void glance(Minecraft mc,WorldInk ink,BlockPos origin,BlockPos cell,Plate plate,
@@ -115,7 +128,7 @@ final class WorldCabinet {
         engine(ink,motion.rig,motor,motion.phase(),moving,(load&1)!=0,(load&2)!=0,PlateMotion.fault(kind));
         for (int i=0;i<n;i++) {
             var box=i==2?new Area(391,60,123,120):i==0?UPPER:LOWER;
-            gauge(ink,box,plate.gauges().get(i),motion.needle(i));
+            PanelMeters.mounted(ink,box,motion.scale(i,plate.gauges().get(i)),motion.travel(i),motion.needle(i));
         }
         if (hasLever) lever(ink,plate.lever(),motion.lever(),n==3);
         ink.plane(12);

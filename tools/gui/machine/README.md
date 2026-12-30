@@ -211,8 +211,11 @@ by `CabinetInk` and `WorldInk`. Reuse `InstrumentDeck`, `SwitchGesture` and the 
 interfaces. Keep item transfer and inventory slots in the full or native menu.
 
 `world` on the root selects `detail` in blocks (2–8), `mechanisms` (at least `detail`, up to 16)
-and `zoom` (0.3–1 times configured FOV). The shipped settings are 5.5, 10 and 0.44. At longer range
-the existing distant plate is used. Each of `hearth`, `mill`, `foundry` and `star` can select
+and `zoom` (0.3–1 times configured FOV). The shipped settings are 5.5, 10 and 0.44. Walking past and operating the cabinet use the same
+Work dials. Beyond the mechanism range, the frame keeps its state lamp, progress strip and up to
+three calibrated pointers. This view omits lettering, glass and moving machinery. A synced cabinet
+replaces floating look and click gauges on its machine. Next-step marks, refusals, item requests
+and crouch readings stay available. Each of `hearth`, `mill`, `foundry` and `star` can select
 `relief` (0.35–1.7), `light` (six hex digits), `polish`, `glass`, `glow`, `heat` and `projection`
 (0–1). The renderer uses Minecraft's textured and translucent passes. Relief, contact shadows and
 the view-dependent glass highlight work without a shader pack. Heat displaces firebox strips only.

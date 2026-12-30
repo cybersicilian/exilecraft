@@ -5,14 +5,12 @@ import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
 import static java.lang.Math.*;
 
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.network.chat.Component;
 
 /** The carcass, sight glass and engraved state strip. A passer-by reads these without a panel request. */
 final class PlateFrame {
@@ -130,22 +128,10 @@ final class PlateFrame {
         ink.heat(false,turn);
     }
 
-    static void gauge(WorldInk ink,Area box,MachinePanel.Gauge gauge,double share) {
-        ink.recess(box);
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        double r=min(box.w()*.405,box.h()*.37);
-        double x=box.cx(),y=box.cy()-4;
-        ink.die(InstrumentSprite.DIAL,x-r,y-r,2*r,2*r);
-        double angle=154+232*clamp(share,0,1)-180;
-        ink.pivot(x,y,angle);
-        ink.die(InstrumentSprite.POINTER,x-.849*r,y-.065*r,.94*r,.13*r);
-        ink.pop();
-        ink.die(InstrumentSprite.HUB,x-.13*r,y-.13*r,r*.26,r*.26);
-        ink.pane(x-r*.78,y-r*.71,r*1.56,r*1.45,ink.depth()+.8);
-        ink.plane(ink.depth()+1);
-        Component reading=Component.literal(gauge.figure());
-        if (!gauge.unit().isBlank()) reading=reading.copy().append(" ").append(Component.translatable(gauge.unit()));
-        ink.text(reading,x,box.bottom()-11,box.w()-8,13,CREAM);
+    /** Clear the lamp above and the progress strip below, even with three gauges. */
+    static Area distantGauge(int count,int index) {
+        int size=min(196,(W-32)/count-8);
+        return new Area((W-count*(size+8))/2+4+index*(size+8),210-size/2,size,size);
     }
 
     static void lever(WorldInk ink,MachinePlates.Lever lever,double position,boolean small) {
