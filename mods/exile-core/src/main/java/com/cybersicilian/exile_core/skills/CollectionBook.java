@@ -10,6 +10,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -31,21 +34,124 @@ public final class CollectionBook {
         return state(player).getCompound("collection").contains(id(stack));
     }
 
-    static void collect(ItemEntityPickupEvent.Post event) {
-        if (event.getPlayer() instanceof ServerPlayer player && has(player, "collector.tick_it_off"))
-            recordFind(player, event.getOriginalStack());
+    private static final String ORIGIN = "exile_origin", LOAN = "exile_lender";
+    private static final String WHO = OddJobsWaveSixPerks.PROVENANCE_WHO_KEY;
+    private static final String DAY = OddJobsWaveSixPerks.PROVENANCE_DAY_KEY;
+
+    static void tooltip(ItemTooltipEvent event) {
+        var data = event.getItemStack().getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY);
+        if (!data.contains(ORIGIN) && !data.contains(LOAN) && !data.contains(Diorama.GROUND)) return;
+        var info = data.copyTag();
+        String place = describe(info.getCompound(ORIGIN),true);
+        if (!place.isBlank()) event.getToolTip().add(Component.literal(place).withStyle(net.minecraft.ChatFormatting.GRAY));
+        if (info.hasUUID(LOAN)) event.getToolTip().add(Component.literal("On loan from " + info.getString(OddJobsWaveSixPerks.LOANED_FROM_KEY)));
+        if (info.contains(Diorama.GROUND)) event.getToolTip().add(Component.literal("Habitat · " +
+                info.getString(Diorama.GROUND).replace('_',' ')));
     }
 
-    static void recordFind(ServerPlayer player, ItemStack item) {
+    static void collect(ItemEntityPickupEvent.Post event) {
+        if (event.getPlayer() instanceof ServerPlayer p && (has(p,"collector.tick_it_off")
+                || has(p,"curating.label") || has(p,OddJobsWaveSixPerks.PROVENANCE)))
+            recordFind(p,event.getOriginalStack(),event.getItemEntity().blockPosition());
+    }
+
+    private static CompoundTag where(ServerPlayer p, BlockPos pos) {
+        var place = new CompoundTag();
+        place.putLong("pos",pos.asLong());
+        place.putString("world",p.level().dimension().location().toString());
+        place.putString(WHO,p.getScoreboardName());
+        place.putLong(DAY,p.level().getDayTime()/24000L);
+        place.putUUID("finder",Characters.id(p));
+        return place;
+    }
+
+    /** Record only a real capture or a successful pickup. Keep existing, even legacy, attribution. */
+    public static void capture(ServerPlayer p, ItemStack item, BlockPos pos) {
+        if (item.isEmpty()) return;
+        if (has(p,OddJobsWaveSixPerks.PROVENANCE) && !OddJobsWaveSixPerks.hasProvenance(item))
+            signFind(item,where(p,pos));
+        if (has(p,"curating.label") || has(p,OddJobsWaveSixPerks.PROVENANCE) || has(p,"collector.tick_it_off"))
+            recordFind(p,item,pos);
+    }
+
+    private static void signFind(ItemStack item, CompoundTag place) {
+        CustomData.update(DataComponents.CUSTOM_DATA,item,t -> {
+            t.put(ORIGIN,place.copy());
+            t.putString(WHO,place.getString(WHO));
+            t.putLong(DAY,place.getLong(DAY));
+        });
+    }
+
+    public static boolean pickup(ServerPlayer p, ItemStack stack, BlockPos pos, java.util.function.Predicate<ItemStack> add) {
+        if (!has(p,OddJobsWaveSixPerks.PROVENANCE) || OddJobsWaveSixPerks.hasProvenance(stack)
+                || stack.isStackable() && !p.isShiftKeyDown() && !is(stack,".*(gem|fossil|crystal|specimen|butterfly|geode|relic).*"))
+            return add.test(stack);
+        var piece = stack.copy();
+        signFind(piece,where(p,pos));
+        if (!add.test(piece)) return false;
+        stack.setCount(piece.getCount());
+        return true;
+    }
+
+    static String origin(ServerPlayer p, ItemStack item) {
+        var tag = tag(item);
+        var place = tag.getCompound(ORIGIN);
+        if (place.contains("pos")) return describe(place,true);
+        if (tag.contains(WHO)) return "";
+        return describe(state(p).getCompound("collection").getCompound(id(item)),false);
+    }
+
+    static String describe(CompoundTag place, boolean specific) {
+        if (!place.contains("pos") || place.getString("world").isBlank()) return "";
+        String world = place.getString("world");
+        String where = world.substring(world.indexOf(':')+1).replace('_',' ') + " " + BlockPos.of(place.getLong("pos")).toShortString();
+        return specific ? place.getString(WHO) + " · " + where + " · day " + (1+place.getLong(DAY)) : "First find · " + where;
+    }
+
+    static void recordFind(ServerPlayer p, ItemStack item) {
+        recordFind(p,item,p.blockPosition());
+    }
+
+    private static void recordFind(ServerPlayer player, ItemStack item, BlockPos pos) {
         if (item.isEmpty() || found(player, item)) return;
         var data = state(player);
         if (!data.contains("collection")) data.put("collection", new CompoundTag());
-        var place = new CompoundTag();
-        place.putLong("pos", player.blockPosition().asLong());
-        place.putString("world", player.level().dimension().location().toString());
-        data.getCompound("collection").put(id(item), place);
+        data.getCompound("collection").put(id(item),where(player,pos));
         LedgerNotes.add(player.server, Characters.id(player), "%s", List.of(
-                Component.literal("✓ " + label(item) + " · " + player.blockPosition().toShortString())));
+                Component.literal("✓ " + label(item) + " · " + pos.toShortString())));
+    }
+
+    /** The lender can receive the original back without the borrower having the perk. */
+    static boolean loan(ServerPlayer p, ServerPlayer friend, ItemStack held) {
+        if (held.isEmpty() || friend == p || !friend.isAlive() || friend.isSleeping() || friend.isSpectator()
+                || !com.cybersicilian.exile_core.event.NicheActs.real(friend)) return false;
+        var from = held.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY);
+        boolean returning = from.contains(LOAN);
+        if (!returning && (!has(p,OddJobsWaveSixPerks.LOAN)
+                || !com.cybersicilian.exile_core.company.Fellows.sameParty(p,friend))) return false;
+        var data = from.copyTag();
+        if (!transfer(data,Characters.id(p),p.getScoreboardName(),Characters.id(friend))) return false;
+        var piece = held.copyWithCount(1);
+        if (data.isEmpty()) piece.remove(DataComponents.CUSTOM_DATA);
+        else piece.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
+        if (!room(friend,piece) || !friend.getInventory().add(piece)) return false;
+        recordFind(p,held);
+        recordFind(friend,held);
+        held.shrink(1);
+        return true;
+    }
+
+    static boolean transfer(CompoundTag data, UUID from, String lender, UUID to) {
+        if (from.equals(to)) return false;
+        if (data.contains(LOAN)) {
+            if (!data.hasUUID(LOAN) || !to.equals(data.getUUID(LOAN))) return false;
+            data.remove(LOAN);
+            data.remove(OddJobsWaveSixPerks.LOANED_FROM_KEY);
+        } else {
+            data.putUUID(LOAN,from);
+            data.putString(OddJobsWaveSixPerks.LOANED_FROM_KEY,lender);
+        }
+        return true;
     }
 
     static boolean trace(PerkAction c) {

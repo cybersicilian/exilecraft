@@ -129,6 +129,7 @@ public final class OddJobsWaveSixPerks {
     private OddJobsWaveSixPerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(CollectionBook::tooltip);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onEntityUse);
@@ -242,24 +243,6 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Curating: Diorama / Museum — crouch-use on display/glass/bookshelf blocks to check museum & animate habitat
-        String bPath = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        if (p.isSecondaryUseActive() && (bPath.contains("glass") || bPath.contains("display") || bPath.contains("frame") || state.is(Blocks.BOOKSHELF))) {
-            if (ExileSkills.has(p, DIORAMA) && !held.isEmpty()) {
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("curating"), 4.0, "diorama");
-            }
-            if (ExileSkills.has(p, MUSEUM)) {
-                int displays = countDisplays(level, pos, 6);
-                if (displays >= 6) {
-                    p.addEffect(new MobEffectInstance(MobEffects.LUCK, 600, 0));
-                    Cue.done(level, pos);
-                    ExileXp.awardFirst(p, Skill.named("curating"), 6.0, "museum");
-                }
-            }
-        }
-
         // Doing Time: File in a Cake — crouch-use iron bars/shears on cake or holding cake with iron nugget
         if (p.isSecondaryUseActive() && state.is(Blocks.CAKE) && ExileSkills.has(p, FILE_IN_A_CAKE)) {
             ItemStack fileCake = new ItemStack(Items.CAKE);
@@ -339,9 +322,13 @@ public final class OddJobsWaveSixPerks {
         Entity target = event.getTarget();
         ItemStack held = p.getMainHandItem();
 
-        // Curating: Loan — crouch-right-click a friend while holding a provenance piece to share credit
-        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend && !held.isEmpty() && ExileSkills.has(p, LOAN)) {
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putString(LOANED_FROM_KEY, p.getScoreboardName()));
+        if (target instanceof net.minecraft.world.entity.decoration.ItemFrame frame
+                && CuratedFrames.interact(p,frame,held)) {
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        }
+        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend && CollectionBook.loan(p,friend,held)) {
             Cue.done(level, friend.blockPosition());
             ExileXp.awardFirst(p, Skill.named("curating"), 5.0, "loan");
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -396,24 +383,6 @@ public final class OddJobsWaveSixPerks {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
-
-        // Curating: Pinned & Provenance — crouch-use item in hand to stamp provenance/pin
-        if (p.isSecondaryUseActive() && !held.isEmpty()) {
-            if (ExileSkills.has(p, PROVENANCE) && !hasProvenance(held)) {
-                stampProvenance(held, p.getScoreboardName(), level.getDayTime() / 24000L);
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("curating"), 4.0, "provenance");
-            }
-            if (ExileSkills.has(p, PINNED) && !isPinned(held)) {
-                String path = BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
-                if (path.contains("bug") || path.contains("butterfly") || path.contains("beetle")
-                        || path.contains("moth") || path.contains("firefly") || held.is(Items.ITEM_FRAME)) {
-                    markPinned(held);
-                    Cue.done(level, p.blockPosition());
-                    ExileXp.awardFirst(p, Skill.named("curating"), 4.0, "pinned");
-                }
-            }
-        }
 
         // Disguise: Costume Change — swap a disguise head from hand straight onto head slot mid-fight
         if (isDisguiseHead(held) && ExileSkills.has(p, COSTUME_CHANGE)) {
@@ -570,18 +539,6 @@ public final class OddJobsWaveSixPerks {
             }
         }
         return best;
-    }
-
-    private static int countDisplays(ServerLevel level, BlockPos center, int r) {
-        int count = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-r, -2, -r), center.offset(r, 3, r))) {
-            String path = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
-            if (path.contains("glass") || path.contains("display") || path.contains("bookshelf") || path.contains("lectern")) {
-                count++;
-                if (count >= 6) return count;
-            }
-        }
-        return count;
     }
 
     private static ItemStack quickCook(ItemStack raw) {

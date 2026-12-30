@@ -53,10 +53,10 @@ final class FieldObjects {
                 c -> !c.h.isEmpty(), CollectionBook::missing);
         add("criminal.loose_board", "a plank floor", "Stash a stack underfoot. Return empty-handed.",
                 c -> c.edit() && c.s.is(BlockTags.PLANKS), c -> cache(c,"board"));
-        add("curating.label", "paper and a display", "Label the piece with its origin.",
-                c -> c.target instanceof ItemFrame f && !f.getItem().isEmpty() && c.h.is(Items.PAPER), c -> card(c));
-        add("curating.dust", "a cloth or brush", "Dust the display.",
-                c -> c.target instanceof ItemFrame && c.hand(".*(brush|cloth|wool)"), c -> { c.target.setInvisible(false); c.target.setGlowingTag(true); Cue.motes(c.l,c.target.position(),ParticleTypes.CLOUD,4,.1); return true; });
+        add("curating.label", "paper and a framed piece", "Write the origin on a card. For an unknown find, name the paper with its origin first.",
+                c -> c.target instanceof ItemFrame f && !f.getItem().isEmpty() && c.h.is(Items.PAPER), CuratedFrames::card);
+        add("curating.dust", "a cloth or brush", "Wipe a framed piece to restore its full colour.",
+                c -> c.target instanceof ItemFrame f && !f.getItem().isEmpty() && c.hand(".*(brush|cloth|wool)"), CuratedFrames::dust);
         add("enchanting.makers_seal", "one enchanted item and the Arcana bench", "Seal an enchanted item at the Arcana bench or release your own seal before grinding.",
                 c -> c.edit() && EnchantingPerks.arcanaBench(c.s) && BookWork.canSeal(c), BookWork::seal);
         add("enchanting.salt_ring", "salt and a cursed item off hand", "Place one salt ring on a block. Return with an empty hand and use that spot to recover the item.",
@@ -124,15 +124,7 @@ final class FieldObjects {
         var f=new ItemFrame(c.l,c.b.above(),Direction.UP);
         if(!f.survives() || !allowed(c.p,c.b.above()) || !c.l.addFreshEntity(f)) return false;
         f.setInvisible(true);
-        c.o.shrink(1); f.setItem(c.h.split(1)); return true;
-    }
-    private static boolean card(PerkAction c) {
-        var f=(ItemFrame)c.target;
-        if(!allowed(c.p,f.blockPosition())) return false;
-        var d=tag(f.getItem());
-        String who=d.getString(OddJobsWaveSixPerks.PROVENANCE_WHO_KEY);
-        f.setCustomName(Component.literal((who.isBlank()?label(c.h):who)+" · "+label(f.getItem())));
-        f.setCustomNameVisible(true); c.h.shrink(1); return true;
+        c.o.shrink(1); f.setItem(c.h.split(1)); CuratedFrames.placed(c.p,f); return true;
     }
     private static boolean atCache(PerkAction c, String key) {
         var box = c.data.getCompound(key);

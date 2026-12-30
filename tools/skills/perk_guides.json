@@ -989,23 +989,23 @@
  },
  "curating.diorama": {
   "needs": "a terrarium and its critter's blocks",
-  "how": "Dress a terrarium with the critter's own blocks to see it move and call."
+  "how": "Crouch and use the block from the catch site on a framed critter jar. Use leaves or flowers for a bottled butterfly."
  },
  "curating.loan": {
   "needs": "a piece in your collection",
-  "how": "Lend a piece to a friend's collection; it counts for you both."
+  "how": "Crouch and use the piece on a party member to lend it. They can do the same to return it."
  },
  "curating.museum": {
   "needs": "displays in a room",
-  "how": "Fill a room with displays and it counts as a museum."
+  "how": "Frame exhibits in one room. To register an existing display, crouch and use its frame with an empty hand."
  },
  "curating.pinned": {
   "needs": "a frame",
-  "how": "Set a bug or butterfly in a frame; it keeps forever."
+  "how": "Frame an insect to pin it. Crouch and use the frame with an empty hand to release your pin."
  },
  "curating.provenance": {
   "needs": "",
-  "how": "Works by itself: a piece remembers who found it, where and when."
+  "how": "Check the tooltip on your catches and specimens for the finder, location and day. Crouch when picking up ordinary goods to keep them separate as signed finds."
  },
  "cursed.bad_luck_charm": {
   "needs": "",
@@ -5805,12 +5805,12 @@
   "how": "Alt + Use · Establish your alibi here."
  },
  "curating.label": {
-  "needs": "paper and a display",
-  "how": "Alt + Use · Label the piece with its origin."
+  "needs": "paper and a framed piece",
+  "how": "Alt + Use · Write the origin on a card. For an unknown find, name the paper with its origin first."
  },
  "curating.dust": {
   "needs": "a cloth or brush",
-  "how": "Alt + Use · Dust the display."
+  "how": "Alt + Use · Wipe a framed piece to restore its full colour."
  },
  "cursed.knock_on_wood": {
   "needs": "bare hand on wood after an accident",

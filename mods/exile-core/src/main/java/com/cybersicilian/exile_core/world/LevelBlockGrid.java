@@ -179,6 +179,9 @@ public final class LevelBlockGrid implements BlockGrid {
             if (com.cybersicilian.exile_core.skills.TailoringPerks.isTooled(frame.getItem()))
                 return new FurnitureSpec(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()).toString(), "tooled_leather", 2, "any", 0);
             FurnitureSpec held = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()));
+            var exhibit = com.cybersicilian.exile_core.skills.CuratedFrames.exhibit(frame);
+            if (exhibit != null && (held == null || !held.roomHint().equals("museum")))
+                return held == null ? exhibit : new FurnitureSpec(held.id(),exhibit.category(),held.value(),exhibit.roomHint(),held.act());
             if (held != null) return held;
         }
         return FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));

@@ -20,6 +20,29 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class OddJobsWaveGameTest {
     private OddJobsWaveGameTest() {}
 
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void exhibitHistory(GameTestHelper h) {
+        checkExhibit();
+        h.succeed();
+    }
+
+    static void checkExhibit() {
+        var a = new java.util.UUID(1,1);
+        var b = new java.util.UUID(1,2);
+        var c = new java.util.UUID(1,3);
+        var data = new net.minecraft.nbt.CompoundTag();
+        data.putString("piece","amber");
+        var original = data.copy();
+        if (CollectionBook.transfer(data,a,"A",a) || !CollectionBook.transfer(data,a,"A",b))
+            throw new AssertionError("Invalid loan");
+        var borrowed = data.copy();
+        if (CollectionBook.transfer(data,b,"B",c) || !borrowed.equals(data)
+                || !CollectionBook.transfer(data,b,"B",a) || !original.equals(data))
+            throw new AssertionError("Only the original lender can receive the returned piece intact");
+        if (CuratedFrames.displayLight(0,0) != 0xf000f0 || CuratedFrames.displayLight(144000,0xf000f0) >= 0xf000f0)
+            throw new AssertionError("Full colour and accumulated dust");
+    }
+
     @GameTest(template = "empty")
     public static void smokeSlowsSpoilageWithoutRefreshingAMeal(GameTestHelper h) {
         ItemStack cut = new ItemStack(Items.BEEF);

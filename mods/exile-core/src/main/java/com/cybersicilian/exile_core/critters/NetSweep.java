@@ -41,6 +41,7 @@ public final class NetSweep {
             CritterCatch.watch(p, c);   // before the net takes it: a catch is a study
             ItemStack full = CritterNet.bag(nets, c);
             if (full.isEmpty()) continue;
+            com.cybersicilian.exile_core.skills.CollectionBook.capture(p,full,c.blockPosition());
             nets.shrink(1);
             if (!p.getInventory().add(full)) p.drop(full, false);
             if (!sweep) return;

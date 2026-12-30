@@ -119,9 +119,11 @@ public final class CritterJarRenderer extends BlockEntityWithoutLevelRenderer {
         if (!terrarium) shown.add(c.selectedItem());
         float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
         float t = (level.getGameTime() % 24000L) + partial;
-        if (terrarium) floor(mc, pose, buffers, light, overlay);
+        var habitat = terrarium ? com.cybersicilian.exile_core.skills.Diorama.floor(jar) : null;
+        if (terrarium) floor(mc, pose, buffers, light, overlay, habitat);
         for (int i = 0; i < shown.size(); i++) {
             float x = 0.5F + (i - (shown.size() - 1) / 2F) * 0.17F;
+            if (habitat != null) x += 0.08F * Mth.sin(t * 0.045F + i);
             float share = shown.size() > 1 ? 0.6F : 1F;
             Entity e = entity(level, shown.get(i));
             if (e != null) critter(mc, e, x, share, t, partial, i, pose, buffers, light);
@@ -161,11 +163,14 @@ public final class CritterJarRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     /** The terrarium's moss floor, across the bottom of the jar. */
-    private static void floor(Minecraft mc, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    private static void floor(Minecraft mc, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
+                              @Nullable net.minecraft.world.level.block.state.BlockState habitat) {
         pose.pushPose();
         pose.translate(0.22F, 0.12F, 0.4F);
         pose.scale(0.56F, 0.56F, 0.2F);
-        mc.getBlockRenderer().renderSingleBlock(Blocks.MOSS_CARPET.defaultBlockState(), pose, buffers, light, overlay);
+        if (habitat != null) pose.scale(1F,0.17F,1F);
+        mc.getBlockRenderer().renderSingleBlock(habitat == null ? Blocks.MOSS_CARPET.defaultBlockState() : habitat,
+                pose, buffers, light, overlay);
         pose.popPose();
     }
 

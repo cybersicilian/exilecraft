@@ -39,6 +39,9 @@
     "FallowAcidRainMixin",
     "CopperAcidRainMixin",
     "BrushFindMixin",
+    "CuratedFrameMixin",
+    "CritterCall",
+    "FindPickupMixin",
     "PieceChestFindMixin",
     "ShoringFallMixin",
     "SoftFeetMixin", "HotSwapMixin", "IronGripMixin",
@@ -254,6 +257,7 @@
     "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
+    "ExhibitRendererMixin",
     "RollingCastMixin",
     "WideEyedMixin",
     "ShadowFeatMixin",
