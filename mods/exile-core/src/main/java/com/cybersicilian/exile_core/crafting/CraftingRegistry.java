@@ -149,6 +149,7 @@ public final class CraftingRegistry {
         NeoForge.EVENT_BUS.register(circle);
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
         ShapedRecipePattern.setCraftingSize(GridShapedRecipe.MAX, GridShapedRecipe.MAX);
+        HeartbloodEffects.SOUNDS.register(modBus);
         SERIALIZERS.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);

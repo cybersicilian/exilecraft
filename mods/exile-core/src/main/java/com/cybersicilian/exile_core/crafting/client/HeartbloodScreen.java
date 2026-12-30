@@ -58,6 +58,10 @@ final class HeartbloodScreen extends Screen {
         Minecraft mc=Minecraft.getInstance();
         if (p.open()) mc.setScreen(new HeartbloodScreen(p));
         else if (mc.screen instanceof HeartbloodScreen s && s.panel.pos().equals(p.pos())) {
+            if (s.watching() && p.state()==State.DONE) {
+                s.onClose();
+                return;
+            }
             boolean follow=p.matched()!=s.panel.matched() || p.state()==State.CHANNEL;
             s.panel=p;
             if (follow) s.follow();
@@ -72,6 +76,7 @@ final class HeartbloodScreen extends Screen {
     }
 
     private boolean channel() { return panel.state()==State.CHANNEL; }
+    private boolean watching() { return channel() && panel.matched()==Action.TEMPEST; }
     private Spell spell() { return panel.rites().get(selected); }
     private boolean locked(Spell s) { return panel.state()==State.BUILD || s.tier()>panel.tier() || s.school().openAct()>panel.act() || s.action().star() && !panel.charged(); }
     private boolean bound(Spell s) {
@@ -117,6 +122,17 @@ final class HeartbloodScreen extends Screen {
             row.setMessage(label(s.action().key()));
             row.setTooltip(Tooltip.create(label("inspect",row.getMessage(),ROMAN[s.tier()],s.school().openAct())));
         }
+        // Leave the world visible through the cast. Move the actual button so
+        // its mouse target, keyboard focus, tooltip and narration travel with it.
+        boolean watch=watching();
+        for (var child : children()) if (child instanceof Control control && control!=cast && control.id<20)
+            control.visible=!watch;
+        if (watch) {
+            page=0;
+            for (var row : rows) row.visible=false;
+            if (getFocused()!=null && getFocused()!=cast) setFocused(cast);
+        }
+        cast.setPosition(watch ? width/2+12 : x+181,watch ? height-55 : y+177);
         cast.visible=page==0;
         cast.active=channel() || panel.state()==State.READY && spell().action()==panel.matched();
         cast.setMessage(status());
@@ -166,11 +182,25 @@ final class HeartbloodScreen extends Screen {
     }
 
     @Override public void renderBackground(GuiGraphics g,int mx,int my,float pt) {
-        g.fill(0,0,width,height,0x8304040D);
+        if (!watching()) g.fill(0,0,width,height,0x8304040D);
     }
 
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
         hint=null;
+        if (watching()) {
+            Spell rite=spell();
+            int l=width/2-115, top=height-55;
+            float elapsed=Math.min(rite.ticks(),panel.elapsed()+Math.min(5,time+pt-received));
+            float part=elapsed/rite.ticks();
+            int tint=ink(rite.action());
+            g.fill(l-4,top-4,l+234,top+20,0xE3100E1C);
+            emblem(g,l+8,top+8,16,rite.action());
+            text(g,label(rite.action().key()),l+20,top+1,Dusk.GILT_HI,58);
+            text(g,label("ratio",(int)(part*rite.cost()),rite.cost()),l+79,top+1,tint,42);
+            DuskArt.bar(g,l+20,top+12,98,2,part,tint,false);
+            super.render(g,mx,my,pt);
+            return;
+        }
         book(g,x,y);
         center(g,title,x+88,y+27,RED);
         g.fill(x+40,y+172,x+136,y+173,0x70622D1C);

@@ -107,7 +107,7 @@ def sculpt(p, k):
                      (6.6,7.25,1.8,horn), (7.25,8,2.75,gold), (8,9,3.5,iron),
                      (9,9.6,4.2,gold), (9.6,10,5,iron)]:
             tier(*part)
-        fluid = k.dressing('cup_'+str(i), when=['key:cup_'+str(i)], lit=True)
+        fluid = k.dressing('cup_'+str(i), when=['key:cup_'+str(i), '!until:pour_until_'+str(i)], lit=True)
         for transpose in (False,True):
             def side(s,x,y,z,X,Y,Z,tex):
                 if transpose:

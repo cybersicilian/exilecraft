@@ -1,4 +1,7 @@
 {
+  "ritual.chalice": {"subtitle": "exile_core.subtitle.ritual.chalice", "sounds": ["exile_core:ritual/chalice"]},
+  "ritual.tempest_pulse": {"subtitle": "exile_core.subtitle.ritual.tempest_pulse", "sounds": ["exile_core:ritual/tempest_pulse"]},
+  "ritual.tempest_release": {"subtitle": "exile_core.subtitle.ritual.tempest_release", "sounds": ["exile_core:ritual/tempest_release"]},
   "camp_owl": {"sounds": ["exile_core:camp_owl"]},
   "progress.quill": {
     "subtitle": "exile_core.subtitle.progress.quill",

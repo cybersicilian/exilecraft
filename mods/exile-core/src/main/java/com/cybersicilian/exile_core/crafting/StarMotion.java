@@ -166,7 +166,7 @@ public enum StarMotion {
         }
     }
 
-    private static void bolt(Lights lights,double x,double y,double z,double ex,double ey,double ez,double size) {
+    static void bolt(Lights lights,double x,double y,double z,double ex,double ey,double ez,double size) {
         double dx=ex-x,dy=ey-y,dz=ez-z;
         int n=(int)ceil(sqrt(dx*dx+dy*dy+dz*dz)/.042);
         for (int k=0;k<n;k++) lights.at(x+dx*k/n,y+dy*k/n,z+dz*k/n,size);
