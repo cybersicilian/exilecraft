@@ -82,8 +82,7 @@ def replay(recipes: dict, items: set[str], gson: Path) -> dict:
         raise ValueError("Unknown Gson library")
     jdk = Path(os.environ["JAVA_HOME_21_X64"]) / "bin" if os.getenv("JAVA_HOME_21_X64") else Path()
     rules = JAVA / "crafting/rules"
-    names = ("ConstructionRecipes", "FittedRecipes", "DecorativeJoinery", "ShelterUpgrades",
-             "WorkshopRecipes", "Recovery", "Fabrication", "Household", "WorkshopParts", "Assembly")
+    names = (TOOLS / "replay-rules.txt").read_text(encoding="utf-8").split()
     sources = [rules / (name + ".java") for name in names]
     with TemporaryDirectory(prefix="wiki-recipes-") as folder:
         tmp = Path(folder)

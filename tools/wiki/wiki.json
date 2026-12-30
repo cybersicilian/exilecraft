@@ -737,7 +737,7 @@
       "title": "Crafting and Research",
       "blurb": "Open more cells, learn patterns and queue research.",
       "section": "First Steps",
-      "topics": "no crafting grid inventory joinery fine work bench stump locked cell inlay catalogue research kit"
+      "topics": "no crafting grid inventory joinery fine work bench stump locked cell inlay catalogue research kit candle wax amberwax cordage cut copper stairs smeltery"
     },
     {
       "slug": "guide-progression",
@@ -893,7 +893,7 @@
         ]
       ],
       "section": "Food, Towns and Travel",
-      "topics": "calories kitchen cook food soup bread oven cooling storage spoilage meals larder"
+      "topics": "calories kitchen cook food soup bread oven cooling storage spoilage meals larder apple crate basin mechanical press calories nutrients"
     },
     {
       "slug": "guide-fields",
@@ -967,7 +967,7 @@
       "title": "Magic and Spell Books",
       "blurb": "Choose between scrolls, glyphs and mana flowers.",
       "section": "Beyond Landfall",
-      "topics": "wizard spellcraft spells scroll forge mana source botany ars nouveau glyph magic"
+      "topics": "wizard spellcraft spells scroll forge mana source botany ars nouveau glyph magic pixie dust resonant village ambrosia gaia pylon guardian crown"
     },
     {
       "slug": "guide-automation",
