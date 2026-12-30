@@ -33,7 +33,7 @@ abstract class CuratedFrameMixin implements CuratedFrames.Mount {
         if (stack.isEmpty() && !frame.getItem().isEmpty() && !frame.level().isClientSide) CuratedFrames.cleared(frame);
     }
 
-    @ModifyExpressionValue(method = "dropItem", at = @At(value = "INVOKE",
+    @ModifyExpressionValue(method = "dropItem(Lnet/minecraft/world/entity/Entity;Z)V", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;copy()Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack exile$withdraw(ItemStack piece) {
         CuratedFrames.withdrawn(piece);
