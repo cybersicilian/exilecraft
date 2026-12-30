@@ -407,6 +407,12 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 - Further cases cover an existing seal released on independent publication, a low-cash press, no exposure, busy clerk, a closed connection, a losing expedition, a repeated story, the original save shape, invalid chronology and duplicate close. PRESS uses a second hidden town and rejects smuggled source and price fields. Only the paid editor role and day become public on the desk filing.
 - Verify physical news delivery, editor conversation and estate continuity during the paired run in [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
+### Saved Settlement Authority
+
+- Restore the recorded simulation source before the first dawn. Losing the target between runs cannot release a hosted book. Core exposes only the source category. An identity, a remaining outbox, a history turn or a prior link folder all count as evidence. An independent pre-#2320 economy identity takes precedence even if its live flag is off. The bounded startup check never creates the settings file. Unreadable or oversized settings keep the book read only. A local Annal identity or a Commons checkpoint still requires Annal. A fresh unlinked world retains local settlement.
+- Run SavedSourceCheck on the Commons probe classpath. It round-trips synthetic simulation NBT through SimData without a real save, login or endpoint. AuthorityCheck covers a second world in the same session and switching an adapter off after attachment. A read-only register cannot issue a signature.
+- This does not authorize migration of a hosted economy. Keep the paired restart, authority and interrupted-checkpoint trials with [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

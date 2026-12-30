@@ -15,6 +15,9 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.LinkOption;
+import java.nio.file.NoSuchFileException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,6 +40,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -145,6 +149,33 @@ public final class EconomyLink {
                 BUSY.set(false);
             }
         });
+    }
+
+    /** Bind this world before any player can sign or a town can close.
+     * An empty target after restart is not a transfer of ownership. */
+    @SubscribeEvent
+    static void onStarting(ServerStartingEvent e) {
+        var server=e.getServer();
+        custody.restore(SimSetup.savedSource(server),SettlementData.get(server).annalCheckpoint);
+        if(custody.hosted()) return;
+        // Before #2320 a separate economy identity could be the only mark
+        // of a hosted world. Never initialise or rewrite settings to check it.
+        var path=server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
+        if(legacyHosted(path)) hostedSelected();
+    }
+
+    static boolean legacyHosted(Path path) {
+        try(InputStream input=Files.newInputStream(path,LinkOption.NOFOLLOW_LINKS)) {
+            byte[] bytes=input.readNBytes(65537);
+            if(bytes.length>65536) return true;
+            var old=GSON.fromJson(new String(bytes,StandardCharsets.UTF_8),Settings.class);
+            return old==null || old.token!=null && !old.token.isBlank();
+        } catch(NoSuchFileException missing) {
+            return false;
+        } catch(IOException | RuntimeException uncertain) {
+            // No token, file contents or path in a log, even on parse errors.
+            return true;
+        }
     }
 
     @SubscribeEvent

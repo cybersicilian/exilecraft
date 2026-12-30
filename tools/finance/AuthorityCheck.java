@@ -2,8 +2,10 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.finance.*;
 import java.util.*;
+import java.nio.file.Files;
 import com.cybersicilian.exile_commons.town.Settlement;
 import net.minecraft.core.BlockPos;
+import com.cybersicilian.exile_core.sim.SimSetup.SavedSource;
 import net.minecraft.nbt.CompoundTag;
 import static com.cybersicilian.exile_commons.world.FinanceAccess.*;
 
@@ -16,6 +18,24 @@ public final class AuthorityCheck {
     private static final UUID A=new UUID(1,1), B=new UUID(1,2), C=new UUID(1,3);
 
     public static void main(String[] args) throws Exception {
+        var dir=Files.createTempDirectory("finance-link-");
+        var path=dir.resolve("economy-link.json");
+        try {
+            assert !EconomyLink.legacyHosted(path) && !Files.exists(path);
+            Files.writeString(path,"{\"token\":\"\",\"live\":true}");
+            assert !EconomyLink.legacyHosted(path);
+            String legacy="{\"token\":\"test-only\",\"live\":false}";
+            Files.writeString(path,legacy);
+            assert EconomyLink.legacyHosted(path) && Files.readString(path).equals(legacy);
+            Files.writeString(path,"{");
+            assert EconomyLink.legacyHosted(path);
+            Files.writeString(path," ".repeat(65537));
+            assert EconomyLink.legacyHosted(path);
+        } finally {
+            Files.deleteIfExists(path);
+            Files.delete(dir);
+        }
+        System.out.println("PASS old economy-only identity, disabled link, missing, unreadable and oversized settings");
         var session=new Session();
         assert session.observe(false,false,false,true)==LOCAL; // discovery I/O
         assert session.observe(false,true,true,false)==LOCAL;
@@ -29,6 +49,24 @@ public final class AuthorityCheck {
         session.stopped();
         assert session.observe(false,false,false,false)==LOCAL;
         System.out.println("PASS hosted loss or stand-down cannot claim custody, local checkpoints resume");
+
+        session.restore(SavedSource.HOSTED,0);
+        assert session.observe(false,false,false,false)==HOSTED;
+        assert session.observe(false,true,true,false)==HOSTED;
+        denied(()->session.observe(false,false,false,false).requireSettlement());
+        session.stopped();
+        for(var source:List.of(SavedSource.ANNAL,SavedSource.UNLINKED)) {
+            session.restore(source,source==SavedSource.UNLINKED?17:0);
+            assert session.observe(false,false,false,false)==DISCONNECTED;
+            assert session.observe(false,true,false,false)==DISCONNECTED;
+            assert session.observe(false,true,true,true)==CHECKPOINT;
+            assert session.observe(false,true,true,false)==LOCAL;
+            assert session.observe(false,false,false,false)==DISCONNECTED;
+            session.stopped();
+        }
+        session.restore(SavedSource.UNLINKED,0);
+        assert session.observe(false,false,false,false)==LOCAL;
+        System.out.println("PASS a removed target cannot reclaim a hosted save, missing Annal stays disconnected, fresh world isolated");
 
         var b=new Exchange();
         b.day=1;

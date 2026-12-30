@@ -59,6 +59,28 @@ public final class SimSetup {
     private static volatile SimClient live;
     private static volatile AnnalWire local;
 
+    /**
+     * Who last simulated this save, independent of the current launcher's
+     * settings or connectivity. Expose no identity, path or pending messages.
+     * Even a failed first link or an older outbox can predate a usable token.
+     */
+    public enum SavedSource {
+        UNLINKED, ANNAL, HOSTED;
+
+        static SavedSource of(SimData data) {
+            var last = data.last();
+            if (AnnalWire.ID.equals(last.token())) return ANNAL;
+            if (!last.token().isEmpty() || !data.home().isEmpty() || last.taken() >= 0 || !last.outbox().isEmpty())
+                return HOSTED;
+            return UNLINKED;
+        }
+    }
+
+    /** Server thread only, after the overworld has loaded. Does not start a link. */
+    public static SavedSource savedSource(MinecraftServer server) {
+        return SavedSource.of(SimData.get(server));
+    }
+
     /** A launcher opt-in. Saves cannot select an executable or switch the hosted link on. */
     public static boolean annalEnabled() {
         return !System.getProperty("exile.annal", "").isBlank();

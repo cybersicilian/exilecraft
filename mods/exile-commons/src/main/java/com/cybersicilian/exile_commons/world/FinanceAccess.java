@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.finance.Exchange;
+import com.cybersicilian.exile_core.sim.SimSetup.SavedSource;
 
 /** A transport outage cannot transfer custody. The hosted mirror accepts additive
  * deltas without receipts. Only a local save can currently commit a finance draft. */
@@ -20,15 +21,20 @@ enum FinanceAccess {
     /** Observed on the server thread before any hosted send, including the first.
      * Taking the target out of config cannot cancel a flight or reclaim custody. */
     static final class Session {
-        private boolean hosted;
+        private boolean hosted,requiresAnnal;
+        void restore(SavedSource source,long checkpoint) {
+            hosted|=source==SavedSource.HOSTED;
+            requiresAnnal|=source==SavedSource.ANNAL || checkpoint>0;
+        }
         FinanceAccess observe(boolean configured,boolean annal,boolean attached,boolean busy) {
             hosted|=configured;
             if(hosted) return HOSTED;
-            if(!annal) return LOCAL;
+            requiresAnnal|=annal;
+            if(!annal) return requiresAnnal?DISCONNECTED:LOCAL;
             if(!attached) return DISCONNECTED;
             return busy?CHECKPOINT:LOCAL;
         }
         boolean hosted() { return hosted; }
-        void stopped() { hosted=false; }
+        void stopped() { hosted=false; requiresAnnal=false; }
     }
 }
