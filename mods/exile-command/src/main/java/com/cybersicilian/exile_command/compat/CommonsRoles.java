@@ -92,8 +92,8 @@ public final class CommonsRoles {
     /** True in their day plan's work phase, on their town's clock; anyone without a day plan (no home yet) works whenever. */
     public static boolean workPhase(ServerLevel level, PathfinderMob mob) {
         if (!(mob instanceof TownspersonEntity t) || t.home() == null) return true;
-        return DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, t.home()), DayPlan.offset(t.getUUID()))
-                == DayPlan.Phase.WORK;
+        var phase = DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, t.home()), DayPlan.offset(t.getUUID()));
+        return phase == DayPlan.Phase.WORK || phase == DayPlan.Phase.SLEEP && Payroll.nightShift(level,t);
     }
 
     /**

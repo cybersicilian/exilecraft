@@ -105,6 +105,7 @@ public final class EatingPerks {
 
         PlayerData data = ExileXp.of(p);
         data.calories().eat(food.firstHalfCalories());
+        com.cybersicilian.exile_core.skills.RestPerks.ate(p);
         ItemStack half = stack.copyWithCount(1);
         CustomData.update(DataComponents.CUSTOM_DATA, half, tag -> tag.putBoolean(LEFTOVER_KEY, true));
         if (!p.getAbilities().instabuild) stack.shrink(1);
@@ -171,6 +172,7 @@ public final class EatingPerks {
                 return;
             }
             ExileXp.of(p).calories().eat(spread.calories());
+            com.cybersicilian.exile_core.skills.RestPerks.ate(p);
             FoodState state = p.getData(ExileFood.STATE);
             for (Cuisine.TableEffect effect : spread.effects()) {
                 state.addTableEffect(RoomUses.dine(p, effect, now));

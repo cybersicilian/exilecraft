@@ -173,10 +173,10 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.h.is(Items.PAPER), c -> place(c,"paper",1,240000));
         add("masonry.scribe_a_line", "chisel or flint", "Score a line. Mine its center with a pick to split the matching stone on either side.",
                 c -> c.edit() && c.hand("flint|.*chisel") && c.s.is(BlockTags.MINEABLE_WITH_PICKAXE), c -> score(c));
-        add("napping.forty_winks", "a wall", "Rest against the wall.",
-                c -> c.p.horizontalCollision, c -> c.buff("nap",200));
-        add("napping.hammock", "two strings", "Rest between trees.",
-                c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STRING), c -> hammock(c));
+        add("napping.forty_winks", "a wall", "Sit against the wall for ten seconds to rest. Dismount to wake early.",
+                c -> Naps.wall(c.p), Naps::sit);
+        add("napping.hammock", "two strings and two trees", "Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down.",
+                c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STRING) && c.h.getCount()>=2, Hammocks::sling);
         add("property.to_let", "a sign", "Offer a vacant home for inspection.",
                 c -> c.edit() && c.hand(".*sign") && Houses.inHome(c.p,c.b), c -> place(c,"vacant",1,24000));
         add("siegecraft.sponge_the_bore", "wet sponge", "Swab a cannon for its next charge.",
@@ -221,13 +221,6 @@ public final class FieldMarks extends SavedData {
         if(!allowed(c.p,pos) || !c.l.isEmptyBlock(pos) || c.h.getCount()<3) return false;
         if(!c.l.setBlockAndUpdate(pos,Blocks.OAK_SLAB.defaultBlockState())) return false;
         c.h.shrink(3); return true;
-    }
-    static boolean hammock(PerkAction c) {
-        for(var pos:BlockPos.betweenClosed(c.b.offset(-4,0,-4),c.b.offset(4,0,4)))
-            if(pos.distSqr(c.b)>=9 && c.l.getBlockState(pos).is(BlockTags.LOGS) && c.h.getCount()>=2) {
-                line(c.p,pos.getCenter(),c.b.getCenter()); c.h.shrink(2); return c.buff("nap",400);
-            }
-        return false;
     }
     private static final Map<ServerPlayer, BlockPos> PICKING = new WeakHashMap<>();
 

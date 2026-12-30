@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import net.neoforged.neoforge.event.entity.player.PlayerSpawnPhantomsEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,10 +47,60 @@ public final class NightPerks {
     private NightPerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, NightPerks::onSpawn);
         NeoForge.EVENT_BUS.addListener(NightPerks::onTarget);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.PlayLevelSoundEvent.AtPosition event) -> {
+            if (Boolean.TRUE.equals(QUIET.get())) event.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener(NightPerks::forget);
         NeoForge.EVENT_BUS.addListener(NightPerks::onHit);
         NeoForge.EVENT_BUS.addListener(NightPerks::onDrops);
         ServerPerkTicks.add(NightPerks::onTick);
+    }
+
+    private static final ThreadLocal<Boolean> QUIET = new ThreadLocal<>();
+
+    public static boolean larder(net.minecraft.world.entity.player.Player player, net.minecraft.world.level.Level level, BlockPos pos) {
+        if (!(player instanceof ServerPlayer p) || !p.isShiftKeyDown() || !ExileSkills.has(p,"insomnia.midnight_snack")
+                || !LocalSky.nightAt(p.serverLevel(),pos)
+                || !(level.getBlockEntity(pos) instanceof net.minecraft.world.Container box)) return false;
+        for (int i=0; i<box.getContainerSize(); i++)
+            if (box.getItem(i).has(net.minecraft.core.component.DataComponents.FOOD)) return true;
+        return false;
+    }
+
+    public static void silent(Runnable operation) {
+        boolean outer = Boolean.TRUE.equals(QUIET.get());
+        QUIET.set(true);
+        try { operation.run(); }
+        finally { if (!outer) QUIET.remove(); }
+    }
+
+    private static boolean disguised(ServerPlayer p) {
+        return p.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)) >= SLEEPLESS && ExileSkills.has(p,ZOMBIE_WALK);
+    }
+
+    private static void forget(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
+        if (!(e.getEntity() instanceof Zombie z) || z.tickCount%10 != 0 || !(z.getTarget() instanceof ServerPlayer p)
+                || z.getType().is(Tags.EntityTypes.BOSSES) || !disguised(p)) return;
+        z.setTarget(null);
+        if (z.getLastHurtByMob() == p) z.setLastHurtByMob(null);
+        z.getNavigation().stop();
+    }
+
+    private static void onSpawn(PlayerSpawnPhantomsEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || p.isCreative() || p.isSpectator()
+                || !ExileSkills.has(p,PHANTOM_BAIT) || e.getResult() != PlayerSpawnPhantomsEvent.Result.DEFAULT) return;
+        if (LocalSky.nightAt(p.serverLevel(),p.blockPosition()) && e.shouldSpawnPhantoms(p.serverLevel(),p.blockPosition()))
+            e.setResult(PlayerSpawnPhantomsEvent.Result.ALLOW);
+    }
+
+    public static boolean unalarmed(LivingEntity animal, ServerPlayer p) {
+        if (!(animal instanceof net.minecraft.world.entity.ambient.Bat)) {
+            String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()).getPath();
+            if (!id.equals("owl") && !id.endsWith("_owl") && !id.endsWith("_bat")) return false;
+        }
+        return ExileSkills.has(p,"insomnia.night_owl") && LocalSky.nightAt(p.serverLevel(),p.blockPosition());
     }
 
     static boolean cold(ServerPlayer p) {
@@ -69,8 +121,7 @@ public final class NightPerks {
         if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || e.getEntity().getType().is(Tags.EntityTypes.BOSSES)) return;
         LivingEntity seeker = e.getEntity();
         double dist = seeker.distanceTo(p);
-        if (seeker instanceof Zombie && p.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)) >= SLEEPLESS
-                && ExileSkills.has(p, ZOMBIE_WALK)) {
+        if (seeker instanceof Zombie && disguised(p)) {
             e.setCanceled(true);
         } else if (dist > BLIZZARD_SIGHT && snowedOn(p) && ExileSkills.has(p, FROSTED_BREATH)) {
             e.setCanceled(true);
@@ -98,17 +149,18 @@ public final class NightPerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 60 != 0 || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
-        if (level.isNight() && ExileSkills.has(p, PHANTOM_BAIT)) {
+        if (!p.isCreative() && !p.isSpectator() && ExileSkills.has(p, PHANTOM_BAIT) && LocalSky.nightAt(level,p.blockPosition())) {
             for (Phantom ph : level.getEntitiesOfClass(Phantom.class, p.getBoundingBox().inflate(PHANTOM_CALL), ph -> ph.getTarget() == null)) {
                 ph.setTarget(p);
             }
         }
-        boolean blizzard = snowedOn(p) && ExileSkills.has(p, FROSTED_BREATH);
-        boolean dark = pitchDark(p) && ExileSkills.has(p, DEEP_DWELLER);
+        boolean blizzard = ExileSkills.has(p, FROSTED_BREATH) && snowedOn(p);
+        boolean dark = ExileSkills.has(p, DEEP_DWELLER) && pitchDark(p);
         if (!blizzard && !dark) return;
         double sight = dark ? DARK_SIGHT : BLIZZARD_SIGHT;
         for (var m : MovePerks.chasers(p)) {
-            if (m.distanceTo(p) > sight && !m.getType().is(Tags.EntityTypes.BOSSES)) m.setTarget(null);
+            if (m.getType().is(Tags.EntityTypes.BOSSES)) continue;
+            if (m.distanceTo(p) > sight) m.setTarget(null);
         }
     }
 }

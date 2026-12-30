@@ -261,7 +261,7 @@ final class FieldAnimals {
     private static void target(LivingChangeTargetEvent e) {
         if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
         if(m instanceof Animal && (active(m,"calm") || state(m).hasUUID("friend") && p.getUUID().equals(state(m).getUUID("friend")))
-            || has(p,"insomnia.night_owl") && kind(m).matches(".*(bat|owl).*") && LocalSky.nightAt(p.serverLevel(),p.blockPosition()))
+            || NightPerks.unalarmed(m,p))
             e.setNewAboutToBeSetTarget(null);
     }
     private static void lure(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {

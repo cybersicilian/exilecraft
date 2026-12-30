@@ -64,6 +64,7 @@ final class FolkDay {
         SettlementData.Town own = person.keepsPost() ? null : person.town(level).orElse(null);
         long time = own != null ? TownClock.dayTime(level, own) : TownClock.dayTime(level, person.home());
         DayPlan.Phase now = DayPlan.at(time, offset);
+        if (now == DayPlan.Phase.SLEEP && Payroll.nightShift(level,person)) now = DayPlan.Phase.WORK;
         boolean called = TownClock.CALLED_OUT.test(level, person);
         if ((now != DayPlan.Phase.SLEEP || called) && person.isSleeping()) wake();
         if (busy()) return;

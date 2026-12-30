@@ -209,6 +209,7 @@ public final class RaidManager {
 
         Mob chief = spawnLeader(level, muster, leader, data, false, force, act);
         if (chief == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
+        com.cybersicilian.exile_core.skills.Naps.warning(level,town.center);
         // Over a heavily polluted town part of the band comes up out of the ground inside it (biters played for horror).
         int erupting = force.map(f -> f.erupting(roles.size(), threat.pollution(), act)).orElse(0);
         for (int i = 0; i < erupting; i++) erupt(server, level, raid, force.get(), act, leader.trick, goal, town.center, muster);

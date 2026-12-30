@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
  * <ul>
  *   <li><b>Improvised Weapons' Haymaker</b>: a fully charged swing with a tool knocks the struck creature's held item
  *       out of its hand (never a boss).</li>
- *   <li><b>Insomnia's Witching Hour</b>: from three in the morning, for a minute, every melee blow is a critical.</li>
+ *   <li><b>Insomnia's Witching Hour</b>: from three in the morning, for a minute, each hit is a critical.</li>
  *   <li><b>Last Legs' Bite the Bullet</b>: under a quarter health, new slowness and mining fatigue don't take.</li>
  *   <li><b>Last Legs' Death Grip</b>: under half health nothing knocks you off a mount; you still get off by crouching.</li>
  * </ul>
@@ -43,6 +43,8 @@ public final class GritPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(GritPerks::onAttack);
         NeoForge.EVENT_BUS.addListener(GritPerks::onCrit);
+        NeoForge.EVENT_BUS.addListener(GritPerks::impact);
+        NeoForge.EVENT_BUS.addListener(GritPerks::ranged);
         NeoForge.EVENT_BUS.addListener(GritPerks::onEffect);
         NeoForge.EVENT_BUS.addListener(GritPerks::onMount);
         NeoForge.EVENT_BUS.addListener(GritPerks::onUseTick);
@@ -73,11 +75,35 @@ public final class GritPerks {
         p.level().playSound(null, m.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.7F, 1.4F);
     }
 
+    static boolean witching(long tick) {
+        return tick >= WITCHING && tick < WITCHING + WITCHING_TICKS;
+    }
+
+    private static boolean witching(ServerPlayer p) {
+        return witching(LocalSky.tickOfDayAt(p.level(),p.blockPosition())) && ExileSkills.has(p,WITCHING_HOUR);
+    }
+
+    private static void impact(net.neoforged.neoforge.event.entity.ProjectileImpactEvent e) {
+        if (e.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult
+                && e.getProjectile() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow
+                && !(arrow instanceof net.minecraft.world.entity.projectile.ThrownTrident)
+                && arrow.getOwner() instanceof ServerPlayer p && witching(p)) arrow.setCritArrow(true);
+    }
+
+    // Non-arrow projectiles have no vanilla critical flag. Use the same multiplier and critical burst as a melee hit.
+    private static void ranged(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (!(e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile shot)
+                || shot instanceof net.minecraft.world.entity.projectile.AbstractArrow
+                && !(shot instanceof net.minecraft.world.entity.projectile.ThrownTrident)
+                || !(e.getSource().getEntity() instanceof ServerPlayer p) || !witching(p)) return;
+        e.setAmount(e.getAmount()*1.5f);
+        p.crit(e.getEntity());
+    }
+
     /** Witching Hour: a critical every blow in the minute after three. */
     private static void onCrit(CriticalHitEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.isCriticalHit()) return;
-        long hour = LocalSky.tickOfDayAt(p.level(), p.blockPosition()) - WITCHING;   // the hour where they stand (#1689)
-        if (hour < 0 || hour >= WITCHING_TICKS || !ExileSkills.has(p, WITCHING_HOUR)) return;
+        if (!witching(p)) return;
         e.setCriticalHit(true);
         e.setDamageMultiplier(Math.max(e.getDamageMultiplier(), 1.5F));
     }

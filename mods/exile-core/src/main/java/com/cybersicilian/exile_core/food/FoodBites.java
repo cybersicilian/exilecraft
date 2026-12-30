@@ -32,6 +32,7 @@ public final class FoodBites {
         Food share = food.bite(index, count);
         PlayerData data = ExileXp.of(player);
         data.calories().eat(share.calories());
+        com.cybersicilian.exile_core.skills.RestPerks.ate(player);
         data.stomach().eat(share, 1.0);
         player.getData(ExileFood.STATE).recordEaten(food.id(), food.tier());
         if (share.poisonChance() > 0 && player.getRandom().nextDouble() < share.poisonChance()) {

@@ -129,8 +129,7 @@ public final class FeatRest {
         if (e.getEntity() instanceof ServerPlayer p && feat(p, "stranger_s_welcome") && active(p, "guestBed")
                 && close(p, pin(p, "bed"), 3) && e.getProblem() == Player.BedSleepingProblem.NOT_SAFE)
             e.setProblem(null);
-        if (e.getProblem() == Player.BedSleepingProblem.NOT_POSSIBLE_NOW && feat(e.getEntity(), "cat_napper"))
-            e.setProblem(null);
+        // RestPerks checks daytime bed safety and keeps Cat Napper asleep on subsequent ticks.
     }
     static void wake(PlayerWakeUpEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
@@ -235,18 +234,25 @@ public final class FeatRest {
 
     private static void dream(ServerPlayer p) {
         if (!feat(p, "dream_reader") || clock(p) >= 3000
-                || state(p).getLong("day:dream_reader") == day(p) && state(p).contains("day:dream_reader")
-                || !searching.add(p)) return;
+                || state(p).getLong("day:dream_reader") == day(p) && state(p).contains("day:dream_reader")) return;
+        seek(p,false);
+    }
+
+    static void seek(ServerPlayer p, boolean vision) {
+        if (!searching.add(p)) return;
         var query = new Dream(p.serverLevel(), com.cybersicilian.exile_core.character.Characters.id(p),
-                p.chunkPosition(),p.getRandom().nextInt(8),day(p));
+                p.chunkPosition(),p.getRandom().nextInt(8),day(p),vision);
         query.seek(p,0);
     }
 
     // A character's atlas can be newer than the save. Ignore occupied terrain even if no personal bit was stored.
-    private record Dream(ServerLevel level, UUID owner, net.minecraft.world.level.ChunkPos start, int first, long morning) {
+    private record Dream(ServerLevel level, UUID owner, net.minecraft.world.level.ChunkPos start, int first, long morning, boolean vision) {
+        boolean eligible(ServerPlayer p) {
+            return !p.isRemoved() && p.serverLevel()==level && com.cybersicilian.exile_core.character.Characters.is(p,owner)
+                    && (vision ? RestPerks.visionReady(p) : day(p)==morning && feat(p,"dream_reader"));
+        }
         void seek(ServerPlayer p,int offset) {
-            if (p.isRemoved() || p.serverLevel()!=level || !com.cybersicilian.exile_core.character.Characters.is(p,owner)
-                    || day(p)!=morning || !feat(p,"dream_reader")) {
+            if (!eligible(p)) {
                 searching.remove(p);
                 return;
             }
@@ -262,8 +268,7 @@ public final class FeatRest {
                         net.minecraft.nbt.LongTag.TYPE,"InhabitedTime"));
                 int next=i+1;
                 level.getChunkSource().chunkScanner().scanChunk(key,probe).whenCompleteAsync((ignored,error) -> {
-                    if (error!=null || p.isRemoved() || p.serverLevel()!=level || day(p)!=morning
-                            || !com.cybersicilian.exile_core.character.Characters.is(p,owner) || !feat(p,"dream_reader")) {
+                    if (error!=null || !eligible(p)) {
                         searching.remove(p);
                         return;
                     }
@@ -274,7 +279,10 @@ public final class FeatRest {
                         return;
                     }
                     searching.remove(p);
-                    if (!once(p, "dream_reader", 1)) return;
+                    if (vision) {
+                        state(p).remove("fastTicks");
+                        OddJobsWaveFourPerks.triggerVisionQuest(p);
+                    } else if (!once(p, "dream_reader", 1)) return;
                     guide(p,pos);
                     tellSelf(p,"☾ " + pos.getX() + " · " + pos.getZ());
                 },level.getServer());

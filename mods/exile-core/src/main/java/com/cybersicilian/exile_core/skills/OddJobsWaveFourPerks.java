@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -45,9 +44,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -63,8 +60,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       epiphany and golden bearing toward distant ground.</li>
  *   <li><b>Grave Robbing — Fill It In</b> ({@code grave_robbing.fill_it_in}): sneak-placing dirt back over a dug spot
  *       smooths it untouched, calming nearby undead and clearing grave heat.</li>
- *   <li><b>Insomnia — Up All Night</b> ({@code insomnia.up_all_night}): while awake at night, nearby townsfolk stay
- *       alert and keep working with a speed/haste pulse.</li>
+ *   <li><b>Insomnia — Up All Night</b> ({@code insomnia.up_all_night}): employed station workers keep their work phase
+ *       while the employer stays awake.</li>
  *   <li><b>Gossip — Tall Tales &amp; Snitch</b> ({@code gossip.tall_tales}, {@code gossip.snitch}): boast of a boss
  *       trophy to a villager for standing; report nearby raiders to an iron golem so it marches on them.</li>
  *   <li><b>Petting — Trick &amp; Beast Talk</b> ({@code petting.trick}, {@code petting.beast_talk}): teach a tamed pet
@@ -96,8 +93,7 @@ public final class OddJobsWaveFourPerks {
             HATS_OFF = "hats.hats_off",
             MAD_HATTER = "hats.mad_hatter";
 
-    static final String FAST_DAYS_KEY = "exile_fast_days", FAST_LAST_DAY_KEY = "exile_fast_last_day",
-            GRAVE_CLEAR_KEY = "exile_grave_clear_until", PLUNDER_COUNT_KEY = "exile_plunder_count",
+    static final String GRAVE_CLEAR_KEY = "exile_grave_clear_until", PLUNDER_COUNT_KEY = "exile_plunder_count",
             GARBAGE_WEEK_KEY = "exile_garbage_week", THINK_DAY_KEY = "exile_think_hat_day",
             CRAFTED_HATS_KEY = "exile_crafted_hats", WORN_HATS_KEY = "exile_worn_hats",
             MAD_HAT_DAY_KEY = "exile_mad_hat_day", TALL_TALES_DAY_KEY = "exile_tall_tales_day",
@@ -114,7 +110,6 @@ public final class OddJobsWaveFourPerks {
         PetLessons.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onBlockPlace);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onEat);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onCraft);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onTick);
     }
@@ -302,12 +297,6 @@ public final class OddJobsWaveFourPerks {
         // Plundering's Trophy is Exile Legends' camp banner, hung in a town (raids/CampCrimes, #1553).
     }
 
-    /** Fasting: eating resets the Vision Quest consecutive-day fast streak. */
-    private static void onEat(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getItem().has(DataComponents.FOOD)) return;
-        p.getPersistentData().putInt(FAST_DAYS_KEY, 0);
-    }
-
     /** Thinking Cap: first craft of the day in a hat you've never crafted in spares one ingredient. */
     private static void onCraft(PlayerEvent.ItemCraftedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, THINKING_CAP)) return;
@@ -335,7 +324,7 @@ public final class OddJobsWaveFourPerks {
         }
     }
 
-    /** Slow player tick: Vision Quest, Up All Night, Dread Name, Garbage Day, and remembering worn hats for Mad Hatter. */
+    /** Slow player tick: Vision Quest, Dread Name, Garbage Day, and remembering worn hats for Mad Hatter. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 100 != 41 || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
@@ -348,29 +337,6 @@ public final class OddJobsWaveFourPerks {
             String worn = data.getString(WORN_HATS_KEY);
             if (!worn.contains(id) && worn.length() < 512) {
                 data.putString(WORN_HATS_KEY, worn.isEmpty() ? id : worn + "," + id);
-            }
-        }
-
-        // 1. Fasting: Vision Quest (3 consecutive days without eating)
-        if (ExileSkills.has(p, VISION_QUEST) && p.getFoodData().getFoodLevel() <= 10) {
-            long today = level.getDayTime() / 24000L;
-            if (!data.contains(FAST_LAST_DAY_KEY) || data.getLong(FAST_LAST_DAY_KEY) < today) {
-                data.putLong(FAST_LAST_DAY_KEY, today);
-                int days = data.getInt(FAST_DAYS_KEY) + 1;
-                data.putInt(FAST_DAYS_KEY, days);
-                if (days >= 3) {
-                    triggerVisionQuest(p);
-                    data.putInt(FAST_DAYS_KEY, 0);
-                }
-            }
-        }
-
-        // 2. Insomnia: Up All Night (awake at night keeps nearby townsfolk working with speed/haste)
-        if (level.isNight() && ExileSkills.has(p, UP_ALL_NIGHT)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(24))) {
-                if (v.isSleeping()) v.stopSleeping();
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 140, 0, true, false));
-                level.sendParticles(ParticleTypes.END_ROD, v.getX(), v.getY() + 1.8, v.getZ(), 1, 0.15, 0.1, 0.15, 0);
             }
         }
 
@@ -400,16 +366,11 @@ public final class OddJobsWaveFourPerks {
             com.cybersicilian.exile_core.purse.Purse.add(p, SkillGains.whole(pieces * bonus, p.getRandom().nextDouble()));
     }
 
-    /** Triggers the Vision Quest epiphany: Night Vision + golden bearing sparks pointing outward. */
+    /** Only grant the epiphany once the atlas has found an unvisited destination. */
     static void triggerVisionQuest(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 0, true, false));
         p.addEffect(new MobEffectInstance(MobEffects.LUCK, 1200, 0, true, false));
-        Vec3 look = p.getLookAngle().normalize();
-        for (int i = 1; i <= 6; i++) {
-            level.sendParticles(ParticleTypes.END_ROD, p.getX() + look.x * i, p.getEyeY() + 0.2,
-                    p.getZ() + look.z * i, 2, 0.1, 0.1, 0.1, 0);
-        }
         level.playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.9F, 1.2F);
         ExileXp.awardFirst(p, Skill.require("fasting"), 6.0, "vision_quest");
     }

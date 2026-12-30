@@ -90,6 +90,16 @@ public final class Payroll {
                 .map(e -> BlockPos.of(e.station));
     }
 
+    /** Only the awake employer of this station can extend the hand's own shift. Payroll still applies. */
+    public static boolean nightShift(ServerLevel level, Entity person) {
+        var job = booked(level,person).map(x -> x.person.employment).orElse(null);
+        if (job == null || !job.dimension.equals(level.dimension().location().toString())) return false;
+        var boss = Characters.awake(level.getServer(),job.employer);
+        return boss != null && boss.level() == level && boss.isAlive() && !boss.isSpectator()
+                && !boss.isSleeping() && !com.cybersicilian.exile_core.skills.FeatRest.virtual(boss)
+                && ExileSkills.has(boss,"insomnia.up_all_night");
+    }
+
     /** Today's payday for a hired person: pays the wage from the station's in crates if it is due and there. */
     public static Pay payday(ServerLevel level, Entity person) {
         Optional<Booked> found = booked(level, person);

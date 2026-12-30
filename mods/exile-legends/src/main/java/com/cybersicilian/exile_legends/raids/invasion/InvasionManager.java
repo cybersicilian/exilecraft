@@ -272,6 +272,7 @@ public final class InvasionManager {
         data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle, roles);
         data.setDirty();
         alarm(server, town.dimension, l -> CommandDefence.herald(l, town.settlement.id, true)); // the town's posts go to alert
+        com.cybersicilian.exile_core.skills.Naps.warning(level,town.center);
         TownPace.get(server).blow(town.settlement.id, Blow.INVASION, def.id());
         if (level == null) return;
         String toward = InvasionPlan.compass(angle);

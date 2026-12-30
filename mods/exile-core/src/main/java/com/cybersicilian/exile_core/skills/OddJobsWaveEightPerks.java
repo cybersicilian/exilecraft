@@ -104,8 +104,7 @@ public final class OddJobsWaveEightPerks {
             MORTARED_KEY = "exile_masonry_mortared",
             ANTHEM_KEY = "exile_musicianship_anthem";
 
-    private static final String DREAM_WALK_DAY = "exile_dream_walk_day",
-            CASUAL_WEEK = "exile_casual_friday_week";
+    private static final String CASUAL_WEEK = "exile_casual_friday_week";
 
     private OddJobsWaveEightPerks() {}
 
@@ -119,8 +118,7 @@ public final class OddJobsWaveEightPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onDamagePost);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onWakeUp);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onTick);
+        Naps.init();
     }
 
     /** Logistics Sealed: marks a package addressed to a specific recipient. */
@@ -387,50 +385,6 @@ public final class OddJobsWaveEightPerks {
             if (crowd) {
                 p.heal(2.0f);
                 ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 6.0, "tavern_legend");
-            }
-        }
-    }
-
-    private static void onWakeUp(PlayerWakeUpEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-
-        // Napping: Sleep Talk — wake knowing a nearby townsfolk's want/rumour
-        if (ExileSkills.has(p, SLEEP_TALK)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
-            }
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("napping"), 4.0, "sleep_talk:" + (level.getDayTime() / 24000L));
-        }
-    }
-
-    private static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (p.tickCount % 20 != 0) return;
-        ServerLevel level = p.serverLevel();
-
-        // Napping: Early Bird (wakes you when hostiles approach bed) & Dream Walk (highlight entities 32 blocks while sleeping)
-        if (p.isSleeping()) {
-            if (ExileSkills.has(p, EARLY_BIRD) && !FeatKit.feat(p, "heavy_sleeper")) {
-                boolean threat = !level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive).isEmpty();
-                if (threat) {
-                    p.stopSleepInBed(true, true);
-                    p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0));
-                    Cue.done(level, p.blockPosition());
-                    ExileXp.awardFirst(p, Skill.named("napping"), 5.0, "early_bird");
-                }
-            }
-            if (ExileSkills.has(p, DREAM_WALK)) {
-                long day = level.getDayTime() / 24000L;
-                if (p.getPersistentData().getLong(DREAM_WALK_DAY) != day) {
-                    p.getPersistentData().putLong(DREAM_WALK_DAY, day);
-                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(32.0),
-                            m -> m != p && m.isAlive())) {
-                        e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false));
-                    }
-                    ExileXp.awardFirst(p, Skill.named("napping"), 7.0, "dream_walk:" + day);
-                }
             }
         }
     }

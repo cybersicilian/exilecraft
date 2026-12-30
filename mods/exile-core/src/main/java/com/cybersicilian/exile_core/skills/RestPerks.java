@@ -16,11 +16,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.level.block.BedBlock;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -35,7 +33,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Falling's Walk It Off</b>: for a minute after a fall hurts you, every second you walk knits a little.</li>
  *   <li><b>Falling's Cannonball</b>: dropping 8 blocks or more into water throws it out: fires within 3 blocks go out
  *       and the foes there are soaked and slowed.</li>
- *   <li><b>Napping's Catnap</b>: lying down in a bed by day (the bed refuses sleep, the rest still counts) knits limbs,
+ *   <li><b>Napping's Catnap</b>: lying in a bed for three seconds by day knits limbs,
  *       once every five minutes.</li>
  *   <li><b>Napping's Well Rested</b>: waking from a night in your home's bed gives five minutes of quicker work (Haste).</li>
  * </ul>
@@ -72,6 +70,7 @@ public final class RestPerks {
         NeoForge.EVENT_BUS.addListener(RestPerks::onFall);
         ServerPerkTicks.add(RestPerks::onTick);
         NeoForge.EVENT_BUS.addListener(RestPerks::onBed);
+        NeoForge.EVENT_BUS.addListener(RestPerks::lying);
         NeoForge.EVENT_BUS.addListener(RestPerks::onWake);
         NeoForge.EVENT_BUS.addListener(RestPerks::onScent);
     }
@@ -84,13 +83,28 @@ public final class RestPerks {
 
     private static void onEat(LivingEntityUseItemEvent.Finish e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || FoodStacks.food(e.getItem()) == null) return;
+        ate(p);
+    }
+
+    /** Placed foods, portions and table servings bypass the normal finish-use event. */
+    public static void ate(ServerPlayer p) {
         CompoundTag d = data(p);
         long now = p.level().getGameTime(), last = d.getLong("ate");
         d.putLong("ate", now);
+        PerkAction.state(p).remove("fastTicks");
         if (last > 0 && now - last >= FAST && NicheActs.real(p) && ExileSkills.has(p, BREAK_FAST)) {
             ExileBody.knit(p, 1000F);
             p.serverLevel().sendParticles(ParticleTypes.HEART, p.getX(), p.getY(1.2), p.getZ(), 4, 0.3, 0.2, 0.3, 0);
         }
+    }
+
+    static boolean fasted(int ticks) {
+        return ticks >= 3*FAST;
+    }
+
+    static boolean visionReady(ServerPlayer p) {
+        return fasted(PerkAction.state(p).getInt("fastTicks")) && NicheActs.real(p)
+                && ExileSkills.has(p,OddJobsWaveFourPerks.VISION_QUEST);
     }
 
     private static boolean hungry(ServerPlayer p) {
@@ -106,6 +120,12 @@ public final class RestPerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         CompoundTag d = data(p);
+        if (ExileSkills.has(p,OddJobsWaveFourPerks.VISION_QUEST)) {
+            var quest = PerkAction.state(p);
+            int ticks = quest.getInt("fastTicks");
+            if (ticks < 3*FAST) quest.putInt("fastTicks",++ticks);
+            if (fasted(ticks) && p.tickCount%100==0) FeatRest.seek(p,true);
+        }
         // Cannonball: the tick the faller meets the water
         boolean wet = p.isInWater();
         if (wet && !d.getBoolean("wet") && d.getFloat("drop") >= DROP && ExileSkills.has(p, CANNONBALL)) splash(p);
@@ -116,6 +136,15 @@ public final class RestPerks {
         // Walk It Off: a second's walking on the ground within the minute after the fall
         if (now - d.getLong("fell") < WALK_WINDOW && p.onGround() && p.walkDist - d.getFloat("walked") > 1) ExileBody.knit(p, WALK_KNIT);
         d.putFloat("walked", p.walkDist);
+        if (hungry(p) && ExileSkills.has(p,HOLLOW)) {
+            for (var mob : MovePerks.chasers(p)) {
+                if (!mob.getType().is(SCENT) || mob.getLastHurtByMob()==p) continue;
+                mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+                mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+                mob.setTarget(null);
+                mob.getNavigation().stop();
+            }
+        }
         // Light on Your Feet: a light jump while hungry
         if (hungry(p) && ExileSkills.has(p, LIGHT_FEET)) {
             p.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 0, true, false, true));
@@ -133,21 +162,53 @@ public final class RestPerks {
         p.clearFire();
     }
 
-    /** Catnap: a daytime lie-down; the bed's own refusal still shows. */
-    private static void onBed(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel().getBlockState(e.getPos()).getBlock() instanceof BedBlock)) return;
-        if (!LocalSky.dayAt(p.level(), e.getPos()) || p.isShiftKeyDown() || !NicheActs.real(p) || !ExileSkills.has(p, CATNAP)) return;
-        CompoundTag d = data(p);
-        long now = p.level().getGameTime();
-        if (now - d.getLong("napped") < NAP_GAP) return;
-        d.putLong("napped", now);
-        ExileBody.knit(p, NAP_KNIT);
-        p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY(1), p.getZ(), 5, 0.4, 0.3, 0.4, 0);
+    /** Only override the time restriction. Distance, occupancy and unsafe beds still refuse the nap. */
+    private static void onBed(net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent e) {
+        ServerPlayer p = e.getEntity();
+        if (e.getProblem() != net.minecraft.world.entity.player.Player.BedSleepingProblem.NOT_POSSIBLE_NOW
+                || !e.getState().isBed(e.getLevel(),e.getPos(),p) || !LocalSky.dayAt(p.level(),e.getPos())
+                || !NicheActs.real(p)) return;
+        var d = data(p);
+        boolean nap = ExileSkills.has(p,CATNAP)
+                && (!d.contains("napped") || p.level().getGameTime()-d.getLong("napped")>=NAP_GAP);
+        if (!nap && !FeatKit.feat(p,"cat_napper")) return;
+        // Vanilla checks time before monsters, so a daytime override must perform the omitted safety check.
+        boolean unsafe = com.cybersicilian.exile_core.world.weather.StormSleep.monstersNear(p,e.getPos());
+        if (nap && !unsafe) d.putLong("catnap",p.level().getGameTime());
+        e.setProblem(unsafe ? net.minecraft.world.entity.player.Player.BedSleepingProblem.NOT_SAFE : null);
+    }
+
+    private static void lying(net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !p.isSleeping()) return;
+        var d = data(p);
+        boolean daytime = event.getProblem() == net.minecraft.world.entity.player.Player.BedSleepingProblem.NOT_POSSIBLE_NOW;
+        if (!daytime && !d.contains("catnap")) return;
+        var at = p.getSleepingPos().orElse(null);
+        if (at == null || !p.level().getBlockState(at).isBed(p.level(),at,p)) {
+            d.remove("catnap");
+            return;
+        }
+        boolean anytime = FeatKit.feat(p,"cat_napper");
+        if (daytime && anytime) event.setContinueSleeping(true);
+        if (!d.contains("catnap")) return;
+        long now = p.level().getGameTime(), elapsed = now-d.getLong("catnap");
+        if (elapsed >= 0 && elapsed < 60) {
+            event.setContinueSleeping(true);
+            return;
+        }
+        d.remove("catnap");
+        if (elapsed == 60 && ExileSkills.has(p,CATNAP)) {
+            d.putLong("napped", now);
+            ExileBody.knit(p,NAP_KNIT);
+            p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER,p.getX(),p.getY(1),p.getZ(),5,0.4,0.3,0.4,0);
+        }
+        if (!anytime) event.setContinueSleeping(false);
     }
 
     /** Well Rested: a full night in your home's bed. */
     private static void onWake(PlayerWakeUpEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.wakeImmediately() || !NicheActs.real(p)) return;
+        if (e.getEntity() instanceof ServerPlayer sleeper) data(sleeper).remove("catnap");
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.wakeImmediately() || !p.isSleepingLongEnough() || !NicheActs.real(p)) return;
         boolean home = p.getSleepingPos().map(bed -> Houses.isHomeBed(p.serverLevel(), bed)).orElse(false);
         if (home && ExileSkills.has(p, WELL_RESTED)) p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, MORNING, 0));
     }

@@ -86,7 +86,10 @@ public final class OddmentPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getItem().getUseAnimation() != UseAnim.DRINK || !NicheActs.real(p)) return;
         String path = path(e.getItem());
         if (path.contains("coffee") || path.contains("espresso") || path.contains("latte")) {
-            if (ExileSkills.has(p, COFFEE_RUN)) p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
+            if (ExileSkills.has(p, COFFEE_RUN)) {
+                com.cybersicilian.exile_core.house.Sleep.slept(p);
+                p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
+            }
         }
         if ((path.contains("iced") || path.contains("chilled") || path.contains("frozen") || path.contains("cold")) && ExileSkills.has(p, BRAIN_FREEZE)) {
             List<Holder<MobEffect>> clear = new ArrayList<>();
