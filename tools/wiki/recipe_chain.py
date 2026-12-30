@@ -1,0 +1,233 @@
+"""One compact, shared recipe book for the standalone chain view. No graph payload on articles."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlencode
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
+from power_terms import display  # noqa: E402
+
+ROUTE = "recipe-chain.html"
+WEB = Path(__file__).resolve().parent / "web"
+
+
+def href(recipe: dict | None = None, item: str | None = None) -> str:
+    parts = {}
+    if recipe and recipe.get("id"):
+        parts["recipe"] = recipe["id"]
+    if item:
+        parts["item"] = item
+    return ROUTE + ("?" + urlencode(parts, safe=":/") if parts else "")
+
+
+def keys(slot: dict, output: bool = False) -> list[str]:
+    """Match the supplied variant, including the fluid in a filled mould."""
+    if slot.get("fl"):
+        return ["~" + f for f in ([slot["fl"]] if output else slot.get("fo", [slot["fl"]]))]
+    suffix = "|" + slot["variant"] if slot.get("variant") else ""
+    options = slot.get("o", [])
+    return [item + suffix for item in (options[:1] if output else options)]
+
+
+def results(row: dict) -> list[str]:
+    return [key for slot in row["out"] for key in keys(slot, output=True)]
+
+
+def for_article(site, key: str, owner: str) -> bool:
+    return bool(owner) and site.info(key.partition("|")[0].lstrip("~"))["s"] == owner
+
+
+def link(recipe=None, item=None) -> str:
+    from html import escape
+    return f'<a class="chain-link" href="{escape(href(recipe, item))}">Recipe Chain</a>'
+
+
+def chance(row: dict, slot: dict) -> float:
+    # Create's sequenced assembly selects one output using relative weights.
+    n = slot.get("ch", 1)
+    if row.get("ty") == "create:sequenced_assembly":
+        total = sum(s.get("ch", 1) for s in row["out"])
+        return n / total if total else 0
+    return min(1, n)
+
+
+def resource(key: str) -> bool:
+    """World inputs can also have a recipe for unpacking a block or processing salvage."""
+    if key.startswith("~"):
+        return key in ("~minecraft:water", "~minecraft:lava", "~minecraft:milk")
+    name = key.partition(":")[2]
+    if key in {"exile_core:starglass_shard", "exile_tinkers:plant_fibre", "ars_nouveau:sourceberry_bush"}:
+        return True
+    if name.startswith(("stripped_", "crushed_", "polished_")):
+        return False
+    if name.endswith(("_ore", "_log", "_leaves")) or re.fullmatch(r"raw_[a-z]+", name):
+        return True
+    return key.startswith("minecraft:") and name in {
+        "sand", "red_sand", "gravel", "clay_ball", "flint", "coal", "diamond", "emerald",
+        "lapis_lazuli", "redstone", "quartz", "cobblestone", "stone", "andesite", "diorite",
+        "granite", "cobbled_deepslate", "dirt", "netherrack", "nether_wart", "obsidian",
+        "sweet_berries", "glow_berries", "cod", "salmon", "pufferfish", "tropical_fish", "beef", "chicken",
+        "porkchop", "rabbit", "mutton", "soul_sand", "soul_soil", "basalt",
+        "glowstone_dust", "deepslate", "calcite", "dripstone_block", "end_stone", "ancient_debris",
+        "bamboo", "sugar_cane", "kelp", "leather", "wheat", "bone", "egg", "feather",
+        "rotten_flesh", "gunpowder", "string", "honeycomb", "ink_sac", "amethyst_shard", "blaze_rod",
+        "potato", "carrot", "apple", "snowball", "cactus",
+    }
+
+
+def label(value: str) -> str:
+    return display(re.sub("§.", "", value).strip())
+
+
+class RecipeIndex:
+    """Index by registry ID. Article slugs can represent several hundred different materials."""
+
+    def __init__(self, site):
+        self.site = site
+        self.items: list = []
+        self.tags: list = []
+        self.slots: list = []
+        self.item_ids: dict[str, int] = {}
+        self.tag_ids: dict[str, int] = {}
+        self.slot_ids: dict[tuple, int] = {}
+        self.tools = set(site.w.get("tools", ()))
+
+    def item(self, key: str) -> int:
+        if key in self.item_ids:
+            return self.item_ids[key]
+        site = self.site
+        base, _, variant = key.partition("|")
+        fluid = key.startswith("~")
+        if fluid:
+            name = site.w.get("fluids", {}).get(key[1:]) or key.split(":")[-1].replace("_", " ").title()
+            info = site.info(key[1:])
+            page = info["s"] if info["s"] in site.by_slug else ""
+            icon = site.icon(site.w.get("fluid_icons", {}).get(key[1:]) or info.get("sp")) or ""
+        else:
+            it = site.info(base)
+            page = it["s"] if it["s"] in site.by_slug else ""
+            icon = site.icon(it["sp"]) or ""
+            name = it["t"]
+        if variant:
+            name += " (" + variant.partition(":")[2].replace("_", " ").title() + ")"
+        # Only attribute sources to the exact article ID. A material page
+        # for an entire family can mix drops from different variants.
+        sources = []
+        if page and (article := site.by_slug.get(page)) and article.get("id") == key:
+            for how, source in article.get("fr", []):
+                if source in site.by_slug and source != page:
+                    sources.append((how, site.by_slug[source]["t"], source))
+                    if len(sources) == 2:
+                        break
+        idx = self.item_ids[key] = len(self.items)
+        self.items.append((key, label(name), icon, page, int(resource(key)), int(key in self.tools), *([sources] if sources else [])))
+        return idx
+
+    def tag(self, key: str, members: list[str], fluid=False) -> int:
+        prefix = "~" if fluid else ""
+        handle = prefix + key
+        if handle not in self.tag_ids:
+            self.tag_ids[handle] = len(self.tags)
+            indices = [self.item(prefix + item) for item in dict.fromkeys(members)]
+            indices.sort(key=lambda i: (self.items[i][1].casefold(), self.items[i][0]))
+            self.tags.append((handle, indices))
+        return self.tag_ids[handle]
+
+    def input(self, s: dict):
+        if s.get("fl"):
+            tags = [self.tag(s["ft"], s.get("fo", []), True)] if s.get("ft") else []
+        else:
+            names = s.get("tags", [s["tag"]] if s.get("tag") else [])
+            tags = [self.tag(t, self.site.w.get("tags", {}).get(t, s.get("o", []) if len(names) == 1 else [])) for t in names]
+        allowed = tuple(dict.fromkeys(self.item(o) for o in keys(s)))
+        token = (allowed, tuple(tags), int(bool(s.get("all"))))
+        if token not in self.slot_ids:
+            self.slot_ids[token] = len(self.slots)
+            self.slots.append(token)
+        return self.slot_ids[token], s.get("n", 1), int(bool(s.get("tool")))
+
+    def recipe(self, row: dict, grid: str):
+        inputs = [self.input(s) for s in row["in"]]
+        outputs = []
+        for s in row["out"]:
+            for key in keys(s, output=True):
+                outputs.append((self.item(key), s.get("n", 1), chance(row, s)))
+        station = row.get("st", "").strip("\x05\x06")
+        if re.fullmatch(r"[\w.-]+:[\w./-]+", station):
+            station = self.site.info(station)["t"]
+        station = {"Crafting grid": "Crafting Grid", "Blast furnace": "Blast Furnace",
+                   "Smithing table": "Smithing Table"}.get(station, station)
+        return (row["id"], row.get("ty", ""), label(station) or "Crafting", grid,
+                inputs, outputs, row.get("time") or "")
+
+    def export(self, targets: dict) -> dict:
+        public = self.site.w["recipes"]
+        rows = [self.recipe(r, targets.get(i, "")) for i, r in enumerate(public)]
+        rows.extend(self.recipe(r, "") for r in self.site.w.get("intermediates", ()))
+        return {"version": 1, "items": self.items, "tags": self.tags, "slots": self.slots, "public": len(public),
+                "recipes": rows}
+
+
+
+# These public page numbers predate the current fitted bills. Only emit a
+# fallback where pagination no longer produces that URL. The item index stays
+# canonical, and a surviving recipe fragment can still find its grid.
+EARLIER_PAGES = {
+    2: ("alfglass--uses bifrost-block--uses bifrost-pane--uses brick-stairs-block "
+        "brick-wall-block brown-mushroom-brick cobbled-cragstone--uses cobbled-laterit--uses "
+        "cobbled-marlstone--uses cobbled-slate--uses draconium-core--uses fluid-tank-create--uses "
+        "layered-alpine-gneiss managlass--uses managlass-pane--uses mossy-alpine-gneiss "
+        "mossy-cobbled-limestone mossy-layered-alpine-gneiss mossy-limestone polished-petrified-wood "
+        "rebar--uses wooden-bucket-of-milk--uses"),
+    3: "alpine-gneiss-block mossy-laterit mossy-marlstone-block mossy-slate-block mossy-travertin-block rebar--uses",
+    6: "mossy-cobbled", 7: "mossy-cobbled",
+}
+
+
+def bookmarks(out: Path, targets: dict) -> None:
+    """Load the index only when a recipe fragment is missing on the requested page."""
+    routes = {}
+    for url in targets.values():
+        path, _, fragment = url.partition("#")
+        if fragment:
+            routes[fragment] = path
+    (out / "recipe-routes.json").write_text(json.dumps(routes, separators=(",", ":")), encoding="utf-8")
+    for number, slugs in EARLIER_PAGES.items():
+        for slug in slugs.split():
+            target = slug.removesuffix("--uses") + ".html"
+            page = out / f"{slug}--p{number}.html"
+            if not page.exists() and (out / target).is_file():
+                page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Recipes</title>'
+                                f'<script>location.replace("{target}" + location.hash)</script>'
+                                f'<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>'
+                                f'<a href="{target}">View Recipes</a></html>', encoding="utf-8")
+
+
+def publish(site, book, write, out: Path, title: str):
+    bookmarks(out, book.targets)
+    data = RecipeIndex(site).export(book.targets)
+    # A plain external script makes a downloaded wiki usable over file:// too.
+    encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    assets = {"recipe-index.js": "window.recipeIndex=" + encoded + ";\n"}
+    for name in ("recipe-chain.css", "recipe-plan.js", "recipe-layout.js", "recipe-choices.js", "recipe-chain.js"):
+        assets[name] = (WEB / name).read_text(encoding="utf-8")
+    refs = []
+    for name, text in assets.items():
+        raw = text.encode()
+        (out / name).write_bytes(raw)
+        url = name + "?v=" + hashlib.sha256(raw).hexdigest()[:12]
+        refs.append(f'<link rel="stylesheet" href="{url}">' if name.endswith(".css") else f'<script defer src="{url}"></script>')
+    intro = 'Trace a recipe to its raw materials. Change ingredients or methods and see how much to gather.'
+    html = f'''{''.join(refs)}
+<article id="chain" class="page">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Starfall Wiki</a> › <a href="guide-crafting.html">Crafting and Research</a> › Recipe Chain</nav>
+<div id="plan"><h1>Recipe Chain</h1>
+<p role="status" id="chain-load">Loading recipes…</p>
+<noscript>Use the Crafting and Ingredients sections on each <a href="cat-items.html">item</a> or <a href="cat-blocks.html">block</a> page to follow a recipe without JavaScript.</noscript>
+</div></article>'''
+    write(ROUTE, f"Recipe Chain · {title}", html, intro, "chains")
+    return ["Recipe Chain", ROUTE[:-5], "Tool", "", "", "crafting graph ingredients raw materials planner tags"]

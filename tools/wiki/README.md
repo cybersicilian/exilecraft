@@ -36,6 +36,31 @@ Each result owns a recipe grid. Long **Used In** lists link to the exact grid, i
 first page. Preserve each recipe ID when changing its presentation. The Field Guide uses the same page turns.
 Trial totals, backup and restore always cover every walkthrough, including the ones outside the visible slice.
 
+## Recipe Chains
+
+Open [Recipe Chain](https://cybersicilian.github.io/exilecraft/recipe-chain.html?recipe=exile_core:station/workbench)
+from a grid. Hover, focus or tap a node marked **#** for substitutions. Choose the tag for the complete
+searchable membership. A greyed entry belongs to the tag but fails an additional requirement. A substitution
+affects the selected recipe slot. A method choice affects the item wherever it is used. URL parameters keep
+the method, quantity and substitutions, including when navigating back through the browser.
+
+The complete data pass uses JDK 21 and the hash-checked Gson library to replay the progression tool’s
+manufacturing transformations. It reads built-in NeoForge tags, mod jars, then the pack. No game is run.
+A local art-only jar directory without the two inputs under `wiki/` skips that replay. Use the managed input
+directory when comparing quantities. `recipe_materials.py` reads station bills and tool definitions. Wooden
+Part Builder methods describe the default plank material. Dynamic material combinations, fuel, wear and power
+are outside these counts. An unknown producer, empty tag, chance yield or stock-dependent conversion is
+identified in the plan. Existing static recipe grids remain usable without the graph.
+
+`recipe_chain.py` writes the shared versioned book. Only the chain page loads it. Registry IDs distinguish
+items on the same article. The DOM-independent planner merges demand before whole-batch rounding, and the
+layered layout accepts node sizes from the view. The recipe tag list and accepted predicate are separate.
+Run `node --test tools/wiki/test_recipe_plan.cjs` in addition to the Python tests. To preserve older page
+numbers when lists shrink, keep their slugs under `EARLIER_PAGES`. The shared script checks the current
+recipe routes only if a saved fragment is absent.
+
+## Wiki Inputs
+
 A full `fetch_jars.py` run records the verified filenames in `wiki-jars.txt`. This keeps earlier versions in
 the shared cache out of the published recipes. For a manual selection, pass `--jars` a separate directory
 without that manifest. A Bedrock-only fetch leaves the existing selection alone.

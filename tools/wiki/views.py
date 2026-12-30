@@ -14,6 +14,7 @@ from collections import defaultdict
 from typing import Any, Callable
 
 import wiki_symbols
+import recipe_chain
 
 Page = dict[str, Any]
 
@@ -27,7 +28,7 @@ ONE = {"item": "Item", "block": "Block", "mob": "Mob", "boss": "Boss", "biome": 
        "chest": "Loot chest", "guide": "Guide", "set": "Set", "structure": "Structure", "mechanic": "Mechanic"}
 BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", "ingredient", "food", "species", "skill", "perk", "feat",
           "background", "station", "vehicle", "room", "set", "structure", "mechanic", "chest", "mod"]
-RESERVED = {"index", "all", "search", "random", "404"}
+RESERVED = {"recipe-chain", "index", "all", "search", "random", "404"}
 
 
 def esc(s: Any) -> str:
@@ -170,7 +171,7 @@ class Site:
         if s.get("fl"):
             name = self.w["fluids"].get(s["fl"], s["fl"])
             amt = f' <span class="c">{esc(s["n"])} mB</span>' if s.get("n") else ""
-            return f'<span class="il">{self.slot(None, name, "potion")}<span>{esc(name)}</span>{amt}</span>'
+            return f'<span class="il">{self.slot(self.w.get("fluid_icons", {}).get(s["fl"]), name, "potion")}<span>{esc(name)}</span>{amt}</span>'
         if s.get("tag"):
             return self.tag_link(s["tag"], s.get("n"), s.get("o"))
         if len(s.get("o") or []) > 1:
@@ -193,7 +194,9 @@ class Site:
             return f'<span class="slot {cls}"></span>'
         if s.get("fl"):
             n = self.w["fluids"].get(s["fl"], s["fl"])
-            return f'<span class="slot {cls}" title="{esc(n)}{(" · " + esc(s["n"]) + " mB") if s.get("n") else ""}">{self.glyph(n, "potion")}</span>'
+            sp = self.w.get("fluid_icons", {}).get(s["fl"])
+            hint = n + (" · " + str(s["n"]) + " mB" if s.get("n") else "")
+            return f'<span class="gs" title="{esc(hint)}">{self.slot(sp, n, "potion", None, cls)}</span>'
         mem = s.get("o") or []
         inf = self.info(mem[0]) if mem else {"t": s.get("tag") or "?", "k": "item", "sp": None, "s": None}
         label = f"Any {tag_name(s['tag'])}" if s.get("tag") else inf["t"]
@@ -217,7 +220,8 @@ class Site:
         shapeless = '<div class="sub">Shapeless: any arrangement</div>' if "crafting_shapeless" in (r.get("ty") or "") else ""
         return f'<div class="cui"><div class="cins">{ins}</div>{arrow}<div class="couts">{outs}</div></div>{shapeless}'
 
-    def recipe_table(self, ids: list[int] | None, title: str, anchors: dict[int, str] | None = None) -> str:
+    def recipe_table(self, ids: list[int] | None, title: str, anchors: dict[int, str] | None = None,
+                     owner: str = "") -> str:
         if not ids:
             return ""
         rows = []
@@ -225,6 +229,10 @@ class Site:
             anchor = f' id="{anchors[i]}"' if anchors else ""
             r = self.w["recipes"][i]
             outs = "<br>".join(self.slot_for(o) for o in r["out"])
+            outputs = recipe_chain.results(r)
+            target = next((key for key in outputs if recipe_chain.for_article(self, key, owner)), None)
+            if r.get("id"):
+                outs += f'<div>{recipe_chain.link(r, target if len(outputs) > 1 else None)}</div>'
             names = "".join(self.slot_for(s) for s in r["in"])
             t = r.get("time")
             time = f'<div class="sub">{esc(t)}{"" if str(t).endswith("s") else " ticks"}</div>' if t else ""
