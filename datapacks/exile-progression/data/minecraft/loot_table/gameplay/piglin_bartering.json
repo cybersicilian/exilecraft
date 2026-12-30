@@ -5,20 +5,24 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:book",
           "type": "minecraft:item",
-          "weight": 5
+          "name": "exile_core:parchment",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "name": "tconstruct:boots_plating_cast",
-          "type": "minecraft:item",
-          "weight": 8,
           "functions": [
             {
               "function": "exile_tinkers:random_part",
-              "parts": [
-                "tconstruct:boots_plating"
-              ],
               "materials": [
                 "tconstruct:cobalt",
                 "tconstruct:manyullyn",
@@ -28,9 +32,15 @@
                 "tconstruct:steeleaf",
                 "tconstruct:knightmetal",
                 "tconstruct:fiery"
+              ],
+              "parts": [
+                "tconstruct:boots_plating"
               ]
             }
-          ]
+          ],
+          "name": "tconstruct:boots_plating_cast",
+          "type": "minecraft:item",
+          "weight": 8
         },
         {
           "functions": [
@@ -57,7 +67,22 @@
           ],
           "name": "minecraft:iron_nugget",
           "type": "minecraft:item",
-          "weight": 10
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "alloyed:steel_nugget",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -89,7 +114,22 @@
           ],
           "name": "minecraft:string",
           "type": "minecraft:item",
-          "weight": 20
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "butterflies:silk",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -131,7 +171,22 @@
         {
           "name": "minecraft:fire_charge",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:cinder_flour",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -147,7 +202,22 @@
           ],
           "name": "minecraft:leather",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:raw_hide",
+          "weight": 24,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -179,23 +249,52 @@
           ],
           "name": "minecraft:nether_brick",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 16
         },
         {
+          "type": "minecraft:item",
+          "name": "tconstruct:scorched_brick",
+          "weight": 24,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 12.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:spectral_arrow",
+          ]
+        },
+        {
           "type": "minecraft:item",
-          "weight": 40
+          "name": "garnished:crushed_warped_fungus",
+          "weight": 21,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:ichor_slime_ball",
+          "weight": 19,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -211,7 +310,22 @@
           ],
           "name": "minecraft:gravel",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tfmg:sulfur",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -227,7 +341,22 @@
           ],
           "name": "minecraft:blackstone",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 17
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:crushed_crimson_fungus",
+          "weight": 23,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

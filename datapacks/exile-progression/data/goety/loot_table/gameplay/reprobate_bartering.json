@@ -37,7 +37,22 @@
           ],
           "name": "minecraft:honeycomb",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 18
+        },
+        {
+          "type": "minecraft:item",
+          "name": "complicated_bees:beeswax",
+          "weight": 22,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -69,7 +84,22 @@
           ],
           "name": "minecraft:gunpowder",
           "type": "minecraft:item",
-          "weight": 60
+          "weight": 34
+        },
+        {
+          "type": "minecraft:item",
+          "name": "chemlib:sulfur_dust",
+          "weight": 26,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -85,7 +115,22 @@
           ],
           "name": "minecraft:sugar",
           "type": "minecraft:item",
-          "weight": 60
+          "weight": 28
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expandeddelight:cinnamon",
+          "weight": 32,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -101,7 +146,37 @@
           ],
           "name": "minecraft:wheat",
           "type": "minecraft:item",
-          "weight": 60
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:barley",
+          "weight": 22,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "brewery:hops",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -117,7 +192,22 @@
           ],
           "name": "minecraft:glass_bottle",
           "type": "minecraft:item",
-          "weight": 60
+          "weight": 27
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vinery:wine_bottle",
+          "weight": 33,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0
