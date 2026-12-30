@@ -1,0 +1,1095 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:blue_ice",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:tropical_fish_bucket",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:pufferfish_bucket",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:nautilus_shell",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:mangrove_propagule",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:cherry_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:dark_oak_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:acacia_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:jungle_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:birch_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:spruce_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:oak_sapling",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:slime_ball",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "functions": [
+            {
+              "decoration": "mansion",
+              "destination": "goety:explorer_maps/ruined_monastery",
+              "function": "minecraft:exploration_map",
+              "skip_existing_chunks": true,
+              "zoom": 1
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "filled_map.goety.ruined_monastery"
+              }
+            }
+          ],
+          "name": "minecraft:map",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:packed_ice",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:podzol",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "name": "minecraft:kelp",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:dulse_kelp",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:horn_coral_block",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:fire_coral_block",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:bubble_coral_block",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:brain_coral_block",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:tube_coral_block",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:cactus",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:sea_pickle",
+          "type": "minecraft:item",
+          "weight": 15
+        },
+        {
+          "name": "minecraft:glowstone",
+          "type": "minecraft:item",
+          "weight": 15
+        },
+        {
+          "name": "minecraft:gunpowder",
+          "type": "minecraft:item",
+          "weight": 18
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 8.0,
+                "min": 8.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:sand",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 4.0,
+                "min": 4.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:red_sand",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:black_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:black_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:red_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:red_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:green_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:green_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:brown_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:brown_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:blue_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:blue_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:purple_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:purple_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:cyan_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:cyan_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:light_gray_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:light_gray_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:gray_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:gray_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:pink_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:pink_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:lime_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:lime_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:yellow_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:yellow_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:light_blue_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:light_blue_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:magenta_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:magenta_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:orange_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:orange_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:white_dye",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:white_mystical_flower",
+          "weight": 11,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2.0,
+                "min": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:small_dripleaf",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2.0,
+                "min": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:rooted_dirt",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2.0,
+                "min": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:pointed_dripstone",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2.0,
+                "min": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:moss_block",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2.0,
+                "min": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:lily_pad",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:vine",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:soul_roots",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:sugar_cane",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:flax_seeds",
+          "weight": 13,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:pumpkin",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:beetroot_seeds",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:tomato_seeds",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:melon_seeds",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vinery:white_grape_seeds",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:pumpkin_seeds",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vinery:red_grape_seeds",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:wheat_seeds",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:oat_seeds",
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:fern",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:barley_seeds",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:red_mushroom",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:torchberries",
+          "weight": 13,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:brown_mushroom",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hexalia:chillberries",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:lily_of_the_valley",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:cornflower",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:oxeye_daisy",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:kernels",
+          "weight": 13,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:pink_tulip",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:white_tulip",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:orange_tulip",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:red_tulip",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:allium",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:onion",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:azure_bluet",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:blue_orchid",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:poppy",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:strawberry_seeds",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:dandelion",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:cabbage_seeds",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "type": "minecraft:gift"
+}

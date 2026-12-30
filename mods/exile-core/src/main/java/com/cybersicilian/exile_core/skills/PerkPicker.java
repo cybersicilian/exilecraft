@@ -270,6 +270,7 @@ final class PerkPicker extends Screen {
             if (fields.length != 4) continue;
             String name=fields[1];
             icons.add(new Icon(id.startsWith(HoardStock.LOT)?OddJobsWaveFivePerks.BULK_LOT:
+                    id.startsWith(Moonsworn.ACCEPT)?WerewolfHunt.MOONSWORN:
                     id.startsWith(RescueLine.PREFIX)?HelmPerks.MAN_OVERBOARD:
                     id.startsWith("hats.mad_hatter.")?"hats.mad_hatter":id.startsWith("feast.")?"cooking.feastmaker":id.startsWith("feat.")?base:id,left-19,y+2));
             String help=fields[2].isEmpty()?fields[3]:fields[2]+"\n"+fields[3];
