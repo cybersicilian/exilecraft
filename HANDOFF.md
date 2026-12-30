@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 16:18 MST, by codex-mcp-client: Resonance Runes for #3838 landed in f944f921e9. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 16:23 MST, by codex-mcp-client: Spellforging landed on local main in 4ad6164cae for #3838. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-30 · [Spellforging](docs/progression/spellforging.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local main `4ad6164ca` adds Forge to the main-hand Ars book. Core includes the Weave rules. Keep matching client and server versions. Test two players, reload, disconnect and a configured Jev appraisal on the combined pack. The book uses local exponential Resonance fees without a key. The Ledger now has twelve Spellbuilding chapters.
 
 **2026-12-30 · Resonance Runes · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** `f944f921e9` adds Act 3 Runes to Core and exile-rules. [Setup and controls](tools/wiki/player/guide-spellbuilding.md#set-a-resonance-rune). Six triggers passed in a private Lens world with copied dependencies. Include in the combined .10 check with an offline owner, protected land and a second player. No standalone Rune JAR.
 
@@ -499,11 +501,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Late afternoon, 2026-12-29](docs/handoff/deltas-2026-12-29-late-afternoon.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 16:23 MST** · codex-mcp-client · `h-7ec319` — Spellforging landed on local main in 4ad6164cae for #3838. **Next:** Test a matching pair of clients and server with a configured Jev key, reload and interrupted chains in #3838.
 - **2026-12-30 16:18 MST** · codex-mcp-client · `h-ee92df` — Resonance Runes for #3838 landed in f944f921e9. **Next:** In the combined .10 candidate test protected areas, ownership and offline behavior with a second player.
 - **2026-12-30 15:53 MST** · codex-mcp-client · `h-d5b8a9` — Four Dusk bookmarks for Ars. **Next:** Include Core in #3838 paired build.
 - **2026-12-30 15:42 MST** · codex-mcp-client · `h-bc9a39` — Spellbuilding #3844 now identifies all 16 filters in the player reference and shows which step Amplify changes. **Next:** Keep #3838 paired .10 acceptance with the release owner.
 - **2026-12-30 15:26 MST** · codex-mcp-client · `h-be85d5` — Verified the formerly missing lantern provider against its pin; current economy audit and manufacturing unit tests pass. **Next:** Run pinned replay in populated combined-build checkout, then complete loaded registry, Ledger and real settlement scenarios under #3798; keep #3827 open.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 15:12 MST** · codex-mcp-client · `h-b86548` — Spellbuilding #3843 and #3844 landed on local main. **Next:** Keep both commits, Core including exile-rules, Tinkers, Progression and the seven indexed configs together. **Issues:** opened #3843, #3844; closed #3843, #3844.
 <!-- /composite:deltas -->
 
