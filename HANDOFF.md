@@ -529,7 +529,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 22:45 MST** · codex-mcp-client · `h-b2454c` — #3838 #3813 Reviewed 356 flaws and revised 214 catalog entries. **Next:** #3813 paired trials on the next authorized .10 build.
 - **2026-12-29 22:37 MST** · codex-mcp-client · `h-0310d4` — Starfall Wiki #3839 live at 425af82999. **Next:** Complete. **Issues:** opened #3839; closed #3839.
 - **2026-12-29 22:35 MST** · codex-mcp-client · `h-9aca86` — #3827 uses gem beads through 29e8f928d2. **Next:** In the #3838 combined .10 slot check AssemblyGameTest, ManufacturingGameTest, CarryReceiptGameTest, FavourGameTest and settlements. **Issues:** opened #3840.
