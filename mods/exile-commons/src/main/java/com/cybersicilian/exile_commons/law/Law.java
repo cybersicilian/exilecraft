@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -264,9 +265,15 @@ public final class Law {
         return Optional.ofNullable(stack.get(LiftedMark.TYPE.get())).map(LiftedMark::owner);
     }
 
+    /** Unseen room theft with a live discovery deadline, offered by the original taker. */
+    public static boolean undiscovered(ServerPlayer p, ItemStack stack) {
+        return stolen(stack) && Burglar.fresh(p, stack);
+    }
+
     /** Removes the owner's mark (a fence's work, or goods handed back are no longer stolen). Changes and returns {@code stack}. */
     public static ItemStack launder(ItemStack stack) {
         stack.remove(LiftedMark.TYPE.get());
+        Burglar.clearMark(stack);
         return stack;
     }
 

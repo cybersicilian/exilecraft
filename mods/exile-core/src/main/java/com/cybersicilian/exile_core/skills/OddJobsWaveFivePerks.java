@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import com.cybersicilian.exile_core.house.Houses;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,8 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,22 +22,17 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -89,7 +81,6 @@ public final class OddJobsWaveFivePerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onFall);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onFinishUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onTick);
     }
@@ -118,7 +109,7 @@ public final class OddJobsWaveFivePerks {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(TAVERN_MUG_KEY);
     }
 
-    static boolean isWorthlessDecoy(ItemStack stack) {
+    public static boolean isWorthlessDecoy(ItemStack stack) {
         return stack.is(Items.COBBLESTONE) || stack.is(Items.DIRT) || stack.is(Items.STICK) || stack.is(Items.PAPER);
     }
 
@@ -281,17 +272,6 @@ public final class OddJobsWaveFivePerks {
             return;
         }
 
-        // 3. Swap: sneak-use a worthless decoy on a chest/barrel to swap it in for a real item inside
-        BlockEntity be = level.getBlockEntity(pos);
-        // Swap: the real behaviour lives with the law now (#1501).
-
-        // Ghost: the real behaviour lives with the law now (#1501).
-    }
-
-    /** Soft Landing: drops up to 4.5 blocks make no noise and deal no harm. */
-    private static void onFall(LivingFallEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        // Soft Landing: the real behaviour lives with the law now (#1501).
     }
 
     /** Last One Standing: clears your drink's nausea/hangover and passes it to whoever drank beside you. */

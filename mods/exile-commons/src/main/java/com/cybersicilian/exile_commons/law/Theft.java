@@ -159,7 +159,10 @@ final class Theft {
         List<ItemStack> now = contents(e.getContainer(), p);
         // Compare backwards so positive counts are goods taken, negatives are decoys left behind.
         var change = Stores.difference(now, s.held());
-        taken(p, p.serverLevel(), s, change.gained(), change.lost());
+        boolean decoy = s.inside() && change.lost() && !change.gained().isEmpty()
+                && Stores.difference(s.held(), now).gained().stream()
+                .anyMatch(com.cybersicilian.exile_core.skills.OddJobsWaveFivePerks::isWorthlessDecoy);
+        taken(p, p.serverLevel(), s, change.gained(), decoy);
     }
 
     /**
@@ -174,7 +177,6 @@ final class Theft {
             ItemStack clean = t.copy();
             clean.remove(LiftedMark.TYPE.get());
             value += ShopValues.appraise(p, clean);
-            if (!t.has(LiftedMark.TYPE.get())) mark(p, t, new LiftedMark(s.owner(), s.name()));
         }
         Set<UUID> seen = new LinkedHashSet<>(s.seen());
         seen.addAll(seen(level, p, s.inside()));
@@ -183,8 +185,11 @@ final class Theft {
         boolean unseen = !Witnesses.seenByTownsfolk(level.getServer(), seen, thief);
         // Swap and Ghost: an unseen take from a room is noticed late, a day or at the next dawn.
         long wait = s.inside() && unseen ? Burglar.unnoticedFor(level, s.pos(), p, decoy) : 0;
-        if (wait > 0) Burglar.later(level, s.pos(), crime, wait);
-        else Witnesses.report(level, s.pos(), crime, List.copyOf(seen));
+        Optional<UUID> receipt = wait > 0 ? Optional.of(Burglar.later(level, s.pos(), crime, wait)) : Optional.empty();
+        for (ItemStack t : taken) {
+            if (!t.has(LiftedMark.TYPE.get())) mark(p, t, new LiftedMark(s.owner(), s.name()), receipt);
+        }
+        if (wait == 0) Witnesses.report(level, s.pos(), crime, List.copyOf(seen));
         Burglar.took(level, p, s.pos(), crime, unseen && wait == 0);   // Grave Robbing's Fill It In may yet cover it
         if (s.inside() && unseen) {
             NicheActs.credit(p, BURGLE, null, LawRules.burgleLevel(value));
@@ -230,7 +235,7 @@ final class Theft {
      * Puts the owner's mark on {@code like.getCount()} of the matching goods in the player's pack: whole stacks in
      * place, part of one split off and given back marked (dropped at their feet when the pack is full).
      */
-    private static void mark(ServerPlayer p, ItemStack like, LiftedMark mark) {
+    private static void mark(ServerPlayer p, ItemStack like, LiftedMark mark, Optional<UUID> receipt) {
         Inventory inv = p.getInventory();
         int left = like.getCount();
         List<ItemStack> split = new ArrayList<>();
@@ -240,10 +245,12 @@ final class Theft {
             int k = Math.min(left, s.getCount());
             if (k == s.getCount()) {
                 s.set(LiftedMark.TYPE.get(), mark);
+                Burglar.mark(s, receipt);
             } else {
                 s.shrink(k);
                 ItemStack part = s.copyWithCount(k);
                 part.set(LiftedMark.TYPE.get(), mark);
+                Burglar.mark(part, receipt);
                 split.add(part);
             }
             left -= k;

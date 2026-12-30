@@ -504,16 +504,16 @@
   "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
  },
  "burglary.ghost": {
-  "needs": "",
-  "how": "Works by itself: a room you leave unseen shows nothing missing until the next dawn."
+  "needs": "an unwatched room",
+  "how": "Take goods unseen from an owned room and sell them to a fence before the next local dawn. Swap can extend that window to a full day."
  },
  "burglary.make_yourself_at_home": {
   "needs": "",
-  "how": "Eat from a stranger's larder and nap in their bed, unnoticed."
+  "how": "Take food from a larder in an owned room. Use a stranger’s bed unseen once a day to heal without changing your spawn."
  },
  "burglary.soft_landing": {
   "needs": "",
-  "how": "Works by itself: a drop of four blocks makes no noise and does no harm.",
+  "how": "Drop up to four blocks beside a vibration sensor to land without triggering it.",
   "effects": [
    {
     "kind": "attribute",
@@ -524,12 +524,12 @@
   ]
  },
  "burglary.swap": {
-  "needs": "a worthless copy",
-  "how": "Take an item and leave a worthless copy; the owner notices a day late."
+  "needs": "a cheap decoy and an unwatched room",
+  "how": "Take goods unseen in an owned room. Leave dirt, cobblestone, a stick or paper in that container. Get to a fence within one day."
  },
  "burglary.window_work": {
-  "needs": "",
-  "how": "Lift a window pane out and set it back without a trace."
+  "needs": "an empty hand and a glass pane",
+  "how": "Break a glass pane bare-handed to lift it whole. Crouch to put it back without alerting vibration sensors."
  },
  "bushcraft.bear_bag": {
   "needs": "food and a log or leaves",
@@ -5754,7 +5754,7 @@
  },
  "burglary.shoes_off": {
   "needs": "",
-  "how": "Take off your boots inside a building."
+  "how": "Remove your boots under a roof. Walking sends no step vibration. Crouch to sneak more quietly."
  },
  "bushcraft.lean_to": {
   "needs": "three sticks and a log face",

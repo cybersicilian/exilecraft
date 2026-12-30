@@ -98,7 +98,10 @@ public final class FenceSale implements ShopValues.Fence {
      */
     public static long price(ServerPlayer player, ItemStack stack) {
         if (stack.isEmpty() || !Law.stolen(stack) || LawPerks.refused(player, stack)) return 0;
-        return FenceRules.pays(honest(player, stack), fencing(player), LawPerks.cutOff(player),
+        double cutBonus = LawPerks.cutOff(player);
+        // Reduce the remaining cut once. Keep the ordinary ceiling and artifact restrictions.
+        if (Law.undiscovered(player, stack)) cutBonus = .5 + .5 * cutBonus;
+        return FenceRules.pays(honest(player, stack), fencing(player), cutBonus,
                 ExileSkills.bonus(player, "fencing.price_marked_goods") + LawPerks.farFromHome(player, stack),
                 ExileSkills.bonus(player, "pickpocketing.lifted_items_sell"));
     }

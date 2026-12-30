@@ -42,6 +42,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -89,7 +90,8 @@ final class Burglar {
     private static final String NAP_DAY = "exile_commons:nap_day";
 
     /** A theft nobody saw, to be noticed at {@code due} (overworld game time). */
-    private record Late(ResourceKey<Level> dim, BlockPos pos, Crime crime, long due) {}
+    private record Late(ResourceKey<Level> dim, BlockPos pos, Crime crime, long due, UUID receipt) {}
+    private static final String RECEIPT = "exile_burglary_receipt";
 
     /** A take a character made lately: where, what the law calls it, when, and whether the victim already grudges it. */
     private record Take(ResourceKey<Level> dim, BlockPos pos, Crime crime, long at, boolean grudged) {}
@@ -161,8 +163,34 @@ final class Burglar {
     }
 
     /** An unseen theft is noticed {@code wait} ticks from now, not at once. */
-    static void later(ServerLevel level, BlockPos pos, Crime crime, long wait) {
-        LATE.add(new Late(level.dimension(), pos.immutable(), crime, Law.now(level) + wait));
+    static UUID later(ServerLevel level, BlockPos pos, Crime crime, long wait) {
+        UUID receipt = UUID.randomUUID();
+        LATE.add(new Late(level.dimension(), pos.immutable(), crime, Law.now(level) + wait, receipt));
+        return receipt;
+    }
+
+    static void mark(ItemStack stack, Optional<UUID> receipt) {
+        receipt.ifPresent(id -> CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putUUID(RECEIPT, id)));
+    }
+
+    static void clearMark(ItemStack stack) {
+        if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(RECEIPT))
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(RECEIPT));
+    }
+
+    /** A tag alone is never worth a discount. Require the still-pending case, owner and original taker. */
+    static boolean fresh(ServerPlayer p, ItemStack stack) {
+        if (LATE.isEmpty()) return false;
+        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        if (!data.contains(RECEIPT)) return false;
+        var tag = data.copyTag();
+        if (!tag.hasUUID(RECEIPT)) return false;
+        UUID id = tag.getUUID(RECEIPT);
+        for (Late take : LATE) {
+            if (take.receipt().equals(id) && take.due() > Law.now(p.serverLevel())
+                    && Characters.is(p, take.crime().offender()) && take.crime().victim().equals(Law.stolenFrom(stack))) return true;
+        }
+        return false;
     }
 
     /** {@code p} took from the container at {@code pos}: remembered a while, for Fill It In. */
@@ -299,6 +327,16 @@ final class Burglar {
     private static void onVibration(VanillaGameEvent e) {
         if (!(e.getCause() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
         Holder<GameEvent> ev = e.getVanillaEvent();
+        if (ev.is(GameEvent.BLOCK_PLACE.key()) && p.isShiftKeyDown() && ExileSkills.has(p, "burglary.window_work")
+                && level.getBlockState(BlockPos.containing(e.getEventPosition())).is(net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES)) {
+            e.setCanceled(true);
+            return;
+        }
+        if (ev.is(GameEvent.STEP.key()) && p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET).isEmpty()
+                && !level.canSeeSky(p.blockPosition()) && ExileSkills.has(p, "burglary.shoes_off")) {
+            e.setCanceled(true);
+            return;
+        }
         boolean landing = ev.is(GameEvent.HIT_GROUND.key());
         if (!landing && !ev.is(GameEvent.STEP.key())) return;
         if (landing && ExileSkills.has(p, SOFT_LANDING) && p.fallDistance <= SOFT_DROP) {

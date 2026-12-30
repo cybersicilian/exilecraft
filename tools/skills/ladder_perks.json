@@ -876,7 +876,7 @@
   "burglary": {
     "cat_burglar": [
       {"id": "case_the_joint", "name": "Case the Joint", "text": "watch a house for a while and learn when it stands empty"},
-      {"id": "shoes_off", "name": "Shoes Off", "text": "take your boots off indoors and the floorboards do not creak under you"},
+      {"id": "shoes_off", "name": "Shoes Off", "text": "go barefoot under cover to quiet your steps and avoid step vibrations"},
       "soft_landing", "make_yourself_at_home", "swap", "window_work", "ghost"
     ]
   },

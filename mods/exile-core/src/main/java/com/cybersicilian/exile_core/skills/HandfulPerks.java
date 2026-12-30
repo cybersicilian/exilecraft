@@ -59,7 +59,7 @@ public final class HandfulPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, HandfulPerks::onTouch);
         NeoForge.EVENT_BUS.addListener(HandfulPerks::onUseItem);
-        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, HandfulPerks::onBreak);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, HandfulPerks::onBreak);
     }
 
     /** Molt, from Bird Feeding's own hook ({@code OddJobs.fedBird}). */
@@ -159,8 +159,10 @@ public final class HandfulPerks {
                 || p.getAbilities().instabuild || !ExileSkills.has(p, WINDOW_WORK) || !NicheActs.real(p)) return;
         BlockPos at = e.getPos();
         ItemStack pane = new ItemStack(e.getState().getBlock().asItem());
+        if (pane.isEmpty() || e.getState().hasBlockEntity() || !PerkAction.allowed(p, at)
+                || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(), at, p)
+                || !e.getState().equals(p.level().getBlockState(at))) return;
         e.setCanceled(true);
-        p.level().removeBlock(at, false);
-        if (!pane.isEmpty() && !p.getInventory().add(pane)) p.drop(pane, false);
+        if (p.level().removeBlock(at, false) && !p.getInventory().add(pane)) p.drop(pane, false);
     }
 }
