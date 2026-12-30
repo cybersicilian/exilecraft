@@ -4,6 +4,8 @@ This opt-in adapter is for new test worlds on the way to [#3168](https://github.
 
 ## Run
 
+For a combined private build, include `verifyLocalAnnal` in the same queue request as `buildMods` and `:exile-rules:test`. It runs the adapter check in step 1 with the lockfile enforced. Use the executable from that request for both the initial session and the restart.
+
 1. Follow the [checkout and build rules](../../../../AGENTS.md). From `libs/annal`, the release integration check `cargo test --offline --release -p annal-exile` builds `target/release/annal-exile` and tests a mid-shift restart. The pure rules dependency lives in `libs/exile-sim/rules`. The adapter imports the existing database-independent contract definitions in `module/src/sim.rs` and `module/src/econ/snap.rs` directly. It does not build or run the hosted module.
 2. Use matching Core (including the rules) and Commons jars. The launcher's JVM option is `-Dexile.annal=/absolute/path/to/annal-exile`. In this mode the game ignores hosted endpoints, disables hosted setup and reports the local state through `/exile sim`. Use an empty instance simulation config for isolated tests.
 3. For the optional Command settlement hints, generate the matching seed's file **before** opening the world. For example, from `libs/annal` run the existing release example `target/release/examples/seats 27 1000` and save its completed output in the disposable instance at `config/exile_command/annal-seats-27.txt`. These region hints are independent of Legends' survey and Chronicle. They never supply terrain or place structures.
