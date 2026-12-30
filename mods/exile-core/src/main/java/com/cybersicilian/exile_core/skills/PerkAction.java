@@ -24,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
@@ -94,9 +95,10 @@ final class PerkAction {
     }
 
     // A menu is a short-lived offer, never authority to run an action on another target.
-    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world, UUID target, BlockPos block, ItemStack main, ItemStack off, Set<String> ids) {
+    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world, UUID target, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids) {
         boolean valid(PerkAction c,String id) {
             return world.equals(c.l.dimension()) && expires>=c.now && ids.contains(id) && Objects.equals(target,c.target==null?null:c.target.getUUID())
+                    && (fluid==null || Objects.equals(fluid,c.pool()))
                     && Objects.equals(block,c.block?c.b:null) && ItemStack.matches(main,c.h) && ItemStack.matches(off,c.o);
         }
     }
@@ -154,7 +156,9 @@ final class PerkAction {
             SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
             else {
-                offers.put(p,new Offer(c.now+1200,c.l.dimension(),c.target==null?null:c.target.getUUID(),c.block?c.b:null,c.h.copy(),c.o.copy(),ids));
+                offers.put(p,new Offer(c.now+1200,c.l.dimension(),c.target==null?null:c.target.getUUID(),c.block?c.b:null,
+                        c.fluid,
+                        c.h.copy(),c.o.copy(),ids));
                 ToClient.send(p,new Choices(rows));
             }
             return;
@@ -198,6 +202,21 @@ final class PerkAction {
         block=target==null && hit.getType()==HitResult.Type.BLOCK;
         b=block?hit.getBlockPos():p.blockPosition();
         face=hit.getDirection(); s=l.getBlockState(b);
+    }
+    /** Bind an exposed liquid to the offer when a matching action asks for a fluid target. */
+    private BlockPos fluid;
+    BlockPos pool() {
+        if (fluid!=null) return fluid;
+        if (target!=null) return null;
+        var eye = p.getEyePosition();
+        var hit = l.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(Math.min(p.blockInteractionRange(),5))),
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, p));
+        if (hit.getType() != HitResult.Type.BLOCK || !l.hasChunkAt(hit.getBlockPos())) return null;
+        var at = hit.getBlockPos();
+        var state = l.getBlockState(at);
+        var liquid = state.getFluidState();
+        if (!state.hasBlockEntity() && !liquid.isEmpty() && state.is(liquid.createLegacyBlock().getBlock())) fluid = at;
+        return fluid;
     }
     boolean edit() { return block && allowed(p,b) && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(l,b,p); }
     static boolean allowed(ServerPlayer p,BlockPos pos) {

@@ -114,8 +114,7 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STICK), c -> roof(c));
         add("bushcraft.fire_reflector", "two logs and a lit campfire", "Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days.",
                 c -> c.edit() && CampfireBlock.isLitCampfire(c.s) && c.h.is(ItemTags.LOGS), c -> place(c,"reflect",2,48000));
-        add("corrosion.neutralise", "ash or lime", "Neutralise acid underfoot.",
-                c -> c.edit() && c.at(".*acid.*") && c.hand(".*(ash|lime)|bone_meal") && !c.s.hasBlockEntity(), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
+        AcidWork.init();
         add("cursed.salt_line", "salt", "Ward a threshold against cursed items.",
                 c -> c.edit() && c.h.is(com.cybersicilian.exile_core.chemistry.SaltLine.SALTS), c -> place(c,"salt",1,24000));
         add("farming.mulch", "straw or leaves", "Mulch farmland.",

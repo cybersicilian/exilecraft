@@ -956,24 +956,24 @@
   "how": "In your pack, right-click Fresh or Good campfire or cooked food with blank paper. Use a glass bottle and Canner for complex dishes."
  },
  "corrosion.etch": {
-  "needs": "a vial of acid",
-  "how": "Use a vial of acid on a lock to open it."
+  "needs": "a vial or bucket of acid",
+  "how": "Use acid on a closed town lock. Witnesses can report the break-in. Frozen locks and player locks resist acid."
  },
  "corrosion.good_catch": {
-  "needs": "an empty hand",
-  "how": "Catch a thrown vial with an empty hand."
+  "needs": "an empty main hand",
+  "how": "Keep your main hand empty as a splash or lingering potion hits you directly. Catch the intact vial before it bursts."
  },
  "corrosion.pitted": {
-  "needs": "",
-  "how": "Works by itself: after acid has touched you, your hits eat a foe's armour."
+  "needs": "an acid wound and an armoured foe",
+  "how": "After an acid wound, strike an armoured foe. Your blows halve protection from armour and wear each piece faster."
  },
  "corrosion.splash_back": {
-  "needs": "",
-  "how": "Works by itself: acid you take spatters the foe beside you."
+  "needs": "an acid hazard",
+  "how": "Take an acid hit beside enemies you can see within two blocks."
  },
  "corrosion.wash_off": {
-  "needs": "water",
-  "how": "Stand in or pour water on yourself to clear acid at once."
+  "needs": "water or rain",
+  "how": "Step into water or rain before a splash or to clear a lingering acid effect."
  },
  "criminal.cut_and_run": {
   "needs": "",
@@ -5781,12 +5781,12 @@
   "how": "Both equip a wooden sword or axe and strike one another. A marker and a knock confirm contact."
  },
  "corrosion.litmus": {
-  "needs": "paper",
-  "how": "Use paper on a fluid."
+  "needs": "plain paper and a spill",
+  "how": "Alt + Use · Test a spill and trace acid up to eight blocks to its nearest connected source."
  },
  "corrosion.neutralise": {
-  "needs": "ash or lime",
-  "how": "Alt + Use · Neutralise acid underfoot."
+  "needs": "ash, lime or bone meal",
+  "how": "Alt + Use · Turn one exposed square of acid into a clay stepping stone."
  },
  "criminal.hood_up": {
   "needs": "a hood or helmet",

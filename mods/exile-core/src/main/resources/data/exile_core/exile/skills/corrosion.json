@@ -43,58 +43,58 @@
         {
           "id": "litmus",
           "name": "Litmus",
-          "text": "dip paper in a fluid to see whether it is acid before you touch it",
+          "text": "trace an acid spill back to the source you can plug",
           "level": 5,
-          "needs": "paper",
-          "how": "Use paper on a fluid."
+          "needs": "plain paper and a spill",
+          "how": "Alt + Use · Test a spill and trace acid up to eight blocks to its nearest connected source."
         },
         {
           "id": "neutralise",
           "name": "Neutralise",
-          "text": "throw lime or ash on a pool of acid and it is safe to cross",
+          "text": "make a clay stepping stone in an acid pool",
           "level": 10,
-          "needs": "ash or lime",
-          "how": "Alt + Use · Neutralise acid underfoot."
+          "needs": "ash, lime or bone meal",
+          "how": "Alt + Use · Turn one exposed square of acid into a clay stepping stone."
         },
         {
           "id": "wash_off",
           "name": "Wash Off",
-          "text": "water clears acid from you at once",
+          "text": "water and rain stop acid damage and wash lingering acid away",
           "level": 15,
-          "needs": "water",
-          "how": "Stand in or pour water on yourself to clear acid at once."
+          "needs": "water or rain",
+          "how": "Step into water or rain before a splash or to clear a lingering acid effect."
         },
         {
           "id": "splash_back",
           "name": "Splash Back",
-          "text": "acid you take spatters the foe beside you",
+          "text": "splash nearby foes with half the acid damage you actually take",
           "level": 25,
-          "needs": "",
-          "how": "Works by itself: acid you take spatters the foe beside you."
+          "needs": "an acid hazard",
+          "how": "Take an acid hit beside enemies you can see within two blocks."
         },
         {
           "id": "etch",
           "name": "Etch",
-          "text": "a vial of acid opens a lock",
+          "text": "spend acid to open a locked town door or container for one minute",
           "level": 40,
-          "needs": "a vial of acid",
-          "how": "Use a vial of acid on a lock to open it."
+          "needs": "a vial or bucket of acid",
+          "how": "Use acid on a closed town lock. Witnesses can report the break-in. Frozen locks and player locks resist acid."
         },
         {
           "id": "good_catch",
           "name": "Good Catch",
           "text": "catch a thrown vial in an empty hand",
           "level": 65,
-          "needs": "an empty hand",
-          "how": "Catch a thrown vial with an empty hand."
+          "needs": "an empty main hand",
+          "how": "Keep your main hand empty as a splash or lingering potion hits you directly. Catch the intact vial before it bursts."
         },
         {
           "id": "pitted",
           "name": "Pitted",
-          "text": "your hits eat a foe's armour after acid has touched you",
+          "text": "eat through armour with melee blows for ten seconds after taking acid damage",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: after acid has touched you, your hits eat a foe's armour."
+          "needs": "an acid wound and an armoured foe",
+          "how": "After an acid wound, strike an armoured foe. Your blows halve protection from armour and wear each piece faster."
         }
       ]
     }

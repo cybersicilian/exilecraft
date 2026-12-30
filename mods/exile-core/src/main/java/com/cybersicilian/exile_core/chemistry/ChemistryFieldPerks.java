@@ -50,7 +50,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Chemistry's field tests (#3461), the ladder perks done with what is in the pack rather than at the bench:
  * <ul>
- *   <li><b>Litmus Paper</b> ({@code chemistry.litmus_paper}) and Corrosion's <b>Litmus</b> ({@code corrosion.litmus}):
+ *   <li><b>Litmus Paper</b> ({@code chemistry.litmus_paper}):
  *       paper dipped in a liquid, in the world or in any tank or tub, comes up red for acid, blue for lye and plain
  *       for neither. The paper is spent.</li>
  *   <li><b>Scratch Test</b> ({@code chemistry.scratch_test}): a nugget drawn across stone or ore shows the pick in your
@@ -64,13 +64,13 @@ import org.jetbrains.annotations.Nullable;
  * colours the paper without a line here.
  */
 public final class ChemistryFieldPerks {
-    public static final String LITMUS_PAPER = "chemistry.litmus_paper", LITMUS = "corrosion.litmus",
+    public static final String LITMUS_PAPER = "chemistry.litmus_paper",
             SCRATCH_TEST = "chemistry.scratch_test", WAFT = "chemistry.waft", SAND_BUCKET = "chemistry.sand_bucket";
 
     static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nuggets"));
     static final TagKey<Item> SANDS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "sands"));
     /** Words in a fluid's id or tags that make it an acid or a lye. */
-    static final List<String> ACID_WORDS = List.of("acid", "vitriol", "aqua_regia"),
+    static final List<String> ACID_WORDS = List.of("acid", "vitriol", "aqua_regia", "hydrogen_fluoride"),
             LYE_WORDS = List.of("lye", "alkali", "hydroxide", "caustic", "ammonia", "bleach", "limewater", "soda");
     /** How far the paper reaches into a liquid, and how wide a throw of sand spreads. */
     static final double REACH = 5.0, SAND_SPREAD = 1.5;
@@ -145,7 +145,7 @@ public final class ChemistryFieldPerks {
 
     /** Litmus: paper into the liquid the player looks at (or the tank they use), spent, and its colour shown. */
     private static boolean litmus(ServerPlayer p) {
-        if (!ExileSkills.has(p, LITMUS_PAPER) && !ExileSkills.has(p, LITMUS)) return false;
+        if (!ExileSkills.has(p, LITMUS_PAPER)) return false;
         ServerLevel level = p.serverLevel();
         HitResult hit = p.level().clip(new ClipContext(p.getEyePosition(), p.getEyePosition().add(p.getLookAngle().scale(REACH)),
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, p));
@@ -163,8 +163,7 @@ public final class ChemistryFieldPerks {
         };
         p.displayClientMessage(Component.literal(label), true);
         level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.1, 0.05, 0.1, 0.01);
-        String skill = ExileSkills.has(p, LITMUS_PAPER) ? "chemistry" : "corrosion";
-        ExileXp.awardFirst(p, Skill.named(skill), 3.0, "litmus:" + BuiltInRegistries.FLUID.getKey(fluid));
+        ExileXp.awardFirst(p, Skill.named("chemistry"), 3.0, "litmus:" + BuiltInRegistries.FLUID.getKey(fluid));
         return true;
     }
 

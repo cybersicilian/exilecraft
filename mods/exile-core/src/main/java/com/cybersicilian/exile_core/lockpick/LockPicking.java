@@ -201,17 +201,26 @@ public final class LockPicking {
 
     private static void opened(ServerPlayer p, Active a) {
         ServerLevel level = a.level;
-        Locks.grantPass(level, p, a.pos, level(p) >= LOCKSMITH
-                ? LockRules.nextDawn(level.getGameTime(), level.getDayTime()) : level.getGameTime() + Locks.PASS_TICKS);
-        LockNet.tell(p, a.pos);   // the client lets them through, and stops drawing the padlock
         ActXpTable.award(p, PICK_ACT, null, a.lock.tier().ordinal() + 1);
-        report(level, a.pos, p, CrimeKind.LOCKPICK, a.lock.owner());
-        var block = level.getBlockState(a.pos).getBlock();
+        admit(p,level,a.pos,a.lock,a.hit,level(p) >= LOCKSMITH
+                ? LockRules.nextDawn(level.getGameTime(), level.getDayTime()) : level.getGameTime() + Locks.PASS_TICKS);
+    }
+
+    /** An opened lock always uses the real pass, witness, trespass and door or container paths. */
+    static void admit(ServerPlayer p, ServerLevel level, BlockPos pos, LockRecord lock, BlockHitResult hit, long until) {
+        Locks.grantPass(level,p,pos,until);
+        LockNet.tell(p,pos);
+        report(level,pos,p,CrimeKind.LOCKPICK,lock.owner());
+        var state = level.getBlockState(pos);
+        var block = state.getBlock();
         boolean door = block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock;
         if (door && !ExileSkills.has(p, "lockpicking.slip_through"))
-            LockEvents.watchTrespass(p, a.pos, a.lock.owner(), level.getGameTime() + Locks.PASS_TICKS);
-        // The plug turned: open what was locked, as a plain use would have.
-        level.getBlockState(a.hit.getBlockPos()).useWithoutItem(level, p, a.hit);
+            LockEvents.watchTrespass(p,pos,lock.owner(),level.getGameTime()+Locks.PASS_TICKS);
+        if (block == net.minecraft.world.level.block.Blocks.IRON_DOOR && block instanceof DoorBlock iron)
+            iron.setOpen(p, level, state, pos, true);
+        else if (block == net.minecraft.world.level.block.Blocks.IRON_TRAPDOOR)
+            level.setBlockAndUpdate(pos,state.setValue(TrapDoorBlock.OPEN,true));
+        else level.getBlockState(hit.getBlockPos()).useWithoutItem(level,p,hit);
     }
 
     /** Reports a crime by {@code p} at {@code pos} against {@code owner}, with whoever sees {@code p} now. */

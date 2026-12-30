@@ -21,6 +21,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -70,8 +71,11 @@ public final class HazardPerks {
         return root.getCompound(KEY);
     }
 
-    /** Overload, Arc, Splash Back, and the mark Pitted reads. After the resistances have cut the hit. */
+    /** Overload and Arc after resistances. Pitted weakens armour only on a direct follow-up. */
     private static void onTaken(LivingIncomingDamageEvent e) {
+        if (!passing && !e.isCanceled() && e.getAmount()>0 && e.getSource().getDirectEntity() instanceof ServerPlayer hitter
+                && pitting(hitter,e.getEntity()))
+            e.addReductionModifier(DamageContainer.Reduction.ARMOR, (c, reduction) -> reduction * .5F);
         if (passing || e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         Resist r = Resistances.against(e.getSource());
         if (r == Resist.LIGHTNING) {
@@ -87,14 +91,21 @@ public final class HazardPerks {
                     p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, near.getX(), near.getY(0.5), near.getZ(), 10, 0.3, 0.4, 0.3, 0.1);
                 }
             }
-        } else if (r == Resist.ACID) {
-            tag(p).putLong("acid", p.level().getGameTime());
-            if (ExileSkills.has(p, SPLASH_BACK)) {
-                for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SPLASH_RANGE), m -> m instanceof Enemy && m.isAlive())) {
-                    pass(p, m, e.getSource(), e.getAmount() * SHARE);
-                }
-            }
         }
+    }
+
+    private static boolean pitting(ServerPlayer p, LivingEntity foe) {
+        if (!NicheActs.real(p) || foe == p || p.isAlliedTo(foe) || !ExileSkills.has(p,PITTED)) return false;
+        var t=tag(p);
+        long elapsed=p.level().getGameTime()-t.getLong("acid");
+        return t.contains("acid") && elapsed >= 0 && elapsed <= PITTED_TICKS;
+    }
+
+    private static void splashed(ServerPlayer p, DamageSource source, float taken) {
+        tag(p).putLong("acid", p.level().getGameTime());
+        if (!ExileSkills.has(p, SPLASH_BACK)) return;
+        for (Mob m : PerkAction.near(p, Mob.class, SPLASH_RANGE))
+            if (m instanceof Enemy && !p.isAlliedTo(m) && p.hasLineOfSight(m)) pass(p,m,source,taken*SHARE);
     }
 
     /** The same harm, now dealt by the player. */
@@ -117,11 +128,14 @@ public final class HazardPerks {
 
     /** Pitted, Forged, Venomous, Hot Touch: what a player's own blow carries. */
     private static void onHit(LivingDamageEvent.Post e) {
-        if (passing || !(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
+        if (passing || e.getNewDamage() <= 0) return;
+        if (e.getEntity() instanceof ServerPlayer victim && NicheActs.real(victim) && Resistances.against(e.getSource()) == Resist.ACID)
+            splashed(victim, e.getSource(), e.getNewDamage());
+        if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
         LivingEntity foe = e.getEntity();
         boolean boss = foe.getType().is(Tags.EntityTypes.BOSSES);
         CompoundTag t = tag(p);
-        if (t.contains("acid") && p.level().getGameTime() - t.getLong("acid") <= PITTED_TICKS && ExileSkills.has(p, PITTED)) {
+        if (pitting(p,foe)) {
             for (EquipmentSlot slot : EquipmentSlot.values()) {
                 if (!slot.isArmor()) continue;
                 ItemStack worn = foe.getItemBySlot(slot);

@@ -240,6 +240,10 @@ public final class LockpickGameTest {
             helper.assertTrue(picked.access(t + Locks.PASS_TICKS + 1, d) == LockRules.Access.SHUT,
                     "and shut again when the pass lapses, by the reader's own clock");
 
+            Locks.fit(level, abs, new LockRecord(Characters.id(owner), LockTier.STEEL, true, false, 1450));
+            helper.assertTrue(Locks.keepsOut(level,abs.above(),stranger) && Locks.passUntil(level,stranger,abs)==0,
+                    "a player's replacement lock cannot inherit the previous town pass");
+
             ByteBuf buf = Unpooled.buffer();
             LockSight.CODEC.encode(buf, picked);
             helper.assertTrue(picked.equals(LockSight.CODEC.decode(buf)), "a lock's sight reaches the client whole");

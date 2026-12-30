@@ -88,6 +88,15 @@ final class LockEvents {
         }
         if (!Locks.keepsOut(level, pos, lock.get(), p)) return;
         deny(e, InteractionResult.FAIL);
+        var state = level.getBlockState(pos);
+        var open = net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN;
+        if (!lock.get().player() && e.getHand() == InteractionHand.MAIN_HAND
+                && !(state.hasProperty(open) && state.getValue(open))
+                && com.cybersicilian.exile_core.skills.SkinPerks.etch(p,pos)) {
+            LockPicking.admit(p, level, Locks.key(level,pos), lock.get(), e.getHitVec(), level.getGameTime()+Locks.PASS_TICKS);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
         InteractionHand pickHand = LockItems.isPick(p.getItemInHand(e.getHand())) ? e.getHand()
                 : LockItems.isPick(p.getOffhandItem()) ? InteractionHand.OFF_HAND : null;
         if (pickHand != null && !lock.get().player() && LockPicking.start(p, pos, lock.get(), e.getHitVec(), pickHand)) {
