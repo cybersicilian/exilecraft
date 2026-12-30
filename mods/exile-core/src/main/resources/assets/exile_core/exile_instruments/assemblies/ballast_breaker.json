@@ -1,0 +1,22 @@
+{
+  "machines": ["exile_core:ballast_breaker"],
+  "signatures": [],
+  "material": "iron",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "sediment", "box": [28, 89, 104, 10], "when": "output"},
+    {"art": "roller", "box": [29, 15, 54, 54], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [78, 15, 54, 54], "motion": "turn", "angle": -360, "pin": [0.7, 0.44]},
+    {"art": "fleck", "box": [43, 63, 75, 23], "motion": "fall"}
+  ]
+}

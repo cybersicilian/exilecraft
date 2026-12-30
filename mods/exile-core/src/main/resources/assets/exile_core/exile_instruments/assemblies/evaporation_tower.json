@@ -1,0 +1,18 @@
+{
+  "machines": ["exile_core:evaporation_tower_4", "exile_core:evaporation_tower_6", "exile_core:evaporation_tower_8"],
+  "signatures": [],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3100,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "globe", "box": [41, 13, 78, 86]},
+    {"art": "fan", "box": [55, 5, 50, 50], "motion": "turn", "angle": 360},
+    {"art": "valve", "box": [63, 67, 35, 34], "motion": "swing", "angle": 17}
+  ]
+}

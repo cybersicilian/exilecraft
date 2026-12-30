@@ -1,0 +1,21 @@
+{
+  "machines": ["exile_core:void_anchor"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 1,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "axle", "box": [76, 9, 9, 24], "motion": "extend", "y": 42, "oy": 0},
+    {"art": "lens", "box": [48, 45, 61, 61], "motion": "turn", "angle": 360},
+    {"art": "platen", "box": [40, 13, 80, 24], "motion": "stamp", "y": 42, "pin": [0.9, 0.5]},
+    {"art": "halo", "box": [47, 39, 68, 69], "motion": "pulse"}
+  ]
+}

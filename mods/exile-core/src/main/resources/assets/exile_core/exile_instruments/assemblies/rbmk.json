@@ -1,0 +1,26 @@
+{
+  "machines": ["hbm:rbmk_10", "hbm:rbmk_11", "hbm:rbmk_12", "hbm:rbmk_13", "hbm:rbmk_14", "hbm:rbmk_15", "hbm:rbmk_16", "hbm:rbmk_17", "hbm:rbmk_18", "hbm:rbmk_19", "hbm:rbmk_3", "hbm:rbmk_4", "hbm:rbmk_5", "hbm:rbmk_6", "hbm:rbmk_7", "hbm:rbmk_8", "hbm:rbmk_9"],
+  "signatures": [],
+  "material": "iron",
+  "face": "combined",
+  "clock": "auto",
+  "period": 4700,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "axle", "box": [28, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [41, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "axle", "box": [54, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [67, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "axle", "box": [80, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [93, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "axle", "box": [106, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [119, 23, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "vial", "box": [41, 28, 18, 58], "motion": "pulse", "offset": 0.41},
+    {"art": "vial", "box": [71, 28, 18, 58], "motion": "pulse", "offset": 0.71},
+    {"art": "vial", "box": [100, 28, 18, 58], "motion": "pulse", "offset": 1.0}
+  ]
+}

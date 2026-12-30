@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form.client;
 
+import net.minecraft.client.gui.GuiGraphics;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -132,4 +133,33 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
 
     @Override
     public AABB getRenderBoundingBox(FormedMasterBlockEntity be) { return FormedDressings.bounds(be); }
+
+    /** Draw only the model and its moving parts. No controller overlay, particles or world sound loop in a GUI. */
+    public static boolean inset(FormedMasterBlockEntity be, GuiGraphics graphics, float phase, boolean moving) {
+        var model = FrameMaterials.apply(be, model(be.model()));
+        if (model == null || be.isRemoved()) return false;
+        var blocks = Minecraft.getInstance().getBlockRenderer();
+        PoseStack pose = graphics.pose();
+        graphics.flush();
+        pose.pushPose();
+        try {
+            pose.translate(.5, 0, .5);
+            pose.mulPose(Axis.YP.rotationDegrees(-90f * be.rotation()));
+            pose.translate(-.5, 0, -.5);
+            var buffers = graphics.bufferSource();
+            pose.pushPose();
+            FormedBodyRenderer.bodySpace(be, pose);
+            blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                    1f, 1f, 1f, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            FormedBodyRenderer.dressings(be, blocks, 0, pose, buffers, LightTexture.FULL_BRIGHT, phase,moving);
+            FormedBodyRenderer.signature(be, blocks, 0, pose, buffers, LightTexture.FULL_BRIGHT, phase);
+            // GuiGraphics.flush() disables the depth test. Flush the inset directly so rear faces
+            // stay behind the body. The following pin is intentionally on top.
+            buffers.endBatch();
+        } finally {
+            pose.popPose();
+        }
+        return true;
+    }
 }

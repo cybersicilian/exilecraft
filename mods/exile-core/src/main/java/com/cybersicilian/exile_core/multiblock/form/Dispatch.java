@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import java.util.Optional;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Made;
 import com.cybersicilian.exile_core.cue.Why;
@@ -42,7 +43,7 @@ final class Dispatch {
     /** A hand stroke uses the selected end. With no fixture the original hand operation is unchanged. */
     @Nullable static Why deliver(FormedMachine m, HandProcess.Result result, Player operator) {
         if (result instanceof HandProcess.Product && m.level() instanceof ServerLevel level) {
-            var outlet = Fittings.fitted(m, "deliver").orElse(null);
+            var outlet = chute(m).orElse(null);
             if (outlet != null) {
                 var to = destination(m, outlet);
                 if (to == null || !room(to, result.display())) return Why.FULL;
@@ -90,5 +91,10 @@ final class Dispatch {
         var to = destination(m, site);
         if (to == null) Block.popResource(level, site.at().above(), product);
         else send(level, site, to, product);
+    }
+
+    /** With Eject shut, manual products go to the operator and powered ones stay on the bed. */
+    static Optional<Fittings.Site> chute(FormedMachine m) {
+        return MachineSettings.ejects(m) ? Fittings.fitted(m, "deliver") : Optional.empty();
     }
 }

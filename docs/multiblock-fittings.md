@@ -50,12 +50,19 @@ marks describe the machine and its fittings. The attached transport controls its
 | Storehouse | Fit a rack above an unowned fixed stockpile desk | The counter accepts and supplies up to 16 items per operation. Private stock stays closed |
 | Factory Hall | Connect to a paired wall or roof port of the matching type | The opposite side of that pair reaches the room. Crouch with an empty hand to inspect the controller while keeping the doorway usable |
 
-A hand stroke and an automatic stroke share payment, clearance and recovery. On automatic delivery a
-full bed or chute leaves the cost in the inlet. Hold pauses work. The redstone setting chooses when to
-run. A transfer-only redstone setting gates transport at that host. The panel shows the enabled action on
-each stock slot. Machines that need a fluid, power or a shaft show those connections separately. A
-[Machine Core](machine-services.md) can extend a compatible face. Chests and pipes still obey that face’s
-direction, filtering and capacity.
+On **Work**, **Feed** controls external item insertion. **Eject** controls external item extraction
+and fitted delivery chutes on hand machines. Their lamps light when open. Both start open, including
+on existing machines. Closing one keeps the other direction and manual access available. A closed
+outlet keeps automatic hand products on the bed. A successful manual stroke delivers to the operator
+if there is no active chute. Fluid, energy, shafts and specialist connections have their own rules.
+**Ports** shows which connection is closed. A [Machine Core](machine-services.md) can extend a
+compatible face and respects its direction, filtering and capacity.
+
+For a single hand operation, take the payment in your main hand and use **Crank**. Using the part in
+the world works the same way. For automatic cycles, put material in the inlet. All three paths share
+cost, clearance and recovery. A full bed or fitted delivery chute leaves the automatic payment in
+the inlet. **Hold** stops new work. A stroke already paid for keeps its recovery time. The redstone
+selector chooses when work can run. At a station with **Automatic Transfers**, it gates transport.
 
 For mod integrations, query the matching NeoForge item, fluid or energy capability on the named part.
 Simulate before committing and keep any remainder. Reacquire a connection on invalidation. The machine can

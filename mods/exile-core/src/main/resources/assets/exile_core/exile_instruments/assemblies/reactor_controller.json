@@ -1,0 +1,26 @@
+{
+  "machines": [],
+  "hosts": ["block/oritech:reactor_controller"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2500,
+  "speed": 1,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "axle", "box": [28, 19, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [46, 19, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "axle", "box": [64, 19, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [82, 19, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "axle", "box": [100, 19, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "axle", "box": [118, 19, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "heat", "box": [39, 77, 82, 12], "motion": "heat"},
+    {"art": "halo", "box": [54, 22, 48, 51], "motion": "pulse"}
+  ]
+}

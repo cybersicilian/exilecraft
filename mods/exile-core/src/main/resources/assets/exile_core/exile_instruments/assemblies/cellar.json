@@ -1,0 +1,20 @@
+{
+  "machines": [],
+  "hosts": ["title/exile_core.cellar.panel.name"],
+  "signatures": [],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 4300,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "vial", "box": [34, 23, 26, 63]},
+    {"art": "vial", "box": [67, 23, 26, 63]},
+    {"art": "vial", "box": [100, 23, 26, 63]},
+    {"art": "spark", "box": [47, 42, 8, 8], "motion": "pulse", "speed": 3, "offset": 0.65},
+    {"art": "spark", "box": [79, 42, 8, 8], "motion": "pulse", "speed": 3, "offset": 0.26},
+    {"art": "spark", "box": [112, 42, 8, 8], "motion": "pulse", "speed": 3, "offset": 0.0}
+  ]
+}

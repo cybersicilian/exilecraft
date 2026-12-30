@@ -86,4 +86,21 @@ final class MachinePorts {
         var access = m.level() != null && m.level().isLoaded(at) ? Access.DIRECT : Access.UNLOADED;
         return new Port(link, at, part, access, null);
     }
+
+    /** Only item paths we own. Kept stations and general storage keep their own access rules. */
+    static List<MachineSettings.Def> withValves(FormedMachine m, List<MachineSettings.Def> settings) {
+        var links = Fittings.of(m).ports();
+        boolean feed = links.stream().anyMatch(p -> p.link() == Link.ITEM_IN);
+        boolean eject = links.stream().anyMatch(p -> p.link() == Link.ITEM_OUT);
+        if (FormBehaviours.of(m.definition()).orElse(null) instanceof StockMachine processor) {
+            var ports = processor.ports(m);
+            feed |= !ports.inlet().isEmpty();
+            eject |= !ports.outlet().isEmpty();
+        }
+        if (!feed && !eject) return settings;
+        var result = new ArrayList<>(settings);
+        if (feed) result.add(MachineSettings.FEED);
+        if (eject) result.add(MachineSettings.EJECT);
+        return List.copyOf(result);
+    }
 }

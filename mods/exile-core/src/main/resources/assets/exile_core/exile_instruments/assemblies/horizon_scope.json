@@ -1,0 +1,21 @@
+{
+  "machines": ["exile_core:horizon_scope"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 1,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "lens", "box": [38, 13, 85, 85], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [11, 67, 35, 35], "motion": "turn", "angle": -360},
+    {"art": "spark", "box": [66, 42, 12, 12], "motion": "pulse", "speed": 3, "offset": 0.39},
+    {"art": "roller", "box": [98, 64, 38, 38], "motion": "turn", "angle": 360, "pin": [0.75, 0.52]}
+  ]
+}

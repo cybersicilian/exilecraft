@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -37,7 +38,14 @@ public final class MachineSettings {
     /** For machines whose signal controls transport alone, without stopping a manual process. */
     public static final Def TRANSFER = new Def(REDSTONE.id(), REDSTONE.icon(), "exile_core.machine.setting.transfer", 3);
 
+    /** Zero keeps existing worlds connected. Hand access is independent of the external valves. */
+    public static final Def FEED = new Def("feed", Items.HOPPER, "exile_core.machine.setting.feed", 2);
+    public static final Def EJECT = new Def("eject", Items.DROPPER, "exile_core.machine.setting.eject", 2);
+
     private MachineSettings() {}
+
+    public static boolean feeds(PanelHost host) { return get(host, FEED) == 0; }
+    public static boolean ejects(PanelHost host) { return get(host, EJECT) == 0; }
 
     /** The option chosen, the first when never set. */
     public static int get(PanelHost machine, Def def) {
@@ -46,9 +54,15 @@ public final class MachineSettings {
 
     /** Chooses an option (wrapped into range) and saves and syncs the machine. */
     public static void set(PanelHost machine, Def def, int option) {
+        if (get(machine, def) == Math.floorMod(option, def.options())) return;
         CompoundTag all = machine.data().getCompound(TAG);
         all.putInt(def.id(), Math.floorMod(option, def.options()));
         machine.data().put(TAG, all);
+        PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
+        if (target instanceof FormedMasterBlockEntity master) {
+            if (def.equals(RUN) || def.equals(REDSTONE)) master.body().refreshState(master);
+            if (def.equals(FEED) || def.equals(EJECT)) master.invalidateFaces();
+        }
         machine.changed();
     }
 

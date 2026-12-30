@@ -1,0 +1,20 @@
+{
+  "machines": ["exile_core:catalytic_plant"],
+  "signatures": ["rotor"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2400,
+  "speed": 1,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "valve", "box": [6, 27, 33, 38]},
+    {"art": "valve", "box": [121, 27, 33, 38]},
+    {"art": "globe", "box": [41, 13, 78, 86]},
+    {"art": "fan", "box": [50, 24, 58, 58], "motion": "turn", "angle": 360},
+    {"art": "coil", "box": [7, 22, 25, 72]},
+    {"art": "coil", "box": [129, 22, 25, 72]},
+    {"art": "halo", "box": [50, 29, 55, 58], "motion": "pulse"}
+  ]
+}

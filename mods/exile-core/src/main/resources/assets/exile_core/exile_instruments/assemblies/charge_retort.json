@@ -1,0 +1,22 @@
+{
+  "machines": ["exile_core:charge_retort"],
+  "signatures": [],
+  "material": "iron",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 3,
+  "firebox": true,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "fan", "box": [81, 37, 45, 45], "motion": "turn", "angle": 360, "pin": [0.78, 0.54]},
+    {"art": "vial", "box": [18, 38, 26, 63]},
+    {"art": "reagent", "box": [25, 65, 12, 24], "when": "loaded"},
+    {"art": "halo", "box": [10, 48, 40, 40], "motion": "pulse"}
+  ]
+}

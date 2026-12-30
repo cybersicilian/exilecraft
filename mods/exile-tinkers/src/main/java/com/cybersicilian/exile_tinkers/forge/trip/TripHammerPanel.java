@@ -43,12 +43,18 @@ final class TripHammerPanel {
         double celsius = TripHammerForge.hearth(machine).celsius();
         float rpm = Math.abs(TripHammerForge.speed(machine));
         Item cog = BuiltInRegistries.ITEM.getOptional(COGWHEEL).orElse(Items.CLOCK);
+        // The real period includes the pace setting, minimum stroke interval and upgrades.
+        int period = Math.max(0, machine.data().getInt(TripHammerForge.PERIOD));
+        long elapsed = machine.level().getGameTime() - machine.data().getLong(TripHammerForge.STRUCK);
+        float phase = period == 0 ? 0 : Math.clamp(elapsed / (float) period, 0f, 1f);
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.HEAT, Items.BLAZE_POWDER, (float) (celsius / HeatLevel.BLAZING.celsius()),
                         Long.toString(Math.round(celsius)), "exile_core.machine.unit.celsius", KEY + "gauge.heat"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, cog, Math.min(1f, rpm / TOP_RPM), Integer.toString(Math.round(rpm)),
                         "exile_core.machine.unit.rpm", KEY + "gauge.speed"),
-                SmithyHub.gauge(machine));   // the hub's jobs running of all, stopped marked (#2674)
+                SmithyHub.gauge(machine),
+                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, phase, Integer.toString(period),
+                        "exile_core.machine.unit.ticks", "exile_core.machine.reading.interval"));
     }
 
     static MachinePanel.State state(FormedMachine machine) {

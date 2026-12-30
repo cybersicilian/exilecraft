@@ -1,0 +1,21 @@
+{
+  "machines": ["exile_core:curing_chamber"],
+  "signatures": ["cowl"],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3900,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "fan", "box": [57, 5, 46, 46], "motion": "turn", "angle": 360},
+    {"art": "rake", "box": [21, 47, 118, 19]},
+    {"art": "cut", "box": [28, 51, 16, 36], "motion": "swing", "offset": 0.0, "angle": 7, "oy": 0.12, "when": "loaded"},
+    {"art": "cut", "box": [45, 51, 16, 36], "motion": "swing", "offset": 0.5, "angle": 7, "oy": 0.12, "when": "loaded"},
+    {"art": "cut", "box": [62, 51, 16, 36], "motion": "swing", "offset": 0.0, "angle": 7, "oy": 0.12, "when": "loaded"},
+    {"art": "cut", "box": [79, 51, 16, 36], "motion": "swing", "offset": 0.5, "angle": 7, "oy": 0.12, "when": "loaded"},
+    {"art": "cut", "box": [96, 51, 16, 36], "motion": "swing", "offset": 0.0, "angle": 7, "oy": 0.12, "when": "loaded"},
+    {"art": "cut", "box": [113, 51, 16, 36], "motion": "swing", "offset": 0.5, "angle": 7, "oy": 0.12, "when": "loaded"}
+  ]
+}

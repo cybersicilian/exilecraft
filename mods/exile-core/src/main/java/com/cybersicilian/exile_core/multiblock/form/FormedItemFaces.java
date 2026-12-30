@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.LivePorts;
 import java.util.Map;
@@ -58,6 +59,7 @@ public final class FormedItemFaces {
         var handler = face == null ? null : face.at(link.master(), link.level(), link.part());
         if (handler == null && link.behaviour() instanceof StockMachine processor)
             handler = processor.ports(link.master()).face(link.part());
-        return handler == null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler, link::open));
+        return handler == null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler, link::open),
+                () -> MachineSettings.feeds(link.master()), () -> MachineSettings.ejects(link.master()));
     }
 }

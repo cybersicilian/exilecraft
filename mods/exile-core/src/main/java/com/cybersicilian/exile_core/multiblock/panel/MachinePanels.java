@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
+import net.minecraft.network.chat.HoverEvent;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
@@ -72,7 +74,7 @@ public final class MachinePanels {
      * the queue index. {@link #PICK} selects the recipe when the host exposes that action. Only declared gestures
      * are accepted. A sample order uses {@link #ORDER} at a public counter with a rack.
      */
-    public static final String TAKE = "take", PUT = "put", ORDER = "order", LOCK = "lock", PICK = "pick";
+    public static final String TAKE = "take", PUT = "put", ORDER = "order", LOCK = "lock", PICK = "pick", CRANK = "crank";
     /** Retained for source compatibility. No native host offers these actions. */
     @Deprecated public static final String RECIPE_LOCK = "recipe_lock", RAISE = "raise";
     public static final String IN = "in", OUT = "out";
@@ -294,8 +296,12 @@ public final class MachinePanels {
         Optional<MachineHost> found = watched(player, at);
         if (found.isEmpty() || player.isSpectator() || !player.isAlive()) return;
         MachineHost host = found.get();
+        // A viewer may outlive a claim change. Recheck the controller for every mutation.
+        if (!WHY.equals(msg.action()) && !GHOST.equals(msg.action()) && !JOB.equals(msg.action())
+                && !player.serverLevel().mayInteract(player, host.controllerPos())) return;
         switch (msg.action()) {
-            case SETTING -> host.settings().stream().filter(d -> d.id().equals(msg.arg())).findFirst()
+            case SETTING -> host.settings().stream().filter(d -> d.id().equals(msg.arg())
+                    && msg.value() >= 0 && msg.value() < d.options()).findFirst()
                     .ifPresent(def -> MachineSettings.set(host, def, msg.value()));
             case WHY -> {
                 MachinePanel.State s = host.state();
@@ -328,7 +334,7 @@ public final class MachinePanels {
                 if (recipe.selectable() && msg.value() >= 0 && msg.value() < recipe.queue().size())
                     host.act(player, msg.action(), msg.arg(), msg.value());
             }
-            case TAKE, PUT, LOCK, ORDER -> {
+            case TAKE, PUT, LOCK, ORDER, CRANK -> {
                 if (permitted(host.flow(), msg)) host.act(player, msg.action(), msg.arg(), msg.value());
             }
             default -> { return; }
@@ -425,11 +431,19 @@ public final class MachinePanels {
         UpgradeSearch.Result r = body != null && body.upgrades() != null ? body.upgrades() : upgrades(machine);
         var fitted = fittings(machine, r.found());
         var rejected = fittings(machine, r.overGrade());
-        List<Component> accepts = machine instanceof FormedHost formed
-                ? Fittings.of(formed.machine()).accepts().stream().sorted().map(MachinePanels::kindName).toList() : List.of();
         // the grade the search used (#2602): the machine's act lifted by its cores' acts, not their reach
         int grade = body != null && body.upgrades() != null ? body.grade() : machine.level() instanceof ServerLevel level
                 ? MachineUpgrades.grade(level, machine.footprint(), spec.act()) : spec.act();
+        var examples = UpgradeTable.INSTANCE.examples(grade);
+        var kinds = machine instanceof FormedHost formed ? Fittings.of(formed.machine()).accepts() : java.util.Set.<String>of();
+        // A localizable hover item travels with the accepted kind. The socket never becomes an inventory.
+        var accepts = (kinds.isEmpty() ? examples.keySet() : kinds).stream().sorted().map(kind -> {
+            var name = kindName(kind);
+            var block = examples.get(kind);
+            if (block == null) return name;
+            return (Component) name.copy().withStyle(s -> s.withHoverEvent(
+                    new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackInfo(new ItemStack(block)))));
+        }).toList();
         int budget = spec.slots();
         for (var f : r.found()) if (f.upgrade().effect().extender()) budget += UpgradeSearch.EXTENDER_SLOTS;
         int open = 0;
@@ -491,6 +505,7 @@ public final class MachinePanels {
             case PUT -> buffer.allows(MachinePanel.Buffer.PUT);
             case LOCK -> buffer.allows(MachinePanel.Buffer.LOCK);
             case ORDER -> buffer.allows(MachinePanel.Buffer.ORDER);
+            case CRANK -> IN.equals(msg.arg()) && msg.value() == 0 && buffer.allows(MachinePanel.Buffer.STROKE);
             default -> false;
         };
     }

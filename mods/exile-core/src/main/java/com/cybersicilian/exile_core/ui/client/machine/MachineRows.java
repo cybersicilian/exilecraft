@@ -62,9 +62,15 @@ final class MachineRows {
     private final int room, width;
     private final Dusk.Material metal;
     private final MachinePanel panel;
+    private final Consumer<MachinePanels.Act> sender;
     private final List<Row> rows = new ArrayList<>();
 
     MachineRows(Font font, int width, MachinePanel panel) {
+        this(font, width, panel, a -> PacketDistributor.sendToServer(a));
+    }
+
+    MachineRows(Font font, int width, MachinePanel panel, Consumer<MachinePanels.Act> sender) {
+        this.sender = sender;
         this.font = font;
         this.width = width;
         this.room = width - LABEL;
@@ -88,11 +94,15 @@ final class MachineRows {
     }
 
     List<Row> setup(BiConsumer<BlockPos, Component> locate) {
+        var configured = new ArrayList<Cell>();
+        for (var s : panel.settings()) if (!s.options().isEmpty()) configured.add(setting(s, room));
+        band("settings", configured);
         if (panel.upgrades().slots() > 0) {
             sockets();
             upgrades(locate);
         }
         crew();
+        if (rows.isEmpty()) band("location", List.of(text(tr("position", panel.at().toShortString()), room)));
         return List.copyOf(rows);
     }
 
@@ -120,7 +130,7 @@ final class MachineRows {
     }
 
     private Runnable send(String action, String argument, int value) {
-        return () -> PacketDistributor.sendToServer(new MachinePanels.Act(panel.at(), action, argument, value));
+        return () -> sender.accept(new MachinePanels.Act(panel.at(), action, argument, value));
     }
 
     private Cell chip(ItemStack icon, Component line, Component name, Component hint, Runnable click, boolean selected) {
@@ -185,7 +195,7 @@ final class MachineRows {
                 (g, x, y, lit) -> g.drawString(font, label, x, y + 5, DuskArt.opaque(Dusk.TEXT), false));
     }
 
-    private static Component duration(int ticks) {
+    static Component duration(int ticks) {
         int tenths = Math.ceilDiv(Math.max(0, ticks), 2);
         String value = tenths % 10 == 0 ? Integer.toString(tenths / 10) : tenths / 10 + "." + tenths % 10;
         return tr("batch.seconds", value);
@@ -220,7 +230,7 @@ final class MachineRows {
         band(null, cells);
     }
 
-    private Cell buffer(Buffer b, String side, int index, int span) {
+    Cell buffer(Buffer b, String side, int index, int span) {
         if (b.allows(Buffer.ORDER))
             return chip(b.stack(), tr("order"), b.hover(), tr("action.sample"), send(MachinePanels.ORDER, side, index), false);
         var name = tr("side." + side).copy().append(" · ");
@@ -261,7 +271,7 @@ final class MachineRows {
     }
 
     /** Only the unambiguous job input or product can stand in an empty well. Never copy the ghost to inventory. */
-    private ItemStack sample(String side, int index, Buffer b) {
+    ItemStack sample(String side, int index, Buffer b) {
         if (!b.stack().isEmpty() || index != 0 || panel.recipe().batch() == null) return ItemStack.EMPTY;
         var batch = panel.recipe().batch();
         var items = side.equals(MachinePanels.IN) ? batch.costs() : batch.products();
@@ -341,7 +351,7 @@ final class MachineRows {
         int index = Math.floorMod(s.chosen(), s.options().size());
         var hint = tr("action.next", next).copy();
         return new Cell(w, s.label().copy().append(" · ").append(option), hint,
-                send(MachinePanels.SETTING, s.id(), index + 1), null, null, (g, x, y, lit) -> {
+                send(MachinePanels.SETTING, s.id(), (index + 1) % s.options().size()), null, null, (g, x, y, lit) -> {
                     if (run) MachineInstruments.lever(g, font, x, y, w, metal, label, index == 0, lit);
                     else {
                         MachineKit.chip(g, font, x, y, s.icon(), label, lit);

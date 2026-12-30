@@ -23,16 +23,19 @@ public final class LivePorts {
         }
     }
 
-    public record Items(Access<IItemHandler> face) implements IItemHandler {
+    /** Gates are sampled inside the live binding, even for cached views and simulated operations. */
+    public record Items(Access<IItemHandler> face, BooleanSupplier feed, BooleanSupplier eject) implements IItemHandler {
+        public Items(Access<IItemHandler> face) { this(face, () -> true, () -> true); }
+
         public int getSlots() { return face.use(0, IItemHandler::getSlots); }
         private <R> R slot(int i, R fallback, Function<IItemHandler,R> action) {
             return face.use(fallback, h -> i >= 0 && i < h.getSlots() ? action.apply(h) : fallback);
         }
         public ItemStack getStackInSlot(int i) { return slot(i, ItemStack.EMPTY, h -> h.getStackInSlot(i)); }
         public int getSlotLimit(int i) { return slot(i, 0, h -> h.getSlotLimit(i)); }
-        public boolean isItemValid(int i, ItemStack s) { return slot(i, false, h -> h.isItemValid(i, s)); }
-        public ItemStack insertItem(int i, ItemStack s, boolean sim) { return s.isEmpty() ? s : slot(i, s, h -> h.insertItem(i, s, sim)); }
-        public ItemStack extractItem(int i, int n, boolean sim) { return n <= 0 ? ItemStack.EMPTY : slot(i, ItemStack.EMPTY, h -> h.extractItem(i, n, sim)); }
+        public boolean isItemValid(int i, ItemStack s) { return slot(i, false, h -> feed.getAsBoolean() && h.isItemValid(i, s)); }
+        public ItemStack insertItem(int i, ItemStack s, boolean sim) { return s.isEmpty() ? s : slot(i, s, h -> feed.getAsBoolean() ? h.insertItem(i, s, sim) : s); }
+        public ItemStack extractItem(int i, int n, boolean sim) { return n <= 0 ? ItemStack.EMPTY : slot(i, ItemStack.EMPTY, h -> eject.getAsBoolean() ? h.extractItem(i, n, sim) : ItemStack.EMPTY); }
     }
 
     public record Fluids(Access<IFluidHandler> face) implements IFluidHandler {

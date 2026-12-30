@@ -1,0 +1,23 @@
+{
+  "machines": ["exile_core:storm_ground_works"],
+  "signatures": ["arrester"],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 1,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "coil", "box": [28, 21, 28, 74]},
+    {"art": "coil", "box": [104, 21, 28, 74]},
+    {"art": "axle", "box": [76, 6, 9, 35], "motion": "extend", "y": 19, "oy": 0},
+    {"art": "tooth", "box": [67, 18, 26, 40], "motion": "lift", "y": 19, "pin": [0.7, 0.22]},
+    {"art": "arc", "box": [44, 55, 73, 21], "motion": "heat"},
+    {"art": "spark", "box": [81, 55, 13, 13], "motion": "pulse", "speed": 3, "offset": 0.52}
+  ]
+}

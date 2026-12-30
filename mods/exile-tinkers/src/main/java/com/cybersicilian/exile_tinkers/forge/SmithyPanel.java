@@ -129,7 +129,7 @@ public final class SmithyPanel extends BlockEntityHost<TinkerStationBlockEntity>
             if (work.isPresent())
                 return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.forging",
                         w.get().target().getHoverName(), Math.round(drawn(work.get()) * 100) + "%"));
-            return MachinePanel.State.of(MachinePanel.Kind.HOT, Component.translatable(KEY + "why.ready", piece.getHoverName()));
+            return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.ready", piece.getHoverName()));
         }
         return StationPanel.ladderState(be.getLevel(), be.getBlockPos(), standing);
     }

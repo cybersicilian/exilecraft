@@ -32,10 +32,17 @@ final class PortTable {
 
     private final Font font;
     private final int width, type, part, mode, axes;
+    private final boolean feed, eject;
     private final BlockPos origin;
     private final Consumer<Port> locate;
 
     PortTable(Font font, int width, BlockPos origin, Consumer<Port> locate) {
+        this(font,width,origin,locate,true,true);
+    }
+
+    PortTable(Font font, int width, BlockPos origin, Consumer<Port> locate, boolean feed, boolean eject) {
+        this.feed=feed;
+        this.eject=eject;
         this.font = font;
         this.width = width;
         this.origin = origin;
@@ -44,6 +51,13 @@ final class PortTable {
         mode = Math.clamp(width / 5, 46, 62);
         axes = Math.clamp(width / 4, 57, 87);
         part = width - type - mode - axes - 14;
+    }
+
+    private String currentMode(Port port) {
+        if ((port.access() == Access.DIRECT || port.access() == Access.FITTED)
+                && (!feed && port.link() == MachinePanel.Link.ITEM_IN
+                || !eject && (port.link() == MachinePanel.Link.ITEM_OUT || port.link() == MachinePanel.Link.CHUTE))) return "closed";
+        return mode(port);
     }
 
     private static String mode(Port p) {
@@ -102,7 +116,7 @@ final class PortTable {
         Comparator<Port> order = switch (sort.column()) {
             case TYPE -> Comparator.comparing(Port::link);
             case PART -> Comparator.comparing(p -> part(p).getString(), String.CASE_INSENSITIVE_ORDER);
-            case MODE -> Comparator.comparing(PortTable::mode);
+            case MODE -> Comparator.comparing(this::currentMode);
             case POSITION -> Comparator.comparingInt(p -> p.at().distManhattan(origin));
         };
         sorted.sort(sort.descending() ? order.reversed() : order);
@@ -132,10 +146,11 @@ final class PortTable {
         var icon = new ItemStack(MachineKit.icon(p.link()));
         var resource = fit(font, type(p), type - 21);
         var partName = fit(font, part(p), part - 4);
-        var label = fit(font, tr("mode." + mode(p)), mode - 4);
+        var label = fit(font, tr("mode." + currentMode(p)), mode - 4);
         var d = p.at().subtract(origin);
         boolean fault = p.access() == Access.OBSTRUCTED || p.access() == Access.UNLOADED || p.access() == Access.UNPAIRED;
-        return new Cell(width, name(p), help(p), () -> locate.accept(p), null, null, (g, x, y, lit) -> {
+        var caption = currentMode(p).equals("closed") ? name(p).copy().append(" · ").append(tr("mode.closed")) : name(p);
+        return new Cell(width, caption, help(p), () -> locate.accept(p), null, null, (g, x, y, lit) -> {
             if (lit) g.fill(x, y, x + width, y + 18, DuskArt.opaque(Dusk.BUTTON_LIT));
             int cream = DuskArt.opaque(Dusk.TEXT);
             g.renderItem(icon, x, y + 1);

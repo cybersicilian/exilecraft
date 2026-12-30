@@ -1,0 +1,24 @@
+{
+  "machines": ["exile_core:ember_chimney"],
+  "signatures": ["fan"],
+  "material": "timber",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 3,
+  "firebox": true,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "fan", "box": [55, 3, 50, 50], "motion": "turn", "angle": 360, "pin": [0.72, 0.49]},
+    {"art": "heat", "box": [37, 86, 87, 13]}
+  ]
+}

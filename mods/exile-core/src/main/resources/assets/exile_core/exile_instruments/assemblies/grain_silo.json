@@ -1,0 +1,17 @@
+{
+  "machines": ["exile_core:grain_silo_5", "exile_core:grain_silo_7", "exile_core:grain_silo_9"],
+  "signatures": ["gate"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2000,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "sediment", "box": [28, 89, 104, 10], "when": "output"},
+    {"art": "net", "box": [36, 7, 87, 38]},
+    {"art": "gate", "box": [65, 32, 30, 47], "motion": "slide", "x": 15, "y": 0},
+    {"art": "fleck", "box": [54, 58, 52, 33], "motion": "fall"}
+  ]
+}
