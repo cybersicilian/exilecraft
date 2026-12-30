@@ -195,6 +195,116 @@ On Unix, run the middle and low cases in separate subshells with soft descriptor
 extra and changed bytes at buffer boundaries.
 Run the unavailable-storage control without the JFR option since JFR itself needs temporary space.
 
+## Read-Only Archive Indexes
+
+The private #3709 replay uses the published .8 files for the 418 active
+Light paths. The pilot itself shared 426 of 435 jar hashes with the
+publication. The replay verified each input and took the nine changed
+jars from the published package. It omits the 17 parked paths and treats
+nested archives as ordinary entries. This measures a different cost from
+[staging nested archives](#one-archive-channel-per-copy).
+
+The 693,320 ZIP entries include 42,353,460 filename bytes. The original
+Java 21 filesystem stores an absolute byte array per name as well as
+the original ZIP directory. It builds a linked hash map of nodes and
+also maintains sibling and child links for directory enumeration.
+
+Two private alternatives leave the original validation and ZIP directory
+intact. The first uses a flat hash table over the same nodes. The second
+indexes file names by their original directory offsets. It checks the full
+requested name after matching the hash. Directories, including implicit
+parents, keep their names. An ordered sequence of child indexes preserves
+listing order. The lookup creates a file node when needed. Directory
+iteration reconstructs child links for the requested folder. The existing
+filesystem still handles reading, decoding and attribute queries.
+
+### Preserving Class and Model Access
+
+Both experiments indexed 405 jars. Thirteen containing fewer than 32
+nodes kept the original index. All 694,016 eligible lookups matched
+the original node's name, hash, position and directory status in the
+offset check. Across all mounts the two alternatives and control
+produced one SHA-256 digest, starting `f1cb2b8bbc6a`, over names in walk
+order, file sizes, directory flags, sampled channel tails and every
+decompressed file. This covered 55,767 directories and 638,527 files
+including 138,149 class files and 138,610 model JSON files. Each pass
+read 2,794,626,026 content bytes.
+
+The offset test also exercised four simultaneous readers with directory
+filters, versioned entries, UTF-8 paths, hash collisions, missing files,
+empty directories and rejected writes. A writable filesystem and a
+noncanonical filename both kept their original index. This experiment
+uses the JDK's original parsing and entry validation throughout.
+
+### Measuring the Loader
+
+The second check keeps 418 mounts open together through the real
+SecureJarHandler 3.0.8 UnionFileSystemProvider, one archive per union.
+Each fresh JVM first exercises all three policies on the same twelve jars.
+The private adapter changes only its own new ZipFS mounts, before the test
+issues its first query. All three cases mark the private views read-only.
+The comparison uses Microsoft's Java 21.0.13.1 on macOS, G1, C1, one active
+processor and string deduplication. Mount, walk and lookup timing is
+main-thread CPU. Neither the GC requests nor the physical sampler runs
+inside those timed steps.
+
+With a 96 MiB initial heap and a 480 MiB maximum, run control, flat,
+offset, then the same sequence backwards. The table shows the two-run
+mean **increase** from each JVM's warmed baseline after collection. The
+final sample follows the full traversal and repeated lookups. Physical
+memory uses the median of five Mac process footprint samples at each
+point. Figures are MiB.
+
+| Index | Mounted Heap | Final Heap | Final Committed Heap | Final Physical |
+|---|---:|---:|---:|---:|
+| Original | 200.67 | 200.75 | 309.00 | 369.40 |
+| Flat | 174.89 | 174.94 | 288.50 | 349.68 |
+| Offsets | 110.56 | 110.61 | 173.00 | 229.18 |
+
+Offset indexing saved **90.13 MiB of retained heap** after use in each
+pair. Whole-process growth fell by 141.02 and 139.42 MiB alongside 135
+and 137 MiB less heap commitment. The smaller flat change had inconsistent
+physical results, 47.86 MiB less in one pair and 8.42 MiB more in the other.
+
+With the initial and maximum heap both fixed at 480 MiB, run control,
+offset, offset, control. Retained heap growth after the traversal was
+89.96 and 89.76 MiB lower. The physical difference contracted from
+74.13 and 66.13 MiB after mounting to **29.41 and 23.64 MiB after use**.
+The remaining heap margin can accommodate allocations within already
+committed space. It does not establish a safe reduction in the heap cap.
+
+There is a cost at reload. In the variable heap runs, mount CPU rose
+from 538–543 to 687–850 ms with offsets. Walking all 694,294 nodes and
+building the query sample took 3.65–3.68 s versus 3.04–3.11 s. That walk
+allocated another 103.65 MiB cumulatively. Each test also shuffled every
+fifth eligible model or class, yielding 55,352 paths. Median existence
+checks took 111–131 ms per pass versus 108–109 ms. Hits allocated another
+2.11 MiB per pass. Regular-file checks went the other way at 135–147 ms
+versus 149–162 ms. These timings use nine passes after four warm passes.
+The fixed-heap runs did not show a consistent traversal slowdown. The
+host was busy. There is no FPS measurement.
+
+**Keep both alternatives private.** SecureJarHandler presents a read-only
+union but the underlying ZipFS can be writable. The disposable adapter
+uses private JDK fields and the observed locking behavior of iteratorOf.
+It covers only the map calls the pinned read-only filesystem uses after
+initialization. It does not implement a general LinkedHashMap. Never add
+this harness to a game launch. A production patch needs an explicit
+read-only boundary before sharing a mount, a supported lookup and listing
+interface and fallback on unrecognized versions. Confirm JarJar,
+overlays, multi-release selection, signed entries and normal channel and
+file lifecycle through the full loader. After #3750 verify model reloads,
+process footprint, GC and frame times on both profiles, then check
+Windows file handling and paging on the 8 GB target.
+
+Local evidence and trial sources are in work/zipindex/evidence.zip.
+In a fresh extraction run `python3 -B review.py bench.log fixed.log` and
+`python3 -B sizes_report.py`. REPLAY describes the pinned inputs and
+sequential runs. No game binaries are included. This changes the cost
+of finding resources. It leaves model contents and class loading order
+untouched in the design. Do not subtract the isolated results from the
+Mac gameplay baseline.
+
 ## Combined build checks
 
 Rebuild both exile-earlywindow and exile-core. Check both profiles for the startup line
