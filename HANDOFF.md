@@ -501,7 +501,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Late afternoon, 2026-12-29](docs/handoff/deltas-2026-12-29-late-afternoon.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 16:23 MST** · codex-mcp-client · `h-7ec319` — Spellforging landed on local main in 4ad6164cae for #3838. **Next:** Test a matching pair of clients and server with a configured Jev key, reload and interrupted chains in #3838.
 - **2026-12-30 16:18 MST** · codex-mcp-client · `h-ee92df` — Resonance Runes for #3838 landed in f944f921e9. **Next:** In the combined .10 candidate test protected areas, ownership and offline behavior with a second player.
 - **2026-12-30 15:53 MST** · codex-mcp-client · `h-d5b8a9` — Four Dusk bookmarks for Ars. **Next:** Include Core in #3838 paired build.
