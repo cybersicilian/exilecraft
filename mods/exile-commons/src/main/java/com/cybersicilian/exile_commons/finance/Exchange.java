@@ -118,6 +118,13 @@ public final class Exchange {
         return x;
     }
     public Exchange draft() { return load(save()); }
+    /** Only the town close can open a new trading day. Apply this to both
+     * preview and signature, even if the market revision is unchanged. */
+    public Exchange tradingDraft(long today,boolean checkpoint) {
+        require(!checkpoint,"Settlement checkpoint in progress. Refresh before signing");
+        require(day>=0 && day==today,"Wait for the market and calendar to agree, then review again");
+        return draft();
+    }
     public static void require(boolean ok,String reason) {
         if (!ok) throw new IllegalArgumentException(reason);
     }

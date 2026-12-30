@@ -130,12 +130,8 @@ final class CountingHouse {
                     && sig.town.equals(t.settlement.id) && sig.revision==book.revision && sig.balance==balance,"Receipt expired. Preview again");
                 input=sig.order;
             }
-            var draft=book.draft();
-            if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
+            var draft=book.tradingDraft(p.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
-            if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
-                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|invite|agree|counter|refuse|decline|retract|repay|instalment|redeem|claim) .*")) Exchange.require(
-                    draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.startsWith("expand ")) Exchange.require(local(),"Local construction required");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");

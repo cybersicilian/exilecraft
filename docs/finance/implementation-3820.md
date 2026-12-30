@@ -215,6 +215,10 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 - CheckCascade runs a trader default and an exposed deposit bank. With the shift staffed, one sale of ore for eight pays down the trader’s bond and the bank honours a deposit of eight plus one. In the control the bank fails seven short. A signed personal purchase and reload permit a later distribution to the depositor. The bank remains closed. Validate money and goods, duplicate rejection and the private statement after each close.
 - The discovery-filtered Explorer reports the private sales subtotal inside revenue, remaining debt, last trade and book closure with no buyer identity. Reject active issuers claiming proceeds, extra fields, excess proceeds and hidden markets. Compare the responsive report and check that the last trade does not count toward the market capitalisation of a closed charter.
 
+### Trading Day
+
+- CountingHouse applies one clock check to both previews and signatures. It cannot advance a delayed register by signing a transaction. CheckDesk verifies a new unsynchronised book, rewind, an older close, an active Annal checkpoint and a retry at the same revision. The focused suite checks balances, the unchanged original save and successful retry. Check the actual server tick and interrupted Annal round with #3798.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

@@ -30,9 +30,23 @@ public final class CheckDesk {
         if(!CheckDesk.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
         book=new Exchange();
         book.day=8;
+        var unopened=new Exchange();
+        try { unopened.tradingDraft(0,false); throw new AssertionError(); }
+        catch(IllegalArgumentException expected) { assert unopened.day<0; }
         book.quotes.put("grain",5L);
         for(String person:List.of(owner,buyer)) book.change(person,CASH,500);
+        String initial=book.save();
+        var preview=book.tradingDraft(book.day,false);
+        preview.act(owner,0,book.revision,"found bank 24");
+        for(long time:List.of(book.day-1,book.day,book.day+1)) {
+            try {
+                book.tradingDraft(time,time==book.day).act(owner,0,book.revision,"found bank 24");
+                throw new AssertionError();
+            } catch(IllegalArgumentException expected) { assert book.save().equals(initial); }
+        }
         sign(owner,"found bank 24");
+        assert book.save().equals(preview.save());
+        System.out.println("PASS closed till dawn, rewind, stale signature and in-flight checkpoint refuse execution without consuming funds");
         sign(buyer,"found factory 12");
         CheckFinance.reject(()->get(buyer,2));
         assert get(owner,0).accounts().equals(List.of(0,2));

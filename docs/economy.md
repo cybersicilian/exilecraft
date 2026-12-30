@@ -598,6 +598,8 @@ Put beads into your character's town account at the desk first. Use the followin
 
 If a new venture share order fills before publication, the town takes the six. The investigator checks who controlled the account when the order was placed, including managed charters. An older bid, a cancelled order without a fill or waiting for the public courier leaves the deposit intact. The receipt survives the signer. “The witness was the envelope.”
 
+**Trading Hours.** Read the dated register during a checkpoint. A trade can be reviewed and signed only when the branch has settled the current market day. Refresh and review again after a change of day.
+
 **Share Returns.** Open Portfolio → Returns for a private breakdown by share class. Details shows what you paid, what you actually received after commission, dividends and how much of your free stock current bids would buy. The last trade can estimate the value of open shares for two days. An empty book offers no proceeds even when a recent trade suggests a fortune. The Hoard calls this distinction “the difference between an estate and a eulogy.” A closed charter has no remaining equity. Unmatched holdings, including inherited stock without a purchase record, have no calculated return.
 
 **Joint Foundations.** When an application goes unfunded, a merchant and spouse can start a family bank. Two respected workers in the same craft can back a mutual for private loans. Two clerics in a town with a place of worship can establish the Order of the Last Penny, which lends to treasuries. The poor inherit the earth. The Order retains the mineral rights.
