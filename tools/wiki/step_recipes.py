@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from views import esc, tag_name
+from recipe_chain import link, results as result_keys
 
 
 class StepRecipes:
@@ -54,14 +55,16 @@ class StepRecipes:
             name = " or ".join(names[:2]) + ("…" if len(names) > 2 else "")
         return (f"{qty} × " if qty != 1 else "") + name
 
-    def figure(self, r):
+    def figure(self, r, item=None):
+        if item:
+            item = next((k for k in result_keys(r) if k.partition("|")[0] == item), None)
         station = r.get("st") or ""
         if time := r.get("time"):
             station += f" · {time}" + ("" if str(time).endswith("s") else " ticks")
         ingredients = " + ".join(map(self.label, r["in"]))
         results = " + ".join(map(self.label, r["out"]))
         return ('<figure class="step-recipe"><figcaption>'
-                f'<strong>{esc(results)}</strong> · {esc(station)}'
+                f'<strong>{esc(results)}</strong> · {esc(station)} · {link(r, item)}'
                 f'<div>{esc(ingredients)}</div></figcaption>'
                 f'<div class="step-diagram">{self.site.craft_ui(r)}</div></figure>')
 
@@ -69,7 +72,7 @@ class StepRecipes:
         recipe = next(self.choices(rid), None)
         if recipe is None:
             return ""
-        return f'<div hidden id="make-{slug}">{self.figure(recipe)}</div>'
+        return f'<div hidden id="make-{slug}">{self.figure(recipe, rid)}</div>'
 
     def section(self, rid):
         figures = "".join(map(self.figure, self.choices(rid)))

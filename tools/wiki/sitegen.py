@@ -205,7 +205,8 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
         if p["s"] in RESERVED:
             p["s"] += "-page"
     specs = {icons.key(x["sp"]): x["sp"] for x in data["pages"] + list(data["items"].values()) if x.get("sp")}
-    specs.update((icons.key(sp), sp) for sp in data.get("adv_icons", {}).values())
+    for key in ("adv_icons", "fluid_icons"):
+        specs.update((icons.key(sp), sp) for sp in data.get(key, {}).values())
     for texture in data.get("inline_icons", []):
         spec = {"i": texture}
         specs[icons.key(spec)] = spec
@@ -285,6 +286,8 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     idx += [[g["t"], g["s"], "Guide", "", "", g.get("topics", "")] for g in data["guides"]]
     idx += atlas.write(write, title)
     idx += field.write(write_table, title, out)
+    from recipe_chain import publish
+    idx.append(publish(site, book.recipes, write, out, title))
     idx = [[display(name), slug, display(kind), *rest] for name, slug, kind, *rest in idx]
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_html = sum(1 for _ in out.glob("*.html"))

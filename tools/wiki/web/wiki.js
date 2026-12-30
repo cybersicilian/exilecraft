@@ -12,6 +12,25 @@ if (location.hash.length > 1 && /(^|\/)(index\.html)?$/.test(location.pathname))
   if (/^[a-z0-9-]+$/.test(s) && s !== "main" && !document.getElementById(s)) location.replace(s === "all" ? "all.html" : s + ".html");
 }
 
+// Pagination can shift as the pack adds methods. Follow a surviving recipe
+// to its current grid without loading the crafting book on ordinary articles.
+async function movedRecipe() {
+  const id = location.hash.slice(1);
+  if (!/^recipe-[a-z0-9-]+$/.test(id) || document.getElementById(id)) return;
+  try {
+    const map = await fetch("recipe-routes.json").then(r => r.json());
+    if (location.hash !== "#" + id) return;
+    const page = map[id];
+    if (page && /^[a-z0-9-]+\.html$/.test(page) && !location.pathname.endsWith("/" + page)) {
+      location.replace(page + "#" + id);
+    } else {
+      document.getElementById("crafting")?.scrollIntoView();
+    }
+  } catch { /* The local article already lists the available methods. */ }
+}
+movedRecipe();
+window.addEventListener("hashchange", movedRecipe);
+
 /* ------------------------------------------------ search */
 let IDX = null;
 function index() { // [title, slug, kind, icon, ids, optional guide topics] for every page; loaded once, on first use

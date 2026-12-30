@@ -29,7 +29,7 @@ def rail(site: Site) -> str:
     ledger = [g for g in top if g.get("grp") == "ledger"]
     if ledger:
         out += ['<h4>Progression Ledger</h4>', *(a(site.href(g["s"]), g["t"]) for g in ledger)]
-    out += ['<h4>Tools</h4>', a("random.html", "Random Page"), a("all.html", "All Categories")]
+    out += ['<h4>Tools</h4>', a("recipe-chain.html", "Recipe Chains"), a("random.html", "Random Page"), a("all.html", "All Categories")]
     return "".join(out)
 
 
