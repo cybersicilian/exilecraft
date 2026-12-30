@@ -20,14 +20,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.TripWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -58,8 +54,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Cursed's Thirteen</b>: every thirteenth blow a creature lands on you, it takes instead.</li>
  *   <li><b>Clumsiness's Fumble</b> ({@code clumsiness.fumble}): a tool you toss/fumble flies straight at the creature
  *       in front of you, dealing impact damage and knockback.</li>
- *   <li><b>Clumsiness's Chain of Events</b> ({@code clumsiness.chain_of_events}): taking mishap damage sets off TNT,
- *       pressure plates, tripwires, and shockwaves in a 10-block line ahead of you.</li>
+ *   <li><b>Clumsiness's Chain of Events</b> ({@code clumsiness.chain_of_events}): a mishap knocks enemies back in sequence
+ *       along a ten-block line. A gap in the line stops the cascade.</li>
  * </ul>
  */
 public final class MishapPerks {
@@ -88,7 +84,7 @@ public final class MishapPerks {
     /** Comet: the fall it takes, and how far and hard the landing throws creatures, and what it does to them. */
     static final float COMET_FALL = 30.0F, COMET_PUSH = 1.5F, COMET_HURT = 6.0F;
     static final double COMET_REACH = 4, FUMBLE_REACH = 10;
-    static final float FUMBLE_DAMAGE = 5.0F, CHAIN_DAMAGE = 4.0F;
+    static final float FUMBLE_DAMAGE = 5.0F;
     static final int CHAIN_STEPS = 10, CHAIN_EVERY = 60;
     /** Thirteen: the count of creature blows, in the player's saved data. */
     static final String BLOWS = "exile_cursed_blows";
@@ -223,9 +219,8 @@ public final class MishapPerks {
     private static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || !NicheActs.real(p)) return;
         if (isMishap(e.getSource(), p) && ExileSkills.has(p, CHAIN_OF_EVENTS)
-                && NicheActs.rationed(p, "chain_of_events", CHAIN_EVERY)) {
-            chainOfEvents(p);
-        }
+                && !PerkAction.active(p,"chainOfEvents") && chainOfEvents(p) > 0)
+            PerkAction.start(p, "chainOfEvents", CHAIN_EVERY);
         if (!(e.getSource().getDirectEntity() instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES)) return;
         ItemStack weapon = m.getMainHandItem();
         if (weapon.isEmpty() || p.getRandom().nextDouble() >= FUMBLE || !ExileSkills.has(p, BAD_LUCK_CHARM)) return;
@@ -236,7 +231,7 @@ public final class MishapPerks {
 
     /** Clumsiness's Fumble: a tool or weapon you toss flies straight at whatever stands in front of you. */
     private static void onToss(ItemTossEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, CLUMSY_FUMBLE)) return;
+        if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, CLUMSY_FUMBLE)) return;
         ItemEntity dropped = e.getEntity();
         ItemStack stack = dropped.getItem();
         if (stack.isEmpty() || !stack.isDamageableItem()) return;
@@ -244,7 +239,7 @@ public final class MishapPerks {
         LivingEntity mark = null;
         double bestDist = Double.MAX_VALUE;
         for (LivingEntity le : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(FUMBLE_REACH),
-                le -> le != p && le.isAlive() && p.hasLineOfSight(le))) {
+                le -> le instanceof Mob m && foe(p, m))) {
             Vec3 to = le.getBoundingBox().getCenter().subtract(eye);
             double dist = to.length();
             if (dist > 0.1 && dist <= FUMBLE_REACH && look.dot(to.normalize()) >= 0.85 && dist < bestDist) {
@@ -261,46 +256,37 @@ public final class MishapPerks {
         p.level().playSound(null, mark.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.8F, 1.3F);
     }
 
-    /** Whether a hurt counts as a personal mishap (self-damage, fall, fire, blast, or hazard). */
+    /** A personal accident must have cost health. Hunger, ordinary attacks and a bystander's damage do not count. */
     static boolean isMishap(DamageSource src, ServerPlayer p) {
         return src.getEntity() == p || src.is(DamageTypeTags.IS_FALL) || src.is(DamageTypeTags.IS_FIRE)
-                || src.is(DamageTypeTags.IS_EXPLOSION) || src.is(DamageTypeTags.IS_LIGHTNING) || src.getEntity() == null;
+                || src.is(DamageTypeTags.IS_EXPLOSION) || src.is(DamageTypeTags.IS_LIGHTNING);
     }
 
-    /** Chain of Events: sets off TNT, traps, and a cascading shockwave along a 10-block line ahead of {@code p}. */
+    static boolean foe(ServerPlayer p, Mob m) {
+        return m.isAlive() && (m instanceof Enemy || m.getTarget() == p) && !m.isAlliedTo(p)
+                && !m.getType().is(Tags.EntityTypes.BOSSES) && p.hasLineOfSight(m)
+                && !(m instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null);
+    }
+
+    /** Closest first, one turnover per enemy. Hazard rewards never light a stranger's explosives. */
     static int chainOfEvents(ServerPlayer p) {
-        ServerLevel level = p.serverLevel();
-        Vec3 look = Vec3.directionFromRotation(0, p.getYRot()).normalize();
-        int triggered = 0;
-        for (int step = 1; step <= CHAIN_STEPS; step++) {
-            Vec3 at = p.position().add(look.scale(step));
-            BlockPos pos = BlockPos.containing(at.x, p.getY(), at.z);
-            for (BlockPos probe : new BlockPos[] { pos, pos.above(), pos.below() }) {
-                BlockState s = level.getBlockState(probe);
-                if (s.is(Blocks.TNT)) {
-                    level.removeBlock(probe, false);
-                    PrimedTnt bomb = new PrimedTnt(level, probe.getX() + 0.5, probe.getY(), probe.getZ() + 0.5, p);
-                    bomb.setFuse(20);
-                    level.addFreshEntity(bomb);
-                    triggered++;
-                } else if (s.is(BlockTags.PRESSURE_PLATES) || s.getBlock() instanceof TripWireBlock
-                        || s.hasProperty(BlockStateProperties.TRIGGERED)) {
-                    level.scheduleTick(probe, s.getBlock(), 1);
-                    level.updateNeighborsAt(probe, s.getBlock());
-                    triggered++;
-                }
-            }
-            for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(1.2),
-                    m -> m instanceof Enemy && m.isAlive())) {
-                m.hurt(p.damageSources().playerAttack(p), CHAIN_DAMAGE);
-                m.knockback(0.5, -look.x, -look.z);
-                triggered++;
-            }
-            level.sendParticles(ParticleTypes.CRIT, at.x, p.getY() + 0.6, at.z, 2, 0.15, 0.15, 0.15, 0.05);
+        Vec3 forward = Vec3.directionFromRotation(0, p.getYRot()).normalize();
+        var line = PerkAction.near(p, Mob.class, CHAIN_STEPS).stream().filter(m -> {
+            Vec3 offset = m.position().subtract(p.position());
+            double along = offset.dot(forward);
+            return along > 0 && offset.subtract(forward.scale(along)).lengthSqr() <= 2.25 && foe(p,m);
+        }).sorted(java.util.Comparator.comparingDouble(m -> m.position().subtract(p.position()).dot(forward))).toList();
+        int count = 0;
+        LivingEntity previous = p;
+        for (Mob m : line) {
+            if (m.distanceToSqr(previous) > 16 || !previous.hasLineOfSight(m)) break;
+            m.knockback(.7, -forward.x, -forward.z);
+            m.getNavigation().stop();
+            PerkAction.fx(m, net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40);
+            p.serverLevel().sendParticles(ParticleTypes.CRIT, m.getX(), m.getY()+.6, m.getZ(), 4, .15, .15, .15, .05);
+            previous = m;
+            count++;
         }
-        if (triggered > 0) {
-            level.playSound(null, p.blockPosition(), SoundEvents.TNT_PRIMED, SoundSource.PLAYERS, 0.7F, 1.3F);
-        }
-        return triggered;
+        return count;
     }
 }

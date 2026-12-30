@@ -47,6 +47,15 @@ final class FieldMovement {
         NeoForge.EVENT_BUS.addListener(FieldMovement::pushback);
         NeoForge.EVENT_BUS.addListener(FieldMovement::damage);
         NeoForge.EVENT_BUS.addListener(FieldMovement::toss);
+        add("clumsiness.stop_drop_and_roll", "burning on solid ground", "Crouch facing clear ground and roll to put the fire out. Crawling also works.",
+                c -> c.p.isOnFire() && c.p.onGround() && c.p.isShiftKeyDown() && !c.p.isInLava() && !c.p.isPassenger(), c -> {
+            Vec3 step = Vec3.directionFromRotation(0,c.p.getYRot()).scale(.7);
+            if (!c.l.noCollision(c.p, c.p.getBoundingBox().move(step)) || !Stamina.spend(c.p, 4f)) return false;
+            c.p.clearFire();
+            push(c.p, step);
+            sound(c.p, SoundEvents.FIRE_EXTINGUISH, 1);
+            return true;
+        });
         add("agility.chalk_up", "chalk or white dye", "Chalk your grip before climbing.",
                 c -> c.hand(".*chalk|white_dye"), c -> { c.h.shrink(1); return c.buff("grip",12000); });
         add("dodging.feint", "a foe winding up", "Step aside and send the swing past you.",
@@ -168,8 +177,15 @@ final class FieldMovement {
     }
     private static void fall(LivingFallEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
-        if(has(p,"clumsiness.catch_yourself") && e.getDistance()<6 && (!near(p,LivingEntity.class,1.7).isEmpty() || p.horizontalCollision))
-            e.setDistance(0);
+        if (has(p,"clumsiness.catch_yourself") && e.getDistance() < 6 && handhold(p)) e.setDistance(0);
+    }
+
+    /** Test beside the body. The floor under both feet is not a handhold. */
+    static boolean handhold(ServerPlayer p) {
+        if (near(p, LivingEntity.class, 1.7).stream().anyMatch(p::hasLineOfSight)) return true;
+        var box = p.getBoundingBox();
+        var reach = new AABB(box.minX - .7, box.minY + .12, box.minZ - .7, box.maxX + .7, box.maxY, box.maxZ + .7);
+        return p.level().getBlockCollisions(p, reach).iterator().hasNext();
     }
     private static void pushback(LivingKnockBackEvent e) {
         if(e.getEntity() instanceof ServerPlayer p && has(p,"bravery.stand_your_ground") && p.onGround()
@@ -187,9 +203,10 @@ final class FieldMovement {
             e.setCanceled(true);
     }
     private static void toss(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {
-        if(e.getPlayer() instanceof ServerPlayer p && has(p,"clumsiness.oops")) near(p,Mob.class,5).stream()
-            .filter(m->m.getTarget()==p && p.hasLineOfSight(m)).min(Comparator.comparingDouble(p::distanceToSqr))
-            .ifPresent(m->{ e.getEntity().setPos(m.position()); fx(m,MobEffects.MOVEMENT_SLOWDOWN,20); });
+        if(!e.isCanceled() && e.getPlayer() instanceof ServerPlayer p && has(p,"clumsiness.oops")
+                && !(has(p, "clumsiness.fumble") && e.getEntity().getItem().isDamageableItem())) near(p,Mob.class,5).stream()
+            .filter(m->m.getTarget()==p && !m.isAlliedTo(p) && p.hasLineOfSight(m)).min(Comparator.comparingDouble(p::distanceToSqr))
+            .ifPresent(m->{ e.getEntity().setPos(m.position()); e.getEntity().setDeltaMovement(Vec3.ZERO); fx(m,MobEffects.MOVEMENT_SLOWDOWN,40); });
     }
     private static void tick(ServerPlayer p) {
         var d=state(p);

@@ -713,23 +713,23 @@
  },
  "clumsiness.chain_of_events": {
   "needs": "",
-  "how": "Works by itself: a mishap of yours sets off your other traps and charges in a line."
+  "how": "Face a line of enemies as you take mishap damage. The shove travels ten blocks, stopping at gaps over four blocks. It can repeat after three seconds."
  },
  "clumsiness.disaster_magnet": {
   "needs": "",
-  "how": "Works by itself: foes near you share in every mishap you suffer."
+  "how": "Take damage from a fall, fire, lightning, blast or your own hit near visible foes. They suffer the same hit, subject to their defences."
  },
  "clumsiness.fumble": {
-  "needs": "a tool",
-  "how": "Works by itself: a tool you fumble flies at whatever is in front of you."
+  "needs": "damageable gear",
+  "how": "Drop damageable gear while aiming at a visible foe within ten blocks. It hits and knocks them back. Retrieve the gear afterward."
  },
  "clumsiness.stop_drop_and_roll": {
-  "needs": "",
-  "how": "Roll on the ground and the fire on you goes out at once."
+  "needs": "burning on solid ground",
+  "how": "Alt + Use · Crouch facing clear ground and roll to put the fire out. Crawling also works."
  },
  "clumsiness.trip": {
   "needs": "",
-  "how": "Works by itself: when you stumble into a foe, you both fall, it worse than you."
+  "how": "Sprint straight into a visible foe. It slows for two seconds, you for one. Wait five seconds before tripping again."
  },
  "coaching.championship_season": {
   "needs": "allies nearby",
@@ -6221,12 +6221,12 @@
   "how": "Alt + Use · Play for at least one awake patron. Allies in the room within ten blocks join in and recover for five seconds. Wait a minute to play again."
  },
  "clumsiness.oops": {
-  "needs": "anything in hand",
-  "how": "Drop your held item beside a foe."
+  "needs": "an item to drop",
+  "how": "Drop an item while an attacker is within five blocks. It slows for two seconds. With Fumble, damageable gear flies where you aim instead."
  },
  "clumsiness.catch_yourself": {
   "needs": "",
-  "how": "Stumble next to a wall, a fence or a table."
+  "how": "Land beside a wall, fence, table or visible creature after falling less than six blocks. A bare floor gives no purchase."
  },
  "collector.tick_it_off": {
   "needs": "a find and an off-hand compass",

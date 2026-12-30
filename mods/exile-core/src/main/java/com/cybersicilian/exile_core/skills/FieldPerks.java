@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -105,14 +105,13 @@ public final class FieldPerks {
     }
 
     /** Disaster Magnet. */
-    private static void onHurt(LivingIncomingDamageEvent e) {
-        if (sharing || e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || e.getSource().getEntity() != p
-                || !has(p, MAGNET)) return;
-        float amount = e.getAmount();
+    private static void onHurt(LivingDamageEvent.Post e) {
+        if (sharing || e.getNewDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer p)
+                || !has(p, MAGNET) || !MishapPerks.isMishap(e.getSource(), p)) return;
         sharing = true;
         try {
-            for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(MAGNET_REACH), m -> m instanceof Enemy && m.isAlive())) {
-                m.hurt(e.getSource(), amount);
+            for (Mob m : PerkAction.near(p, Mob.class, MAGNET_REACH)) {
+                if (MishapPerks.foe(p, m)) m.hurt(e.getSource(), e.getNewDamage());
             }
         } finally {
             sharing = false;
@@ -140,7 +139,7 @@ public final class FieldPerks {
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(TRIP_REACH),
                 m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES))) {
             Vec3 to = m.position().subtract(p.position()).multiply(1, 0, 1);
-            if (to.lengthSqr() < 1e-4 || to.normalize().dot(look) < 0.5 || !NicheActs.rationed(p, "trip", TRIP_EVERY)) continue;
+            if (!MishapPerks.foe(p, m) || to.lengthSqr() < 1e-4 || to.normalize().dot(look) < 0.5 || !NicheActs.rationed(p, "trip", TRIP_EVERY)) continue;
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6), p);
             m.knockback(0.6, -look.x, -look.z);
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 3));

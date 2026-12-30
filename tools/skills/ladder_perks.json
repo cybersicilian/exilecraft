@@ -1279,8 +1279,8 @@
   },
   "clumsiness": {
     "butterfingers": [
-      {"id": "oops", "name": "Oops", "text": "drop what you hold and it lands on the nearest foe's foot"},
-      {"id": "catch_yourself", "name": "Catch Yourself", "text": "grab the nearest thing as you stumble and stay on your feet"},
+      {"id": "oops", "name": "Oops", "text": "drop an item at the feet of the nearest visible attacker to slow it"},
+      {"id": "catch_yourself", "name": "Catch Yourself", "text": "catch a short fall beside a solid handhold or a creature"},
       "trip", "fumble", "stop_drop_and_roll", "chain_of_events", "disaster_magnet"
     ]
   },
