@@ -286,6 +286,7 @@ public final class EconomyLink {
                 if (next <= previous || time < 0 || !figures.keySet().equals(captured.keySet())) {
                     throw new IllegalStateException("Annal returned a stale checkpoint or a different town register");
                 }
+                var passages = FreightView.read(result.get("crossings"), time, captured.keySet());
                 var production = HarvestReceipts.production(result.get("production"), time, captured.keySet());
                 server.execute(() -> {
                     if (SimSetup.annal().orElse(null) != wire) return;
@@ -295,6 +296,7 @@ public final class EconomyLink {
                         production.forEach((id, made) -> data.town(id).ifPresent(t ->
                                 t.finance.harvests.receive(t.finance.day, time / 24_000 - 1, made)));
                         data.annalCheckpoint = next;
+                        FreightView.applied(data, passages);
                         ExileCommons.LOG.debug("Annal economy at {} ticks, {} towns, checkpoint {} -> {}",
                                 time, figures.size(), previous, next);
                     } finally {

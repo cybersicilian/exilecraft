@@ -290,7 +290,15 @@ impl Towns {
                 people.push(json!({"town":id,"person":q.id,"purse":q.purse,"needs_met":q.needs_met,"wants_met":q.wants_met,"fed":q.fed}));
             }
         }
-        json!([{"checkpoint":seq,"time":self.world.time,"level":self.world.price_level,"towns":towns,"markets":markets,"people":people,"production":production}])
+        // Observation only. Several cargo lots on the same trip make one moving mark.
+        let trips: std::collections::BTreeSet<_> = self.world.caravans.iter()
+            .filter(|c| c.cargo.is_finite() && c.cargo > 0. && c.left <= self.world.time && self.world.time < c.arrives)
+            .filter_map(|c| Some((self.ids.get(c.from as usize)?, self.ids.get(c.to as usize)?, c.left, c.arrives)))
+            .collect();
+        let crossings: Vec<_> = trips.into_iter().map(|(from, to, left, arrives)| {
+            json!({"from":from,"to":to,"left":left,"arrives":arrives})
+        }).collect();
+        json!([{"checkpoint":seq,"time":self.world.time,"level":self.world.price_level,"towns":towns,"markets":markets,"people":people,"production":production,"crossings":crossings}])
     }
 
     pub fn held(&self, r: &Value) -> Vec<Held> {
@@ -330,3 +338,7 @@ impl Towns {
 #[cfg(test)]
 #[path = "production_tests.rs"]
 mod production_tests;
+
+#[cfg(test)]
+#[path = "crossing_tests.rs"]
+mod crossing_tests;

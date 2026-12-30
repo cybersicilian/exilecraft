@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. The book and world chalices now show matching fill states. Verify the six leaves, offhand costs, partial pipe fill and bottle withdrawals in play.
 
-**2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Update the supervisor before staging five packs. #3838 reserved N10-3838-P01. In-game acceptance pending.
+**2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Stage five packs with the updated supervisor. #3838 P01 owes 20 live checks and nine captures. Use disposable Annal H3838-Ports for committed crossings, never Commons W3838-01.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 161.** The .9 control reproduced two active copies and free short uses. The .10 source charges the first active tick and allows one sigil. Run the short activation and duplicate GameTests with Neo Vitae 1.1.54 in the next combined check. The .9 omission trials remain private.
 
