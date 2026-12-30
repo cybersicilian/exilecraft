@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 22:15 MST, by codex-mcp-client: #3709 Kept Registrate block entity deferral private after clustered first links cost up to 12.16 ms. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:19 MST, by codex-mcp-client: #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-29 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). From main use ~/Documents/Codex/2026-12-27/so/work/night10/audit.py. Reconcile drift before pinning. #3751 h-719bde client and h-1e6357 server own the .9 trials. No duplicate runs or default cuts.
+**2026-12-29 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). 6a67d26c8d and 0cd1f13c70 landed. Unpinned. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. #3751 h-719bde and h-1e6357 own .9 trials. No removals.
 
 **2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
 
@@ -163,7 +163,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Triage
 
 - Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
-- Agents, S, #3836 — Link the bathhouse demonstration to a registered item and check both profiles.
+- Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
 - Blocked, M, #3833 — In a paired build after .9, follow one draft through a paid citizen build and room survey.
 - Blocked, M, #3828 — In that build, follow one workshop shortage from an Export Post through a seasonal ruling.
 
@@ -318,7 +318,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 ## Open work
 
 - [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
-- [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Restore the bathhouse tutorial link in both profiles.
+- [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Verify the hot pool, basins and board instructions on both profiles.
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Confirm drafts, permissions, loaded citizen work, shared stock, reload and away growth. Start with StampGameTest.
 - [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify Export Post sales, Trade, survey desks and one recorded ruling. See [Three Scales of Play](docs/plans/three-scales.md).
 
@@ -326,7 +326,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
 
-- [#3832](https://github.com/cybersicilian/exilecraft/issues/3832) — Repair the three malformed HarvestCraft Tofabbit recipes and swapped campfire input under #3751. The stock scan excluded those invalid JSON files.
+- [#3832](https://github.com/cybersicilian/exilecraft/issues/3832) — Check Tofabbit and Tofacon at all three cooking stations after reload.
 
 - [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Test [connections](docs/multiblock-fittings.md#connecting-a-machine), controls, audio, Tinkers and multiplayer on matched clients and servers.
 
@@ -526,8 +526,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 22:15 MST** · codex-mcp-client · `h-9409e2` — #3709 Kept Registrate block entity deferral private after clustered first links cost up to 12.16 ms. **Next:** Keep .8 and .9 full traits and lighting off.
-- **2026-12-29 22:01 MST** · codex-mcp-client · `h-c8bb1a` — #3838 Metal sprites landed locally at c7a7a1dfbc. **Next:** At the next authorized release, verify the 16 mod_look PNGs and inspect Andesite Alloy in game and on the published wiki.
+- **2026-12-29 22:19 MST** · codex-mcp-client · `h-36815b` — #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. **Next:** Reconcile late owner commits, rerun night10/audit.py and check_cut.py.
 <!-- /composite:deltas -->
 
 ## Updating this document
