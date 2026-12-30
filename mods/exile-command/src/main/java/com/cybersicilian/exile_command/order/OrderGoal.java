@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.order;
 
 import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.compat.CoreSkills;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.EnumSet;
@@ -82,6 +83,11 @@ public final class OrderGoal extends Goal {
     public void tick() {
         combat.tick();
         Order order = mob.getData(CommandRegistries.ORDER);
+        if (CoreSkills.resting(mob, order.by().orElse(null))) {
+            combat.stop();
+            Roles.task(mob, Task.ORDERED);
+            return;
+        }
         if (order.kind() != OrderKind.SHIELD_WALL) combat.lower();
         if (order.kind() != OrderKind.VOLLEY) combat.ease();
         boolean fighting = switch (order.kind()) {
@@ -102,9 +108,10 @@ public final class OrderGoal extends Goal {
                 yield false;
             }
             case HOLD -> {
-                boolean busy = combat.hold(order.post(), order.stance());
+                BlockPos post = CoreSkills.post(mob, order.by().orElse(null), order.post());
+                boolean busy = combat.hold(post, order.stance());
                 // A drawn formation's slot (#2619): at rest on it, turn the way the shape faces.
-                if (!busy && order.aim().isPresent() && combat.near(order.post(), 1.5)) combat.face(order.post(), order.aim().get());
+                if (!busy && order.aim().isPresent() && combat.near(post, 1.5)) combat.face(post, order.aim().get());
                 yield busy;
             }
             case ATTACK -> {
@@ -136,6 +143,8 @@ public final class OrderGoal extends Goal {
     }
 
     private void set(Order next) {
-        mob.setData(CommandRegistries.ORDER, next);
+        // An exhausted volley, a lost target or a broken shield still belongs to the same commander.
+        var by = mob.getData(CommandRegistries.ORDER).by();
+        mob.setData(CommandRegistries.ORDER, by.map(next::by).orElse(next));
     }
 }

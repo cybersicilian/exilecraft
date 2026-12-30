@@ -550,8 +550,8 @@
   },
   "commanding": {
     "field_command": [
-      {"id": "at_ease", "name": "At Ease", "text": "give the word and the units under your orders sit, eat and mend until you call them up"},
-      {"id": "colour_party", "name": "Colour Party", "text": "give a unit your banner and the rest form up on it"},
+      {"id": "at_ease", "name": "At Ease", "text": "halt nearby units and feed the wounded from your off hand"},
+      {"id": "colour_party", "name": "Colour Party", "text": "give a unit your banner and rally nearby guards around it"},
       "double_time", "steady_ranks", "pay_parade", "second_wind", "not_today"
     ]
   },

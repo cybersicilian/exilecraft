@@ -35,6 +35,8 @@ public final class CoreCrews implements CrewAccess.Source {
     private CoreCrews() {}
 
     public static void register() {
+        com.cybersicilian.exile_core.skills.OrderDrills.register(
+                (m, p) -> com.cybersicilian.exile_command.skill.Commanding.giver(m) == p);
         CrewAccess.register(new CoreCrews());
     }
 

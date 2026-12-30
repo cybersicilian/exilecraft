@@ -793,7 +793,7 @@
  },
  "commanding.double_time": {
   "needs": "units under your orders",
-  "how": "Send a unit to a spot and it runs there."
+  "how": "Send a unit to a distant waypoint. It runs the route and stays under your orders when it arrives."
  },
  "commanding.not_today": {
   "needs": "units under your orders",
@@ -5337,12 +5337,12 @@
   "how": "Use the poster on a townsperson."
  },
  "commanding.at_ease": {
-  "needs": "empty hand, out of combat",
-  "how": "Alt + Use · Call your units to rest or wake them. Carry food to mend them."
+  "needs": "empty main hand, out of combat",
+  "how": "Alt + Use · Call units within 48 blocks to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty."
  },
  "commanding.colour_party": {
-  "needs": "a banner and a unit",
-  "how": "Alt + Use · Give the banner to your standard bearer."
+  "needs": "your unit and a banner or an empty hand",
+  "how": "Alt + Use · Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 blocks form rings around it. Take the banner back empty-handed."
  },
  "cybernetics.self_surgery": {
   "needs": "a workbench",
