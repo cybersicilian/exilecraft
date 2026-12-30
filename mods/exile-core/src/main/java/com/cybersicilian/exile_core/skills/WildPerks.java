@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Storm Chasing's Static</b>: in a thunderstorm under the sky, your blows stagger (slowed, shoved back).</li>
  *   <li><b>Swimming's Gills</b>: a drink of water lets you breathe underwater for a minute.</li>
  *   <li><b>Werewolf's Wolf Kin</b>: wild wolves never turn on you.</li>
- *   <li><b>Werewolf's Hamstring</b>: a blow from behind leaves a foe limping for five seconds.</li>
+ *   <li><b>Werewolf's Hamstring</b>: a bite from behind leaves a foe limping for five seconds.</li>
  *   <li><b>Vandalism's Bull in a China Shop</b>: sprinting, every pot and pane you run into breaks, and each heals you
  *       a little.</li>
  *   <li><b>Intimidation's Warning Shot</b>: an arrow that lands beside a hostile (within 2 blocks, missing it) makes it
@@ -85,7 +85,8 @@ public final class WildPerks {
             p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, foe.getX(), foe.getY(0.6), foe.getZ(), 8, 0.3, 0.3, 0.3, 0.1);
         }
         Vec3 facing = foe.getLookAngle().multiply(1, 0, 1);
-        if (p.position().subtract(foe.position()).dot(facing) < 0 && ExileSkills.has(p, HAMSTRING)) {
+        if (ExileSkills.has(p, HAMSTRING) && p.position().subtract(foe.position()).dot(facing) < 0
+                && WerewolfPerks.bite(p, e.getSource())) {
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
         }
     }
@@ -102,7 +103,7 @@ public final class WildPerks {
     /** Wolf Kin: a wild wolf won't take you as its mark. */
     private static void onTarget(LivingChangeTargetEvent e) {
         if (e.getEntity() instanceof Wolf w && !w.isTame() && e.getNewAboutToBeSetTarget() instanceof ServerPlayer p
-                && ExileSkills.has(p, WOLF_KIN)) e.setCanceled(true);
+                && WolfKin.knows(w, p)) e.setNewAboutToBeSetTarget(null);
     }
 
     /** Bull in a China Shop: what a sprinting player runs into. */

@@ -116,7 +116,7 @@
           "text": "catch a soul in a glass bottle to carry, and let it out later",
           "level": 10,
           "needs": "a glass bottle near your recent kill",
-          "how": "Alt + Use · Catch the soul, or release a bottled soul into your reserve."
+          "how": "Alt + Use · Catch the soul. Release it later as a wisp that a lich can collect."
         },
         {
           "id": "reap",

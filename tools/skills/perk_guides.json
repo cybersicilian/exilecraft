@@ -4782,7 +4782,7 @@
  },
  "werewolf.alphas_call": {
   "needs": "tamed wolves",
-  "how": "Bite a foe to mark it and your tamed wolves all go for it."
+  "how": "Bite to call your nearby tamed wolves onto the target. In native beast form, crouch and strike empty-handed."
  },
  "werewolf.apex": {
   "needs": "beast shape",
@@ -4794,7 +4794,7 @@
  },
  "werewolf.hamstring": {
   "needs": "",
-  "how": "Bite a foe from behind to leave it limping."
+  "how": "Bite from behind. In native beast form, crouch and strike with an empty hand to bite."
  },
  "werewolf.lord_of_the_hunt": {
   "needs": "tamed wolves",
@@ -4802,7 +4802,7 @@
  },
  "werewolf.moonlit_mending": {
   "needs": "beast shape",
-  "how": "Works by itself: in beast shape, wounds close while you stand in moonlight."
+  "how": "Stand in beast shape under the open night sky with a visible moon and no rain."
  },
  "werewolf.moonsworn": {
   "needs": "a willing friend",
@@ -4810,7 +4810,7 @@
  },
  "werewolf.pack_tactics": {
   "needs": "a wolf or werewolf beside you",
-  "how": "Works by itself: each wolf or werewolf fighting beside you makes your bites land harder."
+  "how": "Bite the same foe as nearby wolves or werewolves. In native beast form, crouch and strike empty-handed."
  },
  "werewolf.pounce": {
   "needs": "",
@@ -5458,7 +5458,7 @@
  },
  "lich.bottle_a_soul": {
   "needs": "a glass bottle near your recent kill",
-  "how": "Alt + Use · Catch the soul, or release a bottled soul into your reserve."
+  "how": "Alt + Use · Catch the soul. Release it later as a wisp that a lich can collect."
  },
  "lich.cold_spot": {
   "needs": "",
@@ -5682,7 +5682,7 @@
  },
  "werewolf.share_the_kill": {
   "needs": "raw meat",
-  "how": "Drop raw meat near wolves."
+  "how": "Leave meat from your own kill on the ground for wild wolves. You can also pick it up and toss it later."
  },
  "werewolf.shake_dry": {
   "needs": "",

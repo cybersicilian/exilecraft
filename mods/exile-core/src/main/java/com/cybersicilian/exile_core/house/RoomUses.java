@@ -155,7 +155,8 @@ public final class RoomUses {
         return null;
     }
 
-    private static RoomScan.Room roomAt(ServerLevel level, BlockPos pos) {
+    /** Loaded, enclosed building cells, or null outdoors. */
+    public static RoomScan.Room roomAt(ServerLevel level, BlockPos pos) {
         if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return null;
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         Pos seed = new Pos(pos.getX(), pos.getY(), pos.getZ());

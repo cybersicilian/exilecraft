@@ -271,7 +271,7 @@ final class FieldAnimals {
         else if((s.is(ItemTags.FISHES) || s.is(com.cybersicilian.exile_core.fishing.Tackle.FISH_MEAL.get())
                 || is(s,".*fish_scraps?|cut_bait|.*fish_slice|cod_slice|salmon_slice")) && has(p,"fishing.chum")) state(drop).putString("lure","fish");
         else if(is(s,".*cheese.*") && has(p,"pest_control.bait")) state(drop).putString("lure","pest");
-        else if(is(s,"(cooked_)?(beef|mutton|chicken|rabbit|porkchop)") && has(p,"werewolf.share_the_kill")) state(drop).putString("lure","wolves");
+        else if (WolfKin.sharing(p) && WolfKin.ownKill(p, s)) state(drop).putString("lure","wolves");
         else if((s.has(DataComponents.FOOD) || s.is(Items.WHEAT) || s.is(ItemTags.CHICKEN_FOOD)) && has(p,"hunting.bait_pile")) state(drop).putString("lure","game");
         else return;
         state(drop).putUUID("host",p.getUUID());
@@ -286,7 +286,7 @@ final class FieldAnimals {
                         && (!(m instanceof OwnableEntity pet) || pet.getOwnerUUID() == null);
                 case "fish" -> m instanceof AbstractFish && drop.isInWater();
                 case "pest" -> drop.onGround() && m.getType().is(NicheActs.VERMIN) && !active(m,"smoked");
-                case "wolves" -> m instanceof Wolf;
+                case "wolves" -> m instanceof Wolf w && !w.isTame() && w.isFood(drop.getItem()) && w.hasLineOfSight(drop);
                 case "game" -> drop.onGround() && m instanceof Animal a && QuarrySigns.game(a) && a.isFood(drop.getItem())
                         && Math.abs(LocalSky.solarTickOfDayAt(drop.level(),drop.blockPosition())-12000)<1800;
                 default -> false;
@@ -310,7 +310,8 @@ final class FieldAnimals {
                 }
                 meal(m,drop.getItem());
                 if (m instanceof AbstractFish) start(m,"feeding",160);
-                if(m instanceof Wolf) state(m).putUUID("friend",d.getUUID("host"));
+                if (m instanceof Wolf w && lure.equals("wolves") && d.hasUUID("host"))
+                    WolfKin.remember(w, d.getUUID("host"));
                 var remainder = drop.getItem().copy();
                 remainder.shrink(1);
                 if (remainder.isEmpty()) drop.discard(); else drop.setItem(remainder);
@@ -320,12 +321,18 @@ final class FieldAnimals {
     }
     static void mobTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
         if(!(e.getEntity().level() instanceof ServerLevel l) || e.getEntity().tickCount%20!=0) return;
+        if (e.getEntity() instanceof Display.ItemDisplay bone && bone.getPersistentData().contains("exile_bone_pile")) {
+            var at = BlockPos.of(bone.getPersistentData().getLong("exile_bone_pile"));
+            if (!FieldMarks.markedAt(l,at,"bones")) bone.discard();
+            return;
+        }
         if(e.getEntity() instanceof ItemEntity i && i.getPersistentData().contains("exile_actions")) { attract(i); return; }
         if(!(e.getEntity() instanceof Mob m)) return;
         if (m.getTarget() instanceof ServerPlayer target && VampireSight.unseen(m, target)) {
             m.setTarget(null);
             m.getNavigation().stop();
         }
+        if (m instanceof Wolf w && !w.isTame()) WolfKin.tick(l, w);
         if(m instanceof AbstractFish fish) FishingGround.graze(fish);
         if (m.getType().is(NicheActs.VERMIN)) PestTrails.track(l,m);
         if(m instanceof Animal || m.getType().is(NicheActs.VERMIN)) {

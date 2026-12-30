@@ -78,7 +78,7 @@
           "text": "a bite from behind leaves a foe limping",
           "level": 40,
           "needs": "",
-          "how": "Bite a foe from behind to leave it limping."
+          "how": "Bite from behind. In native beast form, crouch and strike with an empty hand to bite."
         },
         {
           "id": "run_them_down",
@@ -116,7 +116,7 @@
           "text": "leave meat from your kill, and the wolves that eat it know you afterwards",
           "level": 10,
           "needs": "raw meat",
-          "how": "Drop raw meat near wolves."
+          "how": "Leave meat from your own kill on the ground for wild wolves. You can also pick it up and toss it later."
         },
         {
           "id": "wolf_kin",
@@ -132,7 +132,7 @@
           "text": "your bite marks a foe, and your tamed wolves all go for it",
           "level": 25,
           "needs": "tamed wolves",
-          "how": "Bite a foe to mark it and your tamed wolves all go for it."
+          "how": "Bite to call your nearby tamed wolves onto the target. In native beast form, crouch and strike empty-handed."
         },
         {
           "id": "moonsworn",
@@ -148,7 +148,7 @@
           "text": "each wolf or werewolf fighting beside you makes your bites land harder",
           "level": 65,
           "needs": "a wolf or werewolf beside you",
-          "how": "Works by itself: each wolf or werewolf fighting beside you makes your bites land harder."
+          "how": "Bite the same foe as nearby wolves or werewolves. In native beast form, crouch and strike empty-handed."
         },
         {
           "id": "lord_of_the_hunt",
@@ -202,7 +202,7 @@
           "text": "in beast shape, wounds close while you stand in moonlight",
           "level": 40,
           "needs": "beast shape",
-          "how": "Works by itself: in beast shape, wounds close while you stand in moonlight."
+          "how": "Stand in beast shape under the open night sky with a visible moon and no rain."
         },
         {
           "id": "silverscar",

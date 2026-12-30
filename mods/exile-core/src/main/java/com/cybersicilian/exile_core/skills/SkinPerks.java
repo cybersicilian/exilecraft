@@ -136,7 +136,7 @@ public final class SkinPerks {
         Lit was = LIGHTS.get(p.getUUID());
         if (was != null && was.at().equals(head) && was.level() == level.dimension()) return;
         douse(p);
-        if (level.getRawBrightness(head, 0) >= DARK || !level.getBlockState(head).isAir()) return;
+        if (level.getMaxLocalRawBrightness(head) >= DARK || !level.getBlockState(head).isAir()) return;
         level.setBlock(head, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, GLOW_LEVEL), 3);
         LIGHTS.put(p.getUUID(), new Lit(level.dimension(), head));
         level.sendParticles(ParticleTypes.GLOW, p.getX(), p.getY(0.7), p.getZ(), 2, 0.3, 0.4, 0.3, 0);
@@ -147,7 +147,8 @@ public final class SkinPerks {
         Lit lit = LIGHTS.remove(p.getUUID());
         if (lit == null) return;
         ServerLevel level = p.server.getLevel(lit.level());
-        if (level != null && level.isLoaded(lit.at()) && level.getBlockState(lit.at()).is(Blocks.LIGHT)) {
+        if (level != null && level.isLoaded(lit.at()) && level.getBlockState(lit.at()).is(Blocks.LIGHT)
+                && level.getBlockState(lit.at()).getValue(LightBlock.LEVEL) == GLOW_LEVEL) {
             level.setBlock(lit.at(), Blocks.AIR.defaultBlockState(), 3);
         }
     }

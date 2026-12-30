@@ -68,6 +68,7 @@
     "CampfireRainMixin",
     "CampfireFuelMixin",
     "CampfireStageMixin",
+    "ColdLightMixin",
     "DryingRackWeatherMixin",
     "DryingRackTakeMixin",
     "DryingRackKeepsMixin",

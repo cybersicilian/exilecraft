@@ -452,6 +452,7 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (k.equals("bones")) return !end && name(s).equals(t.getString("block"));
         if (k.equals("orchard")) return !FarmPerks.orchard() || OrchardWork.tick(l, b, t);
         if(k.equals(FieldClamp.SITE)){
             if(name(s).equals(t.getString("block")))return true;

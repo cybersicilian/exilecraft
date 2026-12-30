@@ -40,7 +40,7 @@ final class FieldAftermath {
                 FieldGear::match, FieldGear::carry);
         add("lich.bone_pile", "three bones on the ground", "Heap the bones. Return empty-handed to raise a servant.",
                 c -> LichPerks.lich(c.p) && c.edit() && (c.h.is(Items.BONE) || c.h.isEmpty() && FieldMarks.markedAt(c.l,c.b,"bones")), c -> bones(c));
-        add("lich.bottle_a_soul", "a glass bottle near your recent kill", "Catch the soul, or release a bottled soul into your reserve.",
+        add("lich.bottle_a_soul", "a glass bottle near your recent kill", "Catch the soul. Release it later as a wisp that a lich can collect.",
                 c -> LichPerks.lich(c.p) && (c.h.is(Items.GLASS_BOTTLE) && active(c.p,"soul") || marked(c.h,"soul")), c -> bottle(c));
         add("lich.death_rattle", "a hostile creature", "Rattle behind it to draw its attention away.",
                 c -> LichPerks.lich(c.p) && c.mob instanceof Enemy, c -> {
@@ -63,6 +63,7 @@ final class FieldAftermath {
             }
         } else if(e.getSource().getEntity() instanceof ServerPlayer p && !Servants.isServant(e.getEntity()) && LichPerks.has(p,"lich.bottle_a_soul")) {
             state(p).putLong("deathSite",e.getEntity().blockPosition().asLong());
+            state(p).putString("soulWorld", p.level().dimension().location().toString());
             start(p,"soul",160);
         }
     }
@@ -72,9 +73,12 @@ final class FieldAftermath {
             for(var q:Fellows.partyNear(p,p.position(),24)) if(q!=p && has(q,"undertaking.lay_out")) {
                 state(q).putUUID("friend",p.getUUID()); start(q,"fallen",6000);
             }
-        } else if(e.getEntity() instanceof Animal animal && e.getSource().getEntity() instanceof ServerPlayer p && (has(p,"hunting.carry_pole")
-                || p.getOffhandItem().is(HuntingPerks.KNIVES) && has(p,"cooking.butchery"))) {
-            FieldGear.kill(e,animal,p);
+        } else if (e.getSource().getEntity() instanceof ServerPlayer p) {
+            if (e.getEntity() instanceof Animal animal && (has(p,"hunting.carry_pole")
+                    || p.getOffhandItem().is(HuntingPerks.KNIVES) && has(p,"cooking.butchery")))
+                FieldGear.kill(e,animal,p);
+            if (WolfKin.sharing(p) && !Servants.isServant(e.getEntity()))
+                for (var drop : e.getDrops()) WolfKin.share(drop, p);
         }
     }
     static boolean guard(PerkAction c) {
@@ -86,20 +90,50 @@ final class FieldAftermath {
         return found;
     }
     static boolean bones(PerkAction c) {
-        if(c.h.is(Items.BONE)) return FieldMarks.place(c,"bones",3,24000);
+        if (c.h.is(Items.BONE)) {
+            if (!c.s.isFaceSturdy(c.l, c.b, Direction.UP) || !c.l.isEmptyBlock(c.b.above())
+                    || !allowed(c.p,c.b.above()) || !FieldMarks.place(c,"bones",3,Long.MAX_VALUE - c.now)) return false;
+            for (int i=0; i<3; i++) {
+                var bone = EntityType.ITEM_DISPLAY.create(c.l);
+                if (bone == null) break;
+                bone.getSlot(0).set(new ItemStack(Items.BONE));
+                bone.getPersistentData().putLong("exile_bone_pile", c.b.asLong());
+                bone.setPos(c.b.getCenter().add(0, 0.58 + i * 0.06, 0));
+                bone.setYRot(i*60);
+                bone.setXRot(90);
+                c.l.addFreshEntity(bone);
+            }
+            return true;
+        }
         var map=FieldMarks.get(c.l);
         if(!Characters.is(c.p,map.sites.get(c.b.asLong()).getUUID("owner")) || !allowed(c.p,c.b.above())) return false;
         var m=EntityType.SKELETON.create(c.l);
         if(m==null || Servants.count(c.p)>=Servants.MOST) return false;
         m.setPos(c.b.above().getBottomCenter());
-        if(!c.l.noCollision(m) || !Servants.bind(m,c.p,Servants.LICH,c.now+1200) || !c.l.addFreshEntity(m)) return false;
+        long until = has(c.p,LichPerks.LORD_OF_BONES) ? Servants.FOREVER : c.now + LichPerks.RISEN;
+        if (!c.l.noCollision(m) || !Servants.bind(m,c.p,Servants.LICH,until)) return false;
+        if (!c.l.addFreshEntity(m)) {
+            Servants.release(m);
+            return false;
+        }
         map.sites.remove(c.b.asLong()); map.setDirty(); return true;
     }
     static boolean bottle(PerkAction c) {
         if(marked(c.h,"soul")) {
-            if(LichSouls.souls(c.p)>=LichSouls.MOST) return false;
-            LichSouls.set(c.p,LichSouls.souls(c.p)+1); return c.make(new ItemStack(Items.GLASS_BOTTLE));
+            Vec3 at = c.p.getEyePosition().add(c.p.getLookAngle().scale(1.6));
+            if (!c.l.isEmptyBlock(BlockPos.containing(at)) || c.l.clip(new net.minecraft.world.level.ClipContext(
+                    c.p.getEyePosition(), at, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, c.p)).getType() != HitResult.Type.MISS) return false;
+            AreaEffectCloud soul = new AreaEffectCloud(c.l, at.x, at.y, at.z);
+            soul.setRadius(0.65F);
+            soul.setDuration(600);
+            soul.setWaitTime(0);
+            soul.setParticle(ParticleTypes.SOUL);
+            soul.getPersistentData().putBoolean("exile_loose_soul", true);
+            if (!c.l.addFreshEntity(soul)) return false;
+            return c.make(new ItemStack(Items.GLASS_BOTTLE));
         }
+        if (!c.l.dimension().location().toString().equals(c.data.getString("soulWorld"))) return false;
         if(!c.p.blockPosition().closerThan(BlockPos.of(c.data.getLong("deathSite")),5)) return false;
         c.data.remove("soul"); var bottle=named(Items.GLASS_BOTTLE,"Bottled soul"); mark(bottle,"soul","1");
         return c.make(bottle);
@@ -122,15 +156,5 @@ final class FieldAftermath {
         if(p.tickCount%40!=0) return;
         ServerLevel l=p.serverLevel();
         if(has(p,"hunting.sheds") && p.tickCount%200==0) QuarrySigns.sheds(p);
-        if(!LichPerks.has(p,"lich.cold_spot")) return;
-        for(var b:BlockPos.withinManhattan(p.blockPosition(),4,3,4)) {
-            var s=l.getBlockState(b);
-            if(s.is(BlockTags.CANDLES) || s.is(Blocks.TORCH) || s.is(Blocks.WALL_TORCH))
-                l.sendParticles(ParticleTypes.SMOKE,b.getX()+.5,b.getY()+.6,b.getZ()+.5,4,.05,.1,.05,.01);
-        }
-        for(Mob m:near(p,Mob.class,8)) if(town(m) && m.hasLineOfSight(p)) {
-            Vec3 away=m.position().subtract(p.position()).normalize().scale(6).add(m.position());
-            m.getNavigation().moveTo(away.x,away.y,away.z,1.1);
-        }
     }
 }

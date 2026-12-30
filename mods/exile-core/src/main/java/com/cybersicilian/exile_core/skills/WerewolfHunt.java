@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.joml.Vector3f;
 
 /**
- * The werewolf's hunting perks (#2421), in beast shape ({@link Werewolf#beast}) unless named otherwise:
+ * The werewolf's hunting perks (#2421), Scent Trail and Pounce work in either shape:
  * <ul>
  *   <li><b>Scent Trail</b>: the last creature you hit leaves tracks for two minutes, its last ten steps a few seconds
  *       apart, seen by you alone from any distance.</li>
@@ -66,6 +66,14 @@ public final class WerewolfHunt {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(WerewolfHunt::onHit);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && p.isSprinting() && NicheActs.real(p)
+                    && Forms.has(p, Werewolf.FORM) && ExileSkills.has(p, POUNCE)) LEAPING.put(p.getUUID(), true);
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
+            SCENTS.remove(e.getEntity().getUUID());
+            LEAPING.remove(e.getEntity().getUUID());
+        });
         NeoForge.EVENT_BUS.addListener(WerewolfHunt::onTick);
         NeoForge.EVENT_BUS.addListener(WerewolfHunt::onUsePlayer);
     }
@@ -82,17 +90,23 @@ public final class WerewolfHunt {
                 && Forms.has(p, Werewolf.FORM) && ExileSkills.has(p, SILVERSCAR)) {
             p.getPersistentData().putBoolean(SCARRED, true);
         }
-        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || hurt == p || !hurt.isAlive() || !beast(p) || !ExileSkills.has(p, SCENT)) return;
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || hurt == p || e.getNewDamage() <= 0
+                || !NicheActs.real(p) || !Forms.has(p, Werewolf.FORM) || !ExileSkills.has(p, SCENT)) return;
         Scent old = SCENTS.get(p.getUUID());
         Deque<Vec3> steps = old != null && old.quarry() == hurt ? old.steps() : new ArrayDeque<>();
+        if (steps.isEmpty()) steps.addLast(hurt.position());
         SCENTS.put(p.getUUID(), new Scent(hurt, p.level().getGameTime() + SCENT_TICKS, steps));
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !beast(p)) return;
-        pounce(p);
-        if (p.tickCount % 20 != 0) return;
-        trail(p);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (LEAPING.containsKey(p.getUUID())) pounce(p);
+        if (p.tickCount % 20 != 0 || !NicheActs.real(p)) return;
+        if (SCENTS.containsKey(p.getUUID())) {
+            if (Forms.has(p, Werewolf.FORM) && ExileSkills.has(p, SCENT)) trail(p);
+            else SCENTS.remove(p.getUUID());
+        }
+        if (!beast(p)) return;
         if (ExileSkills.has(p, RUN_DOWN)) runDown(p);
         if (ExileSkills.has(p, LORD)) {
             for (Wolf w : p.level().getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(PACK), w -> w.isAlive() && w.isOwnedBy(p))) {
@@ -103,17 +117,21 @@ public final class WerewolfHunt {
     }
 
     private static void pounce(ServerPlayer p) {
-        if (p.onGround() || p.isInWater()) {
+        boolean landed = p.onGround();
+        if (landed || p.isInWater() || p.isFallFlying() || p.isPassenger() || p.getAbilities().flying) {
             LEAPING.remove(p.getUUID());
-            return;
+            if (!landed || p.isInWater() || p.isPassenger() || p.getAbilities().flying) return;
         }
-        if (p.isSprinting() && p.fallDistance == 0 && !LEAPING.containsKey(p.getUUID())) LEAPING.put(p.getUUID(), true);
-        if (!Boolean.TRUE.equals(LEAPING.get(p.getUUID())) || !ExileSkills.has(p, POUNCE)) return;
-        Mob foe = p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(0.4),
-                m -> m.isAlive() && !Servants.servantOf(m, p) && !(m instanceof Wolf w && w.isOwnedBy(p))).stream().findFirst().orElse(null);
+        if (!landed && p.fallDistance <= 0 || !ExileSkills.has(p, POUNCE) || !Forms.has(p, Werewolf.FORM)) return;
+        LivingEntity foe = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(0.4),
+                m -> m != p && m.isAlive() && p.canAttack(m) && p.hasLineOfSight(m) && !m.isAlliedTo(p)
+                        && !Servants.servantOf(m, p) && !SentinelPerks.ally(p, m)
+                        && (!(m instanceof ServerPlayer q) || p.canHarmPlayer(q))
+                        && m.getY() <= p.getY() + 0.25).stream()
+                .min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (foe == null || !NicheActs.rationed(p, "pounce", POUNCE_GAP)) return;
-        LEAPING.put(p.getUUID(), false);
-        foe.hurt(p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * POUNCE_SHARE);
+        LEAPING.remove(p.getUUID());
+        if (!foe.hurt(p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * POUNCE_SHARE)) return;
         Vec3 push = foe.position().subtract(p.position()).multiply(1, 0, 1).normalize();
         foe.knockback(0.8, -push.x, -push.z);
         p.level().playSound(null, foe.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.PLAYERS, 1F, 0.6F);
@@ -128,7 +146,7 @@ public final class WerewolfHunt {
             SCENTS.remove(p.getUUID());
             return;
         }
-        if (p.tickCount % STEP_EVERY == 0) {
+        if (p.tickCount % STEP_EVERY == 0 && s.steps().peekLast().distanceToSqr(q.position()) > 0.25) {
             s.steps().addLast(q.position());
             while (s.steps().size() > STEPS) s.steps().removeFirst();
         }
