@@ -32,10 +32,10 @@ public final class FrameSocketGameTest {
         var front=Direction.SOUTH;
         var a=h.absolutePos(c.offset(-2,0,1));
         var b=h.absolutePos(c.offset(-1,0,1));
-        h.assertTrue(!FrameSocket.fit(m,a,Direction.NORTH,Role.INPUT),"inward port");
-        h.assertTrue(!FrameSocket.fit(m,h.absolutePos(c.south()),front,Role.PANEL),"dedicated cell replaced");
-        h.assertTrue(!FrameSocket.fit(m,a,front,Role.GENERATOR),"unsupported role");
-        h.assertTrue(FrameSocket.fit(m,a,front,Role.RECEIVER) && FrameSocket.fit(m,b,front,Role.RECEIVER),"receivers");
+        h.assertTrue(!FrameSocket.mount(m,a,Direction.NORTH,FacadeItem.stack(Role.INPUT,1)),"inward port");
+        h.assertTrue(!FrameSocket.mount(m,h.absolutePos(c.south()),front,FacadeItem.stack(Role.PANEL,1)),"dedicated cell replaced");
+        h.assertTrue(!FrameSocket.mount(m,a,front,FacadeItem.stack(Role.GENERATOR,1)),"unsupported role");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.RECEIVER,1)) && FrameSocket.mount(m,b,front,FacadeItem.stack(Role.RECEIVER,1)),"receivers");
         var ports=new FormedHost(m).ports();
         var hatches=ports.stream().filter(MachinePanel.Port::sharedHatch).toList();
         h.assertTrue(hatches.size()==2 && hatches.stream().allMatch(p->p.face()==front && p.link()==MachinePanel.Link.POWER_IN)
@@ -52,13 +52,13 @@ public final class FrameSocketGameTest {
         h.assertTrue(first.receiveEnergy(5000,false)==1200 && first.receiveEnergy(5000,false)==1200,"native limit");
         h.assertTrue(level.getCapability(cap,a,front).receiveEnergy(5000,false)==100,"lookup reset allowance");
         h.assertTrue(second.getEnergyStored()==2500 && second.receiveEnergy(100,false)==100,"second lane");
-        h.assertTrue(FrameSocket.fit(m,a,front,Role.PANEL) && first.receiveEnergy(1,false)==0,"stale receiver");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,1)) && first.receiveEnergy(1,false)==0,"stale receiver");
         h.assertTrue(FrameTelemetry.connections(m).stream().map(MachinePanel.Port::at).toList()
                 .equals(java.util.List.of(b)),"removed receiver still locatable");
-        h.assertTrue(FrameSocket.fit(m,a,front,Role.RECEIVER) && first.receiveEnergy(1,false)==0,"refit reset allowance");
-        h.assertTrue(FrameSocket.fit(m,a,front,Role.FRAME) && level.getCapability(cap,a,front)==null,"strip");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.RECEIVER,1)) && first.receiveEnergy(1,false)==0,"refit reset allowance");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.FRAME,1)) && level.getCapability(cap,a,front)==null,"strip");
         h.assertTrue(second.getEnergyStored()==2600,"stock changed during retrofit");
-        h.assertTrue(FrameSocket.fit(m,a,front,Role.METER) && FrameSocket.fit(m,b,front,Role.RELAY),"instrument fit");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.METER,1)) && FrameSocket.mount(m,b,front,FacadeItem.stack(Role.RELAY,1)),"instrument fit");
         var red=com.cybersicilian.exile.rules.wiring.WireColour.RED;
         for (var rel:java.util.List.of(c.offset(-2,0,2),c.offset(-1,0,2))) {
             h.setBlock(rel,com.cybersicilian.exile_core.wiring.Wiring.SIGNAL_BUNDLE.get());
@@ -83,17 +83,17 @@ public final class FrameSocketGameTest {
         h.setBlock(c.offset(-1,0,2),net.minecraft.world.level.block.Blocks.AIR);
         socket.tick(relay,level,b,level.random);
         h.assertTrue(!MachineSettings.powered(m) && MachineSettings.running(m),"disconnected relay still requesting work");
-        h.assertTrue(FrameSocket.fit(m,a,front,Role.PANEL) && FrameSocket.fit(m,b,front,Role.PANEL),"wall fit");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,1)) && FrameSocket.mount(m,b,front,FacadeItem.stack(Role.PANEL,1)),"wall fit");
         var wall=PanelWall.tiles(m);
         h.assertTrue(wall.size()==2 && wall.stream().filter(PanelWall.Tile::operator).count()==1,"wall must have one operator");
         var active=wall.stream().filter(PanelWall.Tile::operator).findFirst().orElseThrow();
         var at=m.controllerPos().offset(active.offset());
         var part=(FormedPartBlockEntity)level.getBlockEntity(at);
         long revision=part.fitRevision();
-        h.assertTrue(FrameSocket.fit(m,at,front,Role.FRAME),"operator removal");
+        h.assertTrue(FrameSocket.mount(m,at,front,FacadeItem.stack(Role.FRAME,1)),"operator removal");
         var next=PanelWall.tiles(m);
         h.assertTrue(next.size()==1 && next.getFirst().operator() && !next.getFirst().equals(active),"wall did not reflow");
-        h.assertTrue(FrameSocket.fit(m,at,front,Role.PANEL) && part.fitRevision()!=revision
+        h.assertTrue(FrameSocket.mount(m,at,front,FacadeItem.stack(Role.PANEL,1)) && part.fitRevision()!=revision
                 && PanelWall.tiles(m).equals(wall),"refit reused old grip or changed layout");
         FormGameTest.clear(h,f);
         h.assertTrue(second.receiveEnergy(1,false)==0,"unformed machine accepted charge");

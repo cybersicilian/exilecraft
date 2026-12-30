@@ -122,6 +122,21 @@ fn frame_eligibility() {
         };
         let pair = [fitting(-2, "receiver"), fitting(-1, "receiver")];
         shop.validate(rotation, &frames, &pair).unwrap();
+        // A corner can support two different working faces. It is still one physical frame.
+        let side = Fitting {
+            face: turn(-1, 0),
+            ..fitting(-2, "output")
+        };
+        let faces = [pair[0].clone(), side.clone()];
+        shop.validate(rotation, &frames, &faces).unwrap();
+        let other_slot = Fitting {
+            role: "input".into(),
+            ..side.clone()
+        };
+        assert!(
+            shop.validate(rotation, &frames, &[side, other_slot])
+                .is_err()
+        );
         let panels = [fitting(1, "panel"), fitting(2, "panel")];
         shop.validate(rotation, &frames, &panels).unwrap();
         for bad in [

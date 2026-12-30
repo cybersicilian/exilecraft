@@ -3,10 +3,12 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,6 +50,8 @@ public final class TradeKeepGameTest {
                 hungry.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
             }
             fed.settlement.market.setStock("grain", 500);
+            // A surveyed store, now unloaded. The transfer must survive the next recount.
+            fed.shelves.reconcile(Map.of("grain", 500L));
             hungry.settlement.market.addTreasury(5000);
 
             fed.settlement.setKeep("grain", Settlement.KEEP_ALL);
@@ -58,10 +62,25 @@ public final class TradeKeepGameTest {
             helper.assertTrue(sentGrain(fed, hungry) == 0, "a town keeping all its grain sent some: " + TownLinks.flowsOf(fed.settlement.id));
             helper.assertTrue(fed.settlement.market.stock("grain") >= 500, "the kept grain should stay home");
 
+            helper.assertTrue(fed.shelves.available("grain", 500) == 500, "the blocked order spent grain");
             fed.settlement.setKeep("grain", 0);
             data.stepLinks();
             helper.assertTrue(sentGrain(fed, hungry) > 0, "with the keep level cleared, the surplus should go: "
                     + TownLinks.flowsOf(fed.settlement.id) + state(data, fed, hungry));
+            int sent = sentGrain(fed, hungry);
+            var checkpoint = new CompoundTag();
+            fed.shelves.write(checkpoint);
+            var restored = new StoreCount();
+            restored.read(checkpoint);
+            helper.assertTrue(restored.available("grain", 500) == 500 - sent,
+                    "reopening the stall would count exported grain as unsold");
+            helper.assertTrue(restored.collect(64, (good, units) -> {
+                helper.assertTrue(good.equals("grain"), "a different good was spent");
+                restored.moved(good, -units);
+                return units;
+            }) == sent, "the seller must give up the whole dispatch, including road loss");
+            helper.assertTrue(restored.collect(64, (good, units) -> units) == 0, "freight paid twice");
+            helper.assertTrue(hungry.shelves.collect(64, (good, units) -> units) == 0, "buyer charged for dispatch");
             helper.succeed();
         } finally {
             data.forget(fed.settlement.id);

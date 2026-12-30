@@ -19,24 +19,28 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @KeepsState.Exempt("Breaking it unforms the machine and puts back the block it was, with that block's own data (FormedBlock).")
 public final class FormedPartBlockEntity extends BlockEntity {
-    // Lazily shared by every lookup of this physical module, never stored on the network side.
-    private boolean demand;
-    boolean demand() { return demand; }
-    void demand(boolean next) {
-        if (demand==next) return;
-        demand=next;
-        setChanged();
-        if (level!=null) level.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());
-    }
+    @Nullable private FaceRack rack;
     private long fitRevision;
-    /** A grip and a cached handler both expire if a socket is removed and refitted. */
+    public boolean fitted() { return rack!=null; }
+    public FaceRack rack() {
+        if (rack==null) rack=new FaceRack(this);
+        return rack;
+    }
     public long fitRevision() { return fitRevision; }
-    void refitted() { fitRevision++; demand(false); }
+    void refitted() { fitRevision++; }
 
-    @Nullable private FrameRates rates;
-    FrameRates rates(MachineFrame frame) {
-        if (rates==null) rates=new FrameRates(this,frame.units);
-        return rates;
+    @Override public void onLoad() {
+        super.onLoad();
+        // Demand is ephemeral. A saved relay cannot enable a controller before its circuit is revalidated.
+        if (rack!=null && level instanceof net.minecraft.server.level.ServerLevel server &&
+                rack.faces().stream().anyMatch(side->rack.role(side)==FrameSocket.Role.RELAY))
+            server.scheduleTick(worldPosition,getBlockState().getBlock(),1);
+    }
+
+    @Override public boolean triggerEvent(int id,int value) {
+        if (id!=FaceRack.MOVE) return super.triggerEvent(id,value);
+        if (rack!=null) rack.move(net.minecraft.core.Direction.from3DDataValue(value));
+        return true;
     }
 
     private BlockPos toMaster = BlockPos.ZERO;
@@ -65,24 +69,26 @@ public final class FormedPartBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        if (demand) tag.putBoolean("charge_request",true);
         writeShared(tag);
+        if (rack!=null) rack.write(tag,registries,false);
         if (originalData != null) tag.put("data", originalData.copy());
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        demand=tag.getBoolean("charge_request");
         toMaster = BlockPos.of(tag.getLong("master"));
         original = FormedParts.readState(registries, tag.getCompound("original"));
         originalData = FormedParts.optional(tag, "data");
+        rack=FaceRack.read(this,tag,registries);
+        fitRevision++;
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         writeShared(tag);
+        if (rack!=null) rack.write(tag,registries,true);
         return tag;
     }
 

@@ -87,7 +87,7 @@ public final class PlateSight {
     record Target(BlockPos offset, Direction face, MachinePlates.Mount mount, Object part, long revision) {
         static Target of(MachinePlates.Plate plate, Object part) {
             return new Target(plate.control(), plate.face(), plate.mount(), part,
-                    part instanceof FormedPartBlockEntity f ? f.fitRevision() : 0);
+                    part instanceof FormedPartBlockEntity f && f.fitted() ? f.rack().revision(plate.face()) : 0);
         }
     }
 
@@ -164,7 +164,7 @@ public final class PlateSight {
         if (!base.control().equals(offset)) {
             if (!(level.getBlockEntity(origin) instanceof FormedMasterBlockEntity master)
                     || !master.frameOffsets().contains(offset)) return null;
-            plate = PanelWall.operator(PanelWall.tiles(master), base, offset);
+            plate = PanelWall.operator(PanelWall.tiles(master), base, offset, block.getDirection());
         }
         if (plate == null || block.getDirection() != plate.face()) return null;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));

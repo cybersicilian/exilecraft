@@ -43,6 +43,7 @@ public record ActAtLeast(int act, boolean whenNone) implements LootItemCondition
 
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
+        FieldSupply.register(modBus);
     }
 
     @Override

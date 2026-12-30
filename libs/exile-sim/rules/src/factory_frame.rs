@@ -21,7 +21,7 @@ pub struct Fitting {
     pub role: String,
 }
 
-/// Prove that the installed set consumes only the eligible frames of one paid pattern.
+/// Validate distinct exposed faces on the installed frames of a single pattern.
 /// Coordinates use the same clockwise turns as MultiblockPattern.cells.
 impl Pattern {
     pub fn validate(
@@ -77,10 +77,12 @@ impl Pattern {
                 open.insert(offset, [x, z]);
             }
         }
+        let mut occupied = BTreeSet::new();
         for fitting in fittings {
-            let [x, z] = open
-                .remove(&fitting.offset)
-                .ok_or("fixed or occupied cell")?;
+            let &[x, z] = open.get(&fitting.offset).ok_or("fixed cell")?;
+            if !occupied.insert((fitting.offset, fitting.face)) {
+                return Err("occupied face");
+            }
             let allowed = match fitting.role.as_str() {
                 "panel" | "relay" => true,
                 "meter" => {
