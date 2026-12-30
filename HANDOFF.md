@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 15:12 MST, by codex-mcp-client: Spellbuilding #3843 and #3844 landed on local main. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 15:26 MST, by codex-mcp-client: Verified the formerly missing lantern provider against its pin; current economy audit and manufacturing unit tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -94,7 +94,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `1b4c6c6f0c` includes district joins and sight previews, supply trips `ee3d498662`, yard, tools, staffing, skills and Council. Command 15. P01 source checks pass. The single private game remains with #3838. Retry seed 35173 first. Keep the direct setup distinct from actual Charter controls and distant pickup. W3838-01 uses local Commons with #3820. Preserve original saves and captures. The route and checks are in the linked guide.
 
-**2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
+**2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. The current economy audit and 37 manufacturing tests pass; all 426 provider pins verified, but the full replay needs Core's generated NeoForge development classpath. Run it in the populated combined-build checkout; settlement and Ledger checks remain with #3798. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
@@ -490,6 +490,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 15:26 MST** · codex-mcp-client · `h-be85d5` — Verified the formerly missing lantern provider against its pin; current economy audit and manufacturing unit tests pass. **Next:** Run pinned replay in populated combined-build checkout, then complete loaded registry, Ledger and real settlement scenarios under #3798; keep #3827 open.
 - **2026-12-30 15:12 MST** · codex-mcp-client · `h-b86548` — Spellbuilding #3843 and #3844 landed on local main. **Next:** Keep both commits, Core including exile-rules, Tinkers, Progression and the seven indexed configs together. **Issues:** opened #3843, #3844; closed #3843, #3844.
 - **2026-12-30 14:37 MST** · codex-mcp-client · `h-719bde` — #3751 Nightly .9 wiki guides and item links deployed and checked on Pages. **Next:** #3751 and #3838 track migration, matched-worker #186, real terrain and legacy loot, independent chat sender, visible dialogue, and outstanding field checks.
 - **2026-12-30 14:15 MST** · codex-mcp-client · `h-92ff0a` — Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. **Next:** Use the #3838 combined build for the guide’s fresh and migrated gameplay checks.
@@ -499,7 +500,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-30 12:36 MST** · codex-mcp-client · `h-587fb8` — Show machine names in Jade on controllers and formed parts. **Next:** Check a controller and a formed part against the panel title in the next #3838 client.
 - **2026-12-30 12:11 MST** · me · `h-ffe168` — #3832: verified the four existing tofu recipe overrides against the pinned jar and added a six-route effective-data test. **Next:** Run the combined #3751/#3798 reload on the coordinated build; inspect logs for malformed Tofabbit recipes and exercise all six cooking routes.
 - **2026-12-30 11:03 MST** · codex-mcp-client · `h-e7633b` — Ritual Cairn chalices #3789. **Next:** Check all four chalices, stem pulse during pipe fill and liquid height after bottle withdrawals on next coordinated #3789 play run.
-- **2026-12-30 10:41 MST** · codex-mcp-client · `h-7eb4b1` — #3838 .10 intake. **Next:** Reconcile the remaining #3749 reviews with both active editors.
 <!-- /composite:deltas -->
 
 ## Updating this document
