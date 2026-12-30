@@ -127,9 +127,14 @@ dependencies {
     localRuntime project(':exile-tinkers')
     exileTinkersRuntimeMods.each { localRuntime it }
 
-    // Plain JUnit for logic with no Minecraft types in it (the room scan).
+    // ArenaIndex.Residents can be exercised without a game.
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     var replaceProperties = [
