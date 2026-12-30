@@ -121,6 +121,8 @@ final class CrystalGrowth {
         if (!site.hasUUID("owner") || !site.getUUID("owner").equals(com.cybersicilian.exile_core.character.Characters.id(p))
                 || flawGrade(l.getBlockState(pos)) >= 4) return false;
         if (Tomes.takes(held) && !tag(held).contains(CORE)) {
+            String pitch = GemcuttingPerks.resonantPitch(held);
+            if (!pitch.isEmpty() && stats.schools().stream().noneMatch(s -> s.id().equals(pitch))) return false;
             boolean second = core.contains(ONE);
             if (second && (stats.capacity() < 2 || core.contains(TWO))) return false;
             core.put(second ? TWO : ONE, held.copyWithCount(1).save(l.registryAccess()));

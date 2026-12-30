@@ -97,14 +97,19 @@ public final class FieldCraft {
             var out=PotionContents.createItemStack(Items.POTION,Potions.WATER);
             sign(out,"Bark cup"); mark(out,"cup_water","1"); return c.make(out);
         });
-        add("gemcutting.loupe", "rough gem and off-hand spyglass", "Inspect cut and resonance.",
-                c -> gem(c.h) && c.o.is(Items.SPYGLASS), c -> c.say((GemcuttingPerks.isCleaved(c.h)?"Cleaved":"Rough")+" · "+GemcuttingPerks.resonantPitch(c.h)));
+        add("gemcutting.loupe", "rough gem and off-hand spyglass", "Inspect the stone’s flaws and purity before cutting.",
+                c -> c.o.is(Items.SPYGLASS) && com.cybersicilian.exile_core.bestiary.GemStacks.gem(c.h).isPresent()
+                        && !GemcuttingPerks.cut(c.h), GemcuttingPerks::inspect);
         add("gemcutting.tumble", "rough stone and flowing water", "Set a stone tumbling. Return after a night.",
                 c -> (c.data.contains("tumble") || c.hand(".*(stone|gem|quartz|shard)")) && byWater(c), c -> tumble(c));
         add("gemcutting.pry", "a set gem and off-hand knife", "Break the setting to remove the gem.",
-                c -> marked(c.h,"setting") && c.off(".*knife"), c -> c.make(item(read(c.h,"setting"))));
-        add("gemcutting.test_fit", "gem and an off-hand tool", "Preview a fit. Use an off-hand gold nugget to set it.",
-                c -> gem(c.h) && !c.o.isEmpty(), c -> fit(c));
+                c -> marked(c.h,"setting") && c.off(".*knife"), c -> {
+                    var data = tag(c.h);
+                    return c.make(data.contains("stone") ? ItemStack.parseOptional(c.p.registryAccess(), data.getCompound("stone"))
+                            : item(read(c.h, "setting")));
+                });
+        add("gemcutting.test_fit", "cut gem and off-hand gear", "Preview the socket effect. To make a setting, right-click one cut gem with a gold nugget in your inventory.",
+                c -> GemcuttingPerks.cut(c.h) && !c.o.isEmpty(), GemcuttingPerks::testFit);
         add("gemcutting.streak_test", "raw ore and unfired pottery", "Make a streak test.",
                 c -> c.hand("raw_.*|.*_ore") && c.off("unfired_.*|clay_ball"), c -> c.say(label(c.h)+" · "+SmithingMakePerks.sparkClass(c.h)));
         add("gemcutting.pan_for_chips", "gravel and off-hand bowl", "Pan for chips at water.",
@@ -221,14 +226,6 @@ public final class FieldCraft {
         return true;
     }
     public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed")); }
-    static boolean fit(PerkAction c) {
-        if(c.o.getCount()==1 && c.o.is(Items.GOLD_NUGGET)) {
-            var ring=named(Items.GOLD_NUGGET,label(c.h)+" setting");
-            mark(ring,"setting",BuiltInRegistries.ITEM.getKey(c.h.getItem()).toString());
-            c.o.shrink(1); return c.make(ring);
-        }
-        return c.say(label(c.o)+" · "+GemcuttingPerks.resonantPitch(c.h));
-    }
     static boolean tumble(PerkAction c) {
         var d=c.data;
         if(d.contains("tumble")) {

@@ -113,6 +113,34 @@ public final class GemSettingGameTest {
         int lifted = smith.getInventory().countItem(gem.getItem());
         helper.assertTrue(gems(vise) == 0 && lifted == 2, "withdrawal lifts both gems whole, got " + lifted);
         helper.assertTrue(vise.unclamp(smith).getItem() == sword.getItem(), "the sword comes out of the jaws");
+
+        var adapter = GemSetting.INSTANCE;
+        var test = sword.copy();
+        SocketHelper.setSockets(test, GemSetting.SIGIL_SOCKETS);
+        var sigil = new ItemStack(Apoth.Items.SIGIL_OF_SOCKETING);
+        ExileXp.of(smith).progress().restorePerk(GemSetting.SOCKETWRIGHT);
+        helper.assertTrue(adapter.seat(test, sigil, smith) && SocketHelper.getSockets(test) == 3
+                && !adapter.fits(test, sigil), "Socketwright adds one past the normal cap");
+        SocketHelper.setSockets(test, 1);
+        var first = gemFor(helper, test);
+        var copy = test.copy();
+        adapter.preview(smith, test, first);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(test, copy), "preview leaves gear alone");
+        helper.assertTrue(adapter.seat(test, first.copy(), smith), "socket accepts the first stone");
+        String facet = adapter.recut(test);
+        var actual = SocketHelper.getGems(test).gems().getFirst().gemStack();
+        helper.assertTrue(!facet.isEmpty() && !ItemStack.isSameItemSameComponents(actual, first),
+                "the socket contains a changed gem");
+        var recut = actual.copy();
+        var next = gemFor(helper, test);
+        smith.getInventory().clearContent();
+        ExileXp.of(smith).progress().restorePerk(GemSetting.SWAP_SETTING);
+        helper.assertTrue(adapter.seat(test, next.copy(), smith)
+                && smith.getInventory().contains(s -> ItemStack.isSameItemSameComponents(s, recut)),
+                "swapping a full socket returns the whole recut stone");
+        var kept = adapter.withdraw(test);
+        helper.assertTrue(kept.size() == 1 && ItemStack.isSameItemSameComponents(kept.getFirst(), next)
+                && adapter.withdraw(test).isEmpty(), "Bezel recovers each gem exactly once");
         helper.succeed();
     }
 

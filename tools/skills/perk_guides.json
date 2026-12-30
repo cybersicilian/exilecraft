@@ -1780,11 +1780,11 @@
  },
  "gemcutting.bezel": {
   "needs": "a socketed gem",
-  "how": "Works by itself: a socketed gem is never lost when you die."
+  "how": "Your socketed gems return when you respawn. The dropped gear keeps its empty sockets."
  },
  "gemcutting.cleave_rough": {
   "needs": "a raw gem and a lapidary wheel",
-  "how": "Split a raw gem into two smaller ones at the lapidary wheel."
+  "how": "Right-click a rough gem with a pickaxe or knife in your inventory. Each half drops one purity grade. Cracked gems cannot split."
  },
  "gemcutting.crack_geode": {
   "needs": "a hammer and a geode",
@@ -1792,7 +1792,7 @@
  },
  "gemcutting.facet_choice": {
   "needs": "a gem and a lapidary wheel",
-  "how": "Choose which affix a cut favours at the lapidary wheel."
+  "how": "Crouch and use a rough gem at a lapidary wheel or grindstone to cycle its bonus. Cut it and set it to activate the bonus."
  },
  "gemcutting.fossil_hunter": {
   "needs": "a brush",
@@ -1812,15 +1812,15 @@
  },
  "gemcutting.matched_set": {
   "needs": "gems cut from one stone, worn together",
-  "how": "Works by itself: gems cut from one stone and worn together each gain a second effect."
+  "how": "Wear both halves of a split stone in sockets. Each gains an extra bonus."
  },
  "gemcutting.recut": {
   "needs": "a socketed gem and a lapidary wheel",
-  "how": "Recut a gem while it stays in its socket."
+  "how": "Crouch and use socketed gear at a grindstone or lapidary wheel to change the last gem’s bonus."
  },
  "gemcutting.resonant_cut": {
   "needs": "a gem and a lapidary wheel",
-  "how": "Cut a gem to a crystal's pitch; it can then serve as that crystal's fused card."
+  "how": "Right-click one cut gem with a crystal chip. Use it on a growing crystal of the same school to fuse a shard spell."
  },
  "gemcutting.socketwright": {
   "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
@@ -5398,7 +5398,7 @@
  },
  "gemcutting.loupe": {
   "needs": "rough gem and off-hand spyglass",
-  "how": "Alt + Use · Inspect cut and resonance."
+  "how": "Alt + Use · Inspect the stone’s flaws and purity before cutting."
  },
  "gemcutting.tumble": {
   "needs": "rough stone and flowing water",
@@ -5409,8 +5409,8 @@
   "how": "Alt + Use · Break the setting to remove the gem."
  },
  "gemcutting.test_fit": {
-  "needs": "gem and an off-hand tool",
-  "how": "Alt + Use · Preview a fit. Use an off-hand gold nugget to set it."
+  "needs": "cut gem and off-hand gear",
+  "how": "Alt + Use · Preview the socket effect. To make a setting, right-click one cut gem with a gold nugget in your inventory."
  },
  "gemcutting.streak_test": {
   "needs": "raw ore and unfired pottery",

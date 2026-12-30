@@ -24,7 +24,7 @@ import static com.cybersicilian.exile_core.skills.CrystalGrowth.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.tag;
 
 final class CrystalCasting {
-    private static final String SHOT = "exile_shard_shot";
+    static final String SHOT = "exile_shard_shot";
     private CrystalCasting() {}
 
     static boolean use(ServerPlayer p, ItemStack held) {
