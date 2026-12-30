@@ -48,14 +48,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       ahead, hurting and throwing up the foes along it.</li>
  *   <li><b>Swordsaint</b>: a shot that reaches you mid-swing of a blade is knocked aside.</li>
  *   <li><b>Mounted</b>: a melee blow from any vehicle hits harder with the mount's speed, up to twice as hard.</li>
- *   <li><b>Waste Management's Stink Bomb</b>: use a stack of garbage (eight or more) at the air to throw eight; creatures
+ *   <li><b>Waste Management's Stink Bomb</b>: use a full stack of garbage in the air to throw it; creatures
  *       within 8 blocks of where it lands flee from it.</li>
  * </ul>
  */
 public final class WarriorMoves {
     public static final String SUNDER = "warrior.sunder", DROP_STRIKE = "warrior.drop_strike", EARTHSPLITTER = "warrior.earthsplitter",
             SWORDSAINT = "warrior.swordsaint", MOUNTED = "warrior.mounted", STINK_BOMB = "waste_management.stink_bomb";
-    static final int SPLIT_EVERY = 60, SPLIT_LENGTH = 8, STINK_COST = 8;
+    static final int SPLIT_EVERY = 60, SPLIT_LENGTH = 8;
     static final double DROP_REACH = 3, DROP_FALL = 3, SPLIT_WIDTH = 1.2, STINK_REACH = 8;
     static final float SPLIT_SHARE = 0.75F;
 
@@ -180,7 +180,7 @@ public final class WarriorMoves {
     private static void onShot(ProjectileImpactEvent e) {
         Projectile shot = e.getProjectile();
         if (shot.getPersistentData().getBoolean(STINK) && shot.level() instanceof ServerLevel level) {
-            stink(level, shot.position());
+            stink(level, e.getRayTraceResult().getLocation());
             return;
         }
         if (!(e.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof ServerPlayer p) || !p.swinging
@@ -194,15 +194,15 @@ public final class WarriorMoves {
     /** Stink Bomb: the throw. */
     private static void onUseItem(PlayerInteractEvent.RightClickItem e) {
         ItemStack held = e.getItemStack();
-        if (!(e.getEntity() instanceof ServerPlayer p) || !held.is(GarbageRegistry.GARBAGE_ITEM.get()) || held.getCount() < STINK_COST || !has(p, STINK_BOMB)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !held.is(GarbageRegistry.GARBAGE_ITEM.get()) || held.getCount() != held.getMaxStackSize() || !has(p, STINK_BOMB)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         Snowball bomb = new Snowball(p.level(), p);
         bomb.setItem(held.copyWithCount(1));
         bomb.getPersistentData().putBoolean(STINK, true);
         bomb.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.2F, 1F);
-        p.level().addFreshEntity(bomb);
-        if (!p.getAbilities().instabuild) held.shrink(STINK_COST);
+        if (!p.level().addFreshEntity(bomb)) return;
+        if (!p.getAbilities().instabuild) held.shrink(held.getCount());
         p.level().playSound(null, p.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.8F, 0.6F);
     }
 

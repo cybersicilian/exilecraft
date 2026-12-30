@@ -53,8 +53,8 @@
           "name": "Compost",
           "text": "bury scraps and they turn to soil",
           "level": 10,
-          "needs": "scraps (anything a composter takes)",
-          "how": "Use scraps on coarse dirt, rooted dirt or a worn path."
+          "needs": "rot or a compostable item",
+          "how": "Use scraps or rot on coarse dirt, rooted dirt or a worn path to make soil."
         },
         {
           "id": "litter_pick",
@@ -70,7 +70,7 @@
           "text": "once a week, townsfolk bring their garbage to your landfill and leave a gem bead",
           "level": 25,
           "needs": "a landfill",
-          "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a gem bead."
+          "how": "Place a landfill in town or crouch and use your pit with empty hands. Leave space for a resident to visit and collect the beads left there each week."
         },
         {
           "id": "stink_bomb",
@@ -78,7 +78,7 @@
           "text": "throw a stack of garbage and mobs flee from where it lands",
           "level": 40,
           "needs": "a stack of garbage",
-          "how": "Throw a stack of garbage; mobs flee from where it lands."
+          "how": "Use a full stack of garbage in the air to throw it. Mobs flee the landing spot."
         },
         {
           "id": "hold_your_nose",
@@ -93,8 +93,8 @@
           "name": "Landlord",
           "text": "every town keeps a standing request for you to haul its garbage",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: every town keeps a standing request for you to haul its garbage."
+          "needs": "a town notice board and a landfill",
+          "how": "Pick up a load at a town notice board. Bury it by hand in a landfill and return to that town’s board for payment."
         }
       ]
     }

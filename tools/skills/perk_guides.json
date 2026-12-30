@@ -4730,15 +4730,15 @@
  },
  "waste_management.garbage_day": {
   "needs": "a landfill",
-  "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a gem bead."
+  "how": "Place a landfill in town or crouch and use your pit with empty hands. Leave space for a resident to visit and collect the beads left there each week."
  },
  "waste_management.hold_your_nose": {
   "needs": "",
   "how": "Works by itself: stink and foul gases don't sicken you."
  },
  "waste_management.landlord": {
-  "needs": "",
-  "how": "Works by itself: every town keeps a standing request for you to haul its garbage."
+  "needs": "a town notice board and a landfill",
+  "how": "Pick up a load at a town notice board. Bury it by hand in a landfill and return to that town’s board for payment."
  },
  "waste_management.litter_pick": {
   "needs": "",
@@ -4746,7 +4746,7 @@
  },
  "waste_management.stink_bomb": {
   "needs": "a stack of garbage",
-  "how": "Throw a stack of garbage; mobs flee from where it lands."
+  "how": "Use a full stack of garbage in the air to throw it. Mobs flee the landing spot."
  },
  "watchkeeping.alarm_line": {
   "needs": "string and a bell",
@@ -6185,8 +6185,8 @@
   "how": "Alt + Use · Sort metal, fuel and compost into piles."
  },
  "waste_management.compost": {
-  "needs": "scraps (anything a composter takes)",
-  "how": "Use scraps on coarse dirt, rooted dirt or a worn path."
+  "needs": "rot or a compostable item",
+  "how": "Use scraps or rot on coarse dirt, rooted dirt or a worn path to make soil."
  },
  "watchkeeping.sound_off": {
   "needs": "night watch",

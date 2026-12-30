@@ -273,12 +273,36 @@ final class FieldObjects {
         for(ItemEntity i:near(c.p,ItemEntity.class,6)) if(!i.hasPickUpDelay() && c.p.hasLineOfSight(i)) push(i,c.b.above().getCenter().subtract(i.position()).scale(.15));
         return true;
     }
+    static int bin(ItemStack stack) {
+        if (stack.is(net.neoforged.neoforge.common.Tags.Items.INGOTS)
+                || stack.is(net.neoforged.neoforge.common.Tags.Items.NUGGETS)
+                || stack.is(net.neoforged.neoforge.common.Tags.Items.RAW_MATERIALS)
+                || stack.is(Items.IRON_BARS) || stack.is(Items.CHAIN)) return 0;
+        if (stack.has(DataComponents.FOOD) || stack.is(com.cybersicilian.exile_core.food.ExileFood.ROT.get())
+                || ComposterBlock.COMPOSTABLES.containsKey(stack.getItem())) return -1;
+        if (stack.getBurnTime(null)>0 || stack.is(com.cybersicilian.exile_core.garbage.GarbageRegistry.GARBAGE_ITEM.get())) return 1;
+        return 2;
+    }
+
     static boolean sort(PerkAction c) {
-        for(ItemEntity i:near(c.p,ItemEntity.class,5)) if(!i.hasPickUpDelay() && c.p.hasLineOfSight(i)) {
-            ItemStack s=i.getItem();
-            int lane=s.has(DataComponents.FOOD)?-1:s.getBurnTime(null)>0?1:0;
-            push(i,c.b.above().getCenter().add(2*lane,0,0).subtract(i.position()).scale(.18));
-        } return true;
+        boolean moved=false;
+        for (ItemEntity item:near(c.p,ItemEntity.class,5)) {
+            if (item.hasPickUpDelay() || !c.p.hasLineOfSight(item) || !allowed(c.p,item.blockPosition())
+                    || item.getTarget()!=null && !item.getTarget().equals(c.p.getUUID())
+                    || item.getOwner()!=null && item.getOwner()!=c.p) continue;
+            int lane=bin(item.getItem());
+            if (lane==2) continue;
+            var dest=c.b.above().offset(lane*2,0,0);
+            if (!allowed(c.p,dest) || !c.l.isEmptyBlock(dest)
+                    || !c.l.getBlockState(dest.below()).isFaceSturdy(c.l,dest.below(),Direction.UP)) continue;
+            var delta=dest.getBottomCenter().add(0,.1,0).subtract(item.position());
+            if (!c.l.noCollision(item,item.getBoundingBox().expandTowards(delta))) continue;
+            item.setPos(item.position().add(delta));
+            item.setDeltaMovement(Vec3.ZERO);
+            item.hurtMarked=true;
+            moved=true;
+        }
+        return moved;
     }
     static boolean straighten(PerkAction c) {
         if(c.target instanceof ItemFrame frame && allowed(c.p,frame.blockPosition())) { frame.setRotation(0); return true; }

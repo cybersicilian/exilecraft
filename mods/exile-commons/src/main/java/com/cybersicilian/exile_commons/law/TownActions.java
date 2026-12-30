@@ -18,7 +18,10 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 
 final class TownActions implements FieldSociety.Town {
-    static void init() { FieldSociety.host=new TownActions(); }
+    static void init() {
+        FieldSociety.host=new TownActions();
+        TownWaste.init();
+    }
     @Override public boolean cellWall(ServerPlayer p, BlockPos wall) {
         var s=WatchData.get(p.server).sentence(Characters.id(p)).orElse(null);
         return s!=null && p.level().dimension().location().toString().equals(s.dimension)

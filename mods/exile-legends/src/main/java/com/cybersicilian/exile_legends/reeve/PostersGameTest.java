@@ -70,6 +70,11 @@ public final class PostersGameTest {
     @GameTest(template = "empty")
     public static void aCrouchedReadDoesNotCommitGoods(GameTestHelper h) {
         for (boolean old : new boolean[] {false, true}) {
+            for (boolean ready : new boolean[]{false,true}) {
+                String haul=com.cybersicilian.exile_commons.world.TownWaste.HAUL;
+                h.assertTrue(NoticePayloads.transfer(haul,ready,false,old), "primary action collects the load or its pay");
+                h.assertFalse(NoticePayloads.transfer(haul,ready,true,old), "inspection must not collect anything");
+            }
             h.assertTrue(NoticePayloads.transfer("errand|id|route", false, false, old), "shipment use loads goods");
             h.assertFalse(NoticePayloads.transfer("errand|id|route", false, true, old), "inspection withdrew cargo");
             h.assertTrue(NoticePayloads.transfer("build|id", true, false, old), "sale of a funded load");

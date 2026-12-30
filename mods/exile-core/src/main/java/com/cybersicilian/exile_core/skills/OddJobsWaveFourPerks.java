@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -68,9 +67,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       sit/heel/fetch on sneak-pat; pat any animal bare-handed to read its food wish via {@link Cue}.</li>
  *   <li><b>Plundering — Trophy &amp; Dread Name</b> ({@code plundering.trophy}, {@code plundering.dread_name}): built
  *       in Exile Legends on its raid leaders' camps ({@code raids/CampCrimes}, #1553), not here.</li>
- *   <li><b>Waste Management — Garbage Day &amp; Landlord</b> ({@code waste_management.garbage_day},
- *       {@code waste_management.landlord}): weekly town landfill deliveries pay a coin; sneak-haul town junk into a
- *       composter near villagers for pay.</li>
+ *   <li><b>Garbage Day and Landlord</b> use the town board, treasury and physical landfill in TownWaste.</li>
  *   <li><b>Hats — Thinking Cap, Hats Off &amp; Mad Hatter</b> ({@code hats.thinking_cap}, {@code hats.hats_off},
  *       {@code hats.mad_hatter}): first craft of the day in a new hat spares an ingredient; gift a hat to a villager for
  *       standing; once a day pull a worn hat and small surprise out of thin air.</li>
@@ -94,7 +91,7 @@ public final class OddJobsWaveFourPerks {
             MAD_HATTER = "hats.mad_hatter";
 
     static final String GRAVE_CLEAR_KEY = "exile_grave_clear_until", PLUNDER_COUNT_KEY = "exile_plunder_count",
-            GARBAGE_WEEK_KEY = "exile_garbage_week", THINK_DAY_KEY = "exile_think_hat_day",
+            THINK_DAY_KEY = "exile_think_hat_day",
             CRAFTED_HATS_KEY = "exile_crafted_hats", WORN_HATS_KEY = "exile_worn_hats",
             MAD_HAT_DAY_KEY = "exile_mad_hat_day", TALL_TALES_DAY_KEY = "exile_tall_tales_day",
             PET_TRICK_KEY = "exile_pet_trick";
@@ -114,7 +111,7 @@ public final class OddJobsWaveFourPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onTick);
     }
 
-    /** Shaped Charge (sneak-flint&steel on TNT) and Landlord (sneak-haul junk into composter near villagers). */
+    /** Shaped Charge (sneak-flint&steel on TNT). */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -143,22 +140,6 @@ public final class OddJobsWaveFourPerks {
             return;
         }
 
-        // 2. Waste Management: Landlord (haul town junk into a composter/cauldron near a villager)
-        if ((state.is(Blocks.COMPOSTER) || state.is(Blocks.CAULDRON)) && isTownJunk(held)
-                && ExileSkills.has(p, LANDLORD)) {
-            List<AbstractVillager> folk = level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(24));
-            if (folk.isEmpty()) return;
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            int take = Math.min(16, held.getCount());
-            if (!p.getAbilities().instabuild) held.shrink(take);
-            garbagePay(p, take);
-            ItemStack pay = new ItemStack(take >= 8 ? Items.IRON_NUGGET : Items.GOLD_NUGGET, Math.max(1, take / 4));
-            if (!p.getInventory().add(pay)) p.drop(pay, false);
-            level.playSound(null, pos, SoundEvents.COMPOSTER_FILL_SUCCESS, SoundSource.BLOCKS, 0.9F, 1.1F);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.require("waste_management"), 3.0, "landlord:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
-        }
     }
 
     /** Mad Hatter: once a day, sneak-use an empty hand in air while bareheaded to pull a worn hat + surprise out of thin air. */
@@ -324,7 +305,7 @@ public final class OddJobsWaveFourPerks {
         }
     }
 
-    /** Slow player tick: Vision Quest, Dread Name, Garbage Day, and remembering worn hats for Mad Hatter. */
+    /** Slow player tick: Vision Quest, Dread Name and remembering worn hats for Mad Hatter. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 100 != 41 || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
@@ -343,27 +324,6 @@ public final class OddJobsWaveFourPerks {
         // 3. Plundering's Dread Name is Exile Legends': a force plundered three times leaves its camp empty when
         //    the plunderer finds it (raids/CampCrimes, #1553).
 
-        // 4. Waste Management: Garbage Day (once per week near a composter + villagers, receive compost & coin)
-        if (ExileSkills.has(p, GARBAGE_DAY)) {
-            long week = (level.getDayTime() / 24000L) / 7L;
-            if (!data.contains(GARBAGE_WEEK_KEY) || data.getLong(GARBAGE_WEEK_KEY) < week) {
-                List<AbstractVillager> nearFolk = level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16));
-                if (!nearFolk.isEmpty() && hasComposterNear(level, p.blockPosition())) {
-                    data.putLong(GARBAGE_WEEK_KEY, week);
-                    garbagePay(p, 16);
-                    ItemStack tip = new ItemStack(Items.GOLD_NUGGET, 4);
-                    if (!p.getInventory().add(tip)) p.drop(tip, false);
-                    level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_TRADE, SoundSource.NEUTRAL, 0.8F, 1.0F);
-                    ExileXp.awardFirst(p, Skill.require("waste_management"), 5.0, "garbage_day");
-                }
-            }
-        }
-    }
-
-    private static void garbagePay(ServerPlayer p, int pieces) {
-        double bonus = ExileSkills.bonus(p, "waste_management.coin_garbage_requests");
-        if (bonus > 0 && !p.getAbilities().instabuild)
-            com.cybersicilian.exile_core.purse.Purse.add(p, SkillGains.whole(pieces * bonus, p.getRandom().nextDouble()));
     }
 
     /** Only grant the epiphany once the atlas has found an unvisited destination. */
@@ -373,11 +333,6 @@ public final class OddJobsWaveFourPerks {
         p.addEffect(new MobEffectInstance(MobEffects.LUCK, 1200, 0, true, false));
         level.playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.9F, 1.2F);
         ExileXp.awardFirst(p, Skill.require("fasting"), 6.0, "vision_quest");
-    }
-
-    static boolean isTownJunk(ItemStack stack) {
-        return !stack.isEmpty() && (stack.is(Items.ROTTEN_FLESH) || stack.is(Items.POISONOUS_POTATO)
-                || stack.is(Items.DIRT) || stack.is(Items.COBBLESTONE) || stack.is(Items.GRAVEL) || stack.is(Items.STICK));
     }
 
     static boolean isHat(ItemStack stack) {
@@ -411,12 +366,5 @@ public final class OddJobsWaveFourPerks {
         return best;
     }
 
-    private static boolean hasComposterNear(ServerLevel level, BlockPos center) {
-        for (BlockPos probe : BlockPos.betweenClosed(center.offset(-6, -2, -6), center.offset(6, 2, 6))) {
-            if (level.isLoaded(probe) && (level.getBlockState(probe).is(Blocks.COMPOSTER) || level.getBlockState(probe).is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN))) {
-                return true;
-            }
-        }
-        return false;
-    }
+
 }

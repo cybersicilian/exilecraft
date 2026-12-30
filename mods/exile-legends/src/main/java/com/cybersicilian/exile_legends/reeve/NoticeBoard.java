@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.world.BuildAsks;
 import com.cybersicilian.exile_commons.world.ErrandBoard;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownBook;
+import com.cybersicilian.exile_commons.world.TownWaste;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
@@ -86,6 +87,10 @@ public final class NoticeBoard {
             if(ReeveRules.hasReeve(town.settlement)) GreatHunts.pick(level, pos, player, town, id);
         } else if (id.startsWith(LairAsks.PREFIX)) {
             LairAsks.pick(level, pos, player, town, id, false);
+        } else if (id.equals(TownWaste.HAUL)) {
+            if (!deliver) return;
+            if (TownWaste.take(player, town)) Cue.took(level, pos);
+            else Cue.no(player,pos,Why.MISSING);
         } else if (id.startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
             if (!deliver && ErrandBoard.shipment(id)) return; // a review never withdraws the cargo
             if (ErrandBoard.take(player, town, id)) Cue.took(level, pos);
@@ -138,6 +143,16 @@ public final class NoticeBoard {
             all.addAll(Bounties.posters(level, s, player, today, shift));
             all.addAll(GreatHunts.posters(level, town, player));   // one per monster, by act (#1472)
         }
+        var load=TownWaste.request(player,town);
+        if (load!=null) {
+            var icon=new ItemStack(com.cybersicilian.exile_core.garbage.GarbageRegistry.GARBAGE_ITEM.get());
+            boolean ready=load.remaining()==0;
+            String text=ready ? "Return here to collect your pay." : "Bury "+load.remaining()+" garbage in a landfill by hand, then return here.";
+            String action=ready ? "Collect Payment" : load.taken() ? "Haul in Progress" : "Pick Up Garbage";
+            all.add(new Poster(TownWaste.HAUL,Poster.Kind.ERRAND,Component.literal("Garbage Haul"),
+                    Component.literal(text),Component.literal(s.name),Component.literal(action),icon,ItemStack.EMPTY,
+                    "",load.remaining(),load.price(),1,load.taken(),ready));
+        }
         for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) all.add(errand(p));
         List<BuildAsks.Posting> orders = BuildAsks.postings(player, town);
         for (BuildAsks.Posting p : orders) all.add(build(town, p));
@@ -147,8 +162,8 @@ public final class NoticeBoard {
         }
         all.addAll(TownNotices.of(server, town));
         all.sort(Comparator.comparing(Poster::kind));   // stable: each sort keeps its own order
-        List<Poster> out = new ArrayList<>(all.stream().filter(Poster::taken).toList());
-        all.removeIf(Poster::taken);
+        List<Poster> out = new ArrayList<>(all.stream().filter(p -> p.taken() || TownWaste.HAUL.equals(p.id())).toList());
+        all.removeIf(p -> p.taken() || TownWaste.HAUL.equals(p.id()));
         out.addAll(Spread.of(all, Poster::kind, NoticePayloads.MOST, Math.max(0, NoticePayloads.MOST - out.size())));
         // Crouching remains a free review on the rack and the wall.
         for (BuildAsks.Posting p : orders) {
@@ -175,7 +190,8 @@ public final class NoticeBoard {
         if (visible.size() > NoticePayloads.MOST) return;
         if (visible.size() == NoticePayloads.MOST) {
             int drop = visible.size() - 1;
-            while (drop >= 0 && (visible.get(drop).taken() || visible.get(drop).kind() == Poster.Kind.BUILD)) drop--;
+            while (drop >= 0 && (visible.get(drop).taken() || visible.get(drop).kind() == Poster.Kind.BUILD
+                    || TownWaste.HAUL.equals(visible.get(drop).id()))) drop--;
             if (drop < 0) return;
             visible.remove(drop);
             if (drop < order) order--;

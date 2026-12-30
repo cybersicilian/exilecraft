@@ -306,10 +306,10 @@ public final class HandVerbPerks {
             done = true;
         } else if (chisel(held) && DRESSED.containsKey(state.getBlock()) && ExileSkills.has(p, DRESS_STONE)) {
             done = dress(p, level, pos, state, held);
-        } else if (ComposterBlock.COMPOSTABLES.containsKey(held.getItem()) && ExileSkills.has(p, COMPOST)
+        } else if ((ComposterBlock.COMPOSTABLES.containsKey(held.getItem()) || held.is(com.cybersicilian.exile_core.food.ExileFood.ROT.get()))
+                && ExileSkills.has(p, COMPOST)
                 && (state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT) || state.is(Blocks.DIRT_PATH))) {
-            compost(p, level, pos, held);
-            done = true;
+            done = compost(p, level, pos, held);
         }
         if (done) ok(e);
     }
@@ -461,18 +461,15 @@ public final class HandVerbPerks {
         return true;
     }
 
-    /** Compost: one scrap buried; as often as a composter would take it, the ground turns to plain soil. */
-    private static void compost(ServerPlayer p, ServerLevel level, BlockPos pos, ItemStack scrap) {
-        float chance = ComposterBlock.COMPOSTABLES.getFloat(scrap.getItem());
+    /** Do not spend the scrap unless the worn ground became soil. */
+    private static boolean compost(ServerPlayer p, ServerLevel level, BlockPos pos, ItemStack scrap) {
+        if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)
+                || !level.setBlock(pos, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL)) return false;
         if (!p.getAbilities().instabuild) scrap.shrink(1);
-        level.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
-        if (level.random.nextFloat() < chance) {
-            level.setBlock(pos, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.COMPOSTER_FILL_SUCCESS, SoundSource.BLOCKS, 0.7f, 1.0f);
-            ExileXp.awardFirst(p, Skill.named("waste_management"), 3.0, "compost");
-        } else {
-            level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7f, 1.0f);
-        }
+        level.sendParticles(ParticleTypes.COMPOSTER, pos.getX()+.5, pos.getY()+1., pos.getZ()+.5, 6,.3,.1,.3,.01);
+        level.playSound(null,pos,SoundEvents.COMPOSTER_FILL_SUCCESS,SoundSource.BLOCKS,.7f,1f);
+        ExileXp.awardFirst(p,Skill.named("waste_management"),3.0,"compost");
+        return true;
     }
 
     // ---- Eating ----------------------------------------------------------------------------------------------
