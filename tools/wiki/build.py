@@ -45,6 +45,7 @@ sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]
 import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -2685,7 +2686,7 @@ def autolink(html_text: str, titles_re, self_key: str, linked: set, *, player: b
             # A ring of bells or a gift still present in a chest need not name an item.
             if player and " " not in m[0] and m[0].islower():
                 return m[0]
-            k = TITLE_MAP.get(m.group(0).lower())
+            k = title_target(m[0], self_key, player)
             if not k or k == self_key or k in linked:
                 return m.group(0)
             linked.add(k)
@@ -2694,19 +2695,34 @@ def autolink(html_text: str, titles_re, self_key: str, linked: set, *, player: b
     return "".join(parts)
 
 
-TITLE_MAP: dict[str, str] = {}
+TITLE_MAP: dict[str, list[str]] = {}
+
+
+def title_target(text: str, source: str, player: bool) -> str | None:
+    """Keep the established subject for mixed titles. Resolve namesake biomes in the source world."""
+    choices = TITLE_MAP.get(text.lower(), [])
+    if not choices:
+        return None
+    if not player or len(choices) == 1:
+        return choices[0]
+    places = [W.pages[k] for k in choices]
+    if any(p["k"] != "biome" or p.get("sub") for p in places):
+        return choices[0]  # e.g. the Naturalist skill and mod, or The End dimension and biome
+    mod = W.pages.get(source, {}).get("m")
+    return min(places, key=lambda p: (not mod or p.get("m") != mod, p.get("m") != "minecraft", p["slug"]))["key"]
 
 
 def build_title_re():
+    TITLE_MAP.clear()
     for k, p in W.pages.items():
         t = p["t"]
         if len(t) < 4 or p["k"] in ("perk", "feat") or t.lower() in ("none", "fire", "water", "stone", "wood", "oven"):
             continue
         if p["k"] in ("item", "block") and ns_of(p.get("id", "x:y")) == "minecraft" and not p.get("rc") and not p.get("food"):
             continue
-        TITLE_MAP.setdefault(t.lower(), k)
+        TITLE_MAP.setdefault(t.lower(), []).append(k)
         if t.lower().startswith("the "):
-            TITLE_MAP.setdefault(t.lower()[4:], k)
+            TITLE_MAP.setdefault(t.lower()[4:], []).append(k)
     alts = sorted(TITLE_MAP, key=len, reverse=True)
     if not alts:
         return re.compile(r"(?!x)x")
@@ -2874,13 +2890,13 @@ def build_navs() -> dict:
         for p in W.pages.values():
             if pred(p):
                 g[group(p)].append(p)
-        return [[k, [[x["slug"], x["t"]] for x in sorted(v, key=lambda x: (x.get("a") if x.get("a") is not None else 99, x["t"]))]]
+        return [[k, [[x["slug"], x["t"]] for x in sorted(v, key=lambda x: (x.get("a") if x.get("a") is not None else 99, x["t"], x["slug"]))]]
                 for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))]
     def act_label(p):
         return f"Act {p['a']}" if p.get("a") is not None else "Unplaced"
     def act_sort(groups):
         return sorted(groups, key=lambda g: (int(g[0].split()[1]) if g[0].startswith("Act ") else 99))
-    navs["bosses"] = {"t": "Bosses", "g": [["Ladder", [[p["slug"], p["t"]] for p in sorted((p for p in W.pages.values() if p["k"] == "boss"), key=lambda p: (p.get("order") or 50, p["t"]))]]]}
+    navs["bosses"] = {"t": "Bosses", "g": [["Ladder", [[p["slug"], p["t"]] for p in sorted((p for p in W.pages.values() if p["k"] == "boss"), key=lambda p: (p.get("order") or 50, p["t"], p["slug"]))]]]}
     navs["skills"] = {"t": "Skills", "g": by(lambda p: p["k"] == "skill", lambda p: p.get("sub", ""))}
     navs["potions"] = {"t": "Alchemy", "g": by(lambda p: p["k"] in ("potion", "ingredient"), lambda p: (p.get("sub") or "Brew") + ("s" if p["k"] == "potion" and not (p.get("sub") or "").endswith("s") else "") if p["k"] == "potion" else "Ingredients")}
     navs["npcs"] = {"t": "Town folk", "g": by(lambda p: p["k"] == "npc", lambda p: MODS.get(p.get("m", ""), {}).get("name", "Town folk"))}
@@ -2901,7 +2917,7 @@ def build_navs() -> dict:
             g = defaultdict(list)
             for p in mem:
                 g[TYPE_LABEL[p["k"]]].append([p["slug"], p["t"]])
-            navs["mod-" + ns] = {"t": m["name"], "g": [[k, sorted(v, key=lambda x: x[1])] for k, v in sorted(g.items())]}
+            navs["mod-" + ns] = {"t": m["name"], "g": [[k, sorted(v, key=lambda x: (x[1], x[0]))] for k, v in sorted(g.items())]}
     return navs
 
 
@@ -3102,10 +3118,28 @@ def element_table(pages: list[dict], doc: Doc, makeups: dict[str, list[str]]) ->
     return out
 
 
-# Each ore block's mineral and formula ("Hematite Fe₂O₃"), from makeup.json's minerals map: tooltips and ore pages.
-MINERALS: dict[str, str] = json.loads((HERE / "makeup.json").read_text(encoding="utf-8")).get("minerals", {})
-# Each chemical's formula ("KNO₃"), from makeup.json's formulas map: the tooltip line under its name, and its makeup.
-FORMULAS: dict[str, str] = json.loads((HERE / "makeup.json").read_text(encoding="utf-8")).get("formulas", {})
+@dataclass(frozen=True)
+class Chemistry:
+    by_item: dict[str, list[str]]
+    minerals: dict[str, str]
+    formulas: dict[str, str]
+
+
+def chemistry(pages: list[dict], *, authoring: bool) -> Chemistry:
+    """Published item facts come from the same two files as MakeupData.loadBuiltIn."""
+    from player_tables import CORE, read, resources
+    if authoring:
+        rules = read(HERE / "makeup.json")
+        items = item_makeups(pages)
+        formulas = rules.get("formulas", {})
+        items.update({i: formula_elements(f) for i, f in formulas.items() if i in items})
+        return Chemistry(items, rules.get("minerals", {}), formulas)
+
+    table = read(resources("exile_core") / "assets/exile_core/makeup.json")
+    parts = read(CORE / "makeup/compounds.json")
+    compounds = {key: c["elements"] for key, c in parts["compounds"].items()}
+    items = MK.merge_compounds(table["items"], compounds, parts["items"])
+    return Chemistry(items, table["minerals"], table["formulas"])
 
 
 def formula_elements(formula: str) -> list[str]:
@@ -3113,14 +3147,20 @@ def formula_elements(formula: str) -> list[str]:
     return list(dict.fromkeys(re.findall(r"[A-Z][a-z]?", formula)))
 
 
-def makeup_file(makeups: dict[str, list[str]], elements: list[dict]) -> dict:
-    """The makeup data Exile Core's tooltips read (assets/exile_core/makeup.json): items in the pack's namespaces."""
+def makeup_file(source: Chemistry, elements: list[dict], *, displayed: set[str]) -> dict:
+    """Include displayed IDs even when a built-in mod has no separate jar or index page."""
     keep = W.jar_ns | set(MODS) | {"minecraft"}
-    return {"_about": "Generated by tools/wiki/build.py --makeup-out from tools/wiki/makeup.json; do not edit.",
+
+    def included(item: str) -> bool:
+        return item in displayed or ns_of(item) in keep
+
+    about = ("Item elements from Exile Core's built-in element and compound tables." if displayed else
+             "Generated by tools/wiki/build.py --makeup-out from tools/wiki/makeup.json; do not edit.")
+    return {"_about": about,
             "elements": {e["y"]: {"name": e["n"], "color": e["col"], **({"act": e["a"]} if e.get("a") is not None else {})} for e in elements},
-            "items": {i: " ".join(m) for i, m in sorted(makeups.items()) if ns_of(i) in keep},
-            "minerals": {i: m for i, m in sorted(MINERALS.items()) if ns_of(i) in keep},
-            "formulas": {i: f for i, f in sorted(FORMULAS.items()) if ns_of(i) in keep}}
+            "items": {i: " ".join(m) for i, m in sorted(source.by_item.items()) if included(i)},
+            "minerals": {i: m for i, m in sorted(source.minerals.items()) if included(i)},
+            "formulas": {i: f for i, f in sorted(source.formulas.items()) if included(i)}}
 
 
 def main() -> int:
@@ -3176,20 +3216,22 @@ def main() -> int:
     finalize(doc, bool(a.vanilla), a.reference)
     data = export(a.reference)
     data["guides"] = guides(doc, a.reference)
-    makeups = item_makeups(data["pages"])
-    makeups.update({i: formula_elements(f) for i, f in FORMULAS.items() if i in makeups})  # a formula is the makeup, exactly
+    authoring = a.reference or bool(a.makeup_out)
+    source = chemistry(data["pages"], authoring=authoring)
+    makeups = source.by_item
     data["elements"] = element_table(data["pages"], doc, makeups)
     for p in data["pages"]:
         if p.get("id") in makeups and is_thing(p):
             p["mk"] = " ".join(makeups[p["id"]])
-        if p.get("id") in FORMULAS and is_thing(p):
-            p["fm"] = FORMULAS[p["id"]]
+        if p.get("id") in source.formulas and is_thing(p):
+            p["fm"] = source.formulas[p["id"]]
         if p["k"] in ITEM_KINDS:  # an ore's mineral; a material page lists each of its ores' (Iron: hematite, magnetite)
-            ores = [(t, MINERALS[i]) for i, t, *_ in [(p.get("id"), p.get("t"))] + (p.get("var") or []) if i in MINERALS]
+            ores = [(t, source.minerals[i]) for i, t, *_ in [(p.get("id"), p.get("t"))] + (p.get("var") or []) if i in source.minerals]
             if ores:
                 one = {m for _, m in ores}
                 p["min"] = one.pop() if len(one) == 1 else "; ".join(dict.fromkeys(f"{t}: {m}" for t, m in ores))
-    mk_file = makeup_file(makeups, data["elements"])
+    displayed = set() if authoring else {p["id"] for p in data["pages"] if p.get("id") and is_thing(p)}
+    mk_file = makeup_file(source, data["elements"], displayed=displayed)
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla), "reference": bool(a.reference)}

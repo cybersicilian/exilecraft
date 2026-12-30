@@ -52,12 +52,12 @@ def tag_name(tag: str) -> str:
     return (" ".join(p[1:]) + " " + p[0] if len(p) > 1 else p[0]).replace("_", " ")
 
 
-def order_key(p: Page) -> str:
-    return p["t"].casefold().removeprefix("the ")
+def order_key(p: Page) -> tuple[str, str]:
+    return p["t"].casefold().removeprefix("the "), p["s"]
 
 
 def initial(p: Page) -> str:
-    letter = order_key(p)[:1]
+    letter = order_key(p)[0][:1]
     return letter.upper() if "a" <= letter <= "z" else "other"
 
 
