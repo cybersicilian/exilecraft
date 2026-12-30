@@ -18,7 +18,8 @@ import java.util.function.Predicate;
  */
 record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materials,
                       Map<String, Rig> machines, Map<String, Rig> signatures, Map<String, Rig> hosts, Rig fallback,
-                      RackSpec<InstrumentRack.Dial> rack, RackSpec<ControlRack.Switch> controls) {
+                      RackSpec<InstrumentRack.Dial> rack, RackSpec<ControlRack.Switch> controls, SurfaceBook world,
+                      EraKit craft, StudyBook studies) {
     static final int WIDTH = 528, HEIGHT = 330;
 
     enum Kind { LAMP, LEVER, SELECTOR, TOGGLE, BUTTON, NEEDLE, CHART, ENGINE, CRANK,
@@ -79,7 +80,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
 
     /** Parse as a single unit. Never install a half-applied pack. */
     static InstrumentBook parse(JsonObject root, Map<String, JsonObject> assemblies, Predicate<String> soundExists) {
-        fields(root, "version", "materials", "layouts", "instruments", "controls");
+        fields(root, "version", "materials", "layouts", "instruments", "controls", "world", "studies", "workmanship");
         check(integer(root, "version", 1, 1) == 1, "version");
         Map<String, Material> materials = new HashMap<>();
         object(root, "materials").entrySet().forEach(e -> {
@@ -110,7 +111,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
             try {
                 var d = entry.getValue();
                 fields(d, "machines", "signatures", "hosts", "material", "layout", "face", "clock", "linkage", "source", "reverse",
-                        "firebox", "speed", "period", "reach", "layers", "instruments", "controls");
+                        "firebox", "speed", "period", "reach", "layers", "instruments", "controls", "workmanship", "studies");
                 String material = text(d, "material", "era"), layout = text(d, "layout", "standard");
                 check(layouts.containsKey(layout), "Unknown layout " + layout);
                 check(material.equals("era") || materials.containsKey(material), "Unknown material " + material);
@@ -159,7 +160,8 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
         check(fallback != null, "No default machine");
         return new InstrumentBook(Map.copyOf(layouts), Map.copyOf(materials), Map.copyOf(machines),
                 Map.copyOf(signatures), Map.copyOf(hosts), fallback, InstrumentRack.parse(root,assemblies,materials,soundExists),
-                ControlRack.parse(root,assemblies,materials,soundExists));
+                ControlRack.parse(root,assemblies,materials,soundExists),SurfaceBook.parse(root),
+                EraKit.parse(root,assemblies,materials),StudyBook.parse(root,assemblies));
     }
 
     /** A derived layout may patch named parts of a concrete layout, with no recursive inheritance. */

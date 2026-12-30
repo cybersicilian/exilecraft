@@ -10,22 +10,22 @@ import static java.lang.Math.*;
 final class RegulatorArt {
     private RegulatorArt() {}
 
-    static void draw(CabinetInk ink,SwitchMotion h,int axis,int requested) {
+    static void draw(InstrumentCanvas ink,SwitchMotion h,int axis,int requested) {
         var b=h.binding;
         var t=b.spec().travel();
         double position=seat(h,0), push=h.push();
-        double pending=axis<0?-1:t.initial()+b.position(axis,requested)*t.reach();
+        double pending=axis<0?-1:clamp(t.initial()+b.position(axis,requested)*t.reach(),0,1);
         switch(b.spec().shape()) {
             case SELECTOR -> {
                 int n=b.main().max();
-                double x=50,y=38.5;
+                double x=50,y=37.2;
                 if (n<=6) for(int j=0;j<=n;j++) {
                     double a=toRadians(-150+120*b.position(0,j));
                     ink.die(CROWN,x+27*cos(a)-3.36,y+26*sin(a)-3.36,6.72,6.72);
                     String label=switch(j) { case 0 -> "I"; case 1 -> "II"; case 2 -> "III"; default -> Integer.toString(j+1); };
-                    ink.text(label,x+37*cos(a),y+33.4*sin(a),11,6.85,CREAM);
+                    ink.text(label,x+37*cos(a),y+32.3*sin(a),11,6.85,CREAM);
                 } else ticks(ink,x,y,27,-150,120,min(n,28),4,CREAM);
-                rotate(ink,KNOB,x,y+push,44,44,-60+120*position+push*2.5);
+                rotate(ink,KNOB,x,y+.47*push,43,43,-60+120*position+push*2.5);
             }
             case FINE_TUNE -> {
                 ticks(ink,50,30,29,135,270,40,4,CREAM);
@@ -59,7 +59,7 @@ final class RegulatorArt {
                         double dy=16*signum(b.main().value()-h.previous());
                         ink.text(before,x,29.95-dy*roll,w*.61,10.4,CREAM);
                         ink.text(after,x,29.95+dy*(1-roll),w*.61,10.4,CREAM);
-                        ink.g.disableScissor();
+                        ink.unclip();
                     } else ink.text(after,x,29.95+offset,w*.61,10.4,CREAM);
                     divisor*=10;
                 }
@@ -71,7 +71,8 @@ final class RegulatorArt {
                 ink.die(ARM,44.3,10,11.4,41);
                 ink.pop();
                 double x=50+34*sin(toRadians(a)),y=51-34*cos(toRadians(a));
-                ink.die(HANDLE,x-16,y-6+push,32,12);
+                ink.mounted(HANDLE,x-15.3,y-6+push,30.6,12,14-push);
+                ink.elevation(7.9);
                 ink.die(InstrumentSprite.HUB,41,42,18,18);
                 if (pending>=0) mark(ink,50,51,-73+146*pending,34);
             }
@@ -83,7 +84,7 @@ final class RegulatorArt {
                 double x=10+80*position;
                 ink.tile(12,32,max(0,x-12),4,0xffff9e20);
                 ink.tile(12,33,max(0,x-12),1,0xffffe7a6);
-                ink.die(THUMB,x-10,23+push,20,22);
+                ink.mounted(THUMB,x-9.7,23+push,19.4,22,13-push);
                 if (pending>=0) ink.die(MARKER,5.5+80*pending,43);
             }
             case LIMITS -> {
@@ -92,8 +93,8 @@ final class RegulatorArt {
                 ink.tile(lo,28.3,hi-lo,3.4,0xffffad1f);
                 ink.tile(lo,29.3,hi-lo,.97,0xfffff5ad);
                 for(int j=0;j<=20;j++) ink.tile(10+4*j,20-(j%5==0?6:3),.72,j%5==0?6:3,0xfffce2ab);
-                ink.die(LOW,lo-10,6+(h.active()==0?push:0),20,20);
-                ink.die(HIGH,hi-10,34-(h.active()==1?push:0),20,20);
+                ink.mounted(LOW,lo-9.8,6+(h.active()==0?push:0),19.6,20,10);
+                ink.mounted(HIGH,hi-9.8,34-(h.active()==1?push:0),19.6,20,10);
                 if (pending>=0) ink.tile(9.45+80*pending,23,1.1,14,0xfffff5c6);
             }
             case MIXTURE -> {
@@ -102,28 +103,21 @@ final class RegulatorArt {
                     ink.die(FADER,x-7,1.5);
                     for(int j=0;j<=10;j++) ink.tile(x+9,8+4.4*j,j%5==0?5:3,.67,0xffeac990);
                     double y=52-44*seat(h,i)+(h.active()==i?push:0);
-                    ink.die(i==0?BLUE:i==1?IVORY_KNOB:BRONZE,x-12.5,y-6.5);
+                    ink.mounted(i==0?BLUE:i==1?IVORY_KNOB:BRONZE,x-12.5,y-6.5,25,13,11-(h.active()==i?push:0));
                     if (axis==i) ink.tile(x-13,51.4-44*pending,26,1.2,0xfffff3b7);
                 }
             }
-            case CRANK -> {
-                double a=h.stroke()*360;
-                rotate(ink,FLYWHEEL,40,30,60,60,a);
-                ink.pivot(40,30,a);
-                ink.die(BRACE,33,23);
-                ink.die(CRANK,60,21.5+push,28,17);
-                ink.pop();
-                arc(ink,74,23,16,233,100,CREAM);
-            }
+            case CRANK -> MountedSwitches.crank(ink,h.stroke(),push);
             case PLUNGER -> {
                 double travel=sin(PI*h.stroke())*12+push*2;
                 ink.die(HOSE,4,39,92,18);
-                ink.die(ARM,45,8,10,42);
-                ink.pivot(50,33,90);
-                ink.die(SPRING,39+travel*.68,25,23-travel*.68,16);
+                // Only the piston, handle and spring move. The outlet and bolted guide stay fixed.
+                ink.mounted(ARM,45,8+travel,10,42-travel,5);
+                ink.pivot(50,29,90);
+                ink.mounted(SPRING,36+travel,21,29-travel,16,7);
                 ink.pop();
-                ink.die(PUMP,24,15+travel*.4,52,45-travel*.4);
-                ink.die(PLUNGER,20,1+travel);
+                ink.mounted(PUMP,24,15,52,45,9);
+                ink.mounted(PLUNGER,20,1+travel,60,15,13-1.5*push);
                 arrow(ink,84,31,11,90,CREAM);
             }
             case WINDER -> {
@@ -138,14 +132,14 @@ final class RegulatorArt {
             case SLIDE_GATE -> {
                 double travel=17*(1-position)-push*2;
                 ink.die(HOPPER,5,3,68,54);
-                ink.die(GATE,20+travel,40,60,14.2);
+                ink.mounted(GATE,20+travel,40,60,14.2,10-1.2*push);
                 arrow(ink,84,24,14,0,CREAM);
             }
             default -> throw new AssertionError(b.spec().shape());
         }
     }
 
-    private static void mark(CabinetInk ink,double x,double y,double angle,double radius) {
+    private static void mark(InstrumentCanvas ink,double x,double y,double angle,double radius) {
         ink.pivot(x,y,angle);
         ink.die(MARKER,x-3.72,y-radius,7.44,6.24);
         ink.pop();

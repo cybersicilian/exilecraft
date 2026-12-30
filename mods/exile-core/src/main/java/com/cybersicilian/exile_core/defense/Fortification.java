@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
 import static com.cybersicilian.exile_core.defense.FortPlan.Effect.*;
 import static com.cybersicilian.exile_core.defense.FortPlan.Job.*;
 import com.cybersicilian.exile_core.progress.Acts;
@@ -33,7 +36,8 @@ public final class Fortification {
     private Display display;
     private final List<GraveWarden> defenders=new ArrayList<>();
     void summon(Vec3 at, Mob target) { if (defenders.size()<8) defenders.add(new GraveWarden(at,target)); }
-    private String status = "Ready";
+    final FortPanel.Readings readings=new FortPanel.Readings();
+    private boolean needsFuel;
     private boolean active;
 
     public Display display() { return display; }
@@ -43,7 +47,15 @@ public final class Fortification {
     boolean online() { return active && survey!=null && survey.works(); }
     boolean commissioned() { return id!=null; }
     boolean gun() { return plan!=null && plan.fuel()==null && plan.job()!=SEISMIC; }
-    void status(String text) { status=text; }
+    void shortage(boolean empty) { needsFuel=empty; }
+
+    Optional<MachineHost> panel(TurretBlockEntity be) {
+        return id==null || plan==null ? Optional.empty()
+                : Optional.of(new FortPanel(be,plan,survey,turn,needsFuel,readings));
+    }
+    void shot(TurretBlockEntity be,long now) {
+        readings.pulse(be,Math.clamp(nextAction-now,1,Integer.MAX_VALUE));
+    }
     int radius() { return survey.range(plan.range()); }
     int interval() {
         return survey.interval(plan.interval());
@@ -95,6 +107,8 @@ public final class Fortification {
         survey=null;
         active=false;
         nextSurvey=0;
+        readings.clear();
+        needsFuel=false;
         display=null;
         if (tag.contains("motion")) {
             var sources=tag.getCompound("surfaces");
@@ -140,7 +154,8 @@ public final class Fortification {
             var fault=pos.offset(survey.firstFault());
             info=survey.missing()+" missing · repair at "+fault.toShortString();
         } else {
-            String mode=be.settings().stoodDown()?"Stand down":status;
+            String mode=be.settings().stoodDown()?"Stand down":needsFuel && plan.fuel()!=null
+                    ?"Needs "+plan.fuel().getPath().replace('_',' '):"Ready";
             var upgrades=survey.effects().stream().map(e -> e.name().toLowerCase(Locale.ROOT)).sorted().toList();
             info=mode+" · "+radius()+" blocks"+(upgrades.isEmpty()?"":" · "+String.join(", ",upgrades));
         }
@@ -185,7 +200,9 @@ public final class Fortification {
     }
 
     private void survey(TurretBlockEntity be, ServerLevel level) {
-        plan=FortPlan.get(id);
+        var current=FortPlan.get(id);
+        if (plan!=current) { readings.clear();needsFuel=false; }
+        plan=current;
         if(repairs.braced()){
             var raid=level.getRaidAt(be.getBlockPos());
             repairs.checkRaid(raid==null || raid.isOver() ? -1 : raid.getId());
@@ -200,6 +217,9 @@ public final class Fortification {
 
     private void show(TurretBlockEntity be, ServerLevel level) {
         active=!be.settings().stoodDown();
+        // Use this survey's result. The panel never scans a frame or a magazine by itself.
+        if (MachinePlates.watched(level,be.getBlockPos()))
+            panel(be).ifPresentOrElse(MachineHost::refreshPlate,()->BlockPlates.refresh(be,Optional.empty()));
         var view=survey==null || broken('!') ? null : new Display(plan.motion(),point('!'),turn,online(),plan.surfaces().get(turn));
         if (!Objects.equals(view,display)) {
             display=view;

@@ -126,18 +126,26 @@ public final class MachinePanels {
     // Client thread. Every open replaces the entire baseline before any ordered refreshes.
     private static PanelBands received;
 
-    private static final class Watch {
+    static final class Watch {
         final GlobalPos at;
         PanelBands sent;
         final SignalTrace trace = new SignalTrace();
+        final PanelKnowledge.Delivery skills = new PanelKnowledge.Delivery();
 
         Watch(GlobalPos at) { this.at = at; }
 
         void send(ServerPlayer viewer, Common common, boolean opens) {
+            send(viewer, common, opens, 0);
+        }
+
+        void send(ServerPlayer viewer, Common common, boolean opens, int sight) {
+            skills.send(viewer);
             var frame = trace.observe(common.sample());
             PanelBands current = common.forViewer(viewer).withSignals(MachinePanelCodec.signals(viewer.registryAccess(),frame));
             PanelBands changes = current.since(sent);
-            if (changes.mask() != 0 && ToClient.send(viewer, new Show(changes, opens))) sent = current;
+            if (changes.mask() == 0) return;
+            var message = new Show(changes, opens);
+            if (ToClient.send(viewer, sight == 0 ? message : new PlateSight.Frame(sight, message))) sent = current;
         }
     }
 
@@ -150,9 +158,11 @@ public final class MachinePanels {
 
     public static void init(IEventBus modBus) {
         BlockEntityHost.register(modBus);
+        PlateSight.register(modBus);
         com.cybersicilian.exile_core.multiblock.works.Works.init(modBus);   // the Ledger's Works page (#2553)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
+            PanelKnowledge.register(r);
             e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
                 if (msg.bands.mask() == 0) {
@@ -247,6 +257,7 @@ public final class MachinePanels {
     /** Opens a host's panel for {@code player} and keeps it current. */
     public static void open(ServerPlayer player, MachineHost host) {
         Watch watch = new Watch(GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
+        PlateSight.forget(player.getUUID());
         WATCHING.put(player.getUUID(), watch);
         com.cybersicilian.exile_core.multiblock.works.Works.adopt(player, host);   // a machine from before Works joins its first user's
         host.refreshPlate();
@@ -298,17 +309,29 @@ public final class MachinePanels {
         Optional<MachineHost> found = watched(player, at);
         if (found.isEmpty() || player.isSpectator() || !player.isAlive()) return;
         MachineHost host = found.get();
+        if (operate(player, host, msg)) watch.send(player, common(host), false);
+    }
+
+    static boolean openFor(UUID id) { return WATCHING.containsKey(id); }
+
+    /** Both approaches use the very same command checks. Only the owner of the stream sends a reply. */
+    static boolean operate(ServerPlayer player, MachineHost host, Act msg) {
+        if (host instanceof MachineHost.Monitor && !WHY.equals(msg.action()) && !JOB.equals(msg.action())) return false;
         // A viewer may outlive a claim change. Recheck the controller for every mutation.
         if (!WHY.equals(msg.action()) && !GHOST.equals(msg.action()) && !JOB.equals(msg.action())
-                && !player.serverLevel().mayInteract(player, host.controllerPos())) return;
+                && !player.serverLevel().mayInteract(player, host.controllerPos())) return false;
         switch (msg.action()) {
             case ADJUST -> {
                 if (host instanceof FormedHost formed && formed.machine() instanceof FormedMasterBlockEntity master)
                     master.governor().set(host.ports(),msg.arg(),msg.value());
+                else return false;
             }
-            case SETTING -> host.settings().stream().filter(d -> d.id().equals(msg.arg())
-                    && msg.value() >= 0 && msg.value() < d.options()).findFirst()
-                    .ifPresent(def -> MachineSettings.set(host, def, msg.value()));
+            case SETTING -> {
+                var option=host.settings().stream().filter(d -> d.id().equals(msg.arg())
+                        && msg.value() >= 0 && msg.value() < d.options()).findFirst();
+                if (option.isEmpty()) return false;
+                MachineSettings.set(host,option.get(),msg.value());
+            }
             case WHY -> {
                 MachinePanel.State s = host.state();
                 if (s.at() != null) Cue.want(player, s.at(), s.wanted().isEmpty() ? new ItemStack[0] : new ItemStack[] {s.wanted()});
@@ -341,16 +364,17 @@ public final class MachinePanels {
                     host.act(player, msg.action(), msg.arg(), msg.value());
             }
             case TAKE, PUT, LOCK, ORDER, CRANK -> {
-                if (permitted(host.flow(), msg)) host.act(player, msg.action(), msg.arg(), msg.value());
+                if (!permitted(host.flow(), msg)) return false;
+                host.act(player, msg.action(), msg.arg(), msg.value());
             }
-            default -> { return; }
+            default -> { return false; }
         }
         host.refreshPlate();
-        watch.send(player, common(host), false);
+        return true;
     }
 
     /** One refresh only. No viewer or list of available crew enters the shared host snapshot. */
-    private record Common(PanelBands bands, Optional<BlockPos> cell, SignalTrace.Sample sample) {
+    record Common(PanelBands bands, Optional<BlockPos> cell, SignalTrace.Sample sample) {
         PanelBands forViewer(ServerPlayer viewer) {
             if (cell.isEmpty()) return bands;
             var hands = CrewAccess.get().hands(viewer, cell.get());
@@ -358,10 +382,13 @@ public final class MachinePanels {
         }
     }
 
-    private static Common common(MachineHost h) {
-        Optional<BlockPos> cell = h.workCell();
+    private static Common common(MachineHost h) { return common(h, false); }
+
+    static Common common(MachineHost h, boolean inWorld) {
+        // The face needs no fitting search, crew list or viewer inventory. Work data still comes from the live host.
+        Optional<BlockPos> cell = inWorld ? Optional.empty() : h.workCell();
         var panel = new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
-                MachineSettings.shown(h, h.settings()), upgradeBand(h), List.of(),
+                MachineSettings.shown(h, h.settings()), inWorld ? MachinePanel.Upgrades.NONE : upgradeBand(h), List.of(),
                 cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), h.ports(), false);
         return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell, MachineSensors.observe(h,panel));
     }

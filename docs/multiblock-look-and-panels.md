@@ -182,14 +182,36 @@ glasshouse, its lantern louvres rocking. Curing chamber: a half-timbered smokeho
 
 ## Part 2 · Machine Controls
 
-Point at a dial to read its value and unit on the machine. Point at the handle to see the current setting
-and the one a click will choose. Use the plate with an empty main hand. The sliding handle switches between
-**Run** and **Hold** directly. The upper stop runs, subject to the signal rule. The lower stop holds. Use the
-rest of the plate for a closer look. Small plates keep the entire target for opening. The machine and the
-world keep running while the plate is open. Hand operations, such as pumping the bellows and tapping the
-taphole, still work at their parts.
+### Using a Cabinet in the World
 
-### Reading the Plate
+Walk up to the working face. You can see the state lamp, moving linkage and dials while passing.
+Aim at the face to see **Work**, **Dials**, **Checks** and **Tune** where the machine supports them.
+The lower strip names the part under your crosshair. A lit switch shows the last confirmed setting.
+A machine can have permission to run and still be waiting for fuel, a signal or a clear outlet.
+
+- Use an empty main hand. Hold **Alt** to magnify the face or to operate it while holding material.
+  This lets you turn the Gravel Riddle with gravel in hand. Pointing away releases the close view.
+- Use a button once. Lift a guard before pressing **Reset**. For a moving control, hold Use, move
+  your aim and release over the face. A preview is a proposed setting. Wait for the latch or lamp.
+- With **Alt** held, use the wheel over a dial or slider. Control selects larger steps where supported.
+  Crouching leaves the face alone. Keep using ordinary tools and materials at the working parts.
+- Use **Open** or a free part of the face for the full cabinet, stock, upgrades, keyboard controls and
+  narration. This leaves the job running. A Tinkers station keeps its own slots and interactions.
+- A commissioned defense post shows the last frame survey, ammo or fuel check, orders, recovery
+  and a count of actions. Walk to a reported break to repair it. Orders belong to the Command Post.
+  An empty fuel history has no readiness lamp.
+
+### Reading With Skills
+
+The shared mechanism and essential checks stay visible. Point at a device for the details your
+character understands. Observation can reveal another discipline's interpretation earlier.
+Engineering can explain reserve, losses and limits. Smithing can identify a treatment window. Alchemy
+can explain a stage or a measured stability value. Mining can describe the charge or yield.
+Logistics can identify the limiting supply, net throughput or estimated time left. A forecast is an
+estimate based on the observed rate. A stopped or unmeasured rate cannot support a depletion time.
+Players looking at the same machine can get different notes without changing its settings.
+
+### Reading the Open Cabinet
 
 The top rail carries the name, the state lamp and the reason. A triangle means working, two bars mean
 stopped, and an exclamation points to a fault. When the machine reports a known location, press the

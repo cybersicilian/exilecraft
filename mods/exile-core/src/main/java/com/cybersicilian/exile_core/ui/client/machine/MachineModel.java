@@ -168,4 +168,25 @@ final class MachineModel {
         ink.die(HALO,at.x-10,at.y-10,20,20);
         if (units<10 || fault) ink.die(fault?FAULT:SIGNAL,at.x-4.5,at.y-4.5,9,9);
     }
+
+    /** The world face cannot render itself into its own finder. Use the same projection and hit
+     * coordinates as the full model, with one tiny relief square at each part and the chosen port. */
+    void diagram(InstrumentCanvas canvas, Area box, MachinePanel panel, BlockPos target) {
+        double scale = min(box.w(), box.h()) / 100.;
+        canvas.push(box.cx() - 50 * scale, box.cy() - 50 * scale, scale, scale);
+        double size = clamp(units * .67, 2.0, 12.0);
+        int stride = max(1, ceilDiv(positions.size(), 96));
+        for (int i = 0; i < positions.size(); i += stride) {
+            var v = point(origin.offset(positions.get(i)));
+            canvas.tile(v.x - size / 2, v.y - size / 2, size, size, 0xff574837);
+            canvas.tile(v.x - size / 2, v.y - size / 2, size, 1.2, 0xffb19a70);
+        }
+        for (var port : panel.ports()) {
+            var v = point(port.at());
+            canvas.tile(v.x - 2, v.y - 2, 4, 4, 0xff7de0c5);
+        }
+        var focus = point(target);
+        canvas.box(focus.x - 6, focus.y - 6, 12, 12, 1.8, 0xffffc657);
+        canvas.pop();
+    }
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import java.util.ArrayList;
 import static com.cybersicilian.exile_core.ui.client.machine.ControlRack.Shape;
 import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 import static java.lang.Math.*;
@@ -21,6 +22,7 @@ import org.lwjgl.glfw.GLFW;
 /** The hand can test resistance and cross stops. Only a matching snapshot seats the fitting. */
 final class SwitchBoard {
     private final InstrumentMotion motion;
+    private final RackLayout.Bay bay;
     private final LongSupplier clock;
     private final Consumer<MachinePanels.Act> send;
     private final Map<String,SwitchMotion> handles=new LinkedHashMap<>();
@@ -33,7 +35,8 @@ final class SwitchBoard {
     private int ghost=-1;
     private RackLayout.Panel<SwitchMotion> panel;
 
-    SwitchBoard(InstrumentMotion motion,LongSupplier clock,Consumer<MachinePanels.Act> send) {
+    SwitchBoard(InstrumentMotion motion,LongSupplier clock,Consumer<MachinePanels.Act> send,RackLayout.Bay bay) {
+        this.bay=bay;
         this.motion=motion;
         this.clock=clock;
         this.send=send;
@@ -42,7 +45,7 @@ final class SwitchBoard {
     void observe(MachinePanel p,boolean audible) {
         var order=new LinkedHashMap<String,SwitchMotion>();
         long now=clock.getAsLong();
-        for (var spec:motion.book.controls().forRig(motion.rig.id())) {
+        for (var spec:motion.fittings) {
             var binding=SwitchBinding.resolve(spec,p);
             if (binding==null) continue;
             for (var axis:binding.axes()) {
@@ -69,12 +72,15 @@ final class SwitchBoard {
     int page() { return panel.page(); }
     boolean exists() { return !handles.isEmpty(); }
     boolean gripped() { return grip!=null; }
+    private final List<SwitchMotion> front = new ArrayList<>();
+
     private boolean visible(SwitchMotion h) {
+        if (!front.isEmpty()) return front.contains(h);
         if (panel!=null) for (var mount:panel.entries()) if (mount.value()==h) return true;
         return false;
     }
     void arrange(int requested) {
-        panel=RackLayout.arrange(List.copyOf(handles.values()),h->h.binding.spec().span(),requested);
+        panel=RackLayout.arrange(List.copyOf(handles.values()),h->h.binding.spec().span(),requested,bay);
         regions.clear();
     }
     void cancel() {
@@ -84,6 +90,7 @@ final class SwitchBoard {
         sweep=0;
     }
     void leave() {
+        front.clear();
         cancel();
         for (var h:handles.values()) h.cover(false,0);
         regions.clear();
@@ -94,29 +101,47 @@ final class SwitchBoard {
         pending.values().removeIf(r->now>=r.until());
     }
 
-    void draw(CabinetInk ink,List<Hit> hits,long now) {
+    void draw(InstrumentCanvas ink,List<Hit> hits,long now) {
+        front.clear();
         regions.clear();
         for (var entry:panel.entries()) {
-            var h=entry.value();
-            var b=h.binding;
-            var plane=RackLayout.Plane.fit(entry.tile(),b.spec().scale());
-            boolean drag=grip!=null && grip.gesture().handle()==h && ghost>=0;
-            Component line=drag?tr("switch.test",grip.gesture().channel().format().apply(ghost)):caption(h,now);
-            RackPlate.print(ink,entry.tile(),b.title(),line,drag || h.armed(now)?CabinetInk.LIT:CabinetInk.CREAM);
-            plane.enter(ink);
-            SwitchArt.draw(ink,h,drag?grip.gesture().axis():-1,ghost);
-            ink.pop();
-            for (var g:SwitchGesture.regions(h,plane)) {
-                var a=g.channel();
-                var label=b.title().copy().append(" · ").append(a.label()).append(" · ").append(a.reading());
-                var hint=hint(g,now);
-                var cell=new Cell(g.box().w(),label,hint,b.enabled()?()->tap(g,false,false):null,
-                        b.enabled() && !a.moment() && b.spec().target()<0?()->tap(g,true,false):null,
-                        b.enabled() && a.numeric()?()->tap(g,false,true):null,CabinetInput.PRINTED);
-                var hit=new Hit(g.box(),cell,null,g.sub());
-                regions.put(hit,g);
-                hits.add(hit);
-            }
+            fit(ink,hits,now,entry.value(),entry.tile());
+        }
+    }
+
+    void beginFront() {
+        front.clear();
+        regions.clear();
+    }
+
+    /** Use the actual binding even on the small front plate. A target button is not a toggle. */
+    SwitchMotion control(String key) { return handles.get(key); }
+
+    void show(InstrumentCanvas ink,List<Hit> hits,long now,SwitchMotion h,InstrumentBook.Area tile) {
+        front.add(h);
+        fit(ink,hits,now,h,tile);
+    }
+
+    private void fit(InstrumentCanvas ink,List<Hit> hits,long now,SwitchMotion h,InstrumentBook.Area tile) {
+        var b=h.binding;
+        var plane=RackLayout.Plane.fit(tile,b.spec().scale());
+        boolean drag=grip!=null && grip.gesture().handle()==h && ghost>=0;
+        Component line=drag?tr("switch.test",grip.gesture().channel().format().apply(ghost)):caption(h,now);
+        RackPlate.print(ink,tile,b.title(),line,drag || h.armed(now)?CabinetInk.LIT:CabinetInk.CREAM);
+        RackPlate.annotation(ink,tile,motion.notes.forDevice(b.spec().shape().id()));
+        plane.enter(ink);
+        SwitchArt.draw(ink,h,drag?grip.gesture().axis():-1,ghost);
+        ink.pop();
+        for (var g:SwitchGesture.regions(h,plane)) {
+            var a=g.channel();
+            var label=b.title().copy().append(" · ").append(a.label()).append(" · ").append(a.reading());
+            var hint=motion.notes.with(hint(g,now),g.shape().id());
+            var cell=new Cell(g.box().w(),label,hint,b.enabled()?()->tap(g,false,false):null,
+                    b.enabled() && !a.moment() && b.spec().target()<0?()->tap(g,true,false):null,
+                    b.enabled() && a.numeric()?()->tap(g,false,true):null,CabinetInput.PRINTED);
+            var hit=new Hit(g.box(),cell,null,g.sub());
+            regions.put(hit,g);
+            hits.add(hit);
         }
     }
 
@@ -189,6 +214,7 @@ final class SwitchBoard {
         if (!visible(h) || !h.binding.enabled() || waiting(g,now)) return;
         if (g.shape()==Shape.RESET) {
             if (!h.armed(now)) { h.cover(true,now);return; }
+            if (h.lid()<.8) return;
             h.cover(false,now);
         }
         if (a.value()==value && !a.moment() || value<0 || value>a.max()) return;

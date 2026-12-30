@@ -66,8 +66,10 @@ public final class MachinePlate {
                              MultiBufferSource buffers, @javax.annotation.Nullable MachinePanel.Kind state) {
         if (!seen(origin, plate)) return;
         var custom = PlateStyles.of(plate.era());   // an add-on's style for this era (#705)
-        if (custom.isPresent() && custom.get().draw(level, origin, plate, pose, buffers)) return;
         Minecraft mc = Minecraft.getInstance();
+        var operator=PlateOperator.target(mc,origin,plate);
+        if (operator==null && custom.isPresent() && custom.get().draw(level, origin, plate, pose, buffers)) return;
+        if (WorldCabinet.draw(level,origin,plate,pose,buffers,state,operator)) return;
         BlockPos at = origin.offset(plate.control());
         int light = LevelRenderer.getLightColor(level, at.relative(plate.face()));
         float lit = 0.35f + 0.65f * Math.max(LightTexture.block(light), LightTexture.sky(light) * skyShare(mc)) / 15f;
@@ -80,7 +82,7 @@ public final class MachinePlate {
         pose.translate(0, mount.rise(), OUT - mount.inset());
         pose.scale(mount.scale(), mount.scale(), 1f);
         pose.pushPose();
-        hardware(pose, buffers.getBuffer(RenderType.debugQuads()), plate, look, state, lit);
+        hardware(pose, buffers.getBuffer(RenderType.debugQuads()), plate, look, state!=null?state:plate.glance().state(), lit);
         gauges(pose, buffers, mc, plate.gauges(), dim(Dusk.TEXT, lit), light);
         pose.popPose();
         if (mc.screen == null && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK

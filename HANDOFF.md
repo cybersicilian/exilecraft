@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [45 fittings](tools/gui/machine/README.md) for #3838. Panel v4 reads belt limits and working tools. 25 tests pass. Capture and paired play pending.
+**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. 48 tests, 96 motion paths and 84 dials pass offline. Private footage and paired play pending.
 
 **2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. #3798 verified 173 labels per profile, 27 crafting and tag checks, 16 recipe states and 48 inventory snapshots. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
 
@@ -141,7 +141,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
-- Agents, M, #3821 — Capture controls, sound and transport. Check two players on panel v4.
+- Agents, M, #3821 — Check world controls and sounds on two matching v4 clients with different skills.
 
 - Blocked, S, #3831 — Check ranked, wrapped and nested tooltips in the next authorized client build.
 
@@ -480,7 +480,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - 2026-12-29 · #3830 — Keep the Wooden Peg as the dowel. Credit the finished part regardless of production method so a machine can replace a hand step without stalling the Ledger.
 
-- #3821 · Only observed changes seat controls. Cached ports share each controller’s limits.
+- #3821 · A shared mount drives aiming and drawing. Only observed changes latch a control. Viewer knowledge travels separately.
 
 - **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data. Keep donor IDs server-side and gate payment on an exact jar match. Extra organs leave native anatomy intact.
 

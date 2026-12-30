@@ -1,0 +1,170 @@
+package com.cybersicilian.exile_core.multiblock.panel;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels.Act;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels.Show;
+import com.cybersicilian.exile_core.net.ToClient;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.BiConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/**
+ * One short-lived detail stream for a player pointing directly at a synchronized plate. Browsing
+ * does not open a menu, adopt a machine, reveal a crew roster, or leave a server polling a factory.
+ * A new aim, dimension, host or open menu invalidates the old controls. Both streams use the exact
+ * same panel codec, trace, validated host operations and changed-field encoder.
+ */
+public final class PlateSight {
+    public static final String LOOK = "look";
+    public static final int PERIOD = 5;
+    private static final int LEASE = 20;
+    private static final Map<UUID, Cursor> viewers = new HashMap<>();
+    public static volatile BiConsumer<Integer, MachinePanel> onSight = (id, panel) -> {};
+    private static PanelBands baseline;
+    private static int receiving;
+
+    private PlateSight() {}
+
+    public record Request(int session, Act act) implements CustomPacketPayload {
+        public static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "plate_gesture"));
+        static final StreamCodec<RegistryFriendlyByteBuf,Request> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Request::session, Act.CODEC, Request::act, Request::new);
+        @Override public Type<Request> type() { return TYPE; }
+    }
+
+    record Frame(int session, Show view) implements CustomPacketPayload {
+        static final Type<Frame> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "plate_sight"));
+        static final StreamCodec<RegistryFriendlyByteBuf,Frame> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Frame::session, Show.CODEC, Frame::view, Frame::new);
+        @Override public Type<Frame> type() { return TYPE; }
+    }
+
+    static void register(IEventBus bus) {
+        bus.addListener((RegisterPayloadHandlersEvent e) -> {
+            var channel = e.registrar("1");
+            channel.playToServer(Request.TYPE, Request.CODEC, (request, ctx) -> ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer player) handle(player, request);
+            }));
+            channel.playToClient(Frame.TYPE, Frame.CODEC, (frame, ctx) -> ctx.enqueueWork(() -> {
+                var message = frame.view();
+                if (message.bands().mask() == 0) {
+                    if (receiving == frame.session()) clear();
+                    onSight.accept(frame.session(), null);
+                    return;
+                }
+                if (message.opens()) {
+                    baseline = null;
+                    receiving = frame.session();
+                } else if (receiving != frame.session() || baseline == null) return;
+                baseline = message.bands().applyTo(baseline);
+                onSight.accept(receiving, MachinePanelCodec.decode(ctx.player().registryAccess(), baseline, false));
+            }));
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> viewers.clear());
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            int tick = e.getServer().getTickCount();
+            if (!viewers.isEmpty() && tick % LEASE == 0) viewers.values().removeIf(v -> tick - v.last > LEASE);
+        });
+    }
+
+    public static void clear() { baseline = null; receiving = 0; }
+
+    static void forget(UUID id) { viewers.remove(id); }
+
+    static final class Cursor {
+        int last;
+        int asked, touched;
+        boolean sampled, operated;
+        int session;
+        MachinePanels.Watch watch;
+        Object owner;
+
+        boolean due(int tick, boolean look) {
+            if (look && sampled && tick - asked < PERIOD - 1) return false;
+            if (!look && operated && tick == touched) return false;
+            if (look) { sampled = true; asked = tick; }
+            else { operated = true; touched = tick; }
+            return true;
+        }
+
+        boolean matches(GlobalPos at, Object owner, int id, int now) {
+            return watch != null && now - last <= LEASE && session == id && this.owner == owner && at.equals(watch.at);
+        }
+    }
+
+    static boolean operation(String action) {
+        return switch (action) {
+            case MachinePanels.SETTING, MachinePanels.ADJUST, MachinePanels.LOCK, MachinePanels.CRANK -> true;
+            default -> false;
+        };
+    }
+
+    /** Match the actual mount, not just an arbitrary position supplied by the client. */
+    static boolean aimed(ServerPlayer p, BlockPos origin, MachinePlates.Plate plate) {
+        var cell = origin.offset(plate.control());
+        if (!p.serverLevel().isLoaded(cell) || !p.canInteractWithBlock(cell, .25)
+                || !p.serverLevel().mayInteract(p, cell) || !p.serverLevel().mayInteract(p, origin)) return false;
+        var hit = p.pick(p.blockInteractionRange() + .25, 1, false);
+        if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK
+                || !cell.equals(block.getBlockPos()) || block.getDirection() != plate.face()) return false;
+        var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
+        return plate.aim(eye, p.getLookAngle(), 0).isPresent();
+    }
+
+    private static void handle(ServerPlayer p, Request request) {
+        int id = request.session();
+        var msg = request.act();
+        var pos = msg.at();
+        boolean look = LOOK.equals(msg.action());
+        if (id == 0 || !look && !operation(msg.action()) || !p.isAlive() || p.isSpectator()
+                || p.isShiftKeyDown() || MachinePanels.openFor(p.getUUID()) || !ToClient.canReceive(p, Frame.TYPE)) return;
+        var level = p.serverLevel();
+        int now = level.getServer().getTickCount();
+        var cursor = viewers.computeIfAbsent(p.getUUID(), ignored -> new Cursor());
+        if (!cursor.due(now, look)) return;
+        if (!level.isLoaded(pos) || !MachinePanels.inReach(p, pos)) return;
+        var plate = MachinePlates.at(level, pos);
+        if (plate.isEmpty() || !aimed(p, pos, plate.get())) {
+            if (cursor.session == id && cursor.watch != null) {
+                ToClient.send(p, new Frame(id, new Show(new PanelBands(new byte[PanelBands.COUNT][]), false)));
+                cursor.watch = null;
+                cursor.owner = null;
+            }
+            return;
+        }
+        var at = GlobalPos.of(level.dimension(), pos);
+        var be = level.getBlockEntity(pos);
+        Object owner = be != null ? be : level.getChunkAt(pos);
+        boolean fresh = !cursor.matches(at, owner, id, now);
+        if (fresh && !look) return;
+        var host = MachinePanels.host(level, pos).filter(h -> h.controllerPos().equals(pos)).orElse(null);
+        if (host == null) return;
+        if (fresh) {
+            cursor.watch = new MachinePanels.Watch(at);
+            cursor.owner = owner;
+            cursor.session = id;
+        }
+        cursor.last = now;
+        if (!look && !MachinePanels.operate(p, host, msg)) return;
+        cursor.watch.send(p, MachinePanels.common(host, true), cursor.watch.sent == null, id);
+    }
+}

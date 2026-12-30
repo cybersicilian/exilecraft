@@ -49,9 +49,9 @@ final class ControlBank {
                     for(int i=0;i<n;i++) {
                         int x=l+span*i/n;
                         var step=new Area(x,a.y()+a.h()*13/68,max(1,l+span*(i+1)/n-x),a.h()*39/68);
-                        work.add(new Hit(step,cell(step,meters.sample(i),meters.summary(),null),null,-1));
+                        work.add(new Hit(step,cell(step,meters.sample(i),motion.notes.with(meters.summary(),"history"),null),null,-1));
                     }
-                    work.add(new Hit(a,cell(a,meters.chartName(),meters.summary(),null),null,-1));
+                    work.add(new Hit(a,cell(a,meters.chartName(),motion.notes.with(meters.summary(),"history"),null),null,-1));
                 }
                 case CRANK -> {
                     if (hand) {
@@ -63,7 +63,7 @@ final class ControlBank {
                             name.append(" · ").append(cost.figure()).append(" ").append(cost.name());
                             item=cost.icon();
                         }
-                        var turn=cell(a,name,tr("hardware.stroke"),() -> input.send.accept(
+                        var turn=cell(a,name,motion.notes.with(tr("hardware.stroke"),"crank"),() -> input.send.accept(
                                 new MachinePanels.Act(panel.at(),MachinePanels.CRANK,MachinePanels.IN,0)));
                         work.add(new Hit(a,turn.withItem(item),part,-1));
                     }
@@ -81,11 +81,11 @@ final class ControlBank {
             var gauge=panel.gauges().get(i);
             var label=Component.translatable(gauge.label()).append(" · ").append(f.figure());
             var hint=meters.count()>2 ? tr("hardware.more",meters.count()) : tr("hardware.dial");
-            work.add(new Hit(a,cell(a,label,hint,detail).withItem(new ItemStack(gauge.icon())),null,-1));
+            work.add(new Hit(a,cell(a,label,motion.notes.gauge(hint,gauge),detail).withItem(new ItemStack(gauge.icon())),null,-1));
         }
         if (!clocks) {
             var label=panel.state().why().getString().isBlank()?panel.name():panel.state().why();
-            work.add(new Hit(v,cell(v,label,tr("hardware.inspector"),detail),null,-1));
+            work.add(new Hit(v,cell(v,label,motion.notes.with(tr("hardware.inspector"),"work"),detail),null,-1));
         }
     }
 
@@ -162,7 +162,7 @@ final class ControlBank {
             double center=y+10;
             ink.die(ARM,50.5,min(36,center),9.4,max(3,abs(36-center)+3));
             ink.die(HUB,49.2,30.2,12,12);
-            ink.die(LEVER,30.3,y-.36,49.4,22.9);
+            ink.mounted(RackSprite.LEVER,30.3,y+2.3,49.4,16.6,12);
         }
         ink.pop();
     }
@@ -176,7 +176,7 @@ final class ControlBank {
         } else {
             int n=s.options().size();
             double angle=part.travel().initial()+motion.value(part)*part.travel().reach()+motion.pressure(part)*4;
-            ink.die(KNOB,6,1,34,34);
+            ink.mounted(RackSprite.KNOB,6,1,34,34,10);
             ink.pivot(23,17.3,angle);ink.die(NEEDLE_MARK,6,1,34,34);ink.pop();
             for(int i=0;i<n;i++) {
                 double y=(i+.5)*35/n;
@@ -197,10 +197,10 @@ final class ControlBank {
             ink.text(side.isEmpty()?tr("hardware.sealed"):tr("hardware.manual"),26.5,17,41,7,MUTE);
         } else {
             double x=13.7,y=18.8;
-            ink.die(PORCELAIN,x-15,y-8.7);
+            ink.die(RackSprite.PORCELAIN,x-15,y-8.7,30,25);
             double angle=motion.value(part)*180;
             ink.pivot(x,y,angle);
-            ink.die(THROW,x-6,y-part.travel().reach()-3.9+motion.pressure(part)*1.7,12,22);
+            ink.die(RackSprite.THROW,x-4.2,y-part.travel().reach()-3.9+motion.pressure(part)*1.7,8.4,22);
             ink.pop();
             ink.text(s.label(),39,10,24.5,8.25,CREAM);
             ink.die(s.chosen()==0?SIGNAL:DARK,31.5,16.2,15.5,15.5);

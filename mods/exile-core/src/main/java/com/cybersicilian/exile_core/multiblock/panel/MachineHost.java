@@ -73,6 +73,9 @@ public interface MachineHost extends PanelHost {
     /** No upgrade slots. */
     MultiblockDefinition.UpgradeSpec NO_UPGRADES = new MultiblockDefinition.UpgradeSpec(0, 1);
 
+    /** An inspection face with its own authority elsewhere. Viewing must never change ownership. */
+    interface Monitor extends MachineHost {}
+
     /** A block entity that makes its own host (a station, a room's hub); empty when it has no panel now. */
     interface Hosted {
         Optional<MachineHost> machineHost();

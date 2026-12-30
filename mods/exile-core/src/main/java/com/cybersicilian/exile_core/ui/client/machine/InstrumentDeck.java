@@ -26,6 +26,7 @@ import net.minecraft.network.chat.Component;
 final class InstrumentDeck {
     final SwitchBoard switches;
     private final InstrumentMotion motion;
+    private final RackLayout.Bay bay;
     private final Map<String,MeterMotion> dials=new HashMap<>();
     private final Map<String,Integer> offsets=new HashMap<>();
     private final Map<MachinePage,Panel<MeterMotion>> panels=new EnumMap<>(MachinePage.class);
@@ -36,8 +37,12 @@ final class InstrumentDeck {
     private MachinePanel snapshot;
 
     InstrumentDeck(CabinetInput input,LongSupplier clock,MachinePanel panel) {
+        this(input,clock,panel,RackLayout.Bay.SCREEN);
+    }
+    InstrumentDeck(CabinetInput input,LongSupplier clock,MachinePanel panel,RackLayout.Bay bay) {
+        this.bay=bay;
         this.motion=input.motion;
-        switches=new SwitchBoard(motion,clock,input.send);
+        switches=new SwitchBoard(motion,clock,input.send,bay);
         this.clock=clock;
         previous=clock.getAsLong();
         observe(panel,WORK);
@@ -50,7 +55,7 @@ final class InstrumentDeck {
         var readings=new HashMap<String,MeterMotion>();
         entries.put(METERS,new ArrayList<>());
         entries.put(CHECKS,new ArrayList<>());
-        for(var dial:motion.book.rack().forRig(motion.rig.id())) {
+        for(var dial:motion.gauges) {
             var s=MeterSample.get(dial,p);
             if (s==null) continue;
             var part=dials.get(dial.id());
@@ -71,7 +76,7 @@ final class InstrumentDeck {
     }
     private void arrange(MachinePage tab,int page) {
         if (tab==TUNE) switches.arrange(page);
-        else panels.put(tab,RackLayout.arrange(entries.get(tab),m->m.sample.dial().span(),page));
+        else panels.put(tab,RackLayout.arrange(entries.get(tab),m->m.sample.dial().span(),page,bay));
         finder=null;
     }
     private int index(MachinePage tab) {
@@ -97,7 +102,7 @@ final class InstrumentDeck {
     void leave() { switches.leave();finder=null; }
     boolean onModel(double x,double y) { return finder!=null && finder.has(x,y); }
 
-    void draw(CabinetInk ink,MachinePage page,List<Hit> hits,MachineModel model,
+    void draw(InstrumentCanvas ink,MachinePage page,List<Hit> hits,MachineModel model,
               Consumer<MachinePanel.Port> locate,Runnable controller,double x,double y,Consumer<Integer> slide) {
         finder=null;
         if (page==TUNE) switches.draw(ink,hits,clock.getAsLong());
@@ -115,24 +120,26 @@ final class InstrumentDeck {
             var caption=s.caption();
             if(n>3) caption=tr("dial.subpage",caption,1+offset/3,ceilDiv(n,3));
             RackPlate.print(ink,mount.tile(),s.title(),caption,s.warning()?0xffae66:CabinetInk.CREAM);
+            RackPlate.annotation(ink,mount.tile(),motion.notes.forDevice(face.id()));
             plane.enter(ink);
             if (face.measurement()) MeterArt.draw(ink,part);
             else CheckArt.draw(ink,part,offset);
             ink.pop();
+            ink.glass(mount.tile(),face);
             if (face==Face.HISTORY) samples(hits,s,plane);
             Component name=s.title().copy().append(" · ").append(s.caption());
-            var hint=CheckArt.describe(s,offset);
+            var hint=motion.notes.with(CheckArt.describe(s,offset),face.id());
             Runnable next=n>3?()->cycle(s,1):null;
             Runnable previous=n>3?()->cycle(s,-1):null;
             var c=new Cell(mount.tile().w(),name,hint,next,previous,null,CabinetInput.PRINTED);
             hits.add(new Hit(mount.tile(),c,null,-1));
         }
         if (count(page)>1) {
-            var a=new Area(220,301,88,18);
+            var a=new Area(220,bay.footer(),88,18);
             ink.die(InstrumentSprite.TAG,a);
             ink.text(tr("dial.page",index(page)+1,count(page)),a.cx(),a.cy(),69,8.2,CabinetInk.CREAM);
             for(int dir:new int[]{-1,1}) if (index(page)+dir>=0 && index(page)+dir<count(page)) {
-                var area=new Area(244+dir*67,301,40,18);
+                var area=new Area(244+dir*67,bay.footer(),40,18);
                 ink.die(InstrumentSprite.TAB,area);
                 RackPlate.arrow(ink,area.cx(),area.cy()-.9,10,dir<0?180:0,0x391c0c);
                 hits.add(new Hit(area,cell(area,tr(dir<0?"dial.earlier":"dial.later"),null,()->slide.accept(dir)),null,-1));
@@ -150,11 +157,11 @@ final class InstrumentDeck {
         int n=snapshot.record().size();
         for(int i=0;i<n;i++) {
             var box=plane.box(10+79.*i/n,10,79./n,40);
-            hits.add(new Hit(box,cell(box,chart.sample(i),s.help(),null),null,-1));
+            hits.add(new Hit(box,cell(box,chart.sample(i),motion.notes.with(s.help(),"history"),null),null,-1));
         }
     }
 
-    private void model(CabinetInk ink,Plane plane,MachineModel model,List<Hit> hits,MeterSample s,
+    private void model(InstrumentCanvas ink,Plane plane,MachineModel model,List<Hit> hits,MeterSample s,
                        Consumer<MachinePanel.Port> locate,Runnable controller,double x,double y) {
         finder=plane.box(9,1,82,58);
         model.add(finder,snapshot,hits,x,y,locate,controller);
@@ -163,8 +170,10 @@ final class InstrumentDeck {
         var name=port.face()==null?type:tr("face."+port.face().getSerializedName());
         var caption=tr("dial.connection",name,tr("mode."+PortTable.mode(port)));
         RackPlate.print(ink,plane.tile(),s.title(),caption,CabinetInk.CREAM);
-        model.draw(ink,finder,motion,snapshot,port.at());
-        var c=new Cell(plane.tile().w(),PortTable.name(port),tr("dial.help.port_finder"),
+        RackPlate.annotation(ink,plane.tile(),motion.notes.forDevice("port_finder"));
+        if (ink instanceof CabinetInk gui) model.draw(gui,finder,motion,snapshot,port.at());
+        else model.diagram(ink,finder,snapshot,port.at());
+        var c=new Cell(plane.tile().w(),PortTable.name(port),motion.notes.with(tr("dial.help.port_finder"),"port_finder"),
                 ()->model.cycle(snapshot,1),()->model.cycle(snapshot,-1),null,CabinetInput.PRINTED);
         hits.add(new Hit(plane.tile(),c,null,-1));
     }

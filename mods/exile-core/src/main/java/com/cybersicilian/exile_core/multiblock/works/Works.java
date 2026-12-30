@@ -109,12 +109,13 @@ public final class Works {
         ServerLevel level = player.serverLevel();
         BlockPos cell = FormedParts.master(level, pos).map(m -> m.controllerPos()).orElse(pos);
         Optional<MachineHost> host = MachinePanels.host(level, cell);
-        if (host.isEmpty()) return;
+        if (host.isEmpty() || host.get() instanceof MachineHost.Monitor) return;
         WorksIndex.get(player.server).claim(GlobalPos.of(level.dimension(), host.get().controllerPos().immutable()), Characters.id(player));
     }
 
     /** {@code player} opened the panel of {@code host}: it joins their list when nobody owns it yet. */
     public static void adopt(ServerPlayer player, MachineHost host) {
+        if (host instanceof MachineHost.Monitor) return;
         WorksIndex.get(player.server).adopt(GlobalPos.of(host.level().dimension(), host.controllerPos().immutable()), Characters.id(player));
     }
 

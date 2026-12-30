@@ -1,4 +1,5 @@
 {
+  "studies": [{"devices": ["cycle", "cycle_stage", "work"], "read": ["alchemy 13", "observation 38"], "detail": "reaction"}],
   "machines": ["exile_core:charge_retort"],
   "signatures": [],
   "material": "iron",

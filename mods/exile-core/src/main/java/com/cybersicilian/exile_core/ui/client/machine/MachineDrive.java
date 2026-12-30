@@ -24,29 +24,8 @@ final class MachineDrive {
         double angle=motion.phase()*2*PI;
         ink.clip(v);
         ink.push(x,y,width/160.,height/112.);
-        InstrumentPose.Point pin=null;
-        for (var layer : motion.rig.layers()) {
-            if (!visible(layer,motion,panel)) continue;
-            double phase=motion.phase()*layer.speed()+layer.offset();
-            if (layer.motion()==Motion.IMPACT && (!motion.moving() || phase-floor(phase)>.12)) continue;
-            if (layer.motion()==Motion.FALL) {
-                if (motion.moving()) falling(ink,layer,phase);
-                continue;
-            }
-            var pose=InstrumentPose.of(layer,phase);
-            if (layer.pin()!=null) {
-                pin=pose.point(layer.pin().u(),layer.pin().v());
-                if (motion.rig.linkage()==Linkage.SIEVE) {
-                    for(double u:new double[]{.18,.82}) {
-                        var eye=pose.point(u,.09);
-                        hang(ink,layer.area().x()+u*layer.area().w(),13,eye.x(),eye.y());
-                    }
-                }
-            }
-            if (pose.angle()!=0) ink.pivot(pose.cx(),pose.cy(),pose.angle());
-            ink.layer(layer,pose.x(),pose.y(),pose.w(),pose.h());
-            if (pose.angle()!=0) ink.pop();
-        }
+        var pin=mechanism(ink,motion.rig,motion.phase(),motion.moving(),stocked(panel.flow().in()),
+                stocked(panel.flow().out()),InstrumentMotion.fault(panel));
         ink.pop();
         if (hand) {
             var a=crank.area();
@@ -57,23 +36,52 @@ final class MachineDrive {
             ink.text(tr("hardware.crank"),a.end()-18,a.y()+8,30,8,CREAM);
             ink.die(TURN,a.end()-25,a.y()+13,15,15);
         }
-        ink.g.disableScissor();
+        ink.unclip();
     }
 
-    private static void hang(CabinetInk ink,double x,double y,double u,double v) {
+    private static void hang(InstrumentCanvas ink,double x,double y,double u,double v) {
         ink.pivot(x,y,toDegrees(atan2(x-u,v-y)));
         ink.die(SHACKLE,x-3.3,y-2,6.6,hypot(u-x,v-y)+4);
         ink.pop();
     }
 
-    private static boolean visible(Layer layer,InstrumentMotion motion,MachinePanel panel) {
-        if ((layer.motion()==Motion.HEAT || layer.motion()==Motion.PULSE) && !motion.moving()) return false;
+    /** The same kinematic chain draws the room-scale mechanism and the inspection window. */
+    static InstrumentPose.Point mechanism(InstrumentCanvas ink, Rig rig, double turn, boolean moving,
+                                           boolean loaded, boolean output, boolean fault) {
+        InstrumentPose.Point pin=null;
+        for (var layer : rig.layers()) {
+            if (!visible(layer,moving,loaded,output,fault)) continue;
+            double phase=turn*layer.speed()+layer.offset();
+            if (layer.motion()==Motion.IMPACT && (!moving || phase-floor(phase)>.12)) continue;
+            if (layer.motion()==Motion.FALL) {
+                if (moving) falling(ink,layer,phase);
+                continue;
+            }
+            var pose=InstrumentPose.of(layer,phase);
+            if (layer.pin()!=null) {
+                pin=pose.point(layer.pin().u(),layer.pin().v());
+                if (rig.linkage()==Linkage.SIEVE) {
+                    for(double u:new double[]{.18,.82}) {
+                        var eye=pose.point(u,.09);
+                        hang(ink,layer.area().x()+u*layer.area().w(),13,eye.x(),eye.y());
+                    }
+                }
+            }
+            if (pose.angle()!=0) ink.pivot(pose.cx(),pose.cy(),pose.angle());
+            ink.layer(layer,pose.x(),pose.y(),pose.w(),pose.h());
+            if (pose.angle()!=0) ink.pop();
+        }
+        return pin;
+    }
+
+    private static boolean visible(Layer layer,boolean moving,boolean loaded,boolean output,boolean fault) {
+        if ((layer.motion()==Motion.HEAT || layer.motion()==Motion.PULSE) && !moving) return false;
         return switch(layer.when()) {
             case ALWAYS -> true;
-            case WORKING -> motion.moving();
-            case LOADED -> motion.moving() || stocked(panel.flow().in());
-            case OUTPUT -> stocked(panel.flow().out());
-            case FAULT -> InstrumentMotion.fault(panel);
+            case WORKING -> moving;
+            case LOADED -> moving || loaded;
+            case OUTPUT -> output;
+            case FAULT -> fault;
         };
     }
 
@@ -82,7 +90,7 @@ final class MachineDrive {
         return false;
     }
 
-    private static void falling(CabinetInk ink,Layer layer,double phase) {
+    private static void falling(InstrumentCanvas ink,Layer layer,double phase) {
         var a=layer.area();
         int n=Math.clamp(a.w()/2,12,56);
         for(int i=0;i<n;i++) {
@@ -95,7 +103,7 @@ final class MachineDrive {
         }
     }
 
-    private static void crank(CabinetInk ink,double cx,double cy,double x,double y,double a,double pressure,double travel,double reach) {
+    private static void crank(InstrumentCanvas ink,double cx,double cy,double x,double y,double a,double pressure,double travel,double reach) {
         double r=21;
         ink.die(FLYWHEEL,cx-22,cy-24,46,49);
         double radius=min(16,reach*3);
@@ -108,10 +116,10 @@ final class MachineDrive {
         double hx=cx+4+cos(theta+.18)*r,hy=cy+sin(theta+.18)*r;
         rod(ink,cx+4,cy,hx,hy,9.6);
         ink.die(HUB,cx-3.8,cy-7.5,15,15);
-        ink.die(WOOD_HANDLE,hx-4,hy-9.3,24.8,18.7);
+        ink.mounted(RackSprite.CRANK,hx-4,hy-7.6,24.8,15.2,12);
     }
 
-    private static void rod(CabinetInk ink,double x,double y,double u,double v,double height) {
+    private static void rod(InstrumentCanvas ink,double x,double y,double u,double v,double height) {
         double span=hypot(v-y,u-x);
         ink.pivot(x,y,toDegrees(atan2(v-y,u-x)));
         ink.die(ROD,x-span*.092,y-height*.5,span*1.184,height);

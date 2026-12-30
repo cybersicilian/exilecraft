@@ -62,7 +62,7 @@ final class CheckArt {
         return n>0?text:s.help();
     }
 
-    static void draw(CabinetInk ink,MeterMotion m,int offset) {
+    static void draw(InstrumentCanvas ink,MeterMotion m,int offset) {
         var s=m.sample;
         switch(s.dial().face()) {
             case BATCH_SUPPLY -> supply(ink,m,offset);
@@ -86,7 +86,7 @@ final class CheckArt {
         var batch=panel.recipe().batch();
         return batch!=null && id<batch.costs().size()?batch.costs().get(id):null;
     }
-    private static void supply(CabinetInk ink,MeterMotion m,int offset) {
+    private static void supply(InstrumentCanvas ink,MeterMotion m,int offset) {
         var s=m.sample;
         int n=min(3,s.flags().size()-offset);
         for(int i=0;i<n;i++) {
@@ -113,7 +113,7 @@ final class CheckArt {
             }
         }
     }
-    private static void conveyor(CabinetInk ink,MeterMotion m) {
+    private static void conveyor(InstrumentCanvas ink,MeterMotion m) {
         var p=m.sample.panel();
         boolean shut=m.sample.warning();
         ink.die(BELT,3,29,92,27);
@@ -130,7 +130,7 @@ final class CheckArt {
         if (shut) ink.shade(InstrumentSprite.HALO,70,0,29,26,0xff4324,m.pulse());
         ink.die(shut?CROSS:CHECK,77.65,5.1,13.7,13.7);
     }
-    private static void stages(CabinetInk ink,MeterMotion m,int offset) {
+    private static void stages(InstrumentCanvas ink,MeterMotion m,int offset) {
         var p=m.sample.panel();
         ink.die(PIPE_TEE,8,3);
         var batch=p.recipe().batch();
@@ -174,7 +174,7 @@ final class CheckArt {
             ink.tile(17.5,52.5,d,.74,0xfffff0a6);
         }
     }
-    private static void reserve(CabinetInk ink,MeterMotion m) {
+    private static void reserve(InstrumentCanvas ink,MeterMotion m) {
         ink.die(RESERVOIR,1.5,13);
         double d=79*m.measure();
         if (d>0) {
@@ -190,7 +190,7 @@ final class CheckArt {
         for(int i=0;i<=16;i++) ink.tile(10+i*79./16,11+(i%4==0?0:3),.78,i%4==0?6:3,0xffffcf83);
         ink.die(MARKER,6.1+79*bounded(m.sample.physical(m.sample.limit())),6.2,8.8,10.1);
     }
-    private static void interlocks(CabinetInk ink,MeterMotion m,int offset) {
+    private static void interlocks(InstrumentCanvas ink,MeterMotion m,int offset) {
         var flags=m.sample.flags();
         int n=min(3,flags.size()-offset);
         for(int j=0;j<n;j++) {
@@ -205,7 +205,7 @@ final class CheckArt {
             ink.die(ok?CHECK:CROSS,5,y-8.45,16.9,16.9);
         }
     }
-    private static void direction(CabinetInk ink,MeterMotion m) {
+    private static void direction(InstrumentCanvas ink,MeterMotion m) {
         ink.die(HOSE,0,19);
         rotate(ink,GEAR,31,30,48,48,360*m.turn());
         rotate(ink,GEAR,72,30,39,39,11.25-360*m.turn());
@@ -213,7 +213,7 @@ final class CheckArt {
         arc(ink,31,30,14,-90-49*d,98*d,CREAM);
         arc(ink,72,30,11,-90+49*d,-98*d,CREAM);
     }
-    private static void wear(CabinetInk ink,MeterMotion m) {
+    private static void wear(InstrumentCanvas ink,MeterMotion m) {
         ink.die(HOSE,1,19,74,22);
         rotate(ink,SAW,38,30,58,58,m.turn()*360);
         double flash=1-m.age();
@@ -232,7 +232,7 @@ final class CheckArt {
         long time=floorMod(event.dayTime()+6000,24000);
         return String.format(Locale.ROOT,"%02d:%02d",time/1000,time%1000*60/1000);
     }
-    private static void tape(CabinetInk ink,MeterMotion m,int offset) {
+    private static void tape(InstrumentCanvas ink,MeterMotion m,int offset) {
         ink.die(TAPE,1,3);
         var changes=m.sample.panel().signals().changes();
         double shift=offset==0?(1-m.age())*11:0;
@@ -246,7 +246,7 @@ final class CheckArt {
             ink.lettering(Component.literal(stamp(change)),27.9,y,20.9,6.57,BROWN,false);
             ink.lettering(text,59.55,y,40.2,6.54,BROWN,false);
         }
-        ink.g.disableScissor();
+        ink.unclip();
         ink.pivot(81,38,90); ink.die(MARKER,77.8,35.1,6.4,5.8); ink.pop();
     }
 }

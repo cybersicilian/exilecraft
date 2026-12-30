@@ -161,6 +161,82 @@ limits remain on the server. See `InstrumentRack` and `ControlRack` for the vali
 and `cabinet.json` for every shape. The [operating guide](../../../docs/multiblock-look-and-panels.md#tuning-a-connection)
 lists the physical controls. Keep both sides on panel protocol v4.
 
+## Fit the Same Device to Four Eras
+
+A binding selects an existing reading or action. Pick a fitting with the required number and kind
+of axes. An assembly with an existing drive, operation and dial family needs just data and art.
+Use a new host signal or action for new machine behavior. Keep permission, limits, held item checks
+and transport on the server. A resource pack has no command authority.
+
+The root book and each assembly may set `workmanship`. The era supplies the default sheet, material
+and response. A device override names a shape. It keeps all operating bounds and the binding.
+A local override takes precedence inside its assembly. This fragment fits a brass station.
+
+```json
+{
+  "workmanship": {
+    "mill": {
+      "material": "brass",
+      "time": 1.08,
+      "devices": {
+        "valve": {"time": 1.2, "friction": 1.1, "travel": 0.95},
+        "toggle": {"material": "ceramic", "scale": 0.95}
+      }
+    }
+  },
+  "studies": [
+    {
+      "devices": ["charge", "power_reserve"],
+      "eras": ["mill", "foundry"],
+      "read": ["engineering 22", "observation 40"],
+      "detail": "reserve"
+    }
+  ]
+}
+```
+
+`time` ranges from 0.35 to 2.5, `travel` from 0.5 to 1.35, `scale` from 0.65 to 1.15 and `friction`
+from 0.35 to 1.75. An explicit material selects the matching sound bank. `sheet` belongs to an era
+and names an atlas with the `RackSprite` cuts. The shipped sheets are carved wood, brass, steel and
+ceramic. Keep holes, bearings and attachment points in register. `SwitchJoints` supplies common recess
+coordinates. `MountedSwitches` draws anchored hardware. A hinged part has two depths at the same
+vertical endpoints in both projections. Use the actual period, impulse or position as its clock.
+Only observed state changes can latch a switch, seat stock or start a drive.
+
+## Mount a World Face
+
+Use the controller's `control` part, facing and mount or the station's `plateAt` placement. Its
+local center, rise, inset and scale serve both drawing and picking. `InstrumentCanvas` is shared
+by `CabinetInk` and `WorldInk`. Reuse `InstrumentDeck`, `SwitchGesture` and the fitted rack for both
+interfaces. Keep item transfer and inventory slots in the full or native menu.
+
+`world` on the root selects `detail` in blocks (2–8), `mechanisms` (at least `detail`, up to 16)
+and `zoom` (0.3–1 times configured FOV). The shipped settings are 5.5, 10 and 0.44. At longer range
+the existing distant plate is used. Each of `hearth`, `mill`, `foundry` and `star` can select
+`relief` (0.35–1.7), `light` (six hex digits), `polish`, `glass`, `glow`, `heat` and `projection`
+(0–1). The renderer uses Minecraft's textured and translucent passes. Relief, contact shadows and
+the view-dependent glass highlight work without a shader pack. Heat displaces firebox strips only.
+Keep the scale and numbers clear.
+
+The block update carries the public glance. `PlateSight` asks for details only while the face
+is targeted. The server checks reach, session, both block positions, line of sight, permissions
+and command type. It reuses the open panel's authoritative operation. The shared v4 bands have an
+independent baseline per sight session. Use matching Core versions. `MachineHost.Monitor` is read-only.
+
+## Add an Interpretation
+
+A study selects `devices` by shape or `work`. `eras` is optional. Root studies may also restrict
+`plans` by assembly ID. An assembly study already has that scope. Each entry in `read` is an
+alternative Look At requirement. Local rules precede general ones. `StudyBook.Detail` lists
+supported interpretations. `InspectionNotes` reads server measurements and the recipe. Supply
+a matching point for quality, stability, losses or treatment limits when the mechanism measures
+it. Missing readings stay absent. Label estimates and guard against zero rates.
+
+`PanelKnowledge` sends inspection levels to the observing player only. Opening a different view
+or gaining knowledge must preserve the machine state and must not fire sounds. Test two viewers
+at different levels and a reconnect. Check that the machine, warning and recovery actions agree
+for both, with only the explanatory text changing.
+
 ## Checks and Artwork
 
 From the repository root, run the definition audit with Python 3. The artwork check uses only
@@ -178,12 +254,14 @@ java -Djava.awt.headless=true -cp "$classes" \
   com.cybersicilian.exile_core.ui.client.machine.InstrumentPress "$art" --check
 ```
 
-The press has no runtime dependency. Omit `--check` deliberately to regenerate the three PNGs after
+The press has no runtime dependency. Omit `--check` deliberately to regenerate the six PNGs after
 editing the dies. The cabinet uses three texture pixels per drawing unit. Sprite packing uses the
 same enum in the press and the client. Keep a changed sheet and its enum together.
 
 `InstrumentBookTest` and `InstrumentDriveTest` exercise the shipped book, negative cases, attachment
 geometry, material response and work transitions. `SignalTraceTest` and `TransferWindowTest` check
-rates, discontinuities, recorded events and shared transport limits. `PortContractGameTest` and `HandProcessGameTest`
+rates, discontinuities, recorded events and shared transport limits. `SwitchJointsTest` checks travel,
+joint constraints and projected clearances. `SurfaceTest`, `PlateSightTest`, `PanelKnowledgeTest`
+and `EraKitTest` check picking, observation, materials, overrides and privacy. `PortContractGameTest` and `HandProcessGameTest`
 cover live access, transport and manual operations. The [paired checklist](https://github.com/cybersicilian/exilecraft/issues/3821)
 covers game rendering, audio, input, multiplayer and interoperability.

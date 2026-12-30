@@ -58,8 +58,8 @@ record SwitchGesture(SwitchMotion handle, Plane plane, int axis,int sub,Area box
         if (other) return bump(-1,coarse);
         if (shape()==Shape.FEED_RATE || shape()==Shape.LIMITS) return onTrack((u-10)/80);
         if (shape()==Shape.MIXTURE) return onTrack((52-v)/44);
-        if (shape()==Shape.THROTTLE) return onTrack(atan2(u-50,54-v)/PI+.5);
-        if (shape()==Shape.REVERSER) return moved?binding.closest(axis,(u-22)/56):1-now;
+        if (shape()==Shape.THROTTLE) return onTrack(atan2(u-50,51-v)/toRadians(146)+.5);
+        if (shape()==Shape.REVERSER) return moved?binding.closest(axis,(u-27.5)/45):1-now;
         if (!moved || channel().moment() || binding.spec().target()>=0) return activate(false,coarse);
         if (shape().turn()) {
             double distance=abs(sweep)>.10?sweep:(dx-dy)/35;

@@ -11,7 +11,9 @@ final class SwitchMotion {
     private final InstrumentResponse[] axes;
     private final InstrumentResponse finger,guard;
     private final double resistance;
-    private long closes,pressAt;
+    private final SwitchJoints.Pendant pendant;
+    private double keyAngle;
+    private long closes,pressAt,guardAt;
     private boolean pressed;
     private int active,previous;
     SwitchBinding binding;
@@ -24,10 +26,12 @@ final class SwitchMotion {
         latch=spec.part(false);
         Material material=spec.material(motion.material(latch));
         resistance=material.resistance();
+        pendant=spec.shape()==Shape.KEY_SWITCH?new SwitchJoints.Pendant():null;
         finger=new InstrumentResponse(spec.part(true),material,0);
         guard=new InstrumentResponse(latch,material,0);
         axes=new InstrumentResponse[binding.axes().size()];
         for (int i=0;i<axes.length;i++) axes[i]=new InstrumentResponse(latch,material,position(binding,i));
+        if (pendant!=null) keyAngle=SwitchJoints.key(tilt()).angle();
     }
 
     private static double position(SwitchBinding b,int i) { return b.position(i,b.axes().get(i).value()); }
@@ -52,7 +56,15 @@ final class SwitchMotion {
         if (pressed && now-pressAt>5000) release();
         finger.advance(dt);
         if (!pressed && now-pressAt>=Math.clamp(binding.spec().returnMs()/3,55,125)) finger.to(0);
-        guard.advance(dt);
+        if (binding.spec().shape()==Shape.RESET) {
+            guard.advance(min(.75,max(0,now-guardAt)*.001));
+            guardAt=now;
+        }
+        if (pendant!=null) {
+            double angle=SwitchJoints.key(tilt()).angle();
+            pendant.step(angle-keyAngle,dt,finger.material.weight(),finger.material.damping());
+            keyAngle=angle;
+        }
     }
 
     void press(int sub,long now) {
@@ -71,6 +83,7 @@ final class SwitchMotion {
         return abs(delta)<1e-6?1:InstrumentResponse.bounded((axes[0].x-before)/delta);
     }
     void cover(boolean show,long now) {
+        guardAt=now;
         closes=show?now+binding.spec().guardMs():0;
         guard.to(show?1:0);
         if (show && !binding.spec().silent()) motion.sound(latch,Event.RELEASE,now);
@@ -84,4 +97,9 @@ final class SwitchMotion {
     double stroke() {
         return InstrumentResponse.bounded(motion.progress());
     }
+
+    double tilt() {
+        return SwitchArt.seat(this,0)+(binding.main().value()==0?1:-1)*push()*.075;
+    }
+    double swing() { return pendant==null?0:pendant.degrees(); }
 }

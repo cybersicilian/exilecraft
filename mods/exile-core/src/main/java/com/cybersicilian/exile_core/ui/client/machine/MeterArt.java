@@ -14,7 +14,7 @@ final class MeterArt {
     private static final int INK=0x39210e;
     private MeterArt() {}
 
-    static void draw(CabinetInk ink,MeterMotion motion) {
+    static void draw(InstrumentCanvas ink,MeterMotion motion) {
         var s=motion.sample;
         double f=motion.measure();
         int n=s.dial().segments();
@@ -75,23 +75,23 @@ final class MeterArt {
             default -> throw new IllegalArgumentException("Not a measurement face");
         }
     }
-    private static void mark(CabinetInk ink,MeterSample s,double left,double length,double y) {
+    private static void mark(InstrumentCanvas ink,MeterSample s,double left,double length,double y) {
         if(Double.isFinite(s.limit())) ink.die(MARKER,left+length*bounded(s.physical(s.limit()))-3.68,y-4,7.36,6.8);
     }
-    private static void needle(CabinetInk ink,double x,double y,double length,double degrees,boolean red) {
+    private static void needle(InstrumentCanvas ink,double x,double y,double length,double degrees,boolean red) {
         ink.pivot(x,y,degrees-180);
         ink.die(red?FOIL:PIN,x-length,y-2.14,length+2,4.28);
         ink.pop();
         ink.die(CROWN,x-4.25,y-4.25,8.5,8.5);
     }
-    private static void radial(CabinetInk ink,MeterMotion m,boolean wide) {
+    private static void radial(InstrumentCanvas ink,MeterMotion m,boolean wide) {
         var s=m.sample;
         int n=s.dial().segments();
         double y=wide?45.52:30.25,r=wide?34:24.3,begin=wide?202:146,span=wide?136:248;
         if (wide) ink.die(SWEEP,6,6); else ink.die(RIM,19.5,-.25,61,61);
         if(Double.isFinite(s.limit())) {
             double d=bounded(s.physical(s.limit()));
-            ink.g.drawManaged(()->{
+            ink.managed(()->{
                 for(int j=0;j<24;j++) {
                     ink.pivot(50,y,begin+span*(d+(1-d)*j/24));
                     ink.tile(50+r-3.7,-.85+y,3.7,1.7,0xffba3416);
@@ -111,7 +111,7 @@ final class MeterArt {
         needle(ink,50,y,r-.9,begin+span*clamp(m.travel(),-.03,1.03),s.warning());
     }
 
-    private static void scale(CabinetInk ink,MeterMotion m,boolean load) {
+    private static void scale(InstrumentCanvas ink,MeterMotion m,boolean load) {
         var s=m.sample;
         double y=load?10:6;
         if (load) {
@@ -147,7 +147,7 @@ final class MeterArt {
             needle(ink,50,49,hypot(x-50,v-49),toDegrees(atan2(v-49,x-50)),false);
         }
     }
-    private static void stopwatch(CabinetInk ink,MeterMotion m) {
+    private static void stopwatch(InstrumentCanvas ink,MeterMotion m) {
         var s=m.sample;
         ink.die(WATCH,18,0,64,60);
         for (int i=0;i<4;i++) {
@@ -165,14 +165,14 @@ final class MeterArt {
         ink.pop();
         needle(ink,50,32.8,21,degrees,false);
     }
-    private static void gradations(CabinetInk ink,MeterSample s,double x,double bottom,double height,int divisions) {
+    private static void gradations(InstrumentCanvas ink,MeterSample s,double x,double bottom,double height,int divisions) {
         for(int j=0;j<=divisions*2;j++) {
             double y=bottom-height*j/(2*divisions);
             ink.tile(x,y-.38,j%2==0?5.5:3.2,.76,0xffe6c586);
             if(j%2==0) ink.text(s.legend(j/(2.*divisions)),x+17.1,y,21.3,5.62,CREAM);
         }
     }
-    private static void heat(CabinetInk ink,MeterMotion m) {
+    private static void heat(InstrumentCanvas ink,MeterMotion m) {
         var s=m.sample;
         ink.die(THERMAL,20,0);
         double y=50-m.measure()*44;
@@ -186,7 +186,7 @@ final class MeterArt {
         ink.pop();
         gradations(ink,s,55,50,44,5);
     }
-    private static void tank(CabinetInk ink,MeterMotion m) {
+    private static void tank(InstrumentCanvas ink,MeterMotion m) {
         var s=m.sample;
         ink.die(CYLINDER,13,0);
         double d=44*m.measure(),y=53-d;
@@ -212,7 +212,7 @@ final class MeterArt {
         ink.die(VITRINE,13,0);
         gradations(ink,s,60,53,44,4);
     }
-    private static void counter(CabinetInk ink,MeterMotion m) {
+    private static void counter(InstrumentCanvas ink,MeterMotion m) {
         ink.die(COUNTER,2,4);
         long value=max(0,round(m.sample.amount())),prev=max(0,round(m.last()));
         int digits=max(5,max(Long.toString(value).length(),Long.toString(prev).length()));
@@ -228,7 +228,7 @@ final class MeterArt {
                 double dy=signum(value-prev)*16;
                 ink.text(Long.toString(was),x+dx*.5,27-dy*m.age(),dx*.8,11.2,CREAM);
                 ink.text(Long.toString(now),x+dx*.5,27+dy*(1-m.age()),dx*.8,11.2,CREAM);
-                ink.g.disableScissor();
+                ink.unclip();
             }
             if (i>0) div*=10;
         }
@@ -236,12 +236,12 @@ final class MeterArt {
         for(int j:new int[]{-1,1}) rotate(ink,GEAR,50+j*15.3,48.8,13.5,13.5,-angle*1.5);
         rotate(ink,GEAR,50,48.9,21,21,angle);
     }
-    private static void history(CabinetInk ink,MeterMotion m) {
+    private static void history(InstrumentCanvas ink,MeterMotion m) {
         var s=m.sample;
         ink.die(InstrumentSprite.PAPER,1,4,98,52);
         var samples=s.panel().record();
         double dx=79./samples.size(),shift=m.drive.paperOffset();
-        ink.g.drawManaged(()->{
+        ink.managed(()->{
             double low=48,last=low-36*bounded(m.drive.previousCount()/s.high());
             for(int i=0;i<samples.size();i++) {
                 double x=10+dx*(i+shift),y=low-36*samples.get(i)/s.high();
@@ -256,7 +256,7 @@ final class MeterArt {
         ink.die(InstrumentSprite.PEN,86.2,nib-3.1,12.6,6.2);
         ink.die(InstrumentSprite.HALO,82.4,nib-5.2,10.4,10.4);
     }
-    private static void line(CabinetInk ink,double x,double y,double x2,double y2,int color) {
+    private static void line(InstrumentCanvas ink,double x,double y,double x2,double y2,int color) {
         ink.rule(x,y,x2,y2,2.43,0x4eff6414);
         ink.rule(x,y,x2,y2,.97,0xff000000|color);
         ink.rule(x,y-.15,x2,y2-.15,.36,0xffffed9b);

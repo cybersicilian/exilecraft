@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -76,6 +77,12 @@ public final class InstrumentAssets extends SimpleJsonResourceReloadListener {
                 if (layer.sprite()==null && resources.getResource(ResourceLocation.parse(layer.art())).isEmpty())
                     throw new IllegalArgumentException("Missing " + layer.art() + " for " + rig.id());
             }
+            var sheets=new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+            for(var rig:rigs) for(var era:MachinePanel.Era.values())
+                sheets.add(candidate.craft().select(era,rig.id()).sheet());
+            for(var sheet:sheets) if (resources.getResource(sheet).isEmpty())
+                throw new IllegalArgumentException("Missing instrument sheet "+sheet);
+            ReliefProfile.reload(resources);
             book = candidate;
         } catch (RuntimeException ex) {
             ExileCore.LOGGER.error("Keeping previous machine instruments after invalid resource reload", ex);
@@ -85,11 +92,15 @@ public final class InstrumentAssets extends SimpleJsonResourceReloadListener {
 
     static InstrumentBook.Rig resolve(InstrumentBook book, Minecraft mc, MachinePanel panel) {
         String key=panel.name().getContents() instanceof TranslatableContents t ? t.getKey() : "";
-        if (mc == null || mc.level == null || !mc.level.isLoaded(panel.at())) return book.host("",key,"");
-        var entity=mc.level.getBlockEntity(panel.at());
+        return resolve(book,mc,panel.at(),key);
+    }
+
+    static InstrumentBook.Rig resolve(InstrumentBook book, Minecraft mc, BlockPos origin, String key) {
+        if (mc == null || mc.level == null || !mc.level.isLoaded(origin)) return book.host("",key,"");
+        var entity=mc.level.getBlockEntity(origin);
         if (entity instanceof FormedMasterBlockEntity be)
             return book.find(be.definition().toString(), be.body().look().signature().map(s -> s.part()).orElse(""));
-        var controller = mc.level.getBlockState(panel.at()).getBlock();
+        var controller = mc.level.getBlockState(origin).getBlock();
         var type = entity==null ? null : BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(entity.getType());
         return book.host(BuiltInRegistries.BLOCK.getKey(controller).toString(), key, type==null?"":type.toString());
     }

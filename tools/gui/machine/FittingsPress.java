@@ -9,7 +9,7 @@ import java.awt.image.BufferedImage;
 /** Reproducible, unlettered metalwork. The client supplies scales, units, symbols and all motion. */
 final class FittingsPress {
     private FittingsPress() {}
-    static BufferedImage sheet() {
+    static BufferedImage sheet(EraDies material) {
         int size=InstrumentSprite.SIZE;
         var sheet=new BufferedImage(size,RackSprite.HEIGHT,BufferedImage.TYPE_INT_ARGB);
         var g=sheet.createGraphics();
@@ -23,7 +23,7 @@ final class FittingsPress {
                      FADER,BLUE,IVORY_KNOB,BRONZE,FLYWHEEL,BRACE,CRANK,PUMP,PLUNGER,WIND,PAWL,HOPPER,GATE -> new RegulatorDies(s);
                 default -> new GaugeDies(s);
             };
-            die.paint(s);
+            material.forge(die,s);
             var part=die.finish();
             int covered=0;
             for(int y=0;y<part.getHeight();y++) for(int x=0;x<part.getWidth();x++)

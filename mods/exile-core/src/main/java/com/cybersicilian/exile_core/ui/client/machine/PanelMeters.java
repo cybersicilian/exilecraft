@@ -66,7 +66,7 @@ final class PanelMeters {
     }
     Component summary() { return sum.copy().append(" · ").append(high); }
 
-    void dial(CabinetInk ink,InstrumentMotion motion,Part part,int index,Area area,boolean pocket) {
+    void dial(InstrumentCanvas ink,InstrumentMotion motion,Part part,int index,Area area,boolean pocket) {
         var scale=plate(index);
         double scaleX=area.w()/106.,scaleY=area.h()/110.;
         ink.push(area.x(),area.y(),scaleX,scaleY);
@@ -75,7 +75,7 @@ final class PanelMeters {
         double amount=motion.value(part);
         double position=travel.initial()+travel.reach()*amount;
         int glowing=scale.energy()?0xffdb8126:0xff27bcb0;
-        ink.g.drawManaged(() -> {
+        ink.managed(() -> {
             for(int i=0;i<40;i++) {
                 double d=(i+.5)/40;
                 int c=d<scale.cost() ? 0xffc53617 : d<=amount ? glowing : 0;
@@ -160,5 +160,9 @@ final class PanelMeters {
         ink.tile(u-.84,v-.84,w+1.68,h+1.68,0x54ff7500);
         ink.tile(u-.39,v-.39,w+.78,h+.78,0xffffa52b);
         ink.tile(u-.165,v-.24,w+.33,h+.48,0xffffec91);
+    }
+
+    void dial(CabinetInk ink,InstrumentMotion motion,Part part,int index,Area area,boolean pocket) {
+        dial((InstrumentCanvas)ink,motion,part,index,area,pocket);
     }
 }

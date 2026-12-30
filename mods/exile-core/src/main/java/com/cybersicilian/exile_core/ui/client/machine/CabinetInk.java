@@ -19,15 +19,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Cabinet coordinates are independent of GUI scale. Use the game's font, stack renderer and tooltip route. */
-final class CabinetInk {
+final class CabinetInk extends InstrumentCanvas {
     static final int CREAM = 0xffebc0, LETTER = 0xf6d592, GOLD = Dusk.GILT, LIT = 0xffbf3f, MUTE = 0xb09776;
-    private static final ResourceLocation SHEET = texture("hardware"), BASE = texture("cabinet"), FITTINGS = texture("fittings");
+    static final ResourceLocation SHEET = texture("hardware"), BASE = texture("cabinet"), FITTINGS = texture("fittings");
     final GuiGraphics g;
-    final Font font;
 
     CabinetInk(GuiGraphics g, Font font) {
+        super(font);
         this.g=g;
-        this.font=font;
     }
 
     private static ResourceLocation texture(String name) {
@@ -41,6 +40,9 @@ final class CabinetInk {
         g.enableScissor((int)floor(m.m30()+m.m00()*a.x()),(int)floor(m.m31()+m.m11()*a.y()),
                 (int)ceil(m.m30()+m.m00()*a.end()),(int)ceil(m.m31()+m.m11()*a.bottom()));
     }
+
+    @Override void unclip() { g.disableScissor(); }
+    @Override void managed(Runnable lines) { g.drawManaged(lines); }
 
     // Text, filled quads and item rendering can turn blending off between hardware layers.
     private void blend() {
@@ -68,8 +70,6 @@ final class CabinetInk {
         p.translate(-x,-y,0);
     }
 
-    void die(InstrumentSprite s,Area box) { die(s,box.x(),box.y(),box.w(),box.h()); }
-    void die(InstrumentSprite s,double x,double y) { die(s,x,y,s.width,s.height); }
     void die(InstrumentSprite s,double x,double y,double width,double height) {
         if (width<=0 || height<=0) return;
         blend();
@@ -77,12 +77,11 @@ final class CabinetInk {
         g.blit(SHEET,0,0,s.width,s.height,(float)s.u,(float)s.v,s.width*DETAIL,s.height*DETAIL,SIZE,SIZE);
         pop();
     }
-    void die(RackSprite s,double x,double y) { die(s,x,y,s.width,s.height); }
     void die(RackSprite s,double x,double y,double width,double height) {
         if (width<=0 || height<=0) return;
         blend();
         push(x,y,width/s.width,height/s.height);
-        g.blit(FITTINGS,0,0,s.width,s.height,(float)s.u,(float)s.v,s.width*DETAIL,s.height*DETAIL,SIZE,RackSprite.HEIGHT);
+        g.blit(fittings(),0,0,s.width,s.height,(float)s.u,(float)s.v,s.width*DETAIL,s.height*DETAIL,SIZE,RackSprite.HEIGHT);
         pop();
     }
     void tint(RackSprite s,double x,double y,double w,double h,int color,double intensity) {
@@ -111,28 +110,6 @@ final class CabinetInk {
         g.fill(0,0,1,1,argb);
         pop();
     }
-    void rule(double x,double y,double x1,double y1,double weight,int argb) {
-        double span=hypot(y1-y,x1-x);
-        if (span<.01) return;
-        pivot(x,y,toDegrees(atan2(y1-y,x1-x)));
-        tile(x,y-weight*.5,span,weight,argb);
-        pop();
-    }
-    void box(double x,double y,double w,double h,double thick,int argb) {
-        tile(x,y,w,thick,argb);
-        tile(x,y+h-thick,w,thick,argb);
-        tile(x,y+thick,thick,h-2*thick,argb);
-        tile(x+w-thick,y+thick,thick,h-2*thick,argb);
-    }
-    void focus(Area a) {
-        int x=a.x(),y=a.y(),w=a.w(),h=a.h();
-        double l=min(6,min(w,h)*.27);
-        for(int dx : new int[]{0,1}) for(int dy : new int[]{0,1}) {
-            tile(x+dx*(w-l),y+dy*(h-1),l,1,0xffffd55b);
-            tile(x+dx*(w-1),y+dy*(h-l),1,l,0xffffd55b);
-        }
-    }
-
     void item(ItemStack item,double cx,double cy,double size,boolean decorated,boolean ghost) {
         if (item.isEmpty()) return;
         push(cx-size*.5,cy-size*.5,size/16.,size/16.);
@@ -159,12 +136,6 @@ final class CabinetInk {
                     (a[i+1]-a[i])*DETAIL,(b[j+1]-b[j])*DETAIL,SIZE,SIZE);
     }
 
-    void text(String value,double cx,double cy,double width,double height,int rgb) {
-        lettering(Component.literal(value),cx,cy,width,height,rgb,true);
-    }
-    void text(Component value,double cx,double cy,double width,double height,int rgb) {
-        lettering(value,cx,cy,width,height,rgb,true);
-    }
     void lettering(Component value,double cx,double cy,double width,double height,int rgb,boolean shadow) {
         if (width<1 || height<1) return;
         int length=font.width(value);
@@ -179,23 +150,6 @@ final class CabinetInk {
         push(cx-length*scale*.5,cy-3.7*scale,scale,scale);
         g.drawString(font,value,0,0,rgb|0xff000000,shadow);
         pop();
-    }
-
-    /** Prefer two real lines to squeezing a long material name across a single narrow well. */
-    void pair(Component name,double x,double y,double width,double height,int ink) {
-        if (font.width(name)*height/16 <= width) {
-            text(name,x,y,width,height*.62,ink);
-            return;
-        }
-        String t=name.getString();
-        int closest=-1;
-        for (int i=1;i<t.length()-1;i++) if (Character.isSpaceChar(t.charAt(i))
-                && (closest<0 || abs(i-t.length()/2)<abs(closest-t.length()/2))) closest=i;
-        if (closest<0) text(name,x,y,width,height*.7,ink);
-        else {
-            text(t.substring(0,closest),x,y-height*.25,width,height*.465,ink);
-            text(t.substring(closest+1),x,y+height*.25,width,height*.465,ink);
-        }
     }
 
     static String number(long n) { return n < 1000 ? Long.toString(n) : String.format(Locale.ROOT,"%,d",n); }

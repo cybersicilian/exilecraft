@@ -79,7 +79,18 @@ def check(root=ROOT, art_root=ROOT):
 
     cuts = (java / "RackSprite.java").read_text()
     height = int(re.search(r"\bHEIGHT\s*=\s*(\d+)", cuts).group(1))
-    require(dimensions(drawings / "fittings.png") == (size,height), "Fittings sheet size")
+    eras = {"hearth", "mill", "foundry", "star"}
+    require(set(spec["workmanship"]) == eras, "Missing era patterns")
+    sheets = set()
+    for era, profile in spec["workmanship"].items():
+        require(era in spec["world"], f"Missing surface on {era}")
+        require(profile["material"] in spec["materials"], f"Missing material on {era}")
+        name = profile["sheet"]
+        require(name.startswith("exile_core:textures/instruments/") and ".." not in name,
+                f"Unknown shipped sheet on {era}")
+        require(dimensions(assets / name.split(":",1)[1]) == (size,height), f"Wrong {era} sheet size")
+        sheets.add(name)
+    require(len(sheets) == len(eras), "Reuse of a physical sheet across shipped eras")
     banks = {"instruments": (shapes(java,"InstrumentRack.java","Face"), "dial"),
              "controls": (shapes(java,"ControlRack.java","Shape"), "switch")}
     available = {name: set() for name in banks}
@@ -111,7 +122,7 @@ def check(root=ROOT, art_root=ROOT):
             require(role not in roles, f"Repeated host {role}")
             if role.startswith("title/"):
                 require(role.removeprefix("title/") in lang, f"Untranslated station role {role}")
-            roles[role] = path.stem
+            roles[role] = a
         for signature in a.get("signatures",[]):
             require(signature not in defaults, f"Repeated signature {signature}")
             defaults.add(signature)
@@ -163,11 +174,19 @@ def check(root=ROOT, art_root=ROOT):
     require(rigs["exile_core:gravel_riddle"]["linkage"]=="sieve", "Riddle linkage")
     require(rigs["exile_core:sintering_furnace"]["firebox"], "Sintering viewport")
     require({"block/tconstruct:tinkers_anvil","block/tconstruct:scorched_anvil"} <= roles.keys(), "Missing smithy")
+    posts = root / CORE / "resources/data/exile_core/exile/multiblocks/fortifications"
+    expected = {f"title/exile_core.machine.post.{p.stem}" for p in posts.glob("*.json")}
+    require(expected and expected == {r for r in roles if r.startswith("title/exile_core.machine.post.")},
+            "Unmatched defense post monitors")
+    require(all(k.split("/",1)[1] in lang for k in expected), "Missing post titles")
+    require(all(not bank(spec, roles[k], "controls") for k in expected), "Command Post owns orders")
     print(f"Verified {len(planned)} plans, {len(stroke)} hand drives, {len(roles)} station bindings, "
           f"{len(defaults)} signature defaults and {len(assemblies)} assemblies.")
     count = len(re.findall(r"\b[A-Z_]+\(\d+,\s*\d+\)",cuts))
     print(f"{len(available['instruments'])} instrument and {len(available['controls'])} control shapes, "
           f"{count} moving cuts and housings.")
+    print(f"{len(eras)} eras, {sum(map(len,available.values()))*len(eras)} physical variants, "
+          f"{len(expected)} read-only defense posts.")
     print(f"{len(dies)} dies, {len(movement)} motion types, {len(material)} materials, "
           f"{len(material)*len(event_names)} sound bindings.")
 

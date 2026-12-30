@@ -15,7 +15,7 @@ final class RackLayout {
         static Plane fit(Area a,double scale) { return new Plane(a,scale*min((a.w()-10)/100.,(a.h()-32)/60.)); }
         double x(double screen) { return 50+(screen-tile.cx())/scale; }
         double y(double screen) { return 30+(screen-tile.cy())/scale; }
-        void enter(CabinetInk ink) { ink.push(tile.cx()-50*scale,tile.cy()-30*scale,scale,scale); }
+        void enter(InstrumentCanvas ink) { ink.push(tile.cx()-50*scale,tile.cy()-30*scale,scale,scale); }
         Area box(double x,double y,double w,double h) {
             int x0=(int)round(tile.cx()+(x-50)*scale),y0=(int)round(tile.cy()+(y-30)*scale);
             return new Area(x0,y0,(int)round(tile.cx()+(x+w-50)*scale)-x0,(int)round(tile.cy()+(y+h-30)*scale)-y0);
@@ -24,8 +24,17 @@ final class RackLayout {
     record Mount<T>(T value,Area tile) {}
     record Panel<T>(List<Mount<T>> entries,int page,int pages) {}
 
+    /** Space below the tabs and above the foot rail. Drawers reserve their own navigation strip. */
+    record Bay(int height) {
+        static final Bay SCREEN=new Bay(292),PLATE=new Bay(244);
+        int footer() { return 27+height-18; }
+    }
+
     /** Fill contiguous rows in declaration order. Extra fittings go in the next drawer, never below the cabinet. */
     static <T> Panel<T> arrange(List<T> available,ToIntFunction<T> span,int requested) {
+        return arrange(available,span,requested,Bay.SCREEN);
+    }
+    static <T> Panel<T> arrange(List<T> available,ToIntFunction<T> span,int requested,Bay bay) {
         int units=available.stream().mapToInt(span).sum();
         int cols=units<=1?1:units<=4?2:units<=9?3:4;
         int size=cols*3;
@@ -40,7 +49,7 @@ final class RackLayout {
         }
         int pages=max(1,ceilDiv(at,size)),page=clamp(requested,0,pages-1);
         int rows=pages>1?3:max(1,ceilDiv(at,cols));
-        int height=pages>1?274:292;
+        int height=bay.height()-(pages>1?18:0);
         var mounts=new ArrayList<Mount<T>>();
         for (var slot:slots) {
             if (slot.page()!=page) continue;

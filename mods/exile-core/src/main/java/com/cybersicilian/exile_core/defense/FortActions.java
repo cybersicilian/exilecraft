@@ -74,6 +74,7 @@ final class FortActions {
         if (site.has(LINK)) foes.sort(Comparator.comparing(m -> !marked(m,level)));
         if (job==GATE) {
             boolean open=foes.isEmpty();
+            boolean moved=false;
             for (var gate : site.positions('G',pos)) {
                 var state=level.getBlockState(gate);
                 if (!state.is(Blocks.OAK_FENCE_GATE) || state.getValue(FenceGateBlock.POWERED)
@@ -81,7 +82,9 @@ final class FortActions {
                 level.setBlock(gate,state.setValue(FenceGateBlock.OPEN,open),3);
                 level.playSound(null,gate,open?SoundEvents.FENCE_GATE_OPEN:SoundEvents.FENCE_GATE_CLOSE,SoundSource.BLOCKS,1,1);
                 be.parts().pulse(be,TurretBlockEntity.KICK);
+                moved=true;
             }
+            if (moved) site.readings.pulse(be,site.interval());
             return;
         }
         if (foes.isEmpty()) return;
@@ -142,18 +145,20 @@ final class FortActions {
     }
 
     private static boolean pay(ServerLevel level, BlockPos pos, Fortification site) {
+        site.readings.supplyChecked=true;
         var supply=level.getCapability(Capabilities.ItemHandler.BLOCK,pos.below(),net.minecraft.core.Direction.UP);
         if (supply!=null) for (int i=0;i<supply.getSlots();i++) {
             var s=supply.extractItem(i,1,true);
             if (!s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).equals(site.plan().fuel())
                     && !supply.extractItem(i,1,false).isEmpty()) return true;
         }
-        site.status("Needs "+site.plan().fuel().getPath().replace('_',' '));
+        site.shortage(true);
         return false;
     }
 
     private static void pulse(ServerLevel level,TurretBlockEntity be,Fortification site,BlockPos drive) {
-        site.status("Ready");
+        site.shortage(false);
+        site.readings.pulse(be,site.interval());
         be.parts().pulse(be,TurretBlockEntity.KICK);
         level.sendParticles(ParticleTypes.ENCHANT,drive.getX()+.5,drive.getY()+1,drive.getZ()+.5,10,.4,.3,.4,.1);
     }

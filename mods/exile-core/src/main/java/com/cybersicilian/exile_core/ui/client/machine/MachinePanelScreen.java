@@ -90,6 +90,7 @@ public final class MachinePanelScreen extends Screen {
             }
         };
         HostPlateRenderer.install();
+        PlateOperator.install();
     }
 
     static void show(MachinePanel p) {
@@ -267,6 +268,8 @@ public final class MachinePanelScreen extends Screen {
         input.motion.advance(now);
         deck.advance(now);
         var ink=new CabinetInk(g,font);
+        ink.style(input.motion.style);
+        input.motion.notes.observe(panel);
         ink.push(left,top,scale,scale);
         double x=localX(mx),y=localY(my);
         ink.ground();

@@ -28,6 +28,10 @@ final class InstrumentMotion {
     final Layout layout;
     final Rig rig;
     final Material body;
+    final EraKit.Pattern style;
+    final InspectionNotes notes;
+    final List<InstrumentRack.Dial> gauges;
+    final List<ControlRack.Switch> fittings;
     private final Consumer<Clip> audio;
     private final Map<Event, Long> allowed = new EnumMap<>(Event.class);
     private final Map<String, InstrumentResponse> responses = new HashMap<>();
@@ -44,18 +48,23 @@ final class InstrumentMotion {
         this.layout = book.layouts().get(rig.layout());
         this.rig = rig;
         this.audio = audio;
-        var material = "era".equals(rig.material()) ? switch (panel.era()) {
-            case HEARTH -> "timber";
-            case MILL -> "brass";
-            case FOUNDRY -> "iron";
-            case STAR -> "ceramic";
-        } : rig.material();
-        body = book.materials().get(material);
+        style=book.craft().select(panel.era(),rig.id());
+        body=material(book,rig,panel.era());
+        gauges=book.rack().forRig(rig.id()).stream().map(style::fit).toList();
+        fittings=book.controls().forRig(rig.id()).stream().map(s->style.fit(s,book.materials())).toList();
+        notes=new InspectionNotes(this);
+        notes.observe(panel);
         frameAt = now;
         lastSeat = shiftedAt = now - 5000;
         this.panel = panel;
         drive = new InstrumentDrive(rig,layout.get("progress").travel(),reading(panel),now);
         sample(panel, now, true, false);
+    }
+
+    static Material material(InstrumentBook book,Rig rig,MachinePanel.Era era) {
+        var style=book.craft().select(era,rig.id());
+        String material=style.equipped() || rig.material().equals("era") ? style.base().material() : rig.material();
+        return book.materials().get(material);
     }
 
     static void play(Clip clip) {
@@ -112,19 +121,22 @@ final class InstrumentMotion {
         };
     }
 
+    static double rpm(Clock source,MachinePanel.Gauge v,boolean reverse) {
+        if (v==null) return 0;
+        if (source==Clock.INTERVAL && v.unit().endsWith(".ticks") && v.figure().matches("[1-9][0-9]{0,9}"))
+            return 1200./Long.parseLong(v.figure());
+        if (source==Clock.RPM && v.unit().endsWith(".rpm") && v.figure().matches("[0-9]{1,7}"))
+            return Integer.parseInt(v.figure())*(reverse?-1:1);
+        return 0;
+    }
+
     private InstrumentDrive.Reading reading(MachinePanel p) {
         var v=rig.source()>=0 && rig.source()<p.gauges().size()?p.gauges().get(rig.source()):null;
         double share=rig.clock()==Clock.READING && v!=null?v.share():p.flow().progress();
         int ticks=p.recipe().batch()==null?0:p.recipe().batch().ticks();
-        double rpm=0, cycle=0;
-        if (rig.clock()==Clock.INTERVAL && v!=null && v.unit().endsWith(".ticks") && v.figure().matches("[1-9][0-9]{0,9}")) {
-            rpm=1200./Long.parseLong(v.figure());
-            cycle=v.share();
-        }
-        if (rig.clock()==Clock.RPM && v!=null && v.unit().endsWith(".rpm") && v.figure().matches("[0-9]{1,7}")) {
-            var direction=setting(p,rig.reverse());
-            rpm=Integer.parseInt(v.figure())*(direction!=null && direction.chosen()!=0?-1:1);
-        }
+        var direction=rig.clock()==Clock.RPM?setting(p,rig.reverse()):null;
+        double rpm=rpm(rig.clock(),v,direction!=null && direction.chosen()!=0);
+        double cycle=rig.clock()==Clock.INTERVAL && rpm>0?v.share():0;
         boolean working=running(p);
         boolean pulse=working || p.state().kind()==MachinePanel.Kind.IDLE
                 && setting(p,"run")==null && setting(p,"redstone")==null;
@@ -170,6 +182,7 @@ final class InstrumentMotion {
 
     void accept(MachinePanel next,long now,boolean workSounds) {
         advance(now);
+        notes.observe(next);
         boolean moved = shifted(panel.record(),next.record());
         if (moved) {
             shiftedAt = now;

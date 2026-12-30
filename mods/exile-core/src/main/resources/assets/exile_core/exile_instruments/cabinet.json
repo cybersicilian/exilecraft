@@ -1,5 +1,41 @@
 {
   "version": 1,
+  "workmanship": {
+    "hearth": {"material": "timber", "sheet": "exile_core:textures/instruments/hearth.png", "time": 1.14, "friction": 1.1, "scale": 0.97, "devices": {"run_hold": {"time": 1.26, "friction": 1.23, "travel": 0.94}, "knife_switch": {"material": "iron"}, "pressure": {"time": 1.21}, "crank": {"friction": 1.18}, "winder": {"material": "iron"}, "history": {"time": 1.28}}},
+    "mill": {"material": "brass", "sheet": "exile_core:textures/instruments/fittings.png", "time": 1, "friction": 0.94, "scale": 1, "devices": {"run_hold": {"friction": 1.05}, "history": {"time": 1.12}, "reverser": {"material": "iron"}, "pressure": {"time": 0.94}, "selector": {"time": 0.86}, "toggle": {"material": "ceramic"}}},
+    "foundry": {"material": "iron", "sheet": "exile_core:textures/instruments/foundry.png", "time": 1.15, "friction": 1.16, "scale": 0.97, "devices": {"knife_switch": {"time": 1.26, "friction": 1.35}, "stop": {"time": 0.81}, "throttle": {"time": 1.24}, "heat": {"time": 0.92}, "valve": {"material": "brass", "friction": 1.23}, "crank": {"friction": 1.32}}},
+    "star": {"material": "ceramic", "sheet": "exile_core:textures/instruments/star.png", "time": 0.79, "friction": 0.77, "scale": 0.96, "devices": {"pressure": {"time": 0.78}, "charge": {"time": 0.68}, "pull_cord": {"material": "brass"}, "fine_tune": {"time": 0.75}, "start": {"travel": 0.93}, "reset": {"friction": 1.26}, "history": {"time": 0.88}}}
+  },
+  "studies": [
+    {"devices": ["balance", "charge", "power_reserve"], "read": ["engineering 38", "observation 69"], "detail": "loss"},
+    {"devices": ["throttle", "fine_tune"], "read": ["engineering 24", "observation 65"], "detail": "ceiling"},
+    {"devices": ["balance", "charge"], "read": ["engineering 32", "observation 70"], "detail": "drain"},
+    {"devices": ["tank", "flow", "valve", "mixture"], "read": ["engineering 25", "observation 55"], "detail": "flow"},
+    {"devices": ["power_reserve", "charge", "balance", "start"], "read": ["engineering 12", "observation 30"], "detail": "reserve"},
+    {"devices": ["throttle", "valve", "mixture", "work"], "read": ["engineering 8", "observation 20"], "detail": "shortfall"},
+    {"devices": ["limits", "feed_rate", "slide_gate", "toggle"], "read": ["logistics 15", "observation 50"], "detail": "limits"},
+    {"devices": ["heat", "cycle_stage"], "read": ["smithing 23", "observation 60"], "detail": "treatment"},
+    {"devices": ["heat", "cycle_stage"], "read": ["smithing 36", "observation 80"], "detail": "quality"},
+    {"devices": ["heat"], "read": ["farming 15", "observation 45"], "detail": "operating_range", "eras": ["hearth", "mill"]},
+    {"devices": ["heat"], "read": ["smithing 12", "observation 35"], "detail": "operating_range"},
+    {"devices": ["cycle_stage", "tank", "flow", "heat"], "read": ["alchemy 26", "observation 55"], "detail": "stability"},
+    {"devices": ["batch_supply", "outlet"], "read": ["mining 23", "observation 60"], "detail": "products"},
+    {"devices": ["load"], "read": ["mining 10", "observation 30"], "detail": "composition"},
+    {"devices": ["cycle", "work"], "read": ["logistics 44", "observation 80"], "detail": "runtime"},
+    {"devices": ["batch_supply"], "read": ["logistics 10", "observation 25"], "detail": "batches"},
+    {"devices": ["interlocks", "fault_log", "port_finder", "signal", "outlet", "rocker", "key_switch", "toggle", "slide_gate"], "read": ["logistics 15", "observation 35"], "detail": "bottleneck"},
+    {"devices": ["load", "work", "limits", "thumbwheels", "feed_rate", "jog"], "read": ["logistics 17", "observation 42"], "detail": "supply"},
+    {"devices": ["history", "output", "direction", "speed", "mode_bank"], "read": ["logistics 12", "observation 35"], "detail": "throughput"},
+    {"devices": ["wear"], "read": ["smithing 9", "observation 25"], "detail": "service"},
+    {"devices": ["cycle", "cycle_stage", "crank", "winder", "plunger", "run_hold", "work"], "read": ["engineering 18", "observation 48"], "detail": "cycle"}
+  ],
+  "world": {
+    "detail": 5.5, "mechanisms": 10, "zoom": 0.44,
+    "hearth":  {"relief": 1.06, "polish": 0.19, "glass": 0.47, "glow": 0.52, "light": "ffc163"},
+    "mill":    {"relief": 1.15, "polish": 0.95, "glass": 0.94, "glow": 0.39, "light": "ffe4aa"},
+    "foundry": {"relief": 1.27, "polish": 0.46, "glass": 0.74, "glow": 0.75, "light": "ff872e", "heat": 0.82},
+    "star":    {"relief": 0.93, "polish": 0.74, "glass": 0.69, "glow": 0.63, "light": "87f4fa", "projection": 0.93}
+  },
   "instruments": [
     {"shape": "pressure", "bind": "pressure", "page": "meters", "threshold": 85, "segments": 24, "ms": 520, "event": "warning", "material": "brass"},
     {"shape": "heat", "bind": "heat", "page": "meters", "accent": "ff421c", "ms": 640, "ease": "smooth", "event": "warning"},
