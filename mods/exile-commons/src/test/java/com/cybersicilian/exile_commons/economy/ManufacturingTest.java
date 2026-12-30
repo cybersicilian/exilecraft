@@ -89,20 +89,32 @@ class ManufacturingTest {
         }
         var missing = new TreeSet<String>();
         var concrete = new HashSet<String>();
+        var alternatives = Map.of(
+                "paper", List.of("minecraft:paper", "exile_core:parchment"),
+                "wax", List.of("minecraft:honeycomb", "complicated_bees:beeswax"));
         var town = town(Tier.CITY, jobs.keySet().toArray(String[]::new));
         for (Commodity c : goods.all()) {
             var values = resource("tags/item/" + tags.get(c.id())).getAsJsonArray("values");
             assertFalse(values.isEmpty(), c.id());
             if (!c.localOrder()) continue;
-            assertEquals(1, values.size(), c.id());
-            var first = values.get(0);
-            String item = first.isJsonPrimitive() ? first.getAsString() : first.getAsJsonObject().get("id").getAsString();
-            assertTrue(concrete.add(item), item);
-            assertFalse(item.contains("emerald") || item.startsWith("#"), item);
+            var expected = alternatives.get(c.id());
+            assertEquals(expected == null ? 1 : expected.size(), values.size(), c.id());
+            for (int i = 0; i < values.size(); i++) {
+                var entry = values.get(i);
+                String item = entry.isJsonPrimitive() ? entry.getAsString() : entry.getAsJsonObject().get("id").getAsString();
+                if (expected != null) {
+                    assertEquals(expected.get(i), item);
+                    if (i == 0) assertTrue(entry.isJsonPrimitive(), item);
+                    else assertFalse(entry.getAsJsonObject().get("required").getAsBoolean(), item);
+                }
+                assertTrue(concrete.add(item), item);
+                assertFalse(item.contains("emerald") || item.startsWith("#"), item);
+            }
             assertTrue(sold.contains(c.id()), "No supplier for " + c.id());
             assertTrue(town.target(c) > 0, "No demand for " + c.id());
             if (!bought.contains(c.id())) missing.add(c.id());
         }
+        for (var items : alternatives.values()) assertTrue(concrete.containsAll(items), items.toString());
         assertTrue(missing.isEmpty(), "No trade buys " + missing);
         assertTrue(goods.workshops().counter("smith").sells().containsAll(Set.of("chain", "iron_sheet", "iron_rods")));
         assertTrue(goods.workshops().line(ShopRoster.Kind.JOINER).containsAll(Set.of("boards", "frames", "hinges", "pegs", "rope", "panes")));

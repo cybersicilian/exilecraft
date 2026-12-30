@@ -75,6 +75,53 @@ class WorkshopForecastTest {
         assertEquals(6, town.market.stock("ingots"));
     }
 
+    @Test void aPartialBatchPaysItsMakerOnlyAndExpiresAtDawn() {
+        town.rooms.put(RoomType.WORKSHOP, 1);
+        var other = new Townsperson(new UUID(0, 3), null);
+        worker.profession = other.profession = "toolsmith";
+        town.people.add(worker);
+        town.people.add(other);
+        town.market.setStock("meals", 10);
+        town.market.setStock("ingots", .1);
+
+        assertTrue(row("tools").made() > 0);
+        assertEquals(0, TownWants.payWages(town, goods, jobs));
+        var day = town.step(goods, jobs, UUID::randomUUID);
+        assertEquals(.2, day.produced().get("tools"), 1e-6);
+        assertTrue(town.workedToday(worker.id));
+        assertFalse(town.workedToday(other.id));
+        assertTrue(TownWants.wage(town, worker) > 0);
+        assertEquals(0, TownWants.wage(town, other));
+
+        town.step(goods, jobs, UUID::randomUUID);
+        assertFalse(town.workedToday(worker.id));
+        assertEquals(0, TownWants.wage(town, worker));
+        town.market.setStock("ingots", 10);
+        town.rooms.clear();
+        town.step(goods, jobs, UUID::randomUUID);
+        assertEquals(0, TownWants.wage(town, worker));
+        town.rooms.put(RoomType.WORKSHOP, 1);
+        town.step(goods, jobs, UUID::randomUUID);
+        assertTrue(TownWants.wage(town, worker) > 0);
+        assertTrue(TownWants.wage(town, other) > 0);
+    }
+
+    @Test void physicalWorkKeepsItsWageAndAStationHireStaysOnPayroll() {
+        worker.profession = "toolsmith";
+        town.people.add(worker);
+        var old = Settlement.REAL_WORK;
+        try {
+            Settlement.REAL_WORK = (s, trade) -> s == town && trade.equals("toolsmith");
+            long expected = Math.round(town.pay(worker, jobs.get("toolsmith"), goods) * TownWants.WAGE_SHARE);
+            assertTrue(expected > 0);
+            assertEquals(expected, TownWants.payWages(town, goods, jobs));
+            town.hire(worker, 1, "minecraft:overworld", new UUID(0, 3), town.day);
+            assertEquals(0, TownWants.payWages(town, goods, jobs));
+        } finally {
+            Settlement.REAL_WORK = old;
+        }
+    }
+
     @Test void workingAtAStationIsDifferentFromAnEmptyPost() {
         town.rooms.put(RoomType.WORKSHOP, 1);
         town.people.add(worker);
