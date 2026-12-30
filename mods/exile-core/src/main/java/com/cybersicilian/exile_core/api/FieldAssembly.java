@@ -14,9 +14,16 @@ public final class FieldAssembly extends Event {
     public final ServerLevel level;
     public final Item target;
     public final Item blank;
+    /** The two pieces used to tie the head. Unspecified requests use the provider's original cord binding. */
+    @javax.annotation.Nullable public final Item binding;
     private ItemStack result = ItemStack.EMPTY;
 
     public FieldAssembly(ServerLevel level, Item target, Item blank) {
+        this(level, target, blank, null);
+    }
+
+    public FieldAssembly(ServerLevel level, Item target, Item blank, @javax.annotation.Nullable Item binding) {
+        this.binding = binding;
         this.level = level;
         this.target = target;
         this.blank = blank;

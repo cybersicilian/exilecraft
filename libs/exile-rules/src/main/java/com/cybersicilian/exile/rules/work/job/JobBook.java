@@ -28,6 +28,10 @@ public final class JobBook {
     private final Map<String, Integer> posts = new TreeMap<>();
     private final Set<String> closed = new TreeSet<>();
     private final Map<UUID, String> pins = new HashMap<>();
+    private int pinVersion;
+
+    /** Identifies the displayed assignment set within a live town. Orders do not survive reconnect. */
+    public int pinVersion() { return pinVersion; }
     private final Set<String> off = new TreeSet<>();
 
     /** The posts the town keeps at {@code trade}; 0 when none were set. */
@@ -69,8 +73,9 @@ public final class JobBook {
 
     /** Keeps a person in {@code trade}; null or blank lets them go back to the market. */
     public void pin(UUID person, String trade) {
-        if (trade == null || trade.isBlank()) pins.remove(person);
-        else pins.put(person, trade);
+        String next = trade == null || trade.isBlank() ? null : trade;
+        String old = next == null ? pins.remove(person) : pins.put(person, next);
+        if (!java.util.Objects.equals(old, next)) pinVersion++;
     }
 
     public Map<UUID, String> pins() {
@@ -93,7 +98,9 @@ public final class JobBook {
 
     /** Forgets pins of people no longer in the town, so the book does not grow with everyone who ever lived there. */
     public boolean prune(Set<UUID> living) {
-        return pins.keySet().retainAll(living);
+        if (!pins.keySet().retainAll(living)) return false;
+        pinVersion++;
+        return true;
     }
 
     /** True when nothing was ever set, so the town's save can leave the book out. */

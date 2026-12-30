@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.command.FieldSupplies.Binding;
 import com.cybersicilian.exile.rules.growth.Commission.Recipe;
 import com.cybersicilian.exile_command.compat.CoreAssembly;
 import com.cybersicilian.exile_command.role.work.CampNeeds;
@@ -48,8 +49,12 @@ final class CampWorkshop {
     Map<ResourceLocation, Long> forFittings(CampNeeds needs) {
         if (!needs.tools()) return stock;
         var spare = new java.util.HashMap<>(stock);
-        reserve(spare, CampNeeds.CORD, 2);
-        reserve(spare, CampNeeds.FIBRE, Math.max(0, 2 - have(CampNeeds.CORD)) * 3);
+        if (have(CampNeeds.BARK) >= 2 && have(CampNeeds.CORD) < 2) {
+            reserve(spare, CampNeeds.BARK, 2);
+        } else {
+            reserve(spare, CampNeeds.CORD, 2);
+            reserve(spare, CampNeeds.FIBRE, Math.max(0, 2 - have(CampNeeds.CORD)) * 3);
+        }
         reserve(spare, STICK, 2);
         reserve(spare, log, 1);
         return Map.copyOf(spare);
@@ -101,6 +106,22 @@ final class CampWorkshop {
                         .thenComparing(java.util.Comparator.naturalOrder())).findFirst().orElse(null);
     }
 
+    /** The player peels a log bare-handed. A worker owes the yard the same stripped log and one strip. */
+    private Optional<BuildCrafts.Batch> peel() {
+        var bark = CampNeeds.item(CampNeeds.BARK);
+        if (bark == Items.AIR) return Optional.empty();
+        long shortage = 2 - have(CampNeeds.BARK);
+        var wood = stock.entrySet().stream().filter(e -> e.getValue() > 0)
+                .filter(e -> CampNeeds.stripped(BuiltInRegistries.ITEM.get(e.getKey())) != Items.AIR)
+                .sorted(Map.Entry.<ResourceLocation, Long>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()))
+                .toList();
+        if (shortage <= 0 || wood.stream().mapToLong(Map.Entry::getValue).sum() < shortage) return Optional.empty();
+        var log = BuiltInRegistries.ITEM.get(wood.getFirst().getKey());
+        int n = (int) Math.min(shortage, wood.getFirst().getValue());
+        return Optional.of(new BuildCrafts.Batch(bark, Map.of(log, n), n, n, false, ItemStack.EMPTY, false,
+                120 * n, new ItemStack(CampNeeds.stripped(log), n)));
+    }
+
     private Optional<BuildCrafts.Batch> tool(ServerLevel level, String target, String edge) {
         boolean knife = target.equals(CampNeeds.BLADE);
         if (edge == null && knife) return Optional.empty();
@@ -113,14 +134,16 @@ final class CampWorkshop {
             edge = STICK;
             cost.put(STICK, 1);
         } else return Optional.empty();
+        String binding = have(CampNeeds.CORD) >= 2 ? CampNeeds.CORD : CampNeeds.BARK;
         if (!knife) {
             cost.merge(STICK, 1, Integer::sum);
-            cost.put(CampNeeds.CORD, 2);
+            cost.put(binding, 2);
             cost.put(log, 1);
             cost.put(CampNeeds.BLADE, 1);
         }
         if (!paid(cost)) return Optional.empty();
-        var output = CoreAssembly.form(level, CampNeeds.item(target), CampNeeds.item(edge));
+        var output = CoreAssembly.form(level, CampNeeds.item(target), CampNeeds.item(edge),
+                knife ? null : CampNeeds.item(binding));
         if (output.isEmpty()) return Optional.empty();
         return Optional.of(new BuildCrafts.Batch(output.getItem(), asItems(cost), 1, 1, false, output, !knife, 240));
     }
@@ -149,9 +172,14 @@ final class CampWorkshop {
             if (blade.isPresent()) return blade;
         }
         if (need.tools()) {
-            if (have(CampNeeds.CORD) < 2 && !busy.test(CampNeeds.CORD) && have(CampNeeds.FIBRE) >= 3)
+            var binding = CampNeeds.binding(stock);
+            if (binding == Binding.TWIST && !busy.test(CampNeeds.CORD))
                 return simple(CampNeeds.CORD, 1, Map.of(CampNeeds.FIBRE, 3));
-            if (have(CampNeeds.BLADE) > 0 && have(CampNeeds.CORD) >= 2 && have(log) > 0) {
+            if (binding == Binding.PEEL && !busy.test(CampNeeds.BARK) && !busy.test(CampNeeds.CORD)) {
+                var peeled = peel();
+                if (peeled.isPresent()) return peeled;
+            }
+            if (have(CampNeeds.BLADE) > 0 && (binding == Binding.CORD || binding == Binding.BARK) && have(log) > 0) {
                 for (String key : List.of("tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:kama")) {
                     if (busy.test(key) || !(key.endsWith("pickaxe") ? need.pick() : key.endsWith("hand_axe") ? need.axe() : need.hoe()))
                         continue;

@@ -66,7 +66,7 @@ final class Prospecting {
         return ground(level, home, p, null);
     }
 
-    private static boolean ground(ServerLevel level, Home home, BlockPos p, District attached) {
+    static boolean ground(ServerLevel level, Home home, BlockPos p, District attached) {
         int x = p.getX() - home.hall().getX(), z = p.getZ() - home.hall().getZ();
         if (Math.abs(x) > RANGE || Math.abs(z) > RANGE || x * x + z * z > RANGE * RANGE
                 || x * x + z * z < 36 || !level.hasChunkAt(p) || !level.getWorldBorder().isWithinBounds(p)) return false;

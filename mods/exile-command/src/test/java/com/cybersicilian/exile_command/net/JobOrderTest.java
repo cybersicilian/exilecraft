@@ -31,9 +31,32 @@ class JobOrderTest {
         assertFalse(stop.current(town, jobs));
     }
 
+    @Test void anotherCommanderCannotMoveOrReleaseAnUpdatedGroup() {
+        var worker = UUID.randomUUID();
+        var group = List.of(1, 2);
+        var old = new Order(Act.PIN, "toolsmith", 0, group, town, jobs.pinVersion());
+        assertTrue(old.current(town, jobs));
+        jobs.posts("miner", 2);
+        assertTrue(old.current(town, jobs));
+        jobs.pin(worker, "weaponsmith");
+        assertFalse(old.current(town, jobs));
+        var release = new Order(Act.PIN, "", 0, group, town, jobs.pinVersion());
+        jobs.pin(worker, "weaponsmith");
+        assertTrue(release.current(town, jobs));
+        jobs.pin(worker, "toolsmith");
+        assertFalse(release.current(town, jobs));
+        jobs.pin(worker, "");
+        assertFalse(old.current(town, jobs));
+        jobs.pin(worker, "farmer");
+        var after = new Order(Act.PIN, "toolsmith", 0, group, town, jobs.pinVersion());
+        assertTrue(after.current(town, jobs));
+        assertTrue(jobs.prune(java.util.Set.of()));
+        assertFalse(after.current(town, jobs));
+    }
+
     @Test void permissionAndVersionReturnWithTheJobBook() {
         var row = new JobNetwork.Row("builder", "", 1, 3, 0, false, false, "no_room:workshop", List.of());
-        var book = new JobNetwork.Book(town, 0, List.of(row), false, true);
+        var book = new JobNetwork.Book(town, 0, List.of(row), false, true, 173);
         var change = new Order(Act.POSTS, "builder", 4, List.of(), town, 3);
         var buf = Unpooled.buffer();
         try {

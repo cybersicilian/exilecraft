@@ -54,7 +54,7 @@ public final class PioneerGameTest {
     private final TownClock.Source clock;
     private final Set<String> seen = new HashSet<>();
     private final Set<Duty> shifts = EnumSet.noneOf(Duty.class);
-    private boolean night, nextDay;
+    private boolean night, nextDay, usedCutter;
     private long idle;
 
     private PioneerGameTest(GameTestHelper h) {
@@ -241,6 +241,13 @@ public final class PioneerGameTest {
             var turn = RoleGoal.shift(b);
             turn.ifPresent(shifts::add);
             active |= turn.isPresent();
+            var tool = b.getMainHandItem();
+            if (!usedCutter && Roles.task(b) == Task.FORAGING && WorkLoad.recorded(b)
+                    && (CampNeeds.blade(tool) || tool.is(CampNeeds.item("tconstruct:kama"))) && tool.getDamageValue() > 0) {
+                usedCutter = true;
+                LogUtils.getLogger().info("Pioneer forage {} {} damage {} cargo {}",
+                        h.getTick(), tool, tool.getDamageValue(), WorkLoad.cargo(b));
+            }
             if (Roles.task(b) == Task.HAULING || WorkLoad.recorded(b)) {
                 for (var stack : WorkLoad.cargo(b)) seen.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
             }
@@ -257,6 +264,7 @@ public final class PioneerGameTest {
                 || bodies.size() != POSTS.size() || !s.people.stream().allMatch(p -> p.housed && p.profession != null && POSTS.contains(p.profession))) return false;
         h.assertTrue(s.people.stream().map(p -> p.bed).distinct().count() == 4, "shared beds");
         h.assertTrue(s.people.stream().map(p -> p.profession).distinct().count() == 4, "missing trade");
+        h.assertTrue(usedCutter, "no cutting edge observed on a forage round");
         h.assertTrue(nextDay && shifts.containsAll(EnumSet.of(Duty.FELL, Duty.DIG, Duty.MAKE, Duty.BUILD)), "shifts " + shifts);
         h.assertTrue(seen.containsAll(List.of(CampNeeds.FIBRE, CampNeeds.CORD, CampNeeds.BLADE, CampNeeds.BREAD,
                 "tconstruct:hand_axe", "tconstruct:pickaxe", "minecraft:birch_log", "minecraft:cobblestone")), "missing cargo " + seen);

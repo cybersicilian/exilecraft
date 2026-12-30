@@ -44,7 +44,7 @@ public final class CommonsJobs {
                 if (p.isSpecialist() || p.isChild(s.day)) continue;
                 if (p.profession == null) jobless++;
                 else people.merge(p.profession, 1, Integer::sum);
-                if (p.profession != null && s.jobs.pin(p.id).isPresent()) pinned.merge(p.profession, 1, Integer::sum);
+                s.jobs.pin(p.id).ifPresent(trade -> pinned.merge(trade, 1, Integer::sum));
             }
             TreeSet<String> trades = new TreeSet<>(DailyTick.professions.keySet());
             trades.addAll(Duties.ids);
@@ -74,7 +74,7 @@ public final class CommonsJobs {
             // The trades the town works first, most hands first; then the rest by name.
             rows.sort(Comparator.comparingInt((JobNetwork.Row r) -> -r.people()).thenComparing(JobNetwork.Row::trade));
             return new JobNetwork.Book(s.id, jobless, List.copyOf(rows.subList(0, Math.min(rows.size(), JobNetwork.MAX_ROWS))),
-                    false, false);
+                    false, false, s.jobs.pinVersion());
         });
     }
 

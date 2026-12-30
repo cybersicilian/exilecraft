@@ -59,6 +59,30 @@ public final class CampCraftGameTest {
                 "door spent the last tool inputs " + held);
         var furnished = new CampNeeds(true, false, false, false, false, false, false, false, false, 0, false);
         h.assertTrue(new CampWorkshop(handle).forFittings(furnished).equals(handle), "stale tool hold");
+        var bark = ResourceLocation.parse(CampNeeds.BARK);
+        var stripped = ResourceLocation.parse("minecraft:stripped_" + wood + "_log");
+        var shortage = Map.of(log, 75L, blade, 2L, key(Items.STICK), 4L,
+                ResourceLocation.parse("exile_tinkers:loose_granite"), 3L,
+                ResourceLocation.parse("exile_tinkers:loose_stone"), 3L);
+        var pick = new CampNeeds(true, false, false, true, false, false, false, false, true, 0, false);
+        var peel = new CampWorkshop(shortage).first(level, pick, k -> false).orElseThrow();
+        h.assertTrue(peel.item() == CampNeeds.item(CampNeeds.BARK) && peel.gave() == 2
+                && peel.took().equals(Map.of(BuiltInRegistries.ITEM.get(log), 2))
+                && peel.remainder().is(BuiltInRegistries.ITEM.get(stripped)) && peel.remainder().getCount() == 2,
+                "lost wood or free bark " + peel);
+        var next = new HashMap<>(shortage);
+        next.put(log, 73L);
+        next.put(stripped, 2L);
+        next.put(bark, 2L);
+        var formed = new CampWorkshop(next).first(level, pick, k -> false).orElseThrow();
+        h.assertTrue(formed.product().is(CampNeeds.item("tconstruct:pickaxe")) && formed.whittle()
+                && formed.took().getOrDefault(CampNeeds.item(CampNeeds.BARK), 0) == 2
+                && !formed.took().containsKey(CampNeeds.item(CampNeeds.CORD)), "unpaid pick " + formed);
+        next.remove(log);
+        next.put(bark, 1L);
+        h.assertTrue(new CampWorkshop(next).first(level, pick, k -> false).isEmpty(), "peeled a stripped log twice");
+        h.assertTrue(new CampWorkshop(shortage).first(level, pick, k -> k.equals(CampNeeds.BARK)).isEmpty(),
+                "duplicate bark order");
         stock.put(blade, 1L);
         int pegs = 0;
         for (int round = 0; round < 200; round++) {

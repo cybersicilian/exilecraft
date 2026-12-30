@@ -26,6 +26,9 @@ abstract class DistrictJob {
     /** The job may clear soft material by hand before using the tool, for example soil above a stone face. */
     boolean wearsTool() { return true; }
 
+    /** Forage with a cutting edge, even when this round came from a mine or a woodlot. */
+    boolean cutsFibre() { return false; }
+
     /** Where the hand stands for the next stroke. */
     abstract BlockPos at();
 

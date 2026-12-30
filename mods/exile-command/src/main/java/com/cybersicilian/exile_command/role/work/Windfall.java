@@ -29,7 +29,11 @@ final class Windfall extends DistrictJob {
     private static final TagKey<Block> LOOSE = TagKey.create(Registries.BLOCK, ResourceLocation.parse("exile_tinkers:ground_clutter"));
     private static final ResourceLocation TWIGS = ResourceLocation.parse("exile_tinkers:fallen_sticks");
     private static final int LOAD = 12;
-    private record Spot(BlockPos pos, Block block, int rank) {}
+    private static final int FIBRE = 3;
+    private record Spot(BlockPos pos, Block block, int rank) {
+        // Each trip has a single tool. A nearby twig must never turn a cutting run into a bare-hand run.
+        boolean compatible(Spot other) { return (rank == FIBRE) == (other.rank == FIBRE); }
+    }
     private final District lot;
     private final List<Spot> stops;
     private int cursor;
@@ -55,7 +59,7 @@ final class Windfall extends DistrictJob {
                 var near = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
                 if (Math.abs(near.getY() - top.getY()) > 1) continue;
                 var next = outsideSpot(level, d, near, home, need);
-                if (next != null) route.add(next);
+                if (next != null && p.compatible(next)) route.add(next);
             }
         }
         return Optional.of(new Windfall(d, route, home));
@@ -120,7 +124,7 @@ final class Windfall extends DistrictJob {
         found.sort(Comparator.comparingInt(Spot::rank).thenComparingDouble(s -> s.pos().distSqr(from)));
         // Bring the first stone back before wandering the entire forest in search of grass.
         var first = found.getFirst();
-        var route = found.stream().filter(s -> s.rank() == first.rank() || s.pos().distSqr(first.pos()) < 81)
+        var route = found.stream().filter(first::compatible).filter(s -> s.rank() == first.rank() || s.pos().distSqr(first.pos()) < 81)
                 .sorted(Comparator.comparingDouble(s -> s.pos().distSqr(first.pos()))).limit(LOAD).toList();
         return Optional.of(new Windfall(lot, route, null));
     }
@@ -138,7 +142,7 @@ final class Windfall extends DistrictJob {
                 && level.getBlockState(p.above()).isAir() && Mining.safeFace(level, p)) return 1;
         if (!needs.fibre() && !needs.grain() || !state.is(GRASS)) return -1;
         return state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
-                && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER ? -1 : 3;
+                && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER ? -1 : FIBRE;
     }
 
     private static boolean safe(ServerLevel l, BlockPos p) {
@@ -149,6 +153,8 @@ final class Windfall extends DistrictJob {
     }
 
     @Override BlockPos at() { return stops.get(Math.min(cursor, stops.size() - 1)).pos(); }
+
+    @Override boolean cutsFibre() { return stops.getFirst().rank() == FIBRE; }
 
     @Override boolean wearsTool() { return stops.getFirst().block() == Blocks.STONE; }
 
@@ -167,8 +173,11 @@ final class Windfall extends DistrictJob {
                 cursor--;
                 return Stroke.WALK;
             }
-            var drops = Block.getDrops(level.getBlockState(p), level, p, null, hand, wearsTool() ? hand.getMainHandItem() : ItemStack.EMPTY);
+            var held = hand.getMainHandItem();
+            var tool = wearsTool() || cutsFibre() && CampNeeds.cutter(held) ? held : ItemStack.EMPTY;
+            var drops = Block.getDrops(level.getBlockState(p), level, p, null, hand, tool);
             if (!level.destroyBlock(p, false, hand)) continue;
+            if (cutsFibre()) FieldTrace.record(hand, "cut", p, tool, 1);
             for (var stack : drops) {
                 made(stack);
                 harvest.collect(level, p, stack);
