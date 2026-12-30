@@ -21,7 +21,7 @@
  },
  "agility.air_turn": {
   "needs": "",
-  "how": "Change direction in the middle of a dash."
+  "how": "Turn sharply in midair while moving fast to redirect your momentum."
  },
  "agility.chimney": {
   "needs": "",
@@ -29,11 +29,11 @@
  },
  "agility.combat_roll": {
   "needs": "",
-  "how": "Roll as an attack lands to go through it."
+  "how": "Roll with a pursuer close behind. The longer dodge window lets you cross its attack."
  },
  "agility.flip": {
   "needs": "",
-  "how": "Dodge to flip with a brief window of no damage."
+  "how": "Roll through a melee hit to keep your guard for another half second."
  },
  "agility.ghost_step": {
   "needs": "",
@@ -65,7 +65,7 @@
  },
  "agility.shimmy": {
   "needs": "",
-  "how": "Move sideways while hanging from an edge."
+  "how": "Strafe along a caught ledge. At an open lip above you, crouch to hold your height as you cross."
  },
  "agility.vault": {
   "needs": "",
@@ -73,7 +73,7 @@
  },
  "agility.wall_kick": {
   "needs": "",
-  "how": "Sneak against a wall in midair and kick off into a foe."
+  "how": "Face a wall in midair and press Jump while crouching. Kick back into an enemy to stagger it."
  },
  "agility.windrunner": {
   "needs": "",
@@ -1352,32 +1352,32 @@
   "how": "Run a mechanical crafter on Smithing-grade parts."
  },
  "exploration.atlas_keeper": {
-  "needs": "a map and an atlas",
-  "how": "Copy a map at no cost."
+  "needs": "a filled map and a book",
+  "how": "In your inventory, right-click a filled map with a book. Keep the book and both maps."
  },
  "exploration.blaze_trail": {
-  "needs": "a blade or chalk",
-  "how": "Mark a tree or stone to lay a trail that everyone sees on their map."
+  "needs": "a blade, axe or clay ball",
+  "how": "Alt + Use · Mark a tree or stone on your party’s atlases. Mark it again to remove it."
  },
  "exploration.calls_and_lures": {
   "needs": "a goat horn",
   "how": "Blow a goat horn and the nearest creature you have studied comes to you."
  },
  "exploration.cartographer_royal": {
-  "needs": "a map",
-  "how": "Use a map on a summit, higher than the land around you, to chart the whole region it covers."
+  "needs": "a filled map",
+  "how": "Use an unlocked filled map on a summit under open sky. The outline fills in around the land you have walked."
  },
  "exploration.contour": {
-  "needs": "a map",
-  "how": "Works by itself: your maps show heights."
+  "needs": "a filled map",
+  "how": "Crouch and use a filled map in its region. A blue mark shows the last survey. Hover over the map to read its eight-block height band."
  },
  "exploration.core_samples": {
   "needs": "a core sample from the sample drill",
   "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry. An ore bag slot opens beside your bag: it holds ore and raw ore only."
  },
  "exploration.echo_runner": {
-  "needs": "a map to run",
-  "how": "Works by itself: map runs reveal hidden side rooms."
+  "needs": "a filled map",
+  "how": "Crouch with a filled map in either hand. A chest marks hidden loot. A low note and a hook warn of a trapped chest or spawner."
  },
  "exploration.field_notes": {
   "needs": "",
@@ -1385,19 +1385,19 @@
  },
  "exploration.field_sketch": {
   "needs": "a sketching kit",
-  "how": "Works by itself: your sketching kit reaches twice as far, so you sketch a creature before it notices you."
+  "how": "Aim the kit with a clear line of sight. Its longer reach helps you study dangerous creatures before you approach."
  },
  "exploration.map_sense": {
-  "needs": "a map to run",
-  "how": "Works by itself: a map's modifiers show before you run it."
+  "needs": "a filled map",
+  "how": "Alt + Use · Read the distance and bearing to the nearest destination, or the centre of an unmarked map."
  },
  "exploration.monster_lore": {
   "needs": "",
-  "how": "Works by itself: a studied creature's next attack is telegraphed."
+  "how": "Watch for sparks and listen for a sharp tap as a studied enemy targets you at striking range. Bosses give no warning."
  },
  "exploration.naturalist": {
-  "needs": "a map",
-  "how": "Works by itself: species habitats appear on your map."
+  "needs": "a filled map",
+  "how": "Crouch and use a local map to mark the nearest loose animal within twenty-four blocks in red. Hover over the map to read the latest sighting."
  },
  "exploration.star_reader": {
   "needs": "",
@@ -1408,8 +1408,8 @@
   "how": "Hold a map in your other hand and sight a far landmark through the spyglass for a second; lower it to pin the spot on the map."
  },
  "exploration.worldwalker": {
-  "needs": "the map device",
-  "how": "Works by itself: the map device opens one more portal for your group."
+  "needs": "a map or compass",
+  "how": "Alt + Use · Give your party a bearing back to the place you entered this world."
  },
  "falling.cannonball": {
   "needs": "water",
@@ -5006,23 +5006,23 @@
  },
  "exploration.cairn": {
   "needs": "three stones",
-  "how": "Alt + Use · Mark a cairn on your atlas."
+  "how": "Alt + Use · Mark this spot on the atlas. Crouch to see the landmark in the distance."
  },
  "exploration.rubbing": {
   "needs": "paper",
-  "how": "Alt + Use · Record a rubbing of stonework."
+  "how": "Alt + Use · Press paper to decorative stonework. Use the rubbing to locate another matching block. The Ledger keeps the first location."
  },
  "exploration.by_ear": {
   "needs": "",
-  "how": "Works by itself while you stand still."
+  "how": "Stop and listen. A note and species name reveal the nearest hidden creature you have studied within twelve blocks."
  },
  "exploration.sound_the_ford": {
   "needs": "a stick",
   "how": "Use a stick on water."
  },
  "exploration.way_to_camp": {
-  "needs": "a clear sky",
-  "how": "Alt + Use · Look up to find your camp."
+  "needs": "a campfire or open sky",
+  "how": "Alt + Use · Mark a lit campfire. Look up under open sky to find it again. Without a mark you get a bearing to your bed."
  },
  "farming.dibble": {
   "needs": "seeds",

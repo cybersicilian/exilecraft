@@ -312,17 +312,17 @@
   "exploration": {
     "surveyor": [
       {"id": "pace_count", "name": "Pace Count", "text": "crouch and walk a line, and its length shows at your feet when you stop"},
-      {"id": "cairn", "name": "Cairn", "text": "stack three stones into a cairn that shows on your map and can be seen from far off"},
+      {"id": "cairn", "name": "Cairn", "text": "spend three stones to set a personal landmark you can spot from afar"},
       "triangulate", "contour", "core_samples", "star_reader", "cartographer_royal"
     ],
     "scholar": [
-      {"id": "rubbing", "name": "Rubbing", "text": "press paper to a carved or ruined stone to take a rubbing, which the Ledger keeps"},
-      {"id": "by_ear", "name": "By Ear", "text": "stand still and the creatures you have studied are named by their calls as you hear them"},
+      {"id": "rubbing", "name": "Rubbing", "text": "take a rubbing of worked stone, then follow the same pattern through a ruin"},
+      {"id": "by_ear", "name": "By Ear", "text": "stand still to identify a studied creature out of sight by ear"},
       "field_sketch", "field_notes", "naturalist", "monster_lore", "calls_and_lures"
     ],
     "pathfinder": [
       {"id": "sound_the_ford", "name": "Sound the Ford", "text": "prod water with a stick to see how deep it runs ahead of you"},
-      {"id": "way_to_camp", "name": "Way to Camp", "text": "with no map in hand, a look at the sun or stars tells you which way your last camp lies"},
+      {"id": "way_to_camp", "name": "Way to Camp", "text": "mark a campfire and find your way back to it by the open sky"},
       "blaze_trail", "map_sense", "echo_runner", "atlas_keeper", "worldwalker"
     ]
   },

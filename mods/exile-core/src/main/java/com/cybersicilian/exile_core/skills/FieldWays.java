@@ -45,7 +45,11 @@ final class FieldWays {
             if(e.getEntity() instanceof ServerPlayer p) sync(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e)->{
-            if(e.getEntity() instanceof ServerPlayer p) sync(p);
+            if(e.getEntity() instanceof ServerPlayer p) {
+                if (has(p, ExplorationPerks.WORLDWALKER))
+                    state(p).putLong("arrival:" + p.level().dimension().location(), p.blockPosition().asLong());
+                sync(p);
+            }
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.item.ItemTossEvent e)->{
             if(e.getPlayer() instanceof ServerPlayer p && has(p,"wayfarer.drop_the_pack") && is(e.getEntity().getItem(),".*(backpack|satchel|pack|rucksack).*")) {
@@ -71,16 +75,41 @@ final class FieldWays {
             }
             return true;
         });
-        add("exploration.cairn", "three stones", "Mark a cairn on your atlas.",
-                c -> c.edit() && c.hand(".*stone|.*pebble") && c.h.getCount()>=3, c -> { c.h.shrink(3); pin(c.p,"Cairn",c.b); Cue.mark(c.p,c.b); return true; });
-        add("exploration.rubbing", "paper", "Record a rubbing of stonework.",
-                c -> c.h.is(Items.PAPER) && c.at(".*(stone|brick|carved|chisel|ruin).*"), c -> { c.h.shrink(1); return note(c,label(c.s.getBlock().asItem().getDefaultInstance())); });
-        add("exploration.way_to_camp", "a clear sky", "Look up to find your camp.",
-                c -> c.p.getXRot()<-25 && c.l.canSeeSky(c.p.blockPosition()) && !c.h.is(Items.FILLED_MAP), c -> {
-            var home=Houses.bed(c.p,c.l.dimension());
-            if(home==null && c.p.getRespawnDimension()==c.l.dimension()) home=c.p.getRespawnPosition();
-            if(home==null) return false;
-            NavigationPerks.lead(c.p,home,1200); return true;
+        add("exploration.cairn", "three stones", "Mark this spot on the atlas. Crouch to see the landmark in the distance.",
+                c -> c.edit() && c.h.is(ThrownStones.PEBBLES) && c.h.getCount()>=3, c -> { c.h.shrink(3); pin(c.p,"Cairn",c.b); Cue.mark(c.p,c.b); return true; });
+        add("exploration.rubbing", "paper", "Press paper to decorative stonework. Use the rubbing to locate another matching block. The Ledger keeps the first location.",
+                c -> c.h.is(Items.PAPER) && (marked(c.h, "rubbing")
+                        || c.at(".*(chiseled|chiselled|carved|ruin|mossy|cracked|decorated|engraved|stone_brick).*")),
+                FieldWays::rubbing);
+        add("exploration.way_to_camp", "a campfire or open sky", "Mark a lit campfire. Look up under open sky to find it again. Without a mark you get a bearing to your bed.",
+                c -> c.block && CampfireBlock.isLitCampfire(c.s) || c.p.getXRot() < -25
+                        && c.l.canSeeSky(BlockPos.containing(c.p.getEyePosition())), c -> {
+            String key = "camp:" + c.l.dimension().location();
+            if (c.block && CampfireBlock.isLitCampfire(c.s)) {
+                c.data.putLong(key, c.b.asLong());
+                Cue.mark(c.p, c.b);
+                return true;
+            }
+            BlockPos home = c.data.contains(key) ? BlockPos.of(c.data.getLong(key)) : Houses.bed(c.p,c.l.dimension());
+            if (home == null && c.p.getRespawnDimension() == c.l.dimension()) home = c.p.getRespawnPosition();
+            if (home == null) return false;
+            NavigationPerks.lead(c.p, home, 1200);
+            return true;
+        });
+        add("exploration.blaze_trail", "a blade, axe or clay ball", "Mark a tree or stone on your party’s atlases. Mark it again to remove it.",
+                c -> c.edit() && (c.s.is(BlockTags.LOGS) || c.s.is(BlockTags.BASE_STONE_OVERWORLD))
+                        && (c.h.is(HuntingPerks.KNIVES) || c.h.is(ItemTags.AXES) || c.h.is(ItemTags.SWORDS)
+                        || c.h.is(Items.CLAY_BALL)), FieldWays::blaze);
+        add("exploration.map_sense", "a filled map", "Read the distance and bearing to the nearest destination, or the centre of an unmarked map.",
+                c -> c.h.is(Items.FILLED_MAP), ExplorationPerks::bearing);
+        add("exploration.worldwalker", "a map or compass", "Give your party a bearing back to the place you entered this world.",
+                c -> (c.h.is(Items.COMPASS) || c.h.is(Items.FILLED_MAP))
+                        && c.data.contains("arrival:" + c.l.dimension().location()), c -> {
+            var arrival = BlockPos.of(c.data.getLong("arrival:" + c.l.dimension().location()));
+            pin(c.p, "Crossing", arrival);
+            for (var q : Fellows.partyAwake(c.p))
+                if (q != c.p && q.level() == c.l) pin(q, "Crossing", arrival);
+            return true;
         });
         add("getting_lost.climb_for_a_look", "a treetop", "Find the nearest light or smoke.",
                 c -> c.l.getBlockState(c.p.getOnPos()).is(BlockTags.LEAVES), c -> light(c));
@@ -155,6 +184,28 @@ final class FieldWays {
         return s.getHoverName().copy().append(wear + " · " +
                 com.cybersicilian.exile_core.purse.Purse.format(TradePerks.baseFairUnit(s)));
     }
+    private static boolean rubbing(PerkAction c) {
+        if (marked(c.h, "rubbing")) {
+            var id = net.minecraft.resources.ResourceLocation.tryParse(read(c.h, "rubbing"));
+            if (id == null) return false;
+            var block = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
+            if (block == null || block == Blocks.AIR) return false;
+            var at = c.p.blockPosition();
+            var matches = BlockSense.near(c.l, at, 16, s -> s.is(block), 512);
+            for (var other : matches) {
+                if (other.distSqr(at) < 16) continue;
+                NavigationPerks.lead(c.p, other, 600);
+                Cue.mark(c.p, other);
+                return true;
+            }
+            return false;
+        }
+        var block = c.s.getBlock();
+        var copy = named(Items.PAPER, "Rubbing · " + block.getName().getString());
+        mark(copy, "rubbing", BuiltInRegistries.BLOCK.getKey(block).toString());
+        return c.make(copy) && note(c, label(copy));
+    }
+
     static boolean note(PerkAction c,String text) {
         LedgerNotes.add(c.p.server,Characters.id(c.p),"%s",List.of(Component.literal(text+" · "+c.b.toShortString())));
         Cue.done(c.l,c.b); return true;
@@ -182,11 +233,39 @@ final class FieldWays {
         pin(c.p,"Meeting",pos);
         for(ServerPlayer q:Fellows.partyAwake(c.p)) if(q!=c.p && q.level()==c.l) pin(q,"Meeting",pos);
     }
+    private static String trailKey(ServerPlayer p) {
+        return "blazes:" + p.level().dimension().location();
+    }
+
+    private static boolean blaze(PerkAction c) {
+        String key = trailKey(c.p);
+        long point = c.b.asLong();
+        boolean remove = java.util.Arrays.stream(c.data.getLongArray(key)).anyMatch(x -> x == point);
+        var recipients = new HashSet<>(Fellows.partyAwake(c.p));
+        recipients.add(c.p);
+        for (var player : recipients) {
+            if (player.level() != c.l) continue;
+            var data = state(player);
+            long[] trail = java.util.Arrays.stream(data.getLongArray(key)).filter(x -> x != point).toArray();
+            if (!remove) {
+                int start = Math.max(0, trail.length - 11);
+                trail = java.util.Arrays.copyOfRange(trail, start, trail.length + 1);
+                trail[trail.length - 1] = point;
+            }
+            data.putLongArray(key, trail);
+            sync(player);
+        }
+        Cue.mark(c.p, c.b);
+        return true;
+    }
+
     static void sync(ServerPlayer p) {
         var d=state(p);
         var rows=new ArrayList<String>(); rows.add("#pins");
-        for(String key:List.of("Cairn","Pack","Meeting","Charge")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
+        for(String key:List.of("Cairn","Pack","Meeting","Charge","Crossing")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
             rows.add(key+" "+d.getLong("pin"+key));
+        int number = 0;
+        for (long point : d.getLongArray(trailKey(p))) rows.add("Blaze·" + (++number) + " " + point);
         com.cybersicilian.exile_core.net.ToClient.send(p,new PerkAction.Choices(rows));
     }
     static void tick(ServerPlayer p) {
@@ -239,9 +318,13 @@ final class FieldWays {
         }
         if(active(p,"roadSong")) for(var m:near(p,net.minecraft.world.entity.animal.horse.AbstractChestedHorse.class,12))
             if(FieldAnimals.ours(m,p)) m.getNavigation().moveTo(p,1.25);
-        if(has(p,"exploration.by_ear") && p.getDeltaMovement().horizontalDistanceSqr()<.0001) for(Mob m:near(p,Mob.class,12)) {
-            if(p.hasLineOfSight(m)) d.putBoolean("heard_"+kind(m),true);
-            else if(d.getBoolean("heard_"+kind(m)) && m.getAmbientSoundInterval()>0) { m.playAmbientSound(); tell(p,m,label(m)); break; }
+        if (has(p, "exploration.by_ear") && p.getDeltaMovement().horizontalDistanceSqr() < .0001) {
+            near(p, Mob.class, 12).stream().filter(m -> !m.isSilent() && !p.hasLineOfSight(m)
+                    && m.getAmbientSoundInterval() > 0 && LorePerks.studied(p, m))
+                    .min(Comparator.comparingDouble(m -> m.distanceToSqr(p))).ifPresent(m -> {
+                        p.playNotifySound(SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.PLAYERS, .4F, 1.5F);
+                        tell(p, m, m.getType().getDescription().getString());
+                    });
         }
     }
 }

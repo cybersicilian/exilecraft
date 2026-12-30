@@ -179,6 +179,7 @@ public final class SettlePerksWaveTwoGameTest {
         h.assertTrue(MovePerks.isRopeOrChain(Blocks.CHAIN.defaultBlockState()), "Chain counts for Rope Climb");
         ItemStack map = new ItemStack(Items.FILLED_MAP);
         h.assertTrue(ExplorationPerks.stampContour(map, 67) == 64, "Contour should quantize elevation to 8-block band");
+        h.assertTrue(ExplorationPerks.stampContour(map, -1) == -8, "A negative height must stay in its own contour band");
         com.cybersicilian.exile_core.api.MockPlayers.leave(sawyer);
         h.succeed();
     }

@@ -20,9 +20,17 @@ final class PerkPicker extends Screen {
     private static final java.util.Map<String,net.minecraft.core.BlockPos> pins=new java.util.LinkedHashMap<>();
     private static void flag(net.neoforged.neoforge.client.event.RenderLevelStageEvent e) {
         if (e.getStage() != net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
-        var pos = pins.get("Charge");
         var mc = Minecraft.getInstance();
-        if (pos == null || mc.level == null || mc.options.hideGui || !mc.level.hasChunkAt(pos)) return;
+        if (mc.level == null || mc.options.hideGui || mc.player == null) return;
+        if (mc.player.isCrouching()) signal(e, "Cairn", "▲", 0xcc594221);
+        signal(e, "Charge", "!", 0xcc9a1919);
+    }
+
+    private static void signal(net.neoforged.neoforge.client.event.RenderLevelStageEvent e,
+                               String key, String symbol, int background) {
+        var mc = Minecraft.getInstance();
+        var pos = pins.get(key);
+        if (pos == null || !mc.level.hasChunkAt(pos)) return;
         var offset = pos.getCenter().subtract(e.getCamera().getPosition());
         var pose = e.getPoseStack();
         pose.pushPose();
@@ -31,8 +39,8 @@ final class PerkPicker extends Screen {
         float size = (float)Math.clamp(offset.length() * .002, .025, .15);
         pose.scale(size, -size, size);
         var buffers = mc.renderBuffers().bufferSource();
-        mc.font.drawInBatch("!", -1, -5, 0xffffffff, false, pose.last().pose(), buffers,
-                net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH, 0xcc9a1919,
+        mc.font.drawInBatch(symbol, -mc.font.width(symbol)/2f, -5, 0xffffffff, false, pose.last().pose(), buffers,
+                net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH, background,
                 net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
         pose.popPose();
         buffers.endBatch();
@@ -70,7 +78,9 @@ final class PerkPicker extends Screen {
                                 case "Charge" -> net.minecraft.world.item.Items.RED_BANNER;
                                 case "Pack" -> net.minecraft.world.item.Items.CHEST;
                                 case "Cairn" -> net.minecraft.world.item.Items.COBBLESTONE;
-                                default -> net.minecraft.world.item.Items.BELL;
+                                case "Crossing" -> net.minecraft.world.item.Items.ENDER_PEARL;
+                                default -> key.startsWith("Blaze·") ? net.minecraft.world.item.Items.FLINT
+                                        : net.minecraft.world.item.Items.BELL;
                             }),Component.literal(key)));
                 });
                 return out;
@@ -129,6 +139,9 @@ final class PerkPicker extends Screen {
             boolean down = com.cybersicilian.exile_core.body.client.BodyClient.status.apply(p).downed() >= 0;
             if (down && FightSync.clientHas("agility.kip_up"))
                 PacketDistributor.sendToServer(new PerkAction.Request("kip_up"));
+            else if (!down && !p.onGround() && input.shiftKeyDown && p.horizontalCollision
+                    && FightSync.clientHas(MovePerks.AGILITY_WALL_KICK))
+                PacketDistributor.sendToServer(new PerkAction.Request("wall_kick"));
             else if (!down && !p.onGround() && !input.shiftKeyDown && !p.isInWaterOrBubble() && !p.onClimbable()
                     && com.cybersicilian.exile_core.agility.AgilitySync.clientAllowed(
                         com.cybersicilian.exile.rules.agility.AgilityRules.Move.AIR_DASH))
