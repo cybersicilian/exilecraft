@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -69,6 +70,28 @@ public final class RoomOffersGameTest {
         body.setNoAi(true);
         level.addFreshEntity(body);
         return new Folk(town, person, body);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aLostBedCanBeClearedAfterItsTicketDisappears(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var poi = level.getPoiManager();
+        BlockPos corner = helper.absolutePos(new BlockPos(0, 50, 0));
+        BlockPos bed = room(level, corner);
+        var f = folk(helper, corner.offset(3, 1, 3), "Lost Bed Test");
+        helper.runAfterDelay(2, () -> {
+            var claim = poi.take(t -> t.is(PoiTypes.HOME), (t, p) -> p.equals(bed), bed, 1);
+            helper.assertTrue(claim.isPresent(), "missing test bed");
+            f.body().setBed(bed);
+            level.removeBlock(bed, false);
+            helper.runAfterDelay(2, () -> {
+                helper.assertTrue(poi.getType(bed).isEmpty(), "old ticket still exists");
+                f.body().discard();
+                helper.assertTrue(f.person().bed == null && f.body().bed() == null, "lost bed still claimed");
+                SettlementData.get(level.getServer()).forget(f.town().settlement.id);
+                helper.succeed();
+            });
+        });
     }
 
     private static boolean says(Component line, String key) {

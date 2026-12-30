@@ -35,6 +35,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import com.cybersicilian.exile_commons.town.Duties;
@@ -268,7 +269,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable public BlockPos bed() { return bed; }
 
     void setBed(@Nullable BlockPos pos) {
-        if (bed != null && !bed.equals(pos) && level() instanceof ServerLevel server) server.getPoiManager().release(bed);
+        if (bed != null && !bed.equals(pos) && level() instanceof ServerLevel server) {
+            // Breaking the bed removes its ticket first. Releasing a missing POI throws in a populated section.
+            var poi = server.getPoiManager();
+            if (poi.getType(bed).filter(type -> type.is(PoiTypes.HOME)).isPresent()) poi.release(bed);
+        }
         bed = pos == null ? null : pos.immutable();
         // Their town's record keeps the bed too, so their bedroom stays theirs while their body is unloaded.
         if (level() instanceof ServerLevel server) person(server).ifPresent(p -> p.bed = bed == null ? null : bed.asLong());
