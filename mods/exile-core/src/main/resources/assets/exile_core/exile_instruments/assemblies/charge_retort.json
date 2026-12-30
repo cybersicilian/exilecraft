@@ -9,6 +9,7 @@
   "firebox": true,
   "linkage": "rod",
   "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "winder", "material": "brass", "return_ms": 195}, "*"],
   "layers": [
     {"art": "chamber", "box": [24, 15, 112, 62]},
     {"art": "glass", "box": [44, 30, 72, 31]},

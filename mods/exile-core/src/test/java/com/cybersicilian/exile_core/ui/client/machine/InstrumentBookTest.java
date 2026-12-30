@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import java.util.EnumSet;
+import java.util.ArrayList;
+import java.util.stream.IntStream;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -201,5 +204,82 @@ final class InstrumentBookTest {
         assertThrows(IllegalArgumentException.class,this::load);
         pinned.remove("hinge");
         assertNotNull(load());
+    }
+
+    @Test void completeInstrumentAndControlFamilies() {
+        var kit=load();
+        var faces=EnumSet.noneOf(InstrumentRack.Face.class);
+        var shapes=EnumSet.noneOf(ControlRack.Shape.class);
+        for (var rig:kit.machines().values()) {
+            for (var dial:kit.rack().forRig(rig.id())) faces.add(dial.face());
+            for (var control:kit.controls().forRig(rig.id())) shapes.add(control.shape());
+        }
+        assertEquals(EnumSet.allOf(InstrumentRack.Face.class),faces);
+        assertEquals(EnumSet.allOf(ControlRack.Shape.class),shapes);
+        assertEquals(21,faces.size());
+        assertEquals(24,shapes.size());
+    }
+
+    @Test void fittingOverridesPreserveOrderAndBase() {
+        var a=assemblies.get("exile_core:gravel_riddle");
+        a.add("controls",JsonParser.parseString("""
+                [{"ref":"feed","span":2,"return_ms":333,"material":"ceramic"},"*","run"]
+                """));
+        var kit=load();
+        var override=kit.controls().forRig("exile_core:gravel_riddle");
+        var defaults=kit.controls().defaults();
+        assertEquals(defaults.size(),override.size());
+        assertEquals("feed",override.getFirst().id());
+        assertEquals(2,override.getFirst().span());
+        assertEquals(333,override.getFirst().returnMs());
+        assertEquals("run",override.getLast().id());
+        assertEquals("run",defaults.getFirst().id());
+        assertEquals(1,defaults.stream().filter(c->c.id().equals("feed")).findFirst().orElseThrow().span());
+        assertThrows(UnsupportedOperationException.class,override::clear);
+        for (String invalid:List.of("[\"*\",\"*\"]","[\"run\",\"run\"]","[\"missing\"]")) {
+            a.add("controls",JsonParser.parseString(invalid));
+            assertThrows(IllegalArgumentException.class,this::load);
+        }
+    }
+
+    @Test void rejectInvalidBindingsTravelAndFeedback() {
+        for (String change:List.of("bind:'action.reset'","bind:'lock.in.9'","span:3","ms:0","return_ms:1",
+                "resistance:1","detents:[0,0.4,1]","coarse:0","guard_ms:400","shape:'valve'","material:'unknown'",
+                "sound:{sound:'minecraft:absent',pitch:9,volume:0.3,rest_ms:100}","foo:1"))
+            invalid("controls",change);
+        for (String change:List.of("bind:'setting.run'","bind:'gauge.89'","shape:'history'","scale:0",
+                "threshold:500,max:75","min:5,max:4","page:'none'","ms:9000","speed:0","accent:'blue'"))
+            invalid("instruments",change);
+    }
+
+    private void invalid(String bank,String change) {
+        var altered=cabinet.deepCopy();
+        var first=altered.getAsJsonArray(bank).get(0).getAsJsonObject();
+        JsonParser.parseString("{"+change+"}").getAsJsonObject().entrySet().forEach(e->first.add(e.getKey(),e.getValue()));
+        assertThrows(IllegalArgumentException.class,()->InstrumentBook.parse(altered,assemblies,s->true),change);
+    }
+
+    @Test void paginationKeepsEveryFittingVisibleOnceInOrder() {
+        for (int n=0;n<=48;n++) for (int mask=0;mask<16;mask++) {
+            int bits=mask;
+            var input=IntStream.range(0,n).boxed().toList();
+            var result=new ArrayList<Integer>();
+            for (int i=0;;i++) {
+                var sheet=RackLayout.arrange(input,v->1+((bits>>(v%4))&1),i);
+                assertEquals(i,sheet.page());
+                var boxes=new ArrayList<Area>();
+                for (var entry:sheet.entries()) {
+                    var tile=entry.tile();
+                    assertTrue(tile.x()>=11 && tile.y()>=27 && tile.end()<=517 && tile.bottom()<=319);
+                    for (var a:boxes) assertTrue(a.end()<=tile.x() || tile.end()<=a.x()
+                            || a.bottom()<=tile.y() || tile.bottom()<=a.y());
+                    boxes.add(tile);
+                    assertTrue(RackLayout.Plane.fit(tile,.55).scale()>.4);
+                    result.add(entry.value());
+                }
+                if (i+1==sheet.pages()) break;
+            }
+            assertEquals(input,result);
+        }
     }
 }

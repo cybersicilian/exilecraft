@@ -55,7 +55,7 @@ public final class FormedEnergyFaces {
         if (link == null) return null;
         Face face = FACES.get(link.behaviour());
         var handler = face == null ? null : face.at(link.master(), link.level(), link.part());
-        return handler == null ? null : new LivePorts.Energy(new LivePorts.Bound<>(handler, link::open));
+        return handler == null ? null : new LivePorts.Energy(new LivePorts.Bound<>(handler, link::open), link.master().governor());
     }
 
     /**

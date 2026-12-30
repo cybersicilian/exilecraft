@@ -30,6 +30,9 @@ public interface MachinePanelSource {
     /** What it makes now and after. */
     default MachinePanel.Recipe recipe(FormedMachine machine) { return MachinePanel.Recipe.NONE; }
 
+    /** Optional measurements beyond stock, work, ports and ordinary gauges. Only expose server-owned facts. */
+    default List<PanelSignals.Point> instruments(FormedMachine machine) { return List.of(); }
+
     /**
      * The jobs it runs as a process hub (#2669, docs/process-command-centers.md), for the Jobs band; a formed hub (the
      * kiln yard, #2673) builds them with {@link com.cybersicilian.exile_core.process.hub.HubBoard#jobs}. None by default.

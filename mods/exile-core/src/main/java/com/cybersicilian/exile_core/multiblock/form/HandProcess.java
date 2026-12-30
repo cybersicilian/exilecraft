@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelSignals;
 import net.minecraft.world.phys.Vec3;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -190,7 +191,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
                 () -> stock(m), s -> save(m, s), s -> s.is(input), () -> new ItemStack(input).getMaxStackSize());
     }
 
-    /** Check a stroke channel only before paid work. Never load a missing chunk. */
+    /** Verify the same clearance for a stroke and a visible interlock. Never load a missing chunk. */
     @Nullable private BlockPos obstruction(FormedMachine m) {
         var cursor = new BlockPos.MutableBlockPos();
         for (var cell : m.layout().requiredAir()) {
@@ -316,5 +317,11 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         var effect = new Quantity(new ItemStack(Items.POTION), dose.label(), dose.effect().value().getDisplayName());
         return new MachinePanel.Recipe(List.of(), false, false,
                 new MachinePanel.Batch(List.of(Quantity.items(payment())), List.of(effect), ticks, 1));
+    }
+
+    @Override public List<PanelSignals.Point> instruments(FormedMachine m) {
+        if (m.layout().requiredAir().isEmpty()) return List.of();
+        var free = obstruction(m)==null;
+        return List.of(new PanelSignals.Point("gate.clearance",free?1:0,1,1,"","exile_core.machine.dial.clearance"));
     }
 }

@@ -6,6 +6,7 @@
   "clock": "auto",
   "period": 1250,
   "speed": 1,
+  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "pull_cord", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "*"],
   "layers": [
     {"art": "frame", "box": [0, 0, 160, 112]},
     {"art": "fabric", "box": [30, 63, 100, 35], "motion": "extend", "oy": 1, "y": -5},

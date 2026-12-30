@@ -6,6 +6,7 @@
   "clock": "batch",
   "period": 2000,
   "speed": 1,
+  "controls": [{"ref": "run", "shape": "knife_switch", "material": "iron", "ms": 355, "resistance": 0.76}, {"ref": "redstone", "shape": "mode_bank", "material": "ceramic"}, "*"],
   "layers": [
     {"art": "axle", "box": [23, 14, 9, 79]},
     {"art": "axle", "box": [128, 14, 9, 79]},

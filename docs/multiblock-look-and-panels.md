@@ -222,6 +222,9 @@ contains several stacks, scroll over it or select its numbered tab.
 | --- | --- | --- |
 | **Work** | The mechanism, dials, stock, recovery, batch, output history and inventory | Operate the machine, load or reclaim stock and collect products |
 | **Process** | Additional supplies, stacks, queue and recipe choices | Select a recipe, order, load, collect or lock where supported |
+| **Dials** | Pressure, heat, tank, flow, speed, load, net power, charge, output, cycle, signal and history | Inspect the scale, exact quantity, threshold or chart interval |
+| **Checks** | Supply, outlet, ports, stage, reserve, interlocks, direction, wear and the fault tape | Page through flags and events, turn the model or locate a connection |
+| **Tune** | The switches, wheels, limit stops and hand drive available here | Click, drag or step a setting, work a stroke or restore transport limits |
 | **Ports** | Resource, part, connection, valve and signed offsets in world axes | Sort the table or select a row to mark the block |
 | **Jobs** | Products, stages, time and the reason for a stop | Filter to stopped orders or locate the current station |
 | **Setup** | Settings, grade, effective slots, trade-offs, upgrades above grade, open sites and crew | Change a setting, preview sites, find a fitting or assign a worker |
@@ -240,6 +243,47 @@ durability, rarity and modifier details. Faint upgrade examples come from the ki
 machine accepts. Select an empty socket to show fitting sites. Select a fitted block to find it.
 Scroll over the sockets or choose the grade plate to see additional banks of four.
 
+### Reading the Instruments
+
+**Dials** follows the machine. Flow and balance show *net* change in stored mB or FE per elapsed
+server tick. A dash while sampling means the first interval is still open. Simultaneous delivery
+and consumption can cancel out. The pressure face names **Pollution Pressure** when measuring
+the local air. The load face reports stock or the first usable inlet. Output counts recorded
+products within the same window as the history pen. A hand cycle measures stroke recovery.
+
+**Checks** compares a single batch with available supplies. An outlet lamp distinguishes a
+closed gate from a full chute. Reserve compares stored energy with the recipe requirement.
+Interlocks report the checks the machine exposes. Wear measures remaining durability on an
+observed tool or the machine’s own wear reading. The tape records the opening state and changes
+observed while the panel is open, keeping the latest twelve entries in game time. Select a long
+list to advance three entries. Right-click to go back.
+
+### Tuning a Connection
+
+Use **Tune** to adjust a specific connection. Hover or focus a knob for its channel and step.
+Drag a handle or roll the wheel to change one step. Shift takes a larger step. On **Fine Tune**
+the outer rim is coarse. Select the upper or lower half of an individual digit to increase or
+decrease its place. On a focused knob, Up and Down change the setting. Home and End go to
+its limits. A light touch shows pressure. The latch follows the next accepted state, including
+changes from a second operator. A hand drive uses the main-hand payment and the same obstruction
+checks as a stroke in the world.
+
+| Control | Effect on Direct Automation |
+| --- | --- |
+| Feed and Eject | Open or close item intake and collection independently |
+| Feed Rate | Limit incoming items per server tick across all callers |
+| Thumbwheels | Limit items removed per pull |
+| Limits | Set the stock percentage that restarts intake and the percentage that stops it |
+| Valve and Throttle | Limit incoming mB and FE per tick |
+| Fine Tune | Bound a single tank or battery by percentage |
+| Mixture | Set the item, fluid and power intake ceilings from left to right |
+| Reset | Lift the cover and press again to remove custom limits. Machine mode and inventory stay intact |
+
+Rates start uncapped. Zero closes that direction. Lowering the upper stop also lowers the
+restart point if needed. Equal stops give a single ceiling. Each handler checks its shared allowance
+at transfer time. A simulation spends nothing. Manual inventory operations, in-world recipes and
+ports belonging to other machines keep their own rules.
+
 ### Drawing and Integration
 
 **Dusk** supplies the warm ground, edge, gilt and shared inventory treatment. The cabinet scales with
@@ -257,7 +301,7 @@ world rotation, or uses the station block or a projection of the synced footprin
 
 `MachinePanelSource` or `MachineHost` supplies readings and declares available actions. The server
 checks the open controller, player, reach, interaction permission and buffer rules before acting.
-A full open establishes the baseline for ordered panel v3 updates. A hand machine advertises its
+A full open establishes the baseline for ordered panel v4 updates, including the instrument band. A hand machine advertises its
 stroke on the input buffer. Accepted upgrade kinds carry an optional item example in the hover
 component. Crew availability belongs to one viewer. The Ledger uses the same product list as the plate.
 Use matching Core, Frontier and Tinkers versions for the [paired checks](https://github.com/cybersicilian/exilecraft/issues/3821).

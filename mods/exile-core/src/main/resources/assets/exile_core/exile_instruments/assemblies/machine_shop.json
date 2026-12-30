@@ -6,6 +6,7 @@
   "clock": "auto",
   "period": 1580,
   "speed": 1,
+  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "pull_cord", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "*"],
   "layers": [
     {"art": "axle", "box": [23, 14, 9, 79]},
     {"art": "axle", "box": [128, 14, 9, 79]},

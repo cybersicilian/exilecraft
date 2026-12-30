@@ -8,6 +8,7 @@
   "speed": 1,
   "linkage": "rod",
   "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "winder", "material": "brass", "return_ms": 195}, "*"],
   "layers": [
     {"art": "frame", "box": [0, 0, 160, 112]},
     {"art": "wheel", "box": [17, 13, 90, 90], "motion": "turn", "angle": 360},

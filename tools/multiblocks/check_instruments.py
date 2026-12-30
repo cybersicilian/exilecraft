@@ -37,6 +37,34 @@ def dimensions(path):
     return struct.unpack(">II", header[16:24])
 
 
+def bank(spec, assembly, name):
+    """Expand instrument references, retaining the explicit fields from this assembly."""
+    templates = {d.get("id", d["shape"]): d for d in spec[name]}
+    require(len(templates) == len(spec[name]), f"Duplicate default {name}")
+    rows, seen = [], set()
+    remainder = None
+    for entry in assembly.get(name, ["*"]):
+        if entry == "*":
+            require(remainder is None, f"Repeated * in {name}")
+            remainder = len(rows)
+            continue
+        if isinstance(entry, str):
+            entry = {"ref": entry}
+        row = templates[entry["ref"]] | entry if "ref" in entry else entry
+        key = row.get("id", row["shape"])
+        require(key not in seen, f"Duplicate {key}")
+        seen.add(key)
+        rows.append(row)
+    if remainder is not None:
+        rows[remainder:remainder] = [t for k,t in templates.items() if k not in seen]
+    return rows
+
+
+def shapes(java, filename, enum):
+    text = (java / filename).read_text().split(f"enum {enum} {{", 1)[1].split(";", 1)[0]
+    return {s.strip().lower() for s in text.split(",")}
+
+
 def check(root=ROOT, art_root=ROOT):
     assets = art_root / KIT
     drawings = assets / "textures/instruments"
@@ -49,6 +77,12 @@ def check(root=ROOT, art_root=ROOT):
     require(dimensions(drawings / "cabinet.png") == (528 * detail,330 * detail), "Chassis size")
     require(dimensions(drawings / "hardware.png") == (size,size), "Hardware sheet size")
 
+    cuts = (java / "RackSprite.java").read_text()
+    height = int(re.search(r"\bHEIGHT\s*=\s*(\d+)", cuts).group(1))
+    require(dimensions(drawings / "fittings.png") == (size,height), "Fittings sheet size")
+    banks = {"instruments": (shapes(java,"InstrumentRack.java","Face"), "dial"),
+             "controls": (shapes(java,"ControlRack.java","Shape"), "switch")}
+    available = {name: set() for name in banks}
     lang = read(assets / "lang/en_us.json")
     fittings = read(root / CORE / "resources/data/exile_core/exile/fittings/works.json")
     material = spec["materials"]
@@ -61,6 +95,15 @@ def check(root=ROOT, art_root=ROOT):
         a = read(path)
         require(a.get("layout","standard") in spec["layouts"], f"No layout for {path}")
         require(a.get("material","era") in {"era", *material}, f"No material for {path}")
+        for name, (expected, prefix) in banks.items():
+            for row in bank(spec,a,name):
+                shape = row["shape"]
+                require(shape in expected, f"Bad {name} shape {shape} in {path}")
+                title = row.get("title", f"exile_core.machine.{prefix}.{shape}")
+                require(title in lang, f"Untranslated {title} in {path}")
+                require(row.get("event","click") in event_names, f"Unknown sound in {path}")
+                require(row.get("material","body") in {"body", *material}, f"Missing material in {path}")
+                available[name].add(shape)
         for machine in a["machines"]:
             require(machine not in rigs, f"Repeated controller {machine}")
             rigs[machine] = a
@@ -89,6 +132,8 @@ def check(root=ROOT, art_root=ROOT):
             moving |= kind != "fixed"
         require(moving, f"No moving parts in {path}")
 
+    for name,(expected,_) in banks.items():
+        require(available[name] == expected, f"Unused {name} {sorted(expected - available[name])}")
     for path in root.glob("mods/*/src/main/resources/data/*/exile/multiblocks/*.json"):
         plan = read(path)
         form = plan.get("form")
@@ -113,11 +158,16 @@ def check(root=ROOT, art_root=ROOT):
     for key in stroke:
         a = rigs[key]
         require(a["clock"]=="batch" and a["linkage"] in ("sieve","rod"), f"Disconnected crank {key}")
+        drive = [e for e in bank(spec,a,"controls") if e["bind"] == "action.stroke"]
+        require(len(drive)==1 and drive[0]["shape"] in ("crank","winder","plunger"), f"Missing handle {key}")
     require(rigs["exile_core:gravel_riddle"]["linkage"]=="sieve", "Riddle linkage")
     require(rigs["exile_core:sintering_furnace"]["firebox"], "Sintering viewport")
     require({"block/tconstruct:tinkers_anvil","block/tconstruct:scorched_anvil"} <= roles.keys(), "Missing smithy")
     print(f"Verified {len(planned)} plans, {len(stroke)} hand drives, {len(roles)} station bindings, "
           f"{len(defaults)} signature defaults and {len(assemblies)} assemblies.")
+    count = len(re.findall(r"\b[A-Z_]+\(\d+,\s*\d+\)",cuts))
+    print(f"{len(available['instruments'])} instrument and {len(available['controls'])} control shapes, "
+          f"{count} moving cuts and housings.")
     print(f"{len(dies)} dies, {len(movement)} motion types, {len(material)} materials, "
           f"{len(material)*len(event_names)} sound bindings.")
 

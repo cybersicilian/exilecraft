@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 23:36 MST, by codex-mcp-client: #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 23:46 MST, by codex-mcp-client: #3821 added 21 Dusk instruments and 24 controls. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · .9 owner input `353a6a66f` for #3798. Later [instruments](tools/gui/machine/README.md) cover 92 plans and 28 station bindings. Pair Core, Frontier and Tinkers for live checks.
+**2026-12-29 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [45 fittings](tools/gui/machine/README.md) for #3838. Match panel v4. Private capture and paired play pending.
 
 **2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. #3798 verified 173 labels per profile, 27 crafting and tag checks, 16 recipe states and 48 inventory snapshots. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
 
@@ -177,7 +177,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
-- Blocked, M, #3821 — Check controls and ports in #3798. Verify later instruments on a matched pair.
+- Agents, M, #3821 — Capture controls, sound and transport. Check two players on panel v4.
 
 - Blocked, S, #3831 — Check ranked, wrapped and nested tooltips in the next authorized client build.
 
@@ -334,7 +334,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3832](https://github.com/cybersicilian/exilecraft/issues/3832) — Check Tofabbit and Tofacon at all three cooking stations after reload.
 
-- [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Test [connections](docs/multiblock-fittings.md#connecting-a-machine), controls, audio, Tinkers and multiplayer on matched clients and servers.
+- [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Check [transport](docs/multiblock-look-and-panels.md#tuning-a-connection), sound, redstone, Tinkers and two operators.
 
 - [#3831](https://github.com/cybersicilian/exilecraft/issues/3831) — Verify [item tooltips](docs/feedback.md#the-look-of-a-screen-dusk) at GUI scale 3 and narrow widths, including Alt links, gear comparison and custom mod components.
 
@@ -516,7 +516,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - 2026-12-29 · #3830 — Keep the Wooden Peg as the dowel. Credit the finished part regardless of production method so a machine can replace a hand step without stalling the Ledger.
 
-- #3821 · Shared drives use server observations. Manual and automatic work share payment. Cached ports recheck valves.
+- #3821 · Only observed changes seat controls. Cached ports share each controller’s limits.
 
 - **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data. Keep donor IDs server-side and gate payment on an exact jar match. Extra organs leave native anatomy intact.
 
@@ -532,6 +532,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 23:46 MST** · codex-mcp-client · `h-11aed9` — #3821 added 21 Dusk instruments and 24 controls. **Next:** Capture live video and game sound after #3774 and #3751 turns.
 - **2026-12-29 23:36 MST** · codex-mcp-client · `h-26bb8f` — #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. **Next:** Reuse the serial owners for #3751 and #3774.
 - **2026-12-29 23:31 MST** · codex-mcp-client · `h-a16168` — #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. **Next:** #3838 and #3827 combined slot only. **Issues:** closed #3840.
 - **2026-12-29 23:29 MST** · codex-mcp-client · `h-2c9407` — #3709 Replayed 99 duplicate atlas entries. **Next:** Check frames and RAM via #3750.

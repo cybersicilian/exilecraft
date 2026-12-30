@@ -63,6 +63,7 @@ public final class MachinePanelScreen extends Screen {
     private float scale=1, left, top;
     private Component marker=Component.empty();
     private CabinetInput input;
+    private InstrumentDeck deck;
     private CabinetHeader head;
     private ControlBank controls;
     private MachineModel model;
@@ -111,6 +112,7 @@ public final class MachinePanelScreen extends Screen {
     }
     void bind(InstrumentMotion motion,MachineModel model) {
         input=new CabinetInput(motion,send);
+        deck=new InstrumentDeck(input,clock,panel);
         this.model=model;
         scale=Math.min((width-4)/(float)InstrumentBook.WIDTH,(height-4)/(float)InstrumentBook.HEIGHT);
         scale=Math.max(.1f,scale);
@@ -129,6 +131,7 @@ public final class MachinePanelScreen extends Screen {
 
     @Override public void removed() {
         if (input!=null) input.cancel();
+        if (deck!=null) deck.leave();
         if (!closed) {
             send.accept(new MachinePanels.Act(panel.at(),MachinePanels.CLOSE,"",0));
             closed=true;
@@ -138,8 +141,9 @@ public final class MachinePanelScreen extends Screen {
 
     void refresh(MachinePanel next) {
         if (input==null) { panel=next; return; }
-        input.motion.accept(next,clock.getAsLong());
+        input.motion.accept(next,clock.getAsLong(),page!=TUNE);
         input.sync(next);
+        deck.observe(next,page);
         panel=next;
         arrange();
     }
@@ -152,7 +156,7 @@ public final class MachinePanelScreen extends Screen {
     private List<Row> rows(int width) {
         var sheet=new MachineRows(font,width,panel,send);
         return switch(page) {
-            case WORK -> List.of();
+            case WORK, METERS, CHECKS, TUNE -> List.of();
             case PROCESS -> sheet.work(this::locate,()->selectPage(PORTS),false);
             case PORTS -> new PortTable(font,width,panel.at(),this::locate,open("feed"),open("eject"))
                     .arrange(panel.ports(),sort,this::sort);
@@ -163,7 +167,7 @@ public final class MachinePanelScreen extends Screen {
 
     private void arrange() {
         hits.clear();
-        pages=MachinePage.pages(panel);
+        pages=MachinePage.pages(panel,deck);
         if (!pages.contains(page) && page!=PROCESS) page=WORK;
         head=new CabinetHeader(panel,input.motion,page,pages,this::selectPage,this::locate,this::locateController,this::onClose);
         controls=new ControlBank(panel,input,clock,this::locate,()->selectPage(PROCESS));
@@ -181,6 +185,7 @@ public final class MachinePanelScreen extends Screen {
     private void selectPage(MachinePage tab) {
         if (page==tab || !pages.contains(tab) && tab!=PROCESS) return;
         input.cancel();
+        deck.leave();
         page=tab;
         hovered=null;
         model.resetPin();
@@ -213,6 +218,7 @@ public final class MachinePanelScreen extends Screen {
         WorksBeam.showPart(pos);
         marker=name.copy().append(" · ").append(pos.toShortString());
         peek=32;
+        deck.leave();
         hits.clear();
         input.cancel();
     }
@@ -241,7 +247,7 @@ public final class MachinePanelScreen extends Screen {
     }
 
     boolean showTip(@Nullable Hit hit) {
-        if (hit==null || input.gripped()) {
+        if (hit==null || input.gripped() || deck.switches.gripped()) {
             hovered=null;
             return false;
         }
@@ -257,28 +263,34 @@ public final class MachinePanelScreen extends Screen {
 
     @Nullable Hit drawCabinet(GuiGraphics g,double mx,double my,@Nullable Inventory bag) {
         hits.clear();
-        input.motion.advance(clock.getAsLong());
+        long now=clock.getAsLong();
+        input.motion.advance(now);
+        deck.advance(now);
         var ink=new CabinetInk(g,font);
         ink.push(left,top,scale,scale);
         double x=localX(mx),y=localY(my);
         ink.ground();
         head.draw(ink,hits);
-        controls.draw(ink,page==WORK,hits);
-        if (page!=WORK) table(ink,x,y);
-        if (shortTable()) process.draw(ink,hits);
-        if (showPack()) drawers.draw(ink,hits,minecraft,bag);
-        var area=modelArea();
-        model.add(area,panel,hits,x,y,this::locate,this::locateController);
+        if (page.deck()) deck.draw(ink,page,hits,model,this::locate,this::locateController,x,y,this::scroll);
+        else {
+            controls.draw(ink,page==WORK,hits);
+            if (page!=WORK) table(ink,x,y);
+            if (shortTable()) process.draw(ink,hits);
+            if (showPack()) drawers.draw(ink,hits,minecraft,bag);
+            model.add(modelArea(),panel,hits,x,y,this::locate,this::locateController);
+        }
         if (focus>=hits.size()) focus=-1;
         Hit over=focus<0?under(x,y):hits.get(focus);
-        model.draw(ink,area,input.motion,panel,over==null?null:over.cell().target());
+        if (!page.deck()) model.draw(ink,modelArea(),input.motion,panel,over==null?null:over.cell().target());
         if (over!=null && (over.actionable() || focus>=0)) ink.focus(over.area());
         ink.pop();
         return over;
     }
 
-    private boolean shortTable() { return page==WORK || heights.getOrDefault(page,0)<=5; }
-    private boolean showPack() { return page==WORK || heights.getOrDefault(page,0)<=8; }
+    private boolean shortTable() { return !page.deck() && (page==WORK || heights.getOrDefault(page,0)<=5); }
+    private boolean showPack() { return !page.deck() && (page==WORK || heights.getOrDefault(page,0)<=8); }
+
+    private boolean onModel(double x,double y) { return page.deck()?deck.onModel(x,y):modelArea().has(x,y); }
 
     private Area modelArea() {
         return showPack()?input.motion.layout.get("ports").area():new Area(13,148,87,95);
@@ -371,7 +383,7 @@ public final class MachinePanelScreen extends Screen {
 
     @Override public void mouseMoved(double x,double y) {
         focus=-1;
-        if (model!=null && !modelArea().has(localX(x),localY(y))) model.resetPin();
+        if (model!=null && !onModel(localX(x),localY(y))) model.resetPin();
     }
     @Override public boolean mouseClicked(double mx,double my,int button) {
         if (peek>0) { peek=0;return true; }
@@ -380,22 +392,31 @@ public final class MachinePanelScreen extends Screen {
         if (button==0 || button==1) {
             double x=localX(mx),y=localY(my);
             var hit=under(x,y);
+            if (page==TUNE && deck.switches.press(hit,button,x,y)) return true;
             if (hit!=null && hit.part()!=null)
                 return input.press(hit,panel,button,x,y,clock.getAsLong());
-            if (input.activate(hit,button==1,hasShiftDown(),clock.getAsLong())) return true;
+            if (input.activate(hit,button==1,minecraft!=null && hasShiftDown(),clock.getAsLong())) return true;
         }
         return super.mouseClicked(mx,my,button);
     }
 
     @Override public boolean mouseDragged(double mx,double my,int button,double dx,double dy) {
+        if (page==TUNE && deck.switches.drag(button,localX(mx),localY(my),minecraft!=null && hasShiftDown())) return true;
         return input.drag(button,localX(mx),localY(my)) || super.mouseDragged(mx,my,button,dx,dy);
     }
 
     @Override public boolean mouseReleased(double mx,double my,int button) {
+        if (page==TUNE && deck.switches.release(button,localX(mx),localY(my),minecraft!=null && hasShiftDown())) return true;
         return input.release(panel,button,localX(mx),localY(my),clock.getAsLong()) || super.mouseReleased(mx,my,button);
     }
 
     private boolean scroll(int delta) {
+        if (page.deck()) {
+            if (!deck.scroll(page,delta)) return false;
+            focus=-1;
+            hits.clear();
+            return true;
+        }
         int from=positions.get(page),to=Math.clamp(from+delta,0,last());
         if (to==from) return false;
         positions.put(page,to);
@@ -416,7 +437,8 @@ public final class MachinePanelScreen extends Screen {
             if (s!=null) input.choose(panel,hit.part(),s.chosen()+by,clock.getAsLong());
             return true;
         }
-        if (modelArea().has(x,y) && model.cycle(panel,by)) return true;
+        if (page==TUNE && deck.switches.wheel(hit,-by,minecraft!=null && hasShiftDown())) return true;
+        if (onModel(x,y) && model.cycle(panel,by)) return true;
         if (shortTable() && process.scroll(x,y,by) || showPack() && drawers.scroll(x,y,by)) {
             hits.clear();
             return true;
@@ -432,6 +454,8 @@ public final class MachinePanelScreen extends Screen {
                 MachineBelt.select(minecraft,i);
                 return true;
             }
+        if (page==TUNE && focus>=0 && focus<hits.size()
+                && deck.switches.key(hits.get(focus),key,(modifiers&GLFW.GLFW_MOD_SHIFT)!=0)) return true;
         if(key==GLFW.GLFW_KEY_LEFT || key==GLFW.GLFW_KEY_RIGHT) {
             int direction=key==GLFW.GLFW_KEY_LEFT?-1:1;
             int index=Math.floorMod(Math.max(0,pages.indexOf(page))+direction,pages.size());

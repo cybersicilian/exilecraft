@@ -33,6 +33,7 @@ public final class InstrumentPress {
         System.out.println(values().length+" dies used "+high+" / "+SIZE+" rows");
         publish(sheet,path.resolve("hardware.png"),check);
         publish(CabinetDies.cabinet(),path.resolve("cabinet.png"),check);
+        publish(FittingsPress.sheet(),path.resolve("fittings.png"),check);
     }
 
     private static void publish(BufferedImage art,Path path,boolean check) throws Exception {

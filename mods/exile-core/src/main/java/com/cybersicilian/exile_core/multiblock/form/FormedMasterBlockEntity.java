@@ -116,6 +116,10 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         return signalCells;
     }
 
+    private final PortGovernor governor = new PortGovernor(this);
+
+    public PortGovernor governor() { return governor; }
+
     @Override
     public Level level() { return level; }
 

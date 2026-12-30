@@ -6,6 +6,7 @@
   "clock": "auto",
   "period": 2400,
   "speed": 1,
+  "controls": [{"ref": "run", "shape": "knife_switch", "material": "iron", "ms": 355, "resistance": 0.76}, {"ref": "redstone", "shape": "mode_bank", "material": "ceramic"}, "*"],
   "layers": [
     {"art": "pipe", "box": [1, 40, 54, 26]},
     {"art": "pipe", "box": [105, 40, 54, 26]},

@@ -37,6 +37,9 @@ public interface MachineHost extends PanelHost {
     /** What it makes now and after. */
     default MachinePanel.Recipe recipe() { return MachinePanel.Recipe.NONE; }
 
+    /** Typed readings outside the standard bands. Keys also select custom instruments in resource packs. */
+    default List<PanelSignals.Point> instruments() { return List.of(); }
+
     /**
      * The jobs it runs as a process hub (#2669, docs/process-command-centers.md), for the Jobs band: rows of stage
      * chips, stopped first ({@link com.cybersicilian.exile_core.process.hub.HubBoard#jobs}). None by default.

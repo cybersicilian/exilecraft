@@ -1,0 +1,157 @@
+package com.cybersicilian.exile_core.ui.client.machine;
+
+import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
+import static com.cybersicilian.exile_core.ui.client.machine.RackPlate.*;
+import static com.cybersicilian.exile_core.ui.client.machine.RackSprite.*;
+import static com.cybersicilian.exile_core.ui.client.machine.SwitchArt.seat;
+import static java.lang.Math.*;
+
+/** Fixed engraving stays legible while the movement turns. Gold ticks indicate a proposed adjustment. */
+final class RegulatorArt {
+    private RegulatorArt() {}
+
+    static void draw(CabinetInk ink,SwitchMotion h,int axis,int requested) {
+        var b=h.binding;
+        var t=b.spec().travel();
+        double position=seat(h,0), push=h.push();
+        double pending=axis<0?-1:t.initial()+b.position(axis,requested)*t.reach();
+        switch(b.spec().shape()) {
+            case SELECTOR -> {
+                int n=b.main().max();
+                double x=50,y=38.5;
+                if (n<=6) for(int j=0;j<=n;j++) {
+                    double a=toRadians(-150+120*b.position(0,j));
+                    ink.die(CROWN,x+27*cos(a)-3.36,y+26*sin(a)-3.36,6.72,6.72);
+                    String label=switch(j) { case 0 -> "I"; case 1 -> "II"; case 2 -> "III"; default -> Integer.toString(j+1); };
+                    ink.text(label,x+37*cos(a),y+33.4*sin(a),11,6.85,CREAM);
+                } else ticks(ink,x,y,27,-150,120,min(n,28),4,CREAM);
+                rotate(ink,KNOB,x,y+push,44,44,-60+120*position+push*2.5);
+            }
+            case FINE_TUNE -> {
+                ticks(ink,50,30,29,135,270,40,4,CREAM);
+                rotate(ink,TRIM,50,30,47,47,270*position);
+                double d=31-1.38*push;
+                rotate(ink,FINE,50,30,d,d,-135+270*position);
+                if (pending>=0) mark(ink,50,30,-135+270*pending,27);
+            }
+            case VALVE -> {
+                ink.die(HOSE,0,19);
+                arc(ink,49,38,38,208,27,CREAM); arc(ink,51,38,38,-28,-27,CREAM);
+                rotate(ink,WHEEL,50,30+push*.8,58,58,position*660+2*push);
+                if (pending>=0) mark(ink,50,30,660*pending,27);
+            }
+            case THUMBWHEELS -> {
+                int count=SwitchGesture.digits(b.main().max());
+                double w=min(20,72./count);
+                ink.die(DIGITS,8,2,84,56);
+                int divisor=1;
+                double roll=h.roll();
+                for(int i=count-1;i>=0;i--) {
+                    double x=50+(i+.5-count*.5)*w;
+                    ink.die(BARREL,x-w*.48,13,w*.96,34);
+                    ink.pivot(x,8.26,180); ink.die(MARKER,x-3.5,5.68,7,5.16); ink.pop();
+                    ink.die(MARKER,x-3.5,49.2,7,5.16);
+                    double offset=(h.active()==i?push:0);
+                    String before=drum(h.previous(),divisor,b.main().max());
+                    String after=drum(b.main().value(),divisor,b.main().max());
+                    if (roll<1 && !before.equals(after)) {
+                        ink.clip(new InstrumentBook.Area((int)floor(x-w*.4),22,(int)ceil(w*.8),16));
+                        double dy=16*signum(b.main().value()-h.previous());
+                        ink.text(before,x,29.95-dy*roll,w*.61,10.4,CREAM);
+                        ink.text(after,x,29.95+dy*(1-roll),w*.61,10.4,CREAM);
+                        ink.g.disableScissor();
+                    } else ink.text(after,x,29.95+offset,w*.61,10.4,CREAM);
+                    divisor*=10;
+                }
+            }
+            case THROTTLE -> {
+                ink.die(TOOTHED,8,9,84,43);
+                double a=clamp(-73+146*position,-75,75);
+                ink.pivot(50,51,a);
+                ink.die(ARM,44.3,10,11.4,41);
+                ink.pop();
+                double x=50+34*sin(toRadians(a)),y=51-34*cos(toRadians(a));
+                ink.die(HANDLE,x-16,y-6+push,32,12);
+                ink.die(InstrumentSprite.HUB,41,42,18,18);
+                if (pending>=0) mark(ink,50,51,-73+146*pending,34);
+            }
+            case FEED_RATE -> {
+                ink.die(RAIL,5,23);
+                for(int j=0;j<=16;j++) ink.tile(14+4.5*j,j%4==0?8:12,.8,j%4==0?8:4,0xfffce6ac);
+                ink.text("−",7,12,9,8.7,CREAM);
+                ink.text("+",94,12,9,8.7,CREAM);
+                double x=10+80*position;
+                ink.tile(12,32,max(0,x-12),4,0xffff9e20);
+                ink.tile(12,33,max(0,x-12),1,0xffffe7a6);
+                ink.die(THUMB,x-10,23+push,20,22);
+                if (pending>=0) ink.die(MARKER,5.5+80*pending,43);
+            }
+            case LIMITS -> {
+                ink.die(RAIL,5,21,90,18);
+                double lo=10+80*position,hi=10+80*seat(h,1);
+                ink.tile(lo,28.3,hi-lo,3.4,0xffffad1f);
+                ink.tile(lo,29.3,hi-lo,.97,0xfffff5ad);
+                for(int j=0;j<=20;j++) ink.tile(10+4*j,20-(j%5==0?6:3),.72,j%5==0?6:3,0xfffce2ab);
+                ink.die(LOW,lo-10,6+(h.active()==0?push:0),20,20);
+                ink.die(HIGH,hi-10,34-(h.active()==1?push:0),20,20);
+                if (pending>=0) ink.tile(9.45+80*pending,23,1.1,14,0xfffff5c6);
+            }
+            case MIXTURE -> {
+                for(int i=0;i<3;i++) {
+                    int x=16+i*33;
+                    ink.die(FADER,x-7,1.5);
+                    for(int j=0;j<=10;j++) ink.tile(x+9,8+4.4*j,j%5==0?5:3,.67,0xffeac990);
+                    double y=52-44*seat(h,i)+(h.active()==i?push:0);
+                    ink.die(i==0?BLUE:i==1?IVORY_KNOB:BRONZE,x-12.5,y-6.5);
+                    if (axis==i) ink.tile(x-13,51.4-44*pending,26,1.2,0xfffff3b7);
+                }
+            }
+            case CRANK -> {
+                double a=h.stroke()*360;
+                rotate(ink,FLYWHEEL,40,30,60,60,a);
+                ink.pivot(40,30,a);
+                ink.die(BRACE,33,23);
+                ink.die(CRANK,60,21.5+push,28,17);
+                ink.pop();
+                arc(ink,74,23,16,233,100,CREAM);
+            }
+            case PLUNGER -> {
+                double travel=sin(PI*h.stroke())*12+push*2;
+                ink.die(HOSE,4,39,92,18);
+                ink.die(ARM,45,8,10,42);
+                ink.pivot(50,33,90);
+                ink.die(SPRING,39+travel*.68,25,23-travel*.68,16);
+                ink.pop();
+                ink.die(PUMP,24,15+travel*.4,52,45-travel*.4);
+                ink.die(PLUNGER,20,1+travel);
+                arrow(ink,84,31,11,90,CREAM);
+            }
+            case WINDER -> {
+                double a=h.stroke()*360;
+                rotate(ink,GEAR,50,35,44,44,a);
+                ink.die(PAWL,60,19);
+                double width=9+49*abs(cos(toRadians(a+push*10)));
+                ink.die(WIND,50-width*.5,1,width,31);
+                ink.die(CROWN,44,30,12,12);
+                arc(ink,50,30,28,142,-88,CREAM);
+            }
+            case SLIDE_GATE -> {
+                double travel=17*(1-position)-push*2;
+                ink.die(HOPPER,5,3,68,54);
+                ink.die(GATE,20+travel,40,60,14.2);
+                arrow(ink,84,24,14,0,CREAM);
+            }
+            default -> throw new AssertionError(b.spec().shape());
+        }
+    }
+
+    private static void mark(CabinetInk ink,double x,double y,double angle,double radius) {
+        ink.pivot(x,y,angle);
+        ink.die(MARKER,x-3.72,y-radius,7.44,6.24);
+        ink.pop();
+    }
+
+    private static String drum(int value,int divisor,int max) {
+        return max!=100 && value==max?"–":Integer.toString(value/divisor%10);
+    }
+}

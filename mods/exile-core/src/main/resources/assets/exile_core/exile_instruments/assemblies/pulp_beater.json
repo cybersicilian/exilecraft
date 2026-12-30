@@ -8,6 +8,7 @@
   "speed": 2,
   "linkage": "rod",
   "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "plunger", "material": "iron", "return_ms": 295}, "*"],
   "layers": [
     {"art": "frame", "box": [0, 0, 160, 112]},
     {"art": "tray", "box": [21, 81, 118, 29]},

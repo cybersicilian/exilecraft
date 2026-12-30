@@ -7,6 +7,7 @@
   "period": 3000,
   "speed": 1,
   "firebox": true,
+  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "stop", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "redstone", "feed", "eject", "feed_rate", "take_size", "limits", "valve", "throttle", "mixture", "restore"],
   "layers": [
     {"art": "pipe", "box": [1, 40, 54, 26]},
     {"art": "pipe", "box": [105, 40, 54, 26]},

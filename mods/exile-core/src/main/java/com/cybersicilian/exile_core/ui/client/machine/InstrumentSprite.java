@@ -40,13 +40,19 @@ enum InstrumentSprite {
     }
 
     static {
-        // Stable shelf packing, in the runtime and the offline texture press. Two clear texels around every cut.
-        var cuts = values();
-        Arrays.sort(cuts, Comparator.comparingInt((InstrumentSprite s) -> s.height).reversed());
+        pack(values(),s->s.width,s->s.height,(s,x,y)->{s.u=x;s.v=y;});
+    }
+
+    interface Position<T> { void at(T cut,int u,int v); }
+
+    /** Stable shelf packing, in the runtime and the offline texture press. Two clear texels on every side. */
+    static <T> void pack(T[] cuts,java.util.function.ToIntFunction<T> width,
+                         java.util.function.ToIntFunction<T> height,Position<T> target) {
+        Arrays.sort(cuts,Comparator.comparingInt(height).reversed());
         var shelves = new ArrayList<Shelf>();
         int next = 2;
         for (var cut : cuts) {
-            int w = cut.width * DETAIL, h = cut.height * DETAIL;
+            int w = width.applyAsInt(cut) * DETAIL, h = height.applyAsInt(cut) * DETAIL;
             Shelf fit = null;
             for (var row : shelves) if (row.x + w + 2 <= SIZE) { fit = row; break; }
             if (fit == null) {
@@ -55,8 +61,7 @@ enum InstrumentSprite {
                 next += h + 4;
                 if (next - 2 > SIZE || w + 4 > SIZE) throw new ExceptionInInitializerError("Instrument sheet overflow at " + cut);
             }
-            cut.u = fit.x;
-            cut.v = fit.y;
+            target.at(cut,fit.x,fit.y);
             fit.x += w + 4;
         }
     }

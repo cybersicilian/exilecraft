@@ -55,7 +55,7 @@ final class InstrumentMotion {
         lastSeat = shiftedAt = now - 5000;
         this.panel = panel;
         drive = new InstrumentDrive(rig,layout.get("progress").travel(),reading(panel),now);
-        sample(panel, now, true);
+        sample(panel, now, true, false);
     }
 
     static void play(Clip clip) {
@@ -65,9 +65,19 @@ final class InstrumentMotion {
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(sound, clip.pitch(), clip.volume())));
     }
 
-    private Material material(Part part) { return book.materials().getOrDefault(part.travel().material(), body); }
+    Material material(Part part) { return book.materials().getOrDefault(part.travel().material(), body); }
     void sound(Part part, Event event, long now) { sound(material(part), event, now); }
     void sound(Event event, long now) { sound(body, event, now); }
+    void sound(InstrumentRack.Dial dial, long now) {
+        if (dial.silent()) return;
+        sound(dial.part(),dial.event(),dial.sound(),now);
+    }
+    void sound(Part part,Event event,Clip clip,long now) {
+        if (clip==null) { sound(part,event,now); return; }
+        if (now<allowed.getOrDefault(event,Long.MIN_VALUE)) return;
+        allowed.put(event,now+clip.restMs());
+        audio.accept(clip);
+    }
     private void sound(Material material, Event event, long now) {
         if (now < allowed.getOrDefault(event, Long.MIN_VALUE)) return;
         var clip = material.sounds().get(event);
@@ -156,7 +166,9 @@ final class InstrumentMotion {
         return -1;
     }
 
-    void accept(MachinePanel next, long now) {
+    void accept(MachinePanel next, long now) { accept(next,now,true); }
+
+    void accept(MachinePanel next,long now,boolean workSounds) {
         advance(now);
         boolean moved = shifted(panel.record(),next.record());
         if (moved) {
@@ -180,10 +192,10 @@ final class InstrumentMotion {
             sound(layout.get("inventory"),Event.SEAT,now);
         }
         panel=next;
-        sample(next,now,false);
+        sample(next,now,false,workSounds);
     }
 
-    private void sample(MachinePanel p,long now,boolean first) {
+    private void sample(MachinePanel p,long now,boolean first,boolean workSounds) {
         for (var part : layout.parts()) {
             double target;
             if (part.kind()==Kind.NEEDLE) {
@@ -199,7 +211,7 @@ final class InstrumentMotion {
             else if (abs(target-r.target)>EPSILON) {
                 r.to(target);
                 if (part.kind()!=Kind.NEEDLE) {
-                    sound(part,part.kind()==Kind.SELECTOR?Event.CLICK:Event.SNAP,now);
+                    if (workSounds) sound(part,part.kind()==Kind.SELECTOR?Event.CLICK:Event.SNAP,now);
                     if (held.equals(part.bind())) release();
                 }
             }

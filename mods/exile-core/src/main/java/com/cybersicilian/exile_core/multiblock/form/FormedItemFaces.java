@@ -60,6 +60,6 @@ public final class FormedItemFaces {
         if (handler == null && link.behaviour() instanceof StockMachine processor)
             handler = processor.ports(link.master()).face(link.part());
         return handler == null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler, link::open),
-                () -> MachineSettings.feeds(link.master()), () -> MachineSettings.ejects(link.master()));
+                () -> MachineSettings.feeds(link.master()), () -> MachineSettings.ejects(link.master()), link.master().governor());
     }
 }

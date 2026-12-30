@@ -30,7 +30,7 @@ final class CabinetHeader {
         this.tabs=tabs;
         selected=tabs.contains(page)?page:MachinePage.WORK;
         lamp=motion.layout.get("state").area();
-        int start=511-Math.max(132,tabs.size()*43);
+        int start=511-Math.clamp(tabs.size()*43,132,222);
         sign=new Area(205,2,start-206,22);
         warning=InstrumentMotion.fault(panel);
         var state=panel.state();
@@ -52,10 +52,13 @@ final class CabinetHeader {
         targets.add(new Hit(lamp,cell(lamp,full,tr("action.show"),locate).pointing(state.at()),null,-1));
         var fault=cell(sign,full,tr("action.show"),locate).withItem(state.wanted()).pointing(state.at());
         targets.add(new Hit(sign,fault,null,-1));
+        int used=0;
+        int units=tabs.stream().mapToInt(tab->weight(tab,tabs.size())).sum();
         for(int i=0;i<tabs.size();i++) {
             var tab=tabs.get(i);
-            int left=start+i*(511-start)/tabs.size();
-            var a=new Area(left,2,start+(i+1)*(511-start)/tabs.size()-left,22);
+            int left=start+used*(511-start)/units;
+            used+=weight(tab,tabs.size());
+            var a=new Area(left,2,start+used*(511-start)/units-left,22);
             var name=tab.label().copy();
             if (selected==tab) name.append(" · ").append(tr("tab.selected"));
             targets.add(new Hit(a,cell(a,name,tab.description(panel),()->select.accept(tab)),null,-1));
@@ -78,9 +81,13 @@ final class CabinetHeader {
             var a=targets.get(3+i).area();
             boolean active=tab==selected;
             ink.die(active?DOWN:TAB,a);
-            ink.lettering(tab.label(),a.cx(),a.cy()-(active?1.4:2),a.w()-9,9.1,active?CREAM:0x291205,active);
+            ink.lettering(tab.label(),a.cx(),a.cy()-(active?1.4:2),a.w()-(tabs.size()>=6?5:9),9.1,active?CREAM:0x291205,active);
         }
         ink.text("×",517,14,8.3,8.7,LETTER);
         hits.addAll(targets);
+    }
+
+    private static int weight(MachinePage tab,int size) {
+        return size<=5?1:Math.clamp(tab.label().getString().length()+2,6,10);
     }
 }

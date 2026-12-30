@@ -74,7 +74,7 @@ public final class MachinePanels {
      * the queue index. {@link #PICK} selects the recipe when the host exposes that action. Only declared gestures
      * are accepted. A sample order uses {@link #ORDER} at a public counter with a rack.
      */
-    public static final String TAKE = "take", PUT = "put", ORDER = "order", LOCK = "lock", PICK = "pick", CRANK = "crank";
+    public static final String TAKE = "take", PUT = "put", ORDER = "order", LOCK = "lock", PICK = "pick", CRANK = "crank", ADJUST = "adjust";
     /** Retained for source compatibility. No native host offers these actions. */
     @Deprecated public static final String RECIPE_LOCK = "recipe_lock", RAISE = "raise";
     public static final String IN = "in", OUT = "out";
@@ -129,11 +129,13 @@ public final class MachinePanels {
     private static final class Watch {
         final GlobalPos at;
         PanelBands sent;
+        final SignalTrace trace = new SignalTrace();
 
         Watch(GlobalPos at) { this.at = at; }
 
         void send(ServerPlayer viewer, Common common, boolean opens) {
-            PanelBands current = common.forViewer(viewer);
+            var frame = trace.observe(common.sample());
+            PanelBands current = common.forViewer(viewer).withSignals(MachinePanelCodec.signals(viewer.registryAccess(),frame));
             PanelBands changes = current.since(sent);
             if (changes.mask() != 0 && ToClient.send(viewer, new Show(changes, opens))) sent = current;
         }
@@ -151,7 +153,7 @@ public final class MachinePanels {
         com.cybersicilian.exile_core.multiblock.works.Works.init(modBus);   // the Ledger's Works page (#2553)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
-            e.registrar("3").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
                 if (msg.bands.mask() == 0) {
                     received = null;
@@ -300,6 +302,10 @@ public final class MachinePanels {
         if (!WHY.equals(msg.action()) && !GHOST.equals(msg.action()) && !JOB.equals(msg.action())
                 && !player.serverLevel().mayInteract(player, host.controllerPos())) return;
         switch (msg.action()) {
+            case ADJUST -> {
+                if (host instanceof FormedHost formed && formed.machine() instanceof FormedMasterBlockEntity master)
+                    master.governor().set(host.ports(),msg.arg(),msg.value());
+            }
             case SETTING -> host.settings().stream().filter(d -> d.id().equals(msg.arg())
                     && msg.value() >= 0 && msg.value() < d.options()).findFirst()
                     .ifPresent(def -> MachineSettings.set(host, def, msg.value()));
@@ -344,7 +350,7 @@ public final class MachinePanels {
     }
 
     /** One refresh only. No viewer or list of available crew enters the shared host snapshot. */
-    private record Common(PanelBands bands, Optional<BlockPos> cell) {
+    private record Common(PanelBands bands, Optional<BlockPos> cell, SignalTrace.Sample sample) {
         PanelBands forViewer(ServerPlayer viewer) {
             if (cell.isEmpty()) return bands;
             var hands = CrewAccess.get().hands(viewer, cell.get());
@@ -357,7 +363,7 @@ public final class MachinePanels {
         var panel = new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
                 MachineSettings.shown(h, h.settings()), upgradeBand(h), List.of(),
                 cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), h.ports(), false);
-        return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell);
+        return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell, MachineSensors.observe(h,panel));
     }
 
     /** The cell a machine's crew works (#2583): its source's {@link MachinePanelSource#workCell}, else its kept station. */

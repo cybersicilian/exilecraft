@@ -36,12 +36,19 @@ import net.minecraft.world.item.Items;
  * @param jobs    the Jobs band (#2669, docs/process-command-centers.md): a process hub's jobs as rows of stage chips,
  *                stopped first; empty for a machine that runs no jobs, and the band is not drawn
  * @param ports   places to connect transport or instruments, in world coordinates for this actual build
+ * @param signals server readings and observed transitions for the instrument banks
  * @param opens   true when this opens the panel; false for a refresh of one already open
  */
 public record MachinePanel(BlockPos at, Component name, Era era, State state, List<Gauge> gauges, Flow flow,
                            Recipe recipe, List<Setting> settings, Upgrades upgrades,
                            List<CrewAccess.Hand> crew, boolean worked, List<Integer> record, List<Job> jobs,
-                           List<Port> ports, boolean opens) {
+                           List<Port> ports, PanelSignals signals, boolean opens) {
+
+    public MachinePanel(BlockPos at, Component name, Era era, State state, List<Gauge> gauges, Flow flow, Recipe recipe,
+                        List<Setting> settings, Upgrades upgrades, List<CrewAccess.Hand> crew, boolean worked,
+                        List<Integer> record, List<Job> jobs, List<Port> ports, boolean opens) {
+        this(at,name,era,state,gauges,flow,recipe,settings,upgrades,crew,worked,record,jobs,ports,PanelSignals.EMPTY,opens);
+    }
 
     /** The four looks of docs/multiblock-look-and-panels.md § The four eras, by the act a machine belongs to. */
     public enum Era {
@@ -125,9 +132,13 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
     }
 
     /** A displayed quantity need not be an inventory stack (power, gas, time on a treatment). */
-    public record Quantity(ItemStack icon, Component figure, Component name) {
+    public record Quantity(ItemStack icon, Component figure, Component name, String channel, int amount) {
+        public Quantity(ItemStack icon, Component figure, Component name) { this(icon,figure,name,"",0); }
+        public Quantity {
+            if (amount<0 || channel.length()>64) throw new IllegalArgumentException("Invalid requirement");
+        }
         public static Quantity items(ItemStack stack) {
-            return new Quantity(stack.copyWithCount(1), Component.literal("×" + stack.getCount()), stack.getHoverName());
+            return new Quantity(stack.copyWithCount(1), Component.literal("×" + stack.getCount()), stack.getHoverName(), "items", stack.getCount());
         }
     }
 

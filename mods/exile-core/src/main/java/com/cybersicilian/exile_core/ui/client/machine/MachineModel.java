@@ -91,6 +91,11 @@ final class MachineModel {
         return true;
     }
     void resetPin() { pinned=-1; }
+    MachinePanel.Port port(MachinePanel p) {
+        if (hovering!=null) return hovering;
+        for (var port:p.ports()) if (port.at().equals(p.state().at())) return port;
+        return p.ports().getFirst();
+    }
     void add(Area box, MachinePanel panel,List<Hit> hits,double mx,double my,Consumer<MachinePanel.Port> show,Runnable locate) {
         boolean over=box.has(mx,my);
         hovering=pinned>=0 && pinned<panel.ports().size()?panel.ports().get(pinned):null;

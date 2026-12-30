@@ -9,6 +9,7 @@
   "firebox": true,
   "linkage": "rod",
   "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "plunger", "material": "iron", "return_ms": 295}, "*"],
   "layers": [
     {"art": "belting", "box": [5, 80, 150, 21]},
     {"art": "roller", "box": [8, 65, 40, 40], "motion": "turn", "angle": 360},

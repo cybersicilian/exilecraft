@@ -114,6 +114,53 @@ to a registered sound event with `volume`, `pitch` and `rest_ms`. Pressure can p
 takes a handle. Only a changed observation can confirm a setting, start work or seat stock. Changes
 made externally use the same path. Use a short rest for detents and a longer one for repeated cycles.
 
+## Compose an Instrument Bank
+
+The root book defines ordered `instruments` and `controls`. Each assembly can inherit a bank by
+omitting it, hide it with `[]`, or specify up to 48 entries. A string selects a template by ID.
+An object with `ref` overrides that template for this assembly only. Change `id` to use the same
+template twice. An inline object needs no template. One `"*"` fills in unused defaults in their
+original order. Each fitting checks for compatible readings or actions before taking space.
+The drawers stay within the cabinet and page in declaration order.
+
+```json
+{
+  "instruments": [
+    {"ref": "heat", "bind": "extra.exhaust", "title": "example.exhaust",
+     "min": 0, "max": 800, "threshold": 700, "accent": "ff6521", "ms": 440},
+    "history", "*"
+  ],
+  "controls": [
+    {"ref": "run", "shape": "knife_switch", "material": "brass",
+     "ms": 230, "return_ms": 170, "resistance": 0.68},
+    "redstone", "feed", "eject", "valve", "restore"
+  ]
+}
+```
+
+A measurement definition selects a `shape`, numeric `bind` and `page` (`meters` or `checks`).
+Use the exact signal name, `gauge.0` through `gauge.31`, or a numeric `extra.*` channel offered
+by a host. A host returns `PanelSignals.Point` values from `instruments`. Give them stable IDs,
+a real value, capacity (zero for an unknown maximum), recipe threshold, unit and label keys.
+Use `gate.*` for independent interlocks. A change of source, a long interruption or a clock
+reset starts a fresh rate sample. Collections have distinct bindings. For instance, `history`
+reads `record`, `port_finder` reads `ports` and `fault_log` reads `log`.
+
+A control selects `setting.<id>`, `lock.in.0`, `lock.out.0`, `action.stroke`, `action.reset` or
+an `adjust.<id>` from `PortLimit`. The client checks the shape and axis count. The server checks
+the current host and recomputes the allowed settings. Limits bind the low and high stock stops.
+Mixture uses three independent numeric axes. Use `step` and `coarse` for detents, `target` on a
+one-way button, `guard_ms` on the reset cover, and `return_ms` and `resistance` for the touch.
+The upper step on a rate dial removes its cap. The highest percentage is always 100.
+
+Both banks support `span` (one or two columns), `scale` (0.55 to 1), motion timing, travel,
+material, `event` and an optional `sound` object using the material clip format above. `silent`
+mutes that fitting. The `decimals`, `segments`, `speed`, `threshold`, `accent`, `min` and `max`
+fields configure a meter. Thresholds in a skin move the visual markers only. The operating
+limits remain on the server. See `InstrumentRack` and `ControlRack` for the validated ranges,
+and `cabinet.json` for every shape. The [operating guide](../../../docs/multiblock-look-and-panels.md#tuning-a-connection)
+lists the physical controls. Keep both sides on panel protocol v4.
+
 ## Checks and Artwork
 
 From the repository root, run the definition audit with Python 3. The artwork check uses only
@@ -126,16 +173,17 @@ ui="$src/java/com/cybersicilian/exile_core/ui/client"
 art="$src/resources/assets/exile_core/textures/instruments"
 classes=$(mktemp -d)
 javac -proc:none --release 21 -encoding UTF-8 -d "$classes" \
-  "$ui/dusk/Dusk.java" "$ui/machine/InstrumentSprite.java" tools/gui/machine/*.java
+  "$ui/dusk/Dusk.java" "$ui/machine/InstrumentSprite.java" "$ui/machine/RackSprite.java" tools/gui/machine/*.java
 java -Djava.awt.headless=true -cp "$classes" \
   com.cybersicilian.exile_core.ui.client.machine.InstrumentPress "$art" --check
 ```
 
-The press has no runtime dependency. Omit `--check` deliberately to regenerate both PNGs after
+The press has no runtime dependency. Omit `--check` deliberately to regenerate the three PNGs after
 editing the dies. The cabinet uses three texture pixels per drawing unit. Sprite packing uses the
 same enum in the press and the client. Keep a changed sheet and its enum together.
 
 `InstrumentBookTest` and `InstrumentDriveTest` exercise the shipped book, negative cases, attachment
-geometry, material response and work transitions. `PortContractGameTest` and `HandProcessGameTest`
+geometry, material response and work transitions. `SignalTraceTest` and `TransferWindowTest` check
+rates, discontinuities, recorded events and shared transport limits. `PortContractGameTest` and `HandProcessGameTest`
 cover live access, transport and manual operations. The [paired checklist](https://github.com/cybersicilian/exilecraft/issues/3821)
 covers game rendering, audio, input, multiplayer and interoperability.

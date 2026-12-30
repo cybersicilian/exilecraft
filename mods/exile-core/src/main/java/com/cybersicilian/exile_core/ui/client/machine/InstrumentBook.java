@@ -17,7 +17,8 @@ import java.util.function.Predicate;
  * invent a packet or grant a capability. The press and the validation harness use the same parser.
  */
 record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materials,
-                      Map<String, Rig> machines, Map<String, Rig> signatures, Map<String, Rig> hosts, Rig fallback) {
+                      Map<String, Rig> machines, Map<String, Rig> signatures, Map<String, Rig> hosts, Rig fallback,
+                      RackSpec<InstrumentRack.Dial> rack, RackSpec<ControlRack.Switch> controls) {
     static final int WIDTH = 528, HEIGHT = 330;
 
     enum Kind { LAMP, LEVER, SELECTOR, TOGGLE, BUTTON, NEEDLE, CHART, ENGINE, CRANK,
@@ -78,7 +79,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
 
     /** Parse as a single unit. Never install a half-applied pack. */
     static InstrumentBook parse(JsonObject root, Map<String, JsonObject> assemblies, Predicate<String> soundExists) {
-        fields(root, "version", "materials", "layouts");
+        fields(root, "version", "materials", "layouts", "instruments", "controls");
         check(integer(root, "version", 1, 1) == 1, "version");
         Map<String, Material> materials = new HashMap<>();
         object(root, "materials").entrySet().forEach(e -> {
@@ -109,7 +110,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
             try {
                 var d = entry.getValue();
                 fields(d, "machines", "signatures", "hosts", "material", "layout", "face", "clock", "linkage", "source", "reverse",
-                        "firebox", "speed", "period", "reach", "layers");
+                        "firebox", "speed", "period", "reach", "layers", "instruments", "controls");
                 String material = text(d, "material", "era"), layout = text(d, "layout", "standard");
                 check(layouts.containsKey(layout), "Unknown layout " + layout);
                 check(material.equals("era") || materials.containsKey(material), "Unknown material " + material);
@@ -157,7 +158,8 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
         }
         check(fallback != null, "No default machine");
         return new InstrumentBook(Map.copyOf(layouts), Map.copyOf(materials), Map.copyOf(machines),
-                Map.copyOf(signatures), Map.copyOf(hosts), fallback);
+                Map.copyOf(signatures), Map.copyOf(hosts), fallback, InstrumentRack.parse(root,assemblies,materials,soundExists),
+                ControlRack.parse(root,assemblies,materials,soundExists));
     }
 
     /** A derived layout may patch named parts of a concrete layout, with no recursive inheritance. */
@@ -313,50 +315,50 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
         return b;
     }
 
-    private static void fields(JsonObject o,String... keys) {
+    static void fields(JsonObject o,String... keys) {
         var allowed = Set.of(keys);
         for (var k : o.keySet()) check(allowed.contains(k),"Unknown attribute " + k);
     }
-    private static String identifier(String id) {
+    static String identifier(String id) {
         check(id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+") && !id.contains(".."), "Invalid id " + id);
         return id;
     }
-    private static String string(JsonObject o,String k) {
+    static String string(JsonObject o,String k) {
         check(o.has(k) && o.get(k).isJsonPrimitive() && o.getAsJsonPrimitive(k).isString(), "Missing string " + k);
         return o.get(k).getAsString();
     }
-    private static String text(JsonObject o,String k,String fallback) { return o.has(k) ? string(o,k) : fallback; }
-    private static JsonObject object(JsonObject o,String k) {
+    static String text(JsonObject o,String k,String fallback) { return o.has(k) ? string(o,k) : fallback; }
+    static JsonObject object(JsonObject o,String k) {
         check(o.has(k) && o.get(k).isJsonObject(),"Missing object " + k);
         return o.getAsJsonObject(k);
     }
-    private static JsonArray array(JsonObject o,String k) {
+    static JsonArray array(JsonObject o,String k) {
         check(o.has(k) && o.get(k).isJsonArray(),"Missing array " + k);
         return o.getAsJsonArray(k);
     }
-    private static boolean flag(JsonObject o,String k) {
+    static boolean flag(JsonObject o,String k) {
         if (!o.has(k)) return false;
         check(o.get(k).isJsonPrimitive() && o.getAsJsonPrimitive(k).isBoolean(), "Expected boolean " + k);
         return o.get(k).getAsBoolean();
     }
-    private static <T extends Enum<T>> T value(Class<T> type,String key) {
+    static <T extends Enum<T>> T value(Class<T> type,String key) {
         return Enum.valueOf(type,key.toUpperCase(Locale.ROOT));
     }
-    private static double decimal(JsonElement e,double low,double high) {
+    static double decimal(JsonElement e,double low,double high) {
         check(e != null && e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber(),"Missing number");
         double n=e.getAsDouble();
         check(Double.isFinite(n) && n>=low && n<=high,"Outside range " + n);
         return n;
     }
-    private static double number(JsonObject o,String k,double low,double high) { return decimal(o.get(k),low,high); }
-    private static double number(JsonObject o,String k,double low,double high,double d) {
+    static double number(JsonObject o,String k,double low,double high) { return decimal(o.get(k),low,high); }
+    static double number(JsonObject o,String k,double low,double high,double d) {
         return o.has(k) ? number(o,k,low,high) : d;
     }
-    private static int integer(JsonObject o,String k,int lo,int hi) { return whole(o.get(k),lo,hi); }
-    private static int whole(JsonElement e,int min,int max) {
+    static int integer(JsonObject o,String k,int lo,int hi) { return whole(o.get(k),lo,hi); }
+    static int whole(JsonElement e,int min,int max) {
         double n=decimal(e,min,max);
         check(n == (int)n,"Expected integer");
         return (int)n;
     }
-    private static void check(boolean ok,String reason) { if (!ok) throw new IllegalArgumentException(reason); }
+    static void check(boolean ok,String reason) { if (!ok) throw new IllegalArgumentException(reason); }
 }

@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 /** Cabinet coordinates are independent of GUI scale. Use the game's font, stack renderer and tooltip route. */
 final class CabinetInk {
     static final int CREAM = 0xffebc0, LETTER = 0xf6d592, GOLD = Dusk.GILT, LIT = 0xffbf3f, MUTE = 0xb09776;
-    private static final ResourceLocation SHEET = texture("hardware"), BASE = texture("cabinet");
+    private static final ResourceLocation SHEET = texture("hardware"), BASE = texture("cabinet"), FITTINGS = texture("fittings");
     final GuiGraphics g;
     final Font font;
 
@@ -76,6 +76,19 @@ final class CabinetInk {
         push(x,y,width/s.width,height/s.height);
         g.blit(SHEET,0,0,s.width,s.height,(float)s.u,(float)s.v,s.width*DETAIL,s.height*DETAIL,SIZE,SIZE);
         pop();
+    }
+    void die(RackSprite s,double x,double y) { die(s,x,y,s.width,s.height); }
+    void die(RackSprite s,double x,double y,double width,double height) {
+        if (width<=0 || height<=0) return;
+        blend();
+        push(x,y,width/s.width,height/s.height);
+        g.blit(FITTINGS,0,0,s.width,s.height,(float)s.u,(float)s.v,s.width*DETAIL,s.height*DETAIL,SIZE,RackSprite.HEIGHT);
+        pop();
+    }
+    void tint(RackSprite s,double x,double y,double w,double h,int color,double intensity) {
+        g.setColor((color>>16&255)/255f,(color>>8&255)/255f,(color&255)/255f,(float)InstrumentResponse.bounded(intensity));
+        die(s,x,y,w,h);
+        g.setColor(1,1,1,1);
     }
     void layer(InstrumentBook.Layer piece,double x,double y,double w,double h) {
         if (piece.sprite()!=null) die(piece.sprite(),x,y,w,h);

@@ -90,7 +90,8 @@ public final class PanelReadings {
     public static Quantity measure(Item icon, int count, String unit, String key) {
         var figure = Component.literal(Integer.toString(count));
         if (!unit.isEmpty()) figure.append(" ").append(Component.translatable("exile_core.machine.unit." + unit));
-        return new Quantity(new ItemStack(icon), figure, Component.translatable(KEY + key));
+        return new Quantity(new ItemStack(icon), figure, Component.translatable(KEY + key),
+                switch (unit) { case "mb" -> "tank"; case "fe" -> "charge"; default -> ""; },count);
     }
 
     /** The body already polls the footprint. Reading a preview must not rescan a large frame for each row. */

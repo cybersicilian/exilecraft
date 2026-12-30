@@ -8,6 +8,7 @@
   "speed": 1,
   "linkage": "rod",
   "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "winder", "material": "brass", "return_ms": 195}, "*"],
   "layers": [
     {"art": "axle", "box": [23, 14, 9, 79]},
     {"art": "axle", "box": [128, 14, 9, 79]},

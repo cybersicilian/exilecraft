@@ -60,7 +60,7 @@ final class PortTable {
         return mode(port);
     }
 
-    private static String mode(Port p) {
+    static String mode(Port p) {
         if (p.access() != Access.DIRECT && p.access() != Access.PAIRED)
             return p.access().name().toLowerCase(Locale.ROOT);
         return switch (p.link()) {
@@ -73,7 +73,7 @@ final class PortTable {
         };
     }
 
-    private static Component type(Port p) {
+    static Component type(Port p) {
         return switch (p.link()) {
             case ITEM_IN, ITEM_OUT, ITEMS -> tr("port.items.name");
             case FLUID_IN, FLUID_OUT, FLUID -> tr("port.fluid.name");
