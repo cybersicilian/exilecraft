@@ -97,17 +97,16 @@ public final class DailyTick {
             data.setLastDay(day);
             return;
         }
-        long days = Math.min(MAX_CATCH_UP_DAYS, day - data.lastDay());
-        if (days <= 0) {
+        if (day <= data.lastDay()) {
             if (day == data.lastDay() && CountingHouse.dawn(server, data, day)) {
                 EconomyExport.refresh(server, data, day);
             }
             return;
         }
-        for (long i = 0; i < days; i++) {
-            runDay(server, data, data.lastDay() + i + 1);
-        }
-        data.setLastDay(day);
+        DawnSchedule.advance(data.lastDay(),day,MAX_CATCH_UP_DAYS,EconomyLink::financeBusy,closing -> {
+            runDay(server,data,closing);
+            data.setLastDay(closing);
+        });
     }
 
     public static void runDay(MinecraftServer server, SettlementData data, long day) {

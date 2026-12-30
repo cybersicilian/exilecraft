@@ -116,7 +116,9 @@ public final class EconomyLink {
             return;
         }
         long day = server.overworld().getDayTime() / 24_000L;
-        push(server, EconomyExport.snapshot(server, SettlementData.get(server), day));
+        var data=SettlementData.get(server);
+        if(SimSetup.annalEnabled()) day=DawnSchedule.reportDay(day,data.lastDay());
+        push(server, EconomyExport.snapshot(server, data, day));
     }
 
     /** With the link off, only whether it has been switched on since is read, off the server thread. */
@@ -154,7 +156,8 @@ public final class EconomyLink {
     /** One round (server thread): deltas and the snapshot go up, the towns' figures come back. */
     static void push(MinecraftServer server, JsonObject snapshot) {
         if (server instanceof GameTestServer || !BUSY.compareAndSet(false, true)) return;
-        long time = server.overworld().getDayTime();
+        long now=server.overworld().getDayTime();
+        long time=SimSetup.annalEnabled()?DawnSchedule.checkpointTime(now,snapshot.get("day").getAsLong()):now;
         snapshot.addProperty("time", time);
         SettlementData data = SettlementData.get(server);
         Map<UUID, EconomySync.Figures> captured = new HashMap<>();

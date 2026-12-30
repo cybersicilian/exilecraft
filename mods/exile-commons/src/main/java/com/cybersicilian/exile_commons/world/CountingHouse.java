@@ -399,7 +399,8 @@ final class CountingHouse {
                     b.dispatches.carry(origin.toString(),prior.get(origin),day,link.length,
                             Math.max(1,(int)link.built.cargoPerDay*4),shipment);
                 }
-                m.run(new MarketDay.Conditions(day,(long)s.safetyWithGuards(),server.overworld().isThundering(),
+                boolean thunder=day==server.overworld().getDayTime()/24_000L && server.overworld().isThundering();
+                m.run(new MarketDay.Conditions(day,(long)s.safetyWithGuards(),thunder,
                         Settlement.SHUT.test(s),roads,s.id.getLeastSignificantBits()));
                 if(owned) {
                     s.market.addTreasury(m.treasury-s.market.treasury());
