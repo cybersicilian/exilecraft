@@ -267,8 +267,9 @@ def filings(town, day, goods):
             return True
         d = f['desk']
         return (f['kind'] in ('BANK', 'COOP', 'HOARD', 'BROKER', 'EXCHANGE') and isinstance(d, list)
-                and len(d) in (3,5) and count(d[0]) and count(d[1], 100) and count(d[2], f['cash'])
-                and (len(d)==3 or (price(d[3]) and d[3]==rates[f['kind']] and count(d[4],f['income']))))
+                and len(d) in (3,5,6) and count(d[0]) and count(d[1], 100) and count(d[2], f['cash'])
+                and (len(d)==3 or (price(d[3]) and d[3]==rates[f['kind']] and count(d[4],f['income'])
+                and (len(d)==5 or count(d[5],f['income']-d[4]) and (not d[5] or f['kind'] in ('HOARD','BANK','COOP'))))))
 
     def basket(f):
         if 'basket' not in f:

@@ -32,6 +32,7 @@ public final class MarketDay {
         var hazards=Underwriting.hazards(b,85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads));
         b.danger=hazards.danger();
         b.dispatches.dawn(b);
+        b.remittances.expire(c.day);
         // Relief already in the local chest is paid to the town only when its balance is authoritative.
         b.change(TOWN,CASH,treasury);
         stock.forEach((k,v)->b.change(TOWN,k,v));
@@ -41,6 +42,15 @@ public final class MarketDay {
             purses.put(p.id,p.purse);
         }
         if(local) {
+            // Return carried balances before means testing. Only funds above household
+            // needs can enter a fresh risk budget. This includes a migrant's remittance.
+            for(var resident:people) {
+                long back=Remittances.free(b,resident.id);
+                if(back>0) {
+                    b.change(resident.id,CASH,-back);
+                    purses.merge(resident.id,back,Math::addExact);
+                }
+            }
             // A frightened or hungry depositor can demand principal, never a
             // guaranteed payout. Later requests face the remaining reserves.
             for(var d:List.copyOf(b.deals.values())) {

@@ -603,6 +603,8 @@ Put beads into your character's town account at the desk first. Use the followin
 
 The buyer first checks local merchant stock. A courier or a funded branch must bring a price before the lender will send money down a road. Ordinary loads go first. Keep orders, embargoes, tolls and cargo losses apply. Materials reach the town stores, where builders and road gangs can use them. An unpaid public works loan closes new public borrowing for fourteen days.
 
+**Moving House.** An adult resident with cash at an old branch can collect it in another town. Both branches need funds and an open direct route. A courier takes the address out and the reply back. Two funded branches of The Eternal Hoard can settle by the next dawn. The bank charges one bead on a completed transfer. Small balances wait until there are at least two beads. The old branch keeps the shares and any cash needed for outstanding commitments. When an heir takes over, the address must be checked again. Vellum charges the living for postage. The dead have already provided a forwarding address.
+
 **Family Estates.** The family register passes a deceased resident’s financial holdings, signed debts, orders and directorships to a surviving spouse, then a living child, parent or sibling. Where nobody qualifies, the town takes the estate. A standing instruction to make new loans ends on death.
 
 **Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”

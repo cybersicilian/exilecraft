@@ -60,7 +60,7 @@ final class Gazette {
             }
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
-                    Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f),Venues.divisor(f),f.commissions}:null,f.id==1?b.projects.last:null,
+                    Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f),Venues.divisor(f),f.commissions,f.postage}:null,f.id==1?b.projects.last:null,
                     f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key()),
                     f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null,
                     Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()}));

@@ -40,6 +40,9 @@ def check(path, filings, contracts, works, inspect=False, credit=None):
         rows = e['finance']
         for bad in [dict(market=1), dict(kind='constructor'), dict(desk=[1, 25, "name"]), dict(basket=[[3,1,0]]), dict(owner='private'), dict(terms=[['CALL','secret',1,1,1,3,False]])]:
             assert put([rows[0] | bad]) == 400
+        assert rows[0]['desk'][5]==0
+        for hidden in ["address",True,[],rows[0]["income"]+1]:
+            assert put([rows[0] | dict(desk=rows[0]["desk"][:5]+[hidden])])==400
         assert rows[1]['plant']==[1,0,0]
         for bad in [[0,0,0],[10,7,4],[1,17,2],[1,7,10],[1,0,0,"n-builder"]]:
             assert put([rows[1] | dict(plant=bad)])==400
@@ -53,6 +56,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None):
         assert put([rows[0] | dict(desk=[0,30,0,40,0])])==400
         assert put(rows*2)==400 and put(rows)==204
         html = session.get(site+'/economy?view=finance').text
+        assert "The address is sealed. The postage is public." in html
         assert 'Filing Desk №1' in html and 'The Eternal Hoard' in html and "Formerly Lehman Brother's" in html and 'Widows’ Walk' in html
         assert session.get(site+'/world/snapshot.json').json()['economy']['finance']==rows
         print('PASS real Java filings → exporter → HTTPS Worker. Private fields and hidden markets rejected.', flush=True)

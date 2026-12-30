@@ -246,6 +246,17 @@ final class CountingHouse {
         List<SettlementData.Town> towns=new ArrayList<>();
         data.towns().forEach(towns::add);
         towns.sort(Comparator.comparing(t->t.settlement.id));
+        Map<UUID,Set<UUID>> residents=new HashMap<>();
+        Set<UUID> seen=new HashSet<>(),ambiguous=new HashSet<>();
+        for(var town:towns) {
+            var adults=new HashSet<UUID>();
+            for(var p:town.settlement.people) {
+                if(!seen.add(p.id)) ambiguous.add(p.id);
+                if(!p.isChild(town.settlement.day)) adults.add(p.id);
+            }
+            residents.put(town.settlement.id,adults);
+        }
+        residents.values().forEach(ids->ids.removeAll(ambiguous));
         for(var from:towns) {
             var s=from.settlement;
             if(from.finance.day!=day || Settlement.SHUT.test(s)) continue;
@@ -260,10 +271,20 @@ final class CountingHouse {
                 try {
                     var pair=com.cybersicilian.exile_commons.finance.Correspondents.clear(s.id,from.finance,
                             other.settlement.id,other.finance,true);
-                    if(pair==null) continue;
-                    from.finance=pair.source();
-                    other.finance=pair.destination();
-                    data.setDirty();
+                    if(pair!=null) {
+                        from.finance=pair.source();
+                        other.finance=pair.destination();
+                        data.setDirty();
+                    }
+                    UUID destination=other.settlement.id;
+                    int travel=Math.max(1,Math.ceilDiv(link.length,Math.max(1,(int)link.built.cargoPerDay*4)));
+                    var mail=com.cybersicilian.exile_commons.finance.Remittances.route(s.id,from.finance,
+                        residents.get(s.id),destination,other.finance,residents.get(destination),travel,true);
+                    if(mail!=null) {
+                        from.finance=mail.source();
+                        other.finance=mail.destination();
+                        data.setDirty();
+                    }
                 } catch(IllegalArgumentException | ArithmeticException ex) {
                     ExileCommons.LOG.warn("Correspondent transfer refused on day {}: {}",day,ex.getMessage());
                 }

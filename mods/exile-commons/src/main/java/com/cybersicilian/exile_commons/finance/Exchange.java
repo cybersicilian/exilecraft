@@ -20,7 +20,7 @@ public final class Exchange {
         int id, scale = 1, missed;
         Trade kind;
         String director, clerk;
-        long income, wages, inputs, fees, commissions, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        long income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
         Improvements.Order work;
         boolean failed, retain;
@@ -62,6 +62,7 @@ public final class Exchange {
     long danger;
     public Expeditions writs=new Expeditions();
     public Concessions shops=new Concessions();
+    final Remittances remittances=new Remittances();
     public Correspondents branches=new Correspondents();
     Estates estates=new Estates();
     Perils perils=new Perils();
@@ -102,6 +103,7 @@ public final class Exchange {
         for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
         x.projects.restore();
         x.branches.restore();
+        x.remittances.restore();
         x.estates.restore();
         x.perils.restore();
         x.shops.restore();
@@ -149,6 +151,7 @@ public final class Exchange {
     }
     void audit() {
         branches.audit(this);
+        remittances.audit(this);
         estates.audit(this);
         shops.audit(this);
         writs.audit(this);
@@ -163,6 +166,7 @@ public final class Exchange {
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
             Improvements.audit(this,f);
+            require(f.postage>=0 && f.postage<=f.income-f.commissions,"Invalid remittance fees");
             require(f.events.size()<=5 && f.events.stream().allMatch(e->e.day()>=0 && e.day()<=day && e.kind()!=null && e.result()!=null),
                 "Invalid public receipts");
             require(total("c"+f.id)==10 && total("p"+f.id)==(f.id==1?0:4),"Broken share register");
@@ -361,6 +365,7 @@ public final class Exchange {
         invited.replaceAll((id,buyer)->dead.equals(buyer)?heir:buyer);
         release(dead,heir);
         statements.remove(dead);
+        remittances.revoke(dead);
         estates.inherit(dead,heir);
         flows.remove(dead); // the heir receives title, not the deceased’s trade history
         orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day,o.venue):o);

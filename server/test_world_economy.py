@@ -96,6 +96,16 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f|dict(plant=bad)]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_transfer_receipts(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=1,kind="HOARD",cash=4,reserve=2,income=3,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[],desk=[0,65,0,20,1,2])
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["desk"],f["desk"])
+        for bad in [3,-1,True,[],{"resident":"secret"}]:
+            self.town["filings"]=[f|dict(desk=f["desk"][:-1]+[bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_execution_desks(self):
         level=[1,0,20,4,20]
         q=dict(issued=0,bid=0,ask=20,depth=4,tape=[],desks=[level])
