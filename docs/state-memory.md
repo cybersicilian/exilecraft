@@ -263,6 +263,82 @@ checks leave Werewolves unchanged. Verify pack source identity, stencil,
 shader packs, overlapping effects, reload, first draw and frame tails before
 considering integration. This candidate is outside the .9 cut.
 
+### Standalone Textures and Atlas Headroom
+
+**Keep the combined trial private.** On the .9 files, test the three
+filters together and repeat with [row trimming](atlas-rows.md). In
+Compact the smaller padded atlas has less than 2 MiB of spare space
+for extra 16 × 16 tiles. Row trimming still saves most of the graphics
+storage when those tiles force a larger allocation.
+
+These are alternative modeled RGBA8 allocations in MiB. Each includes
+the base and every mip. The last two columns add 2,048 synthetic tiles
+to the trial. The separate native row counts pixels that the loader
+no longer decodes for the atlas. It includes the earlier CelesTech trial.
+
+| Profile | Stock | 99 copies skipped | Also trim rows | Extra tiles | Extra tiles and trim |
+|---|---:|---:|---:|---:|---:|
+| Compact, mip 2 | 336 | 168 | 168 | 336 | 178.50 |
+| Compact, mip 4 | 341 | 170.50 | 170.50 | 341 | 181.16 |
+| Standard, mip 4 | 1,364 | 682 | 575.44 | 682 | 575.44 |
+| Native base avoided, Compact | 0 | 91.25 | 91.25 | 91.25 | 91.25 |
+| Native base avoided, Standard | 0 | 167.35 | 167.35 | 167.35 | 167.35 |
+
+#### Which Copies Can Be Skipped?
+
+* **34 CelesTech glow masks.** Keep the [standalone textures and ordinary
+  machine sprites](#celestech-machine-glow-masks).
+* **38 Superb Warfare sheets.** The GUI and particle paths use an icon.
+  The base model declares layer0 but ends at builtin/entity. NeoForge
+  21.1.267's UnbakedGeometryHelper reads particle there. The separate
+  renderer has a PNG binding. The filter checks 0.8.9.2 and the source
+  and combined digest of 192 files, including two more models that
+  share the Glock 17 base. Missing or changed inputs disable this group.
+* **27 overlays and effects.** Re-Avaritia adds every namespace's misc
+  directory. The selected files have separate PNG readers. Keep the
+  powder-snow overlay because Punchy supplies a replacement. Keep the
+  Keres sheets because the direct references were inconclusive.
+
+Keep Sodium's coverage test. Of 72 equipment and machine sheets, 64
+stopped early because less than 70% of the solid area survived. On the
+AK-47 sheet only 4,816 of 512² samples passed the solid threshold after
+one step, versus 51,009 of 1,024² before it. That retains 38% of the
+area. The two groups explain 81.27 of the 85.47 MiB difference between
+filters. This difference overlaps the native savings above.
+
+#### Evidence and Limits
+
+The offline replay used Java 21, NeoForge's sprite suppliers, Sodium
+0.8.13 and ModernFix 5.28.0's actual packer. The 819-archive scan and
+resource checks cannot see every dynamic use. The replay exercised the
+missing sprite, standalone decoding, explicit constructors, overrides,
+icon pixels, model changes and pack order with simulated loader metadata.
+The three finders passed 25,216,596 lookups across both input sets,
+row modes and overflow controls. The modeled Sodium V endpoints stayed
+inside their sprites after the active bias correction.
+
+The table starts from 92,218 directory sprites, adds the missing tile
+and 1,376 estimated inputs (1,046 additional directory images, 54
+single sources and 276 palette variants). It uses source frame sizes
+for these additions. Fourteen unresolved names, custom generators,
+overrides, shader behavior, reload minima and the real upload remain
+open. Both unmodified padded sizes match the .9 startup logs. Compact
+held at 8,192 × 4,096 with another 1 MiB of tiles. At 2 MiB it needed
+8,192 square. Standard held at 16,384 × 8,192 with another 92 MiB and
+returned to 16,384 square at 96 MiB.
+
+The Dec 28 performance workspace holds work/alpha9/evidence.zip and
+standalone.patch. This patch replaces the private masks.patch. Its
+independent switches under exilecraft.experiment are machineMasks,
+equipmentSheets and overlayCopies. Standard also requires shared.
+Full atlas mode or an unknown pack list bypasses the filter. A pack
+ID alone cannot detect changed content. All switches stay off by default.
+
+For #3750 check generated models, HUD overlays, particles, item icons,
+first and third person rendering, lights and shaders through reload
+and rejoin. Compare process footprint, first draw and frame times on
+matched routes. No process or FPS improvement has been measured here.
+
 ### CelesTech Machine Glow Masks
 
 **Keep the 34 mask exclusions private.** On .9 the ordinary CelesTech
