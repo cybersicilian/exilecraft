@@ -125,9 +125,10 @@ public final class OddJobsWaveGameTest {
                 "Ice Run should align boat velocity along facing vector");
 
         ItemStack rocket = new ItemStack(Items.FIREWORK_ROCKET);
-        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 2, "First Fuse Timing cycle should advance to 2");
-        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 3, "Second Fuse Timing cycle should advance to 3");
-        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 1, "Third Fuse Timing cycle should wrap back to 1");
+        var payload = rocket.get(net.minecraft.core.component.DataComponents.FIREWORKS);
+        h.assertTrue(FireworkPerks.setHeight(rocket, -90) == 64 && FireworkPerks.height(rocket.copy()) == 64, "Maximum height");
+        h.assertTrue(FireworkPerks.setHeight(rocket, 90) == 1 && FireworkPerks.height(rocket.copy()) == 1, "Minimum height");
+        h.assertTrue(payload == rocket.get(net.minecraft.core.component.DataComponents.FIREWORKS), "Do not change flight or stars");
         h.assertTrue(OddJobsWaveThreePerks.isSmashable(Blocks.OAK_FENCE.defaultBlockState()), "Fences should smash in Demolition Derby");
         h.assertTrue(OddJobsWaveThreePerks.DROP_BESTIARY.containsKey(Items.ROTTEN_FLESH), "Rotten flesh maps to Bestiary entry");
         h.assertTrue(FieldObjects.bin(new ItemStack(Items.ROTTEN_FLESH))==-1, "Rot belongs with compost");

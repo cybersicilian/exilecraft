@@ -105,11 +105,9 @@ public final class OddJobsWaveTenPerks {
 
     public static final String TAX_RECEIPT_KEY = "exile_tax_evasion_receipt",
             COOKED_LEDGER_KEY = "exile_tax_evasion_cooked",
-            ALARM_LINE_KEY = "exile_watch_alarm_line",
             HEADSTONE_NOTE_KEY = "exile_undertaking_headstone";
 
-    private static final String WISH_NIGHT_KEY = "exile_stargaze_wish_night",
-            WATCH_REST_DAY = "exile_watch_rest_day";
+    private static final String WISH_NIGHT_KEY = "exile_stargaze_wish_night";
 
     private OddJobsWaveTenPerks() {}
 
@@ -191,23 +189,6 @@ public final class OddJobsWaveTenPerks {
             return;
         }
 
-        // Watchkeeping: Alarm Line (tripwire/string on bell or fence) & Wake the Town (ring bell)
-        if (p.isSecondaryUseActive() && (state.is(Blocks.BELL) || state.is(Blocks.TRIPWIRE_HOOK))) {
-            if (held.is(Items.STRING) && ExileSkills.has(p, ALARM_LINE)) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putLong(ALARM_LINE_KEY, pos.asLong()));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("watchkeeping"), 4.0, "alarm_line");
-            }
-            if (ExileSkills.has(p, WAKE_THE_TOWN)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(32.0), LivingEntity::isAlive)) {
-                    v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1));
-                    v.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
-                }
-                level.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.0f, 1.0f);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("watchkeeping"), 5.0, "wake_the_town");
-            }
-        }
     }
 
     private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {
@@ -291,30 +272,5 @@ public final class OddJobsWaveTenPerks {
             }
         }
 
-        if (p.tickCount % 40 != 0) return;
-
-        // Watchkeeping: Night Shift (rest at dawn), Tracks at Dawn, Never Surprised (highlight approaching hostiles)
-        if (ExileSkills.has(p, NEVER_SURPRISED)) {
-            for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(40.0), LivingEntity::isAlive)) {
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, false, false));
-            }
-        }
-        long dayTime = LocalSky.tickOfDayAt(level, p.blockPosition());
-        if (dayTime < 400L) {
-            long day = LocalSky.localDayAt(level, p.blockPosition());
-            if (!p.getPersistentData().contains(WATCH_REST_DAY) || p.getPersistentData().getLong(WATCH_REST_DAY) != day) {
-                p.getPersistentData().putLong(WATCH_REST_DAY, day);
-                if (ExileSkills.has(p, NIGHT_SHIFT)) {
-                    p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));
-                    ExileXp.awardFirst(p, Skill.named("watchkeeping"), 4.0, "night_shift:" + day);
-                }
-                if (ExileSkills.has(p, TRACKS_AT_DAWN)) {
-                    for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(32.0), LivingEntity::isAlive)) {
-                        m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0));
-                    }
-                    ExileXp.awardFirst(p, Skill.named("watchkeeping"), 5.0, "tracks_at_dawn:" + day);
-                }
-            }
-        }
     }
 }

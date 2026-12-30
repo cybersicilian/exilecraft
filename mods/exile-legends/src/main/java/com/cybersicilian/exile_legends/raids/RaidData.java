@@ -56,6 +56,11 @@ public final class RaidData extends SavedData {
     public final Map<UUID, UUID> leaderEntities = new HashMap<>();
     @Nullable
     public Active active;
+    record Approach(UUID town, long muster, long due) {
+        boolean ready(long now) { return now >= due; }
+    }
+    @Nullable Approach approach;
+    public boolean busy() { return active != null || approach != null; }
     public long lastRollDay = -1;
 
     public static RaidData get(MinecraftServer server) {
@@ -115,6 +120,11 @@ public final class RaidData extends SavedData {
         }
         tag.put("leaders", list);
         tag.putLong("lastRollDay", lastRollDay);
+        if (approach != null) {
+            tag.putUUID("warned", approach.town());
+            tag.putLong("muster", approach.muster());
+            tag.putLong("due", approach.due());
+        }
         if (active != null) {
             CompoundTag a = new CompoundTag();
             a.putUUID("id", active.id);
@@ -175,6 +185,8 @@ public final class RaidData extends SavedData {
             d.leaders.put(l.id, l);
         }
         d.lastRollDay = tag.contains("lastRollDay") ? tag.getLong("lastRollDay") : -1;
+        if (tag.hasUUID("warned") && tag.contains("muster") && tag.contains("due") && !tag.contains("active"))
+            d.approach = new Approach(tag.getUUID("warned"), tag.getLong("muster"), tag.getLong("due"));
         if (tag.contains("active")) {
             CompoundTag a = tag.getCompound("active");
             int[] c = a.getIntArray("center");
