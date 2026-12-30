@@ -25,6 +25,7 @@ public final class ResidentAccounts {
     private ResidentAccounts() {}
 
     public static boolean invest(ServerPlayer player, SettlementData.Town home, Townsperson trader, boolean collect) {
+        if (!CountingHouse.local()) return false;
         var town = home.settlement;
         var who = Characters.id(player);
         if (collect) {
@@ -51,7 +52,7 @@ public final class ResidentAccounts {
 
     /** One percent of settled gross receipts per share. Carry fractional copper across visits. */
     static void dividend(Settlement town, Townsperson keeper, long price) {
-        if (price <= 0) return;
+        if (price <= 0 || !CountingHouse.local()) return;
         for (var account : keeper.haggles.values()) {
             if (account.shares <= 0) continue;
             long previous = account.hundredths;

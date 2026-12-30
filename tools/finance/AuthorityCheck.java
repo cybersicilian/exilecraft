@@ -56,6 +56,9 @@ public final class AuthorityCheck {
         assert !CountingHouse.dawn(null,null,2,null,null);
         assert !CountingHouse.dawn(null,null,2);
         CountingHouse.retail(null,A,1);
+        assert !ResidentAccounts.invest(null,null,null,false);
+        assert !ResidentAccounts.invest(null,null,null,true);
+        ResidentAccounts.dividend(null,null,100);
         PublicWorks.close(null,2);
         HarvestReceipts.gathered(null,null,null);
         var data=new SettlementData();
