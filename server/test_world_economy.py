@@ -62,6 +62,24 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f | dict(voyage=a | bad)]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_salvage(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        a=dict(result="ASSAY",day=12,award=15,wages=3,restitution=0,fee=1)
+        t=['WRIT','ore',1,15,1,15,False]
+        f=dict(id=2,kind="VENTURE",cash=46,reserve=2,income=15,wages=5,inputs=1,fees=3,debt=0,
+               dividends=0,newsDay=12,news="WRIT",failed=False,common=q,preferred=q,terms=[t],voyage=a)
+        self.town["market"]=[dict(self.item,good="ore")]
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["voyage"],a)
+        self.town["filings"]=[dict(f,voyage=dict(a,result="LOST",award=0,wages=0))]
+        self.assertIn("finance",project(self.raw,self.report,{}))
+        for bad in [dict(result="LOST"),dict(worker="private"),dict(wages=4),dict(restitution=1)]:
+            self.town["filings"]=[dict(f,voyage=a|bad)]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+        for bad in [['WRIT','c2',*t[2:]],['WRIT','ore',2,*t[3:]],['WRIT','ore',1,8,3,15,False]]:
+            self.town["filings"]=[dict(f,terms=[bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_counter(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         c=dict(shop="smelter",end=17,gross=123,earned=6)

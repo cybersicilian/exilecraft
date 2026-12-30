@@ -35,6 +35,7 @@ public final class TradingDesk {
         }
         public String terms() {
             String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
+            if(kind.equals("WRIT") && asset.equals("ore")) terms="Ore Writ · 3 fresh ore · bounty "+strike+" · day "+end;
             if(prepaid>0) terms+=" · principal paid "+prepaid+" · still due "+(units*strike+premium-prepaid);
             if(!evidence.isEmpty()) terms+=" · "+evidence;
             if(counter>0) terms+=" · counter "+counter+" each plus "+counterFee;

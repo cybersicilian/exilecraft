@@ -314,10 +314,12 @@ public final class MarketDay {
                 " clearing at desk #"+desk.id);
             f.wages+=wage*count; f.inputs+=purchase.value(); f.fees+=toll*count;
             f.clerk=worker.id; f.lastRun=b.day;
+            var writ=f.kind==Trade.VENTURE?Salvage.choose(b,f,lots,wage+toll+cost):null;
             var cause=f.kind==Trade.VENTURE?
                 hazards.draw(new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)):null;
             if(cause!=null) {
                 Underwriting.loss(b,f,cause);
+                Salvage.close(b,writ,f,worker.id,0);
             } else {
                 long units=f.kind==Trade.VENTURE?count*5:count;
                 if(f.kind==Trade.VENTURE && c.day%4==0) {
@@ -325,6 +327,7 @@ public final class MarketDay {
                     b.change(TOWN,output,count); units-=count; f.report(News.SALVAGE,b.day);
                 } else f.report(News.RETURN,b.day);
                 b.change(who,output,units);
+                Salvage.close(b,writ,f,worker.id,units);
             }
         }
         if(local) {

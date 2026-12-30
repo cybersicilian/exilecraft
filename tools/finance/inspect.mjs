@@ -14,6 +14,20 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.ASSAY){
+      await p.locator('[name=q]').fill("fresh ore");
+      const venture=p.locator('#filings details:visible');
+      assert.equal(await venture.count(),1);
+      await venture.locator("summary").click();
+      assert.match(await venture.innerText(),/11 before shift costs/);
+      assert.match(await venture.innerText(),/crew bonus 3/);
+      assert.match(await venture.innerText(),/Delivered/);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/assay-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.CIRCLE){
       await p.locator('[name=q]').fill("Last Penny");
       const bank=p.locator('#filings details:visible');

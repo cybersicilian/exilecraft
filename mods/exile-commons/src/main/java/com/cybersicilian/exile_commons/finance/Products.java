@@ -39,7 +39,7 @@ public final class Products {
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
             case POLICY -> "One policy per venture. First loss only. Below 25% of the cap, armed tax collectors count as civil servants.";
             case CALAMITY -> "Lock seven days of town cover. Flood, wildfire or tornado only. Premium up to one quarter.";
-            case WRIT -> "Lock a bounty of eight or more. Venture pays up to a quarter. A director must bring proof before expiry.";
+            case WRIT -> "Beads require proof from the restless dead. Ore buys three fresh units from the next staffed trip. The venture risks its fee.";
             case FUTURE -> "Seller locks goods. Buyer posts a quarter plus fee. Miss margin or final payment and cover is at risk.";
             case FORWARD -> "Lock goods against full payment. Physical delivery at maturity. Buyer pays fee.";
             case CREDIT -> "Both sides pledge face. Holder can name a charter to receive payment before expiry.";
@@ -79,6 +79,7 @@ public final class Products {
                     .filter(a->k!=Kind.CONVERTIBLE || a.substring(1).equals(""+s.account())).toList();
                 fields.add(new Field("Security",keys,Math.max(0,keys.indexOf(security)),0));
             }
+            case WRIT -> fields.add(select("Writ",s.quotes().containsKey("ore")?List.of("beads","ore"):List.of("beads")));
             default -> fields.add(select("Currency",List.of("beads")));
         }
         boolean debt=switch(k) {

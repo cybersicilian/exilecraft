@@ -430,6 +430,7 @@ public final class Exchange {
             case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+DISCLOSURE;
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
+                if(Salvage.ore(d)) yield Salvage.terms(d.face(),d.fee());
                 if(d.kind()==Contracts.Kind.WRIT) yield "Bounty "+d.face()+" locked until day "+d.end()+". Venture pays "+d.fee()+" on signing. Report a new restless dead resolution here. No prize after combat halves the award. Officer takes a quarter, prior kin claims a third on recovered heirlooms. No report, no award.";
                 if(d.kind()==Contracts.Kind.CALAMITY) yield "Lock "+d.face()+" until day "+d.end()+". If the town buys, earn "+d.fee()+" and pay one bead per unit destroyed in the first flood, wildfire or tornado with losses. War and plague excluded.";
                 if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+d.face()+" · initial margin "+ceilDiv(d.face(),4L)+

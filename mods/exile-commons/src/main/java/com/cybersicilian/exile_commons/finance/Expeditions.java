@@ -8,7 +8,7 @@ import static java.lang.Math.*;
 /** The patron deposits a bounty. The officer takes the writ into a real delve.
  * Only a completed quest supplies evidence. Public notice waits for local filing. */
 public final class Expeditions {
-    public enum Outcome { REST, CLEAR, PRIZE, KIN, LAPSED }
+    public enum Outcome { REST, CLEAR, PRIZE, KIN, LAPSED, ASSAY, LOST }
     private record Mission(String officer,String company,long end,long witnessed,Outcome proof) {}
     record Return(Outcome result,long day,long award,long wages,long restitution,long fee) {}
     private Map<Integer,Mission> away=new TreeMap<>();
@@ -33,11 +33,18 @@ public final class Expeditions {
         return away.entrySet().stream().filter(e->e.getValue().officer.equals(who)).map(Map.Entry::getKey).toList();
     }
     public boolean carries(String who) { return away.values().stream().anyMatch(m->m.officer.equals(who)); }
+    void record(String firm,Return result) { returns.put(firm,result); }
     Return last(String firm) { return returns.get(firm); }
 
     void depart(Exchange b,Deal d,String who) {
         require(who.startsWith("f"),"A venture director must accept this writ");
         Firm f=b.firm(Integer.parseInt(who.substring(1)));
+        require(Salvage.signed(b,who)==null,"One expedition at a time");
+        if(Salvage.ore(d)) {
+            require(f.kind==Trade.VENTURE && !busy(who) && Salvage.independent(b,f,d.writer()) &&
+                b.free(f)>=d.fee(),"Choose a free, independent venture with cash after debt");
+            return;
+        }
         require(f.kind==Trade.VENTURE && f.director.startsWith("p") && !f.director.equals(d.writer()) &&
             !busy(who) && !carries(f.director),"Choose an independent venture with an available character director");
         require(b.free(f)>=d.fee(),"Wages and creditors have first claim on the fee");
@@ -78,6 +85,10 @@ public final class Expeditions {
         finish(b,d);
     }
     void expire(Exchange b,Deal d) {
+        if(Salvage.ore(d) && d.live()) {
+            returns.put(d.holder(),new Return(Outcome.LAPSED,b.day,0,0,0,d.fee()));
+            return;
+        }
         var m=away.remove(d.id());
         if(m==null) return;
         Firm f=b.firms.get(Integer.parseInt(m.company.substring(1)));

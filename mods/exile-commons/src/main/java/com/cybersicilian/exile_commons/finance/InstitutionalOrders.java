@@ -60,7 +60,7 @@ final class InstitutionalOrders {
     private void originate(Firm f) {
         String who=f.key();
         long cash=limit(f);
-        if(f.missed>0) return;
+        if(f.missed>0 || Salvage.commission(b,f,lots)) return;
         if(isBank(b,who) && !b.perils.unrest(b.day) && cash>=20 && !has(f,Kind.CREDIT)) {
             for(Firm trader:b.firms.values()) if(trader.kind==Trade.TRADER && independent(f,trader.key()) &&
                     conditions.roads()>0 && b.cash(trader.key())>6) {

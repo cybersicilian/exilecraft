@@ -223,7 +223,7 @@ final class Contracts {
         require(!daily || d.secured() && days>=2 && d.face()>=2,"Daily requires at least two days and two principal");
         long face=d.face();
         String escrow=lock(id);
-        boolean goods=kind==Kind.FUTURE||kind==Kind.FORWARD||kind==Kind.SWAP;
+        boolean goods=kind==Kind.FUTURE||kind==Kind.FORWARD||kind==Kind.SWAP || kind==Kind.WRIT && asset.equals("ore");
         if(goods) require(b.quotes.containsKey(asset) && !asset.equals(CASH),"No local commodity fixing");
         else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.WRIT||kind==Kind.CALAMITY||kind==Kind.POLICY||kind==Kind.BOND)
             require(asset.equals(CASH),"Use beads");
@@ -309,7 +309,7 @@ final class Contracts {
             b.entry(d.holder,event);
             b.entry(d.writer,event);
         }
-        if(d.kind==Kind.WRIT) b.writs.expire(b,d);
+        if(d.kind==Kind.WRIT && (!Salvage.ore(d) || d.end<=b.day)) b.writs.expire(b,d);
         b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
     }

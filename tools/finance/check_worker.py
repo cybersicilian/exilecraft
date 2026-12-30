@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=()):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -151,6 +151,22 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS three joint bank charters with funded loans, public mandates and no member identity",flush=True)
             if inspect:
                 subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,CIRCLE='1'))
+        if assay:
+            report["day"]=2
+            visible=dict(town,filings=assay)
+            e=project(dict(day=2,towns=[visible,dict(visible,x=32,id="unseen")]),report,{})
+            assert len(e["finance"])==len(assay)==3
+            assert not any(key in json.dumps(e) for key in ("n-leader","n-forge","n-miner","n-smith","unseen"))
+            row=next(f for f in e["finance"] if f["kind"]=="VENTURE")
+            assert row["voyage"]==dict(result="ASSAY",day=2,award=15,wages=3,restitution=0,fee=1)
+            assert put([row|dict(terms=[["WRIT","ore",1,15,1,5,False]])])==204
+            assert put([row|dict(terms=[["WRIT","ore",2,15,1,5,False]])])==400
+            for bad in [dict(worker="private"),dict(result="LOST"),dict(wages=2),dict(restitution=1)]:
+                assert put([row|dict(voyage=row["voyage"]|bad)])==400
+            assert put(e["finance"])==204
+            print("PASS funded ore writ, one visible recovery, forged payment and identity rejection",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,ASSAY="1"))
         if credit:
             report['day']=17
             visible=dict(town,filings=credit)
@@ -175,4 +191,5 @@ if __name__ == '__main__':
         check(Path(folder), json.loads(lines[-1]), json.loads(lines[-2].removeprefix('CONTRACTS ')), json.loads(lines[-3].removeprefix('WORKS ')),
               sys.argv[2] if len(sys.argv)>2 else None,
               next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None),
-              [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")])
+              [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")],
+              next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None))

@@ -156,7 +156,7 @@ def filings(town, day, goods):
                     and (ask or paid) and (paid or not when)):
                 return False
         return (isinstance(kind, str) and kind in DEEDS and isinstance(asset, str)
-                and (kind != 'WRIT' or (asset == 'beads' and units == 1 and price(fee) and price(strike)
+                and (kind != 'WRIT' or (asset in ('beads','ore') and units == 1 and price(fee) and price(strike)
                                         and strike >= 8 and fee*4 <= strike))
                 and (kind != 'CALAMITY' or (asset == 'beads' and units == 1 and price(fee) and price(strike) and fee*4 <= strike))
                 and (asset == 'beads' or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
@@ -197,9 +197,9 @@ def filings(town, day, goods):
         result, award, fee = a['result'],a['award'],a['fee']
         if not (price(fee) and fee<=250000 and count(award,10**6) and count(a['wages']) and count(a['restitution'])):
             return False
-        if result == 'LAPSED':
+        if result in ('LAPSED','LOST'):
             return award==a['wages']==a['restitution']==0
-        return (result in ('REST','CLEAR','PRIZE','KIN')
+        return (result in ('REST','CLEAR','PRIZE','KIN','ASSAY')
                 and (max(4,2*fee)<=award<=500000 if result=='CLEAR' else max(8,4*fee)<=award)
                 and a['wages']==award//4 and a['restitution']==(award//3 if result=='KIN' else 0))
 

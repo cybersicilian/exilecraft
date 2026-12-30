@@ -79,7 +79,7 @@ export function validFinance(e,{list,row,integer}){
          typeof a.result!=="string"||!Object.hasOwn(outcomes,a.result)||!integer(a.day,0,e.day)||
          !integer(a.fee,1,250000)||!integer(a.award,0,1e6)||a.wages!==Math.floor(a.award/4)||
          a.restitution!==(a.result==="KIN"?Math.floor(a.award/3):0))return false;
-      if(a.result==="LAPSED"?a.award!==0:a.result==="CLEAR"?
+      if(["LAPSED","LOST"].includes(a.result)?a.award!==0:a.result==="CLEAR"?
           a.award<Math.max(4,2*a.fee)||a.award>5e5:a.award<Math.max(8,4*a.fee))return false;
     }
     if(Object.hasOwn(f,"corporate")&&(!Array.isArray(f.corporate)||f.corporate.length!==2||
@@ -121,7 +121,7 @@ export function validFinance(e,{list,row,integer}){
            (live?ask<Math.floor(size*price*(e.day-paid)/(end-paid)):ask!==0)))return false;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
-        return kinds.includes(kind)&&(kind!=="WRIT"||asset==="beads"&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||asset==="beads"&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
+        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||asset==="beads"&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
           e.markets[f.market].quotes.some(q=>q[0]===asset))&&[size,price,fee].every(n=>integer(n,1,1e6))&&
           integer(end,e.day+1,e.day+120)&&typeof live==="boolean";
       });
@@ -226,7 +226,8 @@ function instruments(filings,markets){
   for(const {group,market,asset,end,price,items} of [...batches.values()].sort((a,b)=>
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
     for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
-      const rate=kind==="WRIT"?"<small>Restless dead · officer must return</small>":kind==="CALAMITY"?"<small>Storm and fire cover · town stores</small>":group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
+      const rate=kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
+        "<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?"<small>Storm and fire cover · town stores</small>":group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
       const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
       output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
@@ -443,6 +444,8 @@ function activity(f){
     (rows.length?schedule("Recent Settlements",["Side","Result"],rows):"");
 }
 const outcomes={
+  ASSAY:"Three fresh ore delivered. The guild weighed the claim before it weighed the ore.",
+  LOST:"The shift was lost. The patron recovered the bounty. The guild disputes ownership of the teeth.",
   REST:"The dead were laid to rest. Their creditors remain active.",
   CLEAR:"Site cleared without a prize. The patron reclaimed the unpaid balance.",
   PRIZE:"The heirloom was recovered. No prior family claim was filed.",
@@ -451,9 +454,10 @@ const outcomes={
 };
 function voyage(a){
   if(!a)return "";
+  const shift=["ASSAY","LOST"].includes(a.result);
   return `<p><b>Expedition Return · Day ${fmt(a.day)}</b><br>${outcomes[a.result]}<br>
-    Award ${fmt(a.award)} − wages ${fmt(a.wages)} − restitution ${fmt(a.restitution)} − fee ${fmt(a.fee)}
-    = <b>${fmt(a.award-a.wages-a.restitution-a.fee)} net</b></p>`;
+    Award ${fmt(a.award)} − ${shift?"crew bonus":"wages"} ${fmt(a.wages)} − restitution ${fmt(a.restitution)} − fee ${fmt(a.fee)}
+    = <b>${fmt(a.award-a.wages-a.restitution-a.fee)} ${shift?"before shift costs":"net"}</b></p>`;
 }
 function depthTable(f){
   const book=(q,title)=>{
