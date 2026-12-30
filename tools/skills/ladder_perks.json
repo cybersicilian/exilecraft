@@ -338,8 +338,8 @@
       "backcross", "hand_pollination", "mutation_sense", "seed_vault", "geneweaver"
     ],
     "orchardist": [
-      {"id": "winter_pruning", "name": "Winter Pruning", "text": "cut back a fruit tree while it sleeps in winter and it sets more fruit when its season comes"},
-      {"id": "picking_ladder", "name": "Picking Ladder", "text": "from a ladder set against a trunk you pick the whole crown without climbing into it"},
+      {"id": "winter_pruning", "name": "Winter Pruning", "text": "prune a fruit tree in winter to set up to two extra buds in its fruiting season"},
+      {"id": "picking_ladder", "name": "Picking Ladder", "text": "pick ripe fruit from a ladder and bring hanging fruit straight to your feet"},
       "tree_sense", "shake_the_tree", "smudge_pots", "topworking", "twin_graft"
     ]
   },

@@ -39,62 +39,22 @@ public final class FarmPerks {
             COMPOST_RIM = 3, SMUDGE_REACH = 8, FIELD_EVERY = 100, FIELD_RADIUS = 10;
     /** Nitrogen restored per growth step for a cover crop tended by a holder of {@link #COVER_CROPS}. */
     static final double COVER_NITROGEN_FLOOR = 0.05;
-    private static final java.util.Map<Long, java.util.List<net.minecraft.resources.ResourceLocation>> GRAFTS = new java.util.HashMap<>();
 
     private FarmPerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(FarmPerks::onStrike);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onTouch);
-        NeoForge.EVENT_BUS.addListener(FarmPerks::onGraftTree);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onFieldTick);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onTrample);
     }
 
-    /** Returns the fruit scion ids grafted onto the tree trunk at {@code pos} (0, 1 for Topworking, or 2 for Twin Graft). */
-    public static java.util.List<net.minecraft.resources.ResourceLocation> graftedFruits(BlockPos pos) {
-        return GRAFTS.getOrDefault(pos.asLong(), java.util.List.of());
+    static boolean orchard() {
+        return net.neoforged.fml.ModList.get().isLoaded(com.cybersicilian.exile_core.compat.ExileCompat.DYNAMIC_TREES);
     }
 
-    /** Topworking & Twin Graft: sneak-use a fruit scion with shears in off-hand onto a tree log/branch to graft it. */
-    private static void onGraftTree(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
-        net.minecraft.world.item.ItemStack fruit = p.getMainHandItem();
-        if (!isFruitScion(fruit) || !p.getOffhandItem().is(net.minecraft.world.item.Items.SHEARS)) return;
-        ServerLevel level = p.serverLevel();
-        BlockPos pos = e.getPos();
-        BlockState state = level.getBlockState(pos);
-        if (!state.is(net.minecraft.tags.BlockTags.LOGS) && !is(state.getBlock(), "BranchBlock")) return;
-        boolean canTopwork = ExileSkills.has(p, TOPWORKING);
-        boolean canTwin = ExileSkills.has(p, TWIN_GRAFT);
-        if (!canTopwork && !canTwin) return;
-        net.minecraft.resources.ResourceLocation fruitId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(fruit.getItem());
-        java.util.List<net.minecraft.resources.ResourceLocation> existing = GRAFTS.computeIfAbsent(pos.asLong(), k -> new java.util.ArrayList<>());
-        e.setCanceled(true);
-        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        int limit = canTwin ? 2 : 1;
-        if (existing.contains(fruitId) || existing.size() >= limit) {
-            Cue.no(p, pos, Why.DONE);
-            return;
-        }
-        existing.add(fruitId);
-        if (!p.getAbilities().instabuild) fruit.shrink(1);
-        level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, existing.size() == 2 ? 1.35F : 1.05F);
-        level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
-                pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0);
-        Cue.done(level, pos);
-        com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.FARMING,
-                existing.size() == 2 ? 6.0 : 4.0, "graft:" + existing.size() + ":" + fruitId);
-    }
-
-    static boolean isFruitScion(net.minecraft.world.item.ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        if (stack.is(net.minecraft.world.item.Items.APPLE) || stack.is(net.minecraft.world.item.Items.SWEET_BERRIES)
-                || stack.is(net.minecraft.world.item.Items.GLOW_BERRIES) || stack.is(net.minecraft.world.item.Items.CHORUS_FRUIT)) return true;
-        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("apple") || path.contains("peach") || path.contains("pear") || path.contains("plum")
-                || path.contains("cherry") || path.contains("orange") || path.contains("lemon") || path.contains("berry");
+    public static boolean isFruitScion(net.minecraft.world.item.ItemStack stack) {
+        return orchard() && OrchardWork.fruitSeed(stack);
     }
 
     /** Trampling leaves a companion row standing while its farmer is nearby. */
@@ -275,6 +235,7 @@ public final class FarmPerks {
         double best = -1;
         BlockPos fruit = null;
         for (BlockPos q : BlockPos.betweenClosed(at.offset(-CROWN, 0, -CROWN), at.offset(CROWN, CROWN_UP, CROWN))) {
+            if (!level.hasChunkAt(q)) continue;
             double share = ripeness(level.getBlockState(q));
             if (share > best) {
                 best = share;
@@ -287,6 +248,7 @@ public final class FarmPerks {
         }
         BlockState f = level.getBlockState(fruit);
         Cue.glance(p, at, Cue.Gauge.TIME, best, f.getBlock().getCloneItemStack(level, fruit, f));
+        Cue.mark(p, fruit);
     }
 
     private static void onStrike(PlayerInteractEvent.LeftClickBlock e) {
@@ -297,22 +259,20 @@ public final class FarmPerks {
         BlockPos at = e.getPos();
         int dropped = 0;
         for (BlockPos q : BlockPos.betweenClosed(at.offset(-CROWN, 0, -CROWN), at.offset(CROWN, CROWN_UP, CROWN))) {
-            BlockState s = level.getBlockState(q);
-            if (ripe(s)) {
-                level.destroyBlock(q.immutable(), true, p);
-                dropped++;
-            }
+            if (level.hasChunkAt(q) && ripe(level.getBlockState(q)) && PerkAction.allowed(p, q)
+                    && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level, q, p)
+                    && p.gameMode.destroyBlock(q.immutable())) dropped++;
         }
         if (dropped > 0) level.playSound(null, at, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
     }
 
     /** A Dynamic Trees fruit at its top age. */
-    private static boolean ripe(BlockState s) {
+    static boolean ripe(BlockState s) {
         return ripeness(s) >= 1;
     }
 
     /** How far a Dynamic Trees fruit is toward ripe, its age over the top age (0 to 1); -1 for anything else. */
-    private static double ripeness(BlockState s) {
+    static double ripeness(BlockState s) {
         if (s.isAir() || !is(s.getBlock(), "FruitBlock")) return -1;
         for (Property<?> prop : s.getProperties()) {
             if (prop instanceof IntegerProperty age && "age".equals(prop.getName())) {

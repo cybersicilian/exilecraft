@@ -152,7 +152,7 @@ public final class SettlePerksWaveTwoGameTest {
                 "Hive Reading should detect nearby flowers");
 
         // Settle Wave 4: Farming, Mining, Hunting, Husbandry completion helpers
-        h.assertTrue(FarmPerks.isFruitScion(new ItemStack(Items.APPLE)), "Apple counts as a fruit scion for Topworking");
+        h.assertFalse(FarmPerks.isFruitScion(new ItemStack(Items.APPLE)), "A snack is not a grafted seed");
         h.setBlock(new BlockPos(7, 2, 7), Blocks.IRON_ORE);
         h.setBlock(new BlockPos(7, 2, 8), Blocks.DEEPSLATE_IRON_ORE);
         h.setBlock(new BlockPos(6, 2, 7), Blocks.COPPER_ORE);

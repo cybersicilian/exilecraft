@@ -129,10 +129,20 @@ public final class FieldMarks extends SavedData {
                 c -> c.h.getItem() instanceof BlockItem i && i.getBlock() instanceof CropBlock
                         && c.off(".*(cloth|wool|paper)") && FieldCraft.byWater(c),
                 c -> com.cybersicilian.exile_core.api.ExileServices.cropTraits().identifySeed(c.p, c.h));
-        add("farming.winter_pruning", "shears in winter", "Prune dormant fruiting leaves.",
-                c -> c.edit() && c.s.is(BlockTags.LEAVES) && c.h.is(Items.SHEARS) && winter(c.l), c -> place(c,"prune",0,2400000));
-        add("farming.picking_ladder", "a ladder", "Reach the ripe crown from a ladder.",
-                c -> c.p.onClimbable() && c.block, c -> pick(c));
+        add("farming.winter_pruning", "shears in winter", "Prune a living fruit tree with an empty off hand. Return when its fruit is in season.",
+                c -> c.h.is(Items.SHEARS) && c.o.isEmpty() && c.edit() && FarmPerks.orchard()
+                        && OrchardWork.dormant(c.l, c.b) && OrchardWork.branch(c.s), c -> OrchardWork.prune(c));
+        add("farming.topworking", "shears and an off-hand fruit tree graft", "Change a living trunk to another fruit of the same wood.",
+                c -> c.h.is(Items.SHEARS) && c.edit() && FarmPerks.isFruitScion(c.o)
+                        && OrchardWork.branch(c.s), c -> OrchardWork.graft(c, false));
+        add("farming.twin_graft", "shears and a second off-hand fruit tree graft", "Add a second fruit to this tree on the side you touch.",
+                c -> c.h.is(Items.SHEARS) && c.edit() && FarmPerks.isFruitScion(c.o)
+                        && OrchardWork.branch(c.s), c -> OrchardWork.graft(c, true));
+        add("farming.smudge_pots", "charcoal near a lit campfire or heated cauldron", "Ripen a hanging fruit before the season turns.",
+                c -> c.h.is(Items.CHARCOAL) && c.edit() && FarmPerks.ripeness(c.s) >= 0 && !FarmPerks.ripe(c.s)
+                        && FarmPerks.smudgePotNear(c.l, c.b), c -> OrchardWork.ripen(c));
+        add("farming.picking_ladder", "a ladder", "Aim into the crown from a ladder. Gather ripe fruit within reach and leave the rest to grow.",
+                c -> c.p.onClimbable() && c.edit(), FieldMarks::pick);
         add("fencing.chalk_sign", "chalk or white dye", "Leave a sign by the fence.",
                 c -> c.edit() && c.hand(".*chalk|white_dye") && near(c.p,Mob.class,14).stream().anyMatch(PerkAction::town), c -> place(c,"fence",1,168000));
         add("foraging.leave_the_root", "", "Leave a root when picking a wild flower.",
@@ -217,18 +227,36 @@ public final class FieldMarks extends SavedData {
             }
         return false;
     }
+    private static final Map<ServerPlayer, BlockPos> PICKING = new WeakHashMap<>();
+
+    /** Ladder picking retrieves the fruit at the ladder. Shaking drops the crop on the ground. */
     static boolean pick(PerkAction c) {
-        int n=0;
-        for(var pos:BlockPos.betweenClosed(c.b.offset(-3,-1,-3),c.b.offset(3,4,3))) {
-            var s=c.l.getBlockState(pos);
-            if(!allowed(c.p,pos) || !name(s).matches(".*(fruit|apple|pear|cherry|berr).*")) continue;
-            if(s.hasProperty(BlockStateProperties.BERRIES) && s.getValue(BlockStateProperties.BERRIES)) {
-                CaveVines.use(c.p,s,c.l,pos); n++;
-            } else if(s.getBlock() instanceof SweetBerryBushBlock && s.getValue(SweetBerryBushBlock.AGE)==3) {
-                c.l.setBlockAndUpdate(pos,s.setValue(SweetBerryBushBlock.AGE,1)); give(c.p,new ItemStack(Items.SWEET_BERRIES,2)); n++;
-            } else if(!s.hasBlockEntity() && !s.is(BlockTags.LOGS) && !s.is(BlockTags.LEAVES) && name(s).endsWith("_fruit")
-                    && c.p.gameMode.destroyBlock(pos.immutable())) n++;
-        } return n>0;
+        int n = 0;
+        try {
+            for (var pos : BlockPos.betweenClosed(c.b.offset(-3,-2,-3), c.b.offset(3,5,3))) {
+                if (!c.l.hasChunkAt(pos)) continue;
+                var s = c.l.getBlockState(pos);
+                if (!(FarmPerks.ripe(s) || s.hasProperty(BlockStateProperties.BERRIES) && s.getValue(BlockStateProperties.BERRIES)
+                        || s.getBlock() instanceof SweetBerryBushBlock && s.getValue(SweetBerryBushBlock.AGE) == 3)) continue;
+                if (!allowed(c.p, pos) || Locks.keepsOut(c.l, pos, c.p)) continue;
+                if (s.hasProperty(BlockStateProperties.BERRIES)) {
+                    CaveVines.use(c.p, s, c.l, pos);
+                    n++;
+                } else if (s.getBlock() instanceof SweetBerryBushBlock) {
+                    if (c.l.setBlockAndUpdate(pos, s.setValue(SweetBerryBushBlock.AGE, 1))) {
+                        give(c.p, new ItemStack(Items.SWEET_BERRIES, 2));
+                        n++;
+                    }
+                } else {
+                    PICKING.put(c.p, pos.immutable());
+                    if (c.p.gameMode.destroyBlock(pos.immutable())) n++;
+                    PICKING.remove(c.p);
+                }
+            }
+        } finally {
+            PICKING.remove(c.p);
+        }
+        return n > 0;
     }
     static boolean root(PerkAction c) {
         var sites=get(c.l);
@@ -352,6 +380,13 @@ public final class FieldMarks extends SavedData {
     }
     static void drops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
+        if (e.getBreaker() instanceof ServerPlayer picker && e.getPos().equals(PICKING.get(picker))) {
+            for (var fruit : e.getDrops()) {
+                fruit.setPos(picker.position());
+                fruit.setDeltaMovement(Vec3.ZERO);
+                fruit.setNoPickUpDelay();
+            }
+        }
         if(markedAt(l,e.getPos(),FieldClamp.SITE)) {
             FieldClamp.spill(l,e.getPos(),get(l).sites.get(e.getPos().asLong()));
             return;
@@ -416,6 +451,7 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (k.equals("orchard")) return !FarmPerks.orchard() || OrchardWork.tick(l, b, t);
         if(k.equals(FieldClamp.SITE)){
             if(name(s).equals(t.getString("block")))return true;
             FieldClamp.spill(l,b,t);

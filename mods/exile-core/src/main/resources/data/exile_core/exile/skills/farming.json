@@ -178,31 +178,31 @@
         {
           "id": "winter_pruning",
           "name": "Winter Pruning",
-          "text": "cut back a fruit tree while it sleeps in winter and it sets more fruit when its season comes",
+          "text": "prune a fruit tree in winter to set up to two extra buds in its fruiting season",
           "level": 5,
           "needs": "shears in winter",
-          "how": "Alt + Use · Prune dormant fruiting leaves."
+          "how": "Alt + Use · Prune a living fruit tree with an empty off hand. Return when its fruit is in season."
         },
         {
           "id": "picking_ladder",
           "name": "Picking Ladder",
-          "text": "from a ladder set against a trunk you pick the whole crown without climbing into it",
+          "text": "pick ripe fruit from a ladder and bring hanging fruit straight to your feet",
           "level": 10,
           "needs": "a ladder",
-          "how": "Alt + Use · Reach the ripe crown from a ladder."
+          "how": "Alt + Use · Aim into the crown from a ladder. Gather ripe fruit within reach and leave the rest to grow."
         },
         {
           "id": "tree_sense",
           "name": "Tree Sense",
-          "text": "see how near a fruit tree's fruit is to ripe",
+          "text": "locate the fruit closest to ripe and read its progress",
           "level": 15,
           "needs": "",
-          "how": "Touch a fruit tree's trunk bare-handed to see how near its fruit is to ripe."
+          "how": "Touch a living trunk with an empty hand. Follow the mark to the fruit shown on the dial."
         },
         {
           "id": "shake_the_tree",
           "name": "Shake the Tree",
-          "text": "strike a fruiting trunk and every ripe fruit in its crown drops",
+          "text": "strike a living trunk to drop ripe fruit around its crown",
           "level": 25,
           "needs": "",
           "how": "Hit the trunk of a fruiting tree and all its ripe fruit drops."
@@ -210,26 +210,26 @@
         {
           "id": "smudge_pots",
           "name": "Smudge Pots",
-          "text": "a lit pot keeps the fruit trees around it setting fruit out of season",
+          "text": "shelter crops from the seasons with heat and spend charcoal to ripen a hanging fruit",
           "level": 40,
-          "needs": "a lit smudge pot",
-          "how": "Light a pot near fruit trees to keep them setting fruit out of season."
+          "needs": "charcoal near a lit campfire or heated cauldron",
+          "how": "Alt + Use · Ripen a hanging fruit before the season turns."
         },
         {
           "id": "topworking",
           "name": "Topworking",
-          "text": "graft a scion onto a grown tree of the same wood and its crown turns to that fruit",
+          "text": "graft another fruit onto a grown tree of the same wood without growing a new trunk",
           "level": 65,
-          "needs": "a scion",
-          "how": "Right-click a grown tree with a scion of the same wood to graft its crown."
+          "needs": "shears and an off-hand fruit tree graft",
+          "how": "Alt + Use · Change a living trunk to another fruit of the same wood."
         },
         {
           "id": "twin_graft",
           "name": "Twin Graft",
-          "text": "topwork half a crown, so one tree bears two fruits, each in its own season",
+          "text": "grow a second fruit in its own season on one side of a fruit tree of the same wood",
           "level": 90,
-          "needs": "a scion",
-          "how": "Graft a scion onto half a crown so one tree bears two fruits."
+          "needs": "shears and a second off-hand fruit tree graft",
+          "how": "Alt + Use · Add a second fruit to this tree on the side you touch."
         }
       ]
     }

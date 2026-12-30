@@ -122,7 +122,7 @@ public final class TreeWork {
         try {
             return switch (action) {
                 case "tree_shrink" -> shrink(level, root);
-                case "tree_species" -> species(level, root, by == null ? ItemStack.EMPTY : by.getOffhandItem());
+                case "tree_species" -> graft(level, root, by == null ? ItemStack.EMPTY : by.getOffhandItem());
                 case "tree_stop" -> Stopped.of(level).roots.add(root.asLong()) && mark(Stopped.of(level));
                 case "tree_strip" -> strip(level, root);
                 default -> false;
@@ -192,6 +192,16 @@ public final class TreeWork {
             any |= level.getBlockState(p).getBlock() != s.getBlock();
         }
         return any;
+    }
+
+    /** Apply an actual seed to compatible rootstock, shared by tonics and the Orchardist. */
+    public static boolean graft(ServerLevel level, BlockPos root, ItemStack seed) {
+        if (!ready()) return false;
+        try { return species(level, root, seed); }
+        catch (Throwable t) {
+            ExileCore.LOGGER.warn("Cannot graft a living tree at {}: {}", root, t.toString());
+            return false;
+        }
     }
 
     private static boolean species(ServerLevel level, BlockPos root, ItemStack seed) throws Throwable {

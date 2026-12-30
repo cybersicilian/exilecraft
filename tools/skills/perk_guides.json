@@ -1472,24 +1472,24 @@
   "how": "Hit the trunk of a fruiting tree and all its ripe fruit drops."
  },
  "farming.smudge_pots": {
-  "needs": "a lit smudge pot",
-  "how": "Light a pot near fruit trees to keep them setting fruit out of season."
+  "needs": "charcoal near a lit campfire or heated cauldron",
+  "how": "Alt + Use · Ripen a hanging fruit before the season turns."
  },
  "farming.terracing": {
   "needs": "a hoe",
   "how": "Till a lower row beside raised earth, stone or another field. Work within ten blocks to keep the lower bed moist."
  },
  "farming.topworking": {
-  "needs": "a scion",
-  "how": "Right-click a grown tree with a scion of the same wood to graft its crown."
+  "needs": "shears and an off-hand fruit tree graft",
+  "how": "Alt + Use · Change a living trunk to another fruit of the same wood."
  },
  "farming.tree_sense": {
   "needs": "",
-  "how": "Touch a fruit tree's trunk bare-handed to see how near its fruit is to ripe."
+  "how": "Touch a living trunk with an empty hand. Follow the mark to the fruit shown on the dial."
  },
  "farming.twin_graft": {
-  "needs": "a scion",
-  "how": "Graft a scion onto half a crown so one tree bears two fruits."
+  "needs": "shears and a second off-hand fruit tree graft",
+  "how": "Alt + Use · Add a second fruit to this tree on the side you touch."
  },
  "fasting.break_fast": {
   "needs": "a meal",
@@ -5042,11 +5042,11 @@
  },
  "farming.winter_pruning": {
   "needs": "shears in winter",
-  "how": "Alt + Use · Prune dormant fruiting leaves."
+  "how": "Alt + Use · Prune a living fruit tree with an empty off hand. Return when its fruit is in season."
  },
  "farming.picking_ladder": {
   "needs": "a ladder",
-  "how": "Alt + Use · Reach the ripe crown from a ladder."
+  "how": "Alt + Use · Aim into the crown from a ladder. Gather ripe fruit within reach and leave the rest to grow."
  },
  "foraging.leave_the_root": {
   "needs": "",
