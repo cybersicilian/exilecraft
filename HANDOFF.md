@@ -106,7 +106,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. The current economy audit and 37 manufacturing tests pass; all 426 provider pins verified, but the full replay needs Core's generated NeoForge development classpath. Run it in the populated combined-build checkout; settlement and Ledger checks remain with #3798. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
 
-**2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
+**2026-12-30 · [Mechanical Crafters #700](docs/progression/design-calls-big-grids.md#mechanical-crafters)** · 268 expanded patterns through 6×6 share hand learning and first-run credit. Create fills 12 gaps at reload. Run `expandedGridsRunInMechanicalCrafters` on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Keep specific Ledger rows after defaults.
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 

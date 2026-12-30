@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.crafting.GridShapedRecipe;
+import com.cybersicilian.exile_core.crafting.rules.LargeGridRecipes;
 import com.cybersicilian.exile_core.recipes.Patterns;
 import java.lang.reflect.Method;
 import java.util.IdentityHashMap;
@@ -30,7 +32,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * {@code mixin/compat}: Create's processing recipes as they roll their results while a Create machine ticks
  * ({@code create.SmartTickerMixin}, {@code create.ProcessingOutputMixin}), AE2's inscriber and charger, and the Oritech
  * fork's {@code MachineBlockEntity.craftItem} and particle accelerator. Create's mechanical crafter hands over the
- * matched {@link RecipeHolder} itself ({@link #rolled(RecipeHolder)}). Machines with no recipes (Create's arm, blaze
+ * matched {@link RecipeHolder} itself ({@link #tryCrafterRun}). Machines with no recipes (Create's arm, blaze
  * burner, water wheels, steam engine, schematicannon; Oritech's particle collector and reactor) pay once, the first
  * time they do their job, under the pseudo recipe {@code exile_core:first_run/<namespace>/<block>} ({@link #worked},
  * #1378). Server thread only.
@@ -108,20 +110,22 @@ public final class MachineRuns {
         return maker.make(level, be.getBlockPos(), id, input);
     }
 
-    /** A crafter-style machine matched {@code holder} on this thread: credited to the machine ticking now, if any. */
-    public static void rolled(RecipeHolder<?> holder) {
-        BlockEntity be = TICKING.get();
-        if (be != null) ranHolder(be, holder);
-    }
-
     /**
-     * Whether the machine ticking on this thread may run {@code holder} (#2570): a crafting recipe only once the
-     * machine's owner knows its pattern ({@link Patterns#machineMay}). Nothing ticking (a call from outside a machine's
-     * tick) or a client: yes.
+     * Create tries mechanical crafting even when the regular match was refused. Both attempts must
+     * use the same learned pattern and first-run ID. A removed hand recipe cannot unlock its copy.
      */
-    public static boolean mayRun(RecipeHolder<?> holder) {
+    public static boolean tryCrafterRun(RecipeHolder<?> holder) {
         BlockEntity be = TICKING.get();
-        return be == null || mayRun(be, holder);
+        if (be == null || !(be.getLevel() instanceof ServerLevel level)) return true;
+        String id = holder.id().toString();
+        String hand = LargeGridRecipes.handId(id);
+        if (!hand.equals(id)) {
+            holder = level.getRecipeManager().byKey(ResourceLocation.parse(hand)).orElse(null);
+            if (holder == null || !(holder.value() instanceof GridShapedRecipe)) return false;
+        }
+        if (!mayRun(be, holder)) return false;
+        ranHolder(be, holder);
+        return true;
     }
 
     /**

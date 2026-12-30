@@ -29,6 +29,22 @@ skill target.
   the larger shape does. Run `python3 -B tools/progression/big_recipes.py --check --index pack-run/content-index`
   with a current index to check the hand recipe, Create pattern, ingredients and Ledger station.
 
+## Mechanical Crafters
+
+Learn the pattern at the bench, then lay out its ingredients on a connected wall of Mechanical Crafters.
+Use Crafter Slot Covers for empty cells inside the shape. Point the rows toward one column and feed
+that column to a single output. Both horizontal orientations work. The machine makes the base batch.
+For example, the Duratium Machine Frame uses a 6×6 wall with four covers in the centre and yields 12 frames.
+
+When Create loads, [LargeGridRecipes](../../mods/exile-core/src/main/java/com/cybersicilian/exile_core/crafting/rules/LargeGridRecipes.java)
+fills in missing mechanical recipes for ordinary `exile_core:shaped` grids spanning four to six cells
+on either axis. This runs after stock adjustments. It preserves authored partners, recipe cuts and
+conditions. Both routes use the hand recipe ID for learning and first-run credit, including when Create
+tries its mechanical lookup after declining a regular craft. Keep custom assembly logic in its own serializer.
+
+Run `LargeGridRecipesTest` for dimension boundaries and `expandedGridsRunInMechanicalCrafters` with
+Create in the combined pack for loaded shapes, mirrors, owner checks and 6×6 results.
+
 ## Machinery and Assemblies
 
 The machinery pass expands 140 small crafting recipes for 138 items. The two additional paths are

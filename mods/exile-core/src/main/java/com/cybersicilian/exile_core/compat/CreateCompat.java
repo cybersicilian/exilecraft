@@ -88,6 +88,7 @@ final class CreateCompat {
             e.register(BeamWorkGameTest.class);   // #1345
             e.register(CrafterFirstRunGameTest.class);   // #1383
             e.register(PatternGateGameTest.class);   // #2570
+            e.register(LargeGridCrafterGameTest.class);   // #700
             e.register(BeltBodyGameTest.class);   // #2392
             e.register(com.cybersicilian.exile_core.compat.drill.CarbideHeadGameTest.class);   // #3295
             e.register(BasinCookingGameTest.class);   // #2924
