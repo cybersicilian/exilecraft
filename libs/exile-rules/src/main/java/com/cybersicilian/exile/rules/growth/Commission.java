@@ -181,10 +181,16 @@ public final class Commission {
      */
     public static Map<String, Integer> supplies(Map<String, Integer> orders, java.util.function.ToLongFunction<String> stock,
             java.util.function.Function<String, Optional<Recipe>> find) {
+        return supplies(orders, stock, find, 2);
+    }
+
+    /** A deeper chain may be needed for bedding. Cycles are excluded at every level. */
+    public static Map<String, Integer> supplies(Map<String, Integer> orders, java.util.function.ToLongFunction<String> stock,
+            java.util.function.Function<String, Optional<Recipe>> find, int depth) {
         var needs = new LinkedHashMap<>(orders);
         var queue = new LinkedHashMap<>(orders);
         var seen = new java.util.HashSet<String>();
-        for (int pass = 0; pass < 2 && !queue.isEmpty(); pass++) {
+        for (int pass = 0; pass < depth && !queue.isEmpty(); pass++) {
             var next = new LinkedHashMap<String, Integer>();
             seen.addAll(queue.keySet());
             for (var step : queue.entrySet()) {

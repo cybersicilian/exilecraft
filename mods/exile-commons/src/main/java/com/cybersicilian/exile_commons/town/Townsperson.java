@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile.rules.work.WorkerSkills;
+import com.cybersicilian.exile.rules.work.job.WorkPlan;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -29,11 +30,13 @@ public final class Townsperson {
     /** Serialised {@code TownVoice.Voice} profile (temperament, register, talkativeness, idioms; #2278); empty until drawn. */
     public String voice = "";
     public final WorkerSkills skills;
+    public WorkPlan workPlan = WorkPlan.DEFAULT;
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
     /** What they remember of haggling with each customer (#2280): today's talk and counter, an offence still sour. */
     public final Map<UUID, HaggleMemory> haggles = new HashMap<>();
     public final Needs needs = new Needs();
+    public final WorkerDay routine = new WorkerDay();
     /** True until the corresponding world entity has been created successfully. */
     public boolean spawnPending;
     public boolean housed = true;

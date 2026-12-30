@@ -110,6 +110,18 @@ public final class CharterDeskGameTest {
         var zone = new DistrictNetwork.Paint(DistrictKind.MINE.id(), hall.west(9), hall.west(4).south(6), false);
         DistrictNetwork.paint(p, packet(DistrictNetwork.Paint.CODEC, zone));
         h.assertTrue(town.districts.largest(DistrictKind.MINE).isPresent(), "the pit was not painted");
+        var pit = town.districts.largest(DistrictKind.MINE).orElseThrow();
+        var rank = packet(DistrictNetwork.Priority.CODEC, new DistrictNetwork.Priority(s.id, pit.id, 2, 0));
+        DistrictNetwork.priority(p, rank);
+        var ground = packet(DistrictNetwork.Book.CODEC, DistrictNetwork.list(level, hall));
+        h.assertTrue(pit.paused() && ground.town().equals(s.id) && ground.districts().stream()
+                .anyMatch(v -> v.id() == pit.id && v.priority() == 0), "the map missed a paused pit");
+        DistrictNetwork.priority(p, new DistrictNetwork.Priority(s.id, pit.id, 2, 1));
+        DistrictNetwork.priority(p, new DistrictNetwork.Priority(java.util.UUID.randomUUID(), pit.id, 0, 1));
+        DistrictNetwork.priority(p, new DistrictNetwork.Priority(s.id, pit.id, 0, 9));
+        h.assertTrue(pit.paused(), "an old or invalid priority changed this pit");
+        DistrictNetwork.priority(p, new DistrictNetwork.Priority(s.id, pit.id, 0, 1));
+        h.assertTrue(pit.priority().number == 1, "a paused pit could not resume");
         var post = new JobNetwork.Order(JobNetwork.Act.POSTS, "miner", 1, List.of(), s.id, 0);
         JobNetwork.order(p, packet(JobNetwork.Order.CODEC, post));
         h.assertTrue(s.jobs.posts("miner") == 1 && s.people.isEmpty(), "vacancies should precede recruitment");
@@ -149,8 +161,20 @@ public final class CharterDeskGameTest {
             h.assertTrue(cell.learning() == worker.skills.learning(skill) && cell.xp() == worker.skillXp.getOrDefault(skill, 0L),
                     "incorrect practice detail for " + skill);
         }
+        var preference = packet(SkillNetwork.Request.CODEC, new SkillNetwork.Request(4, query,
+                java.util.Optional.empty(), java.util.Optional.of(new SkillNetwork.Order(worker.id, "dig", 2, 1))));
+        var refreshed = packet(SkillNetwork.Book.CODEC, CommonsSkills.request(p, session, preference));
+        var profile = refreshed.people().getFirst();
+        h.assertTrue(!profile.name().isBlank() && !profile.state().profile().nature().isBlank()
+                && profile.state().profile().work().size() == 7 && profile.state().plan() == worker.workPlan.bits()
+                && worker.workPlan.rank(com.cybersicilian.exile.rules.work.job.WorkPlan.Work.DIG).number == 1,
+                "the roster did not reflect a personal order");
+        h.assertTrue(CommonsSkills.request(p, session, preference).header().changed(), "replayed priority");
         var assign = packet(SkillNetwork.Request.CODEC, new SkillNetwork.Request(2, query,
                 java.util.Optional.of(new SkillNetwork.Change(worker.id, "", false))));
+        var both = new SkillNetwork.Request(5, query, assign.change(), preference.order());
+        h.assertTrue(CommonsSkills.request(p, session, both).header().changed() && s.jobs.pin(worker.id).isEmpty(),
+                "combining two changes must not authorize either");
         var result = CommonsSkills.request(p, session, assign);
         h.assertTrue(result.people().getFirst().pin().equals("builder") && worker.profession == null,
                 "a pin must wait for the workshop");
@@ -159,6 +183,8 @@ public final class CharterDeskGameTest {
         h.assertTrue(CommonsSkills.request(p, session, release).people().getFirst().pin().isEmpty(), "pin stuck");
         var another = CampNetwork.Order.from(signed, CampNetwork.Act.INVITE);
         p.teleportTo(level, hall.getX() + 14, hall.getY(), hall.getZ() + 2, 0, 0);
+        DistrictNetwork.priority(p, new DistrictNetwork.Priority(s.id, pit.id, 1, 0));
+        h.assertTrue(pit.priority().number == 1, "remote zoning was accepted");
         h.assertTrue(CommonsSkills.request(p, session, assign).people().isEmpty()
                 && s.jobs.pin(worker.id).isEmpty(), "a revoked session could still assign a worker");
         h.assertTrue(Sessions.civic(p) == null && CommonsCamp.order(p, session, another).result() == CampNetwork.Result.DENIED

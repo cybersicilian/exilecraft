@@ -25,7 +25,7 @@ public final class CampNetwork {
 
     private CampNetwork() {}
 
-    public enum Act { ASK, INVITE, START, REST, DIRECT, AUTO }
+    public enum Act { ASK, INVITE, START, REST, DIRECT, AUTO, PIONEER, OPEN, CLOSE, SCOUT, STAY }
     public enum Result { VIEW, SIGNED, CHANGED, STALE, DENIED }
 
     /** A player confirms the exact cot, meal and first job. The server determines the quantity and selects the stack. */
@@ -36,7 +36,7 @@ public final class CampNetwork {
                 ByteBufCodecs.VAR_LONG, Offer::bed, ID, Offer::food, FLAG, Offer::space, FLAG, Offer::builder, Offer::new);
     }
 
-    public enum Source { READY, NO_SPACE, NO_TARGET }
+    public enum Source { READY, NO_SPACE, NO_TARGET, PAUSED, SEARCH }
 
     public record Lack(String item, int count, boolean timber) {
         public Lack {
@@ -80,9 +80,35 @@ public final class CampNetwork {
                 N, Watch::guards, N, Watch::target, N, Watch::reserved, Watch::new);
     }
 
+    /** First missing input or next camp operation, observed on the server. */
+    public enum Next {
+        READY, EDGE, HAMMER, TWIGS, FIBRE, GRAIN, KNIFE, PICK, AXE, KAMA, BAKE;
+        private static final StreamCodec<ByteBuf, Next> CODEC = N.map(i -> {
+            if (i < 0 || i >= values().length) throw new IllegalArgumentException("Invalid camp operation");
+            return values()[i];
+        }, Next::ordinal);
+    }
+
+    public record Settlement(boolean empty, boolean pioneer, boolean recruiting, boolean scouting, int residents, int food, Next next) {
+        static final Settlement NONE = new Settlement(false, false, false, false, 0, 0, Next.READY);
+        public Settlement {
+            if (residents < 0 || residents > 4 || food < 0 || food > 8)
+                throw new IllegalArgumentException("Invalid founding count");
+        }
+        private record Orders(boolean recruiting, boolean scouting) {
+            static final StreamCodec<ByteBuf, Orders> CODEC = StreamCodec.composite(FLAG, Orders::recruiting,
+                    FLAG, Orders::scouting, Orders::new);
+        }
+        static final StreamCodec<ByteBuf, Settlement> CODEC = StreamCodec.composite(FLAG, Settlement::empty,
+                FLAG, Settlement::pioneer, Orders.CODEC, s -> new Orders(s.recruiting, s.scouting),
+                N, Settlement::residents, N, Settlement::food, Next.CODEC, Settlement::next,
+                (empty, pioneer, orders, residents, food, next) -> new Settlement(empty, pioneer, orders.recruiting,
+                        orders.scouting, residents, food, next));
+    }
+
     public record Book(UUID town, long revision, Result result, Offer offer, State state, Stock timber, Stock stone,
-                       Yard yard, Watch watch, List<Resident> people, List<Lack> lacking) implements CustomPacketPayload {
-        public static final Book EMPTY = new Book(NONE, 0, Result.DENIED, Offer.EMPTY, State.EMPTY, Stock.EMPTY, Stock.EMPTY, Yard.NONE, Watch.NONE, List.of(), List.of());
+                       Yard yard, Watch watch, Settlement settlement, List<Resident> people, List<Lack> lacking) implements CustomPacketPayload {
+        public static final Book EMPTY = new Book(NONE, 0, Result.DENIED, Offer.EMPTY, State.EMPTY, Stock.EMPTY, Stock.EMPTY, Yard.NONE, Watch.NONE, Settlement.NONE, List.of(), List.of());
         public Book {
             people = List.copyOf(people);
             lacking = List.copyOf(lacking);
@@ -102,11 +128,12 @@ public final class CampNetwork {
             Stock.CODEC.encode(b, m.stone);
             Yard.CODEC.encode(b, m.yard);
             Watch.CODEC.encode(b, m.watch);
+            Settlement.CODEC.encode(b, m.settlement);
             PEOPLE.encode(b, m.people);
             BILL.encode(b, m.lacking);
         }, b -> new Book(UUIDUtil.STREAM_CODEC.decode(b), b.readLong(), Result.values()[b.readUnsignedByte()],
                 Offer.CODEC.decode(b), State.CODEC.decode(b), Stock.CODEC.decode(b), Stock.CODEC.decode(b), Yard.CODEC.decode(b),
-                Watch.CODEC.decode(b), PEOPLE.decode(b), BILL.decode(b)));
+                Watch.CODEC.decode(b), Settlement.CODEC.decode(b), PEOPLE.decode(b), BILL.decode(b)));
         @Override public Type<Book> type() { return TYPE; }
     }
 

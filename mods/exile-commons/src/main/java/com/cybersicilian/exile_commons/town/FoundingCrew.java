@@ -11,10 +11,11 @@ import java.util.UUID;
  * A spare bed can be offered again, an invitation cannot. The job book always has first pick of the crew.
  */
 public final class FoundingCrew {
+    private static final Set<String> STARTING_POSTS = Set.of("builder", "farmer", "woodcutter", "miner");
     public static final int LIMIT = 4;
     public static final int MEALS = 2;
     private final Set<UUID> arrivals = new LinkedHashSet<>();
-    private boolean active, directed;
+    private boolean active, directed, homestead, recruiting, scouting;
     private long revision;
 
     public int remaining(int population) {
@@ -93,31 +94,81 @@ public final class FoundingCrew {
         return true;
     }
 
+    public boolean homestead() { return homestead; }
+    public boolean recruiting() { return recruiting; }
+
+    /** Only an unfounded workforce can take the one bedless place. Departures never reset the invitation list. */
+    public boolean emptyCamp(Settlement town) {
+        return town.crew == this && !homestead && arrivals.isEmpty() && remaining(town) == LIMIT && !Settlement.SHUT.test(town);
+    }
+
+    public boolean pioneer(Settlement town, UUID id, long expected) {
+        if (!emptyCamp(town) || expected != revision || town.person(id).isPresent()) return false;
+        directed = homestead = recruiting = scouting = true;
+        // Set floors, never assign professions. Staffing still needs the real rooms and eligible adults.
+        // A custom order, including a closed task, takes precedence. Never repeat this on a later arrival.
+        if (town.jobs.isEmpty()) STARTING_POSTS.forEach(trade -> town.jobs.posts(trade, 1));
+        enroll(town, id, null);
+        return true;
+    }
+
+    /** Pausing arrivals keeps the pioneer working. Recalling the entire crew suspends both. */
+    public boolean recruit(Settlement town, boolean enabled, long expected) {
+        if (town.crew != this || revision != expected || !homestead || recruiting == enabled
+                || enabled && (remaining(town) == 0 || Settlement.SHUT.test(town))) return false;
+        recruiting = enabled;
+        revision++;
+        return true;
+    }
+
+    public boolean scouting() { return scouting; }
+
+    public boolean scout(Settlement town, boolean enabled, long expected) {
+        if (town.crew != this || revision != expected || !homestead || scouting == enabled
+                || enabled && Settlement.SHUT.test(town)) return false;
+        scouting = enabled;
+        revision++;
+        return true;
+    }
+
+    public int places(Settlement town) {
+        return town.crew == this && recruiting && active && !Settlement.SHUT.test(town) ? remaining(town) : 0;
+    }
+
     /** Call with a new id only after claiming the bed. No fictional bedroom or inventory credit. */
     public boolean admit(Settlement town, UUID id, long bed, long expected) {
         if (town.crew != this || expected != revision || remaining(town) == 0 || Settlement.SHUT.test(town)
                 || town.person(id).isPresent() || arrivals.contains(id)
                 || town.people.stream().anyMatch(p -> p.bed != null && p.bed == bed)) return false;
+        enroll(town, id, bed);
+        return true;
+    }
+
+    private void enroll(Settlement town, UUID id, Long bed) {
         Townsperson person = new Townsperson(id, null);
         person.skills.prepare(person.skillXp);
         person.spawnPending = true;
         person.bed = bed;
         person.housed = false;
         person.homeValue = 0;
-        if (arrivals.isEmpty() && !town.jobs.closed("builder") && town.jobs.posts("builder") == 0)
+        if (!homestead && arrivals.isEmpty() && !town.jobs.closed("builder") && town.jobs.posts("builder") == 0)
             town.jobs.posts("builder", 1);
         town.people.add(person);
         arrivals.add(id);
         active = true;
+        if (arrivals.size() == LIMIT) recruiting = false;
         revision++;
-        return true;
     }
 
-    void restore(boolean enabled, boolean manual, long saved, java.util.List<UUID> people) {
+    void restore(boolean enabled, boolean manual, long saved, java.util.List<UUID> people,
+                 boolean started, boolean open, boolean search) {
         arrivals.clear();
         people.stream().limit(LIMIT).forEach(arrivals::add);
         revision = Math.max(arrivals.size(), saved);
         active = enabled;
         directed = manual;
+        homestead = started && !arrivals.isEmpty();
+        recruiting = homestead && open && arrivals.size() < LIMIT;
+        scouting = homestead && search;
     }
 }

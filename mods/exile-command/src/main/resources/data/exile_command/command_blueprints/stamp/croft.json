@@ -1,0 +1,606 @@
+{
+  "style": "stamp",
+  "district": "workshop",
+  "icon": "minecraft:composter",
+  "max_count": 0,
+  "trades": [],
+  "tags": [
+    "room:farmhouse",
+    "local_timber",
+    "first_shelter"
+  ],
+  "variants": [
+    {
+      "variant": "oak",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/croft_oak",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "spruce",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_spruce",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "birch",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/croft_birch",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "jungle",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_jungle",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "acacia",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_acacia",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "dark_oak",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_dark_oak",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "mangrove",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_mangrove",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "cherry",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_cherry",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "oak_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/croft_oak_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "spruce_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_spruce_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "birch_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/croft_birch_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "jungle_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_jungle_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "acacia_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_acacia_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "dark_oak_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_dark_oak_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "mangrove_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_mangrove_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "cherry_stone",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/croft_cherry_stone",
+          "size": [
+            5,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

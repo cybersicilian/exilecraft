@@ -855,6 +855,15 @@ public final class SettlementData extends SavedData {
         pt.putDouble("community", p.needs.community);
         pt.putDouble("modifier", p.needs.modifier);
         CompoundTag xp = new CompoundTag();
+        var routine = p.routine.save();
+        if (routine.day() != Long.MIN_VALUE) {
+            pt.putLong("routineDay", routine.day());
+            pt.putInt("effort", routine.effort());
+            pt.putBoolean("rested", routine.rested());
+            pt.putBoolean("visited", routine.visited());
+            if (routine.friend() != null) pt.putUUID("friend", routine.friend());
+        }
+        if (p.workPlan.bits() != 0) pt.putInt("workPlan", p.workPlan.bits());
         p.skillXp.forEach(xp::putLong);
         pt.put("xp", xp);
         CompoundTag rel = new CompoundTag();
@@ -911,6 +920,10 @@ public final class SettlementData extends SavedData {
         p.needs.community = pt.getDouble("community");
         p.needs.modifier = pt.getDouble("modifier"); // other mods' mood offsets, so a load doesn't zero them until dawn
         CompoundTag xp = pt.getCompound("xp");
+        if (pt.contains("routineDay")) p.routine.load(new com.cybersicilian.exile_commons.town.WorkerDay.State(
+                pt.getLong("routineDay"), pt.getInt("effort"), pt.getBoolean("rested"), pt.getBoolean("visited"),
+                pt.hasUUID("friend") ? pt.getUUID("friend") : null));
+        p.workPlan = new com.cybersicilian.exile.rules.work.job.WorkPlan(pt.getInt("workPlan"));
         for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
         CompoundTag rel = pt.getCompound("rel");
         for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));

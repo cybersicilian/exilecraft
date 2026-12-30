@@ -76,6 +76,41 @@ public final class FoundingCargoGameTest {
         }
     }
 
+    /** An interrupted miner may leave a rare cutting blank at dusk. The next shift must return it exactly once. */
+    @GameTest(template = "field", batch = "pioneer_cargo")
+    public static void anInterruptedLoadReturnsToPublicStock(GameTestHelper h) {
+        var level = h.getLevel();
+        var corner = new BlockPos(3, 11, 3);
+        for (var p : BlockPos.betweenClosed(corner.below(), corner.offset(6, -1, 6))) h.setBlock(p, Blocks.STONE);
+        h.assertTrue(CoreStores.ropeYard(level, h.absolutePos(corner), 4, 2), "missing yard");
+        var hall = corner.offset(6, 0, 2);
+        var home = new com.cybersicilian.exile_command.compat.CommonsRoles.Home(UUID.randomUUID(), h.absolutePos(hall));
+        var worker = h.spawn(EntityType.COW, hall);
+        worker.setNoAi(true);
+        var edge = CampNeeds.item("exile_tinkers:loose_granite");
+        var item = edge == Items.AIR ? Items.FLINT : edge;
+        var stack = new ItemStack(item, 1);
+        WorkLoad.putDown(worker, stack, home.town());
+        var loads = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                worker.getBoundingBox().inflate(2), e -> e.getItem().is(item) && e.getPersistentData().hasUUID(WorkLoad.TOWN));
+        h.assertTrue(loads.size() == 1 && loads.getFirst().lifespan >= 24000, "dusk load will disappear before relief");
+        var drop = loads.getFirst();
+        drop.setNoPickUpDelay();
+        drop.setOnGround(true);
+        var relief = new Hauler(worker);
+        try {
+            h.assertTrue(relief.findHarvest(home) && relief.tick() && WorkLoad.cargo(worker).size() == 1
+                    && drop.isRemoved(), "relief did not take the marked load");
+            relief.tick();
+        } finally { relief.stop(); }
+        var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+        h.assertTrue(CoreStores.publicStock(level, home.hall(), 8).getOrDefault(key, 0L) == 1L
+                && !WorkLoad.recorded(worker), "the next shift did not store exactly one cutting blank");
+        h.assertTrue(CoreStores.takePublic(level, home.hall(), 8, s -> s.is(item), 2, false).getCount() == 1,
+                "a second blank appeared");
+        h.succeed();
+    }
+
     @GameTest(template = "field", batch = "founding_yards")
     public static void aFreshYardHasRoomForSeveralCuts(GameTestHelper h) {
         var level = h.getLevel();

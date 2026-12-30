@@ -52,7 +52,7 @@ public final class CampInvitations {
         return null;
     }
 
-    private static boolean spare(ServerLevel level, SettlementData.Town town, BlockPos pos) {
+    static boolean spare(ServerLevel level, SettlementData.Town town, BlockPos pos) {
         if (!level.hasChunkAt(pos) || !town.contains(level, pos)) return false;
         var state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof BedBlock) || state.getValue(BedBlock.OCCUPIED)
@@ -70,12 +70,27 @@ public final class CampInvitations {
         return true;
     }
 
+    /** A standing Charter can admit one pioneer without property. No cot, stores or equipment are credited. */
+    public static boolean pioneer(ServerPlayer player, SettlementData.Town town, long revision) {
+        var level = player.serverLevel();
+        var s = town.settlement;
+        if (!stands(level, town) || !StockOrders.maySign(player, town) || landing(level, town.center) == null) return false;
+        var id = UUID.randomUUID();
+        if (!s.crew.pioneer(s, id, revision)) return false;
+        SettlementData.get(player.server).setDirty();
+        TownEvents.arrived(s, s.person(id).orElseThrow());
+        return true;
+    }
+
+    public static boolean plainMeal(ItemStack stack) {
+        return stack.is(MEALS) && stack.getComponentsPatch().isEmpty() && !stack.hasCraftingRemainingItem();
+    }
+
     private static ItemStack ration(ServerPlayer player) {
         var items = player.getInventory().items;
         for (int i = 0; i < items.size(); i++) {
             ItemStack stack = items.get(i);
-            if (stack.getCount() >= FoundingCrew.MEALS && stack.is(MEALS)
-                    && stack.getComponentsPatch().isEmpty() && !stack.hasCraftingRemainingItem()
+            if (stack.getCount() >= FoundingCrew.MEALS && plainMeal(stack)
                     && !InventoryLock.isLocked(player, i)) return stack;
         }
         return ItemStack.EMPTY;

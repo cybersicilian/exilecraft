@@ -27,16 +27,16 @@ final class SkillTable {
         return Component.translatable("skills.exile_command." + key, args);
     }
 
-    private static Component trade(String id) {
+    static Component trade(String id) {
         return id.isEmpty() ? words("idle") : Component.translatable("exile_commons.trade." + id);
     }
 
-    private static Component skill(String id) {
+    static Component skill(String id) {
         String label = Character.toUpperCase(id.charAt(0)) + id.substring(1).replace('_', ' ');
         return Component.translatableWithFallback("exile_core.skill." + id, label);
     }
 
-    private static String name(Row row) {
+    static String name(Row row) {
         return !row.name().isBlank() ? row.name()
                 : words("hand", row.worker().toString().substring(0, 4).toUpperCase(Locale.ROOT)).getString();
     }
@@ -69,7 +69,7 @@ final class SkillTable {
         };
     }
 
-    private static String speed(String skill, int level) {
+    static String speed(String skill, int level) {
         double factor = skill.equals("agility") ? WorkerSkills.carryFactor(level) : StationPace.levelFactor(level);
         return Math.round(factor * 100) + "%";
     }

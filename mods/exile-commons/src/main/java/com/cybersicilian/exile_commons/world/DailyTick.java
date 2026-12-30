@@ -79,6 +79,7 @@ public final class DailyTick {
                 // the town's prices follow its ring (Q6, 2026-12-16); not saved, so it is set again each second
                 town.settlement.market.setRingFactor(com.cybersicilian.exile_commons.economy.RingPrices.factor(
                         com.cybersicilian.exile_core.api.ExileServices.ring(l, town.center)));
+                if (server.getTickCount() % 100 == 0 && CampSettlement.welcome(l, town)) data.setDirty();
                 spawnPending(l, data, town);
                 if (server.getTickCount() % TownRooms.EVERY_TICKS == 0) {
                     TownRooms.refresh(l, town);

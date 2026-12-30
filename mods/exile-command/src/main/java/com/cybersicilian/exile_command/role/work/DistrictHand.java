@@ -92,7 +92,7 @@ public final class DistrictHand extends Work {
     private long quietUntil;
     private int wait;
     /** Whether the job in hand has done any work: one that did none (all it found was out of reach) rests the hand. */
-    private boolean worked, onRota;
+    private boolean worked, onRota, byHand;
     private int progress;
 
     @Override public int finished() { return progress; }
@@ -103,8 +103,9 @@ public final class DistrictHand extends Work {
 
     static boolean claimed(Districts.District lot, BlockPos stump) {
         for (var hand : CUTS.keySet()) {
-            if (hand.district == lot && hand.job instanceof Felling.Job f && hand.mob.isAlive()
-                    && !hand.mob.isRemoved() && f.stump.equals(stump)) return true;
+            if (hand.district == lot && hand.mob.isAlive() && !hand.mob.isRemoved()
+                    && (hand.job instanceof Felling.Job f && f.stump.equals(stump)
+                    || hand.job instanceof Planting p && p.stump.equals(stump))) return true;
         }
         return false;
     }
@@ -207,30 +208,50 @@ public final class DistrictHand extends Work {
                 .filter(home -> com.cybersicilian.exile_command.compat.CommonsBuilding.active(level, home.town()));
         BlockPos centre = crew.map(CommonsRoles.Home::hall).orElse(mob.blockPosition());
         List<Districts.District> mine = hired.isPresent() ? List.of(hired.get())
-                : CommonsDistricts.all(level, centre, kind.get()).stream().sorted(Comparator.comparingDouble(this::distance)).toList();
+                : CommonsDistricts.all(level, centre, kind.get()).stream()
+                        .filter(d -> !d.paused())
+                        .sorted(Comparator.comparingInt((Districts.District d) -> d.priority().number)
+                                .thenComparingDouble(this::distance).thenComparingInt(d -> d.id)).toList();
         idle = Task.IDLE;
         Predicate<ItemStack> wants = goal != null ? WorkGoals.tool(goal, kind.get()) : c.tool();
         String town = Hand.townKey(level, mob);
         for (Districts.District d : mine) {
+            if (d.paused()) continue;
             communal = false;
             if (goal != null && hired.isEmpty() && !GoalPick.room(goal, GoalClaims.at(mob.getUUID(), goal.id(), place(town, d), level.getGameTime()))) continue;
-            Optional<DistrictJob> next = onRota && d.kind == DistrictKind.WOODLOT
+            byHand = false;
+            Optional<DistrictJob> found = crew.isPresent() && d.kind == DistrictKind.WOODLOT && !d.plantings().isEmpty()
+                    ? Planting.next(level, d, crew.get(), mob.blockPosition()) : Optional.empty();
+            if (found.isEmpty() && onRota && supply != null && supply.camp().gather())
+                found = Windfall.next(level, d, mob.blockPosition(), supply.camp());
+            boolean scout = onRota && supply != null && crew.isPresent() && d == mine.getLast();
+            if (found.isEmpty() && scout)
+                found = Prospecting.nearby(level, crew.get(), d, supply, mob.blockPosition(), tradeLevel, stores, true);
+            Optional<DistrictJob> next = found.isPresent() ? found : onRota && d.kind == DistrictKind.WOODLOT
                     ? woodlot(level, d, tradeLevel, stores)
                     : onRota && d.kind == DistrictKind.MINE ? Mining.next(level, d, stores, supply)
                     : crew.isPresent() && d.kind == DistrictKind.FIELD ? Farming.next(level, d, mob.blockPosition(), true)
                     : c.planner().next(level, d, tradeLevel, mob.blockPosition(), stores);
+            if (next.isEmpty() && scout)
+                next = Prospecting.nearby(level, crew.get(), d, supply, mob.blockPosition(), tradeLevel, stores, false);
             if (onRota) DistrictStatus.looked(level, d, next.isPresent());
             if (next.isEmpty()) continue;
-            boolean armed = wants.test(mob.getMainHandItem());
+            byHand = next.get() instanceof Planting || next.get() instanceof Windfall && !next.get().wearsTool();
+            boolean armed = byHand || wants.test(mob.getMainHandItem());
             Optional<BlockPos> box = Optional.empty();
             for (Predicate<ItemStack> rank : goal != null ? WorkGoals.toolsBestFirst(goal, kind.get()) : List.of(wants)) {
                 if (armed || box.isPresent()) break;
                 box = DistrictStock.find(level, d, rank, crew.isPresent());
-                if (box.isEmpty() && crew.isPresent() && !CoreStores.borrow(level, centre, CrewSupply.STORES, rank, true).isEmpty()) {
-                    box = Optional.of(centre);
-                    communal = true;
+                if (box.isEmpty() && crew.isPresent()) {
+                    box = CrewDepot.tool(level, crew.get(), rank);
+                    communal = box.isPresent();
                 }
                 pick = rank;
+            }
+            if (!armed && box.isEmpty() && onRota && supply != null && supply.camp().camp()
+                    && (next.get() instanceof Felling.Job || next.get() instanceof FibreCut)) {
+                // The first tree can be punched out in Act 0. A borrowed axe is much faster.
+                byHand = armed = true;
             }
             if (!armed && box.isEmpty()) {
                 idle = Task.WAITING_FOR_MATERIALS;
@@ -241,11 +262,12 @@ public final class DistrictHand extends Work {
             hall = CommonsRoles.townCenter(level, centre).orElse(null);
             harvest = crew.map(h -> new Harvest(h, DistrictStock.outCrate(level, d))).orElse(null);
             job.harvest = harvest;
-            if (job instanceof Felling.Job || job instanceof Mining.Pit) CUTS.put(this, d);
+            if (job instanceof Felling.Job || job instanceof Planting || job instanceof Mining.Pit) CUTS.put(this, d);
             job.begin(level, mob);
+            if (byHand) hold(ItemStack.EMPTY);
             worked = false;
             craft = c;
-            tool = wants;
+            tool = byHand ? ignored -> true : wants;
             toolbox = box.orElse(null);
             if (goal != null) {
                 GoalClaims.hold(mob.getUUID(), goal.id(), town, place(town, d), level.getGameTime());
@@ -272,6 +294,7 @@ public final class DistrictHand extends Work {
         ServerLevel level = (ServerLevel) mob.level();
         if (!CommonsRoles.workPhase(level, mob)) return false;
         if (returning) return carryHome(level);
+        if (district != null && district.paused()) return headHome(level);
         if (job == null || craft == null || !level.hasChunkAt(job.at())) return false;
         if ((harvest != null || CUTS.containsKey(this)) && (hall == null || district == null
                 || !CommonsDistricts.all(level, hall, district.kind).contains(district))) return false;
@@ -287,10 +310,12 @@ public final class DistrictHand extends Work {
             borrowed = true;
             saveLoad();
         }
-        task = Task.WORKING;
+        task = job instanceof Planting ? Task.REPLANTING : job instanceof FibreCut
+                || job instanceof Windfall && byHand ? Task.FORAGING : Task.WORKING;
         double reach = goal == null ? 3.0 : goal.range();
         if (!walk(job.at(), job instanceof Mining.Pit ? Math.min(reach, 3.5) : reach)) {
             if (!lost()) return true;
+            if (onRota) Prospecting.failed(level, district, job.at());
             finish(level);         // out of reach after a fresh path and a hop: drop it and look again later
             job = null;
             quietUntil = level.getGameTime() + RESCAN;
@@ -305,10 +330,12 @@ public final class DistrictHand extends Work {
             worked = true;
             progress++;
             mob.swing(InteractionHand.MAIN_HAND);
-            mob.getMainHandItem().hurtAndBreak(1, mob, EquipmentSlot.MAINHAND);
+            if (!byHand && job.wearsTool()) mob.getMainHandItem().hurtAndBreak(1, mob, EquipmentSlot.MAINHAND);
             if (harvest != null || borrowed) saveLoad();
-            String skill = job instanceof FibreCut ? "foraging" : craft.skill();
+            String skill = job instanceof FibreCut || job instanceof Windfall && byHand ? "foraging" : craft.skill();
             int base = goal != null && goal.actionTicks() > 0 ? goal.actionTicks() : STROKE;
+            if (byHand && job instanceof Felling.Job) base = Math.max(60, 4 * base);
+            else if (!byHand && !job.wearsTool()) base *= 2;
             wait = StationPace.strokeTicks(base, CommonsRoles.level(level, mob, skill));
             CommonsRoles.train(level, mob, skill, 3);
             if (goal != null && district != null) {
@@ -333,7 +360,7 @@ public final class DistrictHand extends Work {
         if (!communal && harvest != null && (!CoreStores.publicHost(level, toolbox)
                 || !district.cells.contains(toolbox.getX(), toolbox.getZ())
                 || com.cybersicilian.exile_command.compat.CoreWork.isOutCrate(level, toolbox))) return ItemStack.EMPTY;
-        return communal ? CoreStores.borrow(level, toolbox, CrewSupply.STORES, wants, false)
+        return communal ? CoreStores.borrow(level, toolbox, 0, wants, false)
                 : DistrictStock.take(level, toolbox, wants, WorkGoals.better(goal));
     }
 
@@ -390,9 +417,10 @@ public final class DistrictHand extends Work {
             progress++;
         }
         if (!returningTool.isEmpty()) {
-            if (!level.hasChunkAt(harvest.home.hall())) return false;
-            if (!walk(harvest.home.hall(), 2.5)) return !lost();
-            var rest = CoreStores.deposit(level, harvest.home.hall(), CrewSupply.STORES, returningTool, false);
+            var rack = CrewDepot.route(level, harvest.home, returningTool).orElse(CrewDepot.hall(harvest.home));
+            if (!rack.ready(level)) return false;
+            if (!walk(rack.at(), rack.reach())) return !lost();
+            var rest = rack.put(level, returningTool, false);
             WorkLoad.putDown(mob, rest, harvest.home.town());
             returningTool = ItemStack.EMPTY;
             showReturn();
@@ -417,12 +445,19 @@ public final class DistrictHand extends Work {
         return CommonsRoles.home(mob).or(() -> CommonsRoles.townCenter(level, mob.blockPosition())).orElse(mob.blockPosition());
     }
 
+    @Override public void gaveUp() {
+        if (!onRota || returning || district == null || job == null) return;
+        var level = (ServerLevel) mob.level();
+        if (task == Task.FETCHING && toolbox != null) Prospecting.failed(level, district, toolbox);
+        else Prospecting.failed(level, district, job.at());
+    }
+
     @Override
     public void stop() {
         ItemStack held = borrowed ? mob.getMainHandItem() : returningTool;
         if (!held.isEmpty() && toolbox != null) {
             ItemStack rest = !mob.level().hasChunkAt(toolbox) ? held
-                    : communal ? CoreStores.deposit(mob.level(), toolbox, CrewSupply.STORES, held.copy(), false)
+                    : communal ? CoreStores.deposit(mob.level(), toolbox, 1, held.copy(), false)
                     : harvest != null && !CoreStores.publicHost(mob.level(), toolbox) ? held
                     : CoreStores.feed(mob.level(), toolbox, held.copy());
             if (!rest.isEmpty()) WorkLoad.putDown(mob, rest, harvest == null ? null : harvest.home.town());
@@ -432,7 +467,7 @@ public final class DistrictHand extends Work {
         harvest = null;
         returningTool = ItemStack.EMPTY;
         toolbox = null;
-        borrowed = returning = communal = false;
+        borrowed = returning = communal = byHand = false;
         GoalClaims.release(mob.getUUID());
         if (job != null) finish((ServerLevel) mob.level());
         job = null;

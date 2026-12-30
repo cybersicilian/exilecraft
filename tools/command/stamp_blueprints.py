@@ -1,7 +1,7 @@
 """The pack's catalogue of buildings a commander stamps from the Command Post (#1925, docs/plans/command-post-rts.md
 phase 7; call 1, default (c): the catalogue first, copies of surveyed player builds later).
 
-Writes, for each template below, `data/exile_command/command_blueprints/stamp/<id>.json` (a one-variant, one-stage
+Writes, for each template below, `data/exile_command/command_blueprints/stamp/<id>.json` (a one-stage
 blueprint, the same format `tools/millenaire/convert.py` writes) and its structure file
 `data/exile_command/structure/blueprints/stamp/<id>.nbt`. The Command mod offers every blueprint under `stamp/` in the
 post's template tray (`role/growth/Stamps`); the town's builders raise it from the stores like a grown building.
@@ -231,19 +231,105 @@ def exchange() -> tuple[dict, dict]:
     return b, meta
 
 
+def homestead(name: str, wood: str = "oak") -> tuple[dict, dict]:
+    """A continuous gabled roof over a porch. A floor, open entry and every bunk are part of the paid bill."""
+    masonry = wood.endswith("_stone")
+    wood = wood.removesuffix("_stone")
+    lodge, shop = name == "camp_lodge", name == "wrights_shed"
+    w, d = (7, 7) if lodge else (5, 5) if shop else (5, 7)
+    mid, front = w // 2, 0 if shop else 1
+    log, boards = f"minecraft:{wood}_log", f"minecraft:{wood}_planks"
+    stone = "minecraft:cobblestone"
+    b = {}
+    for x in range(w):
+        edge = x in (0, w - 1)
+        peak = 3 + min(x, w - 1 - x, 2)
+        for z in range(d):
+            wall = z in (front, d - 1)
+            if z >= front:
+                b[x, 0, z] = (stone if edge or wall or shop else boards, {})
+            elif x == mid:
+                b[x, 0, z] = (stone, {})
+            for y in (1, 2):
+                if z < front:
+                    block = log if edge else "minecraft:air"
+                elif edge and (wall or z == d // 2):
+                    block = log
+                elif wall or edge:
+                    block = stone if y == 1 and (shop or edge or not lodge) else log if z == front and abs(x - mid) == 1 else boards
+                else:
+                    block = "minecraft:air"
+                b[x, y, z] = (block, {"axis": "y"} if block == log else {})
+            for y in range(3, peak + 1):
+                if y == peak:
+                    beam = edge or x == mid or z in (0, d - 1)
+                    b[x, y, z] = (log, {"axis": "z"}) if beam else (boards, {})
+                # The small shop needs the full cathedral ceiling to enclose 24 walkable cells around its bench.
+                elif z >= front and (wall or y == 3 and not shop):
+                    b[x, y, z] = (log, {"axis": "x"}) if wall and y == 3 else (boards, {})
+    if masonry:
+        # Stone plinth, timber lintel and deep eaves. In a sparse stand, spend full logs only on porch posts.
+        for (x, y, z), (block, props) in list(b.items()):
+            if block not in (log, boards):
+                continue
+            if y == 3 + min(x, w - 1 - x, 2):
+                if abs(x - mid) <= (1 if lodge else 0):
+                    b[x, y, z] = (boards, {})
+                else:
+                    b[x, y, z] = (f"minecraft:{wood}_stairs",
+                                  {"facing": "east" if x < mid else "west", "half": "bottom",
+                                   "shape": "straight", "waterlogged": "false"})
+            elif z < front and y in (1, 2):
+                continue
+            elif y == 3 and front < z < d - 1 and 0 < x < w - 1:
+                # Keep visible tie beams at the ends, vault the central hall.
+                b[x, y, z] = ("minecraft:air", {})
+            elif y == 0 and lodge and x in range(1, 5) and z in (3, 4):
+                b[x, y, z] = (boards, {})
+            elif z == front and (y == 3 or y == 2 and abs(x - mid) == 1):
+                b[x, y, z] = (boards, {})
+            elif z == d - 1 and y == 3 and abs(x - mid) <= 1:
+                b[x, y, z] = (boards, {})
+            elif x in (0, w - 1) and y == 2 and z == d // 2:
+                b[x, y, z] = (boards, {})
+            else:
+                b[x, y, z] = (stone, {})
+    door(b, mid, front, f"minecraft:{wood}_door")
+    if not shop:
+        b[mid - 1, 2, 0] = ("minecraft:wall_torch", {"facing": "north"})
+    b[1, 2, 2] = ("minecraft:wall_torch", {"facing": "east"})
+    points = [{"kind": "door", "pos": [mid, 1, front]}]
+    if lodge:
+        for x in range(1, 5):
+            for z, part in ((3, "foot"), (4, "head")):
+                b[x, 1, z] = ("minecraft:white_bed", {"part": part, "facing": "south", "occupied": "false"})
+            points.append({"kind": "sleep", "pos": [x, 1, 3]})
+    else:
+        b[mid, 1, d - 2] = ("exile_core:workbench", {"facing": "north"}) if shop else ("minecraft:composter", {"level": "0"})
+        points.append({"kind": "work", "pos": [mid, 1, d - 2]})
+    return b, {"district": "residential" if lodge else "workshop", "size": [w, 6, d], "points": points,
+               "icon": "minecraft:white_bed" if lodge else "exile_core:workbench" if shop else "minecraft:composter",
+               "beds": 4 if lodge else 0}
+
+
+HOMESTEADS = ("camp_lodge", "croft", "wrights_shed")
 CAMP = {"builders_shed": False, "crew_lodge": True}
-TEMPLATES = {"builders_shed": lambda: camp(False), "crew_lodge": lambda: camp(True),
+LOCAL = set(CAMP).union(HOMESTEADS)
+TEMPLATES = {**{key: (lambda key=key: homestead(key)) for key in HOMESTEADS},
+             "builders_shed": lambda: camp(False), "crew_lodge": lambda: camp(True),
              "storehouse": storehouse, "cottage": cottage, "smithy": smithy, "mill": mill,
              "workshop": workshop, "bunkroom": bunkroom, "farmhouse": farmhouse, "study": study, "exchange": exchange}
 
 
 # First entry is the actual room, then the broader kinds the settlement counts it toward.
 # The smithy is open to the street. Its controller supplies the feature, never a workplace seat.
-ROOMS = {"builders_shed": ("joinery", "workshop"), "crew_lodge": ("bunkroom", "bedroom"),
+ROOMS = {"camp_lodge": ("bunkroom", "bedroom"), "croft": ("farmhouse",), "wrights_shed": ("joinery", "workshop"),
+         "builders_shed": ("joinery", "workshop"), "crew_lodge": ("bunkroom", "bedroom"),
          "storehouse": ("storehouse",), "cottage": ("bedroom",), "smithy": (), "mill": ("gristmill", "farmhouse"),
          "workshop": ("joinery", "workshop"), "bunkroom": ("bunkroom", "bedroom"), "farmhouse": ("farmhouse",),
          "study": ("study",), "exchange": ("storehouse",)}
-FIXTURES = {"builders_shed": "exile_core:workbench", "smithy": "tconstruct:smeltery_controller", "mill": "create:millstone", "study": "handcrafted:oak_desk",
+FIXTURES = {"croft": "minecraft:composter", "wrights_shed": "exile_core:workbench",
+            "builders_shed": "exile_core:workbench", "smithy": "tconstruct:smeltery_controller", "mill": "create:millstone", "study": "handcrafted:oak_desk",
             "exchange": "exile_commons:trade_post", "workshop": "exile_core:workbench"}
 
 
@@ -277,7 +363,10 @@ def stage_act(blocks: dict, acts: ledger_acts.Acts) -> int:
 
 
 def build(name: str, acts: ledger_acts.Acts, wood: str = "oak") -> tuple[dict, bytes]:
-    blocks, meta = camp(CAMP[name], wood) if name in CAMP else TEMPLATES[name]()
+    if name in HOMESTEADS:
+        blocks, meta = homestead(name, wood)
+    else:
+        blocks, meta = camp(CAMP[name], wood) if name in CAMP else TEMPLATES[name]()
     size = tuple(meta["size"])
     placed: list[Placed] = [(pos, block, props) for pos, (block, props) in sorted(blocks.items())]
     for (x, y, z), _, _ in placed:
@@ -289,8 +378,10 @@ def build(name: str, acts: ledger_acts.Acts, wood: str = "oak") -> tuple[dict, b
     bp = {"style": "stamp", "district": meta["district"], "icon": meta["icon"], "max_count": 0, "trades": [],
           "tags": ["room:" + room for room in ROOMS[name]],
           "variants": [{"variant": "a", "orientation": 0, "stages": [stage]}]}
-    if name in CAMP:
+    if name in LOCAL:
         bp["tags"].append("local_timber")
+        if name in HOMESTEADS:
+            bp["tags"].append("first_shelter")
         bp["variants"][0]["variant"] = wood
         stage["structure"] += "_" + wood
     return bp, nbt
@@ -298,10 +389,13 @@ def build(name: str, acts: ledger_acts.Acts, wood: str = "oak") -> tuple[dict, b
 
 def variants(name: str, acts: ledger_acts.Acts) -> tuple[dict, dict[str, bytes]]:
     bp, first = build(name, acts)
-    if name not in CAMP:
+    if name not in LOCAL:
         return bp, {name: first}
     pieces = {name + "_oak": first}
-    for wood in TIMBERS[1:]:
+    choices = list(TIMBERS[1:])
+    if name in HOMESTEADS:
+        choices.extend(wood + "_stone" for wood in TIMBERS)
+    for wood in choices:
         other, encoded = build(name, acts, wood)
         bp["variants"].extend(other["variants"])
         pieces[name + "_" + wood] = encoded

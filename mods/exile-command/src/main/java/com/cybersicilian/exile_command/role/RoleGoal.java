@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command.role;
 
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile.rules.work.goal.WorkGoal;
+import com.cybersicilian.exile.rules.work.job.WorkPlan;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.role.work.Guard;
@@ -32,7 +33,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  */
 public final class RoleGoal extends Goal {
     private static final int LOOK_EVERY = 20;
-    /** A job that hasn't finished in a minute (its target out of reach) is dropped and looked for again later. */
+    /** A job with no measurable progress for a minute is dropped and looked for again later. */
     private static final int GIVE_UP = 1200;
 
     private final PathfinderMob mob;
@@ -45,6 +46,7 @@ public final class RoleGoal extends Goal {
     @Nullable
     private Work active;
     @Nullable private Mender volunteer;
+    @Nullable private Work respite;
     @Nullable private CrewWork crew;
     @Nullable private Hand districts;
     private boolean busy;
@@ -161,10 +163,27 @@ public final class RoleGoal extends Goal {
             active = nearHome;
             return true;
         }
+        WorkPlan plan = WorkPlan.DEFAULT;
         if (duty == Alarm.Duty.USUAL && net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
+            if (!mob.hasData(CommandRegistries.ROLE) && Roles.hint(mob) == null && Roles.station(mob).isEmpty()) {
+                plan = com.cybersicilian.exile_command.compat.CommonsRoles.plan((ServerLevel) mob.level(), mob);
+                if (role != RoleKind.GUARD && role != RoleKind.MEDIC) {
+                    if (respite == null) respite = new com.cybersicilian.exile_command.compat.CommonsBreak(mob);
+                    if (respite.find()) {
+                        active = respite;
+                        return true;
+                    }
+                }
+            }
             // An ordinary district worker who also carries goods (miner, farmer) tries their trade first.
             if (role == RoleKind.HAULER && !mob.hasData(CommandRegistries.ROLE) && Roles.hint(mob) == null
                     && Roles.station(mob).isEmpty() && com.cybersicilian.exile_command.compat.CommonsRoles.profession(mob).isPresent()) {
+                // Let a farmer or miner prioritize an existing delivery without changing trade.
+                if (plan.rank(WorkPlan.Work.HAUL) == com.cybersicilian.exile.rules.work.WorkPriority.FIRST
+                        && work != null && work.find()) {
+                    active = work;
+                    return true;
+                }
                 if (districts == null) districts = new Hand(mob);
                 if (districts.findDistrict()) {
                     active = districts;
@@ -180,13 +199,18 @@ public final class RoleGoal extends Goal {
                 }
             }
         }
-        if (role == RoleKind.CIVILIAN && duty == Alarm.Duty.USUAL
+        if (role == RoleKind.CIVILIAN && plan.allows(WorkPlan.Work.BUILD) && duty == Alarm.Duty.USUAL
                 && BuilderDispatch.called((ServerLevel) mob.level(), mob)) {
             if (volunteer == null) volunteer = new Mender(mob, true);
             if (volunteer.find()) {
                 active = volunteer;
                 return true;
             }
+        }
+        if (role == RoleKind.MENDER && !plan.allows(WorkPlan.Work.BUILD)
+                || role == RoleKind.HAULER && !plan.allows(WorkPlan.Work.HAUL)) {
+            Roles.task(mob, Task.IDLE);
+            return false;
         }
         if (work != null) work.duty(duty);
         if (work != null && work.find()) {

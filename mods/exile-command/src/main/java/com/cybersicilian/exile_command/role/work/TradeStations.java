@@ -62,6 +62,15 @@ public final class TradeStations {
         return pick;
     }
 
+    /** A station may have been removed or reassigned during the walk to fetch ingredients. */
+    static boolean renew(ServerLevel level, BlockPos at, PathfinderMob mob, String skill) {
+        Claim claim = CLAIMS.get(at);
+        if (claim == null || !claim.holder().equals(mob.getUUID()) || !level.hasChunkAt(at)
+                || CoreWork.stationSkill(level, at).filter(skill::equals).isEmpty()) return false;
+        CLAIMS.put(at.immutable(), new Claim(mob.getUUID(), level.getGameTime()));
+        return true;
+    }
+
     private static boolean refused(BlockPos p, long now) {
         Long at = REFUSED.get(p);
         return at != null && now >= at && now - at < KEEP;

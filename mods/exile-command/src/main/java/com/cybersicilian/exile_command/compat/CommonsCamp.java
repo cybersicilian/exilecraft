@@ -11,6 +11,8 @@ import com.cybersicilian.exile_command.role.RoleGoal;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import com.cybersicilian.exile_command.role.growth.TownFixtures;
+import com.cybersicilian.exile_command.net.CampNetwork.Next;
+import com.cybersicilian.exile_command.role.work.CampNeeds;
 import com.cybersicilian.exile_command.role.work.CrewSupply;
 import com.cybersicilian.exile_command.role.work.DistrictStatus;
 import com.cybersicilian.exile_commons.room.RoomType;
@@ -41,11 +43,14 @@ public final class CommonsCamp {
         if (msg.act() != Act.ASK) {
             boolean applied = s.id.equals(msg.town()) && switch (msg.act()) {
                 case ASK -> false;
+                case PIONEER -> CampInvitations.pioneer(p, t, msg.revision());
+                case SCOUT, STAY -> crew.scout(s, msg.act() == Act.SCOUT, msg.revision());
+                case OPEN, CLOSE -> crew.recruit(s, msg.act() == Act.OPEN, msg.revision());
                 case INVITE -> CampInvitations.invite(p, t, msg.revision(), msg.bed(), msg.food(), msg.builder());
                 case START, REST -> crew.setActive(msg.act() == Act.START, msg.revision());
                 case DIRECT, AUTO -> crew.direct(msg.act() == Act.DIRECT, msg.revision());
             };
-            result = !applied ? Result.STALE : msg.act() == Act.INVITE ? Result.SIGNED : Result.CHANGED;
+            result = !applied ? Result.STALE : msg.act() == Act.INVITE || msg.act() == Act.PIONEER ? Result.SIGNED : Result.CHANGED;
             if (applied) data.setDirty();
         }
         var home = new CommonsRoles.Home(s.id, t.center);
@@ -63,16 +68,14 @@ public final class CommonsCamp {
             String duty = person.spawnPending ? "arriving" : "away";
             int entity = -1;
             Task task = Task.IDLE;
-            String name = "";
+            TownspersonEntity resident = null;
             if (level.getEntity(person.id) instanceof TownspersonEntity mob && mob.isAlive()) {
                 if (look.sees(level, mob)) entity = mob.getId();
-                name = mob.getName().getString();
-                if (name.length() > 64) name = name.substring(0, 64);
+                resident = mob;
                 task = Roles.task(mob);
-                duty = RoleGoal.shift(mob).map(d -> d.name().toLowerCase(Locale.ROOT))
-                        .orElse(CommonsRoles.workPhase(level, mob) ? "available" : "off_shift");
+                duty = CommonsSkills.duty(level, mob);
             }
-            rows.add(new CampNetwork.Resident(entity, name, job, duty, task, person.housed));
+            rows.add(new CampNetwork.Resident(entity, CommonsSkills.name(person, resident), job, duty, task, person.housed));
         }
         var bill = new ArrayList<CampNetwork.Lack>();
         for (boolean timber : new boolean[]{true, false})
@@ -93,21 +96,44 @@ public final class CommonsCamp {
                 new CampNetwork.State(crew.active(), crew.directed(), builders, s.jobs.posts("builder"),
                         s.rooms.getOrDefault(RoomType.WORKSHOP, 0), TownRooms.loaded(level, t)),
                 stock(level, t, DistrictKind.WOODLOT, WorkRota.Duty.FELL, supply.timber(), rows),
-                stock(level, t, DistrictKind.MINE, WorkRota.Duty.DIG, supply.stone(), rows), yard, watch, rows, bill);
+                stock(level, t, DistrictKind.MINE, WorkRota.Duty.DIG, supply.stone(), rows), yard, watch,
+                new CampNetwork.Settlement(crew.emptyCamp(s), crew.homestead(), crew.recruiting(), crew.scouting(), crew.arrivals().size(),
+                        crew.places(s) == 0 ? 0 : com.cybersicilian.exile_commons.world.CampSettlement.food(level, t), next(supply.camp())), rows, bill);
+    }
+
+    static Next next(CampNeeds n) {
+        if (!n.camp()) return Next.READY;
+        if (n.hard() && n.knife()) return Next.EDGE;
+        if (n.hammer() && n.knife()) return Next.HAMMER;
+        if (n.knife()) return Next.KNIFE;
+        if (n.sticks() && n.tools()) return Next.TWIGS;
+        if (n.fibre()) return Next.FIBRE;
+        if (n.pick()) return Next.PICK;
+        if (n.axe()) return Next.AXE;
+        if (n.hoe()) return Next.KAMA;
+        if (n.grain()) return Next.GRAIN;
+        if (n.meals() > 0) return Next.BAKE;
+        return Next.READY;
     }
 
     private static CampNetwork.Stock stock(ServerLevel level, SettlementData.Town town, DistrictKind kind, WorkRota.Duty duty,
                                             WorkRota.Demand demand, List<CampNetwork.Resident> people) {
-        int areas = 0;
+        int areas = 0, active = 0;
+        boolean seeking = false;
         boolean working = people.stream().anyMatch(p -> p.duty().equalsIgnoreCase(duty.name()));
         boolean target = working || !demand.gather();
         boolean tool = working || DistrictStatus.sharedTool(level, town.center, kind).isPresent();
         for (var d : town.districts.all()) if (d.kind == kind) {
             areas++;
+            if (d.paused()) continue;
+            active++;
+            seeking |= DistrictStatus.looking(level, d);
             target |= !DistrictStatus.empty(level, d);
             if (!tool && !DistrictStatus.of(level, town.center, d).tool().isEmpty()) tool = true;
         }
-        var source = !demand.room() ? CampNetwork.Source.NO_SPACE
+        var source = areas > 0 && active == 0 ? CampNetwork.Source.PAUSED
+                : !demand.room() ? CampNetwork.Source.NO_SPACE
+                : seeking && town.settlement.crew.scouting() && town.settlement.crew.active() ? CampNetwork.Source.SEARCH
                 : target ? CampNetwork.Source.READY : CampNetwork.Source.NO_TARGET;
         return new CampNetwork.Stock(areas, tool, duty.allowed(town.settlement.jobs), demand.held(), demand.missing(), source);
     }

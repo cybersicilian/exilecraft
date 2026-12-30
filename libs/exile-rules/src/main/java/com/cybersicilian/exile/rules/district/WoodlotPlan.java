@@ -14,7 +14,12 @@ import java.util.Set;
  * tree. Giant trees wait for a woodcutter of trade level {@link #GIANT_LEVEL}. Nearest first.
  */
 public final class WoodlotPlan {
-    /** Fewest logs a grown tree has: a sapling's first trunk is shorter. */
+    /** One planting to finish after a cut, even if the seed drops after the cutter goes home. */
+    public record Plant(long stump, String species, boolean living) {
+        public static final int LIMIT = 128;
+        public boolean valid() { return !species.isBlank() && species.length() <= 255; }
+    }
+
     /** Only logs already inspected on a grown tree may be resumed after its crown is gone. */
     public record Cut(long stump, String species, List<Long> logs) {
         public static final int MAX_LOGS = 256;

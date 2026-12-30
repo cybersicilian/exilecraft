@@ -74,11 +74,46 @@ public final class TreeWork {
             "getSpecies", false, SPECIES);
     private static final MethodHandle LOG = ByName.method(FAMILY, "getPrimitiveLog", false, java.util.Optional.class);
 
+    private static final MethodHandle BRANCH_LOG = ByName.method(BRANCH, "getPrimitiveLog", false, java.util.Optional.class);
+    private static final MethodHandle CUT = ByName.method(DT + "tree.TreeHelper", "destroyTree", true, void.class,
+            Level.class, BlockPos.class, Player.class, java.util.function.BiConsumer.class);
+
+    /** The actual timber product of this branch family, including add-on species. */
+    public static Block timber(BlockState state) {
+        if (CUT == null || BRANCH_LOG == null || radius(state) == 0) return null;
+        try { return (Block) ((java.util.Optional<?>) BRANCH_LOG.invoke((Object) state.getBlock())).orElse(null); }
+        catch (Throwable ignored) { return null; }
+    }
+
+    /** Native machine harvest. The tree owns volume, loot and leaf cleanup. The caller receives each drop once. */
+    public static boolean harvest(ServerLevel level, BlockPos trunk,
+                                  java.util.function.BiConsumer<BlockPos, ItemStack> receive) {
+        var state = level.getBlockState(trunk);
+        if (timber(state) == null || !trunk.below().equals(root(level, trunk))) return false;
+        try {
+            CUT.invoke((Level) level, trunk, (Player) null, receive);
+        } catch (Throwable error) {
+            // A provider may have already changed the world. Never try a second, generic break.
+            com.mojang.logging.LogUtils.getLogger().warn("Dynamic tree harvest failed at {}", trunk, error);
+        }
+        return !level.getBlockState(trunk).is(state.getBlock());
+    }
+
     public static Block log(Block sapling) {
         if (SAPLING == null || !SAPLING.type().parameterType(0).isInstance(sapling)) return null;
         try {
             var family = FAMILY_OF.invoke(SAPLING.invoke(sapling));
             return (Block) ((java.util.Optional<?>) LOG.invoke(family)).orElse(null);
+        } catch (Throwable ignored) { return null; }
+    }
+
+    /** Identify the timber of a genuine provider seed, including an add-on species. */
+    public static Block seedLog(ItemStack seed) {
+        if (SEED_SPECIES == null || seed.isEmpty() || !SEED_SPECIES.type().parameterType(0).isInstance(seed.getItem())) return null;
+        try {
+            Object species = seedSpecies(seed);
+            if (species == null) return null;
+            return (Block) ((java.util.Optional<?>) LOG.invoke(FAMILY_OF.invoke(species))).orElse(null);
         } catch (Throwable ignored) { return null; }
     }
 

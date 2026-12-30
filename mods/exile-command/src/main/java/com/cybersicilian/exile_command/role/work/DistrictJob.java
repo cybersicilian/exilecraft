@@ -23,6 +23,9 @@ abstract class DistrictJob {
     /** What a stroke did: worked with more to do, worked and finished, found nothing left, or must walk on first. */
     enum Stroke { MORE, LAST, NONE, WALK }
 
+    /** The job may clear soft material by hand before using the tool, for example soil above a stone face. */
+    boolean wearsTool() { return true; }
+
     /** Where the hand stands for the next stroke. */
     abstract BlockPos at();
 

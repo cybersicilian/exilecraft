@@ -19,6 +19,11 @@ public final class WorkLoad {
     private static final String KEY = "exile_command.work_load";
     static final String TOWN = "exile_command.cargo_town";
 
+    public static boolean belongsTo(net.minecraft.world.entity.item.ItemEntity item, UUID town) {
+        var data = item.getPersistentData();
+        return data.hasUUID(TOWN) && town.equals(data.getUUID(TOWN));
+    }
+
     private WorkLoad() {}
 
     static void record(PathfinderMob mob, @Nullable ItemStack before, List<ItemStack> cargo, boolean tool, @Nullable UUID town) {

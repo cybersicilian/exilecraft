@@ -4,6 +4,7 @@ import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsSkills;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
+import com.cybersicilian.exile_command.role.Task;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import java.util.Optional;
@@ -24,9 +25,12 @@ public final class SkillNetwork {
     private static final StreamCodec<ByteBuf, String> ID = ByteBufCodecs.stringUtf8(64);
     private static final StreamCodec<ByteBuf, Integer> N = ByteBufCodecs.VAR_INT;
 
-    public record Query(UUID town, String trade, int group, int sort, int page) {
+    public record Query(UUID town, String trade, int group, int sort, int page, String work) {
+        public Query(UUID town, String trade, int group, int sort, int page) {
+            this(town, trade, group, sort, page, "");
+        }
         static final StreamCodec<ByteBuf, Query> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Query::town,
-                ID, Query::trade, N, Query::group, N, Query::sort, N, Query::page, Query::new);
+                ID, Query::trade, N, Query::group, N, Query::sort, N, Query::page, ID, Query::work, Query::new);
     }
 
     /** The worker and pin the player saw. Clearing requires the exact same pin as setting one. */
@@ -35,10 +39,21 @@ public final class SkillNetwork {
                 ID, Change::before, ByteBufCodecs.BOOL, Change::release, Change::new);
     }
 
-    public record Request(int serial, Query query, Optional<Change> change) implements CustomPacketPayload {
+    public record Order(UUID worker, String work, int before, int after) {
+        static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Order::worker,
+                ID, Order::work, N, Order::before, N, Order::after, Order::new);
+    }
+
+    public record Request(int serial, Query query, Optional<Change> change, Optional<Order> order)
+            implements CustomPacketPayload {
+        public Request(int serial, Query query, Optional<Change> change) {
+            this(serial, query, change, Optional.empty());
+        }
+
         public static final Type<Request> TYPE = new Type<>(ExileCommand.id("skill_request"));
         public static final StreamCodec<ByteBuf, Request> CODEC = StreamCodec.composite(N, Request::serial,
-                Query.CODEC, Request::query, ByteBufCodecs.optional(Change.CODEC), Request::change, Request::new);
+                Query.CODEC, Request::query, ByteBufCodecs.optional(Change.CODEC), Request::change,
+                ByteBufCodecs.optional(Order.CODEC), Request::order, Request::new);
         @Override public Type<Request> type() { return TYPE; }
     }
 
@@ -47,9 +62,28 @@ public final class SkillNetwork {
                 N, Cell::learning, Cell::new);
     }
 
-    public record Row(UUID worker, String name, String job, String pin, String held, List<Cell> cells) {
+    public record Needs(int food, int home, int work, int safety, int community, int mood) {
+        static final StreamCodec<ByteBuf, Needs> CODEC = StreamCodec.composite(N, Needs::food, N, Needs::home,
+                N, Needs::work, N, Needs::safety, N, Needs::community, N, Needs::mood, Needs::new);
+    }
+
+    public record Profile(String nature, String friend, int effort, String tradeSkill, List<Cell> work) {
+        static final StreamCodec<ByteBuf, Profile> CODEC = StreamCodec.composite(ID, Profile::nature,
+                ID, Profile::friend, N, Profile::effort, ID, Profile::tradeSkill,
+                Cell.CODEC.apply(ByteBufCodecs.list(7)), Profile::work, Profile::new);
+    }
+
+    public record State(String held, int plan, String duty, Task task, Needs needs, Profile profile) {
+        static final StreamCodec<ByteBuf, State> CODEC = StreamCodec.composite(ID, State::held, N, State::plan,
+                ID, State::duty, Task.STREAM_CODEC, State::task, Needs.CODEC, State::needs,
+                Profile.CODEC, State::profile, State::new);
+    }
+
+    public record Row(UUID worker, String name, String job, String pin, State state, List<Cell> cells) {
+        public String held() { return state.held(); }
+
         static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Row::worker,
-                ID, Row::name, ID, Row::job, ID, Row::pin, ID, Row::held,
+                ID, Row::name, ID, Row::job, ID, Row::pin, State.CODEC, Row::state,
                 Cell.CODEC.apply(ByteBufCodecs.list(WIDTH)), Row::cells, Row::new);
     }
 

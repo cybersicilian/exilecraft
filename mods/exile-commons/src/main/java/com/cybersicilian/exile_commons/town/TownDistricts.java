@@ -26,6 +26,8 @@ public final class TownDistricts {
             t.putString("kind", d.kind.id());
             t.putString("name", d.name());
             if (d.width() > 0) t.putInt("width", d.width());
+            if (d.priority() != com.cybersicilian.exile.rules.work.WorkPriority.NORMAL)
+                t.putInt("priority", d.priority().number);
             t.put("cells", new LongArrayTag(d.cells.pack()));
             if (d.packedLine().length > 0) t.putIntArray("line", d.packedLine());   // a road's drawn line (D4, #2446)
             if (d.plan().length > 0) t.putIntArray("plan", d.plan());                // and the heights it is laid at
@@ -41,6 +43,17 @@ public final class TownDistricts {
                 }
                 t.put("cuts", cuts);
             }
+            if (!d.plantings().isEmpty()) {
+                ListTag plants = new ListTag();
+                for (var entry : d.plantings()) {
+                    CompoundTag tree = new CompoundTag();
+                    tree.putLong("stump", entry.stump());
+                    tree.putString("species", entry.species());
+                    tree.putBoolean("living", entry.living());
+                    plants.add(tree);
+                }
+                t.put("plantings", plants);
+            }
             out.add(t);
         }
         return out;
@@ -55,6 +68,14 @@ public final class TownDistricts {
                         Cells.unpack(t.getLongArray("cells")), t.getInt("width"), t.getIntArray("line"));
                 d.plan(t.getIntArray("plan"));
                 book.peg(d.id, t.getString("peg"));
+                if (t.contains("priority", Tag.TAG_INT)) book.priority(d.id, d.priority(),
+                        com.cybersicilian.exile.rules.work.WorkPriority.fromNumber(t.getInt("priority")));
+                var plants = t.getList("plantings", Tag.TAG_COMPOUND);
+                for (int i = 0; i < Math.min(WoodlotPlan.Plant.LIMIT, plants.size()); i++) {
+                    var tree = plants.getCompound(i);
+                    if (!tree.contains("stump", Tag.TAG_LONG)) continue;
+                    d.renew(new WoodlotPlan.Plant(tree.getLong("stump"), tree.getString("species"), tree.getBoolean("living")));
+                }
                 var cuts = t.getList("cuts", Tag.TAG_COMPOUND);
                 for (int i = 0; i < Math.min(32, cuts.size()); i++) {
                     var tree = cuts.getCompound(i);

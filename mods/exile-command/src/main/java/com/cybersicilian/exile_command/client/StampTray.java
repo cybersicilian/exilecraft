@@ -48,27 +48,31 @@ public final class StampTray {
 
     private void pick(String id) {
         picked = id;
-        var row = pickedRow();
-        if (row != null) timber = row.material(timber).wood();
+        timber = "";
+    }
+
+    private MaterialBar bar(StampNetwork.Row row) {
+        return new MaterialBar(row, timber, screen.width / 2, trayY() - 35);
     }
 
     private boolean rotateTimber(int by) {
         var row = pickedRow();
         if (row == null || row.options().size() < 2 || start != null) return false;
-        int at = row.options().indexOf(row.material(timber));
-        timber = row.options().get(Math.floorMod(at + by, row.options().size())).wood();
+        var material = row.material(timber);
+        var species = row.species();
+        int at = species.indexOf(material.species());
+        timber = row.choose(species.get(Math.floorMod(at + by, species.size())), material.masonry());
+        TownInk.announce(bar(row).tip(timber));
         return true;
     }
 
     private boolean overTimber(double x, double y) {
         var row = pickedRow();
-        return open && row != null && !row.options().isEmpty() && Math.abs(x - screen.width / 2.0) <= 76
-                && y >= trayY() - 33 && y < trayY() - 18;
+        return open && row != null && !row.options().isEmpty() && bar(row).hit(x, y) >= 0;
     }
 
-    private Component timberName(StampNetwork.Row row) {
-        return Component.translatable("block.minecraft." + row.material(timber).wood() + "_log");
-    }
+    private String dragging = "";
+
     /** Quarter turns clockwise from the template's own facing (door north). */
     private int turns, first;
     private int age;
@@ -191,6 +195,15 @@ public final class StampTray {
             screen.tool(key);
             return true;
         }
+        if (open && start == null && (key == GLFW.GLFW_KEY_M || key == GLFW.GLFW_KEY_HOME)) {
+            var row = pickedRow();
+            if (row != null && !row.options().isEmpty()) {
+                var t = row.material(timber);
+                timber = key == GLFW.GLFW_KEY_HOME ? "" : row.choose(t.species(), !t.masonry());
+                TownInk.announce(bar(row).tip(timber));
+                return true;
+            }
+        }
         if (open && key == GLFW.GLFW_KEY_LEFT_BRACKET) return rotateTimber(-1);
         if (open && key == GLFW.GLFW_KEY_RIGHT_BRACKET) return rotateTimber(1);
         if (key == GLFW.GLFW_KEY_C && open) {
@@ -221,7 +234,12 @@ public final class StampTray {
     /** A press on the tray picks a template; with one picked, a left click on the ground stamps it. */
     boolean click(double x, double y, int button) {
         if (overTimber(x, y)) {
-            if (button == 0) rotateTimber(x < screen.width / 2.0 ? -1 : 1);
+            var row = pickedRow();
+            if (button == 0 && start == null && row != null) {
+                var palette = bar(row);
+                timber = palette.value(palette.hit(x, y));
+                TownInk.announce(palette.tip(timber));
+            }
             return true;
         }
         int cell = open ? cellAt(x, y) : NONE;
@@ -286,6 +304,8 @@ public final class StampTray {
         }
         if (picked == null || button != 0) return false;
         start = screen.input.groundAt(x, y);
+        var brush = pickedRow();
+        dragging = brush == null ? "" : brush.material(timber).wood();
         return true;
     }
 
@@ -300,7 +320,7 @@ public final class StampTray {
             var street = line(row, a, b);
             if (street.tooLong()) screen.toast(text("too_long", StreetPlan.LIMIT));
             else if (Minecraft.getInstance().getConnection() != null) {
-                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns, Screen.hasShiftDown(), row.material(timber).wood()));
+                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns, Screen.hasShiftDown(), dragging));
             }
             return true;
         }
@@ -350,17 +370,9 @@ public final class StampTray {
         if (WorksTab.raised()) screen.townPage.showWorks();
         Component news = WorksTab.takeNews();
         if (news != null) screen.toast(news);
-        if (open && row != null && !row.options().isEmpty()) {
-            int y = trayY() - 33, mid = screen.width / 2;
-            g.fill(mid - 76, y, mid + 76, y + 15, WOOD);
-            g.drawCenteredString(font, timberName(row), mid, y + 3, PICKED);
-            if (row.options().size() > 1) {
-                g.drawCenteredString(font, "‹", mid - 68, y + 3, PICKED);
-                g.drawCenteredString(font, "›", mid + 68, y + 3, PICKED);
-            }
-            if (overTimber(mouseX, mouseY))
-                g.renderTooltip(font, CampTab.text("timber", timberName(row)), mouseX, mouseY);
-        }
+        if (open && row != null && !row.options().isEmpty())
+            new MaterialBar(row, start == null ? timber : dragging, screen.width / 2, trayY() - 35)
+                    .render(g, font, mouseX, mouseY);
         if (open) tray(g, font, mouseX, mouseY);
     }
 
@@ -394,7 +406,7 @@ public final class StampTray {
             footprint(g, at, street.width(), street.depth(), clear ? GHOST : BAD);
         }
         int count = street.lots().size();
-        int missing = row.material(timber).gaps().get(count - 1);
+        int missing = row.material(start == null ? timber : dragging).gaps().get(count - 1);
         Component line = street.tooLong() ? text("too_long", StreetPlan.LIMIT)
                 : start == null ? text("brush", name(row.id()))
                 : text(missing > 0 ? "need" : "ready", name(row.id()), count, missing);

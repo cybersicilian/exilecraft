@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.district.DistrictKind;
+import com.cybersicilian.exile.rules.command.MaterialBill;
 import com.cybersicilian.exile.rules.work.job.WorkRota.Demand;
+import com.cybersicilian.exile_command.compat.CommonsDistricts;
 import com.cybersicilian.exile_command.compat.CommonsRoles.Home;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.growth.TownGrowth;
@@ -20,7 +23,7 @@ import net.minecraft.world.item.Items;
 
 /** The same short-lived count drives the work queue and the Charter readout. */
 public record CrewSupply(long tick, Demand timber, Demand stone, Map<ResourceLocation, Long> stock,
-                         Set<String> species, boolean fibre, java.util.List<Lack> shortfalls) {
+                         Set<String> species, boolean fibre, boolean renew, java.util.List<Lack> shortfalls, CampNeeds camp) {
     public record Lack(String item, int count, boolean timber) {}
 
     public static final int STORES = 8;
@@ -38,9 +41,11 @@ public record CrewSupply(long tick, Demand timber, Demand stone, Map<ResourceLoc
         if (last != null && now >= last.tick && now - last.tick < 40) return last;
         var stock = CoreStores.publicStock(level, home.hall(), TownGrowth.STORES);
         Map<Item, Integer> wanted = TownGrowth.wanted(level, home.town(), home.hall());
+        var camp = CampNeeds.read(level, home, stock, wanted);
         long wood = 0, rock = 0;
         Set<String> requested = new HashSet<>();
         boolean roomForLogs = false;
+        Set<ResourceLocation> joinery = new HashSet<>();
         for (var need : wanted.entrySet()) {
             if (need.getKey().builtInRegistryHolder().is(ItemTags.LOGS)) {
                 wood += need.getValue();
@@ -50,6 +55,30 @@ public record CrewSupply(long tick, Demand timber, Demand stone, Map<ResourceLoc
                 }
             }
             else if (need.getKey() == Items.COBBLESTONE) rock += need.getValue();
+            else if (need.getKey() == Items.COBBLESTONE_STAIRS)
+                rock += MaterialBill.stone(-stock.getOrDefault(BuiltInRegistries.ITEM.getKey(Items.COBBLESTONE), 0L),
+                        need.getValue());
+            else if (need.getKey().builtInRegistryHolder().is(ItemTags.PLANKS)
+                    || need.getKey().builtInRegistryHolder().is(ItemTags.WOODEN_STAIRS)) {
+                var id = BuiltInRegistries.ITEM.getKey(need.getKey());
+                if (id.getPath().endsWith("_planks") || id.getPath().endsWith("_stairs"))
+                    joinery.add(id.withPath(p -> p.substring(0, p.length() - 7)));
+            }
+        }
+        for (var woodId : joinery) {
+            var log = woodId.withSuffix("_log");
+            var item = BuiltInRegistries.ITEM.get(log);
+            if (item == Items.AIR || !item.builtInRegistryHolder().is(ItemTags.LOGS)) continue;
+            var plank = woodId.withSuffix("_planks");
+            var steps = woodId.withSuffix("_stairs");
+            long boards = wanted.getOrDefault(BuiltInRegistries.ITEM.get(plank), 0);
+            long required = MaterialBill.logs(-stock.getOrDefault(log, 0L),
+                    boards == 0 ? -stock.getOrDefault(plank, 0L) : boards, wanted.getOrDefault(BuiltInRegistries.ITEM.get(steps), 0));
+            if (required > 0 && room(level, home, item)) {
+                wood += required;
+                roomForLogs = true;
+                requested.add(log.toString());
+            }
         }
         var shortfalls = wanted.entrySet().stream()
                 .filter(e -> e.getValue() > 0 && e.getKey() != Items.COBBLESTONE)
@@ -60,14 +89,16 @@ public record CrewSupply(long tick, Demand timber, Demand stone, Map<ResourceLoc
         var result = new CrewSupply(now,
                 new Demand(Hand.count(stock, "#minecraft:logs"), wood, wood > 0 ? roomForLogs : room(level, home, Items.OAK_LOG)),
                 new Demand(stock.getOrDefault(BuiltInRegistries.ITEM.getKey(Items.COBBLESTONE), 0L), rock,
-                        room(level, home, Items.COBBLESTONE)), Map.copyOf(stock), Set.copyOf(requested), FibreCut.needed(wanted, stock), shortfalls);
+                        room(level, home, Items.COBBLESTONE)), Map.copyOf(stock), Set.copyOf(requested), FibreCut.needed(wanted, stock),
+                CommonsDistricts.all(level, home.hall(), DistrictKind.WOODLOT).stream()
+                        .anyMatch(d -> !d.paused() && !d.plantings().isEmpty()), shortfalls, camp);
         cache.put(home.town(), result);
         return result;
     }
 
     /** Opening a binding task must not inflate the timber bill or license more felling. */
     Demand woodlot() {
-        return fibre && !timber.gather() ? new Demand(0, 0, true) : timber;
+        return (renew || fibre || camp.gather()) && !timber.gather() ? new Demand(0, 0, true) : timber;
     }
 
     /** Once the stone order is met, only already exposed coal may keep the miners at work. */
@@ -77,7 +108,7 @@ public record CrewSupply(long tick, Demand timber, Demand stone, Map<ResourceLoc
     }
 
     Demand quarry() {
-        return !stone.gather() && fuel() ? new Demand(0, 0, true) : stone;
+        return !stone.gather() && (fuel() || camp.gather()) ? new Demand(0, 0, true) : stone;
     }
 
     private static boolean room(ServerLevel level, Home home, Item item) {

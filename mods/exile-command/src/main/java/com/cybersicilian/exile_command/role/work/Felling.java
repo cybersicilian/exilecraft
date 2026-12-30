@@ -3,6 +3,8 @@ package com.cybersicilian.exile_command.role.work;
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.district.WoodlotPlan;
 import com.cybersicilian.exile_command.compat.CommonsDistricts;
+import com.cybersicilian.exile_command.compat.CoreTrees;
+import net.minecraft.world.item.ItemStack;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -31,7 +33,7 @@ import net.minecraft.world.phys.AABB;
  * grew there (not persistent): a log wall a player built has none, so it is never felled. Saplings are young trees.
  * {@link WoodlotPlan} picks which grown ones come down.
  */
-final class Felling {
+public final class Felling {
     /** Most logs one tree is followed through. */
     static final int MAX_LOGS = WoodlotPlan.Cut.MAX_LOGS;
 
@@ -49,6 +51,39 @@ final class Felling {
         private final Districts.District lot;
         private boolean chopped;
         private int cursor;
+        private int cuts;
+        private CoreTrees.Stand living;
+
+        Job(Districts.District lot, BlockPos stump, CoreTrees.Stand stand, BlockPos stores) {
+            this(lot, stump, List.of(), stand.product(), stores);
+            living = stand;
+            cuts = Math.max(2, stand.logs());
+        }
+
+        /** Work at the foot. Recheck the whole canopy after the walk and swings, then take native drops once. */
+        private Stroke fell(ServerLevel level) {
+            if (lot.paused() || units > 0 || CoreTrees.radius(level.getBlockState(stump)) == 0) return Stroke.NONE;
+            if (--cuts > 0) return Stroke.MORE;
+            if (standing(level, lot, stump).filter(living::equals).isEmpty()) return Stroke.NONE;
+            var drops = new ArrayList<ItemStack>();
+            boolean cut = CoreTrees.fell(level, stump, drops);
+            var tree = renewal();
+            boolean planted = false;
+            for (var stack : drops) {
+                if (cut && !planted && Planting.plant(level, tree, stack)) {
+                    planted = true;
+                    stack.shrink(1);
+                }
+                if (stack.isEmpty()) continue;
+                made(stack);
+                if (harvest != null) harvest.collect(level, stump, stack);
+                else net.minecraft.world.level.block.Block.popResource(level, stump, stack);
+            }
+            if (!cut) return Stroke.NONE;
+            if (!planted && lot.renew(tree)) CommonsDistricts.changed(level);
+            units = 1;
+            return Stroke.LAST;
+        }
 
         Job(Districts.District lot, BlockPos stump, List<BlockPos> logs, String species, BlockPos stores) {
             this.lot = lot;
@@ -70,7 +105,8 @@ final class Felling {
 
         @Override
         Stroke stroke(ServerLevel level, net.minecraft.world.entity.PathfinderMob hand) {
-            if (!lot.cells.contains(stump.getX(), stump.getZ()) || protectedGround(level, stump)) return Stroke.NONE;
+            if (lot.paused() || !lot.cells.contains(stump.getX(), stump.getZ()) || protectedGround(level, stump)) return Stroke.NONE;
+            if (living != null) return fell(level);
             for (int index = cursor; index < logs.size(); index++) {
                 BlockPos log = logs.get(index);
                 if (!lot.cells.contains(log.getX(), log.getZ())) continue;
@@ -92,6 +128,7 @@ final class Felling {
                 chopped = true;
                 cursor = index + 1;
                 save(level, cursor);
+                if (harvest != null && log.equals(stump) && lot.renew(renewal())) CommonsDistricts.changed(level);
                 if (index + 1 == logs.size()) {
                     units = 1;
                     return Stroke.LAST;
@@ -103,8 +140,14 @@ final class Felling {
             return Stroke.NONE;
         }
 
+        private WoodlotPlan.Plant renewal() {
+            String requested = lot.peg().isEmpty() ? species : lot.peg().replace("_sapling", "_log");
+            return new WoodlotPlan.Plant(stump.asLong(), requested, living != null);
+        }
+
         @Override
         boolean settled(ServerLevel level) {
+            if (living != null || harvest != null) return true;
             String plant = lot.peg().isEmpty() ? species : lot.peg().replace("_sapling", "_log");
             return !lot.cells.contains(stump.getX(), stump.getZ()) || !level.hasChunkAt(stump)
                     || !level.getBlockState(stump).isAir() || protectedGround(level, stump) || replant(level, stump, plant, stores);
@@ -114,6 +157,10 @@ final class Felling {
     private static boolean protectedGround(ServerLevel level, BlockPos log) {
         return net.neoforged.fml.ModList.get().isLoaded("exile_commons")
                 && com.cybersicilian.exile_command.compat.CommonsBuilding.protectedGround(level, log);
+    }
+
+    private static Optional<CoreTrees.Stand> standing(ServerLevel level, Districts.District lot, BlockPos base) {
+        return CoreTrees.inspect(level, base, p -> lot.cells.contains(p.getX(), p.getZ()) && !protectedGround(level, p), MAX_LOGS);
     }
 
     /** The grown trees standing in the woodlot (its ground, for the unloaded yield, D10). */
@@ -138,7 +185,7 @@ final class Felling {
                 CommonsDistricts.changed(level);
                 continue;
             }
-            if (!level.hasChunkAt(stump) || protectedGround(level, stump) || DistrictHand.claimed(lot, stump)) continue;
+            if (!level.hasChunkAt(stump) || protectedGround(level, stump) || Prospecting.skip(level, lot, stump) || DistrictHand.claimed(lot, stump)) continue;
             List<BlockPos> left = cut.logs().stream().map(BlockPos::of)
                     .filter(p -> lot.cells.contains(p.getX(), p.getZ()) && p.getY() >= stump.getY()
                             && p.getY() - stump.getY() <= MAX_LOGS).toList();
@@ -149,15 +196,39 @@ final class Felling {
         Map<WoodlotPlan.Tree, Job> jobs = new HashMap<>();
         scan(level, lot, stores, trees, jobs);
         return WoodlotPlan.fell(trees, tradeLevel, from.getX(), from.getZ(), requested).stream().map(jobs::get)
-                .filter(j -> !DistrictHand.claimed(lot, j.stump)).map(DistrictJob.class::cast).findFirst();
+                .filter(j -> !Prospecting.skip(level, lot, j.stump) && !DistrictHand.claimed(lot, j.stump)).map(DistrictJob.class::cast).findFirst();
+    }
+
+    /** The stamp picker uses the same eligible stumps as a novice. Never treat a branch column as a full tree. */
+    public static Map<String, Integer> timber(ServerLevel level, Districts.District lot, int columns) {
+        if (lot.paused() || columns < 1) return Map.of();
+        var trees = new ArrayList<WoodlotPlan.Tree>();
+        var jobs = new HashMap<WoodlotPlan.Tree, Job>();
+        scan(level, lot, BlockPos.ZERO, trees, jobs, columns);
+        Map<String, Integer> result = new HashMap<>();
+        for (var tree : WoodlotPlan.fell(trees, 1, 0, 0)) {
+            var key = ResourceLocation.parse(tree.species());
+            if (!key.getNamespace().equals("minecraft") || !key.getPath().endsWith("_log")) continue;
+            var cut = jobs.get(tree);
+            int logs = cut.living == null ? cut.logs.size() : cut.living.logs();
+            result.merge(key.getPath().substring(0, key.getPath().length() - 4), logs, Integer::sum);
+        }
+        return Map.copyOf(result);
     }
 
     /** Reads the woodlot's trees (young ones as saplings) into {@code trees}, with a felling job for each grown one. */
     private static void scan(ServerLevel level, Districts.District lot, BlockPos stores, List<WoodlotPlan.Tree> trees,
                              Map<WoodlotPlan.Tree, Job> jobs) {
+        scan(level, lot, stores, trees, jobs, Integer.MAX_VALUE);
+    }
+
+    private static void scan(ServerLevel level, Districts.District lot, BlockPos stores, List<WoodlotPlan.Tree> trees,
+                             Map<WoodlotPlan.Tree, Job> jobs, int columns) {
         Set<BlockPos> seen = new HashSet<>();
+        int[] remaining = {columns};
         lot.cells.forEach((x, z) -> {
-            if (!level.hasChunk(x >> 4, z >> 4)) return;
+            if (remaining[0] <= 0 || !level.hasChunk(x >> 4, z >> 4)) return;
+            remaining[0]--;
             BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
             BlockState at = level.getBlockState(ground);
             if (at.is(BlockTags.SAPLINGS)) {
@@ -166,6 +237,16 @@ final class Felling {
                 return;
             }
             BlockPos base = ground.below();
+            if (CoreTrees.radius(level.getBlockState(base)) > 0) {
+                while (CoreTrees.radius(level.getBlockState(base.below())) > 0) base = base.below();
+                if (!seen.add(base)) return;
+                var stand = standing(level, lot, base).orElse(null);
+                if (stand == null) return;
+                var tree = new WoodlotPlan.Tree(x, base.getY(), z, stand.product(), Math.max(WoodlotPlan.MIN_LOGS, stand.logs()));
+                trees.add(tree);
+                jobs.put(tree, new Job(lot, base, stand, stores));
+                return;
+            }
             if (!level.getBlockState(base).is(BlockTags.LOGS)) return;
             while (level.getBlockState(base.below()).is(BlockTags.LOGS)) base = base.below();
             if (seen.contains(base) || !level.getBlockState(base.below()).is(BlockTags.DIRT) || protectedGround(level, base)) return;

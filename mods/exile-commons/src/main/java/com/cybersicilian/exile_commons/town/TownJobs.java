@@ -46,6 +46,9 @@ public final class TownJobs {
         CompoundTag out = new CompoundTag();
         out.putBoolean("active", crew.active());
         out.putBoolean("directed", crew.directed());
+        out.putBoolean("homestead", crew.homestead());
+        out.putBoolean("recruiting", crew.recruiting());
+        out.putBoolean("scouting", crew.scouting());
         out.putLong("revision", crew.revision());
         ListTag ids = new ListTag();
         for (var id : crew.arrivals()) ids.add(net.minecraft.nbt.NbtUtils.createUUID(id));
@@ -59,7 +62,8 @@ public final class TownJobs {
             if (t instanceof net.minecraft.nbt.IntArrayTag raw && raw.size() == 4) ids.add(net.minecraft.nbt.NbtUtils.loadUUID(t));
             if (ids.size() == FoundingCrew.LIMIT) break;
         }
-        crew.restore(tag.getBoolean("active"), tag.getBoolean("directed"), tag.getLong("revision"), ids);
+        crew.restore(tag.getBoolean("active"), tag.getBoolean("directed"), tag.getLong("revision"), ids,
+                tag.getBoolean("homestead"), tag.getBoolean("recruiting"), tag.getBoolean("scouting"));
     }
 
     private static ListTag strings(java.util.Collection<String> values) {

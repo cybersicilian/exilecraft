@@ -32,6 +32,9 @@ final class DistrictTray {
 
     /** The town's districts, as the server last sent them. */
     private static List<Shown> book = List.of();
+    private static java.util.UUID town = new java.util.UUID(0, 0);
+
+    static java.util.UUID town() { return town; }
 
     record Shown(DistrictNetwork.View view, DistrictKind kind, Cells cells, int[] middle) {}
 
@@ -56,6 +59,7 @@ final class DistrictTray {
                 out.add(new Shown(v, k, c, c.middle()));
             });
         }
+        town = msg.town();
         book = List.copyOf(out);
     }
 
@@ -184,7 +188,7 @@ final class DistrictTray {
 
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
         if (!open) {
-            if (TerritoryLayer.shown()) edges(g, font);       // T shows the district layer with the town edge (#2463)
+            if (TerritoryLayer.shown() || screen.townPage.zoning()) edges(g, font);       // T shows the district layer with the town edge (#2463)
             return;
         }
         edges(g, font);
@@ -209,7 +213,8 @@ final class DistrictTray {
     private void edges(GuiGraphics g, Font font) {
         int w = screen.width, h = screen.height, drawn = 0;
         for (Shown d : book) {
-            int color = 0xFF000000 | d.kind().rgb;
+            boolean focus = screen.townPage.zoneSelected(d.view().id());
+            int color = focus ? TownInk.GOLD : d.view().priority() == 0 ? TownInk.DIM : 0xFF000000 | d.kind().rgb;
             int[] n = {drawn};
             d.cells().forEach((x, z) -> {
                 if (n[0] >= MAX_EDGES) return;
@@ -221,7 +226,14 @@ final class DistrictTray {
             });
             drawn = n[0];
             double[] p = TacticalView.project(top(new BlockPos(d.middle()[0], 0, d.middle()[1])).add(0.5, 1.5, 0.5), w, h);
-            if (p != null) g.drawCenteredString(font, d.view().name(), (int) p[0], (int) p[1], color);
+            if (p != null) {
+                int x = (int) p[0], y = (int) p[1], rank = d.view().priority();
+                if (screen.townPage.contains(x, y)) continue;
+                String caption = (rank == 0 ? "Ⅱ " : rank > 0 && screen.townPage.zoning() ? rank + " " : "") + d.view().name();
+                int wLabel = font.width(caption) / 2 + 4;
+                g.fill(x - wLabel, y - 2, x + wLabel, y + 10, 0xCE120D0A);
+                g.drawCenteredString(font, caption, x, y, focus ? TownInk.GOLD : TownInk.INK);
+            }
         }
     }
 
@@ -263,9 +275,9 @@ final class DistrictTray {
         for (int i = 0; i < KINDS.length; i++) {
             int cx = x0 + PAD + i * CELL, cy = y0 + PAD;
             g.fill(cx + 1, cy + 1, cx + CELL - 1, cy + CELL - 1, KINDS[i] == picked ? PICKED : PARCHMENT);
-            g.fill(cx + 4, cy + 4, cx + CELL - 4, cy + CELL - 4, 0xFF000000 | KINDS[i].rgb);
-            String initial = Component.translatable(kindKey(KINDS[i])).getString().substring(0, 1);
-            g.drawCenteredString(font, initial, cx + CELL / 2, cy + 6, 0xFFFFFFFF);
+            g.fill(cx + 2, cy + 2, cx + CELL - 2, cy + CELL - 2, TownInk.BED);
+            TownInk.icon(g, ZonesTab.iconFor(KINDS[i]), cx + CELL / 2, cy + 9);
+            g.fill(cx + 2, cy + CELL - 4, cx + CELL - 2, cy + CELL - 2, 0xFF000000 | KINDS[i].rgb);
         }
         int px = x0 + PAD + KINDS.length * CELL, py = y0 + PAD;
         g.fill(px + 1, py + 1, px + CELL - 1, py + CELL - 1, PARCHMENT);

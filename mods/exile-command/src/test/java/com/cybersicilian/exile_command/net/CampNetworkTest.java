@@ -34,16 +34,18 @@ class CampNetworkTest {
         var roster = Collections.nCopies(4, person);
         var yard = new CampNetwork.Yard(2, true, true, true, new BlockPos(-63, 71, 42).asLong());
         var watch = new CampNetwork.Watch(0, 1, 4);
+        var plan = new CampNetwork.Settlement(false, true, true, true, 1, 6, CampNetwork.Next.HAMMER);
+        assertThrows(IllegalArgumentException.class, () -> new CampNetwork.Settlement(false, true, true, false, 5, 0, CampNetwork.Next.READY));
         var book = new CampNetwork.Book(UUID.randomUUID(), 135, CampNetwork.Result.SIGNED, offer, state, stock, stock,
-                yard, watch, roster, bill);
+                yard, watch, plan, roster, bill);
         assertEquals(0, new CampNetwork.Yard(1, true, true, false, yard.at()).at());
         roundTrip(CampNetwork.Book.CODEC, book);
         roundTrip(CampNetwork.Book.CODEC, CampNetwork.Book.EMPTY);
         roundTrip(CampNetwork.Order.CODEC, CampNetwork.Order.ask());
         assertThrows(IllegalArgumentException.class, () -> new CampNetwork.Book(book.town(), 1, book.result(),
-                offer, state, stock, stock, yard, watch, Collections.nCopies(5, person), bill));
+                offer, state, stock, stock, yard, watch, plan, Collections.nCopies(5, person), bill));
         assertThrows(IllegalArgumentException.class, () -> new CampNetwork.Book(book.town(), 1, book.result(),
-                offer, state, stock, stock, yard, watch, roster, Collections.nCopies(9, bill.getFirst())));
+                offer, state, stock, stock, yard, watch, plan, roster, Collections.nCopies(9, bill.getFirst())));
         assertThrows(IllegalArgumentException.class, () -> new CampNetwork.Lack("minecraft:birch_log", 0, true));
         for (var act : CampNetwork.Act.values()) {
             var order = CampNetwork.Order.from(book, act);
@@ -59,6 +61,21 @@ class CampNetworkTest {
         for (boolean planning : new boolean[]{true, false})
             roundTrip(CommandNetwork.OpenView.CODEC, new CommandNetwork.OpenView(new BlockPos(-3, 72, 5), 48,
                     new Territory(-3, 5, 96), planning));
+    }
+
+    @Test void surveyOrdersBothWallTypesWithoutMovingSpeciesOrForgettingTheOverride() {
+        var gaps = Collections.nCopies(StreetPlan.LIMIT, 28);
+        var birch = new StampNetwork.Timber("birch", gaps, 81, 29, 12, 200);
+        var stone = new StampNetwork.Timber("birch_stone", gaps, 25, 81, 12, 200);
+        var oak = new StampNetwork.Timber("oak", gaps);
+        var row = new StampNetwork.Row("exile_command:stamp/camp_lodge", "minecraft:white_bed", 7, 7,
+                gaps, List.of("bunkroom"), List.of(stone, oak, birch));
+        assertEquals(stone, row.material(""));
+        assertEquals(List.of("birch", "oak"), row.species());
+        assertEquals("birch_stone", row.choose("birch", true));
+        assertEquals("birch", row.choose("birch", false));
+        assertEquals("oak", row.choose("oak", true));
+        roundTrip(StampNetwork.Row.CODEC, row);
     }
 
     @Test void priceAndOrderRetainTheChosenMaterialAcrossAWholeStreet() {

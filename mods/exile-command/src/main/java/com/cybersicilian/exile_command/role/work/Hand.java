@@ -130,7 +130,8 @@ public final class Hand extends Work {
         Predicate<WorkGoal> eligible = g -> which.test(g) && g.forTrade(trade) && !stopped(g, trade, off)
                 && g.districtKind().map(DistrictHand.CRAFTS::containsKey).orElse(true);
         long now = level.getGameTime();
-        for (WorkGoal g : GoalPick.order(WorkGoals.all(), eligible, situation(level))) {
+        var choices = GoalPick.order(WorkGoals.all(), eligible, situation(level));
+        for (WorkGoal g : CommonsRoles.plan(level, mob).goals(choices)) {
             if (g.leisure() && idle != Task.IDLE) return false;
             Work w = worker(g);
             active = w;
@@ -259,6 +260,11 @@ public final class Hand extends Work {
     public void stop() {
         active.stop();
         current = null;
+    }
+
+    @Override
+    public int finished() {
+        return active == null ? 0 : active.finished();
     }
 
     @Override

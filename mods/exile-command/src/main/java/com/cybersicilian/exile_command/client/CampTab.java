@@ -24,8 +24,15 @@ import org.lwjgl.glfw.GLFW;
 
 /** A live checklist on the town page. Every actionable row goes straight to the corresponding tool. */
 public final class CampTab {
-    private static final int GOLD = 0xFFFFD27F, TEXT = 0xFFE8E8E8, GOOD = 0xFF9EE996, WARN = 0xFFFFB030;
+    private static final int GOLD = TownInk.GOLD, TEXT = TownInk.INK, WARN = TownInk.WARN;
     private static final int FIXED = 11;
+
+    private boolean settlementOrder() {
+        return book.settlement().empty() || book.settlement().pioneer() && book.offer().left() > 0;
+    }
+
+    private int searchRow() { return settlementOrder() ? FIXED + 1 : FIXED; }
+    private int startOfRoster() { return searchRow() + (book.settlement().pioneer() ? 1 : 0); }
     private final TacticalScreen screen;
     private Book book = Book.EMPTY;
     private Order review;
@@ -72,7 +79,7 @@ public final class CampTab {
         return had;
     }
 
-    int rows() { return book.result() == Result.DENIED ? 1 : FIXED + book.people().size(); }
+    int rows() { return book.result() == Result.DENIED ? 1 : startOfRoster() + book.people().size(); }
     int focus() { return focus; }
     void clearFocus() { focus = -1; keyboard = false; cancel(); }
 
@@ -117,9 +124,14 @@ public final class CampTab {
 
     private void act(Act act) {
         Order order = Order.from(book, act);
-        if ((act == Act.INVITE || act == Act.AUTO) && !order.equals(review)) {
+        if ((act == Act.INVITE || act == Act.AUTO || act == Act.PIONEER || act == Act.OPEN) && !order.equals(review)) {
             review = order;
-            screen.toast(act == Act.AUTO ? text("auto_confirm") : text(book.offer().builder() ? "post_first" : "pay", cost()));
+            screen.toast(switch (act) {
+                case PIONEER -> text("found_confirm");
+                case OPEN -> text("open_confirm");
+                case AUTO -> text("auto_confirm");
+                default -> text(book.offer().builder() ? "post_first" : "pay", cost());
+            });
             return;
         }
         cancel();
@@ -133,7 +145,16 @@ public final class CampTab {
         keyboard = false;
         if (focus != row) cancel();
         focus = row;
-        switch (row) {
+        if (settlementOrder() && row == 0) {
+            if (book.settlement().empty() && !book.offer().space()) screen.toast(text("landing"));
+            else act(book.settlement().empty() ? Act.PIONEER : book.settlement().recruiting() ? Act.CLOSE : Act.OPEN);
+            return;
+        }
+        if (row == searchRow() && book.settlement().pioneer()) {
+            act(book.settlement().scouting() ? Act.STAY : Act.SCOUT);
+            return;
+        }
+        switch (settlementOrder() && row == FIXED ? 0 : row) {
             case 0 -> {
                 if (book.offer().ready()) act(Act.INVITE);
                 else if (book.offer().left() == 0) screen.stamps.forRoom("bunkroom");
@@ -141,7 +162,10 @@ public final class CampTab {
             }
             case 1, 2 -> {
                 boolean trees = row == 1;
-                if (!(trees ? book.timber() : book.stone()).allowed()) screen.townPage.staff(trees ? "woodcutter" : "miner");
+                var supply = trees ? book.timber() : book.stone();
+                if (!supply.allowed()) screen.townPage.staff(trees ? "woodcutter" : "miner");
+                else if (supply.source() == CampNetwork.Source.PAUSED || supply.source() == CampNetwork.Source.SEARCH)
+                    screen.townPage.zones();
                 else screen.districts.forJob(trees ? DistrictKind.WOODLOT : DistrictKind.MINE);
             }
             case 3 -> {
@@ -149,15 +173,15 @@ public final class CampTab {
                 else if (book.yard().visible()) screen.townPage.lookAt(BlockPos.of(book.yard().at()).getCenter());
                 else screen.toast(text(book.yard().usable() == 0 ? "yard_repair" : "hidden"));
             }
-            case 4 -> screen.stamps.forPlan("builders_shed");
+            case 4 -> screen.stamps.forPlan(camp() ? "camp_lodge" : "builders_shed");
             case 5 -> screen.townPage.toggleWorks();
             case 6 -> screen.townPage.staff("builder");
             case 10 -> screen.townPage.staff("guard");
-            case 7 -> screen.stamps.forPlan("crew_lodge");
+            case 7 -> screen.stamps.forPlan(camp() ? "wrights_shed" : "crew_lodge");
             case 8 -> act(book.state().active() ? Act.REST : Act.START);
             case 9 -> act(book.state().directed() ? Act.AUTO : Act.DIRECT);
             default -> {
-                int entity = book.people().get(row - FIXED).entity();
+                int entity = book.people().get(row - startOfRoster()).entity();
                 var found = screen.inSight.stream().filter(e -> e.getId() == entity).findFirst();
                 if (found.isPresent()) screen.townPage.lookAt(found.get().position());
                 else screen.toast(text("hidden"));
@@ -204,21 +228,39 @@ public final class CampTab {
         return out.append(end);
     }
 
+    private boolean camp() { return book.settlement().empty() || book.settlement().pioneer(); }
+
+    private static String guide(CampNetwork.Next next) {
+        return "next." + next.name().toLowerCase(java.util.Locale.ROOT);
+    }
+
     private Row district(boolean trees) {
         var stock = trees ? book.timber() : book.stone();
         Component title = text(trees ? "woodlot" : "pit");
         String status = !stock.allowed() ? "stopped" : stock.areas() == 0 ? "paint"
+                : stock.source() == CampNetwork.Source.PAUSED ? "paused"
+                : stock.source() == CampNetwork.Source.SEARCH ? "seeking"
                 : stock.source() == CampNetwork.Source.NO_SPACE ? "store"
-                : !stock.tool() ? trees ? "axe" : "pick"
+                : !stock.tool() && !camp() ? trees ? "axe" : "pick"
                 : stock.source() == CampNetwork.Source.NO_TARGET ? trees ? "trees" : "exhausted" : "held";
         Component state = text(status, stock.have(), stock.missing());
         if (trees && status.equals("held")) state = shortage(true, state);
         if (status.equals("exhausted") && stock.missing() > 0) state = text("widen", stock.missing());
         Component detail = text(trees ? "wood_tip" : "pit_tip", stock.areas(), stock.have(), stock.missing());
-        if (status.equals("trees") || status.equals("exhausted"))
+        var next = book.settlement().next();
+        boolean awaiting = !trees ? next == CampNetwork.Next.EDGE || next == CampNetwork.Next.HAMMER
+                : next == CampNetwork.Next.TWIGS || next == CampNetwork.Next.FIBRE || next == CampNetwork.Next.GRAIN;
+        boolean zones = status.equals("paused") || status.equals("seeking");
+        if (zones) {
+            detail = Component.empty().append(text(status + "_tip")).append("\n").append(detail);
+        } else if (awaiting && stock.allowed() && stock.areas() > 0 && !status.equals("store")) {
+            state = text(guide(next));
+            detail = Component.empty().append(text(guide(next) + "_tip")).append("\n").append(detail);
+        } else if (status.equals("trees") || status.equals("exhausted"))
             detail = Component.empty().append(text(trees ? "wood_check" : "pit_check")).append("\n").append(detail);
-        return new Row(trees ? Items.OAK_LOG : Items.COBBLESTONE, title, state, text(stock.allowed() ? "draw" : "jobs"),
-                trees ? bill(true, detail) : detail, !status.equals("held") || stock.missing() > 0);
+        var symbol = status.equals("seeking") ? Items.COMPASS : trees ? Items.OAK_LOG : Items.COBBLESTONE;
+        return new Row(symbol, title, state, text(zones ? "zones" : stock.allowed() ? "draw" : "jobs"),
+                trees ? bill(true, detail) : detail, !status.equals("seeking") && (!status.equals("held") || stock.missing() > 0));
     }
 
     private boolean paintYard() {
@@ -237,7 +279,37 @@ public final class CampTab {
     private Row row(int index) {
         var s = book.state();
         var offer = book.offer();
-        return switch (index) {
+        if (settlementOrder() && index == 0) {
+            var order = book.settlement();
+            if (order.empty()) return new Row(Items.CAMPFIRE, text("pioneer"), text(offer.space() ? "no_kit" : "landing"),
+                    text(reviewing(Act.PIONEER) ? "confirm" : "found"), text("pioneer_tip"), !offer.space());
+            var next = order.next();
+            var icon = switch (next) {
+                case EDGE, KNIFE -> Items.FLINT;
+                case HAMMER -> Items.COBBLESTONE;
+                case TWIGS -> Items.STICK;
+                case FIBRE -> Items.SHORT_GRASS;
+                case GRAIN -> Items.WHEAT_SEEDS;
+                case PICK -> Items.STONE_PICKAXE;
+                case AXE -> Items.STONE_AXE;
+                case KAMA -> Items.STONE_HOE;
+                case BAKE -> Items.BREAD;
+                default -> Items.PLAYER_HEAD;
+            };
+            var detail = Component.empty();
+            if (next != CampNetwork.Next.READY) detail.append(text(guide(next) + "_tip")).append("\n");
+            detail.append(text("food_count", order.food())).append("\n").append(text("settlers_tip"));
+            return new Row(icon, text("arrivals", order.residents()),
+                    !s.active() ? text("resting") : !order.recruiting() ? text("on_hold")
+                            : next == CampNetwork.Next.READY ? text("food_count", order.food()) : text(guide(next)),
+                    text(order.recruiting() ? "pause" : reviewing(Act.OPEN) ? "confirm" : "resume"), detail, false);
+        }
+        if (index == searchRow() && book.settlement().pioneer()) {
+            boolean search = book.settlement().scouting();
+            return new Row(Items.COMPASS, text("scout"), text(search ? "searching" : "marked"),
+                    text(search ? "restrict" : "expand"), text("scout_tip"), false);
+        }
+        return switch (settlementOrder() && index == FIXED ? 0 : index) {
             case 0 -> new Row(Items.BREAD, text("invite", offer.left()), invitation(),
                     text(offer.left() == 0 ? "house" : !offer.ready() ? "needs" : reviewing(Act.INVITE) ? "confirm" : "invite_action"),
                     offer.ready() ? terms()
@@ -245,13 +317,12 @@ public final class CampTab {
             case 1 -> district(true);
             case 2 -> district(false);
             case 3 -> yard();
-            case 4 -> new Row(Items.OAK_DOOR, text("shed"), text("workrooms", s.rooms()), text("build"),
-                    text("shed_tip"), s.rooms() == 0);
+            case 4 -> camp() ? lodge() : shop();
             case 5 -> new Row(Items.SCAFFOLDING, text("works"), shortage(false, text("bills")), text("inspect"),
                     bill(false, text("works_tip")), book.lacking().stream().anyMatch(lack -> !lack.timber()));
             case 6 -> new Row(Items.BOOK, text("staff"), text("builders", s.builders(), s.posts()), text("jobs"),
                     text(s.survey() ? "staff_tip" : "survey_tip"), s.builders() < s.posts() || !s.survey());
-            case 7 -> new Row(Items.WHITE_BED, text("lodge"), text("beds"), text("build"), text("lodge_tip"), false);
+            case 7 -> camp() ? shop() : lodge();
             case 8 -> new Row(Items.CAMPFIRE, text("crew"), text(s.active() ? "working" : "resting"),
                     text(s.active() ? "recall" : "start"), text("crew_tip"), !s.active());
             case 9 -> new Row(Items.FILLED_MAP, text("growth"), text(s.directed() ? "direct" : "auto"),
@@ -263,8 +334,18 @@ public final class CampTab {
                         text("jobs"), text(shortWatch && watch.reserved() > 0 ? "watch_short" : "watch_tip", watch.reserved()),
                         shortWatch);
             }
-            default -> person(index - FIXED);
+            default -> person(index - startOfRoster());
         };
+    }
+
+    private Row lodge() {
+        return new Row(Items.WHITE_BED, text("lodge"), text("beds"), text("build"),
+                text(camp() ? "shelter_tip" : "lodge_tip"), false);
+    }
+
+    private Row shop() {
+        return new Row(Items.CRAFTING_TABLE, text(camp() ? "joiner" : "shed"), text("workrooms", book.state().rooms()),
+                text("build"), text(camp() ? "joiner_tip" : "shed_tip"), false);
     }
 
     private boolean reviewing(Act act) { return review != null && review.act() == act; }
@@ -273,7 +354,7 @@ public final class CampTab {
         var r = book.people().get(index);
         var label = r.name().isEmpty() ? text("person", index + 1) : Component.literal(r.name());
         var job = r.trade().isEmpty() ? text("hand") : SupplyTable.label(r.trade());
-        var task = r.task() == Task.FETCHING || r.task() == Task.HAULING || r.duty().equals("available")
+        var task = r.task().showActivity() || r.duty().equals("available")
                 ? Component.translatable(r.task().langKey()) : text(r.duty().equals("build") ? "building" : r.duty());
         var status = text("assignment", job, task);
         return new Row(r.housed() ? Items.WHITE_BED : Items.CAMPFIRE, label, status, text(r.entity() < 0 ? "hidden" : "find"),
@@ -281,7 +362,7 @@ public final class CampTab {
     }
 
     void render(GuiGraphics g, Font font, int x, int y, int w, int h, int first, int count, int mx, int my) {
-        g.fill(x, y, x + w, y + h - 1, 0xFF2A2218);
+        g.fill(x, y, x + w, y + h - 1, TownInk.HEAD);
         var head = text("header", first + 1, Math.min(rows(), first + count), rows());
         g.drawString(font, font.plainSubstrByWidth(head.getString(), w - 6), x + 3, y + 4, GOLD);
         if (book.result() == Result.DENIED) {
@@ -293,16 +374,18 @@ public final class CampTab {
             int at = first + i, top = y + (i + 1) * h;
             Row row = row(at);
             boolean hover = mx >= x && mx < x + w && my >= top && my < top + h;
-            if (hover || focus == at) g.fill(x, top, x + w, top + h - 1, 0x30FFFFFF);
+            g.fill(x, top, x + w, top + h - 1, focus == at ? TownInk.SELECT : hover ? TownInk.HEAD
+                    : (at & 1) == 0 ? TownInk.BED : TownInk.BG);
             if (focus == at) g.fill(x, top, x + 2, top + h - 1, GOLD);
-            DefenceIcons.small(g, new ItemStack(row.icon), x + 4, top + 4);
-            g.drawString(font, font.plainSubstrByWidth(row.title.getString(), 84), x + 16, top + 4, TEXT);
-            String status = (row.warn ? "! " : "") + row.state.getString();
-            if (font.width(status) > w - 166) status = font.plainSubstrByWidth(status, w - 166 - font.width("…")) + "…";
-            g.drawString(font, status, x + 103, top + 4, row.warn ? WARN : GOOD);
-            g.fill(x + w - 60, top + 1, x + w, top + h - 2, review != null && focus == at ? 0xFF744528 : 0xFF294034);
-            g.drawCenteredString(font, font.plainSubstrByWidth(row.action.getString(), 56), x + w - 30, top + 4, GOLD);
-            g.fill(x, top + h - 1, x + w, top + h, 0x30FFFFFF);
+            int middle = top + h / 2;
+            TownInk.icon(g, row.icon, x + 10, middle);
+            int col = 106 + (w - 298) / 4;
+            TownInk.label(g, font, row.title.getString(), x + 19, middle - 4, col - 22, TEXT);
+            if (row.warn) g.drawString(font, "!", x + col, middle - 4, WARN, false);
+            TownInk.label(g, font, row.state.getString(), x + col + 8, middle - 4, w - col - 71, row.warn ? WARN : TownInk.PALE);
+            g.fill(x + w - 60, top + 1, x + w, top + h - 2, review != null && focus == at ? 0xFF744528 : TownInk.HEAD);
+            g.drawCenteredString(font, font.plainSubstrByWidth(row.action.getString(), 56), x + w - 30, middle - 4, GOLD);
+            g.fill(x, top + h - 1, x + w, top + h, TownInk.SEAM);
             if (keyboard ? focus == at : hover) {
                 tip.add(row.title);
                 tip.add(row.state);

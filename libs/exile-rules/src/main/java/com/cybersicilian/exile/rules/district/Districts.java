@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.district;
 
 import com.cybersicilian.exile.rules.command.WallPlan;
+import com.cybersicilian.exile.rules.work.WorkPriority;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +40,29 @@ public final class Districts {
         int[] plan = new int[0];
         /** The kind's setting, as its row's peg sets it (#2466): a woodlot's sapling, a field's seed, a pit's depth; "" for the default. */
         String peg = "";
+        private WorkPriority priority = WorkPriority.NORMAL;
+
+        public WorkPriority priority() { return priority; }
+        public boolean paused() { return priority == WorkPriority.OFF; }
+
+        public boolean productive() {
+            return switch (kind) {
+                case WOODLOT, FIELD, MINE, ROAD, PASTURE, FISHERY, GARDEN, HUNTING_GROUND -> true;
+                default -> false;
+            };
+        }
+        private final List<WoodlotPlan.Plant> plantings = new ArrayList<>();
+
+        public List<WoodlotPlan.Plant> plantings() { return List.copyOf(plantings); }
+
+        public boolean renew(WoodlotPlan.Plant tree) {
+            if (kind != DistrictKind.WOODLOT || !tree.valid() || plantings.size() >= WoodlotPlan.Plant.LIMIT
+                    || plantings.stream().anyMatch(old -> old.stump() == tree.stump())) return false;
+            return plantings.add(tree);
+        }
+
+        public boolean planted(WoodlotPlan.Plant tree) { return plantings.remove(tree); }
+
         private final List<WoodlotPlan.Cut> cuts = new ArrayList<>();
 
         public List<WoodlotPlan.Cut> cuts() { return List.copyOf(cuts); }
@@ -140,6 +164,7 @@ public final class Districts {
             District other = same.get(i);
             other.cells.forEach(into.cells::add);
             other.cuts.forEach(into::cut);
+            other.plantings.forEach(into::renew);
             list.remove(other);
         }
         for (int[] c : free) into.cells.add(c[0], c[1]);
@@ -185,6 +210,14 @@ public final class Districts {
         });
         list.removeIf(d -> d.cells.isEmpty());
         return n[0];
+    }
+
+    /** Change the next assignment, keeping the boundary, peg, and harvest history intact. */
+    public boolean priority(int id, WorkPriority expected, WorkPriority change) {
+        var d = get(id).orElse(null);
+        if (d == null || !d.productive() || change == null || change == expected || d.priority != expected) return false;
+        d.priority = change;
+        return true;
     }
 
     /** Renames a district; a blank name is refused. */

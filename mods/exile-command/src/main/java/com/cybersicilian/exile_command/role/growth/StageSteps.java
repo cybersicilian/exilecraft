@@ -16,7 +16,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Item;
@@ -96,6 +99,27 @@ public final class StageSteps {
         // Phase first, then bottom up, so every layer stands on the one below; ties by x, z for a steady order.
         steps.sort(Comparator.comparing(Step::phase).thenComparingInt(s -> s.rel().getY())
                 .thenComparingInt(s -> s.rel().getX()).thenComparingInt(s -> s.rel().getZ()));
+        return price(steps);
+    }
+
+    /** Substitute both halves together before pricing. A pack without the camp fittings keeps the template bill. */
+    static Steps shelter(Steps base) {
+        var beds = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("meadow:straw_bed"))
+                .filter(b -> b instanceof BedBlock && b.asItem() != Items.AIR);
+        var doors = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("exile_core:wattle_door"))
+                .filter(b -> b instanceof DoorBlock && b.asItem() != Items.AIR);
+        return price(base.steps().stream().map(s -> {
+            var old = s.state();
+            var block = old.getBlock();
+            if (block instanceof DoorBlock) block = doors.orElse(block);
+            if (block instanceof BedBlock) block = beds.orElse(block);
+            if (old.is(block)) return s;
+            var state = block.withPropertiesOf(old);
+            return new Step(s.rel(), state, phase(state));
+        }).toList());
+    }
+
+    private static Steps price(List<Step> steps) {
         Map<Item, Integer> cost = new LinkedHashMap<>();
         for (Step s : steps) if (s.cost() != Items.AIR) cost.merge(s.cost(), 1, Integer::sum);
         return new Steps(List.copyOf(steps), Map.copyOf(cost));

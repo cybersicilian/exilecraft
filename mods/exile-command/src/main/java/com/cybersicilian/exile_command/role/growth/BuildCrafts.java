@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile.rules.growth.Commission;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
+import com.cybersicilian.exile_command.compat.CommonsRoles;
+import com.cybersicilian.exile_command.role.work.CrewSupply;
+import com.cybersicilian.exile_command.role.work.CampNeeds;
 import com.cybersicilian.exile_command.compat.CommonsJobs;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
@@ -98,7 +102,7 @@ public final class BuildCrafts {
         return Optional.ofNullable(next != null ? next : fallback);
     }
 
-    private static boolean payable(Commission.Recipe recipe, Map<ResourceLocation, Long> stock) {
+    static boolean payable(Commission.Recipe recipe, Map<ResourceLocation, Long> stock) {
         return recipe.inputs().entrySet().stream().allMatch(e ->
                 stock.getOrDefault(ResourceLocation.parse(e.getKey()), 0L) >= e.getValue());
     }
@@ -122,7 +126,17 @@ public final class BuildCrafts {
     }
 
     /** One trip's work: what to take from the stores, and what the bench turns it into. */
-    public record Batch(Item item, Map<Item, Integer> took, int gave, int batches, boolean fitting) {}
+    public record Batch(Item item, Map<Item, Integer> took, int gave, int batches, boolean fitting,
+                        ItemStack product, boolean whittle, int duration) {
+        public Batch(Item item, Map<Item, Integer> took, int gave, int batches, boolean fitting) {
+            this(item, took, gave, batches, fitting, ItemStack.EMPTY, false, 0);
+        }
+
+        public String skill() {
+            if (!product.isEmpty()) return "smithing";
+            return item == CampNeeds.item(CampNeeds.BREAD) ? "cooking" : "construction";
+        }
+    }
 
     private record Held(UUID town, String item, int gave, long until) {}
 
@@ -143,7 +157,7 @@ public final class BuildCrafts {
 
     /**
      * The next goods for the craftsperson {@code who} to make for {@code town}: what its works lack (and what those
-     * goods take up to two crafts down, such as boards for sticks for torches), less what other craftsfolk have in hand, as far as the stores
+     * goods take up to two crafts down, or five for a first shelter), less what other craftsfolk have in hand, as far as the stores
      * can pay, at most {@link #CARRY} batches. Empty when there is nothing to make or nothing to make it from.
      */
     public static Optional<Batch> claim(ServerLevel level, CommonsTowns.View town, UUID who) {
@@ -153,38 +167,76 @@ public final class BuildCrafts {
         HELD.values().removeIf(h -> now >= h.until() || now < h.until() - HOLD);
         HELD.remove(who);
         Map<Item, Integer> wanted = TownGrowth.wanted(level, town.id(), town.hall());
-        if (wanted.isEmpty()) return quiet(town, now);
+        boolean settling = net.neoforged.fml.ModList.get().isLoaded("exile_commons")
+                && CommonsBuilding.pioneering(level, town.id());
+        if (wanted.isEmpty() && !settling) return quiet(town, now);
         TownBuilds.Town builds = TownBuilds.get(level).town(town.id());
         Map<ResourceLocation, Long> stock = TownGrowth.physicalStores(level, builds, town.hall());
+        var camp = settling ? new CampWorkshop(stock) : null;
+        if (camp != null) {
+            var need = CrewSupply.read(level, new CommonsRoles.Home(town.id(), town.hall())).camp();
+            var task = camp.first(level, need, id -> HELD.values().stream().anyMatch(h ->
+                    h.town().equals(town.id()) && id.equals(h.item())));
+            if (task.isPresent()) {
+                var b = task.get();
+                HELD.put(who, new Held(town.id(), BuiltInRegistries.ITEM.getKey(b.item()).toString(), b.gave(), now + HOLD));
+                return task;
+            }
+        }
+        Map<String, Integer> inFlight = new HashMap<>();
+        for (Held held : HELD.values())
+            if (held.town().equals(town.id())) inFlight.merge(held.item(), held.gave(), Integer::sum);
+        var next = quote(level, wanted, stock, inFlight, camp);
+        if (next.isEmpty()) return quiet(town, now);
+        var batch = next.get();
+        HELD.put(who, new Held(town.id(), BuiltInRegistries.ITEM.getKey(batch.item()).toString(), batch.gave(), now + HOLD));
+        return next;
+    }
+
+    /** Price just the next delivery. Quoting never claims a task or removes anything from a store. */
+    static Optional<Batch> quote(ServerLevel level, Map<Item, Integer> wanted, Map<ResourceLocation, Long> stock,
+                                 Map<String, Integer> inFlight, @javax.annotation.Nullable CampWorkshop camp) {
+        boolean settling = camp != null;
         Map<String, Integer> orders = new HashMap<>();
         Map<String, Commission.Recipe> recipes = new HashMap<>();
         var available = new HashMap<String, Boolean>();
         var index = new HashMap<String, Optional<Commission.Recipe>>();
         wanted.forEach((item, n) -> orders.put(BuiltInRegistries.ITEM.getKey(item).toString(), n));
         Map<String, Integer> lacking = Commission.supplies(orders, k -> stock.getOrDefault(ResourceLocation.parse(k), 0L),
-                id -> index.computeIfAbsent(id, k -> plain(level, BuiltInRegistries.ITEM.get(ResourceLocation.parse(k)), stock, available)));
+                id -> index.computeIfAbsent(id, k -> {
+                    var normal = plain(level, BuiltInRegistries.ITEM.get(ResourceLocation.parse(k)), stock, available);
+                    return camp == null ? normal : camp.route(k, normal);
+                }), settling ? 5 : 2);
+        if (settling && CampNeeds.count(stock, CampNeeds.BLADE) == 0) lacking.keySet().removeIf(CampWorkshop::whittle);
         lacking.keySet().forEach(id -> index.getOrDefault(id, Optional.empty()).ifPresent(r -> recipes.put(id, r)));
-        for (Held h : HELD.values()) {                        // in another's hands already
-            if (h.town().equals(town.id())) lacking.computeIfPresent(h.item(), (k, n) -> n - h.gave() > 0 ? n - h.gave() : null);
-        }
+        inFlight.forEach((id, count) -> lacking.computeIfPresent(id, (k, n) -> n > count ? n - count : null));
         Map<String, Long> have = new HashMap<>();
         stock.forEach((id, n) -> have.put(id.toString(), n));
         List<Commission.Made> made = Commission.craft(lacking, recipes, have, CARRY);
-        if (made.isEmpty()) return quiet(town, now);
+        if (made.isEmpty()) return Optional.empty();
         Commission.Made m = made.get(0);
         Map<Item, Integer> took = new LinkedHashMap<>();
         m.took().forEach((id, n) -> took.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), n));
-        HELD.put(who, new Held(town.id(), m.item(), m.gave(), now + HOLD));
         Item output = BuiltInRegistries.ITEM.get(ResourceLocation.parse(m.item()));
         // Keep ingredients such as boards in physical stores while another order needs them at a bench.
         boolean fitting = wanted.containsKey(output) && recipes.values().stream()
                 .noneMatch(recipe -> recipe.inputs().containsKey(m.item()));
-        return Optional.of(new Batch(output, Map.copyOf(took), m.gave(), m.batches(), fitting));
+        boolean whittle = settling && CampWorkshop.whittle(m.item());
+        if (whittle) took.put(CampNeeds.item(CampNeeds.BLADE), 1);
+        return Optional.of(new Batch(output, Map.copyOf(took), m.gave(), m.batches(), fitting && !whittle, ItemStack.EMPTY,
+                whittle, settling ? CampWorkshop.duration(m.item()) : 0));
     }
 
     private static Optional<Batch> quiet(CommonsTowns.View town, long now) {
         QUIET.put(town.id(), now + RELOOK);
         return Optional.empty();
+    }
+
+    /** Renew a batch only on real work. A late carrier cannot recreate a claim already handed off. */
+    public static void progress(ServerLevel level, UUID who) {
+        long now = level.getGameTime();
+        HELD.computeIfPresent(who, (ignored, h) -> now < h.until() && now >= h.until() - HOLD
+                ? new Held(h.town(), h.item(), h.gave(), now + HOLD) : null);
     }
 
     /** The craftsperson is done with what they held (made, or given up). */

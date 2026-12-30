@@ -90,6 +90,37 @@ public final class CommonsBuilding {
         return SettlementData.get(level.getServer()).town(town).filter(t -> t.charteredBy != null && t.settlement.crew.directed()).isPresent();
     }
 
+    public static boolean pioneering(ServerLevel level, UUID town) {
+        return SettlementData.get(level.getServer()).town(town).filter(t -> t.settlement.crew.homestead()
+                && t.settlement.crew.active() && com.cybersicilian.exile_commons.world.CampInvitations.stands(level, t)).isPresent();
+    }
+
+    public static boolean scouting(ServerLevel level, UUID town) {
+        return pioneering(level, town) && SettlementData.get(level.getServer()).town(town)
+                .filter(t -> t.settlement.crew.scouting()).isPresent();
+    }
+
+    public static int mealsNeeded(ServerLevel level, UUID town) {
+        var t = SettlementData.get(level.getServer()).town(town).orElse(null);
+        if (t == null || !t.settlement.crew.homestead()) return 0;
+        int seats = t.settlement.crew.places(t.settlement);
+        return seats == 0 ? 0 : Math.max(0, seats * com.cybersicilian.exile_commons.town.FoundingCrew.MEALS
+                - com.cybersicilian.exile_commons.world.CampSettlement.food(level, t));
+    }
+
+    /** A borrowed tool is temporarily absent from the pile. Avoid ordering another at every hand-off. */
+    public static boolean carrying(ServerLevel level, UUID town, java.util.function.Predicate<net.minecraft.world.item.ItemStack> item) {
+        var t = SettlementData.get(level.getServer()).town(town).orElse(null);
+        if (t == null) return false;
+        for (var p : t.settlement.people) {
+            if (!(level.getEntity(p.id) instanceof TownspersonEntity body) || !body.isAlive()) continue;
+            if (com.cybersicilian.exile_command.role.work.WorkLoad.recorded(body)
+                    && (item.test(body.getMainHandItem()) || com.cybersicilian.exile_command.role.work.WorkLoad.cargo(body)
+                        .stream().anyMatch(item))) return true;
+        }
+        return false;
+    }
+
     public static boolean crewing(ServerLevel level, net.minecraft.core.BlockPos hall) {
         return SettlementData.get(level.getServer()).townAt(level, hall).filter(t -> t.settlement.crew.active()).isPresent();
     }

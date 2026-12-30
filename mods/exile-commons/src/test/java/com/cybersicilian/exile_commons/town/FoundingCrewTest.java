@@ -12,6 +12,68 @@ class FoundingCrewTest {
     private final FoundingCrew crew = town.crew;
     private static UUID id(int n) { return new UUID(91, n); }
 
+    @Test void onePioneerOnlyAndTheStandingOrderSurvivesASave() {
+        assertTrue(crew.emptyCamp(town));
+        assertFalse(crew.pioneer(town, id(1), 1));
+        assertTrue(crew.pioneer(town, id(1), 0));
+        assertTrue(crew.active() && crew.directed() && crew.homestead());
+        assertTrue(crew.scouting());
+        assertFalse(crew.scout(town, false, 0));
+        assertTrue(crew.scout(town, false, crew.revision()));
+        var first = town.person(id(1)).orElseThrow();
+        assertTrue(first.spawnPending);
+        assertNull(first.bed);
+        assertFalse(first.housed);
+        assertEquals(3, crew.places(town));
+        assertEquals(1, town.jobs.posts("builder"));
+        assertFalse(crew.pioneer(town, id(2), crew.revision()));
+        assertFalse(crew.recruit(town, false, 0));
+        assertTrue(crew.recruit(town, false, crew.revision()));
+        assertEquals(0, crew.places(town));
+        assertTrue(crew.active());
+        var fresh = new Settlement(UUID.randomUUID(), "Fresh", 0);
+        TownJobs.loadCrew(TownJobs.saveCrew(crew), fresh.crew);
+        assertTrue(fresh.crew.homestead());
+        assertFalse(fresh.crew.scouting());
+        assertTrue(fresh.crew.scout(fresh, true, fresh.crew.revision()));
+        assertFalse(fresh.crew.pioneer(fresh, id(1), fresh.crew.revision()));
+        assertEquals(0, fresh.crew.places(fresh));
+        assertTrue(fresh.crew.recruit(fresh, true, fresh.crew.revision()));
+        assertEquals(3, fresh.crew.places(fresh));
+        assertTrue(fresh.crew.setActive(false, fresh.crew.revision()));
+        assertEquals(0, fresh.crew.places(fresh));
+    }
+
+    @Test void aBlankCharterRequestsFourTradesWithoutAwardingAny() {
+        assertFalse(crew.pioneer(town, id(1), 7));
+        assertTrue(town.jobs.isEmpty());
+        assertTrue(crew.pioneer(town, id(1), 0));
+        assertEquals(java.util.Map.of("builder", 1, "miner", 1, "woodcutter", 1, "farmer", 1), town.jobs.posts());
+        assertNull(town.people.getFirst().profession);
+        town.jobs.posts("miner", 0);
+        town.jobs.posts("builder", 0);
+        assertTrue(crew.admit(town, id(2), 236, crew.revision()));
+        assertEquals(java.util.Map.of("woodcutter", 1, "farmer", 1), town.jobs.posts());
+        assertTrue(town.people.stream().allMatch(p -> p.profession == null));
+    }
+
+    @Test void openingATownKeepsExistingOrdersAndClosures() {
+        town.jobs.close("woodcutter", true);
+        town.jobs.posts("farmer", 2);
+        assertTrue(crew.pioneer(town, id(1), 0));
+        assertTrue(town.jobs.closed("woodcutter"));
+        assertEquals(java.util.Map.of("farmer", 2), town.jobs.posts());
+    }
+
+    @Test void aPaidCrewCanNeverBecomeAFreePioneerOrder() {
+        invite(1);
+        town.people.clear();
+        assertFalse(crew.pioneer(town, id(2), crew.revision()));
+        assertFalse(crew.recruit(town, true, crew.revision()));
+        assertFalse(crew.scout(town, true, crew.revision()));
+        assertEquals(0, crew.places(town));
+    }
+
     private void invite(int n) {
         assertTrue(crew.admit(town, id(n), n, crew.revision()));
     }

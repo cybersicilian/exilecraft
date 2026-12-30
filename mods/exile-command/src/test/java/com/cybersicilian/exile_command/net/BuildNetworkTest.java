@@ -31,7 +31,7 @@ class BuildNetworkTest {
                 new BuildNetwork.Need("item" + i, 5, 3, i % 2 == 0)).toList();
         var row = new BuildNetwork.Row("exile_command:stamp/house", "", 66, site, bill);
         var book = new BuildNetwork.Works(true, "", "", "", 2, 4, 1, 3, true, true, UUID.randomUUID(),
-                24, 25, BuildNetwork.Feedback.CHANGED, List.of(row), List.of(
+                24, 25, 4, BuildNetwork.Feedback.CHANGED, List.of(row), List.of(
                         new BuildNetwork.Batch("minecraft:birch_door", 3, List.of(
                                 new BuildNetwork.Need("minecraft:birch_planks", 6, 2, true)))));
         check(BuildNetwork.Works.CODEC, book);

@@ -88,8 +88,7 @@ public final class Hauler extends Work {
         var around = new net.minecraft.world.phys.AABB(home.hall()).inflate(HaulBoard.REACH);
         var loose = level.getEntitiesOfClass(ItemEntity.class, around,
                 e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !taken(e, null)
-                        && e.getPersistentData().hasUUID(WorkLoad.TOWN)
-                        && home.town().equals(e.getPersistentData().getUUID(WorkLoad.TOWN)));
+                        && WorkLoad.belongsTo(e, home.town()));
         loose.sort(Comparator.comparingDouble(mob::distanceToSqr));
         for (var e : loose) {
             if (!fits(level, home, e.getItem())) continue;
@@ -230,8 +229,7 @@ public final class Hauler extends Work {
             case LOOSE -> {
                 if (target == null || !target.isAlive() || target.isRemoved()) return false;
                 if (!walk(target.blockPosition(), 1.6)) return !lost();
-                if (harvest != null && (!target.getPersistentData().hasUUID(WorkLoad.TOWN)
-                        || !harvest.town().equals(target.getPersistentData().getUUID(WorkLoad.TOWN))
+                if (harvest != null && (!WorkLoad.belongsTo(target, harvest.town())
                         || !fits(level, harvest, target.getItem()))) return false;
                 carried.add(target.getItem().copy());
                 CLAIMED.remove(this);

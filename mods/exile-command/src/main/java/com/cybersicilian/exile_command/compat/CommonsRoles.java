@@ -19,6 +19,12 @@ import net.neoforged.neoforge.items.IItemHandler;
  * station worker its trade's skill and level, the day's work phase and the training its work gives.
  */
 public final class CommonsRoles {
+    /** A paid hire keeps the signed contract. Town preferences govern ordinary autonomous work. */
+    public static com.cybersicilian.exile.rules.work.job.WorkPlan plan(ServerLevel level, PathfinderMob mob) {
+        return person(level, mob).filter(p -> !p.employed() && !p.keepsRole() && p.post == null)
+                .map(p -> p.workPlan).orElse(com.cybersicilian.exile.rules.work.job.WorkPlan.DEFAULT);
+    }
+
     private CommonsRoles() {
     }
 
@@ -37,6 +43,10 @@ public final class CommonsRoles {
 
     /** Only a resident receives distant sites. Walking over another boundary cannot change the home crew. */
     public static Optional<Home> builderHome(ServerLevel level, PathfinderMob mob) {
+        return residentTown(level, mob).map(v -> new Home(v.settlement.id, v.center));
+    }
+
+    static Optional<SettlementData.Town> residentTown(ServerLevel level, PathfinderMob mob) {
         if (!(mob instanceof TownspersonEntity t)) return Optional.empty();
         var data = SettlementData.get(level.getServer());
         BlockPos home = t.home() == null ? mob.blockPosition() : t.home();
@@ -45,10 +55,10 @@ public final class CommonsRoles {
             String dimension = level.dimension().location().toString();
             for (var v : data.towns()) {
                 if (v.dimension.equals(dimension) && v.settlement.person(t.getUUID()).isPresent())
-                    return Optional.of(new Home(v.settlement.id, v.center));
+                    return Optional.of(v);
             }
         }
-        return town.map(v -> new Home(v.settlement.id, v.center));
+        return town;
     }
 
     /** The centre of the town {@code pos} is in, if any. */
@@ -108,10 +118,11 @@ public final class CommonsRoles {
     /** Trains a skill for them: station work earns profession XP, as a day's trade does. */
     public static void train(ServerLevel level, PathfinderMob mob, String skill, long xp) {
         SettlementData data = SettlementData.get(level.getServer());
-        person(level, mob).ifPresent(p -> {
+        residentTown(level, mob).ifPresent(t -> t.settlement.person(mob.getUUID()).ifPresent(p -> {
             p.practice(skill, xp);
+            if (skill != null && !skill.isBlank()) p.routine.exert(t.settlement.day, xp);
             data.setDirty();
-        });
+        }));
     }
 
     /** What payday means for a worker's day: work it, wait for the wage, or the job is over. */
@@ -148,16 +159,6 @@ public final class CommonsRoles {
     }
 
     private static Optional<Townsperson> person(ServerLevel level, PathfinderMob mob) {
-        if (!(mob instanceof TownspersonEntity t)) return Optional.empty();
-        var data = SettlementData.get(level.getServer());
-        if (t.home() != null) {
-            var resident = data.townAt(level, t.home()).flatMap(v -> v.settlement.person(mob.getUUID()));
-            if (resident.isPresent()) return resident;
-        }
-        for (SettlementData.Town town : data.towns()) {
-            Optional<Townsperson> p = town.settlement.person(mob.getUUID());
-            if (p.isPresent()) return p;
-        }
-        return Optional.empty();
+        return residentTown(level, mob).flatMap(t -> t.settlement.person(mob.getUUID()));
     }
 }

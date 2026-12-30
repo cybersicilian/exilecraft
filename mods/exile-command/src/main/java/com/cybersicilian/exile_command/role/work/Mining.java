@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * stretch is left as the plain one-block step the benches already make. Blocks the pick can't break, unbreakable ones
  * and block entities (and anything a block entity stands on) are left. Keep the district's crate on the rim.
  */
-final class Mining {
+public final class Mining {
     /** How deep a pit goes until the Districts tab has its depth peg (#2463): capped by the footprint's rings. */
     static final int DEPTH = 6;
     /** The depths a pit's peg steps through (#2466). */
@@ -100,7 +100,7 @@ final class Mining {
             BlockPos p = pos(top, s);
             if (!mine.cells.contains(s.x(), s.z()) || !level.hasChunkAt(p) || busy.contains(p.asLong())
                     || protectedGround(level, p)) continue;
-            if (crew != null && !s.ramp() && !safeFace(level, p)) continue;
+            if (crew != null && (Prospecting.skip(level, mine, p) || !s.ramp() && !safeFace(level, p))) continue;
             if (fuelOnly && (s.ramp() || !level.getBlockState(p).is(net.minecraft.tags.BlockTags.COAL_ORES)
                     || !level.getBlockState(p.above()).isAir())) continue;
             boolean rampCell = rampCells.contains(p.asLong());
@@ -111,6 +111,23 @@ final class Mining {
             if (fuelOnly) break;
         }
         return todo.isEmpty() ? Optional.empty() : Optional.of(new Pit(mine, top, todo, stores));
+    }
+
+    /** Count actual, dry stone under a marked pit. Never price an unloaded or oversized cut as free material. */
+    public static int stone(ServerLevel level, Districts.District mine, int budget) {
+        if (mine.paused() || budget <= 0) return 0;
+        int[] box = box(mine);
+        if (box[0] > box[2] || !level.hasChunk(box[2] >> 4, box[3] >> 4)
+                || (long) (box[2] - box[0] + 1) * (box[3] - box[1] + 1) > 2048) return 0;
+        int top = top(level, box), result = 0;
+        for (var s : PitPlan.faces(box[0], box[1], box[2], box[3], depth(mine))) {
+            if (--budget < 0) break;
+            if (s.ramp() || !mine.cells.contains(s.x(), s.z())) continue;
+            var p = pos(top, s);
+            if (level.hasChunkAt(p) && level.getBlockState(p).is(Blocks.STONE)
+                    && !Prospecting.skip(level, mine, p) && safeFace(level, p) && !protectedGround(level, p)) result++;
+        }
+        return result;
     }
 
     /** How many of the pit's blocks are still to dig (its ground, for the unloaded yield, D10). */
@@ -191,11 +208,17 @@ final class Mining {
             return Stroke.NONE;
         }
 
+        private boolean pickStroke = true;
+
+        @Override boolean wearsTool() { return pickStroke; }
+
         private boolean dig(ServerLevel level, BlockPos p, ItemStack tool, PathfinderMob hand) {
             if (!diggable(level, p) || harvest != null && !safeFace(level, p)) return false;
             BlockState s = level.getBlockState(p);
             if (s.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(s)) return false;   // "needs a better pick"
-            List<ItemStack> drops = s.getFluidState().isEmpty() ? Block.getDrops(s, level, p, null, hand, tool) : List.of();
+            pickStroke = harvest == null || s.requiresCorrectToolForDrops() || !s.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL);
+            var implement = pickStroke ? tool : ItemStack.EMPTY;
+            List<ItemStack> drops = s.getFluidState().isEmpty() ? Block.getDrops(s, level, p, null, hand, implement) : List.of();
             if (!level.removeBlock(p, false)) return false;
             Optional<BlockPos> out = harvest == null ? DistrictStock.outCrate(level, mine) : Optional.empty();
             units++;
@@ -225,6 +248,7 @@ final class Mining {
         }
 
         private boolean ramp(ServerLevel level, PitPlan.Step s) {
+            pickStroke = true;
             BlockPos p = pos(top, s);
             if (!RampsCompat.loaded() || RampsCompat.isRamp(level.getBlockState(p)) || !level.getBlockState(p).isAir()) return false;
             if (stairs == null || s.part() == 0) {

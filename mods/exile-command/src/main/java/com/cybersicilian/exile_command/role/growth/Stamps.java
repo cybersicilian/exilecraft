@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.role.growth;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile.rules.command.BuildQueue;
 import com.cybersicilian.exile.rules.command.StreetPlan;
+import com.cybersicilian.exile.rules.command.MaterialBill;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -120,11 +121,53 @@ public final class Stamps {
         return out;
     }
 
+    /** Quantities are net of public stock and earlier jobs. Keep item counts distinct from raw inputs. */
+    public record TimberNeed(int blocks, int logs, int stone) {}
+
+    public static TimberNeed timberShortage(ServerLevel level, Template t, Inventory stock) {
+        var stage = Fittings.steps(level, t.blueprint(), t.variant(), t.first());
+        if (stage.isEmpty()) return new TimberNeed(0, 0, 0);
+        String wood = MaterialBill.species(t.variant().name());
+        var bill = stage.get().cost();
+        int blocks = 0;
+        for (String raw : List.of(wood + "_log", wood + "_planks", wood + "_stairs", "cobblestone", "cobblestone_stairs")) {
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(raw));
+            long available = Math.max(0L, -stock.balance(raw, Map.of()));
+            blocks += (int) Math.max(0L, bill.getOrDefault(item, 0) - available);
+        }
+        return new TimberNeed(blocks, (int) (stock.logs(wood, bill) - stock.logs(wood, Map.of())),
+                (int) (stock.rock(bill) - stock.rock(Map.of())));
+    }
+
     /** Reuse one survey of stores and outstanding bills for every stamp and every length of street. */
     public record Inventory(Map<ResourceLocation, Long> stock, Map<Item, Integer> claims) {
         public static Inventory of(ServerLevel level, CommonsTowns.View town) {
             var builds = TownBuilds.get(level).town(town.id());
             return new Inventory(TownGrowth.stores(level, builds, town.hall()), TownGrowth.claims(level, builds));
+        }
+
+        private long balance(String raw, Map<Item, Integer> order) {
+            var id = ResourceLocation.withDefaultNamespace(raw);
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+            return (long) order.getOrDefault(item, 0) + claims.getOrDefault(item, 0) - stock.getOrDefault(id, 0L);
+        }
+
+        private long logs(String wood, Map<Item, Integer> order) {
+            return MaterialBill.logs(balance(wood + "_log", order), balance(wood + "_planks", order),
+                    balance(wood + "_stairs", order));
+        }
+
+        private long rock(Map<Item, Integer> order) {
+            return MaterialBill.stone(balance("cobblestone", order), balance("cobblestone_stairs", order));
+        }
+
+        /** Existing orders reserve the first harvest. A row of houses cannot all claim the same stand. */
+        public int timber(String wood, int standing) {
+            return (int) Math.max(0L, standing - logs(wood, Map.of()));
+        }
+
+        public int stone(int blocks) {
+            return (int) Math.max(0L, blocks - rock(Map.of()));
         }
 
         public List<Integer> shortages(ServerLevel level, Template t) {

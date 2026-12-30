@@ -88,13 +88,13 @@ public final class BuildNetwork {
      */
     public record Works(boolean town, String note, String kind, String trade, int craftsfolk, int builders, int helpers,
                         int crew, boolean crewCrafts, boolean mayPlan,
-                        UUID townId, int first, int total, Feedback feedback, List<Row> rows, List<Batch> batches) implements CustomPacketPayload {
-        public static final Works NONE = new Works(false, "", "", "", 0, 0, 0, 0, false, false, new UUID(0, 0), 0, 0, Feedback.NONE, List.of(), List.of());
+                        UUID townId, int first, int total, int completed, Feedback feedback, List<Row> rows, List<Batch> batches) implements CustomPacketPayload {
+        public static final Works NONE = new Works(false, "", "", "", 0, 0, 0, 0, false, false, new UUID(0, 0), 0, 0, 0, Feedback.NONE, List.of(), List.of());
         public Works {
             rows = List.copyOf(rows);
             batches = List.copyOf(batches);
             if (batches.size() > MAX_BATCHES) throw new IllegalArgumentException("Too many batches");
-            if (first < 0 || total < first || rows.size() > MAX_ROWS || rows.size() > total - first)
+            if (completed < 0 || first < 0 || total < first || rows.size() > MAX_ROWS || rows.size() > total - first)
                 throw new IllegalArgumentException("Bad construction page");
         }
 
@@ -113,6 +113,7 @@ public final class BuildNetwork {
             buf.writeLong(w.townId.getMostSignificantBits()).writeLong(w.townId.getLeastSignificantBits());
             ByteBufCodecs.VAR_INT.encode(buf, w.first);
             ByteBufCodecs.VAR_INT.encode(buf, w.total);
+            ByteBufCodecs.VAR_INT.encode(buf, w.completed);
             buf.writeByte(w.feedback.ordinal());
             Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).encode(buf, w.rows);
             Batch.CODEC.apply(ByteBufCodecs.list(MAX_BATCHES)).encode(buf, w.batches);
@@ -120,7 +121,7 @@ public final class BuildNetwork {
                 ByteBufCodecs.stringUtf8(64).decode(b), ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b),
                 ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b), b.readBoolean(), b.readBoolean(),
                 new UUID(b.readLong(), b.readLong()), ByteBufCodecs.VAR_INT.decode(b),
-                ByteBufCodecs.VAR_INT.decode(b), Feedback.values()[b.readUnsignedByte()],
+                ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b), Feedback.values()[b.readUnsignedByte()],
                 Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(b),
                 Batch.CODEC.apply(ByteBufCodecs.list(MAX_BATCHES)).decode(b)));
         @Override public Type<Works> type() { return TYPE; }

@@ -5,9 +5,9 @@ import java.util.Optional;
 
 /**
  * How fast someone works a hand-worked station (docs/station-work.md): the station's base time for one stroke
- * (a load, a crank, a pump), shortened by the worker's level in the station's skill. A townsperson works at their
- * trade's level when the station trains their trade's skill, and at level 1 otherwise, so a smith cranks a
- * grindstone quickly and a farmer is slow at it. Pure rule, no Minecraft.
+ * (a load, a crank, a pump), shortened by the worker's level in the task's skill. Residents with a full
+ * skill ledger use the relevant entry even after changing jobs. A caller that only knows one trade can
+ * use the narrower lookup below. Pure rule, no Minecraft.
  */
 public final class StationPace {
     /** Highest skill level (players' and townsfolk's alike). */

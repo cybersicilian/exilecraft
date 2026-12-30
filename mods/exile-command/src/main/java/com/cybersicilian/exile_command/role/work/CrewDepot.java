@@ -42,6 +42,17 @@ final class CrewDepot {
         return result;
     }
 
+    /** Ordinary equipment can be lent by a town yard even when there are no barrels at the hall. */
+    static Optional<BlockPos> tool(ServerLevel level, Home home, java.util.function.Predicate<ItemStack> wants) {
+        var near = CoreStores.source(level, home.hall(), CrewSupply.STORES, wants);
+        if (near.isPresent()) return near;
+        for (var yard : yards(level, home)) {
+            var from = CoreStores.source(level, yard.at(), yard.radius(), wants);
+            if (from.isPresent() && CoreStores.publicPile(level, from.get())) return from;
+        }
+        return Optional.empty();
+    }
+
     /** Try all the public yards. A nearby fixed store is the fallback. */
     static Optional<Stop> route(ServerLevel level, Home home, ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();

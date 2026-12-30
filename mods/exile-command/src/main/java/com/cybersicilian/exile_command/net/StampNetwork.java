@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.net;
 
 import com.cybersicilian.exile.rules.command.StreetPlan;
+import com.cybersicilian.exile.rules.command.MaterialBill;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsBuilding;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
@@ -41,14 +42,22 @@ public final class StampNetwork {
     /** The most templates sent to a view. */
     public static final int MAX_ROWS = 128;
 
-    public record Timber(String wood, List<Integer> gaps) {
+    public record Timber(String wood, List<Integer> gaps, int logs, int stone, int standing, int quarry) {
+        public Timber(String wood, List<Integer> gaps) { this(wood, gaps, 0, 0, 0, 0); }
+        public String species() { return MaterialBill.species(wood); }
+        public boolean masonry() { return wood.endsWith("_stone"); }
+
         public Timber {
             gaps = List.copyOf(gaps);
+            if (logs < 0 || stone < 0 || standing < 0 || quarry < 0)
+                throw new IllegalArgumentException("Invalid material estimate");
             if (gaps.size() != StreetPlan.LIMIT) throw new IllegalArgumentException("Incomplete timber bill");
         }
 
         static final StreamCodec<ByteBuf, Timber> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(32), Timber::wood,
-                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(StreetPlan.LIMIT)), Timber::gaps, Timber::new);
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(StreetPlan.LIMIT)), Timber::gaps,
+                ByteBufCodecs.VAR_INT, Timber::logs, ByteBufCodecs.VAR_INT, Timber::stone,
+                ByteBufCodecs.VAR_INT, Timber::standing, ByteBufCodecs.VAR_INT, Timber::quarry, Timber::new);
     }
 
     /** Shortages by street length, after all open bills. Each index covers the whole line of lots. */
@@ -65,6 +74,12 @@ public final class StampNetwork {
                 throw new IllegalArgumentException("Incomplete template");
         }
         public int lacking() { return shortages.getFirst(); }
+        /** Keep species buttons in place when a fresh survey changes the recommendation. */
+        public List<String> species() { return options.stream().map(Timber::species).distinct().sorted().toList(); }
+        public String choose(String species, boolean masonry) {
+            String id = species + (masonry ? "_stone" : "");
+            return options.stream().anyMatch(t -> t.wood().equals(id)) ? id : material(species).wood();
+        }
         public Timber material(String preferred) {
             if (options.isEmpty()) return new Timber("", shortages);
             for (var option : options) if (option.wood().equals(preferred)) return option;
@@ -160,17 +175,30 @@ public final class StampNetwork {
         var stock = Stamps.Inventory.of(level, town.get());
         List<Row> rows = new ArrayList<>();
         var local = localTimber(level, town.get());
+        local.replaceAll(stock::timber);
+        var mines = town.get().districts().all().stream().filter(d ->
+                d.kind == com.cybersicilian.exile.rules.district.DistrictKind.MINE && !d.paused()).toList();
+        int budget = 2048 / Math.max(1, mines.size());
+        int pit = stock.stone(mines.stream().mapToInt(d ->
+                com.cybersicilian.exile_command.role.work.Mining.stone(level, d, budget)).sum());
         for (Stamps.Template t : Stamps.catalogue(level, town.get())) {
             if (rows.size() >= MAX_ROWS) break;
             var options = new ArrayList<Timber>();
+            var scores = new java.util.HashMap<String, Long>();
             if (t.blueprint().tags().contains("local_timber")) {
                 for (var choice : Stamps.choices(t, town.get().act())) {
                     var lack = stock.shortages(level, choice);
-                    if (!lack.isEmpty()) options.add(new Timber(choice.variant().name(), lack));
+                    if (lack.isEmpty()) continue;
+                    String wood = choice.variant().name();
+                    var timber = Stamps.timberShortage(level, choice, stock);
+                    scores.put(wood, TimberFit.cost(lack.getFirst() - timber.blocks(), timber.logs(),
+                            local.getOrDefault(MaterialBill.species(wood), 0), timber.stone(), pit));
+                    options.add(new Timber(wood, lack, timber.logs(), timber.stone(),
+                            local.getOrDefault(MaterialBill.species(wood), 0), pit));
                 }
                 if (options.isEmpty()) continue;
-                options.sort(java.util.Comparator.comparingInt((Timber o) -> o.gaps().getFirst())
-                        .thenComparingInt(o -> -local.getOrDefault(o.wood(), 0)));
+                options.sort(java.util.Comparator.comparingLong((Timber o) -> scores.get(o.wood()))
+                        .thenComparingInt(o -> -local.getOrDefault(MaterialBill.species(o.wood()), 0)));
             }
             var gaps = options.isEmpty() ? stock.shortages(level, t) : options.getFirst().gaps();
             if (!gaps.isEmpty()) rows.add(new Row(t.blueprint().id().toString(), t.blueprint().icon(),
@@ -181,25 +209,16 @@ public final class StampNetwork {
         return new Book(true, rows, town.get().id(), WorksBook.pins(level, town.get().id()), "", 0);
     }
 
-    /** Break a cost tie using only marked, loaded woodlot columns. Bound height and block reads per catalogue. */
+    /** Share the collection budget among the marked woodlots. Only the bill can spend real stock. */
     private static java.util.Map<String, Integer> localTimber(ServerLevel level, CommonsTowns.View town) {
         var counts = new java.util.HashMap<String, Integer>();
-        int[] samples = {0};
-        for (var lot : town.districts().all()) {
-            if (lot.kind != com.cybersicilian.exile.rules.district.DistrictKind.WOODLOT) continue;
-            lot.cells.forEach((x, z) -> {
-                if (samples[0] >= 512 || !level.hasChunk(x >> 4, z >> 4)) return;
-                samples[0]++;
-                var top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                        new BlockPos(x, 0, z)).below();
-                var block = level.getBlockState(top);
-                if (!block.is(net.minecraft.tags.BlockTags.LOGS)) return;
-                var key = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block.getBlock());
-                if (key.getNamespace().equals("minecraft") && key.getPath().endsWith("_log"))
-                    counts.merge(key.getPath().substring(0, key.getPath().length() - 4), 1, Integer::sum);
-            });
-            if (samples[0] >= 512) break;
-        }
+        var lots = town.districts().all().stream().filter(d ->
+                d.kind == com.cybersicilian.exile.rules.district.DistrictKind.WOODLOT && !d.paused()).toList();
+        if (lots.isEmpty()) return counts;
+        int budget = Math.max(1, 1024 / lots.size());
+        for (var lot : lots)
+            com.cybersicilian.exile_command.role.work.Felling.timber(level, lot, budget)
+                    .forEach((id, units) -> counts.merge(id, units, Integer::sum));
         return counts;
     }
 

@@ -33,6 +33,10 @@ public final class DistrictStatus {
         else EMPTY.put(d, level.getGameTime());
     }
 
+    public static boolean looking(ServerLevel level, Districts.District d) {
+        return !d.paused() && Prospecting.looking(level, d);
+    }
+
     public static boolean empty(ServerLevel level, Districts.District d) {
         Long at = EMPTY.get(d);
         return at != null && at <= level.getGameTime() && level.getGameTime() - at < 2L * DistrictHand.RESCAN;
@@ -45,8 +49,13 @@ public final class DistrictStatus {
 
     public static Optional<ItemStack> sharedTool(ServerLevel level, BlockPos hall, DistrictKind kind) {
         if (!Harvest.shares(kind)) return Optional.empty();
-        var stack = com.cybersicilian.exile_command.compat.CoreStores.borrow(level, hall, CrewSupply.STORES, DistrictHand.tool(kind), true);
-        return stack.isEmpty() ? Optional.empty() : Optional.of(stack);
+        var wants = DistrictHand.tool(kind);
+        var home = com.cybersicilian.exile_command.role.growth.Stamps.townAt(level, hall)
+                .map(t -> new com.cybersicilian.exile_command.compat.CommonsRoles.Home(t.id(), t.hall()));
+        if (home.isEmpty()) return Optional.empty();
+        return CrewDepot.tool(level, home.get(), wants)
+                .map(at -> com.cybersicilian.exile_command.compat.CoreStores.borrow(level, at, 0, wants, true))
+                .filter(s -> !s.isEmpty());
     }
 
     public static Status of(ServerLevel level, BlockPos hall, Districts.District d) {
@@ -60,6 +69,9 @@ public final class DistrictStatus {
         ItemStack tool = DistrictStock.find(level, d, craft.tool(), camp).map(p -> stack(level, p, craft)).orElse(ItemStack.EMPTY);
         if (tool.isEmpty() && camp) tool = sharedTool(level, hall, d.kind).orElse(ItemStack.EMPTY);
         List<String> lacks = new ArrayList<>();
+        if (camp && looking(level, d)) lacks.add("search");
+        if (camp && !d.paused() && Prospecting.detour(level, d)) lacks.add("detour");
+        if (d.kind == DistrictKind.WOODLOT && !d.plantings().isEmpty()) lacks.add("renew:" + d.plantings().size());
         if (tool.isEmpty() && today[0] == 0) lacks.add("no_tool." + d.kind.id());   // a hand at work carries it
         if (!camp && CoreWork.loaded() && inCrate(level, d).isEmpty()) lacks.add("no_in_crate");
         if (d.kind == DistrictKind.MINE && com.cybersicilian.exile_command.compat.RampsCompat.loaded()

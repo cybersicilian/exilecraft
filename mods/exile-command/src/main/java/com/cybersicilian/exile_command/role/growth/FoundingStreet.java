@@ -145,6 +145,9 @@ final class FoundingStreet {
                     && s.rooms.getOrDefault(RoomType.BUNKROOM, 0) > 0, "missing workplaces or housing " + s.rooms);
             h.assertTrue(bodies.size() == 4 && bodies.stream().map(TownspersonEntity::outfit).collect(Collectors.toSet()).equals(POSTS),
                     "jobs at survey " + bodies.stream().map(TownspersonEntity::outfit).toList());
+            var summary = WorksBook.of(level, Stamps.townAt(level, town.center), "", "", "", true,
+                    0, BuildNetwork.Feedback.NONE, "");
+            h.assertTrue(summary.completed() == 4 && summary.total() == 0, "finished sites missing from Works");
             h.assertTrue(extended, "the first pit supplied more stone than it held");
             h.assertTrue(s.watchTarget() == 1 && s.crew.reserved(s).size() == 4, "watch tradeoff missing");
             night = h.getTick();

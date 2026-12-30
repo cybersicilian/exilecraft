@@ -400,6 +400,6 @@ public final class TacticalScreen extends Screen {
     @Override
     public boolean charTyped(char c, int modifiers) {
         var search = search();
-        return roster.typed(c) || search != null && search.typed(c) || super.charTyped(c, modifiers);
+        return townPage.typed(c) || roster.typed(c) || search != null && search.typed(c) || super.charTyped(c, modifiers);
     }
 }

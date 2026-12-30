@@ -56,7 +56,8 @@ public final class CrewWork extends Work {
         var situation = new GoalPick.Situation(CommonsRoles.tickOfDay(level, mob), now, next,
                 k -> Hand.count(supply.stock(), k), id -> GoalClaims.inTown(mob.getUUID(), id, key, now),
                 ThreadLocalRandom.current());
-        for (Duty d : WorkRota.order(supply.woodlot(), supply.quarry(), woodFirst)) {
+        var plan = CommonsRoles.plan(level, mob);
+        for (Duty d : plan.shifts(WorkRota.order(supply.woodlot(), supply.quarry(), woodFirst))) {
             if (!CommonsBuilding.allows(level, home.town(), d)) continue;
             goal = null;
             if (!d.task.isEmpty()) {
