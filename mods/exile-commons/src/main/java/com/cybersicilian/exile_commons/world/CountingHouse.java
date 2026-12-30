@@ -341,6 +341,7 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=owned;
+                m.crownSeat=owned && TownTrade.law().crownSeat(s.id);
                 m.harvest=crops.getOrDefault(s.id,Map.of());
                 for(var load:arrivals.getOrDefault(s.id,List.of()))
                     m.freight(load.commodity(),load.units(),load.received());

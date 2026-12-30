@@ -58,7 +58,15 @@ public final class RealmTrade {
                 towns = Optional.of(o.towns());
                 read = null;
                 index = null;
-                TownTrade.setLaw((seller, buyer) -> terms(server, seller, buyer));
+                TownTrade.setLaw(new TownTrade.Law() {
+                    @Override public TownTrade.Terms terms(TownTrade.Stall seller, TownTrade.Stall buyer) {
+                        return RealmTrade.terms(server, seller, buyer);
+                    }
+                    @Override public boolean crownSeat(UUID town) {
+                        return index(server).flatMap(ix -> land(server, town)
+                                .map(id -> RealmCredit.crownSeat(ix, id))).orElse(false);
+                    }
+                });
             }
         });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {

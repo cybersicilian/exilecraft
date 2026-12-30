@@ -620,6 +620,10 @@ House Equity itself holds cash and shares. A bank it controls can accept deposit
 
 The lead pays seventeen beads for two voting shares and the filing fee. The second subscriber pays eight for one share. Both need enough to keep their households fed. The register records the charter, the shares and each loan separately. The shares can change hands and pass to heirs. Membership in a player house confers no title.
 
+**Royal Bank of Last Resort.** In the district where a reigning monarch holds court, a well-funded town can start a bank for a profitable local employer left without credit. The town pays twenty beads for two common shares and one filing fee. It keeps at least a hundred beads and seven days of wages clear of the subscription. An idle smith, ore on the shelf and a buyer for the ingot can make a loan worthwhile. War, a food shortage or an existing lender can stop the charter.
+
+The bank earns interest and competes for clearing fees. Find it under Financial Institutions in Economy Explorer, or trade its shares in Stocks. The town cannot charter a replacement after a failure. “His Majesty guarantees the seal. The seal guarantees nothing.”
+
 **Working Capital.** Lenders compare applications before employers hire. An accepted loan can put a smith to work that day. An idle shop leaves the hand available for the next firm. A competing bank with fewer missed payments or more cash can win the loan. The producer sees the wage, supplies and clearing charge under **Portfolio → Receipts**. The public register reports which institution lent and which borrowed without naming the crew.
 
 **Banking.** A desk lists its missed payments, cash available for operations and the share of longer debts it keeps in reserve. The whole of today’s and tomorrow’s payments comes first. Vellum keeps more cash than Tithe. The cooperative offers more interest for a week’s deposit and keeps a larger cushion than a private bank. Depositors can lose money. A bank assessing pledged shares considers the issuer’s available cash and outside bids. A splendid asking price has yet to repay a loan.

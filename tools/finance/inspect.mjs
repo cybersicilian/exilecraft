@@ -14,6 +14,21 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.CROWN){
+      await p.locator('[name=book]').selectOption('Banks');
+      const bank=p.locator('#filings details[data-sector="BANK"]');
+      if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();
+      const body=await bank.innerText();
+      assert.match(body,/Royal Bank of Last Resort/);
+      assert.match(body,/2 common at 10 each/);
+      assert.match(body,/Bond\s+Lender\s+Signed/);
+      await bank.locator("summary").evaluate(el=>el.scrollIntoView({block:"start"}));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/crown-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.COURT){
       const issuer=p.locator('#filings details[data-sector="VENTURE"]');
       if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();

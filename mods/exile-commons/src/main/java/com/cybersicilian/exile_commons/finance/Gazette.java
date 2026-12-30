@@ -92,6 +92,7 @@ final class Gazette {
                 case ORDER -> "Treasury credit. The poor inherit the earth. The Order retains the mineral rights.";
                 case GUILD -> "Private credit. A skilled hand is worth two endorsements.";
                 case FAMILY -> "Commercial and treasury credit. Death is a change of management.";
+                case CROWN -> "Commercial loans. His Majesty guarantees the seal. The seal guarantees nothing.";
             });
         b.dispatches.read(b.day,lines);
         if(b.projects.last!=null) lines.add(b.projects.text());

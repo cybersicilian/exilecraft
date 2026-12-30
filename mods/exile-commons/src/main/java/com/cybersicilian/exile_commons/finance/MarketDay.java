@@ -16,7 +16,7 @@ public final class MarketDay {
     public final List<Resident> people=new ArrayList<>();
     public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
-    public boolean shortage,leanCrop,mill,shrine;
+    public boolean shortage,leanCrop,mill,shrine,crownSeat;
     public Map<String,Double> harvest=Map.of();
     private final Map<String,Double> shortfalls=new TreeMap<>();
     /** Observe receipts after transport has booked the loss. Never debit stores twice. */
@@ -123,12 +123,11 @@ public final class MarketDay {
         // Every desk can fund this shift, even one chartered after its customer.
         if(local && !c.shut) {
             Banking.lend(b);
+            Associations.charter(b,this,candidates);
             employers.sort(Comparator.comparingLong((Firm f)->f.lastRun).thenComparingInt(f->f.id));
             for(Firm f:employers) {
                 if(candidates.isEmpty()) break;
-                Resident worker=candidates.stream().max(Comparator.comparingInt((Resident p)->
-                    Founders.skill(f.kind,p.trade())+(p.id().equals(f.clerk)?3:0))
-                    .thenComparingLong(p->-clamp(p.wage(),1,10))).orElseThrow();
+                Resident worker=worker(f,candidates);
                 operate(f,worker,c,hazards);
                 if(f.lastRun==b.day) candidates.remove(worker);
             }
@@ -281,16 +280,23 @@ public final class MarketDay {
         }
     }
 
+    static Resident worker(Firm f,List<Resident> candidates) {
+        return candidates.stream().max(Comparator.comparingInt((Resident p)->
+            Founders.skill(f.kind,p.trade())+(p.id().equals(f.clerk)?3:0))
+            .thenComparingLong(p->-clamp(p.wage(),1,10))).orElseThrow();
+    }
+    long wage(Firm f,Resident worker) {
+        boolean hazard=b.perils.active(b.day,Perils.Cause.PLAGUE) || f.kind==Trade.VENTURE && b.perils.unrest(b.day);
+        return clamp(worker.wage,1,10)+(hazard?2:0);
+    }
     private void operate(Firm f,Resident worker,Conditions c,Underwriting.Hazards hazards) {
         String who=f.key();
         if(c.shut || !worker.fed || shortage && f.kind==Trade.VENTURE) return;
         String input=InstitutionalOrders.input(f.kind);
         String output=Founders.output(f.kind);
         if(!b.quotes.containsKey(output)||!b.quotes.containsKey(input)) return;
-        long cost=lots.ask(input),wage=clamp(worker.wage,1,10);
+        long cost=lots.ask(input),wage=wage(f,worker);
         long toll=f.kind==Trade.VENTURE?2:1;
-        // A surviving crew bargains for hazard pay. The extra money reaches the worker.
-        if(b.perils.active(b.day,Perils.Cause.PLAGUE) || f.kind==Trade.VENTURE && b.perils.unrest(b.day)) wage+=2;
         if(f.kind==Trade.VENTURE && CorporateControl.resident(b,f) && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
             for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&

@@ -6,7 +6,7 @@ const names={
   BROKER:"The Middle Goblin",INSURER:"Acts of Gods",FUND:"Dragon’s Rest Fund",INDEX:"The Common Basket",
   EXCHANGE:"The Bid Pit",CORPORATION:"Several Limited Liabilities"
 };
-const affiliations={FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of the Last Penny"};
+const affiliations={CROWN:"Royal Bank of Last Resort",FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of the Last Penny"};
 const nameOf=f=>f.charter?affiliations[f.charter]:names[f.kind];
 const news={
   WRIT:"Expedition accounts filed",LAPSED:"The officer missed the deadline. The fee survived.",
@@ -68,7 +68,7 @@ export function validFinance(e,{list,row,integer}){
        f.desk.length>=5&&(f.desk[3]!==commission[f.kind]||!amount(f.desk[4])||f.desk[4]>f.income)||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
     if(Object.hasOwn(f,"proceeds")&&(!f.failed||f.id===1||!integer(f.proceeds,1,f.income)))return false;
-    if(Object.hasOwn(f,"charter")&&!(f.kind==="BANK"&&f.charter==="FAMILY"||
+    if(Object.hasOwn(f,"charter")&&!(f.kind==="BANK"&&["FAMILY","CROWN"].includes(f.charter)||
        f.kind==="COOP"&&["GUILD","ORDER"].includes(f.charter)))return false;
     if(Object.hasOwn(f,"plant")){
       if(!["SHOP","WORKSHOP","FACTORY","VENTURE","TRADER"].includes(f.kind)||
@@ -510,7 +510,9 @@ function filing(f,day,market,rank,filings){
    ${f.proceeds?`<p><b>Receiver Sales</b> · ${fmt(f.proceeds)} beads included in revenue through day ${fmt(day)}.<br>
      Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
-   ${f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
+   ${f.charter==="CROWN"?`<p><b>Founding Subscription</b> · Town treasury · 2 common at 10 each + 1 filing fee<br>
+     Commercial loans · “His Majesty guarantees the seal. The seal guarantees nothing.”</p>`:
+     f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
    ${exposure(f.advance,day)}
    ${activity(f)}
    ${accounts(f,profit,day)}

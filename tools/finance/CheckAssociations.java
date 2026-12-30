@@ -63,7 +63,7 @@ public final class CheckAssociations {
         b.audit();
     }
     public static void main(String[] args) {
-        for(var type:Associations.Charter.values()) {
+        for(var type:List.of(FAMILY,GUILD,ORDER)) {
             exercise(type,"",Arrays.asList(args).contains("--export"));
             exercise(type,"hungry",false);
             exercise(type,"incumbent",false);

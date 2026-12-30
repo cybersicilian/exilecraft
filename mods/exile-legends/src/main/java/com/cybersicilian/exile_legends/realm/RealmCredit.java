@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.realm;
 
+import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.sim.SimService;
@@ -8,10 +10,16 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import java.util.*;
 import net.minecraft.server.MinecraftServer;
 
-/** File only on land directly held by the disputed title. A bank has no
+/** File on the lands under the disputed title, including vassals. A bank has no
  * standing to see secret plots, other parties, march orders or remote losses. */
 final class RealmCredit {
     private RealmCredit() {}
+    /** A kingdom's seat is a land, not a guess from the town name or size. */
+    static boolean crownSeat(Index index, LandId land) {
+        return index.barony(land).map(index::top)
+                .filter(h -> h.rank()==Rank.KINGDOM && h.holder().isPresent())
+                .map(h -> index.seat(h).equals(land)).orElse(false);
+    }
     private record Notice(com.cybersicilian.exile.rules.realm.model.Ids.HoldingId title,Cause cause) {}
     static void file(MinecraftServer server,SimService.Season season) {
         var index=RealmTrade.index(server);
@@ -28,7 +36,7 @@ final class RealmCredit {
             if(notice==null) continue;
             var title=index.get().holding(notice.title);
             if(title==null) continue;
-            for(var land:title.lands())
+            for(var land:index.get().lands(title))
                 affected.computeIfAbsent(land,k->EnumSet.noneOf(Cause.class))
                         .add(notice.cause);
         }

@@ -9,7 +9,8 @@ import static com.cybersicilian.exile_commons.finance.MarketDay.*;
  * the founding institution. Each share, vote and dividend stays with its owner. */
 final class Associations {
     enum Charter {
-        FAMILY(Trade.BANK,"Family Bank"), GUILD(Trade.COOP,"Craft Mutual"), ORDER(Trade.COOP,"Order of the Last Penny");
+        FAMILY(Trade.BANK,"Family Bank"), GUILD(Trade.COOP,"Craft Mutual"), ORDER(Trade.COOP,"Order of the Last Penny"),
+        CROWN(Trade.BANK,"Royal Bank of Last Resort");
         final Trade kind;
         final String title;
         Charter(Trade kind,String title) { this.kind=kind; this.title=title; }
@@ -28,6 +29,7 @@ final class Associations {
         if(charter==null) return true;
         return switch(charter) {
             case FAMILY -> true;
+            case CROWN -> kind==Kind.BOND;
             case ORDER -> kind==Kind.SOVEREIGN;
             case GUILD -> kind!=Kind.SOVEREIGN;
         };
@@ -61,6 +63,51 @@ final class Associations {
             }
         }
         return Set.of();
+    }
+    /** The local treasury is the subscriber, never the realm simulation's
+     * aggregate treasury. One founding per town, even after a failure. */
+    static void charter(Exchange b,MarketDay m,List<Resident> candidates) {
+        if(!m.crownSeat || m.shortage || candidates.isEmpty() || b.perils.unrest(b.day) ||
+                b.perils.pressure(b.day) || b.projects.barredUntil>b.day || b.firms.size()>=32 ||
+                b.orders.size()>=480 || b.deals.size()>=220 || due(b,TOWN)>0 ||
+                b.firms.values().stream().anyMatch(f->f.association==Charter.CROWN)) return;
+        long payroll=0;
+        for(Resident worker:m.people) payroll=Math.addExact(payroll,Math.clamp(worker.wage(),1,10));
+        if(b.cash(TOWN)<21+Math.max(100,7*payroll)) return;
+        // Existing desks have already had their turn. A desk still able
+        // to serve this application tomorrow makes a new charter redundant.
+        var lenders=Banking.lenders(b);
+        for(Deal d:b.deals.values()) {
+            if(d.kind()!=Kind.BOND || d.live() || d.end()<=b.day+1 || d.opened()>=b.day ||
+                    d.face()<2 || d.face()>9 || d.fee()>d.face()/2 ||
+                    lenders.stream().anyMatch(f->Banking.accepts(b,f,d))) continue;
+            Firm employer=b.firms.get(Integer.parseInt(d.writer().substring(1)));
+            String good=InstitutionalOrders.input(employer.kind);
+            if(good.isEmpty() || b.get(TOWN,good)==0 || employer.earnings()<=0 ||
+                    employer.lastRun<0 || b.day-employer.lastRun>7) continue;
+            long cost=m.lots.ask(good),sale=m.lots.bid(Founders.output(employer.kind));
+            long wage=m.wage(employer,MarketDay.worker(employer,candidates));
+            long shift=cost+wage+1,available=Banking.liquid(b,employer);
+            if(wage==0 || cost<=0 || sale<shift+d.fee() || sale>b.cash(TOWN)-21 ||
+                    available>=shift || available+d.face()<shift ||
+                    employer.kind==Trade.VENTURE || employer.kind==Trade.TRADER) continue;
+            int counter=Banking.counter(b,TOWN).id;
+            Exchange draft=b.draft();
+            Firm proposed=grant(draft,counter);
+            if(!Banking.accepts(draft,proposed,d)) continue;
+            // Include the new debt reserve before deciding this loan can cover a shift.
+            take(draft,proposed.key(),draft.deals.get(d.id()));
+            if(Banking.liquid(draft,draft.firm(employer.id))<shift) continue;
+            Firm bank=grant(b,counter);
+            take(b,bank.key(),d);
+            b.entry(employer.key(),"Crown loan · "+d.face()+" for supplies and wages · "+d.balance()+" due day "+d.end());
+            return;
+        }
+    }
+    private static Firm grant(Exchange b,int counter) {
+        Firm bank=b.firm(b.found(TOWN,Trade.BANK,10,counter));
+        bank.association=Charter.CROWN;
+        return bank;
     }
     private static Firm subscribe(Exchange b,Resident lead,Resident member,Charter charter) {
         b.change(lead.id(),CASH,17);

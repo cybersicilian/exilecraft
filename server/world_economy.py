@@ -316,7 +316,7 @@ def filings(town, day, goods):
                 and ('parent' not in f or (price(f['parent']) and f['parent']<=999999999
                      and f['parent']!=f['id'] and f['kind'] not in ('HOARD','CORPORATION') and not f['failed']))
                 and ('proceeds' not in f or (f['failed'] and f['id']!=1 and price(f['proceeds']) and f['proceeds']<=f['income']))
-                and ('charter' not in f or (f['kind']=='BANK' and f['charter']=='FAMILY')
+                and ('charter' not in f or (f['kind']=='BANK' and f['charter'] in ('FAMILY','CROWN'))
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
