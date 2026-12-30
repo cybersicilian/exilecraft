@@ -80,6 +80,8 @@ public final class FishingPerksGameTest {
         h.setBlock(pool.east(2), Blocks.AIR);
         Vec3 hookAt = h.absoluteVec(Vec3.atCenterOf(pool));
         ItemEntity sunk = lying(h, pool, Items.IRON_INGOT);
+        ItemEntity reserved = lying(h, pool, Items.DIAMOND);
+        reserved.setTarget(java.util.UUID.randomUUID());
         ItemEntity ashore = lying(h, pool.east(2), Items.GOLD_INGOT);
 
         land(angler(h, "no_salvage_hook"), new ItemStack(Items.COD), hookAt);
@@ -92,6 +94,9 @@ public final class FishingPerksGameTest {
         if (ashore.isRemoved() || salvager.getInventory().countItem(Items.GOLD_INGOT) != 0) {
             h.fail("Salvage Hook takes nothing off dry land"); return;
         }
+        h.assertTrue(!reserved.isRemoved() && salvager.getInventory().countItem(Items.DIAMOND) == 0,
+                "Salvage cannot take another player's reserved drop");
+        reserved.discard();
         ashore.discard();
         h.succeed();
     }
@@ -108,6 +113,25 @@ public final class FishingPerksGameTest {
     public static void wreckDiverBringsUpAShipwreckHaul(GameTestHelper h) {
         ServerPlayer diver = angler(h, "wreck_diver", FishingPerks.WRECK_DIVER);
         if (FishingPerks.wreckHaul(diver).isEmpty()) { h.fail("the wreck haul table rolled nothing: is it loaded?"); return; }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void unhookRecoversOnePaidBait(GameTestHelper h) {
+        var p = angler(h,"bait_release","fishing.bait_bucket","fishing.unhook");
+        var rod = new ItemStack(Items.FISHING_ROD);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,rod);
+        PerkAction.mark(rod,"bait","cod_bucket");
+        var cast = new FishingHook(p,p.level(),0,0);
+        h.getLevel().addFreshEntity(cast);
+        h.assertTrue(!PerkAction.marked(rod,"bait"),"The cast spends the live bait");
+        h.assertTrue(FishingGround.release(new PerkAction(p)) && cast.isRemoved()
+                && PerkAction.read(rod,"bait").equals("cod_bucket"),"Release returns the bait once");
+        var lost = new FishingHook(p,p.level(),0,0);
+        h.getLevel().addFreshEntity(lost);
+        FishingPerks.snapLine(p);
+        h.assertTrue(!PerkAction.marked(rod,"bait") && !FishingGround.release(new PerkAction(p)),
+                "A broken line cannot recover the same bait");
         h.succeed();
     }
 

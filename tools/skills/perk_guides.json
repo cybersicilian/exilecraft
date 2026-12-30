@@ -1603,8 +1603,8 @@
   "how": "Point at a spreading fire and it stops spreading."
  },
  "fishing.abyssal": {
-  "needs": "a fishing rod",
-  "how": "Use a voidproof rod in unusual Reach liquids or cast into the void."
+  "needs": "a voidproof fishing rod",
+  "how": "Cast into unusual Reach liquids or the void with a voidproof rod."
  },
  "fishing.cast_net": {
   "needs": "a fishing net",
@@ -1640,7 +1640,7 @@
  },
  "fishing.salvage_hook": {
   "needs": "a fishing rod",
-  "how": "Catch a fish and it also brings up items lying in the water within 3 blocks of the hook."
+  "how": "Land a catch to collect items you can pick up in water within 3 blocks of the hook."
  },
  "fishing.sea_legs": {
   "needs": "a fishing rod",
@@ -1656,7 +1656,7 @@
  },
  "fishing.wreck_diver": {
   "needs": "a fishing rod",
-  "how": "Reel in a crate and it also brings up a roll from the shipwreck tables."
+  "how": "Reel in a crate to recover extra shipwreck loot."
  },
  "foraging.bark_tan": {
   "needs": "a tanning rack",
@@ -1695,8 +1695,8 @@
   "how": "Works by itself: once a day, each biome's rarest herb shows itself to you."
  },
  "foraging.season_sense": {
-  "needs": "",
-  "how": "Open the Ledger to see which wild plants are in season, and where."
+  "needs": "empty main hand",
+  "how": "Alt + Use · Find harvestable wild plants nearby and follow the nearest one."
  },
  "foraging.terrarium": {
   "needs": "a live critter on display in a terrarium room",
@@ -1708,11 +1708,11 @@
  },
  "foraging.wild_cutting": {
   "needs": "shears",
-  "how": "Use shears on a wild plant to take a cutting and grow it at home."
+  "how": "Use shears on a wild flower, sapling, mushroom, fern, cane or berry bush. Give the plant a quarter day between cuts."
  },
  "foraging.wild_fibre": {
-  "needs": "a loom",
-  "how": "Spin nettle and reed into cordage at the loom."
+  "needs": "a loom and two matching fibres",
+  "how": "Use two sugar cane, ferns, grasses, vines, kelp or reeds of one kind on a loom."
  },
  "foraging.wild_seed": {
   "needs": "",
@@ -5049,28 +5049,28 @@
   "how": "Alt + Use · Aim into the crown from a ladder. Gather ripe fruit within reach and leave the rest to grow."
  },
  "foraging.leave_the_root": {
-  "needs": "",
-  "how": "Alt + Use · Leave a root when picking a wild flower."
+  "needs": "a small flower, fern or mushroom",
+  "how": "Alt + Use · Pick the plant and leave its root. Keep the spot clear for two days."
  },
  "foraging.nibble_test": {
-  "needs": "a wild plant",
-  "how": "Alt + Use · Sample the plant safely."
+  "needs": "food, flower, mushroom or herb",
+  "how": "Alt + Use · Test the plant or food without consuming it."
  },
  "foraging.turn_a_stone": {
-  "needs": "a loose stone or fallen log",
-  "how": "Alt + Use · Turn over the cover to flush a critter."
+  "needs": "stone, log or branch",
+  "how": "Alt + Use · Search the cover for a critter and follow its trail."
  },
  "foraging.cupped_hands": {
   "needs": "empty hands",
-  "how": "Alt + Use · Cup a small creature for up to a minute."
+  "how": "Alt + Use · Cup a critter. Repeat to release it early."
  },
  "foraging.bark_cup": {
   "needs": "bark or stripped wood",
   "how": "Alt + Use · Fold a single-use cup and fill at water."
  },
  "foraging.pitch_glue": {
-  "needs": "knife or axe",
-  "how": "Alt + Use · Tap conifer bark, then return with a wooden tool."
+  "needs": "knife or axe, then damaged gear",
+  "how": "Alt + Use · Tap spruce, pine or fir. Return a day later with worn gear."
  },
  "gunnery.pistol_whip": {
   "needs": "an empty pistol",
@@ -5370,23 +5370,23 @@
  },
  "fishing.read_the_rise": {
   "needs": "fishing rod",
-  "how": "Alt + Use · Watch the surface above feeding fish."
+  "how": "Alt + Use · Watch for feeding rings before casting. Try other water if there are none."
  },
  "fishing.unhook": {
-  "needs": "cast line",
-  "how": "Alt + Use · Release your catch before reeling in."
+  "needs": "cast line and rod",
+  "how": "Alt + Use · Release the line and recover any live bait on your rod."
  },
  "fishing.dip_net": {
-  "needs": "net and off-hand water bucket",
-  "how": "Alt + Use · Scoop a fish in shallow water."
+  "needs": "bug net and off-hand bucket",
+  "how": "Alt + Use · Scoop a shallow fish with its water. A water bucket also works."
  },
  "fishing.bait_bucket": {
   "needs": "fish bucket and off-hand rod",
   "how": "Alt + Use · Bait the next cast with a live fish."
  },
  "fishing.mend_nets": {
-  "needs": "damaged net and off-hand string",
-  "how": "Alt + Use · Mend your net."
+  "needs": "damaged bug net and off-hand string",
+  "how": "Alt + Use · Mend your hand net with one string."
  },
  "fishing.sounding_line": {
   "needs": "string, and a nugget or pebble for the weight",

@@ -21,7 +21,7 @@ abstract class TideBaitMixin {
     @Inject(method="<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;IIFLnet/minecraft/world/item/ItemStack;)V", at=@At("RETURN"))
     private void exile$cast(net.minecraft.world.entity.EntityType<?> type, Player owner, Level level, int luck, int speed, float charge, ItemStack rod, CallbackInfo ci) {
         if (owner instanceof ServerPlayer p) {
-            exile$live=FishingGround.takeBait(p,rod);
+            exile$live=FishingGround.arm(p,rod,(net.minecraft.world.entity.Entity)(Object)this);
         }
     }
 

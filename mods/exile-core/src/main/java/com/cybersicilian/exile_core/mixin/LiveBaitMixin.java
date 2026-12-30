@@ -22,7 +22,7 @@ abstract class LiveBaitMixin {
         if (owner instanceof ServerPlayer p) {
             ItemStack rod=p.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem
                     ? p.getMainHandItem() : p.getOffhandItem();
-            exile$live=FishingGround.takeBait(p,rod);
+            exile$live=FishingGround.arm(p,rod,(net.minecraft.world.entity.Entity)(Object)this);
         }
     }
 

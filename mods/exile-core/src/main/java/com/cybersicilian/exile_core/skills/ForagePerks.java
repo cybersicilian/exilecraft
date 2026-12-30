@@ -86,7 +86,7 @@ public final class ForagePerks {
             FORAGE_PATCH_KEY = "exile_forage_patches", GLOW_JAR_KEY = "exile_glow_jar",
             EXHIBITS_KEY = "exile_museum_exhibits";
     static final long CUTTING_COOLDOWN = 6000L, LURE_DURATION = 1200L;
-    private static final Map<Long, Long> CUT_TIMES = new HashMap<>();
+    private static final Map<ServerLevel, Map<BlockPos, Long>> CUT_TIMES = new java.util.WeakHashMap<>();
 
     private ForagePerks() {}
 
@@ -104,17 +104,6 @@ public final class ForagePerks {
     /** Tinder: whether rain leaves this player's bow drill alone. */
     public static boolean tinder(ServerPlayer p) {
         return NicheActs.real(p) && ExileSkills.has(p, TINDER);
-    }
-
-    /** Season Sense: wild plants currently thriving for this season quarter and biome temperature. */
-    public static java.util.List<String> inSeasonPlants(ServerLevel level, BlockPos at) {
-        int quarter = (int) ((level.getDayTime() / 24000L / 7L) & 3L);
-        return switch (quarter) {
-            case 0 -> java.util.List.of("oxeye_daisy", "dandelion", "fern", "sweet_berries");
-            case 1 -> java.util.List.of("cornflower", "lily_of_the_valley", "blue_orchid", "sweet_berries");
-            case 2 -> java.util.List.of("red_mushroom", "brown_mushroom", "sweet_berries", "fern");
-            default -> java.util.List.of("brown_mushroom", "spruce_sapling", "glow_lichen");
-        };
     }
 
     /** Forage Patch: how many wild forage patches {@code p} has charted on their map. */
@@ -157,7 +146,7 @@ public final class ForagePerks {
         return path.contains("tree_bark") || path.endsWith("_bark");
     }
 
-    /** Wild Cutting, Wild Fibre, Forage Patch, Season Sense, Critter Lure, Terrarium, Glowkeeper, and Collector. */
+    /** Wild Cutting, Wild Fibre, Forage Patch, Critter Lure, Terrarium, Glowkeeper, and Collector. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
@@ -251,18 +240,6 @@ public final class ForagePerks {
             }
         }
 
-        // 0b. Season Sense: crouch with empty hand on a wild plant to sense seasonal abundance and quicken in-season growth
-        if (held.isEmpty() && p.isSecondaryUseActive() && isCuttablePlant(state) && ExileSkills.has(p, SEASON_SENSE)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            String blockPath = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-            boolean thriving = inSeasonPlants(level, pos).stream().anyMatch(blockPath::contains);
-            if (thriving && state.isRandomlyTicking()) state.randomTick(level, pos, level.random);
-            Cue.burst(level, pos.getCenter().add(0, 0.25, 0), SoundEvents.AMETHYST_BLOCK_CHIME,
-                    0.5F, thriving ? 1.4F : 0.85F, thriving ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.COMPOSTER, 5);
-            return;
-        }
-
         if (held.isEmpty()) return;
 
         // 0c. Forage Patch: right-click a wild plant with a map to mark its patch and regrowth status
@@ -308,17 +285,18 @@ public final class ForagePerks {
                 && isCuttablePlant(state) && ExileSkills.has(p, WILD_CUTTING)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            long key = pos.asLong();
+            if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)) return;
             long now = level.getGameTime();
-            Long last = CUT_TIMES.get(key);
+            var times = CUT_TIMES.computeIfAbsent(level, ignored -> new HashMap<>());
+            Long last = times.get(pos);
             if (last != null && now - last < CUTTING_COOLDOWN) {
                 Cue.no(p, pos, Why.TIME);
                 return;
             }
             ItemStack cutting = state.getBlock().getCloneItemStack(level, pos, state);
             if (cutting.isEmpty()) return;
-            CUT_TIMES.put(key, now);
-            if (CUT_TIMES.size() > 512) CUT_TIMES.values().removeIf(t -> now - t >= CUTTING_COOLDOWN);
+            times.put(pos.immutable(), now);
+            if (times.size() > 512) times.values().removeIf(t -> now - t >= CUTTING_COOLDOWN);
             if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
             if (!p.getInventory().add(cutting)) p.drop(cutting, false);
             ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "cutting:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));

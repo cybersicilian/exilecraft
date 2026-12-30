@@ -88,8 +88,10 @@ public final class FieldCraft {
                 c -> c.h.is(Items.BREAD) && c.o.is(Items.BOWL) && c.p.canEat(false), c -> { c.p.getFoodData().eat(1,.4f); return c.make(new ItemStack(Items.WHEAT_SEEDS)); });
         add("firemaking.feather_stick", "stick and off-hand knife or axe", "Shave instant tinder. Use on a campfire.",
                 c -> c.h.is(Items.STICK) && (c.off(".*knife") || c.o.is(ItemTags.AXES)), c -> tinder(c,"Feather stick"));
-        add("foraging.nibble_test", "a wild plant", "Sample the plant safely.",
-                c -> c.h.is(ItemTags.FLOWERS) || c.hand(".*(mushroom|berry|berries|herb|root|fern|potato)"), c -> c.say(c.hand(".*(poison|red_mushroom|wither|belladonna).*")?"Poison":c.h.has(DataComponents.FOOD)?"Food":"Herb"));
+        add("foraging.nibble_test", "food, flower, mushroom or herb", "Test the plant or food without consuming it.",
+                WildSurvey::sample, WildSurvey::taste);
+        add("foraging.season_sense", "empty main hand", "Find harvestable wild plants nearby and follow the nearest one.",
+                c -> c.h.isEmpty(), WildSurvey::survey);
         add("foraging.bark_cup", "bark or stripped wood", "Fold a single-use cup and fill at water.",
                 c -> (c.hand(".*bark|stripped_.*") || marked(c.h,"cup")) && byWater(c), c -> {
             var out=PotionContents.createItemStack(Items.POTION,Potions.WATER);

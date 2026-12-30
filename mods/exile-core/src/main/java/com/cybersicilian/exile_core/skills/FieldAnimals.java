@@ -90,24 +90,21 @@ final class FieldAnimals {
                 llama.joinCaravan(tail); return true;
             } return false;
         });
-        add("fishing.read_the_rise", "fishing rod", "Watch the surface above feeding fish.",
+        add("fishing.read_the_rise", "fishing rod", "Watch for feeding rings before casting. Try other water if there are none.",
                 c -> c.h.getItem() instanceof FishingRodItem, FishingGround::rise);
-        add("fishing.unhook", "cast line", "Release your catch before reeling in.",
-                c -> c.p.fishing!=null, c -> { c.p.fishing.discard(); return true; });
-        add("fishing.dip_net", "net and off-hand water bucket", "Scoop a fish in shallow water.",
-                c -> c.hand(".*net") && c.mob instanceof AbstractFish && c.o.is(Items.WATER_BUCKET), FishingGround::dip);
+        add("fishing.unhook", "cast line and rod", "Release the line and recover any live bait on your rod.",
+                c -> c.p.fishing!=null, FishingGround::release);
+        add("fishing.dip_net", "bug net and off-hand bucket", "Scoop a shallow fish with its water. A water bucket also works.",
+                c -> c.h.is(CritterNet.NETS) && (c.o.is(Items.BUCKET) || c.o.is(Items.WATER_BUCKET)) && c.mob instanceof AbstractFish, FishingGround::dip);
         add("fishing.bait_bucket", "fish bucket and off-hand rod", "Bait the next cast with a live fish.",
                 c -> c.hand("(cod|salmon|tropical_fish)_bucket") && c.o.getItem() instanceof FishingRodItem, c -> {
             if(marked(c.o,"bait")) return false;
             mark(c.o,"bait",name(c.h)); return c.make(new ItemStack(Items.WATER_BUCKET));
         });
-        add("fishing.mend_nets", "damaged net and off-hand string", "Mend your net.",
-                c -> c.hand(".*net") && c.h.isDamaged() && c.o.is(Items.STRING), c -> repair(c));
-        add("foraging.cupped_hands", "empty hands", "Cup a small creature for up to a minute.",
-                c -> c.h.isEmpty() && c.o.isEmpty() && c.mob!=null && CritterNet.catchable(c.p,c.mob), c -> {
-            if(!c.mob.startRiding(c.p,true)) return false;
-            start(c.mob,"perch",1200); return true;
-        });
+        add("fishing.mend_nets", "damaged bug net and off-hand string", "Mend your hand net with one string.",
+                c -> c.h.is(CritterNet.NETS) && c.h.isDamaged() && c.o.is(Items.STRING), c -> repair(c));
+        add("foraging.cupped_hands", "empty hands", "Cup a critter. Repeat to release it early.",
+                WildSurvey::canCup, WildSurvey::cup);
         add("hunting.read_the_scat", "animal tracks", "Read nearby droppings.",
                 c -> c.block, c -> trail(c,true));
         add("hunting.mud_up", "mud", "Mask your scent until rain or a swim.",
@@ -325,6 +322,10 @@ final class FieldAnimals {
             d.remove("seated");
         }
         if(active(m,"listening")) m.getNavigation().stop();
+        if(d.contains("cupped") && (!active(m,"cupped") || !(m.getVehicle() instanceof Player))) {
+            if(m.getVehicle() instanceof Player) m.stopRiding();
+            d.remove("cupped");
+        }
         if(d.contains("perch") && !active(m,"perch")) { if(m.getVehicle() instanceof Player) m.stopRiding(); d.remove("perch"); }
         if(d.hasUUID("mother") && m.isBaby() && l.getEntity(d.getUUID("mother")) instanceof Animal mother) {
             if(m.distanceTo(mother)>3) m.getNavigation().moveTo(mother,1);

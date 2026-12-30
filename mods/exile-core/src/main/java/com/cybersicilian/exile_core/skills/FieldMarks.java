@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
-import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
@@ -9,23 +8,18 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -145,12 +139,13 @@ public final class FieldMarks extends SavedData {
                 c -> c.p.onClimbable() && c.edit(), FieldMarks::pick);
         add("fencing.chalk_sign", "chalk or white dye", "Leave a sign by the fence.",
                 c -> c.edit() && c.hand(".*chalk|white_dye") && near(c.p,Mob.class,14).stream().anyMatch(PerkAction::town), c -> place(c,"fence",1,168000));
-        add("foraging.leave_the_root", "", "Leave a root when picking a wild flower.",
-                c -> c.edit() && c.s.is(BlockTags.SMALL_FLOWERS), c -> root(c));
-        add("foraging.turn_a_stone", "a loose stone or fallen log", "Turn over the cover to flush a critter.",
-                c -> c.edit() && c.at(".*(pebble|loose_stone|log)"), c -> { if(!place(c,"turned",0,24000)) return false; return EntityType.SILVERFISH.spawn(c.l,c.b.above(),MobSpawnType.TRIGGERED)!=null; });
-        add("foraging.pitch_glue", "knife or axe", "Tap conifer bark, then return with a wooden tool.",
-                c -> c.edit() && c.at(".*(spruce|pine|fir).*log"), c -> pitch(c));
+        add("foraging.leave_the_root", "a small flower, fern or mushroom", "Pick the plant and leave its root. Keep the spot clear for two days.",
+                c -> c.edit() && WildSurvey.rooted(c.s), FieldMarks::root);
+        add("foraging.turn_a_stone", "stone, log or branch", "Search the cover for a critter and follow its trail.",
+                c -> c.edit() && (c.at(".*(pebble|loose_stone)") || c.s.is(BlockTags.LOGS)
+                        || c.s.is(TreeFellPerks.BRANCHES) || c.s.is(BlockTags.BASE_STONE_OVERWORLD)), WildSurvey::track);
+        add("foraging.pitch_glue", "knife or axe, then damaged gear", "Tap spruce, pine or fir. Return a day later with worn gear.",
+                c -> c.edit() && WildSurvey.conifer(c.s), FieldMarks::pitch);
         add("gardening.weed_mat", "sacking or wool", "Suppress weeds at a plant.",
                 c -> c.edit() && c.hand(".*(sack|wool|burlap)") && (c.s.is(BlockTags.CROPS) || c.s.is(BlockTags.FLOWERS)), c -> place(c,"mat",1,96000));
         add("gardening.stake", "stick", "Stake a flower upright.",
@@ -267,9 +262,11 @@ public final class FieldMarks extends SavedData {
     static boolean pitch(PerkAction c) {
         var m=get(c.l); var t=m.sites.get(c.b.asLong());
         if(t==null) return (c.hand(".*knife") || c.h.is(ItemTags.AXES)) && place(c,"resin",0,24000);
-        if(!markedAt(c.l,c.b,"resin") || t.getLong("end")>c.now || !c.hand("wooden_.*") || !c.h.isDamaged()) return false;
+        if(!markedAt(c.l,c.b,"resin") || !name(c.s).equals(t.getString("block"))) return false;
+        if(t.getLong("end")>c.now) return c.say("Resin needs " + ((t.getLong("end")-c.now+1199)/1200) + " more min.");
+        if(!WildSurvey.mendable(c.h)) return c.say("Resin ready for a worn bow, rod, shield or wooden tool.");
         m.sites.remove(c.b.asLong()); m.setDirty();
-        c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-12)); return true;
+        c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-Math.max(1,c.h.getMaxDamage()/4))); return true;
     }
     static boolean score(PerkAction c) {
         if (!(c.s.is(BlockTags.BASE_STONE_OVERWORLD) || c.s.is(BlockTags.STONE_BRICKS)

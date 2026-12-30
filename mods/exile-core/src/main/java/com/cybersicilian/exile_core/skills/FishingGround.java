@@ -15,6 +15,30 @@ import net.minecraft.world.level.block.Blocks;
 public final class FishingGround {
     private FishingGround() {}
 
+    private static final String LIVE = "exile_live_bait";
+
+    /** The charge travels with the cast. Only a deliberate release can return it. */
+    public static boolean arm(ServerPlayer p, ItemStack rod, net.minecraft.world.entity.Entity hook) {
+        String bait = read(rod,"bait");
+        if (!takeBait(p,rod)) return false;
+        hook.getPersistentData().putString(LIVE,bait);
+        return true;
+    }
+
+    static boolean release(PerkAction c) {
+        var hook = c.p.fishing;
+        if (hook == null || !hook.isAlive() || hook.getOwner() != c.p) return false;
+        String bait = hook.getPersistentData().getString(LIVE);
+        if (!bait.isEmpty()) {
+            ItemStack rod = c.h.getItem() instanceof FishingRodItem ? c.h : c.o;
+            if (!(rod.getItem() instanceof FishingRodItem) || marked(rod,"bait")) return false;
+            mark(rod,"bait",bait);
+            hook.getPersistentData().remove(LIVE);
+        }
+        hook.discard();
+        return true;
+    }
+
     public static boolean takeBait(ServerPlayer p, ItemStack rod) {
         if (!(rod.getItem() instanceof FishingRodItem) || !marked(rod,"bait") || !has(p,"fishing.bait_bucket"))
             return false;
@@ -54,7 +78,7 @@ public final class FishingGround {
             }
             if (++shown==6) break;
         }
-        return true;
+        return shown > 0 || c.say("No fish feeding near the surface.");
     }
 
     static boolean dip(PerkAction c) {
@@ -65,9 +89,16 @@ public final class FishingGround {
                 || c.l.getFluidState(fish.blockPosition().above()).is(FluidTags.WATER)
                 && c.l.getFluidState(fish.blockPosition().below()).is(FluidTags.WATER)) return false;
         ItemStack bucket=fish.getBucketItemStack();
-        if (bucket.isEmpty() || !c.o.is(Items.WATER_BUCKET)) return false;
+        if (bucket.isEmpty() || fish.isPassenger() || fish.isLeashed()) return false;
+        if (c.o.is(Items.BUCKET)) {
+            if (!c.l.getFluidState(fish.blockPosition()).is(net.minecraft.world.level.material.Fluids.WATER)) return false;
+        } else if (!c.o.is(Items.WATER_BUCKET)) return false;
         fish.saveToBucketTag(bucket);
-        c.p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,bucket);
+        if (c.o.getCount() == 1) c.p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,bucket);
+        else {
+            c.o.shrink(1);
+            give(c.p,bucket);
+        }
         fish.playSound(fish.getPickupSound(),1,1);
         fish.discard();
         c.h.hurtAndBreak(1,c.p,net.minecraft.world.entity.EquipmentSlot.MAINHAND);

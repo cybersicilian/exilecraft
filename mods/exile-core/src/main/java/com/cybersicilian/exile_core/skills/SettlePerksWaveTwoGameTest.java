@@ -167,8 +167,12 @@ public final class SettlePerksWaveTwoGameTest {
                 "Cauldron counts as a Milking Parlour station");
 
         // Settle Wave 5: Foraging & Logging completion helpers
-        h.assertTrue(!ForagePerks.inSeasonPlants(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2))).isEmpty(),
-                "Season Sense should report wild plants in season");
+        var berry = Blocks.SWEET_BERRY_BUSH.defaultBlockState();
+        var age = net.minecraft.world.level.block.SweetBerryBushBlock.AGE;
+        h.assertTrue(!WildSurvey.harvestable(berry.setValue(age,1))
+                        && WildSurvey.harvestable(berry.setValue(age,2))
+                        && !WildSurvey.harvestable(Blocks.STONE.defaultBlockState()),
+                "Season Sense should guide to ripe fruit and skip unripe bushes and stone");
         h.assertTrue(ForagePerks.isGlowJar(ForagePerks.makeGlowJar()), "Glowkeeper Glow Jar should carry marker");
         h.assertTrue(LoggingPerks.isCurvedBeam(LoggingPerks.makeCurvedBeam(Blocks.OAK_LOG.defaultBlockState())),
                 "Curved Timber beam should carry curved-beam marker");

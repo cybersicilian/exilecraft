@@ -345,18 +345,18 @@
   },
   "foraging": {
     "gatherer": [
-      {"id": "leave_the_root", "name": "Leave the Root", "text": "crouch as you pick a wild plant and you leave its root, so it is back in days and not seasons"},
-      {"id": "nibble_test", "name": "Nibble Test", "text": "nibble a wild plant you don't know to learn whether it is food, medicine or poison, without the sickness"},
+      {"id": "leave_the_root", "name": "Leave the Root", "text": "pick a flower, fern or mushroom and leave roots to regrow it in two days"},
+      {"id": "nibble_test", "name": "Nibble Test", "text": "test food and herbs for harmful effects, spoilage and medicinal uses without eating them"},
       "season_sense", "forage_patch", "wild_cutting", "wild_seed", "rare_find"
     ],
     "bug_catcher": [
-      {"id": "turn_a_stone", "name": "Turn a Stone", "text": "flip a loose stone or a fallen log to find the critters under it"},
-      {"id": "cupped_hands", "name": "Cupped Hands", "text": "catch a critter in your bare hands and carry it a minute without a jar"},
+      {"id": "turn_a_stone", "name": "Turn a Stone", "text": "search under cover for signs of a nearby critter you can catch"},
+      {"id": "cupped_hands", "name": "Cupped Hands", "text": "carry one small creature without a jar for up to a minute, then let it go"},
       "net_sweep", "critter_lure", "terrarium", "glowkeeper", "collector"
     ],
     "wildcrafter": [
       {"id": "bark_cup", "name": "Bark Cup", "text": "fold a strip of bark into a cup that carries one drink of water"},
-      {"id": "pitch_glue", "name": "Pitch Glue", "text": "cut a conifer's bark and come back for the resin, which mends a wooden tool a little"},
+      {"id": "pitch_glue", "name": "Pitch Glue", "text": "tap a conifer for resin to mend a quarter of a bow, rod, shield or wooden tool"},
       "bark_tan", "wild_fibre", "poultice", "tinder", "off_the_land"
     ]
   },
@@ -579,14 +579,14 @@
   "fishing": {
     "angler": [
       {"id": "read_the_rise", "name": "Read the Rise", "text": "rings on the water show where a fish is feeding before you cast"},
-      {"id": "unhook", "name": "Unhook", "text": "let a hooked fish go before you land it, and the bait stays on your hook"},
+      {"id": "unhook", "name": "Unhook", "text": "release a fish before reeling in and keep your live bait for the next cast"},
       "fly_casting", "lure_making", "trophy_mounts", "night_lines", "legend_seeker"
     ],
     "netter": [
-      {"id": "dip_net", "name": "Dip Net", "text": "scoop a single fish out of shallow water with a hand net"},
+      {"id": "dip_net", "name": "Dip Net", "text": "lift a live fish and its water into an empty bucket in one scoop"},
       {"id": "bait_bucket", "name": "Bait Bucket", "text": "keep small fish alive in a bucket and hook one on as live bait"},
       "cast_net",
-      {"id": "mend_nets", "name": "Mend Nets", "text": "mend a torn net with string instead of making a new one"},
+      {"id": "mend_nets", "name": "Mend Nets", "text": "a strand of string repairs a quarter of your hand net in the field"},
       "salvage_hook", "fish_traps", "clean_gut"
     ],
     "deepwater": [
