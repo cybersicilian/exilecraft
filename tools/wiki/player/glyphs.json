@@ -59,7 +59,7 @@
   "ars_nouveau:glyph_projectile": {"name": "Projectile", "role": "Form", "base_cost": 10, "use": "Send the next effects to the first thing a bolt hits."},
   "ars_nouveau:glyph_pull": {"name": "Pull", "role": "Effect", "base_cost": 15, "use": "Draw a creature or loose block toward you."},
   "ars_nouveau:glyph_randomize": {"name": "Randomize", "role": "Augment", "base_cost": 0, "use": "Vary a compatible effect’s choice, such as the block to place."},
-  "ars_nouveau:glyph_redstone_signal": {"name": "Redstone Signal", "role": "Effect", "base_cost": 0, "use": "Supply temporary redstone power at the target."},
+  "ars_nouveau:glyph_redstone_signal": {"name": "Redstone Signal", "role": "Effect", "base_cost": 0, "use": "Send a pulse of power to the target."},
   "ars_nouveau:glyph_rotate": {"name": "Rotate", "role": "Effect", "base_cost": 10, "use": "Turn the target clockwise."},
   "ars_nouveau:glyph_rune": {"name": "Rune", "role": "Effect", "base_cost": 30, "use": "Leave a trap that casts on contact."},
   "ars_nouveau:glyph_self": {"name": "Self", "role": "Form", "base_cost": 10, "use": "Apply the spell to yourself."},
