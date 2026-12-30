@@ -493,11 +493,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 15:42 MST** · codex-mcp-client · `h-bc9a39` — Spellbuilding #3844 now identifies all 16 filters in the player reference and shows which step Amplify changes. **Next:** Keep #3838 paired .10 acceptance with the release owner.
 - **2026-12-30 15:26 MST** · codex-mcp-client · `h-be85d5` — Verified the formerly missing lantern provider against its pin; current economy audit and manufacturing unit tests pass. **Next:** Run pinned replay in populated combined-build checkout, then complete loaded registry, Ledger and real settlement scenarios under #3798; keep #3827 open.
 - **2026-12-30 15:12 MST** · codex-mcp-client · `h-b86548` — Spellbuilding #3843 and #3844 landed on local main. **Next:** Keep both commits, Core including exile-rules, Tinkers, Progression and the seven indexed configs together. **Issues:** opened #3843, #3844; closed #3843, #3844.
 - **2026-12-30 14:37 MST** · codex-mcp-client · `h-719bde` — #3751 Nightly .9 wiki guides and item links deployed and checked on Pages. **Next:** #3751 and #3838 track migration, matched-worker #186, real terrain and legacy loot, independent chat sender, visible dialogue, and outstanding field checks.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 14:15 MST** · codex-mcp-client · `h-92ff0a` — Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. **Next:** Use the #3838 combined build for the guide’s fresh and migrated gameplay checks.
 <!-- /composite:deltas -->
 
