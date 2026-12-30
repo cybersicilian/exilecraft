@@ -145,8 +145,8 @@ public final class DistrictNetwork {
         return new Book(out);
     }
 
-    private static void paint(ServerPlayer p, Paint msg) {
-        Sessions.Session s = Sessions.get(p);
+    static void paint(ServerPlayer p, Paint msg) {
+        Sessions.Session s = Sessions.civic(p);
         if (!PostRules.civic(p, s)) return;
         DistrictKind kind = DistrictKind.of(msg.kind()).orElse(null);
         if (kind == null || Zoning.paint(p, s, kind, msg.from(), msg.to(), msg.erase()) == 0) {
@@ -157,7 +157,7 @@ public final class DistrictNetwork {
     }
 
     private static void road(ServerPlayer p, Road msg) {
-        Sessions.Session s = Sessions.get(p);
+        Sessions.Session s = Sessions.civic(p);
         if (!PostRules.civic(p, s)) return;
         if (Zoning.road(p, s, msg.points(), msg.width()) == 0) {
             Cue.no(p, msg.points().isEmpty() ? p.blockPosition() : msg.points().getLast(), Why.PLACE);
@@ -167,14 +167,14 @@ public final class DistrictNetwork {
     }
 
     private static void peg(ServerPlayer p, Peg msg) {
-        Sessions.Session s = Sessions.get(p);
+        Sessions.Session s = Sessions.civic(p);
         if (!PostRules.civic(p, s)) return;
         if (!Zoning.peg(p, s, msg.id(), msg.value())) Cue.no(p, Why.CHOOSE);
         else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
     }
 
     private static void rename(ServerPlayer p, Rename msg) {
-        Sessions.Session s = Sessions.get(p);
+        Sessions.Session s = Sessions.civic(p);
         if (!PostRules.civic(p, s)) return;
         if (!Zoning.rename(p, s, msg.id(), msg.name())) Cue.no(p, Why.CHOOSE);
         else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));

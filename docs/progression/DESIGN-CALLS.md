@@ -13,6 +13,26 @@ Shared item tags and loot lists keep their existing order. The generator updates
 references, so the legendary and trophy hooks stay in place. Run
 `python3 -B tools/progression/artefacts.py --check` and the [regression tests](../../tools/progression/test_artefacts.py).
 
+## Worker Experience (#3833)
+
+Every adult keeps one record of skills, including people in other trades. Familiarity and enthusiasm belong to
+the person. Time a paid stroke by the action being performed. Award practice on success. Protect active hands
+and promised posts when the hiring hall makes its list. An idle, released hand remains available for wages.
+
+## Founding a Town (#3833)
+
+Keep the Charter as the first local planning surface. The Command Post keeps command authority. The founder
+can reserve a street before the first resident arrives. The first four invitations cost a real bed claim
+and two meals each. Temporary beds do not grow the permanent housing count. Scarce hands split time between
+the same jobs and tools a settled town uses. Prioritizing explicit posts can leave the watch short.
+
+The Builder’s Shed opens Workshop seats. The Crew Lodge houses four. Both can use oak or birch at Act 0,
+with six later timbers following the ledger. Keep lumber, stone, fittings and spare batches on one account.
+A crew can fill a bill through ordinary recipes or the player can contribute from inventory. Hand work stays
+useful for specialized parts, exploration and tools. Keep new sites under the founder’s control until delegated.
+
+See [From a Charter to a Working Street](../plans/three-scales.md#from-a-charter-to-a-working-street).
+
 ## Citizen Construction and the Council (#3833, #3828)
 
 A character supplies or builds by hand. The town chooses who works where and what the stores

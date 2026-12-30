@@ -40,6 +40,7 @@ public final class TacticalScreen extends Screen {
 
     final BlockPos post;
     final int range;
+    final boolean planning;
     /** The town's land: orders stop at its edge, which {@link TerritoryLayer} draws. */
     final Territory land;
     final List<PathfinderMob> inSight = new ArrayList<>();
@@ -75,20 +76,27 @@ public final class TacticalScreen extends Screen {
     @Nullable private Component toast;
     private long toastAt;
 
-    private TacticalScreen(BlockPos post, int range, Territory land) {
+    private TacticalScreen(BlockPos post, int range, Territory land, boolean planning) {
         super(Component.translatable("screen.exile_command.tactical"));
         this.post = post;
         this.range = range;
         this.land = land;
+        this.planning = planning;
     }
 
     public static void open(BlockPos post, int range, Territory land) {
+        open(post, range, land, false);
+    }
+
+    public static void open(BlockPos post, int range, Territory land, boolean planning) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         TacticalView.begin(post, range, mc.player.getYRot());
         FogOfWar.begin(post, range);
         TerritoryLayer.begin(land);
-        mc.setScreen(new TacticalScreen(post, range, land));
+        var screen = new TacticalScreen(post, range, land, planning);
+        mc.setScreen(screen);
+        if (planning) screen.townPage.camp();
     }
 
     public static void closeFromServer() {
@@ -175,10 +183,12 @@ public final class TacticalScreen extends Screen {
             }
             Draw.healthBar(g, width, height, e, at.add(0, e.getBbHeight() + 0.4, 0));
         }
-        DefenceLayer.render(g, width, height);
+        if (!planning) DefenceLayer.render(g, width, height);
         TownLayer.render(g, width, height);
-        watch.render(g, font, mouseX, mouseY);
-        drawAlerts(g, mc);
+        if (!planning) {
+            watch.render(g, font, mouseX, mouseY);
+            drawAlerts(g, mc);
+        }
         if (mark != null) {
             long age = Util.getMillis() - markAt;
             if (age < 1000) Draw.ring(g, width, height, mark, 0.4 + age / 1000.0 * 0.6, markColor);
@@ -194,7 +204,8 @@ public final class TacticalScreen extends Screen {
         input.draw.frame(g);   // a drawn formation's ghost and snap (#2366)
         Draw.compass(g, font, width, TacticalView.yaw);
         boolean notice = toast != null && Util.getMillis() - toastAt < 2400;
-        if (!notice) g.drawString(font, Component.translatable("screen.exile_command.selected", selected.size(), inSight.size()), 6, 22, 0xFFFFFFFF);
+        if (!notice) g.drawString(font, planning ? CampTab.text("controls")
+                : Component.translatable("screen.exile_command.selected", selected.size(), inSight.size()), 6, 22, 0xFFFFFFFF);
         if (input.armed != null) {
             g.drawCenteredString(font, Component.translatable("screen.exile_command.armed", Component.translatable(input.armed.langKey())),
                     width / 2, height / 2 + 12, 0xFFFFD27F);
@@ -203,9 +214,11 @@ public final class TacticalScreen extends Screen {
         plans.render(g, font, mouseX, mouseY);
         stamps.render(g, font, mouseX, mouseY);
         districts.render(g, font, mouseX, mouseY);
-        roster.render(g, font, mouseX, mouseY);
-        prep.render(g, font, mouseX, mouseY);
-        card.render(g, font, mouseX, mouseY);
+        if (!planning) {
+            roster.render(g, font, mouseX, mouseY);
+            prep.render(g, font, mouseX, mouseY);
+            card.render(g, font, mouseX, mouseY);
+        }
         layers.render(g, font, mouseX, mouseY);
         trade.render(g, font, mouseX, mouseY);
         townPage.render(g, font, mouseX, mouseY);
@@ -216,6 +229,10 @@ public final class TacticalScreen extends Screen {
         int mark = width - 12, foot = height - 14;   // the keys wait on the mark's hover
         g.drawString(font, "?", mark, foot, 0xFFDDDDDD);
         if (mouseX >= mark - 6 && mouseY >= foot - 6) {
+            if (planning) {
+                g.renderTooltip(font, font.split(CampTab.text("help"), 224), mouseX, mouseY);
+                return;
+            }
             List<FormattedCharSequence> help = new ArrayList<>(font.split(Component.translatable("screen.exile_command.help"), 220));
             help.addAll(font.split(Component.translatable("screen.exile_command.help2"), 220));
             help.addAll(font.split(Component.translatable("screen.exile_command.help_draw"), 220));
@@ -319,6 +336,12 @@ public final class TacticalScreen extends Screen {
     @Override
     public boolean mouseClicked(double x, double y, int button) {
         if (search() != null) search().blur();
+        if (planning) {
+            panelPress = townPage.click(x, y, button) || layers.click(x, y, button)
+                    || stamps.click(x, y, button) || districts.click(x, y, button);
+            if (!panelPress && button != 0) input.clicked(x, y, button);
+            return true;
+        }
         panelPress = townPage.click(x, y, button) || trade.click(x, y, button) || roster.click(x, y, button) || prep.click(x, y, button) || layers.click(x, y, button) || watch.click(x, y, button)
                 || plans.click(x, y, button) || stamps.click(x, y, button) || districts.click(x, y, button) || card.click(x, y, button);
         if (!panelPress) input.clicked(x, y, button);
@@ -333,7 +356,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double x, double y, int button) {
-        if (!plans.released(x, y, button) && !stamps.released(x, y, button) && !districts.released(x, y, button) && !panelPress) input.released(x, y, button);
+        if (!plans.released(x, y, button) && !stamps.released(x, y, button) && !districts.released(x, y, button) && !panelPress && !planning) input.released(x, y, button);
         panelPress = false;
         return true;
     }
@@ -350,9 +373,27 @@ public final class TacticalScreen extends Screen {
     }
 
     @Override
+    public void mouseMoved(double x, double y) {
+        townPage.camp.pointer();
+        super.mouseMoved(x, y);
+    }
+
+    @Override
+    public boolean keyReleased(int key, int scan, int modifiers) {
+        townPage.camp.released(key);
+        WorksTab.released(key);
+        return super.keyReleased(key, scan, modifiers);
+    }
+
+    @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
         var search = search();
         if (search != null && !roster.typing() && search.key(key, hasControlDown())) return true;
+        if (planning) {
+            if (townPage.key(key) || stamps.key(key) || districts.key(key)) return true;
+            if (key == GLFW.GLFW_KEY_T || key == GLFW.GLFW_KEY_Y) return input.key(key);
+            return super.keyPressed(key, scan, modifiers);
+        }
         return roster.key(key) || townPage.key(key) || trade.key(key) || prep.key(key) || watch.key(key) || card.key(key) || stamps.key(key) || plans.key(key) || districts.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
     }
 

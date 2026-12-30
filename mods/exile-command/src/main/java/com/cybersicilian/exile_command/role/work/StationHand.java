@@ -148,8 +148,7 @@ public final class StationHand extends Work {
         Vec3 c = Vec3.atCenterOf(at);
         mob.getLookControl().setLookAt(c.x, c.y, c.z);
         if (--wait > 0) return true;
-        Optional<String> trade = commons() ? CommonsRoles.tradeSkill(mob) : Optional.empty();
-        Optional<CoreWork.Turn> turn = CoreWork.step(level, at, mob, trade,
+        Optional<CoreWork.Turn> turn = CoreWork.step(level, at, mob,
                 skill -> commons() ? CommonsRoles.level(level, mob, skill) : 1);
         if (turn.isEmpty()) {
             if (mine) {

@@ -209,9 +209,25 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(match);
     }
 
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> MODIFIABLE =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("tconstruct", "modifiable"));
+
+    /** Tinkers keeps a broken tool at one displayed use. Its action hook consults the actual head. */
+    static boolean usable(ItemStack tool, DistrictKind kind) {
+        if (tool.isEmpty() || com.cybersicilian.exile_command.compat.CoreWork.broken(tool)
+                || tool.isDamageableItem() && tool.getDamageValue() >= tool.getMaxDamage()) return false;
+        if (!tool.is(MODIFIABLE)) return true;
+        return switch (kind) {
+            case WOODLOT -> tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.AXE_DIG);
+            case MINE -> tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.PICKAXE_DIG);
+            case FIELD -> tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.HOE_DIG);
+            default -> true;
+        };
+    }
+
     /** The tool a goal wants: its category when it names one, else the district kind's own tag. */
     static Predicate<ItemStack> tool(WorkGoal goal, DistrictKind kind) {
-        return goal.tool().flatMap(TOOLS::category).<Predicate<ItemStack>>map(c -> s -> c.rank(m -> matches(s, m)).isPresent())
+        return goal.tool().flatMap(TOOLS::category).<Predicate<ItemStack>>map(c -> s -> c.rank(m -> matches(s, m)).isPresent() && usable(s, kind))
                 .orElseGet(() -> DistrictHand.tool(kind));
     }
 
@@ -222,7 +238,7 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         List<Predicate<ItemStack>> out = new ArrayList<>();
         for (int rank : c.get().ranksBestFirst()) {
             List<ToolCategory.Entry> at = c.get().at(rank);
-            out.add(s -> at.stream().anyMatch(e -> matches(s, e.match())));
+            out.add(s -> at.stream().anyMatch(e -> matches(s, e.match())) && usable(s, kind));
         }
         return out;
     }

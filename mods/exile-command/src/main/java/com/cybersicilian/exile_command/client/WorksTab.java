@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.command.BuildQueue;
 import com.cybersicilian.exile_command.net.BuildNetwork;
 import com.cybersicilian.exile_command.net.BuildNetwork.Row;
 import com.cybersicilian.exile_command.net.BuildNetwork.Site;
+import com.cybersicilian.exile_command.net.BuildNetwork.Delivery;
+import com.cybersicilian.exile_command.role.growth.MaterialDelivery;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -31,10 +33,46 @@ public final class WorksTab {
     private static String inspecting = "";
     private static BuildNetwork.Order pendingErase;
     private static long eraseUntil;
+    private static final int GIVE = 226;
+    private static Delivery pendingGift;
+    private static long giftUntil;
+    private static boolean enterHeld;
+
+    static void released(int key) {
+        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) enterHeld = false;
+    }
+
+    private static Delivery offer(Line line) {
+        if (line.need() == null) return null;
+        return MaterialDelivery.quote(Minecraft.getInstance().player, book, line.work().site(), line.need()).orElse(null);
+    }
+
+    private static boolean reviewing(Delivery gift) {
+        return gift != null && net.minecraft.Util.getMillis() < giftUntil && gift.equals(pendingGift);
+    }
+
+    private static void give(TownPage page, Line line, boolean confirm) {
+        Delivery gift = offer(line);
+        boolean reviewed = reviewing(gift);
+        cancelErase();
+        if (gift == null) return;
+        var mc = Minecraft.getInstance();
+        if (reviewed && confirm) {
+            if (mc.getConnection() != null) PacketDistributor.sendToServer(gift);
+            return;
+        }
+        pendingGift = gift;
+        giftUntil = net.minecraft.Util.getMillis() + 6500L;
+        Component notice = text("gift", gift.quantity(), stack(line.need().item()).getHoverName());
+        page.notice(notice);
+        mc.getNarrator().sayNow(notice);
+    }
 
     static boolean cancelErase() {
         boolean active = pendingErase != null && net.minecraft.Util.getMillis() < eraseUntil;
+        active |= pendingGift != null && net.minecraft.Util.getMillis() < giftUntil;
         pendingErase = null;
+        pendingGift = null;
         return active;
     }
 
@@ -65,6 +103,8 @@ public final class WorksTab {
             lostSelection = false;
             reveal = true;
         }
+        String previous = focus >= 0 && focus < lines.size() && lines.get(focus).need() != null
+                && lines.get(focus).work().site().key().equals(selected) ? lines.get(focus).need().item() : "";
         book = msg;
         if (pendingErase != null && msg.rows().stream().noneMatch(r -> confirming(r.site()))) cancelErase();
         if (msg.townId().equals(inspectTown) && !inspecting.isEmpty()) {
@@ -77,6 +117,16 @@ public final class WorksTab {
             }
         }
         rebuild();
+        if (!previous.isEmpty()) {
+            for (int i = 0; i < lines.size(); i++) {
+                var row = lines.get(i);
+                if (row.need() != null && row.work().site().key().equals(selected) && previous.equals(row.need().item())) {
+                    focus = i;
+                    break;
+                }
+            }
+        }
+        if (pendingGift != null && (lines.isEmpty() || !reviewing(offer(lines.get(focus))))) cancelErase();
         if (!msg.note().isEmpty() || msg.feedback() != BuildNetwork.Feedback.NONE) {
             news = msg;
             reveal = true;
@@ -103,6 +153,7 @@ public final class WorksTab {
 
     static void end() {
         cancelErase();
+        enterHeld = false;
         book = BuildNetwork.Works.NONE;
         lines = List.of();
         news = null;
@@ -144,11 +195,13 @@ public final class WorksTab {
     }
 
     private void page(int dir) {
+        cancelErase();
         int at = book.first() + dir * BuildNetwork.MAX_ROWS;
         if (at >= 0 && at < book.total()) send(BuildNetwork.Order.read(book, at));
     }
 
     void header(TownPage page, int x) {
+        cancelErase();
         if (x < 56) page.build();
         else if (x < 145) page.builders();
         else if (x >= PAGE) page(x < PAGE + 25 ? -1 : 1);
@@ -156,12 +209,16 @@ public final class WorksTab {
     }
 
     void click(TownPage page, int at, int x) {
-        if (at < 0 || at >= lines.size() || lines.get(at).need() != null) return;
+        if (at < 0 || at >= lines.size()) return;
         focus = at;
         var line = lines.get(at);
         Site site = line.work().site();
         selected = site.key();
         lostSelection = false;
+        if (line.need() != null) {
+            give(page, line, x >= GIVE);
+            return;
+        }
         boolean confirm = confirming(site);
         cancelErase();
         if (x >= PRIORITY) {
@@ -209,6 +266,7 @@ public final class WorksTab {
             lostSelection = false;
             selected = lines.get(focus).work().site().key();
             reveal = true;
+            readMaterial(lines.get(focus));
             return true;
         }
         int x = switch (key) {
@@ -219,6 +277,10 @@ public final class WorksTab {
             default -> -1;
         };
         if (x < 0) return false;
+        if (x == 0) {
+            if (enterHeld) return true;
+            enterHeld = true;
+        }
         // If a completed site vanished or a different page arrived, focus the row before changing its orders.
         if (focus < scroll || focus >= scroll + visible || x >= PRIORITY && lostSelection) {
             lostSelection = false;
@@ -228,6 +290,10 @@ public final class WorksTab {
             return true;
         }
         int at = focus;
+        if (x == 0 && lines.get(at).need() != null) {
+            click(page, at, GIVE);
+            return true;
+        }
         while (at > 0 && lines.get(at).need() != null) at--;
         Site target = lines.get(at).work().site();
         if (key == GLFW.GLFW_KEY_X) {
@@ -244,7 +310,7 @@ public final class WorksTab {
         if (s.mode() == BuildQueue.Mode.PAUSED) return "paused";
         if (s.phase() == BuildNetwork.Phase.UNAVAILABLE || s.phase() == BuildNetwork.Phase.UNLOADED)
             return s.phase().name().toLowerCase(Locale.ROOT);
-        if (s.hands() == 0 && book.builders() == 0) {
+        if (s.hands() == 0 && book.builders() + book.crew() == 0) {
             if (book.helpers() == 0) return "crew";
             if (s.mode() != BuildQueue.Mode.FIRST) return "call";
         }
@@ -262,15 +328,16 @@ public final class WorksTab {
         int mx = mouseX - cx, my = mouseY - y;
         boolean inside = mx >= 0 && mx < w;
         fit(g, f, text("add"), cx + 3, y + 4, 51, GOLD);
-        fit(g, f, text("builders", book.builders(), book.helpers()), cx + 59, y + 4, 81, book.builders() == 0 ? WARN : GOLD);
+        fit(g, f, text("builders", book.builders() + book.crew(), book.helpers()), cx + 59, y + 4, 81,
+                book.builders() + book.crew() == 0 ? WARN : GOLD);
         fit(g, f, text("sites", book.total(), book.craftsfolk()), cx + 147, y + 4, 98, DIM);
-        g.drawCenteredString(f, "‹", cx + PAGE + 11, y + 4, book.first() == 0 ? DIM : GOLD);
-        g.drawCenteredString(f, "›", cx + PAGE + 36, y + 4, book.first() + book.rows().size() < book.total() ? GOLD : DIM);
+        if (book.first() > 0) g.drawCenteredString(f, "‹", cx + PAGE + 11, y + 4, GOLD);
+        if (book.first() + book.rows().size() < book.total()) g.drawCenteredString(f, "›", cx + PAGE + 36, y + 4, GOLD);
         List<Component> tip = new ArrayList<>();
         if (inside && my >= 0 && my < h) {
             if (mx < 56) tip.add(text("build_help"));
             else if (mx < 145) {
-                tip.add(text("party", book.builders(), book.helpers()));
+                tip.add(text("party", book.builders(), book.crew(), book.helpers()));
                 tip.add(text("volunteers"));
                 tip.add(text("crew_help"));
             }
@@ -285,8 +352,9 @@ public final class WorksTab {
             boolean hover = inside && mouseY >= ry && mouseY < ry + h;
             if (hover || i == focus) g.fill(cx, ry, cx + w, ry + h - 1, FOCUS);
             else if (l.need() == null) g.fill(cx, ry, cx + w, ry + h - 1, WORK);
+            if (i == focus) g.fill(cx, ry, cx + 2, ry + h - 1, GOLD);
             if (l.need() == null) project(g, f, cx, ry, l.work(), mx, hover ? tip : null);
-            else material(g, f, cx, ry, w, l.need(), hover ? tip : null);
+            else material(g, f, cx, ry, w, l, hover ? tip : null);
         }
         if (!tip.isEmpty()) g.renderComponentTooltip(f, tip, mouseX, mouseY);
     }
@@ -332,20 +400,61 @@ public final class WorksTab {
         }
     }
 
-    private static void material(GuiGraphics g, Font f, int x, int y, int w, BuildNetwork.Need n, List<Component> tip) {
+    private static void readMaterial(Line line) {
+        var need = line.need();
+        if (need == null) return;
+        var announcement = Component.empty().append(stack(need.item()).getHoverName()).append(". ")
+                .append(text("free", need.have(), need.need()));
+        var detail = new ArrayList<Component>();
+        batch(need, detail);
+        for (var part : detail) announcement.append(". ").append(part);
+        Minecraft.getInstance().getNarrator().sayNow(announcement);
+    }
+
+    private static void batch(BuildNetwork.Need need, List<Component> tip) {
+        if (!need.makes() || need.have() >= need.need()) return;
+        for (var batch : book.batches()) {
+            if (!batch.product().equals(need.item())) continue;
+            tip.add(text("batch", batch.gives()));
+            for (var part : batch.parts()) {
+                var input = stack(part.item());
+                var title = input.isEmpty() ? Component.literal(part.item()) : input.getHoverName();
+                tip.add(text(part.makes() ? "make_part" : "part", title, part.have(), part.need()));
+            }
+            return;
+        }
+    }
+
+    private static void material(GuiGraphics g, Font f, int x, int y, int w, Line line, List<Component> tip) {
+        BuildNetwork.Need n = line.need();
+        Delivery gift = offer(line);
         g.fill(x, y + 15, x + w, y + 16, LINE);
         ItemStack stack = stack(n.item());
         if (!stack.isEmpty()) DefenceIcons.small(g, stack, x + 9, y + 4);
         var title = stack.isEmpty() ? Component.literal(n.item()) : stack.getHoverName();
         boolean enough = n.have() >= n.need();
         fit(g, f, title, x + 22, y + 4, 129, enough ? DIM : TEXT);
-        int mark = enough ? GOOD : n.makes() && book.craftsfolk() > 0 ? GOLD : BAD;
-        fit(g, f, text("free", n.have(), n.need()), x + 155, y + 4, 118, mark);
-        g.drawCenteredString(f, enough ? "✔" : n.makes() ? "+" : "!", x + 285, y + 4, mark);
+        int mark = enough ? GOOD : n.makes() && (book.crewCrafts() || book.craftsfolk() > 0) ? GOLD : BAD;
+        if (gift != null) {
+            fit(g, f, Component.literal(n.have() + " / " + n.need()), x + 155, y + 4, GIVE - 158, mark);
+            boolean confirm = reviewing(gift);
+            g.fill(x + GIVE, y + 1, x + w - 2, y + 15, HEAD);
+            fit(g, f, text(confirm ? "give_check" : "give", gift.quantity()), x + GIVE + 3, y + 4,
+                    w - GIVE - 7, confirm ? WARN : GOLD);
+        } else {
+            fit(g, f, text("free", n.have(), n.need()), x + 155, y + 4, 118, mark);
+            g.drawCenteredString(f, enough ? "✔" : n.makes() ? "+" : "!", x + 285, y + 4, mark);
+        }
         if (tip != null) {
             tip.add(title);
             tip.add(Component.translatable(enough ? "works.exile_command.covered" : !n.makes() ? "works.exile_command.bring"
-                    : book.craftsfolk() > 0 ? "works.exile_command.made" : "works.exile_command.no_craftsfolk", n.need() - n.have()));
+                    : book.crewCrafts() ? "works.exile_command.crew_craft" : book.craftsfolk() > 0
+                    ? "works.exile_command.made" : "works.exile_command.no_craftsfolk", n.need() - n.have()));
+            if (gift != null) {
+                tip.add(text("gift", gift.quantity(), title));
+                tip.add(text("give_tip"));
+            }
+            batch(n, tip);
             tip.add(text("allocated"));
         }
     }

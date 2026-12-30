@@ -1,0 +1,195 @@
+package com.cybersicilian.exile_command.role.work;
+
+import com.cybersicilian.exile.rules.district.DistrictKind;
+import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsRoles;
+import com.cybersicilian.exile_command.compat.CoreWork;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_command.compat.CoreStores;
+import com.cybersicilian.exile_command.role.PlanBook;
+import com.cybersicilian.exile_command.role.RoleGoal;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** A transient goal may disappear during reload. Only the saved tools and the real load should come back. */
+@GameTestHolder(ExileCommand.MODID)
+@PrefixGameTestTemplate(false)
+public final class FoundingCargoGameTest {
+    private FoundingCargoGameTest() {}
+
+    @GameTest(template = "field", batch = "founding_paths")
+    public static void haulersAndBuildersLeaveOccupiedCellsOpen(GameTestHelper h) {
+        var level = h.getLevel();
+        var corner = new BlockPos(3, 11, 3);
+        for (BlockPos p : BlockPos.betweenClosed(corner.below(), corner.offset(5, -1, 2))) h.setBlock(p, Blocks.STONE);
+        h.assertTrue(CoreStores.ropeYard(level, h.absolutePos(corner), 1, 1), "one-cell yard missing");
+        var cell = corner.offset(1, 0, 1);
+        var bin = h.absolutePos(cell);
+        var load = new ItemStack(Items.COBBLESTONE);
+        var passer = h.spawn(EntityType.COW, cell);
+        passer.setNoAi(true);
+        h.assertTrue(CoreStores.deposit(level, bin, 0, load, true).getCount() == 1
+                && CoreStores.deposit(level, bin, 0, load, false).getCount() == 1 && level.isEmptyBlock(bin),
+                "a hauler blocked a passerby");
+        passer.discard();
+        h.assertTrue(CoreStores.deposit(level, bin, 0, load, false).isEmpty(), "yard still blocked");
+        var wall = cell.east(3);
+        var at = h.absolutePos(wall);
+        var plans = PlanBook.get(level);
+        h.assertTrue(plans.planPiece(level, at, Blocks.COBBLESTONE.defaultBlockState()), "wall missing");
+        var worker = h.spawn(EntityType.COW, cell.east(2));
+        worker.setNoAi(true);
+        var mason = new Mender(worker);
+        try {
+            h.assertTrue(mason.find() && mason.tick() && worker.getMainHandItem().is(Items.COBBLESTONE), "no load");
+            var visitor = h.spawn(EntityType.COW, wall);
+            h.assertTrue(!mason.tick() && level.isEmptyBlock(at) && plans.at(at).isPresent(),
+                    "a late arrival was walled in or the plan was lost");
+            mason.stop();
+            visitor.discard();
+            h.assertTrue(level.getBlockState(bin).is(Blocks.COBBLESTONE), "the interrupted load was lost");
+            mason = new Mender(worker);
+            h.assertTrue(mason.find() && mason.tick(), "a clear plan could not resume");
+            mason.tick();
+            h.assertTrue(level.getBlockState(at).is(Blocks.COBBLESTONE) && plans.at(at).isEmpty()
+                    && level.isEmptyBlock(bin), "wall was not built exactly once");
+            h.succeed();
+        } finally {
+            mason.stop();
+            worker.discard();
+            plans.clear(at);
+        }
+    }
+
+    @GameTest(template = "field", batch = "founding_yards")
+    public static void aFreshYardHasRoomForSeveralCuts(GameTestHelper h) {
+        var level = h.getLevel();
+        var corner = new BlockPos(3, 11, 3);
+        for (var p : BlockPos.betweenClosed(corner.below(), corner.offset(5, -1, 5))) h.setBlock(p, Blocks.STONE);
+        h.assertTrue(CoreStores.ropeYard(level, h.absolutePos(corner), 4, 1), "missing yard");
+        var yard = h.absolutePos(corner.offset(2, 0, 2));
+        BlockPos face = corner.below(2);
+        h.setBlock(face, Blocks.STONE);
+        h.setBlock(face.below(), Blocks.AIR);
+        h.assertTrue(!Mining.safeFace(level, h.absolutePos(face)), "cut opened a shaft");
+        h.setBlock(face.below(), Blocks.STONE);
+        h.setBlock(face.west(), Blocks.WATER);
+        h.assertTrue(!Mining.safeFace(level, h.absolutePos(face)), "cut opened a spring");
+        h.setBlock(face.west(), Blocks.STONE);
+        h.assertTrue(Mining.safeFace(level, h.absolutePos(face)), "dry cut was refused");
+        var soil = new ItemStack(Items.DIRT, 25);
+        var stone = new ItemStack(Items.COBBLESTONE, 32);
+        h.assertTrue(CoreStores.deposit(level, yard, 2, soil, true).isEmpty()
+                && CoreStores.publicStock(level, yard, 2).isEmpty(), "preview changed the yard");
+        h.assertTrue(CoreStores.deposit(level, yard, 2, soil, false).isEmpty()
+                && CoreStores.deposit(level, yard, 2, stone, false).isEmpty(), "soil crowded out stone");
+        var stores = ExileServices.stockpiles();
+        stores.setStockpileOwner(level, yard, UUID.randomUUID());
+        try {
+            h.assertTrue(!CoreStores.publicPile(level, yard)
+                    && CoreStores.publicStock(level, yard, 2).isEmpty()
+                    && CoreStores.deposit(level, yard, 2, soil, false).getCount() == 25
+                    && DistrictStock.supplies(level, yard, 2, s -> s.is(Items.DIRT), 25, true).isEmpty(),
+                    "a private pile was treated as communal");
+        } finally {
+            stores.setStockpileOwner(level, yard, null);
+        }
+        h.assertTrue(CoreStores.takePublic(level, yard, 2, s -> s.is(Items.COBBLESTONE), 32, false).getCount() == 32
+                && CoreStores.takePublic(level, yard, 2, s -> s.is(Items.DIRT), 25, false).getCount() == 25
+                && CoreStores.publicStock(level, yard, 2).isEmpty(), "the loads changed size");
+        h.succeed();
+    }
+
+    @GameTest(template = "field", batch = "founding_relay")
+    public static void aFieldHandsGrainToAHauler(GameTestHelper h) {
+        var level = h.getLevel();
+        var base = new BlockPos(9, 11, 5);
+        for (var p : BlockPos.betweenClosed(base.offset(-4, -1, -3), base.offset(4, -1, 6))) h.setBlock(p, Blocks.STONE);
+        var hall = h.absolutePos(base);
+        h.setBlock(base.west(), Blocks.BARREL);
+        h.setBlock(base.south(2), CoreWork.crate(false).orElseThrow());
+        var out = hall.south(2);
+        var data = SettlementData.get(level.getServer());
+        var town = data.found(level, hall, "Harvest");
+        var home = new CommonsRoles.Home(town.settlement.id, hall);
+        Cow cow = h.spawn(EntityType.COW, base.south());
+        cow.setNoAi(true);
+        var hauler = new Hauler(cow);
+        try {
+            h.assertTrue(town.districts.paint(DistrictKind.FIELD, out.getX() - 2, out.getZ(), out.getX() + 2,
+                    out.getZ() + 3, (x, z) -> true, hall.getX(), hall.getZ()).isPresent(), "no field");
+            var load = new Harvest(home, java.util.Optional.of(out));
+            load.collect(level, out, new ItemStack(Items.WHEAT, 5));
+            h.assertTrue(load.handoff(level, true) == 5 && load.pack.isEmpty(), "the field kept its crop");
+            h.assertTrue(hauler.findHarvest(home) && hauler.tick() && cow.getMainHandItem().is(Items.WHEAT)
+                    && CoreWork.takeOut(level, out).isEmpty(), "no physical pickup");
+            h.assertTrue(!hauler.tick(), "delivery did not finish");
+            var barrel = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(hall.west());
+            h.assertTrue(WorkLoad.cargo(cow).isEmpty(), "received goods still in the worker's pack");
+            hauler.stop();
+            h.assertTrue(barrel.countItem(Items.WHEAT) == 5 && !WorkLoad.recorded(cow),
+                    "delivery failed or doubled. Stored " + barrel.countItem(Items.WHEAT));
+            h.succeed();
+        } finally {
+            hauler.stop();
+            cow.discard();
+            data.forget(town.settlement.id);
+        }
+    }
+
+    @GameTest(template = "field", batch = "founding_cargo")
+    public static void recoverToolsAndBundlesOnce(GameTestHelper h) {
+        var original = h.spawn(EntityType.COW, new BlockPos(6, 3, 5));
+        var home = UUID.randomUUID();
+        var pick = new ItemStack(Items.IRON_PICKAXE);
+        pick.setDamageValue(27);
+        original.setItemSlot(EquipmentSlot.MAINHAND, pick);
+        WorkLoad.record(original, new ItemStack(Items.STICK), List.of(new ItemStack(Items.COBBLESTONE, 17)), true, home);
+        var saved = original.saveWithoutId(new CompoundTag());
+        saved.remove("UUID"); // fresh identity in this test level
+        original.discard();
+        var mob = EntityType.COW.create(h.getLevel());
+        mob.load(saved);
+        h.assertTrue(WorkLoad.recorded(mob) && mob.getMainHandItem().getDamageValue() == 27, "missing saved receipt or tool");
+        h.assertTrue(h.getLevel().addFreshEntity(mob), "rejoin failed");
+        RoleGoal.onJoin(new EntityJoinLevelEvent(mob, h.getLevel(), true));
+        h.assertTrue(WorkLoad.recorded(mob), "join must defer drops until the first goal check");
+        var issued = mob.getMainHandItem().copy();
+        h.runAfterDelay(8, () -> recovered(h, mob, home, issued));
+    }
+
+    private static void recovered(GameTestHelper h, Cow mob, UUID home, ItemStack issued) {
+        h.assertTrue(!WorkLoad.recorded(mob), "first goal check did not recover the bundle");
+        WorkLoad.recover(mob);
+        h.assertTrue(!WorkLoad.recorded(mob) && mob.getMainHandItem().is(Items.STICK), "original hand not restored");
+        mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BIRCH_LOG)); // the display is not an extra log
+        WorkLoad.record(mob, ItemStack.EMPTY, List.of(new ItemStack(Items.BIRCH_LOG, 6)), false, home);
+        WorkLoad.recover(mob);
+        WorkLoad.recover(mob);
+        var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(3),
+                e -> e.getPersistentData().hasUUID(WorkLoad.TOWN) && home.equals(e.getPersistentData().getUUID(WorkLoad.TOWN)));
+        h.assertTrue(drops.stream().allMatch(e -> e.lifespan - e.getAge() > 24_000), "a load would vanish before relief");
+        var returned = drops.stream().map(ItemEntity::getItem).toList();
+        h.assertTrue(mob.getMainHandItem().isEmpty() && returned.size() == 3
+                && returned.stream().anyMatch(s -> ItemStack.matches(issued, s) && s.getDamageValue() == 27)
+                && returned.stream().anyMatch(s -> s.is(Items.COBBLESTONE) && s.getCount() == 17)
+                && returned.stream().anyMatch(s -> s.is(Items.BIRCH_LOG) && s.getCount() == 6),
+                "the recovered tools or bundles differ " + returned);
+        h.succeed();
+    }
+}

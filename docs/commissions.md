@@ -76,12 +76,15 @@ by filling the town's stores; the notice board still posts the same lacks as ask
 Mason, smith, toolsmith, armorer, weaponsmith, glassblower, tailor, fletcher, dyer and bookbinder are craftsfolk
 (`BuildCrafts.CRAFTSFOLK`; the work goal `make_building_goods`, which the Jobs tab can stop). When a work lacks
 something the game's crafting or stonecutting recipes can make from the stores, a craftsperson takes the batch
-(`BuildCrafts.claim`, up to eight recipes' worth, one step deep: planks for the stairs the bill asks for), and acts it
+(`BuildCrafts.claim`, up to eight recipes’ worth, with two intermediate steps for planks, sticks and finally torches), and acts it
 out (`role/work/BenchCraft`): they take the stock from the stores, carry it to a station of their own trade, work it
 there stroke by stroke, and carry the goods back to the stores. With no free station they work beside the stores at
 half the pace. So the keeper supplies logs, stone and sand, and the planks, stairs, doors, panes and chairs are made in
-town. Builders raise the walls and gatherers bring raw stock; neither crafts. A town with no craftsfolk makes nothing
-and the bill stands as written. The choice of what to make is the pure rule `Commission.craft`.
+town. These are distinct jobs. In an active [founding camp](plans/three-scales.md#from-a-charter-to-a-working-street),
+available hands can rotate through them before the first Workshop opens. An invited Builder can still help supply
+a site. The first safe recipe payable from actual stock wins. Both routes use `Commission.craft` and consume real ingredients. A batch of intermediate planks goes back
+to physical stock. A completed fitting can cover a construction bill, with paid surplus kept for the next site.
+A founder can also give ordinary pieces directly against a shortage in Works. A preview changes no inventory.
 
 ## A commissioned building is its trade's work room
 

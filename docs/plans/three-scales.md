@@ -7,8 +7,8 @@ A diplomatic decision can take a season.
 
 This is the implementation guide for [#3828](https://github.com/cybersicilian/exilecraft/issues/3828)
 and [#3833](https://github.com/cybersicilian/exilecraft/issues/3833). Run live checks with
-matched post-cut mods, rules and simulation provider. The pinned Nightly .9 source at
-`79f66405c` predates this work. Keep the installed instance and its saves intact.
+matched post-cut mods, rules and simulation provider. The published Nightly .9 source
+at `357e5c966f` predates this work. Keep the installed instance and its saves intact.
 
 ## First-Person Play
 
@@ -29,14 +29,109 @@ proceeds, and an unsold stack can be taken back.
 - `ChainReadout` separates a household result from a shift estimate, reserve and stock on hand.
   A shipment in transit remains outside the warehouse. Only a recent report can describe it.
 
+## From a Charter to a Working Street
+
+You can lay out a neighborhood before inviting anyone. Leave later lots as drafts and
+open just the work you want supplied. A resident follows the work from tree to yard
+to building, then takes a permanent job when the town recognizes the room.
+
+### Start With One Citizen
+
+1. **Set the Charter.** Use five paper around a book with three planks across the
+   bottom. Place the Charter more than 192 blocks from another town center. Leave standing room around it.
+   Use it normally for the Town Book. Crouch and use it with an empty main hand to
+   open **Camp**. The founder and authorized house officers can plan locally, within
+   sight and at most 48 blocks from the Charter.
+2. **Choose ground.** Leave a flat, clear, dry 6 × 6 for a public Stockpile. Keep the
+   two blocks above its floor clear, including the rope border. In Camp select
+   **Woodlot** and mark mature trees and grass. Select **Open Pit** on stone near coal. Keep the
+   southeast approach clear. The test settlement used an 11 × 11 first cut.
+   Leave walking space between the beds, the tool chest, the yard and the sites.
+3. **Place the first order.** Pick **Builder’s Shed** in Camp or press **N** for
+   Build. Use **[** and **]** to choose local timber, **R** to turn the door and a
+   ground click to place. Drag to repeat a plan up to eight times per row. Hold
+   **Shift** on release to draft. A rejected row reserves nothing. In **O → Works**,
+   select the first draft and press **P** to start it. **I** sets Build First.
+4. **Equip the camp.** Put a working axe and pickaxe in an accessible public chest
+   or barrel within eight blocks of the Charter, or in a toolbox on the appropriate
+   district. With the pack’s fibre drops, grass in the Woodlot supplies cordage.
+   The worker makes sticks from planks and can dig coal from the marked pit for
+   lighting. If the site lacks those resources, supply string and coal in the barrel.
+   Leave extra trees for fittings and carry replacement tools if yours are worn.
+5. **Invite a hand.** Place a spare bed within 12 blocks. Keep your own respawn bed.
+   Carry two plain meals together, such as bread. In Camp select **Invite**, check the
+   terms and confirm. Each invitation reserves one bed and spends two meals. The first
+   opens a Builder post if that trade is open and lacks a post. There are at most four
+   founding invitations, limited by existing population. Recalling the crew does not
+   refund invitations.
+6. **Follow the worker.** Pick a visible resident in Camp to find them. Compare
+   people in **Jobs → Skills** and reserve their future trade. On shift the
+   hand hauls, fills paid gaps, crafts and gathers. A chalked Out crate lets one worker
+   leave goods for another. Without one the cutter or miner can walk the load home.
+   Stay near enough to keep the work and town survey loaded. Workers sleep and resume.
+7. **Open the workplace.** A complete, enclosed and lit shed surveys as a Joinery
+   with Workshop seats. The open Builder post can then fill. Check **O → Rooms** and
+   **O → Jobs**. A trade may also need a district, equipment or a working station.
+   Invite more hands to share the load. Build a Crew Lodge for permanent housing.
+
+### What the First Buildings Cost
+
+| Plan | Footprint | Structural bill | Other pieces | Result |
+| --- | --- | --- | --- | --- |
+| Builder’s Shed | 5 × 5 | 49 matching logs, 47 cobblestone | One door, one Workbench, one torch | A Workshop for the first Builder |
+| Crew Lodge | 7 × 6 | 72 matching logs, 76 cobblestone | One door, four white beds, one torch | A Bunkroom with four indoor beds |
+
+These are placed pieces. Turning logs into boards, doors and workbenches uses more wood.
+Oak and birch start at Act 0. Six more timbers unlock at Act 1. A saved site keeps its
+timber. Review a shortage before opening the next street.
+
+### Run a Four-Person Neighborhood
+
+Start with four free camp beds, eight bread, a working pickaxe, two axes, two string,
+a stick, coal and a hoe for the field. Plan two oak sheds, a Crew Lodge and a Farmhouse. The Farmhouse
+requires its own unlocked plan. Open one post each for Builder, Woodcutter, Miner
+and Farmer. Count the Builder post from the first invitation. In the tested street,
+supply **four white beds, four glass panes, two hay bales and one oak crate** against
+the bills. The four new beds go inside the lodge. Existing outdoor beds stay in use
+until residents move indoors.
+
+The four sites together call for 195 logs and 205 cobblestone in their structures.
+Plan a larger forest for boards and joinery. In the test the first pit ran out with
+40 cobblestone still due. Widening the mark to fresh stone restarted supply. The
+crew made the planks, slabs, stairs, doors, torches, workbenches and composter.
+All four jobs filled and the residents released the outdoor beds. A Farmer also
+needs working ground to produce food. Mark a Field, put seed in season on the
+plot and provide a working hoe.
+
+### When Work Stops
+
+| What You See | What to Do |
+| --- | --- |
+| A draft is quiet | Select it in Works and press P. Clear new obstructions and try again if the survey fails. |
+| Supply an axe or pickaxe | Replace worn tools in public storage. A district toolbox must be accessible on site. |
+| No matching trees | Mark mature trees of the exact requested species. A different wood cannot pay that line. |
+| No usable cut | Extend the pit onto fresh stone or start a second one. Check access and protected land. |
+| No public yard | Mark clear ground, clear the obstruction or repair a yard. A barrel alone cannot hold bulk building blocks. |
+| A fitting is missing | Expand the bill. Give ingredients to the stores or select the shortage and choose Give, then Confirm. Escape cancels. |
+| Hands are idle | Check time of day, task switches, jobs, alarms and explicit assignments. Start the Work Crew again if recalled. |
+| A building stands empty | Check the room survey, posted count, available adults, equipment and district. Complete the roof, light and entrance. |
+| The watch is short | Decide which posts matter first. While the founding crew is active, explicit posts can keep the fourth hand off automatic guard duty. |
+
+Use **Recall** to end shared shifts while keeping the residents. **Delegate** lets the
+town start future sites on its own. Current sites keep their orders. New player Charters
+start with the player choosing sites. Existing towns keep their policy.
+
 ## City Planning
 
-Use the Command Post in its own enclosed room in town. Its configured minimum elevation
+The Charter opens the civic tools. For full military orders and trade, use a Command
+Post in its own enclosed room in town. Its configured minimum elevation
 defaults to 12 blocks over the median on the 16-block ring. A rejected post shows its survey.
 Inside the overhead view the following controls apply.
 
 | Entry | Interaction | Result |
 | --- | --- | --- |
+| Crouch and use the Charter | Leave the main hand empty. Use Up, Down and Enter on the Camp page. | Open Camp directly. Press R to refresh or pick a district, a resident or the next plan. |
+| O · Camp | Select Invite to check the cost, then Confirm to pay. Recall or restart the crew. | See arrivals, temporary duties, tools, remaining shortages and the town watch. |
 | N · Build | Pick a building. R turns the entrance. Click for one or drag a row. | One to eight footprints separated by two blocks. Release to propose the whole street. Hold Shift on release to reserve drafts. The brush stays ready. |
 | O · Works · Drafts | Press P or select ▶ to start one lot. X or × asks to erase a draft. Enter or ✔ confirms. Escape keeps it. | A draft reserves land only. Starting it surveys the site again. Once started, a project can be paused and resumed. |
 | N · Site Markers | With the brush down, select a visible project. | Works opens at that site. Expand the bill or find it again with F. |
@@ -44,6 +139,7 @@ Inside the overhead view the following controls apply.
 | K · Districts | Drag areas, Shift-drag to erase, or click a route and finish it with Enter. | Zone land and connect the street. A road requires its own order and work. |
 | C · Walls | Use outside Build. | Draw wall and defense pieces. |
 | O · Works | Up or Down selects, Enter opens a bill, brackets turn pages, I sets Build First, P holds or resumes, B opens Builder in Jobs. | Site urgency affects the next job a free hand seeks. A hold removes that claim from the next bill. |
+| O · Works · Materials | Open the bill with Enter. Select a missing line. Enter reviews a gift and a second press confirms it. | The server recomputes what is missing, what you can give, and your authority. Escape cancels. |
 | O · Jobs | Select a trade with the arrows. Use + or − for posts and X to close or reopen a trade. Follow ! or press Enter to plan a missing room or district. | A post makes a job available. A resident still needs the workplace, equipment and time to take it. |
 | O · Goods | Select a row for Trade or Next for the constraint. Enter follows Next. | Follow a missing input, job, room or physical station. Escape returns to the good. |
 | M · Trade | Use Cover or Enter to protect a shift. Use + or − for 16. Hold Shift for all or clear. | Apply the export floor to every road. Stock still has to arrive by ordinary means. Outside this view M opens the Atlas by default. |
@@ -119,6 +215,13 @@ a matching record and a missed result. Silence never signs or resends an order.
 Use `python3 -B tools/command/stamp_blueprints.py --check-rooms` to compare the generated
 plans, acts, fittings, room types and beds with the written templates. The offline room
 classifier is a fast check. In game, inspect the actual completed rooms after a survey.
+
+Start with `CharterDeskGameTest` for the survival entrance, signed commands and a stale
+invitation. `FoundingGameTest` covers field work, real crews, one person making the
+first fittings, public storage and the four-site neighborhood. `FoundingCargoGameTest`
+covers obstruction and recovery, including a serialized load. The calendar case
+uses the ordinary town survey and holds the surrounding ground loaded. The other
+cases hold working hours open to isolate the construction path.
 
 For the next combined run see `StampGameTest`, `TradePostGameTest`, `ManufacturingGameTest`
 and `RealmOrdersGameTest`. Follow a single street through the survival test in #3833,

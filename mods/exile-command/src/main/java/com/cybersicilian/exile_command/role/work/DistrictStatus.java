@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.compat.CoreWork;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,9 +25,28 @@ import net.neoforged.neoforge.items.IItemHandler;
 public final class DistrictStatus {
     private DistrictStatus() {}
 
+    /** Report a failed search the worker already made. Opening a panel must not scan all the trees or pit steps. */
+    private static final Map<Districts.District, Long> EMPTY = new java.util.WeakHashMap<>();
+
+    static void looked(ServerLevel level, Districts.District d, boolean found) {
+        if (found) EMPTY.remove(d);
+        else EMPTY.put(d, level.getGameTime());
+    }
+
+    public static boolean empty(ServerLevel level, Districts.District d) {
+        Long at = EMPTY.get(d);
+        return at != null && at <= level.getGameTime() && level.getGameTime() - at < 2L * DistrictHand.RESCAN;
+    }
+
     /** The row's live columns; {@code tool} is an item id ("" for none), {@code wear} the tool's durability left, 0-100. */
     public record Status(int workers, String tool, int wear, long yield, List<String> lacks) {
         public static final Status NONE = new Status(0, "", 0, 0, List.of());
+    }
+
+    public static Optional<ItemStack> sharedTool(ServerLevel level, BlockPos hall, DistrictKind kind) {
+        if (!Harvest.shares(kind)) return Optional.empty();
+        var stack = com.cybersicilian.exile_command.compat.CoreStores.borrow(level, hall, CrewSupply.STORES, DistrictHand.tool(kind), true);
+        return stack.isEmpty() ? Optional.empty() : Optional.of(stack);
     }
 
     public static Status of(ServerLevel level, BlockPos hall, Districts.District d) {
@@ -34,13 +54,16 @@ public final class DistrictStatus {
         int[] m = d.cells.middle();
         if (craft == null || !level.shouldTickBlocksAt(new BlockPos(m[0], 0, m[1]))) return Status.NONE;
         long[] today = DistrictYields.today(level, hall, d);
-        ItemStack tool = DistrictStock.find(level, d, craft.tool()).map(p -> stack(level, p, craft)).orElse(ItemStack.EMPTY);
+        boolean camp = com.cybersicilian.exile_command.compat.CommonsRoles.townCenter(level, hall).isPresent()
+                && com.cybersicilian.exile_command.compat.CommonsBuilding.crewing(level, hall)
+                && Harvest.shares(d.kind);
+        ItemStack tool = DistrictStock.find(level, d, craft.tool(), camp).map(p -> stack(level, p, craft)).orElse(ItemStack.EMPTY);
+        if (tool.isEmpty() && camp) tool = sharedTool(level, hall, d.kind).orElse(ItemStack.EMPTY);
         List<String> lacks = new ArrayList<>();
         if (tool.isEmpty() && today[0] == 0) lacks.add("no_tool." + d.kind.id());   // a hand at work carries it
-        if (CoreWork.loaded() && inCrate(level, d).isEmpty()) lacks.add("no_in_crate");
+        if (!camp && CoreWork.loaded() && inCrate(level, d).isEmpty()) lacks.add("no_in_crate");
         if (d.kind == DistrictKind.MINE && com.cybersicilian.exile_command.compat.RampsCompat.loaded()
-                && com.cybersicilian.exile_command.compat.CoreStores.locate(level, hall, Hauler.STORES,
-                        st -> st.is(net.minecraft.tags.ItemTags.STAIRS)).isEmpty()) {
+                && !DistrictStock.stairs(level, hall)) {
             lacks.add("no_stairs");      // the ramp falls back to plain steps (#2466)
         }
         if (d.kind == DistrictKind.FIELD) {

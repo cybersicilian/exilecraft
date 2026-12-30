@@ -250,7 +250,8 @@ public final class TownRooms {
             BlockPos bed = bedOf(level, person);
             int b = bed == null ? -1 : find(bedrooms, bed);
             if (b < 0) {
-                if (bed == null && person.post == null && level.getEntity(person.id) instanceof TownspersonEntity) {
+                if ((bed == null && person.post == null && level.getEntity(person.id) instanceof TownspersonEntity)
+                        || (bed != null && town.settlement.crew.arrivals().contains(person.id))) {
                     person.housed = false;   // here, and no bed of their own
                     person.homeValue = 0;
                 } else unplaced.add(person);
@@ -279,7 +280,13 @@ public final class TownRooms {
                     places > 0, owner[i]));
         }
         // A town that takes nobody in (Settlement.SHUT: one that fell, #2328) offers no bedroom, whatever stands.
-        town.settlement.freeBedrooms = com.cybersicilian.exile_commons.town.Settlement.SHUT.test(town.settlement) ? 0 : free;
+        town.settlement.freeBedrooms = com.cybersicilian.exile_commons.town.Settlement.SHUT.test(town.settlement)
+                ? 0 : town.settlement.crew.vacancies(town.settlement, free);
+        // A standing order can precede the room. Staff it only after a complete, successful survey.
+        if (town.settlement.crew.active() && !town.settlement.jobs.isEmpty()) {
+            town.settlement.restaff(DailyTick.professions);
+            DailyTick.dress(level, town);
+        }
         ownWorkrooms(town, placed, bedrooms);
         int beds = bedrooms.stream().mapToInt(Bedroom::beds).sum();
         int idle = (int) town.settlement.people.stream().filter(p -> p.post == null).count();

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.work.WorkerSkills;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -27,6 +28,7 @@ public final class Townsperson {
     }
     /** Serialised {@code TownVoice.Voice} profile (temperament, register, talkativeness, idioms; #2278); empty until drawn. */
     public String voice = "";
+    public final WorkerSkills skills;
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
     /** What they remember of haggling with each customer (#2280): today's talk and counter, an offence still sour. */
@@ -74,6 +76,7 @@ public final class Townsperson {
 
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);
+        this.skills = WorkerSkills.of(id);
         this.specialist = specialist;
         this.needs.weights = Needs.weightsOf.apply(specialist);
     }
@@ -109,6 +112,11 @@ public final class Townsperson {
 
     public int level(String skill) {
         return Profession.levelForXp(skillXp.getOrDefault(skill, 0L));
+    }
+
+    /** Real work, separate from exact XP grants (such as teaching up to a level). */
+    public void practice(String skill, long xp) {
+        if (xp > 0 && skill != null && !skill.isBlank()) addXp(skill, xp * skills.learning(skill));
     }
 
     public void addXp(String skill, long xp) {

@@ -39,6 +39,16 @@ public final class Districts {
         int[] plan = new int[0];
         /** The kind's setting, as its row's peg sets it (#2466): a woodlot's sapling, a field's seed, a pit's depth; "" for the default. */
         String peg = "";
+        private final List<WoodlotPlan.Cut> cuts = new ArrayList<>();
+
+        public List<WoodlotPlan.Cut> cuts() { return List.copyOf(cuts); }
+
+        /** Replace the remaining logs for one surveyed trunk. Empty means finished. */
+        public void cut(WoodlotPlan.Cut cut) {
+            if (kind != DistrictKind.WOODLOT) return;
+            cuts.removeIf(old -> old.stump() == cut.stump());
+            if (cut.valid() && cuts.size() < 32) cuts.add(cut);
+        }
 
         District(int id, DistrictKind kind, String name, Cells cells, int width) {
             this.id = id;
@@ -129,6 +139,7 @@ public final class Districts {
         for (int i = 1; i < same.size(); i++) {   // one painted box joins the districts it touches
             District other = same.get(i);
             other.cells.forEach(into.cells::add);
+            other.cuts.forEach(into::cut);
             list.remove(other);
         }
         for (int[] c : free) into.cells.add(c[0], c[1]);

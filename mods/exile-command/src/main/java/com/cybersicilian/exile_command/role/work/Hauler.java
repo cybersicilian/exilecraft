@@ -8,11 +8,8 @@ import com.cybersicilian.exile_command.compat.CoreWork;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -46,8 +43,16 @@ public final class Hauler extends Work {
     public static final int NEAR_STORES = 4;
     public static final String UNSTORED = "exile_command.unstored";
     /** Items and crates another hauler is already on its way to. */
-    private static final Set<UUID> CLAIMED = new HashSet<>();
-    private static final Set<BlockPos> CLAIMED_CRATES = new HashSet<>();
+    /** A vanished hauler cannot keep a crate or bundle reserved across a reload or in a different dimension. */
+    private static final java.util.Map<Hauler, Boolean> CLAIMED = new java.util.WeakHashMap<>();
+
+    private boolean taken(@Nullable ItemEntity loose, @Nullable BlockPos box) {
+        for (var hand : CLAIMED.keySet()) {
+            if (hand == this || hand.mob.level() != mob.level() || !hand.mob.isAlive() || hand.mob.isRemoved()) continue;
+            if (loose != null && hand.target == loose || box != null && box.equals(hand.crate)) return true;
+        }
+        return false;
+    }
     /**
      * Fed turrets' crates whose rounds only the crate itself held among the stores (it stands in their reach), by the
      * game time to try again: a trip there would carry its own rounds round in a circle.
@@ -68,9 +73,44 @@ public final class Hauler extends Work {
     @Nullable private BlockPos feedTurret;
     /** What the hauler carries, a stack a kind (#2824); empty between trips. */
     private final List<ItemStack> carried = new ArrayList<>();
+    @Nullable private CommonsRoles.Home harvest;
+    private long retry;
+    @Nullable private CrewDepot.Stop destination;
 
     public Hauler(PathfinderMob mob) {
         super(mob);
+    }
+
+    /** Only this town's interrupted loads and outputs in its marked districts. Never a player's dropped item. */
+    boolean findHarvest(CommonsRoles.Home home) {
+        ServerLevel level = (ServerLevel) mob.level();
+        if (level.getGameTime() < retry || !level.hasChunkAt(home.hall())) return false;
+        var around = new net.minecraft.world.phys.AABB(home.hall()).inflate(HaulBoard.REACH);
+        var loose = level.getEntitiesOfClass(ItemEntity.class, around,
+                e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !taken(e, null)
+                        && e.getPersistentData().hasUUID(WorkLoad.TOWN)
+                        && home.town().equals(e.getPersistentData().getUUID(WorkLoad.TOWN)));
+        loose.sort(Comparator.comparingDouble(mob::distanceToSqr));
+        for (var e : loose) {
+            if (!fits(level, home, e.getItem())) continue;
+            trip = Trip.LOOSE;
+            target = e;
+            CLAIMED.put(this, true);
+            harvest = home;
+            return true;
+        }
+        if (CoreWork.loaded()) for (CoreWork.Crate c : HaulBoard.of(level, home.hall()).crates(home.hall(), HaulBoard.REACH)) {
+            if (!c.out() || !c.holds() || !level.hasChunkAt(c.pos()) || taken(null, c.pos())) continue;
+            if (!Harvest.output(level, home, c.pos())) continue;
+            harvest = home;
+            return claim(Trip.EMPTY, c.pos(), List.of());
+        }
+        retry = level.getGameTime() + 40;
+        return false;
+    }
+
+    private static boolean fits(ServerLevel level, CommonsRoles.Home home, ItemStack stack) {
+        return CrewDepot.route(level, home, stack).isPresent();
     }
 
     @Override
@@ -84,13 +124,13 @@ public final class Hauler extends Work {
             if (duty == Alarm.Duty.CRATES_ONLY) return false;
         }
         Optional<ItemEntity> nearest = level.getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(RANGE),
-                        e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !CLAIMED.contains(e.getUUID())
+                        e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !taken(e, null)
                                 && !e.getPersistentData().getBoolean(UNSTORED) && inTown(level, e.blockPosition()))
                 .stream().min(Comparator.comparingDouble(mob::distanceToSqr));
         if (nearest.isPresent()) {
             trip = Trip.LOOSE;
             target = nearest.get();
-            CLAIMED.add(target.getUUID());
+            CLAIMED.put(this, true);
             return true;
         }
         return duty == Alarm.Duty.USUAL && crates && findCrate(level);
@@ -107,7 +147,7 @@ public final class Hauler extends Work {
         SELF_FED.values().removeIf(t -> t <= now);
         HaulBoard board = HaulBoard.of(level, drop);
         for (CoreTurrets.Feed f : board.feeds(mob.blockPosition(), CRATES)) {
-            if (CLAIMED_CRATES.contains(f.crate()) || SELF_FED.containsKey(f.crate()) || !inTown(level, f.crate())) continue;
+            if (taken(null, f.crate()) || SELF_FED.containsKey(f.crate()) || !inTown(level, f.crate())) continue;
             if (!board.rounds(f)) continue;
             feedTurret = f.turret();
             return claim(Trip.FEED, f.crate(), List.of(new CoreWork.Want(f.wants(), ItemStack.EMPTY, f.missing())));
@@ -115,7 +155,7 @@ public final class Hauler extends Work {
         CoreWork.Crate stock = null, wantAt = null;
         List<CoreWork.Want> wants = new ArrayList<>();
         for (CoreWork.Crate c : board.crates(mob.blockPosition(), CRATES)) {
-            if (CLAIMED_CRATES.contains(c.pos()) || !inTown(level, c.pos())) continue;
+            if (taken(null, c.pos()) || !inTown(level, c.pos())) continue;
             if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), List.of());
             if (c.out()) continue;
             if (wantAt == null) {   // what the station's next step is short of comes before its lid sample (#2809)
@@ -138,7 +178,7 @@ public final class Hauler extends Work {
         trip = t;
         crate = at;
         wanted = List.copyOf(what);
-        CLAIMED_CRATES.add(at);
+        CLAIMED.put(this, true);
         return true;
     }
 
@@ -188,16 +228,20 @@ public final class Hauler extends Work {
         ServerLevel level = (ServerLevel) mob.level();
         switch (trip) {
             case LOOSE -> {
-                if (target == null || !target.isAlive()) return false;
-                if (!walk(target.blockPosition(), 1.6)) return true;
+                if (target == null || !target.isAlive() || target.isRemoved()) return false;
+                if (!walk(target.blockPosition(), 1.6)) return !lost();
+                if (harvest != null && (!target.getPersistentData().hasUUID(WorkLoad.TOWN)
+                        || !harvest.town().equals(target.getPersistentData().getUUID(WorkLoad.TOWN))
+                        || !fits(level, harvest, target.getItem()))) return false;
                 carried.add(target.getItem().copy());
-                CLAIMED.remove(target.getUUID());
+                CLAIMED.remove(this);
                 target.discard();
                 target = null;
             }
             case EMPTY -> {
-                if (crate == null) return false;
-                if (!walk(crate, 2.0)) return true;
+                if (crate == null || !level.hasChunkAt(crate)) return false;
+                if (!walk(crate, 2.0)) return !lost();
+                if (harvest != null && !Harvest.output(level, harvest, crate)) return false;
                 ItemStack out = CoreWork.takeOut(level, crate);
                 if (!out.isEmpty()) carried.add(out);
             }
@@ -226,6 +270,7 @@ public final class Hauler extends Work {
         HaulBoard.strike(level, dropOff());
         if (carried.isEmpty()) return false;
         hold(carried.get(0).copyWithCount(1));
+        receipt(carried, false, harvest == null ? null : harvest.town());
         return true;
     }
 
@@ -235,13 +280,28 @@ public final class Hauler extends Work {
      */
     private boolean deliver() {
         ServerLevel level = (ServerLevel) mob.level();
+        int accepted = carried.stream().mapToInt(ItemStack::getCount).sum();
         if (carried.size() > 1 && level.getGameTime() % SHOW_EACH == 0) {
             hold(carried.get((int) (level.getGameTime() / SHOW_EACH % carried.size())).copyWithCount(1));
         }
-        if (trip == Trip.STOCK && crate != null) {
+        if (harvest != null) {
+            if (destination == null) destination = CrewDepot.route(level, harvest, carried.getFirst()).orElse(null);
+            if (destination == null || !destination.ready(level)) return false;
+            if (!walk(destination.at(), destination.reach())) return !lost();
+            for (var stack : carried) {
+                var rest = destination.put(level, stack, false);
+                accepted -= rest.getCount();
+                if (!rest.isEmpty()) {
+                    WorkLoad.putDown(mob, rest, harvest.town());
+                    retry = level.getGameTime() + 200;
+                }
+            }
+            CrewSupply.changed(level, harvest.town());
+        } else if (trip == Trip.STOCK && crate != null) {
             if (!walk(crate, 2.0)) return true;
             for (ItemStack stack : carried) {
                 ItemStack rest = CoreWork.fill(level, crate, stack);
+                accepted -= rest.getCount();
                 if (!rest.isEmpty()) mob.spawnAtLocation(rest);   // the crate is full or gone: it is hauled home again
             }
         } else if (trip == Trip.FEED && crate != null) {
@@ -249,6 +309,7 @@ public final class Hauler extends Work {
             for (ItemStack stack : carried) {
                 ItemStack rest = CoreStores.feed(level, crate, stack);
                 if (!rest.isEmpty()) rest = CoreStores.put(level, crate, STORES, rest);
+                accepted -= rest.getCount();
                 if (!rest.isEmpty()) setDown(rest);
             }
         } else {
@@ -261,12 +322,15 @@ public final class Hauler extends Work {
                 // Fill the stores at the drop-off before more distant ones.
                 if (!rest.isEmpty()) rest = CoreStores.put(level, drop, NEAR_STORES, rest);
                 if (!rest.isEmpty()) rest = CoreStores.put(level, home, STORES, rest);
+                accepted -= rest.getCount();
                 if (!rest.isEmpty()) setDown(rest);
             }
         }
+        delivered(level, accepted);
         carried.clear();
         HaulBoard.strike(level, dropOff());
         hold(ItemStack.EMPTY);
+        receipt(carried, false, null);
         release();
         return false;
     }
@@ -294,21 +358,22 @@ public final class Hauler extends Work {
     }
 
     private void release() {
-        if (target != null) CLAIMED.remove(target.getUUID());
-        if (crate != null) CLAIMED_CRATES.remove(crate);
+        CLAIMED.remove(this);
         target = null;
         crate = null;
         wanted = List.of();
         feedTurret = null;
+        harvest = null;
+        destination = null;
     }
 
     @Override
     public void stop() {
         super.stop();
-        release();
-        // Called off on the way (an alarm, a walk given up): the stores may well take it, so it lies unmarked to be fetched.
-        carried.forEach(mob::spawnAtLocation);
+        for (var stack : carried) WorkLoad.putDown(mob, stack, harvest == null ? null : harvest.town());
         carried.clear();
+        if (harvest != null) retry = mob.level().getGameTime() + 40;
+        release();
     }
 
     @Override

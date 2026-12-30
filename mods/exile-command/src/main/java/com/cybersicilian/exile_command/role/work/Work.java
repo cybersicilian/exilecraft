@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.work.WorkerSkills;
 import com.cybersicilian.exile.rules.work.goal.Stuck;
+import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -31,6 +34,7 @@ public abstract class Work {
     /** What the unit held before the work put something in its hand, given back when the work ends. */
     private ItemStack before = ItemStack.EMPTY;
     private boolean holding;
+    private boolean recorded, loaded;
     /** The stuck watch on the walk (#2508, after Millénaire's stuck delay and recovery). */
     private final Stuck stuck = new Stuck(com.cybersicilian.exile.rules.work.goal.WorkGoal.STUCK_TICKS);
     /** Set when the walk gave up on {@link #walkingTo}: the target is out of reach. */
@@ -56,6 +60,10 @@ public abstract class Work {
         stuck.reset();
         lost = false;
         mob.getNavigation().stop();
+        if (recorded) {
+            WorkLoad.clear(mob);
+            recorded = loaded = false;
+        }
         if (holding) mob.setItemSlot(EquipmentSlot.MAINHAND, before);
         before = ItemStack.EMPTY;
         holding = false;
@@ -70,6 +78,27 @@ public abstract class Work {
         if (!holding) before = mob.getItemBySlot(EquipmentSlot.MAINHAND);
         holding = true;
         mob.setItemSlot(EquipmentSlot.MAINHAND, stack);
+    }
+
+    /** Record actual goods separately from the single item displayed, and a borrowed tool at its live durability. */
+    protected final void receipt(List<ItemStack> cargo, boolean borrowed, @javax.annotation.Nullable java.util.UUID town) {
+        recorded = true;
+        loaded = cargo.stream().anyMatch(stack -> !stack.isEmpty());
+        WorkLoad.record(mob, holding ? before : null, cargo, borrowed, town);
+    }
+
+    protected final boolean resident() {
+        return net.neoforged.fml.ModList.get().isLoaded("exile_commons") && CommonsRoles.isTownsperson(mob);
+    }
+
+    /** Only accepted goods earn practice. Empty returns, refunds and dropped loads earn none. */
+    protected final void delivered(ServerLevel level, int count) {
+        if (count > 0 && resident()) CommonsRoles.train(level, mob, "agility", 3 + Math.min(8, count / 4));
+    }
+
+    private double walkSpeed() {
+        if (!loaded || !resident() || !(mob.level() instanceof ServerLevel level)) return 0.9;
+        return 0.9 * WorkerSkills.carryFactor(CommonsRoles.level(level, mob, "agility"));
     }
 
     public abstract Task task();
@@ -137,7 +166,7 @@ public abstract class Work {
             // A leg that got somewhere is followed by the next at once; one that didn't waits longer each time.
             if (mob.position().distanceToSqr(searchedFrom) > 4) searches = 0;
             searchedFrom = mob.position();
-            mob.getNavigation().moveTo(c.x, c.y, c.z, 0.9);
+            mob.getNavigation().moveTo(c.x, c.y, c.z, walkSpeed());
             repath = searches == 0 ? 1 : Math.min(LONGEST_WAIT, 5 << Math.min(searches, 3));
             searches++;
         }

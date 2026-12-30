@@ -15,6 +15,7 @@ import com.cybersicilian.exile_command.role.work.Mender;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -86,16 +87,19 @@ public final class WorksBook {
 
     public static BuildNetwork.Works of(ServerLevel level, Optional<CommonsTowns.View> town, String note, String kind,
                                         String trade, boolean sign, int start, Feedback feedback, String focus) {
-        if (town.isEmpty()) return new BuildNetwork.Works(false, note, kind, trade, 0, 0, 0, false,
-                BuildNetwork.Works.NONE.townId(), 0, 0, feedback, List.of());
+        if (town.isEmpty()) return new BuildNetwork.Works(false, note, kind, trade, 0, 0, 0, 0, false, false,
+                BuildNetwork.Works.NONE.townId(), 0, 0, feedback, List.of(), List.of());
         var view = town.get();
         int crafts = CommonsJobs.count(level, view.hall(), BuildCrafts.CRAFTSFOLK);
         int hands = CommonsBuilding.builders(level, view);
-        int helpers = CommonsBuilding.helpers(level, view.id()).size();
+        var shift = CommonsBuilding.shift(level, view.id());
         var t = TownBuilds.get(level).existing(view.id()).orElse(null);
-        if (t == null || t.works.isEmpty()) return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, helpers,
-                sign, view.id(), 0, 0, feedback, List.of());
-        var stock = new BuildQueue.Stock<>(TownGrowth.stores(level, t, view.hall()));
+        if (t == null || t.works.isEmpty()) return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, shift.extra(),
+                shift.hands(), shift.crafts(), sign, view.id(), 0, 0, feedback, List.of(), List.of());
+        var physical = TownGrowth.physicalStores(level, t, view.hall());
+        var combined = new java.util.HashMap<>(physical);
+        t.supply.includeIn(combined);
+        var stock = new BuildQueue.Stock<>(combined);
         var kept = TownTemplates.get(level);
         var plans = PlanBook.get(level);
         List<BuildNetwork.Row> rows = new ArrayList<>();
@@ -122,7 +126,32 @@ public final class WorksBook {
             rows.add(new BuildNetwork.Row(site.blueprint.toString(), kept.kind(site.blueprint), done, detail,
                     List.copyOf(needs.subList(0, needs.size() - omitted))));
         }
-        return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, helpers, sign, view.id(), first, queue.size(), feedback, rows);
+        return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, shift.extra(), shift.hands(),
+                shift.crafts(), sign, view.id(), first, queue.size(), feedback, rows, batches(level, rows, physical));
+    }
+
+    /** Use the bench's actual input choice. The same item on several sites needs one example on this page. */
+    private static List<BuildNetwork.Batch> batches(ServerLevel level, List<BuildNetwork.Row> rows,
+                                                     Map<ResourceLocation, Long> physical) {
+        List<BuildNetwork.Batch> batches = new ArrayList<>();
+        var products = rows.stream().flatMap(row -> row.needs().stream())
+                .filter(Need::makes).map(Need::item).distinct().limit(BuildNetwork.MAX_BATCHES);
+        products.forEach(id -> {
+            var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+            BuildCrafts.plain(level, item, physical).filter(r -> r.inputs().size() <= BuildNetwork.MAX_PARTS)
+                    .ifPresent(recipe -> {
+                        List<Need> inputs = new ArrayList<>();
+                        for (var in : recipe.inputs().entrySet()) {
+                            var key = ResourceLocation.parse(in.getKey());
+                            int have = (int) Math.min(in.getValue(), physical.getOrDefault(key, 0L));
+                            boolean makes = have < in.getValue() && BuildCrafts.makeable(level, BuiltInRegistries.ITEM.get(key));
+                            inputs.add(new Need(in.getKey(), in.getValue(), have, makes));
+                        }
+                        inputs.sort(Comparator.comparingInt((Need n) -> n.have() - n.need()).thenComparing(Need::item));
+                        batches.add(new BuildNetwork.Batch(id, recipe.gives(), inputs));
+                    });
+        });
+        return List.copyOf(batches);
     }
 
     private static List<Need> bill(ServerLevel level, BuildQueue.Stock<ResourceLocation> stock, TownBuilds.Work work,

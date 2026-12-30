@@ -73,6 +73,18 @@ woodcutter cuts is now the player's.
 
 ## 5. Who works it, with what
 
+**Founding Crew.** A [Charter](three-scales.md#from-a-charter-to-a-working-street) can open the local planner.
+Mark a Stockpile, Woodlot and Open Pit before hiring. Active hands can use an on-site tool or borrow one from
+public storage within eight blocks of the Charter. They carry actual drops and may hand them to a chalked Out
+crate on the town’s working ground. No input crate is required for that first axe or pick. Check Camp for
+tool availability, matching timber, remaining stone and a usable yard. A narrow first face reaches stone
+under soil sooner. Keep a stepped exit clear. For lighting, include coal in the marked ground. For bench
+cordage, include grass in the Woodlot. Bulk loads fill new stacks to the configured pile size. When no bay can take another 32 cobblestone, the
+crew ropes another bay. Leave a one-block aisle between 6 × 6 squares. The town prefers marked ground,
+then vacant ground clear of sites, homes and other districts. A directed camp can open up to five bays.
+Unloaded land waits. A marked district
+never pays the construction bill by itself.
+
 - **The trade's own people.** Woodcutters work woodlots, farmers fields, miners pits, herders pastures, builders and
   masons roads, residential and commercial building. In the work phase a townsperson whose trade has a district in town
   goes to the nearest one with work, instead of their trade's abstract output (§1). Duty and the watch come first, as now.

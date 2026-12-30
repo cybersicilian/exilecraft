@@ -78,6 +78,12 @@ public final class CommonsRoles {
         return profession(mob).map(DailyTick.professions::get).map(Profession::skill);
     }
 
+    /** Use the work's trade definition even for a volunteer who has no profession. */
+    public static String workSkill(String trade, String fallback) {
+        Profession job = DailyTick.professions.get(trade);
+        return job == null || job.skill().isBlank() ? fallback : job.skill();
+    }
+
     /** Their level in a skill (1 for anyone the town's books don't know). */
     public static int level(ServerLevel level, PathfinderMob mob, String skill) {
         return person(level, mob).map(p -> p.level(skill)).orElse(1);
@@ -103,7 +109,7 @@ public final class CommonsRoles {
     public static void train(ServerLevel level, PathfinderMob mob, String skill, long xp) {
         SettlementData data = SettlementData.get(level.getServer());
         person(level, mob).ifPresent(p -> {
-            p.addXp(skill, xp);
+            p.practice(skill, xp);
             data.setDirty();
         });
     }
@@ -142,7 +148,13 @@ public final class CommonsRoles {
     }
 
     private static Optional<Townsperson> person(ServerLevel level, PathfinderMob mob) {
-        for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
+        if (!(mob instanceof TownspersonEntity t)) return Optional.empty();
+        var data = SettlementData.get(level.getServer());
+        if (t.home() != null) {
+            var resident = data.townAt(level, t.home()).flatMap(v -> v.settlement.person(mob.getUUID()));
+            if (resident.isPresent()) return resident;
+        }
+        for (SettlementData.Town town : data.towns()) {
             Optional<Townsperson> p = town.settlement.person(mob.getUUID());
             if (p.isPresent()) return p;
         }

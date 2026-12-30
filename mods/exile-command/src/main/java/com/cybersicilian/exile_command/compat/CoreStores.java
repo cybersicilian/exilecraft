@@ -24,6 +24,40 @@ public final class CoreStores {
         return ModList.get().isLoaded("exile_core");
     }
 
+    /** Only fixed, public storage can receive a crew's harvest or lend a tool. */
+    public static ItemStack deposit(Level level, BlockPos hall, int range, ItemStack stack, boolean simulate) {
+        return present() ? ExileServices.stockpiles().putFixedNear(level, hall, range, stack, simulate) : stack;
+    }
+
+    public static ItemStack borrow(Level level, BlockPos hall, int range, Predicate<ItemStack> filter, boolean simulate) {
+        return takePublic(level, hall, range, filter, 1, simulate);
+    }
+
+    public static Optional<BlockPos> source(Level level, BlockPos hall, int range, Predicate<ItemStack> filter) {
+        return present() ? ExileServices.stockpiles().locateFixedNear(level, hall, range, filter) : Optional.empty();
+    }
+
+    public static ItemStack takePublic(Level level, BlockPos at, int range, Predicate<ItemStack> filter, int amount, boolean simulate) {
+        return present() ? ExileServices.stockpiles().takeFixedNear(level, at, range, filter, amount, simulate) : ItemStack.EMPTY;
+    }
+
+    public static boolean bulk(ItemStack stack) {
+        return present() && com.cybersicilian.exile_core.storage.StorageRules.isPlaceable(stack);
+    }
+
+    public static boolean publicHost(Level level, BlockPos pos) {
+        return present() && ExileServices.stockpiles().publicHost(level, pos);
+    }
+
+    public static boolean publicPile(Level level, BlockPos pos) {
+        return present() && ExileServices.stockpiles().isUnownedStockpile(level, pos);
+    }
+
+    public static Map<ResourceLocation, Long> publicStock(Level level, BlockPos hall, int r) {
+        return present() ? ExileServices.stockpiles().fixedContents(level, hall.offset(-r, -r, -r),
+                hall.offset(r, r, r)).orElse(Map.of()) : Map.of();
+    }
+
     public static int count(Level level, BlockPos near, int radius, Item item) {
         Long n = contents(level, near, radius).get(BuiltInRegistries.ITEM.getKey(item));
         return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n);

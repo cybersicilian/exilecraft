@@ -47,6 +47,7 @@ public final class Settlement {
     public final Market market;
     private final Roster<Townsperson> roster = new Roster<>();
     public final List<Townsperson> people = roster;
+    public final FoundingCrew crew = new FoundingCrew();
 
     /** Installed by the owner of the world census. Standalone settlements need no index. */
     public void onRosterChange(Runnable invalidate) {
@@ -274,6 +275,7 @@ public final class Settlement {
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
                           Supplier<Optional<String>> specialistArrival) {
         day++;
+        for (var p : people) if (p.grownOn == day) p.skills.prepare(p.skillXp);
         // A town the economy's database runs (docs/economy.md § What runs where) makes, eats, buys and pays there:
         // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
         boolean simulated = SIMULATED.test(this);
@@ -517,7 +519,8 @@ public final class Settlement {
         Map<String, Integer> inTrade = new HashMap<>();
         for (Townsperson p : people) if (p.profession != null) inTrade.merge(p.profession, 1, Integer::sum);
         for (Townsperson p : people) {
-            if (!onMarket(p)) {
+            // Explicit posts and pins took precedence in staff(). Keep idle volunteers for a live founding crew.
+            if (!onMarket(p) || (p.profession == null && crew.holds(p.id))) {
                 continue;
             }
             // The keeper's book bounds the market: a pinned person stays, and a trade spares nobody below its posts.
@@ -554,7 +557,7 @@ public final class Settlement {
 
     /** Whether the job market (and the keeper's job book) may move this person: not a founder or specialist, a hired hand, someone on a duty or a child. */
     private boolean onMarket(Townsperson p) {
-        return !(p.keepsRole() || p.employed() || Duties.is(p.profession) || p.isChild(day));
+        return p.post == null && !Absences.away(this, p) && !(p.keepsRole() || p.employed() || Duties.is(p.profession) || p.isChild(day));
     }
 
     /**
@@ -566,6 +569,7 @@ public final class Settlement {
         Set<UUID> living = new HashSet<>();
         for (Townsperson p : people) living.add(p.id);
         jobs.prune(living);
+        if (crew.active()) releaseAutomaticDuties(crew.reserved(this));
         List<com.cybersicilian.exile.rules.work.job.Staffing.Worker> workers = new ArrayList<>();
         for (Townsperson p : people) {
             workers.add(new com.cybersicilian.exile.rules.work.job.Staffing.Worker(p.id, p.profession, onMarket(p),
@@ -620,11 +624,20 @@ public final class Settlement {
         safety = Math.max(0, safety - SAFETY_PER_DEATH * RoomVerbs.mournFactor(this));   // a wake at the mortuary (#3198)
     }
 
-    /** Keeps {@link Duties#guardsWanted} guards ({@link #keepDuty}). */
-    public void keepWatch() {
+    /** The watch the town would like. The actual watch may be smaller if the crew has no one to spare. */
+    public int watchTarget() {
         int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts);
-        // A barracks musters more (#3198), never past half the town.
-        keepDuty(Duties.GUARD, Math.max(wanted, Math.min(wanted + RoomVerbs.extraGuards(this), population() / 2)));
+        return Math.max(wanted, Math.min(wanted + RoomVerbs.extraGuards(this), population() / 2));
+    }
+
+    public void keepWatch() {
+        keepDuty(Duties.GUARD, watchTarget());
+    }
+
+    private void releaseAutomaticDuties(Set<UUID> reserved) {
+        if (reserved.isEmpty()) return;
+        for (var p : people) if (reserved.contains(p.id)
+                && (Duties.GUARD.equals(p.profession) || Duties.LAMPLIGHTER.equals(p.profession))) p.profession = null;
     }
 
     /** Keeps {@link Duties#lamplightersWanted} lamplighters for the town's {@link #lamps} (#2758), as the watch is kept. */
@@ -637,11 +650,14 @@ public final class Settlement {
      * another duty); stands the newest down when there are too many.
      */
     private void keepDuty(String duty, int wanted) {
+        var reserved = crew.reserved(this);
+        releaseAutomaticDuties(reserved);
         List<Townsperson> on = people.stream().filter(p -> duty.equals(p.profession)).toList();
         int have = on.size();
         for (int i = on.size() - 1; i >= 0 && have > wanted; i--, have--) on.get(i).profession = null;
         if (have >= wanted) return;
-        List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !p.employed() && !Duties.is(p.profession) && !p.isChild(day))
+        List<Townsperson> pool = people.stream().filter(p -> !reserved.contains(p.id)
+                && !p.keepsRole() && !p.employed() && !Duties.is(p.profession) && !p.isChild(day))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
                         .thenComparingLong(p -> p.skillXp.values().stream().mapToLong(Long::longValue).sum()))
                 .toList();
@@ -693,6 +709,7 @@ public final class Settlement {
     }
 
     private Optional<UUID> arrive(Townsperson newcomer) {
+        if (!newcomer.isChild(day)) newcomer.skills.prepare(newcomer.skillXp);
         newcomer.spawnPending = true;
         people.add(newcomer);
         freeBedrooms--;

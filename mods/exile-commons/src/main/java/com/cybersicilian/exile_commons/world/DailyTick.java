@@ -227,6 +227,12 @@ public final class DailyTick {
             if (person.post != null && !level.hasChunkAt(at)) continue;
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
+            if (town.settlement.crew.arrivals().contains(person.id)) {
+                // Do not spawn a new resident inside the Charter or a roof over it.
+                BlockPos landing = CampInvitations.landing(level, town.center);
+                if (landing == null) continue;
+                at = landing;
+            }
             entity.setVillage(town.village);
             if (person.specialist != null) {
                 ResourceLocation id = ResourceLocation.tryParse(person.specialist);
@@ -244,6 +250,7 @@ public final class DailyTick {
             entity.setUUID(person.id);
             entity.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
             if (level.addFreshEntity(entity)) {
+                if (person.bed != null) entity.setBed(BlockPos.of(person.bed));
                 person.spawnPending = false;
                 data.setDirty();
             }
@@ -251,7 +258,7 @@ public final class DailyTick {
     }
 
     /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins), and grow up. */
-    private static void dress(ServerLevel level, SettlementData.Town town) {
+    static void dress(ServerLevel level, SettlementData.Town town) {
         for (Townsperson person : town.settlement.people) {
             if (person.isSpecialist()) continue;
             if (level.getEntity(person.id) instanceof TownspersonEntity entity) {

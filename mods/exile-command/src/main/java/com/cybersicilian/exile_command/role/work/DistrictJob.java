@@ -11,6 +11,7 @@ import net.minecraft.world.entity.PathfinderMob;
 abstract class DistrictJob {
     /** The work done, in the district's own units (a tree, a cell, a block, a head), for its yield tally (D10). */
     long units;
+    @javax.annotation.Nullable Harvest harvest;
     /** The goods that work gave, by item id. */
     final java.util.Map<String, Long> made = new java.util.HashMap<>();
 

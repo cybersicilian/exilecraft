@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.post;
 import com.cybersicilian.exile_command.CommandConfig;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.compat.CharterPlanning;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,7 +30,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class Sessions {
     public static final double REACH = 4;
 
-    public record Session(ResourceKey<Level> dimension, BlockPos post, int range) {
+    public record Session(ResourceKey<Level> dimension, BlockPos post, int range, @Nullable UUID charter) {
+        public Session(ResourceKey<Level> dimension, BlockPos post, int range) {
+            this(dimension, post, range, null);
+        }
+
+        public boolean planning() { return charter != null; }
     }
 
     private static final Map<UUID, Session> OPEN = new HashMap<>();
@@ -60,9 +66,21 @@ public final class Sessions {
         com.cybersicilian.exile_command.net.Sync.defence(player, s);
     }
 
-    /** Every open session, by player; read-only. */
+    /** A Charter can issue civic instructions. It never appears in the military commander's roster. */
+    public static void plan(ServerPlayer player, BlockPos post, UUID town) {
+        Session s = new Session(player.level().dimension(), post.immutable(), Math.min(CommandConfig.sightRange(), 48), town);
+        if (!PostRules.commons() || !CharterPlanning.valid(player, s)) return;
+        OPEN.put(player.getUUID(), s);
+        PacketDistributor.sendToPlayer(player, new CommandNetwork.OpenView(post, s.range(),
+                PostRules.territory(player.serverLevel(), post), true));
+    }
+
+    /** Only full command sessions are visible to orders, squads, alerts and skill awards. */
     public static Map<UUID, Session> open() {
-        return java.util.Collections.unmodifiableMap(OPEN);
+        if (OPEN.values().stream().noneMatch(Session::planning)) return java.util.Collections.unmodifiableMap(OPEN);
+        var posts = new HashMap<>(OPEN);
+        posts.values().removeIf(Session::planning);
+        return java.util.Collections.unmodifiableMap(posts);
     }
 
     /** Records a session, keyed by player and never by post. */
@@ -74,13 +92,22 @@ public final class Sessions {
 
     @Nullable
     public static Session get(UUID player) {
-        return OPEN.get(player);
+        Session s = OPEN.get(player);
+        return s == null || s.planning() ? null : s;
     }
 
     @Nullable
     public static Session get(ServerPlayer player) {
-        Session s = OPEN.get(player.getUUID());
+        Session s = get(player.getUUID());
         return s != null && s.dimension() == player.level().dimension() ? s : null;
+    }
+
+    /** Both desks see the same town. A Charter's authority is checked on every packet, even a read. */
+    @Nullable
+    public static Session civic(ServerPlayer player) {
+        Session s = OPEN.get(player.getUUID());
+        if (s == null || s.dimension() != player.level().dimension()) return null;
+        return !s.planning() || PostRules.commons() && CharterPlanning.valid(player, s) ? s : null;
     }
 
     /** Ends the player's session and tells their client to close the view. */
@@ -109,12 +136,13 @@ public final class Sessions {
             Session s = OPEN.get(id);
             if (p == null) {
                 OPEN.remove(id);
-            } else if (p.level().dimension() != s.dimension() || !p.level().getBlockState(s.post()).is(CommandRegistries.COMMAND_POST.get())
+            } else if (civic(p) == null || !p.serverLevel().isLoaded(s.post())
+                    || !s.planning() && !p.level().getBlockState(s.post()).is(CommandRegistries.COMMAND_POST.get())
                     || p.distanceToSqr(s.post().getCenter()) > (REACH + 1) * (REACH + 1)
                     || !PostRules.townStands(p.serverLevel(), s.post())) {
                 end(p);
             }
         }
-        if (!OPEN.isEmpty()) com.cybersicilian.exile_command.net.Sync.tick(server, open(), server.getTickCount());
+        if (!OPEN.isEmpty()) com.cybersicilian.exile_command.net.Sync.tick(server, java.util.Collections.unmodifiableMap(OPEN), server.getTickCount());
     }
 }

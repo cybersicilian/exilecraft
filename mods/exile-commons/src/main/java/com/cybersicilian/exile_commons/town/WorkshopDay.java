@@ -75,7 +75,7 @@ final class WorkshopDay {
             if (amount <= 0) continue;
             if (forecast == null) {
                 s.recordWork(person.id);
-                person.addXp(job.skill(), Math.round(amount * 10));
+                person.practice(job.skill(), Math.round(amount * 10));
             }
             amount *= work.getValue();
             if (amount <= 0) continue;

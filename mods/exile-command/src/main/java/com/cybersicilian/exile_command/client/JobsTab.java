@@ -38,9 +38,11 @@ public final class JobsTab {
     private static JobNetwork.Book book = JobNetwork.Book.NONE;
 
     private final TacticalScreen screen;
+    private final SkillsTab skills;
 
     JobsTab(TacticalScreen screen) {
         this.screen = screen;
+        this.skills = new SkillsTab(screen);
     }
 
     /** The server's sheets, kept while a view is open. */
@@ -48,9 +50,14 @@ public final class JobsTab {
         if (TacticalView.active) book = msg;
     }
 
+    public static void received(com.cybersicilian.exile_command.net.SkillNetwork.Book msg) {
+        if (TacticalView.active) SkillsTab.received(msg);
+    }
+
     /** The view closed: forget the town's sheets. */
     static void end() {
         book = JobNetwork.Book.NONE;
+        SkillsTab.end();
     }
 
     /** Asks the server for the town's sheets (the tab was opened). */
@@ -61,7 +68,45 @@ public final class JobsTab {
     private String focus = "";
     private JobNetwork.Book shown;
 
+    void refresh() {
+        if (skills.open()) skills.refresh();
+        else ask();
+    }
+
+    private void compare(JobNetwork.Row row) {
+        if (row.duty()) return;
+        focus = row.trade();
+        screen.townPage.topOfJobs();
+        skills.open(book.town(), focus);
+    }
+
+    boolean back() {
+        if (!skills.close()) return false;
+        screen.townPage.resumeJob();
+        ask();
+        return true;
+    }
+
+    void header(int dx) {
+        if (skills.open()) {
+            if (skills.header(dx)) {
+                screen.townPage.resumeJob();
+                ask();
+            }
+        } else if (cell(dx) == Cell.HANDS) compare();
+    }
+
+    private void compare() {
+        int i = focusIndex();
+        if (i >= 0 && !book.rows().get(i).duty()) compare(book.rows().get(i));
+        else book.rows().stream().filter(r -> r.trade().equals("builder")).findFirst()
+                .or(() -> book.rows().stream().filter(r -> !r.duty()).findFirst()).ifPresent(this::compare);
+    }
+
+    boolean comparing() { return skills.open(); }
+
     boolean refreshed() {
+        if (skills.open()) return skills.refreshed();
         if (shown == book) return false;
         shown = book;
         if (book.changed()) screen.toast(Component.translatable("city.exile_command.jobs_changed"));
@@ -69,6 +114,11 @@ public final class JobsTab {
     }
 
     boolean key(int key, int first, int visible) {
+        if (key == GLFW.GLFW_KEY_V) {
+            if (!back()) compare();
+            return true;
+        }
+        if (skills.open()) return skills.key(key, first, visible);
         if (key == GLFW.GLFW_KEY_R) { ask(); return true; }
         int delta = switch (key) {
             case GLFW.GLFW_KEY_UP -> -1;
@@ -95,13 +145,20 @@ public final class JobsTab {
     }
 
     void focus(String trade) {
+        skills.close();
         focus = trade;
         ask();
     }
 
-    void clearFocus() { focus = ""; }
+    void clearFocus() {
+        if (skills.open()) skills.unfocus();
+        else focus = "";
+    }
+
+    void leave() { skills.close(); focus = ""; }
 
     int focusIndex() {
+        if (skills.open()) return skills.index();
         if (!focus.isEmpty()) {
             for (int i = 0; i < rows(); i++) if (book.rows().get(i).trade().equals(focus)) return i;
         }
@@ -109,7 +166,7 @@ public final class JobsTab {
     }
 
     int rows() {
-        return book.rows().size();
+        return skills.open() ? skills.rows() : book.rows().size();
     }
 
     private static void send(JobNetwork.Order order) {
@@ -137,9 +194,17 @@ public final class JobsTab {
 
     /** A click on row {@code index}, {@code dx} from the body's left edge. */
     void click(int index, int dx, int button) {
+        if (skills.open()) {
+            skills.click(index, dx, button);
+            return;
+        }
         if (index < 0 || index >= book.rows().size() || button > 1) return;
         JobNetwork.Row row = book.rows().get(index);
         focus = row.trade();
+        if (button == 0 && !row.duty() && (cell(dx) == Cell.HANDS || cell(dx) == Cell.NAME && screen.selected.isEmpty())) {
+            compare(row);
+            return;
+        }
         if (!book.mayEdit() && cell(dx) != Cell.LACK) {
             screen.toast(Component.translatable("city.exile_command.rank"));
             return;
@@ -185,9 +250,13 @@ public final class JobsTab {
     // --- drawing ---
 
     void render(GuiGraphics g, Font font, int cx, int y, int w, int rowH, int scroll, int maxRows, int mouseX, int mouseY) {
+        if (skills.open()) {
+            skills.render(g, font, cx, y, w, rowH, scroll, maxRows, mouseX, mouseY);
+            return;
+        }
         g.fill(cx, y, cx + w, y + rowH - 1, HEAD);
         g.drawString(font, Component.translatable("jobs.exile_command.col.trade"), cx + 3, y + 4, GOLD);
-        g.drawString(font, Component.translatable("jobs.exile_command.col.hands"), cx + X_HANDS, y + 4, GOLD);
+        g.drawString(font, SkillTable.words("title"), cx + X_HANDS, y + 4, GOLD);
         g.drawString(font, Component.translatable("jobs.exile_command.col.posts"), cx + X_POSTS, y + 4, GOLD);
         g.drawString(font, Component.translatable("jobs.exile_command.col.tasks"), cx + X_TASKS, y + 4, GOLD);
         if (!book.mayEdit() && book.jobless() >= 0) {
@@ -219,6 +288,7 @@ public final class JobsTab {
             g.drawString(font, font.plainSubstrByWidth(Component.translatable("exile_commons.trade." + r.trade()).getString(), X_HANDS - X_NAME - 4),
                     cx + X_NAME, ry + 4, ink);
 
+            if (over == Cell.HANDS && !r.duty()) g.fill(cx + X_HANDS, ry, cx + X_POSTS, ry + rowH - 1, HOVER);
             g.drawString(font, Integer.toString(r.people()), cx + X_HANDS, ry + 4, ink);
             if (r.pinned() > 0) g.drawString(font, "+" + r.pinned(), cx + X_HANDS + font.width(Integer.toString(r.people())) + 2, ry + 4, GOLD);
 
@@ -245,7 +315,7 @@ public final class JobsTab {
         if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
         else if (mouseX >= cx && mouseX < cx + w && mouseY >= y && mouseY < y + rowH)
             g.renderComponentTooltip(font, List.of(Component.translatable("city.exile_command.job_keys"),
-                    Component.translatable("city.exile_command.job_plan")), mouseX, mouseY);
+                    SkillTable.words("hint"), Component.translatable("city.exile_command.job_plan")), mouseX, mouseY);
     }
 
     /** Words on hover: the row's trade, and how the cell under the pointer answers clicks. */
@@ -255,11 +325,12 @@ public final class JobsTab {
         switch (over) {
             case NAME -> {
                 tip.add(trade);
-                tip.add(Component.translatable(screen.selected.isEmpty() ? "jobs.exile_command.pin_hint" : "jobs.exile_command.pin_click",
-                        screen.selected.size()));
+                if (!r.duty()) tip.add(screen.selected.isEmpty() ? SkillTable.words("hint")
+                        : Component.translatable("jobs.exile_command.pin_click", screen.selected.size()));
             }
             case HANDS -> {
                 tip.add(Component.translatable("jobs.exile_command.hands", r.people()));
+                if (!r.duty()) tip.add(SkillTable.words("hint"));
                 if (r.pinned() > 0) tip.add(Component.translatable("jobs.exile_command.pinned", r.pinned()));
             }
             case POSTS -> tip.add(Component.translatable(r.duty() ? "jobs.exile_command.duty"
@@ -301,6 +372,13 @@ public final class JobsTab {
             return Component.translatable("jobs.exile_command.no_building", room, Component.translatable("commission.exile_command.kind." + parts[2]));
         }
         return Component.translatable("jobs.exile_command.no_room", room);
+    }
+
+    static void jobIcon(GuiGraphics g, String trade, int x, int y) {
+        for (var row : book.rows()) if (row.trade().equals(trade)) {
+            icon(g, row.icon(), x, y);
+            return;
+        }
     }
 
     /** An item id drawn small; nothing when it names no item. */

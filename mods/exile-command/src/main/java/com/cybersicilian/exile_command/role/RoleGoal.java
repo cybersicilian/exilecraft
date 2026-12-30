@@ -13,6 +13,9 @@ import com.cybersicilian.exile_command.role.work.Mender;
 import com.cybersicilian.exile_command.role.work.NearHome;
 import com.cybersicilian.exile_command.role.work.Shelter;
 import com.cybersicilian.exile_command.role.work.Work;
+import com.cybersicilian.exile_command.role.work.WorkLoad;
+import com.cybersicilian.exile_command.role.work.CrewWork;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
 import java.util.EnumSet;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -42,11 +45,14 @@ public final class RoleGoal extends Goal {
     @Nullable
     private Work active;
     @Nullable private Mender volunteer;
+    @Nullable private CrewWork crew;
+    @Nullable private Hand districts;
     private boolean busy;
     private int look;
     private int ticks;
     private int finished;
     private int recheck;
+    private boolean restore;
 
     public RoleGoal(PathfinderMob mob) {
         this.mob = mob;
@@ -58,8 +64,21 @@ public final class RoleGoal extends Goal {
 
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
-        if (!Roles.unit(m) && Roles.hint(m) == null) return;
+        boolean restore = event.loadedFromDisk() && WorkLoad.recorded(m);
+        if (!restore && !Roles.unit(m) && Roles.hint(m) == null) return;
         attach(m);
+        if (restore) for (var goal : m.goalSelector.getAvailableGoals())
+            if (goal.getGoal() instanceof RoleGoal r) r.restore = true;
+    }
+
+    /** Put a borrowed hand back before vanilla rolls equipment drops. */
+    public static void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel)) return;
+        for (var goal : m.goalSelector.getAvailableGoals()) {
+            if (!(goal.getGoal() instanceof RoleGoal r)) continue;
+            if (r.restore) WorkLoad.recover(m);
+            if (goal.isRunning()) goal.stop();
+        }
     }
 
     /** Gives the mob the goal unless it has it (also for a mob enlisted while in the world, {@link Roles#enlist}). */
@@ -74,7 +93,9 @@ public final class RoleGoal extends Goal {
      */
     public static Optional<WorkGoal> goalOf(PathfinderMob m) {
         for (WrappedGoal g : m.goalSelector.getAvailableGoals()) {
-            if (g.getGoal() instanceof RoleGoal r && r.busy && r.active instanceof Hand h) return h.goal();
+            if (!(g.getGoal() instanceof RoleGoal r) || !r.busy) continue;
+            if (r.active instanceof Hand h) return h.goal();
+            if (r.active instanceof CrewWork c) return c.goal();
         }
         return Optional.empty();
     }
@@ -90,6 +111,14 @@ public final class RoleGoal extends Goal {
             return w instanceof Mender ? w.toString() : "";
         }
         return "";
+    }
+
+    public static Optional<com.cybersicilian.exile.rules.work.job.WorkRota.Duty> shift(PathfinderMob m) {
+        for (var goal : m.goalSelector.getAvailableGoals()) {
+            if (goal.getGoal() instanceof RoleGoal r && r.busy && r.active instanceof CrewWork c)
+                return Optional.of(c.assignment());
+        }
+        return Optional.empty();
     }
 
     private static Work workFor(RoleKind role, PathfinderMob mob) {
@@ -110,6 +139,10 @@ public final class RoleGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (restore) {
+            restore = false;
+            WorkLoad.recover(mob);
+        }
         if (!free() || --look > 0) return false;
         look = LOOK_EVERY;
         if (!Roles.unit(mob) && Roles.hint(mob) == null) return false;   // discharged: its own mob again
@@ -127,6 +160,25 @@ public final class RoleGoal extends Goal {
         if (duty == Alarm.Duty.NEAR_HOME && nearHome.find()) {
             active = nearHome;
             return true;
+        }
+        if (duty == Alarm.Duty.USUAL && net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
+            // An ordinary district worker who also carries goods (miner, farmer) tries their trade first.
+            if (role == RoleKind.HAULER && !mob.hasData(CommandRegistries.ROLE) && Roles.hint(mob) == null
+                    && Roles.station(mob).isEmpty() && com.cybersicilian.exile_command.compat.CommonsRoles.profession(mob).isPresent()) {
+                if (districts == null) districts = new Hand(mob);
+                if (districts.findDistrict()) {
+                    active = districts;
+                    return true;
+                }
+            }
+            if ((role == RoleKind.CIVILIAN || role == RoleKind.MENDER)
+                    && CommonsBuilding.crew((ServerLevel) mob.level(), mob).isPresent()) {
+                if (crew == null) crew = new CrewWork(mob);
+                if (crew.find()) {
+                    active = crew;
+                    return true;
+                }
+            }
         }
         if (role == RoleKind.CIVILIAN && duty == Alarm.Duty.USUAL
                 && BuilderDispatch.called((ServerLevel) mob.level(), mob)) {
@@ -148,6 +200,7 @@ public final class RoleGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         if (!free() || !busy || Roles.role(mob) != role) return false;
+        if (active == crew && crew != null && !crew.available()) return false;
         if (++recheck >= LOOK_EVERY) { // the alarm moved: look again under the new duty
             recheck = 0;
             if (Alarms.duty((ServerLevel) mob.level(), mob, role) != duty) return false;
@@ -161,6 +214,7 @@ public final class RoleGoal extends Goal {
     public void start() {
         busy = true;
         ticks = 0;
+        finished = active.finished();
         recheck = 0;
         Roles.task(mob, active.task());
     }

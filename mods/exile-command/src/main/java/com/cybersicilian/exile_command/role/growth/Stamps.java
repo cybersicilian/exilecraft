@@ -101,6 +101,25 @@ public final class Stamps {
         return catalogue(level, town).stream().filter(t -> t.blueprint().id().equals(id)).findFirst();
     }
 
+    /** A stamped site's timber stays fixed even if a different wood becomes more plentiful later. */
+    public static Optional<Template> template(ServerLevel level, CommonsTowns.View town, ResourceLocation id, String variant) {
+        var base = template(level, town, id);
+        if (variant.isEmpty()) return base;
+        return base.flatMap(t -> choices(t, town.act()).stream().filter(c -> c.variant().name().equals(variant)).findFirst());
+    }
+
+    public static List<Template> choices(Template base, int act) {
+        if (!base.blueprint().tags().contains("local_timber")) return List.of(base);
+        List<Template> out = new ArrayList<>();
+        for (var variant : base.blueprint().variants()) {
+            if (out.size() == 16) break;
+            if (!variant.name().matches("[a-z_]{1,32}")) continue;
+            variant.stage(0).filter(s -> s.act() <= act && s.size().equals(base.first().size()))
+                    .ifPresent(s -> out.add(new Template(base.blueprint(), variant, s)));
+        }
+        return out;
+    }
+
     /** Reuse one survey of stores and outstanding bills for every stamp and every length of street. */
     public record Inventory(Map<ResourceLocation, Long> stock, Map<Item, Integer> claims) {
         public static Inventory of(ServerLevel level, CommonsTowns.View town) {
@@ -204,7 +223,7 @@ public final class Stamps {
     /** Land, the view or the catalogue may have changed since a draft was drawn. Never silently move its foundation. */
     static boolean ready(ServerLevel level, CommonsTowns.View town, TownBuilds.Site site,
                          java.util.function.Predicate<BlockPos> visible) {
-        var t = template(level, town, site.blueprint).filter(a -> site.variant.equals(a.variant().name())).orElse(null);
+        var t = template(level, town, site.blueprint, site.variant).filter(a -> site.variant.equals(a.variant().name())).orElse(null);
         if (t == null || site.stage != 0 || site.complete || Fittings.steps(level, t.blueprint(), t.variant(), t.first()).isEmpty())
             return false;
         int turns = java.util.Arrays.asList(BY_TURNS).indexOf(site.rotation);

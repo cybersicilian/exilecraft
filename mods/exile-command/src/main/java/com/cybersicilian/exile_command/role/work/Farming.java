@@ -39,8 +39,12 @@ final class Farming {
 
     /** The next round of the field for a farmer at {@code from}; empty when nothing needs doing. */
     static Optional<DistrictJob> next(ServerLevel level, Districts.District field, BlockPos from) {
-        Predicate<ItemStack> sow = sowing(level, field);
-        boolean sowable = DistrictStock.find(level, field, sow).isPresent();
+        return next(level, field, from, false);
+    }
+
+    static Optional<DistrictJob> next(ServerLevel level, Districts.District field, BlockPos from, boolean civic) {
+        Predicate<ItemStack> sow = sowing(level, field, civic);
+        boolean sowable = DistrictStock.find(level, field, sow, civic).isPresent();
         List<FieldPlan.Cell> cells = new ArrayList<>();
         field.cells.forEach((x, z) -> cells.add(new FieldPlan.Cell(x, z, ground(level, spot(level, x, z)))));
         List<FieldPlan.Cell> round = FieldPlan.round(cells, sowable, from.getX(), from.getZ());
@@ -69,7 +73,7 @@ final class Farming {
     }
 
     /** The seed this field sows now: its commonest crop's if the field keeps any, else any crop seed in season. */
-    private static Predicate<ItemStack> sowing(ServerLevel level, Districts.District field) {
+    private static Predicate<ItemStack> sowing(ServerLevel level, Districts.District field, boolean civic) {
         Map<Block, Integer> planted = new HashMap<>();
         field.cells.forEach((x, z) -> {
             BlockState s = level.getBlockState(spot(level, x, z));
@@ -84,7 +88,7 @@ final class Farming {
         if (commonest.isPresent()) {
             Item own = commonest.get().asItem();
             Predicate<ItemStack> same = s -> s.is(own) && inSeason.test(s);
-            if (DistrictStock.find(level, field, same).isPresent()) return same;
+            if (DistrictStock.find(level, field, same, civic).isPresent()) return same;
         }
         return inSeason;
     }
@@ -120,7 +124,7 @@ final class Farming {
         }
 
         private boolean work(ServerLevel level, BlockPos spot) {
-            boolean sowable = DistrictStock.find(level, field, sow).isPresent();
+            boolean sowable = DistrictStock.find(level, field, sow, harvest != null).isPresent();
             Optional<FieldPlan.Act> act = FieldPlan.act(ground(level, spot), sowable);
             if (act.isEmpty()) return false;
             switch (act.get()) {
@@ -135,7 +139,7 @@ final class Farming {
         }
 
         private void sowFromStock(ServerLevel level, BlockPos spot) {
-            Optional<BlockPos> box = DistrictStock.find(level, field, sow);
+            Optional<BlockPos> box = DistrictStock.find(level, field, sow, harvest != null);
             if (box.isEmpty()) return;
             ItemStack seed = DistrictStock.take(level, box.get(), sow);
             if (!(seed.getItem() instanceof BlockItem b) || plant(level, spot, b.getBlock(), seed)) return;
@@ -160,11 +164,13 @@ final class Farming {
                     resown = true;
                 }
             }
-            Optional<BlockPos> out = DistrictStock.outCrate(level, field);
+            Optional<BlockPos> out = harvest == null ? DistrictStock.outCrate(level, field) : Optional.empty();
             units++;
             for (ItemStack d : drops) {
                 made(d);
-                if (!d.isEmpty()) DistrictStock.output(level, out, spot, d);
+                if (d.isEmpty()) continue;
+                if (harvest != null) harvest.collect(level, spot, d);
+                else DistrictStock.output(level, out, spot, d);
             }
             if (!resown) sowFromStock(level, spot);
         }

@@ -25,8 +25,11 @@ public final class RolesInit {
             e.register(com.cybersicilian.exile_command.role.work.LampRoundGameTest.class);
             e.register(com.cybersicilian.exile_command.role.work.CartRunGameTest.class);
             e.register(com.cybersicilian.exile_command.role.work.JobsGameTest.class);
+            e.register(com.cybersicilian.exile_command.role.work.FoundingCargoGameTest.class);
             e.register(com.cybersicilian.exile_command.role.growth.CommissionGameTest.class);
             e.register(com.cybersicilian.exile_command.role.growth.CommissionRoomsGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons"))
+                e.register(com.cybersicilian.exile_command.role.growth.FoundingGameTest.class);
         });
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
             com.cybersicilian.exile_command.role.work.RealWork.install();
@@ -34,6 +37,7 @@ public final class RolesInit {
         }
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoleDefaults.INSTANCE));
         game.addListener(RoleGoal::onJoin);
+        game.addListener(RoleGoal::onDeath);
         game.addListener(com.cybersicilian.exile_command.role.work.DistrictYields::onLevelTick);
         game.addListener(DamageHooks::onDetonate);
         game.addListener(DamageHooks::onPlace);

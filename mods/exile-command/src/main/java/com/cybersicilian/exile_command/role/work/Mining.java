@@ -2,7 +2,6 @@ package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.district.PitPlan;
-import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.compat.RampsCompat;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -80,21 +79,36 @@ final class Mining {
 
     /** The next steps still to do, for a miner at {@code from}; empty when the pit is dug. */
     static Optional<DistrictJob> next(ServerLevel level, Districts.District mine, BlockPos stores) {
+        return next(level, mine, stores, null);
+    }
+
+    static Optional<DistrictJob> next(ServerLevel level, Districts.District mine, BlockPos stores, @Nullable CrewSupply crew) {
         int[] box = box(mine);
-        if (box[0] > box[2]) return Optional.empty();
+        if (box[0] > box[2] || !level.hasChunk(box[2] >> 4, box[3] >> 4)) return Optional.empty();
         int top = top(level, box);
-        boolean stairs = RampsCompat.loaded() && CoreStores.locate(level, stores, Hauler.STORES, s -> s.is(ItemTags.STAIRS)).isPresent();
-        List<PitPlan.Step> plan = PitPlan.plan(box[0], box[1], box[2], box[3], depth(mine));
+        boolean stairs = RampsCompat.loaded() && DistrictStock.stairs(level, stores);
+        boolean fuelOnly = crew != null && !crew.stone().gather();
+        if (fuelOnly && !crew.fuel()) return Optional.empty();
+        List<PitPlan.Step> plan = crew != null && !stairs
+                ? PitPlan.faces(box[0], box[1], box[2], box[3], depth(mine))
+                : PitPlan.plan(box[0], box[1], box[2], box[3], depth(mine));
         Set<Long> rampCells = new HashSet<>();
         for (PitPlan.Step s : plan) if (s.ramp()) rampCells.add(pos(top, s).asLong());
+        Set<Long> busy = DistrictHand.digging(mine);
         List<PitPlan.Step> todo = new ArrayList<>();
         for (PitPlan.Step s : plan) {
             BlockPos p = pos(top, s);
+            if (!mine.cells.contains(s.x(), s.z()) || !level.hasChunkAt(p) || busy.contains(p.asLong())
+                    || protectedGround(level, p)) continue;
+            if (crew != null && !s.ramp() && !safeFace(level, p)) continue;
+            if (fuelOnly && (s.ramp() || !level.getBlockState(p).is(net.minecraft.tags.BlockTags.COAL_ORES)
+                    || !level.getBlockState(p.above()).isAir())) continue;
             boolean rampCell = rampCells.contains(p.asLong());
             if (rampCell && !stairs) continue;                       // a plain step for now
             if (s.ramp() ? RampsCompat.isRamp(level.getBlockState(p)) : !diggable(level, p)) continue;
             if (todo.size() >= BATCH && !(s.ramp() && s.part() > 0)) break;
             todo.add(s);
+            if (fuelOnly) break;
         }
         return todo.isEmpty() ? Optional.empty() : Optional.of(new Pit(mine, top, todo, stores));
     }
@@ -102,16 +116,35 @@ final class Mining {
     /** How many of the pit's blocks are still to dig (its ground, for the unloaded yield, D10). */
     static long remaining(ServerLevel level, Districts.District mine) {
         int[] box = box(mine);
-        if (box[0] > box[2]) return 0;
+        if (box[0] > box[2] || !level.hasChunk(box[2] >> 4, box[3] >> 4)) return 0;
         int top = top(level, box);
         long n = 0;
-        for (PitPlan.Step s : PitPlan.plan(box[0], box[1], box[2], box[3], depth(mine))) if (!s.ramp() && diggable(level, pos(top, s))) n++;
+        for (PitPlan.Step s : PitPlan.plan(box[0], box[1], box[2], box[3], depth(mine))) if (!s.ramp() && mine.cells.contains(s.x(), s.z()) && diggable(level, pos(top, s))) n++;
         return n;
+    }
+
+    private static boolean protectedGround(ServerLevel level, BlockPos p) {
+        return net.neoforged.fml.ModList.get().isLoaded("exile_commons")
+                && com.cybersicilian.exile_command.compat.CommonsBuilding.protectedGround(level, p);
+    }
+
+    /** An unbraced cut cannot open water, lava or a shaft. Leave the natural wall for a different face. */
+    static boolean safeFace(ServerLevel level, BlockPos p) {
+        if (!level.hasChunkAt(p) || !level.getFluidState(p).isEmpty()) return false;
+        for (Direction d : Direction.values()) {
+            var q = p.relative(d);
+            if (!level.hasChunkAt(q) || !level.getFluidState(q).isEmpty()) return false;
+            if (d == Direction.DOWN && level.getBlockState(q).canBeReplaced()) return false;
+        }
+        return true;
     }
 
     /** A block still to dig: standing, breakable, not a block entity nor under one. */
     static boolean diggable(ServerLevel level, BlockPos p) {
+        if (!level.hasChunkAt(p)) return false;
         BlockState s = level.getBlockState(p);
+        if (s.is(net.minecraft.tags.BlockTags.BEDS) || s.is(net.minecraft.tags.BlockTags.DOORS)
+                || level.getBlockState(p.above()).is(net.minecraft.tags.BlockTags.BEDS)) return false;
         if (s.isAir() && level.getFluidState(p).isEmpty()) return false;
         if (s.getDestroySpeed(level, p) < 0 || level.getBlockEntity(p) != null || level.getBlockEntity(p.above()) != null) return false;
         return !RampsCompat.isRamp(s);
@@ -133,6 +166,10 @@ final class Mining {
             this.stores = stores;
         }
 
+        void reserve(Set<Long> busy) {
+            for (int i = next; i < steps.size(); i++) busy.add(pos(top, steps.get(i)).asLong());
+        }
+
         @Override
         BlockPos at() {
             return pos(top, steps.get(Math.min(next, steps.size() - 1)));
@@ -142,6 +179,12 @@ final class Mining {
         Stroke stroke(ServerLevel level, PathfinderMob hand) {
             while (next < steps.size()) {
                 PitPlan.Step s = steps.get(next++);
+                if (!mine.cells.contains(s.x(), s.z()) || !level.hasChunkAt(pos(top, s))) continue;
+                if (protectedGround(level, pos(top, s))) continue;
+                if (hand.distanceToSqr(pos(top, s).getCenter()) > 4 * 4) {
+                    next--;
+                    return Stroke.WALK;
+                }
                 boolean worked = s.ramp() ? ramp(level, s) : dig(level, pos(top, s), hand.getMainHandItem(), hand);
                 if (worked) return next < steps.size() ? Stroke.MORE : Stroke.LAST;
             }
@@ -149,18 +192,19 @@ final class Mining {
         }
 
         private boolean dig(ServerLevel level, BlockPos p, ItemStack tool, PathfinderMob hand) {
-            if (!diggable(level, p)) return false;
+            if (!diggable(level, p) || harvest != null && !safeFace(level, p)) return false;
             BlockState s = level.getBlockState(p);
             if (s.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(s)) return false;   // "needs a better pick"
             List<ItemStack> drops = s.getFluidState().isEmpty() ? Block.getDrops(s, level, p, null, hand, tool) : List.of();
-            level.removeBlock(p, false);
-            Optional<BlockPos> out = DistrictStock.outCrate(level, mine);
+            if (!level.removeBlock(p, false)) return false;
+            Optional<BlockPos> out = harvest == null ? DistrictStock.outCrate(level, mine) : Optional.empty();
             units++;
             for (ItemStack d : drops) {
                 made(d);
-                DistrictStock.output(level, out, p, d);
+                if (harvest == null) DistrictStock.output(level, out, p, d);
+                else harvest.collect(level, p, d);
             }
-            seal(level, p);
+            if (harvest == null) seal(level, p);
             return true;
         }
 
@@ -169,10 +213,14 @@ final class Mining {
             for (Direction d : Direction.values()) {
                 if (d == Direction.UP) continue;
                 BlockPos n = p.relative(d);
+                if (!level.hasChunkAt(n) || protectedGround(level, n) || level.getBlockEntity(n) != null) continue;
                 BlockState ns = level.getBlockState(n);
-                boolean fluid = !level.getFluidState(n).isEmpty();
+                boolean fluid = !level.getFluidState(n).isEmpty() && ns.canBeReplaced();
                 boolean voidBelow = d == Direction.DOWN && (ns.isAir() || ns.canBeReplaced());
-                if (fluid || voidBelow) level.setBlockAndUpdate(n, Blocks.COBBLESTONE.defaultBlockState());
+                if (!fluid && !voidBelow) continue;
+                BlockState plug = Blocks.COBBLESTONE.defaultBlockState();
+                if (level.isUnobstructed(plug, n, net.minecraft.world.phys.shapes.CollisionContext.empty()))
+                    level.setBlockAndUpdate(n, plug);
             }
         }
 
@@ -180,7 +228,8 @@ final class Mining {
             BlockPos p = pos(top, s);
             if (!RampsCompat.loaded() || RampsCompat.isRamp(level.getBlockState(p)) || !level.getBlockState(p).isAir()) return false;
             if (stairs == null || s.part() == 0) {
-                ItemStack taken = CoreStores.take(level, stores, Hauler.STORES, st -> st.is(ItemTags.STAIRS), s.part() == 0 ? 2 : 1);
+                ItemStack taken = DistrictStock.supplies(level, stores, Hauler.STORES, st -> st.is(ItemTags.STAIRS),
+                        s.part() == 0 ? 2 : 1, harvest != null);
                 if (taken.isEmpty() || !(taken.getItem() instanceof BlockItem b)) return false;
                 stairs = b.getBlock();
             }
@@ -201,7 +250,7 @@ final class Mining {
             for (int k = 1; k <= 2; k++) {
                 BlockPos at = outside.above(k);
                 if (!level.getBlockState(at).isAir() || !t.canSurvive(level, at)) continue;
-                if (!CoreStores.take(level, stores, Hauler.STORES, st -> st.is(Items.TORCH), 1).isEmpty()) level.setBlockAndUpdate(at, t);
+                if (!DistrictStock.supplies(level, stores, Hauler.STORES, st -> st.is(Items.TORCH), 1, harvest != null).isEmpty()) level.setBlockAndUpdate(at, t);
                 return;
             }
         }

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.finance.PostalNetwork;
 import com.cybersicilian.exile_commons.finance.TradingDesk;
 import com.cybersicilian.exile_commons.finance.MarketDay;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Workforce;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.SleeperRegister;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -437,7 +438,7 @@ final class CountingHouse {
                 }
                 m.stock.putAll(before);
                 for(var q:s.people) if(!q.isChild(s.day)) {
-                    if(q.employed() || com.cybersicilian.exile_commons.economy.TownWants.wage(s,q)>0 || q.isSpecialist() || s.workedToday(q.id) ||
+                    if(Workforce.committed(s,q) || q.employed() || com.cybersicilian.exile_commons.economy.TownWants.wage(s,q)>0 || q.isSpecialist() || s.workedToday(q.id) ||
                             com.cybersicilian.exile_commons.town.Absences.away(s,q) ||
                             q.profession!=null && (Settlement.SIMULATED.test(s) || Settlement.REAL_WORK.test(s,q.profession)))
                         m.onDuty.add("n"+q.id);

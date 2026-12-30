@@ -156,6 +156,7 @@ final class AnnalGrowth {
 
     /** What a town out of sight may build next, weighed, with each stage's step goods. */
     private static List<Object> candidates(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, long now) {
+        if (com.cybersicilian.exile_command.compat.CommonsBuilding.directed(level, town.id())) return List.of();
         Optional<Blueprints.Layout> layout = layout(t);
         if (layout.isEmpty()) return List.of();
         Blueprints bps = Blueprints.INSTANCE;

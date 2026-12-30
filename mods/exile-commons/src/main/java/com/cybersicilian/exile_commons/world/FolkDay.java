@@ -96,8 +96,9 @@ final class FolkDay {
             roam = 1;
         }
         person.restrictTo(anchor, roam);
-        // A hall's few cells, or a barrow, are a small target for the random walk toward the anchor: walk there outright.
-        if ((hall.isPresent() || errand.isPresent()) && !person.isWithinRestriction() && person.getNavigation().isDone()) {
+        // A bed, hall or barrow is too small a target for a random walk, especially on the way home from a pit.
+        boolean bedtime = now == DayPlan.Phase.SLEEP && !watch && !called && !person.isSleeping() && person.bed() != null;
+        if ((bedtime || hall.isPresent() || errand.isPresent()) && !person.isWithinRestriction() && person.getNavigation().isDone()) {
             person.getNavigation().moveTo(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5, 0.6);
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
@@ -181,6 +182,7 @@ final class FolkDay {
 
     private Optional<BlockPos> bed(ServerLevel level, int search) {
         BlockPos bed = person.bed();
+        if (bed != null && !level.hasChunkAt(bed)) return Optional.empty();
         if (bed != null && (!level.getBlockState(bed).is(BlockTags.BEDS) || Houses.isHomeBed(level, bed))) {
             person.setBed(null);
             bed = null;
@@ -191,6 +193,19 @@ final class FolkDay {
         var town = person.town(level).orElse(null);
         boolean ownRoom = town != null && town.settlement.person(person.getUUID()).map(t -> t.ownsBedroom).orElse(false);
         UUID me = person.getUUID();
+        // Moving a camp sleeper to a finished room releases their outdoor cot only after the new claim succeeds.
+        if (bed != null && ownRoom && town.settlement.crew.arrivals().contains(me)
+                && town.settlement.person(me).map(p -> !p.housed).orElse(false)) {
+            BlockPos room = level.getPoiManager().take(h -> h.is(PoiTypes.HOME),
+                    (h, p) -> level.hasChunkAt(p) && !Houses.isHomeBed(level, p) && !TownRooms.othersRoom(town, p, me)
+                            && town.placedRooms.stream().anyMatch(r -> r.freeBed() && r.holds(p)),
+                    person.home(), search).orElse(null);
+            if (room != null) {
+                person.setBed(room);
+                BedBuilders.movedIn(level, room, person);
+                return Optional.of(room);
+            }
+        }
         if (bed != null && ownRoom && TownRooms.othersRoom(town, bed, me)) {
             BlockPos own = level.getPoiManager().take(h -> h.is(PoiTypes.HOME),
                     (h, p) -> !Houses.isHomeBed(level, p) && !TownRooms.othersRoom(town, p, me), person.home(), search).orElse(null);

@@ -69,6 +69,24 @@ public final class BuilderDispatch {
     public record Search(List<Gap> gaps, Optional<CommonsRoles.Home> home) {
         /** First use a nearby store, then the town's central stores and remote store points counted on its bill. */
         public Optional<BlockPos> locate(ServerLevel level, Gap gap) {
+            return locate(level, gap, false);
+        }
+
+        public Optional<BlockPos> locate(ServerLevel level, Gap gap, boolean fixed) {
+            if (fixed && home.isPresent()) {
+                var h = home.get();
+                java.util.function.Predicate<net.minecraft.world.item.ItemStack> accepts =
+                        stack -> stack.is(gap.cost()) && stack.getComponentsPatch().isEmpty();
+                var local = CoreStores.source(level, h.hall(), TownGrowth.STORES, accepts);
+                if (local.isPresent()) return local;
+                var town = TownBuilds.get(level).existing(h.town());
+                if (town.isPresent()) for (var spot : SitePoints.of(town.get(), SitePoints.STORES)) {
+                    if (!level.isLoaded(spot.pos())) continue;
+                    var at = CoreStores.source(level, spot.pos(), 0, accepts);
+                    if (at.isPresent()) return at;
+                }
+                return Optional.empty();
+            }
             var close = CoreStores.locate(level, GapBook.storesCentre(gap.pos()), GapBook.STORES, stack -> stack.is(gap.cost()));
             if (close.isPresent() || home.isEmpty()) return close;
             var h = home.get();
@@ -107,6 +125,11 @@ public final class BuilderDispatch {
         var job = board(level, PlanBook.get(level)).jobs.get(gap.pos().asLong());
         return job != null && job.town.equals(home) && job.work.policy.mode() == Mode.FIRST
                 && ConstructionSupply.issued(job.work, gap);
+    }
+
+    public static boolean belongs(ServerLevel level, UUID home, Gap gap) {
+        var job = board(level, PlanBook.get(level)).jobs.get(gap.pos().asLong());
+        return job != null && job.town.equals(home) && !job.work.policy.paused() && ConstructionSupply.issued(job.work, gap);
     }
 
     public static Search seek(ServerLevel level, GapBook from, PathfinderMob mob, int radius) {

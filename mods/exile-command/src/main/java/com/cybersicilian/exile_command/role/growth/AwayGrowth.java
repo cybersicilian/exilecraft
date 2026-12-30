@@ -72,7 +72,9 @@ final class AwayGrowth {
             t.owed = Math.min(OWED_CAP, t.owed + STEPS_PER_MINUTE);
             changed = t.owed != was;
         }
-        if (now % CHOOSE_EVERY == 0 && t.awayPick == null) changed |= choose(level, book, t, town, now);
+        if (now % CHOOSE_EVERY == 0 && t.awayPick == null
+                && !com.cybersicilian.exile_command.compat.CommonsBuilding.directed(level, town.id()))
+            changed |= choose(level, book, t, town, now);
         return changed;
     }
 

@@ -46,6 +46,8 @@ public final class ExileCommand {
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         NeoForge.EVENT_BUS.addListener(OrderGoal::onShieldBlock);
         Sessions.registerEvents(NeoForge.EVENT_BUS);
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons"))
+            com.cybersicilian.exile_command.compat.CharterPlanning.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Alarms::onTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Posts::onTick);
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);

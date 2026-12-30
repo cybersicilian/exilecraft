@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.town.Duties;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.town.Workforce;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -157,10 +158,7 @@ public final class CommonsJobs {
                 boolean any = false;
                 for (int unit : order.units()) {
                     if (!(level.getEntity(unit) instanceof TownspersonEntity e)) continue;
-                    Optional<Townsperson> p = s.person(e.getUUID());
-                    if (p.isEmpty() || p.get().keepsRole() || p.get().isChild(s.day)) continue;   // founders and specialists keep their own
-                    book.pin(p.get().id, order.id());
-                    any = true;
+                    any |= Workforce.pin(s, DailyTick.professions, e.getUUID(), book.pin(e.getUUID()).orElse(""), order.id());
                 }
                 if (!any) return false;
             }
@@ -168,11 +166,15 @@ public final class CommonsJobs {
                 return false;
             }
         }
+        restaff(level, data, s);
+        return true;
+    }
+
+    static void restaff(ServerLevel level, SettlementData data, Settlement s) {
         s.restaff(DailyTick.professions);
         for (Townsperson p : s.people) {     // those it moved wear their new trade now, not at dawn
             if (!p.isSpecialist() && level.getEntity(p.id) instanceof TownspersonEntity e) e.setOutfit(p.profession);
         }
         data.setDirty();
-        return true;
     }
 }

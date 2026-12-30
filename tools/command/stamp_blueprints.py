@@ -144,6 +144,38 @@ def crate(b: dict, meta: dict, x: int, z: int) -> None:
     meta["points"].append({"kind": "store", "pos": [x, 1, z]})
 
 
+# Local timber variants are one entry in the tray. A selected site's variant stays fixed through save and reload.
+TIMBERS = ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry")
+
+
+def camp(lodging: bool, wood: str = "oak") -> tuple[dict, dict]:
+    """A low stone sill with exposed log ends, a transverse roof and walkable beds or a joiner's bench."""
+    w, d = (7, 6) if lodging else (5, 5)
+    log, stone = f"minecraft:{wood}_log", "minecraft:cobblestone"
+    b = shell(w, d, 3, stone, log, stone, log, {"axis": "x"})
+    for x in range(1, w - 1):
+        for z in (0, d - 1):
+            b[x, 3, z] = (log, {"axis": "x"})
+    for x in (0, w - 1):
+        for z in range(1, d - 1):
+            b[x, 3, z] = (log, {"axis": "z"})
+    door(b, w // 2, 0, f"minecraft:{wood}_door")
+    b[1, 2, 1] = ("minecraft:wall_torch", {"facing": "east"})
+    meta = {"district": "residential" if lodging else "workshop",
+            "icon": "minecraft:white_bed" if lodging else "exile_core:workbench", "size": [w, 5, d],
+            "points": [{"kind": "door", "pos": [w // 2, 1, 0]}]}
+    if lodging:
+        for x in (1, 2, 4, 5):
+            for part, z in (("foot", 3), ("head", 4)):
+                b[x, 1, z] = ("minecraft:white_bed", {"facing": "south", "part": part, "occupied": "false"})
+            meta["points"].append({"kind": "sleep", "pos": [x, 1, 3]})
+        meta["beds"] = 4
+    else:
+        b[2, 1, 3] = ("exile_core:workbench", {"facing": "north"})
+        meta["points"].append({"kind": "work", "pos": [2, 1, 3]})
+    return b, meta
+
+
 def workshop() -> tuple[dict, dict]:
     """A builder's own workplace with the pack's stump and bench."""
     b, meta = gable(5, 6, "workshop", "exile_core:oak_crafting_stump")
@@ -199,16 +231,19 @@ def exchange() -> tuple[dict, dict]:
     return b, meta
 
 
-TEMPLATES = {"storehouse": storehouse, "cottage": cottage, "smithy": smithy, "mill": mill,
+CAMP = {"builders_shed": False, "crew_lodge": True}
+TEMPLATES = {"builders_shed": lambda: camp(False), "crew_lodge": lambda: camp(True),
+             "storehouse": storehouse, "cottage": cottage, "smithy": smithy, "mill": mill,
              "workshop": workshop, "bunkroom": bunkroom, "farmhouse": farmhouse, "study": study, "exchange": exchange}
 
 
 # First entry is the actual room, then the broader kinds the settlement counts it toward.
 # The smithy is open to the street. Its controller supplies the feature, never a workplace seat.
-ROOMS = {"storehouse": ("storehouse",), "cottage": ("bedroom",), "smithy": (), "mill": ("gristmill", "farmhouse"),
+ROOMS = {"builders_shed": ("joinery", "workshop"), "crew_lodge": ("bunkroom", "bedroom"),
+         "storehouse": ("storehouse",), "cottage": ("bedroom",), "smithy": (), "mill": ("gristmill", "farmhouse"),
          "workshop": ("joinery", "workshop"), "bunkroom": ("bunkroom", "bedroom"), "farmhouse": ("farmhouse",),
          "study": ("study",), "exchange": ("storehouse",)}
-FIXTURES = {"smithy": "tconstruct:smeltery_controller", "mill": "create:millstone", "study": "handcrafted:oak_desk",
+FIXTURES = {"builders_shed": "exile_core:workbench", "smithy": "tconstruct:smeltery_controller", "mill": "create:millstone", "study": "handcrafted:oak_desk",
             "exchange": "exile_commons:trade_post", "workshop": "exile_core:workbench"}
 
 
@@ -241,8 +276,8 @@ def stage_act(blocks: dict, acts: ledger_acts.Acts) -> int:
     return act
 
 
-def build(name: str, acts: ledger_acts.Acts) -> tuple[dict, bytes]:
-    blocks, meta = TEMPLATES[name]()
+def build(name: str, acts: ledger_acts.Acts, wood: str = "oak") -> tuple[dict, bytes]:
+    blocks, meta = camp(CAMP[name], wood) if name in CAMP else TEMPLATES[name]()
     size = tuple(meta["size"])
     placed: list[Placed] = [(pos, block, props) for pos, (block, props) in sorted(blocks.items())]
     for (x, y, z), _, _ in placed:
@@ -254,7 +289,23 @@ def build(name: str, acts: ledger_acts.Acts) -> tuple[dict, bytes]:
     bp = {"style": "stamp", "district": meta["district"], "icon": meta["icon"], "max_count": 0, "trades": [],
           "tags": ["room:" + room for room in ROOMS[name]],
           "variants": [{"variant": "a", "orientation": 0, "stages": [stage]}]}
+    if name in CAMP:
+        bp["tags"].append("local_timber")
+        bp["variants"][0]["variant"] = wood
+        stage["structure"] += "_" + wood
     return bp, nbt
+
+
+def variants(name: str, acts: ledger_acts.Acts) -> tuple[dict, dict[str, bytes]]:
+    bp, first = build(name, acts)
+    if name not in CAMP:
+        return bp, {name: first}
+    pieces = {name + "_oak": first}
+    for wood in TIMBERS[1:]:
+        other, encoded = build(name, acts, wood)
+        bp["variants"].extend(other["variants"])
+        pieces[name + "_" + wood] = encoded
+    return bp, pieces
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -266,20 +317,26 @@ def main(argv: list[str] | None = None) -> int:
     acts = ledger_acts.Acts(LEDGER)
     stale = []
     for name in TEMPLATES:
-        bp, nbt = build(name, acts)
+        bp, pieces = variants(name, acts)
         jpath = RES / "command_blueprints" / "stamp" / f"{name}.json"
-        npath = RES / "structure" / "blueprints" / "stamp" / f"{name}.nbt"
         text = json.dumps(bp, indent=2) + "\n"
-        if args.check or args.check_rooms:
-            if not jpath.exists() or jpath.read_text() != text or not npath.exists() or gzip.decompress(npath.read_bytes()) != gzip.decompress(nbt):
+        checking = args.check or args.check_rooms
+        for i, (piece, nbt) in enumerate(pieces.items()):
+            npath = RES / "structure" / "blueprints" / "stamp" / f"{piece}.nbt"
+            if checking:
+                if not npath.exists() or gzip.decompress(npath.read_bytes()) != gzip.decompress(nbt):
+                    stale.append(piece)
+                elif args.check_rooms:
+                    errors.extend(check_room(name, npath, bp["variants"][i]["stages"][0]))
+            else:
+                npath.parent.mkdir(parents=True, exist_ok=True)
+                npath.write_bytes(nbt)
+        if checking:
+            if not jpath.exists() or jpath.read_text() != text:
                 stale.append(name)
-            elif args.check_rooms:
-                errors.extend(check_room(name, npath, bp["variants"][0]["stages"][0]))
             continue
         jpath.parent.mkdir(parents=True, exist_ok=True)
-        npath.parent.mkdir(parents=True, exist_ok=True)
         jpath.write_text(text)
-        npath.write_bytes(nbt)
         print(f"{name}: act {bp['variants'][0]['stages'][0]['act']}, {jpath.relative_to(ROOT)}")
     if errors:
         print("\n".join(errors))

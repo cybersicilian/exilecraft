@@ -1,0 +1,56 @@
+package com.cybersicilian.exile_command.role.work;
+
+import com.cybersicilian.exile.rules.district.DistrictKind;
+import com.cybersicilian.exile_command.compat.CommonsDistricts;
+import com.cybersicilian.exile_command.compat.CommonsRoles.Home;
+import com.cybersicilian.exile_command.compat.CoreStores;
+import com.cybersicilian.exile_command.role.growth.TownFixtures;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+
+/** A destination is a real stop. The nearest tool box need not be where the town stacks its stone. */
+final class CrewDepot {
+    private CrewDepot() {}
+
+    record Stop(BlockPos at, int radius, boolean yard) {
+        boolean ready(ServerLevel level) {
+            return level.hasChunkAt(at) && (!yard || CoreStores.publicPile(level, at));
+        }
+
+        ItemStack put(ServerLevel level, ItemStack goods, boolean preview) {
+            if (!ready(level)) return goods;
+            return CoreStores.deposit(level, at, radius, goods, preview);
+        }
+
+        double reach() { return yard ? 3.5 : 2.5; }
+    }
+
+    static Stop hall(Home home) { return new Stop(home.hall(), CrewSupply.STORES, false); }
+
+    static List<Stop> yards(ServerLevel level, Home home) {
+        var result = new ArrayList<Stop>();
+        for (var center : TownFixtures.yardCenters(level, home.town())) {
+            var stop = new Stop(center, TownFixtures.YARD_SIDE / 2, true);
+            if (stop.ready(level)) result.add(stop);
+        }
+        if (result.size() > 1) CommonsDistricts.largest(level, home.hall(), DistrictKind.STOCKPILE).ifPresent(d ->
+                result.sort(java.util.Comparator.comparing(s -> !d.cells.contains(s.at.getX(), s.at.getZ()))));
+        return result;
+    }
+
+    /** Try all the public yards. A nearby fixed store is the fallback. */
+    static Optional<Stop> route(ServerLevel level, Home home, ItemStack stack) {
+        if (stack.isEmpty()) return Optional.empty();
+        var one = stack.copyWithCount(1);
+        var near = hall(home);
+        if (!CoreStores.bulk(stack) && near.put(level, one, true).isEmpty()) return Optional.of(near);
+        for (var yard : yards(level, home)) {
+            if (yard.put(level, one, true).isEmpty()) return Optional.of(yard);
+        }
+        return near.put(level, one, true).isEmpty() ? Optional.of(near) : Optional.empty();
+    }
+}

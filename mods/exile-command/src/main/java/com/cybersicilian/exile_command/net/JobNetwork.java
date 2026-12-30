@@ -138,8 +138,8 @@ public final class JobNetwork {
         return CommonsJobs.book(level, post).orElse(Book.NONE);
     }
 
-    private static void order(ServerPlayer p, Order msg) {
-        Sessions.Session s = Sessions.get(p);
+    static void order(ServerPlayer p, Order msg) {
+        Sessions.Session s = Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
         boolean allowed = ModList.get().isLoaded("exile_commons")

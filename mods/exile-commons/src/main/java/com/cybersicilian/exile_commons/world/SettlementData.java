@@ -706,6 +706,7 @@ public final class SettlementData extends SavedData {
             s.keeps.forEach(keeps::putInt);
             tag.put("keeps", keeps);
         }
+        if (s.crew.revision() != 0) tag.put("crew", com.cybersicilian.exile_commons.town.TownJobs.saveCrew(s.crew));
         if (!s.jobs.isEmpty()) tag.put("jobs", com.cybersicilian.exile_commons.town.TownJobs.save(s.jobs)); // the keeper's job book
         if (s.homeTongue != null && !s.homeTongue.isEmpty()) tag.putString("homeTongue", s.homeTongue);
         Map<String, Integer> shortDays = com.cybersicilian.exile_commons.economy.TownWants.shortDays(s);
@@ -797,7 +798,10 @@ public final class SettlementData extends SavedData {
         for (Tag w : tag.getList("workSites", Tag.TAG_STRING)) s.workSites.add(w.getAsString());
         for (Tag b : tag.getList("biomes", Tag.TAG_STRING)) s.biomes.add(b.getAsString());
         for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
-            s.people.add(loadPerson((CompoundTag) raw));
+            Townsperson person = loadPerson((CompoundTag) raw);
+            // Add missing background slots on old saves. Never rewrite recorded levels, even at zero XP.
+            if (!person.isChild(s.day)) person.skills.prepare(person.skillXp);
+            s.people.add(person);
         }
         for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
             CompoundTag tt = (CompoundTag) raw;
@@ -808,6 +812,7 @@ public final class SettlementData extends SavedData {
         CompoundTag keeps = tag.getCompound("keeps");
         for (String good : keeps.getAllKeys()) s.setKeep(good, keeps.getInt(good));
         com.cybersicilian.exile_commons.town.TownJobs.load(tag.getCompound("jobs"), s.jobs);
+        com.cybersicilian.exile_commons.town.TownJobs.loadCrew(tag.getCompound("crew"), s.crew);
         for (Tag f : tag.getList("folk", Tag.TAG_COMPOUND)) {
             CompoundTag ft = (CompoundTag) f;
             s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));

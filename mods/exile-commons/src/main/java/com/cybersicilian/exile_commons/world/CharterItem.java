@@ -44,6 +44,8 @@ public final class CharterItem extends BlockItem {
                 SettlementData.Town town = data.found(level, context.getClickedPos(), name);
                 if (town != null && context.getPlayer() != null) {   // its charterer's company seats here (#2309)
                     town.charteredBy = Characters.id(context.getPlayer());
+                    if (net.neoforged.fml.ModList.get().isLoaded("exile_command"))
+                        town.settlement.crew.direct(true, town.settlement.crew.revision());
                     data.setDirty();
                 }
                 Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
