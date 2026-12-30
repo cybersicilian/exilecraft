@@ -76,6 +76,17 @@ A crusher can return up to 28 chips from a composter. Its seven slabs must conta
 28 chips, so a driven press pays eight per board and a hand batch pays nine. Dyeing eight panes
 must consume eight panes, since washing can recover them.
 
+Budget a refund against the least stock a machine or a hand recipe can spend.
+In a four-stair batch two whole blocks and two halves pay for three blocks of melt.
+Six walls use five blocks. Clay mortar adds to molten clay and contributes no seared stone.
+Keep whole blocks at their provider rates. A rod can become two hooks, so each
+recovers two iron nuggets. Split hanging signs by their board, canvas or log bill.
+Check the combined return from timber and iron because one can pay for the other.
+
+Use the pack's fitted ingredient choices and batch sizes for [joint material balances](manufacturing.md#recycling-and-joint-material-checks).
+Keep guaranteed drops and expected returns separate. The solver proposes a valuation
+or a repeatable batch. Exact arithmetic checks the proposal before the audit reports a result.
+
 Separate the stock of a trade from its daily quota of specialty imports. Account for demand
 and cash once even when two counters quote the same order. Keep local bids finite, give
 makers a labour margin, and preserve profit from scarcity, hauling and improved equipment.

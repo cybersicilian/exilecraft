@@ -31,6 +31,14 @@ Use a chisel on one plank for a wooden bowl. A saw turns a stick into two pegs. 
 
 For a candle, put one wick over the wax. A short piece of string or cordage works. To make three at once, set a length of string above the middle of a row of three wax in Mechanical Crafters.
 
+## Reclaim Materials
+
+Four fired bricks in a square make one block. Chisel one block into two slabs, then combine those slabs with two more blocks to cut four stairs. A smeltery returns 1,000 mB of molten clay from a block, 500 mB from a slab and 750 mB from a stair. For brick walls, add a clay ball to four blocks and two slabs. Each of the six wall pieces returns 875 mB.
+
+Keep whole stone for the crusher. A chisel can change the finish on a slab, but an ore-bearing stair or wall cannot replace a full block in the mill.
+
+If you need wood chips, check the body of a hanging sign before crushing it. A sign made from logs yields 31 or 32 chips. A canvas sign yields 20 or 21, and a framed or cactus sign yields 7 or 8. All three can also drop iron nuggets from the chain.
+
 ## Why Can’t I Make This?
 
 1. **Check the station.** Look up the item in the Ledger’s Catalogue. A recipe that fits the grid can still need another station, a room or a larger working area.

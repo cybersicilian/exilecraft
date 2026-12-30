@@ -91,7 +91,7 @@ The table below counts **candidate products by output**, including unchanged var
 
 | Family | Products | With Capture | Mods | Fitted | Hand | Bench | Power | Assembly | Heat | Other | Conditional | Hand and Drive |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Metal Goods and Fabrication | 612 | 688 | 77 | 117 | 521 | 91 | 211 | 76 | 177 | 327 | 90 | Pass |
+| Metal Goods and Fabrication | 612 | 688 | 77 | 125 | 521 | 91 | 213 | 76 | 177 | 327 | 92 | Pass |
 | Boats and Watercraft | 198 | 202 | 39 | 198 | 213 | 1 | 1 | 100 | 0 | 4 | 37 | Pass |
 | Rails and Minecarts | 76 | 76 | 17 | 28 | 79 | 0 | 0 | 17 | 0 | 3 | 8 | Pass |
 | Glass and Glazing | 812 | 2338 | 43 | 843 | 802 | 78 | 167 | 419 | 18 | 310 | 119 | Pass |
@@ -99,24 +99,36 @@ The table below counts **candidate products by output**, including unchanged var
 | Textiles and Furnishings | 432 | 1092 | 44 | 495 | 655 | 3 | 37 | 234 | 1 | 175 | 104 | Pass |
 | Books and Stationery | 141 | 357 | 37 | 122 | 139 | 1 | 31 | 67 | 6 | 36 | 37 | Pass |
 | Lighting | 372 | 454 | 49 | 128 | 410 | 1 | 2 | 64 | 4 | 45 | 30 | Pass |
-| Pottery and Tableware | 193 | 193 | 48 | 26 | 132 | 42 | 80 | 12 | 21 | 106 | 14 | Pass |
+| Pottery and Tableware | 193 | 193 | 48 | 26 | 132 | 42 | 80 | 12 | 21 | 108 | 14 | Pass |
 | Signs and Displays | 279 | 279 | 40 | 388 | 295 | 0 | 4 | 194 | 0 | 48 | 16 | Pass |
 | Redstone Components | 430 | 430 | 57 | 275 | 429 | 4 | 1 | 152 | 1 | 13 | 24 | Pass |
 | Mechanical Components | 417 | 417 | 43 | 92 | 435 | 4 | 167 | 69 | 12 | 110 | 42 | Pass |
 | Agricultural Equipment | 110 | 110 | 27 | 22 | 131 | 0 | 13 | 12 | 0 | 2 | 3 | Pass |
 | Musical Instruments | 50 | 50 | 23 | 52 | 48 | 0 | 5 | 27 | 0 | 5 | 2 | Pass |
-| Construction and Joinery | 5011 | 12214 | 121 | 4075 | 4482 | 2149 | 598 | 509 | 17 | 182 | 1077 | Pass |
+| Construction and Joinery | 5011 | 12214 | 121 | 4219 | 4482 | 2149 | 603 | 537 | 17 | 182 | 1080 | Pass |
 
 **Fitted** counts changes made by the replayed Java passes, including installation and construction work. Authored recipes already in the input are counted in the station columns. **Bench** includes passive cutting, clay forming and lab work. **Power** covers the recognised cutting, rolling, pressing, deploying and other driven serializers. **Assembly** includes Mechanical Crafting and sequenced assembly. **Other** includes recovery and serializers for which the checker makes no cost assumption. **Conditional** is a subset of the totals. Only a running pack can resolve those conditions, real tag priority and generated compatibility sets.
 
-### Source Results on 29 December 2026
+### Source Checks on 29 December 2026
 
-Tested the manufacturing changes on top of `199d82b20e` with the other working changes to Core, Commons and the progression pack excluded. The counts above use the pinned providers. **With Capture** gives the product total after adding the separate server capture. **Hand and Drive** checks a working material bill and a distinct powered advantage for a representative output in each row. World verification remains open for every row.
+The table uses 426 pinned providers plus vanilla, NeoForge and project resources. **With Capture** adds an earlier server capture. **Hand and Drive** checks a sample bill and a distinct powered advantage per family. The scoped replay includes the stock and joinery changes, recovery corrections through `528fc57056` and checks from `4c0f28c537`.
 
-- Matched 426 mod pins and read vanilla, NeoForge, project resources and datapacks. The replay retained 43,379 recipes. Conditions left 41,595 possible across 461 serializers. The family export covered 9,216 products and 16,239 recipe and output pairs.
-- Replayed a separate Moonlight, Every Compat and Supplementaries capture of 12,267 generated recipes and 919 tags (`db80e5e8a1f6`). Of these, 12,192 recipe IDs survived and 6,826 were fitted in place. The combined replay retained 58,798 recipes, with 57,014 possible. The capture records earlier generation. A fresh server must confirm the current registry.
-- Both passes reported zero findings for family samples, lost outputs, invalid materials, covered bypasses, new station conflicts, hand reachability, supply, pricing and tested conversion gains. The larger pass checked 987 material bills, 308 casting refunds, 783 melt pairs and 878 reversible groups. It covered 547 Chipped groups.
-- The base catalogue has 135 goods, 112 workshop lines, 28 trades, 29 other shop listings and three room bills in this check. All 27 focused Core tests, 108 Commons tests and 16 manufacturing audit tests passed. The Ledger check covered 92 layouts and 1,312 field directions. The two Core and five Commons GameTests compiled. They still need the combined world.
+| Source Run | Surviving Recipes | Possible Recipes | Serializers | Family Products | Recipe and Output Pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pinned | 43,419 | 41,635 | 461 | 9,216 | 16,276 |
+| Including the Generated Capture | 59,388 | 57,604 | 462 | 19,062 | 30,201 |
+
+The Moonlight, Every Compat and Supplementaries capture (`db80e5e8a1f6`) supplied 12,267 recipes and 919 tags. Of the 12,192 surviving generated IDs, 6,826 were fitted in place. Both runs passed the family samples, availability, shortcut, shared grid, basic reachability, stock, supply, pricing and recovery checks. The larger run included 991 material bills, 62 partial-block bills, 312 casting refunds, 839 melting pairs, 878 reversible groups and 547 Chipped groups.
+
+The base catalogue has 135 goods, 112 workshop lines and 28 trades. The audit also checks 29 other listings and three room bills. The source tests cover 92 Ledger layouts and 1,312 field directions. The market sequence test interleaves direct orders and held offers across every commodity, including optional stock. It checks cash and goods after each trade at a fixed town and demand level. Production, hauling and changes in demand can legitimately yield a profit.
+
+### Loaded Server and Package Checks
+
+The .9 package with SHA-256 prefix `2fb1fccfc65f` had 414 pinned providers including 26 embedded pins, plus 25 internal or replacement jars. The disposable server loaded 56,227 recipes without a recipe parsing error and loaded all 213 production routes. The 27 material probes passed, including five positive candle cases and the amber wax rejection. The 12 smeltery recipe reads covered 20 partial shapes and 63 full inputs. The server saved all dimensions and exited cleanly.
+
+The same package's fresh capture (`ad925e5cfa32`) contained 12,267 recipes and 915 tags. The package replay classified 18,058 family products. The server's total comes from the loaded registry. The offline count applies static conditions, cuts and stock substitutions to indexed data. These counts have different scopes.
+
+This package still refunds 40 mB per hook and treats lighter signs like solid logs. [The reproducible batch](https://github.com/cybersicilian/exilecraft/issues/3798#issuecomment-8206408221) returns 120 extra mB of iron and at least 84 extra chips before fuel and saw wear. Adding only the five files in `528fc57056` to this replay removed the surplus in both passes. Check the actual release hash before applying this finding to a later package. Keep [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) open for the combined GameTests, real trading and Survival checks below.
 
 ### Stock and Joinery Checks
 
@@ -141,22 +153,36 @@ A desk bell takes coiled copper wire and a whistle gets its reed from brass shee
 - A chipboard plank takes nine chips by hand or eight on the line. Crushing a ladder can return up to four chips, a fence six, and a wooden chest 56. Pressing chips, curing, sawing and crushing cannot multiply the same stock through these routes. A wooden button costs one board even where the board can be salvaged at a cutting board.
 - One Garnished slab can take another slab finish. Making full stone or crushing a whole block uses full profiles. Form four Blooming Nature half blocks into two chiseled blocks. Cutting the same Goety slab into multiple copies is disabled.
 
+## Recycling and Joint Material Checks
+
+- A reusable cast spends 3,000 mB on twelve bricks. Three brick blocks make four stairs. Recover 750 mB per stair. Walls spend five blocks and one clay ball per six pieces, or 875 mB each. Seared walls give 833 mB because ordinary mortar adds no seared stone.
+- A cut copper stair returns 150 mB and a quartz stair 300 mB. Seared and scorched stairs return 750 mB. The retained recipes still accept full stock, including weathered and waxed cuts.
+- One iron ingot rolls into two rods. Two rods can supply four hooks, each with a 20 mB refund. A pressed plank costs eight chips. Crushing a framed or cactus hanging sign gives at most eight chips. Canvas uses four logs for six signs, so it yields at most 21 chips. A solid log sign can give 32. The chance of recovering chain nuggets stays the same.
+- Keep a whole block for crushing or milling ore-bearing stone. An equal-size slab refinish can still consume a slab. Enter the difference between whole and partial stock as an item choice in Create, since a bare tag expression can be decoded as a fluid. Keep crushing bonuses on the irreversible side of the process.
+
+The optional **mixed-material check** represents each supported operation as quantities gained and spent. Each slot pays for one allowed alternative. A separate choice represents a tagged output. The check removes operations whose costs cannot be replenished, then looks for positive material weights under which no remaining bill gains value. If that fails, it looks for a batch that pays every cost and leaves a real surplus. It verifies either answer using rational arithmetic. A timeout or numerical discrepancy fails the check.
+
+The larger source run verified 52,365 repeatable flows with guaranteed returns and 67,712 at expected yields. The second pass uses the probability of each by-product and the relative weights of sequenced assembly outcomes. It tests long-run averages. Neither pass charges time, fuel, wear or infrastructure. The audit reported 443 other fluid or variable-rate cases, 1,580 unresolved inputs and 529 cases without a resolved cost or return among the supported operations. Custom scripts, component-sensitive stacks, unmodelled machines and other acquisition systems still require direct checks.
+
 ## Reproducing the Checks
 
-Use Python 3.11 or newer, JDK 21 and a populated Core NeoForge development classpath. Run from the repository root. The audit reads the pack's pins and local jars. Repeat `--mods` for missing providers. Keep the optional external cache outside the checkout. The indexer verifies file digests on reuse and reads project resources and datapacks afresh.
+To check the package against the intended checkout, run `python3 -B pack/tools/verify_manufacturing.py PATH.mrpack` with Python 3.11 or newer. The check compares both sides of the pack, including side-specific overrides. It reads the workshop recipes, market catalogue, commodity tags and selected cross-mod recovery data. It verifies the presence of key classes in Core and Commons. A packaged class still needs a runtime test. On `2fb1fccfc65f` this check found exactly the five absent files above across 203 expected entries.
+
+Use Python 3.11 or newer, JDK 21 and a populated Core NeoForge development classpath. Run from the repository root. The audit reads the pack's pins and local jars. Repeat `--mods` for missing providers. Keep the optional external cache outside the checkout. The indexer verifies file digests on reuse and reads project resources and datapacks afresh. The optional `--mixed` pass also needs SciPy with HiGHS. The ordinary audit and economy-only check run without it.
 
 ```sh
 python3 -B tools/progression/check_manufacturing.py --economy-only
 python3 -B -m unittest discover -s tools/progression -p test_manufacturing.py
+python3 -B -m unittest discover -s tools/progression -p test_mixed_materials.py
 ~/.local/bin/agent-check -- ~/.local/bin/exo-python -B tools/progression/check_manufacturing.py \
   --mods pack-run/client/mods --routes /tmp/exile-manufacturing.csv
 # For a second run, include an explicit generated data capture.
 ~/.local/bin/agent-check -- ~/.local/bin/exo-python -B tools/progression/check_manufacturing.py \
-  --generated pack-run/server/dynamic-data-pack-cache --routes /tmp/exile-generated-manufacturing.csv
+  --mixed --generated pack-run/server/dynamic-data-pack-cache --routes /tmp/exile-generated-manufacturing.csv
 ```
 
 1. Match provider digests, apply recipe ID cuts, replay shelter, joinery, installation and workshop rules in Core order, then apply result cuts and ingredient replacements. Treat unresolved conditions as possible for shortcuts. Exclude them from the early reachability proof.
 2. Check hand and driven samples, lost outputs, empty inputs, alternate routes and grid collisions on shared stations. Resolve unified stock and mirrored layouts. For each changed crafting recipe, check partial tag overlaps as well as exact matches. Test ordinary crafting against the powered grid because Create tries a regular recipe first when enabled. Check the registered Tool Station recipes and close the hand-production graph from gathered stock. The early check assumes the raw materials in `manufacturing/checks.py` and access to the Tool Station. It does not simulate biome travel, tool durability or player skill.
-3. Count paid stock against casting and melting refunds. Use 90 mB per ingot, 30 per rail or bar and 250 per glass pane. Match clay voxels to hand forms and the actual kiln outputs. Search reversible one-stock conversions with exact ratios, including Chipped groups and expected by-products. A second consumed material, process fluid, tool wear, power and time are separate costs. This graph does not prove arbitrary mixed-input or scripted cycles safe.
+3. Count paid stock against casting and melting refunds. Use 90 mB per ingot, 30 per rail or bar and 250 per glass pane. Match clay voxels to hand forms and the actual kiln outputs. Search reversible one-stock conversions with exact ratios, including Chipped groups and expected by-products. Add `--mixed` to check joint bills, with separate passes for guaranteed and expected returns.
 4. Check workshop bills, shop roles, gates, shelf identities, upstream closure, minimum labour margins, specialty listings and the Uncrafting Table setting. Exercise the Java price and stock tests as well. The direct quotes cover adjacent inventories, denominations, discounted imports, limited bids and partial fills.
 5. On the release owner's single combined build, run the Core and Commons GameTests. In Survival, buy the door and window list, fill one local order, check leftovers after a second sale, drive a real assembly, melt the output, and exercise generated woods, the Ledger and a linked settlement across dawn and reload. Record the build, world and results on [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) under the release owner’s [combined verification queue](https://github.com/cybersicilian/exilecraft/issues/3798). The source audit cannot attest to runtime registration, scripts, random loot, network synchronisation or a played world.

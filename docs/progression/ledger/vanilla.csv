@@ -76,7 +76,7 @@ minecraft,minecraft:sandstone*,Sandstone,block,0,Quarried stone; cut forms at th
 minecraft,minecraft:smooth_sandstone*,Smooth Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
 minecraft,minecraft:cut_sandstone*,Cut Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
 minecraft,minecraft:chiseled_sandstone,Chiseled Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
-minecraft,minecraft:bricks,Bricks,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:bricks,Bricks,block,0,Set four fired bricks in a square for one block. A chisel turns a block into two slabs.,exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
 minecraft,minecraft:brick_*,Brick,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
 minecraft,minecraft:cobbled_deepslate*,Cobbled Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
 minecraft,minecraft:polished_deepslate*,Polished Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
@@ -340,7 +340,7 @@ minecraft,minecraft:lever,Lever,block,0,Pivot a stick on a peg over a stone base
 minecraft,minecraft:light_weighted_pressure_plate,Light Weighted Pressure Plate,block,2,Gold (Act 2); a trigger,exile:forge,engineering,10,keep,none,,
 minecraft,minecraft:heavy_weighted_pressure_plate,Heavy Weighted Pressure Plate,block,1,Iron (Act 1); a trigger,exile:forge,engineering,5,keep,none,,
 minecraft,minecraft:target,Target,block,1,Hay and redstone; a trigger,exile:workbench,engineering,5,keep,none,,
-minecraft,minecraft:tripwire_hook,Tripwire Hook,block,1,Fit an iron rod to a pegged wooden trigger.,exile:workbench,engineering,5,keep,none,,
+minecraft,minecraft:tripwire_hook,Tripwire Hook,block,1,Fit one iron rod to a pegged wooden trigger for two hooks. Each hook returns 20 mB of iron.,exile:workbench,engineering,5,keep,none,,
 minecraft,minecraft:tripwire,Tripwire,block,1,technical block: string between hooks,,,,keep,none,,
 minecraft,minecraft:daylight_detector,Daylight Detector,block,4,Quartz (Act 4); a sensor trigger,exile:workbench,engineering,22,keep,none,,
 minecraft,minecraft:piston,Piston,block,-,Cut: Create does this job,,,,cut,datapack,create:mechanical_piston,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes. A world-placed one breaks into nothing (scrub_purposeless_loot.py, 2026-12-01)"
@@ -377,7 +377,7 @@ minecraft,minecraft:soul_torch,Soul Torch,block,4,Soul soil (Nether),,,,keep,non
 minecraft,minecraft:soul_wall_torch,Soul Wall Torch,block,4,technical block,,,,keep,none,,
 minecraft,minecraft:lantern,Lantern,block,1,Cap a torch and two panes with six iron nuggets. Use four nuggets in a powered grid.,exile:forge,smithing,5,keep,datapack,,
 minecraft,minecraft:soul_lantern,Soul Lantern,block,4,Six iron nuggets and two glass panes around a soul torch,exile:forge,smithing,22,keep,datapack,,
-minecraft,minecraft:chain,Chain,block,1,Two iron rods and two iron nuggets. A powered line folds an ingot into links.,exile:forge,smithing,5,keep,none,,"verb: a harbour boom: a line of chains across the water at its surface, and no Wrecker lands behind it (#1295, #exile_legends:harbour_booms)"
+minecraft,minecraft:chain,Chain,block,1,Join two iron rods and two nuggets. A Mechanical Crafter replaces the rods with one ingot.,exile:forge,smithing,5,keep,none,,"verb: a harbour boom: a line of chains across the water at its surface, and no Wrecker lands behind it (#1295, #exile_legends:harbour_booms)"
 minecraft,minecraft:iron_bars,Iron Bars,block,1,Four iron rods and four ingots make 16 bars. A powered grid makes 18 from six ingots.,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:iron_door,Iron Door,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:iron_trapdoor,Iron Trapdoor,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
