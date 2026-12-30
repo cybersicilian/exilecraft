@@ -321,8 +321,9 @@ unit prices. **Limit** explains why a trade would stop short.
 
 - **Shop** shows the offer that fills the most whole items in one visit, with the better total
   breaking a tie. Buys use your current purse. Bring enough room to carry the purchase.
-- **Counter** shows how much the town will take as the price falls. The travelling buyer
-  takes ordinary surplus at their own rate. For local workshop orders the balance stays in your hands.
+- **Counter** shows how much the town can take from one stack as the price falls. Physical storage
+  can reduce the town's actual take. The travelling buyer takes ordinary surplus at their own rate.
+  For local workshop orders the balance stays in your hands.
 - **Tray** and **Stall** show the best standing stall prices for a single stack. Each unit
   changes the price of the next. Your purse gives a planning budget for the tray. At the
   stall the beads you set down are the actual budget.

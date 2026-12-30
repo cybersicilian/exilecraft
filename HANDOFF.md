@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 18:45 MST, by codex-mcp-client: #3821 Dusk instruments cover 92 plans. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 18:46 MST, by codex-mcp-client: #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -84,7 +84,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
 
-**2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including whole-lot routes and cart capacity. 20 focused tests and offline tab checks passed. Earlier market GameTests passed. Combined client pending.
+**2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including quantity quotes, whole-lot routes and cart capacity. Counter previews now respect one-stack sales and local-order quotes exclude unsold remainder. Earlier 20 focused tests, offline tab checks and market GameTests passed; these corrections need combined client and trade verification in #3829.
 
 **2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and a 16 KiB limit. [163 skill graphs](https://cybersicilian.github.io/exilecraft/cat-skills.html) use game sprites and stable perk links. Long directories show 60 entries per page. Item elements match the game’s built-in tables. [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) keeps trial notes across pages. [Checks](tools/wiki/README.md#player-copy).
 
@@ -285,8 +285,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Agents, M, #3732 — Check Sable UDP errors.
 
 - Human, M, #3716 — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
-
-- Agents, L, #1821 — Trace open perk and feat descriptions with `tools/skills/check_mechanics.py --open`. Run gameplay trials under #3749.
 
 [Earlier trials from #3715 through #3705](docs/handoff/field-checks-2026-12-29.md#earlier-trials)
 
@@ -517,19 +515,17 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 18:46 MST** · codex-mcp-client · `h-0e2aed` — #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. **Next:** Verify corrected previews against real trades in the combined client, including storage and local orders; keep #3829 open.
 - **2026-12-29 18:45 MST** · codex-mcp-client · `h-e949a3` — #3821 Dusk instruments cover 92 plans. **Next:** Pair after .9 for play, ports, audio and Tinkers.
 - **2026-12-29 18:29 MST** · codex-mcp-client · `h-8b2a8d` — #3709 tested 418 published .8 jar indexes. **Next:** Check supported read-only loader integration.
+- **2026-12-29 18:05 MST** · codex-mcp-client · `h-26f36e` — Local 00be1fb154 and ddcc687419 complete the stock and grid pass for #3825, #3819 and #3830. **Next:** #3798 combined pack including ddcc687419 or later.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 18:04 MST** · codex-mcp-client · `h-d4e643` — #3709 recorded .8 entity cube deferral. **Next:** After #3750 check unopened lists, transformed geometry, frame tails and footprint in both profiles.
 - **2026-12-29 17:58 MST** · codex-mcp-client · `h-b4ae89` — Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. **Next:** Wiki work complete.
 - **2026-12-29 17:52 MST** · codex-mcp-client · `h-c09fd9` — Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. **Next:** Paired build after .9 with Command protocol 11 and matching rules and provider. **Issues:** opened #3828, #3833.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 17:44 MST** · codex-mcp-client · `h-db39f5` — #3709 isolated FML patch saved 34–37 MiB live heap with Twilight Forest open. **Next:** Check loader packaging, consumers and frames after #3750.
 - **2026-12-29 17:25 MST** · codex-mcp-client · `h-86cc48` — #3709 model-key replay deferred 811,675 keys. **Next:** Check first traversal and frames after #3750.
-- **2026-12-29 17:06 MST** · codex-mcp-client · `h-5c65f7` — #3709 state text trial kept 32,640 maps closed and cut CPU in 48 paired comparisons. **Next:** Check #3750 clearance, saved worlds, names, map occupancy and frame times before integration.
-- **2026-12-29 16:59 MST** · codex-mcp-client · `h-662bd8` — Manufacturing #3827 covers fourteen families and Joinery. **Next:** Run AssemblyGameTest and ManufacturingGameTest, trade through dawn and reload in #3798. **Issues:** opened #3827.
-- **2026-12-29 16:42 MST** · codex-mcp-client · `h-011405` — #3709 verified 5,329 matching .8 mixins. **Next:** Check actual repeat reads, physical memory and frame times after #3750.
-- **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
-- **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
+- **2026-12-29 17:24 MST** · codex-mcp-client · `h-e95c0c` — c235419416 on local main adds 15 conditional icon tabs and bounded navigation (#3826, #3829). **Next:** Check #3826 and #3829 in the next combined client outside the pinned .9 cut.
 <!-- /composite:deltas -->
 
 ## Updating this document
