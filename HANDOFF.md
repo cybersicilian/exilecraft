@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 23:46 MST, by codex-mcp-client: #3821 added 21 Dusk instruments and 24 controls. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 23:52 MST, by codex-mcp-client: #3827 Gem prices f5b97d05b9. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Three Scales of Play](docs/plans/three-scales.md)** · Local `f92998549f` and `fd4118ed21` follow the pinned .9 cut. The Command Post now plans streets, reserves draft lots and directs citizen construction. Supply orders, jobs, reserves and the Survey Desk Council share the local accounts. 202 targeted Java tests, three finance and works checks, two native restart tests and nine offline plan classifications passed. No Gradle build or launch. Use matched Command protocol 11 and provider for #3833 and #3828.
 
-**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. [Gem prices](http://exo/office/o-07aceb2e3208) through `29e8f928d2`. .9 lacks `528fc57056` for hooks and signs. .10 `2dc6112040` fixed all 44 Artefact differences (#3840).
+**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
@@ -532,6 +532,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 23:52 MST** · codex-mcp-client · `h-b2b54f` — #3827 Gem prices f5b97d05b9. **Next:** #3838 combined slot.
 - **2026-12-29 23:46 MST** · codex-mcp-client · `h-11aed9` — #3821 added 21 Dusk instruments and 24 controls. **Next:** Capture live video and game sound after #3774 and #3751 turns.
 - **2026-12-29 23:36 MST** · codex-mcp-client · `h-26bb8f` — #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. **Next:** Reuse the serial owners for #3751 and #3774.
 - **2026-12-29 23:31 MST** · codex-mcp-client · `h-a16168` — #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. **Next:** #3838 and #3827 combined slot only. **Issues:** closed #3840.
