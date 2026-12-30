@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "exile_core:powder_bomb",
+      "exile_core:clay_grenade",
       "minecraft:gunpowder",
       "minecraft:tnt"
     ],
@@ -42,6 +44,17 @@
       "count": 2,
       "copper": 200,
       "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "tconstruct:efln_ball",
+      "copper": 149,
+      "per_day": 1
+    },
+    {
+      "item": "create:cinder_flour",
+      "count": 2,
+      "copper": 82,
+      "per_day": 1
     }
   ],
   "likes": [

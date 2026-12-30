@@ -8,5 +8,6 @@
     "seat": 4,
     "table": 2
   },
-  "reward": "minecraft:flow_banner_pattern"
+  "reward": "minecraft:flow_banner_pattern",
+  "furnishing": "brewery:bar_counter"
 }

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_commons.resident.StockActs;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -501,6 +503,13 @@ public final class RoadsManager {
         });
     }
 
+    /** Peddlers and circuit merchants carry the same mixed commodity tags as the town counter. */
+    static boolean canSell(@Nullable Player player, Commodity good, Item item) {
+        if (!(player instanceof ServerPlayer buyer)) return StockActs.open(item, Integer.MAX_VALUE);
+        int act = Acts.of(buyer);
+        return good.minAct() <= act && StockActs.open(item, act);
+    }
+
     /** A peddler's offers: one per good in its cargo that has an item, at its home town's price. */
     static void fillOffers(ServerLevel level, TravelerEntity e, MerchantOffers offers, @Nullable Player player) {
         Optional<Traveler> found = find(level.getServer(), e);
@@ -515,7 +524,7 @@ public final class RoadsManager {
         for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
             Optional<Item> item = RoadGoods.INSTANCE.item(c.getKey());
             Optional<Commodity> good = DailyTick.goods.get(c.getKey());
-            if (item.isEmpty() || good.isEmpty()) continue;
+            if (item.isEmpty() || good.isEmpty() || !canSell(player, good.get(), item.get())) continue;
             long price = from.map(f -> f.settlement.market.price(good.get(), f.settlement.target(good.get())))
                     .orElse(good.get().baseValue());
             offers.add(new MerchantOffer(coinCost(price), Optional.empty(), new ItemStack(item.get()), c.getValue(), 0, 0F));

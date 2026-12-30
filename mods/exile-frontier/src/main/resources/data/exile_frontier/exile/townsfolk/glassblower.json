@@ -45,6 +45,23 @@
       "count": 2,
       "copper": 120,
       "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "create:rose_quartz",
+      "copper": 182,
+      "per_day": 1
+    },
+    {
+      "item": "botania:managlass",
+      "count": 2,
+      "copper": 110,
+      "per_day": 1
+    },
+    {
+      "item": "ae2:quartz_glass",
+      "count": 2,
+      "copper": 302,
+      "per_day": 1
     }
   ],
   "verb": {

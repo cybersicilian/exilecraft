@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "complicated_bees:pollen",
+      "complicated_bees:beeswax",
       "minecraft:honeycomb",
       "minecraft:honey_bottle"
     ]
@@ -29,13 +31,25 @@
       "copper": 30
     },
     {
-      "item": "minecraft:candle",
+      "item": "complicated_bees:smooth_wax",
       "count": 2,
-      "copper": 16
+      "copper": 64
     },
     {
       "item": "exile_genomics:bee_box",
       "copper": 200,
+      "per_day": 1
+    },
+    {
+      "item": "complicated_bees:pollen",
+      "count": 2,
+      "copper": 48,
+      "per_day": 1
+    },
+    {
+      "item": "complicated_bees:beeswax",
+      "count": 2,
+      "copper": 65,
       "per_day": 1
     }
   ],

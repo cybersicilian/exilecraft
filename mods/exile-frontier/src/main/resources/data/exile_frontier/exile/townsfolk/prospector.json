@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "exile_wilderness:flinty_chalk",
+      "exile_wilderness:chalk",
       "minecraft:raw_copper",
       "minecraft:raw_iron",
       "exile_core:davy_lamp"
@@ -37,6 +39,23 @@
     {
       "item": "minecraft:brush",
       "copper": 80,
+      "per_day": 1
+    },
+    {
+      "item": "create:sand_paper",
+      "copper": 28,
+      "per_day": 1
+    },
+    {
+      "item": "oritech:quartz_dust",
+      "count": 3,
+      "copper": 210,
+      "per_day": 1
+    },
+    {
+      "item": "ae2:quartz_fixture",
+      "count": 2,
+      "copper": 315,
       "per_day": 1
     }
   ],

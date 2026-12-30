@@ -2,7 +2,9 @@
   "kind": "delivery",
   "with": "giver",
   "goods": [
-    "furniture"
+    "furniture",
+    "chairs",
+    "panels"
   ],
   "days": 10,
   "days_of_use": 14,

@@ -5,7 +5,9 @@
     "meat",
     "fish",
     "produce",
-    "drink"
+    "drink",
+    "stores",
+    "meals"
   ],
   "days": 4,
   "days_of_use": 2,

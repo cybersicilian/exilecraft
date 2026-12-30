@@ -10,6 +10,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import trade_stock
 from manufacturing.checks import access, availability, bypasses, sample_routes
 from manufacturing.commerce import Economy
 from manufacturing.conflicts import collisions
@@ -47,6 +48,7 @@ def review(inv, economy, prior, routes=None):
     matrix(inv)
     count = report("Additional stations and acquisition", sources)
     count += report("Commodity and trade chains", economy.check(inv))
+    count += report("Retail and gift dates", trade_stock.check(inv.pack))
     for name, checker in [
         ("Hand and machine pairs", sample_routes),
         ("Output and ingredient availability", availability),

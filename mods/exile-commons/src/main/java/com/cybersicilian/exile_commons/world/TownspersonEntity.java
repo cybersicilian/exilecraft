@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.work.job.WorkRota.SupplyTrip;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
@@ -527,7 +528,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 || com.cybersicilian.exile_commons.law.fence.Fences.fenceIn(level,townId).filter(getUUID()::equals).isEmpty()
                 || town.settlement.person(getUUID()).filter(person->!TownShop.closed(level,town,person)).isEmpty()) return false;
         var ink=new ItemStack(net.minecraft.world.item.Items.INK_SAC);
-        var paper=new ItemStack(net.minecraft.world.item.Items.PAPER,3);
+        var paper=new ItemStack(RoleMaterials.PARCHMENT.get(),3);
         TownShop.sellWare(stall,town,ink,"fence/ink",2,8,TownShop.markup(p),false);
         TownShop.sellWare(stall,town,paper,"fence/paper",2,6,TownShop.markup(p),false);
         return true;

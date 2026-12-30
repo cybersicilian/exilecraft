@@ -35,7 +35,14 @@
     },
     {
       "item": "exile_core:lure",
-      "copper": 50
+      "copper": 480,
+      "per_day": 1
+    },
+    {
+      "item": "exile_tinkers:cordage",
+      "count": 4,
+      "copper": 24,
+      "per_day": 2
     }
   ],
   "likes": [

@@ -10,6 +10,7 @@ import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.world.TownShopGameTest;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.pickpocket.LiftedMark;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -96,8 +97,8 @@ public final class FenceGameTest {
                     "signal only the resident fence");
             var window = (MerchantMenu) p.containerMenu;
             h.assertTrue(fence.getOffers().stream().anyMatch(o->o.getResult().is(net.minecraft.world.item.Items.INK_SAC))
-                    && fence.getOffers().stream().anyMatch(o->o.getResult().is(net.minecraft.world.item.Items.PAPER)),
-                    "Hand Sign should reveal ink and paper on the back shelf");
+                    && fence.getOffers().stream().anyMatch(o->RoleMaterials.blankSheet(o.getResult()) && o.getResult().getCount()==3),
+                    "Hand Sign should reveal ink and three blank sheets on the back shelf");
             h.assertTrue(ShopValues.quote(p, window, goods).isPresent() && Purse.balance(p) == before && Law.stolen(goods),
                     "opening the counter must not wash the goods");
             var other = new MerchantMenu(window.containerId, p.getInventory(), shop.entity());

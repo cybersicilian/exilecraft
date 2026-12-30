@@ -30,6 +30,23 @@
       "item": "exile_core:barbed_grapnel",
       "copper": 600,
       "per_day": 1
+    },
+    {
+      "item": "aether:quicksoil_glass",
+      "count": 3,
+      "copper": 255,
+      "per_day": 1
+    },
+    {
+      "item": "ae2:quartz_vibrant_glass",
+      "count": 2,
+      "copper": 660,
+      "per_day": 1
+    },
+    {
+      "item": "celestech:moissanite_lens",
+      "copper": 1280,
+      "per_day": 1
     }
   ],
   "likes": [

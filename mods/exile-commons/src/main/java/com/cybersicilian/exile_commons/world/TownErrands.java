@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.regard.Regard;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.TownWants;
+import com.cybersicilian.exile_commons.resident.StockActs;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.ask.AskStars;
@@ -18,6 +19,7 @@ import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.ledger.Diary;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -213,13 +215,15 @@ public final class TownErrands {
         if (forms.isEmpty()) return Optional.empty();
         Settlement s = home.settlement;
         String month = month(player.server, s);
-        List<Errand.Shortage> lacking = TownWants.shortages(s, DailyTick.goods, ANY_SHARE);
+        int act = Acts.of(player);
+        List<Errand.Shortage> lacking = TownWants.shortages(s, DailyTick.goods, ANY_SHARE).stream()
+                .filter(sh -> canAsk(s, sh.good(), act)).toList();
         Set<String> tags = book.tags(who);
         int regard = p.relationship(who);
         Stars.Table stars = AskStars.table(player.server);
         List<String> pests = null;
         List<Errand.Place> places = null;
-        Optional<Errand> hoped = hoped(book, who, forms, s, p, month, today, tags, regard, stars);
+        Optional<Errand> hoped = hoped(book, who, forms, s, p, month, today, tags, regard, stars, act);
         if (hoped.isPresent()) return hoped;
         int start = Math.floorMod(p.id.hashCode(), forms.size());
         for (int i = 0; i < forms.size(); i++) {
@@ -262,13 +266,19 @@ public final class TownErrands {
         return Optional.empty();
     }
 
+    // A delivery is stored as its canonical good. It must be live, in reach and open in the recipient's town.
+    private static boolean canAsk(Settlement s, String good, int act) {
+        return DailyTick.goods.get(good).filter(c -> c.canSupply(s.tier, act)).isPresent()
+                && TownShop.goods(good).filter(i -> StockActs.open(i, act)).isPresent();
+    }
+
     /**
      * The errand a person's own hope makes (#1899, {@link TownHopes}): while the stores hold none of the good they
      * hope for, a delivery of it to them, by the first delivery form open to this player this month.
      */
     private static Optional<Errand> hoped(Errands book, UUID who, List<Errand.Template> forms, Settlement s, Townsperson p,
-                                          String month, long today, Set<String> tags, int regard, Stars.Table stars) {
-        Optional<String> good = TownHopes.good.apply(s, p);
+                                          String month, long today, Set<String> tags, int regard, Stars.Table stars, int act) {
+        Optional<String> good = TownHopes.good.apply(s, p).filter(id -> canAsk(s, id, act));
         if (good.isEmpty() || s.market.stock(good.get()) >= 1) return Optional.empty();
         Optional<Commodity> c = DailyTick.goods.get(good.get());
         if (c.isEmpty()) return Optional.empty();

@@ -2,7 +2,10 @@
   "kind": "delivery",
   "with": "giver",
   "goods": [
-    "timber"
+    "timber",
+    "boards",
+    "pegs",
+    "frames"
   ],
   "days": 5,
   "days_of_use": 4,

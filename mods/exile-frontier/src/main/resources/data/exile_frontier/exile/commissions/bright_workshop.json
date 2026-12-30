@@ -6,5 +6,6 @@
   "min_score": 8,
   "windows": 3,
   "light": 12,
-  "reward": "minecraft:guster_banner_pattern"
+  "reward": "minecraft:guster_banner_pattern",
+  "furnishing": "candlelight:lamp"
 }

@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.resident.StockActs;
+import com.cybersicilian.exile_core.progress.Acts;
+import com.cybersicilian.exile_core.progress.CutItems;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -204,6 +207,9 @@ public final class TownShop {
         if (who != null) markup = com.cybersicilian.exile_commons.law.CrimePerks.shakenPrice(level, p.id, who, markup);
         // Exact Change (Precision, #2141): this customer's prices round their way, never the shopkeeper's
         boolean exact = customer != null && com.cybersicilian.exile_core.skills.Precision.exactChange(customer);
+        int stockAct = ProfessionWares.townAct(level, town.center);
+        // Filter before choosing today's words. A visitor can advance local supply, never another buyer's act.
+        int act = customer instanceof ServerPlayer buyer ? Math.min(stockAct, Acts.of(buyer)) : stockAct;
         if (p.isSpecialist()) specialistShop(level, town, p, customer, stall, markup, exact);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null) {
@@ -221,7 +227,7 @@ public final class TownShop {
             job.inputs().keySet().stream().sorted().filter(id -> !line.sells().contains(id))
                     .forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, buyMarkup, exact));
         }
-        if (p.profession != null) professionWares(level, town, p.profession, stall, markup, exact);   // the Scribe's words (#549)
+        if (p.profession != null) professionWares(level, town, p.profession, stall, markup, exact, act);   // the Scribe's words (#549)
         ShopRoster.Kind kind = roster.get(p.id);
         if (kind != null) TownShops.stock(level, town, kind, stall, markup, exact);
         TownShops.extras(level, town, p, stall, ShopFronts.extras(town, p.id), markup, exact);   // a bigger shop carries more
@@ -242,7 +248,6 @@ public final class TownShop {
             });
         }
         // Apply retail gates last. A basket, an import or an odd lot must not open a later technology.
-        int act = ProfessionWares.townAct(level, town.center);
         stall.offers().removeIf(offer -> {
             ShopLots.Lot lot = stall.lots().get(offer);
             if (lot == null) {
@@ -253,7 +258,7 @@ public final class TownShop {
             }
             if (lot.side() != ShopLots.Side.SELLS) return false;
             Commodity c = DailyTick.goods.get(lot.commodity()).orElseThrow();
-            if (c.canSupply(s.tier, act)) return false;
+            if (c.canSupply(s.tier, act) && StockActs.open(offer.getResult(), act)) return false;
             stall.lots().remove(offer);
             return true;
         });
@@ -476,6 +481,7 @@ public final class TownShop {
         var s = town.settlement;
         if (ware.bought() && s.market.treasury() < ware.copper()) return false;
         ItemStack stack = ware.bought() ? offer.getItemCostA().itemStack() : offer.getResult();
+        if (!ware.bought() && !StockActs.open(stack, act)) return false;
         Commodity c = EconomyData.commodityFor(stack).orElse(null);
         if (c == null) return true;
         long limit = wareLimit(s, c, stack.getCount(), ware.bought());
@@ -556,11 +562,11 @@ public final class TownShop {
 
     /** A trade's own stock beyond its product, what the town's act has opened ({@link ProfessionWares}, #549). */
     private static void professionWares(ServerLevel level, SettlementData.Town town, String profession, Stall stall,
-                                        double price, boolean exact) {
-        for (ProfessionWares.Offered w : ProfessionWares.today(level, town, profession)) {
+                                        double price, boolean exact, int act) {
+        for (ProfessionWares.Offered w : ProfessionWares.today(level, town, profession, act)) {
             sellWare(stall, town, w.goods(), w.key(), w.perDay(), w.copper(), price, exact);
         }
-        for (ProfessionWares.Wanted w : ProfessionWares.wanted(level, town, profession)) buyWare(stall, town, w, exact);
+        for (ProfessionWares.Wanted w : ProfessionWares.wanted(profession, act)) buyWare(stall, town, w, exact);
     }
 
     /**
@@ -791,10 +797,10 @@ public final class TownShop {
         return new ItemCost(CommonsRegistries.coin(coin.kind()), coin.count());
     }
 
-    /** The item a shopkeeper deals in for a commodity: the first in its tag. */
+    /** The item a shopkeeper deals in for a commodity: the first live item in its tag. */
     public static Optional<Item> goods(String commodity) {
         return EconomyData.tag(commodity).flatMap(BuiltInRegistries.ITEM::getTag)
-                .flatMap(set -> set.stream().findFirst()).map(Holder::value);
+                .flatMap(set -> set.stream().filter(item -> !item.is(CutItems.TAG)).findFirst()).map(Holder::value);
     }
 
     static Optional<SettlementData.Town> townOf(ServerLevel level, UUID person) {

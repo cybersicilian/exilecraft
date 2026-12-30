@@ -37,15 +37,21 @@
       "per_day": 2
     },
     {
-      "item": "minecraft:nether_wart",
+      "item": "create:cinder_flour",
       "count": 2,
-      "copper": 48,
+      "copper": 68,
       "per_day": 2
     },
     {
       "item": "minecraft:crying_obsidian",
       "count": 1,
       "copper": 120,
+      "per_day": 1
+    },
+    {
+      "item": "immersiveengineering:slag_glass",
+      "count": 2,
+      "copper": 130,
       "per_day": 1
     }
   ],

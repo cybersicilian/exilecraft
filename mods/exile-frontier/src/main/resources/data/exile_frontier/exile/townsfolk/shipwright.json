@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "create:white_sail",
+      "farmersdelight:safety_net",
       "minecraft:oak_boat",
       "minecraft:spruce_boat",
       "minecraft:birch_boat",
@@ -45,6 +47,22 @@
       "copper": 500,
       "after": "boss/tolling_ring",
       "per_day": 1
+    },
+    {
+      "item": "create:white_sail",
+      "count": 2,
+      "copper": 70,
+      "per_day": 1
+    },
+    {
+      "item": "create:propeller",
+      "copper": 215,
+      "per_day": 1
+    },
+    {
+      "item": "exile_wilderness:oyster_rope",
+      "copper": 55,
+      "per_day": 1
     }
   ],
   "likes": [
@@ -59,5 +77,5 @@
   "verb": {
     "id": "exile_commons:nearest_port"
   },
-  "_note": "The seas and finding your way on the globe: boats, the brass compass, and the star chart and sextant after the Tolling Ring. Needs a quay house."
+  "_note": "Boats, rigging and navigation. The sextant and star chart need their own acts as well as the ringing of the bell. Needs a quay house."
 }

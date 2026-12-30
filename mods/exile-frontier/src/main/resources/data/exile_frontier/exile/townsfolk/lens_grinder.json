@@ -34,6 +34,16 @@
       "item": "exile_frontier:prismium_ingot",
       "count": 1,
       "copper": 2400
+    },
+    {
+      "item": "create:rose_quartz",
+      "copper": 185,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:sighting_lens",
+      "copper": 790,
+      "per_day": 1
     }
   ],
   "verb": {

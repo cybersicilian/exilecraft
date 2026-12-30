@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft:paper"
+    "minecraft:paper",
+    {
+      "id": "exile_core:parchment",
+      "required": false
+    }
   ]
 }

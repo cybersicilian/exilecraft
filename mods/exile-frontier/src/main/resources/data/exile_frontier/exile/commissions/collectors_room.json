@@ -8,5 +8,6 @@
     "decor": 6,
     "trophy": 2
   },
-  "reward": "minecraft:prize_pottery_sherd"
+  "reward": "minecraft:prize_pottery_sherd",
+  "furnishing": "alpinewhispers:snow_globe"
 }

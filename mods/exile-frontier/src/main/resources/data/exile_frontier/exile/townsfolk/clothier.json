@@ -4,6 +4,7 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "exile_core:dry_leather",
       "exile_core:cloak",
       "exile_core:spinning_wheel",
       "exile_core:sewing_table"
@@ -21,9 +22,9 @@
   "goods": [],
   "wares": [
     {
-      "item": "minecraft:string",
-      "count": 8,
-      "copper": 20
+      "item": "exile_tinkers:cordage",
+      "count": 4,
+      "copper": 24
     },
     {
       "item": "minecraft:white_wool",
@@ -43,6 +44,27 @@
     {
       "item": "exile_core:sewing_table",
       "copper": 260,
+      "per_day": 1
+    },
+    {
+      "item": "meadow:felting_needle",
+      "copper": 125,
+      "per_day": 1
+    },
+    {
+      "item": "tconstruct:silky_cloth",
+      "copper": 148,
+      "per_day": 1
+    },
+    {
+      "item": "ars_nouveau:magebloom_fiber",
+      "count": 2,
+      "copper": 114,
+      "per_day": 1
+    },
+    {
+      "item": "alexscaves:shadow_silk",
+      "copper": 610,
       "per_day": 1
     }
   ],

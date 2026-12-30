@@ -2,7 +2,8 @@
   "kind": "delivery",
   "with": "giver",
   "goods": [
-    "stone"
+    "stone",
+    "bricks"
   ],
   "days": 5,
   "days_of_use": 4,

@@ -2,6 +2,34 @@
   "replace": false,
   "values": [
     "minecraft:cod",
-    "minecraft:salmon"
+    "minecraft:salmon",
+    {
+      "id": "tide:bluegill",
+      "required": false
+    },
+    {
+      "id": "tide:brook_trout",
+      "required": false
+    },
+    {
+      "id": "tide:carp",
+      "required": false
+    },
+    {
+      "id": "tide:mooneye",
+      "required": false
+    },
+    {
+      "id": "tide:sturgeon",
+      "required": false
+    },
+    {
+      "id": "tide:arapaima",
+      "required": false
+    },
+    {
+      "id": "tide:frostbite_flounder",
+      "required": false
+    }
   ]
 }

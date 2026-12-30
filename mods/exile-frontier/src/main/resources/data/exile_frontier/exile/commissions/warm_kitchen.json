@@ -9,5 +9,6 @@
     "stove": 1,
     "seat": 2
   },
-  "reward": "minecraft:heart_pottery_sherd"
+  "reward": "minecraft:heart_pottery_sherd",
+  "furnishing": "candlelight:bowl"
 }

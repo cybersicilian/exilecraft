@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.commission;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.resident.StockActs;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -148,10 +149,21 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
                             ResourceLocation id, Commission c, CommissionData done) {
         done.markDone(town.settlement.id, id);
         photo.shrink(1); // the builder keeps the photo
-        ItemStack reward = new ItemStack(BuiltInRegistries.ITEM.get(c.reward()), c.count());
-        if (!player.getInventory().add(reward)) player.drop(reward, false);
-        Cue.say(speaker, Component.translatable("exile_commons.commission.paid", Component.translatable(c.title()),
-                reward.getHoverName()));
+        Component names = payment(c);
+        player.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.get(c.reward()), c.count()));
+        furnishing(c).ifPresent(player.getInventory()::placeItemBackInInventory);
+        Cue.say(speaker, Component.translatable("exile_commons.commission.paid", Component.translatable(c.title()), names));
+    }
+
+    /** These briefs are open on arrival. An absent decor mod leaves the exclusive reward and resale intact. */
+    private static Optional<ItemStack> furnishing(Commission c) {
+        return c.furnishing().filter(id -> StockActs.open(id, 0)).map(id -> new ItemStack(BuiltInRegistries.ITEM.get(id)));
+    }
+
+    private static Component payment(Commission c) {
+        MutableComponent name = BuiltInRegistries.ITEM.get(c.reward()).getDescription().copy();
+        furnishing(c).ifPresent(stack -> name.append(" + ").append(stack.getHoverName()));
+        return name;
     }
 
     static Component brief(Commission c) {
@@ -167,7 +179,7 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
             line.append(Component.literal(i == 0 ? ": " : ", "));
             line.append(asks.get(i));
         }
-        return line.append(Component.translatable("exile_commons.commission.pays",
-                BuiltInRegistries.ITEM.get(c.reward()).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+        return line.append(Component.translatable("exile_commons.commission.pays", payment(c))
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

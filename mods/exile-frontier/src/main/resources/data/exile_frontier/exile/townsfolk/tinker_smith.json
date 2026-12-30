@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "create:andesite_alloy",
+      "tconstruct:grout",
       "minecraft:copper_ingot",
       "minecraft:iron_ingot"
     ]
@@ -25,9 +27,26 @@
       "copper": 80
     },
     {
-      "item": "minecraft:copper_ingot",
-      "count": 8,
-      "copper": 40
+      "item": "create:andesite_alloy",
+      "count": 2,
+      "copper": 42
+    },
+    {
+      "item": "tconstruct:grout",
+      "count": 3,
+      "copper": 65,
+      "per_day": 1
+    },
+    {
+      "item": "tconstruct:nether_grout",
+      "count": 2,
+      "copper": 180,
+      "per_day": 1
+    },
+    {
+      "item": "tconstruct:cobalt_reinforcement",
+      "copper": 850,
+      "per_day": 1
     }
   ],
   "verb": {

@@ -6,7 +6,7 @@
     "items": [
       "exile_command:spotters_glass",
       "exile_command:alarm_bell",
-      "exile_legends:camp_banner"
+      "exile_command:command_post"
     ]
   },
   "slim": false,
@@ -21,8 +21,9 @@
   "goods": [],
   "wares": [
     {
-      "item": "exile_legends:camp_banner",
-      "copper": 150
+      "item": "exile_command:command_post",
+      "copper": 250,
+      "count": 1
     },
     {
       "item": "exile_command:alarm_bell",
@@ -60,5 +61,5 @@
     "copper": 200,
     "per_day": 1
   },
-  "_note": "Invasions and command: the alarm bell, spotter's glass and camp banner, dart traps, then turrets down the boss ladder. Needs a command post."
+  "_note": "Invasions and command. The alarm bell, command post and spotting glass call the Marshal."
 }

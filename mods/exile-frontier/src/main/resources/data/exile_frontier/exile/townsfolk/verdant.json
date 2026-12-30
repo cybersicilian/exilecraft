@@ -22,9 +22,21 @@
       "copper": 30
     },
     {
-      "item": "minecraft:glow_berries",
-      "count": 4,
-      "copper": 20
+      "item": "hexalia:chillberries",
+      "count": 3,
+      "copper": 24
+    },
+    {
+      "item": "ars_nouveau:magebloom_fiber",
+      "count": 2,
+      "copper": 126,
+      "per_day": 1
+    },
+    {
+      "item": "botania:managlass",
+      "count": 2,
+      "copper": 85,
+      "per_day": 1
     }
   ],
   "likes": [

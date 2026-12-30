@@ -3,7 +3,11 @@
   "with": "giver",
   "goods": [
     "tools",
-    "arrow_parts"
+    "arrow_parts",
+    "blade_parts",
+    "armor_parts",
+    "shafts",
+    "cogs"
   ],
   "days": 7,
   "days_of_use": 10,

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
+import com.cybersicilian.exile_commons.resident.StockActs;
 import com.cybersicilian.exile_commons.resident.verbs.Wares;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.google.gson.Gson;
@@ -148,7 +149,8 @@ public final class ProfessionWares extends SimpleJsonResourceReloadListener {
         List<Integer> open = new ArrayList<>();
         for (int i = 0; i < stock.wares().size(); i++) {
             Ware w = stock.wares().get(i);
-            if (w.act() <= act && w.soldIn(town)) open.add(i);
+            if (w.act() <= act && w.soldIn(town)
+                    && w.item().map(id -> StockActs.open(id, act)).orElse(true)) open.add(i);
         }
         Random roll = new Random(town.settlement.id.getMostSignificantBits() ^ town.settlement.id.getLeastSignificantBits() ^ day * 31L);
         while (open.size() > stock.picks()) open.remove(roll.nextInt(open.size()));
@@ -174,7 +176,7 @@ public final class ProfessionWares extends SimpleJsonResourceReloadListener {
         for (int i = 0; i < stock.buys().size(); i++) {
             Want w = stock.buys().get(i);
             Item item = BuiltInRegistries.ITEM.getOptional(w.item()).orElse(Items.AIR);
-            if (w.act() > act || item == Items.AIR) continue;   // not open yet, or its mod is absent
+            if (w.act() > act || !StockActs.open(item, act)) continue;   // not open yet, or its mod is absent
             out.add(new Wanted(new ItemStack(item, Math.max(1, w.count())), profession + "@buys#" + i, w.perDay(), w.copper()));
         }
         return out;

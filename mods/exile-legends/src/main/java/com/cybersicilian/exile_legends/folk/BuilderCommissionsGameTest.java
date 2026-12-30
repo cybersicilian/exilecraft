@@ -24,6 +24,9 @@ public final class BuilderCommissionsGameTest {
         helper.assertTrue(ResidentDefinitions.get(BUILDER) != null, "the Builder is not a specialist");
         int posted = Commissions.by(BUILDER).size();
         helper.assertTrue(posted == BRIEFS, "the Builder posts " + posted + " briefs, not " + BRIEFS);
+        long fittings = Commissions.by(BUILDER).stream()
+                .flatMap(e -> e.getValue().furnishing().stream()).distinct().count();
+        helper.assertTrue(fittings == BRIEFS, "expected one distinct first-payment fitting per brief, found " + fittings);
         helper.succeed();
     }
 }

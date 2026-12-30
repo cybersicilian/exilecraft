@@ -287,7 +287,7 @@ final class MerchantCircuits {
         for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
             Optional<Item> item = RoadGoods.INSTANCE.item(c.getKey());
             Optional<Commodity> good = DailyTick.goods.get(c.getKey());
-            if (item.isEmpty() || good.isEmpty()) continue;
+            if (item.isEmpty() || good.isEmpty() || !RoadsManager.canSell(player, good.get(), item.get())) continue;
             long price = from.map(f -> f.settlement.market.price(good.get(), f.settlement.target(good.get())))
                     .orElse(good.get().baseValue());
             offers.add(new MerchantOffer(RoadsManager.coinCost(Math.round(price * (1 - off))), Optional.empty(),
