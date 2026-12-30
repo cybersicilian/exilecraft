@@ -58,8 +58,8 @@ public final class FormedItemFaces {
         var port=FramePort.resolve(level,be.getBlockPos(),side,FrameSocket.Role.INPUT,FrameSocket.Role.OUTPUT);
         if (port==null) return null;
         var handler=at(level,port.target());
-        return handler==null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler,port::open), () -> port.state().getValue(FrameSocket.ROLE)==FrameSocket.Role.INPUT,
-                () -> port.state().getValue(FrameSocket.ROLE)==FrameSocket.Role.OUTPUT, port.rates());
+        return handler==null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler,port::open), () -> port.role()==FrameSocket.Role.INPUT,
+                () -> port.role()==FrameSocket.Role.OUTPUT, port.rates());
     }
 
     @Nullable

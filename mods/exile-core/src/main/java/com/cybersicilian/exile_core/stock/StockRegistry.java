@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.work.Workables;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -45,6 +46,11 @@ public final class StockRegistry {
     public static final Supplier<BlockEntityType<DrawingBenchBlockEntity>> DRAWING_BENCH_BE = BLOCK_ENTITIES.register("drawing_bench",
             () -> BlockEntityType.Builder.of(DrawingBenchBlockEntity::new, DRAWING_BENCH.get()).build(null));
 
+    /** Only missing stock. Brass, bronze, steel rods and all other plate forms use their existing providers. */
+    private static final java.util.List<DeferredItem<Item>> FRAME_STOCK = java.util.stream.Stream.of(
+            "brass_screw","bronze_screw","steel_screw","cobalt_screw","duratium_screw",
+            "cobalt_rod","duratium_rod","duratium_plate").map(ITEMS::registerSimpleItem).toList();
+
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
@@ -53,6 +59,7 @@ public final class StockRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                 DRAWING_BENCH_BE.get(), (bench, side) -> bench.access()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) FRAME_STOCK.forEach(i->e.accept(i.get()));
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(BENCH_VISE_ITEM);
                 e.accept(DRAWING_BENCH_ITEM);

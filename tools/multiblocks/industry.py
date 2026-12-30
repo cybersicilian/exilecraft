@@ -12,6 +12,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from machine_frames import TIERS, PANELS, RATINGS, stock_resources
 
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / 'industry.lock'
@@ -76,12 +77,33 @@ def collect():
 
     components = read(CORE / 'data/exile_core/exile/frame_components.json')
     profiles = read(HERE.parents[1] / CORE / 'data/exile_core/exile/interface_frames.json')
-    for metal, act in [('brass', 1), ('bronze', 3), ('cobalt', 5)]:
+    for metal, (act, count, pattern) in TIERS.items():
         name = metal + '_machine_frame'
         path = CORE / 'data/exile_core/recipe' / (name + '.json')
         recipe = read(HERE.parents[1] / path)
         row = add('frame', 'exile_core:' + name, path, recipe, act=act)
-        row.update(construction=recipe['pattern'], materials=recipe['key'], function='Machine Frame')
+        assert recipe['pattern'] == pattern and recipe['result']['count'] == count, path
+        assert set(recipe['key']) == set('WSL' if metal == 'primitive' else 'RPS'), path
+        row.update(construction=recipe['pattern'], materials=recipe['key'], function='Machine Frame',
+                   yield_count=count, grade=metal)
+    for role, (part, _, rated) in PANELS.items():
+        for grade in RATINGS if rated else ('brass',):
+            name = (grade + '_' if rated else '') + part
+            path = CORE / 'data/exile_core/recipe' / (name + '.json')
+            recipe = read(HERE.parents[1] / path)
+            assert recipe['result']['id'] == 'exile_core:' + name
+            row = add('facade', 'exile_core:' + name, path, recipe, act=TIERS[grade][0])
+            row.update(function=role, materials=recipe['key'], construction=recipe['pattern'],
+                       rating=RATINGS.index(grade)+1 if rated else None)
+    for path, source in stock_resources():
+        if path.parent.name != 'frame_stock':
+            continue
+        data = read(path)
+        assert data == source, path
+        grade = path.stem.split('_')[0]
+        row = add('frame_stock', 'exile_core:frame_stock/' + path.stem, path.relative_to(HERE.parents[1]),
+                  data, act=TIERS[grade][0])
+        row.update(function=data['type'], materials=data['ingredients'])
     for p, ns, data in tables('multiblocks/*'):
         form = data.get('form', {})
         host = ns + ':' + form.get('group', p.stem)

@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SRPPRS","RSRRSR","PR  RP","PR  RP","RSRRSR","SRPPRS"],"key":{"R":{"tag":"c:rods/duratium"},"P":{"tag":"c:plates/duratium"},"S":{"tag":"c:screws/duratium"}},"result":{"id":"exile_core:duratium_machine_frame","count":12}}

@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"createaddition"}],"type":"createaddition:rolling","ingredients":[{"tag":"c:ingots/duratium"}],"results":[{"id":"exile_core:duratium_rod","count":2}]}
