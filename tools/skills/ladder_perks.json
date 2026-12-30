@@ -868,7 +868,7 @@
   },
   "bribery": {
     "palm_greaser": [
-      {"id": "size_up", "name": "Size Up", "text": "watch a mark's hands and learn what they want: beads, drink or a favour"},
+      {"id": "size_up", "name": "Size Up", "text": "read a witness’s bribe odds, how many people saw the crime and how close you are to a favour"},
       {"id": "leave_a_tip", "name": "Leave a Tip", "text": "a gem bead left on the counter gets you the day's news with your order"},
       "no_hard_feelings", "iou", "hush_money", "wave_through", "bought"
     ]

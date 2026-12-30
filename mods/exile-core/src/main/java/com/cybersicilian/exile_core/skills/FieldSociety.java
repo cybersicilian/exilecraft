@@ -89,7 +89,7 @@ public final class FieldSociety {
             start(c.p,"tradeCall",600);
             return c.buff("truce",160);
         });
-        add("bribery.size_up", "a townsperson", "Read what they will accept.",
+        add("bribery.size_up", "a townsperson", "Check their report, witness count and trust before asking. Read the Room reveals the price at Bribery 20.",
                 c -> speaker(c), c -> talk(c,"wants"));
         add("bribery.leave_a_tip", "a townsperson and one garnet bead", "After a purchase, tip the seller one garnet bead at the counter for today’s news.",
                 c -> speaker(c), FieldNews::tip);

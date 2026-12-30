@@ -96,6 +96,23 @@ public final class LawGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void hushOnlyPaysForTheSameIncident(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Scene s = town(h, "Hush Test", Charter.Temper.FAIR);
+        UUID thief = UUID.randomUUID(), first = s.bystander().id, second = s.victim().id;
+        Crime theft = Crime.of(CrimeKind.THEFT, thief, second, 300);
+        Witnesses.report(level, h.absolutePos(AT), theft, List.of(first, second));
+        Witnesses.report(level, h.absolutePos(AT), theft, List.of(second));
+        if (Law.witnessesTo(level, first, thief) != 2 || Law.hush(level, first, thief) != 2
+                || Law.pendingAgainst(level, thief).size() != 1 || Law.pending(level, second, thief).size() != 1
+                || Law.hush(level, first, thief) != 0) {
+            h.fail("Only copies of the first incident should go quiet");
+            return;
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void twoChartersWeighOneCrimeApart(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         Scene strict = town(h, "Strict Test", Charter.Temper.STRICT), lax = town(h, "Lax Test", Charter.Temper.LAX);

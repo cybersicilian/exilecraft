@@ -29,6 +29,10 @@ public final class LawTalk {
 
     private LawTalk() {}
 
+    public static String sizeUp(ServerPlayer p, TownspersonEntity resident) {
+        return Ask.of(p, resident).map(Witness::sizeUp).orElse("");
+    }
+
     public static void init(IEventBus modBus) {
         TownTopics.register(PROVIDER);
         Marks.register(Trades::mark);

@@ -135,6 +135,17 @@ final class LawData extends SavedData {
         return out;
     }
 
+    /** All copies of precisely the incidents this witness is carrying, including their own. */
+    List<Law.Pending> copies(UUID witness, UUID offender) {
+        var reports = new java.util.HashSet<UUID>();
+        for (Carrying c : carrying) {
+            if (c.pending().witness().equals(witness) && c.pending().offender().equals(offender))
+                reports.add(c.report());
+        }
+        return carrying.stream().filter(c -> reports.contains(c.report()) && c.pending().offender().equals(offender))
+                .map(Carrying::pending).toList();
+    }
+
     /** Takes {@code p} and every other witness's copy of its report off the road; false when it was already gone. */
     boolean carried(Law.Pending p) {
         UUID report = null;

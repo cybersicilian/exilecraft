@@ -61,7 +61,8 @@ final class TownActions implements FieldSociety.Town {
                 }
                 yield s.name + " · Day " + s.day + " · " + s.guards + " on watch · " + Math.round(s.safety) + "% safe";
             }
-            case "wants" -> resident==null?"":resident.relationship(Characters.id(p))<0?"A favour":resident.purse<5?"Gem beads":"A drink";
+            case "wants" -> m instanceof TownspersonEntity entity
+                    ? com.cybersicilian.exile_commons.law.talk.LawTalk.sizeUp(p,entity) : "";
             case "job" -> resident==null?"":resident.profession+" · "+(resident.employed()?"On shift":"Off duty");
             case "likes" -> {
                 var who=other(p,m);

@@ -210,6 +210,19 @@ public final class Law {
                 .sorted(Comparator.comparingLong(Pending::dueGameTime)).toList();
     }
 
+    /** How many people hold copies of those same incidents, including the witness asked. */
+    public static long witnessesTo(ServerLevel level, UUID witness, UUID offender) {
+        return LawData.get(level.getServer()).copies(witness, offender).stream().map(Pending::witness).distinct().count();
+    }
+
+    /** Hush Money. A different theft of identical goods still has a different report id. */
+    public static int hush(ServerLevel level, UUID witness, UUID offender) {
+        LawData data = LawData.get(level.getServer());
+        var ids = new java.util.HashSet<UUID>();
+        for (Pending p : data.copies(witness, offender)) ids.add(p.id());
+        return data.drop(p -> ids.contains(p.id()));
+    }
+
     /** {@code witness} won't carry their reports against {@code offender} (bribed, scared, talked round). Returns how many were dropped. */
     public static int silence(ServerLevel level, UUID witness, UUID offender, LawEnds.Silence how) {
         return LawData.get(level.getServer()).drop(p -> p.witness().equals(witness) && p.offender().equals(offender));
