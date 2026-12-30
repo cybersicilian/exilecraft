@@ -23,7 +23,7 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "tide:brook_trout",
+              "item": "fishofthieves:islehopper",
               "limit": 3,
               "conditions": [
                 {
@@ -49,7 +49,7 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "tide:yellow_perch",
+              "item": "fishofthieves:splashtail",
               "limit": 3,
               "conditions": [
                 {

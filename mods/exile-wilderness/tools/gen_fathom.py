@@ -19,6 +19,7 @@ import json
 import pathlib
 import sys
 
+from camp_supplies import stock
 from gen_biome_landmarks import salt_for
 
 NS = "exile_wilderness"
@@ -234,9 +235,13 @@ def loot(lid, items, coins):
     if coins:
         pools.append({"rolls": 1, "bonus_rolls": 0.0, "entries": [
             {"type": "exile_commons:coins", "value": {"type": "minecraft:uniform", "min": 2, "max": 8}}]})
-    if lid == "deep_one_warren":
-        pools.append({"rolls": 1, "entries": [{"type": "minecraft:item", "name": i("warren_chitin"),
-            "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]}]})
+    # Site materials roll separately from the provisions, including the Dead Hold's submerged growth stock.
+    special = {"deep_one_warren": ("warren_chitin", 4, 8), "dead_hold": ("hold_shell", 2, 4)}
+    if lid in special:
+        material, lo, hi = special[lid]
+        pools.append({"rolls": 1, "entries": [{"type": "minecraft:item", "name": i(material),
+            "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}]})
+    stock(f"biome_{lid}", pools[0])
     OUT[DATA / f"loot_table/chests/biome_{lid}.json"] = {"type": "minecraft:chest", "pools": pools}
 
 

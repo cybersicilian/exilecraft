@@ -104,9 +104,13 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "garnished:dried_dulse_kelp",
-              "limit": 3,
+              "item": "tide:luminescent_jellyfish",
+              "limit": 1,
               "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 3
+                },
                 {
                   "condition": "minecraft:random_chance",
                   "chance": 0.65
@@ -130,9 +134,13 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "exile_core:ash_flatbread",
-              "limit": 2,
+              "item": "tide:lapis_lanternfish",
+              "limit": 1,
               "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 3
+                },
                 {
                   "condition": "minecraft:random_chance",
                   "chance": 0.65

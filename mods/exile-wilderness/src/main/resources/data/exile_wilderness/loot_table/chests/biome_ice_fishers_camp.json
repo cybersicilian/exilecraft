@@ -23,7 +23,7 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "tide:pike",
+              "item": "spawn:bluefish",
               "limit": 2,
               "conditions": [
                 {
@@ -49,7 +49,7 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "tide:rainbow_trout",
+              "item": "fishofthieves:stormfish",
               "limit": 2,
               "conditions": [
                 {

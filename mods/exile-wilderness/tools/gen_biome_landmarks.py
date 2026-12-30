@@ -10,6 +10,8 @@ import json
 import pathlib
 import sys
 
+from camp_supplies import stock
+
 ROOT = pathlib.Path(__file__).resolve().parents[1] / "src/main/resources/data/exile_wilderness"
 
 # (landmark_id, biome_id, spacing, separation, loot_items: list[(item_id, weight, min_c, max_c)])
@@ -189,6 +191,7 @@ def build_files() -> dict[pathlib.Path, dict]:
             }
             for item, w, lo, hi in items
         ]
+        stock(f"biome_{lid}", {"entries": entries})
         out[ROOT / f"loot_table/chests/biome_{lid}.json"] = {
             "type": "minecraft:chest",
             "pools": [

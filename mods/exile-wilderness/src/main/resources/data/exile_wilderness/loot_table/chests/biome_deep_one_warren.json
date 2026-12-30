@@ -113,12 +113,12 @@
             },
             {
               "function": "exile_core:field_supply",
-              "item": "tide:luminescent_jellyfish",
+              "item": "tide:abyss_angler",
               "limit": 1,
               "conditions": [
                 {
                   "condition": "exile_core:player_act",
-                  "act": 3
+                  "act": 2
                 },
                 {
                   "condition": "minecraft:random_chance",
