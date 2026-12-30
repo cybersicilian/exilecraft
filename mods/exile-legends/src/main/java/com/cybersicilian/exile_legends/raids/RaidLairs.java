@@ -46,6 +46,8 @@ public final class RaidLairs {
             for (ServerPlayer p : level.players()) {
                 double dx = p.getX() - l.lairX, dz = p.getZ() - l.lairZ;
                 if (p.isSpectator() || dx * dx + dz * dz > LAIR_SIGHT * LAIR_SIGHT) continue;
+                if (l.lairBuilt && p.isAlive() && dx*dx+dz*dz <= 24*24)
+                    com.cybersicilian.exile_core.skills.TownGossip.scout(p,l.id);
                 seen = true;
                 dreaded |= p.isAlive() && p.isPassenger() && CampCrimes.dreads(p, l.force);
             }

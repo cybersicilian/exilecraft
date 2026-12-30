@@ -15,6 +15,8 @@ import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import com.cybersicilian.exile_core.hunt.pelt.SaltRecipe;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks;
+import java.util.UUID;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -66,10 +68,12 @@ public final class CuringRack {
 
     private final ItemStack[] cuts;
     private final Curing.Hook[] hooks;
+    private final UUID[] stockedBy;
 
     public CuringRack(int size) {
         cuts = new ItemStack[size];
         hooks = new Curing.Hook[size];
+        stockedBy = new UUID[size];
         Arrays.fill(cuts, ItemStack.EMPTY);
     }
 
@@ -79,16 +83,32 @@ public final class CuringRack {
     public ItemStack cut(int i) { return cuts[i]; }
 
     /** Whether hook {@code i}'s cut is still curing: it turns in the draught; a cured cut and a heavy wheel hang still. */
-    public boolean curing(int i) { return hooks[i] != null && !hooks[i].cured() && !cheese(cuts[i]); }
+    public boolean curing(int i) { return hooks[i] != null && !hooks[i].cured() && !rests(cuts[i]); }
 
     /** How far hook {@code i}'s cut has cured, 0 to 1; 0 for none and for a wheel, which only ages. */
-    public float cure(int i) { return hooks[i] == null || cheese(cuts[i]) ? 0 : (float) hooks[i].progress(); }
+    public float cure(int i) { return hooks[i] == null || rests(cuts[i]) ? 0 : (float) hooks[i].progress(); }
 
     /** A cheese wheel that ages on a hook. */
     public static boolean cheese(ItemStack s) { return !s.isEmpty() && s.is(AGEABLE_CHEESE); }
 
+    public static boolean waxable(ItemStack cut) {
+        if (cut.isEmpty()) return false;
+        if (cheese(cut)) return true;
+        String name = BuiltInRegistries.ITEM.getKey(cut.getItem()).getPath();
+        return cut.has(net.minecraft.core.component.DataComponents.FOOD)
+                && (name.equals("cheese") || name.endsWith("_cheese_wheel") || name.equals("sausage")
+                || name.endsWith("_sausage") || name.equals("sausage_with_cheese"));
+    }
+
+    public static boolean waxed(ItemStack cut) {
+        return OddJobsWaveNinePerks.isPreserved(cut,OddJobsWaveNinePerks.WAXED_RIND_KEY) && waxable(cut);
+    }
+
+    private static boolean rests(ItemStack cut) { return cheese(cut) || waxed(cut); }
+
     /** What hangs: a salted raw cut of meat or fish, not yet cured, or a cheese wheel. */
     public static boolean hangable(ItemStack s) {
+        if (waxed(s)) return true;
         if (s.isEmpty() || s.has(ExileFood.CURED.get())) return false;
         return cheese(s) || s.has(Pelts.SALTED.get()) && (s.is(SaltRecipe.RAW_MEAT) || s.is(SaltRecipe.RAW_FISH));
     }
@@ -133,7 +153,7 @@ public final class CuringRack {
             var elapsed = h.advance(today, room);
             // Only cool time accelerates. Spoilage and time actually hung stay on the calendar.
             hooks[i] = new Curing.Hook(today, h.coolDays() + (elapsed.coolDays() - h.coolDays()) * speed,
-                    elapsed.keptDays(), elapsed.hungDays());
+                    waxed(cuts[i]) ? h.keptDays() : elapsed.keptDays(), elapsed.hungDays());
             changed = true;
         }
         return changed;
@@ -141,10 +161,28 @@ public final class CuringRack {
 
     /** Hangs one of {@code held} on the first free hook; false when every hook is full or it doesn't hang. */
     public boolean hang(ItemStack held, long today) {
+        return hang(held,today,null);
+    }
+
+    boolean hang(ItemStack held, long today, @Nullable UUID stocker) {
         int i = Curing.free(hooks);
         if (i < 0 || !hangable(held)) return false;
         cuts[i] = held.split(1);
+        stockedBy[i] = stocker;
         hooks[i] = Curing.Hook.hung(today);
+        return true;
+    }
+
+    /** A single trained character supplied every hook. Never spend an unfinished or spoiled portion. */
+    boolean stocked(long today) {
+        if (hooks.length != Curing.HOOKS || stockedBy[0] == null) return false;
+        for (int i=0;i<hooks.length;i++) {
+            var h = hooks[i];
+            if (h == null || !stockedBy[0].equals(stockedBy[i])) return false;
+            if (!rests(cuts[i]) && !h.cured()) return false;
+            if (waxed(cuts[i]) && cuts[i].is(SaltRecipe.RAW_MEAT)) return false;
+            if (FoodStacks.stage(settle(cuts[i].copy(),h),today).ordinal() >= Spoilage.Stage.SPOILING.ordinal()) return false;
+        }
         return true;
     }
 
@@ -162,7 +200,7 @@ public final class CuringRack {
         int best = -1;
         for (int i = 0; i < hooks.length; i++) {
             Curing.Hook h = hooks[i];
-            if (h == null || !which.test(cuts[i]) || readyOnly && !h.cured() && !cheese(cuts[i])) continue;
+            if (h == null || !which.test(cuts[i]) || readyOnly && !cheese(cuts[i]) && (waxed(cuts[i]) || !h.cured())) continue;
             if (best < 0 || h.coolDays() > hooks[best].coolDays()) best = i;
         }
         return best < 0 ? ItemStack.EMPTY : unhook(best, level, cook);
@@ -181,9 +219,9 @@ public final class CuringRack {
         for (int i = 0; i < hooks.length; i++) {
             Curing.Hook h = hooks[i];
             if (h == null) continue;
-            boolean wheel = cheese(cuts[i]);
+            boolean wheel = rests(cuts[i]);
             out.add(new Mark(cuts[i].copyWithCount(1), (int) Math.floor(h.coolDays()),
-                    Curing.nextStep(h.coolDays(), wheel, curingChamber), !wheel && h.cured()));
+                    waxed(cuts[i]) && !cheese(cuts[i]) ? 0 : Curing.nextStep(h.coolDays(), wheel, curingChamber), !wheel && h.cured()));
         }
         return out;
     }
@@ -193,8 +231,9 @@ public final class CuringRack {
         Curing.Hook h = hooks[i];
         cuts[i] = ItemStack.EMPTY;
         hooks[i] = null;
+        stockedBy[i] = null;
         if (cheese(cut)) return age(cut, h, level, cook);
-        return h.cured() ? cure(cut, h, level, cook) : settle(cut, h);
+        return !waxed(cut) && h.cured() ? cure(cut, h, level, cook) : settle(cut, h);
     }
 
     /** An uncured cut or a wheel: its batch day catches up with the rooms it hung in. */
@@ -249,6 +288,7 @@ public final class CuringRack {
             if (h == null || cuts[i].isEmpty()) continue;
             CompoundTag e = new CompoundTag();
             e.putInt("hook", i);
+            if (stockedBy[i] != null) e.putUUID("stocker",stockedBy[i]);
             e.put("item", cuts[i].save(registries));
             e.putLong("last", h.lastDay());
             e.putDouble("cool", h.coolDays());
@@ -263,6 +303,7 @@ public final class CuringRack {
     public void load(ListTag list, HolderLookup.Provider registries) {
         Arrays.fill(cuts, ItemStack.EMPTY);
         Arrays.fill(hooks, null);
+        Arrays.fill(stockedBy, null);
         for (Tag t : list) {
             CompoundTag e = (CompoundTag) t;
             int i = e.getInt("hook");
@@ -270,6 +311,7 @@ public final class CuringRack {
             ItemStack cut = ItemStack.parseOptional(registries, e.getCompound("item"));
             if (cut.isEmpty()) continue;
             cuts[i] = cut;
+            stockedBy[i] = e.hasUUID("stocker") ? e.getUUID("stocker") : null;
             hooks[i] = new Curing.Hook(e.getLong("last"), e.getDouble("cool"), e.getDouble("kept"), e.getLong("hung"));
         }
     }

@@ -119,7 +119,17 @@ final class TownActions implements FieldSociety.Town {
             }
             case "wants" -> m instanceof TownspersonEntity entity
                     ? com.cybersicilian.exile_commons.law.talk.LawTalk.sizeUp(p,entity) : "";
-            case "job" -> resident==null?"":resident.profession+" · "+(resident.employed()?"On shift":"Off duty");
+            case "job" -> resident == null || resident.profession == null ? "" : resident.profession.replace('_',' ');
+            case "work_quote" -> {
+                if (resident == null || !(m instanceof TownspersonEntity) || !m.isAlive() || m.isSleeping() || m.isBaby()
+                        || resident.profession == null || !p.hasLineOfSight(m)) yield "";
+                var job = DailyTick.professions.get(resident.profession);
+                if (job == null) yield "";
+                String output = s.today(DailyTick.goods,job).getKey();
+                long wage = s.wage(resident,DailyTick.professions,DailyTick.goods);
+                yield resident.profession.replace('_',' ') + " · " + output.replace('_',' ') + " · "
+                        + (long) Math.floor(s.market.stock(output)) + " in stock · " + Purse.format(wage) + " per day";
+            }
             case "likes" -> {
                 var who=other(p,m);
                 yield who==null?"":p.serverLevel().getEntity(who.id).getName().getString()+" · "+who.likesKey();

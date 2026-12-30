@@ -79,7 +79,9 @@ public final class HazardPerks {
         if (passing || e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         Resist r = Resistances.against(e.getSource());
         if (r == Resist.LIGHTNING) {
-            if (e.getSource().getEntity() instanceof LivingEntity foe && foe != p && ExileSkills.has(p, OVERLOAD)) {
+            if (e.getSource().getEntity() instanceof LivingEntity foe && foe != p && !p.isAlliedTo(foe)
+                    && !(foe instanceof ServerPlayer ally && com.cybersicilian.exile_core.company.Fellows.sameParty(p,ally))
+                    && ExileSkills.has(p, OVERLOAD)) {
                 pass(p, foe, e.getSource(), e.getAmount());
             }
             if (ExileSkills.has(p, ARC)) {
@@ -118,9 +120,10 @@ public final class HazardPerks {
         }
     }
 
-    private static Mob nearestFoe(ServerPlayer p, double range) {
+    static Mob nearestFoe(ServerPlayer p, double range) {
         Mob best = null;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(range), m -> m instanceof Enemy && m.isAlive())) {
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(range), m -> m instanceof Enemy
+                && m.isAlive() && !p.isAlliedTo(m) && m.distanceToSqr(p) <= range * range && p.hasLineOfSight(m))) {
             if (best == null || m.distanceToSqr(p) < best.distanceToSqr(p)) best = m;
         }
         return best;

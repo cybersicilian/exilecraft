@@ -65,7 +65,7 @@ final class FieldSites {
         if (moving == null || !moving.resolve()) return;
         for (var pos : moving.getToPush()) {
             var mark = FieldMarks.get(level).sites.get(pos.asLong());
-            if (mark != null && (mark.getString("kind").equals("mortar") || GemAdornments.SITE.equals(mark.getString("kind")) || mark.getBoolean("mortared"))) {
+            if (mark != null && (mark.getString("kind").equals("mortar") || GemAdornments.SITE.equals(mark.getString("kind")) || PreservingWork.batch(mark.getString("kind")) || mark.getBoolean("mortared"))) {
                 event.setCanceled(true);
                 return;
             }

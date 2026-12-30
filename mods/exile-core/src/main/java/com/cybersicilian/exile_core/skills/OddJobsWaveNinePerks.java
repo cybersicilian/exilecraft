@@ -112,7 +112,6 @@ public final class OddJobsWaveNinePerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onItemUse);
         MountCare.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onTick);
     }
@@ -172,15 +171,6 @@ public final class OddJobsWaveNinePerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // Preserving: Brine (cauldron), Jerky (smoking station), Waxed Rind (honeycomb on food), Siege Stores (barrel/chest)
-        if (p.isSecondaryUseActive() && state.is(Blocks.WATER_CAULDRON) && held.is(ItemTags.FISHES) && ExileSkills.has(p, BRINE)) {
-            markPreserved(held, BRINED_KEY);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("preserving"), 4.0, "brine");
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
-            return;
-        }
         if (p.isSecondaryUseActive() && state.is(Spicing.STATIONS) && Hearths.formed(level, pos)
                 && held.is(Spicing.SPICEABLE) && FoodStacks.smoked(held) && !FoodStacks.jerky(held)
                 && !held.has(com.cybersicilian.exile_core.food.ExileFood.CURED.get())
@@ -220,23 +210,6 @@ public final class OddJobsWaveNinePerks {
             Cue.done(level, pos);
             return;
         }
-
-        // Preserving: Siege Stores on containers
-        if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, SIEGE_STORES)) {
-                int foodSlots = 0;
-                for (int i = 0; i < box.getContainerSize(); i++) {
-                    if (box.getItem(i).has(DataComponents.FOOD)) foodSlots++;
-                }
-                if (foodSlots >= 6) {
-                    for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive)) {
-                        v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 0));
-                    }
-                    Cue.done(level, pos);
-                    ExileXp.awardFirst(p, Skill.named("preserving"), 7.0, "siege_stores");
-                }
-            }
-        }
     }
 
     private static void onBlockBreak(BlockEvent.BreakEvent event) {
@@ -275,22 +248,6 @@ public final class OddJobsWaveNinePerks {
         if (p.isSecondaryUseActive() && target instanceof AbstractHorse horse) {
             MountCare.inspect(event,p,horse);
             return;
-        }
-    }
-
-    private static void onItemUse(PlayerInteractEvent.RightClickItem event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        ItemStack held = p.getMainHandItem();
-
-        // Preserving: Waxed Rind — crouch-use honeycomb with food in offhand
-        if (p.isSecondaryUseActive() && held.is(Items.HONEYCOMB) && p.getOffhandItem().has(DataComponents.FOOD)
-                && ExileSkills.has(p, WAXED_RIND)) {
-            markPreserved(p.getOffhandItem(), WAXED_RIND_KEY);
-            held.shrink(1);
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("preserving"), 5.0, "waxed_rind");
         }
     }
 

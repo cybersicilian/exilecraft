@@ -1012,7 +1012,7 @@
   },
   "gliding": {
     "aerialist": [
-      {"id": "wind_sock", "name": "Wind Sock", "text": "toss a pinch of dust and see the updrafts near you"},
+      {"id": "wind_sock", "name": "Wind Sock", "text": "scatter dust to find nearby columns that can lift your paraglider"},
       {"id": "flare_out", "name": "Flare Out", "text": "pull up just before the ground and you land on your feet at a walk"},
       "barrel_roll", "strafe", "dive_bomb", "slipstream", "flying_v"
     ]
@@ -1020,13 +1020,13 @@
   "grave_robbing": {
     "resurrection_man": [
       {"id": "read_the_stone", "name": "Read the Stone", "text": "a headstone tells you how rich its grave was dug"},
-      {"id": "sound_the_lid", "name": "Sound the Lid", "text": "tap a coffin and hear whether it is empty"},
+      {"id": "sound_the_lid", "name": "Sound the Lid", "text": "tap a coffin or chest to tell empty, full and unopened lids apart"},
       "quiet_spade", "witching_hour", "fill_it_in", "restless_help", "let_them_lie"
     ]
   },
   "grounding": {
     "current": [
-      {"id": "wet_finger", "name": "Wet Finger", "text": "touch a wire with a wet finger and you know if it is live, unhurt"},
+      {"id": "wet_finger", "name": "Wet Finger", "text": "check a redstone output or energy store with a wet, empty hand"},
       {"id": "earth_stake", "name": "Earth Stake", "text": "drive a copper rod into the ground and shocks near it go to earth"},
       "rubber_soles", "jump_start", "arc", "lightning_rod", "overload"
     ]
@@ -1340,7 +1340,7 @@
   "gossip": {
     "grapevine": [
       {"id": "did_you_hear", "name": "Did You Hear", "text": "pass one rumour on and get one back"},
-      {"id": "over_the_fence", "name": "Over the Fence", "text": "neighbours talk to you while they work"},
+      {"id": "over_the_fence", "name": "Over the Fence", "text": "ask a worker about their product, town stock and daily wage"},
       "eavesdrop", "name_drop", "tall_tales", "snitch", "spin_doctor"
     ]
   },

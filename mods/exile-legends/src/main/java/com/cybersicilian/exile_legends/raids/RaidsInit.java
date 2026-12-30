@@ -57,6 +57,11 @@ public final class RaidsInit {
     }
 
     public static void init(IEventBus modBus) {
+        com.cybersicilian.exile_commons.world.SiegeStores.source((level,town) -> {
+            var active = com.cybersicilian.exile_legends.raids.invasion.InvasionData.get(level.getServer()).active;
+            return active != null && active.isSiege() && active.town.equals(town)
+                    && active.dimension.equals(level.dimension().location().toString()) ? active.runId : null;
+        });
         RaidDirector.addSource(ThreatPressure.POLLUTION);
         RaidDirector.addSource(ThreatPressure.EVOLUTION);
         ITEMS.register(modBus);

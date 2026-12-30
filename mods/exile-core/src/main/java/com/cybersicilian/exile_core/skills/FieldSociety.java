@@ -133,10 +133,11 @@ public final class FieldSociety {
         });
         add("freeloading.borrow_a_cup", "a door with someone home", "Knock for sugar or hold a bucket offhand for milk.",
                 c -> c.block && c.s.getBlock() instanceof DoorBlock, c -> FieldVisits.knock(c,false));
+        TownGossip.init();
         add("gossip.did_you_hear", "a neighbour", "Exchange a named paper or news you heard for a different story.",
                 c -> speaker(c), FieldNews::exchange);
-        add("gossip.over_the_fence", "a working neighbour", "Chat while they work.",
-                c -> speaker(c), c -> talk(c,"job"));
+        add("gossip.over_the_fence", "an awake adult with a trade", "Check the local supply and the wage for hiring this worker.",
+                c -> speaker(c) && !host.story(c.p,c.mob,"work_quote").isBlank(), c -> talk(c,"work_quote"));
         add("highway_robbery.mask_up", "cloth", "Mask your face on the road.",
                 c -> c.hand(".*(cloth|wool)"), c -> { c.h.shrink(1); return c.buff("roadMask",1200); });
         add("highway_robbery.stand_and_deliver", "a lone traveller", "Halt them for a moment.",

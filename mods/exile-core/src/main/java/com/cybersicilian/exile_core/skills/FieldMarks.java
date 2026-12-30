@@ -171,8 +171,12 @@ public final class FieldMarks extends SavedData {
         add("foraging.pitch_glue", "knife or axe, then damaged gear", "Tap spruce, pine or fir. Return a day later with worn gear.",
                 c -> c.edit() && WildSurvey.conifer(c.s), FieldMarks::pitch);
         GardenBeds.init();
-        add("grounding.wet_finger", "wet empty hand", "Check a wire without touching it.",
-                c -> c.h.isEmpty() && c.at(".*(wire|cable|redstone).*") && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c)), c -> c.show(new ItemStack(c.l.hasNeighborSignal(c.b) || c.s.getSignal(c.l,c.b,Direction.UP)>0 ? Items.REDSTONE_TORCH:Items.STICK)));
+        add("grounding.wet_finger", "a wet empty hand and a signal source or energy storage", "Read the actual signal strength or stored FE without taking power.",
+                c -> c.h.isEmpty() && c.block && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c))
+                        && JumpStart.sense(c) != null, c -> c.say(JumpStart.sense(c)));
+        add("grounding.jump_start", "an empty hand and a drained energy input",
+                "Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world.",
+                JumpStart::ready,JumpStart::connect);
         add("grounding.earth_stake", "a lightning rod", "Ground the area.",
                 c -> c.edit() && c.h.is(Items.LIGHTNING_ROD), c -> place(c,"ground",1,168000));
         add("hosting.lay_the_table", "a bowl", "Set a place for a guest.",
@@ -425,7 +429,7 @@ public final class FieldMarks extends SavedData {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
         if (t != null && GiftDelivery.BED.equals(t.getString("kind"))) return;
-        if(t==null || FlowerCare.planted(t) || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
+        if(t==null || PreservingWork.batch(t.getString("kind")) || FlowerCare.planted(t) || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -478,7 +482,7 @@ public final class FieldMarks extends SavedData {
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
-                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece","timer",GiftDelivery.BED).contains(t.getString("kind"))) {
+                if(l.getGameTime()>=t.getLong("end") && !PreservingWork.batch(t.getString("kind")) && !Set.of("hat","snow","root","resin","glimmer","piece","timer",GiftDelivery.BED).contains(t.getString("kind"))) {
                     m.sites.remove(pos.asLong()); m.setDirty();
                 }
                 continue;
@@ -489,6 +493,8 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (PreservingWork.batch(k)) return PreservingWork.tick(l,b,t);
+        if (JumpStart.SITE.equals(k)) return JumpStart.pulse(l,b,s,t);
         if (FlowerCare.planted(t)) return FlowerCare.tick(l,b,s,t);
         if (CampSkills.BAG.equals(k)) return CampSkills.bag(l,b,s,t);
         if (GiftDelivery.BED.equals(k) || GiftDelivery.RIBBON.equals(k)) return GiftDelivery.tick(l,b,s,t);

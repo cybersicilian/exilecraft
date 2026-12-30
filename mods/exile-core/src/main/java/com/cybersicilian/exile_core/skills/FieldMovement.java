@@ -66,12 +66,15 @@ final class FieldMovement {
         });
         add("falling.look_out_below", "a fall of over two blocks and a party member below", "Warn allies in your landing path. Crouching allies hold their ground.",
                 c -> c.p.fallDistance>2 && !below(c.p).isEmpty(), FieldMovement::warn);
-        add("gliding.wind_sock", "dust or sand", "Scatter dust to reveal rising air.",
+        add("gliding.wind_sock", "dust, redstone or sand", "Show up to four updrafts at your height. Still air costs nothing.",
                 c -> c.hand(".*dust|sand|redstone"), c -> {
+            var columns = currents(c.p.blockPosition(), GlidePerks.updrafts(c.p));
+            if (columns.isEmpty()) return false;
             c.h.shrink(1);
-            for(BlockPos b:BlockPos.betweenClosed(c.p.blockPosition().offset(-5,-8,-5),c.p.blockPosition().offset(5,0,5)))
-                if(c.l.getBlockState(b).is(BlockTags.FIRE) || c.l.getBlockState(b).is(Blocks.MAGMA_BLOCK)
-                        || c.l.getBlockState(b).is(Blocks.CAMPFIRE)) line(c.p,b.getCenter(),b.above(8).getCenter());
+            for (var column : columns) {
+                var at = column.at().getBottomCenter();
+                line(c.p,at,at.add(0,column.height(),0));
+            }
             return true;
         });
         add("helm.heave_to", "aboard a vessel", "Stop your vessel.",
@@ -120,6 +123,18 @@ final class FieldMovement {
         add("watchkeeping.shade_the_lantern", "a lantern", "Shade it to see in the dark.",
                 c -> c.hand(".*lantern") && LocalSky.nightAt(c.l,c.p.blockPosition()), c -> { fx(c.p,MobEffects.NIGHT_VISION,600); return true; });
     }
+    record Current(BlockPos at, double height) {}
+
+    /** Show the nearest usable columns at flying height, without disclosing heat sources under a roof. */
+    static List<Current> currents(BlockPos here, java.util.function.ToDoubleFunction<BlockPos> lift) {
+        List<Current> out = new ArrayList<>();
+        for (BlockPos pos : BlockPos.betweenClosed(here.offset(-5,0,-5),here.offset(5,0,5))) {
+            double height = lift.applyAsDouble(pos);
+            if (height > 0) out.add(new Current(pos.immutable(),Math.min(8,height)));
+        }
+        return out.stream().sorted(Comparator.comparingDouble(c -> c.at().distSqr(here))).limit(4).toList();
+    }
+
     private static List<ServerPlayer> below(ServerPlayer p) {
         return near(p,ServerPlayer.class,12).stream().filter(a -> a.getY()<p.getY()
                 && a.position().subtract(p.position()).horizontalDistanceSqr()<=2.25

@@ -71,6 +71,40 @@ public final class GuardWatch {
                 e -> e instanceof ServerPlayer p && hunts(p));
     }
 
+    private UUID reported;
+    private long reportUntil;
+
+    /** A tip never diverts a guard from an arrest, an escort, paid service or a fight. */
+    public boolean available(ServerPlayer informant, UUID townId) {
+        if (mode != Mode.NONE || striking != null || !guard.isGuard() || !guard.isAlive() || guard.isSleeping()
+                || guard.getTarget() != null || guard.isPassenger() || !present(informant)
+                || !(guard.level() instanceof ServerLevel level)) return false;
+        var who = Characters.id(informant);
+        return !Challenge.underway(who) && !Jail.serving(level,who) && !Watch.hunted(townId,who,level.getGameTime())
+                && Law.standing(level,townId,who).band().ordinal() < Heat.Band.WANTED.ordinal();
+    }
+
+    public boolean intercept(net.minecraft.world.entity.Mob raider) {
+        if (!guard.canAttack(raider) || guard.isAlliedTo(raider) || guard.distanceToSqr(raider) > 32 * 32
+                || guard.home() == null || !raider.blockPosition().closerThan(guard.home(),TownspersonEntity.GUARD_RANGE)) return false;
+        var path = guard.getNavigation().createPath(raider,1);
+        if (path == null || !path.canReach()) return false;
+        guard.setTarget(raider);
+        if (guard.getTarget() != raider) return false;
+        reported = raider.getUUID();
+        reportUntil = guard.level().getGameTime() + 200;
+        guard.getNavigation().moveTo(path,0.8);
+        return true;
+    }
+
+    /** Only this target may draw the guard outside the usual twelve-block leash. */
+    public boolean intercepting() {
+        var target = guard.getTarget();
+        return reported != null && target != null && target.isAlive() && reported.equals(target.getUUID())
+                && guard.isGuard() && !guard.isSleeping() && guard.canAttack(target) && mode == Mode.NONE && guard.level().getGameTime() < reportUntil
+                && guard.home() != null && target.blockPosition().closerThan(guard.home(),TownspersonEntity.GUARD_RANGE);
+    }
+
     public boolean escort(ServerPlayer visitor,net.minecraft.core.BlockPos door) {
         if (!guard.isGuard() || !present(visitor) || guard.getTarget()!=null || mode==Mode.HOLD
                 || quarry!=null && quarry!=visitor || !visitor.level().hasChunkAt(door)) return false;
@@ -121,6 +155,14 @@ public final class GuardWatch {
 
     /** The guard's AI step, every tick. */
     public void tick(ServerLevel level) {
+        if (reported != null && !intercepting()) {
+            var target = guard.getTarget();
+            if (target != null && reported.equals(target.getUUID()) && !guard.isWithinRestriction(target.blockPosition())) {
+                guard.setTarget(null);
+                guard.getNavigation().stop();
+            }
+            reported = null;
+        }
         if (!guard.isGuard() || guard.isSleeping()) {
             if (mode != Mode.NONE) end();
             return;

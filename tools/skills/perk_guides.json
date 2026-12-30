@@ -1900,7 +1900,7 @@
  },
  "gliding.barrel_roll": {
   "needs": "wings or a paraglider",
-  "how": "Tap crouch in flight to roll past an incoming projectile."
+  "how": "Tap crouch while gliding to dodge incoming projectiles for one second. Roll again after three seconds."
  },
  "gliding.dive_bomb": {
   "needs": "wings",
@@ -1924,23 +1924,23 @@
  },
  "gossip.name_drop": {
   "needs": "",
-  "how": "Mention a townsperson who likes you and the listener warms to you."
+  "how": "Name a friend to an adult resident once a day. Their rivals are unmoved."
  },
  "gossip.snitch": {
-  "needs": "",
-  "how": "Report a raider camp to a town guard and the guards march on it."
+  "needs": "an idle guard of a town whose raider camp you scouted",
+  "how": "Alt + Use · Approach a built camp within 24 blocks. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider."
  },
  "gossip.spin_doctor": {
   "needs": "",
-  "how": "Once a week, talk a town out of its grudge against you."
+  "how": "Talk to an adult resident about a bad rumour. First-hand witnesses keep their opinion."
  },
  "gossip.tall_tales": {
-  "needs": "",
-  "how": "Tell a quest-giver about a boss you beat and they offer more."
+  "needs": "a reeve and a nether star, dragon egg or dragon head in hand",
+  "how": "Alt + Use · Show proof to post one extra supply request for a real town need. Once a day."
  },
  "grave_robbing.fill_it_in": {
-  "needs": "a shovel",
-  "how": "Within five minutes of robbing a grave, crouch-use dirt on it: it looks untouched, with no grudge and no report."
+  "needs": "dirt",
+  "how": "Within five minutes of the theft, crouch-use dirt at the same grave. Reports already delivered stand."
  },
  "grave_robbing.let_them_lie": {
   "needs": "",
@@ -1959,24 +1959,24 @@
   "how": "Rob a crypt between midnight and dawn; its grave goods roll twice."
  },
  "grounding.arc": {
-  "needs": "a foe nearby",
-  "how": "Works by itself: half of a shock you take jumps to the nearest foe."
+  "needs": "",
+  "how": "Stand within six blocks of a visible enemy to split the shock."
  },
  "grounding.jump_start": {
-  "needs": "a stopped machine",
-  "how": "Touch a stopped machine after a shock and it runs for a minute."
+  "needs": "an empty hand and a drained energy input",
+  "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world."
  },
  "grounding.lightning_rod": {
-  "needs": "a metal blade",
-  "how": "Hold up a metal blade in a storm; the next strike comes to you."
+  "needs": "a conductive blade",
+  "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 blocks."
  },
  "grounding.overload": {
   "needs": "",
-  "how": "Works by itself: a foe that shocks you is shocked back."
+  "how": "Return the shock to a living attacker. Allies and party members are safe."
  },
  "grounding.rubber_soles": {
   "needs": "",
-  "how": "Works by itself: a shock can't slow you."
+  "how": "After taking shock damage you shed Slowness for two seconds, even if you spend the charge."
  },
  "gunnery.backblast": {
   "needs": "a launcher",
@@ -3295,8 +3295,8 @@
   "how": "Crouch and look at a block to read how many blocks away it is."
  },
  "preserving.brine": {
-  "needs": "a pail of salt water",
-  "how": "Put fish in a pail of salt water to cure them."
+  "needs": "a brine bucket, raw fish in the other hand and an empty cauldron",
+  "how": "Alt + Use · Soak one fish. Return empty-handed after three days for the cured fish."
  },
  "preserving.cut_away": {
   "needs": "a knife",
@@ -3308,11 +3308,11 @@
  },
  "preserving.siege_stores": {
   "needs": "a full larder",
-  "how": "Works by itself: a full larder you stocked feeds the town through a siege."
+  "how": "Stock all four hooks of a town larder yourself with ready portions. The first shortage during a realm siege uses the rack to feed everyone for that siege. Keep the larder loaded."
  },
  "preserving.waxed_rind": {
-  "needs": "wax",
-  "how": "Wax cheese and sausage so they keep hung in any room."
+  "needs": "honeycomb and off-hand cheese or sausage",
+  "how": "Alt + Use · Wax one portion. Hang it on a larder hook to pause spoilage in any room."
  },
  "programming.puppet_show": {
   "needs": "an animatronic running your program",
@@ -5533,12 +5533,12 @@
   "how": "Alt + Use · Join with slip. Let the seam dry for 30 seconds unless both pots were wedged."
  },
  "preserving.hang_to_dry": {
-  "needs": "herbs or peppers and a wooden beam",
-  "how": "Alt + Use · Hang to dry. Collect after a day."
+  "needs": "herbs or peppers and a clear space beneath a log or beam",
+  "how": "Alt + Use · Hang one bunch. Return empty-handed after a day to take it down."
  },
  "preserving.pot_in_fat": {
-  "needs": "cooked meat and off-hand dripping or fat",
-  "how": "Alt + Use · Pack a portion under fat."
+  "needs": "cooked meat, off-hand fat and an empty crock",
+  "how": "Alt + Use · Pack one portion under fat in the crock."
  },
  "programming.comment": {
   "needs": "named paper",
@@ -5909,8 +5909,8 @@
   "how": "Alt + Use · Add the sheet’s line to the gift."
  },
  "gliding.wind_sock": {
-  "needs": "dust or sand",
-  "how": "Alt + Use · Scatter dust to reveal rising air."
+  "needs": "dust, redstone or sand",
+  "how": "Alt + Use · Show up to four updrafts at your height. Still air costs nothing."
  },
  "gliding.flare_out": {
   "needs": "",
@@ -5921,12 +5921,12 @@
   "how": "Alt + Use · Read the grave goods."
  },
  "grave_robbing.sound_the_lid": {
-  "needs": "a coffin or chest",
-  "how": "Alt + Use · Listen for contents."
+  "needs": "an accessible coffin, grave or chest",
+  "how": "Alt + Use · Listen for a hollow, heavy or sealed lid without opening it."
  },
  "grounding.wet_finger": {
-  "needs": "wet empty hand",
-  "how": "Alt + Use · Check a wire without touching it."
+  "needs": "a wet empty hand and a signal source or energy storage",
+  "how": "Alt + Use · Read the actual signal strength or stored FE without taking power."
  },
  "grounding.earth_stake": {
   "needs": "a lightning rod",
@@ -6297,8 +6297,8 @@
   "how": "Alt + Use · Exchange a named paper or news you heard for a different story."
  },
  "gossip.over_the_fence": {
-  "needs": "a working neighbour",
-  "how": "Alt + Use · Chat while they work."
+  "needs": "an awake adult with a trade",
+  "how": "Alt + Use · Check the local supply and the wage for hiring this worker."
  },
  "hats.feather_in_your_cap": {
   "needs": "feather and off-hand hat",

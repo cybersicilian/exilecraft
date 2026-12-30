@@ -96,7 +96,8 @@ public final class StormPerks {
                 || !(e.getLevel() instanceof ServerLevel level) || !Sky.thunderingNear(level, bolt.blockPosition())) return;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(bolt) > ROD_REACH * ROD_REACH || !storm(p) || CombatEvents.classOf(p.getMainHandItem()) != Skill.WARRIOR
-                    || !NicheActs.real(p) || !ExileSkills.has(p, LIGHTNING_ROD) || !NicheActs.rationed(p, "lightning_rod", ROD_EVERY)) continue;
+                    || !com.cybersicilian.exile_core.world.weather.SkyHooks.conductive(p.getMainHandItem())
+                    || !NicheActs.real(p) || !ExileSkills.has(p, LIGHTNING_ROD) || !PerkAction.ready(p, "lightning_rod", ROD_EVERY)) continue;
             bolt.moveTo(p.getX(), p.getY(), p.getZ());
             return;
         }

@@ -49,6 +49,7 @@ public final class ReeveInit {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_legends.reeve.client.NoticeClient.init(modBus);
         modBus.addListener(ReeveInit::creativeTab);
         TownEvents.register(ReeveHooks.INSTANCE);
+        com.cybersicilian.exile_core.skills.TownGossip.register(new TownReports());
         TownEvents.register(Bounties.INSTANCE);   // rare-creature bounties (#1177)
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Bounties::onDeath);
         TownEvents.register(Posters.INSTANCE);   // wanted posters' retainers (#1501)

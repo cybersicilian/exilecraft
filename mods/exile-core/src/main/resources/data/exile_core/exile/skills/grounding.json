@@ -43,10 +43,10 @@
         {
           "id": "wet_finger",
           "name": "Wet Finger",
-          "text": "touch a wire with a wet finger and you know if it is live, unhurt",
+          "text": "check a redstone output or energy store with a wet, empty hand",
           "level": 5,
-          "needs": "wet empty hand",
-          "how": "Alt + Use · Check a wire without touching it."
+          "needs": "a wet empty hand and a signal source or energy storage",
+          "how": "Alt + Use · Read the actual signal strength or stored FE without taking power."
         },
         {
           "id": "earth_stake",
@@ -59,42 +59,42 @@
         {
           "id": "rubber_soles",
           "name": "Rubber Soles",
-          "text": "a shock can't slow you",
+          "text": "a shock clears Slowness and keeps it off you for two seconds",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: a shock can't slow you."
+          "how": "After taking shock damage you shed Slowness for two seconds, even if you spend the charge."
         },
         {
           "id": "jump_start",
           "name": "Jump Start",
-          "text": "touch a stopped machine after a shock and it runs for a minute",
+          "text": "use a shock to feed a drained machine for a minute",
           "level": 25,
-          "needs": "a stopped machine",
-          "how": "Touch a stopped machine after a shock and it runs for a minute."
+          "needs": "an empty hand and a drained energy input",
+          "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world."
         },
         {
           "id": "arc",
           "name": "Arc",
-          "text": "half of a shock you take jumps to the nearest foe",
+          "text": "half of a shock jumps to the nearest visible enemy within six blocks",
           "level": 40,
-          "needs": "a foe nearby",
-          "how": "Works by itself: half of a shock you take jumps to the nearest foe."
+          "needs": "",
+          "how": "Stand within six blocks of a visible enemy to split the shock."
         },
         {
           "id": "lightning_rod",
           "name": "Lightning Rod",
-          "text": "hold up a metal blade in a storm and the next strike comes to you",
+          "text": "draw the next nearby storm bolt to a metal blade under open sky",
           "level": 65,
-          "needs": "a metal blade",
-          "how": "Hold up a metal blade in a storm; the next strike comes to you."
+          "needs": "a conductive blade",
+          "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 blocks."
         },
         {
           "id": "overload",
           "name": "Overload",
-          "text": "a foe that shocks you is shocked back",
+          "text": "send a shock back at the enemy who caused it",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: a foe that shocks you is shocked back."
+          "how": "Return the shock to a living attacker. Allies and party members are safe."
         }
       ]
     }

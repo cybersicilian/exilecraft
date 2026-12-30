@@ -6,11 +6,8 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -19,28 +16,19 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
@@ -61,8 +49,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       smooths it untouched, calming nearby undead and clearing grave heat.</li>
  *   <li><b>Insomnia — Up All Night</b> ({@code insomnia.up_all_night}): employed station workers keep their work phase
  *       while the employer stays awake.</li>
- *   <li><b>Gossip — Tall Tales &amp; Snitch</b> ({@code gossip.tall_tales}, {@code gossip.snitch}): boast of a boss
- *       trophy to a villager for standing; report nearby raiders to an iron golem so it marches on them.</li>
  *   <li><b>Petting — Trick &amp; Beast Talk</b> ({@code petting.trick}, {@code petting.beast_talk}): teach a tamed pet
  *       sit/heel/fetch on sneak-pat; pat any animal bare-handed to read its food wish via {@link Cue}.</li>
  *   <li><b>Plundering — Trophy &amp; Dread Name</b> ({@code plundering.trophy}, {@code plundering.dread_name}): built
@@ -78,8 +64,6 @@ public final class OddJobsWaveFourPerks {
             VISION_QUEST = "fasting.vision_quest",
             FILL_IT_IN = "grave_robbing.fill_it_in",
             UP_ALL_NIGHT = "insomnia.up_all_night",
-            TALL_TALES = "gossip.tall_tales",
-            SNITCH = "gossip.snitch",
             TRICK = "petting.trick",
             BEAST_TALK = "petting.beast_talk",
             TROPHY = "plundering.trophy",
@@ -93,7 +77,7 @@ public final class OddJobsWaveFourPerks {
     static final String GRAVE_CLEAR_KEY = "exile_grave_clear_until", PLUNDER_COUNT_KEY = "exile_plunder_count",
             THINK_DAY_KEY = "exile_think_hat_day",
             CRAFTED_HATS_KEY = "exile_crafted_hats", WORN_HATS_KEY = "exile_worn_hats",
-            MAD_HAT_DAY_KEY = "exile_mad_hat_day", TALL_TALES_DAY_KEY = "exile_tall_tales_day",
+            MAD_HAT_DAY_KEY = "exile_mad_hat_day",
             PET_TRICK_KEY = "exile_pet_trick";
 
     private static final Map<Long, Long> TROPHY_BANNERS = new HashMap<>();
@@ -207,45 +191,7 @@ public final class OddJobsWaveFourPerks {
             return;
         }
 
-        // 2. Gossip: Tall Tales (sneak bare-hand on villager while carrying a trophy/star/nether star)
-        if (p.isSecondaryUseActive() && held.isEmpty() && e.getTarget() instanceof AbstractVillager villager
-                && ExileSkills.has(p, TALL_TALES) && carriesBossTrophy(p)) {
-            long today = level.getDayTime() / 24000L;
-            if (p.getPersistentData().getLong(TALL_TALES_DAY_KEY) == today && p.getPersistentData().contains(TALL_TALES_DAY_KEY)) {
-                Cue.no(p, villager.blockPosition(), Why.TIME);
-                return;
-            }
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            p.getPersistentData().putLong(TALL_TALES_DAY_KEY, today);
-            p.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 600, 0, true, false));
-            level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 0.9F, 1.05F);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, villager.getX(), villager.getY() + 1.5, villager.getZ(),
-                    8, 0.35, 0.25, 0.35, 0);
-            ExileXp.awardFirst(p, Skill.require("gossip"), 4.0, "tall_tales");
-            return;
-        }
-
-        // 3. Gossip: Snitch (sneak bare-hand on iron golem to march it onto nearest raider/hostile within 48 blocks)
-        if (p.isSecondaryUseActive() && held.isEmpty() && e.getTarget() instanceof IronGolem golem
-                && ExileSkills.has(p, SNITCH)) {
-            Mob threat = findNearestThreat(level, golem, 48.0);
-            if (threat == null) {
-                Cue.no(p, golem.blockPosition(), Why.EMPTY);
-                return;
-            }
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            golem.setTarget(threat);
-            golem.getNavigation().moveTo(threat, 1.25);
-            golem.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0, true, false));
-            level.playSound(null, golem.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 0.9F, 1.15F);
-            Cue.done(level, golem.blockPosition());
-            ExileXp.awardFirst(p, Skill.require("gossip"), 4.0, "snitch");
-            return;
-        }
-
-        // 4. Petting: Trick (sneak bare-hand on owned TamableAnimal cycles sit / heel / fetch)
+        // Petting: Trick (sneak bare-hand on owned TamableAnimal cycles sit / heel / fetch)
         if (p.isSecondaryUseActive() && held.isEmpty() && e.getTarget() instanceof TamableAnimal pet
                 && pet.isOwnedBy(p) && ExileSkills.has(p, TRICK)) {
             e.setCanceled(true);
@@ -340,31 +286,4 @@ public final class OddJobsWaveFourPerks {
         if (stack.is(Items.CARVED_PUMPKIN)) return true;
         return stack.getItem() instanceof ArmorItem armor && armor.getEquipmentSlot() == EquipmentSlot.HEAD;
     }
-
-    private static boolean carriesBossTrophy(ServerPlayer p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (s.isEmpty()) continue;
-            if (s.is(Items.NETHER_STAR) || s.is(Items.DRAGON_EGG) || s.is(Items.DRAGON_HEAD)) return true;
-            String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-            if (path.contains("trophy") || path.contains("horn") || path.contains("lodestar") || path.contains("core")) return true;
-        }
-        return false;
-    }
-
-    private static Mob findNearestThreat(ServerLevel level, IronGolem golem, double radius) {
-        Mob best = null;
-        double bestDist = Double.MAX_VALUE;
-        for (Mob m : level.getEntitiesOfClass(Mob.class, golem.getBoundingBox().inflate(radius),
-                m -> m.isAlive() && (m instanceof Raider || m instanceof Enemy))) {
-            double d = m.distanceToSqr(golem);
-            if (d < bestDist) {
-                bestDist = d;
-                best = m;
-            }
-        }
-        return best;
-    }
-
-
 }

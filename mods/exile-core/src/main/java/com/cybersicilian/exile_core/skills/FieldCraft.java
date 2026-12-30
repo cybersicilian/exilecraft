@@ -172,10 +172,7 @@ public final class FieldCraft {
                     c.o.shrink(1);
                     return c.make(pot);
                 });
-        add("preserving.hang_to_dry", "herbs or peppers and a wooden beam", "Hang to dry. Collect after a day.",
-                c -> c.edit() && (c.s.is(BlockTags.LOGS) || c.at(".*beam")) && (c.hand(".*(herb|pepper|herbs)") || c.h.isEmpty()), c -> dry(c));
-        add("preserving.pot_in_fat", "cooked meat and off-hand dripping or fat", "Pack a portion under fat.",
-                c -> c.hand("cooked_.*") && (marked(c.o,"fat") || c.off(".*fat")) && !c.h.has(ExileFood.CURED.get()), c -> cure(c,true));
+        PreservingWork.init();
         add("salvage.pull_nails", "four planks and an off-hand hammer", "Salvage nails from planks.",
                 c -> c.h.is(ItemTags.PLANKS) && c.h.getCount()>=4 && c.off(".*hammer") && c.o.isDamageableItem(), c -> {
             c.h.shrink(3); c.o.hurtAndBreak(1,c.p,EquipmentSlot.OFFHAND);
@@ -239,17 +236,23 @@ public final class FieldCraft {
         }
     }
     static boolean cure(PerkAction c,boolean fat) {
-        ItemStack piece=c.h.copyWithCount(1);
+        var piece=portion(c,fat);
+        if(piece.isEmpty())return false;
+        c.o.shrink(1);
+        return c.make(piece);
+    }
+    static ItemStack portion(PerkAction c,boolean fat) {
+        ItemStack piece=GiftDelivery.stamped(c.l,c.h.copyWithCount(1));
         var food = FoodStacks.food(piece);
         long day = FoodStacks.today(c.l);
         if (food == null || FoodStacks.stage(piece, day).ordinal() > com.cybersicilian.exile.rules.Spoilage.Stage.GOOD.ordinal()
-                || !FoodStacks.shelf(piece,food).rots()) return false;
+                || !FoodStacks.shelf(piece,food).rots()) return ItemStack.EMPTY;
         var stamp = piece.get(ExileFood.STAMP.get());
         piece.set(fat?ExileFood.CURED.get():Pelts.SALTED.get(),Unit.INSTANCE);
         var next = FoodStacks.shelf(piece, FoodStacks.food(piece));
         if (stamp != null) piece.set(ExileFood.STAMP.get(), stamp.afterSmoking(next,day));
         FoodStacks.preserved(c.p,piece);
-        c.o.shrink(1); return c.make(piece);
+        return piece;
     }
     static boolean seal(PerkAction c) {
         if(marked(c.h,"sealed")) { // Open portions kept from older saves.
@@ -267,15 +270,7 @@ public final class FieldCraft {
         Cue.burst(c.l,c.b.getCenter().add(0,.4,0),SoundEvents.HONEYCOMB_WAX_ON,1f,1f,ParticleTypes.WAX_ON,8);
         return true;
     }
-    public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed")); }
-    static boolean dry(PerkAction c) {
-        if(c.data.contains("beam")) {
-            if(!c.data.getString("beamWorld").equals(c.l.dimension().location().toString()) || c.data.getLong("beam")!=c.b.asLong() || active(c.p,"drying")) return false;
-            c.data.remove("beam"); give(c.p,item("exile_core:dried_herbs")); return true;
-        }
-        if(c.h.isEmpty() || c.hand("dried_herbs")) return false;
-        c.data.putString("beamWorld",c.l.dimension().location().toString()); c.h.shrink(1); c.data.putLong("beam",c.b.asLong()); return c.buff("drying",24000);
-    }
+    public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed") || marked(h,"dried")); }
     static boolean load(PerkAction c) {
         var inputs=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b,Direction.UP);
         if(inputs==null) return false;

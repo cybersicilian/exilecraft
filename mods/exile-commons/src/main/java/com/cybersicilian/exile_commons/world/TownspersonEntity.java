@@ -95,6 +95,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     private Chatting chatting;
     /** The watch's eye when they are a guard (law/watch); made in {@link #registerGoals}, which runs before field init. */
     private com.cybersicilian.exile_commons.law.watch.GuardWatch watch;
+    private com.cybersicilian.exile_commons.law.watch.GuardMarch march;
     @Nullable private Player customer;
     @Nullable private TownShop.Stall stall;
 
@@ -139,8 +140,12 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         goalSelector.addGoal(1, showing);
         watch = new com.cybersicilian.exile_commons.law.watch.GuardWatch(this);
         goalSelector.addGoal(1, watch.goal());
+        march = new com.cybersicilian.exile_commons.law.watch.GuardMarch(this);
+        goalSelector.addGoal(1,march);
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
             @Override public boolean canUse() { return fights() && super.canUse(); }
+            @Override public boolean canContinueToUse() { return watch.intercepting() || getTarget()!=null && getTarget().isAlive()
+                    && march.defending(getTarget().blockPosition()) || super.canContinueToUse(); }
         });
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.6, 0.75) {
             @Override public boolean canUse() { return !fights() && super.canUse(); }
@@ -149,7 +154,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             @Override public boolean canUse() { return fights() && super.canUse(); }
         });
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
-                e -> isGuard() && e instanceof Enemy && home != null && e.blockPosition().closerThan(home, GUARD_RANGE)));
+                e -> isGuard() && e instanceof Enemy && home != null
+                        && (e.blockPosition().closerThan(home, GUARD_RANGE) || march.defending(e.blockPosition()))));
         targetSelector.addGoal(2, watch.hunt());
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         goalSelector.addGoal(2, new MigrationGoal());
@@ -289,6 +295,16 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     private long listenUntil;
     private long nextGesture;
     @Nullable private UUID looming;
+
+    public boolean freeToRespond(net.minecraft.server.level.ServerPlayer p, UUID town) {
+        return !march.active() && !isMigrating() && !showing.on() && listener == null && customer == null && !heldFrom(p) && !HiredHands.serving(p.server,getUUID()) && watch.available(p,town);
+    }
+    public boolean marchTo(net.minecraft.server.level.ServerPlayer p,UUID town,BlockPos camp) {
+        return freeToRespond(p,town) && march.startFor(camp);
+    }
+    public boolean intercept(net.minecraft.server.level.ServerPlayer p, UUID town, Mob raider) {
+        return freeToRespond(p,town) && watch.intercept(raider);
+    }
 
     public boolean escort(net.minecraft.server.level.ServerPlayer p,BlockPos door) { return watch.escort(p,door); }
     public void investigate(net.minecraft.server.level.ServerPlayer p,BlockPos at,long ticks) { watch.investigate(p,at,ticks); }
@@ -618,8 +634,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (facing != null) {
             getNavigation().stop(); // stand still for the customer, or whoever is talking to them
             getLookControl().setLookAt(facing);
-        } else if (!bound && !isMigrating() && level() instanceof ServerLevel server) day.tick(server);
-        if (!isMigrating() && !showing.on() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
+        } else if (!bound && !isMigrating() && !march.active() && level() instanceof ServerLevel server) day.tick(server);
+        if (!isMigrating() && !showing.on() && !march.active() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
                 && level().getNearestPlayer(this, 24.0) == null) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
@@ -654,6 +670,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        march.save(tag);
         tag.putString("Resident", entityData.get(SPECIALIST));
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
@@ -668,6 +685,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        march.load(tag);
         entityData.set(SPECIALIST, tag.getString("Resident"));
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));

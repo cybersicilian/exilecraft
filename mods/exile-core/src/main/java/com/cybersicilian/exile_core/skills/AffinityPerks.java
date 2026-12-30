@@ -10,8 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -20,21 +18,18 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Harm-affinity perks (#1837, #1821):
  * <ul>
  *   <li><b>Grounding's Rubber Soles</b>: for two seconds after a shock lands, nothing can slow you.</li>
- *   <li><b>Grounding's Jump Start</b>: touch an FE machine bare-handed after a shock to surge 12,000 FE into it.</li>
+ *   <li><b>Grounding's Jump Start</b>: spend a landed shock to feed an empty machine for a minute.</li>
  *   <li><b>Spellshock's Read It</b>: a spell that hits you is named over its caster.</li>
  *   <li><b>Spellshock's Hold the Thought</b>: an incoming spell hit does not knock you back or break an active cast.</li>
  *   <li><b>Spellshock's Return to Sender</b>: a spell projectile grazing past you turns back on its caster.</li>
@@ -49,7 +44,7 @@ public final class AffinityPerks {
             RETURN_TO_SENDER = "spellshock.return_to_sender",
             SMOKE_SIGHT = "deep_breaths.smoke_sight", FAN_IT_OUT = "deep_breaths.fan_it_out",
             EQUALISE = "under_pressure.equalise";
-    static final int SHOCK_TICKS = 40, JUMP_START_WINDOW = 200, JUMP_START_FE = 12_000, FAN_COOLDOWN = 20;
+    static final int SHOCK_TICKS = 40, FAN_COOLDOWN = 20;
     static final double RISING = 0.05, GRAZE_RADIUS = 2.5;
     private static final String SHOCKED = "exile_shocked_at", ARCANE_AT = "exile_arcane_hit_at",
             FAN_AT = "exile_fan_at", RETURNED = "exile_returned";
@@ -61,11 +56,10 @@ public final class AffinityPerks {
         NeoForge.EVENT_BUS.addListener(AffinityPerks::onDamaged);
         NeoForge.EVENT_BUS.addListener(AffinityPerks::onEffect);
         NeoForge.EVENT_BUS.addListener(AffinityPerks::onKnockBack);
-        NeoForge.EVENT_BUS.addListener(AffinityPerks::onUseBlock);
         NeoForge.EVENT_BUS.addListener(AffinityPerks::onTick);
     }
 
-    /** Equalise cancels before resistances cut the hit; shock mark, arcane mark and Read It read the harm's kind. */
+    /** Equalise cancels before resistances cut the hit; the arcane mark and Read It read the harm's kind. */
     private static void onIncoming(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         Resist r = Resistances.against(e.getSource());
@@ -74,9 +68,8 @@ public final class AffinityPerks {
             e.setCanceled(true);
             return;
         }
-        if (r == Resist.LIGHTNING) p.getPersistentData().putLong(SHOCKED, p.level().getGameTime());
         if (r == Resist.ARCANE) {
-            p.getPersistentData().putLong(ARCANE_AT, p.level().getGameTime());
+            PerkAction.state(p).putLong(ARCANE_AT, p.level().getGameTime());
             if (ExileSkills.has(p, READ_IT)) {
                 Entity mark = e.getSource().getEntity() != null ? e.getSource().getEntity()
                         : e.getSource().getDirectEntity() != null ? e.getSource().getDirectEntity() : p;
@@ -88,29 +81,10 @@ public final class AffinityPerks {
     /** Hold the Thought: a spell hit does not knock back or break an active item/spell channel. */
     private static void onKnockBack(LivingKnockBackEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isUsingItem() || !NicheActs.real(p)) return;
-        var d = p.getPersistentData();
+        var d = PerkAction.state(p);
         if (d.contains(ARCANE_AT) && p.level().getGameTime() - d.getLong(ARCANE_AT) <= 2 && ExileSkills.has(p, HOLD_THE_THOUGHT)) {
             e.setCanceled(true);
         }
-    }
-
-    /** Jump Start: touch a stopped FE machine bare-handed within 10 s of a shock to surge 12,000 FE into it. */
-    private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
-                || !p.getMainHandItem().isEmpty() || !NicheActs.real(p) || !ExileSkills.has(p, JUMP_START)) return;
-        var d = p.getPersistentData();
-        if (!d.contains(SHOCKED) || p.level().getGameTime() - d.getLong(SHOCKED) > JUMP_START_WINDOW) return;
-        IEnergyStorage store = p.level().getCapability(Capabilities.EnergyStorage.BLOCK, e.getPos(), e.getFace());
-        if (store == null) store = p.level().getCapability(Capabilities.EnergyStorage.BLOCK, e.getPos(), null);
-        if (store == null || !store.canReceive()) return;
-        int sent = store.receiveEnergy(JUMP_START_FE, false);
-        if (sent <= 0) return;
-        d.remove(SHOCKED);
-        p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getPos().getX() + 0.5, e.getPos().getY() + 0.5,
-                e.getPos().getZ() + 0.5, 14, 0.35, 0.35, 0.35, 0.1);
-        p.level().playSound(null, e.getPos(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.35F, 1.8F);
-        e.setCanceled(true);
-        e.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     /** Return to Sender (grazing spell turnback), Fan It Out (swing blows clouds). */
@@ -147,7 +121,7 @@ public final class AffinityPerks {
 
     static int fanClouds(ServerPlayer p) {
         long now = p.level().getGameTime();
-        var d = p.getPersistentData();
+        var d = PerkAction.state(p);
         if (d.contains(FAN_AT) && now - d.getLong(FAN_AT) < FAN_COOLDOWN) return 0;
         Vec3 look = p.getLookAngle();
         Vec3 ahead = p.getEyePosition().add(look.scale(2.5));
@@ -181,8 +155,13 @@ public final class AffinityPerks {
 
     /** Rubber Soles: a slow put on before or with the shock comes off once the shock has landed. */
     private static void onDamaged(LivingDamageEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !shockedLately(p) || !p.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) return;
-        if (ExileSkills.has(p, RUBBER_SOLES)) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || !NicheActs.real(p)
+                || Resistances.against(e.getSource()) != Resist.LIGHTNING) return;
+        if (ExileSkills.has(p,JUMP_START)) JumpStart.charge(p);
+        if (ExileSkills.has(p,RUBBER_SOLES)) {
+            PerkAction.start(p,SHOCKED,SHOCK_TICKS);
+            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        }
     }
 
     /** Rubber Soles: a slow that comes after the shock never takes hold. */
@@ -191,9 +170,8 @@ public final class AffinityPerks {
         if (shockedLately(p) && ExileSkills.has(p, RUBBER_SOLES)) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
-    private static boolean shockedLately(ServerPlayer p) {
-        var d = p.getPersistentData();
-        return d.contains(SHOCKED) && p.level().getGameTime() - d.getLong(SHOCKED) <= SHOCK_TICKS;
+    static boolean shockedLately(ServerPlayer p) {
+        return PerkAction.active(p,SHOCKED);
     }
 
     private static boolean decompression(DamageSource source) {

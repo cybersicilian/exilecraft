@@ -82,8 +82,14 @@ final class FieldObjects {
                 c -> gift(c.h) && !marked(c.h,"card") && GiftDelivery.card(c.o), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
         add("grave_robbing.read_the_stone", "a headstone or grave", "Read the grave goods.",
                 c -> c.block && c.l.getBlockEntity(c.b) instanceof Undertaking.Grave, Undertaking::appraise);
-        add("grave_robbing.sound_the_lid", "a coffin or chest", "Listen for contents.",
-                c -> c.at(".*(coffin|chest|grave|sarcophagus).*"), c -> { boolean full=!items(c).isEmpty(); sound(c.p,SoundEvents.WOOD_HIT,full?.5f:1.7f); return true; });
+        add("grave_robbing.sound_the_lid", "an accessible coffin, grave or chest", "Listen for a hollow, heavy or sealed lid without opening it.",
+                c -> c.block && c.at(".*(coffin|chest|grave|sarcophagus).*") && !Locks.keepsOut(c.l,c.b,c.p)
+                        && !Undertaking.reserved(c.l.getBlockEntity(c.b),c.p), c -> {
+            var answer = lid(c.l.getBlockEntity(c.b));
+            if (answer == null) return false;
+            sound(c.p,SoundEvents.WOOD_HIT,answer.pitch);
+            return c.say(answer.message);
+        });
         add("hoarding.sit_on_it", "a store", "Count your hoard.",
                 c -> c.edit() && c.l.getBlockEntity(c.b) instanceof Container, c -> contents(c));
         add("hoarding.squirrel_away", "soil", "Bury a stack. Return empty-handed to dig it up.",
@@ -215,6 +221,21 @@ final class FieldObjects {
         if(list.isEmpty()) return false;
         Cue.showLoad(c.p,c.b,list); return true;
     }
+    enum Lid {
+        HOLLOW(1.7f,"Empty"), LOADED(.5f,"Goods inside"), SEALED(1f,"Unopened");
+        final float pitch;
+        final String message;
+        Lid(float pitch, String message) { this.pitch = pitch; this.message = message; }
+    }
+
+    /** Reading the lid must never be the first action to generate or award loot. */
+    static Lid lid(BlockEntity be) {
+        if (be instanceof net.minecraft.world.RandomizableContainer chest && chest.getLootTable() != null) return Lid.SEALED;
+        if (be instanceof Undertaking.Grave grave) return grave.goods().stream().allMatch(ItemStack::isEmpty) ? Lid.HOLLOW : Lid.LOADED;
+        if (be instanceof Container c) return c.isEmpty() ? Lid.HOLLOW : Lid.LOADED;
+        return null;
+    }
+
     static List<ItemStack> items(PerkAction c) {
         if(!c.block || Locks.keepsOut(c.l,c.b,c.p)) return List.of();
         List<ItemStack> out=new ArrayList<>();
