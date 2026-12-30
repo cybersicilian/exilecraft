@@ -19,14 +19,14 @@ A **driven grid** means Create Mechanical Crafters. The middle column includes s
 | Metal Goods and Fabrication | File an ingot into a rod. Make wire from sheet and screws from rods. Bend a handle over three ingots for a bucket, join rods with nuggets for chain or fit three sheets, two ingots and a chest for a hopper. | Press sheets, roll two rods per ingot or two wires per plate. Cast bars, lanterns and gears at the foundry. | Fold a bucket from three ingots. Six ingots become 18 bars. A factory floor improves the rods, screws and wire a settlement gets per bill. |
 | Boats and Watercraft | Lash five matching planks to a frame with cordage, a paddle or oar, and a peg, screw, nail or pitch. Seal the rudder. Fit cargo to a hull. | The laboratory boils two pine resin into pitch. A saw supplies boards and pegs. | Form a hull directly from five planks. Fit the sail or rudder without separate lashings. |
 | Rails and Minecarts | Six ingots, a peg, a stick and a slab sleeper give 16 rails. A cart needs a sheeted body, rod axle, ingots and nugget hubs. Timber wheels fit road carts and ploughs. | Press sheets, roll axles, cut sleepers and cast stock. | Make 18 ordinary rails from six ingots and a stick or a cart from five ingots. Track assembly retains its own sequence. |
-| Glass and Glazing | Chisel six glass blocks into 16 panes. Frame a casement with panes, boards, pegs, hinge and copper. Caulk new plank windows with clay or pitch. | Fire sand in the pit kiln. Cut or cast glass, then use bought frames or seals. | Six full blocks give 20 panes. A powered join can omit the separate seal. Recut windows have their own yields. |
+| Glass and Glazing | Chisel six glass blocks into 16 panes. Frame a casement with panes, boards, pegs, hinge and copper. Caulk new windows or glass tabletops with clay or pitch. | Fire sand in the pit kiln. Cut or cast glass, then use bought frames or seals. | Six full blocks give 20 panes. A powered join can omit the separate seal. Recut windows have their own yields. |
 | Rope and Rigging | Twist fibre or rushes. Lash ladder rungs, peg scaffolds and add a rope hinge to restraints. | Deploy cordage onto a peg to make a hinge. Saw stock for rungs and mounts. | Assemble three ladders from seven sticks. Form scaffolding around canvas or cordage without a peg. |
-| Textiles and Furnishings | Bind carpet edges, fix banners to poles, stretch paintings on two frames and tie upholstery to a wooden seat. | Weave or buy canvas. Mechanise frames and prepare timber before assembly. | Cut four carpets from two wool blocks, or mount a seat without a separate tie. An equipped weaving room increases output. |
+| Textiles and Furnishings | Bind carpet edges, fix banners to poles, stretch paintings on two frames and tie upholstery to a wooden seat. | Weave canvas or buy it from a draper. Glaze a matching coffee table or refit an end table. | Cut four carpets from two wool blocks, or mount a seat without a separate tie. An equipped weaving room increases output. |
 | Books and Stationery | Screen three reeds on a frame. Bind three sheets with cordage and leather or canvas. Add ink and a feather to write. Fit shelves around books. | Press cane or mix pulp in a basin. Cut pulp on a Mechanical Saw for three sheets. | Bind directly into the cover. Mechanise the bookcase or supply the printing line with paper and ink. |
 | Lighting | Dip one wick in wax. Cage a torch between two panes and six nuggets. Fit glazed lanterns to ornamental supports. | Cast around a torch with molten iron or use a metal press for lamp parts. | One length of wick dips three candles in three wax. Form a lantern with four nuggets, a torch and two panes. |
 | Pottery and Tableware | Carve one plank with a chisel, peg three planks into four bowls, or form clay. Bed three fired bricks in clay for a flower pot. | Fire shaped pieces in the kiln. Compact a clay block into an unfired tray of four bricks. | Mould four raw bowls from nine balls or two raw pots from five. Fire both batches. Assemble a finished pot from three bricks. |
 | Signs and Displays | Peg a post to six boards for three signs. Peg the chains on hanging signs. Stretch a leather display over frames with ties. | Cut the boards and mounts, prepare canvas, draw the hanging chain. | Clamp boards directly to a post or chains. The line can omit the frame fittings. Colour and lettering go on the finished face. |
-| Redstone Components | Pivot wood plates with a peg and cord. Fit a metal contact to stone plates and torches. Two Create contacts need a plate, copper wire, redstone and five cobblestone. | Draw wire and prepare the plate. Insulate signal runs with the wiring recipes. | Seat the conductor against the plate without a separate wire. Assemble switches and sensors in jigs. |
+| Redstone Components | Pivot wood plates with a peg and cord. Fit a metal contact to stone plates and torches. Two Create contacts need a plate, copper wire, redstone and five cobblestone. | Draw wire and prepare the plate. Use five canvas to insulate four matching LV or MV coils. | Seat the conductor against the plate without a separate wire. Insulate four coils with two canvas. Assemble switches and sensors in jigs. |
 | Mechanical Components | Peg the first shafts and cogs. Fit bearings and gearboxes, lace six dried kelp into a belt and frame the wheel. | Saw six shafts per alloy. Deploy planks onto shafts or cogs. | Make shafts without pegs, press belts directly or fit a bearing in one operation. Keep the Sail Boss and installation parts. |
 | Agricultural Equipment | Weave a basket, brace a water trough, frame seven slabs for a composter or join pipe and gear for a pump. | Deploy a cog onto a pipe. Equip a cart with two wooden wheels for the field. | Weave four withies directly into a basket or slot seven slabs into a composter without separate joints. |
 | Musical Instruments | Bind a bone pipe to sticks. Stretch hide over a drum, string a framed vielle, brace a handpan with brass and mount a Note Block inside a jukebox. | Mill the timber, form the frame and draw brass rods. The music room supports drum making. | Assemble wind, string and percussion instruments without the extra mount. Form the jukebox resonator directly with the gem. |
@@ -74,16 +74,16 @@ The named trades are examples. A shop can sell a part, use it in production and 
 | Rails and Minecarts | Builders supply road wheels, smiths supply rails and mechanics supply carts. | Miners, masons and farmers | FramedBlocks, Create, AstikorCarts Redux, Supplementaries. Returning a cart from a contraption or unloading a paid body is valid. Special rails keep their powered parts and count. |
 | Glass and Glazing | Masons supply sand, glassblowers sell glass and panes, builders stock casements. | Builders, smiths, brewers | Create, Macaw's Windows, Twilight Forest, Blooming Nature, Chipped. Trim and dye use already paid panes. Never trade six old panes for eight washable ones. |
 | Rope and Rigging | Gardeners, shepherds, tailors, fishers and builders supply fibre, thread, rope and ladders. | Miners, builders, woodcutters | Supplementaries, Aether, Undergarden, Woodworks. Preserve local binders and prepared ropes. A passive table cannot skip fresh lashings. |
-| Textiles and Furnishings | Tailors, dyers and builders sell carpets, banners, paintings and chairs. | Clerics, cartographers, brewers and scribes | Interiors, Handcrafted, Macaw's Furniture, Kaleidoscope Cookery and Create seats. Keep recolouring and upgrades from a finished seat. Fit timber and fabric on new construction. |
+| Textiles and Furnishings | Tailors, dyers and builders sell carpets, banners, paintings and chairs. | Clerics, cartographers, brewers and scribes | Interiors, Handcrafted, Macaw's Furniture, Kaleidoscope Cookery and Create seats. Dye a chair at its current height or raise a floor chair with a slab. Fit timber and fabric on new construction. |
 | Books and Stationery | Gardeners grow reeds, fishers supply ink, scribes sell paper and pulp, bookbinders sell books. | Clerics, cartographers, builders | Farmer's Delight canvas, Tinkers patterns, Goety scroll salvage, paper stacks and printing. Preserve paid covers and used scrolls. A draft is personal property. |
 | Lighting | Gardeners supply wax, tailors dip candles, smiths and glassblowers supply lanterns. | Scribes, clerics, miners and fishers | Macaw's Lights, Create Deco and soul variants. A fixture consumes a glazed lamp or provides its own enclosure. A glowing crystal can emit light directly. |
 | Pottery and Tableware | Masons fire pots and bricks, woodcutters make bowls. | Gardeners, brewers, cooks | Handcrafted, Farm & Charm, Meadow, Tinkers and Create. Emptying food returns a paid container. Glazing or colouring a fired piece does not charge again for forming. |
-| Signs and Displays | Fletchers sell signs, builders supply displays, smiths supply chain. | Scribes and cartographers | Farmer's Delight, Candlelight, Bakery, FramedBlocks, generated wood sets. Dye changes a paid canvas face. |
+| Signs and Displays | Fletchers sell signs, builders supply displays, smiths supply chain. | Scribes and cartographers | Farmer's Delight, Candlelight, Bakery, FramedBlocks, generated wood sets. Dye changes a paid canvas face. Stain a cherry sign brown for two dark way signs. |
 | Redstone Components | Miners, fletchers, toolsmiths and mechanics supply dust, switches, contacts, signal wire and tubes. | Miners, builders and mechanics | Create, FramedBlocks, Immersive Engineering, Every Compat. Keep the first wooden plate independent of iron. A fitted sensor still needs its functional stock. |
 | Mechanical Components | Smiths supply alloy, mechanics supply shafts and bearings, fletchers make cogs, tailors lace belts. | Farmers, masons, miners and mechanics | Create, Petrol's Parts, Create Casing, DnDecor. Two shaft halves make one shaft. Casing and axis changes start with an existing drive. |
 | Agricultural Equipment | Fletchers, builders, shepherds, smiths and mechanics supply baskets, troughs, leads, pipe and pumps. | Farmers, fishers and brewers | Farm & Charm, Farmer's Delight, Wok and Bowl, AstikorCarts Redux. A simple pipe and cog can be joined by hand. Keep the species-specific stock. |
 | Musical Instruments | Hunters supply bone, fletchers supply flutes and vielles, tailors make drums and armorers form handpans. | Shepherds, fishers, mechanics and brewers | Immersive Melodies, Supplementaries, Ice and Fire, Create whistles, Aether gem variants. Keep the playable instrument and its original material choices. |
-| Construction and Joinery | The sawyer, joiner, tanner and ironmonger draw from working trades. | Builders, fletchers, scribes, fishers and tailors | Every Compat, Macaw's, Handcrafted, Create Diesel Generators. Existing fitted stock can be refinished. A full pattern keeps its defining materials. |
+| Construction and Joinery | The sawyer, joiner, tanner and ironmonger draw from working trades. | Builders, fletchers, scribes, fishers and tailors | Every Compat, Macaw's, Handcrafted, Create Diesel Generators. Match pickets and glass hatches to chip wood or Dreadwood. Existing fitted stock can be refinished. A full pattern keeps its defining materials. |
 
 ## Verification by Family
 
@@ -91,44 +91,50 @@ The table below counts **candidate products by output**, including unchanged var
 
 | Family | Products | With Capture | Mods | Fitted | Hand | Bench | Power | Assembly | Heat | Other | Conditional | Hand and Drive |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Metal Goods and Fabrication | 612 | 688 | 77 | 125 | 521 | 91 | 213 | 76 | 177 | 327 | 92 | Pass |
-| Boats and Watercraft | 198 | 202 | 39 | 198 | 213 | 1 | 1 | 100 | 0 | 4 | 37 | Pass |
-| Rails and Minecarts | 76 | 76 | 17 | 28 | 79 | 0 | 0 | 17 | 0 | 3 | 8 | Pass |
-| Glass and Glazing | 812 | 2338 | 43 | 843 | 802 | 78 | 167 | 419 | 18 | 310 | 119 | Pass |
-| Rope and Rigging | 83 | 162 | 31 | 101 | 85 | 1 | 14 | 50 | 10 | 42 | 79 | Pass |
-| Textiles and Furnishings | 432 | 1092 | 44 | 495 | 655 | 3 | 37 | 234 | 1 | 175 | 104 | Pass |
+| Metal Goods and Fabrication | 617 | 693 | 80 | 128 | 524 | 91 | 373 | 77 | 177 | 327 | 102 | Pass |
+| Boats and Watercraft | 198 | 201 | 39 | 198 | 213 | 1 | 1 | 100 | 0 | 2 | 35 | Pass |
+| Rails and Minecarts | 76 | 76 | 17 | 28 | 77 | 0 | 0 | 17 | 0 | 3 | 6 | Pass |
+| Glass and Glazing | 811 | 2337 | 43 | 842 | 801 | 78 | 167 | 419 | 18 | 310 | 119 | Pass |
+| Rope and Rigging | 82 | 161 | 31 | 100 | 84 | 1 | 14 | 50 | 10 | 42 | 79 | Pass |
+| Textiles and Furnishings | 448 | 1108 | 45 | 543 | 670 | 3 | 37 | 234 | 1 | 175 | 103 | Pass |
 | Books and Stationery | 141 | 357 | 37 | 122 | 139 | 1 | 31 | 67 | 6 | 36 | 37 | Pass |
 | Lighting | 372 | 454 | 49 | 128 | 410 | 1 | 2 | 64 | 4 | 45 | 30 | Pass |
-| Pottery and Tableware | 193 | 193 | 48 | 26 | 132 | 42 | 80 | 12 | 21 | 108 | 14 | Pass |
-| Signs and Displays | 279 | 279 | 40 | 388 | 295 | 0 | 4 | 194 | 0 | 48 | 16 | Pass |
-| Redstone Components | 430 | 430 | 57 | 275 | 429 | 4 | 1 | 152 | 1 | 13 | 24 | Pass |
-| Mechanical Components | 417 | 417 | 43 | 92 | 435 | 4 | 167 | 69 | 12 | 110 | 42 | Pass |
+| Pottery and Tableware | 189 | 189 | 48 | 22 | 128 | 40 | 80 | 12 | 21 | 108 | 14 | Pass |
+| Signs and Displays | 280 | 368 | 40 | 388 | 296 | 0 | 4 | 194 | 0 | 48 | 17 | Pass |
+| Redstone Components | 435 | 435 | 57 | 279 | 435 | 4 | 1 | 154 | 1 | 14 | 24 | Pass |
+| Mechanical Components | 418 | 418 | 43 | 94 | 436 | 4 | 168 | 70 | 12 | 110 | 42 | Pass |
 | Agricultural Equipment | 110 | 110 | 27 | 22 | 131 | 0 | 13 | 12 | 0 | 2 | 3 | Pass |
 | Musical Instruments | 50 | 50 | 23 | 52 | 48 | 0 | 5 | 27 | 0 | 5 | 2 | Pass |
-| Construction and Joinery | 5011 | 12214 | 121 | 4219 | 4482 | 2149 | 603 | 537 | 17 | 182 | 1080 | Pass |
+| Construction and Joinery | 6598 | 14464 | 121 | 5356 | 5964 | 2732 | 671 | 560 | 30 | 279 | 1271 | Pass |
 
 **Fitted** counts changes made by the replayed Java passes, including installation and construction work. Authored recipes already in the input are counted in the station columns. **Bench** includes passive cutting, clay forming and lab work. **Power** covers the recognised cutting, rolling, pressing, deploying and other driven serializers. **Assembly** includes Mechanical Crafting and sequenced assembly. **Other** includes recovery and serializers for which the checker makes no cost assumption. **Conditional** is a subset of the totals. Only a running pack can resolve those conditions, real tag priority and generated compatibility sets.
 
 ### Source Checks on 29 December 2026
 
-The table uses 426 pinned providers plus vanilla, NeoForge and project resources. **With Capture** adds an earlier server capture. **Hand and Drive** checks a sample bill and a distinct powered advantage per family. The scoped replay includes the stock and joinery changes, recovery corrections through `528fc57056` and checks from `4c0f28c537`.
+The table uses 426 pinned providers plus vanilla, NeoForge and project resources. **With Capture** adds an earlier server capture. **Hand and Drive** checks a sample bill and a distinct powered advantage per family. The scoped replay includes the shared stock and joinery changes, recovery corrections in `528fc57056` and the finishing rules in `6ea9c7a0e5`. The counts include complete brick blocks and walls as construction, numbered drawers, reversed material names, way signs and conductor coils. Each generated workshop and joinery grid or cut must have a family. The collision check also compares changed grids outside the family list.
 
 | Source Run | Surviving Recipes | Possible Recipes | Serializers | Family Products | Recipe and Output Pairs |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pinned | 43,419 | 41,635 | 461 | 9,216 | 16,276 |
-| Including the Generated Capture | 59,388 | 57,604 | 462 | 19,062 | 30,201 |
+| Pinned | 43,436 | 41,652 | 461 | 10,825 | 18,722 |
+| Including the Generated Capture | 59,560 | 57,776 | 462 | 21,421 | 33,557 |
 
-The Moonlight, Every Compat and Supplementaries capture (`db80e5e8a1f6`) supplied 12,267 recipes and 919 tags. Of the 12,192 surviving generated IDs, 6,826 were fitted in place. Both runs passed the family samples, availability, shortcut, shared grid, basic reachability, stock, supply, pricing and recovery checks. The larger run included 991 material bills, 62 partial-block bills, 312 casting refunds, 839 melting pairs, 878 reversible groups and 547 Chipped groups.
+The Moonlight, Every Compat and Supplementaries capture (`db80e5e8a1f6`) supplied 12,267 recipes and 919 tags. Of the 12,186 surviving generated IDs, 6,996 were fitted in place. The larger export contains 19,236 transformed recipe and output pairs across 12,757 distinct products. Both runs passed the family samples, availability, shortcut, shared grid, basic reachability, stock, supply, pricing and recovery checks. The larger run included 991 material bills, 62 partial-block bills, 312 casting refunds, 839 melting pairs, 1,016 reversible groups and 547 Chipped groups.
 
-The base catalogue has 135 goods, 112 workshop lines and 28 trades. The audit also checks 29 other listings and three room bills. The source tests cover 92 Ledger layouts and 1,312 field directions. The market sequence test interleaves direct orders and held offers across every commodity, including optional stock. It checks cash and goods after each trade at a fixed town and demand level. Production, hauling and changes in demand can legitimately yield a profit.
+The base catalogue has 135 goods, 112 workshop lines and 28 trades. With all six fittings available, the same 28 trades handle 141 goods across 118 workshop lines. The audit also checks 29 other listings and three room bills. The source tests cover 92 Ledger layouts and 1,312 field directions. The market sequence test interleaves direct orders and held offers across every commodity, including optional stock. It checks cash and goods after each trade at a fixed town and demand level. Across both catalogues, 9,936 seeded sequences checked 753,508 steps, including 93,204 partial fills. The counter also rejected 39,105 stale offers. Production, hauling and changes in demand can legitimately yield a profit.
 
 ### Loaded Server and Package Checks
 
-The .9 package with SHA-256 prefix `2fb1fccfc65f` had 414 pinned providers including 26 embedded pins, plus 25 internal or replacement jars. The disposable server loaded 56,227 recipes without a recipe parsing error and loaded all 213 production routes. The 27 material probes passed, including five positive candle cases and the amber wax rejection. The 12 smeltery recipe reads covered 20 partial shapes and 63 full inputs. The server saved all dimensions and exited cleanly.
+The published .9 package with SHA-256 prefix `2fb1fccfc65f` had 414 pinned providers including 26 embedded pins, plus 25 internal or replacement jars. The disposable server loaded 56,227 recipes without a recipe parsing error and loaded all 213 production routes. The 27 material probes passed, including five positive candle cases and the amber wax rejection. The 12 smeltery recipe reads covered 20 partial shapes and 63 full inputs. The server saved all dimensions and exited cleanly.
 
-The same package's fresh capture (`ad925e5cfa32`) contained 12,267 recipes and 915 tags. The package replay classified 18,058 family products. The server's total comes from the loaded registry. The offline count applies static conditions, cuts and stock substitutions to indexed data. These counts have different scopes.
+The same package's fresh capture (`ad925e5cfa32`) contained 12,267 recipes and 915 tags. Reclassifying the unchanged release data with the same rules as the source table yields 20,202 family products. The server's total comes from the loaded registry. The offline count applies static conditions, cuts and stock substitutions to indexed data. These counts have different scopes.
 
 This package still refunds 40 mB per hook and treats lighter signs like solid logs. [The reproducible batch](https://github.com/cybersicilian/exilecraft/issues/3798#issuecomment-8206408221) returns 120 extra mB of iron and at least 84 extra chips before fuel and saw wear. Adding only the five files in `528fc57056` to this replay removed the surplus in both passes. Check the actual release hash before applying this finding to a later package. Keep [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) open for the combined GameTests, real trading and Survival checks below.
+
+### Matched Release Comparison
+
+Replaying the release layers, exclusions, provider jars and its own generated capture reproduced the recorded inputs, item list and fitted output byte for byte. The post-release profile check reported 660 joinery differences on the original rules. They also appeared with just the refund and finishing changes applied. Including the later composite joinery work cleared them. The original set also lacked matching end-table recipes for 178 of the 180 glass tables.
+
+With those source changes on the same 414 pins, the private replay retained 54,947 recipes and classified 20,200 family products across 31,570 recipe and output pairs. The two products removed from the export were Vinery's retired dark cherry boat and planks, both previously returned by salvage. The final rules passed the family and grid checks and the joint checks on 49,519 guaranteed and 64,143 expected flows. This comparison did not change the published build.
 
 ### Stock and Joinery Checks
 
@@ -143,13 +149,22 @@ Both runs passed the stock, joinery, grid and recovery checks. The captured set 
 
 In the combined world, run `handAndPoweredProfiles`, `workshopProfiles` and `handToolsAndPoweredStockAgree`. Check the saw filter on oak and a generated wood, tool wear on old and new stock, and the two cast iron finishes on both grids.
 
+### Workshop Finishes
+
+- Place a glass block over a matching coffee table. A matching end table works where one exists. Preserve the wood and stripped finish. Seal by hand with clay or pitch, or press the glass directly onto the base with Mechanical Crafters.
+- For Dreadwood, cut each pair of half boards from a plank and peg the joint by hand. A saw and a plank already make sticks, so add one peg for six path pieces. The powered saw uses the plank alone. Use matching pickets or glazed hatches for Dreadwood and chip wood where the normal profile is absent.
+- Recolour the 16 chairs and 16 floor chairs with their current frame. For a dark cherry hedge, treat ordinary cherry leaves and a cherry log with brown dye. Salvaging a cellar cabinet with an axe gives a 75% chance of one ordinary cherry plank.
+- Use four bare coils of the same voltage for four insulated coils. Place five canvas around the diamond by hand. Two powered rows of coil, canvas, coil save three cloth at 12 copper apiece before local adjustments. A tailor makes canvas from four straw. Drapers and shepherds can supply cloth from village stock. The cutter recovers one bare coil.
+
+The source and capture check finds 180 matching glass tables, 32 chair tints and two insulated coil types. All 32,235 encoded wood substitutions resolve in the source model. Repeated pattern cells account for 81,842 occupied wood slots. Check the registered children, recipes and saw filter in the next loaded world.
+
 ### Optional Stock
 
 A desk bell takes coiled copper wire and a whistle gets its reed from brass sheet. When the material set provides a copper spring or brass foil, the fitter chooses that part. The six specialist lines in `workshops_fittings.json` activate as a group only with the matching registered items. That file also prices the sprung contact. A partial set cannot create orders for missing parts.
 
 ### Compatibility and Recovery
 
-- Moonlight wraps each template input with a species substitution. Matching reads the material role and carries the original ingredient into both recipes. The checker resolves known wood parts and inserts. It keeps unknown substitutions opaque until the world supplies the registry. Quark shelves and ladders use different layouts from the Woodworks equivalents. A banister and a railing turn the same stock in different directions.
+- Moonlight wraps each template input with a species substitution. Matching reads the material role and carries the original ingredient into both recipes. The checker resolves known wood parts and inserts against the provider index. An unknown wood substitution fails the finishing check. Quark shelves and ladders use different layouts from the Woodworks equivalents. A banister and a railing turn the same stock in different directions.
 - A chipboard plank takes nine chips by hand or eight on the line. Crushing a ladder can return up to four chips, a fence six, and a wooden chest 56. Pressing chips, curing, sawing and crushing cannot multiply the same stock through these routes. A wooden button costs one board even where the board can be salvaged at a cutting board.
 - One Garnished slab can take another slab finish. Making full stone or crushing a whole block uses full profiles. Form four Blooming Nature half blocks into two chiseled blocks. Cutting the same Goety slab into multiple copies is disabled.
 
@@ -162,16 +177,19 @@ A desk bell takes coiled copper wire and a whistle gets its reed from brass shee
 
 The optional **mixed-material check** represents each supported operation as quantities gained and spent. Each slot pays for one allowed alternative. A separate choice represents a tagged output. The check removes operations whose costs cannot be replenished, then looks for positive material weights under which no remaining bill gains value. If that fails, it looks for a batch that pays every cost and leaves a real surplus. It verifies either answer using rational arithmetic. A timeout or numerical discrepancy fails the check.
 
-The larger source run verified 52,365 repeatable flows with guaranteed returns and 67,712 at expected yields. The second pass uses the probability of each by-product and the relative weights of sequenced assembly outcomes. It tests long-run averages. Neither pass charges time, fuel, wear or infrastructure. The audit reported 443 other fluid or variable-rate cases, 1,580 unresolved inputs and 529 cases without a resolved cost or return among the supported operations. Custom scripts, component-sensitive stacks, unmodelled machines and other acquisition systems still require direct checks.
+A filled mould keeps its concrete liquid ID. Its face tint can vary. The 53 metal cycles contribute 159 pour, drain and quench operations to the balance. The separate metal audit checks 135 melts and twelve alloys as well. A one-unit excess on a drain or a second ingot at quenching fails the regression tests.
+
+The larger source run verified 54,432 repeatable flows with guaranteed returns and 69,086 at expected yields. The second pass uses the probability of each by-product and the relative weights of sequenced assembly outcomes. It tests long-run averages. Neither pass charges time, fuel, wear or infrastructure. Among supported operations the audit reported 444 other fluid or variable-rate cases, 212 unresolved inputs, 458 cases without a resolved cost or return, 285 cases without resolved foundry stock and seven component-dependent casts. The 212 include 13 statically enabled family cases with indexed products. Six use old equipment and seven require specific item state or a named gem. Custom scripts, component-sensitive stacks, unmodelled machines and other acquisition systems still require direct checks.
 
 ## Reproducing the Checks
 
-To check the package against the intended checkout, run `python3 -B pack/tools/verify_manufacturing.py PATH.mrpack` with Python 3.11 or newer. The check compares both sides of the pack, including side-specific overrides. It reads the workshop recipes, market catalogue, commodity tags and selected cross-mod recovery data. It verifies the presence of key classes in Core and Commons. A packaged class still needs a runtime test. On `2fb1fccfc65f` this check found exactly the five absent files above across 203 expected entries.
+To check the package against the intended checkout, run `python3 -B pack/tools/verify_manufacturing.py PATH.mrpack` with Python 3.11 or newer. The check compares both sides of the pack, including side-specific overrides. It reads the workshop recipes, market catalogue, commodity tags and selected cross-mod recovery data. It verifies the presence of key classes in Core and Commons. A packaged class still needs a runtime test. The first check against `66513568d` found five missing data files across 203 entries. Against the finishing changes, the same archive differs on eight of 211 entries. These are the five missing refunds and tags, the revised remove list, the cabinet salvage recipe and the new GeneratedTimber class. An in-memory test of those eight replacements passes the comparison. Only a build can confirm the behaviour of existing classes whose code changed.
 
 Use Python 3.11 or newer, JDK 21 and a populated Core NeoForge development classpath. Run from the repository root. The audit reads the pack's pins and local jars. Repeat `--mods` for missing providers. Keep the optional external cache outside the checkout. The indexer verifies file digests on reuse and reads project resources and datapacks afresh. The optional `--mixed` pass also needs SciPy with HiGHS. The ordinary audit and economy-only check run without it.
 
 ```sh
 python3 -B tools/progression/check_manufacturing.py --economy-only
+python3 -B pack/tools/test_verify_manufacturing.py
 python3 -B -m unittest discover -s tools/progression -p test_manufacturing.py
 python3 -B -m unittest discover -s tools/progression -p test_mixed_materials.py
 ~/.local/bin/agent-check -- ~/.local/bin/exo-python -B tools/progression/check_manufacturing.py \
@@ -189,10 +207,10 @@ python3 -B -m unittest discover -s tools/progression -p test_mixed_materials.py
 
 ### Combined Settlement Verification
 
-Record the build and world, settlement and act, quantities, prices, and balances before and after each scenario on #3827. These are runtime and Survival checks for #3798; the source replay is not evidence that they passed.
+Record the build and world, settlement and act, quantities, prices, and balances before and after each scenario on #3827. The published .9 server startup covered registry checks. The next combined build needs separate evidence for these runtime and Survival checks.
 
 1. Start a fresh settlement. Identify the actual makers, customers and suppliers for representative family goods. Buy boards, frames, hinges, fasteners, rope and glazing individually, then make the door and casement above. Check the Ledger against the loaded recipes and exercise both a hand route and a powered route.
-2. Pay for a restock and follow the inputs, payment and output into the appropriate inventories. Exhaust a shelf and verify that the counter cannot sell absent stock; replenish it and verify that trade resumes without creating free goods.
+2. Pay for a restock and follow the inputs, payment and output into the appropriate inventories. Exhaust a shelf and verify that the counter cannot sell absent stock. Replenish it and verify that trade resumes without creating free goods.
 3. Send a regional shipment between real settlements. Compare the dispatched and received quantities and balances, including transport costs and any unsold stock. Check a buy followed by immediate resale and record both quotes and the net result.
 4. Try a product beyond the settlement's available act and a production line with a missing supplier. Verify that neither produces or sells unavailable goods, then supply the missing prerequisite and check recovery. Repeat across dawn and reload.
-5. Check representative conversion, salvage and equivalent-item routes against the loaded registry, including melting a manufactured output. Record any gain or loss and the original inputs; do not infer runtime conservation from the static audit alone.
+5. Check representative conversion, salvage and equivalent-item routes against the loaded registry, including melting a manufactured output. Record any gain or loss and the original inputs. Include both the saw and peg layouts, a generated glass table, the two chair heights and both wire voltages.

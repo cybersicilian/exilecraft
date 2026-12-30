@@ -87,6 +87,21 @@ Use the pack's fitted ingredient choices and batch sizes for [joint material bal
 Keep guaranteed drops and expected returns separate. The solver proposes a valuation
 or a repeatable batch. Exact arithmetic checks the proposal before the audit reports a result.
 
+A wood finish must keep its timber. A missing Every Compat child can fall back to the
+template's oak part. Fit a glass top to a matching coffee table, or reuse a matching end
+table. For woods without standard fence or hatch profiles, use their pickets and glazed
+trapdoors. Peg each pair of Dreadwood half boards on the bench. Keep the peg on a path
+batch too, since a plank and saw already make sticks. A driven saw or jig can omit it.
+
+Use the tailor's canvas to insulate four coils at a time. Keep the four conductors and
+their voltage when the machine saves wrapping. Dyeing a chair preserves the frame and
+seat height. Recover ordinary cherry from the cellar cabinet so salvage cannot supply
+retired Vinery timber.
+
+Trace a filled mould by its concrete liquid through pouring, draining and quenching.
+Include every workshop and joinery grid or cut in a family. Compare all changed grids
+against other work on the same station, even when neither output has a familiar name.
+
 Separate the stock of a trade from its daily quota of specialty imports. Account for demand
 and cash once even when two counters quote the same order. Keep local bids finite, give
 makers a labour margin, and preserve profit from scarcity, hauling and improved equipment.
