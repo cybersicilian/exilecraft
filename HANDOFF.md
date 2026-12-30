@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 07:09 MST, by codex-mcp-client: #3709 Checked generated sprites. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 07:32 MST, by codex-mcp-client: #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Settle witnessed Great Hunts and disclose matched insurance payments](docs/finance/implementation-3820.md). 151 Java groups, 60 Python checks and responsive Worker passed. Hosted writes blocked. Check the reeve, final blow and migration under #3838.
 
-**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [generated sprites](docs/state-memory.md#generated-sprites-and-atlas-rows) and [state estimates](docs/state-memory.md#cutout-layers-in-baked-models). Check uploads and frames via #3750.
+**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [Mixin replay](docs/state-memory.md#restoring-mixin-methods-on-reuse) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, uploads and frames via #3750.
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
@@ -489,6 +489,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 07:32 MST** · codex-mcp-client · `main` `95c5136`→`eb1af54` (4 commits) · `h-c3ce8a` — #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. **Next:** Check source reads, state occupancy, frame times and physical RAM via #3750. **Decided:** Keep both patches private. Full reads erase gains and cost CPU.
 - **2026-12-30 07:09 MST** · codex-mcp-client · `main` `2d8cc38`→`fe17625` (6 commits) · `h-a4d47b` — #3709 Checked generated sprites. Compact needs trimming for atlas savings. **Next:** Verify source IDs, uploads and frames via #3750. **Decided:** Private generatedMips. Retain .9 pack gates.
 - **2026-12-30 00:16 MST** · codex-mcp-client · `main` `dca1ca6`→`4eacf65` (8 commits) · `h-1f886d` — #3709 Replayed cutout sharing and checked .9 state counts. **Next:** Measure frames and RAM via #3750. **Decided:** Keep bakedLayers private. Custom CPU cost and unknown live occupancy.
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-221145` — #3827 Map 674b2119d2 verifies 27,392 rows. **Next:** #3838 combined slot only.

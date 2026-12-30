@@ -1365,6 +1365,42 @@ graphics, gameplay, reloads, most classes and the rest of the live heap.
 The 4 GiB game heap can keep pages committed even if objects shrink.
 Keep these options off until the frame, memory and content checks pass.
 
+### Block State Break-Even Points
+
+The .9 Exile Lens control has 2,170,563 states across 44,162 blocks.
+Use the [corrected air field](#block-state-layout-choices) and ordinary
+Java 21 headers. The diagnostic counts tell us when the changes pay off.
+
+* **Cache slots** save eight bytes per state and cost 24 bytes per
+  private row plus two shared rows. At 723,519 private rows they break
+  even. More rows increase heap use.
+* **Deferred views with full traits** add eight bytes per state and
+  avoid 16 bytes per unopened map. They need at least **1,085,282**
+  unopened maps to improve on full traits alone at equal cache occupancy.
+  Opening every map costs 16.56 MiB extra. Without full traits, the flag
+  fits in the existing layout.
+* **Full traits** save 40 bytes per state before the cost of views and
+  48 bytes per distinct snapshot. With 250,000 private rows and one
+  snapshot per block, traits and slots together save 91.62 MiB.
+  If three quarters of eligible views stay unopened, all three changes
+  save 99.41–99.89 MiB. If every state has a private snapshot and row
+  and every map opens, the combination costs 66.24 MiB.
+
+Even with no private rows, one snapshot per block and every eligible
+map unopened, this model saves at most **113.89 MiB**, about 3% of the
+[earlier Mac gap](#what-the-8-light-pilot-adds) for scale. The model
+assumes all multi-state holders support deferral. Singletons already
+share an empty map. After removing the largest 200 blocks from namespace
+totals, each remaining block can have between one and 1,088 states.
+Each non-singleton absorbs one to 1,087 extra states. This bounds the
+singleton count between 446 and 42,279 across the 272 namespaces.
+
+The calculation in `work/restore9/evidence.zip` uses the .9 census
+from `work/layer9/evidence.zip` and checks the bounds against exhaustive
+small grids. These are conditional object sizes. Live occupancy, snapshot
+sharing, frame times and physical memory still require a corrected client.
+Do not sum these estimates with the older census or other layout variants.
+
 ### Keeping Renderer Reads Direct
 
 The private #3709 patch keeps the state fields that the inspected
@@ -1969,6 +2005,78 @@ exclusive access and compatibility with transformed classes. Before any
 loader integration, measure actual repeat reads and when they happen,
 then compare first-use latency, reloads, frame times and physical memory
 in both profiles after #3750. No FPS or process savings are established.
+
+### Restoring Mixin Methods on Reuse
+
+**Keep this patch private.** The .9 offline replay tests whether the loader
+can defer rebuilding method trees until another copy is requested.
+It avoids sweeping all sources at once. It changes neither the number of
+defined classes nor the game's block or model inventory.
+
+The .9 Exile Lens control with no omissions logged 7,394 applications of
+7,241 distinct configuration and mixin pairs. Checking 435 top-level and
+384 nested archives against the inventory matched 7,210 sources, including
+189 with identical copies. Exclude 29 conflicting pairs and two missing.
+The 7,363 matched lines contained 153 repeat applications across 62
+sources. The first use of 6,447 sources preceded block atlas creation.
+Another 194 first appeared before integrated server startup, 291 before
+login and 278 afterwards. Internal inspections can go unlogged.
+
+The per-archive table in `work/restore9/evidence.zip` covers all 435
+top-level files and groups embedded jars with their parent. Of 7,210
+sources, 7,022 resolve to a single top-level archive across 311 files.
+Keep the remaining 188 in a shared bucket. Exile Core supplied 584,
+including 31 first seen after login. Sable supplied 455, including 44
+first seen after login. Check these late copies during play. A zero
+count means no unique match on this route. Counts do not measure RAM.
+
+The private overlay checks the digest of Mixin 0.8.7's `MixinInfo.State`.
+After `complete` clears its validation copy, the next successful copy packs
+plain method lists once. A later access restores an ordinary list and
+drops its byte array. Copies of a given source are synchronized. The
+bounded version skips sources above 256 instruction list entries.
+Both leave the class node, fields and ClassInfo objects in place.
+
+The [offline fixture](#retained-mixin-methods) constructs all states
+before replaying applications in log order. Both stack frame modes passed
+byte and ASM trace comparisons for all matched sources with the uncapped
+patch, including a mutated result and two further copies. Four callers
+also made 30 copies each of one source. The replay checks work counts
+across all three arms. It omits full validation, actual loader and plugin
+edits, outside references to method nodes and module boundaries.
+
+The table gives median heap savings relative to stock in MiB.
+Each of 12 Java 21 processes subtracts its starting heap before State
+construction. All retain the original input bytes, use Serial GC with
+a 448 MiB maximum and one active processor, and collect three times per
+reading. Each frame mode runs twice per arm in opposite orders. After
+the trace, the test rereads every tenth source (721), then every source.
+The last column follows another full copy pass and ten warmup and timing
+passes after restoration. Negative values mean more retained heap.
+
+| Stack Frames | Method Packing | After Trace | After 721 Reads | After Warm Full Reads |
+|---|---|---:|---:|---:|
+| Regular | Uncapped | 69.88 | 62.63 | −2.89 |
+| Regular | Capped | 46.26 | 41.50 | −2.28 |
+| Expanded | Uncapped | 73.98 | 66.32 | −4.10 |
+| Expanded | Capped | 48.90 | 43.87 | −2.42 |
+
+The uncapped patch packed 7,190 sources and reopened 62 during the trace.
+It added 160–267 ms of caller CPU and 130–156 MiB of allocations across
+the trace. The cap packed 6,781, reopened 59 and still added 145–205 ms
+and 103–120 MiB. Among the 279 calls after login, median p99 caller time
+was 39–48 µs for stock, 153–193 µs uncapped and 84–133 µs capped across
+the two frame modes. Each p99 includes clock overhead. On warmed full
+passes, CPU was 1.26–1.94 times stock uncapped and 1.05–1.38 times stock
+capped across individual pairs. Timing varied on the busy Mac.
+
+Both approaches lost their heap benefit when reread in full. The first
+full read left 2.29–3.04 MiB more heap than stock. The next pass briefly
+showed an unexplained 17.22–17.97 MiB excess before the warm readings
+above. Warm allocation per pass matched stock. Recheck actual source
+reads, plugin access and
+loader compatibility before considering integration. No process, FPS or
+Metaspace reduction is established. Leave the loader unchanged for .10.
 
 ### Class Lists During Mod Discovery
 
