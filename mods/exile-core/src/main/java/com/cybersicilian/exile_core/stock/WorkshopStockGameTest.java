@@ -6,6 +6,7 @@ import com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe;
 import com.simibubi.create.content.kinetics.crafter.RecipeGridHandler;
 import com.simibubi.create.content.kinetics.crafter.RecipeGridHandler.GroupedItems;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import net.createmod.catnip.math.Pointing;
@@ -114,6 +115,7 @@ public final class WorkshopStockGameTest {
     // Keep Create linkage behind the full-pack guard. These two finishes share one ingot.
     private static final class CastIron {
         private static final String INGOT = "tfmg:cast_iron_ingot";
+        private static final String ROD = "exile_core:cast_iron_rod";
         private static final Set<String> PRODUCTS = Set.of("tfmg:cast_iron_bars", "tfmg:cast_iron_ladder",
                 "createdeco:industrial_iron_bars", "createdeco:industrial_iron_ladder");
 
@@ -121,6 +123,7 @@ public final class WorkshopStockGameTest {
             var hand = new HashSet<>(PRODUCTS);
             var powered = new HashSet<>(PRODUCTS);
             var ingot = item(INGOT);
+            var rod = item(ROD);
             for (var holder : h.getLevel().getRecipeManager().getRecipes()) {
                 if (!(holder.value() instanceof ShapedRecipe recipe)) continue;
                 boolean driven = recipe instanceof MechanicalCraftingRecipe;
@@ -132,11 +135,15 @@ public final class WorkshopStockGameTest {
                 String[] parts = recipe.getIngredients().stream().map(slot -> {
                     if (slot.isEmpty()) return "";
                     if (slot.test(ingot)) return INGOT;
-                    h.assertTrue(!driven && slot.getItems().length > 0, "Missing stock in " + holder.id());
-                    return BuiltInRegistries.ITEM.getKey(slot.getItems()[0].getItem()).toString();
+                    h.assertTrue(!driven && slot.test(rod), "Expected shared cast iron in " + holder.id());
+                    return ROD;
                 }).toArray(String[]::new);
-                h.assertTrue(Arrays.asList(parts).contains(INGOT), "Cannot use cast iron in " + holder.id());
-                int count = product.endsWith("_ladder") ? 6 : driven ? 18 : 16;
+                boolean ladder = product.endsWith("_ladder");
+                int count = ladder ? 6 : driven ? 18 : 16;
+                var bill = Arrays.asList(parts);
+                h.assertTrue(Collections.frequency(bill, INGOT) == (ladder ? 3 : driven ? 6 : 4)
+                                && Collections.frequency(bill, ROD) == (driven ? 0 : ladder ? 2 : 4),
+                        "Wrong cast iron inputs for " + holder.id() + " " + bill);
                 if (driven) drive(h, recipe.getWidth(), product, count, parts);
                 else grid(h, recipe.getWidth(), product, count, parts);
             }

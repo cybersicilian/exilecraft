@@ -32,6 +32,21 @@ A **driven grid** means Create Mechanical Crafters. The middle column includes s
 | Musical Instruments | Bind a bone pipe to sticks. Stretch hide over a drum, string a framed vielle, brace a handpan with brass and mount a Note Block inside a jukebox. | Mill the timber, form the frame and draw brass rods. The music room supports drum making. | Assemble wind, string and percussion instruments without the extra mount. Form the jukebox resonator directly with the gem. |
 | Construction and Joinery | Saw a stick for two pegs. Tie a peg to cordage for a hinge. Fit raw timber, frames, shutters, chests and furniture. | Saw four pegs per stick, deploy hinges or batch two frames from four sticks and two cordage. | Six boards form two plain doors. A copper-bound chest can be folded without a loose hinge. A press compacts eight chips per board instead of nine. |
 
+### Choosing a Finish With Shared Stock
+
+Create Deco and TFMG use the same cast iron ingots and rods. A file gives one rod per ingot. A rolling mill gives two. Both finishes use the quantities below.
+
+| Product | Hand Recipe | Mechanical Crafter | Create Deco Layout | TFMG Layout |
+| --- | --- | --- | --- | --- |
+| Bars | 4 ingots and 4 rods → 16 | 6 ingots → 18 | `III/.I./I.I` | `II./I.I/.II` |
+| Ladder | 3 ingots and 2 rods → 6 | 3 ingots → 6 | `I.I/..I` | `I./.I/I.` |
+
+The last two columns show the Mechanical Crafter from the front. Read rows from top to bottom. Each `I` is a cast iron ingot, each `.` is empty and `/` starts a new row. On the bench, place the four rods in the corners for Create Deco bars or the four ingots in the corners for TFMG bars.
+
+The Mechanical Crafter can try an ordinary recipe first. Tie the poles of Undergarden scaffolding across the middle to leave the top tie for a timber frame. For a Skyroot stool, set two slabs below the wool and the third at bottom centre. Tie the two legs together with cordage by hand. The machine seats them directly.
+
+For two Brewery benches, lay five planks in a cross on the powered grid. Use a T for the table. A cook stool takes a solid row with a plank below each end. For louvered shutters, place three matching slabs down the left, right and left sides of a two-column grid. A straight column gives vertical slabs where that style is available.
+
 ## Suppliers, Consumers and Exceptions
 
 The named trades are examples. A shop can sell a part, use it in production and offer a bid when its shelf empties. A wholesale order needs money and open demand. Stock, staffing, the town's tier, the local act and existing regional restrictions all affect what appears.
@@ -112,7 +127,7 @@ python3 -B -m unittest discover -s tools/progression -p test_manufacturing.py
 ```
 
 1. Match provider digests, apply recipe ID cuts, replay shelter, joinery, installation and workshop rules in Core order, then apply result cuts and ingredient replacements. Treat unresolved conditions as possible for shortcuts. Exclude them from the early reachability proof.
-2. Check hand and driven samples, lost outputs, empty inputs, alternate routes and grid collisions on shared stations. Resolve unified stock and mirrored layouts. Check the registered Tool Station recipes and close the hand-production graph from gathered stock. The early check assumes the raw materials in `manufacturing/checks.py` and access to the Tool Station. It does not simulate biome travel, tool durability or player skill.
+2. Check hand and driven samples, lost outputs, empty inputs, alternate routes and grid collisions on shared stations. Resolve unified stock and mirrored layouts. For each changed crafting recipe, check partial tag overlaps as well as exact matches. Test ordinary crafting against the powered grid because Create tries a regular recipe first when enabled. Check the registered Tool Station recipes and close the hand-production graph from gathered stock. The early check assumes the raw materials in `manufacturing/checks.py` and access to the Tool Station. It does not simulate biome travel, tool durability or player skill.
 3. Count paid stock against casting and melting refunds. Use 90 mB per ingot, 30 per rail or bar and 250 per glass pane. Match clay voxels to hand forms and the actual kiln outputs. Search reversible one-stock conversions with exact ratios, including Chipped groups and expected by-products. A second consumed material, process fluid, tool wear, power and time are separate costs. This graph does not prove arbitrary mixed-input or scripted cycles safe.
 4. Check workshop bills, shop roles, gates, shelf identities, upstream closure, minimum labour margins, specialty listings and the Uncrafting Table setting. Exercise the Java price and stock tests as well. The direct quotes cover adjacent inventories, denominations, discounted imports, limited bids and partial fills.
 5. On the release owner's single combined build, run the Core and Commons GameTests. In Survival, buy the door and window list, fill one local order, check leftovers after a second sale, drive a real assembly, melt the output, and exercise generated woods, the Ledger and a linked settlement across dawn and reload. Record the build, world and results on [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) under the release owner’s [combined verification queue](https://github.com/cybersicilian/exilecraft/issues/3798). The source audit cannot attest to runtime registration, scripts, random loot, network synchronisation or a played world.

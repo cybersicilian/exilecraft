@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import check_duplicate_recipes as duplicates
+import recipe_rules
 import workshop_stock as stock
 
 ROOT = stock.ROOT
@@ -71,7 +72,19 @@ class WorkshopStock(unittest.TestCase):
         self.assertFalse({"#c:rods/wooden", "#c:rods/all_metal", "tfmg:rebar"} & rods)
         self.assertIn("tfmg:rebar", {x["id"] for x in read(DATA / "c/tags/item/rods/steel.json")["remove"]})
 
+    def test_engineer_loot_uses_the_rod_owners(self):
+        # These two provider tables can still name the old rods before the loot pass.
+        config = read(ROOT / "pack/config/almostunified/unification/materials.json")
+        self.assertTrue(config["loot_unification"])
+        self.assertIn("c:rods/{material}", config["tags"])
+        for path in ("chests/engineers_house", "entities/fusilier"):
+            self.assertNotIn("immersiveengineering:" + path, config["ignored_loot_tables"])
+        for metal in ("iron", "steel"):
+            self.assertEqual(self.priorities[f"c:rods/{metal}"], stock.RODS[metal].split(":")[0])
+
     def test_cutting_and_filing_share_one_screw(self):
+        self.assertEqual(entries(CORE.parent / "c/tags/item/screws.json"), {stock.SCREWS})
+        self.assertTrue(recipe_rules.load().removes_by_id("tfmg:screw_from_ingots_steel_stonecutting"))
         saw = recipe("exile_core:gtnh/cutting/iron_screws")
         self.assertEqual(saw["ingredients"], [{"tag": stock.METAL_RODS}])
         self.assertEqual(saw["results"], [{"id": stock.SCREWS, "count": 4}])

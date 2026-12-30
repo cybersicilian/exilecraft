@@ -301,19 +301,27 @@ def match_multiset(a, b, rel):
     """Whether a's cells pair one-to-one with b's under rel (bipartite matching, n <= 9)."""
     if len(a) != len(b):
         return False
-    used = [False] * len(b)
+    # Eight equal planks and a different fitting used to try every permutation.
+    # Test each pair once. A later slot may displace an earlier match to another cell.
+    available = []
+    for x in a:
+        choices = [j for j, y in enumerate(b) if rel(x, y)]
+        if not choices:
+            return False
+        available.append(choices)
+    owner = [None] * len(b)
 
-    def go(i):
-        if i == len(a):
-            return True
-        for j in range(len(b)):
-            if not used[j] and rel(a[i], b[j]):
-                used[j] = True
-                if go(i + 1):
-                    return True
-                used[j] = False
+    def assign(i, seen):
+        for j in available[i]:
+            if j in seen:
+                continue
+            seen.add(j)
+            if owner[j] is None or assign(owner[j], seen):
+                owner[j] = i
+                return True
         return False
-    return go(0)
+
+    return all(assign(i, set()) for i in sorted(range(len(a)), key=lambda i: len(available[i])))
 
 
 def mirror(g):
@@ -340,24 +348,38 @@ def overlaps(x, y):
     return not x.isdisjoint(y)
 
 
-def clashes(recipes):
-    """(kind, a, b) for every pair that clashes; kinds as in the module doc."""
+def clashes(recipes, *, workshop_ids=None):
+    """Compare recipes per station. In a workshop replay, compare changed recipes
+    against every provider and flag even partial overlaps on the two crafting grids.
+    Create can try an ordinary recipe before its own powered recipe.
+    """
+    def station_key(r):
+        if workshop_ids is not None and r.station == "create:mechanical_crafting":
+            return "grid"
+        return r.station
+
     by = defaultdict(list)
     for r in recipes:
+        if workshop_ids is not None and r.id not in workshop_ids:
+            continue
+        station = station_key(r)
         for item in min(r.cells, key=len):  # a clash needs this cell's items somewhere in the other recipe
-            by[(r.station, len(r.cells), item)].append(r)
+            by[(station, len(r.cells), item)].append(r)
     seen, out, shadows = set(), [], []
     for r in recipes:
-        cands = {id(o): o for c in r.cells for i in c for o in by.get((r.station, len(r.cells), i), ())}
+        station = station_key(r)
+        cands = {id(o): o for c in r.cells for i in c for o in by.get((station, len(r.cells), i), ())}
         for o in cands.values():
             if o is r or (o.id, r.id) in seen:
                 continue
             seen.add((r.id, o.id))
-            if r.station == "grid" and not STATIONS.meet(r.where, o.where):
+            if r.station == o.station == "grid" and not STATIONS.meet(r.where, o.where):
                 continue
             if not relate(r, o, overlaps):
                 continue
-            if r.out != o.out:
+            if workshop_ids is not None and station == "grid" and (r.out, r.count) != (o.out, o.count):
+                out.append(("intercepted" if r.station != o.station else "overlap", r, o))
+            elif r.out != o.out:
                 if relate(r, o, lambda x, y: x == y):
                     out.append(("conflict", r, o))  # the same items: the grid can only ever make one
                 else:

@@ -41,7 +41,7 @@ final class FittedRecipes {
 
     static JsonObject recipe(JsonObject source, String type, int count) {
         JsonObject r = new JsonObject();
-        for (String k : new String[]{"neoforge:conditions", "group", "show_notification"})
+        for (String k : new String[]{"neoforge:conditions", "fabric:load_conditions", "group", "show_notification"})
             if (source.has(k)) r.add(k, source.get(k));
         r.addProperty("type", type);
         r.addProperty("category", "building");

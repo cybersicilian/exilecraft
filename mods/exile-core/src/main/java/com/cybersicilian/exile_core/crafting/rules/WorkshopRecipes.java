@@ -145,6 +145,10 @@ public final class WorkshopRecipes {
             return stock.size() == materials && parts.size() == pieces;
         }
 
+        boolean quantities(int first, int second) {
+            return shape(2, first + second) && Collections.frequency(parts, stock.getFirst()) == first;
+        }
+
         String material(int i) { return i < stock.size() ? id(stock.get(i)) : ""; }
         boolean has(String item) { return stock.stream().anyMatch(s -> id(s).equals(item)); }
 
