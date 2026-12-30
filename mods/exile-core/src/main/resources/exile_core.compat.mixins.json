@@ -290,6 +290,8 @@
     "perception.client.CalmSoundMixin",
     "monsterexpansion.client.RoarShakeMixin",
     "jumpoverfences.client.FenceHopMixin",
+    "ars.client.BookButtonImage",
+    "ars.client.BookLinksMixin",
     "ars.client.SpellBookMixin",
     "irons.client.SpellWheelKitMixin",
     "sodium.SurveyOverlayMixin",

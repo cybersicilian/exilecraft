@@ -39,6 +39,7 @@ Run from the repository root. Keep the checkout's build queue, the shared game s
 
 ```sh
 python3 -B -m unittest discover -s tools/wiki -p 'test_*.py'
+python3 -B tools/gui/spellbook_tabs.py --check
 python3 -B tools/progression/test_focus_routes.py
 python3 -B tools/progression/build.py --check
 python3 -B tools/wiki/build.py --vanilla "$VANILLA_JAR" --jars "$MOD_DIR" --out "$WIKI_OUT"
@@ -97,6 +98,7 @@ A test that grants every registered spell part may give 121 glyphs and 330 augme
 | In an Isolated Client | Pass Condition |
 | --- | --- |
 | Press **J**, open **Guides** and search for **Spellbuilding** in Magic and Alchemy. | The ten chapters open under The Ledger. Search the chapters for **Spell Order**. The first chapter follows the player’s assigned book, Use and slot keys. Run `python3 -B tools/guides/check_journal.py` to check section order and chapter links. |
+| Open the book, resize it and visit the guide. Check the left edge with mouse and Tab. | Four gilt bookmarks open Ars Nouveau Guide, Spell Style, Familiars and Settings. Neither screen has a Discord or merchandise button, tooltip or focus stop. All ten numbered spell slots still work. |
 | Hold a Novice Spell Book and press **C**. Select a spare slot. | **Build a Spell** suggests Projectile and Harm. The usual glyph buttons, spell slots and name field work. |
 | With no discounts, choose Projectile, then Harm, then Amplify. Repeat with two Amplifies. | At Precision 45 the costs are 10, 25, 45 and 65 Resonance. Circle 1 becomes circle 2 on the second Amplify. A new character sees estimates. The Projectile step keeps the Harm example in sight. Self must never suggest Harm. A complete spell says that Create saves changes. Point at a short draft’s bottom glyph for the removal hint. The third step says **Boost Harm**. |
 | Load Projectile → Amplify → Harm in a disposable fixture. Load a lone Harm separately. | The first draft suggests moving Amplify after Harm. The second asks for a form. With Ignite after the bad sequence, the one-line hint should identify steps 2 and 3. Remove the middle glyph and hover Harm. The empty cell has no step. Harm still highlights. Remove Harm, add Harm then Amplify and check the corrected order. |

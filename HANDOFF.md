@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 15:42 MST, by codex-mcp-client: Spellbuilding #3844 now identifies all 16 filters in the player reference and shows which step Amplify changes. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 15:53 MST, by codex-mcp-client: Four Dusk bookmarks for Ars. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
 
-**2026-12-30 · Spellbuilding [#3843](https://github.com/cybersicilian/exilecraft/issues/3843) and [#3844](https://github.com/cybersicilian/exilecraft/issues/3844).** Local main `19caf6806` and `0373c0f968` cover deck payments, glyph routes, Spell Order and ten Ledger chapters. The [glyph reference](http://exo/office/o-7438f5c78eb2) in `6281674c09` separates 16 filters from the other 77 effects. [Player guide](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). The focused server passed 66 tests. The client covered 118 glyphs, 329 augment pairs, 50 captures and a separate title boot without Ars. Keep Core with exile-rules, Tinkers, Progression and the seven indexed Ars configs together for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Paired .10 acceptance is open.
+**2026-12-30 · Spellbuilding [#3843](https://github.com/cybersicilian/exilecraft/issues/3843) and [#3844](https://github.com/cybersicilian/exilecraft/issues/3844).** Local main `19caf6806` and `0373c0f968` cover deck payments, glyph routes, Spell Order and ten Ledger chapters. The [glyph reference](http://exo/office/o-7438f5c78eb2) in `6281674c09` separates 16 filters from the other 77 effects. [Player guide](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). The focused server passed 66 tests. The client covered 118 glyphs, 329 augment pairs, 50 captures and a separate title boot without Ars. Keep Core with exile-rules, Tinkers, Progression and the seven indexed Ars configs together for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Paired .10 acceptance is open. The four gilt bookmarks and removal of Discord and store buttons from the editor and guide passed offline checks only. Include them in #3838.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
 
@@ -495,12 +495,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Late afternoon, 2026-12-29](docs/handoff/deltas-2026-12-29-late-afternoon.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 15:53 MST** · codex-mcp-client · `h-d5b8a9` — Four Dusk bookmarks for Ars. **Next:** Include Core in #3838 paired build.
 - **2026-12-30 15:42 MST** · codex-mcp-client · `h-bc9a39` — Spellbuilding #3844 now identifies all 16 filters in the player reference and shows which step Amplify changes. **Next:** Keep #3838 paired .10 acceptance with the release owner.
 - **2026-12-30 15:26 MST** · codex-mcp-client · `h-be85d5` — Verified the formerly missing lantern provider against its pin; current economy audit and manufacturing unit tests pass. **Next:** Run pinned replay in populated combined-build checkout, then complete loaded registry, Ledger and real settlement scenarios under #3798; keep #3827 open.
 - **2026-12-30 15:12 MST** · codex-mcp-client · `h-b86548` — Spellbuilding #3843 and #3844 landed on local main. **Next:** Keep both commits, Core including exile-rules, Tinkers, Progression and the seven indexed configs together. **Issues:** opened #3843, #3844; closed #3843, #3844.
 - **2026-12-30 14:37 MST** · codex-mcp-client · `h-719bde` — #3751 Nightly .9 wiki guides and item links deployed and checked on Pages. **Next:** #3751 and #3838 track migration, matched-worker #186, real terrain and legacy loot, independent chat sender, visible dialogue, and outstanding field checks.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-30 14:15 MST** · codex-mcp-client · `h-92ff0a` — Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. **Next:** Use the #3838 combined build for the guide’s fresh and migrated gameplay checks.
 <!-- /composite:deltas -->
 
 ## Updating this document
