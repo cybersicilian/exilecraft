@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 17:06 MST, by codex-mcp-client: #3709 state text trial kept 32,640 maps closed and cut CPU in 48 paired comparisons. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 17:25 MST, by codex-mcp-client: #3709 model-key replay deferred 811,675 keys. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -126,7 +126,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State text](docs/state-memory.md#read-only-property-access), Mixin, face and listener trials off.
+**2026-12-29 · #3709** · [Model keys](docs/state-memory.md#who-reads-the-model-keys), state text, Mixin, face and listener trials off.
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -523,6 +523,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 17:25 MST** · codex-mcp-client · `h-86cc48` — #3709 model-key replay deferred 811,675 keys. **Next:** Check first traversal and frames after #3750.
 - **2026-12-29 17:06 MST** · codex-mcp-client · `h-5c65f7` — #3709 state text trial kept 32,640 maps closed and cut CPU in 48 paired comparisons. **Next:** Check #3750 clearance, saved worlds, names, map occupancy and frame times before integration.
 - **2026-12-29 16:59 MST** · codex-mcp-client · `h-662bd8` — Manufacturing #3827 covers fourteen families and Joinery. **Next:** Run AssemblyGameTest and ManufacturingGameTest, trade through dawn and reload in #3798. **Issues:** opened #3827.
 - **2026-12-29 16:42 MST** · codex-mcp-client · `h-011405` — #3709 verified 5,329 matching .8 mixins. **Next:** Check actual repeat reads, physical memory and frame times after #3750.

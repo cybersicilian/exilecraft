@@ -1692,6 +1692,90 @@ not measure the retained size of the baked models or prove any change
 in gameplay memory. The per-archive coverage, checks and replay scripts
 are in the private #3709 archive `work/fixedcensus/evidence.zip`.
 
+### Who Reads the Model Keys
+
+The two ModernFix events have different readers. ModifyBakingResult
+includes code that walks a whole key set or entry set. BakingCompleted
+runs on the render thread in the Light pilot. A listener that only
+fetches a model by ID needs neither enumeration nor a new list of keys.
+ModernFix forwards that call to its backing registry and checks a
+separate set of namespaces on a miss. Its containsKey path also checks
+the event's key index. A filtered view can still walk all the keys.
+
+The private #3709 check verified 435 published .8 client archives and
+282 embedded archives, including entries declared outside the conventional
+JarJar directory. Scanning 189,512 class files found 102 referencing the
+events or helper. The expanded scan yielded the same two grid input hashes
+as the [combined replay](#combined-model-key-replay) above.
+
+Across those archives, 13 completion methods called the map getter,
+excluding the ModernFix dispatcher. They occurred in eight distinct
+class files by digest. Six copies of the same Flywheel handler iterate
+Flywheel's own collection and look up individual models in the event map.
+The three FramedBlocks helpers also looked up individual keys. None of
+the eight classes walked the event map directly in those methods.
+Balm delegates to a resolver and Zeta exposes the map to consumers.
+Static calls cannot exclude an indirect scan, retained reference or
+another runtime transformation. This search includes optional content
+and counts references, without assuming every listener actually runs.
+
+The private patch uses the existing bakeKeys and bakeVariants hooks. For
+a new block ID with a repeated, ordered grid of 8 to 2,048 lowercase,
+unique variants, it reserves positions in the event's ordered pages.
+A shared offset table answers membership and duplicate checks without
+allocating the individual model keys. Other inputs follow the existing
+path. On first traversal a synchronized method creates the real keys
+in those positions and publishes them to readers. Subsequent traversals
+return those same objects. No registry, model or key survives into
+another event through this change.
+
+The control was the existing grouped index with variant reuse. Both
+arms used Java 21, G1, one active processor, C1, the ModernFix builder
+and the FerriteCore constructor hook. The mixed grid inputs represent
+file coverage, including the Light cache, without resolving pack
+priority or reconstructing which blocks register. Each of four fresh
+processes in control, trial, trial, control order ran two passes. Each
+pass created its own set. The second kept the variant string pool.
+
+The patch delayed **811,675 of 892,810** model keys. Each row shows the
+median of two processes at the same pass. Heap columns are increases in
+used heap after collection with one set live. CPU times include building
+the set and, where shown, walking it once while hashing each key.
+
+| Pass | Index | Heap Before Walk MiB | Heap After Walk MiB | Build ms | First Walk ms | Combined ms |
+|---|---|---:|---:|---:|---:|---:|
+| First | Control | 32.19 | 32.19 | 557 | 25 | 582 |
+| First | Delayed | 12.18 | 30.77 | 130 | 384 | 515 |
+| Repeat | Control | 28.74 | 28.74 | 567 | 24 | 591 |
+| Repeat | Delayed | 8.70 | 27.28 | 118 | 370 | 488 |
+
+Before traversal, the patch reduced live heap by **20.01 to 20.04 MiB**.
+After traversal, **1.42 to 1.46 MiB** remained. The first scan cost an
+extra 320 to 378 ms of thread CPU in the four paired comparisons. Building
+and walking together still took 43 to 119 ms less. A second walk took
+22 to 28 ms in the trial and 23 to 26 ms in the control. The timed work
+excludes collection and equivalence checks. It measures no graphics work.
+
+The equivalence pass also checked all 892,810 entries in batches against
+the original builder, including membership before enumeration, order,
+equality, separate key objects and identical pooled string references.
+Four concurrent readers checked stable object identity. Separate cases
+covered a filtered namespace view, hash collisions, upper and lower case
+duplicates, late inventory and extra keys, small grids, nulls, cache
+limits and the different ways a caller can begin traversal.
+
+Do not enable this by default. Measure each event separately, including
+which listener first walks the keys, whether any view escapes the event
+and whether first use moves onto a playable frame. Check both profiles
+through reload, rejoin, the first visible frame, filtered models and
+missing model fallback. Compare physical footprint and frame times.
+These objects exist during model loading. A smaller transient index does
+not establish savings on the baked models or while playing.
+
+Private evidence for #3709 is in `work/keydemand/evidence.zip`. The
+patch requires both existing trials to realize savings. Leaving the
+patch out restores the measured control when both trials are on.
+
 ## Deferred property maps
 
 FerriteCore 7.0.3 assigns each multi-state holder a shared property table, a row
