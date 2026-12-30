@@ -44,6 +44,16 @@ public enum VehicleKind {
         return slots > 0;
     }
 
+    /** A single cargo in an empty vehicle hits either the slot limit or the weight limit first. */
+    public int fits(float each, int stackSize) {
+        return (int) Math.min((long) slots * stackSize, LoadArithmetic.room(0, capacity, LoadArithmetic.units(each)));
+    }
+
+    /** Extra food energy for a person pulling this load, doubled in a draft animal's shafts. */
+    public double haulCost(float load, double blocks) {
+        return Math.max(0, blocks) * Math.max(0, load) * (byHand ? 0.5 : 1.0);
+    }
+
     /** The kind of a vehicle entity, if it is one. */
     public static Optional<VehicleKind> of(Entity entity) {
         return byId(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));

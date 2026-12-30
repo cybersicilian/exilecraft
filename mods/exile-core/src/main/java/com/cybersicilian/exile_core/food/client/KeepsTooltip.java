@@ -53,7 +53,7 @@ public final class KeepsTooltip {
     }
 
     /** Where {@code stack} keeps: a stamped food under the mouse in a container's own slot, as the server said. */
-    private static @Nullable Spoilage.Storage keeps(ItemStack stack) {
+    public static @Nullable Spoilage.Storage keeps(ItemStack stack) {
         if (stack.isEmpty() || !stack.has(ExileFood.STAMP.get())
                 || !(Minecraft.getInstance().screen instanceof AbstractContainerScreen<?> screen)) return null;
         Slot slot = screen.getSlotUnderMouse();

@@ -269,11 +269,30 @@ stores, and a rich trade's folk drink better than a poor one's.
 **Known Markets**
 
 Use **←** and **→** or hold Shift and scroll over an item to switch views. The
-underlined icon names the current view. Hold Alt for all the names and expanded details.
+underlined icon names the current view. Hold Alt for the visible names and expanded details.
 Food opens on the loaf (**Nutrition**). The flask (**Chemistry**) lists elements.
 The stall opens **Trading** and the bar chart opens **Economics**.
 In **Trading**, compare nearby towns, nearest first.
-Use **↑** and **↓** to page through towns.
+Use **↑** and **↓** to page through towns or longer lists within a view.
+
+**Trade Routes** pairs each profitable destination with its best known supplier.
+Each row shows the gross gain, towns, quantity, purchase cost and proceeds. The
+quantity fits both lots and stays within the advertised supply and demand. These
+are alternative trips. Prices can change and you still need the purchase money.
+**Logistics** shows the load in stone blocks for bulk goods, packed containers
+and heavy items. Cart limits assume an empty hold. Hauling estimates cover the
+extra calories to pull this stack by hand over 100 blocks.
+
+**Sources** combines known sellers, field notes and studied creatures.
+**Crafting** previews examples from the Ledger after a short hover. **Requests**
+shows outstanding item hand-ins. **Legality** explains ownership marks and which
+charters ban a good. Check the Smuggling atlas for a particular town.
+
+Food can show **Storage** and **Hazards**. Sniff reveals time until rot.
+Hold Shift for contamination amounts. **Cultivation** shows crop traits and
+local seasons. **Energy** gives fuel value and burn time. Gear can show
+**Equipment**, **Maintenance**, **Magic** and **History**. **Knowledge** shows
+assay results, studies and skills trained by a workstation.
 
 Read each row from your side of the trade. **Qty** is the number of items in one lot.
 **Price** is the cost or payment for that whole lot. **Lots** tells you how many times

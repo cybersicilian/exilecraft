@@ -96,7 +96,7 @@ public final class SmithingMakePerks {
     }
 
     /** Remelt ({@link #REMELT}): determines the recovered ingot stack when remelting a flawed/damaged metal tool or armour piece. */
-    static ItemStack remeltYield(ItemStack gear) {
+    public static ItemStack remeltYield(ItemStack gear) {
         if (gear.isEmpty() || !gear.isDamageableItem()) return ItemStack.EMPTY;
         String path = BuiltInRegistries.ITEM.getKey(gear.getItem()).getPath();
         if (path.contains("iron") || path.contains("chainmail")) return new ItemStack(Items.IRON_INGOT, 2);

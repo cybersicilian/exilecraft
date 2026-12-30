@@ -48,6 +48,9 @@ public final class QuestTracker {
 
     private QuestTracker() {}
 
+    /** The active character's tracked requests, including rows below the HUD cutoff. */
+    public static Tracker.Quests current() { return quests; }
+
     @SubscribeEvent
     static void layers(RegisterGuiLayersEvent e) {
         e.registerAboveAll(LAYER, (g, delta) -> render(g));

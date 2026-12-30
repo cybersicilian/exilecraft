@@ -28,7 +28,7 @@ final class RecipeView {
     @Nullable
     final Look look;
     private final boolean lazyKinds;
-    private boolean guide;
+    private boolean guide, localOnly;
     private final Map<PageKind, Supplier<List<Leaf>>> kinds = new LinkedHashMap<>();
     private Map<PageKind, Reading> readings = new LinkedHashMap<>();
     private List<RecipeBook.Source> pendingSources;
@@ -95,7 +95,17 @@ final class RecipeView {
 
     /** Reads on for this frame within {@value #SLICE_NS} ns. */
     void read() {
-        long until = Util.getNanos() + SLICE_NS;
+        read(Util.getNanos() + SLICE_NS, Integer.MAX_VALUE);
+    }
+
+    /** One item card needs just a few examples per kind, under a shorter shared deadline. */
+    List<Leaf> examples(long until, int count) {
+        localOnly = true;
+        read(until, count);
+        return readings.values().stream().flatMap(r -> r.found.stream()).toList();
+    }
+
+    private void read(long until, int count) {
         if (snapshot != Known.snapshot()) {
             snapshot = Known.snapshot();
             open = null;
@@ -111,7 +121,7 @@ final class RecipeView {
             readings = new LinkedHashMap<>();
             if (lazyKinds) {
                 kinds.clear();
-                pendingSources = guide ? RecipeBook.guideSources() : RecipeBook.sourceList();
+                pendingSources = guide || localOnly ? RecipeBook.guideSources() : RecipeBook.sourceList();
                 if (guide) open = null;
                 sourceCursor = 0;
                 kindsReady = false;
@@ -125,7 +135,7 @@ final class RecipeView {
                 RecipeBook.Source src = pendingSources.get(sourceCursor++);
                 for (PageKind k : src.kinds(thing, look)) {
                     if (!kinds.containsKey(k)) {
-                        kinds.put(k, () -> guide ? RecipeBook.guideSources().stream()
+                        kinds.put(k, () -> guide || localOnly ? RecipeBook.guideSources().stream()
                                 .flatMap(s -> s.leaves(k, thing, look).stream()).toList() : RecipeBook.leaves(k, thing, look));
                         readings.put(k, new Reading(k));
                     }
@@ -134,10 +144,10 @@ final class RecipeView {
             kindsReady = true;
             pendingSources = null;
         }
-        if (open != null && readings.containsKey(open)) readings.get(open).read(Integer.MAX_VALUE, until);
+        if (open != null && readings.containsKey(open)) readings.get(open).read(count, until);
         for (Reading r : readings.values()) {
             if (Util.getNanos() >= until) return;
-            r.read(1, until);
+            r.read(count == Integer.MAX_VALUE ? 1 : count, until);
             if (open == null && !r.found.isEmpty()) open = r.kind;
             if (guide && open != null) return;
         }

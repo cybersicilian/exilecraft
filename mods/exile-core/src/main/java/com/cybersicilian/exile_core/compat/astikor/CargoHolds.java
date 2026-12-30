@@ -30,11 +30,6 @@ public final class CargoHolds {
     private static final double DRAG_FITTED = 0.3;
     /** ...and a person between the shafts of a cart built for a draft animal. */
     private static final double DRAG_MISFIT = 0.6;
-    /** Calories a person spends hauling a full hold one block with a barrow or hand cart; a part load costs its share. */
-    private static final double HAUL_FITTED = 0.5;
-    /** ...and between the shafts of a cart built for a draft animal. */
-    private static final double HAUL_MISFIT = 1.0;
-
     private CargoHolds() {}
 
     /** The kind of a goods cart, if it is one. */
@@ -84,7 +79,7 @@ public final class CargoHolds {
 
     /** The calories {@code blocks} of hauling cost a person: by the share of the hold loaded, double in a draft cart's shafts. */
     public static double haulCost(VehicleKind kind, float load, double blocks) {
-        return Math.max(0, blocks) * Math.max(0, load) * (kind.byHand ? HAUL_FITTED : HAUL_MISFIT);
+        return kind.haulCost(load, blocks);
     }
 
     /**

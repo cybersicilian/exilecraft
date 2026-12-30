@@ -1,12 +1,22 @@
 package com.cybersicilian.exile_commons.client;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile.rules.crime.Charter;
+import com.cybersicilian.exile.rules.crime.ContrabandRules;
+import com.cybersicilian.exile_commons.economy.Coins;
+import com.cybersicilian.exile_commons.economy.trade.TradeRoutes;
+import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.law.contraband.Contraband;
 import com.cybersicilian.exile_commons.world.MarketNews;
+import com.cybersicilian.exile_commons.world.MarketNews.Row;
 import com.cybersicilian.exile_commons.world.MarketNews.Read;
 import com.cybersicilian.exile_commons.world.MarketNews.View;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.rockhound.Assay;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardTopic;
+import com.cybersicilian.exile_core.ui.client.dusk.GearCompare;
 import com.cybersicilian.exile_core.ui.client.dusk.CardGlyph;
 import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.mojang.datafixers.util.Either;
@@ -31,12 +41,14 @@ public final class MarketCards {
     private static int quantity, requested, received, town;
     private static Key key;
     private static View view;
+    private static List<TradeRoutes.Route<Row>> routes = List.of();
     private record Key(ResourceLocation item, boolean cured, int count, int player, String name, ResourceLocation dimension, BlockPos at) {}
 
     @SubscribeEvent
     public static void leave(ClientPlayerNetworkEvent.LoggingOut event) {
         ticket++;
         key = null;
+        routes = List.of();
         view = null;
         next = refresh = 0;
     }
@@ -44,6 +56,7 @@ public final class MarketCards {
     public static void accept(View result) {
         if (result.ticket() == ticket) {
             view = result;
+            routes = TradeRoutes.best(view.rows(), Row::book);
             received = requested;
         }
     }
@@ -53,7 +66,10 @@ public final class MarketCards {
         var mc = Minecraft.getInstance();
         var p = mc.player;
         var stack = event.getItemStack();
-        if (p == null || stack.isEmpty() || !p.connection.hasChannel(Read.TYPE)) return;
+        if (p == null || stack.isEmpty() || GearCompare.comparing() || Assay.hidden(Assay.id(stack))
+                || stack.has(net.minecraft.core.component.DataComponents.HIDE_TOOLTIP)) return;
+        legality(event);
+        if (!p.connection.hasChannel(Read.TYPE)) return;
         var current = new Key(BuiltInRegistries.ITEM.getKey(stack.getItem()), stack.has(ExileFood.CURED.get()),
                 Math.min(stack.getCount(), MarketNews.MAX_CARGO), p.getId(), Characters.name(p), p.level().dimension().location(), p.blockPosition());
         if (p.tickCount < lastTick || p.tickCount - lastTick > 100) {
@@ -76,6 +92,19 @@ public final class MarketCards {
             refresh = p.tickCount + 100;
         }
         if (view == null || view.rows().isEmpty()) return;
+        for (Row row : view.rows()) {
+            var offer = row.book().buy();
+            if (offer != null) CardPages.fact(event, CardTopic.SOURCES, row.name(),
+                    offer.volume() + " available · " + Coins.format(offer.price()) + " per " + offer.units());
+        }
+        if (!routes.isEmpty()) {
+            CardPages.fact(event, CardTopic.TRADE_ROUTES, "Gross Gain", "Before travel costs · check your purse");
+            for (var route : routes) {
+                CardPages.fact(event, CardTopic.TRADE_ROUTES, "+" + Coins.format(route.gross()),
+                        route.from().name() + " → " + route.to().name() + " · ×" + route.units()
+                        + " · " + Coins.format(route.cost()) + " → " + Coins.format(route.proceeds()));
+            }
+        }
         int count = view.rows().size();
         int size = Math.clamp((mc.getWindow().getGuiScaledHeight() - 100) / 24, 1, 3);
         int pages = Math.ceilDiv(count, size);
@@ -112,6 +141,27 @@ public final class MarketCards {
             town = Math.floorMod(town + step, count);
             page = town / size;
             return true;
+        });
+    }
+
+    /** General charter rules only. Named town bans remain a Smuggling atlas discovery. */
+    private static void legality(RenderTooltipEvent.GatherComponents event) {
+        var stack = event.getItemStack();
+        if (Law.stolen(stack)) CardPages.fact(event, CardTopic.LEGALITY, "Stolen", "Carries an owner’s mark");
+        Contraband.grade(stack).ifPresent(grade -> {
+            String bans = java.util.Arrays.stream(Charter.Temper.values())
+                    .filter(t -> ContrabandRules.bans(Charter.of(t), grade))
+                    .map(t -> switch (t) {
+                        case STRICT -> "Strict";
+                        case FAIR -> "Fair";
+                        case LAX -> "Lax";
+                        case FREE_PORT -> "Free Port";
+                        case LAWLESS -> "Lawless";
+                    }).collect(java.util.stream.Collectors.joining(", "));
+            CardPages.fact(event, CardTopic.LEGALITY, "Contraband",
+                    grade == ContrabandRules.Grade.GRAVE ? "Grave goods" : "Vice");
+            CardPages.fact(event, CardTopic.LEGALITY, "Banned By", bans);
+            CardPages.fact(event, CardTopic.LEGALITY, "Searches", "Banned goods can be confiscated.");
         });
     }
 

@@ -55,7 +55,7 @@ public final class GearCompare {
     public static void add(BiFunction<Player, ItemStack, List<ItemStack>> worn) { SOURCES.add(worn); }
 
     /** The worn piece the stack under the pointer would replace, or none. */
-    private static ItemStack rival(ItemStack stack) {
+    static ItemStack rival(ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         if (stack.isEmpty() || mc.player == null || !(mc.screen instanceof AbstractContainerScreen<?> s)) return ItemStack.EMPTY;
         Slot slot = s.getSlotUnderMouse();
@@ -110,6 +110,9 @@ public final class GearCompare {
         }
     }
 
+    private static boolean comparing;
+    public static boolean comparing() { return comparing; }
+
     private static void beside(RenderTooltipEvent.Pre e) {
         ItemStack worn = rival(e.getItemStack());
         if (worn.isEmpty()) return;
@@ -119,7 +122,13 @@ public final class GearCompare {
         Card main = Card.of(font, e.getComponents(), e.getItemStack());
         Vector2ic at = e.getTooltipPositioner().positionTooltip(sw, sh, e.getX(), e.getY(), main.w(), main.h());
         List<Component> text = new ArrayList<>(words(worn));
-        Card c = Card.of(font, ClientHooks.gatherTooltipComponents(worn, text, worn.getTooltipImage(), e.getX(), sw, sh, font), worn);
+        Card c;
+        comparing = true;
+        try {
+            c = Card.of(font, ClientHooks.gatherTooltipComponents(worn, text, worn.getTooltipImage(), e.getX(), sw, sh, font), worn);
+        } finally {
+            comparing = false;
+        }
         int x = at.x() + main.w() + GAP;
         if (x + c.w() + DuskCard.FRAME > sw) x = Math.min(at.x(), e.getX() - 8) - GAP - c.w();
         c = c.within(x, Math.max(at.y(), LABEL + DuskCard.FRAME + 2), sw, sh);

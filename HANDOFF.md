@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
 
-**2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) use topic icons with one active caption. Alt shows names. ← → or Shift-scroll switch topics, ↑ ↓ page towns and Space changes cargo. 11 market GameTests passed. Full pack checks remain below.
+**2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including whole-lot routes and cart capacity. 20 focused tests and offline tab checks passed. Earlier market GameTests passed. Combined client pending.
 
 **2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
 
@@ -165,7 +165,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Blocked, M, #3825 — Run workshopProfiles on #3798.
 
 - Human, S, #3829 — Compare a tray order with its cargo quote and the board after a shipment.
-- Human, S, #3826 — Compare two characters’ market cards against the town counter in the combined client.
+- Human, S, #3826 — Check contextual tabs, character changes and town prices in the combined client.
 
 - Blocked, M, #3755 — Check material supply and raids in Survival when the game slot clears.
 
@@ -329,7 +329,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — In the full pack, compare an actual tray order, change and board volume with the displayed cargo quote after a shipment.
 
-- [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — In the full pack, compare two characters’ offers against the shop, including language gates and narrow GUI layouts.
+- [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — Compare two characters’ offers with the shop. At narrow GUI scales check food warnings, long recipes, gear comparisons, hidden minerals, local seasons, stolen goods and cart limits. See [Tooltip Pages](docs/progression/DESIGN-CALLS.md#tooltip-pages-3826-3829).
 
 - [#3774](https://github.com/cybersicilian/exilecraft/issues/3774) — Check 116 BC27 procedures without direct coverage and repeat the flagged trials in play.
 

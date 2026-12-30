@@ -44,7 +44,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
             "agility.skid_stop", "agility.handrail", "agility.kip_up", "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "skating.snowplough", "swimming.tread_water",
-            TradePerks.SHARP_EYE, HuntingPerks.TROPHY_SCORE,
+            TradePerks.SHARP_EYE, HuntingPerks.TROPHY_SCORE, SmithingMakePerks.REMELT,
             com.cybersicilian.exile_core.food.EatingPerks.SNIFF);
 
     public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));

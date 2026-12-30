@@ -115,9 +115,17 @@ recipe manager to catch conditional recipes, generated wood sets and serializer 
 
 ## Tooltip Pages (#3826, #3829)
 
-Use a distinct CardGlyph for each topic. Keep the icons in fixed positions and reserve the
-widest caption so changing topics does not shift the controls. Underline the selected icon,
-name it beside the strip and announce it on a deliberate change. Alt spells out every name.
+Give each topic a distinct CardGlyph. Reserve the widest caption and slide a strip of
+whole icons when it overflows. Underline the selection, name it and announce deliberate
+changes. Alt expands the visible names. Keep ↑ and ↓ for rows within the active topic.
+
+CardPages.fact collects rows by CardTopic across modules. No rows means no tab. Keep a
+wrapped pair together where it fits. A side-by-side gear comparison must leave the player's
+selection, reading position and market request alone. Use only local recipe providers for
+passive previews, after a short hover, under the Ledger's discovery filter. Keep unassayed
+minerals anonymous. Use the shared carry, cart and Remelt rules for estimates. Show general
+charter restrictions without revealing the Smuggling atlas. Rank whole-lot routes by gross
+gain, using one supplier per destination. Quotes can compete for the same stock.
 
 Show one topic at a time. Keep the item's own details on its first page, including food
 warnings. Features can contribute a named page while the card is gathered. A page keeps

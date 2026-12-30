@@ -37,9 +37,14 @@ public final class Carrying {
 
     /** The class of the block at {@code pos}: its heaviest carry tag, else its hardness; contents only add weight. */
     public static CarryWeight weigh(Level level, BlockPos pos, BlockState state) {
+        return weigh(state, state.getDestroySpeed(level, pos), stacks(level, pos));
+    }
+
+    /** Also used to estimate a packed block before placement. */
+    public static CarryWeight weigh(BlockState state, float hardness, int stacks) {
         CarryWeight tagged = null;
         for (CarryWeight w : CarryWeight.values()) if (state.is(TAGS.get(w))) tagged = w; // ascending: heaviest wins
-        return CarryWeight.of(tagged, state.getDestroySpeed(level, pos), stacks(level, pos));
+        return CarryWeight.of(tagged, hardness, stacks);
     }
 
     /** Non-empty slots of the block's item handler (or vanilla container); 0 when it holds nothing. */
