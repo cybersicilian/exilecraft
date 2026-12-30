@@ -43,6 +43,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         Level level = be.getLevel();
         if (level == null) return;
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
+        FacadeRenderer.draw(be,partial,pose,buffers,blocks,light);
         BakedModel model = FrameMaterials.apply(be, model(be.model()));
         float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
         light = surfaceLight(level, be.getBlockPos(), light);
@@ -77,7 +78,8 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         boolean hot = com.cybersicilian.exile_core.multiblock.form.FormedGlow.glows(be.definition());   // a kiln's bricks (#2305)
         for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
             BlockState state = cell.getValue();
-            if (state.getRenderShape() == RenderShape.INVISIBLE) continue;
+            if (state.getRenderShape() == RenderShape.INVISIBLE
+                    || state.getBlock() instanceof com.cybersicilian.exile_core.multiblock.form.MachineFrame) continue;
             BlockPos o = cell.getKey();
             pose.pushPose();
             pose.translate(o.getX() + 0.5, o.getY() + 0.5, o.getZ() + 0.5);

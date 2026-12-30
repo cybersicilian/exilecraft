@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
 
 /** Geometry changes on fitting, removal and chunk boundaries. Gauge changes never move a control.
  * Every island starts with a full operator plate. Further tiles give individual dials room. */
@@ -51,24 +51,29 @@ public final class PanelWall {
 
     /** Resolve only a currently fitted operator. A passive dial is never an input target. */
     static Plate operator(List<Tile> tiles,Plate base,BlockPos offset) {
-        for (var tile:tiles) if (tile.operator() && tile.offset().equals(offset)) return tile.mount(base);
+        return operator(tiles,base,offset,null);
+    }
+
+    static Plate operator(List<Tile> tiles,Plate base,BlockPos offset,Direction side) {
+        for (var tile:tiles) if (tile.operator() && tile.offset().equals(offset)
+                && (side==null || tile.face()==side)) return tile.mount(base);
         return null;
     }
 
     private static List<Tile> layout(FormedMasterBlockEntity m) {
         var level=m.level();
-        var cells=new HashMap<BlockPos,Direction>();
+        var planes=new java.util.EnumMap<Direction,Map<BlockPos,Direction>>(Direction.class);
         for (var offset:m.frameOffsets()) {
             var at=m.controllerPos().offset(offset);
-            if (!level.isLoaded(at)) continue;
-            var s=level.getBlockState(at);
-            if (s.getBlock() instanceof FrameSocket && s.getValue(FrameSocket.ROLE)==FrameSocket.Role.PANEL
-                    && level.getBlockEntity(at) instanceof com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity part
-                    && part.masterPos().equals(m.controllerPos())
-                    && (level.isClientSide || FrameSocket.allows(m,at,FrameSocket.Role.PANEL,s.getValue(BlockStateProperties.HORIZONTAL_FACING))))
-                cells.put(offset,s.getValue(BlockStateProperties.HORIZONTAL_FACING));
+            if (!level.isLoaded(at) || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
+                    || !part.fitted() || !part.masterPos().equals(m.controllerPos())) continue;
+            for (var side:part.rack().faces()) {
+                if (part.rack().role(side)==FrameSocket.Role.PANEL
+                        && (level.isClientSide || FrameSocket.allows(m,at,FrameSocket.Role.PANEL,side)))
+                    planes.computeIfAbsent(side,key->new HashMap<>()).put(offset,side);
+            }
         }
-        return arrange(cells);
+        return planes.values().stream().flatMap(cells->arrange(cells).stream()).toList();
     }
 
     static List<Tile> arrange(Map<BlockPos,Direction> cells) {

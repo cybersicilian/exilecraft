@@ -37,7 +37,8 @@ public final class FormedParts {
     }
 
     /** Whether the cell is a formed part or a master. */
-    public static boolean isFormed(BlockState state) { return state.getBlock() instanceof FormedBlock; }
+    public static boolean isFormed(BlockState state) { return state.getBlock() instanceof MachineFrame ? state.getValue(MachineFrame.BOUND)
+                : state.getBlock() instanceof FormedBlock; }
 
     static CompoundTag writeState(BlockState state) { return NbtUtils.writeBlockState(state); }
 

@@ -193,8 +193,9 @@ public final class FormService {
             if (offset.equals(BlockPos.ZERO)) return;
             BlockPos at = controller.offset(offset);
             level.removeBlockEntity(at);   // so a chest in the frame doesn't spill as it goes
-            var block = state.getBlock() instanceof MachineFrame ? FormRegistry.SOCKET.get() : FormRegistry.PART.get();
-            level.setBlock(at, FormedBlock.formedFrom(block.defaultBlockState(), state, level, at), QUIET);
+            var bound = state.getBlock() instanceof MachineFrame ? state.setValue(MachineFrame.BOUND,true)
+                    : FormedBlock.formedFrom(FormRegistry.PART.get().defaultBlockState(),state,level,at);
+            level.setBlock(at,bound,QUIET);
             if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part) part.set(controller, state, saved.get(offset));
         });
         BlockState controllerWas = originals.get(BlockPos.ZERO);

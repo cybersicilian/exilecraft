@@ -13,21 +13,34 @@ The original patterns and controller IDs remain available. The alternate pattern
 | Sintering Furnace | 20 | 4 | Input, output, receiver, gas inlet |
 | Fusion Reactor | 2 | 1 | Generator |
 
-Every eligible position can instead carry a panel, charge meter or relay. Layers increase upwards. Coordinates are zero-based x, y, z from the array origin. Rotate controller-relative offsets clockwise in quarter turns. Each exposed horizontal face leads to exactly one position. A corner grants one module. A missing or incompatible profile disables fitting.
+Layers increase upwards. Coordinates use zero-based x, y, z from the array origin. Rotate controller-relative offsets clockwise in quarter turns. Each eligible exposed horizontal face accepts one façade. Two accessible sides of one corner frame can hold two independently rated parts. Required positions, buried faces, dedicated parts and cells outside the selected pattern reject mounting. A missing or incompatible profile disables fitting.
 
-On a framed installation, use a Machine Frame against a formed cell to inspect available roles. Use a forming hammer on the outward face to cycle the fitted role, including removal. Empty hand reads the grade or operates the panel. A refit changes the socket block state, invalidates previous views and leaves the paid grade and the controller's stock intact. Roles currently use a reversible switch on one paid block. Separate attachable parts, per-role costs and accessible direct selection remain open. Legacy builds require disassembly and rebuilding to use the alternate pattern. Test this only on private copies.
+After formation, hold a Machine Frame against a cell to inspect its roles. Use the actual part on a clear outward face to install or exchange it. Use the forming hammer to recover it. Sneak with a fitting for a preview. Empty hand reads the rating or operates the panel. A refit keeps the supporting block and inventory in place, invalidates the affected capability and returns the old part in Survival. Older fitted block states still load. An explicitly empty saved face stays empty.
+
+## Structural Grades
+
+| Act | Grade | Joinery | Grid | Frames | Pattern |
+|---:|---|---|---|---:|---|
+| 0 | Primitive | Workbench | 3×2 | 2 | `WSW/LWL` |
+| 1 | Brass | Workbench | 3×3 | 4 | `RPR/S.S/RPR` |
+| 3 | Bronze | Fine Workbench | 4×3 | 4 | `SRRS/P..P/SRRS` |
+| 4 | Steel | Fine Workbench | 4×4 | 6 | `SRRS/RP.R/R.PR/SRRS` |
+| 5 | Cobalt | Engineering Bench | 5×5 | 8 | `SRPRS/RR.RR/P...P/RR.RR/SRPRS` |
+| 8 | Duratium | Grand Assembly Table | 6×6 | 12 | `SRPPRS/RSRRSR/PR..RP/PR..RP/RSRRSR/SRPPRS` |
+
+In the first row W means planks, S stone and L leather. Metal grades use matching rods R, plates P and screws S. Dots mark empty places. File two rods for eight matching screws. A file can make rods from ingots before a rolling mill is available. A soft mallet also forms a Duratium plate. The Fine Workbench needs the joinery workroom and Carpenter's Table at Construction 20. The Engineering Bench requires Engineering 45 and the formed Grand Assembly requires Engineering 70. The joinery ladder and each recipe's Act both apply.
 
 ## Physical and Logical Ownership
 
 The part retains the original block. The master owns the paid palette, supplies and process state. Each module reopens the existing native provider at its dedicated part. Missing owners, stale references, invalid positions, incompatible roles and closed faces deny access. The governor and the machine's own charge and process limits remain authoritative. The item, fluid and FE lanes count actual movement, including across repeat lookups within a tick. Successful transfers trigger directional particles. Model occlusion, actual animation and reach require client inspection.
 
-| Material | Act | Engineering | Items per Tick | Inlet mB per Tick | FE per Tick |
+| Interface Material | Act | Engineering | Items per Tick | Inlet mB per Tick | FE per Tick |
 |---|---:|---:|---:|---:|---:|
 | Brass | 1 | 5 | 1 | 250 | 2500 |
 | Bronze | 3 | 15 | 2 | 500 | 5000 |
 | Cobalt | 5 | 30 | 3 | 750 | 7500 |
 
-These initial ceilings need playtesting. A plate-and-screw ring around a matching core yields two frames. The native station gates follow the matching core. Existing electrical units remain 100 J per FE and 2000 W per FE/t. Feed two hatches from one source and keep one destination ledger per store. External handlers must honor an immediate simulated offer. Whole-line simulation must decline a line with an unknown source, split authority, a missing controller or an unrepresented loss. A recent measured battery discharge cannot establish a permanent supply.
+Each of the three interface ratings has its own limits. A Cobalt receiver on a Brass frame can request 7,500 FE per tick. The controller and network can still accept less. The interface recipe pays for a matching Machine Core, specific working part, plates and fasteners. Structural frames use no cores. Electrical units remain 100 J per FE and 2,000 W per FE per tick at 20 TPS.
 
 ## Controls and Signals
 
@@ -50,11 +63,11 @@ Review additions, removals, altered definitions and missing evidence before refr
 
 The retained [transfer trace](interface-parity.csv) is a **component test**. Each line contains initial left and right FE, room in a 100 FE sink, the two limits, zero-based tick, request bit, remaining left and right FE and stored FE. Sweep 324 cases for six ticks, consume up to 13 FE before tick 2, serialize and restore on the Rust side, then compare every tick in order. Demand samples on ticks 0 and 5. The paired Java path uses NeoForge EnergyStorage, PowerTransfer and Manifold FactoryLine. Rust uses exile-sim Line with the same event sequence. Compare bytes exactly. SHA-256 is `4ce4a22ada673f2fc89332dcbbdee610d024907926a00f8df78cabbaf16c134f`.
 
-Run `FrameSocketGameTest.sharedHatches` and `WireGameTest.twoFacesOneStore` under the release owner's serial server queue. Record the actual candidate, dependency versions, installed state and per-tick transfer and machine traces. Repeat in Survival with the same candidate and copied worlds. Include signal interruption, full outlets, recovery, inventory, work, byproducts, losses, multiplayer permissions and tile removal. Preserve the first divergence. Never feed a simulated trace back as a live result.
+Private NeoForge 21.1.267 GameTests exercised mounted hatches, blocked installation, material selection, tools, room tiers, stored state, panel exchange, two independent energy sources and actual machine output. Paired traces cover the Machine Shop, two Lumber Factory configurations, an Oritech powered furnace and a CelesTech resonant pulverizer. The native tests exercise their original controllers and required parts. A Survival route through every unlock, restart, multi-client and full client evidence remain separate checks. Preserve failures and keep predicted and observed traces separate.
 
 ## Remaining Work
 
 - [#3846](https://github.com/cybersicilian/exilecraft/issues/3846) expands the source inventory to active recipes, tags, complete host dispositions and Survival routes.
 - [#3847](https://github.com/cybersicilian/exilecraft/issues/3847) owns further patterns, Power Coupler, shafts, hand drive, laser paths, filters, independent animations, actual handoff and simulation parity. Preserve Oritech and CelesTech IDs and inventories. Verify add-ons, retained blocks and recipes on copied saves before considering a per-machine replacement.
 - [#3848](https://github.com/cybersicilian/exilecraft/issues/3848) expands panel controls, numerical channels, combinators, mod adapters and performance measurements.
-- [#3849](https://github.com/cybersicilian/exilecraft/issues/3849) retains actual gameplay, migration and rollback evidence, then updates the wiki, illustrated Field Guide and PDF. No runtime, packaging or release claim attaches to this source change.
+- [#3849](https://github.com/cybersicilian/exilecraft/issues/3849) retains client, migration, multiplayer and rollback evidence, then updates the wiki, illustrated Field Guide and PDF. This is private QA. No package or release is implied.

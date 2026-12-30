@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SPS","PCP","SWS"],"key":{"P":{"tag":"c:plates/cobalt"},"C":{"item":"exile_core:cobalt_machine_core"},"S":{"tag":"c:screws/cobalt"},"W":{"item":"minecraft:bucket"}},"result":{"id":"exile_core:cobalt_fluid_hatch","count":1}}
