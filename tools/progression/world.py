@@ -5,7 +5,7 @@ load(idxdir) reads every jar's content index (index_jars.py), our mods' items an
 recipes (disabled ones removed, replaced ones swapped in, then re-pointed as Exile Core does at load: cut parts swapped
 and ingredient roles applied, ingredient_rewrite.py) and the ledger, and returns a World:
   items (registered: item models, block states, our registrations; a lang name alone is not an item, #1624),
-  tags, recipes (as the game plays them), touched (recipes the data pack adds or replaces), disabled, mods
+  item_models (item evidence without blockstate-only ids), tags, recipes (as the game plays them), touched (recipes the data pack adds or replaces), disabled, mods
   (loaded mod ids), original (rewritten recipes as their files have them), rewrites (ingredient_rewrite.Entry list),
   roles,
   fluid_transfer and fluid_effects (Mantle's item-fluid transfers and Tinkers' fluid effects by id, ours over the
@@ -73,9 +73,11 @@ def unified_tags(resolve):
 def load(idxdir, *, fit_recipes=None):
     """Optional pack transforms run between the recipe ID and the parsed-output cuts, before ingredient swaps."""
     items, tags, recipes = set(), defaultdict(set), {}
+    item_models = set()
     named = set()   # ids only a lang key names: a name is no registration (a phantom molten_uranium, #1624)
     transfer, effects = {}, {}   # Mantle's fluid transfers and Tinkers' fluid effects (index_jars.py, #1624)
     def walk(d):
+        item_models.update(d.get("items", []))
         for i in d.get("items", []) + d.get("blocks", []):
             items.add(i)
         for k in d.get("lang", {}):
@@ -101,7 +103,9 @@ def load(idxdir, *, fit_recipes=None):
     # names are only names, as a jar's are
     for root in our_resources():
         for p in glob.glob(os.path.join(root, "assets/*/models/item/*.json")):
-            items.add(p.split(os.sep)[-4] + ":" + os.path.basename(p)[:-5])
+            item = p.split(os.sep)[-4] + ":" + os.path.basename(p)[:-5]
+            item_models.add(item)
+            items.add(item)
         for p in glob.glob(os.path.join(root, "assets/*/blockstates/*.json")):
             items.add(p.split(os.sep)[-3] + ":" + os.path.basename(p)[:-5])
         for p in glob.glob(os.path.join(root, "assets/*/lang/en_us.json")):
@@ -294,7 +298,7 @@ def load(idxdir, *, fit_recipes=None):
         return not (isinstance(conds, list) and False in [cond_ok(c) for c in conds])
 
     merged = {i: r for i, r in last.items() if r["change"] == "merge"}
-    return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
+    return SimpleNamespace(items=items, item_models=item_models, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
                            fluid_transfer=transfer, touched_transfer=touched_transfer, fluid_effects=effects,
                            original=original, rewrites=rewrites, roles=rewriter.roles, resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
                            possible=possible, merged=merged, unified=unified_tags(resolve))

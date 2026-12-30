@@ -6,7 +6,7 @@
     "items": [
       "exile_core:pelt",
       "exile_core:raw_hide",
-      "exile_legends:snare"
+      "exile_core:box_trap"
     ]
   },
   "slim": false,
@@ -30,8 +30,9 @@
       "copper": 30
     },
     {
-      "item": "exile_legends:snare",
-      "copper": 40
+      "item": "exile_core:box_trap",
+      "copper": 95,
+      "per_day": 1
     },
     {
       "item": "exile_core:lure",
@@ -62,5 +63,5 @@
     "copper": 25,
     "per_day": 8
   },
-  "_note": "Hunting and bait: snares, rat traps, lures, cut bait, and the hunt banner after the Splinter Matriarch. Needs a hunting lodge."
+  "_note": "Hunting and bait. The Trapper deals in box and rat traps, cordage, cut bait and lures."
 }

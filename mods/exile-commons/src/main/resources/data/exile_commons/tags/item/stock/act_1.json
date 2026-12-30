@@ -134,10 +134,6 @@
       "required": false
     },
     {
-      "id": "create:rope",
-      "required": false
-    },
-    {
       "id": "create:zinc_ingot",
       "required": false
     },
@@ -294,10 +290,6 @@
       "required": false
     },
     {
-      "id": "exile_core:pickling_crock",
-      "required": false
-    },
-    {
       "id": "exile_core:powder_bomb",
       "required": false
     },
@@ -319,10 +311,6 @@
     },
     {
       "id": "exile_legends:rat_trap",
-      "required": false
-    },
-    {
-      "id": "exile_legends:snare",
       "required": false
     },
     {

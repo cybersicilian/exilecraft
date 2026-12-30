@@ -61,6 +61,8 @@ def dates(pack, direct, staples, shared):
         row = pack.last.get(item, {})
         if row.get('change') in RETIRED and item not in required:
             continue
+        if item not in pack.item_models:
+            raise ValueError(f'{item} lacks an item model. A placed block cannot be sold or handed in')
         if item not in pack.items or row.get('change') in RETIRED or not row.get('act', '').isdigit():
             raise ValueError(f'{item} needs a live, dated Ledger source')
         act = int(row['act'])
@@ -73,6 +75,9 @@ def dates(pack, direct, staples, shared):
 def schedule(pack):
     staples = {i for key in pack.tags if key.startswith('exile_commons:item/commodities/')
                for i in pack.resolve(key)}
+    # Arrival is by possession, which can come from a visitor. Verify these are real items without dating the NPC.
+    held = {i for d in definitions('townsfolk') for i in d['arrival'].get('items', [])}
+    dates(pack, held, set(), set())
     return dates(pack, subjects(), staples, arrival_stock())
 
 

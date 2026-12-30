@@ -10,7 +10,7 @@ class RetailTest(unittest.TestCase):
     def pack():
         ledger = {f'mod:part_{a}': {'act': str(a), 'change': 'keep'} for a in range(11)}
         ledger.update({f'mod:{change}': {'act': '0', 'change': change} for change in stock.RETIRED})
-        return SimpleNamespace(items=set(ledger), last=ledger)
+        return SimpleNamespace(items=set(ledger), item_models=set(ledger), last=ledger)
 
     def test_all_boundaries_and_unique_optional_tags(self):
         import json
@@ -27,6 +27,12 @@ class RetailTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 stock.dates(pack, {i}, {i}, set())
         self.assertEqual(stock.dates(pack, set(), {'mod:hide', 'mod:cut', 'mod:merge'}, set()), {})
+
+    def test_a_blockstate_does_not_prove_an_item_exists(self):
+        pack = self.pack()
+        pack.item_models.remove('mod:part_0')
+        with self.assertRaisesRegex(ValueError, 'item model'):
+            stock.dates(pack, {'mod:part_0'}, set(), set())
 
     def test_no_permission_from_ledger_alone(self):
         pack = self.pack()

@@ -25,7 +25,7 @@
       "per_day": 1
     },
     {
-      "item": "exile_core:find_urn",
+      "item": "lilis_pottery:urn",
       "copper": 150,
       "per_day": 1
     }
@@ -47,5 +47,5 @@
     "copper": 60,
     "per_day": 4
   },
-  "_note": "Fossils and the museum: buys fossils and opalised bone, sells the brush and the find urn. Needs a museum."
+  "_note": "Buys fossils and opalised bone, sells a brush and an urn for display. Needs a museum."
 }
