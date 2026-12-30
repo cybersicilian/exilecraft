@@ -53,12 +53,19 @@ public final class FieldMarks extends SavedData {
     final Map<Long,CompoundTag> sites=new HashMap<>();
     final Map<Long,Long> walls = new HashMap<>();
     final Map<UUID,CompoundTag> zones=new HashMap<>();
+    long thunderStart;
+    final Map<UUID,CompoundTag> partyPins=new HashMap<>();
     static FieldMarks get(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(new Factory<>(FieldMarks::new,FieldMarks::load,null),"exile_perk_sites");
     }
     private static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
         var data=new FieldMarks();
+        data.thunderStart=n.getLong("thunderStart");
         for(long pos:n.getLongArray("cracks"))data.cracks.add(pos);
+        for (var entry:n.getList("partyPins",10)) {
+            var pin=(CompoundTag)entry;
+            if (pin.hasUUID("party")) data.partyPins.put(pin.getUUID("party"),pin);
+        }
         for(var entry:n.getList("sites",10)) {
             CompoundTag t=(CompoundTag)entry;
             data.sites.put(t.getLong("pos"),t);
@@ -75,7 +82,11 @@ public final class FieldMarks extends SavedData {
         return data;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider reg) {
+        if(thunderStart!=0)n.putLong("thunderStart",thunderStart);
         if(!cracks.isEmpty())n.putLongArray("cracks",cracks.stream().mapToLong(Long::longValue).toArray());
+        var pins = new ListTag();
+        partyPins.values().forEach(pin -> pins.add(pin.copy()));
+        n.put("partyPins",pins);
         var savedZones = new ListTag();
         zones.values().forEach(zone -> savedZones.add(zone.copy()));
         n.put("raidZones", savedZones);
@@ -429,6 +440,17 @@ public final class FieldMarks extends SavedData {
         var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
         if(t==null) return;
         switch(t.getString("kind")) {
+            case "egg" -> {
+                if (!p.isShiftKeyDown() || !e.getItemStack().isEmpty()) return;
+                var marks = get(p.serverLevel());
+                if (Characters.is(p,t.getUUID("owner"))) {
+                    marks.sites.remove(e.getPos().asLong());
+                    marks.setDirty();
+                    Cue.done(p.serverLevel(),e.getPos());
+                } else Cue.no(p);
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
             case CampSkills.BAG -> {
                 if(p.isShiftKeyDown() && e.getItemStack().isEmpty() && CampSkills.take(p,e.getPos(),t)) {
                     e.setCanceled(true);
@@ -451,6 +473,10 @@ public final class FieldMarks extends SavedData {
     static void tick(LevelTickEvent.Post e) {
         if(!(e.getLevel() instanceof ServerLevel l) || l.getGameTime()%10!=0) return;
         var m=get(l);
+        if (m.thunderStart!=0 && !l.isThundering()) {
+            m.thunderStart=0;
+            m.setDirty();
+        }
         BuiltWork.repair(l,m);
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
@@ -468,6 +494,14 @@ public final class FieldMarks extends SavedData {
         boolean end=l.getGameTime()>=t.getLong("end");
         if (CampSkills.BAG.equals(k)) return CampSkills.bag(l,b,s,t);
         if (GemAdornments.SITE.equals(k)) return GemAdornments.tick(l,b,t);
+        if (k.equals("egg")) {
+            if (!s.is(BlockTags.DOORS) || !name(s).equals(t.getString("block"))) return false;
+            var side=Direction.from3DDataValue(t.getInt("side"));
+            var pt=b.getCenter().add(Vec3.atLowerCornerOf(side.getNormal()).scale(.51));
+            l.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.EGG)),
+                    pt.x,pt.y,pt.z,3,.11,.13,.11,.01);
+            return true;
+        }
         if (k.equals("bones")) return !end && name(s).equals(t.getString("block"));
         if (k.equals("orchard")) return !FarmPerks.orchard() || OrchardWork.tick(l, b, t);
         if(k.equals(FieldClamp.SITE)){

@@ -61,7 +61,7 @@ public final class TrickPerks {
     static final double FLEE = 48;
     static final float BRIM_HARM = 2F, TIP_HARM = 4F;
     private static final String BRIM_TAG = "exile_brim";
-    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PACK_CRATES =
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PACK_CRATES =
             BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "pack_wood_crates")),
             FRUIT_CRATES = BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "fruit_wood_crates"));
 

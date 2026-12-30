@@ -184,7 +184,8 @@ public final class GuardWatch {
             if (s.band() == Heat.Band.CLEAN && !hunted) continue;
             WatchRules.Response r = WatchRules.response(s.band(), hunted, Watch.looksAway(level, townId, guard.getUUID(), who));
             if (r.ordinal() <= bestResponse.ordinal()) continue;
-            if (!Watch.called(townId, who, now) && !ExileServices.sight().sees(guard, p)) continue;
+            if (!Watch.called(townId, who, now) && (com.cybersicilian.exile_core.skills.LieLowPerks.clinging(p)
+                    || !ExileServices.sight().sees(guard, p))) continue;
             best = p;
             bestResponse = r;
         }

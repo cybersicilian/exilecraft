@@ -52,6 +52,7 @@ public final class AlongsidePerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, AlongsidePerks::onHarm);
         NeoForge.EVENT_BUS.addListener(AlongsidePerks::onCraft);
+        NeoForge.EVENT_BUS.addListener(AlongsidePerks::watch);
         NeoForge.EVENT_BUS.addListener(AlongsidePerks::onTick);
         NeoForge.EVENT_BUS.addListener(AlongsidePerks::onToss);
     }
@@ -75,16 +76,20 @@ public final class AlongsidePerks {
             e.setCanceled(true);
             return;
         }
-        if (!(hurt instanceof ServerPlayer mate) || !(by instanceof LivingEntity foe) || foe instanceof ServerPlayer) return;
-        for (ServerPlayer w : mate.serverLevel().getEntitiesOfClass(ServerPlayer.class, mate.getBoundingBox().inflate(WATCH_REACH),
-                w -> w != mate && Fellows.sameParty(w, mate) && ExileSkills.has(w, WATCH_YOUR_BACK) && NicheActs.real(w))) {
-            foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW, 0, false, false), w);
-            return;
-        }
+    }
+
+    private static void watch(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getNewDamage()<=0 || !(e.getEntity() instanceof ServerPlayer mate)
+                || !(e.getSource().getEntity() instanceof LivingEntity foe) || foe==mate || foe.isAlliedTo(mate)
+                || foe instanceof ServerPlayer other && Fellows.sameParty(mate,other)) return;
+        for (var w:Fellows.partyNear(mate,mate.position(),WATCH_REACH))
+            if (w!=mate && w!=foe && ExileSkills.has(w,WATCH_YOUR_BACK) && NicheActs.real(w))
+                com.cybersicilian.exile_core.net.PrivateGlow.flash(w,foe,GLOW);
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive()) return;
+        com.cybersicilian.exile_core.net.PrivateGlow.tick(p);
         if (p.tickCount % 20 == 0) nap(p);
         if (ExileSkills.has(p, FLYING_V) && GlidePerks.gliding(p) && NicheActs.real(p)) flyingV(p);
     }

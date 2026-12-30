@@ -102,10 +102,14 @@ final class FieldObjects {
                 c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s), c -> step(c));
         add("property.inventory", "your house", "List furnishings in the Ledger.",
                 c -> Houses.inHome(c.p,c.b), c -> inventory(c));
-        add("reading.flick_through", "a book", "Read its first page.",
-                c -> book(c.h), c -> readBook(c,c.h));
-        add("reading.read_upside_down", "a reader", "Read what they hold.",
-                c -> c.living!=null && book(c.living.getMainHandItem()), c -> readBook(c,c.living.getMainHandItem()));
+        add("vandalism.kick_over", "a pot, sign or lantern", "Kick over the block in front of you.",
+                c -> c.block && c.p.onGround() && c.p.distanceToSqr(c.b.getCenter())<=6.25 && StancePerks.kickable(c.s),
+                c -> StancePerks.kickOver(c.p,c.l,c.b));
+        add("reading.flick_through", "a book", "Skim the opening, middle and end.",
+                c -> book(c.h), c -> readBook(c,c.h,true));
+        add("reading.read_upside_down", "a nearby reader", "Read a book or paper held across the table.",
+                c -> c.living!=null && c.p.hasLineOfSight(c.living) && !reading(c.living).isEmpty(),
+                c -> c.p.hasLineOfSight(c.living) && readBook(c,reading(c.living),false));
         add("smuggling.false_bottom", "a barrel or crate and off-hand planks", "Fit a private compartment. Use empty-handed to retrieve.",
                 c -> c.edit() && c.at(".*(barrel|crate)") && !Locks.keepsOut(c.l,c.b,c.p), c -> bottom(c));
         add("tidying.sweep", "a broom or brush", "Sweep loose items into one place.",
@@ -261,12 +265,44 @@ final class FieldObjects {
         return FieldWays.note(c,String.join(", ",furniture.entrySet().stream().limit(24).map(e->e.getKey()+" × "+e.getValue()).toList()));
     }
     static boolean book(ItemStack s) { return s.has(DataComponents.WRITTEN_BOOK_CONTENT) || s.has(DataComponents.WRITABLE_BOOK_CONTENT) || s.is(Items.PAPER); }
-    static boolean readBook(PerkAction c,ItemStack s) {
-        var book=s.get(DataComponents.WRITTEN_BOOK_CONTENT);
-        var draft=s.get(DataComponents.WRITABLE_BOOK_CONTENT);
-        if(book!=null && !book.pages().isEmpty()) Cue.read(c.p,List.of(book.pages().getFirst().get(c.p.isTextFilteringEnabled())));
-        else if(draft!=null && !draft.pages().isEmpty()) return c.say(draft.pages().getFirst().get(c.p.isTextFilteringEnabled()));
-        else return c.say(label(s));
+    private static ItemStack reading(LivingEntity reader) {
+        if (book(reader.getMainHandItem())) return reader.getMainHandItem();
+        return book(reader.getOffhandItem()) ? reader.getOffhandItem() : ItemStack.EMPTY;
+    }
+
+    static List<String> excerpts(List<String> pages) {
+        var plain = pages.stream().map(String::strip).filter(t -> !t.isEmpty()).toList();
+        if (plain.isEmpty()) return List.of();
+        var lines = new LinkedHashSet<String>();
+        for (int i : new int[]{0, plain.size()/2, plain.size()-1}) {
+            String part = plain.get(i).replaceAll("\\s+", " ");
+            int count = part.codePointCount(0,part.length());
+            if (count>120) part = part.substring(0,part.offsetByCodePoints(0,120))+"…";
+            lines.add(part);
+        }
+        return List.copyOf(lines);
+    }
+
+    static boolean readBook(PerkAction c,ItemStack s,boolean skim) {
+        if (!book(s) || marked(s,"seal") && !mayStrip(c.p,s)) return false;
+        var written = s.get(DataComponents.WRITTEN_BOOK_CONTENT);
+        var draft = s.get(DataComponents.WRITABLE_BOOK_CONTENT);
+        boolean filter = c.p.isTextFilteringEnabled();
+        var pages = new ArrayList<String>();
+        if (written!=null) for(var page:written.pages()) pages.add(page.get(filter).getString());
+        else if (draft!=null) for(var page:draft.pages()) pages.add(page.get(filter));
+        var lore=s.get(DataComponents.LORE);
+        if (lore!=null) for(var line:lore.lines()) pages.add(line.getString());
+        var lines=new ArrayList<Component>();
+        lines.add(Component.literal(label(s)));
+        if (written!=null && !written.author().isBlank()) lines.add(Component.literal(written.author()));
+        if (skim) for(var sample:excerpts(pages)) lines.add(Component.literal(sample));
+        else {
+            // The shared reading window holds 64 rows. Keep all 100 book pages and strip click actions.
+            for(int i=0;i<pages.size() && lines.size()<64;i+=2)
+                lines.add(Component.literal(pages.get(i)+(i+1<pages.size()?"\n\n"+pages.get(i+1):"")));
+        }
+        Cue.read(c.p,lines);
         return true;
     }
     static boolean sweep(PerkAction c) {

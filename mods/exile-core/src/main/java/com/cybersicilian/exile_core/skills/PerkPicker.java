@@ -24,6 +24,7 @@ final class PerkPicker extends Screen {
         if (mc.level == null || mc.options.hideGui || mc.player == null) return;
         if (mc.player.isCrouching()) signal(e, "Cairn", "▲", 0xcc594221);
         signal(e, "Charge", "!", 0xcc9a1919);
+        for (String key:pins.keySet()) if (key.startsWith("Tag·")) signal(e,key,"◆",0xcc733040);
     }
 
     private static void signal(net.neoforged.neoforge.client.event.RenderLevelStageEvent e,
@@ -47,6 +48,7 @@ final class PerkPicker extends Screen {
     }
 
     static void register(net.neoforged.bus.api.IEventBus bus) {
+        ThunderCount.register();
         bus.addListener(CampRenderer::register);
         NeoForge.EVENT_BUS.addListener(PerkPicker::flag);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
@@ -219,8 +221,8 @@ final class PerkPicker extends Screen {
         if(rows.getFirst().equals("#pins")) {
             pins.clear();
             for(String row:rows.subList(1,rows.size())) {
-                var parts=row.split(" ");
-                pins.put(parts[0],net.minecraft.core.BlockPos.of(Long.parseLong(parts[1])));
+                int split=row.lastIndexOf(' ');
+                pins.put(row.substring(0,split),net.minecraft.core.BlockPos.of(Long.parseLong(row.substring(split+1))));
             }
             return;
         }

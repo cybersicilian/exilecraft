@@ -66,7 +66,7 @@ public final class WeatherAndSensePerks {
             SNIFF_POWDER = "bomb_squad.sniff_powder", DOWSE = "hydrology.dowse", READ_THE_SMOKE = "firemaking.read_the_smoke";
 
     /** Smell Rain: how far ahead rain is smelled (two minutes). Count the Seconds: how far a strike is judged. */
-    static final int RAIN_AHEAD = 2400, STRIKE_REACH = 192, STRIKE_MARK = 64;
+    static final int RAIN_AHEAD = 2400, STRIKE_REACH = 192;
     /** One Eye Open: how near a hostile wakes you. Soul Sight: how far it shows and below what share of health. */
     static final double WAKE_REACH = 8, SOUL_REACH = 24, NEAR_DEATH = 0.25;
     /** Dark Eyes: the light at or under which the eyes open, and how long each opening lasts (over vanilla's flicker). */
@@ -135,23 +135,31 @@ public final class WeatherAndSensePerks {
     private static void smellRain(ServerPlayer p, ServerLevel level) {
         if (!level.canSeeSky(p.blockPosition().above())) return;
         Forecast.Outlook sky = Sky.outlook(level, p.blockPosition());
-        if (sky.raining() || sky.next() == Forecast.Change.NONE || sky.inTicks() > RAIN_AHEAD) return;
+        if (!incoming(sky) || level.getBiome(p.blockPosition()).value().getPrecipitationAt(p.blockPosition())
+                !=net.minecraft.world.level.biome.Biome.Precipitation.RAIN) return;
         long comes = level.getGameTime() + sky.inTicks();
-        if (Math.abs(PerkAction.state(p).getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
+        if (PerkAction.state(p).contains(RAIN_SMELLED)
+                && Math.abs(PerkAction.state(p).getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
         PerkAction.state(p).putLong(RAIN_SMELLED, comes);
         p.playNotifySound(SoundEvents.WEATHER_RAIN, SoundSource.WEATHER, 0.12f, 1.4f);
         level.sendParticles(p, ParticleTypes.DRIPPING_WATER, false, p.getX(), p.getY() + 2.5, p.getZ(), 6, 1.2, 0.3, 1.2, 0.0);
         ExileXp.awardFirst(p, Skill.named("storm_chasing"), 3.0, "smell_rain");
     }
 
-    /** Count the Seconds: each fresh strike is judged by everyone near who holds the perk. */
+    static boolean incoming(Forecast.Outlook sky) {
+        return !sky.raining() && sky.inTicks()>0 && sky.inTicks()<=RAIN_AHEAD &&
+                (sky.next()==Forecast.Change.RAIN || sky.next()==Forecast.Change.STORM);
+    }
+
+    /** Vanilla distance-delayed local sounds travel forty blocks per second. */
+    static int travel(double distance) { return Math.max(1,(int)Math.round(distance/2)); }
+
+    /** The private client timer starts on the bolt sound, never on a disk load. */
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof LightningBolt bolt) || !(e.getLevel() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
             double far = p.distanceTo(bolt);
             if (far > STRIKE_REACH || !NicheActs.real(p) || !ExileSkills.has(p, COUNT_THE_SECONDS)) continue;
-            Cue.glance(p, Cue.hands(p), Cue.Gauge.TIME, far / STRIKE_REACH);
-            if (far <= STRIKE_MARK) Cue.mark(p, bolt.blockPosition());
             ExileXp.awardFirst(p, Skill.named("storm_chasing"), 3.0, "count_the_seconds");
         }
     }

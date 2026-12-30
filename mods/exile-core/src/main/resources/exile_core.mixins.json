@@ -18,6 +18,7 @@
     "QuietLooseMixin",
     "SpellImpactAccess",
     "IllagerCastAccess",
+    "PatrolAccess",
     "LineArrowMixin",
     "SmokeCoverMixin",
     "BookcaseOcclusionMixin",

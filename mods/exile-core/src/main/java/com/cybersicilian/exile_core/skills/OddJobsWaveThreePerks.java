@@ -48,7 +48,7 @@ import org.joml.Vector3f;
  * <ul>
  *   <li><b>Firemaking — Firebreak</b> ({@code firemaking.firebreak}): smother nearby flames with a shovel.</li>
  *   <li><b>Spelunking — Glow Smear</b> ({@code spelunking.glow_smear}): sneak-use glow lichen on cave rock to smear a
- *       lasting trail mark without spending the lichen.</li>
+ *       lasting trail mark using one lichen.</li>
  *   <li><b>Hugging — Don't Let Go</b> ({@code hugging.don_t_let_go}): a friend standing safely within 4 blocks catches
  *       you when you fall, cancelling fall damage.</li>
  *   <li><b>Licking — Acquired Taste</b> ({@code licking.acquired_taste}): sneak-use a mob drop to study its creature
@@ -159,39 +159,25 @@ public final class OddJobsWaveThreePerks {
             }
         }
 
-        // 1. Glow Smear: sneak-use glow lichen on rock -> lasting glow trail mark without consuming the lichen
-        if (p.isSecondaryUseActive() && held.is(Items.GLOW_LICHEN) && ExileSkills.has(p, GLOW_SMEAR)) {
-            BlockState hit = level.getBlockState(pos);
-            if (hit.is(BlockTags.BASE_STONE_OVERWORLD) || hit.is(Tags.Blocks.STONES)) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                Cue.mark(p, pos);
-                level.sendParticles(ParticleTypes.GLOW, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                        10, 0.35, 0.35, 0.35, 0.01);
-                level.playSound(null, pos, SoundEvents.GLOW_INK_SAC_USE, SoundSource.BLOCKS, 0.6F, 1.3F);
-                ExileXp.awardFirst(p, Skill.named("spelunking"), 3.0, "glow_smear:" + pos.getY() / 16);
-                return;
-            }
-        }
-
-        // 2. Tag: sneak-use dye on any wall -> paints a team waypoint mark visible to nearby party members
-        if (p.isSecondaryUseActive() && held.getItem() instanceof DyeItem dye && ExileSkills.has(p, TAG)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            int rgb = dye.getDyeColor().getTextureDiffuseColor();
-            DustParticleOptions paint = new DustParticleOptions(
-                    new Vector3f(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f), 1.4f);
-            level.sendParticles(paint, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 16, 0.4, 0.4, 0.4, 0.01);
-            Cue.mark(p, pos);
-            for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(24.0),
-                    a -> a != p && a.isAlive())) {
-                Cue.mark(ally, pos);
-            }
-            level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 0.7F, 1.1F);
-            ExileXp.awardFirst(p, Skill.named("vandalism"), 3.0, "tag:" + dye.getDyeColor().getName());
-            return;
-        }
-
+        if (!p.isSecondaryUseActive() || e.getFace()==null || !e.getFace().getAxis().isHorizontal()
+                || !level.getBlockState(pos).isFaceSturdy(level,pos,e.getFace()) || !BuilderPlans.mayEdit(p,pos)) return;
+        if (held.is(Items.GLOW_LICHEN) && ExileSkills.has(p,GLOW_SMEAR)) {
+            var at=pos.relative(e.getFace());
+            if (!BuilderPlans.mayEdit(p,at) || !level.isEmptyBlock(at)) return;
+            var lichen=Blocks.GLOW_LICHEN.defaultBlockState().setValue(
+                    net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(e.getFace().getOpposite()),true);
+            if (!lichen.canSurvive(level,at) || !level.setBlockAndUpdate(at,lichen)) return;
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            Cue.mark(p,at);
+            ExileXp.awardFirst(p,Skill.named("spelunking"),3,"smear:"+at.asLong());
+        } else if (held.getItem() instanceof DyeItem dye && ExileSkills.has(p,TAG)) {
+            if (!FieldWays.partyMark(p,pos,dye.getDyeColor().getName(),true)) return;
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            Cue.mark(p,pos);
+            ExileXp.awardFirst(p,Skill.named("vandalism"),3,"tag:"+dye.getDyeColor().getName());
+        } else return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     /** Acquired Taste (sneak-lick mob drop) and Fuse Timing (set burst height). */
@@ -301,20 +287,23 @@ public final class OddJobsWaveThreePerks {
         // 2. Demolition Derby: riding a mount or vehicle at speed smashes fences and glass panes ahead
         if (p.tickCount % 4 == 0 && p.isPassenger() && ExileSkills.has(p, DEMOLITION_DERBY)) {
             Entity vehicle = p.getVehicle();
-            if (vehicle != null && vehicle.getDeltaMovement().horizontalDistanceSqr() > 0.04) {
+            if (vehicle != null && (vehicle.getControllingPassenger()==p
+                    || vehicle instanceof net.minecraft.world.entity.vehicle.AbstractMinecart && vehicle.getFirstPassenger()==p)
+                    && vehicle.getDeltaMovement().horizontalDistanceSqr() > 0.04) {
                 Vec3 look = vehicle.getDeltaMovement().multiply(1, 0, 1).normalize();
                 BlockPos ahead = BlockPos.containing(vehicle.position().add(look.scale(1.2)).add(0, 0.5, 0));
                 ServerLevel level = p.serverLevel();
                 BlockState state = level.getBlockState(ahead);
-                if (isSmashable(state)) {
-                    level.destroyBlock(ahead, true, p);
+                if (isSmashable(state) && BuilderPlans.mayEdit(p,ahead)) {
+                    p.gameMode.destroyBlock(ahead);
                 }
             }
         }
     }
 
     static boolean isSmashable(BlockState state) {
-        return state.is(BlockTags.FENCES) || state.is(BlockTags.FENCE_GATES) || state.is(Tags.Blocks.GLASS_PANES);
+        return state.is(BlockTags.FENCES) || state.is(BlockTags.FENCE_GATES) || state.is(TrickPerks.PACK_CRATES)
+                || state.is(TrickPerks.FRUIT_CRATES) || state.is(Tags.Blocks.GLASS_PANES);
     }
 
     /**

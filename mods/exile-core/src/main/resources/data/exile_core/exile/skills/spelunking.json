@@ -76,7 +76,7 @@
           "text": "rub glow lichen on a wall as a lasting trail mark",
           "level": 15,
           "needs": "glow lichen",
-          "how": "Rub glow lichen on a wall to leave a lasting trail mark."
+          "how": "Crouch-use glow lichen on a wall to plant a lasting trail mark."
         },
         {
           "id": "cave_ears",
@@ -92,7 +92,7 @@
           "text": "strike pointed dripstone and it falls where you look",
           "level": 40,
           "needs": "pointed dripstone",
-          "how": "Strike pointed dripstone and it falls where you look."
+          "how": "Strike hanging dripstone, then quickly look where you want it to land."
         },
         {
           "id": "cave_in",

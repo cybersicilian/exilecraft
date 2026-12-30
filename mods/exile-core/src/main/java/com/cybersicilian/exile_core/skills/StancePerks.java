@@ -169,14 +169,16 @@ public final class StancePerks {
     }
 
     /** Kick Over: a pot, a standing lantern or a standing sign in your path goes over and breaks. */
-    private static void kickOver(ServerPlayer p, ServerLevel level, BlockPos pos) {
+    static boolean kickable(BlockState state) {
+        return state.getBlock() instanceof FlowerPotBlock || state.getBlock() instanceof LanternBlock
+                || state.is(BlockTags.SIGNS);
+    }
+
+    static boolean kickOver(ServerPlayer p, ServerLevel level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
-        boolean pot = s.getBlock() instanceof FlowerPotBlock;
-        boolean lantern = s.getBlock() instanceof LanternBlock && !s.getValue(LanternBlock.HANGING);
-        if (!pot && !lantern && !s.is(BlockTags.STANDING_SIGNS)) return;
-        if (!level.mayInteract(p, pos)) return;
-        level.destroyBlock(pos, true, p);
+        if (!kickable(s) || !BuilderPlans.mayEdit(p,pos) || !p.gameMode.destroyBlock(pos)) return false;
         ExileXp.awardFirst(p, Skill.named("vandalism"), 3.0, "kick_over:" + pos.asLong());
+        return true;
     }
 
     /** Slam the Door: the open wooden door you just ran through shuts with a bang. */

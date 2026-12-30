@@ -116,7 +116,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-30 · #1821 #3838** · 150 reviews open. Compare revised descriptions to 693596cd9. Pair-test watch, raids, fireworks, Wither, graves, traps, camps, Create, AE2, stalls and carriers.
+**2026-12-30 · #1821 #3838** · 131 reviews open. Compare 693596cd9 and pair-test #3838 P01.
 
 **2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
 
@@ -478,17 +478,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- 2026-12-29 · #3833, #3828 — Drafts reserve land only. Survey again on commissioning. A forecast spends no stock. Council action needs a fresh signature. Keep local town management available without a recorded history.
-
-- 2026-12-29 · #3830 — Keep the Wooden Peg as the dowel. Credit the finished part regardless of production method so a machine can replace a hand step without stalling the Ledger.
-
-- #3821 · A shared mount drives aiming and drawing. Only observed changes latch a control. Viewer knowledge travels separately.
-
-- **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data. Keep donor IDs server-side and gate payment on an exact jar match. Extra organs leave native anatomy intact.
-
-- 2026-12-29 · Emporium prices belong to a character and visit. Review uses the same script as the tag. Always issue a plain receipt after settlement. Meatboy can excise flaws but never restore forfeited boons. The House shares Rhev’s existing species.
-
-- #3813 · Keep seeds until successful creation. Filter fixed grants before the limit and explain optional conflicts. Keep existing holdings and Silver Tongue with Notorious. Reading supports defer first lessons without altering text or spending credit.
+- [December 29 decisions](docs/handoff/decisions-2026-12-29-pm.md).
 
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 

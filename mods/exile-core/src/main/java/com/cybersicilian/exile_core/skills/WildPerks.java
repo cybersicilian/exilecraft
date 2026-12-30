@@ -37,7 +37,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Weather, water, wolves and wreckage (#2421):
  * <ul>
  *   <li><b>Storm Chasing's Eye of the Storm</b>: lightning nobody called never lands within 8 blocks of you.</li>
- *   <li><b>Storm Chasing's Static</b>: in a thunderstorm under the sky, your blows stagger (slowed, shoved back).</li>
+ *   <li><b>Storm Chasing's Static</b>: in a thunderstorm, your blows stagger (slowed, shoved back).</li>
  *   <li><b>Swimming's Gills</b>: a drink of water lets you breathe underwater for a minute.</li>
  *   <li><b>Werewolf's Wolf Kin</b>: wild wolves never turn on you.</li>
  *   <li><b>Werewolf's Hamstring</b>: a bite from behind leaves a foe limping for five seconds.</li>
@@ -79,7 +79,7 @@ public final class WildPerks {
         if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
         LivingEntity foe = e.getEntity();
         if (foe.getType().is(Tags.EntityTypes.BOSSES)) return;
-        if (ExileSkills.has(p, STATIC) && p.level().canSeeSky(p.blockPosition()) && Sky.thunderingNear(p.level(), p.blockPosition())) {
+        if (e.getNewDamage()>0 && ExileSkills.has(p, STATIC) && Sky.thunderingNear(p.level(), p.blockPosition())) {
             CombatBalance.stagger(foe, 30, 2, 0);
             foe.knockback(0.6, p.getX() - foe.getX(), p.getZ() - foe.getZ());
             p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, foe.getX(), foe.getY(0.6), foe.getZ(), 8, 0.3, 0.3, 0.3, 0.1);

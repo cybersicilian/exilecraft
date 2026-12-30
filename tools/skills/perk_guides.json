@@ -3931,7 +3931,7 @@
  },
  "snowball_fights.ice_core": {
   "needs": "a snowball and ice",
-  "how": "Pack ice into a snowball; it slows the friend it hits."
+  "how": "Throw a snowball with ice in your off hand. Each throw uses one ice block."
  },
  "snowball_fights.snowman_decoy": {
   "needs": "snow blocks",
@@ -4007,11 +4007,11 @@
  },
  "spelunking.glow_smear": {
   "needs": "glow lichen",
-  "how": "Rub glow lichen on a wall to leave a lasting trail mark."
+  "how": "Crouch-use glow lichen on a wall to plant a lasting trail mark."
  },
  "spelunking.stalactite_drop": {
   "needs": "pointed dripstone",
-  "how": "Strike pointed dripstone and it falls where you look."
+  "how": "Strike hanging dripstone, then quickly look where you want it to land."
  },
  "sprinting.barge": {
   "needs": "",
@@ -4091,7 +4091,7 @@
  },
  "storm_chasing.thunderclap": {
   "needs": "",
-  "how": "Once a storm, call a strike down on the block you look at."
+  "how": "Under open sky, crouch-use an empty hand toward a block up to 64 blocks away. Once per storm."
  },
  "summoning.baton_mark": {
   "needs": "a whip",
@@ -4577,8 +4577,8 @@
   "how": "Works by itself: a mount or cart you drive smashes crates and fences."
  },
  "vandalism.tag": {
-  "needs": "paint",
-  "how": "Paint a mark on any wall that only your group sees, as a waypoint."
+  "needs": "dye and a party",
+  "how": "Crouch-use dye on a wall to set a waypoint only your party can see."
  },
  "vandalism.tip_over": {
   "needs": "a bookshelf, barrel or crate",
@@ -6046,11 +6046,11 @@
  },
  "reading.flick_through": {
   "needs": "a book",
-  "how": "Alt + Use · Read its first page."
+  "how": "Alt + Use · Skim the opening, middle and end."
  },
  "reading.read_upside_down": {
-  "needs": "a reader",
-  "how": "Alt + Use · Read what they hold."
+  "needs": "a nearby reader",
+  "how": "Alt + Use · Read a book or paper held across the table."
  },
  "recovery.splint": {
   "needs": "stick and off-hand string",
@@ -6478,11 +6478,11 @@
  },
  "storm_chasing.smell_rain": {
   "needs": "",
-  "how": "Nothing; you smell it."
+  "how": "Stand outside to hear the first drops before the rain arrives."
  },
  "storm_chasing.count_the_seconds": {
   "needs": "",
-  "how": "Watch a strike."
+  "how": "Watch a flash. When the thunder reaches you, read the time and distance."
  },
  "tax_evasion.not_in": {
   "needs": "shelter and a closed door",
@@ -6509,12 +6509,12 @@
   "how": "Alt + Use · Protect the grave."
  },
  "vandalism.kick_over": {
-  "needs": "",
-  "how": "Sprint into it."
+  "needs": "a pot, sign or lantern",
+  "how": "Alt + Use · Kick over the block in front of you."
  },
  "vandalism.egg_the_door": {
   "needs": "an egg",
-  "how": "Throw an egg at a door."
+  "how": "Throw an egg at a claimed door. Its owner can crouch-use an empty hand on the stain to clean it."
  },
  "overachiever.gold_star": {
   "needs": "an item made at mastery",
@@ -6529,7 +6529,7 @@
   "how": "Alt + Use · See which party members are away."
  },
  "social.rendezvous": {
-  "needs": "",
-  "how": "Alt + Use · Mark a meeting place on party maps."
+  "needs": "a named item and a party",
+  "how": "Alt + Use · Use the name in your hand for a meeting place on party maps."
  }
 }

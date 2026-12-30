@@ -26,7 +26,36 @@ public final class PrivateGlow {
     private static final byte GLOWING = 1 << 6;
     private static final Map<UUID, Set<Integer>> LIT = new HashMap<>();
 
+    private record Flash(UUID viewer,UUID entity,int id,long until) {}
+    private static final Map<ServerPlayer,Map<UUID,Flash>> FLASHES = new java.util.WeakHashMap<>();
     private PrivateGlow() {}
+
+    /** Temporary highlights can overlap Soulsight and scent without changing shared effect flags. */
+    public static synchronized void flash(ServerPlayer viewer,Entity subject,int ticks) {
+        if (subject.level()!=viewer.level() || !subject.isAlive()) return;
+        var owner=com.cybersicilian.exile_core.character.Characters.id(viewer);
+        FLASHES.computeIfAbsent(viewer,k->new HashMap<>()).put(subject.getUUID(),
+                new Flash(owner,subject.getUUID(),subject.getId(),viewer.level().getGameTime()+ticks));
+        send(viewer,subject,(byte)(flags(subject)|GLOWING));
+    }
+
+    public static synchronized void tick(ServerPlayer viewer) {
+        if (FLASHES.isEmpty()) return;
+        var current=FLASHES.get(viewer);
+        if (current==null) return;
+        current.values().removeIf(f -> {
+            var e=viewer.serverLevel().getEntity(f.id());
+            if (e==null || !e.getUUID().equals(f.entity())) return true;
+            if (!e.isAlive() || viewer.level().getGameTime()>=f.until()
+                    || !com.cybersicilian.exile_core.character.Characters.is(viewer,f.viewer())) {
+                if (!LIT.getOrDefault(viewer.getUUID(),Set.of()).contains(f.id())) send(viewer,e,flags(e));
+                return true;
+            }
+            if (viewer.tickCount%10==0) send(viewer,e,(byte)(flags(e)|GLOWING));
+            return false;
+        });
+        if (current.isEmpty()) FLASHES.remove(viewer);
+    }
 
     /** Outlines {@code lit} for {@code viewer} alone, and un-outlines what it lit last time and isn't in {@code lit}. */
     public static synchronized void show(ServerPlayer viewer, Collection<? extends Entity> lit) {
@@ -57,7 +86,7 @@ public final class PrivateGlow {
         for (int id : before) {
             if (keep.contains(id)) continue;
             Entity e = viewer.serverLevel().getEntity(id);
-            if (e != null) send(viewer, e, flags(e));
+            if (e != null && !FLASHES.getOrDefault(viewer,Map.of()).containsKey(e.getUUID())) send(viewer, e, flags(e));
         }
     }
 

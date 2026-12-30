@@ -326,10 +326,24 @@ public final class FieldSociety {
         if(e.getProjectile() instanceof ThrownEgg egg && egg.getOwner() instanceof ServerPlayer p && has(p,"vandalism.egg_the_door")
                 && e.getRayTraceResult() instanceof BlockHitResult hit && p.level().getBlockState(hit.getBlockPos()).is(BlockTags.DOORS)) {
             var pos=hit.getBlockPos();
-            var frame=new net.minecraft.world.entity.decoration.ItemFrame(p.level(),pos.relative(hit.getDirection()),hit.getDirection());
-            if(hit.getDirection().getAxis().isHorizontal() && frame.survives()) {
-                frame.setInvisible(true); frame.setItem(new ItemStack(Items.EGG)); p.level().addFreshEntity(frame);
-            }
+            var level=p.serverLevel();
+            if (e.isCanceled() || !hit.getDirection().getAxis().isHorizontal() || !level.mayInteract(p,pos)) return;
+            var owner=com.cybersicilian.exile_core.api.ExileServices.crimes().ownerOf(level,pos)
+                    .or(() -> com.cybersicilian.exile_core.lockpick.Locks.at(level,pos)
+                            .filter(lock -> lock.player()).map(lock -> lock.owner()));
+            var marks=FieldMarks.get(level);
+            if (owner.isEmpty() || marks.sites.size()>=4096 || marks.sites.containsKey(pos.asLong())) return;
+            var stain=new CompoundTag();
+            stain.putString("kind","egg");
+            stain.putLong("pos",pos.asLong());
+            stain.putLong("end",Long.MAX_VALUE);
+            stain.putUUID("owner",owner.get());
+            stain.putString("block",name(level.getBlockState(pos)));
+            stain.putInt("side",hit.getDirection().get3DDataValue());
+            marks.sites.put(pos.asLong(),stain);
+            marks.setDirty();
+            e.setCanceled(true);
+            egg.discard();
         }
     }
     public static boolean invited(ServerPlayer p, BlockPos pos, com.cybersicilian.exile_core.lockpick.LockRecord lock) {

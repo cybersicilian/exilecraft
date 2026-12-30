@@ -48,9 +48,13 @@ public final class LieLowPerks {
     /** Cling: a fresh mark on a sneaking player against a wall doesn't take. */
     private static void onTarget(LivingChangeTargetEvent e) {
         if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m) || m.getTarget() == p
-                || m.getLastHurtByMob() == p || !p.isShiftKeyDown() || !NicheActs.real(p) || !againstWall(p)
-                || !ExileSkills.has(p, CLING)) return;
+                || m.getLastHurtByMob() == p || !(m instanceof net.minecraft.world.entity.monster.PatrollingMonster patrol)
+                || !((com.cybersicilian.exile_core.mixin.PatrolAccess)patrol).exile$isPatrolling() || !clinging(p)) return;
         e.setCanceled(true);
+    }
+
+    public static boolean clinging(ServerPlayer p) {
+        return p.isShiftKeyDown() && NicheActs.real(p) && ExileSkills.has(p,CLING) && againstWall(p);
     }
 
     private static boolean againstWall(ServerPlayer p) {
@@ -58,7 +62,7 @@ public final class LieLowPerks {
         BlockPos at = p.blockPosition();
         for (Direction d : Direction.Plane.HORIZONTAL) {
             BlockPos side = at.relative(d);
-            if (level.getBlockState(side).isCollisionShapeFullBlock(level, side)
+            if (level.hasChunkAt(side) && level.getBlockState(side).isCollisionShapeFullBlock(level, side)
                     && level.getBlockState(side.above()).isCollisionShapeFullBlock(level, side.above())) return true;
         }
         return false;

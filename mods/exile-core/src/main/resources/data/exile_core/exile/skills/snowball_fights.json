@@ -63,7 +63,7 @@
           "text": "a snowball with ice in it slows the friend it hits",
           "level": 15,
           "needs": "a snowball and ice",
-          "how": "Pack ice into a snowball; it slows the friend it hits."
+          "how": "Throw a snowball with ice in your off hand. Each throw uses one ice block."
         },
         {
           "id": "down_the_collar",

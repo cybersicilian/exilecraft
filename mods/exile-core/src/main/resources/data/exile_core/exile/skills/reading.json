@@ -46,15 +46,15 @@
           "text": "flick through a book and learn what it is about without reading it",
           "level": 5,
           "needs": "a book",
-          "how": "Alt + Use · Read its first page."
+          "how": "Alt + Use · Skim the opening, middle and end."
         },
         {
           "id": "read_upside_down",
           "name": "Read Upside Down",
           "text": "read a book or paper that someone else is holding, from across the table",
           "level": 10,
-          "needs": "a reader",
-          "how": "Alt + Use · Read what they hold."
+          "needs": "a nearby reader",
+          "how": "Alt + Use · Read a book or paper held across the table."
         },
         {
           "id": "bookmark",

@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.Iterator;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,8 +40,6 @@ public final class WaterPerks {
     static final double POP_REACH = 4, POP_RISE = 0.3, TREMOR_RANGE = 32, BIG = 2;
     private static final net.minecraft.resources.ResourceLocation WATER_SWING_MOD =
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "water_fight_swing");
-    private static final net.minecraft.resources.ResourceLocation WATER_MINE_MOD =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "water_fight_mine");
 
     /** Undertow: who is held under, and until what game time. */
     private static final Map<LivingEntity, Long> HELD = new WeakHashMap<>();
@@ -89,7 +90,8 @@ public final class WaterPerks {
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (!NicheActs.real(p)) { syncWaterFight(p,false); return; }
         boolean wet = p.isInWater();
         if (wet && p.getDeltaMovement().y<0 && treading(p)) {
             Vec3 v=p.getDeltaMovement();
@@ -104,26 +106,39 @@ public final class WaterPerks {
         syncWaterFight(p, wet && ExileSkills.has(p, WATER_FIGHT));
     }
 
-    /** Water Fight: removes water drag on weapon swings and underwater breaks while submerged. */
+    /** Keep the unencumbered hand speed in water. Copy only the held weapon's penalties
+     * in reverse, leaving haste, wounds, training and equipment on other slots alone. */
     static void syncWaterFight(ServerPlayer p, boolean active) {
-        var atk = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
-        if (atk != null) {
-            if (active && !atk.hasModifier(WATER_SWING_MOD)) {
-                atk.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                        WATER_SWING_MOD, 0.35, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-            } else if (!active && atk.hasModifier(WATER_SWING_MOD)) {
-                atk.removeModifier(WATER_SWING_MOD);
+        var speed=net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED;
+        var atk=p.getAttribute(speed);
+        if (atk==null) return;
+        if (!active && !atk.hasModifier(WATER_SWING_MOD) && !atk.hasModifier(WATER_BASE) && !atk.hasModifier(WATER_TOTAL)) return;
+        double[] adjustment={0,0,1};
+        if (active) p.getMainHandItem().forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND,(attr,mod)->{
+            if (!attr.equals(speed) || mod.amount()>=0 || !atk.hasModifier(mod.id())) return;
+            switch (mod.operation()) {
+                case ADD_VALUE -> adjustment[0]-=mod.amount();
+                case ADD_MULTIPLIED_BASE -> adjustment[1]-=mod.amount();
+                case ADD_MULTIPLIED_TOTAL -> {
+                    if (mod.amount()>-1) adjustment[2]/=1+mod.amount();
+                }
             }
+        });
+        restore(atk,WATER_SWING_MOD,adjustment[0],AttributeModifier.Operation.ADD_VALUE);
+        restore(atk,WATER_BASE,adjustment[1],AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        restore(atk,WATER_TOTAL,adjustment[2]-1,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    }
+
+    private static final ResourceLocation WATER_BASE=WATER_SWING_MOD.withSuffix("_base");
+    private static final ResourceLocation WATER_TOTAL=WATER_SWING_MOD.withSuffix("_total");
+
+    private static void restore(AttributeInstance attr, ResourceLocation id,double amount,AttributeModifier.Operation op) {
+        var old=attr.getModifier(id);
+        if (old!=null) {
+            if (old.amount()==amount && old.operation()==op) return;
+            attr.removeModifier(id);
         }
-        var sub = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SUBMERGED_MINING_SPEED);
-        if (sub != null) {
-            if (active && !sub.hasModifier(WATER_MINE_MOD)) {
-                sub.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                        WATER_MINE_MOD, 0.8, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
-            } else if (!active && sub.hasModifier(WATER_MINE_MOD)) {
-                sub.removeModifier(WATER_MINE_MOD);
-            }
-        }
+        if (amount!=0) attr.addTransientModifier(new AttributeModifier(id,amount,op));
     }
 
     private static void pop(ServerPlayer p) {
