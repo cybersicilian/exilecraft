@@ -60,17 +60,4 @@ final class ZoneLayer {
     void road(BlockPos a, BlockPos b, int color) {
         mesh.preview(mesh.centre(a.getX(), a.getZ()), mesh.centre(b.getX(), b.getZ()), color);
     }
-
-    void box(BlockPos a, BlockPos b, int color) {
-        int x0 = Math.min(a.getX(), b.getX()), x1 = Math.max(a.getX(), b.getX()) + 1;
-        int z0 = Math.min(a.getZ(), b.getZ()), z1 = Math.max(a.getZ(), b.getZ()) + 1;
-        var nw = corner(x0, z0);
-        var ne = corner(x1, z0);
-        var sw = corner(x0, z1);
-        var se = corner(x1, z1);
-        mesh.preview(nw, ne, color);
-        mesh.preview(ne, se, color);
-        mesh.preview(se, sw, color);
-        mesh.preview(sw, nw, color);
-    }
 }

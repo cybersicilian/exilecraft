@@ -301,13 +301,15 @@ public final class Districts {
         return n < r.length ? r[n] : Integer.toString(n);
     }
 
-    private interface CellVisit {
+    @FunctionalInterface
+    public interface CellVisit {
         void at(int x, int z);
     }
 
-    private static void box(int x0, int z0, int x1, int z1, CellVisit visit) {
-        int ax = Math.min(x0, x1), bx = Math.min(Math.max(x0, x1), ax + MAX_SIDE - 1);
-        int az = Math.min(z0, z1), bz = Math.min(Math.max(z0, z1), az + MAX_SIDE - 1);
-        for (int x = ax; x <= bx; x++) for (int z = az; z <= bz; z++) visit.at(x, z);
+    /** The bounded footprint shared by paint, erase and their read-only previews. */
+    public static void box(int x0, int z0, int x1, int z1, CellVisit visit) {
+        long ax = Math.min(x0, x1), bx = Math.min(Math.max(x0, x1), ax + MAX_SIDE - 1);
+        long az = Math.min(z0, z1), bz = Math.min(Math.max(z0, z1), az + MAX_SIDE - 1);
+        for (long x = ax; x <= bx; x++) for (long z = az; z <= bz; z++) visit.at((int) x, (int) z);
     }
 }

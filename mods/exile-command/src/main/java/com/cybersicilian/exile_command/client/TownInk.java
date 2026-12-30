@@ -40,6 +40,37 @@ final class TownInk {
         g.drawString(f, s, x, y, ink, false);
     }
 
+    /** Keep the cursor and the ground free. Both planning trays use the same narrow status strip. */
+    static void planningHint(GuiGraphics g, Font font, int width, int y, Component message, boolean warn) {
+        planningHint(g, font, width, y, message, warn, false);
+    }
+
+    static void planningHint(GuiGraphics g, Font font, int width, int y, Component message, boolean warn, boolean join) {
+        String text = message.getString();
+        int pad = (warn ? 17 : 5) + (join ? 14 : 0);
+        int w = Math.min(width - 12, font.width(text) + pad + 5);
+        int x = (width - w) / 2;
+        g.fill(x, y, x + w, y + 14, BG);
+        if (warn) cross(g, x + 8, y + 7);
+        if (join) {
+            int left = x + pad - 14;
+            for (int i = 0; i <= 4; i++) {
+                g.fill(left + i, y + 3 + i, left + i + 2, y + 5 + i, GOLD);
+                g.fill(left + i, y + 11 - i, left + i + 2, y + 13 - i, GOLD);
+            }
+            g.fill(left + 5, y + 7, left + 11, y + 9, GOLD);
+        }
+        label(g, font, text, x + pad, y + 3, w - pad - 4, warn ? WARN : INK);
+    }
+
+    static void cross(GuiGraphics g, int x, int y) {
+        g.fill(x - 5, y - 5, x + 6, y + 6, BG);
+        for (int i = -3; i <= 3; i++) {
+            g.fill(x + i, y + i, x + i + 1, y + i + 1, WARN);
+            g.fill(x + i, y - i, x + i + 1, y - i + 1, WARN);
+        }
+    }
+
     static void icon(GuiGraphics g, Item icon, int cx, int cy) {
         g.pose().pushPose();
         g.pose().translate(cx - 6, cy - 6, 0);

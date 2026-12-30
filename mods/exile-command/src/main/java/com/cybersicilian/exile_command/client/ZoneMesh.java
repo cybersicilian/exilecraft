@@ -65,6 +65,19 @@ final class ZoneMesh {
         }
     }
 
+    /** A diagonal hatch in the rejected part of a drag separates it from a paused district. */
+    void hatch(ZoneShape plot) {
+        if (plot.cells().isEmpty()) return;
+        plot.cells().forEach((x, z) -> {
+            if (plot.cells().size() > 4 && ((x + z) & 3) != 0) return;
+            var a = corner(x, z + 1);
+            var b = corner(x + 1, z);
+            if (a == null || b == null || !visible(a, b)) return;
+            line(a, b, -0.95, 0.95, 0.15, 0xB0121419);
+            line(a, b, -0.43, 0.43, 0, 0xCCFFD0AC);
+        });
+    }
+
     private static int alpha(int color, int a) { return a << 24 | color & 0xFFFFFF; }
 
     private boolean visible(Point a, Point b) {
@@ -86,6 +99,9 @@ final class ZoneMesh {
         for (var r : rails) line(r.a, r.b, -2.75, r.focus ? 3.9 : 2.75, 1.05, ZoneMark.INK);
         for (var r : rails) if (!r.focus) stripe(r);
         for (var r : rails) if (r.focus) stripe(r);
+        // A brush is a separate pass over the same terrain. Do not redraw the town beneath it.
+        rails.clear();
+        tiles = edges = 0;
     }
 
     private void stripe(Rail r) {

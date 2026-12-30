@@ -98,7 +98,7 @@ public final class Zoning {
     }
 
     /** A cell may be painted when it lies on the town's land and within the post's range of the commander's eye. */
-    static Districts.Ground ground(Territory land, net.minecraft.world.phys.Vec3 eye, int range) {
+    public static Districts.Ground ground(Territory land, net.minecraft.world.phys.Vec3 eye, int range) {
         double reach = (double) range * range;
         return (x, z) -> land.contains(x + 0.5, z + 0.5) && eye.distanceToSqr(x + 0.5, eye.y, z + 0.5) <= reach;
     }

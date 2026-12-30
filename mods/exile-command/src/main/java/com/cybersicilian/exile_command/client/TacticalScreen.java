@@ -8,8 +8,10 @@ import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
@@ -43,6 +45,20 @@ public final class TacticalScreen extends Screen {
     final boolean planning;
     /** The town's land: orders stop at its edge, which {@link TerritoryLayer} draws. */
     final Territory land;
+    private final Map<BlockPos, Boolean> seenGround = new HashMap<>();
+    @Nullable private Lookout lookout;
+
+    /** A preview uses the same eye and post limits as the current fog. Never the overhead camera. */
+    @Nullable Lookout lookout() { return lookout; }
+
+    /** One block-face test per endpoint and tick even at high frame rates. */
+    boolean seesGround(BlockPos at) {
+        var level = Minecraft.getInstance().level;
+        var view = lookout;
+        return level != null && view != null && seenGround.computeIfAbsent(at.immutable(),
+                p -> level.hasChunkAt(p) && view.reachesBlock(level, p.below()));
+    }
+
     final List<PathfinderMob> inSight = new ArrayList<>();
     final Set<Integer> selected = new LinkedHashSet<>();
     final TacticalInput input = new TacticalInput(this);
@@ -136,19 +152,20 @@ public final class TacticalScreen extends Screen {
         trade.tick();
         townPage.tick();
         stamps.tick();
+        seenGround.clear();
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && mc.player != null) {
-            FogOfWar.tick(mc.level, Lookout.of(mc.level, mc.player, post, range, land));
+            lookout = Lookout.of(mc.level, mc.player, post, range, land);
+            FogOfWar.tick(mc.level, lookout);
             TerritoryLayer.tick(mc.level);
-        }
-        if (ticks++ % 5 == 0) refresh();
+            if (ticks++ % 5 == 0) refresh(lookout);
+        } else lookout = null;
     }
 
     /** Sight from the commander's own eyes, as the server checks it: what is drawn is what can be ordered. */
-    private void refresh() {
+    private void refresh(Lookout look) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        Lookout look = Lookout.of(mc.level, mc.player, post, range, land);
         inSight.clear();
         inSight.addAll(mc.level.getEntitiesOfClass(PathfinderMob.class, new AABB(post).inflate(range),
                 e -> Sight.commandable(e, mc.player) && look.sees(mc.level, e)));
@@ -222,10 +239,7 @@ public final class TacticalScreen extends Screen {
         layers.render(g, font, mouseX, mouseY);
         trade.render(g, font, mouseX, mouseY);
         townPage.render(g, font, mouseX, mouseY);
-        if (!townPage.contains(mouseX, mouseY) && !trade.contains(mouseX, mouseY) && !roster.contains(mouseX, mouseY) && !plans.contains(mouseX, mouseY) && !stamps.contains(mouseX, mouseY) && !stamps.inspecting(mouseX, mouseY) && !districts.contains(mouseX, mouseY) && !prep.contains(mouseX, mouseY)
-                && !card.contains(mouseX, mouseY) && !layers.contains(mouseX, mouseY) && !watch.claimsHover(mouseX, mouseY)) {
-            hover(g, mouseX, mouseY);
-        }
+        if (overGround(mouseX, mouseY)) hover(g, mouseX, mouseY);
         int mark = width - 12, foot = height - 14;   // the keys wait on the mark's hover
         g.drawString(font, "?", mark, foot, 0xFFDDDDDD);
         if (mouseX >= mark - 6 && mouseY >= foot - 6) {
@@ -283,7 +297,16 @@ public final class TacticalScreen extends Screen {
         g.renderComponentTooltip(font, lines, mouseX, mouseY);
     }
 
-    /** Held keys and the screen's edges: arrows or edges pan, Q/E turn, W/S tilt; speeds are per second. */
+    /** A release over a control must not order work on the terrain underneath. */
+    boolean overGround(double x, double y) {
+        return x >= 0 && x < width && y >= 0 && y < height && !(x >= width - 18 && y >= height - 20)
+                && !townPage.contains(x, y) && !trade.contains(x, y) && !roster.contains(x, y)
+                && !plans.contains(x, y) && !stamps.contains(x, y) && !stamps.inspecting(x, y)
+                && !districts.contains(x, y) && !prep.contains(x, y) && !card.contains(x, y)
+                && !layers.contains(x, y) && !watch.claimsHover(x, y);
+    }
+
+    /** Arrows or edges pan, Q/E turn, W/S tilt. Speeds are per second. */
     private void moveByKeys(int mouseX, int mouseY) {
         long now = Util.getMillis();
         float dt = Math.min((now - lastFrame) / 1000F, 0.1F);
@@ -364,7 +387,7 @@ public final class TacticalScreen extends Screen {
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
         if (!townPage.scroll(x, y, scrollY) && !trade.scroll(x, y, scrollY) && !roster.scroll(x, y, scrollY)
-                && !stamps.scroll(x, y, scrollY)) TacticalView.zoom(scrollY > 0 ? 1.25 : 0.8);
+                && !districts.scroll(x, y, scrollY) && !stamps.scroll(x, y, scrollY)) TacticalView.zoom(scrollY > 0 ? 1.25 : 0.8);
         return true;
     }
 

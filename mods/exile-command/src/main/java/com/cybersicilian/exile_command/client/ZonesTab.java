@@ -61,12 +61,8 @@ final class ZonesTab {
         if (editing() || keys && mx == lastX && my == lastY) return paint < 0 ? focus : -1;
         if (row >= 0 && row < rows()) preview = DistrictTray.book().get(row).view().id();
         else if (onMap && my >= TownGrid.TOP && my < screen.height - TableWindow.STRIP) {
-            var hit = screen.input.groundAt(mx, my);
-            if (hit != null) for (var d : DistrictTray.book()) {
-                if (!d.cells().contains(hit.getX(), hit.getZ())) continue;
-                preview = d.view().id();
-                if (!d.kind().crosses()) break;
-            }
+            int plot = DistrictTray.plotAt(screen.input.groundAt(mx, my));
+            if (plot >= 0) preview = DistrictTray.book().get(plot).view().id();
         }
         return preview >= 0 ? preview : index() >= 0 ? focus : -1;
     }
