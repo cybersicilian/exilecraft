@@ -58,7 +58,8 @@ public final class HexWard {
                 || !EnchantingPerks.arcanaBench(p.level().getBlockState(e.getPos()))
                 || !ExileSkills.has(p, HEX_WARD)) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty() || EnchantingPerks.libraryOffer(p, held, p.getOffhandItem())) return;
+        if (held.isEmpty() || held.getCount() != 1 || !BuilderPlans.mayEdit(p, e.getPos())
+                || !FieldObjects.mayStrip(p, held) || EnchantingPerks.libraryOffer(p, held, p.getOffhandItem())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         BlockPos at = e.getPos();

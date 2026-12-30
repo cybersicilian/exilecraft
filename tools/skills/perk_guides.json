@@ -1209,7 +1209,7 @@
  },
  "enchanting.arcane_mending": {
   "needs": "enchanted gear",
-  "how": "Works by itself: enchanted gear you carry repairs itself slowly."
+  "how": "Every 30 seconds, worn enchanted gear repairs one point. Hold a piece off hand to restore 1% of its durability instead, at least one point. Broken gear still needs repairs."
  },
  "enchanting.break_curse": {
   "needs": "a cursed item and an empty off hand",
@@ -1217,11 +1217,11 @@
  },
  "enchanting.bridgework": {
   "needs": "an enchanted item and an amethyst shard",
-  "how": "Crouch and use the Arcana bench with the item in your main hand. Each change spends one amethyst shard from your off hand."
+  "how": "Crouch and use the Arcana bench with a shard off hand. Cycle Edge, Ward, Reach and Haste. Hold the tuned item in your main hand to use its trait."
  },
  "enchanting.catalogue": {
   "needs": "enchanted gear or a book",
-  "how": "Crouch and use the Arcana bench with your main hand empty and the enchanted item in your off hand to catalogue it."
+  "how": "Crouch and use the Arcana bench with your main hand empty. The marked or first non-curse page of the off-hand item moves to the front of your Catalogue."
  },
  "enchanting.curse_forge": {
   "needs": "an enchanted item without a ward and a wither rose, fermented spider eye or echo shard",
@@ -1229,27 +1229,27 @@
  },
  "enchanting.eterna_sense": {
   "needs": "two empty hands",
-  "how": "Crouch and use the Arcana bench with both hands empty. Active shelves light up."
+  "how": "Crouch and use the Arcana bench with both hands empty. Lit shelves contribute to the total. Clear obstructions to reach 15 power."
  },
  "enchanting.grand_library": {
   "needs": "15 shelf power, a bookshelf, a chiseled bookshelf and a lectern near the Arcana bench",
-  "how": "Crouch and use the Arcana bench with an unenchanted item in your main hand and at least three lapis in your off hand. A successful inscription spends three lapis and gives level one."
+  "how": "Choose a priority page with Catalogue. Crouch and use the Arcana bench with plain gear and at least three lapis off hand. The first compatible non-curse entry costs three lapis and starts at level one."
  },
  "enchanting.hex_ward": {
   "needs": "an uncursed item and one lapis",
   "how": "Crouch and use the Arcana bench with the item in your main hand and one lapis in your off hand. The ward spends one lapis. With Grand Library, three or more lapis on an unenchanted tool attempt an inscription."
  },
  "enchanting.index": {
-  "needs": "a lectern and a chiseled bookshelf within five blocks",
-  "how": "Crouch and use the lectern to retrieve the first enchanted book it finds."
+  "needs": "a lectern and stocked chiseled shelves within five blocks",
+  "how": "Crouch and use a lectern empty-handed with gear off hand to find a compatible page. Leave both hands empty for the first book."
  },
  "enchanting.lift": {
   "needs": "an item and a donor with a level two or higher enchantment",
   "how": "Crouch and use the Arcana bench with the donor in your off hand. The donor loses the enchantment. Runesmith takes priority on enchanted targets that can still be fused."
  },
  "enchanting.mirror_shelf": {
-  "needs": "a bookshelf",
-  "how": "Place a shelf that copies the shelf beside it."
+  "needs": "a chiseled bookshelf and an adjacent powered shelf",
+  "how": "Set a chiseled bookshelf beside a stronger shelf in the bench ring. Keep the path to the bench clear. The strongest horizontal neighbour counts once."
  },
  "enchanting.read_curse": {
   "needs": "",
@@ -1261,11 +1261,11 @@
  },
  "enchanting.runesmith": {
   "needs": "enchanted gear and an enchanted donor",
-  "how": "Crouch and use the Arcana bench with enchanted gear in your main hand and the donor in your off hand. The donor loses the enchantment."
+  "how": "Crouch and use the Arcana bench with an enchanted donor off hand. The donor loses that enchantment. The result can exceed its usual maximum by one, once per item."
  },
  "enchanting.turn_curse": {
   "needs": "a cursed weapon",
-  "how": "Works by itself: a cursed weapon's curse falls on what you hit instead of you."
+  "how": "Strike directly to weaken the target for four seconds and inflict Wither for three. Binding causes Slowness instead of Wither."
  },
  "engineering.belt_sense": {
   "needs": "a Create belt or pipe",
@@ -1276,8 +1276,8 @@
   "how": "Crouch and use the map on opposite room corners, up to 4,096 blocks and 32 along any side. Anyone can crouch and use the plan on the same anchor face repeatedly to see the next blocks, starting at the lower northwest corner."
  },
  "engineering.clockmaker": {
-  "needs": "a clock and a crafting table or anvil",
-  "how": "Crouch and use the clock at the bench. Use the finished automaton in the air to pick up nearby loose items."
+  "needs": "a clock and an anvil or Engineering bench",
+  "how": "Crouch and use a clock on an anvil or Engineering bench. Use the collector in the air to start or stop. Hold it for up to 30 seconds with an optional filter item off hand."
  },
  "engineering.colour_code": {
   "needs": "dye and a Create belt, pump or pipe",
@@ -4978,27 +4978,27 @@
  },
  "enchanting.ring_test": {
   "needs": "an item in your off hand",
-  "how": "Crouch and use the Arcana bench with your main hand empty. The number counts enchantments you can still add individually."
+  "how": "Crouch and use the Arcana bench empty-handed with the item off hand. The count excludes curses, conflicts and enchantments already present."
  },
  "enchanting.makers_seal": {
-  "needs": "an enchanted item you sealed",
-  "how": "Alt + Use · Release your seal at a table."
+  "needs": "one enchanted item and the Arcana bench",
+  "how": "Alt + Use · Seal an enchanted item at the Arcana bench or release your own seal before grinding."
  },
  "enchanting.salt_ring": {
-  "needs": "salt and a cursed item in your off hand",
-  "how": "Alt + Use · Place it in a salt ring. Return empty-handed to lift it."
+  "needs": "salt and a cursed item off hand",
+  "how": "Alt + Use · Place one salt ring on a block. Return with an empty hand and use that spot to recover the item."
  },
  "enchanting.bury_the_curse": {
   "needs": "a cursed item and soil",
-  "how": "Alt + Use · Bury it. Dig it up empty-handed after eight days."
+  "how": "Alt + Use · Bury it in soil. Return empty-handed to check the wait or dig it up once eight days pass."
  },
  "enchanting.read_the_spines": {
-  "needs": "a bookshelf",
-  "how": "Alt + Use · Read the spines."
+  "needs": "a bookshelf holding books",
+  "how": "Alt + Use · Inspect each stored book and its pages without taking it."
  },
  "enchanting.dog_ear": {
-  "needs": "enchanted book or marked page and an off-hand tool at the table",
-  "how": "Alt + Use · Fold the page, then use the marked book at a table to apply its enchantment."
+  "needs": "an enchanted book and compatible off-hand gear",
+  "how": "Alt + Use · Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear."
  },
  "exploration.pace_count": {
   "needs": "",

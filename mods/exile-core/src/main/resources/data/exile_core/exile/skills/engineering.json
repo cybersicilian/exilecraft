@@ -108,10 +108,10 @@
         {
           "id": "clockmaker",
           "name": "Clockmaker",
-          "text": "build clockwork automatons that each do one task",
+          "text": "wind a clockwork collector to gather loose items as you work or filter them by a sample",
           "level": 90,
-          "needs": "a clock and a crafting table or anvil",
-          "how": "Crouch and use the clock at the bench. Use the finished automaton in the air to pick up nearby loose items."
+          "needs": "a clock and an anvil or Engineering bench",
+          "how": "Crouch and use a clock on an anvil or Engineering bench. Use the collector in the air to start or stop. Hold it for up to 30 seconds with an optional filter item off hand."
         }
       ]
     },

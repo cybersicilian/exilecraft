@@ -1,31 +1,25 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
-import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -33,7 +27,6 @@ import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.lockpick.Locks;
-import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
@@ -64,16 +57,18 @@ final class FieldObjects {
                 c -> c.target instanceof ItemFrame f && !f.getItem().isEmpty() && c.h.is(Items.PAPER), c -> card(c));
         add("curating.dust", "a cloth or brush", "Dust the display.",
                 c -> c.target instanceof ItemFrame && c.hand(".*(brush|cloth|wool)"), c -> { c.target.setInvisible(false); c.target.setGlowingTag(true); Cue.motes(c.l,c.target.position(),ParticleTypes.CLOUD,4,.1); return true; });
-        add("enchanting.makers_seal", "an enchanted item you sealed", "Release your seal at a table.",
-                c -> c.at(".*enchanting_table") && read(c.h,"seal").equals(Characters.id(c.p).toString()), c -> { mark(c.h,"seal",""); return true; });
-        add("enchanting.salt_ring", "salt and a cursed item in your off hand", "Place it in a salt ring. Return empty-handed to lift it.",
-                c -> c.edit() && (c.h.isEmpty() || c.hand(".*salt") && CurseSight.cursed(c.o)), c -> ward(c,false));
-        add("enchanting.bury_the_curse", "a cursed item and soil", "Bury it. Dig it up empty-handed after eight days.",
-                c -> c.edit() && c.s.is(BlockTags.DIRT) && (c.h.isEmpty() || CurseSight.cursed(c.h)), c -> ward(c,true));
-        add("enchanting.read_the_spines", "a bookshelf", "Read the spines.",
-                c -> c.at(".*bookshelf"), c -> contents(c));
-        add("enchanting.dog_ear", "enchanted book or marked page and an off-hand tool at the table", "Fold the page, then use the marked book at a table to apply its enchantment.",
-                c -> c.h.is(Items.ENCHANTED_BOOK), c -> dogEar(c));
+        add("enchanting.makers_seal", "one enchanted item and the Arcana bench", "Seal an enchanted item at the Arcana bench or release your own seal before grinding.",
+                c -> c.edit() && EnchantingPerks.arcanaBench(c.s) && BookWork.canSeal(c), BookWork::seal);
+        add("enchanting.salt_ring", "salt and a cursed item off hand", "Place one salt ring on a block. Return with an empty hand and use that spot to recover the item.",
+                c -> c.edit() && (c.data.contains("ring") ? atCache(c, "ring")
+                        : com.cybersicilian.exile_core.hunt.pelt.SaltRecipe.isSalt(c.h) && CurseSight.cursed(c.o)), c -> ward(c,false));
+        add("enchanting.bury_the_curse", "a cursed item and soil", "Bury it in soil. Return empty-handed to check the wait or dig it up once eight days pass.",
+                c -> c.edit() && (c.data.contains("buried") ? atCache(c, "buried")
+                        : c.s.is(BlockTags.DIRT) && CurseSight.cursed(c.h) && mayStrip(c.p,c.h)), c -> ward(c,true));
+        add("enchanting.read_the_spines", "a bookshelf holding books", "Inspect each stored book and its pages without taking it.",
+                c -> c.edit() && c.at(".*bookshelf"), BookWork::spines);
+        add("enchanting.dog_ear", "an enchanted book and compatible off-hand gear", "Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear.",
+                c -> c.h.is(Items.ENCHANTED_BOOK) && c.h.getCount() == 1 && mayStrip(c.p,c.h), BookWork::dogEar);
         add("forgery.trace", "paper and a signed book in the off hand", "Trace the author’s signature.",
                 c -> c.h.is(Items.PAPER) && c.o.has(DataComponents.WRITTEN_BOOK_CONTENT), c -> c.make(named(Items.PAPER,c.o.get(DataComponents.WRITTEN_BOOK_CONTENT).author())));
         add("forgery.blot", "quill book and off-hand bread", "Lift the ink.",
@@ -139,10 +134,15 @@ final class FieldObjects {
         f.setCustomName(Component.literal((who.isBlank()?label(c.h):who)+" · "+label(f.getItem())));
         f.setCustomNameVisible(true); c.h.shrink(1); return true;
     }
+    private static boolean atCache(PerkAction c, String key) {
+        var box = c.data.getCompound(key);
+        return c.h.isEmpty() && box.getLong("where") == c.b.asLong()
+                && box.getString("world").equals(c.l.dimension().location().toString());
+    }
     private static boolean cache(PerkAction c,String key) {
         if(c.data.contains(key)) {
             var box=c.data.getCompound(key);
-            if(!c.h.isEmpty() || box.getLong("where")!=c.b.asLong() || !box.getString("world").equals(c.l.dimension().location().toString())) return false;
+            if(!atCache(c,key)) return false;
             var stored=ItemStack.parse(c.l.registryAccess(),box.get("item")).orElse(ItemStack.EMPTY);
             if(stored.isEmpty()) return false;
             c.data.remove(key); give(c.p,stored); return true;
@@ -160,7 +160,11 @@ final class FieldObjects {
     static boolean ward(PerkAction c,boolean buried) {
         String key=buried?"buried":"ring";
         if(c.data.contains(key)) {
-            if(buried && active(c.p,"moon")) return false;
+            if(!atCache(c,key)) return false;
+            if(buried && active(c.p,"moon")) {
+                long left = c.data.getLong("moon") - c.now;
+                return c.say("Buried · " + ((left + 23999) / 24000) + " d");
+            }
             if(buried) {
                 var box=c.data.getCompound(key); var item=ItemStack.parse(c.l.registryAccess(),box.get("item")).orElse(ItemStack.EMPTY);
                 if(item.isEmpty() || !mayStrip(c.p,item)) return false;
@@ -176,23 +180,15 @@ final class FieldObjects {
         }
         if(!CurseSight.cursed(c.o)) return false;
         var box=new CompoundTag(); box.putLong("where",c.b.asLong()); box.putString("world",c.l.dimension().location().toString());
-        box.put("item",c.o.save(c.l.registryAccess())); c.data.put(key,box); c.o.setCount(0); c.h.shrink(1); return true;
+        box.put("item",c.o.save(c.l.registryAccess())); c.data.put(key,box); c.o.setCount(0); c.h.shrink(1); FieldWays.note(c,"◇"); return true;
     }
     static boolean mayStrip(ServerPlayer p,ItemStack h) { return !marked(h,"seal") || Characters.id(p).toString().equals(read(h,"seal")); }
     static void enchant(PlayerEnchantItemEvent e) {
-        if(e.getEntity() instanceof ServerPlayer p && has(p,"enchanting.makers_seal")) mark(e.getEnchantedItem(),"seal",Characters.id(p).toString());
+        if(e.getEntity() instanceof ServerPlayer p && has(p,"enchanting.makers_seal") && mayStrip(p,e.getEnchantedItem()))
+            mark(e.getEnchantedItem(),"seal",Characters.id(p).toString());
     }
     static void grind(GrindstoneEvent.OnPlaceItem e) {
         if(marked(e.getTopItem(),"seal") || marked(e.getBottomItem(),"seal")) e.setCanceled(true);
-    }
-    static boolean dogEar(PerkAction c) {
-        if(!marked(c.h,"dog")) { mark(c.h,"dog","1"); return true; }
-        if(!c.at(".*enchanting_table") || c.o.isEmpty() || !mayStrip(c.p,c.h)) return false;
-        var book=EnchantmentHelper.getEnchantmentsForCrafting(c.h);
-        for(var h:book.keySet()) if(h.value().canEnchant(c.o) && EnchantmentHelper.isEnchantmentCompatible(c.o.getEnchantments().keySet(),h)) {
-            c.o.enchant(h,book.getLevel(h)); c.h.shrink(1); return true;
-        }
-        return false;
     }
     static boolean gift(ItemStack s) { return tag(s).contains("exile_gift"); }
     static boolean packable(ItemStack s) { return !gift(s) && s.canFitInsideContainerItems() && !s.has(DataComponents.CONTAINER); }

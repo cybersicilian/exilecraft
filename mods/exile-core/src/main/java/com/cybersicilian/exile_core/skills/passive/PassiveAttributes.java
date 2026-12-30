@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills.passive;
 
+import com.cybersicilian.exile_core.skills.EnchantingPerks;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -34,6 +36,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 @EventBusSubscriber(modid = ExileCore.MODID)
 public final class PassiveAttributes {
+    private static final ResourceLocation BRIDGE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bridgework");
     private static final Map<ResourceLocation, Optional<Holder<Attribute>>> ATTRIBUTES = new ConcurrentHashMap<>();
 
     private PassiveAttributes() {}
@@ -75,6 +78,13 @@ public final class PassiveAttributes {
             set(on.getAttribute(a), id(pv), Passives.bonus(p, pv, Cue.Hit.NONE) * pv.per(),
                     pv.add() ? AttributeModifier.Operation.ADD_VALUE : AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         }
+        var hand = p.getMainHandItem();
+        String mode = hand.isEnchanted() && !BrokenGear.isBroken(hand) && ExileSkills.has(p, EnchantingPerks.BRIDGEWORK)
+                ? EnchantingPerks.bridgeTrait(hand) : "";
+        set(p.getAttribute(Attributes.ARMOR), BRIDGE, mode.equals("ward") ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
+        set(p.getAttribute(Attributes.ENTITY_INTERACTION_RANGE), BRIDGE, mode.equals("reach") ? .75 : 0, AttributeModifier.Operation.ADD_VALUE);
+        set(p.getAttribute(Attributes.BLOCK_INTERACTION_RANGE), BRIDGE, mode.equals("reach") ? .75 : 0, AttributeModifier.Operation.ADD_VALUE);
+        set(p.getAttribute(Attributes.BLOCK_BREAK_SPEED), BRIDGE, mode.equals("haste") ? .25 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         AttributeInstance dig = p.getAttribute(Attributes.BLOCK_BREAK_SPEED);
         for (Passive pv : Passives.of(Kind.BREAK_SPEED)) {
             boolean held = pv.items() == null || pv.items().test(p.getMainHandItem().getItemHolder());

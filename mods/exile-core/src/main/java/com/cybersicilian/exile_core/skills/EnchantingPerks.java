@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -54,12 +55,12 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       +1 bonus level (up to {@code maxLevel + 1}), once per item.</li>
  *   <li><b>Break Curse</b>: sneak-use with a cursed item to strip every curse and one other enchantment.</li>
  *   <li><b>Reroll</b>: sneak-use with any enchantable item to reroll the table's offers, once per item.</li>
- *   <li><b>Turn Curse</b> ({@code enchanting.turn_curse}): hitting a foe with a cursed weapon turns the curse onto
- *       the target (Weakness + Wither).</li>
+ *   <li><b>Turn Curse</b> ({@code enchanting.turn_curse}): hitting a foe with a cursed weapon causes Weakness and
+ *       either Slowness for Binding or Wither otherwise. The wielder keeps the curse.</li>
  *   <li><b>Curse Forge</b> ({@code enchanting.curse_forge}): sneak-use the Arcana bench holding an enchanted item
  *       with a Wither Rose, Fermented Spider Eye, or Echo Shard in the off hand to boost its first enchantment by +1
  *       in exchange for a curse drawback.</li>
- *   <li><b>Mirror Shelf</b> ({@code enchanting.mirror_shelf}): an empty chiseled bookshelf beside a stronger shelf
+ *   <li><b>Mirror Shelf</b> ({@code enchanting.mirror_shelf}): a chiseled bookshelf beside a stronger shelf
  *       mirrors that neighbour's enchant power bonus.</li>
  *   <li><b>Index</b> ({@code enchanting.index}): sneak-use a Lectern near chiseled bookshelves to pull the first
  *       stored enchanted book straight into your hand.</li>
@@ -84,12 +85,22 @@ public final class EnchantingPerks {
         NeoForge.EVENT_BUS.addListener(EnchantingPerks::onTurnCurse);
     }
 
+    private static net.minecraft.nbt.CompoundTag catalogue(ServerPlayer p) {
+        var current = PerkAction.state(p);
+        var legacy = p.getPersistentData();
+        if (!current.contains(CATALOGUE_KEY) && legacy.contains(CATALOGUE_KEY)) {
+            current.putString(CATALOGUE_KEY, legacy.getString(CATALOGUE_KEY));
+            legacy.remove(CATALOGUE_KEY);
+        }
+        return current;
+    }
+
     /** Records every enchantment on {@code stack} into the player's Enchanting Catalogue ({@link #CATALOGUE}). */
     public static int recordCatalogue(ServerPlayer p, ItemStack stack) {
         if (stack.isEmpty() || !ExileSkills.has(p, CATALOGUE)) return 0;
         ItemEnchantments enchs = EnchantmentHelper.getEnchantmentsForCrafting(stack);
         if (enchs.isEmpty()) return 0;
-        String seen = p.getPersistentData().getString(CATALOGUE_KEY);
+        String seen = catalogue(p).getString(CATALOGUE_KEY);
         java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<>();
         if (!seen.isEmpty()) for (String s : seen.split(",")) if (!s.isEmpty()) ids.add(s);
         int added = 0;
@@ -97,8 +108,18 @@ public final class EnchantingPerks {
             String key = h.unwrapKey().map(k -> k.location().toString()).orElse("");
             if (!key.isEmpty() && ids.add(key)) added++;
         }
+        if (p.getMainHandItem().isEmpty() && p.getOffhandItem() == stack) {
+            var choice = BookWork.selected(stack, ItemStack.EMPTY);
+            if (choice != null) {
+                String id = choice.getRegisteredName();
+                ids.remove(id);
+                ids.addFirst(id);
+                p.displayClientMessage(Component.literal("Catalogue · ").append(Enchantment.getFullname(
+                        choice, enchs.getLevel(choice))), true);
+            }
+        }
+        catalogue(p).putString(CATALOGUE_KEY, String.join(",", ids));
         if (added > 0) {
-            p.getPersistentData().putString(CATALOGUE_KEY, String.join(",", ids));
             ExileXp.awardFirst(p, Skill.ENCHANTING, 3.0, "catalogue:" + ids.size());
         }
         return added;
@@ -106,7 +127,7 @@ public final class EnchantingPerks {
 
     /** All enchantment ids seen by {@code p} in their Enchanting Catalogue ({@link #CATALOGUE}). */
     public static List<String> seenEnchantments(ServerPlayer p) {
-        String raw = p.getPersistentData().getString(CATALOGUE_KEY);
+        String raw = catalogue(p).getString(CATALOGUE_KEY);
         if (raw.isEmpty()) return List.of();
         return List.of(raw.split(","));
     }
@@ -131,29 +152,35 @@ public final class EnchantingPerks {
      * chiseled bookshelf, a lectern within 4 blocks, and at least 15 total enchant power.
      */
     public static boolean isGrandLibrary(ServerLevel level, BlockPos table) {
+        return isGrandLibrary(level, table, false);
+    }
+
+    static boolean isGrandLibrary(ServerLevel level, BlockPos table, boolean mirror) {
         boolean hasShelf = false, hasChiseled = false, hasLectern = false;
         for (BlockPos probe : BlockPos.betweenClosed(table.offset(-4, -1, -4), table.offset(4, 2, 4))) {
+            if (!level.hasChunkAt(probe)) continue;
             BlockState s = level.getBlockState(probe);
             if (s.is(Blocks.BOOKSHELF)) hasShelf = true;
             else if (s.is(Blocks.CHISELED_BOOKSHELF)) hasChiseled = true;
             else if (s.is(Blocks.LECTERN)) hasLectern = true;
         }
-        return hasShelf && hasChiseled && hasLectern && scanPower(level, table, true) >= 15.0F;
+        return hasShelf && hasChiseled && hasLectern && scanPower(level, table, true, mirror) >= 15.0F;
     }
 
-    /** Turn Curse: striking a foe with a cursed weapon turns the curse onto the target; Bridgework edge bonus. */
+    /** Spending a real curse slot gives direct hits a hex. The weapon keeps its drawback. */
     private static void onTurnCurse(LivingIncomingDamageEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p
                 || !NicheActs.real(p)) return;
         ItemStack weapon = p.getMainHandItem();
-        if (weapon.isEmpty()) return;
+        if (weapon.isEmpty() || !weapon.isEnchanted() || BrokenGear.isBroken(weapon)) return;
         if ("edge".equals(bridgeTrait(weapon)) && ExileSkills.has(p, BRIDGEWORK)) {
             e.setAmount(e.getAmount() + 1.0F);
         }
         if (!EnchantmentHelper.hasTag(weapon, EnchantmentTags.CURSE) || !ExileSkills.has(p, TURN_CURSE)) return;
         LivingEntity target = e.getEntity();
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
-        target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+        boolean binding = weapon.getEnchantments().keySet().stream().anyMatch(h -> h.is(Enchantments.BINDING_CURSE));
+        target.addEffect(new MobEffectInstance(binding ? MobEffects.MOVEMENT_SLOWDOWN : MobEffects.WITHER, 60, binding ? 2 : 0));
         p.serverLevel().sendParticles(ParticleTypes.WITCH, target.getX(), target.getY() + 1.0, target.getZ(),
                 8, 0.3, 0.4, 0.3, 0.02);
     }
@@ -176,7 +203,8 @@ public final class EnchantingPerks {
         BlockState clicked = p.level().getBlockState(at);
 
         // Index: sneak-use a Lectern to pull a stored enchanted book from nearby chiseled bookshelves
-        if (clicked.is(Blocks.LECTERN) && ExileSkills.has(p, INDEX)) {
+        if (clicked.is(Blocks.LECTERN) && p.getMainHandItem().isEmpty() && BuilderPlans.mayEdit(p, at)
+                && ExileSkills.has(p, INDEX)) {
             if (pullIndexedBook(p, at)) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
@@ -184,7 +212,7 @@ public final class EnchantingPerks {
             return;
         }
 
-        if (!arcanaBench(clicked)) return;
+        if (!arcanaBench(clicked) || !BuilderPlans.mayEdit(p, at)) return;
         ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
 
         // Catalogue: passively record any enchantments seen on main or off hand at the table
@@ -203,15 +231,22 @@ public final class EnchantingPerks {
 
         boolean done;
         if (held.isEnchanted() && source.is(Items.AMETHYST_SHARD) && ExileSkills.has(p, BRIDGEWORK)) {
-            cycleBridgeTrait(held);
+            var mode = cycleBridgeTrait(held);
+            p.displayClientMessage(Component.literal(switch (mode) {
+                case "ward" -> "Ward · +2 armour";
+                case "reach" -> "Reach · +0.75 blocks";
+                case "haste" -> "Haste · +25% digging speed";
+                default -> "Edge · +1 melee damage";
+            }), true);
             if (!p.getAbilities().instabuild) source.shrink(1);
             ExileXp.awardFirst(p, Skill.ENCHANTING, 4.0, "bridgework:" + bridgeTrait(held));
             done = true;
         } else if (libraryOffer(p, held, source)) {
-            done = isGrandLibrary(p.serverLevel(), at) && inscribeFromCatalogue(p, held, source);
+            done = isGrandLibrary(p.serverLevel(), at, ExileSkills.has(p, MIRROR_SHELF)) && inscribeFromCatalogue(p, held, source);
         } else if (held.isEnchanted() && isCurseReagent(source) && ExileSkills.has(p, CURSE_FORGE)) {
             done = curseForge(p, held, source);
         } else if (source.isEnchanted() || source.is(Items.ENCHANTED_BOOK)) {
+            if (source.getCount() != 1 || held.getCount() != 1) return;
             if (held.isEnchanted() && ExileSkills.has(p, RUNESMITH) && !isRunefused(held)) {
                 done = runesmithFuse(p, source, held);
             } else if (ExileSkills.has(p, LIFT)) {
@@ -282,11 +317,14 @@ public final class EnchantingPerks {
     /** Index: pulls the first stored enchanted book from any chiseled bookshelf within 5 blocks of {@code lectern}. */
     static boolean pullIndexedBook(ServerPlayer p, BlockPos lectern) {
         ServerLevel level = p.serverLevel();
-        for (BlockPos q : BlockPos.betweenClosed(lectern.offset(-5, -2, -5), lectern.offset(5, 3, 5))) {
-            if (!(level.getBlockEntity(q) instanceof ChiseledBookShelfBlockEntity shelf)) continue;
+        for (BlockPos q : BlockPos.betweenClosed(lectern.offset(-5, -5, -5), lectern.offset(5, 5, 5))) {
+            if (!q.closerThan(lectern, 5.01) || !level.hasChunkAt(q)
+                    || !(level.getBlockEntity(q) instanceof ChiseledBookShelfBlockEntity shelf)
+                    || !BuilderPlans.mayEdit(p, q)) continue;
             for (int i = 0; i < shelf.getContainerSize(); i++) {
                 ItemStack book = shelf.getItem(i);
-                if (!book.is(Items.ENCHANTED_BOOK)) continue;
+                if (!book.is(Items.ENCHANTED_BOOK) || !p.getOffhandItem().isEmpty()
+                        && BookWork.selected(book, p.getOffhandItem()) == null) continue;
                 ItemStack pulled = shelf.removeItem(i, 1);
                 if (!pulled.isEmpty()) {
                     if (!p.getInventory().add(pulled)) p.drop(pulled, false);
@@ -309,14 +347,19 @@ public final class EnchantingPerks {
     public static float scanPower(ServerLevel level, BlockPos table, boolean particles, boolean mirrorShelf) {
         float total = 0f;
         for (BlockPos offset : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
-            if (!EnchantingTableBlock.isValidBookShelf(level, table, offset)) continue;
             BlockPos shelf = table.offset(offset);
+            if (!level.hasChunkAt(shelf)) continue;
             BlockState state = level.getBlockState(shelf);
-            float bonus = state.getEnchantPowerBonus(level, shelf);
-            if (mirrorShelf && state.is(Blocks.CHISELED_BOOKSHELF)) {
+            boolean mirror = mirrorShelf && state.is(Blocks.CHISELED_BOOKSHELF);
+            boolean normal = EnchantingTableBlock.isValidBookShelf(level, table, offset);
+            if (!normal && (!mirror || !level.getBlockState(table.offset(offset.getX() / 2, offset.getY(), offset.getZ() / 2))
+                    .is(net.minecraft.tags.BlockTags.ENCHANTMENT_POWER_TRANSMITTER))) continue;
+            float bonus = normal ? state.getEnchantPowerBonus(level, shelf) : 0;
+            if (mirror) {
                 for (Direction d : Direction.Plane.HORIZONTAL) {
                     BlockPos n = shelf.relative(d);
-                    bonus = Math.max(bonus, level.getBlockState(n).getEnchantPowerBonus(level, n));
+                    if (level.hasChunkAt(n) && level.getBlockState(n).is(net.minecraft.tags.BlockTags.ENCHANTMENT_POWER_PROVIDER))
+                        bonus = Math.max(bonus, level.getBlockState(n).getEnchantPowerBonus(level, n));
                 }
             }
             if (bonus > 0f) {
@@ -334,10 +377,10 @@ public final class EnchantingPerks {
     private static void senseEterna(ServerPlayer p, BlockPos table) {
         ServerLevel level = p.serverLevel();
         float power = scanPower(level, table, true, ExileSkills.has(p, MIRROR_SHELF));
-        int maxLevel = Math.min(30, Math.round(power * 2.0f));
+        String rating = String.format(java.util.Locale.ROOT, "%.1f / 15", power);
         Cue.read(p, List.of(
                 Component.translatable("exile_core.enchanting.eterna_header"),
-                Component.translatable("exile_core.enchanting.eterna_power", String.format("%.1f", power), maxLevel)));
+                Component.literal("Grand Library · " + rating)));
         level.playSound(null, table, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 1.25f);
     }
 

@@ -217,7 +217,8 @@ public final class HandlerPerks {
         ItemStack held = p.getOffhandItem();
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
-        if (held.isEmpty() || !EnchantingPerks.arcanaBench(level.getBlockState(pos)) || !ExileSkills.has(p, RING_TEST)) return;
+        if (held.isEmpty() || !EnchantingPerks.arcanaBench(level.getBlockState(pos)) || !ExileSkills.has(p, RING_TEST)
+                || !BuilderPlans.mayEdit(p, pos)) return;
         EnchantingPerks.recordCatalogue(p, held);
         int room = room(level, held);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 1.2f);
@@ -232,7 +233,8 @@ public final class HandlerPerks {
     static int room(ServerLevel level, ItemStack stack) {
         Set<Holder<Enchantment>> has = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).keySet();
         return (int) level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements()
-                .filter(h -> !has.contains(h) && h.value().canEnchant(stack) && EnchantmentHelper.isEnchantmentCompatible(has, h))
+                .filter(h -> !h.is(net.minecraft.tags.EnchantmentTags.CURSE) && !has.contains(h)
+                        && h.value().canEnchant(stack) && EnchantmentHelper.isEnchantmentCompatible(has, h))
                 .count();
     }
 }

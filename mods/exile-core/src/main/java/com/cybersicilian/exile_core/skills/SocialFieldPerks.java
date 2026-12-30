@@ -96,7 +96,11 @@ public final class SocialFieldPerks {
         if (p.tickCount % MEND_EVERY == 0 && ExileSkills.has(p, ARCANE_MENDING) && NicheActs.real(p)) {
             for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
                 ItemStack s = p.getInventory().getItem(i);
-                if (s.isDamaged() && s.isEnchanted()) s.setDamageValue(s.getDamageValue() - 1);
+                if (!s.isDamaged() || !s.isEnchanted()
+                        || com.cybersicilian.exile_core.gear.BrokenGear.isBroken(s)
+                        || !com.cybersicilian.exile_core.gear.BrokenGear.managed(s)) continue;
+                int restored = s == p.getOffhandItem() ? Math.max(1, s.getMaxDamage() / 100) : 1;
+                s.setDamageValue(Math.max(0, s.getDamageValue() - restored));
             }
         }
     }

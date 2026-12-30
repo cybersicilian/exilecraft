@@ -44,6 +44,13 @@ public final class MakePerksWaveGameTest {
         h.setBlock(table.offset(2, 0, 0), Blocks.BOOKSHELF);
         h.setBlock(table.offset(-2, 0, 0), Blocks.BOOKSHELF);
         float power = EnchantingPerks.scanPower(h.getLevel(), h.absolutePos(table), false);
+        h.setBlock(table.offset(2, 0, 1), Blocks.CHISELED_BOOKSHELF);
+        var at = h.absolutePos(table);
+        float mirrored = EnchantingPerks.scanPower(h.getLevel(), at, false, true);
+        h.assertTrue(mirrored > power, "A chiseled shelf can borrow the adjacent shelf's power");
+        h.setBlock(table.offset(1, 0, 0), Blocks.STONE);
+        h.assertTrue(EnchantingPerks.scanPower(h.getLevel(), at, false, true) < mirrored,
+                "An obstructed path must also block the mirror");
         h.assertTrue(power >= 2.0f, "Two bookshelves should contribute at least 2.0 enchant power");
         h.succeed();
     }

@@ -58,6 +58,11 @@ public final class EngineeringWavePerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EngineeringWavePerks::onBlockUse);
+        ServerPerkTicks.add(e -> {
+            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0 &&
+                    isAutomaton(p.getMainHandItem()) && PerkAction.active(p,"clockwork") &&
+                    NicheActs.real(p) && ExileSkills.has(p, CLOCKMAKER)) collect(p);
+        });
         NeoForge.EVENT_BUS.addListener(EngineeringWavePerks::onItemUse);
     }
 
@@ -186,8 +191,10 @@ public final class EngineeringWavePerks {
         }
 
         // Clockmaker: clock on a crafting table/anvil builds a wind-up Clockwork Automaton
-        if (held.is(Items.CLOCK) && !isAutomaton(held) && (state.is(Blocks.CRAFTING_TABLE) || state.is(Blocks.ANVIL))
-                && ExileSkills.has(p, CLOCKMAKER)) {
+        if (held.is(Items.CLOCK) && !isAutomaton(held) && (state.is(Blocks.CRAFTING_TABLE) || state.is(net.minecraft.tags.BlockTags.ANVIL)
+                || com.cybersicilian.exile_core.crafting.CraftingStumpBlock.kind(state) ==
+                   com.cybersicilian.exile_core.crafting.StationKind.ENGINEERING_BENCH)
+                && BuilderPlans.mayEdit(p,pos) && ExileSkills.has(p, CLOCKMAKER)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!p.getAbilities().instabuild) held.shrink(1);
@@ -227,18 +234,26 @@ public final class EngineeringWavePerks {
         if (!isAutomaton(held) || !ExileSkills.has(p, CLOCKMAKER)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+        boolean stop = PerkAction.active(p, "clockwork");
+        PerkAction.start(p, "clockwork", stop ? 0 : 600);
+        if (!stop) collect(p);
+        p.displayClientMessage(Component.literal(stop ? "Clockwork stopped" : "Clockwork · 30 s"), true);
+    }
+
+    /** Use the normal pickup path so ownership, delays, quest triggers and inventory limits all apply. */
+    private static void collect(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
+        ItemStack filter = p.getOffhandItem();
         int gathered = 0;
-        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(10.0), ItemEntity::isAlive)) {
-            if (item.hasPickUpDelay() || item.getOwner() != null && item.getOwner() != p || !p.hasLineOfSight(item)) continue;
-            ItemStack left = item.getItem().copy();
-            int before = left.getCount();
-            p.getInventory().add(left);
-            if (left.getCount() == before) continue;
-            if (left.isEmpty()) item.discard();
-            else item.setItem(left);
-            gathered++;
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(10), ItemEntity::isAlive)) {
+            if (item.hasPickUpDelay() || item.getOwner() != null && item.getOwner() != p
+                    || !filter.isEmpty() && !item.getItem().is(filter.getItem())
+                    || p.distanceToSqr(item) > 100 || !p.hasLineOfSight(item)) continue;
+            int before = item.getItem().getCount();
+            item.playerTouch(p);
+            if ((item.isRemoved() || item.getItem().getCount() < before) && ++gathered == 8) break;
         }
-        level.playSound(null, p.blockPosition(), SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 0.7F, gathered > 0 ? 1.4F : 0.9F);
+        if (gathered == 0) return;
+        level.playSound(null, p.blockPosition(), SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 0.5F, 1.4F);
     }
 }
