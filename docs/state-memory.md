@@ -1848,6 +1848,80 @@ between runs. Keep the option off pending live verification of names and
 overrides, first draw, FPS, frame-time tails and total process memory in both
 profiles during travel, resource reload and reconnect.
 
+### Read-Only Property Access
+
+The .8 provider inventory found 38 direct calls to full state maps across
+21 archive paths. It examined 189,512 class entries in the 435 published
+client archives and 282 embedded providers. Of these calls, 34 requested
+block maps, one requested a fluid map and three used FerriteCore's own
+getter. This counts repeated archive copies, including a byte-identical
+Accessories class. The NeoForge 21.1.267 development archives add ten
+sites in six classes, counted once across the two copies. Static bytecode
+does not establish which sites run or how often.
+
+ModernFix's model location builder requests the default state's keys
+once per block. Its wall shape mixin can read every wall state. Keep
+that work separate from the existing wall trial. The [model name
+shortcut](#model-names-without-opening-property-maps) does not cover
+StateHolder's own description and codec methods. With deferred views,
+a call to either can still make a full map permanent.
+
+The private #3709 candidate leaves the public map getter unchanged.
+It checks the shape of both methods after FerriteCore's rewrite. In
+the codec selection it checks the same property count as the original
+map. For state text it writes the owner first and takes a temporary view
+of the same table. It captures all property keys and values in order
+before invoking any custom naming code. This preserves the original
+snapshot even if the first name callback changes the property set.
+Explicit replacements, subclasses and holders without direct access
+take the original branches. The revision adds no fields and changes no model keys or registry IDs.
+
+The Java 21 replay uses the [same six pins and installed transformations](#model-names-without-opening-property-maps).
+The codec fixture uses a unit property codec and checks selection, with
+no saved-world IO. It verifies 4,096 states, an empty definition, explicit
+replacements and a subclass overriding the getter. The text check includes a
+custom property with Unicode names which removes another key when called.
+Fourteen altered instruction sequences kept the shortcut off.
+
+The initial candidate iterated the entry snapshot and applied the original
+function. It reduced thread allocation by 17.46 MiB over 32,640 descriptions
+but used more CPU in 22 of 24 paired comparisons against the current trial.
+The revision snapshots the same keys and values into one array before
+appending names. It avoided 32,640 retained wrappers in the mixed replay.
+The published off and on paths, current trial and revision produced
+identical strings. A later map request still returns
+the same instance through both public and FerriteCore accessors.
+
+| Comparison | Thread Allocation MiB | No Prior Map Request, CPU ms | Maps Already Open, CPU ms |
+|---|---:|---:|---:|
+| Tiered, current trial | 51.58 | 39.76 | 40.94 |
+| Tiered, revision | 18.97 | 18.43 | 18.79 |
+| C1, current trial | 53.57 | 82.56 | 100.11 |
+| C1, revision | 18.97 | 46.34 | 50.46 |
+
+The tiered run substituted a test class name in the type check. C1 used
+the unchanged candidate, a separately compiled current trial and isolated
+holders named BlockState and FluidState. The timing rows use the block
+fixture. Both fixtures produced identical checksums and retained no new
+views with the candidate. Neither loads the real subclasses or a renderer.
+The 48 paired CPU comparisons all favored the revision over the current
+trial. The median paired improvements ranged from 43% to 53%.
+
+Allocation covers the first mixed pass after small-grid checks. CPU is
+the median of 12 warmed passes of 32,640 states in rotating and reversed
+order with the published off control. Each timing includes the text hash.
+In the first timing column the control and current trial open all maps
+during warmup. The revision keeps them closed. The second column forces
+all maps open before timing. Timings varied on the shared Mac.
+
+The 522,240 wrapper bytes are included in the allocation change. This
+saving overlaps the previous model-name comparison and the full census
+whenever the same state appears in both. Track actual calls and open
+maps before interpreting it as a process saving. Keep the candidate in
+`work/viewscan/state-text.patch` out of .9. Verify modded names, codecs,
+saved worlds, resource reload, class loading, memory and frame-time tails
+in both profiles after #3750.
+
 ## Baked face layout
 
 The optional `faceBytes` setting reduces the shallow size of a standard
