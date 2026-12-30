@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Pack Materials and Progression (#3838)
+
+Use the job of each part and trace its first usable source in the pack. A tool that
+returns arrows needs a spring. A wooden spar accepts the local wooden rods. Keep the
+first way to make the part accessible, including when the normal method needs a machine.
+Check both the final recipe and the matching hand or powered route. The [audit](pack-materials.md) covers the Ledger, field actions and production costs.
+The [ingredient roles](design-calls-ingredient-roles.md#workshop-materials) list the
+compatible supplies and the conversions that stay separate.
+
 ## Spellbuilding and Scribing (#3843)
 
 The full draw determines the casting circle. Only a card that fires spends its charge.
