@@ -1,0 +1,46 @@
+{
+  "type": "create:crushing",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    }
+  ],
+  "ingredients": [
+    [
+      {
+        "type": "neoforge:difference",
+        "base": {
+          "tag": "minecraft:hanging_signs"
+        },
+        "subtracted": [
+          {
+            "tag": "exile_core:board_hanging_signs"
+          },
+          {
+            "tag": "farmersdelight:hanging_canvas_signs"
+          }
+        ]
+      }
+    ]
+  ],
+  "results": [
+    {
+      "count": 31,
+      "id": "createdieselgenerators:wood_chip"
+    },
+    {
+      "chance": 0.5,
+      "id": "createdieselgenerators:wood_chip"
+    },
+    {
+      "chance": 0.5,
+      "count": 2,
+      "id": "minecraft:iron_nugget"
+    }
+  ]
+}

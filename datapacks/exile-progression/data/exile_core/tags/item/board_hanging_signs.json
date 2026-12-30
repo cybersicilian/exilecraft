@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "bloomingnature:cactus_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_hanging_sign",
+      "required": false
+    }
+  ]
+}
