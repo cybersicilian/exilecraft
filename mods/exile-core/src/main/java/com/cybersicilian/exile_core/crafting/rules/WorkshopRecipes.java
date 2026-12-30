@@ -32,6 +32,15 @@ public final class WorkshopRecipes {
             var entry = it.next();
             if (!(entry.getValue() instanceof JsonObject source)) continue;
             String type = text(source.get("type"));
+            // A compact provider can keep its mod ID and omit whole colour ranges.
+            // Only offer the dye finish when the actual result is registered.
+            if (type.startsWith("garnished:") && type.endsWith("_dye_blowing")
+                    && source.get("results") instanceof JsonArray results && results.size() == 1
+                    && results.get(0) instanceof JsonObject finish) {
+                String item = id(finish.has("item") ? finish.get("item") : finish);
+                if (!item.isEmpty() && !item.startsWith("#") && !present.test(item)) it.remove();
+                continue;
+            }
             if (type.equals("create:crushing") || type.equals("create:milling")) {
                 var adjusted = Recovery.process(source);
                 if (adjusted != source) entry.setValue(adjusted);

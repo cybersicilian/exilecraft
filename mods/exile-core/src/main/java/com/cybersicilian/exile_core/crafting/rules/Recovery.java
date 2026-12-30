@@ -80,7 +80,11 @@ final class Recovery {
                 || !(inputs.get(0) instanceof JsonObject part)) return r;
         if (mixedStone(id(part))) {
             JsonObject copy = r.deepCopy();
-            copy.getAsJsonArray("ingredients").set(0, whole(part));
+            // Create tries the fluid codec first. A difference made entirely of tags
+            // matches both codecs. An item alternatives array is unambiguous.
+            var choice = new JsonArray();
+            choice.add(whole(part));
+            copy.getAsJsonArray("ingredients").set(0, choice);
             return copy;
         }
         if (!"create:crushing".equals(text(r.get("type")))) return r;
