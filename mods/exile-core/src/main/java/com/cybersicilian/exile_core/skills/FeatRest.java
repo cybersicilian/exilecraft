@@ -300,6 +300,7 @@ public final class FeatRest {
             })) {
             if ((early || !night(p)) && deep(p)) {
                 if (!early) rested(p);
+                com.cybersicilian.exile_core.character.FlawEvents.woke(p);
                 mushrooms(p);
                 dream(p);
             }

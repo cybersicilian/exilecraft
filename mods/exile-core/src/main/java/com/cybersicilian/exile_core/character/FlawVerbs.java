@@ -125,8 +125,8 @@ public final class FlawVerbs {
         boolean weak = p.getHealth() <= p.getMaxHealth() / 2 && has(p, THIN_BLOODED);
         boolean restless = RESTLESS.contains(p.getUUID());
         boolean altitude = has(p, "thin_air") && p.getBlockY() > 128;
-        boolean storm = has(p, "storm_nerves") && p.level().isThundering() && p.level().canSeeSky(p.blockPosition().above());
-        return cramped || weak || restless || altitude || storm ? 0.5f : 1f;
+        boolean storm = has(p, "storm_nerves") && Sky.wetFromSky(p.level(), p.blockPosition());
+        return cramped || weak || restless || altitude || storm || FlawEvents.strained(p) ? 0.5f : 1f;
     }
 
     // ---- once a second -----------------------------------------------------------------------------------------------
@@ -176,10 +176,10 @@ public final class FlawVerbs {
     }
 
     /** Whether one step any way goes over a drop of ten blocks or more. */
-    private static boolean atDrop(ServerPlayer p) {
+    static boolean atDrop(ServerPlayer p) {
         BlockPos feet = p.blockPosition();
         for (BlockPos by : BlockPos.betweenClosed(feet.offset(-1, 0, -1), feet.offset(1, 0, 1))) {
-            if (by.equals(feet)) continue;
+            if (by.equals(feet) || !p.level().hasChunkAt(by)) continue;
             int down = 0;
             while (down <= DROP && open(p.level(), by.below(down)) && p.level().getFluidState(by.below(down)).isEmpty()) down++;
             if (down > DROP) return true;
@@ -269,7 +269,8 @@ public final class FlawVerbs {
         return false;
     }
 
-    @SubscribeEvent
+    // Charge meal costs after FoodEvents credits the bite, even on an empty reserve.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onEaten(LivingEntityUseItemEvent.Finish e) {
         if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.FOOD)) rememberBite(p, e.getItem());
     }

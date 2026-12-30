@@ -90,6 +90,10 @@ final class StrikeVerbs {
         READY.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(verb, p.level().getGameTime() + ticks);
     }
 
+    static void extend(Player p, String verb, int ticks) {
+        READY.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).merge(verb, p.level().getGameTime() + ticks, Long::max);
+    }
+
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { READY.remove(e.getEntity().getUUID()); }
 

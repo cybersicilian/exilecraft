@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 22:37 MST, by codex-mcp-client: Starfall Wiki #3839 live at 425af82999. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:45 MST, by codex-mcp-client: #3838 #3813 Reviewed 356 flaws and revised 214 catalog entries. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -103,6 +103,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
+
+**2026-12-29 · #3838 #3813** [Flaw trials](docs/creation-playtests.md#flaws) · 356 reviewed, 214 catalog entries revised. Stable IDs and prices. Five isolated tests passed. Paired creation and gameplay pending.
 
 **2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. [Both cast iron finishes](docs/progression/manufacturing.md#choosing-a-finish-with-shared-stock) use the same stock. The audit checks overlapping tags and regular recipes on the powered grid. Both pack replays passed. Verify in #3798.
 
@@ -528,9 +530,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 22:45 MST** · codex-mcp-client · `h-b2454c` — #3838 #3813 Reviewed 356 flaws and revised 214 catalog entries. **Next:** #3813 paired trials on the next authorized .10 build.
 - **2026-12-29 22:37 MST** · codex-mcp-client · `h-0310d4` — Starfall Wiki #3839 live at 425af82999. **Next:** Complete. **Issues:** opened #3839; closed #3839.
 - **2026-12-29 22:35 MST** · codex-mcp-client · `h-9aca86` — #3827 uses gem beads through 29e8f928d2. **Next:** In the #3838 combined .10 slot check AssemblyGameTest, ManufacturingGameTest, CarryReceiptGameTest, FavourGameTest and settlements. **Issues:** opened #3840.
-- **2026-12-29 22:19 MST** · codex-mcp-client · `h-36815b` — #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. **Next:** Reconcile late owner commits, rerun night10/audit.py and check_cut.py.
 <!-- /composite:deltas -->
 
 ## Updating this document

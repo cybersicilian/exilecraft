@@ -7,11 +7,26 @@ Timing and gameplay interactions have separate trials in docs/creation-playtests
 """
 from collections import Counter
 
-from check_traits import DATA, DRAWS, active_feats, load, verbs
+from check_traits import DATA, DRAWS, active_feats, gate_tags, load, verbs
 
 
 def immunity(effects):
     return frozenset(key for key, value in effects.get("sickness", {}).items() if value == 0)
+
+
+def check_trigger(who, body, flaw):
+    """Distinct verb IDs alone cannot show that the player can incur the penalty or avoid it."""
+    rule = flaw.get("trigger")
+    if not rule:
+        return
+    if "set_pace" in body and rule["cost"] in {"slow", "fatigue"}:
+        raise ValueError(f"{who}: immune to {flaw['id']}")
+    if ("unfed" in body and rule["on"] == "eat") or ("dry" in body and rule["on"] == "drink"):
+        raise ValueError(f"{who}: no ordinary need for {flaw['id']}")
+    tags = set(gate_tags(rule["when"]))
+    for slot, verb in (("helm", "bare_head"), ("chest", "bare_chest"), ("legs", "bare_legs"), ("boots", "bare_feet")):
+        if verb in body and tags.intersection({slot, "full_armour"}):
+            raise ValueError(f"{who}: cannot change {slot} to play around {flaw['id']}")
 
 
 def check_price(who, effects, flaws, immune):
@@ -61,7 +76,9 @@ def audit():
     for race in species:
         sid, effects = race["id"], race["effects"]
         eligible = {key for key, flaw in flaws.items() if sid not in flaw.get("spares", [])}
+        body = set(verbs(effects))
         for key in eligible:
+            check_trigger(sid, body, flaws[key])
             check_price(sid, effects, [flaws[key]], worst | immunity(effects))
             checked += 1
         for bg in classes:

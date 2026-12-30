@@ -671,8 +671,21 @@ plain directions, speech, signs and menus are unaffected. The reminder names the
 Travel checks movement once per second. Nearby blocks are within two blocks horizontally and from one
 below to two above. Nearby creatures are within six blocks. Dim means light 6 or less and bright means
 12 or more. Dawn starts the day and lasts 2,000 ticks. Noon and midnight extend 1,500 ticks to either
-side and dusk extends 1,200. A mark reveals you, while an alarm draws idle monsters with a clear view.
-A roll of stamina is the same cost as a dodge. The action bar names the flaw when it triggers.
+side and dusk extends 1,200. Use the sun over the player for all four windows. A mark reveals you
+and doubles detection range. An alarm costs one dodge roll of stamina even on an empty road.
+It draws idle monsters with a clear view within 16 blocks. The action bar names the flaw.
+
+Block reach and attack speed penalties cut the affected attribute by one third. A misstep reduces
+jump strength by 20%. These effects last six seconds. Repeating one refreshes its timer at the same
+strength. Slow Reload puts the fired bow or crossbow type on cooldown for three seconds, even on a miss.
+
+Strain costs a roll and halves stamina recovery for six seconds, 30 seconds after food or drink,
+or a minute after sleep. It shares the half-speed floor with Thin-blooded. The longest remaining
+timer wins. Extra food costs use the body's calorie burn rate. A character without bodily needs
+takes strain instead. Formici cannot draw flaws that impose Slowness or Mining Fatigue.
+Earlier grants of those effects cost strain. Ankhari skip meal and drink flaws. A completed
+night away from a bed still counts as sleep. A permission check
+on a crop does not count as a harvest or placement.
 
 Add a situational flaw with its ID as its only verb and a `trigger` in `characters/flaws.json`.
 `on` selects the server action, `when` uses dialogue gate syntax (space for AND, | for OR,

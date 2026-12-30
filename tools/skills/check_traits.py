@@ -164,7 +164,9 @@ def trigger_rules(need, flaws, feats):
         need((action == "READ") == (cost == "STUDY"), f"{key}: invalid lesson")
         tags = gate_tags(gate)
         need(tags and set(tags) <= terms, f"{key}: unknown condition {gate}")
-        signature = (action, tuple(sorted(gate.split())), cost)
+        # Different penalties for the same decision still produce duplicate choices.
+        clauses = {(term.startswith("!"), tuple(sorted(term.lstrip("!").split("|")))) for term in gate.split()}
+        signature = (action, frozenset(clauses))
         need(signature not in seen, f"{key}: duplicate trigger")
         seen.add(signature)
     ids = set(feats) | set(flaws)

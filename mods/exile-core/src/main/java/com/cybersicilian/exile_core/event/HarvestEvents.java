@@ -86,6 +86,7 @@ public final class HarvestEvents {
             MinecraftServer server = level.getServer();
             server.tell(new TickTask(server.getTickCount() + 1, () -> {
                 if (!player.isRemoved() && picked(state, level.getBlockState(pos))) {
+                    com.cybersicilian.exile_core.character.FlawEvents.broke(player, state, pos);
                     WorkEvents.work(player, SkillXpTable.INSTANCE.forHarvest(state));
                 }
             }));
