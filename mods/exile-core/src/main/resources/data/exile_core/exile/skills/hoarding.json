@@ -1,0 +1,135 @@
+{
+  "skill": "hoarding",
+  "area": "odd",
+  "importance": 5,
+  "discovered": "New skill: Hoarding. You're not hoarding. You're collecting. Says you.",
+  "trained_by": "stockpiling more of one item than ever before",
+  "stations": "None",
+  "root": {
+    "name": "Hoarding",
+    "text": "Free: names Hoarding as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hoarding.coin_sell_hoard",
+      "at99": 0.2,
+      "text": "beads when you sell from a hoard",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Count It: the Ledger shows your biggest pile of each item"
+    },
+    {
+      "level": 45,
+      "text": "Mine, All Mine: nobody takes from a pile in your home, raider or friend, without your say"
+    },
+    {
+      "level": 70,
+      "text": "Treasure Bed: a heap of beads or gold blocks counts as a bed"
+    },
+    {
+      "level": 99,
+      "text": "Hoard Sense: anywhere, you know how much of an item you have at home"
+    }
+  ],
+  "branches": [
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "nodes": [
+        {
+          "id": "sit_on_it",
+          "name": "Sit on It",
+          "text": "sit on your hoard and you know how many of each thing it holds",
+          "level": 5,
+          "needs": "a store within two blocks",
+          "how": "Alt + Use · Sit on the store and count each kind of item. Crouch to get up."
+        },
+        {
+          "id": "squirrel_away",
+          "name": "Squirrel Away",
+          "text": "bury a small cache that only you can dig up",
+          "level": 10,
+          "needs": "soil",
+          "how": "Alt + Use · Bury one stack. Return empty-handed to that patch of soil to dig it up."
+        },
+        {
+          "id": "just_in_case",
+          "name": "Just in Case",
+          "text": "once a day, pull one item you've stockpiled at home out of your bag, wherever you are",
+          "level": 15,
+          "needs": "an item at home or an empty hand",
+          "how": "Alt + Use · Set aside one item at home. Retrieve it anywhere once a day."
+        },
+        {
+          "id": "bulk_lot",
+          "name": "Bulk Lot",
+          "text": "a pile of a thousand of one thing sells to a merchant as one lot",
+          "level": 25,
+          "needs": "a resident, matching goods and town storage",
+          "how": "Hold a plain sample, face a town buyer and use Alt + Use. Check the count and bead payment before selling."
+        },
+        {
+          "id": "guard_dog",
+          "name": "Guard Dog",
+          "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
+          "level": 40,
+          "needs": "an empty hand and a sitting guard pet beside a bed at home",
+          "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within eight blocks."
+        },
+        {
+          "id": "jealous",
+          "name": "Jealous",
+          "text": "you know when anyone takes from your hoard, and who",
+          "level": 65,
+          "needs": "",
+          "how": "When a visitor closes storage, see what they took. Your home saves the latest 16 reports while you sleep."
+        },
+        {
+          "id": "hoard_glare",
+          "name": "Hoard Glare",
+          "text": "hostiles that see your hoard go for it, so it works as bait",
+          "level": 90,
+          "needs": "a chest with 16 loose gem beads",
+          "how": "Alt + Use · Draw up to six nearby monsters to the chest for ten seconds."
+        }
+      ]
+    }
+  ],
+  "ponder": {
+    "components": [
+      "exile_core:oak_chest"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "exile_core:oak_chest",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "exile_core:oak_chest",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "exile_core:oak_chest",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:cobblestone"
+  }
+}

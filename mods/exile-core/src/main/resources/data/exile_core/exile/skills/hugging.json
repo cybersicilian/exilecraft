@@ -1,0 +1,128 @@
+{
+  "skill": "hugging",
+  "area": "odd",
+  "importance": 5,
+  "discovered": "New skill: Hugging. Consent confirmed. Carry on.",
+  "trained_by": "hugging other players",
+  "stations": "None",
+  "root": {
+    "name": "Hugging",
+    "text": "Free: names Hugging as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hugging.healing_hugs",
+      "at99": 0.5,
+      "text": "of their missing health back to the one you hug",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Warm Hug: a hug clears chill"
+    },
+    {
+      "level": 45,
+      "text": "Pat on the Back: a pat clears nausea, and Drunk drops to Tipsy"
+    },
+    {
+      "level": 70,
+      "text": "Pick Me Up: lift a downed friend and carry them"
+    },
+    {
+      "level": 99,
+      "text": "Group Hug: everyone in one hug shares the best table effect among them"
+    }
+  ],
+  "branches": [
+    {
+      "id": "embrace",
+      "name": "Embrace",
+      "nodes": [
+        {
+          "id": "group_hug",
+          "name": "Group Hug",
+          "text": "hug two friends at once",
+          "level": 5,
+          "needs": "two friends",
+          "how": "Alt + Use · Embrace two nearby party members."
+        },
+        {
+          "id": "open_arms",
+          "name": "Open Arms",
+          "text": "hold your arms out and a friend can run into the hug",
+          "level": 10,
+          "needs": "empty arms",
+          "how": "Alt + Use · Invite a running friend to hug."
+        },
+        {
+          "id": "bear_hug",
+          "name": "Bear Hug",
+          "text": "hug a foe and hold it for two seconds",
+          "level": 15,
+          "needs": "",
+          "how": "Hug a foe and hold it for two seconds."
+        },
+        {
+          "id": "long_embrace",
+          "name": "Long Embrace",
+          "text": "a long hug heals a limb",
+          "level": 25,
+          "needs": "a friend",
+          "how": "Hug a friend for a long time to heal a limb."
+        },
+        {
+          "id": "pep_talk",
+          "name": "Pep Talk",
+          "text": "a hug refills a friend's stamina",
+          "level": 40,
+          "needs": "a friend",
+          "how": "Hug a friend to refill their stamina."
+        },
+        {
+          "id": "shoulder_to_cry_on",
+          "name": "Shoulder to Cry On",
+          "text": "a hug clears fear and quiets a friend's wound pain for a minute",
+          "level": 65,
+          "needs": "a friend",
+          "how": "Hug a friend to clear fear and quiet their wound pain for a minute."
+        },
+        {
+          "id": "don_t_let_go",
+          "name": "Don't Let Go",
+          "text": "hold a friend's hand: if one of you falls, the other catches them",
+          "level": 90,
+          "needs": "a party member and two empty main hands",
+          "how": "Crouch and use an empty hand on each other within 10 seconds. Stay within four blocks. A friend on firm ground can catch one fall. Repeat the gesture or hold an item to release."
+        }
+      ]
+    }
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:pink_tulip"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:pink_tulip",
+        "at": [
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}

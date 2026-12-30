@@ -1,0 +1,135 @@
+{
+  "skill": "hydrology",
+  "area": "odd",
+  "importance": 3,
+  "discovered": "New skill: Hydrology. Water goes downhill. You have been informed.",
+  "trained_by": "fields drawing water from channels, wells and cisterns you made",
+  "stations": "None",
+  "root": {
+    "name": "Hydrology",
+    "text": "Free: names Hydrology as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hydrology.well_yield",
+      "at99": 0.5,
+      "text": "well yield",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Water Table: see how deep the water table lies under you"
+    },
+    {
+      "level": 45,
+      "text": "Spring Line: see where springs rise on a hillside, so a well dug there fills itself"
+    },
+    {
+      "level": 70,
+      "text": "Clay Lining: a channel you line with clay loses nothing to dry ground on the way"
+    },
+    {
+      "level": 99,
+      "text": "Watershed: read a whole valley at once, and the Ledger maps where rain gathers and where wells will run"
+    }
+  ],
+  "branches": [
+    {
+      "id": "water_rights",
+      "name": "Water Rights",
+      "nodes": [
+        {
+          "id": "dowse",
+          "name": "Dowse",
+          "text": "hold a forked stick and it dips over water under the ground",
+          "level": 5,
+          "needs": "a stick",
+          "how": "Walk with a stick in hand; it dips over water hidden under the ground."
+        },
+        {
+          "id": "puddle_clay",
+          "name": "Puddle Clay",
+          "text": "pack clay into a channel's bank and it stops seeping into the ground beside it",
+          "level": 10,
+          "needs": "a clay ball and a bank beside a dug ditch",
+          "how": "Alt + Use · Pack one side of the ditch. Water still runs along it and seeps through the open banks."
+        },
+        {
+          "id": "cut_a_ditch",
+          "name": "Cut a Ditch",
+          "text": "a hoe pulls a one-block channel behind you as you walk",
+          "level": 15,
+          "needs": "a hoe",
+          "how": "Sneak and use a hoe on dirt to start. Walk to cut the channel. Sprint, change slots or repeat to stop."
+        },
+        {
+          "id": "sluice",
+          "name": "Sluice",
+          "text": "open and shut a channel by hand at a gate you set",
+          "level": 25,
+          "needs": "a gate",
+          "how": "Sneak and use a fence gate above a ditch to control the flow from connected stores."
+        },
+        {
+          "id": "both_banks",
+          "name": "Both Banks",
+          "text": "one channel waters the fields on either side of it",
+          "level": 40,
+          "needs": "a channel",
+          "how": "Cut a ditch connected to a filled water store to moisten the farmland on both sides."
+        },
+        {
+          "id": "dew_trap",
+          "name": "Dew Trap",
+          "text": "a cauldron in the open gathers dew overnight, even in a dry place",
+          "level": 65,
+          "needs": "a cauldron",
+          "how": "Put a cauldron in the open and it gathers dew overnight."
+        },
+        {
+          "id": "oasis",
+          "name": "Oasis",
+          "text": "a well you dig in a dry biome dampens the ground around it, so the band there reads moderate",
+          "level": 90,
+          "needs": "a well",
+          "how": "Place a well in a dry biome. Keep water in it to bring nearby humidity into the moderate band."
+        }
+      ]
+    }
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:water_bucket"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:water",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:farmland",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:farmland",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:water_bucket"
+  }
+}
