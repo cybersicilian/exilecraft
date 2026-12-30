@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.shop.ShopPrice;
 import com.cybersicilian.exile_core.skills.FieldSociety;
 import java.util.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
@@ -199,6 +200,10 @@ final class TownActions implements FieldSociety.Town {
             default: return false;
         }
         SettlementData.get(p.server).setDirty(); return true;
+    }
+    @Override public boolean hasFence(ServerLevel level, BlockPos wall) {
+        return SettlementData.get(level.getServer()).townAt(level, wall)
+                .flatMap(town -> Fences.fenceIn(level, town.settlement.id)).isPresent();
     }
     @Override public boolean road(ServerPlayer p) {
         return RoadSurfaces.isRoad(p.level().getBlockState(p.getOnPos()));

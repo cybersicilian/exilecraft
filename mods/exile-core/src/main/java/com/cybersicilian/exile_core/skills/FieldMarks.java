@@ -29,6 +29,7 @@ import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.body.*;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.lockpick.Locks;
+import com.cybersicilian.exile_core.purse.Purse;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -83,6 +84,9 @@ public final class FieldMarks extends SavedData {
     public static boolean markedAt(ServerLevel l,BlockPos b,String kind) {
         var t=get(l).sites.get(b.asLong());
         return t!=null && kind.equals(t.getString("kind"));
+    }
+    private static boolean hasFence(ServerLevel level, BlockPos wall) {
+        return FieldSociety.host != null && FieldSociety.host.hasFence(level, wall);
     }
     static boolean place(PerkAction c,String kind,int cost,long duration) {
         if(!c.edit() || c.h.getCount()<cost || Locks.keepsOut(c.l,c.b,c.p)) return false;
@@ -142,7 +146,8 @@ public final class FieldMarks extends SavedData {
         add("farming.picking_ladder", "a ladder", "Aim into the crown from a ladder. Gather ripe fruit within reach and leave the rest to grow.",
                 c -> c.p.onClimbable() && c.edit(), FieldMarks::pick);
         add("fencing.chalk_sign", "chalk or white dye", "Leave a sign by the fence.",
-                c -> c.edit() && c.hand(".*chalk|white_dye") && near(c.p,Mob.class,14).stream().anyMatch(PerkAction::town), c -> place(c,"fence",1,168000));
+                c -> c.edit() && c.face.getAxis().isHorizontal() && c.s.isFaceSturdy(c.l,c.b,c.face)
+                        && c.hand(".*chalk|white_dye") && hasFence(c.l,c.b), c -> place(c,"fence",1,168000));
         add("logging.crown_drop", "an axe at the crown", "Cut back a leafy branch before felling the trunk.",
                 LoggingPerks::canPrune, LoggingPerks::prune);
         add("logging.coppicing", "an axe on a low stump", "Cut back a bare rooted stump to start a new shoot.",
@@ -438,7 +443,9 @@ public final class FieldMarks extends SavedData {
             }
             case "lesson" -> Teaching.readBoard(p,t);
             case "paper","milestone" -> tell(p,p,t.getString("label"));
-            case "fence" -> Cue.show(p,e.getPos(),new ItemStack(Items.GOLD_NUGGET));
+            case "fence" -> {
+                if (hasFence(p.serverLevel(),e.getPos())) Cue.show(p,e.getPos(),Purse.coin(Purse.Kind.GARNET,1));
+            }
         }
     }
     static void tick(LevelTickEvent.Post e) {

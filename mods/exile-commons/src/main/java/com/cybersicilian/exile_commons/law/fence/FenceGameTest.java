@@ -12,6 +12,7 @@ import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.pickpocket.LiftedMark;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.skills.FieldSociety;
 import com.cybersicilian.exile_core.shop.ShopValues;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.mojang.authlib.GameProfile;
@@ -48,6 +49,24 @@ public final class FenceGameTest {
     private static final int GRAIN = 16;
 
     private FenceGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void chalkSignFollowsTheResidentFence(GameTestHelper helper) {
+        var shop = TownShopGameTest.shop(helper, "butcher");
+        var level = helper.getLevel();
+        var wall = shop.entity().blockPosition();
+        var host = FieldSociety.host;
+        helper.assertTrue(host != null && !host.hasFence(level, wall), "a shopkeeper is not a fence");
+        var specialist = new Townsperson(UUID.randomUUID(), Fences.ID);
+        shop.town().settlement.people.add(specialist);
+        try {
+            helper.assertTrue(host.hasFence(level, wall), "the sign should work without a nearby loaded fence entity");
+        } finally {
+            shop.town().settlement.people.remove(specialist);
+        }
+        helper.assertTrue(!host.hasFence(level, wall), "a departed fence should no longer be advertised");
+        helper.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void anHonestShopRefusesStolenGoodsAndAFenceBuysThemForLess(GameTestHelper helper) {

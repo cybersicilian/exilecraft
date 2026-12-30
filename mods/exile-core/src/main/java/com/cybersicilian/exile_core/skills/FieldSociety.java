@@ -51,6 +51,7 @@ public final class FieldSociety {
         boolean deal(ServerPlayer p,Mob m,String kind);
         default boolean stall(ServerPlayer p,Mob customer,ItemStack item) { return false; }
         default boolean dispatch(ServerPlayer p,net.minecraft.world.entity.animal.horse.AbstractChestedHorse animal) { return false; }
+        default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
         default boolean road(ServerPlayer p) { return false; }
         default boolean guild(ServerPlayer p,BlockPos station) { return false; }
         boolean memo(ServerPlayer p,BlockPos station);
