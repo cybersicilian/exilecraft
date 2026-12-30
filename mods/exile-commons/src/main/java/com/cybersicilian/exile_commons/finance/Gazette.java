@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks,List<long[]> daily,List<long[]> premiums,Long weekCash) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance,Long probate) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance,Long probate,MarketGround.Report ground) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -49,7 +49,7 @@ final class Gazette {
                 if(!(d.writer().equals(f.key()) || f.id==1 && d.writer().equals(TOWN) ||
                      !d.writer().startsWith("f") && !d.writer().equals(TOWN) && !d.live() &&
                      d.asset().matches("[cp]"+f.id))) continue;
-                List<Object> term=new ArrayList<>(List.of(d.kind(),d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
+                List<Object> term=new ArrayList<>(List.of(d.kind(),MarketGround.asset(d.asset())?"ground":d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
                 if(d.daily() || d.prepaid()>0) term.add(d.prepaid());
                 if(d.daily()) term.add(d.opened());
                 if(b.resale.containsKey(d.id()) || b.basis.containsKey(d.id())) {
@@ -66,7 +66,7 @@ final class Gazette {
                     f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key()),
                     f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null,
                     Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()},f.association,f.proceeds>0?f.proceeds:null,
-                    f.failed || parent==null?null:parent.id,b.branches.report(f.id),f.probate>0?f.probate:null));
+                    f.failed || parent==null?null:parent.id,b.branches.report(f.id),f.probate>0?f.probate:null,f.id==1?b.ground.report(b):null));
         }
         return JSON.toJson(out);
     }
@@ -115,6 +115,8 @@ final class Gazette {
         lines.addAll(reports(b));
         b.writs.describe(who,lines);
         b.shops.describe(b,lines);
+        var ground=b.ground.view(b,who);
+        if(ground!=null) lines.add(ground.label());
         if(b.projects.mandates.containsKey(who)) lines.add("Public works · one loan up to "+b.projects.mandates.get(who)+" beads");
         lines.add("Free vault · "+b.receipt(who));
         for(Firm f:b.firms.values()) {

@@ -14,6 +14,24 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.GROUND){
+      await p.locator('[name=q]').fill("Market Ground");
+      const office=p.locator("#filings details[data-sector=HOARD]:visible");
+      await office.locator("summary").click();
+      const terms=await office.locator(".ground").innerText();
+      assert(terms.includes("Registered to day 29")&&terms.includes("eligible sales this lease 60")&&terms.includes("rent paid 6"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(out)await p.screenshot({path:out+"/ground-"+width+".png",fullPage:true});
+      await p.locator("[name=book]").selectOption("Credit");
+      const loan=p.locator("#contracts .contract[data-market]:visible");
+      assert.equal(await loan.count(),1);
+      const text=await loan.innerText();
+      assert(text.includes("Mortgage")&&text.includes("Market Ground")&&text.includes("4 due"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.LABOUR){
       await p.locator("[name=book]").selectOption("Claims");
       const row=p.locator("#claimsList [data-claim]:visible");

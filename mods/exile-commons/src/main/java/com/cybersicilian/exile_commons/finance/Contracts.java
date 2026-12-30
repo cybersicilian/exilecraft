@@ -233,6 +233,7 @@ final class Contracts {
         else if(goods) require(b.quotes.containsKey(asset) && !asset.equals(CASH),"No local commodity fixing");
         else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.WRIT||kind==Kind.POLICY||kind==Kind.BOND)
             require(asset.equals(CASH),"Use beads");
+        else if(MarketGround.asset(asset)) b.ground.secure(b,d);
         else b.security(asset);
         switch(kind) {
             case WRIT -> require(units==1 && days>=2 && price>=8 && fee*4<=price,"Writ needs a bounty of eight or more and a fee up to a quarter");
@@ -241,8 +242,8 @@ final class Contracts {
             case BOND -> require(who.startsWith("f"),"Corporate issuer only");
             case SAVINGS -> require(isBank(b,who),"Bank deposits only");
             case CONVERTIBLE -> require(who.equals("f"+asset.substring(1)),"Pledge your own treasury stock");
-            case MORTGAGE -> require(b.security(asset).kind==Trade.SHOP || b.security(asset).kind==Trade.FACTORY,
-                    "Mortgage a shop or factory stake");
+            case MORTGAGE -> require(MarketGround.asset(asset) || b.security(asset).kind==Trade.SHOP || b.security(asset).kind==Trade.FACTORY,
+                    "Mortgage a market lease or a shop or factory stake");
             default -> { }
         }
         switch(kind) {
@@ -259,6 +260,7 @@ final class Contracts {
         require(!d.live()&&!who.equals(d.writer)&&d.end>b.day && !b.counters.containsKey(d.id),"Unavailable deed");
         String escrow=lock(d.id);
         require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
+        if(MarketGround.asset(d.asset)) b.ground.secure(b,d);
         if(d.debt()) b.pay(who,d.writer,d.face());
         else {
             if(d.kind==Kind.WRIT) b.writs.depart(b,d,who);

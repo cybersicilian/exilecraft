@@ -173,6 +173,7 @@ final class CountingHouse {
             }
             var draft=book.tradingDraft(p.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
+            book.ground.validate(book,order,()->Settlement.SHUT.test(t.settlement)?null:MarketSurvey.square(t.districts));
             if(order.startsWith("will ")) {
                 String name=order.substring(5);
                 var roster=SleeperRegister.get(p.server).find(p.getUUID());
@@ -360,6 +361,7 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=true;
+                m.square=MarketSurvey.square(t.districts);
                 m.crownSeat=TownTrade.law().crownSeat(s.id);
                 m.harvest=crops.getOrDefault(s.id,Map.of());
                 for(var load:arrivals.getOrDefault(s.id,List.of())) {

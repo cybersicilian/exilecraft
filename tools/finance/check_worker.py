@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,29 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if ground:
+            report["day"]=2
+            register=dict(town,filings=ground)
+            e=project(dict(day=2,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==4 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("n-forge","ground-","hidden","district","-337","p-heir"))
+            record=entries[0]["ground"]
+            assert record==dict(active=True,end=29,ask=0,gross=60,turnover=79,rent=6)
+            deed=entries[-1]["terms"][0]
+            assert deed==["MORTGAGE","ground",1,3,1,8,True]
+            for bad in (dict(parcel=1),dict(holder="private"),dict(rent=7),dict(end=31),dict(ask=True),
+                        dict(gross=False),dict(active=1),dict(end=0)):
+                assert "finance" not in project(dict(day=2,towns=[dict(town,filings=[ground[0]|dict(ground=record|bad)])]),report,{})
+                assert put([entries[0]|dict(ground=record|bad)])==400
+            for claims in ([deed,deed],[deed[:2]+[2]+deed[3:]],[["BOND"]+deed[1:]],[deed[:5]+[29,True]]):
+                assert put([entries[0],entries[-1]|dict(terms=claims)])==400
+            assert put([entries[-1]])==400
+            assert put([entries[0]|dict(ground=record|dict(ask=3)),entries[-1]])==400
+            assert put(entries)==204
+            print("PASS surveyed ground lease, real proceeds and secured debt, no duplicate lien, identity, coordinates or excess rent",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,GROUND="1"))
         if labour:
             report["day"]=11
             register=dict(town,filings=labour)
@@ -439,4 +462,5 @@ if __name__ == '__main__':
               next((json.loads(line[8:]) for line in lines if line.startswith("PROBATE ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("MARINE ")), None),
               next((json.loads(line[5:]) for line in lines if line.startswith("WEEK ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None))
+              next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None),
+              next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None))

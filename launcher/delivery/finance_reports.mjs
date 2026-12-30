@@ -60,3 +60,19 @@ export function claimsTable(filings,markets,fmt){
       </div>`;
     }).join("")}</div>`;
 }
+
+export function validGround(f,day,integer,row){
+  const g=f.ground;
+  if(f.kind!=="HOARD"||!row(g,["active","end","turnover","gross","rent","ask"])||
+    typeof g.active!=="boolean"||!integer(g.end,0,day+28)||!integer(g.turnover,0,1e12)||
+    !integer(g.gross,0,1e12)||!integer(g.rent,0,Math.floor(g.gross/10))||!integer(g.ask,0,1e6))return false;
+  return g.end===0?g.active&&!g.gross&&!g.rent&&g.ask===8:g.end>day&&g.gross-g.rent*10<=64*9;
+}
+export function groundReport(g,fmt){
+  if(!g)return "";
+  const title=!g.end?"Open · 28 days":(g.active?"Registered":"Suspended")+" to day "+fmt(g.end);
+  const ask=g.ask&&g.active?" · "+(g.end?"Resale ask ":"Grant ")+fmt(g.ask):"";
+  return `<p class="ground"><b>Market Ground</b> · ${title}${ask}<br>
+    Seven-day turnover ${fmt(g.turnover)} · eligible sales this lease ${fmt(g.gross)} · rent paid ${fmt(g.rent)}<br>
+    One bead per ten settled by each other firm. Moving the square can stop rent. The lease conveys no building rights.</p>`;
+}

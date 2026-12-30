@@ -104,6 +104,7 @@ final class Banking {
             if(firm.kind==Trade.TRADER && b.perils.active(b.day,Perils.Cause.FREIGHT)) capital/=2;
             return d.face()<=capital*(100-cushion(bank))/100;
         }
+        if(MarketGround.asset(d.asset())) return b.ground.accepts(b,bank,d);
         // Pledged paper needs an actual outside exit. An issuer's own asking
         // price or an old speculative print cannot support a bank loan.
         Firm underlying=b.firms.get(Integer.parseInt(d.asset().substring(1)));

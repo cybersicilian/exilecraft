@@ -344,7 +344,7 @@ public final class TradingScreen extends Screen {
     }
     private Row row(Claim d) {
         String title=d.kind().equals("CALAMITY")?d.terms():(d.directed()?"◆ Private · ":"")+d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
-        if(!d.evidence().isEmpty()) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
+        if(!d.evidence().isEmpty() && !d.kind().equals("MORTGAGE")) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
         if(d.margin()>0) title="! +"+d.margin()+" "+title;
         if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
         return new Row(title,state.readOnly() || d.action().isEmpty()?"Terms":d.action(),()->{
@@ -379,7 +379,20 @@ public final class TradingScreen extends Screen {
             wrap(HouseBooks.NOTICE,104,7);
             return;
         }
-        categories("Offers","Bond Sales","Goods","My Deeds","Estates");
+        categories("Offers","Bond Sales","Goods","My Deeds","Estates","Ground");
+        if(category==5) {
+            var rows=new ArrayList<Row>();
+            var ground=state.ground();
+            if(ground!=null) {
+                rows.add(new Row(ground.label(),"Terms",()->{
+                    returnTo=Sheet.MAIN; message=ground.terms(); reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+                }));
+                for(Form form:Products.ground(state)) rows.add(new Row(form.label(),"Review",()->ticket(form)));
+                state.claims().stream().filter(c->c.asset().equals(ground.asset())).map(this::row).forEach(rows::add);
+            }
+            table("Market Ground · Registered Lease",rows,81,"No surveyed trading square. The centre of a commercial district must lie inside its boundary.");
+            return;
+        }
         boolean personal=state.account()==0;
         if(!state.readOnly()) button(0,78,personal?w-123:w,"+ New Contract or Charter",()->show(Sheet.NEW));
         if(personal && !state.readOnly()) {
@@ -423,6 +436,8 @@ public final class TradingScreen extends Screen {
                     tab=Tab.Stocks; choose(index);
                 }));
             }
+            if(state.ground()!=null && state.ground().owner())
+                rows.add(new Row(state.ground().label(),"View",()->{ tab=Tab.Contracts; category=5; show(Sheet.MAIN); }));
             for(var d:state.claims()) if(d.writer() || d.holder()) rows.add(row(d));
         } else if(category==1) {
             for(var o:state.orders()) rows.add(new Row((o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.limit()+
@@ -570,6 +585,9 @@ public final class TradingScreen extends Screen {
         }).active=!waiting && input.value()>0;
     }
     private void details() {
+        if(com.cybersicilian.exile_commons.finance.MarketGround.asset(selected.asset())) button(w-138,0,72,"Terms",()->{
+            returnTo=Sheet.DETAILS; message=selected.terms(); reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+        });
         if(selected.option()) button(w-140,0,73,"Payoff",selected.payoff().summary()+" Explore Payoff",()->{
             payoff=selected.payoff(); plotting=true; sample=payoff.strike(); rebuildWidgets();
         });

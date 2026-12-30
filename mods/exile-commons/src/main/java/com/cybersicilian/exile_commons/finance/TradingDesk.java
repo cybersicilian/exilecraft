@@ -77,7 +77,7 @@ public final class TradingDesk {
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
                             long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice,
-                            List<String> weekReports) {
+                            List<String> weekReports,MarketGround.View ground) {
         public String weekDetails(Stock stock) {
             require(stock.week()!=null,"Both closing prices are required");
             String observations=weekReports==null || weekReports.isEmpty()?"No local reports filed.":String.join("\n",weekReports);
@@ -104,13 +104,16 @@ public final class TradingDesk {
     private static Claim claim(Exchange b,Contracts.Deal d,String who) {
         boolean writer=d.writer().equals(who);
         boolean liable=d.live() && !writer && (d.kind()==Contracts.Kind.SHORT || d.kind()==Contracts.Kind.FUTURE);
+        String proof=d.daily()?d.schedule(b.day):Underwriting.notice(b,d);
+        if(MarketGround.asset(d.asset())) proof+=
+            " Ground mortgage · "+b.ground.view(b,who).terms()+" Until default the borrower keeps rent. A short payment transfers the remaining lease.";
         return new Claim(d.id(),d.asset(),d.kind().name(),d.units(),d.price(),d.fee(),d.end(),
             d.writer().equals(TOWN)?"Town":d.writer().startsWith("f")?"Charter "+d.writer().substring(1):"Private",
             writer,d.holder().equals(who),d.live(),b.resale.getOrDefault(d.id(),0L),
             b.cash(lock(d.id())),liable?Contracts.margin(b,d):0,
             liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1,b.invited.containsKey(d.id()),
             b.counters.containsKey(d.id())?b.counters.get(d.id()).price():0,
-            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,d.daily()?d.schedule(b.day):Underwriting.notice(b,d),d.prepaid());
+            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,proof,d.prepaid());
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
         return view(b,principal,account,town,ledger,heirs,0);
@@ -157,7 +160,7 @@ public final class TradingDesk {
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
             b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
-            stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of());
+            stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of(),b.ground.view(b,who));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -198,6 +201,11 @@ public final class TradingDesk {
                 if(d.debt()) note+=" Total due "+d.balance()+" by day "+d.end()+".";
                 if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
                 if(a[0].equals("exercise")) note+=" Exercise ends the deed.";
+            }
+            case "buyground","listground","unlistground" -> {
+                var deed=after.ground.view(after,who);
+                impact+="\n"+deed.label();
+                if(a[0].equals("buyground")) note="Pay "+a[1]+" beads. "+deed.terms();
             }
             case "file","hearing" -> {
                 var d=before.deals.get((int)number(a[1]));

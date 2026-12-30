@@ -39,7 +39,8 @@ public final class Products {
             case BOND,SOVEREIGN -> "Unsecured. The issuer owes principal plus interest. Recovery follows secured claims and deposits.";
             case SAVINGS -> "Early withdrawal forfeits interest and depends on available cash. Secured lenders rank first.";
             case CONVERTIBLE -> "Lock treasury shares. The lender can take them instead of repayment before maturity.";
-            case LOAN,MORTGAGE -> "Lock shares. Miss repayment and the lender takes the pledge. A mortgage requires shop or factory stock.";
+            case LOAN -> "Lock shares. Miss repayment and the lender takes the pledge.";
+            case MORTGAGE -> "Pledge shop or factory shares, or use Market Ground to pledge a lease. Miss repayment and the lender takes the pledge.";
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
             case POLICY -> "First loss only. At 25% of cap or more, cover armed levies and empty tombs. Sign before departure and file before expiry. Empty tombs pay at most the lost net bounty.";
             case CALAMITY -> "Town Stores covers flood, wildfire and tornado. Sea Cargo covers cash invoices from next dawn. Only the town buys. Lock the cap for seven days.";
@@ -137,6 +138,21 @@ public final class Products {
         if(s.trustees()==null || s.trustees().isEmpty()) return Optional.empty();
         return Optional.of(form("Appoint Trustee",Trustees.TERMS,"trustee",select("Bank #",s.trustees())));
     }
+    public static List<Form> ground(Statement s) {
+        var view=s.ground();
+        if(view==null || s.equityOnly() || s.readOnly() || view.pledged()) return List.of();
+        if(!view.owner()) return !view.active() || view.ask()==0?List.of():
+            List.of(form(view.number()==0?"Lease Market Ground":"Buy Remaining Lease",view.terms(),"buyground "+view.ask()));
+        if(view.ask()>0) return List.of(form("Withdraw Sale",view.terms(),"unlistground now"));
+        if(!view.active()) return List.of();
+        List<Form> forms=new ArrayList<>();
+        forms.add(form("List Ground Lease",view.terms(),"listground",amount("Sale Price",4)));
+        int days=(int)Math.min(120,view.end()-s.day()-1);
+        if(days>=1) forms.add(form("Mortgage Ground",view.terms()+" Default transfers the remaining lease.",
+            "offer mortgage "+view.asset()+" 1",amount("Principal",4),amount("Interest",1),
+            amount("Days",Math.min(days,6),days),select("Repayment",days>=2?List.of("Maturity","Daily"):List.of("Maturity"))));
+        return forms;
+    }
     public static List<Form> create(Statement s,String asset) {
         var out=new ArrayList<Form>();
         if(s.account()==0) {
@@ -164,6 +180,7 @@ public final class Products {
             }
             out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
         }
+        out.addAll(ground(s));
         for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));
         out.add(form("Sealed Dispatch",Intelligence.TERMS,"dispatch sealed"));
         for(var k:Kind.values()) {

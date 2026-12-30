@@ -78,6 +78,7 @@ public final class Exchange {
     public final Harvests harvests=new Harvests();
     Perils perils=new Perils();
     public Projects projects=new Projects();
+    public MarketGround ground=new MarketGround();
     public Dispatches dispatches=new Dispatches();
     public Exchange() {
         Firm h = new Firm();
@@ -118,6 +119,7 @@ public final class Exchange {
         x.quotes=new TreeMap<>(x.quotes);
         for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
         x.projects.restore();
+        x.ground.restore();
         x.branches.restore();
         x.remittances.restore();
         x.estates.restore();
@@ -175,6 +177,7 @@ public final class Exchange {
         return sum;
     }
     void audit() {
+        ground.audit(this);
         branches.audit(this);
         remittances.audit(this);
         intelligence.audit(this);
@@ -501,6 +504,9 @@ public final class Exchange {
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
             case "dispatch" -> Intelligence.TERMS;
+            case "buyground" -> "Pay "+a[1]+" beads for the remaining lease. "+MarketGround.TERMS;
+            case "listground" -> "Allow a buyer to take the remaining lease for "+a[1]+" beads, including all future rent.";
+            case "unlistground" -> "Withdraw the unfilled sale. The lease remains yours.";
             case "receiver" -> "Purchase loose goods from a closed charter. Payment is final. Depositors rank ahead of bonds.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
             case "evening" -> "One extra shift within seven days, up to "+a[1]+" beads total. Hire a free worker, rent a workshop for one and buy one input. Needs a staffed day shift and a profitable local bid. No charge until filled.";
@@ -572,7 +578,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
+                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","branch","recall","dispatch","receiver","buyground","listground","unlistground").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
@@ -601,6 +607,12 @@ public final class Exchange {
                 }
                 case "subscribe" -> projects.authorize(this,actor,number(a[1]));
                 case "unsubscribe" -> { require(a[1].equals("now"),"unsubscribe now"); projects.authorize(this,actor,0); }
+                case "buyground" -> ground.buy(this,actor,number(a[1]));
+                case "listground" -> ground.list(this,actor,number(a[1]));
+                case "unlistground" -> {
+                    require(a[1].equals("now"),"Choose the active sale");
+                    ground.list(this,actor,0);
+                }
                 case "receiver" -> {
                     require(a.length==4,"Select the estate, goods and quantity");
                     ReceiverSales.buy(this,actor,(int)number(a[1]),a[2],number(a[3]));

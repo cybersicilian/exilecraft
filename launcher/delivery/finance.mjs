@@ -1,4 +1,4 @@
-import {period, claimsTable, validLoss} from "./finance_reports.mjs";
+import {period, claimsTable, validLoss, validGround, groundReport} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -44,16 +44,17 @@ function validDepth(q,max,integer){
 }
 export function validFinance(e,{list,row,integer}){
   if(!Object.hasOwn(e,"finance"))return true;
-  const keys=new Set(),amount=n=>integer(n,0,1e12);
+  const liens=new Set(),keys=new Set(),amount=n=>integer(n,0,1e12);
   const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape",...["desks","daily","premiums","weekCash"].filter(k=>q&&Object.hasOwn(q,k))])&&validDepth(q,max,integer)&&integer(q.issued,0,max)&&
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    if(Object.hasOwn(f,"ground")&&!validGround(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"advance")){
       const a=f.advance;
       if(!["BANK","COOP","HOARD"].includes(f.kind)||!row(a,["principal","promised","collected","due","impaired"])||
@@ -130,15 +131,20 @@ export function validFinance(e,{list,row,integer}){
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&validWeek(f,e.day,integer)&&list(f.terms,12,t=>{
         if(!Array.isArray(t)||![7,8,9,10].includes(t.length))return false;
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
+        if(asset==="ground"){
+          const g=e.finance.find(x=>x?.market===f.market&&x.id===1)?.ground;
+          if(kind!=="MORTGAGE"||size!==1||!g||g.ask!==0||end>=g.end||liens.has(f.market))return false;
+          liens.add(f.market);
+        }
         if(t.length===8&&(!["LOAN","MORTGAGE"].includes(kind)||!live||!integer(size,1,1e6)||
            !integer(price,1,1e6)||!integer(ask,1,size*price-1)))return false;
-        if(t.length===9&&(!["LOAN","MORTGAGE"].includes(kind)||typeof asset!=="string"||!(/^[cp][1-9][0-9]{0,8}$/.test(asset))||
+        if(t.length===9&&(!["LOAN","MORTGAGE"].includes(kind)||typeof asset!=="string"||!(asset==="ground"||/^[cp][1-9][0-9]{0,8}$/.test(asset))||
            !integer(size,1,1e6)||!integer(price,1,1e6)||size*price<2||!integer(ask,0,size*price-1)||
            !integer(paid,0,e.day)||!integer(end,e.day+1,paid+120)||
            (live?ask<Math.floor(size*price*(e.day-paid)/(end-paid)):ask!==0)))return false;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
-        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||["beads","cargo"].includes(asset)&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||kind==="CALAMITY"&&asset==="cargo"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
+        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||["beads","cargo"].includes(asset)&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||asset==="ground"||kind==="CALAMITY"&&asset==="cargo"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
           e.markets[f.market].quotes.some(q=>q[0]===asset))&&[size,price,fee].every(n=>integer(n,1,1e6))&&
           integer(end,e.day+1,e.day+120)&&typeof live==="boolean";
       });
@@ -167,7 +173,7 @@ function rider(face,premium){
 function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
+  return `<li><b>${label(kind)}</b> · ${asset==="ground"?"Market Ground":asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
 }
 // Finance is nested in the market page, whose goods table owns its own sort controls.
 function schedule(title,head,rows){
@@ -258,7 +264,7 @@ function instruments(filings,markets){
       const rate=kind==="POLICY"?`<small>${rider(n*price,fee)}</small>`:kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
         "<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?(asset==="cargo"?"<small>Marine · cash invoices only</small>":"<small>Storm and fire cover · town stores</small>"):group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
-      const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
+      const title=asset==="ground"?"Market Ground":/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
       output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
         <span role="cell"><b>${label(kind)}</b> · ${title}<small>${market} · Filing ${issuer}</small></span>
         <span role="cell"><i>Expires </i>Day ${fmt(end)}</span>
@@ -490,7 +496,7 @@ function filing(f,day,market,rank,filings){
     <span>${f.failed?"Closed":`${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small>`}</span>
     <span class="earn"><span class="compact">Net </span>${fmt(profit)}<small>${fmt(f.dividends)} paid</small></span>
     <span class="dispatch">${news[f.news]}<small>Day ${f.newsDay}</small></span></summary>
-   <div class="report">${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
+   <div class="report">${groundReport(f.ground,fmt)}${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
    ${board(f,filings)}${voyage(f.voyage)}
    ${f.proceeds?`<p><b>Receiver Sales</b> · ${fmt(f.proceeds)} beads included in revenue through day ${fmt(day)}.<br>
      Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}

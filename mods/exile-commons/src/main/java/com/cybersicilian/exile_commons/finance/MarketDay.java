@@ -37,6 +37,7 @@ public final class MarketDay {
     }
     public long treasury;
     public int workshops;
+    public MarketGround.Site square;
     public boolean local;
     private final Exchange b;
     public final LocalLots lots;
@@ -48,6 +49,7 @@ public final class MarketDay {
         b.day=c.day; b.revision=incrementExact(b.revision);
         b.quotes=new TreeMap<>(prices);
         if(local) {
+            b.ground.survey(b,c.shut?null:square);
             b.perils.prices(b,prices);
             b.perils.observe(b,leanCrop,mill);
             b.perils.measure(b,harvest,shortfalls);
@@ -113,6 +115,7 @@ public final class MarketDay {
             } else if(purses.get(p.id)<households.reserve(p) && b.hasEstate(p.id)) {
                 active++;
                 households.recover(b,p);
+                b.ground.distress(b,p.id);
             }
         }
         var subscribers=local && !c.shut?Associations.organize(b,this,investors):Set.<String>of();
@@ -152,6 +155,8 @@ public final class MarketDay {
         }
         if(local && !c.shut) b.estates.liquidateGoods(b,needed,lots);
         settle(b);
+        b.ground.expire(b);
+        if(local && !c.shut) b.ground.manage(b);
         if(local && !shortage && !c.shut) {
             b.perils.insure(b,people.size());
             b.writs.commission(b,people.size());
@@ -205,6 +210,7 @@ public final class MarketDay {
                 && b.firms.values().stream().noneMatch(f->p.id.equals(f.director))) {
             Founders.consider(b,this,p,c,risk);
         }
+        if(!c.shut && !shortage) b.ground.consider(b,p,risk);
         if(b.orders.size()<=490) place(p,c,risk);
         if(!c.shut) b.trustees.consider(this,b,p,risk);
 

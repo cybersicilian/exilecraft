@@ -61,6 +61,8 @@ final class InstitutionalOrders {
         String who=f.key();
         long cash=limit(f);
         if(f.missed>0 || Salvage.commission(b,f,lots)) return;
+        b.ground.consider(b,f);
+        cash=limit(f);
         if(isBank(b,who) && !b.perils.unrest(b.day) && cash>=20 && !has(f,Kind.CREDIT)) {
             for(Firm trader:b.firms.values()) if(trader.kind==Trade.TRADER && independent(f,trader.key()) &&
                     conditions.roads()>0 && b.cash(trader.key())>6) {
@@ -127,6 +129,7 @@ final class InstitutionalOrders {
         }
         if(input(f.kind).isEmpty() || f.lastRun<0 || cash>=spot(input(f.kind))+4 || due(b,who)>0 ||
             b.deals.values().stream().anyMatch(d->d.writer().equals(who)&&d.debt())) return;
+        if(b.ground.borrow(b,f)) return;
         for(var other:b.firms.values()) {
             String a="c"+other.id;
             if(other.failed || !independent(f,other.key()) || b.get(who,a)==0) continue;

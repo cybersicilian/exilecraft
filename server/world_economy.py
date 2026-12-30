@@ -173,12 +173,15 @@ def filings(town, day, goods):
         if not isinstance(t, list) or len(t) not in (7,8,9,10):
             return False
         kind, asset, units, strike, fee, end, signed = t[:7]
+        if asset=='ground' and (kind!='MORTGAGE' or units!=1):
+            return False
         if len(t)==8 and not (kind in ('LOAN','MORTGAGE') and signed is True and price(units)
                               and price(strike) and price(t[7]) and t[7]<units*strike):
             return False
         if len(t)==9:
             prepaid, opened=t[7:]
-            if not (kind in ('LOAN','MORTGAGE') and isinstance(asset,str) and re.fullmatch('[cp][1-9][0-9]{0,8}',asset)
+            if not (kind in ('LOAN','MORTGAGE') and isinstance(asset,str)
+                    and (asset=='ground' or re.fullmatch('[cp][1-9][0-9]{0,8}',asset))
                     and price(units) and price(strike) and units*strike>=2 and count(prepaid,units*strike-1)
                     and count(opened,day) and count(end,opened+120) and end>day
                     and (prepaid >= units*strike*(day-opened)//(end-opened) if signed else not prepaid)):
@@ -193,7 +196,7 @@ def filings(town, day, goods):
                 and (kind != 'WRIT' or (asset in ('beads','ore') and units == 1 and price(fee) and price(strike)
                                         and strike >= 8 and fee*4 <= strike))
                 and (kind != 'CALAMITY' or (asset in ('beads','cargo') and units == 1 and price(fee) and price(strike) and fee*4 <= strike))
-                and (asset == 'beads' or (kind=='CALAMITY' and asset=='cargo') or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
+                and (asset in ('beads','ground') or (kind=='CALAMITY' and asset=='cargo') or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
 
@@ -266,6 +269,18 @@ def filings(town, day, goods):
         if cause == 'FREIGHT':
             return paid == 0 and lost > 0
         return paid == 0 and (cause == 'SACK' or (cause in ('CONTEST','WAR','PLAGUE','REVOLT','PARTITION','BEAST','LEAN','MILL','CROP','GRAIN','BASKET') and lost == 0))
+
+    def ground(f):
+        if 'ground' not in f:
+            return True
+        g=f['ground']
+        if not (f['kind']=='HOARD' and isinstance(g,dict) and set(g)=={'active','end','turnover','gross','rent','ask'}
+                and type(g['active']) is bool and count(g['end'],day+28) and count(g['turnover'])
+                and count(g['gross']) and count(g['rent'],g['gross']//10) and count(g['ask'],10**6)):
+            return False
+        if g['end']==0:
+            return g['active'] and not g['gross'] and not g['rent'] and g['ask']==8
+        return day<g['end'] and g['gross']-10*g['rent']<=64*9
 
     def incidents(f):
         if 'incidents' not in f:
@@ -347,8 +362,9 @@ def filings(town, day, goods):
     if not isinstance(rows, list):
         return
     seen = set()
+    accepted=[]
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -362,11 +378,19 @@ def filings(town, day, goods):
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
-                and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
+                and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
-            yield f
+            accepted.append(f)
+    # A single market can have one lease and at most one outstanding lien.
+    record=next((f['ground'] for f in accepted if 'ground' in f),{})
+    liens=[t for f in accepted for t in f['terms'] if t[1]=='ground']
+    for f in accepted:
+        if any(t[1]=='ground' for t in f['terms']) and (len(liens)!=1 or record.get('ask')!=0 or
+                record.get('end',0)<=liens[0][5]):
+            continue
+        yield f
 
 
 def project(raw, report, history, ids=None):
