@@ -172,12 +172,17 @@ An available shop type never guarantees that the settlement has a piece ready to
 | Town Metalwork | Hoppers, carts, brass stock, pipes and pumps | Town and Act 1 |
 | Specialist Stock | Electron tubes, nails and later binders | Town and Act 2 for tubes, Act 3 for nails and binders |
 
-**Supplying the workshop.** `exile/economy/workshops.json` adds 109 physical products to
-the existing commodity table. Its 118 market rows also connect established goods. A row names
-the producing trade, whole-batch inputs, output count, buyers, additional sellers and shop types.
-The item tag controls the actual stack. One order means one product. Iron, copper, gold, zinc,
-raw ore, wire, spring, shaft and gearbox lines cannot stand in for each other. The Act 0 timber
-hinge uses a peg and cordage. Nails and screws can fasten furniture and boats later.
+**Supplying the workshop.** `exile/economy/workshops.json` adds 103 products. Its 112 market
+rows include nine existing goods. With all six matching springs and foils registered,
+`workshops_fittings.json` adds six more products and revises the Redstone Contact bill and price.
+Each order names one product. Its item tag determines the stack. A production row names the trade,
+whole-batch inputs, yield, buyers, additional sellers and shop types. The Act 0 rope hinge uses a
+peg and cordage. Nails and screws can fasten furniture and boats later.
+
+**Choosing a supplier.** At base values, a casement costs 70 copper ready-made. Buy two boards,
+two pegs, a rope hinge, two panes, a frame and a copper ingot for 51 copper, then assemble it
+yourself. A village builder can supply the finished casement from Act 1. Compare the local bid
+before making one for sale. A trader may sell ingredients in lots or already have a full shelf.
 
 **Restocking.** A newcomer can exchange up to half the value of their ordinary stock in trade
 for useful parts once. The market gives no free samples on reopening a shop. Each day
