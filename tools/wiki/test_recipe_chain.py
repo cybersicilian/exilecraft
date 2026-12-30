@@ -1,4 +1,6 @@
 """Check graph data against game slot semantics and wiki navigation."""
+import subprocess
+import sys
 import unittest
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlparse
@@ -10,6 +12,19 @@ import recipe_materials
 
 
 class CraftingChainTests(unittest.TestCase):
+    def test_standalone_recipe_imports(self):
+        # CLI execution starts without an imported wiki "build" in sys.modules.
+        # world needs the progression builder, even when the encyclopedia is on the path.
+        probe = """
+import runpy
+from pathlib import Path
+runpy.run_path("tools/wiki/build.py")
+import world
+assert Path(world.build.__file__).resolve() == Path("tools/progression/build.py").resolve()
+assert "result" in world.OUT_KEYS and "ingredients" in world.IN_KEYS
+"""
+        subprocess.run([sys.executable, "-IB", "-c", probe], cwd=build.ROOT, check=True)
+
     def test_tag_operations_and_optional_references(self):
         tag = {"other:removed"}
         recipe_inputs.merge_tag(tag, {"replace": True, "values": [
