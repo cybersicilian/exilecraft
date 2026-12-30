@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import com.cybersicilian.exile_core.implant.Implants;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -14,8 +13,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -38,8 +35,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * finds the blocks):
  * <ul>
  *   <li><b>Firemaking's Ember Eyes</b>: fires, lit furnaces and campfires, and lava glint within 16 blocks.</li>
- *   <li><b>Cybernetics' Signal Boost</b>: with an implant in your head (the optic's part), hostiles within 8 blocks
- *       show a spark, walls or not.</li>
  *   <li><b>Dyeing's Wash Out</b>: use a dyed block or bed on a water cauldron and the stack washes back to its base
  *       colour (white wool, plain terracotta, clear glass), for one level of water.</li>
  *   <li><b>Corrosion's Good Catch</b>: a thrown vial (a splash or lingering brew) that would hit you while your main
@@ -49,7 +44,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class NoticePerks {
     public static final String EMBER_EYES = "firemaking.ember_eyes", SIGNAL_BOOST = "cybernetics.signal_boost",
             WASH_OUT = "dyeing.wash_out", GOOD_CATCH = "corrosion.good_catch";
-    static final int EMBER_REACH = 16, SIGNAL_REACH = 8, MOST = 32, EVERY = 60;
+    static final int EMBER_REACH = 16, MOST = 32, EVERY = 60;
 
     private NoticePerks() {}
 
@@ -64,12 +59,6 @@ public final class NoticePerks {
         int t = p.tickCount % EVERY;
         if (t == 50 && ExileSkills.has(p, EMBER_EYES)) {
             glint(p, BlockSense.near(p.serverLevel(), p.blockPosition(), EMBER_REACH, NoticePerks::ember, MOST), ParticleTypes.FLAME);
-        }
-        if (p.tickCount % 20 == 5 && ExileSkills.has(p, SIGNAL_BOOST) && Implants.inHead(p)) {
-            for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SIGNAL_REACH),
-                    m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= SIGNAL_REACH * SIGNAL_REACH)) {
-                p.serverLevel().sendParticles(p, ParticleTypes.ELECTRIC_SPARK, true, m.getX(), m.getEyeY(), m.getZ(), 3, 0.15, 0.15, 0.15, 0);
-            }
         }
     }
 

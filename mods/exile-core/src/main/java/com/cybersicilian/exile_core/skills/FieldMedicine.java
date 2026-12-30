@@ -34,6 +34,8 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile.rules.body.*;
 import com.cybersicilian.exile.rules.body.Treatments.Treatment;
 import com.cybersicilian.exile_core.body.*;
+import com.cybersicilian.exile_core.implant.CelestechImplants;
+import com.cybersicilian.exile_core.implant.CyberneticsPerks;
 import com.cybersicilian.exile_core.implant.Implants;
 import com.cybersicilian.exile_core.event.NicheTicks;
 
@@ -64,10 +66,19 @@ public final class FieldMedicine {
                 c -> HandVerbPerks.tieOff(c.p,c.h));
         add("antivenom.know_the_bite", "a recent bite on you or a party member", "Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks.",
                 c -> (c.target==null || c.ally()) && active(patient(c),"biteUntil"), FieldMedicine::readBite);
-        add("cybernetics.self_surgery", "a workbench", "Remove the first fitted implant.",
-                c -> c.at(".*(workbench|crafting_table)") && Implants.count(c.p)>0, c -> implant(c,true));
-        add("cybernetics.tap_to_wake", "an empty hand", "Sleep or wake the first fitted implant.",
-                c -> c.h.isEmpty() && Implants.count(c.p)>0, c -> implant(c,false));
+        add("cybernetics.self_surgery", "a workbench, charged cell and energy core", "Hold a charge cell at a workbench. Transfer only what fits in your energy core. The rest stays in the cell.",
+                c -> c.edit() && c.at(".*(workbench|crafting_table)") && CyberneticsPerks.available(c.p,c.h)>0,
+                c -> CyberneticsPerks.transfer(c.p,c.h));
+        add("cybernetics.tap_to_wake", "an empty hand and implants", "Tap to suspend or restore implant effects and energy use. Your stored charge stays in the core.",
+                c -> c.h.isEmpty() && (standby(c.p) || switchable(c.p)), c -> {
+            boolean sleep=!standby(c.p);
+            c.data.putBoolean("standby",sleep);
+            c.data.remove("sleepImplant");
+            Implants.apply(c.p);
+            CelestechImplants.refresh(c.p);
+            sound(c.p,SoundEvents.LEVER_CLICK,sleep?.5f:1.5f);
+            return c.say(sleep ? "Implants asleep" : "Implants awake");
+        });
         add("deep_breaths.test_the_air", "a candle", "Test the air ahead.",
                 c -> c.hand(".*candle"), c -> {
             var pos=BlockPos.containing(c.p.getEyePosition().add(c.p.getLookAngle().scale(2)));
@@ -171,19 +182,19 @@ public final class FieldMedicine {
         return body != null && Arrays.stream(BodyPart.values()).anyMatch(part -> part.isLeg() && body.broken(part));
     }
 
+    private static boolean switchable(ServerPlayer p) {
+        return CelestechImplants.count(p)>0 || !Implants.data(p).loadout().isEmpty();
+    }
+
+    public static boolean standby(ServerPlayer p) {
+        return state(p).getBoolean("standby") && has(p,"cybernetics.tap_to_wake");
+    }
+
     public static boolean asleep(ServerPlayer p,BodyPart part,int slot) {
-        return slot==0 && part.id().equals(state(p).getString("sleepImplant")) && has(p,"cybernetics.tap_to_wake");
+        return standby(p) || slot==0 && part.id().equals(state(p).getString("sleepImplant"))
+                && has(p,"cybernetics.tap_to_wake");
     }
-    private static boolean implant(PerkAction c,boolean remove) {
-        for(BodyPart part:BodyPart.values()) if(!Implants.data(c.p).loadout().at(part).isEmpty()) {
-            boolean sleep=!remove && !asleep(c.p,part,0);
-            c.data.putString("sleepImplant",sleep?part.id():"");
-            if(remove) give(c.p,Implants.remove(c.p,part,0));
-            else Implants.apply(c.p);
-            sound(c.p,SoundEvents.LEVER_CLICK,sleep?.5f:1.5f); return true;
-        }
-        return false;
-    }
+
     public static boolean holdSneeze(ServerPlayer p) {
         if(FeatKit.feat(p,"pollen_proof") || QuirkPerks.honeyed(p))return true;
         if(has(p,"allergies.hold_it_in") && p.isShiftKeyDown()) { state(p).putBoolean("sneeze",true); return true; }

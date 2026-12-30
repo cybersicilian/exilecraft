@@ -26,6 +26,15 @@ public final class ImplantGameTest {
 
     private ImplantGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void chargeStopsAtTheCoreAndTheCell(GameTestHelper h) {
+        h.assertTrue(CyberneticsPerks.transferable(20000,249990.25,250000)==9, "no fractional overfill");
+        h.assertTrue(CyberneticsPerks.transferable(125,4000,250000)==125, "the actual cell limits the transfer");
+        h.assertTrue(CyberneticsPerks.transferable(100,0,0)==0 && CyberneticsPerks.transferable(100,50,50)==0,
+                "a missing or full core takes nothing");
+        h.succeed();
+    }
+
     private static double grip(ServerPlayer p) {
         AttributeInstance inst = p.getAttribute(GRIP);
         double sum = 0;

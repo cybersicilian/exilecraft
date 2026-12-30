@@ -232,7 +232,7 @@
     "mining.lodestar": "take a compass bearing to the nearest ore and see how far up or down to dig",
     "mining.vein_map": "count nearby pieces of the same ore across host rocks",
     "forgery.trade_writ": "a forged toll writ passes a toll post in place of beads",
-    "cybernetics.interface": "work a terminal or computer by touch, without a keyboard",
+    "cybernetics.interface": "operate a terminal from up to eight blocks away through your implant",
     "digging.clay_nose": "clay beds and dig sites glint within 16 blocks",
     "enchanting.index": "retrieve an enchanted book from nearby shelves by the gear it fits",
     "fishing.fish_traps": "fish with a stationary net from the same local stock",

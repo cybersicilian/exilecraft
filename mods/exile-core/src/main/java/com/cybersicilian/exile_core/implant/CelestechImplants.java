@@ -43,6 +43,7 @@ public final class CelestechImplants {
     private static volatile boolean ready;
     private static MethodHandle apply, data, installed, familia, active, param, params, spend, installedTier, upgradeTier;
     private static Object learning;
+    private static MethodHandle energy, capacity, charge;
     private static final Map<String, String> ZONE = new HashMap<>();
     private static final Map<String, Object> FAMILIES = new HashMap<>();
     /** The last strengths written per player, so CelesTech rewrites its modifiers only when a part's health moved. */
@@ -87,6 +88,17 @@ public final class CelestechImplants {
             ExileCore.LOGGER.error("CelesTech implants stay off Core's body: its implant API changed ({})", e.toString());
             return;
         }
+        // Keep attribute and surgery support even if a future power API changes.
+        try {
+            var power = Class.forName(PKG + "EnergiaCuerpo");
+            var l = MethodHandles.publicLookup();
+            var read = MethodType.methodType(double.class, Player.class);
+            energy = l.findStatic(power, "energia", read);
+            capacity = l.findStatic(power, "capacidad", read);
+            charge = l.findStatic(power, "cargar", MethodType.methodType(double.class, Player.class, double.class));
+        } catch (ReflectiveOperationException unavailable) {
+            ExileCore.LOGGER.warn("Implant power API unavailable: {}", unavailable.toString());
+        }
         ready = true;
         ExileXp.boost(CelestechImplants::learningBoost);
     }
@@ -130,7 +142,7 @@ public final class CelestechImplants {
         if (!path.startsWith(PREFIX)) return mod;
         int end = path.indexOf('/', PREFIX.length());
         String zone = ZONE.get(end < 0 ? path.substring(PREFIX.length()) : path.substring(PREFIX.length(), end));
-        double s = zone == null ? 1 : strength(ExileBody.health(sp), zone);
+        double s = zone == null || CyberneticsPerks.isHardenedShielded(sp) ? 1 : strength(ExileBody.health(sp), zone);
         return s >= 1 ? mod : new AttributeModifier(mod.id(), mod.amount() * s, mod.operation());
     }
 
@@ -141,7 +153,8 @@ public final class CelestechImplants {
             return;
         }
         BodyHealth body = ExileBody.health(player);
-        long key = 0;
+        long key = com.cybersicilian.exile_core.skills.FieldMedicine.standby(player) ? 2
+                : CyberneticsPerks.isHardenedShielded(player) ? 1 : 0;
         for (String zone : new String[] {"CORTEZA", "TORSO", "BRAZOS", "PIERNAS", "PIEL"}) {
             key = key * 101 + Math.round(strength(body, zone) * 100);
         }
@@ -152,6 +165,52 @@ public final class CelestechImplants {
         } catch (Throwable t) {
             throw new IllegalStateException("CelesTech implant rewrite failed", t);
         }
+    }
+
+    static double stored(ServerPlayer player) {
+        if (!ready || energy == null) return 0;
+        try {
+            return (double) energy.invoke((Player)player);
+        } catch (Throwable t) {
+            throw new IllegalStateException("CelesTech energy read failed",t);
+        }
+    }
+
+    static double limit(ServerPlayer player) {
+        if (!ready || capacity == null) return 0;
+        try {
+            return (double) capacity.invoke((Player)player);
+        } catch (Throwable t) {
+            throw new IllegalStateException("CelesTech capacity read failed",t);
+        }
+    }
+
+    static boolean canCharge() {
+        return ready && charge != null;
+    }
+
+    static double supply(ServerPlayer player,int amount) {
+        if (!canCharge() || amount<=0) return 0;
+        try {
+            return (double) charge.invoke((Player)player,(double)amount);
+        } catch (Throwable t) {
+            throw new IllegalStateException("CelesTech charge failed",t);
+        }
+    }
+
+    /** The installed family must be switched on, functional and supplied with energy. */
+    static boolean powered(Player player,String id) {
+        if (!ready || !FAMILIES.containsKey(id)) return false;
+        try {
+            return active.invoke(player,FAMILIES.get(id)) != null;
+        } catch (Throwable t) {
+            throw new IllegalStateException("CelesTech implant lookup failed",t);
+        }
+    }
+
+    public static void refresh(ServerPlayer p) {
+        LAST.remove(p.getUUID());
+        tick(p);
     }
 
     /** How many CelesTech implants the player has installed (Cybernetics' credit, the head check). */

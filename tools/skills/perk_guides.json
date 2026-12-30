@@ -1029,23 +1029,23 @@
  },
  "cybernetics.hardened": {
   "needs": "an implant",
-  "how": "Works by itself: lightning and electric shocks cannot knock your implants out."
+  "how": "Take an electrical hit with implants fitted. Even an injured limb gives full implant output for ten seconds. You still need power."
  },
  "cybernetics.interface": {
-  "needs": "a terminal or computer",
-  "how": "Use a terminal or computer by touch, without a keyboard."
+  "needs": "a charged energy core and an empty hand",
+  "how": "Crouch and use an empty hand while aiming at a terminal beyond arm’s reach. You still need access."
  },
  "cybernetics.phantom_feel": {
-  "needs": "an implant",
-  "how": "Works by itself: you feel when an implant is about to fail."
+  "needs": "a powered energy core",
+  "how": "Listen for a low note when charge drops below 15% or the last second of use leaves about thirty seconds of power. Read the time estimate before committing."
  },
  "cybernetics.signal_boost": {
-  "needs": "an optic implant",
-  "how": "Works by itself: your optic implant picks out hostiles through walls within 8 blocks."
+  "needs": "a powered Intuition implant",
+  "how": "Keep Intuition powered. Nearby threats gain a private outline even behind cover."
  },
  "cybernetics.uplink": {
-  "needs": "an optic implant",
-  "how": "Works by itself: allies with implants within 16 blocks see what your optic implant sees."
+  "needs": "powered Intuition and party members with charged cores",
+  "how": "Face enemies within sixteen blocks. Party members within sixteen of you see their outlines. Signal Boost also shares close threats behind cover."
  },
  "deep_breaths.blow_it_back": {
   "needs": "an empty hand",
@@ -5345,12 +5345,12 @@
   "how": "Alt + Use · Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 blocks form rings around it. Take the banner back empty-handed."
  },
  "cybernetics.self_surgery": {
-  "needs": "a workbench",
-  "how": "Alt + Use · Remove the first fitted implant."
+  "needs": "a workbench, charged cell and energy core",
+  "how": "Alt + Use · Hold a charge cell at a workbench. Transfer only what fits in your energy core. The rest stays in the cell."
  },
  "cybernetics.tap_to_wake": {
-  "needs": "an empty hand",
-  "how": "Alt + Use · Sleep or wake the first fitted implant."
+  "needs": "an empty hand and implants",
+  "how": "Alt + Use · Tap to suspend or restore implant effects and energy use. Your stored charge stays in the core."
  },
  "dodging.duck": {
   "needs": "",

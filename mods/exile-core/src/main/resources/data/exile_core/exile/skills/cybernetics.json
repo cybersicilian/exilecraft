@@ -43,59 +43,59 @@
       "nodes": [
         {
           "id": "self_surgery",
-          "name": "Self-Surgery",
-          "text": "take one of your own implants out at a workbench, with no surgeon",
+          "name": "Field Recharge",
+          "text": "move charge from a weapon cell into your implanted energy core at a workbench",
           "level": 5,
-          "needs": "a workbench",
-          "how": "Alt + Use · Remove the first fitted implant."
+          "needs": "a workbench, charged cell and energy core",
+          "how": "Alt + Use · Hold a charge cell at a workbench. Transfer only what fits in your energy core. The rest stays in the cell."
         },
         {
           "id": "tap_to_wake",
           "name": "Tap to Wake",
-          "text": "tap your temple to put an implant to sleep so it draws no charge, and again to wake it",
+          "text": "put your implants to sleep to conserve charge, then wake them",
           "level": 10,
-          "needs": "an empty hand",
-          "how": "Alt + Use · Sleep or wake the first fitted implant."
+          "needs": "an empty hand and implants",
+          "how": "Alt + Use · Tap to suspend or restore implant effects and energy use. Your stored charge stays in the core."
         },
         {
           "id": "phantom_feel",
           "name": "Phantom Feel",
-          "text": "feel when an implant is about to fail",
+          "text": "feel your energy core running low and estimate how long it will last",
           "level": 15,
-          "needs": "an implant",
-          "how": "Works by itself: you feel when an implant is about to fail."
+          "needs": "a powered energy core",
+          "how": "Listen for a low note when charge drops below 15% or the last second of use leaves about thirty seconds of power. Read the time estimate before committing."
         },
         {
           "id": "interface",
           "name": "Interface",
-          "text": "work a terminal or computer by touch, without a keyboard",
+          "text": "operate a terminal from up to eight blocks away through your implant",
           "level": 25,
-          "needs": "a terminal or computer",
-          "how": "Use a terminal or computer by touch, without a keyboard."
+          "needs": "a charged energy core and an empty hand",
+          "how": "Crouch and use an empty hand while aiming at a terminal beyond arm’s reach. You still need access."
         },
         {
           "id": "hardened",
           "name": "Hardened",
-          "text": "lightning and electric shocks can't knock your implants out",
+          "text": "halve electrical hits and keep implant modifiers at full strength for ten seconds",
           "level": 40,
           "needs": "an implant",
-          "how": "Works by itself: lightning and electric shocks cannot knock your implants out."
+          "how": "Take an electrical hit with implants fitted. Even an injured limb gives full implant output for ten seconds. You still need power."
         },
         {
           "id": "signal_boost",
           "name": "Signal Boost",
-          "text": "an optic implant picks out hostiles through walls within 8 blocks",
+          "text": "pick out enemies through walls within eight blocks with Intuition",
           "level": 65,
-          "needs": "an optic implant",
-          "how": "Works by itself: your optic implant picks out hostiles through walls within 8 blocks."
+          "needs": "a powered Intuition implant",
+          "how": "Keep Intuition powered. Nearby threats gain a private outline even behind cover."
         },
         {
           "id": "uplink",
           "name": "Uplink",
-          "text": "allies with implants within 16 blocks see what your optic implant sees",
+          "text": "share the enemies you spot with nearby party members through their implants",
           "level": 90,
-          "needs": "an optic implant",
-          "how": "Works by itself: allies with implants within 16 blocks see what your optic implant sees."
+          "needs": "powered Intuition and party members with charged cores",
+          "how": "Face enemies within sixteen blocks. Party members within sixteen of you see their outlines. Signal Boost also shares close threats behind cover."
         }
       ]
     }

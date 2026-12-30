@@ -557,8 +557,8 @@
   },
   "cybernetics": {
     "chrome": [
-      {"id": "self_surgery", "name": "Self-Surgery", "text": "take one of your own implants out at a workbench, with no surgeon"},
-      {"id": "tap_to_wake", "name": "Tap to Wake", "text": "tap your temple to put an implant to sleep so it draws no charge, and again to wake it"},
+      {"id": "self_surgery", "name": "Field Recharge", "text": "move charge from a weapon cell into your implanted energy core at a workbench"},
+      {"id": "tap_to_wake", "name": "Tap to Wake", "text": "put your implants to sleep to conserve charge, then wake them"},
       "phantom_feel", "interface", "hardened", "signal_boost", "uplink"
     ]
   },
