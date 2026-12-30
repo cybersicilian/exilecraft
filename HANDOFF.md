@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 09:01 MST, by codex-mcp-client: #3709 Checked the Alex’s Mobs pickaxe handler on 958,911 keys. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 10:09 MST, by codex-mcp-client: #3709 FramedBlocks trial saved 14.89 MiB in the .9 census replay but doubled cache read time. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Pay local editors to carry verified news and fund work one road farther](docs/finance/implementation-3820.md). 171 Java groups, 65 Python checks and responsive Worker passed. Hosted writes blocked. Check linked towns and controls in #3838.
 
-**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [pickaxe scan](docs/model-files.md#ghostly-pickaxe-model-scan) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
+**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [frame caches](docs/state-memory.md#frame-caches-and-note-instruments) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
@@ -491,6 +491,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 10:09 MST** · codex-mcp-client · `main` `a77a1ec`→`6004a40` (18 commits) · `h-acccad` — #3709 FramedBlocks trial saved 14.89 MiB in the .9 census replay but doubled cache read time. **Next:** Keep direct reads in the next layout. Check actual occupancy, frame times and physical memory via #3750. **Decided:** Keep frame9/frame.patch private. All 24 read pairs were slower for both the instrument and frame cache.
 - **2026-12-30 09:01 MST** · codex-mcp-client · `main` `be557d4`→`686d1f3` (6 commits) · `h-1352e8` — #3709 Checked the Alex’s Mobs pickaxe handler on 958,911 keys. It avoided 190.15 MiB of temporary strings per scan. **Next:** Verify real keys, pack overrides, rendering, GC, frame times and process memory via #3750. **Decided:** Keep ghost9/ghost.patch private. The grouped index's 16.6–16.7 MiB difference overlaps bakeKeys.
 - **2026-12-30 08:59 MST** · codex-mcp-client · `main` `83b6022`→`3b54819` (1 commit) · `h-989170` — #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. Verified both sealed jar inputs and 240 rule files, 18 tree, two pack route and one landmark test. Stock control-b 136/150. Eight client omission tours completed. **Next:** Retest StaticTreesGameTest and RecipeRulesGameTest with matching packaged data once authorized. Wait for the copied fixture, omissions and field checks under #3751. #3838 remains unpinned, transfers off, no release or build. **Decided:** The provider wins in 11 biomes on the stock control. Preserve both definitions in the higher-priority world pack. The campaign deliberately cuts crafting tables. Paper survives. Preserve all stock outcomes and private trials.
 - **2026-12-30 08:45 MST** · codex-mcp-client · `main` `6351836`→`613a15d` (2 commits) · `h-5aa9c6` — #3838 #3751 613a15d4b8 adds optional Ars Additions and Goety structure targets. Twelve merge checks, pack routes and data audits passed. **Next:** Check maps, loot and copied saves in paired play. Keep all jars and placements. Match Commons through ba83caa818. **Decided:** Keep map compatibility in exile-world, independent of private post110 and removal variants. World update check noted the existing duplicate epoch 7.

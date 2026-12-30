@@ -970,6 +970,88 @@ reconnect. Check FramedBlocks placement and caches, culling during threaded
 meshing, model replacement, GC, physical footprint, FPS and frame-time tails
 with and without stateTraits. Reject a regression even if the object layout shrinks.
 
+### Frame Caches and Note Instruments
+
+FramedBlocks 10.6.3 adds a cache reference to every block state. Its .9
+Lens control log reports 2,755 unique caches for 74,180 states. The census
+contains 2,170,563 states across 44,162 blocks. The FramedBlocks namespace
+alone contains 74,196 states. Use the log count for a populated-cache
+scenario. Namespace membership does not prove cache occupancy.
+
+The private `frameNote` patch replaces two fields on BlockStateBase with
+one volatile reference. It holds the note instrument until a cache is
+assigned. A state with a cache stores both references in an immutable
+pair. Clearing the cache restores the instrument alone. The same cache
+used by many states still costs one pair per populated state. Updates
+use compare-and-set to preserve the other reference, including a cache
+installed during the color callback before the instrument assignment.
+The original FramedBlocks ownership and initialization checks remain.
+The marker in the existing client plugin requires NeoForge 21.1.267,
+ModernFix 5.28.0, More Culling 1.0.11 and FramedBlocks 10.6.3. Explicit
+stateSlots, stateViews and trait trials take precedence. This replaces
+the note-only trial and must be tested separately.
+
+The Java 21 offline replay applied 34 hooks from 25 pinned providers in
+27 package groups, followed by the private plugin pass. It measured
+128 → 120 bytes on the three-level state with compressed references,
+plus 24 per pair. Charging 74,180 pairs gives a modeled reduction of
+15,584,184 bytes (14.86 MiB). At 723,521 pairs the saving disappears.
+No reference to a state or its owner is added to a global table.
+
+Exactly five methods changed. They were the constructor, class initializer,
+instrument getter and two cache methods. The other 145 matched in the
+instruction comparison. The plugin passed 640 option and version cases
+and rejected ten altered classes. Isolated access sequences ran with
+stand-in objects, covering early writes, cache replacement, clearing and
+512 simultaneous writes to both properties. The diagnostic sweep counted
+the same populated states on the two layouts without opening a property
+map or reading a soft referent.
+
+A scan of 1,742 classes in the pinned FramedBlocks archive found the
+field name in the state mixin alone. Six classes referenced the public
+IFramedBlock.getCache method, including FramedBlockModel and CullingHelper.
+The direct renderer fields stayed unchanged, but these callers could
+pay for an extra volatile read and indirection. The earlier instrument
+survey also found NoteBlock, Zeta and Hollow Knock. Review reflection
+and other mixins before using either layout.
+
+#### Census and Read Costs
+
+**Keep the current fields.** In the synthetic .9 census, four separate
+Java 21 G1 processes ran stock, trial, trial, stock with one active
+processor, C1 and a 480 MiB heap limit. They copied the woven field
+widths and inheritance, used stand-in references, and distributed 74,180
+cache assignments evenly across the census with 2,755 cache objects.
+Each heap reading followed three collections. Mean live heap growth
+fell from 274.12 to 259.24 MiB, a **14.89 MiB** saving. This includes
+the reference array. State and pair allocation alone fell by exactly
+15,584,184 bytes. Mean caller CPU for constructing the states rose from
+58.69 to 155.40 ms. Assigning the caches took 41.33 and 44.36 ms.
+The absolute costs varied on the busy host.
+
+Separate tiered JVMs used seeds 3709 and 10972, eight warmup pairs
+and twelve alternating measured pairs each. Instrument reads used the
+census ratio of framed states. The other loops populated all 74,180
+test cache entries. Model and face reads used the existing fields,
+without drawing. The percentage is the median paired CPU change.
+Repeated writes used the same object and could skip the replacement.
+
+| Shuffled Operations | Count | Stock ms | Trial ms | Change | Slower Pairs |
+|---|---:|---:|---:|---:|---:|
+| Instrument identity | 262,144 | 2.186 | 3.580 | +58.8% | 24/24 |
+| Frame cache identity | 74,180 | 0.890 | 1.841 | +102.5% | 24/24 |
+| Model and face references | 262,144 | 4.561 | 4.633 | +0.3% | 12/24 |
+| Reassign same cache | 74,180 | 19.855 | 6.300 | −71.2% | 0/24 |
+
+These costs exclude actual model construction, frame geometry, registry
+initialization and ownership checks. Repeated identical writes cannot
+offset a read penalty without evidence about the ratio in play. Do not
+add these savings to the note-only or slot trials. Keep this patch out
+of .10. Any successor should preserve direct frame reads before the
+#3750 checks on FramedBlocks placement, moving structures, notes, GC,
+reload, rejoin, frame times and physical memory. Source and timings
+are in `work/frame9/evidence.zip` under #3709.
+
 ### Model references and render lists
 
 The private #3709 trials below use Java 21 and NeoForge 21.1.267 with published
