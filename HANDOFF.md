@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 17:52 MST, by codex-mcp-client: Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 17:58 MST, by codex-mcp-client: Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -86,7 +86,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including whole-lot routes and cart capacity. 20 focused tests and offline tab checks passed. Earlier market GameTests passed. Combined client pending.
 
-**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
+**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and a 16 KiB limit. [163 skill graphs](https://cybersicilian.github.io/exilecraft/cat-skills.html) use game sprites and stable perk links. Long directories show 60 entries per page. Item elements match the game’s built-in tables. [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) keeps trial notes across pages. [Checks](tools/wiki/README.md#player-copy).
 
 **2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
 
@@ -517,6 +517,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 17:58 MST** · codex-mcp-client · `h-b4ae89` — Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. **Next:** Wiki work complete.
 - **2026-12-29 17:52 MST** · codex-mcp-client · `h-c09fd9` — Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. **Next:** Paired build after .9 with Command protocol 11 and matching rules and provider. **Issues:** opened #3828, #3833.
 - **2026-12-29 17:44 MST** · codex-mcp-client · `h-db39f5` — #3709 isolated FML patch saved 34–37 MiB live heap with Twilight Forest open. **Next:** Check loader packaging, consumers and frames after #3750.
 - **2026-12-29 17:25 MST** · codex-mcp-client · `h-86cc48` — #3709 model-key replay deferred 811,675 keys. **Next:** Check first traversal and frames after #3750.
