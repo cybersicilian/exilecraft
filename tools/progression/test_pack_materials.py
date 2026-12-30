@@ -99,6 +99,21 @@ class PackMaterialsTest(unittest.TestCase):
         inv.pack.recipes[drive] = grid("mill:ladder", 2, self.WOOD)
         self.assertIn(role, next(materials.paired_roles(inv)))
 
+    def test_an_independent_deployer_keeps_the_wood_options_of_its_hand_product(self):
+        role, product = "#c:rods/wooden", "craft:envelope"
+
+        def run(hand, machine, target=product):
+            deploy = {"type": "create:deploying", "ingredients": grid(target, 1, machine)["ingredients"],
+                      "results": [{"id": target, "count": 3}]}
+            inv = fixture([], {"craft:envelope": grid(product, 4, hand), "other:deploy": deploy})
+            return list(materials.independent_routes(inv))
+
+        self.assertFalse(run(role, role))
+        self.assertFalse(run(role, self.WOOD, "craft:other"))
+        self.assertFalse(run(role, self.COIL))
+        self.assertIn(role, run(role, self.WOOD)[0])
+        self.assertIn(role, run(self.WOOD, role)[0])
+
     def test_powered_travel_gear_needs_the_whole_hand_bill(self):
         inv = self.inventory(self.COIL, self.WOOD)
         name = "test_glider"

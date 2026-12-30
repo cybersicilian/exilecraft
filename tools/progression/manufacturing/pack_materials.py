@@ -159,10 +159,28 @@ def paired_roles(inv):
                 yield f"{rid} needs {role} on both routes"
 
 
+def independent_routes(inv):
+    """Jigs and deployers can have unrelated IDs. Match the output and the job, allowing different bills."""
+    for item, routes in inv.after.items():
+        if len(routes) < 2:
+            continue
+        hands = [r for r in routes if not r.conditional and r.stage == "hand"]
+        driven = [r for r in routes if not r.conditional and r.stage in {"assembly", "powered"}
+                  and not r.id.startswith("exile_core:workshop/")]
+        if not hands or not driven:
+            continue
+        parts = {i for hand in hands for i in hand.names}
+        for route in driven:
+            names = route.names
+            for role, original in WORKSHOP_STOCK.items():
+                if (role in parts and original in names) or (role in names and original in parts):
+                    yield f"{route.id} and the hand recipe for {item} disagree on {role}"
+
+
 def audit(inv, data=RESOURCES, fittings=FITTINGS):
     """Report the whole population. Apply gates only to systems with an explicit material contract."""
     totals = Counter(kind for _, kind in grids(inv))
-    errors = list(paired_roles(inv))
+    errors = [*paired_roles(inv), *independent_routes(inv)]
     for role, original in WORKSHOP_STOCK.items():
         options = inv.tags.choices({"tag": role[1:]})
         if original not in options or not any(not i.startswith("minecraft:") and active(inv.pack, i) for i in options):

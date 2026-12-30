@@ -13,7 +13,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     },
     {
       "tag": "exile_core:tools/saws"

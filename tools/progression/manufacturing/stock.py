@@ -10,7 +10,7 @@ from .inventory import labels, slots
 
 TOOLS = "exile_core:tool_shapeless"
 SAW = "#exile_core:tools/saws"
-STICK = "minecraft:stick"
+WOODEN_RODS = {"minecraft:stick", "#c:rods/wooden"}
 SCREWS = "#c:screws"
 
 
@@ -77,6 +77,12 @@ def profile(r):
     return None
 
 
+def wooden_rod(part):
+    """Stock is fitted before ingredient roles run. A mixed slot may still contain a board."""
+    names = labels(part)
+    return bool(names) and names <= WOODEN_RODS
+
+
 def joinery_routes(inv):
     """Match the actual timber, including the complete species swap, without inferring it from the ID."""
     problems = []
@@ -93,7 +99,7 @@ def joinery_routes(inv):
         fittings = {PEG, FRAME, SAW, SCREWS}
         stock = [x for x in hand.bill if not labels(x).intersection(fittings)]
         paid = Counter(key for part in hand.bill for key in labels(part) & fittings)
-        timber = [x for x in stock if STICK not in labels(x)]
+        timber = [x for x in stock if not wooden_rod(x)]
         if role == "stairs" and paid != {PEG: 2, FRAME: 1}:
             problems.append(f"{item} needs two pegs and a frame")
         if role == "fences" and paid not in ({PEG: 2}, {SCREWS: 2}):
@@ -119,7 +125,7 @@ def joinery_routes(inv):
                 if len(stock) != expected or hand.count != (3 if item.endswith("_loft_stairs") else 4):
                     problems.append(f"{item} has the wrong timber bill or yield")
             if role == "fences" and (len(stock) != 6 or len(timber) != 2 or hand.count != 4):
-                problems.append(f"{item} needs two boards and four sticks for four fence sections")
+                problems.append(f"{item} needs two boards and four wooden rods for four fence sections")
             count = 2 if role == "slabs" else 1
             if (assemblies or len(saws) != 1 or saws[0].bill != [timber[0]] or saws[0].count != count
                     or saws[0].row.get("processing_time") != 50):

@@ -319,6 +319,26 @@ class StockTest(unittest.TestCase):
         saw["results"][0]["count"] = 2
         self.assertTrue(issues(saw=saw))
 
+    def test_sawn_fence_matches_boards_before_and_after_rod_substitution(self):
+        fence, board, peg = "trees:cedar_fence", "trees:cedar_planks", "exile_core:wooden_peg"
+        tags = {"c:rods/wooden": {"minecraft:stick", "aether:skyroot_stick"}}
+        saw = {"type": "create:cutting", "ingredients": [{"item": board}], "processing_time": 50,
+               "results": [{"id": fence, "count": 1}]}
+
+        def issues(hand, **routes):
+            return joinery_routes(fixture([fence, board], {"hand": hand, **routes}, tags))[0]
+
+        for rod in ("minecraft:stick", "#c:rods/wooden"):
+            hand = grid(fence, 4, board, board, peg, peg, rod, rod, rod, rod)
+            self.assertFalse(issues(hand, saw=saw))
+            self.assertTrue(issues(hand, saw={**saw, "ingredients": [{"item": "trees:pine_planks"}]}))
+            self.assertTrue(issues(hand, saw={**saw, "processing_time": 1}))
+            self.assertTrue(issues(hand, saw=saw, duplicate=saw))
+            part = hand["ingredients"].pop()
+            self.assertTrue(issues(hand, saw=saw))
+            hand["ingredients"].append([part, {"item": board}])
+            self.assertTrue(issues(hand, saw=saw))
+
     def test_assembled_profiles_require_every_original_part(self):
         for product, parts, joints in (
             ("trees:cedar_bulk_stairs", ["trees:cedar_log", "trees:stripped_cedar_log"] * 3,
