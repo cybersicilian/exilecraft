@@ -1,0 +1,16 @@
+{
+  "type": "exile_core:tool_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/tin"
+    },
+    {
+      "tag": "exile_core:tools/soft_mallets"
+    }
+  ],
+  "result": {
+    "id": "exile_core:tin_foil",
+    "count": 2
+  }
+}

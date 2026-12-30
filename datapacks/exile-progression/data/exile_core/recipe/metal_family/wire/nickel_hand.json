@@ -1,0 +1,16 @@
+{
+  "type": "exile_core:tool_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/nickel"
+    },
+    {
+      "tag": "exile_core:tools/wire_cutters"
+    }
+  ],
+  "result": {
+    "id": "exile_core:nickel_wire",
+    "count": 1
+  }
+}

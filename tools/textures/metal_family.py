@@ -8,6 +8,8 @@ icon, the item model, the name, its `#c:` tag, its recipe, its ledger row and it
   dust   milled from the ingot (Create millstone)
   rod    rolled from the ingot, two a roll (Create Crafts & Additions rolling mill, as its own rods are)
   wire   rolled from the sheet, two a roll (the same mill)
+  spring two matching wires wound on a peg, or paired on driven crafters
+  foil   a metal sheet beaten with a soft mallet or pressed in a batch
   gear   four sheets about a rod, at the workbench
 
 The decor set no mod has is written here too, as blocks from a second table (DECOR): textures drawn by rule in the
@@ -64,22 +66,28 @@ ISSUE = "#1826"
 
 # name, title, ramp (palette.json), act of its ingot, forms no mod in the pack has
 METALS = [
-    ("copper", "Copper", "copper", 0, ["gear"]),
-    ("tin", "Tin", "tin", 1, ["dust", "rod", "wire", "gear"]),
-    ("zinc", "Zinc", "zinc", 1, ["dust", "rod", "wire", "gear"]),
-    ("lead", "Lead", "lead", 2, ["rod", "wire", "gear"]),
-    ("silver", "Silver", "silver", 2, ["rod", "wire", "gear"]),
-    ("gold", "Gold", "gold", 2, ["gear"]),
-    ("iron", "Iron", "iron", 1, ["gear"]),
-    ("bronze", "Bronze", "bronze", 3, ["dust", "rod", "wire", "gear"]),
-    ("brass", "Brass", "brass", 1, ["dust", "wire"]),
-    ("steel", "Steel", "steel", 4, ["dust", "rod", "gear"]),
+    ("copper", "Copper", "copper", 0, ["gear", "spring", "foil"]),
+    ("tin", "Tin", "tin", 1, ["dust", "rod", "wire", "gear", "foil"]),
+    ("zinc", "Zinc", "zinc", 1, ["dust", "rod", "wire", "gear", "foil"]),
+    ("lead", "Lead", "lead", 2, ["rod", "wire", "gear", "foil"]),
+    ("silver", "Silver", "silver", 2, ["rod", "wire", "gear", "foil"]),
+    ("gold", "Gold", "gold", 2, ["gear", "foil"]),
+    ("iron", "Iron", "iron", 1, ["gear", "spring", "foil"]),
+    ("bronze", "Bronze", "bronze", 3, ["dust", "rod", "wire", "gear", "spring", "foil"]),
+    ("brass", "Brass", "brass", 1, ["dust", "wire", "spring", "foil"]),
+    ("steel", "Steel", "steel", 4, ["dust", "rod", "gear", "spring", "foil"]),
     ("cast_iron", "Cast Iron", "cast_iron", 1, ["dust", "rod", "wire", "gear"]),
+    ("nickel", "Nickel", "nickel", 7, ["wire", "spring", "foil"]),
+    ("platinum", "Platinum", "platinum", 8, ["wire", "foil"]),
+    ("electrum", "Electrum", "electrum", 2, ["spring", "foil"]),
+    ("aluminum", "Aluminum", "aluminum", 9, ["spring", "foil"]),
 ]
 FORMS = {  # form: (title, #c: tag folder, family member)
     "dust": ("Dust", "dusts", "dust"),
     "rod": ("Rod", "rods", "rod"),
     "wire": ("Wire", "wires", "wire"),
+    "spring": ("Spring", "springs", "spring"),
+    "foil": ("Foil", "foils", "foil"),
     "gear": ("Gear", "gears", "gear"),
 }
 # The decor set no mod in the pack has, per metal (the same table as MetalFamily.java's decor rows).
@@ -122,7 +130,7 @@ UNCUT = {("silver", "ore"), ("silver", "deepslate_ore"), ("silver", "raw"), ("si
          ("tin", "deepslate_ore"), ("tin", "raw_block")}
 
 ROLLING_ACT = 1  # the rolling mill and its rods are Act 1 (create-power.csv)
-LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22}  # the skill level the metal's own ingot asks at its act
+LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 7: 46, 8: 55, 9: 65}  # the skill level the metal's own ingot asks at its act
 
 
 def item(metal: str, form: str) -> str:
@@ -149,6 +157,7 @@ def canvas(mat: str, mask: np.ndarray, shade: np.ndarray, edge: int = 1) -> Canv
 
 # Tooth count, socket radius, stock width, winding pitch, lantern roof and link length.
 PROFILES = {
+    "nickel": (8, 1.8, 2, 2, 1, 3), "platinum": (10, 2.0, 2, 3, 2, 3),
     "copper": (8, 1.8, 3, 1, 1, 3), "tin": (10, 2.0, 2, 1, 2, 3),
     "zinc": (6, 2.5, 3, 2, 3, 4), "lead": (6, 1.6, 4, 3, 0, 5),
     "silver": (12, 2.4, 2, 4, 4, 2), "gold": (8, 2.4, 3, 1, 4, 4),
@@ -182,6 +191,26 @@ def wire(mat: str) -> Canvas:
     return c
 
 
+def spring(mat: str) -> Canvas:
+    y, x = grid()
+    # Four turns. Dark return strokes sit behind the lit front edges.
+    front = (y + x // 4 - 3) % 4
+    mask = (x >= 2) & (x <= 13) & (y + x // 4 >= 3) & (y + x // 4 <= 17)
+    ends = (x <= 3) | (x >= 12)
+    shades = np.select([front == 0, front == 1, front == 2], [1, 5, 3], default=1)
+    return canvas(mat, mask & ((front != 3) | ends), shades)
+
+
+def foil(mat: str) -> Canvas:
+    y, x = grid()
+    # A loose sheet curling off the roll, with a dark hollow at the end.
+    roll = (x >= 4) & (y >= 1) & (y <= 6) & ((x - 13)**2 + (y - 3.5)**2 <= 7)
+    sheet = (x >= 1) & (x <= 13) & (y >= 1) & (y <= 14) & (x + y >= 6) & (x + y <= 24)
+    shines = (x + y == 12) | (x + y == 13) | (x + y == 19)
+    shades = np.select([roll, y == 2, y == 5, y < 5, shines, x + y > 20], [1, 5, 2, 4, 5, 3], default=4)
+    return canvas(mat, sheet | roll, shades)
+
+
 def gear(mat: str) -> Canvas:
     teeth, bore, *_ = PROFILES[mat]
     y, x = grid()
@@ -201,7 +230,7 @@ def gear(mat: str) -> Canvas:
 def draw(metal: str, form: str, ramp: str, seed: int) -> Canvas:
     if form == "dust":
         return oi.draw("dust", ramp, seed)
-    return {"rod": rod, "wire": wire, "gear": gear}[form](ramp)
+    return {"rod": rod, "wire": wire, "gear": gear, "spring": spring, "foil": foil}[form](ramp)
 
 
 # ---------------------------------------------------------------- data
@@ -671,6 +700,14 @@ def recipe(metal: str, form: str) -> dict:
         return {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}],
                 "type": "create:milling", "ingredients": [{"tag": ingot}], "processing_time": 100,
                 "results": [{"id": output_item(metal, form), "count": 1}]}
+    if form == "spring":
+        return {"type": "minecraft:crafting_shaped", "pattern": ["WPW"],
+                "key": {"W": {"tag": f"c:wires/{metal}"}, "P": {"item": "exile_core:wooden_peg"}},
+                "result": {"id": item(metal, form), "count": 1}}
+    if form == "foil":
+        return {"type": "exile_core:tool_shapeless", "category": "misc",
+                "ingredients": [{"tag": plate}, {"tag": "exile_core:tools/soft_mallets"}],
+                "result": {"id": item(metal, form), "count": 2}}
     if form in ("rod", "wire"):
         return {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "createaddition"}],
                 "type": "createaddition:rolling", "ingredients": [{"tag": ingot if form == "rod" else plate}],
@@ -690,6 +727,10 @@ def ledger_row(metal: str, title: str, act: int, form: str) -> list[str]:
     elif form == "rod":
         act = max(act, ROLLING_ACT)
         gate, station, skill, level = f"Rolled from a {low} ingot", "createaddition:rolling_mill", "engineering", LEVEL[act]
+    elif form in ("spring", "foil"):
+        act = max(act, ROLLING_ACT)
+        gate = "Wind two wires around a wooden peg" if form == "spring" else "Beat a sheet with a soft mallet"
+        station, skill, level = "exile:workbench", "engineering", LEVEL[act]
     elif form == "wire":
         act = max(act, ROLLING_ACT)
         gate, station, skill, level = f"Rolled from a {low} sheet", "createaddition:rolling_mill", "engineering", LEVEL[act]
@@ -790,6 +831,20 @@ def main() -> int:
             out.tag(TAGS / folder / f"{metal}.json", [item(metal, form)])
             roots.setdefault(folder, []).append({"id": f"#c:{folder}/{metal}", "required": False})
             out.json(RECIPES / form / f"{metal}.json", recipe(metal, form))
+            if form == "wire" and metal in ("nickel", "platinum"):
+                out.json(RECIPES / form / f"{metal}_hand.json", {
+                    "type": "exile_core:tool_shapeless", "category": "misc",
+                    "ingredients": [{"tag": f"c:plates/{metal}"}, {"tag": "exile_core:tools/wire_cutters"}],
+                    "result": {"id": item(metal, form), "count": 1}})
+            if form in ("spring", "foil"):
+                powered = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}]}
+                if form == "spring":
+                    powered.update(type="create:mechanical_crafting", pattern=["WW"], accept_mirrored=False,
+                                   key={"W": {"tag": f"c:wires/{metal}"}}, result={"id": item(metal, form), "count": 2})
+                else:
+                    powered.update(type="create:pressing", ingredients=[{"tag": f"c:plates/{metal}"}],
+                                   results=[{"id": item(metal, form), "count": 4}])
+                out.json(RECIPES / form / f"{metal}_powered.json", powered)
             rows.append(ledger_row(metal, title, act, form))
             members[(metal, member)] = {"item": output_item(metal, form), "tags": [f"c:{folder}/{metal}"]}
     for folder, entries in sorted(roots.items()):
@@ -839,9 +894,20 @@ def main() -> int:
         return now is None or "open" in now or ("cut" in now and key in UNCUT)
 
     for (metal, member), filled in members.items():
-        now = variants[metal]["members"].get(member)
+        # Metals supplied by other mods need only the fittings, without a second ore or decor set.
+        if metal not in variants:
+            family = manifest["families"].setdefault("metal_fittings", {"required": ["foil", "wire"], "variants": {}})
+            target = family["variants"].setdefault(metal, {"members": {}})["members"]
+            if member == "foil" and metal in ("aluminum", "electrum"):
+                provider = "tfmg:aluminum_wire" if metal == "aluminum" else "createaddition:electrum_wire"
+                if "wire" not in target:
+                    target["wire"] = {"item": provider, "tags": [f"c:wires/{metal}"]}
+                    changed = True
+        else:
+            target = variants[metal]["members"]
+        now = target.get(member)
         if now != filled and unset(now, (metal, member)):
-            variants[metal]["members"][member] = filled
+            target[member] = filled
             changed = True
     for (metal, member), why in CUTS.items():
         now = variants[metal]["members"].get(member)

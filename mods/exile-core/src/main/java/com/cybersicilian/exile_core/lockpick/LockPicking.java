@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.lockpick;
 
+import com.cybersicilian.exile_core.crafting.rules.FittingEffects;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
@@ -163,7 +164,9 @@ public final class LockPicking {
             return Optional.empty();
         }
         boolean lucky=com.cybersicilian.exile_core.skills.FeatLuck.third(p,"pick");
-        Feel feel = a.session.lift(lucky?a.session.binding():pin, lucky?()->1:p.getRandom()::nextDouble);
+        var spring = FittingEffects.metal(pick, "spring");
+        Feel feel = a.session.lift(lucky ? a.session.binding() : pin,
+                lucky ? () -> 1 : () -> spring.pinRoll(p.getRandom().nextDouble()));
         com.cybersicilian.exile_core.skills.FeatLuck.tried(p,"pick",feel!=Feel.SLIP && feel!=Feel.STIFF);
         int wear = LockRules.wear(a.lock.tier(), feel, level(p) >= CAREFUL_HANDS, p.getRandom().nextDouble());
         if (feel.dropped() && a.session.drops() == 1 && ExileSkills.has(p, "lockpicking.second_wind")) wear = 0;

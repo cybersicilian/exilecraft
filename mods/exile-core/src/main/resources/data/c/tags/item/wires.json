@@ -28,6 +28,14 @@
     {
       "id": "#c:wires/cast_iron",
       "required": false
+    },
+    {
+      "id": "#c:wires/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:wires/platinum",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:springs/steel",
+      "required": false
+    },
+    {
+      "id": "#c:springs/copper",
+      "required": false
+    },
+    {
+      "id": "#c:springs/iron",
+      "required": false
+    },
+    {
+      "id": "#c:springs/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:springs/brass",
+      "required": false
+    },
+    {
+      "id": "#c:springs/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:springs/electrum",
+      "required": false
+    },
+    {
+      "id": "#c:springs/aluminum",
+      "required": false
+    }
+  ]
+}

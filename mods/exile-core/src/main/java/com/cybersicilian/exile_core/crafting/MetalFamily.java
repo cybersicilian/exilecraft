@@ -28,7 +28,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The metal family's item forms that no mod in the pack has (#1826; design rules 5 and 6, logical completion): dust,
- * rod, wire and gear for the pack's metals, registered from one table as {@code exile_core:<metal>_<form>}. The same
+ * rod, wire, spring, foil and gear for the pack's metals, registered from one table as {@code exile_core:<metal>_<form>}. The same
  * table drives {@code tools/textures/metal_family.py}, which writes each one's icon, model, name, {@code #c:} tag,
  * recipe, ledger row and family-manifest member, and whose {@code --check} fails when the two tables differ. Plain
  * items: what they are for is all in data.
@@ -52,17 +52,21 @@ public final class MetalFamily {
     public static final Map<String, DeferredItem<BlockItem>> DECOR_ITEMS = new LinkedHashMap<>();
 
     static {
-        row("copper", "gear");
-        row("tin", "dust", "rod", "wire", "gear");
-        row("zinc", "dust", "rod", "wire", "gear");
-        row("lead", "rod", "wire", "gear");
-        row("silver", "rod", "wire", "gear");
-        row("gold", "gear");
-        row("iron", "gear");
-        row("bronze", "dust", "rod", "wire", "gear");
-        row("brass", "dust", "wire");
-        row("steel", "dust", "rod", "gear");
+        row("copper", "gear", "spring", "foil");
+        row("tin", "dust", "rod", "wire", "gear", "foil");
+        row("zinc", "dust", "rod", "wire", "gear", "foil");
+        row("lead", "rod", "wire", "gear", "foil");
+        row("silver", "rod", "wire", "gear", "foil");
+        row("gold", "gear", "foil");
+        row("iron", "gear", "spring", "foil");
+        row("bronze", "dust", "rod", "wire", "gear", "spring", "foil");
+        row("brass", "dust", "wire", "spring", "foil");
+        row("steel", "dust", "rod", "gear", "spring", "foil");
         row("cast_iron", "dust", "rod", "wire", "gear");
+        row("nickel", "wire", "spring", "foil");
+        row("platinum", "wire", "foil");
+        row("electrum", "spring", "foil");
+        row("aluminum", "spring", "foil");
 
         decor("copper", "bricks", "pillar", "lantern");
         decor("tin", "cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern", "raw_block");
@@ -122,6 +126,7 @@ public final class MetalFamily {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        com.cybersicilian.exile_core.crafting.rules.FittingEffects.init();
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) ALL.values().forEach(i -> e.accept(i.get()));
             if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) DECOR_ITEMS.values().forEach(i -> e.accept(i.get()));

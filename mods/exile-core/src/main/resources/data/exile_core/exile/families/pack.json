@@ -9487,6 +9487,18 @@
             },
             "grab_rails": {
               "item": "bellsandwhistles:copper_grab_rails"
+            },
+            "spring": {
+              "item": "exile_core:copper_spring",
+              "tags": [
+                "c:springs/copper"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:copper_foil",
+              "tags": [
+                "c:foils/copper"
+              ]
             }
           }
         },
@@ -9605,6 +9617,12 @@
             },
             "grab_rails": {
               "item": "exile_compat:tin_grab_rails"
+            },
+            "foil": {
+              "item": "exile_core:tin_foil",
+              "tags": [
+                "c:foils/tin"
+              ]
             }
           }
         },
@@ -9729,6 +9747,12 @@
             },
             "grab_rails": {
               "item": "exile_compat:zinc_grab_rails"
+            },
+            "foil": {
+              "item": "exile_core:zinc_foil",
+              "tags": [
+                "c:foils/zinc"
+              ]
             }
           }
         },
@@ -9853,6 +9877,12 @@
             },
             "grab_rails": {
               "item": "exile_compat:lead_grab_rails"
+            },
+            "foil": {
+              "item": "exile_core:lead_foil",
+              "tags": [
+                "c:foils/lead"
+              ]
             }
           }
         },
@@ -9977,6 +10007,12 @@
             },
             "grab_rails": {
               "item": "exile_compat:silver_grab_rails"
+            },
+            "foil": {
+              "item": "exile_core:silver_foil",
+              "tags": [
+                "c:foils/silver"
+              ]
             }
           }
         },
@@ -10098,6 +10134,12 @@
             },
             "grab_rails": {
               "item": "exile_compat:gold_grab_rails"
+            },
+            "foil": {
+              "item": "exile_core:gold_foil",
+              "tags": [
+                "c:foils/gold"
+              ]
             }
           }
         },
@@ -10222,6 +10264,18 @@
             },
             "grab_rails": {
               "item": "exile_compat:iron_grab_rails"
+            },
+            "spring": {
+              "item": "exile_core:iron_spring",
+              "tags": [
+                "c:springs/iron"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:iron_foil",
+              "tags": [
+                "c:foils/iron"
+              ]
             }
           }
         },
@@ -10337,6 +10391,18 @@
             },
             "grab_rails": {
               "item": "exile_compat:bronze_grab_rails"
+            },
+            "spring": {
+              "item": "exile_core:bronze_spring",
+              "tags": [
+                "c:springs/bronze"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:bronze_foil",
+              "tags": [
+                "c:foils/bronze"
+              ]
             }
           }
         },
@@ -10449,6 +10515,18 @@
             },
             "grab_rails": {
               "item": "bellsandwhistles:brass_grab_rails"
+            },
+            "spring": {
+              "item": "exile_core:brass_spring",
+              "tags": [
+                "c:springs/brass"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:brass_foil",
+              "tags": [
+                "c:foils/brass"
+              ]
             }
           }
         },
@@ -10564,6 +10642,18 @@
             },
             "grab_rails": {
               "item": "exile_compat:steel_grab_rails"
+            },
+            "spring": {
+              "item": "exile_core:steel_spring",
+              "tags": [
+                "c:springs/steel"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:steel_foil",
+              "tags": [
+                "c:foils/steel"
+              ]
             }
           }
         },
@@ -13077,6 +13167,96 @@
             },
             "ae2_cell": {
               "cut": "an AE2 fluid cell holds any fluid: there is no per-fluid cell"
+            }
+          }
+        }
+      }
+    },
+    "metal_fittings": {
+      "required": [
+        "foil",
+        "wire"
+      ],
+      "variants": {
+        "nickel": {
+          "members": {
+            "wire": {
+              "item": "exile_core:nickel_wire",
+              "tags": [
+                "c:wires/nickel"
+              ]
+            },
+            "spring": {
+              "item": "exile_core:nickel_spring",
+              "tags": [
+                "c:springs/nickel"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:nickel_foil",
+              "tags": [
+                "c:foils/nickel"
+              ]
+            }
+          }
+        },
+        "platinum": {
+          "members": {
+            "wire": {
+              "item": "exile_core:platinum_wire",
+              "tags": [
+                "c:wires/platinum"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:platinum_foil",
+              "tags": [
+                "c:foils/platinum"
+              ]
+            }
+          }
+        },
+        "electrum": {
+          "members": {
+            "spring": {
+              "item": "exile_core:electrum_spring",
+              "tags": [
+                "c:springs/electrum"
+              ]
+            },
+            "wire": {
+              "item": "createaddition:electrum_wire",
+              "tags": [
+                "c:wires/electrum"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:electrum_foil",
+              "tags": [
+                "c:foils/electrum"
+              ]
+            }
+          }
+        },
+        "aluminum": {
+          "members": {
+            "spring": {
+              "item": "exile_core:aluminum_spring",
+              "tags": [
+                "c:springs/aluminum"
+              ]
+            },
+            "wire": {
+              "item": "tfmg:aluminum_wire",
+              "tags": [
+                "c:wires/aluminum"
+              ]
+            },
+            "foil": {
+              "item": "exile_core:aluminum_foil",
+              "tags": [
+                "c:foils/aluminum"
+              ]
             }
           }
         }
