@@ -32,10 +32,20 @@ public final class FeatWild {
     private static boolean thorns(PerkAction c, BlockPos b) {
         return name(c.l.getBlockState(b)).matches(".*(thorn|bramble|berry_bush|cactus).*");
     }
+    private static final TagKey<EntityType<?>> FEATHER_BIRDS = TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath("exile_core", "feather_birds"));
+
+    private static boolean plumage(ItemStack item) {
+        if (item.isEmpty()) return false;
+        String path = BuiltInRegistries.ITEM.getKey(item.getItem()).getPath();
+        return path.equals("feather") || path.endsWith("_feather");
+    }
+
     public static void feather(Mob source, ItemStack item) {
-        if (item.isEmpty() || !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()).getPath().contains("feather") || marked(item, "birdType")) return;
+        if (!plumage(item) || marked(item, "birdType") || marked(item, "bird")) return;
         var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(source.getType());
-        if (FieldAnimals.bird(source) || namedBird(item).filter(type::equals).isPresent())
+        if (source.getType().is(FEATHER_BIRDS) || FieldAnimals.bird(source) || namedBird(item).filter(type::equals).isPresent())
             mark(item, "birdType", type.toString());
     }
 
@@ -261,20 +271,28 @@ public final class FeatWild {
                         }
                     return c.say(hour(c.p) + " · " + threats + " threats");
                 });
-        act("feather_reader", "Read a feather.", c -> c.hand(".*feather.*"), c -> {
-            String bird = origin(c.h);
-            String type = read(c.h,"birdType");
-            if(type.isEmpty()) type = namedBird(c.h).map(Object::toString).orElse("");
-            String species = type;
-            if(!bird.equals("Unknown bird")) near(c.p, Mob.class, 32).stream()
-                    .filter(m -> m.isAlive() && (species.isEmpty()
-                            ? FieldAnimals.bird(m) && m.getType().getDescription().getString().equals(bird)
-                            : species.equals(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString())))
-                    .min(Comparator.comparingDouble(m -> m.distanceToSqr(c.p)))
-                    .ifPresent(m -> guide(c.p,m.blockPosition()));
-            return c.say(bird);
-        });
+        act("feather_reader", "Read a feather.", c -> plumage(c.h), FeatWild::trackFeather);
     }
+
+    /** A common feather without provenance can match several species. Never invent an original owner. */
+    private static boolean trackFeather(PerkAction c) {
+        String markedType = read(c.h, "birdType");
+        String legacy = read(c.h, "bird");
+        String type = markedType.isEmpty() && legacy.isEmpty()
+                ? namedBird(c.h).map(Object::toString).orElse("") : markedType;
+        boolean generic = type.isEmpty() && legacy.isEmpty() && c.h.is(Items.FEATHER);
+        Mob closest = near(c.p, Mob.class, 32).stream().filter(m -> {
+            if (generic) return m.getType().is(FEATHER_BIRDS);
+            if (!type.isEmpty()) return type.equals(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString());
+            return !legacy.isEmpty() && (FieldAnimals.bird(m) || m.getType().is(FEATHER_BIRDS))
+                    && (legacy.equals(m.getType().getDescription().getString()) || legacy.equals(label(m)));
+        }).min(Comparator.comparingDouble(m -> m.distanceToSqr(c.p))).orElse(null);
+        if (closest != null) guide(c.p, closest.blockPosition());
+        if (!generic) return c.say(origin(c.h));
+        return c.say(closest == null ? "Common feather · No match nearby"
+                : "Common feather · Nearest match · " + closest.getType().getDescription().getString());
+    }
+
     static boolean seed(ItemStack s) {
         return is(s, ".*(seeds?|acorn|sapling)$");
     }

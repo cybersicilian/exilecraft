@@ -1,0 +1,215 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:chicken",
+    "minecraft:parrot",
+    {
+      "id": "aether:cockatrice",
+      "required": false
+    },
+    {
+      "id": "aether:moa",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:bald_eagle",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:blue_jay",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:crow",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:emu",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:potoo",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:roadrunner",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:seagull",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shoebill",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:toucan",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:shima_enaga",
+      "required": false
+    },
+    {
+      "id": "duckling:duck",
+      "required": false
+    },
+    {
+      "id": "enderzoology:owl",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gale_rider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gallows_bird",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gleaner",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:strix",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:crane",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:driftlark",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:finch",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gale_swift",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:heron",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:kingfisher",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:quail",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:thrush",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:woodpecker",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:wren",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:albatross",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:duck",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:goose",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:guinea_fowl",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:peacock",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:pelican",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:puffin",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:rooster",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:seagull",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:swan",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cockatrice",
+      "required": false
+    },
+    {
+      "id": "naturalist:bird",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck",
+      "required": false
+    },
+    {
+      "id": "naturalist:ostrich",
+      "required": false
+    },
+    {
+      "id": "naturalist:turkey",
+      "required": false
+    },
+    {
+      "id": "naturalist:vulture",
+      "required": false
+    },
+    {
+      "id": "spawn:booby",
+      "required": false
+    },
+    {
+      "id": "spawn:dodo",
+      "required": false
+    },
+    {
+      "id": "twilightforest:penguin",
+      "required": false
+    },
+    {
+      "id": "twilightforest:tiny_bird",
+      "required": false
+    },
+    {
+      "id": "wildernature:cassowary",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey",
+      "required": false
+    }
+  ]
+}

@@ -89,7 +89,7 @@ public final class Overachiever {
         return true;
     }
 
-    /** No Days Off: the share of the usual calorie burn the player pays. */
+    /** No Days Off: the share of calorie burn and blood thirst paid during training. */
     public static double appetite(ServerPlayer p) { return trainingAtMax(p) && ExileSkills.has(p, NO_DAYS_OFF) ? APPETITE : 1; }
 
     /**

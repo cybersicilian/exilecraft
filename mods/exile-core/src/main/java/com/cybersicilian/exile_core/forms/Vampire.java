@@ -93,12 +93,20 @@ public final class Vampire {
 
     /** Whether the vampire has gone a day without feeding. */
     public static boolean thirsty(ServerPlayer p) {
-        return !Forms.bridged(FORM) && Forms.has(p, FORM) && p.level().getGameTime() - Forms.state(p).lastFed > THIRST_TICKS;
+        return !Forms.bridged(FORM) && Forms.has(p, FORM) && Forms.state(p).thirsty(p.level().getGameTime(), THIRST_TICKS);
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % 20 != 0) return;
-        if (Forms.bridged(FORM) || !Forms.has(p, FORM) || p.isCreative() || p.isSpectator()) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || Forms.bridged(FORM)
+                || p.isCreative() || p.isSpectator()) return;
+        boolean saving = com.cybersicilian.exile_core.skills.Overachiever.appetite(p) < 1;
+        if (!saving && p.tickCount % 20 != 0 || !Forms.has(p, FORM)) return;
+        if (saving) {
+            FormState state = Forms.state(p);
+            long now = p.level().getGameTime();
+            if (now > state.lastFed && !state.thirsty(now - 1, THIRST_TICKS)) state.trainingTicks++;
+        }
+        if (p.tickCount % 20 != 0) return;
         if (inSun(p)) p.igniteForSeconds(SUN_FIRE_SECONDS);
         else if (underSun(p) && shrouded(p)) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, THIRST_HOLD_TICKS, 0, true, false));
         if (thirsty(p)) {
@@ -132,7 +140,7 @@ public final class Vampire {
         FormState s = Forms.state(p);
         long now = p.level().getGameTime();
         if (now - s.lastFed < FEED_GAP) return;
-        s.lastFed = now;
+        s.fed(now);
         float heal = FEED_HEAL * (float) ExileSkills.bonus(p, "vampire.feed_heal");
         if (heal > 0) p.heal(heal);
         com.cybersicilian.exile_core.skills.VampirePerks.fed(p, target, FEED_DAMAGE, FEED_HEAL, Vampire::drinkable);
@@ -150,7 +158,7 @@ public final class Vampire {
         long now = p.level().getGameTime();
         if (now - s.lastFed < FEED_GAP) return false;
         boolean wasThirsty = thirsty(p);
-        s.lastFed = now;
+        s.fed(now);
         target.hurt(p.damageSources().playerAttack(p), FEED_DAMAGE);
         float heal = FEED_HEAL * (float) (1 + ExileSkills.bonus(p, "vampire.feed_heal"));
         p.heal(heal);
