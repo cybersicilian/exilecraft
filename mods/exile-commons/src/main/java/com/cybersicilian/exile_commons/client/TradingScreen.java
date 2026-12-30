@@ -281,12 +281,20 @@ public final class TradingScreen extends Screen {
         String foot=state.readOnly()?state.notice():message.isEmpty()?Exchange.BANK+" · "+Exchange.SIGN:message;
         line(2,h-10,w-4,foot,RED_INK);
     }
+    private void week(Stock s) {
+        returnTo=Sheet.MAIN;
+        message=state.weekDetails(s);
+        sheet=Sheet.NOTE;
+        reviewPage=0;
+        rebuildWidgets();
+    }
     private void stocks() {
         Stock s=stock();
         line(1,81,w/2-2,"Last · "+price(s),RED_INK);
         line(w/2,81,w/2,"Yours "+s.owned()+" / "+s.issued()+" · free "+s.free(),INK);
         int third=w/3;
-        line(1,96,third,s.week()==null?"Closes →":"7d "+s.week().change(),INK);
+        if(s.week()==null) line(1,96,third,"Closes →",INK);
+        else button(0,91,third-3,"7d "+s.week().change()+" ›","Seven-Day Return and Local Reports · "+s.week().change(),()->week(s));
         line(third,96,third,"Bid × Size #Desk",INK);
         line(third*2,96,third,"Ask × Size #Desk",INK);
         for(int i=0;i<3;i++) {
@@ -434,9 +442,8 @@ public final class TradingScreen extends Screen {
                 .map(this::row).forEach(rows::add);
         } else if(category==5) {
             var selectedStock=stock();
-            if(selectedStock.week()!=null) rows.add(new Row(selectedStock.asset()+" · market 7d "+selectedStock.week().change(),"Basis",()->{
-                returnTo=Sheet.MAIN; message=selectedStock.week().details(); sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
-            }));
+            if(selectedStock.week()!=null) rows.add(new Row(selectedStock.asset()+" · market 7d "+
+                    selectedStock.week().change(),"Basis",()->week(selectedStock)));
             for(var result:state.returns()) rows.add(new Row(result.row(),"Details",()->{
                 returnTo=Sheet.MAIN; message=result.details(); sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
             }));

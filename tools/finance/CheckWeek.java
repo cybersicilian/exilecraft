@@ -23,7 +23,10 @@ public final class CheckWeek {
         b.order("p-client","p2",true,1,5);
         long total=b.census();
         distribute(b); // opening day distribution must not enter the measured interval
+        b.perils.observe(b,true,false);
         b.day=4; settle(b);
+        b.perils.measure(b,Map.of(),Map.of("ore",2.0));
+        b.perils.observe(b,false,true);
         distribute(b);
         b=b.draft();
         b.day=8; settle(b);
@@ -40,6 +43,12 @@ public final class CheckWeek {
         System.out.println("PASS exact same week, common and preferred distributions, loss without dividends, opening-day exclusion");
         var state=TradingDesk.read(TradingDesk.view(b,"p-client",0,"Salt Bay",0,List.of()).encode());
         assert state.stocks().stream().anyMatch(s->s.asset().equals("c2") && fund.equals(s.week()));
+        var matched=state.stocks().stream().filter(s->s.asset().equals("c2")).findFirst().orElseThrow();
+        String detail=state.weekDetails(matched);
+        assert state.weekReports().size()==2 && detail.contains("Day 4 · Freight receipts · 2") && detail.contains("Mill recorded");
+        assert !detail.contains("Lean season") && !detail.contains("n-holder") && !detail.contains("p-client");
+        assert state.reports().stream().anyMatch(s->s.contains("Lean season"));
+        System.out.println("PASS same-market week context, two dated sources, opening report stays only in News");
         assert !b.bulletin().contains("n-holder") && !b.bulletin().contains("p-client");
         if(args.length>0) System.out.println("WEEK "+b.bulletin());
         System.out.println("PASS matching public and private benchmarks without investor accounts or trading basis");

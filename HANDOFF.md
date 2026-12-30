@@ -110,7 +110,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · #3755** · [Field Guide](http://exo/office/o-75df57919f73) covers 92 builds. [Siegecraft](http://exo/office/o-2704646251d3) adds two offline trials. A098 lists 20 repeats and 116 open BC27 checks.
 
-**2026-12-29 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Hosted custody, deferred local claims and succession](docs/finance/implementation-3820.md). 124 Java groups, 58 Python checks and responsive Worker passed. Hosted settlement read-only. Verify paired controls and migration with #3838.
+**2026-12-29 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Link matched share returns to dated local reports](docs/finance/implementation-3820.md). 125 Java groups, 58 Python checks and responsive Worker passed. Hosted writes blocked. Verify paired play and migration with #3838.
 
 **2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Titles appear above spines. Fully covered faces eject their books, including native slots. Offline checks passed. Java and play checks pending.
 

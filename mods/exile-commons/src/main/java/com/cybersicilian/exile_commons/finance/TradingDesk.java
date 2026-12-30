@@ -76,7 +76,14 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice,
+                            List<String> weekReports) {
+        public String weekDetails(Stock stock) {
+            require(stock.week()!=null,"Both closing prices are required");
+            String observations=weekReports==null || weekReports.isEmpty()?"No local reports filed.":String.join("\n",weekReports);
+            return stock.name()+" · "+stock.asset()+" · days "+(day-7)+"–"+day+"\n"+stock.week().details()+
+                "\n\nLocal reports during the interval · price effects unknown\n"+observations;
+        }
         public boolean readOnly() { return notice!=null && !notice.isEmpty(); }
         public boolean equityOnly() { return house && account==0; }
         public String encode() {
@@ -149,7 +156,8 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice);
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
+            stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of());
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */

@@ -185,20 +185,29 @@ function valuation(f,day){
     float.reduce((sum,q)=>sum+q.issued*close(q)[1],0):"—";
 }
 function comparison(filings,markets,day){
+  const observed=new Map(filings.filter(f=>f.incidents).map(f=>[f.market,
+    f.incidents.filter(a=>day-7<a.day&&a.day<=day).sort((a,b)=>b.day-a.day)]));
   // Never sum unlike currencies, count unplaced stock as issued, or invent missing quotes.
   return `<div id="comparison" role="table" aria-label="Compare Charters" hidden>
     <div class="project headers" role="row">${["Charter / Market","Net","Market Cap","Dividends","Cash / Debt"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${filings.map((f,rank)=>({f,rank,net:f.income-f.wages-f.inputs-f.fees})).sort((a,b)=>b.net-a.net).map(({f,rank})=>{
       const market=markets.get(f.market),earn=f.income-f.wages-f.inputs-f.fees;
-      const cap=valuation(f,day);
-      return `<div role="row" class="project" data-balance="${rank}" data-market="${market}" data-earn="${earn}" data-income="${f.dividends}">
+      const cap=valuation(f,day),week=weekly(f.common,day);
+      const events=week&&observed.get(f.market);
+      const toggle=events?.length?`<button type="button" data-reports aria-expanded="false" aria-controls="reports-${rank}"
+        aria-label="${nameOf(f)} · ${market} · ${events.length} local reports for the seven-day return">
+        <span aria-hidden="true"></span> ${events.length} ${events.length===1?"Report":"Reports"}</button>`:"";
+      return `<div role="rowgroup" data-balance="${rank}" data-market="${market}" data-earn="${earn}" data-income="${f.dividends}">
+       <div role="row" class="project">
        <span role="cell"><button type="button" data-open="${rank}">${nameOf(f)}${f.id===1?"":" №"+f.id} ↗</button>
         <small>${market} · ${f.failed?"Closed":label(f.kind)}</small></span>
        <span role="cell"><i>Net</i><b>${fmt(earn)}</b><small>${fmt(f.income)} revenue</small></span>
        <span role="cell"><i>Market Cap</i>${cap==="—"?"—":fmt(cap)}
-         <small>7d · ${weekly(f.common,day)?.change??"—"}</small></span>
+         <small>7d · ${week?.change??"—"}</small>${toggle}</span>
        <span role="cell"><i>Dividends</i>${fmt(f.dividends)}</span>
        <span role="cell"><i>Cash / Debt</i>${fmt(f.cash)} / ${fmt(f.debt)}</span>
+       </div>
+       ${toggle?period(events,market,day,rank):""}
       </div>`;
     }).join("")}
   </div>`;
@@ -279,6 +288,14 @@ function filterFilings(form,term){
   const compare=group==="Compare",summary=section.querySelector("#comparison");
   summary.hidden=!compare;
   section.onclick=event=>{
+    const toggle=event.target.closest("button[data-reports]");
+    if(toggle){
+      const region=document.getElementById(toggle.getAttribute("aria-controls"));
+      region.hidden=!region.hidden;
+      toggle.setAttribute("aria-expanded",String(!region.hidden));
+      if(!region.hidden)region.scrollIntoView({block:"nearest"});
+      return;
+    }
     const button=event.target.closest("button[data-open]");
     if(!button)return;
     const detail=section.querySelector('details[data-rank="'+button.dataset.open+'"]');
@@ -295,7 +312,7 @@ function filterFilings(form,term){
   section.querySelector(".ruling").hidden=compare||contracts||group==="Works"||group==="Claims";
   section.querySelector(".totals").hidden=compare||group==="Works"||group==="Claims";
   let count=0,earnings=0,dividends=0;
-  for(const row of section.querySelectorAll("details,.contract[data-market],.project[data-market]")){
+  for(const row of section.querySelectorAll("details,.contract[data-market],.project[data-market],[data-balance]")){
     const match=(market===""||market===row.dataset.market)&&row.textContent.toLowerCase().includes(term);
     const sector=row.dataset.sector;
     const view=compare?row.dataset.balance!==undefined:group==="Claims"?row.dataset.claim==="1":group==="Works"?row.dataset.project==="1":contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
@@ -378,6 +395,19 @@ function validLoss(a,day,row,integer){
      !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
   if(a.cause==="FREIGHT")return a.lost>0&&a.paid===0;
   return ["FLOOD","WILDFIRE","TORNADO","WRECK"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
+}
+function period(events,market,day,rank){
+  return `<div hidden role="row" id="reports-${rank}" class="interval"><div role="cell" aria-colspan="5">
+    <b>${market} · Days ${fmt(day-6)}–${fmt(day)}</b>
+    <small>Recent local filings during this return period. Price effects are unknown.</small>
+    <ol>${events.map(({cause,day,lost,paid})=>{
+      const [title,source]=risks[cause],units=cause==="WRECK"?"beads":"units";
+      const amount=lost?` · ${fmt(lost)} ${units} ${cause==="FREIGHT"?"short":"lost"}`:"";
+      const cover=paid?` · ${fmt(paid)} beads paid`:"";
+      return `<li><b>Day ${fmt(day)}</b> · ${title}${amount}${cover}<small>${source||"Relief ledger"}</small></li>`;
+    }).join("")}</ol>
+    <a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a>
+  </div></div>`;
 }
 function claimsTable(filings,markets){
   const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));

@@ -3,13 +3,21 @@ export const financeStyle=`
 #filings .project{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr .9fr;align-items:center;gap:15px;padding:18px;border-top:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
 #filings button[data-open]{color:var(--gold);background:none;border:0;text-align:left;min-height:32px;padding:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #filings button[data-open]:is(:hover,:focus-visible){text-decoration:underline}
+#comparison .project{align-items:start}
+#filings button[data-reports]{border:0;background:none;color:var(--sky);min-height:32px;text-align:left;white-space:normal;padding:0 6px;font-size:13px}
+#filings button[data-reports]:is(:hover,:focus-visible){text-decoration:underline}
+#filings button[data-reports] span{display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#filings button[data-reports][aria-expanded=true] span{transform:rotate(45deg)}
+#filings .interval{margin:0 18px 16px;border-left:2px solid var(--sky);padding:2px 14px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#filings .interval ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#filings .interval b{color:var(--gold)}
 #filings .headers{color:var(--dim);font-size:12px;padding-block:10px}
 #filings .project span b{color:var(--gold)}
 #filings .project i{display:none}
 #filings .project a{display:inline-block;margin-top:8px}
 @media(max-width:740px){
  #filings .project{grid-template-columns:1fr 1fr;gap:14px;padding:14px}
- #filings button[data-open]{min-height:44px}
+ #filings button[data-open],#filings button[data-reports]{min-height:44px}
  #filings .headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
  #filings .project span:first-child{grid-column:1/-1}
  #filings .project i{display:block;color:var(--dim);font-style:normal;font-size:12px;margin-bottom:3px}

@@ -70,9 +70,12 @@ final class Gazette {
         }
         return JSON.toJson(out);
     }
-    static List<String> reports(Exchange b) {
+    /** Use the same open-left interval as a matched cash return. Only include
+     * locally filed observations. Paid intelligence has its own audience. */
+    static List<String> observed(Exchange b,long after) {
         List<String> lines=new ArrayList<>();
         for(var e:b.perils.filings(b.day).reversed()) {
+            if(e.day()<=after) continue;
             String note=switch(e.cause()) {
                 case BEAST -> "Town watch · Beast raid. Higher expedition risk through day "+(e.day()+6)+". Retain the tooth as proof of service.";
                 case BASKET -> "Market board · Grain, produce and a meal cost at least 25% more together than a week ago. Smaller loans through day "+(e.day()+2)+". Tithe: Bread has outbid the smith.";
@@ -89,6 +92,10 @@ final class Gazette {
             };
             lines.add("Day "+e.day()+" · "+note);
         }
+        return lines;
+    }
+    static List<String> reports(Exchange b) {
+        List<String> lines=observed(b,-1);
         for(Firm f:b.firms.values()) if(!f.failed && f.association!=null)
             lines.add(f.association.title+" #"+f.id+" · "+switch(f.association) {
                 case ORDER -> "Treasury credit. The poor inherit the earth. The Order retains the mineral rights.";

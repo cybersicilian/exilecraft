@@ -690,6 +690,8 @@ Resolve a restless dead quest while carrying the writ. Lay the dead to rest or c
 
 **Seven-Day Returns.** Stocks and Compare Charters use actual trades seven days apart. Compare Charters shows common shares. Open the charter to see each class. A share bought at four and marked at three with two beads of dividends since the opening day returns 25% before fees. No trade at either end or an incomplete dividend history leaves a gap. Portfolio → Returns separates this benchmark from your own results.
 
+Open **7d** in Stocks or **Basis** in Portfolio → Returns to see the two closes, dividends and local reports filed between the closes. In the Explorer, expand **Reports** beside the return. A warehouse clerk can swear to the missing barrels. The clerk cannot swear why someone sold the mill.
+
 **Trading History.** Stocks shows up to 16 closes per share class. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
 
 **Daily Settlement.** A running world closes the books even when players are away. A local checkpoint can delay the next close. During a calendar jump Commons processes up to the last seven days in order. Older dates receive no extra labour or freight. A bond can still fall due across a skipped date. The current thunderstorm applies only to the current day.

@@ -190,12 +190,23 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         if week:
             report["day"]=8
             register=dict(town,filings=week)
-            e=project(dict(day=8,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            report["atlas"]["tiles"].append([0,0,1,"E"+"."*255])
+            second=dict(town,x=0,name="Unmarked",id="other",filings=[week[0]|dict(incidents=[warning])])
+            unseen=dict(register,x=32,id="hidden",filings=[week[0]|dict(incidents=[incident])])
+            e=project(dict(day=8,towns=[register,second,unseen]),report,{})
             entries=e["finance"]
-            assert len(entries)==3 and put(entries)==204
+            assert len(entries)==4 and put(entries)==204
+            assert entries[-1]["market"]==1 and entries[-1]["incidents"]==[warning]
+            assert "FLOOD" not in json.dumps(entries)
             fund=entries[1]
             assert fund["common"]["weekCash"]==2 and fund["preferred"]["weekCash"]==1
             assert entries[2]["common"]["weekCash"]==0
+            assert {a["cause"] for a in entries[0]["incidents"]}=={"LEAN","MILL","FREIGHT"}
+            for altered in (dict(day=9),dict(actor="private"),dict(cause="constructor")):
+                fake=week[0]|dict(incidents=[week[0]["incidents"][0]|altered])
+                assert "finance" not in project(dict(day=8,towns=[dict(town,filings=[fake])]),report,{})
+                assert put([entries[0]|dict(incidents=fake["incidents"])])==400
+            print("PASS local evidence for matched week, private, invalid and future records refused",flush=True)
             assert not any(k in json.dumps(e) for k in ("n-holder","p-client","hidden"))
             for bad in (dict(weekCash=True),dict(weekCash=10),dict(weekCash=-1),
                         dict(daily=[[8,3,1,0],[2,4,2,2]]),dict(daily=[[8,3,1,0]]),dict(weekCash=[2])):
@@ -206,6 +217,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS matched endpoints, preferred payout, real zero, private holdings and excess income rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,WEEK="1"))
+            report["atlas"]["tiles"].pop()
         if marine:
             report["day"]=5
             register=dict(town,filings=marine)
