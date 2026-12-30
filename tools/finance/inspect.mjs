@@ -14,6 +14,22 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.STAFF){
+      await p.locator("[name=book]").selectOption("News");
+      await p.locator("[name=q]").fill("Underwriter");
+      const filed=p.locator("#filings details:visible");
+      assert.equal(await filed.count(),1);
+      assert.equal(await filed.getAttribute("data-day"),"11");
+      if(!await filed.evaluate(d=>d.open))await filed.locator("summary").click();
+      const terms=await filed.locator(".deskWork").innerText();
+      assert(terms.includes("Underwriter")&&terms.includes("Day 11")&&terms.includes("new shares"));
+      assert(!(await p.locator("body").innerText()).includes("n-staff"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(out)await p.screenshot({path:out+"/underwriter-"+width+".png",fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.GROUND){
       await p.locator('[name=q]').fill("Market Ground");
       const office=p.locator("#filings details[data-sector=HOARD]:visible");

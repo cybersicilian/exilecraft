@@ -27,6 +27,8 @@ public final class Exchange {
         Underwriting.Evidence evidence;
         Improvements.Order work;
         RoomHire.Mandate hire;
+        DeskStaff.Instruction staff;
+        DeskStaff.Shift shift;
         boolean failed, retain;
         List<BranchRecord.Entry> events=new ArrayList<>();
         News news = News.CHARTER;
@@ -196,6 +198,7 @@ public final class Exchange {
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
             Improvements.audit(this,f);
+            DeskStaff.audit(this,f);
             require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
             require(f.proceeds>=0 && f.proceeds<=f.income && (f.proceeds==0 || f.failed),"Invalid receiver proceeds");
             require(f.probate>=0 && f.probate<=f.income-f.commissions-f.postage,"Invalid probate fees");
@@ -509,6 +512,8 @@ public final class Exchange {
             case "unlistground" -> "Withdraw the unfilled sale. The lease remains yours.";
             case "receiver" -> "Purchase loose goods from a closed charter. Payment is final. Depositors rank ahead of bonds.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
+            case "staff" -> DeskStaff.Role.valueOf(a[1].toUpperCase(Locale.ROOT)).review(number(a[2]),addExact(day,7));
+            case "unstaff" -> "Withdraw the unused assignment at no cost. Completed trades and wages stand.";
             case "evening" -> "One extra shift within seven days, up to "+a[1]+" beads total. Hire a free worker, rent a workshop for one and buy one input. Needs a staffed day shift and a profitable local bid. No charge until filled.";
             case "unhire" -> "Withdraw the pending evening request. No charge.";
             case "expand" -> Improvements.terms(firm((int)number(a[1])));
@@ -578,11 +583,22 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","branch","recall","dispatch","receiver","buyground","listground","unlistground").contains(op),"Outside the charter");
+                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","staff","unstaff","branch","recall","dispatch","receiver","buyground","listground","unlistground").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver","staff").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
+                case "staff","unstaff" -> {
+                    require(!actor.equals(who),"Select the employing institution first");
+                    Firm desk=firm(Integer.parseInt(actor.substring(1)));
+                    if(op.equals("staff")) {
+                        require(a.length==3,"Choose a role and total spending limit");
+                        DeskStaff.mandate(this,desk,DeskStaff.Role.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2]));
+                    } else {
+                        require(a[1].equals("now"),"Choose Withdraw Request");
+                        DeskStaff.mandate(this,desk,null,0);
+                    }
+                }
                 case "evening","unhire" -> {
                     require(actor.startsWith("f"),"Use the managed workshop or factory");
                     if(op.equals("unhire")) require(a[1].equals("now"),"Choose Cancel Evening Hire");

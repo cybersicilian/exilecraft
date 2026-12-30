@@ -153,6 +153,14 @@ public final class Products {
             amount("Days",Math.min(days,6),days),select("Repayment",days>=2?List.of("Maturity","Daily"):List.of("Maturity"))));
         return forms;
     }
+    public static List<Form> staffing(Statement s) {
+        if(s.readOnly() || s.account()==0) return List.of();
+        if(s.assignment()!=null)
+            return List.of(form("Withdraw Request",s.assignment().terms(),"unstaff now"));
+        return s.roles()==null?List.of():s.roles().stream()
+            .map(r->form("Hire "+r.title,r.terms+" Seven days. Cost includes wages.","staff "+r.name().toLowerCase(Locale.ROOT),
+                amount("Total Limit",10))).toList();
+    }
     public static List<Form> create(Statement s,String asset) {
         var out=new ArrayList<Form>();
         if(s.account()==0) {
@@ -169,6 +177,7 @@ public final class Products {
             if(!s.writs().isEmpty()) out.add(form("File Expedition Proof","Report at the issuing branch.","file",select("Writ",s.writs())));
             out.add(form("Town Relief","Permanent treasury gift.","relief",amount("Beads",1)));
         } else {
+            out.addAll(staffing(s));
             if(s.stocks().stream().anyMatch(i->i.asset().equals("c"+s.account()) &&
                     (i.kind()==Trade.BANK || i.kind()==Trade.COOP))) {
                 out.add(form("Branch Lending","One observed public debt issue. Tied to an open trading link.","branch",amount("Maximum",5)));

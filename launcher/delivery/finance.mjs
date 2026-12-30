@@ -1,4 +1,4 @@
-import {period, claimsTable, validLoss, validGround, groundReport} from "./finance_reports.mjs";
+import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -49,11 +49,12 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    if(Object.hasOwn(f,"shift")&&!validShift(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"ground")&&!validGround(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"advance")){
       const a=f.advance;
@@ -489,14 +490,15 @@ function board(f,filings){
 }
 function filing(f,day,market,rank,filings){
   const q=f.common,last=close(q),profit=f.income-f.wages-f.inputs-f.fees;
-  return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${f.newsDay}">
+  const work=deskWork(f,news[f.news],fmt);
+  return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${work.day}">
    <summary><span><strong>${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
     <span>${last?fmt(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
     <span>${f.failed?"Closed":`${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small>`}</span>
     <span class="earn"><span class="compact">Net </span>${fmt(profit)}<small>${fmt(f.dividends)} paid</small></span>
-    <span class="dispatch">${news[f.news]}<small>Day ${f.newsDay}</small></span></summary>
-   <div class="report">${groundReport(f.ground,fmt)}${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
+    <span class="dispatch">${work.headline}<small>Day ${work.day}</small></span></summary>
+   <div class="report">${groundReport(f.ground,fmt)}${publicWorks(f,filings,market)}<p class="mobileNews">Day ${work.day} · ${work.headline}</p>${work.detail}
    ${board(f,filings)}${voyage(f.voyage)}
    ${f.proceeds?`<p><b>Receiver Sales</b> · ${fmt(f.proceeds)} beads included in revenue through day ${fmt(day)}.<br>
      Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}

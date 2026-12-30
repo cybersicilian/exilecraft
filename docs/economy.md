@@ -702,6 +702,17 @@ Open **7d** in Stocks or **Basis** in Portfolio → Returns to see the two close
 
 **Trading History.** Stocks shows up to 16 closes per share class. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
 
+**Desk Payroll.** Select a bank, fund or trading desk you direct and open **Portfolio → Risk**. Pick a role and set a total limit including the wage. A clerk can accept one assignment within seven days. Nobody draws a wage for waiting. Withdraw an unfilled request in **Portfolio → Orders**. A new director must give fresh instructions.
+
+| Role | What the Clerk Can Do |
+| --- | --- |
+| Banker | Screen another borrower. Offered interest must exceed wages. A borrower can still default. |
+| Underwriter | Buy up to two new shares to cover a local shift short of capital. The issuer gets the proceeds. Failed sales and expeditions can wipe out the investment. |
+| Broker | Buy one share at one desk and immediately sell it at another when the standing bid covers the price, commission and wage with money left over. |
+| Analyst | Buy an existing share when the last week’s work, free cash and retained earnings support a value above price and wage. This money goes to the seller. |
+
+Town duties and construction take precedence. Paid desk work competes with the remaining employers for fed workers. **Portfolio → News** reports recent work by role. **Latest Notices** in the Economy Explorer shows the last paid assignment on the institution's filing. Vellum regrets the cost of employing the living. They regularly ask for lunch.
+
 **Hiring Hall.** When funded shifts outnumber available hands, a charter can offer up to two extra beads per lot. It needs supplies, an affordable wage and a local customer. The worker keeps the premium. A worker already on duty cannot work the shift. An idle employer can lose access to cautious banks’ unsecured credit until it resumes work or three days pass. Find unfilled shifts under **Risks and Claims**.
 
 **Daily Settlement.** A running world closes the books even when players are away. A local checkpoint can delay the next close. During a calendar jump Commons processes up to the last seven days in order. Older dates receive no extra labour or freight. A bond can still fall due across a skipped date. The current thunderstorm applies only to the current day.

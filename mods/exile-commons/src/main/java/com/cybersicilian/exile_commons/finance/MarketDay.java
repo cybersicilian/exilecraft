@@ -126,6 +126,7 @@ public final class MarketDay {
         boolean construction=local && !c.shut && !shortage;
         for(Firm firm:b.firms.values()) {
             RoomHire.expire(b,firm);
+            DeskStaff.expire(b,firm);
             Improvements.prepare(b,firm,construction);
             if(construction) Improvements.build(b,firm,candidates,lots);
         }
@@ -142,6 +143,7 @@ public final class MarketDay {
         if(local && !c.shut) {
             Banking.lend(b);
             Associations.charter(b,this,candidates);
+            DeskStaff.hire(b,this,c,candidates);
             employers.sort(Comparator.comparingLong((Firm f)->f.lastRun).thenComparingInt(f->f.id));
             List<Firm> pending=new ArrayList<>(employers);
             while(!pending.isEmpty() && !candidates.isEmpty()) {

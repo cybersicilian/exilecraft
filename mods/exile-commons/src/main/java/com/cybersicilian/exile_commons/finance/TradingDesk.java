@@ -77,7 +77,7 @@ public final class TradingDesk {
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
                             long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice,
-                            List<String> weekReports,MarketGround.View ground) {
+                            List<String> weekReports,MarketGround.View ground,DeskStaff.Pending assignment,List<DeskStaff.Role> roles) {
         public String weekDetails(Stock stock) {
             require(stock.week()!=null,"Both closing prices are required");
             String observations=weekReports==null || weekReports.isEmpty()?"No local reports filed.":String.join("\n",weekReports);
@@ -160,7 +160,8 @@ public final class TradingDesk {
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
             b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
-            stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of(),b.ground.view(b,who));
+            stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of(),b.ground.view(b,who),account==0?null:DeskStaff.pending(b.firm(account)),
+            account==0?List.of():DeskStaff.roles(b.firm(account)));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */

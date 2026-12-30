@@ -28,11 +28,11 @@ final class CorporateControl {
      * those left with a controlled desk. Signed loans remain enforceable. */
     static void revoke(Exchange b,Firm f) {
         b.branches.revoke(f.id);
-        f.hire=null;
+        f.hire=null; f.staff=null;
         if(f.kind==Trade.CORPORATION) for(Firm child:b.firms.values()) {
             if(!child.director.equals(f.key())) continue;
             b.branches.revoke(child.id);
-            child.hire=null;
+            child.hire=null; child.staff=null;
         }
     }
 

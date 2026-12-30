@@ -270,6 +270,20 @@ def filings(town, day, goods):
             return paid == 0 and lost > 0
         return paid == 0 and (cause == 'SACK' or (cause in ('CONTEST','WAR','PLAGUE','REVOLT','PARTITION','BEAST','LEAN','MILL','CROP','GRAIN','BASKET') and lost == 0))
 
+    def shift(f):
+        if 'shift' not in f:
+            return True
+        s=f['shift']
+        desks={
+            'BANKER':('BANK','HOARD','COOP'),
+            'BROKER':('BANK','HOARD','BROKER','EXCHANGE'),
+            'UNDERWRITER':('BANK','HOARD','BROKER','FUND'),
+            'ANALYST':('BANK','HOARD','BROKER','FUND')
+        }
+        return (isinstance(s,dict) and set(s)=={'role','day'} and count(s['day'],day)
+                and isinstance(s['role'],str) and f['kind'] in desks.get(s['role'],())
+                and ('charter' not in f or s['role']=='BANKER') and f['wages']>0)
+
     def ground(f):
         if 'ground' not in f:
             return True
@@ -364,7 +378,7 @@ def filings(town, day, goods):
     seen = set()
     accepted=[]
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -378,7 +392,7 @@ def filings(town, day, goods):
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
-                and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
+                and shift(f) and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])

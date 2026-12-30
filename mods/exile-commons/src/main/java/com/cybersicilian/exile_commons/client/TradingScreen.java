@@ -440,10 +440,15 @@ public final class TradingScreen extends Screen {
                 rows.add(new Row(state.ground().label(),"View",()->{ tab=Tab.Contracts; category=5; show(Sheet.MAIN); }));
             for(var d:state.claims()) if(d.writer() || d.holder()) rows.add(row(d));
         } else if(category==1) {
+            if(state.assignment()!=null)
+                rows.add(new Row(state.assignment().label(),"Cancel",state.readOnly()?null:()->preview("unstaff now")));
             for(var o:state.orders()) rows.add(new Row((o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.limit()+
                 " #"+o.venue()+" · day "+o.day(), "Cancel",state.readOnly()?null:()->preview("cancel "+o.id())));
             for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
         } else if(category==2) {
+            for(Form hire:Products.staffing(state))
+                rows.add(new Row(state.assignment()==null?hire.label()+" · 7 days":state.assignment().label(),
+                    state.assignment()==null?"Set Limit":"Cancel",()->ticket(hire)));
             if(!state.readOnly()) Products.succession(state).ifPresent(form->{
                 if(state.trustee()>0) rows.add(new Row("Trustee #"+state.trustee()+" · 1 bead held","Revoke",()->preview(form.verb())));
                 else rows.add(new Row("Estate · open orders pass to heirs","Appoint",()->ticket(form)));

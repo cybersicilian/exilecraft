@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,25 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if staff:
+            report["day"]=11
+            register=dict(town,filings=staff)
+            e=project(dict(day=11,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==3 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("n-chief","n-staff","hidden","p-issuer","n-smith","officer"))
+            bank=entries[1]
+            assert bank["shift"]==dict(day=11,role="UNDERWRITER") and bank["wages"]==1
+            assert entries[2]["wages"]==2 and entries[2]["inputs"]==5
+            for bad in (dict(worker="n-staff"),dict(role="constructor"),dict(day=12),dict(role=[]),dict(day=False)):
+                assert "finance" not in project(dict(day=11,towns=[dict(town,filings=[staff[1]|dict(shift=bank["shift"]|bad)])]),report,{})
+                assert put([bank|dict(shift=bank["shift"]|bad)])==400
+            assert put([bank|dict(wages=0)])==400
+            assert put([entries[2]|dict(shift=bank["shift"])])==400
+            assert put(entries)==204
+            print("PASS desk payroll from real underwriting, stale identity, invented role, unpaid and future shift rejection",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,STAFF="1"))
         if ground:
             report["day"]=2
             register=dict(town,filings=ground)
@@ -463,4 +482,5 @@ if __name__ == '__main__':
               next((json.loads(line[7:]) for line in lines if line.startswith("MARINE ")), None),
               next((json.loads(line[5:]) for line in lines if line.startswith("WEEK ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None))
+              next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None),
+              next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None))

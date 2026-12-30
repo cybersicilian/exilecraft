@@ -46,21 +46,27 @@ final class Banking {
                 .thenComparingInt(f->new SplittableRandom(((long)who.hashCode()<<32)^f.id).nextInt()))
             .orElse(b.firms.get(1));
     }
-    /** One mandate per lender and day. A routine request cannot displace an earlier
-     * application with the same offered daily yield. Each signature still debits the lender. */
-    static void lend(Exchange b) {
-        if(b.deals.size()>=230 || b.orders.size()>=490) return;
-        var requests=b.deals.values().stream()
+    static List<Deal> requests(Exchange b) {
+        return b.deals.values().stream()
             .filter(d->d.debt() && !d.live() && d.kind()!=Kind.SAVINGS && d.end()>b.day)
             .sorted(Comparator.comparingDouble((Deal d)->-(double)d.fee()/d.face()/(d.end()-b.day))
                 .thenComparingInt(Deal::id)).toList();
+    }
+    static void fund(Exchange b,Firm lender,Deal request) {
+        take(b,lender.key(),request);
+        b.entry(request.writer(),"Funded by desk #"+lender.id+" · "+request.face()+" received · "+request.balance()+
+            " due by day "+request.end()+". "+request.schedule(b.day));
+        b.entry(lender.key(),"Deed #"+request.id()+" · lent "+request.face()+" · interest at risk "+request.fee());
+    }
+    /** Directors screen one application per dawn before the paid hiring round.
+     * A second officer uses the same order, reserve test and settlement. */
+    static void lend(Exchange b) {
+        if(b.deals.size()>=230 || b.orders.size()>=490) return;
+        var requests=requests(b);
         if(requests.isEmpty()) return;
         for(Firm lender:lenders(b)) for(Deal request:requests) {
             if(b.deals.get(request.id()).live() || !accepts(b,lender,request)) continue;
-            take(b,lender.key(),request);
-            b.entry(request.writer(),"Funded by desk #"+lender.id+" · "+request.face()+" received · "+request.balance()+
-                " due by day "+request.end()+". "+request.schedule(b.day));
-            b.entry(lender.key(),"Deed #"+request.id()+" · lent "+request.face()+" · interest at risk "+request.fee());
+            fund(b,lender,request);
             break;
         }
     }
