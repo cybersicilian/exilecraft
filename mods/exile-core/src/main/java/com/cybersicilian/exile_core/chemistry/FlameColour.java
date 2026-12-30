@@ -73,6 +73,20 @@ public final class FlameColour {
         return true;
     }
 
+    /** A brief perimeter alarm. Only monsters in the open catch the light. */
+    private static void reveal(ServerLevel level, BlockPos pos) {
+        var center = pos.getCenter();
+        for (var mob : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(7),
+                m -> m instanceof net.minecraft.world.entity.monster.Enemy && m.isAlive() && m.distanceToSqr(center) <= 49)) {
+            var ray = new net.minecraft.world.level.ClipContext(center.add(0, .4, 0), mob.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, mob);
+            if (level.clip(ray).getType() == net.minecraft.world.phys.HitResult.Type.MISS)
+                mob.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.GLOWING, 50, 0, false, false));
+        }
+    }
+
     private static boolean expired(LevelChunk chunk) {
         var map = chunk.getExistingDataOrNull(ExileAttachments.FLAME_TINTS.get());
         if (map == null) return true;
@@ -82,7 +96,11 @@ public final class FlameColour {
             var pair = it.next();
             var pos = BlockPos.of(pair.getLongKey());
             long stamp = pair.getLongValue();
-            if (level.getGameTime() < (stamp >>> 24) && lit(chunk.getBlockState(pos))) continue;
+            if (level.getGameTime() < (stamp >>> 24) && lit(chunk.getBlockState(pos))) {
+                if (level instanceof ServerLevel server && server.getServer().getTickCount() % 40 == 0)
+                    reveal(server, pos);
+                continue;
+            }
             if (Paints.get(level, pos) == Paint.withGlow(Paint.colour((int)stamp), true)) Paints.set(level, pos, Paint.NONE);
             it.remove();
             chunk.setUnsaved(true);

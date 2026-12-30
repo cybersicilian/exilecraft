@@ -31,6 +31,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.explosive.BlackPowder;
 import com.cybersicilian.exile_core.alchemy.*;
 import com.cybersicilian.exile_core.food.larder.KegWork;
 import com.cybersicilian.exile_core.workshop.ApplianceBlockEntity;
@@ -94,7 +95,15 @@ public final class FieldLab {
                 });
         add("magic.fine_print", "a brew, potion, scroll or enchanted item", "Read the effects and risks. Hold gear off hand to test enchantments.",
                 c -> FinePrint.readable(c.h), FinePrint::inspect);
-        add("chemistry.second_wash", "spent ash from a leaching tub", "Wash in a second tub.",
+        add("arcana.hand_tuning", "an empty hand and a powered Resonance Coil", "Draw up to 250 FE from a coil. Use again on a machine input to deliver it. Any remainder stays in hand.",
+                ArcanePages::canTune, ArcanePages::tune);
+        add("chemistry.flash_test", "a mortar with a batch in it", "Preview grade and yield without spending the batch. Crouch with loose dust at a flame to test a pinch.",
+                c -> BlackPowder.mix(c.h).total() > 0, c -> {
+            var mix = BlackPowder.mix(c.h);
+            int grade = BlackPowder.predictedGrade(mix, has(c.p, "chemistry.true_ratio"));
+            return c.say(grade < 0 ? "Incomplete mix" : "Grade " + grade + " · " + BlackPowder.yieldCount(mix) + " powder");
+        });
+        add("chemistry.second_wash", "spent ash from a leaching tub", "Wash spent ash in a different leaching tub to recover bone meal.",
                 c -> c.edit() && c.at("leaching_tub") && marked(c.h,"ash") && !read(c.h,"ash").equals(c.b.toShortString()), c -> c.make(new ItemStack(Items.BONE_MEAL)));
         add("chemistry.skim_the_dross", "a rod and a hot crucible", "Skim the slag before pouring.",
                 c -> c.edit() && c.hand("stick|.*rod") && c.face == Direction.UP
@@ -128,14 +137,14 @@ public final class FieldLab {
             c.o.shrink(1);
             return c.make(new ItemStack(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get()));
         });
-        add("chemistry.coloured_flame", "metal salt or metal nugget", "Colour the fire for a minute.",
+        add("chemistry.coloured_flame", "a metal salt or metal nugget and a lit fire", "Colour a fire for a minute. It outlines monsters in the open within seven blocks.",
                 c -> c.edit() && com.cybersicilian.exile_core.chemistry.FlameColour.lit(c.s)
                         && com.cybersicilian.exile_core.chemistry.FlameColour.colour(c.h) != 0, c -> {
             if (!com.cybersicilian.exile_core.chemistry.FlameColour.apply(c.l, c.b, c.h)) return false;
             c.h.shrink(1);
             return true;
         });
-        add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it.",
+        add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp.",
                 c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh).*") && c.p.isInWater(), c -> {
             ItemStack grains=c.h.copyWithCount(1); sign(grains,"Corned powder");
             mark(grains,"corned","1"); return c.make(grains);

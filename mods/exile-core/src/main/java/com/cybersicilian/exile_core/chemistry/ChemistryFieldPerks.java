@@ -16,6 +16,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -106,9 +107,14 @@ public final class ChemistryFieldPerks {
         return Reaction.NEITHER;
     }
 
+    private static boolean plainPaper(ItemStack stack) {
+        return stack.is(Items.PAPER) && !stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+                && !stack.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
+    }
+
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (p.getMainHandItem().is(Items.PAPER) && litmus(p)) {
+        if (plainPaper(p.getMainHandItem()) && litmus(p)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
         }
@@ -121,7 +127,7 @@ public final class ChemistryFieldPerks {
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
         boolean done = false;
-        if (held.is(Items.PAPER)) {
+        if (plainPaper(held)) {
             done = litmus(p);
         } else if (held.is(NUGGETS) && state.is(BlockTags.MINEABLE_WITH_PICKAXE) && ExileSkills.has(p, SCRATCH_TEST)) {
             scratch(p, level, pos, state);
@@ -150,6 +156,12 @@ public final class ChemistryFieldPerks {
         Reaction r = reaction(fluid);
         if (!p.getAbilities().instabuild) p.getMainHandItem().shrink(1);
         Cue.show(p, pos, new ItemStack(r.shows));
+        var label = switch (r) {
+            case ACID -> "Acid";
+            case LYE -> "Lye";
+            case NEITHER -> "Neither acid nor lye";
+        };
+        p.displayClientMessage(Component.literal(label), true);
         level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.1, 0.05, 0.1, 0.01);
         String skill = ExileSkills.has(p, LITMUS_PAPER) ? "chemistry" : "corrosion";
         ExileXp.awardFirst(p, Skill.named(skill), 3.0, "litmus:" + BuiltInRegistries.FLUID.getKey(fluid));
@@ -173,7 +185,8 @@ public final class ChemistryFieldPerks {
     private static void scratch(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
         ItemStack cuts = ItemStack.EMPTY;
         for (ItemStack s : p.getInventory().items) {
-            if (!s.isEmpty() && s.canPerformAction(ItemAbilities.PICKAXE_DIG)
+            if (!s.isEmpty() && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(s)
+                    && s.canPerformAction(ItemAbilities.PICKAXE_DIG)
                     && (!state.requiresCorrectToolForDrops() || s.isCorrectToolForDrops(state))) {
                 cuts = s;
                 break;

@@ -77,11 +77,18 @@ public final class AlchemyPlayers {
 
     /** What repeating this recipe takes; {@code unknown} names an ingredient or salt no table has any more. */
     public static Needs needs(AlchemyRecipeCard card) {
+        return needs(card, false);
+    }
+
+    /** Dregs supply one unit of the first ingredient in recipe order, never salt. */
+    static Needs needs(AlchemyRecipeCard card, boolean starter) {
         List<Map.Entry<List<String>, Integer>> out = new ArrayList<>();
         for (Map.Entry<String, Integer> e : card.ingredients().entrySet()) {
             AlchemyTables.Ingredient ing = AlchemyTables.ingredientEntry(e.getKey());
             if (ing == null) return new Needs(List.of(), e.getKey());
-            out.add(Map.entry(ing.items(), e.getValue()));
+            int count = e.getValue() - (starter ? 1 : 0);
+            starter = false;
+            if (count > 0) out.add(Map.entry(ing.items(), count));
         }
         for (Map.Entry<String, Integer> e : card.salts().entrySet()) {
             AlchemyTables.Salt salt = saltById(e.getKey());

@@ -88,7 +88,7 @@
     "attuner": [
       "hum",
       {"id": "tingle", "name": "Tingle", "text": "you feel Resonance sickness coming while there's still time to step away"},
-      {"id": "hand_tuning", "name": "Hand Tuning", "text": "tap a Resonance machine with an empty hand to nudge its charge up or down a step"},
+      {"id": "hand_tuning", "name": "Hand Tuning", "text": "carry a small charge by hand from a Resonance Coil to a machine without cables"},
       "grounding", "resonant_coupling", "charged_strike", "resonant_soul"
     ],
     "crystalwright": [
@@ -253,7 +253,7 @@
       "quick_leach",
       {"id": "waft", "name": "Waft", "text": "stand by a tank or pipe end and waft: you know which gas it holds without opening it"},
       "streak_reader",
-      {"id": "second_wash", "name": "Second Wash", "text": "pour a leaching tub's spent ash into a second tub and leach it again for what the first pass left"},
+      {"id": "second_wash", "name": "Second Wash", "text": "recover bone meal from spent leaching ash"},
       "nose_for_it"
     ],
     "refiner": [
@@ -267,7 +267,7 @@
     ],
     "pyrochemist": [
       {"id": "slow_match", "name": "Slow Match", "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint"},
-      {"id": "coloured_flame", "name": "Coloured Flame", "text": "throw a pinch of a metal salt on any fire and it burns in that metal's colour for a while"},
+      {"id": "coloured_flame", "name": "Coloured Flame", "text": "light a minute-long signal fire that outlines approaching monsters"},
       "draught_hood",
       {"id": "corned_powder", "name": "Corned Powder", "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp"},
       "true_ratio",

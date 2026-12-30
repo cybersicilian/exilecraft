@@ -65,13 +65,13 @@ public final class AlchemyPerks {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, BrewItem::impact);
     }
 
-    /** After {@code p} drank the flask in {@code hand}: a charged flask in the other hand goes down with it. */
+    /** After {@code p} drank the flask in {@code hand}: crouching pairs a charged flask in the other hand with it. */
     static void secondFlask(ServerPlayer p, InteractionHand hand) {
-        if (!ExileSkills.has(p, GRAND_ALCHEMIST)) return;
+        if (!p.isShiftKeyDown() || !ExileSkills.has(p, GRAND_ALCHEMIST)) return;
         ItemStack other = p.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
         if (!(other.getItem() instanceof BrewItem b) || b.kind() != BrewKind.FLASK) return;
         AlchemyComponents.Brew brew = BrewItem.brew(other);
-        if (brew == null || brew.charges() <= 0) return;
+        if (brew == null || brew.sludge() || brew.charges() <= 0) return;
         AlchemyEffects.apply(p, brew, false);
         if (brew.stats().shared()) AlchemyEffects.share(p, brew);
         applyCaskSide(p, other);
@@ -148,7 +148,7 @@ public final class AlchemyPerks {
     /** Captures a Mother Liquor bottle from a brewed cauldron when sneaking with a glass bottle. */
     static ItemStack captureMotherLiquor(ServerPlayer p, AlchemistCauldronBlockEntity be) {
         if (!NicheActs.real(p) || !ExileSkills.has(p, MOTHER_LIQUOR)) return ItemStack.EMPTY;
-        ItemStack card = be.writeCard();
+        ItemStack card = be.drawDregs();
         if (card.isEmpty() || !card.has(AlchemyRegistry.CARD.get())) return ItemStack.EMPTY;
         ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
         bottle.set(AlchemyRegistry.CARD.get(), card.get(AlchemyRegistry.CARD.get()));

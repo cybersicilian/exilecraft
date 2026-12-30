@@ -52,19 +52,22 @@ public final class BrokenGear {
             gear.remove(BROKEN);
             return true;
         }
-        return restore(gear,skillLevel);
+        int purity = com.cybersicilian.exile_core.chemistry.ChemistryPerks.assayGrade(material);
+        return restore(gear, skillLevel, Math.clamp(purity, 0, 3));
     }
 
     /** A needle closes a torn seam using thread instead of an armour plate. */
     public static boolean darn(ItemStack gear, int skillLevel) {
         return isBroken(gear) && gear.isDamageableItem() && gear.isDamaged() && managed(gear)
-                && restore(gear,skillLevel);
+                && restore(gear, skillLevel, 0);
     }
 
-    private static boolean restore(ItemStack gear,int skillLevel) {
+    /** Each assay grade repairs another quarter. Capacity loss still follows the repairer's skill. */
+    private static boolean restore(ItemStack gear, int skillLevel, int purity) {
         gear.remove(HEAD);
         int maximum = GearRepair.repairedMaximum(gear.getMaxDamage(), isBroken(gear), skillLevel);
-        int damage = GearRepair.repairedDamage(maximum, gear.getDamageValue());
+        int damage = gear.getDamageValue();
+        for (int pass = 0; pass <= purity; pass++) damage = GearRepair.repairedDamage(maximum, damage);
         gear.set(DataComponents.MAX_DAMAGE, maximum);
         gear.setDamageValue(damage);
         gear.remove(BROKEN);

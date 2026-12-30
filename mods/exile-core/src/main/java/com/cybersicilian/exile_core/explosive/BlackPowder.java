@@ -150,6 +150,16 @@ public final class BlackPowder {
         return player.isShiftKeyDown() && part(other) != null;
     }
 
+    /** Preview and actual use must agree, including unworkable mixes. */
+    public static int predictedGrade(Mix mix, boolean trained) {
+        int grade = mix.grade();
+        return grade < 0 || !trained ? grade : Math.min(100, grade + TRUE_RATIO_STEP);
+    }
+
+    public static int yieldCount(Mix mix) {
+        return mix.grade() < 0 ? 0 : Math.max(1, (mix.total() + 1) / 2);
+    }
+
     /** The server's half of {@link #takes}: loads one part into the bowl, or grinds the bowl to gunpowder. */
     public static void use(ServerPlayer player, ItemStack mortar, ItemStack other) {
         Mix mix = mix(mortar);
@@ -164,7 +174,12 @@ public final class BlackPowder {
             Cue.glance(player, Cue.hands(player), Cue.Gauge.PROGRESS, next.total() / (double) BOWL, other.copyWithCount(1));
             return;
         }
-        int grade = mix.grade();
+        boolean trained = ExileSkills.has(player, TRUE_RATIO);
+        int grade = predictedGrade(mix, trained);
+        if (grade < 0 && trained && !player.isShiftKeyDown()) {
+            Cue.no(player, Why.MISSING);
+            return;
+        }
         mortar.remove(BOWL_MIX.get());
         player.level().playSound(null, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (grade < 0) {
@@ -172,8 +187,7 @@ public final class BlackPowder {
             Cue.no(player, Why.MISSING);
             return;
         }
-        if (ExileSkills.has(player, TRUE_RATIO)) grade = Math.min(100, grade + TRUE_RATIO_STEP);
-        ItemStack powder = new ItemStack(Items.GUNPOWDER, Math.max(1, (mix.total() + 1) / 2));
+        ItemStack powder = new ItemStack(Items.GUNPOWDER, yieldCount(mix));
         powder.set(GRADE.get(), grade);
         if (!player.getInventory().add(powder)) player.drop(powder, false);
         Skill.byId("chemistry").ifPresent(s -> ExileXp.award(player, s, XP_PER_PART * mix.total()));

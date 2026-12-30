@@ -51,6 +51,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     /** Who steered or repeated this brew: the apothecary's courier bottles it for them (#2675). */
     private java.util.UUID steersman;
     private boolean fromCard;
+    private boolean dregsDrawn;
     private int vialsLeft = -1;
     private boolean xpPaid;
     private long seed;
@@ -170,6 +171,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         brewerLocked = false;
         steersman = null;
         fromCard = false;
+        dregsDrawn = false;
         vialsLeft = -1;
         xpPaid = false;
         waterLevels = 0;
@@ -410,10 +412,24 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         return AlchemyRecipeCard.of(c).map(RecipeCardItem::stack).orElse(ItemStack.EMPTY);
     }
 
+    /** One starter per hand-steered batch. A repeat may never fund another repeat. */
+    ItemStack drawDregs() {
+        if (dregsDrawn || fromCard || bottling()) return ItemStack.EMPTY;
+        ItemStack card = writeCard();
+        if (!card.has(AlchemyRegistry.CARD.get())) return ItemStack.EMPTY;
+        dregsDrawn = true;
+        changed();
+        return card;
+    }
+
     /** Repeats a recipe card by hand (see {@link #repeat}). */
     public Component repeatCard(ServerPlayer player, AlchemyComponents.Card card) {
+        return repeatCard(player, card, false);
+    }
+
+    Component repeatCard(ServerPlayer player, AlchemyComponents.Card card, boolean starter) {
         try {
-            return repeat(player, RecipeCardItem.read(card));
+            return repeat(player, RecipeCardItem.read(card), starter);
         } catch (IllegalArgumentException e) {
             return Component.translatable("exile_core.alchemy.card_unreadable");
         }
@@ -481,13 +497,17 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
      * it brewed; otherwise why not. A card that no longer makes what it says is re-solved first ({@link #resolved}).
      */
     public Component repeat(ServerPlayer player, AlchemyRecipeCard card) {
+        return repeat(player, card, false);
+    }
+
+    private Component repeat(ServerPlayer player, AlchemyRecipeCard card, boolean starter) {
         AlchemyRecipeCard rc = card.mapId().equals(mapId) ? resolved(player, card) : card;
         if (!hasLiquid() || lava) return Component.translatable("exile_core.alchemy.no_base");
         if (!rc.mapId().equals(mapId)) return Component.translatable("exile_core.alchemy.card_wrong_base",
                 Component.translatable("exile_core.alchemy.map." + rc.mapId()));
         if (!fresh()) return Component.translatable("exile_core.alchemy.card_needs_fresh");
         if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
-        AlchemyPlayers.Needs needs = AlchemyPlayers.needs(rc);
+        AlchemyPlayers.Needs needs = AlchemyPlayers.needs(rc, starter);
         if (needs.unknown() != null) return Component.translatable("exile_core.alchemy.card_unknown", needs.unknown());
         List<IItemHandler> shelves = Apothecary.shelves(level, worldPosition);   // the room's reagent shelves (#1184)
         if (!Apothecary.carries(player, needs, shelves)) return Component.translatable("exile_core.alchemy.card_missing");
@@ -551,6 +571,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         tag.put("brewer", b);
         if (steersman != null) tag.putUUID("steersman", steersman);
         tag.putBoolean("card", fromCard);
+        tag.putBoolean("dregs", dregsDrawn);
         tag.putInt("vials", vialsLeft);
         tag.putBoolean("paid", xpPaid);
         tag.putLong("seed", seed);
@@ -584,6 +605,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         brewerLocked = b.getBoolean("locked");
         steersman = tag.hasUUID("steersman") ? tag.getUUID("steersman") : null;
         fromCard = tag.getBoolean("card");
+        dregsDrawn = tag.getBoolean("dregs");
         vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;
         xpPaid = tag.getBoolean("paid");
         seed = tag.getLong("seed");

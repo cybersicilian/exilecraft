@@ -158,6 +158,11 @@ public final class ChemistryPerks {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             Optional<ElementChart.Flame> shown = ElementChartData.chart().flame(ChemistsChart.progress(p), entry.symbol());
+            Component label = shown.isPresent() && shown.get().named()
+                    ? Component.translatableWithFallback("exile_core.chemistry.flame." +
+                            entry.symbol().toLowerCase(java.util.Locale.ROOT), entry.symbol())
+                    : Component.translatable("exile_core.ledger.chart.glimpsed_name");
+            p.displayClientMessage(label, true);
             double x = pos.getX() + 0.5, y = pos.getY() + 1.05, z = pos.getZ() + 0.5;
             p.serverLevel().sendParticles(entry.flame(), x, y, z, 12, 0.15, 0.06, 0.15, 0.01);
             p.serverLevel().playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.55f, 1.4f);
@@ -170,7 +175,7 @@ public final class ChemistryPerks {
         }
 
         // 2. Flash Test: burn a pinch of powder in a flame to read its grade
-        if (isPowder(held) && isFlameSource(state, p) && ExileSkills.has(p, FLASH_TEST)) {
+        if (p.isShiftKeyDown() && isPowder(held) && isFlameSource(state, p) && ExileSkills.has(p, FLASH_TEST)) {
             if (state.is(ChemistsChart.HEARTH) && !ChemistsChart.lit(e.getLevel(), pos)) {
                 Cue.no(p, pos, Why.HEAT);
                 return;
@@ -198,17 +203,19 @@ public final class ChemistryPerks {
     private static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         var inventory = e.getInventory();
-        int prior = 0;
+        int prior = 0, lowest = 3;
         boolean refining = false;
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             var input = inventory.getItem(i);
             if (input.isEmpty()) continue;
-            if (isMetalProduct(input)) prior = Math.max(prior, assayGrade(input));
-            else refining = true;
+            if (isMetalProduct(input)) {
+                prior = Math.max(prior, assayGrade(input));
+                lowest = Math.min(lowest, assayGrade(input));
+            } else refining = true;
         }
         // Repacking refined metal into nuggets and back must not manufacture purity.
         if (!refining) {
-            if (prior > 0 && isMetalProduct(e.getCrafting())) setAssay(e.getCrafting(), prior);
+            if (prior > 0 && lowest > 0 && isMetalProduct(e.getCrafting())) setAssay(e.getCrafting(), lowest);
             return;
         }
         stampAssay(p, e.getCrafting(), prior);

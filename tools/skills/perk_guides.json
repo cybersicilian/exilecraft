@@ -84,16 +84,16 @@
   "how": "Use a tripwire hook with a splash brew in hand to hang it; it bursts where the wire is crossed."
  },
  "alchemy.cask_ageing": {
-  "needs": "a cask and a draught",
-  "how": "Age a draught in a cask to add a minor side effect you choose."
+  "needs": "a draught or flask and a wooden barrel",
+  "how": "Use the brew on a wooden barrel, cask or keg. Use it again to cycle the extra effect. Only the first ageing extends the duration."
  },
  "alchemy.compound_lore": {
   "needs": "a cauldron",
   "how": "Works by itself: each brew you steer can carry four effects instead of three."
  },
  "alchemy.counter_stir": {
-  "needs": "a cauldron",
-  "how": "Stir an ingredient's path backwards at the cauldron."
+  "needs": "a paddle and a cauldron",
+  "how": "Crouch and use the paddle to reverse the path of the ingredient in the pot."
  },
  "alchemy.curdle_ward": {
   "needs": "a cauldron",
@@ -104,36 +104,36 @@
   "how": "Land in a node's inner ring at the cauldron; it counts as perfect."
  },
  "alchemy.essences": {
-  "needs": "an ingredient and a still",
-  "how": "Distil one ingredient into an essence for the cauldron."
+  "needs": "a glass bottle and a non-food brewing ingredient",
+  "how": "In your pack, right-click a non-food ingredient with a glass bottle. Use the essence in a cauldron for a straight path."
  },
  "alchemy.fourth_finish": {
   "needs": "an alchemy bench",
-  "how": "Works by itself: the alchemy bench gives you one more finishing slot."
+  "how": "Use the alchemy bench to add a fourth finish to a brew with three compatible finishes."
  },
  "alchemy.fumigation": {
   "needs": "a lingering brew",
   "how": "Works by itself: lingering clouds you make drift on air currents and fill rooms."
  },
  "alchemy.grand_alchemist": {
-  "needs": "two flasks",
-  "how": "Drink two flask effects at once."
+  "needs": "two charged flasks",
+  "how": "Hold a charged flask in each hand. Stay crouched as you finish drinking to spend one charge from each. Stand to drink just one."
  },
  "alchemy.infusion": {
   "needs": "a finished brew and food or a weapon",
   "how": "Sneak and use a dish or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
  },
  "alchemy.mother_liquor": {
-  "needs": "a cauldron",
-  "how": "Keep a brew's dregs at the cauldron to start the next batch of the same brew."
+  "needs": "a glass bottle and a finished brew",
+  "how": "Before bottling, crouch and use a glass bottle on a hand-steered brew. Use the dregs on a fresh, heated pot with the same base. Supply the remaining ingredients and salts."
  },
  "alchemy.salt_sense": {
   "needs": "a cauldron and a salt in hand",
   "how": "Hold a salt by a cauldron: past the ghost of its turn, a fainter ghost shows where a second pinch of the same salt would land, so you can plan a two-salt turn."
  },
  "alchemy.steady_paddle": {
-  "needs": "a cauldron",
-  "how": "Stir at the cauldron; the marker moves in finer steps."
+  "needs": "a paddle and a cauldron",
+  "how": "Use the paddle on a cauldron to approach a node in smaller steps."
  },
  "alchemy.volatile_mastery": {
   "needs": "an alchemy bench",
@@ -188,8 +188,8 @@
   "how": "Right-click a Resonance Coil holding a melee weapon. The weapon glints while charged; your next hit with it deals 6 more damage and spends the charge."
  },
  "arcana.copyist": {
-  "needs": "a written book or scroll and blank paper",
-  "how": "In your pack, right-click the book or scroll with paper to make a copy."
+  "needs": "blank paper or a book, plus ordinary ink for a spell",
+  "how": "In your pack, right-click a written book or spell scroll with blank paper or a book. A scroll also costs one uncharged ink."
  },
  "arcana.flaw_reading": {
   "needs": "a growing focus",
@@ -204,8 +204,8 @@
   "how": "Stand within two blocks of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
  },
  "arcana.hand_tuning": {
-  "needs": "an empty hand",
-  "how": "Right-click a Resonance machine with an empty hand to nudge its charge up; crouch to nudge it down."
+  "needs": "an empty hand and a powered Resonance Coil",
+  "how": "Alt + Use · Draw up to 250 FE from a coil. Use again on a machine input to deliver it. Any remainder stays in hand."
  },
  "arcana.hum": {
   "needs": "",
@@ -676,24 +676,24 @@
   "how": "Use your wand on a party member: its last card goes into the wand they hold."
  },
  "chemistry.assay_grade": {
-  "needs": "metals you refine by hand",
-  "how": "Works by itself: metals you refine by hand count as the next purity grade."
+  "needs": "a repair station, worn gear and matching assayed metal",
+  "how": "Smelt or refine metal by hand. Use a matching graded repair material off hand at a repair station. Save high grades for badly worn gear."
  },
  "chemistry.clean_cupel": {
   "needs": "a cupel hearth",
-  "how": "Cupel silver in the cupel hearth at the Chemist's bench; each batch gives one more nugget."
+  "how": "Start a silver or litharge batch at a cupel hearth. Both yield an extra silver nugget, including when silver is the byproduct."
  },
  "chemistry.double_distil": {
   "needs": "a retort",
-  "how": "Works by itself: a batch you distil in the retort gives one more of its product."
+  "how": "Start a retort batch at the Chemist’s bench. You recover one extra unit of the main product, even for one-unit batches."
  },
  "chemistry.draught_hood": {
   "needs": "a roasting hearth or a retort",
   "how": "Roast or distil at the Chemist's bench; the batch gives off half the smoke."
  },
  "chemistry.flash_test": {
-  "needs": "a pinch of powder and a flame",
-  "how": "Burn one pinch at a flame to see its grade. Crouch to use a lit hearth."
+  "needs": "a mortar with a batch in it",
+  "how": "Alt + Use · Preview grade and yield without spending the batch. Crouch with loose dust at a flame to test a pinch."
  },
  "chemistry.nose_for_it": {
   "needs": "a mixed dust and a flame",
@@ -704,12 +704,12 @@
   "how": "Leach, steep or soak a batch in the tub at the Chemist's bench; it takes half as long."
  },
  "chemistry.streak_reader": {
-  "needs": "a streak plate and a mineral",
-  "how": "Rub a mineral on a streak plate to learn its name without the acid test."
+  "needs": "a mineral and a smooth stone or quartz plate",
+  "how": "Use the mineral on smooth stone, smooth quartz, quartz block, white terracotta or calcite. Unknown starfall elements stay hidden until isolated."
  },
  "chemistry.true_ratio": {
-  "needs": "black powder",
-  "how": "Grind black powder to gain ten grade points, up to 100."
+  "needs": "a mortar with a batch in it",
+  "how": "Use the mortar with an empty off hand. Invalid mixes stay in the bowl unless you crouch to discard them. Valid batches gain ten grade points, up to 100."
  },
  "clumsiness.chain_of_events": {
   "needs": "",
@@ -4906,11 +4906,11 @@
  },
  "chemistry.litmus_paper": {
   "needs": "paper",
-  "how": "Use paper on a liquid in the world or in a tub."
+  "how": "Use plain paper on a liquid or the first filled tank. Red means acid, blue means lye and unchanged paper means neither."
  },
  "chemistry.scratch_test": {
   "needs": "a metal nugget",
-  "how": "Use a nugget on a block."
+  "how": "Use a nugget on stone or ore to see a working pick in your pack that can harvest it. A refusal means none qualifies."
  },
  "chemistry.waft": {
   "needs": "",
@@ -4918,7 +4918,7 @@
  },
  "chemistry.second_wash": {
   "needs": "spent ash from a leaching tub",
-  "how": "Alt + Use · Wash in a second tub."
+  "how": "Alt + Use · Wash spent ash in a different leaching tub to recover bone meal."
  },
  "chemistry.skim_the_dross": {
   "needs": "a rod and a hot crucible",
@@ -4941,12 +4941,12 @@
   "how": "Alt + Use · Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock."
  },
  "chemistry.coloured_flame": {
-  "needs": "metal salt or metal nugget",
-  "how": "Alt + Use · Colour the fire for a minute."
+  "needs": "a metal salt or metal nugget and a lit fire",
+  "how": "Alt + Use · Colour a fire for a minute. It outlines monsters in the open within seven blocks."
  },
  "chemistry.corned_powder": {
   "needs": "gunpowder and off-hand sieve or mesh",
-  "how": "Alt + Use · Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it."
+  "how": "Alt + Use · Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp."
  },
  "chemistry.sand_bucket": {
   "needs": "sand",

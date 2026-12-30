@@ -220,7 +220,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()));
             if (msg == null) msg = Component.translatable("exile_core.alchemy.card_repeated");   // read as done below
         } else if (AlchemyPerks.isMotherLiquor(stack)) {
-            msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()));
+            msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()), true);
             if (msg == null) {
                 if (!player.getAbilities().instabuild) {
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
