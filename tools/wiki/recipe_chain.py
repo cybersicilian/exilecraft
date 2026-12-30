@@ -213,7 +213,8 @@ def publish(site, book, write, out: Path, title: str):
     # A plain external script makes a downloaded wiki usable over file:// too.
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     assets = {"recipe-index.js": "window.recipeIndex=" + encoded + ";\n"}
-    for name in ("recipe-chain.css", "recipe-plan.js", "recipe-layout.js", "recipe-choices.js", "recipe-chain.js"):
+    for name in ("recipe-chain.css", "recipe-plan.js", "recipe-layout.js", "recipe-hints.js",
+                 "recipe-choices.js", "recipe-chain.js"):
         assets[name] = (WEB / name).read_text(encoding="utf-8")
     refs = []
     for name, text in assets.items():
@@ -221,7 +222,7 @@ def publish(site, book, write, out: Path, title: str):
         (out / name).write_bytes(raw)
         url = name + "?v=" + hashlib.sha256(raw).hexdigest()[:12]
         refs.append(f'<link rel="stylesheet" href="{url}">' if name.endswith(".css") else f'<script defer src="{url}"></script>')
-    intro = 'Trace a recipe to its raw materials. Change ingredients or methods and see how much to gather.'
+    intro = 'Trace a recipe to its raw materials. Change ingredients or processes and see how much to gather.'
     html = f'''{''.join(refs)}
 <article id="chain" class="page">
 <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Starfall Wiki</a> › <a href="guide-crafting.html">Crafting and Research</a> › Recipe Chain</nav>

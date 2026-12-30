@@ -39,10 +39,15 @@ Trial totals, backup and restore always cover every walkthrough, including the o
 ## Recipe Chains
 
 Open [Recipe Chain](https://cybersicilian.github.io/exilecraft/recipe-chain.html?recipe=exile_core:station/workbench)
-from a grid. Hover, focus or tap a node marked **#** for substitutions. Choose the tag for the complete
-searchable membership. A greyed entry belongs to the tag but fails an additional requirement. A substitution
-affects the selected recipe slot. A method choice affects the item wherever it is used. URL parameters keep
-the method, quantity and substitutions, including when navigating back through the browser.
+from a grid. Choose **Process** at the top, the dropdown on a step, or its station in **Crafting Order**.
+The number beside the arrow counts available recipes. An intermediate can also use stock. Changing its
+process updates every use of that item. The batch size and other choices stay in the URL.
+
+Hover or focus a **#** tag to preview members. Click or tap for the complete searchable list. A greyed
+entry belongs to the tag but fails another requirement. In the process list, **‹ Processes** returns to
+the same search and position. Choosing a member there selects both the process and that ingredient.
+A substitution affects the chosen slot. Matching slots carry explicit choices across processes, and
+returning to a recipe restores its previous choices.
 
 The complete data pass uses JDK 21 and the hash-checked Gson library to replay the progression tool’s
 manufacturing transformations. It reads built-in NeoForge tags, mod jars, then the pack. No game is run.

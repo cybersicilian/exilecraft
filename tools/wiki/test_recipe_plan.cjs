@@ -3,7 +3,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const {makeBook, settings, selectRoot, plan} = require("./web/recipe-plan.js");
+const {makeBook, settings, selectRoot, setProcess, plan} = require("./web/recipe-plan.js");
 const {layout} = require("./web/recipe-layout.js");
 
 function book() {
@@ -90,4 +90,44 @@ test("stable non-overlapping ranks and unobstructed through lanes", () => {
     }
   }
   assert(a.routes.some(r => r.points.length > 2));
+});
+
+test("process selection keeps the batch and compatible pins, with separate remembered choices", () => {
+  const b = makeBook({version: 1, public: 2,
+    items: ["gear", "birch", "oak", "peg"].map(id => [id, id]),
+    tags: [["planks", [1, 2, 3]]], slots: [[[1, 2], [0]], [[3], []]],
+    recipes: [["grid", "craft", "Grid", "", [[1, 1], [0, 3]], [[0, 1, 1]]],
+      ["deploy", "deploy", "Deploy", "", [[0, 2]], [[0, 3, 1]]]]});
+  const p = new URLSearchParams("recipe=grid&qty=16&use.grid@1=oak&make.other=lathe");
+  const current = () => plan(selectRoot(b, p), BigInt(p.get("qty")), settings(p));
+  const product = () => current().top.products.get(b.items[0]);
+  const grid = b.recipes[0].methods[0], deploy = b.recipes[1].methods[0];
+  const input = deploy.recipe.inputs[0];
+  const before = p.toString();
+  assert.throws(() => setProcess(p, product(), deploy, true, 16n, {input, item: b.items[3]}));
+  assert.equal(p.toString(), before);
+  setProcess(p, product(), deploy, true, 16n);
+  assert.equal(p.get("use.deploy@0"), "oak");
+  assert.equal(current().top.runs, 6n);
+  assert.deepEqual(amounts(current()), {gear: 16n, oak: 12n});
+  setProcess(p, product(), deploy, true, 16n, {input, item: b.items[1]});
+  assert.deepEqual(amounts(current()), {gear: 16n, birch: 12n});
+  setProcess(p, product(), grid, true, 16n);
+  assert.deepEqual(amounts(current()), {gear: 16n, peg: 16n, oak: 48n});
+  assert.equal(p.get("make.other"), "lathe");
+});
+test("an intermediate can switch processes, use stock and return without changing the target", () => {
+  const b = book(), p = new URLSearchParams("recipe=finish&qty=5&use.mill@0=willow");
+  const current = () => plan(selectRoot(b, p), 5n, settings(p));
+  const rod = b.byId.get("rod");
+  const product = () => current().nodes.find(n => n.products.has(rod)).products.get(rod);
+  setProcess(p, product(), b.byRecipe.get("costly").methods[0], false, 5n);
+  assert.equal(current().random, true);
+  assert.equal(p.get("recipe"), "finish");
+  setProcess(p, product(), null, false, 5n);
+  assert.equal(current().random, false);
+  assert.equal(p.get("make.rod"), "stock");
+  setProcess(p, product(), b.byRecipe.get("shape").methods[0], false, 5n);
+  assert.equal(amounts(current()).willow, 3n);
+  assert.equal(p.get("qty"), "5");
 });

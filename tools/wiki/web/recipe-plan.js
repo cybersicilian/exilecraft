@@ -130,6 +130,38 @@ const RecipePlan = (() => {
     return {inputs, methods};
   }
 
+  // One URL edit can select a process and a particular input from its tag.
+  // Carry explicit substitutions between matching slots (including duplicates).
+  // A remembered choice for the destination recipe takes precedence.
+  function setProcess(params, product, method, top, quantity, pick) {
+    if (top && !method) throw new Error("The final item needs a process.");
+    if (method && method.item !== product.item) throw new Error("Wrong process output.");
+    if (pick && (!method?.recipe.inputs.includes(pick.input) || pick.item.missing ||
+        !pick.input.slot.options.includes(pick.item))) throw new Error("Invalid process ingredient.");
+    const previous = product.method?.recipe;
+    if (method && previous && previous !== method.recipe) {
+      const groups = new Map();
+      for (const input of previous.inputs) {
+        const matches = groups.get(input.slot) || [];
+        matches.push(input);
+        groups.set(input.slot, matches);
+      }
+      for (const next of method.recipe.inputs) {
+        const prior = groups.get(next.slot)?.shift();
+        const key = "use." + next.key;
+        if (!prior || params.has(key)) continue;
+        const saved = params.get("use." + prior.key);
+        if (saved && next.slot.options.some(i => !i.missing && i.id === saved)) params.set(key, saved);
+      }
+    }
+    if (top) {
+      params.set("recipe", method.recipe.id);
+      params.set("item", product.item.id);
+      params.set("qty", String(quantity));
+    } else params.set("make." + product.item.id, method?.recipe.id || "stock");
+    if (pick) params.set("use." + pick.input.key, pick.item.id);
+  }
+
   function inputItem(input, choices, path) {
     const requested = choices.inputs.get(input.key);
     const options = input.slot.options;
@@ -225,6 +257,6 @@ const RecipePlan = (() => {
     return {top, nodes: order, edges, materials, steps, random, choices};
   }
 
-  return {makeBook, selectRoot, settings, plan};
+  return {makeBook, selectRoot, settings, setProcess, plan};
 })();
 if (typeof module !== "undefined") module.exports = RecipePlan;
