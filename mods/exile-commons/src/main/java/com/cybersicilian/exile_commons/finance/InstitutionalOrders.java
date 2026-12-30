@@ -168,7 +168,7 @@ final class InstitutionalOrders {
             switch(d.kind()) {
                 case FUTURE,FORWARD -> {
                     if(!input(f.kind).equals(a) || b.get(who,a)>0 || spot(a)==0 || funds<cost+3 ||
-                        b.get(TOWN,a)>f.scale && !conditions.storm() && !(leanCrop && a.equals("produce")) ||
+                        b.get(TOWN,a)>f.scale && !conditions.storm() && !(leanCrop && a.equals("produce")) && !b.perils.atRisk(b.day,a) ||
                         cost>spot(a)+1) continue;
                 }
                 case SWAP -> {

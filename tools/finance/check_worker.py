@@ -110,6 +110,10 @@ def check(path, filings, contracts, works, inspect=False, credit=None):
         extra = project(dict(day=2, towns=[dict(town, filings=contracts)]), report, {})['finance']
         assert len(extra)==len(rows) and put(extra)==204
         html = session.get(site+'/economy?view=finance&book=Options').text
+        assert 'Cargo Shortfall' in html and 'Delivery receipts' in html
+        for bad in [dict(lost=0),dict(paid=1),dict(origin='hidden')]:
+            freight=dict(day=2,cause="FREIGHT",lost=2,paid=0)
+            assert put([extra[0] | dict(incidents=[freight | bad])])==400
         assert html.count('data-group="Options"')==2 and '10.00% promised for term' in html
         assert '37.50% to maturity if paid' in html and 'investor' not in json.dumps(extra)
         for bad in [[8,0,3], [8,"private",1],[0,0,0]]:

@@ -72,6 +72,8 @@ final class Gazette {
         for(var e:b.perils.filings(b.day).reversed()) {
             String note=switch(e.cause()) {
                 case BEAST -> "Town watch · Beast raid. Higher expedition risk through day "+(e.day()+6)+". Retain the tooth as proof of service.";
+                case CROP -> "Weighhouse · Produce fell by at least half since yesterday. The quartermaster has begun buying tomorrow’s supper.";
+                case FREIGHT -> "Freight receipts · "+e.lost()+" whole units short. Unsecured trader credit tightened for seven days. The policy covers the warehouse, not its ambitions.";
                 case MILL -> "Survey · Mill recorded. One extra processing slot needs an extra lot, wage and toll.";
                 case LEAN -> "Crop calendar · Lean season. Check the local produce book before promising meals.";
                 case WAR,CONTEST,REVOLT,PARTITION -> "Title register · "+e.cause()+". Bankers suspend new treasury loans through day "+(e.day()+6)+".";

@@ -17,6 +17,13 @@ public final class MarketDay {
     public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
     public boolean shortage,leanCrop,mill;
+    public Double harvest;
+    private final Map<String,Double> shortfalls=new TreeMap<>();
+    /** Observe receipts after transport has booked the loss. Never debit stores twice. */
+    public void freight(String commodity,int sent,double received) {
+        if(sent>0 && received>=0 && received<sent)
+            shortfalls.merge(commodity,sent-received,Double::sum);
+    }
     public long treasury;
     public boolean local;
     private final Exchange b;
@@ -28,7 +35,10 @@ public final class MarketDay {
         long before=addExact(b.census(),treasury);
         b.day=c.day; b.revision=incrementExact(b.revision);
         b.quotes=new TreeMap<>(prices);
-        if(local) b.perils.observe(b,leanCrop,mill);
+        if(local) {
+            b.perils.observe(b,leanCrop,mill);
+            b.perils.measure(b,harvest,shortfalls);
+        }
         var hazards=Underwriting.hazards(b,85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads));
         b.danger=hazards.danger();
         b.dispatches.dawn(b);

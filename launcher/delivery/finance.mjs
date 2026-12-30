@@ -345,28 +345,31 @@ const risks={
   PLAGUE:["Plague","Fall of town","Hazard pay for returning workers"],
   BEAST:["Beast Raid","Town watch","Higher expedition risk for seven days. “Please retain the tooth as proof of service.”"],
   LEAN:["Lean Season","Crop calendar","Shops can hedge produce costs before stocks run low."],
+  CROP:["Produce Shortfall","Weighhouse","Recorded output fell by at least half in a day. Shops can hedge their costs."],
+  FREIGHT:["Cargo Shortfall","Delivery receipts","Banks halve the capital they count for unsecured trader loans for seven days."],
   MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]
 };
 function validLoss(a,day,row,integer){
   if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
      !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
+  if(a.cause==="FREIGHT")return a.lost>0&&a.paid===0;
   return ["FLOOD","WILDFIRE","TORNADO"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
 }
 function claimsTable(filings,markets){
   const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
   items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
   return `<div id="claimsList" role="table" aria-label="Risks and Claims" hidden>
-    <div role="row" class="project headers">${["Event / Market","Day","Source","Stores Lost","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    <div role="row" class="project headers">${["Event / Market","Day","Source","Units Lost","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${items.map(({day,market,cause,lost,paid})=>{
       const [label,office,note]=risks[cause];
-      const excluded=cause==="SACK",source=office||"Relief ledger";
+      const freight=cause==="FREIGHT",excluded=cause==="SACK"||freight,source=office||"Relief ledger";
       const status=note||(excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed");
       return `<div class="project" role="row" data-claim="1" data-market="${market}">
        <span role="cell"><b>${label}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
        <span role="cell"><i>Day</i>${fmt(day)}</span>
        <span role="cell"><i>Source</i>${source}</span>
-       <span role="cell"><i>Stores Lost</i>${office?"—":fmt(lost)+" units"}</span>
-       <span role="cell"><i>Paid</i>${office?"—":excluded?"Excluded":fmt(paid)+" beads"}</span>
+       <span role="cell"><i>Units Lost</i>${office&&!freight?"—":fmt(lost)+" units"}</span>
+       <span role="cell"><i>Paid</i>${office&&!freight?"—":excluded?"Excluded":fmt(paid)+" beads"}</span>
       </div>`;
     }).join("")}</div>`;
 }

@@ -572,6 +572,7 @@ public final class CheckFinance {
         b.act("investor",0,b.revision,"take "+loan);
         command(b,"f6",new String[]{"instalment",""+loan,"1"});
         b.audit();
+        b.perils.measure(b,null,Map.of("ore",2.5));
         System.out.println("CONTRACTS "+b.bulletin());
         System.out.println(snapshot);
     }

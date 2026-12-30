@@ -292,11 +292,17 @@ final class CountingHouse {
         }
     }
     static boolean dawn(MinecraftServer server,SettlementData data,long day) {
+        return dawn(server,data,day,Map.of(),List.of());
+    }
+    static boolean dawn(MinecraftServer server,SettlementData data,long day,Map<UUID,Double> crops,
+                        List<TownTrade.Shipment> freight) {
         if(EconomyLink.financeBusy()) return false; // retry after the in-flight Annal checkpoint
         boolean pendingDay=false;
         for(var town:data.towns()) if(town.finance.day<day) { pendingDay=true; break; }
         if(!pendingDay) return false;
         boolean owned=local(),changed=false;
+        Map<UUID,List<TownTrade.Shipment>> arrivals=new HashMap<>();
+        for(var load:freight) arrivals.computeIfAbsent(load.to(),id->new ArrayList<>()).add(load);
         // Freeze all origins at the previous close so iteration order cannot create instant news.
         Map<UUID,Exchange> prior=new HashMap<>();
         data.towns().forEach(t->prior.put(t.settlement.id,t.finance));
@@ -313,6 +319,9 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=owned;
+                m.harvest=crops.get(s.id);
+                for(var load:arrivals.getOrDefault(s.id,List.of()))
+                    m.freight(load.commodity(),load.units(),load.received());
                 m.leanCrop=s.yieldOf(DailyTick.goods,"produce")<0.75;
                 m.mill=s.features.contains("mill");
                 if(owned) com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);

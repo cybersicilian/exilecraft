@@ -121,13 +121,20 @@ class MarketTest(unittest.TestCase):
         q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])
         f = dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
                  dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
-        for cause in ("REVOLT","PARTITION","BEAST","LEAN","MILL"):
+        for cause in ("REVOLT","PARTITION","BEAST","LEAN","MILL","CROP"):
             hit = dict(cause=cause,day=4,lost=0,paid=0)
             self.town["filings"]=[f | dict(incidents=[hit])]
             self.assertEqual(project(self.raw,self.report,{})["finance"][0]["incidents"],[hit])
             for bad in [dict(lost=1),dict(paid=1),dict(lair=2),dict(heir="private")]:
                 self.town["filings"]=[f | dict(incidents=[hit | bad])]
                 self.assertNotIn("finance",project(self.raw,self.report,{}))
+
+        freight=dict(cause="FREIGHT",day=4,lost=1,paid=0)
+        self.town["filings"]=[f | dict(incidents=[freight])]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["incidents"],[freight])
+        for bad in [dict(paid=1),dict(lost=0),dict(origin="unknown")]:
+            self.town["filings"]=[f | dict(incidents=[freight|bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
 
     def test_incidents(self):
         q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])

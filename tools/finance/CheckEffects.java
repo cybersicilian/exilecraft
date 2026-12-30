@@ -34,7 +34,8 @@ public final class CheckEffects {
         assert b.save().equals(saved);
         return meals;
     }
-    static void hedge(boolean lean) {
+    static void hedge(boolean lean) { hedge(lean,0); }
+    static void hedge(boolean lean,int source) {
         var b=new Exchange();
         b.day=1;
         var seller=start(b,"n-grocer",Trade.TRADER);
@@ -43,16 +44,49 @@ public final class CheckEffects {
         b.change(TOWN,"produce",5);
         b.change(seller.key(),"produce",1);
         long total=b.census();
-        new InstitutionalOrders(b,new MarketDay.Conditions(1,85,false,false,1,2),lean).trade();
+        b.perils.measure(b,8.0,Map.of());
+        b=b.draft();
+        b.day=source==3?3:2;
+        b.perils.measure(b,source==4?null:Double.valueOf(source==1 || source==3?4:5),
+            source==2?Map.of("produce",1.2):source==5?Map.of("ore",1.2):Map.of());
+        boolean hedged=lean || source==1 || source==2;
+        new InstitutionalOrders(b,new MarketDay.Conditions(b.day,85,false,false,1,2),lean).trade();
         var d=b.deals.values().stream().filter(x->x.kind()==Kind.FUTURE).findFirst().orElseThrow();
-        assert d.live()==lean;
-        if(lean) assert d.holder().equals(buyer.key());
+        assert d.live()==hedged;
+        if(hedged) assert d.holder().equals(buyer.key());
         b=b.draft();
         b.day=d.end();
         settle(b);
-        assert b.get(buyer.key(),"produce")== (lean?1:0);
-        assert b.get(seller.key(),"produce")== (lean?0:1);
+        assert b.get(buyer.key(),"produce")== (hedged?1:0);
+        assert b.get(seller.key(),"produce")== (hedged?0:1);
         assert b.get(TOWN,"produce")==5 && b.census()==total;
+        b.audit();
+    }
+    static void freight() {
+        var b=new Exchange();
+        b.day=1;
+        var m=new MarketDay(b);
+        m.local=true;
+        m.treasury=40;
+        m.stock.put("ore",8L);
+        m.freight("ore",5,4.5);
+        m.freight("ore",4,3.5);
+        m.freight("grain",1,Double.NaN);
+        m.run(new MarketDay.Conditions(2,85,false,false,1,3));
+        b=b.draft();
+        var event=b.perils.filings(2).getLast();
+        assert event.cause()==Perils.Cause.FREIGHT && event.lost()==1 && event.paid()==0;
+        assert m.stock.get("ore")==8 && b.perils.atRisk(2,"ore") && !b.perils.atRisk(5,"ore");
+        assert !b.perils.atRisk(2,"grain");
+        b.change(HOARD,CASH,80);
+        b.change("n-chief",CASH,41);
+        var trader=b.firm(b.found("n-chief",Trade.TRADER,20));
+        trader.lastRun=1;
+        offer(b,trader.key(),Kind.BOND,CASH,1,10,1,10);
+        var loan=b.deals.get(b.next-1);
+        assert !Banking.accepts(b,b.firm(1),loan);
+        b.day=9;
+        assert Banking.accepts(b,b.firm(1),loan);
         b.audit();
     }
     static void proof(boolean npc) {
@@ -164,6 +198,9 @@ public final class CheckEffects {
         assert produce(true,1,true)==1 && produce(true,3,false)==0;
         System.out.println("PASS mill converts twice the inputs at twice the wages, no production without labour");
         hedge(true); hedge(false);
+        for(int source=1;source<=5;source++) hedge(false,source);
+        freight();
+        System.out.println("PASS measured crop and freight shocks, missing reports, unrelated goods, real futures delivery and trader credit recovery");
         System.out.println("PASS lean crop triggers an otherwise declined physical hedge, settlement and restart");
         proof(true); proof(false);
         late(3,true); late(5,true); late(5,false);

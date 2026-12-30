@@ -131,6 +131,11 @@ try {
       await book.selectOption('Credit');
       assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),2);
       assert.match(await p.locator("#contracts").innerText(),/1 principal paid · 3 due · Daily · Next 1 on day 6/);
+      await book.selectOption('Claims');
+      const losses=p.locator("#claimsList [data-claim]").filter({hasText:'Cargo Shortfall'});
+      assert.match(await losses.innerText(),/2 units/);
+      assert.match(await losses.innerText(),/Excluded/);
+      if(out&&width!==320)await p.screenshot({path:out+'/freight-'+width+'.png',fullPage:true});
       await book.selectOption('Commodities');
       assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
       assert(await p.evaluate(()=>document.querySelector('#filings').scrollWidth<=document.querySelector('#filings').clientWidth+1));

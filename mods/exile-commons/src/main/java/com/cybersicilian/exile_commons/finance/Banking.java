@@ -88,6 +88,7 @@ final class Banking {
             Firm firm=b.firms.get(Integer.parseInt(d.writer().substring(1)));
             if(firm.failed || firm.missed>0 || bank.director.equals(firm.director) || firm.lastRun<0) return false;
             long capital=max(0,b.cash(firm.key())+firm.earnings()-due(b,firm.key()));
+            if(firm.kind==Trade.TRADER && b.perils.active(b.day,Perils.Cause.FREIGHT)) capital/=2;
             return d.face()<=capital*(100-cushion(bank))/100;
         }
         // Pledged paper needs an actual outside exit. An issuer's own asking

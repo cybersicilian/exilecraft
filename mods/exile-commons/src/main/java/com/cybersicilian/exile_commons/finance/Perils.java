@@ -10,15 +10,18 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, FREIGHT;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid) {}
     private boolean lean,mill;
+    private long harvestDay=-1;
+    private double produce;
+    private Map<String,Long> late=new TreeMap<>();
     private Map<Cause,Long> seen=new TreeMap<>();
     private final List<Entry> log=new ArrayList<>();
 
-    void restore() { seen=new TreeMap<>(seen); }
+    void restore() { seen=new TreeMap<>(seen); late=new TreeMap<>(late); }
     List<Entry> filings(long day) {
         return log.stream().filter(e->e.day<=day).toList();
     }
@@ -38,9 +41,29 @@ public final class Perils {
         lean=leanCrop;
         mill=millRunning;
     }
+    void measure(Exchange b,Double harvest,Map<String,Double> shortfalls) {
+        if(harvest!=null && Double.isFinite(harvest) && harvest>=0 && b.day>harvestDay) {
+            if(harvestDay==b.day-1 && produce>=2 && harvest<=produce/2) record(b,Cause.CROP,b.day,0);
+            harvestDay=b.day;
+            produce=harvest;
+        }
+        late.values().removeIf(day->day+3<=b.day);
+        long total=0;
+        for(var entry:shortfalls.entrySet()) {
+            long missing=(long)floor(entry.getValue()+1e-8);
+            if(missing<=0) continue;
+            total=min(1_000_000_000_000L,addExact(total,missing));
+            if(Set.of("ore","timber","grain","produce").contains(entry.getKey())) late.put(entry.getKey(),b.day);
+        }
+        if(total>0) record(b,Cause.FREIGHT,b.day,total);
+    }
+    boolean atRisk(long day,String good) {
+        long missed=late.getOrDefault(good,-4L);
+        return missed<=day && day-missed<3 || good.equals("produce") && active(day,Cause.CROP);
+    }
     public static boolean record(Exchange b,Cause cause,long day,long lost) {
         Perils r=b.perils;
-        if((!cause.covered() && cause!=Cause.SACK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
+        if((cause==Cause.FREIGHT?lost<1:!cause.covered() && cause!=Cause.SACK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
         long before=b.census(),paid=0;
         if(cause.covered() && lost>0) for(Deal d:List.copyOf(b.deals.values())) {
             if(d.kind()!=Kind.CALAMITY || !TOWN.equals(d.holder()) || d.opened()>day || d.end()<=day) continue;
