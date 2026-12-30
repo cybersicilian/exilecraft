@@ -29,6 +29,20 @@ public final class WorksTab {
     private static String expanded = "", selected = "";
     private static boolean reveal, lostSelection;
     private static String inspecting = "";
+    private static BuildNetwork.Order pendingErase;
+    private static long eraseUntil;
+
+    static boolean cancelErase() {
+        boolean active = pendingErase != null && net.minecraft.Util.getMillis() < eraseUntil;
+        pendingErase = null;
+        return active;
+    }
+
+    private static boolean confirming(Site site) {
+        return pendingErase != null && net.minecraft.Util.getMillis() < eraseUntil && book.mayPlan()
+                && site.mode() == BuildQueue.Mode.DRAFT
+                && pendingErase.equals(BuildNetwork.Order.edit(book, site, BuildQueue.Change.ERASE_DRAFT));
+    }
     private static java.util.UUID inspectTown;
 
     static void inspect(java.util.UUID town, String site) {
@@ -52,6 +66,7 @@ public final class WorksTab {
             reveal = true;
         }
         book = msg;
+        if (pendingErase != null && msg.rows().stream().noneMatch(r -> confirming(r.site()))) cancelErase();
         if (msg.townId().equals(inspectTown) && !inspecting.isEmpty()) {
             if (book.rows().stream().anyMatch(r -> inspecting.equals(r.site().key()))) {
                 expanded = selected = inspecting;
@@ -87,6 +102,7 @@ public final class WorksTab {
     }
 
     static void end() {
+        cancelErase();
         book = BuildNetwork.Works.NONE;
         lines = List.of();
         news = null;
@@ -146,9 +162,22 @@ public final class WorksTab {
         Site site = line.work().site();
         selected = site.key();
         lostSelection = false;
+        boolean confirm = confirming(site);
+        cancelErase();
         if (x >= PRIORITY) {
+            if (!book.mayPlan()) return;
+            if (x < HOLD && site.mode() == BuildQueue.Mode.DRAFT) {
+                var erase = BuildNetwork.Order.edit(book, site, BuildQueue.Change.ERASE_DRAFT);
+                if (confirm) send(erase);
+                else {
+                    pendingErase = erase;
+                    eraseUntil = net.minecraft.Util.getMillis() + 5000L;
+                    reveal = true;
+                }
+                return;
+            }
             BuildQueue.Change change = x >= HOLD ? BuildQueue.Change.TOGGLE : BuildQueue.Change.PRIORITY;
-            if (book.mayPlan() && (change == BuildQueue.Change.TOGGLE || site.mode() != BuildQueue.Mode.PAUSED))
+            if (change == BuildQueue.Change.TOGGLE || !site.mode().held())
                 send(BuildNetwork.Order.edit(book, site, change));
         } else if (x >= LOCATION) {
             page.lookAt(Vec3.atCenterOf(site.origin()));
@@ -175,6 +204,7 @@ public final class WorksTab {
             default -> 0;
         };
         if (step != 0) {
+            cancelErase();
             focus = Math.clamp(focus + step, 0, lines.size() - 1);
             lostSelection = false;
             selected = lines.get(focus).work().site().key();
@@ -184,7 +214,7 @@ public final class WorksTab {
         int x = switch (key) {
             case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> 0;
             case GLFW.GLFW_KEY_F -> LOCATION;
-            case GLFW.GLFW_KEY_I -> PRIORITY;
+            case GLFW.GLFW_KEY_I, GLFW.GLFW_KEY_X -> PRIORITY;
             case GLFW.GLFW_KEY_P -> HOLD;
             default -> -1;
         };
@@ -199,11 +229,18 @@ public final class WorksTab {
         }
         int at = focus;
         while (at > 0 && lines.get(at).need() != null) at--;
+        Site target = lines.get(at).work().site();
+        if (key == GLFW.GLFW_KEY_X) {
+            if (target.mode() != BuildQueue.Mode.DRAFT) return true;
+            cancelErase(); // Holding X never confirms. Require a separate Enter or a click on the check mark.
+        } else if (key == GLFW.GLFW_KEY_I && target.mode() == BuildQueue.Mode.DRAFT) return true;
+        if (x == 0 && confirming(target)) x = PRIORITY;
         click(page, at, x);
         return true;
     }
 
     private static String state(Site s) {
+        if (s.mode() == BuildQueue.Mode.DRAFT) return confirming(s) ? "erase" : "draft";
         if (s.mode() == BuildQueue.Mode.PAUSED) return "paused";
         if (s.phase() == BuildNetwork.Phase.UNAVAILABLE || s.phase() == BuildNetwork.Phase.UNLOADED)
             return s.phase().name().toLowerCase(Locale.ROOT);
@@ -256,24 +293,26 @@ public final class WorksTab {
 
     private static void project(GuiGraphics g, Font f, int x, int y, Row r, int mx, List<Component> tip) {
         Site s = r.site();
-        int ink = s.mode() == BuildQueue.Mode.PAUSED ? DIM : s.mode() == BuildQueue.Mode.FIRST ? GOLD : TEXT;
+        int ink = s.mode().held() ? DIM : s.mode() == BuildQueue.Mode.FIRST ? GOLD : TEXT;
         g.drawString(f, expanded.equals(s.key()) ? "−" : "+", x + 3, y + 4, ink);
         fit(g, f, name(r), x + 12, y + 4, 90, ink);
         String state = state(s);
-        fit(g, f, text("phase." + state), x + 106, y + 4, 67, state.equals("supply") || state.equals("crew") || state.equals("call") ? WARN : DIM);
+        fit(g, f, text("phase." + state), x + 106, y + 4, 67, state.equals("erase") || state.equals("supply") || state.equals("crew") || state.equals("call") ? WARN : DIM);
         g.fill(x + 176, y + 12, x + 226, y + 14, HEAD);
         g.fill(x + 176, y + 12, x + 176 + r.done() / 2, y + 14, GOOD);
         g.drawCenteredString(f, s.hands() + " · " + r.done() + "%", x + 201, y + 2, ink);
         g.drawCenteredString(f, "◎", x + LOCATION + 10, y + 4, GOLD);
-        boolean pause = s.mode() == BuildQueue.Mode.PAUSED;
+        boolean pause = s.mode().held(), draft = s.mode() == BuildQueue.Mode.DRAFT;
         if (book.mayPlan()) {
-            g.drawCenteredString(f, pause ? "·" : s.mode() == BuildQueue.Mode.FIRST ? "↑" : "–", x + PRIORITY + 10, y + 4, ink);
-            g.drawCenteredString(f, pause ? "▶" : "Ⅱ", x + HOLD + 10, y + 4, GOLD);
+            String order = draft ? (confirming(s) ? "✔" : "×") : pause ? "·" : s.mode() == BuildQueue.Mode.FIRST ? "↑" : "–";
+            g.drawCenteredString(f, order, x + PRIORITY + 10, y + 4, draft ? WARN : ink);
+            g.drawCenteredString(f, pause ? "▶" : "⏸", x + HOLD + 10, y + 4, GOLD);
         }
         if (tip == null) return;
         tip.add(name(r).copy().append(" · " + s.origin().toShortString()));
         if (mx >= PRIORITY && !book.mayPlan()) tip.add(text("rank"));
-        else if (mx >= HOLD) tip.add(text(pause ? "resume" : "pause"));
+        else if (mx >= HOLD) tip.add(text(draft ? "begin" : pause ? "resume" : "pause"));
+        else if (draft && mx >= PRIORITY) tip.add(text(confirming(s) ? "erase_check" : "erase"));
         else if (mx >= PRIORITY) {
             tip.add(text(pause ? "resume_first" : s.mode() == BuildQueue.Mode.FIRST ? "unrush" : "rush"));
             if (!pause) tip.add(text("volunteers"));
@@ -289,7 +328,7 @@ public final class WorksTab {
             if (s.skipped() > 0) tip.add(text("skipped", s.skipped()));
             if (s.omitted() > 0) tip.add(text("omitted", s.omitted()));
             tip.add(text("bill"));
-            tip.add(text(book.mayPlan() ? "keys" : "rank"));
+            tip.add(text(!book.mayPlan() ? "rank" : draft ? "draft_keys" : "keys"));
         }
     }
 
@@ -302,7 +341,7 @@ public final class WorksTab {
         fit(g, f, title, x + 22, y + 4, 129, enough ? DIM : TEXT);
         int mark = enough ? GOOD : n.makes() && book.craftsfolk() > 0 ? GOLD : BAD;
         fit(g, f, text("free", n.have(), n.need()), x + 155, y + 4, 118, mark);
-        g.drawCenteredString(f, enough ? "✓" : n.makes() ? "+" : "!", x + 285, y + 4, mark);
+        g.drawCenteredString(f, enough ? "✔" : n.makes() ? "+" : "!", x + 285, y + 4, mark);
         if (tip != null) {
             tip.add(title);
             tip.add(Component.translatable(enough ? "works.exile_command.covered" : !n.makes() ? "works.exile_command.bring"

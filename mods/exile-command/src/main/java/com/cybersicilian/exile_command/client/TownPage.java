@@ -117,6 +117,7 @@ final class TownPage {
 
     void tick() {
         if (watchingWorks()) works.tick();
+        else WorksTab.cancelErase();
         if (open && tab == Tab.JOBS && ++rosterAge % 160 == 0) JobsTab.ask();
     }
 
@@ -172,6 +173,7 @@ final class TownPage {
         }
         if (!open) return false;
         if (key == GLFW.GLFW_KEY_ESCAPE) {
+            if (tab == Tab.WORKS && WorksTab.cancelErase()) return true;
             if (fromWorks) {
                 showWorks();
                 scroll = worksScroll;

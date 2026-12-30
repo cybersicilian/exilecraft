@@ -96,12 +96,13 @@ public final class StampNetwork {
     }
 
     /** Only endpoints are sent. The town recomputes the lots with the actual template and the current sight line. */
-    public record Order(String id, BlockPos at, BlockPos end, int turns) implements CustomPacketPayload {
+    public record Order(String id, BlockPos at, BlockPos end, int turns, boolean draft) implements CustomPacketPayload {
+        public Order(String id, BlockPos at, BlockPos end, int turns) { this(id, at, end, turns, false); }
         public Order(String id, BlockPos at, int turns) { this(id, at, at, turns); }
         public static final Type<Order> TYPE = new Type<>(ExileCommand.id("stamp_order"));
         public static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Order::id,
                 BlockPos.STREAM_CODEC, Order::at, BlockPos.STREAM_CODEC, Order::end,
-                ByteBufCodecs.VAR_INT, Order::turns, Order::new);
+                ByteBufCodecs.VAR_INT, Order::turns, ByteBufCodecs.BOOL, Order::draft, Order::new);
 
         @Override public Type<Order> type() { return TYPE; }
     }
@@ -158,7 +159,7 @@ public final class StampNetwork {
         int count = sign ? stamp(p, s, msg, town.get()) : 0;
         if (count == 0) Cue.no(p, s.post(), Why.PLACE);
         var current = book(level, s.post());
-        PacketDistributor.sendToPlayer(p, current.reply(!sign ? "rank" : count == 0 ? "blocked" : "planned", count));
+        PacketDistributor.sendToPlayer(p, current.reply(!sign ? "rank" : count == 0 ? "blocked" : msg.draft() ? "drafted" : "planned", count));
     }
 
     /** Keeps a copy of the boxed building when the post can see both corners and the box is the town's. */
@@ -184,6 +185,6 @@ public final class StampNetwork {
         if (template.isEmpty()) return 0;
         Lookout look = PostRules.lookout(level, p, s.post(), s.range());
         return Stamps.street(level, town, template.get(), msg.turns(), new StreetPlan.Lot(msg.at().getX(), msg.at().getZ()),
-                new StreetPlan.Lot(msg.end().getX(), msg.end().getZ()), pos -> look.reachesBlock(level, pos));
+                new StreetPlan.Lot(msg.end().getX(), msg.end().getZ()), pos -> look.reachesBlock(level, pos), msg.draft());
     }
 }

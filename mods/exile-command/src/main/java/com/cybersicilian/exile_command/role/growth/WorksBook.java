@@ -29,16 +29,34 @@ public final class WorksBook {
     static boolean change(UUID town, TownBuilds.Town builds, BuildNetwork.Order msg) {
         if (!town.equals(msg.townId()) || msg.change() < 0 || msg.change() >= BuildQueue.Change.values().length) return false;
         var w = builds.works.get(msg.site());
-        return w != null && w.change(msg.stage(), msg.revision(), BuildQueue.Change.values()[msg.change()]);
+        if (w == null) return false;
+        var action = BuildQueue.Change.values()[msg.change()];
+        if (action == BuildQueue.Change.ERASE_DRAFT) return builds.eraseDraft(w, msg.stage(), msg.revision());
+        return w.change(msg.stage(), msg.revision(), action);
     }
 
-    public static boolean change(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg) {
+    /** For local town work. Player orders must supply the current lookout through apply. */
+    static boolean change(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg) {
+        Feedback result = apply(level, town, msg, p -> true);
+        return result == Feedback.CHANGED || result == Feedback.ERASED;
+    }
+
+    public static Feedback apply(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg,
+                                 java.util.function.Predicate<BlockPos> visible) {
         TownBuilds book = TownBuilds.get(level);
         var t = book.existing(town.id()).orElse(null);
-        if (t == null || !change(town.id(), t, msg)) return false;
-        BuilderDispatch.refresh(PlanBook.get(level), t.works.get(msg.site()));
+        if (t == null || !town.id().equals(msg.townId())) return Feedback.STALE;
+        var w = t.works.get(msg.site());
+        if (w == null || w.stage != msg.stage() || w.policy.revision() != msg.revision()) return Feedback.STALE;
+        if (msg.change() == BuildQueue.Change.TOGGLE.ordinal() && w.policy.mode() == BuildQueue.Mode.DRAFT) {
+            var site = t.sites.get(w.site);
+            if (site == null || !Stamps.ready(level, town, site, visible)) return Feedback.SURVEY;
+        }
+        if (!change(town.id(), t, msg)) return Feedback.STALE;
         book.setDirty();
-        return true;
+        if (!t.works.containsKey(msg.site())) return Feedback.ERASED;
+        BuilderDispatch.refresh(PlanBook.get(level), w);
+        return Feedback.CHANGED;
     }
 
     /** Give loaded footprints to the local planner. No bill scans, chunk requests or other towns. */

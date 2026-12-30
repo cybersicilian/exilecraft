@@ -67,7 +67,7 @@ final class AwayGrowth {
         if (t.seen < 0 || now % AWAY_EVERY != 0) return false; // never seen: founded when its chunk loads
         if (AnnalGrowth.on()) return false; // Annal keeps the books (AnnalGrowth)
         boolean changed = false;
-        if (t.works.values().stream().anyMatch(w -> !w.policy.paused()) || t.awayPick != null) {
+        if (t.activeWorks() != 0 || t.awayPick != null) {
             int was = t.owed;
             t.owed = Math.min(OWED_CAP, t.owed + STEPS_PER_MINUTE);
             changed = t.owed != was;
@@ -87,7 +87,7 @@ final class AwayGrowth {
                 afterClaims ? claims : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getMostSignificantBits());
         Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.get().growth(), bps.upTo(town.act()),
-                t.buildings(), t.works.size(), TownGrowth.needs(level, t, town), purse, now, rng);
+                t.buildings(), t.activeWorks(), TownGrowth.needs(level, t, town), purse, now, rng);
         if (c.isEmpty()) return false;
         spend(level, t, c.get().stage());
         if (c.get().upgrade()) {

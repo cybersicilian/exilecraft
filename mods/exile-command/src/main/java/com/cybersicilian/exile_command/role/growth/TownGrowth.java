@@ -162,9 +162,13 @@ public final class TownGrowth {
 
     /** A town of {@link #BATHS_FROM} buildings or more with no bathhouse among them. */
     static boolean wantsBaths(TownBuilds.Town t) {
-        if (t.sites.size() < BATHS_FROM) return false;
-        for (TownBuilds.Site s : t.sites.values()) if (Blueprint.BATHHOUSES.contains(s.blueprint.getPath())) return false;
-        return true;
+        int built = 0;
+        for (TownBuilds.Site s : t.sites.values()) {
+            if (t.draft(s)) continue;
+            if (Blueprint.BATHHOUSES.contains(s.blueprint.getPath())) return false;
+            built++;
+        }
+        return built >= BATHS_FROM;
     }
 
     /** One growth choice for a town; true when it started something or its memory changed. */
@@ -185,7 +189,7 @@ public final class TownGrowth {
         Once<Map<Item, Integer>> claims = new Once<>(() -> claims(level, t));
         VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock.get(), afterClaims ? claims.get() : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
-        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.works.size(),
+        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.activeWorks(),
                 needs(level, t, town), purse, now, rng);
         if (c.isEmpty()) return true; // idle time and the pending project are remembered
         launch(level, book, t, town, c.get(), now);

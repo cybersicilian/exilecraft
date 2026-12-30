@@ -219,7 +219,7 @@ final class TradePage {
             cell(g, font, cx + KEEP, y, keepText(r.keep()), PLAN - KEEP, r.keep() > 0 ? GOLD : DIM);
             boolean raise = book.maySign() && r.reserve() > Math.max(r.keep(), r.target());
             if (raise) g.fill(cx + PLAN, y + 1, cx + FLOW - 1, y + ROW - 2, 0x60467650);
-            String plan = r.reserve() <= r.target() ? "–" : raise ? "↑" + r.reserve() : "✓";
+            String plan = r.reserve() <= r.target() ? "–" : raise ? "↑" + r.reserve() : "✔";
             cell(g, font, cx + PLAN, y, plan, FLOW - PLAN, raise ? IN : DIM);
             String flow = r.sent() == 0 && r.got() == 0 ? "–" : "-" + r.sent() + " +" + r.got();
             cell(g, font, cx + FLOW, y, flow, END - FLOW, TEXT);

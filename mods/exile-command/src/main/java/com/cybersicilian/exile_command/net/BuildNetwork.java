@@ -36,7 +36,7 @@ public final class BuildNetwork {
     private BuildNetwork() {}
 
     public static final int MAX_ROWS = 12, MAX_NEEDS = 128;
-    public enum Feedback { NONE, CHANGED, STALE, DENIED }
+    public enum Feedback { NONE, CHANGED, STALE, DENIED, SURVEY, ERASED }
     public enum Phase { PLANNED, GROUND, CLEAR, STRUCTURE, FITTING, LAST, UNLOADED, UNAVAILABLE }
 
     /** The position is for the camera. Only the current post's town and an exact site and stage may give orders. */
@@ -167,9 +167,13 @@ public final class BuildNetwork {
             if (town.isEmpty() || !town.get().id().equals(msg.townId())) return;
         } else if (!msg.site().isEmpty()) {
             if (town.isEmpty() || !CommonsBuilding.mayPlan(p, session, town.get())) result = Feedback.DENIED;
-            else result = WorksBook.change(p.serverLevel(), town.get(), msg) ? Feedback.CHANGED : Feedback.STALE;
+            else {
+                var level = p.serverLevel();
+                var look = PostRules.lookout(level, p, session.post(), session.range());
+                result = WorksBook.apply(level, town.get(), msg, pos -> look.reachesBlock(level, pos));
+            }
         }
-        reply(p, session, town, "", "", "", msg.first(), result, msg.site());
+        reply(p, session, town, "", "", "", msg.first(), result, result == Feedback.ERASED ? "" : msg.site());
     }
 
     private static void reply(ServerPlayer p, Sessions.Session session, Optional<CommonsTowns.View> town, String note,

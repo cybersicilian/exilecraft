@@ -85,7 +85,7 @@ public final class CouncilScreen extends Screen {
         button(l.right() - 17, l.y() + 5, 17, 16, "×", reviewing ? "Cancel Review" : "Close", false, this::onClose);
         if (book.token() == 0) return;
         if (!reviewing) {
-            button(l.right() - 37, l.y() + 5, 17, 16, "↻", "Refresh", false,
+            button(l.right() - 37, l.y() + 5, 17, 16, "R", "Refresh (R)", false,
                     () -> send(Request.REFRESH, book.tab(), absolute()));
             for (int i = 0; i < TABS.length; i++) {
                 int index = i;

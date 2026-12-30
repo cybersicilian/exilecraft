@@ -228,7 +228,7 @@ public final class JobsTab {
 
             if (!r.duty()) {
                 if (over == Cell.OPEN) g.fill(cx + X_OPEN - 2, ry, cx + X_TASKS - 2, ry + rowH - 1, HOVER);
-                g.drawString(font, r.closed() ? "×" : "✓", cx + X_OPEN + 2, ry + 4, r.closed() ? BAD : GOOD);
+                g.drawString(font, r.closed() ? "×" : "✔", cx + X_OPEN + 2, ry + 4, r.closed() ? BAD : GOOD);
             }
 
             for (int t = 0; t < r.tasks().size(); t++) {

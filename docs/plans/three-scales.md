@@ -37,7 +37,8 @@ Inside the overhead view the following controls apply.
 
 | Entry | Interaction | Result |
 | --- | --- | --- |
-| N · Build | Pick a building. R turns the entrance. Click for one or drag a row. | One to eight footprints separated by two blocks. Release to propose the whole street. The brush stays ready. |
+| N · Build | Pick a building. R turns the entrance. Click for one or drag a row. | One to eight footprints separated by two blocks. Release to propose the whole street. Hold Shift on release to reserve drafts. The brush stays ready. |
+| O · Works · Drafts | Press P or select ▶ to start one lot. X or × asks to erase a draft. Enter or ✔ confirms. Escape keeps it. | A draft reserves land only. Starting it surveys the site again. Once started, a project can be paused and resumed. |
 | N · Site Markers | With the brush down, select a visible project. | Works opens at that site. Expand the bill or find it again with F. |
 | N · Copy and Outline | C copies a town building. The outline tool offers a site to Wayworks. | A custom plan or a building chosen for the available space and local work. |
 | K · Districts | Drag areas, Shift-drag to erase, or click a route and finish it with Enter. | Zone land and connect the street. A road requires its own order and work. |
@@ -59,6 +60,10 @@ A living local player can still manage an unchartered settlement from the Comman
 - `StreetPlan` computes the same row for preview and placement. `Stamps.street` checks town
   land, the loaded survey rim, the world border, sight to each center, the existing sites and
   the terrain before queuing any lot. The preview can show a site the server later refuses.
+- Drafts have a square marker. They reserve no stock, workers or active construction slots.
+  Commissioning rechecks the town, land, loaded survey area, sight, plan and foundation.
+  A changed site stays a draft. Erasing an untouched draft removes just the reservation.
+  The site identifier stays retired so a delayed reply cannot act on a replacement.
 - The built-in plans advertise `room:<id>` tags for the kind a survey finds and its parent.
   The town offers only eligible plans. The next action prefers fewer missing materials and
   then the smaller footprint. A suggestion still requires an explicit ground click.
@@ -117,6 +122,6 @@ classifier is a fast check. In game, inspect the actual completed rooms after a 
 
 For the next combined run see `StampGameTest`, `TradePostGameTest`, `ManufacturingGameTest`
 and `RealmOrdersGameTest`. Follow a single street through the survival test in #3833,
-then follow one shortage through #3828. Include two commanders, a reload with held work,
+then follow one shortage through #3828. Include two commanders, a reload with drafts and held work,
 a history-free world and a season with a recorded ruling. Leave both acceptance issues
 open until play evidence covers the visible controls, movement, payment and outcomes.

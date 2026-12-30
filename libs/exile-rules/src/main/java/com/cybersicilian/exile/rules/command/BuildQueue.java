@@ -9,7 +9,9 @@ public final class BuildQueue {
     private BuildQueue() {}
 
     public enum Mode {
-        FIRST, NORMAL, PAUSED;
+        FIRST, NORMAL, PAUSED, DRAFT;
+
+        public boolean held() { return this == PAUSED || this == DRAFT; }
 
         public static Mode saved(String id) {
             for (Mode m : values()) if (m.name().equals(id)) return m;
@@ -23,19 +25,25 @@ public final class BuildQueue {
     public record Policy(Mode mode, Mode resume, long revision) {
         public static final Policy DEFAULT = new Policy(Mode.NORMAL, Mode.NORMAL, 0);
 
-        public boolean paused() { return mode == Mode.PAUSED; }
+        /** A draft occupies land. Only its first TOGGLE can put it on the active queue. */
+        public static final Policy DRAFT = new Policy(Mode.DRAFT, Mode.NORMAL, 0);
+
+        public boolean paused() { return mode.held(); }
+        public boolean erasable(long seen) { return seen == revision && mode == Mode.DRAFT; }
 
         public Optional<Policy> change(long seen, Change action) {
             if (seen != revision || action == Change.PRIORITY && paused()) return Optional.empty();
-            return Optional.of(switch (action) {
-                case PRIORITY -> new Policy(mode.prioritize(), Mode.NORMAL, revision + 1);
-                case TOGGLE -> paused() ? new Policy(resume, Mode.NORMAL, revision + 1)
-                        : new Policy(Mode.PAUSED, mode, revision + 1);
-            });
+            // Erasure is a guarded change of the town's site list. It can never activate or pause work.
+            return switch (action) {
+                case ERASE_DRAFT -> Optional.empty();
+                case PRIORITY -> Optional.of(new Policy(mode.prioritize(), Mode.NORMAL, revision + 1));
+                case TOGGLE -> Optional.of(paused() ? new Policy(resume, Mode.NORMAL, revision + 1)
+                        : new Policy(Mode.PAUSED, mode, revision + 1));
+            };
         }
     }
 
-    public enum Change { PRIORITY, TOGGLE }
+    public enum Change { PRIORITY, TOGGLE, ERASE_DRAFT }
 
     /** Work is handed out before it stands. Save 100 percent for the finished building. */
     public static int progress(int cursor, int outstanding, int skipped, int steps) {

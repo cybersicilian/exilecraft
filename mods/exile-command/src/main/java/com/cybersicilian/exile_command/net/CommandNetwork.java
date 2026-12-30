@@ -313,13 +313,15 @@ public final class CommandNetwork {
         }
     }
 
+    private static final String PROTOCOL = "11";
+
     public static void register(RegisterPayloadHandlersEvent event) {
-        DistrictNetwork.register(event.registrar("10"));   // the district tray (#2442)
-        TradeNetwork.register(event.registrar("10"));      // trade orders from the post (#1926)
-        JobNetwork.register(event.registrar("10"));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
-        StampNetwork.register(event.registrar("10"));      // buildings stamped from the post (#1925)
-        BuildNetwork.register(event.registrar("10"));      // buildings by outline, and the Works tab (docs/commissions.md)
-        event.registrar("10")
+        DistrictNetwork.register(event.registrar(PROTOCOL));   // the district tray (#2442)
+        TradeNetwork.register(event.registrar(PROTOCOL));      // trade orders from the post (#1926)
+        JobNetwork.register(event.registrar(PROTOCOL));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
+        StampNetwork.register(event.registrar(PROTOCOL));      // buildings stamped from the post (#1925)
+        BuildNetwork.register(event.registrar(PROTOCOL));      // buildings by outline, and the Works tab (docs/commissions.md)
+        event.registrar(PROTOCOL)
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))

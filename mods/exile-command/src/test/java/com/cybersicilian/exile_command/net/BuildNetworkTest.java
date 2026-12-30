@@ -51,6 +51,16 @@ class BuildNetworkTest {
         assertEquals(-1, StampNetwork.Book.NONE.forRoom("study"));
     }
 
+    @Test void draftPlacementAndErasureAreExplicitAndPreserveBothEndpoints() {
+        var from = new BlockPos(14, 63, 49);
+        var to = new BlockPos(42, 63, 49);
+        assertFalse(new StampNetwork.Order("cottage", from, 2).draft());
+        assertFalse(new StampNetwork.Order("cottage", from, to, 2).draft());
+        check(StampNetwork.Order.CODEC, new StampNetwork.Order("cottage", from, to, 2, true));
+        check(BuildNetwork.Order.CODEC, new BuildNetwork.Order(UUID.randomUUID(), "s22", 0, 0,
+                BuildQueue.Change.ERASE_DRAFT.ordinal(), 0));
+    }
+
     @Test void everyLotGetsItsOwnShortageAndBothEndpointsReachTheSurveyor() {
         var costs = IntStream.rangeClosed(1, StreetPlan.LIMIT).map(i -> i * i + 2).boxed().toList();
         var row = new StampNetwork.Row("exile_command:stamp/study", "minecraft:lectern", 5, 9, costs, List.of("study"));

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.compat.CommonsTowns;
+import com.cybersicilian.exile.rules.command.BuildQueue;
 import com.cybersicilian.exile.rules.command.StreetPlan;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -139,6 +140,11 @@ public final class Stamps {
      * ground the builders can level ({@link Sites#origin}); empty when it can't stand there.
      */
     public static Optional<Sites.Placement> placement(ServerLevel level, CommonsTowns.View town, Template t, int x, int z, int turns) {
+        return placement(level, town, t, x, z, turns, null);
+    }
+
+    private static Optional<Sites.Placement> placement(ServerLevel level, CommonsTowns.View town, Template t,
+                                                        int x, int z, int turns, @javax.annotation.Nullable TownBuilds.Site self) {
         int[] fp = t.footprint(turns);
         int x0 = x - fp[0] / 2, z0 = z - fp[1] / 2;
         Sites.Rect rect = new Sites.Rect(x0, z0, x0 + fp[0], z0 + fp[1]);
@@ -149,7 +155,7 @@ public final class Stamps {
         List<Sites.Rect> taken = new ArrayList<>();
         taken.add(new Sites.Rect(hall.getX() - 1, hall.getZ() - 1, hall.getX() + 2, hall.getZ() + 2));
         TownBuilds.get(level).existing(town.id()).ifPresent(b -> {
-            for (TownBuilds.Site s : b.sites.values()) Sites.rect(s).ifPresent(taken::add);
+            for (TownBuilds.Site s : b.sites.values()) if (s != self) Sites.rect(s).ifPresent(taken::add);
             taken.addAll(Sites.cut(b));
         });
         for (int[] shop : CommonsTowns.shops(level, town.id()))
@@ -162,26 +168,50 @@ public final class Stamps {
     /** A visible, fully loaded street. Check its shore rim as the ground survey samples that too. */
     public static int street(ServerLevel level, CommonsTowns.View town, Template t, int turns,
                              StreetPlan.Lot start, StreetPlan.Lot end, java.util.function.Predicate<BlockPos> visible) {
+        return street(level, town, t, turns, start, end, visible, false);
+    }
+
+    public static int street(ServerLevel level, CommonsTowns.View town, Template t, int turns, StreetPlan.Lot start,
+                             StreetPlan.Lot end, java.util.function.Predicate<BlockPos> visible, boolean draft) {
         if (turns < 0 || turns > 3) return 0;
         var plan = StreetPlan.draw(t.first().size().getX(), t.first().size().getZ(), turns, start, end);
         if (plan.tooLong() || Fittings.steps(level, t.blueprint(), t.variant(), t.first()).isEmpty()) return 0;
-        Optional<List<Sites.Placement>> survey = plan.survey(lot -> {
-            int x = lot.x() - plan.width() / 2, z = lot.z() - plan.depth() / 2;
-            BlockPos low = new BlockPos(x - 1, town.hall().getY(), z - 1);
-            BlockPos high = new BlockPos(x + plan.width(), town.hall().getY(), z + plan.depth());
-            if (!level.hasChunksAt(low, high) || !level.getWorldBorder().isWithinBounds(low)
-                    || !level.getWorldBorder().isWithinBounds(high) || !town.contains(lot.x(), lot.z())) return Optional.empty();
-            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lot.x(), lot.z());
-            if (!visible.test(new BlockPos(lot.x(), y - 1, lot.z()))) return Optional.empty();
-            return placement(level, town, t, lot.x(), lot.z(), turns);
-        });
+        Optional<List<Sites.Placement>> survey = plan.survey(lot -> survey(level, town, t, turns, lot, visible, null));
         if (survey.isEmpty()) return 0;
         TownBuilds book = TownBuilds.get(level);
         TownBuilds.Town settlement = book.town(town.id());
         for (var lot : survey.get()) {
-            book.start(settlement, t.blueprint().id(), t.variant().name(), lot.origin(), lot.rotation());
+            var site = book.start(settlement, t.blueprint().id(), t.variant().name(), lot.origin(), lot.rotation());
+            if (draft) settlement.works.get(site.id).policy = BuildQueue.Policy.DRAFT;
         }
         return survey.get().size();
+    }
+
+    private static Optional<Sites.Placement> survey(ServerLevel level, CommonsTowns.View town, Template t, int turns,
+                                                     StreetPlan.Lot lot, java.util.function.Predicate<BlockPos> visible,
+                                                     @javax.annotation.Nullable TownBuilds.Site self) {
+        int[] fp = t.footprint(turns);
+        int x = lot.x() - fp[0] / 2, z = lot.z() - fp[1] / 2;
+        BlockPos low = new BlockPos(x - 1, town.hall().getY(), z - 1);
+        BlockPos high = new BlockPos(x + fp[0], town.hall().getY(), z + fp[1]);
+        if (!level.hasChunksAt(low, high) || !level.getWorldBorder().isWithinBounds(low)
+                || !level.getWorldBorder().isWithinBounds(high) || !town.contains(lot.x(), lot.z())) return Optional.empty();
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lot.x(), lot.z());
+        if (!visible.test(new BlockPos(lot.x(), y - 1, lot.z()))) return Optional.empty();
+        return placement(level, town, t, lot.x(), lot.z(), turns, self);
+    }
+
+    /** Land, the view or the catalogue may have changed since a draft was drawn. Never silently move its foundation. */
+    static boolean ready(ServerLevel level, CommonsTowns.View town, TownBuilds.Site site,
+                         java.util.function.Predicate<BlockPos> visible) {
+        var t = template(level, town, site.blueprint).filter(a -> site.variant.equals(a.variant().name())).orElse(null);
+        if (t == null || site.stage != 0 || site.complete || Fittings.steps(level, t.blueprint(), t.variant(), t.first()).isEmpty())
+            return false;
+        int turns = java.util.Arrays.asList(BY_TURNS).indexOf(site.rotation);
+        if (turns < 0) return false;
+        int[] fp = t.footprint(turns);
+        var lot = new StreetPlan.Lot(site.origin.getX() + fp[0] / 2, site.origin.getZ() + fp[1] / 2);
+        return survey(level, town, t, turns, lot, visible, site).filter(p -> site.origin.equals(p.origin())).isPresent();
     }
 
     /** Stamps {@code t} there: a new site and its first work in the town's builds; empty when it can't stand there. */

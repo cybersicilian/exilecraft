@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -261,7 +262,7 @@ public final class StampTray {
             var street = line(row, a, b);
             if (street.tooLong()) screen.toast(text("too_long", StreetPlan.LIMIT));
             else if (Minecraft.getInstance().getConnection() != null) {
-                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns));
+                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns, Screen.hasShiftDown()));
             }
             return true;
         }
@@ -347,6 +348,7 @@ public final class StampTray {
         Component line = street.tooLong() ? text("too_long", StreetPlan.LIMIT)
                 : start == null ? text("brush", name(row.id()))
                 : text(missing > 0 ? "need" : "ready", name(row.id()), count, missing);
+        if (Screen.hasShiftDown() && !street.tooLong()) line = text("draft_row", name(row.id()), count, missing);
         int w = Math.min(screen.width - 12, font.width(line) + 8);
         int y = trayY() - 16;
         g.fill((screen.width - w) / 2, y, (screen.width + w) / 2, y + 13, WOOD);
