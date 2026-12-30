@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 23:31 MST, by codex-mcp-client: #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 23:36 MST, by codex-mcp-client: #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
-**2026-12-29 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). 6a67d26c8d and 0cd1f13c70 landed. Unpinned. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. #3751 h-719bde and h-1e6357 own .9 trials. No removals.
+**2026-12-29 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. 4581324f05 guards #71. 22b8417b1f guards resident shares. #3751 h-719bde and h-1e6357 own .9 trials. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
 
 **2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
 
@@ -532,9 +532,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 23:36 MST** · codex-mcp-client · `h-26bb8f` — #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. **Next:** Reuse the serial owners for #3751 and #3774.
 - **2026-12-29 23:31 MST** · codex-mcp-client · `h-a16168` — #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. **Next:** #3838 and #3827 combined slot only. **Issues:** closed #3840.
 - **2026-12-29 23:29 MST** · codex-mcp-client · `h-2c9407` — #3709 Replayed 99 duplicate atlas entries. **Next:** Check frames and RAM via #3750.
-- **2026-12-29 22:59 MST** · codex-mcp-client · `h-e25666` — #3799 Doubled new pin and ping error. **Next:** #3799 paired play after .9.
 <!-- /composite:deltas -->
 
 ## Updating this document
