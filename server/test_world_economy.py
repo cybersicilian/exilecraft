@@ -185,6 +185,13 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f | dict(incidents=[freight|bad])]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+        opening=dict(cause="LABOUR",day=4,lost=2,paid=0)
+        self.town["filings"]=[f|dict(incidents=[opening])]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["incidents"],[opening])
+        for bad in [dict(paid=1),dict(lost=0),dict(lost=64),dict(lost=True),dict(worker="private")]:
+            self.town["filings"]=[f|dict(incidents=[opening|bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_incidents(self):
         q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])
         f = dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,

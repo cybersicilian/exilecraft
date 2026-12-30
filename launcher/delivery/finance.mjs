@@ -1,3 +1,4 @@
+import {period, claimsTable, validLoss} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -7,7 +8,7 @@ const names={
   BROKER:"The Middle Goblin",INSURER:"Acts of Gods",FUND:"Dragon’s Rest Fund",INDEX:"The Common Basket",
   EXCHANGE:"The Bid Pit",CORPORATION:"Several Limited Liabilities"
 };
-const affiliations={CROWN:"Royal Bank of Last Resort",FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of the Last Penny"};
+const affiliations={CROWN:"Royal Bank of Last Resort",FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of the Last Garnet"};
 const nameOf=f=>f.charter?affiliations[f.charter]:names[f.kind];
 const news={
   WRIT:"Expedition accounts filed",LAPSED:"The officer missed the deadline. The fee survived.",
@@ -207,7 +208,7 @@ function comparison(filings,markets,day){
        <span role="cell"><i>Dividends</i>${fmt(f.dividends)}</span>
        <span role="cell"><i>Cash / Debt</i>${fmt(f.cash)} / ${fmt(f.debt)}</span>
        </div>
-       ${toggle?period(events,market,day,rank):""}
+       ${toggle?period(events,market,day,rank,fmt):""}
       </div>`;
     }).join("")}
   </div>`;
@@ -375,58 +376,6 @@ function publicWorks(f,filings,market){
     <a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></p>`;
 }
 
-const titleReport=["Title register","Public credit paused for seven days"];
-const risks={
-  WILDFIRE:["Wildfire"],FLOOD:["Flood"],TORNADO:["Tornado"],SACK:["Sacking"],
-  WAR:["War Declared",...titleReport],CONTEST:["Contested Succession",...titleReport],
-  REVOLT:["Revolt",...titleReport],PARTITION:["Title Divided",...titleReport],
-  PLAGUE:["Plague","Fall of town","Hazard pay for returning workers"],
-  BEAST:["Beast Raid","Town watch","Higher expedition risk for seven days. “Please retain the tooth as proof of service.”"],
-  LEAN:["Lean Season","Crop calendar","Shops can hedge produce costs before stocks run low."],
-  BASKET:["Food Price Surge","Market board","A basket of grain, produce and a prepared meal costs at least 25% more than a week ago. Banks cut new loan limits for three days. “Bread has outbid the smith.”"],
-  GRAIN:["Grain Shortfall","Weighhouse","Recorded output fell by at least half in a day. Expedition crews can buy ahead. “Or hire smaller heroes.”"],
-  CROP:["Produce Shortfall","Weighhouse","Recorded output fell by at least half in a day. Shops can hedge their costs."],
-  WRECK:["Shipwreck","Port invoices","Cash invoices only. “The manifest floated. The merchandise declined.”"],
-  FREIGHT:["Cargo Shortfall","Delivery receipts","Banks halve the capital they count for unsecured trader loans for seven days."],
-  MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]
-};
-function validLoss(a,day,row,integer){
-  if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
-     !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
-  if(a.cause==="FREIGHT")return a.lost>0&&a.paid===0;
-  return ["FLOOD","WILDFIRE","TORNADO","WRECK"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
-}
-function period(events,market,day,rank){
-  return `<div hidden role="row" id="reports-${rank}" class="interval"><div role="cell" aria-colspan="5">
-    <b>${market} · Days ${fmt(day-6)}–${fmt(day)}</b>
-    <small>Recent local filings during this return period. Price effects are unknown.</small>
-    <ol>${events.map(({cause,day,lost,paid})=>{
-      const [title,source]=risks[cause],units=cause==="WRECK"?"beads":"units";
-      const amount=lost?` · ${fmt(lost)} ${units} ${cause==="FREIGHT"?"short":"lost"}`:"";
-      const cover=paid?` · ${fmt(paid)} beads paid`:"";
-      return `<li><b>Day ${fmt(day)}</b> · ${title}${amount}${cover}<small>${source||"Relief ledger"}</small></li>`;
-    }).join("")}</ol>
-    <a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a>
-  </div></div>`;
-}
-function claimsTable(filings,markets){
-  const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
-  items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
-  return `<div id="claimsList" role="table" aria-label="Risks and Claims" hidden>
-    <div role="row" class="project headers">${["Event / Market","Day","Source","Loss","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
-    ${items.map(({day,market,cause,lost,paid})=>{
-      const [label,office,note]=risks[cause];
-      const marine=cause==="WRECK",freight=cause==="FREIGHT",excluded=cause==="SACK"||freight,source=office||"Relief ledger";
-      const status=note||(excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed");
-      return `<div class="project" role="row" data-claim="1" data-market="${market}">
-       <span role="cell"><b>${label}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
-       <span role="cell"><i>Day</i>${fmt(day)}</span>
-       <span role="cell"><i>Source</i>${source}</span>
-       <span role="cell"><i>Loss</i>${marine?fmt(lost)+" beads":office&&!freight?"—":fmt(lost)+" units"}</span>
-       <span role="cell"><i>Paid</i>${marine?fmt(paid)+" beads":office&&!freight?"—":freight?"Excluded from stores":excluded?"Excluded":fmt(paid)+" beads"}</span>
-      </div>`;
-    }).join("")}</div>`;
-}
 function worksTable(filings,markets){
   const rows=filings.filter(f=>f.project).sort((a,b)=>b.project.day-a.project.day);
   return `<div id="worksList" role="table" aria-label="Public Works" hidden>
@@ -577,7 +526,7 @@ export function financePanel(e,rows){
     <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
     ${instruments(filings,markets)}
     ${worksTable(filings,markets)}
-    ${claimsTable(filings,markets)}
+    ${claimsTable(filings,markets,fmt)}
     ${comparison(filings,markets,e.day)}
     <p id="noFilings" class="blank" hidden data-message="${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}">${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
     <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to 28 trading days, seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>

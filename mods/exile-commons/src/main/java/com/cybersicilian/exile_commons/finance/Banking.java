@@ -99,6 +99,7 @@ final class Banking {
         if(d.kind()==Kind.BOND) {
             Firm firm=b.firms.get(Integer.parseInt(d.writer().substring(1)));
             if(firm.failed || firm.missed>0 || firm.lastRun<0) return false;
+            if(cushion(bank)>=40 && LabourMarket.unstaffed(b,firm)) return false;
             long capital=max(0,b.cash(firm.key())+firm.earnings()-due(b,firm.key()));
             if(firm.kind==Trade.TRADER && b.perils.active(b.day,Perils.Cause.FREIGHT)) capital/=2;
             return d.face()<=capital*(100-cushion(bank))/100;

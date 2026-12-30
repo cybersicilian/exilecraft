@@ -1,0 +1,62 @@
+// Local dated evidence is shared by the claims register and matched returns.
+// Only the counter that filed the event can supply it. No resident IDs enter either view.
+const titleReport=["Title register","Public credit paused for seven days"];
+const risks={
+  WILDFIRE:["Wildfire"],FLOOD:["Flood"],TORNADO:["Tornado"],SACK:["Sacking"],
+  WAR:["War Declared",...titleReport],CONTEST:["Contested Succession",...titleReport],
+  REVOLT:["Revolt",...titleReport],PARTITION:["Title Divided",...titleReport],
+  PLAGUE:["Plague","Fall of town","Hazard pay for returning workers"],
+  BEAST:["Beast Raid","Town watch","Higher expedition risk for seven days. “Please retain the tooth as proof of service.”"],
+  LEAN:["Lean Season","Crop calendar","Shops can hedge produce costs before stocks run low."],
+  BASKET:["Food Price Surge","Market board","A basket of grain, produce and a prepared meal costs at least 25% more than a week ago. Banks cut new loan limits for three days. “Bread has outbid the smith.”"],
+  GRAIN:["Grain Shortfall","Weighhouse","Recorded output fell by at least half in a day. Expedition crews can buy ahead. “Or hire smaller heroes.”"],
+  CROP:["Produce Shortfall","Weighhouse","Recorded output fell by at least half in a day. Shops can hedge their costs."],
+  WRECK:["Shipwreck","Port invoices","Cash invoices only. “The manifest floated. The merchandise declined.”"],
+  LABOUR:["Labour Shortage","Hiring hall","Cautious banks pause new unsecured loans to idle firms for up to three days. “Our estimate of hands included the ones holding the ledger.”"],
+  FREIGHT:["Cargo Shortfall","Delivery receipts","Banks halve the capital they count for unsecured trader loans for seven days."],
+  MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]
+};
+export function validLoss(a,day,row,integer){
+  if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
+     !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
+  if(a.cause==="LABOUR")return a.lost>0&&a.lost<=63&&a.paid===0;
+  if(a.cause==="FREIGHT")return a.lost>0&&a.paid===0;
+  return ["FLOOD","WILDFIRE","TORNADO","WRECK"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
+}
+function measured(cause,lost,fmt){
+  if(cause==="LABOUR")return fmt(lost)+(lost===1?" shift":" shifts")+" unfilled";
+  if(cause==="FREIGHT")return fmt(lost)+" units short";
+  if(cause==="WRECK")return fmt(lost)+" beads";
+  return fmt(lost)+" units";
+}
+export function period(events,market,day,rank,fmt){
+  return `<div hidden role="row" id="reports-${rank}" class="interval"><div role="cell" aria-colspan="5">
+    <b>${market} · Days ${fmt(day-6)}–${fmt(day)}</b>
+    <small>Recent local filings during this return period. Price effects are unknown.</small>
+    <ol>${events.map(({cause,day,lost,paid})=>{
+      const [title,source]=risks[cause];
+      const amount=lost?` · ${measured(cause,lost,fmt)}`:"";
+      const cover=paid?` · ${fmt(paid)} beads paid`:"";
+      return `<li><b>Day ${fmt(day)}</b> · ${title}${amount}${cover}<small>${source||"Relief ledger"}</small></li>`;
+    }).join("")}</ol>
+    <a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a>
+  </div></div>`;
+}
+export function claimsTable(filings,markets,fmt){
+  const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
+  items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
+  return `<div id="claimsList" role="table" aria-label="Risks and Claims" hidden>
+    <div role="row" class="project headers">${["Event / Market","Day","Source","Impact","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    ${items.map(({day,market,cause,lost,paid})=>{
+      const [label,office,note]=risks[cause];
+      const marine=cause==="WRECK",freight=cause==="FREIGHT",excluded=cause==="SACK"||freight,source=office||"Relief ledger";
+      const status=note||(excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed");
+      return `<div class="project" role="row" data-claim="1" data-market="${market}">
+       <span role="cell"><b>${label}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
+       <span role="cell"><i>Day</i>${fmt(day)}</span>
+       <span role="cell"><i>Source</i>${source}</span>
+       <span role="cell"><i>Impact</i>${!lost&&office&&!marine?"—":measured(cause,lost,fmt)}</span>
+       <span role="cell"><i>Paid</i>${marine?fmt(paid)+" beads":office&&!freight?"—":freight?"Excluded from stores":excluded?"Excluded":fmt(paid)+" beads"}</span>
+      </div>`;
+    }).join("")}</div>`;
+}

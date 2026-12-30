@@ -261,6 +261,8 @@ def filings(town, day, goods):
             return False
         if cause in ('FLOOD','TORNADO','WILDFIRE','WRECK'):
             return True
+        if cause == 'LABOUR':
+            return paid == 0 and 1 <= lost <= 63
         if cause == 'FREIGHT':
             return paid == 0 and lost > 0
         return paid == 0 and (cause == 'SACK' or (cause in ('CONTEST','WAR','PLAGUE','REVOLT','PARTITION','BEAST','LEAN','MILL','CROP','GRAIN','BASKET') and lost == 0))

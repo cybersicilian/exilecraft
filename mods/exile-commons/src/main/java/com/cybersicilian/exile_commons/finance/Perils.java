@@ -10,7 +10,7 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET, WRECK;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET, WRECK, LABOUR;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid) {}
@@ -84,7 +84,7 @@ public final class Perils {
     }
     public static boolean record(Exchange b,Cause cause,long day,long lost) {
         Perils r=b.perils;
-        if((cause==Cause.FREIGHT?lost<1:!cause.covered() && cause!=Cause.SACK && cause!=Cause.WRECK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
+        if((cause==Cause.LABOUR?lost<1 || lost>63:cause==Cause.FREIGHT?lost<1:!cause.covered() && cause!=Cause.SACK && cause!=Cause.WRECK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
         long before=b.census(),paid=0;
         if((cause.covered() || cause==Cause.WRECK) && lost>0) for(Deal d:List.copyOf(b.deals.values())) {
             if(d.kind()!=Kind.CALAMITY || !d.asset().equals(cause==Cause.WRECK?CARGO:CASH) ||

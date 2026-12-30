@@ -140,12 +140,14 @@ public final class MarketDay {
             Banking.lend(b);
             Associations.charter(b,this,candidates);
             employers.sort(Comparator.comparingLong((Firm f)->f.lastRun).thenComparingInt(f->f.id));
-            for(Firm f:employers) {
-                if(candidates.isEmpty()) break;
-                Resident worker=worker(f,candidates);
-                operate(f,worker,c,hazards);
-                if(f.lastRun==b.day) candidates.remove(worker);
+            List<Firm> pending=new ArrayList<>(employers);
+            while(!pending.isEmpty() && !candidates.isEmpty()) {
+                var offer=LabourMarket.next(b,this,c,pending,candidates);
+                pending.remove(offer.firm());
+                operate(offer.firm(),offer.worker(),c,hazards,offer.premium());
+                if(offer.firm().lastRun==b.day) candidates.remove(offer.worker());
             }
+            LabourMarket.vacancies(b,this,c,pending);
             if(!shortage) RoomHire.close(b,this,employers,candidates);
         }
         if(local && !c.shut) b.estates.liquidateGoods(b,needed,lots);
@@ -298,20 +300,20 @@ public final class MarketDay {
 
     static Resident worker(Firm f,List<Resident> candidates) {
         return candidates.stream().max(Comparator.comparingInt((Resident p)->
-            Founders.skill(f.kind,p.trade())+(p.id().equals(f.clerk)?3:0))
+            LabourMarket.skill(f,p))
             .thenComparingLong(p->-clamp(p.wage(),1,10))).orElseThrow();
     }
     long wage(Firm f,Resident worker) {
         boolean hazard=b.perils.active(b.day,Perils.Cause.PLAGUE) || f.kind==Trade.VENTURE && b.perils.unrest(b.day);
         return clamp(worker.wage,1,10)+(hazard?2:0);
     }
-    private void operate(Firm f,Resident worker,Conditions c,Underwriting.Hazards hazards) {
+    private void operate(Firm f,Resident worker,Conditions c,Underwriting.Hazards hazards,long premium) {
         String who=f.key();
         if(c.shut || !worker.fed || shortage && f.kind==Trade.VENTURE) return;
         String input=InstitutionalOrders.input(f.kind);
         String output=Founders.output(f.kind);
         if(!b.quotes.containsKey(output)||!b.quotes.containsKey(input)) return;
-        long cost=lots.ask(input),wage=wage(f,worker);
+        long cost=lots.ask(input),wage=wage(f,worker)+premium;
         long toll=f.kind==Trade.VENTURE?2:1;
         if(f.kind==Trade.VENTURE && CorporateControl.resident(b,f) && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
@@ -339,7 +341,8 @@ public final class MarketDay {
             Firm desk=Banking.counter(b,who);
             b.pay(who,desk.key(),toll*count);
             income(b,desk.key(),toll*count);
-            b.entry(who,"Shift · "+wage*count+" wages · "+purchase.value()+" supplies · "+toll*count+
+            b.entry(who,"Shift · "+wage*count+" wages"+(premium==0?"":" including "+premium*count+" hiring premium")+
+                " · "+purchase.value()+" supplies · "+toll*count+
                 " clearing at desk #"+desk.id);
             f.wages+=wage*count; f.inputs+=purchase.value(); f.fees+=toll*count;
             f.clerk=worker.id; f.lastRun=b.day;

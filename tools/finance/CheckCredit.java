@@ -6,7 +6,7 @@ import static com.cybersicilian.exile_commons.finance.Contracts.*;
 
 /** Same residents, demand, collateral and money supply. Only the lender's mandate changes. */
 public final class CheckCredit {
-    private static Firm start(Exchange b,String director,Trade trade,int price) {
+    static Firm start(Exchange b,String director,Trade trade,int price) {
         b.change(director,CASH,2L*price+1);
         return b.firm(b.found(director,trade,price));
     }

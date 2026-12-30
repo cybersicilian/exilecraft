@@ -14,6 +14,19 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.LABOUR){
+      await p.locator("[name=book]").selectOption("Claims");
+      const row=p.locator("#claimsList [data-claim]:visible");
+      assert.equal(await row.count(),1);
+      const text=await row.innerText();
+      assert(text.includes("Labour Shortage")&&text.includes("Hiring hall")&&text.includes("1 shift unfilled"));
+      assert(!text.includes("beads")&&!text.includes("n-hand"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(out)await p.screenshot({path:out+"/labour-"+width+".png",fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.WEEK){
       const book=p.locator('[name=book]');
       await book.selectOption('Compare');
@@ -213,7 +226,7 @@ try {
       continue;
     }
     if(process.env.CIRCLE){
-      await p.locator('[name=q]').fill("Last Penny");
+      await p.locator('[name=q]').fill("Last Garnet");
       const bank=p.locator('#filings details:visible');
       assert.equal(await bank.count(),1);
       await bank.locator("summary").click();

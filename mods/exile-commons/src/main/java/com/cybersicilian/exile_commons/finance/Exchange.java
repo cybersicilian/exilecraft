@@ -22,6 +22,8 @@ public final class Exchange {
         Associations.Charter association;
         String director, clerk;
         long probate, proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        // Null on older registers and until the first measured vacancy.
+        Long vacancy;
         Underwriting.Evidence evidence;
         Improvements.Order work;
         RoomHire.Mandate hire;
@@ -471,7 +473,9 @@ public final class Exchange {
         return switch(a[0]) {
             case "buy" -> "Up to "+multiplyExact(number(a[2]),number(a[3]))+" beads committed. Unfilled bids lock cash. Shares can lose all value.";
             case "sell" -> "Up to "+a[2]+" shares leave your free register. Unfilled lots stay locked until cancelled or expired.";
-            case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+DISCLOSURE;
+            case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+
+                (InstitutionalOrders.input(Trade.valueOf(a[1].toUpperCase(Locale.ROOT))).isEmpty()?"":
+                    "Competing shifts may pay up to two extra beads per lot. ")+DISCLOSURE;
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
                 if(Salvage.ore(d)) yield Salvage.terms(d.face(),d.fee());

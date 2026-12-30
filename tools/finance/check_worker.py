@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -140,7 +140,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN=''))
         if circles:
             report["day"]=11
-            names={"FAMILY":"Family Bank","GUILD":"Craft Mutual","ORDER":"Order of the Last Penny"}
+            names={"FAMILY":"Family Bank","GUILD":"Craft Mutual","ORDER":"Order of the Last Garnet"}
             assert len(circles)==len(names)
             for source in circles:
                 e=project(dict(day=11,towns=[dict(town,filings=source)]),report,{})
@@ -187,6 +187,22 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if labour:
+            report["day"]=11
+            register=dict(town,filings=labour)
+            e=project(dict(day=11,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==4 and put(entries)==204
+            vacancy=entries[0]["incidents"][0]
+            assert vacancy==dict(cause="LABOUR",day=11,lost=1,paid=0)
+            assert entries[2]["wages"]==4 and entries[2]["debt"]==7
+            assert not any(k in json.dumps(e) for k in ("n-hand","n-baker","n-maker","hidden"))
+            for altered in (dict(paid=1),dict(lost=0),dict(lost=64),dict(lost=True),dict(worker="private")):
+                assert put([entries[0]|dict(incidents=[vacancy|altered])])==400
+            assert put(entries)==204
+            print("PASS lender-funded contested shift, one idle employer, no invented claim or worker identity",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,LABOUR="1"))
         if week:
             report["day"]=8
             register=dict(town,filings=week)
@@ -422,4 +438,5 @@ if __name__ == '__main__':
               next((json.loads(line[8:]) for line in lines if line.startswith("HISTORY ")), None),
               next((json.loads(line[8:]) for line in lines if line.startswith("PROBATE ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("MARINE ")), None),
-              next((json.loads(line[5:]) for line in lines if line.startswith("WEEK ")), None))
+              next((json.loads(line[5:]) for line in lines if line.startswith("WEEK ")), None),
+              next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None))

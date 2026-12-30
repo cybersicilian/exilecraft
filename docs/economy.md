@@ -622,7 +622,7 @@ House Equity itself holds cash and shares. A bank it controls can accept deposit
 
 **Share Returns.** Open Portfolio → Returns for a private breakdown by share class. Details shows what you paid, what you actually received after commission, dividends and how much of your free stock current bids would buy. The last trade can estimate the value of open shares for two days. An empty book offers no proceeds even when a recent trade suggests a fortune. The Hoard calls this distinction “the difference between an estate and a eulogy.” A closed charter has no remaining equity. Unmatched holdings, including inherited stock without a purchase record, have no calculated return.
 
-**Joint Foundations.** When an application goes unfunded, a merchant and spouse can start a family bank. Two respected workers in the same craft can back a mutual for private loans. Two clerics in a town with a place of worship can establish the Order of the Last Penny, which lends to treasuries. The poor inherit the earth. The Order retains the mineral rights.
+**Joint Foundations.** When an application goes unfunded, a merchant and spouse can start a family bank. Two respected workers in the same craft can back a mutual for private loans. Two clerics in a town with a place of worship can establish the Order of the Last Garnet, which lends to treasuries. The poor inherit the earth. The Order retains the mineral rights.
 
 The lead pays seventeen beads for two voting shares and the filing fee. The second subscriber pays eight for one share. Both need enough to keep their households fed. The register records the charter, the shares and each loan separately. The shares can change hands and pass to heirs. Membership in a player house confers no title.
 
@@ -693,6 +693,8 @@ Resolve a restless dead quest while carrying the writ. Lay the dead to rest or c
 Open **7d** in Stocks or **Basis** in Portfolio → Returns to see the two closes, dividends and local reports filed between the closes. In the Explorer, expand **Reports** beside the return. A warehouse clerk can swear to the missing barrels. The clerk cannot swear why someone sold the mill.
 
 **Trading History.** Stocks shows up to 16 closes per share class. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
+
+**Hiring Hall.** When funded shifts outnumber available hands, a charter can offer up to two extra beads per lot. It needs supplies, an affordable wage and a local customer. The worker keeps the premium. A worker already on duty cannot work the shift. An idle employer can lose access to cautious banks’ unsecured credit until it resumes work or three days pass. Find unfilled shifts under **Risks and Claims**.
 
 **Daily Settlement.** A running world closes the books even when players are away. A local checkpoint can delay the next close. During a calendar jump Commons processes up to the last seven days in order. Older dates receive no extra labour or freight. A bond can still fall due across a skipped date. The current thunderstorm applies only to the current day.
 
