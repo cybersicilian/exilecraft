@@ -1088,24 +1088,24 @@
   "how": "Hold a brush in either hand when breaking a suspicious block. You still recover its find."
  },
  "disguise.costume_change": {
-  "needs": "two mob heads",
-  "how": "Swap heads mid-fight."
+  "needs": "a mob head worn and a different one in hand",
+  "how": "Use a different head in your hand. Matching pursuers within 16 blocks lose you for three seconds. Wait ten seconds between escapes."
  },
  "disguise.identity_crisis": {
   "needs": "a mob head worn",
-  "how": "Works by itself: a mob that sees through your disguise stands confused for five seconds."
+  "how": "The first time a matching mob spots you in that head, it loses five seconds. Use the opening to escape."
  },
  "disguise.in_character": {
-  "needs": "a mob head worn",
-  "how": "Crouch while wearing a mob's head to make its sound."
+  "needs": "a zombie, skeleton, wither skeleton, creeper, piglin or dragon head worn",
+  "how": "Crouch to call. Matching mobs within 16 blocks light up for you. Wait six seconds before calling again."
  },
  "disguise.siren_call": {
   "needs": "a mob head worn",
-  "how": "Alt + Use · Call matching mobs to the spot in view."
+  "how": "Alt + Use · Call matching idle mobs within 20 blocks to open ground in view."
  },
  "disguise.turncoat": {
   "needs": "a mob head worn",
-  "how": "Strike from disguise; the blow is blamed on the nearest mob and they turn on each other."
+  "how": "In a matching head, land the first melee hit near a second hostile within ten blocks. The two turn on each other."
  },
  "dodging.bullet_time": {
   "needs": "",
@@ -5837,12 +5837,12 @@
   "how": "Alt + Use · Sift one gravel into flint."
  },
  "disguise.mirror_check": {
-  "needs": "water or mirror",
-  "how": "Alt + Use · Check the current disguise."
+  "needs": "still water or a mirror",
+  "how": "Alt + Use · With a head worn, count calm matches, total matches and pursuers within 16 blocks. Otherwise check whether your face is covered."
  },
  "disguise.walk_the_walk": {
-  "needs": "",
-  "how": "Walk, never run, among the head's mobs."
+  "needs": "a mob head worn",
+  "how": "Walk on foot in a matching head. Sprinting, jumping or striking one gives you away."
  },
  "dyeing.swatch": {
   "needs": "a dye and off-hand paper or dyeable gear",

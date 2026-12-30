@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.accessory.ArmorSlots;
+import com.cybersicilian.exile_core.character.BareBody;
 import com.cybersicilian.exile_core.character.Characters;
 import java.util.Comparator;
 import java.util.Map;
@@ -12,9 +14,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -60,6 +65,52 @@ public final class Disguises {
                 || p instanceof ServerPlayer player && FieldSociety.masked(player);
     }
 
+    /** Disguises cannot pacify bosses or commandeer somebody's tamed animal. */
+    private static boolean wild(Mob m) {
+        return m.isAlive() && !m.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)
+                && !(m instanceof OwnableEntity pet && pet.getOwnerUUID() != null);
+    }
+
+    static boolean passes(ServerPlayer p, Mob m) {
+        if (!wild(m) || !matches(p.getItemBySlot(EquipmentSlot.HEAD),m) || m.getLastHurtByMob() == p) return false;
+        if (active(p,"costumeChange") && has(p,OddJobsWaveSixPerks.COSTUME_CHANGE)
+                && state(p).getString("costumeHead").equals(name(p.getItemBySlot(EquipmentSlot.HEAD)))) return true;
+        return has(p,"disguise.walk_the_walk") && !p.isSprinting() && !p.isPassenger() && p.onGround()
+                && p.getDeltaMovement().horizontalDistanceSqr() < .04;
+    }
+
+    /** The same head-slot restrictions as BodySlots. A real switch buys time to break sight. */
+    static boolean canSwap(ServerPlayer p, ItemStack held) {
+        ItemStack old = p.getItemBySlot(EquipmentSlot.HEAD);
+        return head(old) && !old.is(held.getItem()) && head(held) && ArmorSlots.accepts(held)
+                && held.canEquip(EquipmentSlot.HEAD,p) && !BareBody.refuses(p,EquipmentSlot.HEAD)
+                && (p.isCreative() || !EnchantmentHelper.has(old,EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE));
+    }
+
+    static void change(ServerPlayer p) {
+        ItemStack head = p.getItemBySlot(EquipmentSlot.HEAD);
+        var pursuers = near(p,Mob.class,16).stream()
+                .filter(m -> m.getTarget()==p && wild(m) && matches(head,m)).toList();
+        if (pursuers.isEmpty() || !ready(p,"costumeReuse",200)) return;
+        state(p).putString("costumeHead",name(head));
+        start(p,"costumeChange",60);
+        for (Mob m : pursuers) {
+            if (m.getLastHurtByMob()==p) m.setLastHurtByMob(null);
+            m.setTarget(null);
+            if (m.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET)
+                    && m.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).orElse(null)==p)
+                m.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+            m.getNavigation().stop();
+        }
+    }
+
+    static java.util.List<Mob> answers(ServerPlayer p) {
+        if (!active(p,"disguiseEcho") || !has(p,StealthPerks.IN_CHARACTER)) return java.util.List.of();
+        ItemStack head = p.getItemBySlot(EquipmentSlot.HEAD);
+        if (!name(head).equals(state(p).getString("echoHead"))) return java.util.List.of();
+        return near(p,Mob.class,16).stream().filter(m -> matches(head,m)).toList();
+    }
+
     static boolean mirror(PerkAction c) {
         if (c.at(".*mirror")) return true;
         if (!(c.p.pick(Math.min(5, c.p.blockInteractionRange()), 1, true) instanceof BlockHitResult hit)
@@ -86,11 +137,13 @@ public final class Disguises {
         var head = c.p.getItemBySlot(EquipmentSlot.HEAD);
         if (!head(head) || !c.block) return false;
         var at = c.b.relative(c.face);
-        if (!c.l.hasChunkAt(at)) return false;
+        if (!c.l.hasChunkAt(at) || !c.l.isEmptyBlock(at) || !c.l.getBlockState(at.below())
+                .isFaceSturdy(c.l,at.below(),net.minecraft.core.Direction.UP)) return false;
         boolean called = false;
         for (var m : near(c.p, Mob.class, 20)) {
-            if (m.isAlive() && matches(head, m) && !(m instanceof OwnableEntity pet && pet.getOwnerUUID() != null))
-                called |= m.getNavigation().moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 1.15);
+            if (!wild(m) || m.getTarget()!=null || !matches(head,m)) continue;
+            var path = m.getNavigation().createPath(at,0);
+            if (path != null && path.canReach()) called |= m.getNavigation().moveTo(path,1.15);
         }
         if (called) sound(c.p, SoundEvents.NOTE_BLOCK_CHIME.value(), .85f);
         return called;
@@ -103,11 +156,12 @@ public final class Disguises {
 
     static boolean first(ServerPlayer p, Mob victim) {
         var stack = p.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head(stack) || spent.putIfAbsent(p, true) != null) return false;
+        if (!wild(victim) || !(victim instanceof Enemy) || victim.isAlliedTo(p)
+                || !matches(stack,victim) || spent.putIfAbsent(p, true) != null) return false;
         var other = p.level().getEntitiesOfClass(Mob.class, victim.getBoundingBox().inflate(10),
-                m -> m != victim && m.isAlive() && m.canAttack(victim) && victim.canAttack(m)
-                        && !m.isAlliedTo(p) && !SentinelPerks.ally(p, m)
-                        && !(m instanceof OwnableEntity pet && pet.getOwnerUUID() != null))
+                m -> m != victim && m instanceof Enemy && wild(m) && !m.isAlliedTo(p) && !victim.isAlliedTo(m)
+                        && victim.distanceToSqr(m)<=100 && victim.hasLineOfSight(m)
+                        && m.canAttack(victim) && victim.canAttack(m))
                 .stream().min(Comparator.comparingDouble(m -> victim.distanceToSqr(m))).orElse(null);
         if (other == null) return false;
         victim.setLastHurtByMob(other);
@@ -119,10 +173,10 @@ public final class Disguises {
 
     static boolean discover(Mob m, ServerPlayer p) {
         var stack = p.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head(stack) || m.getTarget() == p || !m.hasLineOfSight(p)) return false;
+        if (!wild(m) || !matches(stack,m) || m.getTarget() == p || !m.hasLineOfSight(p)) return false;
         var known = seen.get(m);
-        if (known != null && known.player.equals(p.getUUID()) && known.head.equals(name(stack))) return false;
-        seen.put(m, new Discovery(p.getUUID(), name(stack), p.level().getGameTime() + 100));
+        if (known != null && known.player.equals(Characters.id(p)) && known.head.equals(name(stack))) return false;
+        seen.put(m, new Discovery(Characters.id(p), name(stack), p.level().getGameTime() + 100));
         m.getNavigation().stop();
         m.setDeltaMovement(0, m.getDeltaMovement().y, 0);
         m.setXxa(0);

@@ -949,8 +949,8 @@
   },
   "disguise": {
     "method_actor": [
-      {"id": "mirror_check", "name": "Mirror Check", "text": "look in a mirror or still water to see how well your disguise sits"},
-      {"id": "walk_the_walk", "name": "Walk the Walk", "text": "move at the mob's own gait and its kind does not turn to look"},
+      {"id": "mirror_check", "name": "Mirror Check", "text": "check how many nearby foes match your disguise and how many are hunting you"},
+      {"id": "walk_the_walk", "name": "Walk the Walk", "text": "walk among creatures matching your head without drawing their attacks"},
       "in_character", "siren_call", "turncoat", "costume_change", "identity_crisis"
     ]
   },

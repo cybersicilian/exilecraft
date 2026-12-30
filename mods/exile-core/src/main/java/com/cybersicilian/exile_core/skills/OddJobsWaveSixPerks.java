@@ -281,10 +281,11 @@ public final class OddJobsWaveSixPerks {
         ItemStack held = p.getMainHandItem();
 
         // Disguise: Costume Change — swap a disguise head from hand straight onto head slot mid-fight
-        if (isDisguiseHead(held) && ExileSkills.has(p, COSTUME_CHANGE)) {
+        if (Disguises.canSwap(p,held) && ExileSkills.has(p, COSTUME_CHANGE)) {
             ItemStack oldHead = p.getItemBySlot(EquipmentSlot.HEAD).copy();
             p.setItemSlot(EquipmentSlot.HEAD, held.copyWithCount(1));
             held.shrink(1);
+            Disguises.change(p);
             if (!oldHead.isEmpty() && !p.getInventory().add(oldHead)) p.drop(oldHead, false);
             level.playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.PLAYERS, 0.8f, 1.15f);
             Cue.done(level, p.blockPosition());
@@ -305,7 +306,7 @@ public final class OddJobsWaveSixPerks {
         if (event.getSource().getEntity() instanceof ServerPlayer attacker && attacker != victim)
             CampSkills.reveal(attacker);
         if (event.getSource().getEntity() instanceof ServerPlayer p && NicheActs.real(p)
-                && victim instanceof Mob mob && ExileSkills.has(p, TURNCOAT) && Disguises.first(p, mob)) {
+                && event.getSource().getDirectEntity() == p && victim instanceof Mob mob && ExileSkills.has(p, TURNCOAT) && Disguises.first(p, mob)) {
             Cue.done(level, mob.blockPosition());
             ExileXp.awardFirst(p, Skill.named("disguise"), 5.0, "turncoat");
         }

@@ -108,9 +108,9 @@ public final class FieldSociety {
                 c -> c.ally(), c -> { state(c.target).putUUID("watchFor",c.p.getUUID()); start(c.target,"corner",1200); return true; });
         add("criminal.alibi", "tavern witness", "Establish your alibi here.",
                 c -> speaker(c), FieldNews::alibi);
-        add("disguise.mirror_check", "water or mirror", "Check the current disguise.",
+        add("disguise.mirror_check", "still water or a mirror", "With a head worn, count calm matches, total matches and pursuers within 16 blocks. Otherwise check whether your face is covered.",
                 Disguises::mirror, Disguises::reflect);
-        add("disguise.siren_call", "a mob head worn", "Call matching mobs to the spot in view.",
+        add("disguise.siren_call", "a mob head worn", "Call matching idle mobs within 20 blocks to open ground in view.",
                 c -> c.block && Disguises.head(c.p.getItemBySlot(EquipmentSlot.HEAD)), Disguises::call);
         add("doing_time.tally_marks", "a cell wall", "Count the time remaining.",
                 c -> c.block && host!=null && host.cellWall(c.p,c.b), c -> talk(c,"sentence"));
@@ -316,8 +316,7 @@ public final class FieldSociety {
     }
     static void target(LivingChangeTargetEvent e) {
         if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
-        if(m instanceof Piglin && active(p,"truce") || has(p,"disguise.walk_the_walk") && Disguises.matches(p.getItemBySlot(EquipmentSlot.HEAD), m)
-                && p.getDeltaMovement().horizontalDistanceSqr()<.04) e.setNewAboutToBeSetTarget(null);
+        if(m instanceof Piglin && active(p,"truce") || Disguises.passes(p,m)) e.setNewAboutToBeSetTarget(null);
     }
     static void breakPot(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
         if(e.getPlayer() instanceof ServerPlayer p && has(p,"intimidation.break_something") && name(e.getState()).contains("pot"))
