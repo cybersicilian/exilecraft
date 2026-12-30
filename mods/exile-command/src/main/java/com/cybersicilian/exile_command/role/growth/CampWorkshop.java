@@ -43,6 +43,22 @@ final class CampWorkshop {
 
     private long have(String key) { return CampNeeds.count(stock, key); }
 
+    /** Hold the next set of lashings and a handle back from doors and bedding. This is only a
+     * budgeting view. The actual stock is debited at pickup and a second worker cannot spend it. */
+    Map<ResourceLocation, Long> forFittings(CampNeeds needs) {
+        if (!needs.tools()) return stock;
+        var spare = new java.util.HashMap<>(stock);
+        reserve(spare, CampNeeds.CORD, 2);
+        reserve(spare, CampNeeds.FIBRE, Math.max(0, 2 - have(CampNeeds.CORD)) * 3);
+        reserve(spare, STICK, 2);
+        reserve(spare, log, 1);
+        return Map.copyOf(spare);
+    }
+
+    private static void reserve(Map<ResourceLocation, Long> stock, String key, long count) {
+        stock.computeIfPresent(ResourceLocation.parse(key), (id, n) -> n <= count ? null : n - count);
+    }
+
     /** Allow only the short shelter chain. Use the pack's own stations and grid routes whenever immediately payable. */
     Optional<Recipe> route(String id, Optional<Recipe> grid) {
         if (grid.isPresent() && BuildCrafts.payable(grid.get(), stock)) return grid;

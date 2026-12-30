@@ -65,7 +65,10 @@ public final class RoleGoal extends Goal {
     }
 
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
+        if (event.getLevel().isClientSide()) return;
+        if (event.loadedFromDisk() && event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity item)
+            WorkLoad.restoreReservation(item);
+        if (!(event.getEntity() instanceof PathfinderMob m)) return;
         boolean restore = event.loadedFromDisk() && WorkLoad.recorded(m);
         if (!restore && !Roles.unit(m) && Roles.hint(m) == null) return;
         attach(m);

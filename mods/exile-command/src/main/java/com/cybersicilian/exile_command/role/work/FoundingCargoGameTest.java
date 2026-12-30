@@ -76,6 +76,27 @@ public final class FoundingCargoGameTest {
         }
     }
 
+    /** Exercise the worker strokes in reach, then check the dirt stayed in the world as a real load. */
+    public static void prepareYard(GameTestHelper h, com.cybersicilian.exile_command.compat.CommonsRoles.Home home,
+                                   BlockPos stand) {
+        var worker = h.spawn(EntityType.COW, stand);
+        worker.setNoAi(true);
+        var work = new YardWork(worker);
+        try {
+            h.assertTrue(work.start(home), "no yard work");
+            for (int i = 0; i < 45 && work.tick(); i++) {
+                h.assertTrue(worker.getMainHandItem().isEmpty(), "received a free tool");
+            }
+            h.assertTrue(work.finished() == 3, "expected three strokes, saw " + work.finished());
+            var dirt = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    worker.getBoundingBox().inflate(4), e -> e.getItem().is(Items.DIRT) && WorkLoad.belongsTo(e, home.town()));
+            h.assertTrue(dirt.stream().mapToInt(e -> e.getItem().getCount()).sum() == 1, "lost or duplicated dirt");
+        } finally {
+            work.stop();
+            worker.discard();
+        }
+    }
+
     /** An interrupted miner may leave a rare cutting blank at dusk. The next shift must return it exactly once. */
     @GameTest(template = "field", batch = "pioneer_cargo")
     public static void anInterruptedLoadReturnsToPublicStock(GameTestHelper h) {
@@ -94,7 +115,24 @@ public final class FoundingCargoGameTest {
         var loads = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                 worker.getBoundingBox().inflate(2), e -> e.getItem().is(item) && e.getPersistentData().hasUUID(WorkLoad.TOWN));
         h.assertTrue(loads.size() == 1 && loads.getFirst().lifespan >= 24000, "dusk load will disappear before relief");
-        var drop = loads.getFirst();
+        var original = loads.getFirst();
+        h.assertTrue(WorkLoad.belongsTo(original, home.town()), "town drop may merge into a player's stack");
+        var privateDrop = new ItemEntity(level, worker.getX(), worker.getY(), worker.getZ(), new ItemStack(item, 3));
+        privateDrop.setNoPickUpDelay();
+        privateDrop.setOnGround(true);
+        h.assertTrue(level.addFreshEntity(privateDrop), "private control");
+        WorkLoad.restoreReservation(privateDrop);
+        // Round-trip a town drop with only the town marker, as saved before pickup reservations.
+        var saved = original.saveWithoutId(new CompoundTag());
+        saved.remove("Owner");
+        saved.remove("UUID");
+        original.discard();
+        var drop = new ItemEntity(EntityType.ITEM, level);
+        drop.load(saved);
+        RoleGoal.onJoin(new EntityJoinLevelEvent(drop, level, true));
+        h.assertTrue(drop.lifespan == original.lifespan && WorkLoad.belongsTo(drop, home.town())
+                && !WorkLoad.belongsTo(drop, UUID.randomUUID()), "lost or transferred a saved reservation");
+        h.assertTrue(level.addFreshEntity(drop), "cargo rejoin");
         drop.setNoPickUpDelay();
         drop.setOnGround(true);
         var relief = new Hauler(worker);
@@ -108,6 +146,9 @@ public final class FoundingCargoGameTest {
                 && !WorkLoad.recorded(worker), "the next shift did not store exactly one cutting blank");
         h.assertTrue(CoreStores.takePublic(level, home.hall(), 8, s -> s.is(item), 2, false).getCount() == 1,
                 "a second blank appeared");
+        h.assertTrue(privateDrop.isAlive() && privateDrop.getItem().getCount() == 3 && privateDrop.getTarget() == null,
+                "a private stack changed");
+        privateDrop.discard();
         h.succeed();
     }
 

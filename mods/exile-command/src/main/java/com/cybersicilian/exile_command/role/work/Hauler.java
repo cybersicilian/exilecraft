@@ -124,6 +124,7 @@ public final class Hauler extends Work {
         }
         Optional<ItemEntity> nearest = level.getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(RANGE),
                         e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !taken(e, null)
+                                && e.getTarget() == null && !e.getPersistentData().hasUUID(WorkLoad.TOWN)
                                 && !e.getPersistentData().getBoolean(UNSTORED) && inTown(level, e.blockPosition()))
                 .stream().min(Comparator.comparingDouble(mob::distanceToSqr));
         if (nearest.isPresent()) {
@@ -229,6 +230,8 @@ public final class Hauler extends Work {
             case LOOSE -> {
                 if (target == null || !target.isAlive() || target.isRemoved()) return false;
                 if (!walk(target.blockPosition(), 1.6)) return !lost();
+                if (harvest == null && (target.getTarget() != null || target.getPersistentData().hasUUID(WorkLoad.TOWN)))
+                    return false;
                 if (harvest != null && (!WorkLoad.belongsTo(target, harvest.town())
                         || !fits(level, harvest, target.getItem()))) return false;
                 carried.add(target.getItem().copy());

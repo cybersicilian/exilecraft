@@ -24,6 +24,7 @@ public final class CrewWork extends Work {
     private final Mender build;
     private final Hauler haul;
     private final BenchCraft bench;
+    private final YardWork yard;
     private final Map<String, Long> next = new HashMap<>();
     private boolean woodFirst, gathered;
     private Work active;
@@ -38,6 +39,7 @@ public final class CrewWork extends Work {
         build = new Mender(mob, true, true);
         haul = new Hauler(mob);
         bench = new BenchCraft(mob);
+        yard = new YardWork(mob);
     }
 
     @Override
@@ -57,7 +59,20 @@ public final class CrewWork extends Work {
                 k -> Hand.count(supply.stock(), k), id -> GoalClaims.inTown(mob.getUUID(), id, key, now),
                 ThreadLocalRandom.current());
         var plan = CommonsRoles.plan(level, mob);
+        // A first bulk store is a prerequisite for field work. Do not scatter a second harvest
+        // while the only yard is still blocked, or force an officer's disabled Build order.
+        if (supply.camp().camp() && plan.allows(com.cybersicilian.exile.rules.work.job.WorkPlan.Work.BUILD)
+                && CommonsBuilding.allows(level, home.town(), Duty.BUILD) && yard.start(home)) {
+            assignment = Duty.BUILD;
+            goal = null;
+            active = yard;
+            return true;
+        }
+        boolean unserved = supply.camp().camp() && CrewDepot.yards(level, home).isEmpty()
+                && CrewDepot.route(level, home, new net.minecraft.world.item.ItemStack(
+                        net.minecraft.world.item.Items.COBBLESTONE)).isEmpty();
         for (Duty d : plan.shifts(WorkRota.order(supply.woodlot(), supply.quarry(), woodFirst))) {
+            if (unserved && (d == Duty.DIG || d == Duty.FELL || d == Duty.BUILD)) continue;
             if (!CommonsBuilding.allows(level, home.town(), d)) continue;
             goal = null;
             if (!d.task.isEmpty()) {

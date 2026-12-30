@@ -222,6 +222,13 @@ public final class DistrictHand extends Work {
             byHand = false;
             Optional<DistrictJob> found = crew.isPresent() && d.kind == DistrictKind.WOODLOT && !d.plantings().isEmpty()
                     ? Planting.next(level, d, crew.get(), mob.blockPosition()) : Optional.empty();
+            // A tool handle needs timber. Do not mow the entire woodlot for bedding before the
+            // first tree, or spend every new binding on hinges while the quarry waits for a pick.
+            if (found.isEmpty() && onRota && supply != null && d.kind == DistrictKind.WOODLOT
+                    && supply.camp().tools() && !supply.camp().knife() && supply.timber().held() == 0
+                    && supply.timber().gather()) {
+                found = Felling.next(level, d, tradeLevel, mob.blockPosition(), stores, supply.species());
+            }
             if (found.isEmpty() && onRota && supply != null && supply.camp().gather())
                 found = Windfall.next(level, d, mob.blockPosition(), supply.camp());
             boolean scout = onRota && supply != null && crew.isPresent() && d == mine.getLast();

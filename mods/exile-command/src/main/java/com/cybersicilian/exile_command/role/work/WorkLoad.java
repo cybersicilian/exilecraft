@@ -9,6 +9,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -19,9 +20,16 @@ public final class WorkLoad {
     private static final String KEY = "exile_command.work_load";
     static final String TOWN = "exile_command.cargo_town";
 
-    public static boolean belongsTo(net.minecraft.world.entity.item.ItemEntity item, UUID town) {
+    public static boolean belongsTo(ItemEntity item, UUID town) {
         var data = item.getPersistentData();
-        return data.hasUUID(TOWN) && town.equals(data.getUUID(TOWN));
+        return data.hasUUID(TOWN) && town.equals(data.getUUID(TOWN)) && town.equals(item.getTarget());
+    }
+
+    /** Vanilla merges identical stacks by pickup target, without considering persistent mod data.
+     * Restore that boundary for earlier saves, without renewing age or touching unmarked drops. */
+    public static void restoreReservation(ItemEntity item) {
+        var data = item.getPersistentData();
+        if (item.getTarget() == null && data.hasUUID(TOWN)) item.setTarget(data.getUUID(TOWN));
     }
 
     private WorkLoad() {}
@@ -50,6 +58,7 @@ public final class WorkLoad {
         var e = mob.spawnAtLocation(stack);
         if (e != null && town != null) {
             e.getPersistentData().putUUID(TOWN, town);
+            e.setTarget(town);
             // A shift ends 16,000 ticks before the next one. A 6,000-tick drop vanishes before relief arrives.
             // Keep a finite lifetime and leave ordinary pickups and player-dropped goods alone.
             e.lifespan = Math.max(e.lifespan, 30_000);

@@ -47,7 +47,7 @@ public final class Districts {
 
         public boolean productive() {
             return switch (kind) {
-                case WOODLOT, FIELD, MINE, ROAD, PASTURE, FISHERY, GARDEN, HUNTING_GROUND -> true;
+                case WOODLOT, FIELD, MINE, ROAD, PASTURE, FISHERY, GARDEN, HUNTING_GROUND, STOCKPILE -> true;
                 default -> false;
             };
         }

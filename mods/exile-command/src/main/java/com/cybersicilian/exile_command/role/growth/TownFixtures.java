@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.role.growth;
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.YardPlan;
 import com.cybersicilian.exile_command.compat.CommonsBuilding;
+import com.cybersicilian.exile_command.compat.CommonsRoles.Home;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import java.util.ArrayList;
@@ -93,7 +94,10 @@ public final class TownFixtures {
         // A long stockpile marking may serve several adjacent bays. Use it before spare unzoned ground.
         if (crowded) planned = layPlannedYard(level, t, town, ground, true);
         changed |= planned;
-        if (t.yard == null) {
+        // Never bypass a pioneer's marked site by dropping the first rope on unmarked land.
+        boolean marked = town.districts().largest(DistrictKind.STOCKPILE).isPresent()
+                && CommonsBuilding.directed(level, town.id());
+        if (t.yard == null && !marked) {
             int across = YARD_SIDE + 2; // the posts stand outside the ground
             Optional<BlockPos> at = spot(level, t, town, ground, across, 2, YARD_NEAR, YARD_FAR);
             if (at.isPresent() && CoreStores.ropeYard(level, at.get(), YARD_SIDE, YARD_HEIGHT)) {
@@ -131,25 +135,39 @@ public final class TownFixtures {
 
     private static boolean layPlannedYard(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town,
                                            TownPlan.Ground ground, boolean overflow) {
+        boolean pioneer = CommonsBuilding.pioneering(level, town.id());
+        Home home = new Home(town.id(), town.hall());
+        Optional<BlockPos> choice = plot(level, t, town, overflow, (x, z) -> {
+            // The fixture pass must not overwrite a last harvestable plant while a worker is walking.
+            if (pioneer) return YardSite.survey(level, home, ground, x, z, 0)
+                    .filter(site -> site.work().isEmpty()).map(YardSite::corner);
+            return flat(level, ground, x, z, YARD_SIDE + 2, 2)
+                    .filter(y -> Math.abs(y - town.hall().getY()) <= TownGrowth.STORES - 2)
+                    .map(y -> new BlockPos(x, y, z));
+        });
+        if (choice.isEmpty() || !CoreStores.ropeYard(level, choice.get(), YARD_SIDE, YARD_HEIGHT)) return false;
+        if (t.yard == null) t.yard = choice.get();
+        else t.yards.add(choice.get());
+        return true;
+    }
+
+    /** Survey work and the actual rope share every reservation and road check. */
+    static <T> Optional<T> plot(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, boolean overflow,
+                                java.util.function.BiFunction<Integer, Integer, Optional<T>> assess) {
         if (t.yards.size() >= YARD_LIMIT - 1 || town.districts().largest(DistrictKind.STOCKPILE).isEmpty()
-                || !CommonsBuilding.directed(level, town.id()) || !CommonsBuilding.active(level, town.id())) return false;
+                || !CommonsBuilding.directed(level, town.id()) || !CommonsBuilding.active(level, town.id())) return Optional.empty();
         int side = YARD_SIDE + 2;
         var hall = town.hall();
         var used = yardCenters(level, town.id()).stream().map(p -> new YardPlan.Point(p.getX(), p.getZ())).toList();
         List<Sites.Rect> reserved = new ArrayList<>(taken(t));
         for (var site : t.sites.values()) Sites.rect(site).ifPresent(reserved::add);
-        Optional<BlockPos> choice = YardPlan.choose(town.districts(), overflow ? List.of() : used, new YardPlan.Point(hall.getX(), hall.getZ()),
+        return YardPlan.choose(town.districts(), overflow ? List.of() : used, new YardPlan.Point(hall.getX(), hall.getZ()),
                 side, 48, (x, z) -> {
                     if (!town.contains(x, z) || !town.contains(x + side - 1, z + side - 1)) return Optional.empty();
                     Sites.Rect rect = new Sites.Rect(x, z, x + side, z + side);
                     if (reserved.stream().anyMatch(r -> r.overlaps(rect, 1))) return Optional.empty();
-                    return flat(level, ground, x, z, side, 2).filter(y -> Math.abs(y - hall.getY()) <= TownGrowth.STORES - 2)
-                            .map(y -> new BlockPos(x, y, z));
+                    return assess.apply(x, z);
                 });
-        if (choice.isEmpty() || !CoreStores.ropeYard(level, choice.get(), YARD_SIDE, YARD_HEIGHT)) return false;
-        if (t.yard == null) t.yard = choice.get();
-        else t.yards.add(choice.get());
-        return true;
     }
 
     /** The board's notes turned to the hall, so folk coming out of it read them (a board without a facing as it is). */

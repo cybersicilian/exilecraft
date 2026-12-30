@@ -182,6 +182,8 @@ public final class BuildCrafts {
                 HELD.put(who, new Held(town.id(), BuiltInRegistries.ITEM.getKey(b.item()).toString(), b.gave(), now + HOLD));
                 return task;
             }
+            stock = camp.forFittings(need);
+            camp = new CampWorkshop(stock);
         }
         Map<String, Integer> inFlight = new HashMap<>();
         for (Held held : HELD.values())

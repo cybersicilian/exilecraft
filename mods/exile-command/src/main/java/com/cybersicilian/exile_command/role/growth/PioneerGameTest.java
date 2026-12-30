@@ -86,6 +86,69 @@ public final class PioneerGameTest {
         });
     }
 
+    /** Recreate the first riverbank depot. Only this paint may be cleared, with no borrowed tool,
+     * no changes to any inventory and no manual ground edits between the work and the rope. */
+    @GameTest(template = "field", batch = "pioneer_yard", skyAccess = true)
+    public static void aPioneerCanOpenTheFirstMarkedYard(GameTestHelper h) {
+        if (!ModList.get().isLoaded("exile_tinkers")) { h.succeed(); return; }
+        prepare(h);
+        var scene = new PioneerGameTest(h);
+        try {
+            scene.firstYard();
+            h.succeed();
+        } finally {
+            scene.close();
+        }
+    }
+
+    private void firstYard() {
+        var s = town.settlement;
+        town.charteredBy = UUID.randomUUID();
+        h.assertTrue(s.crew.pioneer(s, UUID.randomUUID(), s.crew.revision()), "first order");
+        district(DistrictKind.STOCKPILE, 25, 19, 30, 24);
+        var home = new CommonsRoles.Home(s.id, town.center);
+        var corner = new BlockPos(25, 2, 19);
+        var centre = corner.offset(2, 0, 2);
+        var crop = h.absolutePos(centre);
+        var obstruction = centre.east();
+        var slope = centre.south();
+        net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, Blocks.TALL_GRASS.defaultBlockState(), crop, 3);
+        h.setBlock(slope, Blocks.DIRT);
+        h.setBlock(obstruction, Blocks.CHEST);
+        h.assertTrue(YardSite.find(level, home, p -> false).isEmpty(), "chest mistaken for litter");
+        h.setBlock(obstruction, Blocks.OAK_LOG);
+        h.assertTrue(YardSite.find(level, home, p -> false).isEmpty(), "log mistaken for topsoil");
+        h.setBlock(obstruction, Blocks.SHORT_GRASS);
+        var plot = YardSite.find(level, home, p -> false).orElseThrow();
+        h.assertTrue(plot.corner().equals(h.absolutePos(corner)) && plot.work().size() == 3,
+                "wrong marked ground " + plot);
+        h.assertTrue(YardSite.find(level, home, p -> true).isEmpty(), "ignored unreachable areas");
+        h.setBlock(slope.above(), Blocks.DIRT);
+        h.assertTrue(!plot.allows(level, home, plot.work().getFirst()), "would cut a cliff");
+        h.setBlock(slope.above(), Blocks.AIR);
+        var erased = h.absolutePos(corner);
+        int yard = town.districts.owner(erased.getX(), erased.getZ()).orElseThrow().id;
+        var normal = com.cybersicilian.exile.rules.work.WorkPriority.NORMAL;
+        var off = com.cybersicilian.exile.rules.work.WorkPriority.OFF;
+        h.assertTrue(town.districts.priority(yard, normal, off) && !plot.allows(level, home, plot.work().getFirst()),
+                "paused zone authorized clearing");
+        h.assertTrue(town.districts.priority(yard, off, normal), "could not reopen district");
+        town.districts.erase(erased.getX(), erased.getZ(), erased.getX(), erased.getZ(), (x, z) -> true);
+        h.assertTrue(!plot.allows(level, home, plot.work().getFirst()), "erased paint authorized clearing");
+        district(DistrictKind.STOCKPILE, 25, 19, 30, 24);
+        var view = Stamps.townAt(level, town.center).orElseThrow();
+        h.assertTrue(!TownFixtures.layPlannedYard(level, sites, view, LiveGround.of(level, view)), "premature rope");
+        com.cybersicilian.exile_command.role.work.FoundingCargoGameTest.prepareYard(h, home, centre.west());
+        h.assertTrue(level.isEmptyBlock(crop) && level.isEmptyBlock(crop.above())
+                && level.isEmptyBlock(h.absolutePos(slope)) && level.isEmptyBlock(h.absolutePos(obstruction)),
+                "ground not cleared");
+        h.assertTrue(TownFixtures.layPlannedYard(level, sites, view, LiveGround.of(level, view))
+                && CoreStores.publicPile(level, crop), "no usable public yard after preparation");
+        h.assertTrue(TownFixtures.yardCenters(level, s.id).size() == 1
+                && CoreStores.publicStock(level, town.center, TownGrowth.STORES).isEmpty(),
+                "unexpected credit before hauling");
+    }
+
     private void close() {
         TownClock.remove(clock);
         for (var id : town.settlement.crew.arrivals()) {

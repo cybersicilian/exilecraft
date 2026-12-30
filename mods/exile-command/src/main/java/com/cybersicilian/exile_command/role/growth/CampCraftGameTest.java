@@ -52,6 +52,13 @@ public final class CampCraftGameTest {
         var knife = new CampWorkshop(blank).first(level, need, k -> false).orElseThrow();
         h.assertTrue(CampNeeds.blade(knife.product()) && knife.took().values().stream().mapToInt(n -> n).sum() == 2,
                 "wrong first tool " + knife);
+        var cord = ResourceLocation.parse(CampNeeds.CORD);
+        var handle = Map.of(log, 1L, key(Items.STICK), 3L, fibre, 4L, cord, 1L);
+        var held = new CampWorkshop(handle).forFittings(need);
+        h.assertTrue(held.equals(Map.of(key(Items.STICK), 1L, fibre, 1L)) && handle.size() == 4,
+                "door spent the last tool inputs " + held);
+        var furnished = new CampNeeds(true, false, false, false, false, false, false, false, false, 0, false);
+        h.assertTrue(new CampWorkshop(handle).forFittings(furnished).equals(handle), "stale tool hold");
         stock.put(blade, 1L);
         int pegs = 0;
         for (int round = 0; round < 200; round++) {
