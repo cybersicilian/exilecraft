@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 20:33 MST, by codex-mcp-client: Manufacturing #3827 passed all 15 source rows through 6ea9c7a0e5. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 20:48 MST, by me: #3811 Sorting and restocking credit nearby witnesses using the existing shared-work rule. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -517,14 +517,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 20:48 MST** · me · `h-866d3a` — #3811 Sorting and restocking credit nearby witnesses using the existing shared-work rule. **Next:** Run #3811 combined Survival checks on the current build: alternate transports, negative cases, old saves, multiplayer, train calls, ore, precision, vacuum, Cannon and ending; .9 predates this fix.
+- **2026-12-29 20:46 MST** · codex-mcp-client · `h-f3356c` — #3709 Keep isAir for the NeoForge outer reader. **Next:** Leave full traits and lighting off on those releases.
 - **2026-12-29 20:33 MST** · codex-mcp-client · `h-aa538b` — Manufacturing #3827 passed all 15 source rows through 6ea9c7a0e5. **Next:** Check the next combined package, both GameTest suites and settlement stock through dawn and reload on #3827.
 - **2026-12-29 20:21 MST** · codex-mcp-client · `h-17d176` — #3709 .9 mixed registry supplier replay. **Next:** After #3750 clearance compare published flags first, loader sync, rejoin, GC, physical footprint and frames.
 - **2026-12-29 20:13 MST** · codex-mcp-client · `h-dcb37f` — Starfall Wiki #3835 is live with recipe graphs and searchable ingredient tags. **Next:** No release work required. **Issues:** opened #3835; closed #3835.
-- **2026-12-29 19:57 MST** · codex-mcp-client · `h-49d190` — #3709 .9 Compact filled 4 GiB at startup. **Next:** Compare bakeKeys and bakeVariants together against Compact on the same route after clearance.
-- **2026-12-29 19:40 MST** · codex-mcp-client · `h-165af8` — #3709 private model list patch saved 0.16 MiB of arrays for 100 sampled definitions and showed no Mac process saving. **Next:** After #3750 check actual model residency first, then reload, play frames, physical memory and first-use latency.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 19:29 MST** · codex-mcp-client · `h-459720` — #3709 private state patch preserves direct renderer reads and saved 53 MiB of heap in a census fixture. **Next:** Check live trait sharing, redstone, interactions, lighting, frames and process memory after #3750.
-- **2026-12-29 19:24 MST** · me · `h-2fef04` — Audited existing #3827 source checks and added explicit combined settlement verification scenarios. **Next:** Run pinned-provider replay with immersivelanterns-1.0.7.jar, then complete #3827 runtime and Survival checks in #3798.
 <!-- /composite:deltas -->
 
 ## Updating this document

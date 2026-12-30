@@ -201,8 +201,8 @@ final class WorkshopTrial {
             case WAIT -> { return; }
             case DRAWN -> { say(p, "drawn"); return; }
             case INVALID -> say(p, "reset");
-            case SORTED -> WorkEvidence.credit(p, "sorted");
-            case RESTORED -> WorkEvidence.credit(p, "restocked");
+            case SORTED -> share(p, test.second.pos, "sorted");
+            case RESTORED -> share(p, test.second.pos, "restocked");
         }
         ACTIVE.remove(p);
     }
