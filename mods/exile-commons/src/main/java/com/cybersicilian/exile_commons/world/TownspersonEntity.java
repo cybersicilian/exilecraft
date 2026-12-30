@@ -35,6 +35,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import com.cybersicilian.exile_core.skills.Hosting;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -261,7 +262,15 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
      * ({@link HiredHands}); the town's own patrol near home stays the guards' alone.
      */
     public boolean fights() {
-        return isGuard() || level() instanceof ServerLevel sl && HiredHands.serving(sl.getServer(), getUUID());
+        return isGuard() || level() instanceof ServerLevel sl &&
+                (HiredHands.serving(sl.getServer(), getUUID()) || Hosting.defending(this));
+    }
+
+    /** Visits cannot pull staff off a post, a supply run, an escort or a conversation. */
+    public boolean freeToVisit() {
+        return isAlive() && !isBaby() && !bound && !keepsPost && !isSleeping() && !isPassenger() && !isMigrating()
+                && !march.active() && !showing.on() && customer == null && listener == null && !heldFrom(null)
+                && getTarget() == null && !fights() && !onSupplyTrip();
     }
 
     /** A child of the town (the ledger's {@code Townsperson#isChild}): drawn and sized as vanilla draws a baby. */
@@ -643,7 +652,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (facing != null) {
             getNavigation().stop(); // stand still for the customer, or whoever is talking to them
             getLookControl().setLookAt(facing);
-        } else if (!bound && !isMigrating() && !march.active() && level() instanceof ServerLevel server) day.tick(server);
+        } else if (!bound && !isMigrating() && !march.active() && level() instanceof ServerLevel server
+                && !Hosting.atDinner(this)) day.tick(server);
+        if (tickCount % 20 == 0) Hosting.visit(this);
         if (!isMigrating() && !showing.on() && !march.active() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
                 && level().getNearestPlayer(this, 24.0) == null && !onSupplyTrip()) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);

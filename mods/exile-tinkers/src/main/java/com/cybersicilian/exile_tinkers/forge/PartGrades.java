@@ -13,6 +13,7 @@ import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
+import com.cybersicilian.exile.rules.forging.Temper;
 import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
@@ -38,6 +39,51 @@ public final class PartGrades {
     static final ResourceLocation FIT = ExileTinkers.id("fit");
     static final ResourceLocation PROFILES = ExileTinkers.id("part_profiles");
     private static final int EMPTY = -1;
+    private static final ResourceLocation EDGES = ExileTinkers.id("part_edges");
+    private static final ResourceLocation EXTRA = ExileTinkers.id("edge_traits");
+
+    static void applyEdges(ToolStack tool, List<ItemStack> parts) {
+        int[] edges=new int[parts.size()];
+        for (int i=0;i<edges.length;i++) edges[i]=edge(parts.get(i));
+        updateEdges(tool,edges);
+    }
+
+    private static int edge(ItemStack part) {
+        Forged f=part.isEmpty()?null:part.get(Forge.FORGED.get());
+        return f!=null && f.differential()?1:0;
+    }
+
+    /** A hard edge and a springy back. Only remove traits this treatment actually added. */
+    private static boolean updateEdges(ToolStack tool,int[] edges) {
+        var data=tool.getPersistentData();
+        boolean active=Arrays.stream(edges).anyMatch(v -> v!=0);
+        if (active || data.contains(EDGES,Tag.TAG_INT_ARRAY)) data.put(EDGES,new IntArrayTag(edges));
+        int prior=data.getInt(EXTRA);
+        int owned=prior;
+        for (var temper:List.of(Temper.STRAW,Temper.BLUE)) {
+            var id=ForgedTools.temperModifier(temper);
+            int flag=temper==Temper.STRAW?1:2;
+            if (active && tool.getUpgrades().getLevel(id)==0) {
+                tool.addModifier(id,1);
+                owned|=flag;
+            } else if (!active && (owned&flag)!=0) {
+                if (tool.getUpgrades().getLevel(id)>0) tool.removeModifier(id,1);
+                owned&=~flag;
+            }
+        }
+        if (owned!=prior) data.putInt(EXTRA,owned);
+        return owned!=prior;
+    }
+
+    private static boolean replaceEdge(ToolStack tool,int index,ItemStack part,int size) {
+        int[] edges=new int[size];
+        if (tool.getPersistentData().contains(EDGES,Tag.TAG_INT_ARRAY)) {
+            int[] kept=tool.getPersistentData().get(EDGES,(tag,key)->tag.getIntArray(key));
+            System.arraycopy(kept,0,edges,0,Math.min(kept.length,size));
+        }
+        edges[index]=edge(part);
+        return updateEdges(tool,edges);
+    }
 
     private PartGrades() {
     }
@@ -146,6 +192,7 @@ public final class PartGrades {
             return false;
         }
         boolean leaned = reprofile(tool, index, part, size);
+        boolean edgeChanged=replaceEdge(tool,index,part,size);
         grades[index] = ForgedTools.gradeOf(part).ordinal();
         tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
         List<ForgeQuality> laid = new ArrayList<>();
@@ -156,7 +203,7 @@ public final class PartGrades {
         }
         ForgeQuality grade = fit.map(f -> ToolGrade.of(laid, f)).orElseGet(() -> ToolGrade.ofParts(laid));
         if (grade == current) {
-            return leaned;
+            return leaned || edgeChanged;
         }
         if (current != ForgeQuality.PLAIN) {
             ModifierId old = ForgedTools.qualityModifier(current);

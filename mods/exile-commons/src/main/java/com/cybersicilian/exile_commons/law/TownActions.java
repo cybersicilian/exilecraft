@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 final class TownActions implements FieldSociety.Town {
     static void init() {
         FieldSociety.host=new TownActions();
+        com.cybersicilian.exile_core.skills.SongPerks.audience(new TownMusic());
         TownWaste.init();
     }
     @Override public java.util.Optional<BlockPos> nearestTown(ServerPlayer p, Mob speaker) {
@@ -187,6 +188,23 @@ final class TownActions implements FieldSociety.Town {
         needs.community = Needs.clamp(needs.community + 20);
         needs.work = Needs.clamp(needs.work + 15);
         SettlementData.get(bard.server).setDirty();
+    }
+
+    /** Visitors may have travelled beyond the town boundary. Count goodwill with the resident's own town. */
+    @Override public boolean guest(ServerPlayer host, Mob mob, int regard) {
+        if (!(mob instanceof TownspersonEntity guest) || !(mob.level() instanceof ServerLevel level)
+                || host.server != level.getServer() || guest.home() == null || !guest.freeToVisit()) return false;
+        var data = SettlementData.get(host.server);
+        var town = data.townAt(level,guest.home()).orElse(null);
+        if (town == null) return false;
+        var person = town.settlement.person(guest.getUUID()).orElse(null);
+        if (person == null || person.isChild(town.settlement.day)) return false;
+        if (regard > 0) {
+            var id = Characters.id(host);
+            person.relationships.put(id,Relationship.clamp(person.relationship(id)+regard));
+            data.setDirty();
+        }
+        return true;
     }
 
     @Override public boolean favour(ServerPlayer p,Mob m,int amount) {

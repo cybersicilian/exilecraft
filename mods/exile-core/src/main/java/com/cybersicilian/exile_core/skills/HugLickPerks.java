@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.UUID;
 import com.cybersicilian.exile_core.character.Characters;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -38,7 +42,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * player or a block); it calls {@link #hugged} and {@link #licked}. The rest are sneak-uses of their own:
  * <ul>
  *   <li><b>Pep Talk</b>: a hug refills your friend's stamina.</li>
- *   <li><b>Long Embrace</b>: a hug given after standing still two seconds knits your friend's hurts by two hearts.</li>
+ *   <li><b>Long Embrace</b>: holding still together for two seconds mends an injured arm or leg.</li>
  *   <li><b>Shoulder to Cry On</b>: a hug clears your friend's fear and, with First Aid, numbs their wound pain for a
  *       minute (its morphine).</li>
  *   <li><b>Bear Hug</b>: sneak-use an empty hand on a foe (not a boss) and you hold it two seconds (once every ten).</li>
@@ -72,13 +76,57 @@ public final class HugLickPerks {
         NeoForge.EVENT_BUS.addListener(HugLickPerks::crit);
         NeoForge.EVENT_BUS.addListener(HugLickPerks::projectile);
         NeoForge.EVENT_BUS.addListener(HugLickPerks::landed);
-        ServerPerkTicks.add(e -> hold((ServerPlayer)e.getEntity()));
+        ServerPerkTicks.add(e -> {
+            var p = (ServerPlayer)e.getEntity();
+            hold(p);
+            embrace(p);
+        });
     }
 
-    /** A hug given (NicheActs, once an hour for each friend). */
+    private record Hold(UUID owner, UUID guest, Vec3 here, Vec3 there, long until) {}
+    private static final WeakHashMap<ServerPlayer,List<Hold>> EMBRACES = new WeakHashMap<>();
+
+    static boolean friend(ServerPlayer p, ServerPlayer q) {
+        return q != null && q != p && q.level() == p.level() && p.isAlive() && q.isAlive() && !p.isSpectator()
+                && !q.isSpectator() && !p.isSleeping() && !q.isSleeping() && p.distanceToSqr(q) <= 9
+                && Fellows.sameParty(p,q) && p.hasLineOfSight(q);
+    }
+
+    private static void embrace(ServerPlayer p) {
+        var holds = EMBRACES.get(p);
+        if (holds == null) return;
+        holds.removeIf(hold -> {
+            var q = Characters.awake(p.server,hold.guest);
+            if (!Characters.is(p,hold.owner) || !friend(p,q) || !ExileSkills.has(p,LONG_EMBRACE)
+                    || !p.getMainHandItem().isEmpty() || !p.position().closerThan(hold.here,1)
+                    || !q.position().closerThan(hold.there,1) || p.hurtTime>0 || q.hurtTime>0) return true;
+            if (p.level().getGameTime() < hold.until) return false;
+            if (mend(q) > 0) Cue.motes(p.serverLevel(),q.getEyePosition(),net.minecraft.core.particles.ParticleTypes.HEART,5,.25);
+            return true;
+        });
+        if (holds.isEmpty()) EMBRACES.remove(p);
+    }
+
+    private static double mend(ServerPlayer q) {
+        var body = ExileBody.health(q);
+        if (body == null) return ExileBody.knit(q,EMBRACE_KNIT);
+        BodyPart worst = null;
+        for (var part : BodyPart.values()) {
+            if (part.side == BodyPart.Side.NONE || body.fraction(part) >= 1) continue;
+            if (worst == null || body.fraction(part) < body.fraction(worst)) worst = part;
+        }
+        return worst == null ? 0 : ExileBody.knit(q,worst,EMBRACE_KNIT);
+    }
+
+    /** Party support shared by direct hugs, Group Hug and Open Arms. */
     public static void hugged(ServerPlayer p, ServerPlayer friend) {
+        if (!friend(p,friend)) return;
         if (ExileSkills.has(p, PEP_TALK)) Stamina.refill(friend);
-        if (StillnessPerks.stillTicks(p) >= 40 && ExileSkills.has(p, LONG_EMBRACE)) ExileBody.knit(friend, EMBRACE_KNIT);
+        if (ExileSkills.has(p, LONG_EMBRACE)) {
+            var holds = EMBRACES.computeIfAbsent(p,key -> new ArrayList<>());
+            holds.removeIf(h -> Characters.is(friend,h.guest));
+            holds.add(new Hold(Characters.id(p),Characters.id(friend),p.position(),friend.position(),p.level().getGameTime()+40));
+        }
         if (ExileSkills.has(p, SHOULDER)) {
             clear(friend, "fear");
             BuiltInRegistries.MOB_EFFECT.getHolder(MORPHINE).ifPresent(h -> friend.addEffect(new MobEffectInstance(h, NUMB, 0)));
@@ -111,6 +159,7 @@ public final class HugLickPerks {
                 || !e.getItemStack().isEmpty() || !NicheActs.real(p)) return;
         Entity target = e.getTarget();
         if (target instanceof Mob foe && foe instanceof Enemy && !foe.getType().is(Tags.EntityTypes.BOSSES)
+                && foe.isAlive() && !p.isAlliedTo(foe) && !p.isSpectator() && p.hasLineOfSight(foe) && p.distanceToSqr(foe)<=9
                 && ExileSkills.has(p, BEAR_HUG) && NicheActs.rationed(p, "bear_hug", HOLD_EVERY)) {
             foe.getNavigation().stop();
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HOLD, 9), p);

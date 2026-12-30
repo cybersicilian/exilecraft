@@ -44,6 +44,7 @@ public final class SettlementData extends SavedData {
         final StoreCount shelves = new StoreCount();
         final FinanceNotices notices = new FinanceNotices();
         final CounterEscrow counterEscrow = new CounterEscrow();
+        final TownAnthem anthem = new TownAnthem();
         com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
@@ -666,6 +667,7 @@ public final class SettlementData extends SavedData {
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
         t.counterEscrow.write(tag);
+        t.anthem.write(tag);
         if (t.notices.pending()) tag.putByteArray("financeNotices", t.notices.save());
         tag.putByteArray("finance", t.finance.save().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag returns = new CompoundTag();
@@ -782,6 +784,7 @@ public final class SettlementData extends SavedData {
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         t.counterEscrow.read(tag);
+        t.anthem.read(tag);
         if (tag.contains("financeNotices")) t.notices.restore(tag.getByteArray("financeNotices"));
         if (tag.contains("finance")) t.finance = com.cybersicilian.exile_commons.finance.Exchange.load(
                 new String(tag.getByteArray("finance"), java.nio.charset.StandardCharsets.UTF_8));

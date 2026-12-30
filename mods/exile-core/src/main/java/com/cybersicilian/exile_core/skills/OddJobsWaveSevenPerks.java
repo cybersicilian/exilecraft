@@ -1,27 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile_core.event.NicheActs;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Odd-jobs Wave 7 (#1821): 35 perks finishing 8 entire niche trees to 100% live:
@@ -85,14 +66,9 @@ public final class OddJobsWaveSevenPerks {
             FORGED_GRADE_KEY = "exile_forged_masterwork",
             WRIT_KEY = "exile_forged_trade_writ";
 
-    private static final String NEXT_STEW_DAY = "exile_next_day_stew_day",
-            HOST_VISITS_KEY = "exile_host_visits";
-
     private OddJobsWaveSevenPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onEntityUse);
         OffMap.init();
     }
 
@@ -108,64 +84,5 @@ public final class OddJobsWaveSevenPerks {
 
     public static boolean isForged(ItemStack stack) {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(FORGED_KEY);
-    }
-
-    private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        BlockPos pos = event.getPos();
-        BlockState state = level.getBlockState(pos);
-        ItemStack held = p.getMainHandItem();
-
-        // Toll Collector: the real behaviour lives with the law now (#1501).
-
-        // Hosting: Next-Day Stew & Dinner Party at a table/campfire/door
-        if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(BlockTags.WOODEN_DOORS) || state.is(Blocks.CRAFTING_TABLE))) {
-            long day = level.getDayTime() / 24000L;
-            if (ExileSkills.has(p, NEXT_DAY_STEW) && p.getPersistentData().getLong(NEXT_STEW_DAY) != day) {
-                p.getPersistentData().putLong(NEXT_STEW_DAY, day);
-                ItemStack stew = new ItemStack(Items.MUSHROOM_STEW);
-                if (!p.getInventory().add(stew)) p.drop(stew, false);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("hosting"), 4.0, "next_day_stew:" + day);
-            }
-            if (ExileSkills.has(p, DINNER_PARTY)) {
-                int invited = 0;
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(32.0), LivingEntity::isAlive)) {
-                    if (invited >= 4) break;
-                    v.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
-                    invited++;
-                }
-                if (invited > 0) {
-                    Cue.done(level, pos);
-                    ExileXp.awardFirst(p, Skill.named("hosting"), 5.0, "dinner_party:" + day);
-                }
-            }
-        }
-    }
-
-    private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        Entity target = event.getTarget();
-        ItemStack held = p.getMainHandItem();
-
-        // Hosting: visits at a resident
-        if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            if (ExileSkills.has(p, WELCOME_MAT)) {
-                int visits = p.getPersistentData().getInt(HOST_VISITS_KEY) + 1;
-                p.getPersistentData().putInt(HOST_VISITS_KEY, visits);
-                v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));
-                ExileXp.awardFirst(p, Skill.named("hosting"), 4.0, "welcome_mat");
-                if (visits >= 3 && ExileSkills.has(p, REGULARS)) {
-                    v.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
-                    ExileXp.awardFirst(p, Skill.named("hosting"), 6.0, "regulars");
-                }
-            }
-            return;
-        }
-
     }
 }

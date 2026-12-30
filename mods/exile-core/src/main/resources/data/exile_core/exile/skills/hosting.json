@@ -45,16 +45,16 @@
           "name": "Lay the Table",
           "text": "set places and your guests sit where you put them",
           "level": 5,
-          "needs": "a bowl",
-          "how": "Alt + Use · Set a place for a guest."
+          "needs": "a plain bowl",
+          "how": "Alt + Use · Set a place at a home table for one visiting guest."
         },
         {
           "id": "light_in_the_window",
           "name": "Light in the Window",
           "text": "a candle in your window tells townsfolk you are home to callers",
           "level": 10,
-          "needs": "a candle",
-          "how": "Alt + Use · Invite visitors at a window."
+          "needs": "a candle at a glass window",
+          "how": "Alt + Use · Call nearby townsfolk inside while you are home."
         },
         {
           "id": "welcome_mat",
@@ -62,7 +62,7 @@
           "text": "townsfolk who visit your home leave liking you more",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: townsfolk who visit your home leave liking you more."
+          "how": "Works by itself. Host a townsperson for five seconds. They like you more when they leave, once per guest each day."
         },
         {
           "id": "doorbell",
@@ -70,31 +70,31 @@
           "text": "you know when anyone walks into your home, wherever you are",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: you hear when anyone walks into your home, wherever you are."
+          "how": "Hear a bell and see the visitor’s name when a player or townsperson enters a room of your home, even while you’re away."
         },
         {
           "id": "dinner_party",
           "name": "Dinner Party",
           "text": "invite up to four townsfolk by name and they walk over at dusk",
           "level": 40,
-          "needs": "",
-          "how": "Invite up to four townsfolk by name; they walk over at dusk."
+          "needs": "an adult townsperson near home",
+          "how": "Alt + Use · Invite this guest for dusk. Repeat to withdraw the invitation."
         },
         {
           "id": "next_day_stew",
           "name": "Next-Day Stew",
           "text": "food left after a meal at your table becomes a pot of stew by morning",
           "level": 65,
-          "needs": "a pot",
-          "how": "Works by itself: food left after a meal at your table becomes a pot of stew by morning."
+          "needs": "a spare root vegetable or leftover and a plain bowl off hand",
+          "how": "Alt + Use · After eating a dish, set aside food at a home table. Return empty-handed after sunrise."
         },
         {
           "id": "regulars",
           "name": "Regulars",
           "text": "a guest who has eaten at your table three times fights beside you once",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: a guest who has eaten at your table three times fights beside you once."
+          "needs": "a fresh dish and an adult guest at a home table",
+          "how": "Alt + Use · Serve the same guest on three days. They will help against one monster nearby."
         }
       ]
     }

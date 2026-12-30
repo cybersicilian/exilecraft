@@ -179,10 +179,12 @@ public final class FieldMarks extends SavedData {
                 JumpStart::ready,JumpStart::connect);
         add("grounding.earth_stake", "a lightning rod", "Ground the area.",
                 c -> c.edit() && c.h.is(Items.LIGHTNING_ROD), c -> place(c,"ground",1,168000));
-        add("hosting.lay_the_table", "a bowl", "Set a place for a guest.",
-                c -> c.edit() && c.h.is(Items.BOWL), c -> place(c,"seat",1,12000));
-        add("hosting.light_in_the_window", "a candle", "Invite visitors at a window.",
-                c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*"), c -> place(c,"window",1,12000));
+        Hosting.register();
+        add("hosting.lay_the_table", "a plain bowl", "Set a place at a home table for one visiting guest.",
+                c -> HomeMeals.table(c) && HomeMeals.bowl(c.h), c -> place(c,"seat",1,12000));
+        add("hosting.light_in_the_window", "a candle at a glass window", "Call nearby townsfolk inside while you are home.",
+                c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*") && Hosting.window(c.p,c.b),
+                c -> place(c,"window",1,12000));
         add("husbandry.bait_hive", "honeycomb and empty hive", "Bait an empty hive with honeycomb for the local spring.",
                 c -> c.edit() && c.h.is(Items.HONEYCOMB) && c.l.getBlockEntity(c.b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty(), c -> place(c,"hive",1,4800000));
         add("hydrology.puddle_clay", "a clay ball and a bank beside a dug ditch",
@@ -584,13 +586,7 @@ public final class FieldMarks extends SavedData {
             case "vacant" -> {
                 if (!PropertyPerks.inspect(l, b, t)) return false;
             }
-            case "window","seat" -> {
-                if(l.getGameTime()%60==0) for(Mob m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(12),PerkAction::town)) {
-                    if(m.distanceToSqr(b.getCenter())<3) { if(k.equals("seat")) { m.getNavigation().stop(); m.setPose(Pose.SITTING); start(m,"seated",120); } }
-                    else m.getNavigation().moveTo(b.getX()+.5,b.getY()+1,b.getZ()+.5,1);
-                    if(k.equals("seat")) break;
-                }
-            }
+            case "window","seat" -> Hosting.welcome(l,b,t,k.equals("seat"));
             case "salt" -> SaltThreshold.show(l,b,s);
             case "trefoil","ground" -> {
                 for(ServerPlayer p:l.players()) if(p.blockPosition().closerThan(b,5)) {

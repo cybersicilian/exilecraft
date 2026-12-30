@@ -20,7 +20,16 @@ import net.minecraft.resources.ResourceLocation;
  * Assembly ({@code assembly/}) reads it, through {@link ForgedTools}, for the grade of the tool built from it.
  */
 public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith, ResourceLocation metal,
-                     Craft craft, Optional<ResourceLocation> fold, Optional<Profile> profile) {
+                     Craft craft, Optional<ResourceLocation> fold, Optional<Profile> profile, boolean differential) {
+    public Forged {
+        differential &= temper.orElse(null) == Temper.STRAW;
+    }
+
+    public Forged(ForgeQuality quality, Optional<Temper> temper, String smith, ResourceLocation metal,
+                  Craft craft, Optional<ResourceLocation> fold, Optional<Profile> profile) {
+        this(quality, temper, smith, metal, craft, fold, profile, false);
+    }
+
     private static final Codec<Craft> CRAFT = Codec.STRING.xmap(id -> Craft.byId(id).orElse(Craft.FORGED), Craft::id);
     private static final StreamCodec<ByteBuf, Craft> CRAFT_STREAM =
             ByteBufCodecs.VAR_INT.map(i -> Craft.values()[i], Craft::ordinal);
@@ -66,9 +75,10 @@ public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith
             ResourceLocation.CODEC.fieldOf("metal").forGetter(Forged::metal),
             CRAFT.optionalFieldOf("craft", Craft.FORGED).forGetter(Forged::craft),
             ResourceLocation.CODEC.optionalFieldOf("fold").forGetter(Forged::fold),
-            PROFILE.optionalFieldOf("profile").forGetter(Forged::profile)
+            PROFILE.optionalFieldOf("profile").forGetter(Forged::profile),
+            Codec.BOOL.optionalFieldOf("differential", false).forGetter(Forged::differential)
     ).apply(i, Forged::new));
-    /** Seven fields, one more than {@code StreamCodec.composite} takes, so written out field by field. */
+    /** Eight fields, one more than {@code StreamCodec.composite} takes, so written out field by field. */
     public static final StreamCodec<ByteBuf, Forged> STREAM = StreamCodec.of(
             (buf, f) -> {
                 QUALITY_STREAM.encode(buf, f.quality());
@@ -78,26 +88,31 @@ public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith
                 CRAFT_STREAM.encode(buf, f.craft());
                 FOLD_OPT.encode(buf, f.fold());
                 PROFILE_OPT.encode(buf, f.profile());
+                buf.writeBoolean(f.differential());
             },
             buf -> new Forged(QUALITY_STREAM.decode(buf), TEMPER_OPT.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
                     ResourceLocation.STREAM_CODEC.decode(buf), CRAFT_STREAM.decode(buf), FOLD_OPT.decode(buf),
-                    PROFILE_OPT.decode(buf)));
+                    PROFILE_OPT.decode(buf), buf.readBoolean()));
 
     public Forged withTemper(Temper t) {
-        return new Forged(quality, Optional.of(t), smith, metal, craft, fold, profile);
+        return quenched(t, false);
+    }
+
+    public Forged quenched(Temper edge, boolean hardenEdge) {
+        return new Forged(quality, Optional.of(edge), smith, metal, craft, fold, profile, hardenEdge);
     }
 
     public Forged withQuality(ForgeQuality q) {
-        return new Forged(q, temper, smith, metal, craft, fold, profile);
+        return new Forged(q, temper, smith, metal, craft, fold, profile, differential);
     }
 
     public Forged withFold(Optional<ResourceLocation> f) {
-        return new Forged(quality, temper, smith, metal, craft, f, profile);
+        return new Forged(quality, temper, smith, metal, craft, f, profile, differential);
     }
 
     /** Stamped with the profile it was drawn out to; a straight part carries none. */
     public Forged withProfile(Profile p) {
-        return new Forged(quality, temper, smith, metal, craft, fold, p.leans() ? Optional.of(p) : Optional.empty());
+        return new Forged(quality, temper, smith, metal, craft, fold, p.leans() ? Optional.of(p) : Optional.empty(), differential);
     }
 
     /** The profile it was drawn out to: its stamp's, or straight. */

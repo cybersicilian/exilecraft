@@ -45,48 +45,48 @@
           "name": "Group Hug",
           "text": "hug two friends at once",
           "level": 5,
-          "needs": "two friends",
-          "how": "Alt + Use · Embrace two nearby party members."
+          "needs": "an empty hand and two party members",
+          "how": "Alt + Use · Hug the two nearest visible party members. Group Hug and Open Arms share a minute of recovery."
         },
         {
           "id": "open_arms",
           "name": "Open Arms",
           "text": "hold your arms out and a friend can run into the hug",
           "level": 10,
-          "needs": "empty arms",
-          "how": "Alt + Use · Invite a running friend to hug."
+          "needs": "empty hands",
+          "how": "Alt + Use · Invite a sprinting friend for ten seconds. Keep both hands empty. Group Hug and Open Arms share a minute of recovery."
         },
         {
           "id": "bear_hug",
           "name": "Bear Hug",
           "text": "hug a foe and hold it for two seconds",
           "level": 15,
-          "needs": "",
-          "how": "Hug a foe and hold it for two seconds."
+          "needs": "an empty hand",
+          "how": "Crouch and use an empty hand on a foe to slow and weaken it for two seconds. Recover for ten seconds."
         },
         {
           "id": "long_embrace",
           "name": "Long Embrace",
           "text": "a long hug heals a limb",
           "level": 25,
-          "needs": "a friend",
-          "how": "Hug a friend for a long time to heal a limb."
+          "needs": "a party member",
+          "how": "Crouch and use an empty hand on a party member. Stay together and still for two seconds. Taking damage breaks the hold."
         },
         {
           "id": "pep_talk",
           "name": "Pep Talk",
           "text": "a hug refills a friend's stamina",
           "level": 40,
-          "needs": "a friend",
-          "how": "Hug a friend to refill their stamina."
+          "needs": "a party member",
+          "how": "Crouch and use an empty hand on a party member to refill their stamina."
         },
         {
           "id": "shoulder_to_cry_on",
           "name": "Shoulder to Cry On",
           "text": "a hug clears fear and quiets a friend's wound pain for a minute",
           "level": 65,
-          "needs": "a friend",
-          "how": "Hug a friend to clear fear and quiet their wound pain for a minute."
+          "needs": "a party member",
+          "how": "Crouch and use an empty hand on a party member to lift fear and quiet wound pain for a minute."
         },
         {
           "id": "don_t_let_go",

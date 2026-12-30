@@ -187,7 +187,7 @@ public final class EatingPerks {
 
     public static boolean hasSpread(ServerLevel level,BlockPos pos) { return at(level,pos)!=null; }
 
-    private static boolean isTable(BlockState state) {
+    public static boolean isTable(BlockState state) {
         if (state.is(ExileFood.COOKS_TABLE.get()) || state.is(BlockTags.SLABS) || state.is(BlockTags.PLANKS)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return path.contains("table") || path.contains("counter") || path.contains("bench");

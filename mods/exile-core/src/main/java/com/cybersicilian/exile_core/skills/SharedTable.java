@@ -85,6 +85,14 @@ public final class SharedTable {
         }
     }
 
+    /** The same meal window as table effects, restricted to a host who ate beside this table. */
+    static boolean ateHere(ServerPlayer p, net.minecraft.core.BlockPos at) {
+        var seat = meals.get(p);
+        return seat != null && seat.valid(p,p.level().getGameTime()) && seat.position.closerThan(at.getCenter(),4)
+                && com.cybersicilian.exile_core.house.Houses.inHome(p,net.minecraft.core.BlockPos.containing(seat.position))
+                && seat.dishes.values().stream().anyMatch(f -> f.tier().isDish());
+    }
+
     static void options(ServerPlayer p,long now,List<String> rows,Set<String> ids) {
         Seat seat=meals.get(p);
         if(seat==null || seat.chosen || !seat.valid(p,now))return;

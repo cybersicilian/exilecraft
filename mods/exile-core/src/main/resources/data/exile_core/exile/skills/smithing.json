@@ -100,10 +100,10 @@
         {
           "id": "differential_hardening",
           "name": "Differential Hardening",
-          "text": "a straw-hard quench cannot crack a part when you harden the edge",
+          "text": "harden only the edge, and the part gains a second trait",
           "level": 65,
           "needs": "a forge, an anvil and water",
-          "how": "Quench at straw temper for a hard edge without the usual cracking risk. A fold can still carry a separate trait."
+          "how": "Quench at straw heat to keep the hard edge and gain a springy blue back without cracking. The extra trait stays with the part."
         },
         {
           "id": "maker_s_mark",

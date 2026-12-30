@@ -111,7 +111,6 @@ public final class OddJobsWaveEightPerks {
         Hydrology.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onDamagePost);
         Naps.init();
@@ -246,47 +245,6 @@ public final class OddJobsWaveEightPerks {
                 }
             }
         }
-    }
-
-    private static void onItemUse(PlayerInteractEvent.RightClickItem event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        ItemStack held = p.getMainHandItem();
-
-        // Musicianship: Serenade, Encore, Town Song when playing an instrument
-        if (isInstrument(held)) {
-            boolean any = false;
-            if (ExileSkills.has(p, SERENADE)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 3, 0.2, 0.2, 0.2, 0.01);
-                }
-                ExileXp.awardFirst(p, Skill.named("musicianship"), 4.0, "serenade:" + (level.getDayTime() / 24000L));
-                any = true;
-            }
-            if (ExileSkills.has(p, ENCORE)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive)) {
-                    v.getNavigation().moveTo(p, 1.0);
-                }
-                ExileXp.awardFirst(p, Skill.named("musicianship"), 5.0, "encore");
-                any = true;
-            }
-            if (ExileSkills.has(p, TOWN_SONG)) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(ANTHEM_KEY, true));
-                for (LivingEntity ally : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24.0),
-                        e -> (e instanceof AbstractVillager || e instanceof Player) && e.isAlive())) {
-                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 0));
-                }
-                ExileXp.awardFirst(p, Skill.named("musicianship"), 7.0, "town_song");
-                any = true;
-            }
-            if (any) {
-                level.sendParticles(ParticleTypes.NOTE, p.getX(), p.getY() + 2.0, p.getZ(), 8, 0.5, 0.3, 0.5, 0.05);
-                Cue.done(level, p.blockPosition());
-            }
-            return;
-        }
-
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {

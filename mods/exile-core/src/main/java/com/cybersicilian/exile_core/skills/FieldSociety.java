@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.skills.passive.OddJobs;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
@@ -41,6 +42,7 @@ import com.cybersicilian.exile_core.event.CrimeActs;
 public final class FieldSociety {
     public interface Town {
         String story(ServerPlayer p,Mob person,String topic);
+        default boolean guest(ServerPlayer host, Mob resident, int regard) { return false; }
         boolean favour(ServerPlayer p,Mob m,int amount);
         default void encourage(ServerPlayer bard, Mob listener) {}
         boolean deal(ServerPlayer p,Mob m,String kind);
@@ -153,10 +155,12 @@ public final class FieldSociety {
             String answer = elders.apply(c.p,c.mob);
             return !answer.isBlank() && c.say(answer);
         });
-        add("hugging.group_hug", "two friends", "Embrace two nearby party members.",
-                c -> c.h.isEmpty(), c -> hug(c.p,2));
-        add("hugging.open_arms", "empty arms", "Invite a running friend to hug.",
-                c -> c.h.isEmpty() && c.o.isEmpty(), c -> c.buff("arms",200));
+        add("hugging.group_hug", "an empty hand and two party members", "Hug the two nearest visible party members. Group Hug and Open Arms share a minute of recovery.",
+                c -> c.h.isEmpty() && !active(c.p,"hug") && partners(c.p,false).size() >= 2,
+                c -> hug(c.p,false));
+        add("hugging.open_arms", "empty hands", "Invite a sprinting friend for ten seconds. Keep both hands empty. Group Hug and Open Arms share a minute of recovery.",
+                c -> c.h.isEmpty() && c.o.isEmpty() && !active(c.p,"hug") && !active(c.p,"arms"),
+                c -> c.buff("arms",200));
         add("intimidation.loom", "a seated resident", "Stand over the resident to hold their attention until you move away.",
                 c -> speaker(c) && (c.mob.isPassenger() || c.mob.getPose()==Pose.SITTING)
                         && !c.p.isShiftKeyDown() && c.p.distanceToSqr(c.mob)<=9 && c.p.hasLineOfSight(c.mob),
@@ -312,12 +316,23 @@ public final class FieldSociety {
     }
     static boolean halt(PerkAction c) { c.mob.getNavigation().stop(); start(c.mob,"listening",100); fx(c.mob,MobEffects.MOVEMENT_SLOWDOWN,100); c.mob.getLookControl().setLookAt(c.p); return true; }
     static boolean toggle(PerkAction c,String key) { c.data.putBoolean(key,!c.data.getBoolean(key)); return true; }
-    static boolean hug(ServerPlayer p,int n) {
-        var friends=Fellows.partyNear(p,p.position(),2).stream().filter(q->q!=p).limit(n).toList();
-        if(friends.size()<n || !ready(p,"hug",100)) return false;
-        for(var q:friends) { HugLickPerks.hugged(p,q); Cue.motes(p.serverLevel(),q.getEyePosition(),ParticleTypes.HEART,3,.25); }
+    static List<ServerPlayer> partners(ServerPlayer p, boolean runners) {
+        return Fellows.partyNear(p,p.position(),2).stream()
+                .filter(q -> (!runners || q.isSprinting()) && HugLickPerks.friend(p,q))
+                .sorted(Comparator.comparingDouble(q -> p.distanceToSqr(q))).limit(runners ? 1 : 2).toList();
+    }
+
+    static boolean hug(ServerPlayer p,boolean runners) {
+        var friends = partners(p,runners);
+        if (friends.size() != (runners ? 1 : 2) || !ready(p,"hug",1200)) return false;
+        for (var q : friends) {
+            OddJobs.hugged(p,q);
+            HugLickPerks.hugged(p,q);
+            Cue.motes(p.serverLevel(),q.getEyePosition(),ParticleTypes.HEART,3,.25);
+        }
         return true;
     }
+
     static boolean rake(PerkAction c) {
         var lock=Locks.at(c.l,c.b).orElse(null);
         if(lock==null || lock.player() || !lock.tier().id().equals("iron")) return false;
@@ -382,13 +397,14 @@ public final class FieldSociety {
         return FieldVisits.invited(p, pos, lock);
     }
     static void tick(ServerPlayer p) {
+        if (active(p,"arms") && (!has(p,"hugging.open_arms") || !p.getMainHandItem().isEmpty()
+                || !p.getOffhandItem().isEmpty() || hug(p,true))) state(p).remove("arms");
         if(p.tickCount%20!=0) return;
         var d=state(p);
         if(active(p,"nap") && !p.isSprinting() && p.getDeltaMovement().horizontalDistanceSqr()<.001) {
             com.cybersicilian.exile_core.stamina.Stamina.refill(p);
             p.resetStat(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.TIME_SINCE_REST));
         }
-        if(active(p,"arms") && near(p,ServerPlayer.class,2).stream().anyMatch(q->q.isSprinting() && Fellows.sameParty(p,q)) && hug(p,1)) d.remove("arms");
         if(active(p,"watchHome")) FieldVisits.observe(p);
         TavernPerks.morning(p,d);
         TavernPerks.leave(p,d);
