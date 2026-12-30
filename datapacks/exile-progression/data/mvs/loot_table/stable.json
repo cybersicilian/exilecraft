@@ -45,7 +45,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:onion",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -93,12 +93,12 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:leather"
+          "name": "exile_core:barked_hide"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:string",
+          "name": "farmersdelight:canvas",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -182,7 +182,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -351,7 +351,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -383,7 +383,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -399,7 +399,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:apple",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -431,12 +431,12 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:string",
+          "name": "ars_nouveau:magebloom_fiber",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -546,7 +546,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -578,7 +578,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -631,7 +631,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:string",
+          "name": "goety:chill_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -764,7 +764,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_barley",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -796,7 +796,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -844,12 +844,12 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:string",
+          "name": "alexscaves:shadow_silk",
           "functions": [
             {
               "function": "minecraft:set_count",

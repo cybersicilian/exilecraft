@@ -579,7 +579,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -641,15 +641,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_chicken"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:tag",

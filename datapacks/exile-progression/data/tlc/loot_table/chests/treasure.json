@@ -356,14 +356,14 @@
           "functions": [
             {
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "create:brass_nugget",
           "type": "minecraft:item",
           "weight": 9
         },
@@ -1018,14 +1018,14 @@
           "functions": [
             {
               "count": {
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "create_submarine:steel_cable",
           "type": "minecraft:item",
           "weight": 6
         },

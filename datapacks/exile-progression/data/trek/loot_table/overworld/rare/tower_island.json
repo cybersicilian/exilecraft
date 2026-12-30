@@ -539,7 +539,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 1
         }
       ],

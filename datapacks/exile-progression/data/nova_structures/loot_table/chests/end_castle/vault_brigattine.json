@@ -53,7 +53,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tconstruct:ender_slime_ball",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -67,7 +67,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "oritech:small_platinum_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -110,7 +110,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "exile_core:platinum_wire",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -267,7 +267,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "oritech:small_platinum_dust"
         }
       ]
     },
@@ -292,7 +292,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tconstruct:ender_slime_ball",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -306,7 +306,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "oritech:small_platinum_dust",
           "weight": 2,
           "functions": [
             {

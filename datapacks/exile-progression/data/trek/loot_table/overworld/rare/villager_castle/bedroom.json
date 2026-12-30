@@ -58,7 +58,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "exile_core:bandage",
           "weight": 1
         },
         {
@@ -97,7 +97,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         },
         {
@@ -251,7 +251,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "exile_core:hide_glue",
           "weight": 1
         },
         {
@@ -270,7 +270,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "create:shaft",
           "weight": 1,
           "functions": []
         }
@@ -290,7 +290,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -491,7 +491,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 1,
           "functions": []
         }
@@ -511,7 +511,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         },
         {
@@ -755,7 +755,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 1,
           "functions": [
             {
@@ -935,7 +935,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 1
         },
         {
@@ -954,7 +954,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "oritech:small_nickel_dust",
           "weight": 1,
           "functions": []
         }

@@ -86,7 +86,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -358,7 +358,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -555,7 +555,7 @@
           "expand": true
         },
         {
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "type": "minecraft:item"
         }
       ],
@@ -742,7 +742,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -880,7 +880,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -927,7 +927,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item"
         }
       ],
@@ -1059,14 +1059,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:steel_shard",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1114,7 +1114,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -1130,7 +1130,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -1292,7 +1292,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1494,14 +1494,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "create_submarine:steel_cable",
           "type": "minecraft:item",
           "weight": 10
         },

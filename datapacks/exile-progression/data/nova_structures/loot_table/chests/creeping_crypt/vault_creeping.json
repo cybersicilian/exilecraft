@@ -483,12 +483,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create:andesite_alloy"
         },
         {
           "type": "minecraft:tag",
@@ -818,12 +818,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -1041,7 +1041,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "weight": 2,
           "functions": [
             {
@@ -1104,7 +1104,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 2,
           "functions": [
             {
@@ -1291,7 +1291,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",

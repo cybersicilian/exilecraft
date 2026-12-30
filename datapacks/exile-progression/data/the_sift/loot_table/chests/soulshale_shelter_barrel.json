@@ -125,7 +125,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "the_sift:cooked_sifter_meat",
           "weight": 12,
           "functions": [
             {
@@ -133,14 +133,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "the_sift:cooked_nuzzle_meat",
           "weight": 10,
           "functions": [
             {
@@ -148,7 +148,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 8
+                "max": 3
               }
             }
           ]

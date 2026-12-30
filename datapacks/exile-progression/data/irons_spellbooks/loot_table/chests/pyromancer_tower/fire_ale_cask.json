@@ -48,7 +48,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar"
+          "name": "vinery:red_grapejuice"
         },
         {
           "type": "minecraft:item",
@@ -131,7 +131,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "farm_and_charm:yeast"
         },
         {
           "type": "minecraft:item",
@@ -266,7 +266,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar"
+          "name": "farm_and_charm:yeast"
         },
         {
           "type": "minecraft:item",
@@ -392,7 +392,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "farm_and_charm:yeast"
         },
         {
           "type": "minecraft:item",
@@ -410,7 +410,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar"
+          "name": "brewery:dried_oat"
         },
         {
           "type": "minecraft:item",
@@ -589,7 +589,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat"
+          "name": "vinery:white_grapejuice"
         },
         {
           "type": "minecraft:item",

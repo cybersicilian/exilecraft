@@ -259,7 +259,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -69,14 +69,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:wheat_seeds",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 4
               },
               "add": false
             }
@@ -85,14 +85,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farmersdelight:fried_egg",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -260,14 +260,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:strawberry_tea",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -436,14 +436,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -607,14 +607,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -639,14 +639,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -865,14 +865,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }

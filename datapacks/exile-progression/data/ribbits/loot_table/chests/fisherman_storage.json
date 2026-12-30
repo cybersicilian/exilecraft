@@ -19,12 +19,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:frostbite_flounder"
         },
         {
           "type": "minecraft:item",
@@ -35,12 +35,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:brook_trout"
         },
         {
           "type": "minecraft:item",
@@ -131,7 +131,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "exile_wilderness:flinty_chalk"
         }
       ],
       "conditions": [
@@ -184,12 +184,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:mooneye"
         },
         {
           "type": "minecraft:item",
@@ -471,7 +471,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "exile_core:bronze_dust"
         }
       ],
       "conditions": [
@@ -668,7 +668,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:cobalt_shard"
         }
       ],
       "conditions": [
@@ -888,7 +888,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "oritech:small_copper_dust"
         }
       ],
       "conditions": [

@@ -243,7 +243,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -468,7 +468,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -735,7 +735,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -978,7 +978,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 2
         },

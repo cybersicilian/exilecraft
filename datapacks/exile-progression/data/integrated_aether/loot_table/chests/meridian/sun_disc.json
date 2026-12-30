@@ -110,7 +110,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "aether:aechor_petal",
           "weight": 5,
           "functions": [
             {
@@ -118,14 +118,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "aether:ambrosium_shard",
           "weight": 3
         }
       ]
@@ -245,7 +245,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:blaze_powder",
+          "name": "aether:aechor_petal",
           "weight": 6,
           "functions": [
             {
@@ -253,7 +253,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]

@@ -67,12 +67,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_core:ash_flatbread",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -155,7 +155,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         }
       ],
@@ -367,12 +367,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_tinkers:cordage",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         },
         {
@@ -454,7 +454,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         }
       ],
@@ -752,7 +752,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 1
         }
       ],
@@ -996,7 +996,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 1
         },
         {
@@ -1076,7 +1076,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         }
       ],
@@ -1337,7 +1337,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "weight": 1
         },
         {
@@ -1422,7 +1422,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 1
         }
       ],

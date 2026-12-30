@@ -13,13 +13,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "twilightforest:red_thread",
           "weight": 6
         },
         {
@@ -83,7 +83,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "twilightforest:duskberry",
           "weight": 3
         },
         {
@@ -91,15 +91,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "twilightforest:blightberry",
           "weight": 3
         },
         {
@@ -109,7 +105,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian"
+          "name": "twilightforest:liveroot"
         },
         {
           "type": "minecraft:tag",

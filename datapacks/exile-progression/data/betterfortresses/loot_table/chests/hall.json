@@ -35,12 +35,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "tconstruct:nether_grout"
         },
         {
           "type": "minecraft:item",

@@ -427,7 +427,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_nugget",
           "weight": 10,
           "functions": [
             {

@@ -86,7 +86,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 3
         }
       ],
@@ -207,7 +207,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 3
         }
       ],
@@ -328,7 +328,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 3
         }
       ],
@@ -476,7 +476,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 3
         }
       ],
@@ -647,7 +647,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 3
         }
       ],

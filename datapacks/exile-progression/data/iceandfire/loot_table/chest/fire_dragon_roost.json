@@ -837,7 +837,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 2,
           "functions": [
             {
@@ -845,7 +845,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -1024,7 +1024,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 5,
           "functions": [
             {

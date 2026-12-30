@@ -28,7 +28,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_core:copperleaf"
         },
         {
           "type": "minecraft:item",
@@ -53,12 +53,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 4
               },
               "add": false
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -144,7 +144,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -230,7 +230,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -255,12 +255,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 4
               },
               "add": false
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -358,7 +358,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -509,7 +509,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -524,7 +524,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -554,7 +554,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:spider_eye"
+          "name": "exile_core:gravebell_bloom"
         }
       ],
       "conditions": [

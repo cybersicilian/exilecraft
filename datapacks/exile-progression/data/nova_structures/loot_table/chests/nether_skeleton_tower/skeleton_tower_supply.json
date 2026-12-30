@@ -59,7 +59,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_porkchop",
+          "name": "exile_wilderness:dried_sunmelon",
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -23,7 +23,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "twilightforest:raven_feather",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -86,13 +86,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "twilightforest:red_thread"
         },
         {
           "type": "minecraft:item",
@@ -200,7 +200,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "twilightforest:root",
           "weight": 75
         },
         {
@@ -211,17 +211,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "twilightforest:red_thread",
           "weight": 25
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "twilightforest:raven_feather",
           "weight": 25
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "twilightforest:liveroot",
           "weight": 25
         },
         {

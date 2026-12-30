@@ -108,7 +108,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:red_mushroom"
+          "name": "hexalia:dreamshroom"
         },
         {
           "type": "minecraft:item",
@@ -205,7 +205,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -327,7 +327,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",

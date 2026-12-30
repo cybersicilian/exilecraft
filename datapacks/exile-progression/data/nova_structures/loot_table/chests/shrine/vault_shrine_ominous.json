@@ -303,7 +303,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         }
       ],
@@ -795,7 +795,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 2
         },
         {
@@ -1113,7 +1113,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1293,15 +1293,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6,
-                "max": 8
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "exile_core:steel_foil"
         },
         {
           "type": "exile_commons:coins",
@@ -1313,7 +1309,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 8,
           "functions": [
             {
@@ -1341,7 +1337,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         }
       ],
@@ -1544,7 +1540,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 2
         },
         {

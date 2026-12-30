@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin"
+          "name": "farmersdelight:cabbage"
         }
       ],
       "conditions": [
@@ -84,7 +84,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:barley"
         }
       ],
       "conditions": [
@@ -267,7 +267,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:lettuce"
         }
       ],
       "conditions": [

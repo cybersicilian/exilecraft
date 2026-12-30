@@ -96,7 +96,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 20
         },
         {
@@ -274,7 +274,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 20
         },
         {
@@ -366,7 +366,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "create:zinc_nugget",
           "weight": 40,
           "functions": [
             {
@@ -374,7 +374,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]
@@ -449,7 +449,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 20
         },
         {
@@ -582,7 +582,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:steel_foil",
           "weight": 20,
           "functions": [
             {
@@ -590,7 +590,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               }
             }
           ]
@@ -650,7 +650,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 20
         },
         {
@@ -874,7 +874,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 20
         },
         {

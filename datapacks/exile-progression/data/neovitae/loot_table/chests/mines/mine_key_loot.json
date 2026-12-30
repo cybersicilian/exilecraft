@@ -109,15 +109,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 36.0,
-                "min": 24.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:flinty_chalk",
           "quality": -2,
           "weight": 10
         },
@@ -852,7 +848,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "quality": 6,
           "weight": 8
         },
@@ -971,15 +967,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 80.0,
-                "min": 32.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper",
+          "name": "exile_wilderness:flinty_chalk",
           "quality": -4,
           "weight": 20
         },
@@ -1089,15 +1081,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 34.0,
-                "min": 20.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:crushed_raw_copper",
           "quality": 1,
           "weight": 12
         },
@@ -1830,7 +1818,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "quality": 6,
           "weight": 8
         },
@@ -1950,15 +1938,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 80.0,
-                "min": 32.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper",
+          "name": "tconstruct:rose_gold_nugget",
           "quality": -4,
           "weight": 20
         },
@@ -1967,15 +1951,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 32.0,
-                "min": 16.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "exile_core:bronze_dust",
           "quality": 1,
           "weight": 16
         },
@@ -2052,15 +2032,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 36.0,
-                "min": 24.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tconstruct:rose_gold_nugget",
           "quality": -2,
           "weight": 10
         },
@@ -2961,15 +2937,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 80.0,
-                "min": 32.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper",
+          "name": "tconstruct:steel_shard",
           "quality": -4,
           "weight": 20
         },
@@ -2978,15 +2950,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 32.0,
-                "min": 16.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "tconstruct:cobalt_shard",
           "quality": 1,
           "weight": 16
         },
@@ -3080,15 +3048,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 34.0,
-                "min": 20.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:cobalt_shard",
           "quality": 1,
           "weight": 12
         },
@@ -3408,7 +3372,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:steel_shard",
           "weight": 2,
           "functions": [
             {
@@ -3416,7 +3380,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]
@@ -3725,16 +3689,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 12
-              }
+              "count": 3
             }
           ]
         },
@@ -4006,15 +3966,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 32.0,
-                "min": 16.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "oritech:small_nickel_dust",
           "quality": 1,
           "weight": 16
         },
@@ -4023,15 +3979,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 28.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_gold",
+          "name": "oritech:small_copper_dust",
           "quality": 2,
           "weight": 14
         },
@@ -4092,15 +4044,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 36.0,
-                "min": 24.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tconstruct:cobalt_shard",
           "quality": -2,
           "weight": 10
         },
@@ -4857,7 +4805,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "quality": 6,
           "weight": 8
         },

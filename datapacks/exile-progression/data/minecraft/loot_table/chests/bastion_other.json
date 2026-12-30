@@ -181,7 +181,7 @@
           "weight": 9
         },
         {
-          "name": "minecraft:book",
+          "name": "tconstruct:cobalt_nugget",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -584,14 +584,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cobalt_shard",
           "type": "minecraft:item"
         },
         {
@@ -633,7 +633,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop",
+          "name": "farmersdelight:cooked_rice",
           "type": "minecraft:item"
         }
       ],

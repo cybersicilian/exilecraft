@@ -48,13 +48,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sugar",
+          "name": "vinery:white_grapejuice",
           "weight": 75
         },
         {
@@ -70,7 +70,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "exile_wilderness:chanterelle",
           "weight": 75
         },
         {
@@ -96,7 +96,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_core:copperleaf",
           "weight": 75
         },
         {
@@ -200,13 +200,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "vinery:white_grapejuice",
           "weight": 75
         },
         {
@@ -265,7 +265,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_wilderness:duskthorn",
           "weight": 75
         },
         {
@@ -369,13 +369,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "brewery:dried_oat",
           "weight": 75
         },
         {
@@ -434,7 +434,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "botania:mana_powder",
           "weight": 75
         },
         {
@@ -565,13 +565,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "vinery:red_grapejuice",
           "weight": 75
         },
         {
@@ -629,7 +629,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_core:gravebell_bloom",
           "weight": 75
         },
         {
@@ -783,13 +783,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "brewery:hops",
           "weight": 75
         },
         {
@@ -847,7 +847,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_core:gravebell_bloom",
           "weight": 75
         },
         {

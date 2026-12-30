@@ -85,7 +85,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper"
+          "name": "exile_wilderness:chanterelle"
         }
       ],
       "conditions": [
@@ -216,7 +216,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper"
+          "name": "exile_core:copperleaf"
         }
       ],
       "conditions": [
@@ -346,7 +346,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper"
+          "name": "botania:mana_powder"
         }
       ],
       "conditions": [

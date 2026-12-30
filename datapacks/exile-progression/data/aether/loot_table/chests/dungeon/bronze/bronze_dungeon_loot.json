@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:golden_amber",
           "weight": 4
         },
         {
@@ -134,7 +134,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "aether:quicksoil_glass"
         },
         {
           "type": "minecraft:item",
@@ -225,17 +225,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "aether:golden_amber",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "aether:quicksoil_glass",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "aether:aechor_petal",
           "weight": 2
         },
         {

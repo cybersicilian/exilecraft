@@ -170,15 +170,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "exile_tinkers:cordage",
           "weight": 10
         },
         {
@@ -295,15 +291,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 10
         },
         {
@@ -433,13 +425,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 10
         },
         {

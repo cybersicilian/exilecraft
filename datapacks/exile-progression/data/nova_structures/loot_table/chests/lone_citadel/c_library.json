@@ -50,11 +50,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -133,16 +133,12 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 3.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:paper"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -241,15 +237,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -295,13 +291,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -324,16 +320,12 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 3.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:paper"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -406,7 +398,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:redstone"
+          "name": "tconstruct:clear_glass_pane"
         },
         {
           "type": "minecraft:item",
@@ -425,14 +417,14 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:empty"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
@@ -444,7 +436,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         }
       ],
       "rolls": 2.0,
@@ -470,13 +462,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
@@ -486,13 +478,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
@@ -534,13 +526,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 5,
-          "name": "minecraft:ink_sac"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -624,7 +616,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:redstone"
+          "name": "immersiveengineering:slag_glass"
         },
         {
           "type": "minecraft:item",
@@ -643,14 +635,14 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:cobalt_nugget"
         },
         {
           "type": "minecraft:empty"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
@@ -662,7 +654,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         }
       ],
       "rolls": 2.0,
@@ -688,13 +680,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -704,13 +696,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
@@ -733,16 +725,12 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 3.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:paper"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
@@ -865,7 +853,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:redstone"
+          "name": "ae2:quartz_glass"
         },
         {
           "type": "minecraft:item",
@@ -884,14 +872,14 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:empty"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -903,7 +891,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         }
       ],
       "rolls": 2.0,
@@ -929,13 +917,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
@@ -945,13 +933,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -974,16 +962,12 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 3.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
           "weight": 10,
-          "name": "minecraft:paper"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
@@ -993,13 +977,13 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
           "weight": 5,
-          "name": "minecraft:ink_sac"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",

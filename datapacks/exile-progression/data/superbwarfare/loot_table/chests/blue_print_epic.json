@@ -1201,7 +1201,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 10
         },
         {
@@ -1224,7 +1224,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 10
         },
         {
@@ -1247,7 +1247,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 10
         },
         {
@@ -1270,7 +1270,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 10
         },
         {
@@ -1407,16 +1407,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
@@ -1533,7 +1529,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",

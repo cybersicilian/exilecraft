@@ -50,13 +50,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "twilightforest:duskberry",
           "weight": 75
         },
         {
@@ -66,13 +66,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "twilightforest:maloberry",
           "weight": 75
         },
         {
@@ -82,13 +82,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "twilightforest:raven_feather",
           "weight": 75
         }
       ],
@@ -104,13 +104,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -119,13 +119,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds"
+          "name": "twilightforest:maloberry"
         },
         {
           "type": "minecraft:item",

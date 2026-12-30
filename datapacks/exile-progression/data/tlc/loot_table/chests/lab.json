@@ -49,7 +49,7 @@
               }
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "hexalia:dreamshroom"
         },
         {
           "type": "minecraft:item",
@@ -64,7 +64,7 @@
               }
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "hexalia:witchweed"
         },
         {
           "type": "minecraft:item",
@@ -183,7 +183,7 @@
               }
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -198,7 +198,7 @@
               }
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "farmersdelight:milk_bottle"
         },
         {
           "type": "empty",
@@ -312,7 +312,7 @@
               }
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -342,7 +342,7 @@
               }
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:wine_bottle"
         },
         {
           "type": "empty",
@@ -456,7 +456,7 @@
               }
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -486,7 +486,7 @@
               }
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:wine_bottle"
         },
         {
           "type": "empty",
@@ -623,7 +623,7 @@
               }
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -638,7 +638,7 @@
               }
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -653,7 +653,7 @@
               }
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:dried_oat"
         },
         {
           "type": "empty",

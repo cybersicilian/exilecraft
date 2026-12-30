@@ -167,13 +167,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -182,13 +182,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool",
+          "name": "farmersdelight:canvas",
           "weight": 10
         }
       ],
@@ -524,13 +524,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "exile_core:dry_leather",
           "weight": 10
         },
         {
@@ -899,13 +899,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "exile_core:hide_glue",
           "weight": 10
         },
         {
@@ -930,13 +930,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool",
+          "name": "botania:manaweave_cloth",
           "weight": 10
         }
       ],
@@ -1168,7 +1168,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 2,
           "functions": [
             {
@@ -1176,7 +1176,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -1249,15 +1249,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:cobalt_nugget",
           "weight": 10
         },
         {
@@ -1299,13 +1295,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "exile_core:hide_glue",
           "weight": 10
         },
         {
@@ -1649,7 +1645,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 5
         },
         {
@@ -1673,15 +1669,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:nickel_wire",
           "weight": 10
         },
         {
@@ -1723,13 +1715,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "tconstruct:silky_cloth",
           "weight": 10
         },
         {
@@ -1739,13 +1731,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_core:hide_glue"
         },
         {
           "type": "minecraft:item",

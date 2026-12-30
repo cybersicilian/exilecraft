@@ -1068,7 +1068,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "weight": 1
         },
         {
@@ -1233,7 +1233,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 2,
           "functions": [
             {
@@ -1296,7 +1296,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "weight": 1,
           "functions": [
             {

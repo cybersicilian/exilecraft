@@ -581,13 +581,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create:zinc_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -624,15 +624,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:tag",
@@ -659,7 +655,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "twilightforest:beef_jerky"
         }
       ],
       "rolls": {
@@ -887,13 +883,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:chain"
+          "name": "exile_core:bronze_foil"
         },
         {
           "type": "minecraft:tag",
@@ -933,13 +929,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:tag",
@@ -976,15 +972,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:tag",
@@ -1011,7 +1003,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "exile_core:ash_flatbread"
         }
       ],
       "rolls": {
@@ -1127,7 +1119,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 2,
           "functions": [
             {
@@ -1265,13 +1257,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:chain"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:item",
@@ -1341,28 +1333,24 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "exile_core:steel_spring"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "goety:chill_fabric"
         },
         {
           "type": "minecraft:tag",
@@ -1604,13 +1592,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "oritech:small_nickel_dust",
           "weight": 2
         },
         {
@@ -1667,13 +1655,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:chain"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:item",
@@ -1713,13 +1701,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:item",
@@ -1743,13 +1731,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "ae2:cable_anchor"
         },
         {
           "type": "minecraft:item",

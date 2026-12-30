@@ -249,7 +249,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -1174,7 +1174,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         },
         {
@@ -1288,15 +1288,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5,
-                "max": 7
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:bronze_foil"
         },
         {
           "type": "minecraft:item",
@@ -1482,7 +1478,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1565,7 +1561,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1624,7 +1620,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1658,7 +1654,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 1
         },
         {
@@ -1772,15 +1768,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5,
-                "max": 7
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:steel_spring"
         },
         {
           "type": "minecraft:item",
@@ -2036,7 +2028,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -2165,7 +2157,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -2174,7 +2166,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 3
         }
       ],
@@ -2282,15 +2274,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5,
-                "max": 7
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "ae2:cable_anchor"
         },
         {
           "type": "minecraft:item",

@@ -27,7 +27,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cornflower",
+          "name": "botania:yellow_mystical_petal",
           "weight": 1
         }
       ],
@@ -358,7 +358,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cornflower",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 1
         }
       ],
@@ -640,7 +640,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 1,
           "functions": [
             {
@@ -766,7 +766,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cornflower",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 1
         }
       ],

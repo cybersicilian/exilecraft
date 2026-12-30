@@ -435,15 +435,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6,
-                "max": 10
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:amethyst_bronze_nugget"
         }
       ],
       "conditions": [
@@ -554,7 +550,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 5,
           "functions": [
             {

@@ -19,27 +19,23 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 8.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:chorus_fruit"
+          "name": "exile_core:platinum_wire"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5.0,
-                "max": 7.0
-              },
+              "count": 4,
               "add": false
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -54,7 +50,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:melon_seeds"
+          "name": "farmersdelight:rice"
         },
         {
           "type": "minecraft:item",
@@ -110,7 +106,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "oritech:small_platinum_dust"
         },
         {
           "type": "item",

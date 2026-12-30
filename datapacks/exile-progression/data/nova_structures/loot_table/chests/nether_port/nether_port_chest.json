@@ -39,18 +39,18 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:nether_grout",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:scorched_soul_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -139,13 +139,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "immersiveengineering:slag_glass",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
@@ -155,13 +155,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -197,7 +197,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "immersiveengineering:slag_glass",
           "functions": [
             {
               "add": false,
@@ -341,7 +341,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
+          "name": "botania:mana_powder",
           "functions": [
             {
               "add": false,
@@ -357,13 +357,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "tconstruct:nether_grout",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 11.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -389,13 +389,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_wilderness:dried_sunmelon",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -405,13 +405,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "tconstruct:scorched_soul_glass",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -563,7 +563,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "create:cinder_flour",
           "weight": 5
         },
         {

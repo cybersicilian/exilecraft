@@ -12,7 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "oritech:small_platinum_dust",
           "weight": 15,
           "functions": [
             {
@@ -20,7 +20,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               },
               "add": false
             }

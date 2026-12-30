@@ -1,0 +1,787 @@
+{
+  "_comment": "A site chooses the role, the act chooses the material. Earlier goods stay in reach. The limit caps pieces per winning entry.",
+  "groups": {
+    "trail_food": {
+      "limit": 3,
+      "choices": [
+        "exile_core:ash_flatbread",
+        "farmersdelight:cooked_bacon",
+        "brewery:sausage",
+        "farm_and_charm:farmers_bread",
+        "farmersdelight:cooked_rice",
+        "exile_wilderness:dried_sunmelon",
+        "twilightforest:beef_jerky"
+      ]
+    },
+    "fruit": {
+      "limit": 3,
+      "choices": [
+        "farm_and_charm:strawberry",
+        "vinery:red_grape",
+        "vinery:cherry",
+        "hexalia:chillberries",
+        "exile_wilderness:sunmelon_slice"
+      ]
+    },
+    "garden": {
+      "limit": 4,
+      "choices": [
+        "farmersdelight:cabbage",
+        "farmersdelight:onion",
+        "farm_and_charm:lettuce",
+        "farm_and_charm:corn",
+        "farm_and_charm:barley",
+        "farm_and_charm:oat"
+      ]
+    },
+    "grain": {
+      "limit": 5,
+      "choices": [
+        "farmersdelight:rice",
+        "create:wheat_flour",
+        "brewery:dried_wheat",
+        "farm_and_charm:barley",
+        "farm_and_charm:oat",
+        "brewery:dried_barley"
+      ]
+    },
+    "seed": {
+      "limit": 4,
+      "choices": [
+        "farmersdelight:cabbage_seeds",
+        "farmersdelight:tomato_seeds",
+        "farm_and_charm:kernels",
+        "farmersdelight:rice"
+      ]
+    },
+    "cloth": {
+      "limit": 3,
+      "choices": [
+        "farmersdelight:canvas",
+        "meadow:linen",
+        "exile_tinkers:cordage",
+        "supplementaries:rope",
+        "tconstruct:silky_cloth",
+        "ars_nouveau:magebloom_fiber",
+        "botania:manaweave_cloth",
+        "goety:chill_fabric",
+        "goety:dark_fabric",
+        "alexscaves:shadow_silk"
+      ]
+    },
+    "hide": {
+      "limit": 2,
+      "choices": [
+        "exile_core:dry_leather",
+        "exile_core:barked_hide",
+        "exile_core:hide_glue",
+        "tconstruct:silky_cloth"
+      ]
+    },
+    "writing": {
+      "limit": 4,
+      "choices": [
+        "exile_core:parchment",
+        "candlelight:note_paper",
+        "dustydecorations:ink_and_quill",
+        "create:pulp",
+        "ars_nouveau:runic_chalk",
+        "botania:phantom_ink"
+      ]
+    },
+    "archive": {
+      "limit": 2,
+      "choices": [
+        "candlelight:note_paper",
+        "exile_core:parchment",
+        "create:pulp",
+        "ars_nouveau:runic_chalk",
+        "botania:phantom_ink",
+        "ars_nouveau:blank_parchment",
+        "complicated_bees:smooth_wax"
+      ]
+    },
+    "rigging": {
+      "limit": 3,
+      "choices": [
+        "exile_tinkers:cordage",
+        "farmersdelight:safety_net",
+        "tide:copper_line",
+        "create:white_sail",
+        "exile_wilderness:oyster_rope",
+        "supplementaries:rope",
+        "tide:iron_line",
+        "tide:golden_line",
+        "tide:magnetic_bait",
+        "tide:lavaproof_hook",
+        "tide:echo_bobber",
+        "tide:diamond_line",
+        "tide:abyss_bait"
+      ]
+    },
+    "catch": {
+      "limit": 3,
+      "choices": [
+        "tide:carp",
+        "tide:bluegill",
+        "tide:brook_trout",
+        "tide:sturgeon",
+        "tide:mooneye",
+        "tide:frostbite_flounder"
+      ]
+    },
+    "picnic": {
+      "limit": 2,
+      "choices": [
+        "farmersdelight:cooked_mutton_chops",
+        "brewery:sausage",
+        "farmersdelight:fried_egg",
+        "farmersdelight:melon_juice",
+        "farm_and_charm:strawberry_tea",
+        "farmersdelight:apple_pie",
+        "farmersdelight:chocolate_pie",
+        "meadow:sausage_with_cheese"
+      ]
+    },
+    "brew": {
+      "limit": 3,
+      "choices": [
+        "vinery:wine_bottle",
+        "vinery:red_grapejuice",
+        "vinery:white_grapejuice",
+        "farmersdelight:milk_bottle",
+        "brewery:hops",
+        "farm_and_charm:yeast",
+        "brewery:dried_oat"
+      ]
+    },
+    "herbs": {
+      "limit": 3,
+      "choices": [
+        "hexalia:witchweed",
+        "hexalia:mandrake",
+        "hexalia:dreamshroom",
+        "exile_core:copperleaf",
+        "exile_wilderness:chanterelle",
+        "exile_wilderness:duskthorn",
+        "exile_core:gravebell_bloom",
+        "botania:mana_powder"
+      ]
+    },
+    "pigment": {
+      "limit": 3,
+      "choices": [
+        "botania:red_mystical_petal",
+        "botania:yellow_mystical_petal",
+        "botania:blue_mystical_petal",
+        "exile_wilderness:cochineal",
+        "complicated_bees:pollen",
+        "ars_nouveau:magebloom_fiber"
+      ]
+    },
+    "workshop": {
+      "limit": 3,
+      "choices": [
+        "exile_core:wooden_peg",
+        "create:shaft",
+        "create:cogwheel",
+        "create:andesite_alloy",
+        "create:zinc_nugget",
+        "create:brass_nugget",
+        "exile_core:brass_wire",
+        "tconstruct:rose_gold_nugget",
+        "exile_core:lead_foil",
+        "exile_core:bronze_foil",
+        "tconstruct:amethyst_bronze_nugget",
+        "immersiveengineering:wirecoil_copper",
+        "exile_core:steel_foil",
+        "tconstruct:steel_shard",
+        "tconstruct:cobalt_nugget",
+        "tconstruct:cinderslime_nugget",
+        "exile_core:steel_spring",
+        "create_submarine:steel_cable",
+        "exile_core:nickel_wire",
+        "oritech:small_nickel_dust",
+        "ae2:cable_anchor",
+        "exile_core:platinum_foil",
+        "oritech:small_platinum_dust"
+      ]
+    },
+    "assay": {
+      "limit": 3,
+      "choices": [
+        "exile_wilderness:flinty_chalk",
+        "create:copper_nugget",
+        "create:crushed_raw_copper",
+        "create:brass_nugget",
+        "exile_core:silver_foil",
+        "tconstruct:rose_gold_nugget",
+        "exile_core:bronze_dust",
+        "tconstruct:amethyst_bronze_nugget",
+        "tconstruct:steel_shard",
+        "tconstruct:cobalt_shard",
+        "oritech:small_nickel_dust",
+        "oritech:small_copper_dust",
+        "oritech:small_platinum_dust"
+      ]
+    },
+    "ruins": {
+      "limit": 2,
+      "choices": [
+        "exile_wilderness:chalk",
+        "exile_core:rock_salt",
+        "supplementaries:flint_shard",
+        "exile_wilderness:pine_resin",
+        "alexscaves:amber",
+        "alexscaves:heavy_bone",
+        "botania:livingwood_twig",
+        "tconstruct:blazing_bone",
+        "goety:grave_dust",
+        "goety:detritus_dust",
+        "alexscaves:moth_dust",
+        "oritech:quartz_dust",
+        "ae2:quartz_fiber"
+      ]
+    },
+    "camp": {
+      "limit": 2,
+      "choices": [
+        "exile_core:bandage",
+        "exile_core:ash_flatbread",
+        "exile_tinkers:cordage",
+        "exile_core:hide_glue",
+        "meadow:climbing_rope",
+        "exile_wilderness:dried_sunmelon",
+        "tconstruct:silky_cloth",
+        "ars_nouveau:magebloom_fiber"
+      ]
+    },
+    "heat": {
+      "limit": 4,
+      "choices": [
+        "exile_wilderness:black_sand",
+        "supplementaries:ash",
+        "exile_wilderness:pine_resin",
+        "create:crushed_raw_copper",
+        "exile_core:bronze_dust",
+        "create:cinder_flour",
+        "tconstruct:nether_grout",
+        "tconstruct:cinderslime_nugget",
+        "oritech:coal_dust"
+      ]
+    },
+    "glass": {
+      "limit": 3,
+      "choices": [
+        "exile_wilderness:crude_glass_pane",
+        "create:framed_glass_pane",
+        "tconstruct:clear_glass_pane",
+        "tconstruct:seared_tinted_glass",
+        "botania:managlass",
+        "immersiveengineering:slag_glass",
+        "tconstruct:scorched_glass",
+        "exile_tinkers:echo_glass",
+        "ae2:quartz_glass",
+        "celestech:containment_glass"
+      ]
+    },
+    "aether": {
+      "limit": 3,
+      "choices": [
+        "aether:golden_amber",
+        "aether:quicksoil_glass",
+        "aether:ambrosium_shard",
+        "aether:aechor_petal"
+      ]
+    },
+    "sky_food": {
+      "limit": 3,
+      "choices": [
+        "aether:white_apple",
+        "aether:blue_berry",
+        "aether:enchanted_berry"
+      ]
+    },
+    "twilight": {
+      "limit": 3,
+      "choices": [
+        "twilightforest:red_thread",
+        "twilightforest:raven_feather",
+        "twilightforest:liveroot",
+        "twilightforest:root"
+      ]
+    },
+    "forest_food": {
+      "limit": 3,
+      "choices": [
+        "twilightforest:blightberry",
+        "twilightforest:maloberry",
+        "twilightforest:cooked_venison",
+        "twilightforest:duskberry",
+        "twilightforest:meef_jerky"
+      ]
+    },
+    "nether": {
+      "limit": 3,
+      "choices": [
+        "create:cinder_flour",
+        "tconstruct:blazing_bone",
+        "tconstruct:nether_grout",
+        "tconstruct:scorched_soul_glass",
+        "immersiveengineering:slag_glass",
+        "tconstruct:cinderslime_nugget",
+        "tconstruct:cobalt_nugget",
+        "tconstruct:cobalt_shard"
+      ]
+    },
+    "sift": {
+      "limit": 3,
+      "choices": [
+        "the_sift:sifter_hide",
+        "the_sift:ichor_glass",
+        "the_sift:ichor_shard",
+        "the_sift:siftite_nugget"
+      ]
+    },
+    "sift_food": {
+      "limit": 3,
+      "choices": [
+        "the_sift:cooked_nuzzle_meat",
+        "the_sift:cooked_sifter_meat"
+      ]
+    },
+    "otherside": {
+      "limit": 3,
+      "choices": [
+        "deeperdarker:sculk_bone",
+        "deeperdarker:soul_dust",
+        "deeperdarker:soundproof_glass",
+        "deeperdarker:crystallized_amber"
+      ]
+    },
+    "end": {
+      "limit": 3,
+      "choices": [
+        "tconstruct:ender_slime_ball",
+        "tide:soulscale",
+        "oritech:small_platinum_dust",
+        "exile_core:platinum_wire"
+      ]
+    },
+    "salvage": {
+      "limit": 2,
+      "choices": [
+        "tconstruct:cobalt_shard",
+        "tconstruct:cinderslime_nugget",
+        "goety:chill_fabric",
+        "goety:dark_fabric",
+        "goety:haunted_glass",
+        "alexscaves:moth_dust",
+        "exile_tinkers:echo_glass",
+        "alexscaves:shadow_silk",
+        "oritech:small_nickel_dust",
+        "ae2:cable_anchor",
+        "ae2:quartz_fiber",
+        "oritech:polymer_resin"
+      ]
+    }
+  },
+  "places": [
+    {
+      "site": "the Sift",
+      "group": "sift_food",
+      "items": [
+        "apple",
+        "carrot",
+        "potato",
+        "wheat",
+        "beetroot",
+        "bread",
+        "pumpkin_seeds",
+        "melon_seeds",
+        "beetroot_seeds",
+        "wheat_seeds",
+        "brown_mushroom",
+        "red_mushroom",
+        "cooked_porkchop",
+        "cooked_beef",
+        "cooked_mutton",
+        "cooked_salmon",
+        "cooked_cod"
+      ]
+    },
+    {
+      "site": "the Sift",
+      "group": "sift",
+      "items": [
+        "bone",
+        "flint",
+        "book",
+        "string",
+        "coal",
+        "iron_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "raw_iron",
+        "raw_copper",
+        "netherite_scrap",
+        "obsidian",
+        "sculk",
+        "quartz",
+        "bowl"
+      ]
+    },
+    {
+      "site": "the Otherside",
+      "group": "otherside",
+      "items": [
+        "bone",
+        "flint",
+        "book",
+        "string",
+        "coal",
+        "iron_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "raw_iron",
+        "raw_copper",
+        "netherite_scrap",
+        "obsidian",
+        "quartz",
+        "redstone",
+        "sculk",
+        "lapis_lazuli"
+      ]
+    },
+    {
+      "site": "the Aether",
+      "group": "sky_food",
+      "items": [
+        "apple",
+        "carrot",
+        "potato",
+        "wheat",
+        "beetroot",
+        "bread",
+        "pumpkin_seeds",
+        "melon_seeds",
+        "beetroot_seeds",
+        "wheat_seeds",
+        "brown_mushroom",
+        "red_mushroom",
+        "cooked_porkchop",
+        "cooked_beef",
+        "cooked_mutton",
+        "cooked_salmon",
+        "cooked_cod"
+      ]
+    },
+    {
+      "site": "the Aether",
+      "group": "aether",
+      "items": [
+        "bone",
+        "flint",
+        "book",
+        "string",
+        "coal",
+        "iron_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "raw_iron",
+        "raw_copper",
+        "netherite_scrap",
+        "obsidian",
+        "feather",
+        "blaze_powder",
+        "copper_ingot",
+        "gold_ingot"
+      ]
+    },
+    {
+      "site": "the End",
+      "group": "end",
+      "items": [
+        "bone",
+        "flint",
+        "book",
+        "string",
+        "coal",
+        "iron_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "raw_iron",
+        "raw_copper",
+        "netherite_scrap",
+        "obsidian",
+        "ender_pearl",
+        "chorus_fruit",
+        "end_stone",
+        "gold_ingot",
+        "beetroot_seeds"
+      ]
+    },
+    {
+      "site": "the Nether",
+      "group": "nether",
+      "items": [
+        "bone",
+        "flint",
+        "book",
+        "string",
+        "coal",
+        "iron_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "raw_iron",
+        "raw_copper",
+        "netherite_scrap",
+        "obsidian",
+        "quartz",
+        "gravel",
+        "magma_cream",
+        "gold_ingot"
+      ]
+    },
+    {
+      "site": "the Twilight Forest",
+      "group": "forest_food",
+      "items": [
+        "apple",
+        "carrot",
+        "potato",
+        "wheat",
+        "beetroot",
+        "bread",
+        "pumpkin_seeds",
+        "melon_seeds",
+        "beetroot_seeds",
+        "wheat_seeds",
+        "brown_mushroom",
+        "red_mushroom",
+        "cooked_porkchop",
+        "cooked_beef",
+        "cooked_mutton",
+        "cooked_salmon",
+        "cooked_cod"
+      ]
+    },
+    {
+      "site": "the Twilight Forest",
+      "group": "twilight",
+      "items": [
+        "bone",
+        "flint",
+        "book",
+        "string",
+        "coal",
+        "iron_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "raw_iron",
+        "raw_copper",
+        "netherite_scrap",
+        "obsidian",
+        "feather",
+        "torch",
+        "gold_ingot"
+      ]
+    },
+    {
+      "site": "shipwreck|ship_|sunken|fisher|docks?|wharf|coast|underwater|ocean|boathouse|lighthouse|pirate|harbou?r|beach|(?<![a-z])raft|salvage",
+      "group": "rigging",
+      "items": [
+        "string",
+        "iron_nugget",
+        "gold_nugget",
+        "paper",
+        "coal",
+        "leather",
+        "wheat_seeds",
+        "copper_ingot",
+        "netherite_scrap"
+      ]
+    },
+    {
+      "site": "inn_|tavern|bakery|kitchen|pantry|larder|stable|farm|dining|food|cook|butcher|garden|village|house",
+      "group": "picnic",
+      "items": [
+        "bread",
+        "apple",
+        "cooked_beef",
+        "cooked_porkchop",
+        "cooked_mutton",
+        "cooked_chicken"
+      ]
+    },
+    {
+      "site": "inn_|tavern|cider|brew|winery|cask|bottle|cellar|pub_",
+      "group": "brew",
+      "items": [
+        "wheat",
+        "glass_bottle",
+        "sugar",
+        "coal",
+        "paper"
+      ]
+    },
+    {
+      "site": "apiary|herbalist|druid|temple|witch|apothecary|alchem|mage_|healer|laboratory|grove|garden|greenhouse|shaman|priest",
+      "group": "herbs",
+      "items": [
+        "paper",
+        "bone",
+        "fermented_spider_eye",
+        "red_mushroom",
+        "brown_mushroom",
+        "netherite_scrap",
+        "wheat_seeds",
+        "feather"
+      ]
+    },
+    {
+      "site": "library|archive|study|book|cartograph|scroll|map_|laboratory|scholar|observatory",
+      "group": "archive",
+      "items": [
+        "book",
+        "paper",
+        "coal",
+        "feather",
+        "string",
+        "netherite_scrap"
+      ]
+    },
+    {
+      "site": "armour|armor|forge|smith|factory|clock|workshop|engine|barracks|armory|supply|tool|machin|weapons|rail|golem|outpost|tinker|foundry",
+      "group": "workshop",
+      "items": [
+        "coal",
+        "redstone",
+        "iron_ingot",
+        "raw_iron",
+        "iron_nugget",
+        "gold_nugget",
+        "gold_ingot",
+        "netherite_scrap",
+        "copper_ingot"
+      ]
+    },
+    {
+      "site": "mine|quarry|geode|dig_site|excav|tunnel|vein|cave|ores|ingots|gem|badland",
+      "group": "assay",
+      "items": [
+        "coal",
+        "iron_ingot",
+        "copper_ingot",
+        "iron_nugget",
+        "gold_nugget",
+        "gold_ingot",
+        "raw_iron",
+        "raw_gold",
+        "raw_copper",
+        "netherite_scrap"
+      ]
+    },
+    {
+      "site": "crypt|ancient|ruin|mausoleum|tomb|grave|catacomb|cairn|dungeon|temple|sepulch|pyramid|stronghold",
+      "group": "ruins",
+      "items": [
+        "bone",
+        "flint",
+        "netherite_scrap",
+        "obsidian"
+      ]
+    },
+    {
+      "site": "tent|camp|ruin|dungeon|cottage|surviv|shelter|starter|cabin|hunter|hut|fort|bandit|illager",
+      "group": "camp",
+      "items": [
+        "string",
+        "coal",
+        "bone",
+        "torch",
+        "leather"
+      ]
+    },
+    {
+      "site": "carpenter|house|hall|tower|palace|laboratory|haven|observatory|alchem|brew|glass|study|library",
+      "group": "glass",
+      "items": [
+        "glass_bottle",
+        "obsidian",
+        "iron_nugget",
+        "redstone"
+      ]
+    },
+    {
+      "site": "overworld",
+      "group": "salvage",
+      "items": [
+        "netherite_scrap"
+      ]
+    }
+  ],
+  "defaults": {
+    "minecraft:bread": "trail_food",
+    "minecraft:cooked_beef": "trail_food",
+    "minecraft:cooked_porkchop": "trail_food",
+    "minecraft:cooked_chicken": "trail_food",
+    "minecraft:cooked_rabbit": "trail_food",
+    "minecraft:cooked_mutton": "trail_food",
+    "minecraft:cooked_salmon": "trail_food",
+    "minecraft:cooked_cod": "trail_food",
+    "minecraft:apple": "fruit",
+    "minecraft:sweet_berries": "fruit",
+    "minecraft:glow_berries": "fruit",
+    "minecraft:melon_slice": "fruit",
+    "minecraft:potato": "garden",
+    "minecraft:carrot": "garden",
+    "minecraft:beetroot": "garden",
+    "minecraft:pumpkin": "garden",
+    "minecraft:wheat": "grain",
+    "minecraft:wheat_seeds": "seed",
+    "minecraft:beetroot_seeds": "seed",
+    "minecraft:pumpkin_seeds": "seed",
+    "minecraft:melon_seeds": "seed",
+    "minecraft:white_wool": "cloth",
+    "minecraft:string": "cloth",
+    "minecraft:leather": "hide",
+    "minecraft:rabbit_hide": "hide",
+    "minecraft:paper": "writing",
+    "minecraft:book": "archive",
+    "minecraft:ink_sac": "archive",
+    "minecraft:salmon": "catch",
+    "minecraft:cod": "catch",
+    "minecraft:glass_bottle": "brew",
+    "minecraft:sugar": "brew",
+    "minecraft:red_mushroom": "herbs",
+    "minecraft:brown_mushroom": "herbs",
+    "minecraft:spider_eye": "herbs",
+    "minecraft:blue_dye": "pigment",
+    "minecraft:red_dye": "pigment",
+    "minecraft:pink_dye": "pigment",
+    "minecraft:cornflower": "pigment",
+    "minecraft:dandelion": "pigment",
+    "minecraft:poppy": "pigment",
+    "minecraft:iron_nugget": "workshop",
+    "minecraft:gold_nugget": "workshop",
+    "minecraft:copper_ingot": "workshop",
+    "minecraft:iron_ingot": "workshop",
+    "minecraft:gold_ingot": "workshop",
+    "minecraft:chain": "workshop",
+    "minecraft:raw_copper": "assay",
+    "minecraft:raw_iron": "assay",
+    "minecraft:raw_gold": "assay",
+    "minecraft:amethyst_shard": "assay",
+    "minecraft:bone": "ruins",
+    "minecraft:flint": "ruins",
+    "minecraft:bone_meal": "ruins",
+    "minecraft:torch": "camp",
+    "minecraft:feather": "camp",
+    "minecraft:stick": "camp",
+    "minecraft:coal": "heat",
+    "minecraft:charcoal": "heat",
+    "minecraft:glass": "glass",
+    "minecraft:glass_pane": "glass"
+  }
+}

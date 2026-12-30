@@ -13,13 +13,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_core:bandage"
         },
         {
           "type": "minecraft:item",
@@ -71,13 +71,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rabbit_hide",
+          "name": "exile_core:dry_leather",
           "weight": 20
         },
         {
@@ -117,15 +117,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 15
         },
         {
@@ -194,13 +190,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_core:rock_salt",
           "weight": 20
         },
         {
@@ -226,13 +222,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "meadow:linen",
           "weight": 20
         },
         {
@@ -364,7 +360,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:dry_leather"
         },
         {
           "type": "minecraft:tag",
@@ -401,13 +397,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rabbit_hide",
+          "name": "exile_core:dry_leather",
           "weight": 20
         },
         {
@@ -447,15 +443,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 15
         },
         {
@@ -465,13 +457,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac",
+          "name": "exile_core:parchment",
           "weight": 10
         },
         {
@@ -574,12 +566,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               }
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "hexalia:dreamshroom",
           "weight": 10
         },
         {
@@ -675,13 +667,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -696,7 +688,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:barked_hide"
         },
         {
           "type": "minecraft:item",
@@ -754,7 +746,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "weight": 20
         },
         {
@@ -778,15 +770,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 15
         },
         {
@@ -796,13 +784,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 10
         },
         {
@@ -856,13 +844,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "botania:livingwood_twig",
           "weight": 20
         },
         {
@@ -888,13 +876,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "tconstruct:silky_cloth",
           "weight": 20
         },
         {
@@ -1090,13 +1078,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 20
         },
         {
@@ -1112,7 +1100,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "weight": 20
         },
         {
@@ -1214,13 +1202,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "goety:detritus_dust",
           "weight": 20
         },
         {
@@ -1246,13 +1234,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "weight": 20
         },
         {
@@ -1435,7 +1423,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -1471,13 +1459,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 20
         },
         {
@@ -1517,15 +1505,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 15
         },
         {

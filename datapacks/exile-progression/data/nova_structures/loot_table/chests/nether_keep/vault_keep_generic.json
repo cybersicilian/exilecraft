@@ -172,7 +172,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "immersiveengineering:slag_glass",
           "weight": 1
         }
       ]

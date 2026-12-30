@@ -35,7 +35,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:hops"
         }
       ],
       "conditions": [
@@ -117,7 +117,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:glass_bottle"
+          "name": "farm_and_charm:yeast"
         }
       ],
       "conditions": [
@@ -199,7 +199,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:white_grapejuice"
         }
       ],
       "conditions": [
@@ -308,7 +308,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:dried_oat"
         }
       ],
       "conditions": [
@@ -440,7 +440,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:wine_bottle"
         }
       ],
       "conditions": [

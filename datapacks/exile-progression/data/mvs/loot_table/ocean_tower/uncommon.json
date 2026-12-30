@@ -120,7 +120,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -255,15 +255,11 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:iron_ingot",
+          "name": "create:shaft",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              },
+              "count": 3,
               "add": false
             }
           ]
@@ -545,7 +541,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:tag",
@@ -707,15 +703,11 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              },
+              "count": 3,
               "add": false
             }
           ]
@@ -723,14 +715,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:steel_spring",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
@@ -784,11 +776,11 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tide:echo_bobber",
           "weight": 2,
           "functions": [
             {
@@ -984,14 +976,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:nickel_wire",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }

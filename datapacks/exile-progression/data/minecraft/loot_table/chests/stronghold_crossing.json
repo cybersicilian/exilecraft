@@ -58,14 +58,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 4,
                 "min": 3.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:black_sand",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -81,7 +81,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_bacon",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -106,7 +106,7 @@
           "name": "create:andesite_alloy"
         },
         {
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "type": "minecraft:item"
         }
       ],
@@ -156,14 +156,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "create:zinc_nugget",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -179,7 +179,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:lead_foil",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -204,14 +204,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 4,
                 "min": 3.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "supplementaries:ash",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -227,7 +227,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -266,7 +266,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "type": "minecraft:item"
         }
       ],
@@ -343,14 +343,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:amethyst_bronze_nugget",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -391,14 +391,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 4,
                 "min": 3.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tconstruct:nether_grout",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -414,7 +414,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -454,7 +454,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item"
         }
       ],
@@ -579,14 +579,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 4,
                 "min": 3.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tconstruct:cinderslime_nugget",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -602,7 +602,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -618,7 +618,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -650,7 +650,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "type": "minecraft:item"
         }
       ],
@@ -773,7 +773,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:nickel_wire",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -821,7 +821,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -858,7 +858,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item"
         }
       ],

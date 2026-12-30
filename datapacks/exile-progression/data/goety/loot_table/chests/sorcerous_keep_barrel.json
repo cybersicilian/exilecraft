@@ -134,7 +134,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "weight": 10
         },
         {
@@ -198,7 +198,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -320,7 +320,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 15
         },
         {
@@ -368,7 +368,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "weight": 10
         },
         {
@@ -416,7 +416,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "farmersdelight:rice",
           "weight": 10
         },
         {
@@ -432,7 +432,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds",
+          "name": "farmersdelight:cabbage_seeds",
           "weight": 10
         },
         {
@@ -464,7 +464,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot_seeds",
+          "name": "farm_and_charm:kernels",
           "weight": 10
         }
       ],
@@ -532,13 +532,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 20
         },
         {
@@ -570,7 +570,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 15
         },
         {
@@ -634,7 +634,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 10
         },
         {
@@ -682,7 +682,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds",
+          "name": "farmersdelight:cabbage_seeds",
           "weight": 10
         },
         {
@@ -698,7 +698,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farmersdelight:rice",
           "weight": 10
         },
         {
@@ -809,13 +809,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries",
+          "name": "vinery:cherry",
           "weight": 20
         },
         {
@@ -847,7 +847,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 15
         },
         {
@@ -879,7 +879,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "weight": 10
         },
         {
@@ -911,7 +911,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_barley",
           "weight": 10
         },
         {
@@ -943,7 +943,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "farmersdelight:rice",
           "weight": 10
         },
         {
@@ -959,7 +959,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -975,7 +975,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farm_and_charm:kernels",
           "weight": 10
         },
         {
@@ -1109,13 +1109,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 20
         },
         {
@@ -1147,7 +1147,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 15
         },
         {
@@ -1163,7 +1163,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot",
+          "name": "farmersdelight:onion",
           "weight": 10
         },
         {
@@ -1195,7 +1195,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "weight": 10
         },
         {
@@ -1211,7 +1211,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_barley",
           "weight": 10
         },
         {
@@ -1243,7 +1243,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -1259,7 +1259,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds",
+          "name": "farmersdelight:cabbage_seeds",
           "weight": 10
         },
         {
@@ -1275,7 +1275,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farm_and_charm:kernels",
           "weight": 10
         },
         {

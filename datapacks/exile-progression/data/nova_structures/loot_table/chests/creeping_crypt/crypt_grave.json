@@ -20,12 +20,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_core:rock_salt"
         },
         {
           "type": "minecraft:item",
@@ -50,12 +50,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:string"
+          "name": "farmersdelight:canvas"
         }
       ],
       "conditions": [
@@ -300,12 +300,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "minecraft:item",
@@ -503,12 +503,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:copper_ingot"
+          "name": "exile_core:wooden_peg"
         },
         {
           "type": "minecraft:item",
@@ -893,12 +893,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "botania:livingwood_twig"
         },
         {
           "type": "minecraft:item",
@@ -923,12 +923,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:string"
+          "name": "goety:dark_fabric"
         }
       ],
       "conditions": [
@@ -947,7 +947,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1006,7 +1006,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1094,12 +1094,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:copper_ingot"
+          "name": "tconstruct:cobalt_nugget"
         },
         {
           "type": "minecraft:item",
@@ -1254,12 +1254,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:string"
+          "name": "alexscaves:shadow_silk"
         }
       ],
       "conditions": [

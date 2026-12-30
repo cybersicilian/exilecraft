@@ -72,15 +72,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 20.0,
-                "min": 8.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "exile_wilderness:flinty_chalk",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -236,15 +232,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 20.0,
-                "min": 8.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:brass_nugget",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -844,15 +836,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 20.0,
-                "min": 8.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "oritech:small_copper_dust",
           "type": "minecraft:item",
           "weight": 20
         },

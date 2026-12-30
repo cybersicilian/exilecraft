@@ -26,7 +26,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "farmersdelight:milk_bottle",
           "functions": [
             {
               "add": false,
@@ -56,7 +56,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "hexalia:witchweed",
           "functions": [
             {
               "add": false,
@@ -146,7 +146,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "hexalia:dreamshroom",
           "functions": [
             {
               "add": false,
@@ -321,7 +321,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "hexalia:dreamshroom",
           "functions": [
             {
               "add": false,
@@ -336,7 +336,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "tconstruct:clear_glass_pane",
           "functions": [
             {
               "add": false,
@@ -573,7 +573,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
+          "name": "tconstruct:seared_tinted_glass",
           "functions": [
             {
               "add": false,
@@ -603,7 +603,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "botania:managlass",
           "functions": [
             {
               "add": false,
@@ -852,7 +852,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "brewery:hops",
           "functions": [
             {
               "add": false,
@@ -867,7 +867,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
+          "name": "immersiveengineering:slag_glass",
           "functions": [
             {
               "add": false,
@@ -897,7 +897,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "tconstruct:seared_tinted_glass",
           "functions": [
             {
               "add": false,
@@ -972,7 +972,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_core:gravebell_bloom",
           "functions": [
             {
               "add": false,
@@ -1184,7 +1184,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
+          "name": "exile_tinkers:echo_glass",
           "functions": [
             {
               "add": false,
@@ -1199,7 +1199,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "functions": [
             {
               "add": false,
@@ -1214,7 +1214,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "ae2:quartz_glass",
           "functions": [
             {
               "add": false,

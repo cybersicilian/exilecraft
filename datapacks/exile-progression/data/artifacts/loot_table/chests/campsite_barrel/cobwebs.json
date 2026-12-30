@@ -63,15 +63,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 6.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_core:bandage"
         }
       ],
       "rolls": 1.0,
@@ -116,15 +112,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 6.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:silky_cloth"
         }
       ],
       "rolls": 1.0,
@@ -196,15 +188,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 6.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_wilderness:dried_sunmelon"
         }
       ],
       "rolls": 1.0,

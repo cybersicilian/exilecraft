@@ -19,13 +19,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -130,15 +130,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -257,7 +253,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -418,15 +414,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -471,7 +463,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_beef"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -493,15 +485,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
@@ -510,13 +498,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -531,7 +519,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_salmon"
+          "name": "exile_core:ash_flatbread"
         },
         {
           "type": "minecraft:item",
@@ -546,7 +534,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "twilightforest:beef_jerky"
         },
         {
           "type": "minecraft:item",
@@ -597,13 +585,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -707,15 +695,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -799,13 +783,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -835,7 +819,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "farmersdelight:cooked_rice"
         },
         {
           "type": "minecraft:item",
@@ -913,13 +897,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -928,13 +912,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -1023,15 +1007,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -1098,15 +1078,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -1267,13 +1243,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -1362,15 +1338,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",

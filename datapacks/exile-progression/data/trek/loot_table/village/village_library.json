@@ -33,7 +33,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ink_sac",
+          "name": "exile_core:parchment",
           "weight": 6,
           "functions": [
             {
@@ -41,7 +41,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -93,7 +93,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -164,7 +164,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "exile_wilderness:crude_glass_pane",
           "weight": 2,
           "functions": [
             {
@@ -199,7 +199,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "weight": 8,
           "functions": [
             {
@@ -207,7 +207,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -229,7 +229,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 3,
           "functions": [
             {
@@ -237,7 +237,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -334,7 +334,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ink_sac",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 6,
           "functions": [
             {
@@ -342,7 +342,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -511,7 +511,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ink_sac",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 6,
           "functions": [
             {
@@ -519,14 +519,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "weight": 8,
           "functions": [
             {
@@ -534,7 +534,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -556,7 +556,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 3,
           "functions": [
             {
@@ -564,7 +564,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -726,7 +726,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "weight": 8,
           "functions": [
             {
@@ -734,7 +734,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -756,7 +756,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 3,
           "functions": [
             {
@@ -764,14 +764,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "botania:phantom_ink",
           "weight": 1
         },
         {

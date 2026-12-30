@@ -1352,7 +1352,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool"
+          "name": "alexscaves:shadow_silk"
         },
         {
           "type": "minecraft:item",

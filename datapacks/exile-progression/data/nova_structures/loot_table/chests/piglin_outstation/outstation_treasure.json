@@ -17,7 +17,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "create:cinder_flour",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -107,15 +107,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 24.0,
-                "min": 19.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "tconstruct:blazing_bone"
         },
         {
           "type": "minecraft:item",
@@ -137,15 +133,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10.0,
-                "min": 5.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:quartz"
+          "name": "immersiveengineering:slag_glass"
         }
       ],
       "rolls": {

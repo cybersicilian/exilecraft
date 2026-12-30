@@ -175,7 +175,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:empty",

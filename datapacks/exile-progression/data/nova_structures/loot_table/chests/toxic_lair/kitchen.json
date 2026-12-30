@@ -130,15 +130,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 7.0
-              },
+              "count": 3.0,
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "exile_core:ash_flatbread"
         },
         {
           "type": "minecraft:item",
@@ -154,7 +150,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:mooneye"
         },
         {
           "type": "minecraft:item",
@@ -255,7 +251,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -328,15 +324,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 7.0
-              },
+              "count": 3.0,
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "farmersdelight:cooked_bacon"
         },
         {
           "type": "minecraft:item",
@@ -352,7 +344,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:sturgeon"
         },
         {
           "type": "minecraft:item",
@@ -430,15 +422,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 5.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "farmersdelight:melon_juice"
         },
         {
           "type": "minecraft:item",
@@ -526,15 +514,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 7.0
-              },
+              "count": 3.0,
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -550,7 +534,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:brook_trout"
         },
         {
           "type": "minecraft:item",
@@ -678,7 +662,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -751,15 +735,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 7.0
-              },
+              "count": 3.0,
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",
@@ -903,15 +883,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 5.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "meadow:sausage_with_cheese"
         },
         {
           "type": "minecraft:item",
@@ -926,7 +902,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:item",
@@ -1023,7 +999,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:mooneye"
         },
         {
           "type": "minecraft:item",

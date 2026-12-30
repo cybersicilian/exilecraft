@@ -28,13 +28,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "candlelight:note_paper",
           "weight": 15
         },
         {
@@ -50,13 +50,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_mutton_chops",
           "weight": 15
         }
       ],
@@ -145,13 +145,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "weight": 15
         }
       ],
@@ -219,13 +219,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 15
         },
         {
@@ -240,13 +240,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "weight": 15
         }
       ],
@@ -486,13 +486,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "weight": 15
         },
         {

@@ -11,14 +11,14 @@
             {
               "add": false,
               "count": {
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "exile_tinkers:cordage",
           "type": "minecraft:item",
           "weight": 8
         },
@@ -27,14 +27,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 4,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farmersdelight:onion",
           "type": "minecraft:item",
           "weight": 7
         },
@@ -174,7 +174,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:corn",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -343,14 +343,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 4,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farmersdelight:onion",
           "type": "minecraft:item",
           "weight": 7
         },
@@ -374,15 +374,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "type": "minecraft:item",
           "weight": 7
         },
@@ -390,15 +386,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 21.0,
-                "min": 8.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 5,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:barley",
           "type": "minecraft:item",
           "weight": 7
         },
@@ -467,14 +459,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:oyster_rope",
           "type": "minecraft:item",
           "weight": 6
         },
@@ -490,7 +482,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:oat",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -646,14 +638,14 @@
             {
               "add": false,
               "count": {
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "tide:magnetic_bait",
           "type": "minecraft:item",
           "weight": 8
         },
@@ -662,14 +654,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 4,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "type": "minecraft:item",
           "weight": 7
         },
@@ -786,14 +778,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_tinkers:cordage",
           "type": "minecraft:item",
           "weight": 6
         },
@@ -809,7 +801,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:oat",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -1180,14 +1172,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tide:echo_bobber",
           "type": "minecraft:item",
           "weight": 6
         },
@@ -1203,7 +1195,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:corn",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -1371,7 +1363,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tide:lavaproof_hook",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1476,14 +1468,14 @@
             {
               "add": false,
               "count": {
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "tide:diamond_line",
           "type": "minecraft:item",
           "weight": 8
         },

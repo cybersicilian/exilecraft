@@ -129,13 +129,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "exile_core:parchment"
         },
         {
           "type": "exile_commons:coins",
@@ -304,13 +304,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "exile_core:parchment"
         },
         {
           "type": "exile_commons:coins",
@@ -484,13 +484,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "exile_commons:coins",

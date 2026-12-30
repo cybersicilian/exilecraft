@@ -40,7 +40,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "hexalia:mandrake"
         },
         {
           "type": "minecraft:item",
@@ -71,7 +71,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "exile_wilderness:flinty_chalk"
         }
       ],
       "conditions": [
@@ -129,7 +129,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -145,7 +145,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "hexalia:dreamshroom"
         },
         {
           "type": "minecraft:item",
@@ -251,7 +251,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -283,7 +283,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:amethyst_bronze_nugget"
         }
       ],
       "conditions": [
@@ -384,7 +384,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -524,7 +524,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -572,7 +572,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "oritech:small_copper_dust"
         }
       ],
       "conditions": [

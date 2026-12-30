@@ -40,7 +40,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:carp"
         },
         {
           "type": "minecraft:item",
@@ -196,7 +196,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:bluegill"
         },
         {
           "type": "minecraft:item",
@@ -386,7 +386,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:brook_trout"
         },
         {
           "type": "minecraft:item",
@@ -571,7 +571,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:bluegill"
         },
         {
           "type": "minecraft:item",
@@ -643,7 +643,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tide:echo_bobber",
           "weight": 1,
           "functions": [
             {
@@ -794,7 +794,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:mooneye"
         },
         {
           "type": "minecraft:item",
@@ -810,7 +810,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:bluegill"
         },
         {
           "type": "minecraft:item",

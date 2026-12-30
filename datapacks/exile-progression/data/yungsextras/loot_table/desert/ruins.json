@@ -113,7 +113,7 @@
               }
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_barley"
         },
         {
           "type": "exile_commons:coins",
@@ -319,7 +319,7 @@
               }
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_wheat"
         },
         {
           "type": "exile_commons:coins",

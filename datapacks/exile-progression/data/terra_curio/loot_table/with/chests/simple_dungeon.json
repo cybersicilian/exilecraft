@@ -248,7 +248,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tconstruct:blazing_bone"
         },
         {
           "type": "minecraft:item",

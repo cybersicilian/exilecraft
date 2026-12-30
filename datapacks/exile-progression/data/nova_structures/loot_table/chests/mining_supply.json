@@ -81,12 +81,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 10.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:tag",
@@ -212,12 +212,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 10.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -343,12 +343,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 10.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -433,7 +433,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -13,13 +13,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 32.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds"
+          "name": "twilightforest:duskberry"
         },
         {
           "type": "minecraft:item",

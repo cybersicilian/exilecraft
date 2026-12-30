@@ -546,7 +546,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 2
         },
         {
@@ -595,12 +595,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 64
+              "count": 2
             }
           ]
         },
@@ -642,12 +642,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 16
+              "count": 2
             }
           ]
         },

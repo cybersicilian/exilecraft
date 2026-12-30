@@ -52,7 +52,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:paper"
+          "name": "dustydecorations:ink_and_quill"
         },
         {
           "type": "minecraft:tag",
@@ -360,7 +360,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 2
         }
       ],
@@ -994,7 +994,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 2
         }
       ],
@@ -2272,7 +2272,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -2286,7 +2286,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 2
         }
       ],
@@ -2969,7 +2969,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 2
         }
       ],

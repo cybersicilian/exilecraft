@@ -255,7 +255,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "the_sift:ichor_glass",
           "weight": 2
         }
       ]

@@ -94,17 +94,17 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:apple"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:charcoal"
+          "name": "supplementaries:ash"
         },
         {
           "type": "minecraft:empty",
@@ -249,12 +249,12 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:apple"
+          "name": "vinery:red_grape"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:charcoal"
+          "name": "create:crushed_raw_copper"
         },
         {
           "type": "minecraft:empty",
@@ -520,7 +520,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tconstruct:cobalt_shard"
         }
       ],
       "conditions": [
@@ -575,12 +575,12 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:charcoal"
+          "name": "exile_core:bronze_dust"
         },
         {
           "type": "minecraft:empty",
@@ -780,7 +780,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:charcoal"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:empty",

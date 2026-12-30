@@ -256,7 +256,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 1
         },
         {
@@ -406,7 +406,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "weight": 1
         },
         {
@@ -476,7 +476,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 3,
           "functions": [
             {
@@ -578,7 +578,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 1
         },
         {
@@ -625,7 +625,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "ae2:cable_anchor",
           "weight": 1
         }
       ],

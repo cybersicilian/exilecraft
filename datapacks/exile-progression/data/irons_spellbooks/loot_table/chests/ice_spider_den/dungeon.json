@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:loot_table",
@@ -710,7 +710,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:loot_table",
@@ -774,7 +774,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "goety:grave_dust"
         }
       ],
       "conditions": [
@@ -987,7 +987,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:loot_table",

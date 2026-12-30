@@ -212,7 +212,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_cod",
+          "name": "exile_core:ash_flatbread",
           "weight": 2
         },
         {
@@ -384,7 +384,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 1
         },
         {
@@ -527,7 +527,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_cod",
+          "name": "exile_core:ash_flatbread",
           "weight": 2
         },
         {
@@ -721,7 +721,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_cod",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 2
         },
         {
@@ -749,7 +749,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 1
         },
         {

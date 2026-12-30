@@ -398,13 +398,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:rose_gold_nugget",
           "weight": 2,
           "quality": 2,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 9
+              "count": 3
             }
           ]
         },
@@ -597,13 +597,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:steel_shard",
           "weight": 2,
           "quality": 2,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 9
+              "count": 3
             }
           ]
         },
@@ -819,13 +819,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "oritech:small_nickel_dust",
           "weight": 2,
           "quality": 2,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 9
+              "count": 3
             }
           ]
         },

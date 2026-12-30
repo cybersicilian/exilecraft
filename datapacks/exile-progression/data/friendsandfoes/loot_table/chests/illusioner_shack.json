@@ -186,7 +186,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "twilightforest:beef_jerky"
         }
       ],
       "conditions": [
@@ -576,7 +576,7 @@
               }
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -804,7 +804,7 @@
               }
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -818,7 +818,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         }
       ],
       "conditions": [
@@ -1070,7 +1070,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         }
       ],
       "conditions": [

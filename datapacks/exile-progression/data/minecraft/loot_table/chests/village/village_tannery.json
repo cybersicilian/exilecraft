@@ -151,14 +151,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -227,14 +227,14 @@
             {
               "add": false,
               "count": {
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item"
         },
         {
@@ -296,14 +296,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -495,14 +495,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -638,14 +638,14 @@
             {
               "add": false,
               "count": {
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item"
         },
         {
@@ -668,14 +668,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:chocolate_pie",
           "type": "minecraft:item",
           "weight": 5
         },

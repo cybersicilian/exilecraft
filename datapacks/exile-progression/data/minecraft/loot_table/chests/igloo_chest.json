@@ -18,7 +18,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "vinery:red_grape",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -34,7 +34,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:black_sand",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -344,7 +344,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_core:bronze_dust",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -360,7 +360,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:steel_foil",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -504,7 +504,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -584,7 +584,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_barley",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -711,7 +711,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -780,7 +780,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "type": "minecraft:item",
           "weight": 10
         }

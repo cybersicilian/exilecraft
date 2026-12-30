@@ -18,7 +18,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 10
         },
         {
@@ -54,7 +54,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "create:copper_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -216,7 +216,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 10
         },
         {
@@ -252,7 +252,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "create:copper_nugget"
         },
         {
           "type": "minecraft:item",
@@ -321,13 +321,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create:shaft"
         },
         {
           "type": "minecraft:tag",
@@ -416,7 +416,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 10
         },
         {
@@ -452,7 +452,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:amethyst_bronze_nugget"
         },
         {
           "type": "minecraft:item",
@@ -506,13 +506,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
@@ -521,13 +521,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -642,7 +642,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 10
         },
         {
@@ -677,7 +677,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:cobalt_shard"
         },
         {
           "type": "minecraft:item",
@@ -707,7 +707,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:cobalt_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -731,13 +731,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:item",
@@ -746,13 +746,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:tag",
@@ -890,7 +890,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 10
         },
         {
@@ -925,7 +925,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "oritech:small_copper_dust"
         },
         {
           "type": "minecraft:item",

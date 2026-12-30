@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "twilightforest:liveroot"
         },
         {
           "type": "minecraft:tag",
@@ -127,7 +127,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "twilightforest:raven_feather"
         },
         {
           "type": "minecraft:tag",

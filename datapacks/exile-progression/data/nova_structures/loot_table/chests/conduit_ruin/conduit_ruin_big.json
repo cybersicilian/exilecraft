@@ -104,7 +104,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:copper_ingot"
+          "name": "create:shaft"
         },
         {
           "type": "minecraft:tag",
@@ -364,7 +364,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:copper_ingot"
+          "name": "create:zinc_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -639,7 +639,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:copper_ingot"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
@@ -1051,7 +1051,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 2,
           "functions": [
             {

@@ -140,7 +140,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_core:ash_flatbread",
           "weight": 50
         }
       ],
@@ -319,7 +319,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "meadow:climbing_rope",
           "weight": 50
         }
       ],
@@ -491,7 +491,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 50
         },
         {
@@ -935,7 +935,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 50
         }
       ],

@@ -50,7 +50,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "twilightforest:beef_jerky",
           "weight": 3
         },
         {
@@ -161,7 +161,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 3
         },
         {
@@ -234,13 +234,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot",
+          "name": "farm_and_charm:barley",
           "weight": 3
         },
         {
@@ -272,7 +272,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "weight": 3
         },
         {
@@ -372,13 +372,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot",
+          "name": "farm_and_charm:lettuce",
           "weight": 3
         },
         {
@@ -410,12 +410,12 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 2,
           "functions": [
             {
@@ -423,7 +423,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -532,13 +532,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot",
+          "name": "farmersdelight:onion",
           "weight": 3
         },
         {
@@ -570,7 +570,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 3
         },
         {

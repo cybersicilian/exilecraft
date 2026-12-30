@@ -18,7 +18,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:raven_feather",
           "functions": [
             {
               "function": "minecraft:set_count",

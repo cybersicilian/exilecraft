@@ -24,7 +24,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:chorus_fruit",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 30
         },
         {
@@ -34,7 +34,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:platinum_wire"
         }
       ]
     },

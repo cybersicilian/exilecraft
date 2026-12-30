@@ -248,7 +248,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tide:echo_bobber"
         },
         {
           "type": "minecraft:item",

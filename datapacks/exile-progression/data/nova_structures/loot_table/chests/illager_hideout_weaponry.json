@@ -814,22 +814,18 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              },
+              "count": 2,
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:tag",
@@ -948,7 +944,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1196,7 +1192,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1502,15 +1498,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              },
+              "count": 2,
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:tag",

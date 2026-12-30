@@ -54,7 +54,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "immersiveengineering:slag_glass",
           "weight": 1,
           "functions": [
             {

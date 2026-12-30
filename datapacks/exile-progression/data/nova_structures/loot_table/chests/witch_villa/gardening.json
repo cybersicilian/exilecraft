@@ -40,7 +40,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "exile_core:copperleaf"
         },
         {
           "type": "minecraft:item",
@@ -152,15 +152,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "exile_wilderness:chalk"
         },
         {
           "type": "minecraft:item",
@@ -197,30 +193,22 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 5.0
-              },
+              "count": 4,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:cabbage"
         }
       ],
       "conditions": [
@@ -502,15 +490,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farm_and_charm:kernels"
         },
         {
           "type": "minecraft:item",
@@ -532,15 +516,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 5.0
-              },
+              "count": 4,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
@@ -823,15 +803,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "alexscaves:heavy_bone"
         },
         {
           "type": "minecraft:item",
@@ -861,37 +837,29 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 5.0
-              },
+              "count": 4,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:corn"
         }
       ],
       "conditions": [
@@ -1074,7 +1042,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -1089,7 +1057,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -1186,30 +1154,22 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "goety:grave_dust"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
@@ -1224,7 +1184,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -1246,15 +1206,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:cabbage"
         }
       ],
       "conditions": [
@@ -1459,7 +1415,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -1474,7 +1430,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -1586,15 +1542,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farm_and_charm:kernels"
         },
         {
           "type": "minecraft:item",
@@ -1631,15 +1583,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:lettuce"
         }
       ],
       "conditions": [

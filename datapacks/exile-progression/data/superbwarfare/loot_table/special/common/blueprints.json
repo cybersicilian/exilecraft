@@ -555,7 +555,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 4
         },
         {
@@ -578,31 +578,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 4
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
-          "weight": 2
         },
         {
           "type": "minecraft:tag",
@@ -647,7 +624,30 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_shard",
           "weight": 2
         },
         {

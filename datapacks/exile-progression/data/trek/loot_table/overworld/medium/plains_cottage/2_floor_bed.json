@@ -27,7 +27,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cornflower",
+          "name": "botania:red_mystical_petal",
           "weight": 1
         }
       ],
@@ -214,7 +214,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cornflower",
+          "name": "botania:blue_mystical_petal",
           "weight": 1
         }
       ],
@@ -722,7 +722,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 1,
           "functions": [
             {

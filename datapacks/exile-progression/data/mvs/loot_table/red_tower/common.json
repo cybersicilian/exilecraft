@@ -29,14 +29,14 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:string",
+          "name": "farmersdelight:canvas",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               },
               "add": false
             }
@@ -45,7 +45,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -61,14 +61,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -187,14 +187,14 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:string",
+          "name": "supplementaries:rope",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               },
               "add": false
             }
@@ -203,7 +203,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -219,14 +219,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:potato",
+          "name": "farmersdelight:cabbage",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -393,14 +393,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:lettuce",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -529,14 +529,14 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               },
               "add": false
             }
@@ -545,7 +545,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -561,14 +561,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:potato",
+          "name": "farmersdelight:cabbage",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -737,14 +737,14 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:string",
+          "name": "alexscaves:shadow_silk",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               },
               "add": false
             }
@@ -769,14 +769,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -785,14 +785,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }

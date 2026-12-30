@@ -144,15 +144,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 15
         },
         {
@@ -162,13 +158,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "exile_wilderness:chanterelle",
           "weight": 15
         },
         {
@@ -178,13 +174,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:copperleaf",
           "weight": 15
         },
         {
@@ -344,15 +340,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:empty"
@@ -497,13 +489,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "exile_wilderness:chanterelle",
           "weight": 15
         },
         {
@@ -749,7 +741,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 10
         },
         {
@@ -800,13 +792,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "brewery:dried_oat",
           "weight": 20
         },
         {
@@ -814,15 +806,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 15
         },
         {
@@ -832,13 +820,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 15
         },
         {
@@ -848,13 +836,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom",
+          "name": "botania:mana_powder",
           "weight": 15
         },
         {
@@ -915,13 +903,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:heavy_bone",
           "weight": 20
         },
         {
@@ -1042,15 +1030,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10.0,
-                "min": 4.0
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:empty"
@@ -1111,12 +1095,12 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_bacon",
           "weight": 10
         },
         {
@@ -1162,13 +1146,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "brewery:hops",
           "weight": 20
         },
         {
@@ -1194,13 +1178,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 15
         },
         {
@@ -1224,15 +1208,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 12.0,
-                "min": 6.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "exile_core:steel_foil",
           "weight": 15
         },
         {
@@ -1240,15 +1220,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cobalt_nugget",
           "weight": 15
         }
       ],
@@ -1277,13 +1253,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "goety:grave_dust",
           "weight": 20
         },
         {
@@ -1472,15 +1448,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "create_submarine:steel_cable",
           "weight": 10
         },
         {
@@ -1496,12 +1468,12 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "ae2:cable_anchor",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 10
         },
         {
@@ -1547,13 +1519,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "brewery:dried_oat",
           "weight": 20
         },
         {
@@ -1579,13 +1551,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "botania:mana_powder",
           "weight": 15
         },
         {
@@ -1595,13 +1567,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 15
         },
         {
@@ -1609,15 +1581,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 12.0,
-                "min": 6.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "exile_core:nickel_wire",
           "weight": 15
         },
         {
@@ -1625,15 +1593,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "oritech:small_nickel_dust",
           "weight": 15
         }
       ],
@@ -1662,13 +1626,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "ae2:quartz_fiber",
           "weight": 20
         },
         {

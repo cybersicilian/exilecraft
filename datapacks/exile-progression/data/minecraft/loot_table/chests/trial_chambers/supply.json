@@ -116,15 +116,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone_meal",
+          "name": "exile_wilderness:chalk",
           "type": "minecraft:item"
         },
         {
@@ -282,14 +278,14 @@
             {
               "add": false,
               "count": {
-                "max": 10.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glow_berries",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -357,15 +353,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item"
         },
         {
@@ -579,15 +571,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone_meal",
+          "name": "alexscaves:heavy_bone",
           "type": "minecraft:item"
         },
         {
@@ -720,7 +708,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_nugget",
           "weight": 2,
           "functions": [
             {
@@ -859,15 +847,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item"
         },
         {
@@ -1143,15 +1127,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item"
         },
         {

@@ -8,17 +8,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:fried_egg",
           "weight": 15
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "brewery:sausage",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "farmersdelight:cooked_mutton_chops",
           "weight": 5
         },
         {
@@ -80,7 +80,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_mutton_chops",
           "weight": 15
         },
         {
@@ -90,12 +90,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "farmersdelight:melon_juice",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_mutton",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 5
         },
         {
@@ -152,17 +152,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 15
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:apple_pie",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "farmersdelight:melon_juice",
           "weight": 5
         },
         {
@@ -251,12 +251,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "weight": 15
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 5
         },
         {
@@ -271,12 +271,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_porkchop",
+          "name": "farmersdelight:apple_pie",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 10
         }
       ],
@@ -373,22 +373,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 15
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:apple_pie",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "meadow:sausage_with_cheese",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_mutton",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 5
         },
         {
@@ -398,7 +398,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "brewery:sausage",
           "weight": 10
         }
       ],

@@ -19,12 +19,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:item",
@@ -92,7 +92,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "immersiveengineering:slag_glass",
           "weight": 25
         }
       ]

@@ -57,7 +57,7 @@
           ]
         },
         {
-          "name": "minecraft:coal",
+          "name": "supplementaries:ash",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -65,7 +65,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
@@ -560,7 +560,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:chain",
+          "name": "create:zinc_nugget",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -568,7 +568,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 4.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
@@ -966,7 +966,7 @@
           ]
         },
         {
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:pine_resin",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -974,14 +974,14 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ]
         },
         {
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:rose_gold_nugget",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -989,7 +989,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 9.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
@@ -1404,7 +1404,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 3,
           "functions": [
             {
@@ -1412,7 +1412,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -1448,7 +1448,7 @@
           ]
         },
         {
-          "name": "minecraft:coal",
+          "name": "tconstruct:nether_grout",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -1456,7 +1456,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
@@ -1562,7 +1562,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 1,
           "functions": [
             {
@@ -1625,7 +1625,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 1,
           "functions": [
             {
@@ -1964,7 +1964,7 @@
           ]
         },
         {
-          "name": "minecraft:iron_nugget",
+          "name": "oritech:small_nickel_dust",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -1972,7 +1972,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 9.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
@@ -1999,7 +1999,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:chain",
+          "name": "exile_core:nickel_wire",
           "type": "minecraft:item",
           "weight": 5,
           "functions": [
@@ -2007,7 +2007,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 4.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }

@@ -117,7 +117,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         },
         {
@@ -995,7 +995,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1160,7 +1160,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 3,
           "functions": [
             {
@@ -1393,7 +1393,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 3
         }
       ],
@@ -1472,15 +1472,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 7
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "ae2:cable_anchor"
         },
         {
           "type": "minecraft:item",

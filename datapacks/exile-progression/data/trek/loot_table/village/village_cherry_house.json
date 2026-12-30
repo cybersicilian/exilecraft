@@ -58,7 +58,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:fried_egg",
           "weight": 8,
           "functions": [
             {
@@ -66,7 +66,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -93,7 +93,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_core:bandage",
           "weight": 1
         },
         {
@@ -164,7 +164,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:clear_glass_pane",
           "weight": 2,
           "functions": [
             {
@@ -209,7 +209,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "weight": 8,
           "functions": [
             {
@@ -217,7 +217,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -239,12 +239,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "meadow:climbing_rope",
           "weight": 1
         },
         {
@@ -314,7 +314,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:seared_tinted_glass",
           "weight": 2,
           "functions": [
             {
@@ -394,7 +394,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "weight": 1
         },
         {
@@ -491,7 +491,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:seared_tinted_glass",
           "weight": 2,
           "functions": [
             {
@@ -551,7 +551,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:apple_pie",
           "weight": 8,
           "functions": [
             {
@@ -559,7 +559,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 2
               }
             }
           ]
@@ -571,7 +571,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 1
         },
         {
@@ -736,7 +736,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 8,
           "functions": [
             {
@@ -744,14 +744,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:apple_pie",
           "weight": 8,
           "functions": [
             {
@@ -759,19 +759,19 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "weight": 1
         },
         {

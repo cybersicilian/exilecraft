@@ -165,13 +165,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:chalk",
           "weight": 2
         },
         {
@@ -181,7 +181,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_rabbit",
+          "name": "farmersdelight:cooked_bacon",
           "weight": 2
         }
       ],
@@ -416,13 +416,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:pine_resin",
           "weight": 2
         },
         {
@@ -467,7 +467,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 20
         },
         {
@@ -667,13 +667,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:amber",
           "weight": 2
         },
         {
@@ -718,7 +718,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 20
         },
         {
@@ -831,18 +831,18 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:cobalt_nugget",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "goety:grave_dust"
         },
         {
           "type": "minecraft:item",
@@ -960,7 +960,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_rabbit",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 2
         }
       ],
@@ -1244,13 +1244,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "oritech:quartz_dust",
           "weight": 2
         },
         {

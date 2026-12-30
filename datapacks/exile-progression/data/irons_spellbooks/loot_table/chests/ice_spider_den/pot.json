@@ -117,7 +117,7 @@
         {
           "weight": 1,
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:brass_wire"
         }
       ],
       "conditions": [

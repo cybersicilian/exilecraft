@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:white_wool"
+          "name": "botania:manaweave_cloth"
         },
         {
           "type": "minecraft:item",

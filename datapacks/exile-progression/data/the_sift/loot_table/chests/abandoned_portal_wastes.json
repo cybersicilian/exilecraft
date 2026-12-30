@@ -186,7 +186,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sculk",
+          "name": "the_sift:siftite_nugget",
           "weight": 8,
           "functions": [
             {
@@ -194,7 +194,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ]
@@ -270,7 +270,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "the_sift:ichor_shard",
           "weight": 2
         }
       ]

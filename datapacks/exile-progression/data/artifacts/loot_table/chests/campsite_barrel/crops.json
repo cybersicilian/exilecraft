@@ -12,13 +12,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -86,13 +86,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:item",
@@ -101,13 +101,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple"
+          "name": "hexalia:chillberries"
         }
       ],
       "rolls": 2.0,
@@ -169,13 +169,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -199,13 +199,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 5,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -229,13 +229,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -244,13 +244,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:cherry"
         }
       ],
       "rolls": 2.0,
@@ -312,13 +312,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -342,13 +342,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 5,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -357,13 +357,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -387,13 +387,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple"
+          "name": "hexalia:chillberries"
         }
       ],
       "rolls": 2.0,
@@ -467,13 +467,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -512,13 +512,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 5,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -527,13 +527,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -557,13 +557,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple"
+          "name": "hexalia:chillberries"
         }
       ],
       "rolls": 2.0,
@@ -690,13 +690,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -705,13 +705,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 5,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_barley"
         },
         {
           "type": "minecraft:item",
@@ -720,13 +720,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -735,13 +735,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -750,13 +750,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:cherry"
         }
       ],
       "rolls": 2.0,

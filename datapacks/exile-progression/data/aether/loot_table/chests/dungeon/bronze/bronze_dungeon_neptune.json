@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "aether:quicksoil_glass"
         },
         {
           "type": "minecraft:tag",
@@ -27,7 +27,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "aether:golden_amber"
         }
       ],
       "rolls": 1.0

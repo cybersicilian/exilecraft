@@ -1286,7 +1286,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "exile_core:steel_spring",
           "weight": 1,
           "functions": [
             {
@@ -1465,7 +1465,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:steel_shard",
           "weight": 5,
           "functions": [
             {

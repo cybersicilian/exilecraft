@@ -48,7 +48,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:fried_egg",
           "weight": 6,
           "functions": [
             {
@@ -56,7 +56,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -78,7 +78,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 2
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 3,
           "functions": [
             {
@@ -211,7 +211,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 2
               }
             }
           ]
@@ -293,7 +293,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:seared_tinted_glass",
           "weight": 2,
           "functions": [
             {
@@ -343,7 +343,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 3,
           "functions": [
             {
@@ -351,14 +351,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 2
         },
         {
@@ -495,7 +495,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "weight": 6,
           "functions": [
             {
@@ -503,14 +503,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 3,
           "functions": [
             {
@@ -518,7 +518,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 2
               }
             }
           ]
@@ -685,7 +685,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "weight": 6,
           "functions": [
             {
@@ -693,14 +693,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 3,
           "functions": [
             {
@@ -708,14 +708,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 2
         },
         {

@@ -21,12 +21,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farmersdelight:cooked_mutton_chops"
         },
         {
           "type": "minecraft:item",
@@ -42,7 +42,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -58,7 +58,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:item",
@@ -89,7 +89,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_wheat"
         },
         {
           "type": "minecraft:item",
@@ -159,12 +159,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farmersdelight:melon_juice"
         },
         {
           "type": "minecraft:item",
@@ -180,7 +180,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -196,7 +196,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -298,12 +298,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farmersdelight:apple_pie"
         },
         {
           "type": "minecraft:item",
@@ -335,7 +335,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -346,12 +346,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -367,7 +367,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_barley"
         },
         {
           "type": "minecraft:item",
@@ -383,7 +383,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:wheat_seeds"
+          "name": "farm_and_charm:kernels"
         },
         {
           "type": "minecraft:item",
@@ -464,12 +464,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "meadow:sausage_with_cheese"
         },
         {
           "type": "minecraft:item",
@@ -485,7 +485,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -501,7 +501,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -512,12 +512,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "vinery:cherry"
         },
         {
           "type": "minecraft:item",
@@ -533,7 +533,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "farmersdelight:rice"
         },
         {
           "type": "minecraft:item",
@@ -549,7 +549,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:wheat_seeds"
+          "name": "farm_and_charm:kernels"
         },
         {
           "type": "minecraft:item",
@@ -690,7 +690,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:item",
@@ -701,12 +701,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -722,7 +722,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_barley"
         },
         {
           "type": "minecraft:item",

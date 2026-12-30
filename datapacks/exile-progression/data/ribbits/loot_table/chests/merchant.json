@@ -19,12 +19,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "create:copper_nugget"
         },
         {
           "type": "minecraft:item",
@@ -88,12 +88,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "exile_wilderness:flinty_chalk"
         },
         {
           "type": "minecraft:tag",
@@ -255,12 +255,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:steel_shard"
         },
         {
           "type": "minecraft:item",
@@ -375,12 +375,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:cobalt_shard"
         },
         {
           "type": "minecraft:item",

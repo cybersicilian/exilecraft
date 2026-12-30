@@ -385,12 +385,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "exile_commons:coins",
@@ -413,7 +413,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         }
       ],
       "conditions": [
@@ -522,12 +522,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
@@ -779,12 +779,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "exile_commons:coins",

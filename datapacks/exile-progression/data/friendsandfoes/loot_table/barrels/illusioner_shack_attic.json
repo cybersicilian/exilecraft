@@ -83,14 +83,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 1.0
-              }
+              "count": 1.0
             }
           ],
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -222,14 +218,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 1.0
-              }
+              "count": 1.0
             }
           ],
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -244,7 +236,7 @@
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:hide_glue"
         }
       ],
       "conditions": [
@@ -301,11 +293,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "ars_nouveau:magebloom_fiber"
         }
       ],
       "conditions": [
@@ -361,14 +353,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 1.0
-              }
+              "count": 1.0
             }
           ],
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
@@ -467,11 +455,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "goety:dark_fabric"
         }
       ],
       "conditions": [
@@ -527,14 +515,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 1.0
-              }
+              "count": 1.0
             }
           ],
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
@@ -656,11 +640,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "alexscaves:shadow_silk"
         }
       ],
       "conditions": [

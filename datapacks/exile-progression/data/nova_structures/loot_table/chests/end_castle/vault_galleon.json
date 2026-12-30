@@ -95,7 +95,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "tide:soulscale",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -138,7 +138,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tconstruct:ender_slime_ball",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -152,7 +152,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "oritech:small_platinum_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -273,7 +273,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 4
         },
         {

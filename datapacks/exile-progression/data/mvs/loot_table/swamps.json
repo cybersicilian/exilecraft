@@ -49,15 +49,11 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bone",
+          "name": "supplementaries:flint_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 5
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -294,7 +290,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         }
       ],
       "conditions": [
@@ -570,15 +566,11 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bone",
+          "name": "goety:grave_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 5
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -606,7 +598,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -650,7 +642,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         }
       ],
       "conditions": [

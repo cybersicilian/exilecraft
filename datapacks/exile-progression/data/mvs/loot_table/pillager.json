@@ -63,14 +63,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -79,14 +79,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:lettuce",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 3,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -152,14 +152,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:string",
+          "name": "exile_core:bandage",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 6
+                "max": 2
               },
               "add": false
             }
@@ -463,14 +463,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:string",
+          "name": "exile_core:hide_glue",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 6
+                "max": 2
               },
               "add": false
             }
@@ -511,7 +511,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:iron_ingot",
+          "name": "create:shaft",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -703,14 +703,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 3,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -776,14 +776,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:string",
+          "name": "exile_wilderness:dried_sunmelon",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 6
+                "max": 2
               },
               "add": false
             }
@@ -824,7 +824,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:rose_gold_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -839,7 +839,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         }
       ],
       "conditions": [
@@ -975,7 +975,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1025,14 +1025,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -1041,14 +1041,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 3,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -1114,14 +1114,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:string",
+          "name": "tconstruct:silky_cloth",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 6
+                "max": 2
               },
               "add": false
             }
@@ -1162,7 +1162,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:cobalt_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1177,7 +1177,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "create:pulp"
         }
       ],
       "conditions": [
@@ -1403,14 +1403,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 3,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -1524,7 +1524,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:cobalt_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1539,7 +1539,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         }
       ],
       "conditions": [

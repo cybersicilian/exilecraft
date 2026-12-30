@@ -602,7 +602,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:copper_ingot"
+          "name": "exile_core:brass_wire"
         },
         {
           "type": "minecraft:tag",
@@ -1052,7 +1052,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:copper_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:item",
@@ -1428,7 +1428,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tconstruct:cobalt_shard"
         }
       ],
       "conditions": [

@@ -48,12 +48,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "create:copper_nugget"
         }
       ],
       "conditions": [
@@ -105,7 +105,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "create:copper_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -130,12 +130,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "create:crushed_raw_copper"
         }
       ],
       "conditions": [
@@ -202,7 +202,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "exile_core:silver_foil"
         },
         {
           "type": "minecraft:item",
@@ -212,12 +212,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "exile_core:bronze_dust"
         }
       ],
       "conditions": [
@@ -296,7 +296,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "tconstruct:steel_shard"
         },
         {
           "type": "minecraft:item",
@@ -311,7 +311,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "tconstruct:cobalt_shard"
         },
         {
           "type": "minecraft:item",
@@ -321,12 +321,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "tconstruct:rose_gold_nugget"
         }
       ],
       "conditions": [
@@ -453,12 +453,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "oritech:small_copper_dust"
         }
       ],
       "conditions": [

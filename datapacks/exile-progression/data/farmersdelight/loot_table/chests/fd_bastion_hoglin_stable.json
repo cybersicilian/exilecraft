@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:tag",

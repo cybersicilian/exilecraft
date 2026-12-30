@@ -35,7 +35,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:torch",
+          "name": "exile_tinkers:cordage",
           "weight": 2
         },
         {

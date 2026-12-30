@@ -113,7 +113,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "exile_wilderness:crude_glass_pane",
           "weight": 10
         }
       ],
@@ -208,7 +208,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "tconstruct:seared_tinted_glass",
           "weight": 10
         }
       ],
@@ -243,7 +243,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
+          "name": "exile_core:bronze_foil",
           "weight": 20
         }
       ],
@@ -362,7 +362,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 20
         }
       ],
@@ -471,7 +471,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "exile_tinkers:echo_glass",
           "weight": 10
         }
       ],
@@ -505,7 +505,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
+          "name": "exile_core:nickel_wire",
           "weight": 20
         }
       ],

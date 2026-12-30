@@ -28,32 +28,24 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "tide:soulscale",
           "weight": 15,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 12
-              },
+              "count": 3,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:platinum_wire",
           "weight": 15,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 7
-              },
+              "count": 3,
               "add": false
             }
           ]
@@ -175,7 +167,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 4,
           "functions": [
             {

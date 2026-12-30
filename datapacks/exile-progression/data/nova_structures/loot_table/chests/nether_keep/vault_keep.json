@@ -138,7 +138,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "immersiveengineering:slag_glass",
           "functions": [
             {
               "function": "minecraft:set_count",

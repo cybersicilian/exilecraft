@@ -80,7 +80,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:scorched_soul_glass",
           "weight": 5,
           "functions": [
             {

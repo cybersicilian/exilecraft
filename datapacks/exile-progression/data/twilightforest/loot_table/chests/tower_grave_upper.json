@@ -28,7 +28,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:liveroot",
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:cooked_mutton_chops",
           "weight": 1
         },
         {
@@ -292,7 +292,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 1
         },
         {
@@ -558,7 +558,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:apple_pie",
           "weight": 1
         },
         {
@@ -619,7 +619,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 14,
           "functions": [
             {
@@ -772,7 +772,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 1
         },
         {

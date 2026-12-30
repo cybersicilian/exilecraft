@@ -132,15 +132,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "exile_wilderness:chalk",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -406,15 +402,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:pine_resin",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -714,15 +706,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "alexscaves:amber",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -1061,15 +1049,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -1402,15 +1386,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "oritech:quartz_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },

@@ -37,7 +37,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -328,7 +328,7 @@
               }
             }
           ],
-          "name": "minecraft:apple"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -336,14 +336,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:ash_flatbread"
         },
         {
           "type": "minecraft:item",
@@ -393,7 +389,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:cornflower"
+          "name": "botania:red_mystical_petal"
         },
         {
           "type": "minecraft:item",
@@ -523,12 +519,12 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         }
       ],
       "conditions": [
@@ -841,14 +837,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 4.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_core:hide_glue"
         },
         {
           "type": "minecraft:item",
@@ -863,7 +855,7 @@
               }
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
@@ -878,7 +870,7 @@
               }
             }
           ],
-          "name": "minecraft:wheat_seeds"
+          "name": "farmersdelight:rice"
         },
         {
           "type": "minecraft:item",
@@ -888,7 +880,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -941,7 +933,7 @@
               }
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:corn"
         }
       ],
       "conditions": [
@@ -1012,12 +1004,12 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         }
       ],
       "conditions": [
@@ -1203,14 +1195,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 3.0
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:item",
@@ -1381,7 +1369,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:red_mushroom"
+          "name": "exile_core:gravebell_bloom"
         }
       ],
       "conditions": [
@@ -1526,7 +1514,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -1553,7 +1541,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 3,
           "functions": [
             {
@@ -1616,7 +1604,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "weight": 2,
           "functions": [
             {
@@ -1679,7 +1667,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "weight": 2,
           "functions": [
             {
@@ -1729,14 +1717,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 3.0
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "exile_core:steel_spring"
         },
         {
           "type": "minecraft:tag",
@@ -1816,7 +1800,7 @@
               }
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -1861,7 +1845,7 @@
               }
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farm_and_charm:kernels"
         },
         {
           "type": "minecraft:item",
@@ -1881,7 +1865,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:cornflower"
+          "name": "complicated_bees:pollen"
         },
         {
           "type": "minecraft:item",
@@ -1939,7 +1923,7 @@
               }
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:oat"
         }
       ],
       "conditions": [
@@ -2064,7 +2048,7 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         }
       ],
       "conditions": [
@@ -2353,7 +2337,7 @@
               }
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -2361,14 +2345,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:coal"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -2413,22 +2393,22 @@
               }
             }
           ],
-          "name": "minecraft:wheat_seeds"
+          "name": "farmersdelight:rice"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:cornflower"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         }
       ],
       "conditions": [
@@ -2461,7 +2441,7 @@
               }
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -2476,7 +2456,7 @@
               }
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:lettuce"
         }
       ],
       "conditions": [

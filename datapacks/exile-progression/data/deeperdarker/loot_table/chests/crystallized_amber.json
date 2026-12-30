@@ -13,17 +13,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "create_submarine:steel_cable",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "deeperdarker:crystallized_amber",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:quartz",
+          "name": "deeperdarker:soundproof_glass",
           "weight": 5
         },
         {

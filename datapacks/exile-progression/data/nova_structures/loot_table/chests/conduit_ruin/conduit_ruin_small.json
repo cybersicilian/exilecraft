@@ -606,12 +606,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 10.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "tconstruct:cobalt_nugget"
         },
         {
           "type": "minecraft:item",
@@ -666,7 +666,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",

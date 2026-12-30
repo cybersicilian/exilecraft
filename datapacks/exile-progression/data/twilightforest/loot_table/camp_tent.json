@@ -90,7 +90,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -116,7 +116,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple"
+          "name": "twilightforest:cooked_venison"
         }
       ],
       "rolls": {
@@ -175,7 +175,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:raven_feather",
           "functions": [
             {
               "function": "minecraft:set_count",

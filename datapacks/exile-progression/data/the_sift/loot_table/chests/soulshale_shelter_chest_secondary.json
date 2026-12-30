@@ -26,16 +26,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "the_sift:ichor_glass",
           "weight": 14,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6,
-                "max": 24
-              }
+              "count": 3
             }
           ]
         },
@@ -65,31 +61,23 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "the_sift:ichor_shard",
           "weight": 14,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 14
-              }
+              "count": 3
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:torch",
+          "name": "tconstruct:silky_cloth",
           "weight": 14,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 8,
-                "max": 24
-              }
+              "count": 2
             }
           ]
         },

@@ -19,12 +19,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:red_grape"
         },
         {
           "type": "minecraft:item",
@@ -78,12 +78,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -98,7 +98,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -230,12 +230,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -245,12 +245,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "vinery:red_grape"
         },
         {
           "type": "minecraft:item",
@@ -260,12 +260,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 8.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
@@ -275,12 +275,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "vinery:cherry"
         },
         {
           "type": "minecraft:item",
@@ -290,12 +290,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -310,7 +310,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -320,12 +320,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",
@@ -442,12 +442,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -457,12 +457,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "vinery:cherry"
         },
         {
           "type": "minecraft:item",
@@ -487,12 +487,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -522,7 +522,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -532,12 +532,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farmersdelight:cooked_rice"
         },
         {
           "type": "minecraft:item",
@@ -681,12 +681,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -696,12 +696,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -711,12 +711,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 8.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "vinery:red_grape"
         },
         {
           "type": "minecraft:item",
@@ -726,12 +726,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:melon_slice"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
@@ -761,7 +761,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:carrot"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:item",
@@ -771,12 +771,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -943,12 +943,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -973,12 +973,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 8.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:sweet_berries"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
@@ -1003,12 +1003,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",

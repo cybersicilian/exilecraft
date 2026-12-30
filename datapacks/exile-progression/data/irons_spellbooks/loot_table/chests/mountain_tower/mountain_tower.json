@@ -843,7 +843,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:amethyst_shard"
+          "name": "oritech:small_copper_dust"
         },
         {
           "type": "minecraft:item",

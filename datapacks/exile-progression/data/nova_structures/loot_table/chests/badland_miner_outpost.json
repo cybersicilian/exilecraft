@@ -93,12 +93,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_core:ash_flatbread"
         },
         {
           "type": "minecraft:item",
@@ -108,12 +108,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "exile_commons:coins",
@@ -293,12 +293,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",
@@ -331,12 +331,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:brass_wire"
         }
       ],
       "conditions": [
@@ -433,12 +433,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:amethyst_bronze_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -734,12 +734,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "exile_commons:coins",
@@ -757,12 +757,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:cobalt_nugget"
         }
       ],
       "conditions": [
@@ -969,12 +969,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -984,12 +984,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "exile_commons:coins",

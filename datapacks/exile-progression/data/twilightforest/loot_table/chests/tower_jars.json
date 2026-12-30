@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:chain"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
@@ -24,11 +24,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom"
+          "name": "twilightforest:duskberry"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom"
+          "name": "twilightforest:cooked_venison"
         },
         {
           "type": "minecraft:item",
@@ -40,15 +40,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal"
+          "name": "botania:livingwood_twig"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ink_sac"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",

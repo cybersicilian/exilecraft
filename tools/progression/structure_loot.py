@@ -38,6 +38,7 @@ import gen_loot as G  # noqa: E402  (its rules only; main() needs the old conten
 sys.path.insert(0, HERE)
 from structure_tables import INJECT_RE, is_structure_table  # noqa: E402  (shared with the family writers, #726)
 from repo_paths import PACK_RUN  # noqa: E402  (a worktree reads the main checkout's pack-run, #1545)
+import field_goods  # noqa: E402
 import coin_worth  # noqa: E402  (coins by worth, never by act)
 
 DP = os.path.join(ROOT, "datapacks", "exile-progression", "data")
@@ -349,6 +350,7 @@ def main(argv):
     cfg = json.load(open(CONFIG))
     G.load_ledger(LEDGER)
     after = post_passes(argv[argv.index("--index") + 1] if "--index" in argv else None)
+    supplies = field_goods.supplies(G, REGISTERED)
     check_install(run)
     tables = shipped(run)
     report, stale, bad = {}, [], []
@@ -362,6 +364,8 @@ def main(argv):
         tbl, groups, changes = build(tid, base, kind, place, tier, cfg)
         coin_worth.convert(tbl)  # an emerald the rules turned into coins pays by worth too
         tbl = after(tid, tbl)
+        if kind == "chest":
+            field_goods.dress(tid, tbl, supplies, place[0], field_goods.floors(place, tier, cfg, act_in))
         report[tid] = {"from": jar, "base": source, "place": place[0], "kind": kind, "tier": tier,
                        "acts": [g[1] for g in groups], "changes": changes}
         text = dump(tbl)

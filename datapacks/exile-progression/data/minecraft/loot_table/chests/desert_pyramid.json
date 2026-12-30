@@ -90,7 +90,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "hexalia:dreamshroom",
           "type": "minecraft:item",
           "weight": 25
         },
@@ -147,7 +147,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -222,14 +222,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "farmersdelight:canvas",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -342,14 +342,14 @@
             {
               "add": false,
               "count": {
-                "max": 7.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "create:zinc_nugget",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -366,15 +366,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:heavy_bone",
           "type": "minecraft:item",
           "weight": 25
         },
@@ -817,14 +813,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "botania:livingwood_twig",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -849,14 +845,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1044,7 +1040,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "type": "minecraft:item",
           "weight": 25
         },
@@ -1101,7 +1097,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1143,14 +1139,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "goety:grave_dust",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1369,15 +1365,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "ae2:quartz_fiber",
           "type": "minecraft:item",
           "weight": 25
         },
@@ -1393,7 +1385,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "type": "minecraft:item",
           "weight": 25
         },
@@ -1451,7 +1443,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1493,14 +1485,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "oritech:quartz_dust",
           "type": "minecraft:item",
           "weight": 10
         },

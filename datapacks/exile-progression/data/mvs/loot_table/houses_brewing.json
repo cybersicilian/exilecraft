@@ -44,12 +44,12 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:spider_eye"
+          "name": "hexalia:witchweed"
         },
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:sugar",
+          "name": "brewery:hops",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -187,7 +187,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:glass_bottle",
+          "name": "vinery:red_grapejuice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -219,12 +219,12 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:spider_eye"
+          "name": "hexalia:witchweed"
         },
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:sugar",
+          "name": "farm_and_charm:yeast",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -401,7 +401,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:sugar",
+          "name": "brewery:hops",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -598,7 +598,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:spider_eye"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -624,7 +624,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:redstone",
+          "name": "tconstruct:scorched_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -820,7 +820,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -846,7 +846,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:redstone",
+          "name": "exile_tinkers:echo_glass",
           "functions": [
             {
               "function": "minecraft:set_count",

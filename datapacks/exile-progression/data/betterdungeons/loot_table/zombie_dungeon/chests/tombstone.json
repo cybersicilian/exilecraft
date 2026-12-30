@@ -112,14 +112,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_core:rock_salt"
         },
         {
           "type": "minecraft:item",
@@ -127,14 +123,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "exile_commons:coins",
@@ -225,14 +217,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "botania:livingwood_twig"
         },
         {
           "type": "exile_commons:coins",
@@ -335,14 +323,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:bone"
+          "name": "goety:grave_dust"
         },
         {
           "type": "minecraft:item",

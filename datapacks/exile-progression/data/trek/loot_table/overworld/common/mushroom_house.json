@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_wilderness:chanterelle",
           "weight": 1,
           "functions": [
             {
@@ -15,7 +15,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 3
               }
             }
           ]
@@ -182,7 +182,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_wilderness:chanterelle",
           "weight": 1,
           "functions": [
             {
@@ -190,7 +190,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 3
               }
             }
           ]
@@ -356,7 +356,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 1,
           "functions": [
             {
@@ -364,7 +364,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 3
               }
             }
           ]
@@ -557,7 +557,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "botania:mana_powder",
           "weight": 1,
           "functions": [
             {
@@ -565,7 +565,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 3
               }
             }
           ]

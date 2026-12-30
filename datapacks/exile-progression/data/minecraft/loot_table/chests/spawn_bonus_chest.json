@@ -68,7 +68,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "vinery:red_grape",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -404,7 +404,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -420,7 +420,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -436,7 +436,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon",
+          "name": "tide:bluegill",
           "type": "minecraft:item",
           "weight": 3
         }
@@ -749,7 +749,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -1145,7 +1145,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -1161,7 +1161,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon",
+          "name": "tide:mooneye",
           "type": "minecraft:item",
           "weight": 3
         }
@@ -1504,7 +1504,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1520,7 +1520,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_bacon",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -1536,7 +1536,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon",
+          "name": "tide:sturgeon",
           "type": "minecraft:item",
           "weight": 3
         }

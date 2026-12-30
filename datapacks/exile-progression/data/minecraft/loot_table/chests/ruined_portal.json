@@ -18,7 +18,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "exile_wilderness:chalk",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -54,12 +54,12 @@
           ]
         },
         {
-          "name": "minecraft:flint",
+          "name": "exile_core:rock_salt",
           "type": "minecraft:item",
           "weight": 40
         },
         {
-          "name": "minecraft:coal",
+          "name": "exile_tinkers:cordage",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -175,15 +175,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 12.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:corn",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -294,14 +290,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "exile_wilderness:chalk",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -340,15 +336,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "create:shaft",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -447,20 +439,16 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 12.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "type": "minecraft:item",
           "weight": 5
         },
         {
-          "name": "minecraft:paper",
+          "name": "create:pulp",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -485,7 +473,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry",
           "type": "minecraft:item"
         },
         {
@@ -599,12 +587,12 @@
           "weight": 40
         },
         {
-          "name": "minecraft:coal",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item",
           "weight": 40
         },
         {
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -840,7 +828,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -865,7 +853,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:apple",
+          "name": "vinery:red_grape",
           "type": "minecraft:item"
         },
         {
@@ -973,14 +961,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "goety:grave_dust",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -1006,7 +994,7 @@
           "weight": 40
         },
         {
-          "name": "minecraft:coal",
+          "name": "meadow:climbing_rope",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -1019,15 +1007,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:cobalt_nugget",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -1267,21 +1251,17 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 12.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 5,
           "functions": [
             {
@@ -1303,20 +1283,16 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 12.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "type": "minecraft:item",
           "weight": 5
         },
         {
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1341,7 +1317,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:apple",
+          "name": "vinery:red_grape",
           "type": "minecraft:item"
         },
         {
@@ -1463,7 +1439,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "alexscaves:moth_dust",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -1487,25 +1463,21 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 18.0,
-                "min": 9.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "create_submarine:steel_cable",
           "type": "minecraft:item",
           "weight": 40
         },
         {
-          "name": "minecraft:flint",
+          "name": "ae2:quartz_fiber",
           "type": "minecraft:item",
           "weight": 40
         },
         {
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 40
         },
@@ -1639,15 +1611,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 12.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice",
+          "name": "hexalia:chillberries",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1689,7 +1657,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 5
         },

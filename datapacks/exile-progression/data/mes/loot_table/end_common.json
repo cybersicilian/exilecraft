@@ -12,7 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "exile_core:platinum_wire",
           "weight": 15,
           "functions": [
             {
@@ -20,7 +20,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -28,16 +28,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "oritech:small_platinum_dust",
           "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              },
+              "count": 3,
               "add": false
             }
           ]
@@ -76,7 +72,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 10,
           "functions": [
             {
@@ -128,7 +124,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "tide:soulscale",
           "weight": 6
         },
         {

@@ -34,7 +34,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -80,14 +80,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 5.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:bandage"
         },
         {
           "type": "minecraft:item",
@@ -97,12 +93,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:rice"
         },
         {
           "type": "minecraft:item",
@@ -164,14 +160,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_tinkers:cordage"
         }
       ],
       "conditions": [
@@ -245,7 +237,7 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "create:pulp"
         }
       ],
       "conditions": [
@@ -286,14 +278,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 5.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:bandage"
         },
         {
           "type": "minecraft:item",
@@ -303,12 +291,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         },
         {
           "type": "minecraft:item",
@@ -370,14 +358,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_core:hide_glue"
         }
       ],
       "conditions": [
@@ -445,12 +429,12 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         }
       ],
       "conditions": [
@@ -478,12 +462,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -491,14 +475,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 5.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:coal"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -523,12 +503,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         },
         {
           "type": "minecraft:item",
@@ -538,12 +518,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:melon_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
@@ -575,14 +555,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:silky_cloth"
         }
       ],
       "conditions": [
@@ -669,18 +645,18 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 1
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         }
       ],
       "conditions": [
@@ -708,12 +684,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:spider_eye"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -721,14 +697,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 5.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -753,12 +725,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
@@ -805,14 +777,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:string"
+          "name": "meadow:climbing_rope"
         }
       ],
       "conditions": [
@@ -961,12 +929,23 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:spider_eye"
+          "name": "botania:mana_powder"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2.0
+            }
+          ],
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -976,27 +955,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:coal"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 5.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:beetroot_seeds"
+          "name": "farmersdelight:tomato_seeds"
         },
         {
           "type": "minecraft:item",
@@ -1021,12 +985,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2.0,
-                "max": 5.0,
+                "max": 4,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:melon_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         },
         {
           "type": "minecraft:item",
@@ -1058,14 +1022,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:silky_cloth"
         }
       ],
       "conditions": [

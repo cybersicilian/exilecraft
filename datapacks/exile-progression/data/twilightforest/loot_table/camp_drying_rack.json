@@ -47,7 +47,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 2
         },
         {

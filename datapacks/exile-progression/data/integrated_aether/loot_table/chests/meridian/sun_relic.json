@@ -194,7 +194,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "aether:ambrosium_shard",
           "weight": 3
         }
       ]
@@ -284,16 +284,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "aether:golden_amber",
           "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 10
-              }
+              "count": 3
             }
           ]
         },
@@ -314,7 +310,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:blaze_powder",
+          "name": "aether:aechor_petal",
           "weight": 6,
           "functions": [
             {
@@ -322,7 +318,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]

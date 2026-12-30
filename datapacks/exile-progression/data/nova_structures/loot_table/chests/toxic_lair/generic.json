@@ -84,12 +84,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:cherry"
         },
         {
           "type": "minecraft:item",
@@ -100,12 +100,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
           ],
-          "name": "minecraft:potato"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
@@ -303,7 +303,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create:zinc_nugget"
         },
         {
           "type": "minecraft:item",
@@ -314,12 +314,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
@@ -511,12 +511,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "exile_core:lead_foil"
         },
         {
           "type": "minecraft:item",
@@ -543,12 +543,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -889,7 +889,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 2,
           "functions": [
             {
@@ -1077,12 +1077,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",

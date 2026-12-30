@@ -20,14 +20,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:chalk"
         },
         {
           "type": "minecraft:item",
@@ -38,11 +34,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "farmersdelight:canvas"
         },
         {
           "type": "minecraft:item",
@@ -111,14 +107,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "minecraft:item",
@@ -129,11 +121,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -141,14 +133,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              }
+              "count": 3
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create:brass_nugget"
         }
       ],
       "conditions": [
@@ -202,14 +190,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "botania:livingwood_twig"
         },
         {
           "type": "minecraft:item",
@@ -220,11 +204,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -320,14 +304,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "botania:livingwood_twig"
         },
         {
           "type": "minecraft:item",
@@ -338,11 +318,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "goety:dark_fabric"
         },
         {
           "type": "minecraft:item",
@@ -350,14 +330,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              }
+              "count": 3
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "tconstruct:cinderslime_nugget"
         }
       ],
       "conditions": [
@@ -461,14 +437,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "ae2:quartz_fiber"
         },
         {
           "type": "minecraft:item",
@@ -479,11 +451,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "alexscaves:shadow_silk"
         },
         {
           "type": "minecraft:item",
@@ -491,14 +463,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              }
+              "count": 3
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "oritech:small_nickel_dust"
         }
       ],
       "conditions": [

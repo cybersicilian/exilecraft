@@ -64,12 +64,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:barked_hide"
         },
         {
           "type": "minecraft:item",
@@ -302,7 +302,7 @@
               }
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create:brass_nugget"
         },
         {
           "type": "minecraft:item",
@@ -327,12 +327,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:tag",
@@ -886,7 +886,7 @@
               }
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:item",
@@ -894,14 +894,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 4.0,
-                "max": 9.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 3
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create_submarine:steel_cable"
         },
         {
           "type": "minecraft:item",
@@ -911,12 +907,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -1199,7 +1195,7 @@
               }
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "ae2:cable_anchor"
         },
         {
           "type": "minecraft:item",
@@ -1224,12 +1220,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:tag",

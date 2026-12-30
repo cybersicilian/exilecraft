@@ -613,12 +613,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "exile_core:bronze_foil"
         },
         {
           "type": "minecraft:item",
@@ -634,7 +634,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "tconstruct:steel_shard"
         },
         {
           "type": "minecraft:item",
@@ -658,7 +658,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 5
         }
       ],
@@ -861,7 +861,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "oritech:small_copper_dust"
         },
         {
           "type": "minecraft:item",

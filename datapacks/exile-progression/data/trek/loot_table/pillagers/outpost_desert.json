@@ -43,7 +43,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 5
         }
       ],
@@ -238,7 +238,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "weight": 5
         }
       ],
@@ -526,7 +526,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         }
       ],
       "rolls": {
@@ -662,7 +662,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 5
         }
       ],
@@ -754,7 +754,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         }
       ],
       "rolls": {
@@ -1005,7 +1005,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat_seeds"
+          "name": "farm_and_charm:kernels"
         }
       ],
       "rolls": {

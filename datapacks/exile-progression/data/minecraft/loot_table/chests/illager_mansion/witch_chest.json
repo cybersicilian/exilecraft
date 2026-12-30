@@ -113,7 +113,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "hexalia:witchweed"
         },
         {
           "type": "minecraft:item",
@@ -241,7 +241,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye"
+          "name": "exile_wilderness:chanterelle"
         },
         {
           "type": "minecraft:tag",
@@ -259,7 +259,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -378,7 +378,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:white_grapejuice"
         },
         {
           "type": "minecraft:item",
@@ -404,7 +404,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -550,7 +550,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:hops"
         },
         {
           "type": "minecraft:item",
@@ -558,7 +558,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -574,7 +574,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -751,7 +751,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -767,7 +767,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",

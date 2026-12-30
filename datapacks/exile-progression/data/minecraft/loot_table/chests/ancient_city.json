@@ -121,7 +121,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -177,14 +177,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:copper_nugget",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -251,7 +251,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -611,14 +611,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:crushed_raw_copper",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -700,7 +700,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -708,15 +708,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 10.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -756,15 +752,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 15.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:pine_resin",
           "type": "minecraft:item",
           "weight": 7
         }
@@ -889,7 +881,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1107,14 +1099,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glow_berries",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -1193,14 +1185,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:amber",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1224,15 +1216,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 15.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_core:bronze_dust",
           "type": "minecraft:item",
           "weight": 7
         }
@@ -1479,7 +1467,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -1561,14 +1549,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glow_berries",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -1618,15 +1606,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 10.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1635,14 +1619,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "goety:detritus_dust",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1945,7 +1929,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item",
           "weight": 3
         },
@@ -2076,7 +2060,7 @@
           "weight": 4
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -2084,15 +2068,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 10.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -2101,14 +2081,14 @@
             {
               "add": false,
               "count": {
-                "max": 15.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "ae2:quartz_fiber",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -2132,15 +2112,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 15.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 4,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "oritech:coal_dust",
           "type": "minecraft:item",
           "weight": 7
         }

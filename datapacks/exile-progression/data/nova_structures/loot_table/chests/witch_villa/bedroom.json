@@ -25,11 +25,11 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:hops"
         },
         {
           "type": "minecraft:item",
@@ -44,7 +44,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_wilderness:chanterelle"
         },
         {
           "type": "minecraft:item",
@@ -59,7 +59,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
@@ -208,7 +208,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:tag",
@@ -342,7 +342,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -357,7 +357,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -499,11 +499,11 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "farm_and_charm:yeast"
         },
         {
           "type": "minecraft:item",
@@ -518,7 +518,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -533,7 +533,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -697,7 +697,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -716,7 +716,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",

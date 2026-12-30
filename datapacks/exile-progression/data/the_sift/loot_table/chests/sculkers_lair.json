@@ -63,14 +63,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sculk",
+          "name": "the_sift:sifter_hide",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 12
+                "max": 3
               }
             }
           ]

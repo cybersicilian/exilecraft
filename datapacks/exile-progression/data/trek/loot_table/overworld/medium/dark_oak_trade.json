@@ -87,7 +87,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         },
         {
@@ -133,7 +133,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 1
         },
         {
@@ -213,7 +213,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         },
         {
@@ -259,7 +259,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "weight": 1
         },
         {
@@ -278,7 +278,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:white_wool",
+          "name": "botania:manaweave_cloth",
           "weight": 1
         },
         {
@@ -339,7 +339,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         },
         {
@@ -412,7 +412,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 1
         },
         {
@@ -431,7 +431,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:white_wool",
+          "name": "goety:dark_fabric",
           "weight": 1
         },
         {
@@ -588,7 +588,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 1
         },
         {
@@ -668,7 +668,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         },
         {

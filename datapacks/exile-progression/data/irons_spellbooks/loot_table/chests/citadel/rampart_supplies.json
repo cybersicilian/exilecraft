@@ -354,29 +354,21 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:chalk",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "supplementaries:flint_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -575,29 +567,21 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "alexscaves:heavy_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "botania:livingwood_twig",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -722,7 +706,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 2,
           "functions": [
             {
@@ -835,15 +819,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "goety:detritus_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },
@@ -1105,15 +1085,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "oritech:quartz_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
+              "count": 2
             }
           ]
         },

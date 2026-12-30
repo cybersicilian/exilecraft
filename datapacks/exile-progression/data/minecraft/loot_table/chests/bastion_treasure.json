@@ -405,15 +405,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 9,
-                "min": 3,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:blazing_bone",
           "type": "minecraft:item",
           "weight": 1
         },
@@ -437,15 +433,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 23,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:quartz",
+          "name": "tconstruct:scorched_soul_glass",
           "type": "minecraft:item",
           "weight": 1
         },
