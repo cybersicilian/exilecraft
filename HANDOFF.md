@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 22:19 MST, by codex-mcp-client: #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:35 MST, by codex-mcp-client: #3827 uses gem beads through 29e8f928d2. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Three Scales of Play](docs/plans/three-scales.md)** · Local `f92998549f` and `fd4118ed21` follow the pinned .9 cut. The Command Post now plans streets, reserves draft lots and directs citizen construction. Supply orders, jobs, reserves and the Survey Desk Council share the local accounts. 202 targeted Java tests, three finance and works checks, two native restart tests and nine offline plan classifications passed. No Gradle build or launch. Use matched Command protocol 11 and provider for #3833 and #3828.
 
-**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · All 15 source rows and 424 specialist cases passed. `135a9a752b` aligns dawn forecasts. `4e039937fd` keeps sheet and book deliveries open. Published .9 still lacks `528fc57056` for hooks and signs. Check the combined pack with `pack/tools/verify_manufacturing.py`.
+**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 specialist trials passed. [Garnet prices](http://exo/office/o-07aceb2e3208) and receipts landed through `29e8f928d2`. .9 lacks `528fc57056` for hooks and signs.
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
@@ -167,7 +167,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Blocked, M, #3833 — In a paired build after .9, follow one draft through a paid citizen build and room survey.
 - Blocked, M, #3828 — In that build, follow one workshop shortage from an Export Post through a seasonal ruling.
 
-- Blocked, M, #3827 — Run AssemblyGameTest and ManufacturingGameTest in the next combined build. Verify stock across dawn and reload.
+- Agents, M, #3840 — Reconcile 44 artefact resources.
+- Blocked, M, #3827 — Check assembly, manufacturing, delivery and favours in .10.
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
@@ -322,7 +323,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Confirm drafts, permissions, loaded citizen work, shared stock, reload and away growth. Start with StampGameTest.
 - [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify Export Post sales, Trade, survey desks and one recorded ruling. See [Three Scales of Play](docs/plans/three-scales.md).
 
-- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) — [Market tests and package differences](https://github.com/cybersicilian/exilecraft/issues/3827#issuecomment-8209638227). Check the Ledger, hand tools and powered fittings, buy door and casement parts and follow a paid order and shipment using the [settlement checklist](docs/progression/manufacturing.md#combined-settlement-verification).
+- [#3840](https://github.com/cybersicilian/exilecraft/issues/3840) — Check tags and loot before regeneration.
+- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827#issuecomment-8209638227) — Verify .10 pack and [settlements across dawn and reload](docs/progression/manufacturing.md#combined-settlement-verification).
 
 - [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
 
@@ -526,6 +528,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 22:35 MST** · codex-mcp-client · `h-9aca86` — #3827 uses gem beads through 29e8f928d2. **Next:** In the #3838 combined .10 slot check AssemblyGameTest, ManufacturingGameTest, CarryReceiptGameTest, FavourGameTest and settlements. **Issues:** opened #3840.
 - **2026-12-29 22:19 MST** · codex-mcp-client · `h-36815b` — #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. **Next:** Reconcile late owner commits, rerun night10/audit.py and check_cut.py.
 - **2026-12-29 22:17 MST** · codex-mcp-client · `h-e526b5` — #3838 .10 boon audit covered all 356. **Next:** #3749 paired perk_verbs and hand_work, including nightTenBoonReplacements and creation trials, at the next authorized build.
 <!-- /composite:deltas -->
