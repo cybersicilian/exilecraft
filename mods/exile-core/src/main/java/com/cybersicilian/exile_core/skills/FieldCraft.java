@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.food.*;
+import com.cybersicilian.exile_core.hunt.pelt.SaltRecipe;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.world.item.alchemy.*;
@@ -54,11 +55,15 @@ public final class FieldCraft {
                 c -> c.hand(".*grass|.*straw|wheat") && c.o.is(Items.STRING), c -> { c.o.shrink(1); return tinder(c,"Tinder bundle"); });
         add("cooking.laid_ready", "ingredients on the ground beside a cooking pot", "Stir in the next item in drop order.",
                 c -> c.edit() && c.at(".*cooking_pot"), FieldCraft::load);
-        add("cooking.render", "fat or raw pork and a hot pan", "Render dripping. Use it with raw meat to fry.",
+        add("cooking.render", "fat or raw pork and a heat source", "Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion.",
                 c -> heat(c) && (c.hand(".*fat|porkchop") || marked(c.h,"fat") && c.off(MEAT)), c -> {
             if(!marked(c.h,"fat")) return product(c,Items.HONEYCOMB,"Dripping","fat");
-            var meal=item("minecraft:cooked_"+name(c.o));
-            if(meal.isEmpty()) return false;
+            var id=BuiltInRegistries.ITEM.getKey(c.o.getItem());
+            var meal=item(id.getNamespace()+":cooked_"+id.getPath());
+            if (meal.isEmpty() || FoodStacks.food(meal)==null) return false;
+            var portion = List.of(c.o.copyWithCount(1));
+            GrownWhere.carry(meal,portion);
+            com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(meal,portion);
             c.o.shrink(1); return c.make(Cooking.dishCooked(c.p,meal,c.l,null));
         });
         add("cooking.wax_seal", "wax and a filled jar or crock", "Cap the vessel. Use an empty hand to break the seal.",
@@ -66,8 +71,9 @@ public final class FieldCraft {
                         && (c.h.is(PotteryStorageBlock.WAX) || c.h.is(Items.HONEYCOMB))
                         && c.l.getBlockEntity(c.b) instanceof PotteryStorageBlockEntity jar && !jar.sealed() && jar.holdsFood(),
                 FieldCraft::seal);
-        add("cooking.salt_down", "raw meat and off-hand salt", "Salt one portion.",
-                c -> c.hand(MEAT) && c.off(".*salt") && !c.h.has(Pelts.SALTED.get()), c -> cure(c,false));
+        add("cooking.salt_down", "raw meat or fish and off-hand salt", "Salt one Fresh or Good portion. Keep it cool and cook it before it turns.",
+                c -> (c.hand(MEAT) || c.h.is(SaltRecipe.RAW_MEAT) || c.h.is(SaltRecipe.RAW_FISH))
+                        && SaltRecipe.isSalt(c.o) && !c.h.has(Pelts.SALTED.get()), c -> cure(c,false));
         add("cooking.dinner_bell", "a bell beside your table", "Call the party to the meal.",
                 c -> c.edit() && c.s.getBlock() instanceof BellBlock && laidTable(c)!=null, FieldCraft::ring);
         add("cooking.stock_pot", "bone and off-hand meat scraps, or bone broth",
@@ -206,7 +212,15 @@ public final class FieldCraft {
     }
     static boolean cure(PerkAction c,boolean fat) {
         ItemStack piece=c.h.copyWithCount(1);
+        var food = FoodStacks.food(piece);
+        long day = FoodStacks.today(c.l);
+        if (food == null || FoodStacks.stage(piece, day).ordinal() > com.cybersicilian.exile.rules.Spoilage.Stage.GOOD.ordinal()
+                || !FoodStacks.shelf(piece,food).rots()) return false;
+        var stamp = piece.get(ExileFood.STAMP.get());
         piece.set(fat?ExileFood.CURED.get():Pelts.SALTED.get(),Unit.INSTANCE);
+        var next = FoodStacks.shelf(piece, FoodStacks.food(piece));
+        if (stamp != null) piece.set(ExileFood.STAMP.get(), stamp.afterSmoking(next,day));
+        FoodStacks.preserved(c.p,piece);
         c.o.shrink(1); return c.make(piece);
     }
     static boolean seal(PerkAction c) {

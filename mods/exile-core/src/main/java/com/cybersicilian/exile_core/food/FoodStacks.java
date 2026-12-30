@@ -88,7 +88,7 @@ public final class FoodStacks {
     }
 
     private static Spoilage.Shelf baseShelf(ItemStack stack, Food f) {
-        if (com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
+        if (CookingPerks.packed(stack) || com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
         Spoilage.Shelf s = shelf(f);
         if (s.rots() && stack.has(ExileFood.CURED.get()))
             return com.cybersicilian.exile.rules.Curing.curedShelf(s, stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get()));

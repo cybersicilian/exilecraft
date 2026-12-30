@@ -31,6 +31,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.StainedGlassBlock;
+import net.minecraft.world.level.block.StainedGlassPaneBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Half;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
@@ -117,9 +122,10 @@ public final class ConstructionCraftPerks {
     public static Block mouldingFor(BlockState plankState) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(plankState.getBlock());
         String path = id.getPath();
-        String wood = path.endsWith("_planks") ? path.substring(0, path.length() - "_planks".length()) : "oak";
+        if (!path.endsWith("_planks")) return Blocks.AIR;
+        String wood = path.substring(0, path.length() - "_planks".length());
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), wood + "_stairs"))
-                .orElse(Blocks.OAK_STAIRS);
+                .orElse(Blocks.AIR);
     }
 
     /** Built-ins, Mouldings, Master Builder, Arches, Murder Holes, and Lamplighter block interactions. */
@@ -156,10 +162,17 @@ public final class ConstructionCraftPerks {
 
         // 2. Mouldings: sneak-use an axe on placed wooden planks to carve decorative moulding stairs in place
         if (state.is(BlockTags.PLANKS) && held.is(ItemTags.AXES) && ExileSkills.has(p, MOULDINGS)) {
+            Block moulding = mouldingFor(state);
+            if (moulding == Blocks.AIR || BrokenGear.isBroken(held) || level.getBlockEntity(pos) != null) return;
+            var profile = moulding.defaultBlockState();
+            if (!profile.hasProperty(BlockStateProperties.HORIZONTAL_FACING) || !profile.hasProperty(BlockStateProperties.HALF)) return;
+            var half = e.getHitVec().getLocation().y - pos.getY() > .5 ? Half.TOP : Half.BOTTOM;
+            profile = profile.setValue(BlockStateProperties.HORIZONTAL_FACING, p.getDirection())
+                    .setValue(BlockStateProperties.HALF, half);
+            if (!level.setBlockAndUpdate(pos, profile)) return;
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            Block moulding = mouldingFor(state);
-            level.setBlockAndUpdate(pos, moulding.defaultBlockState());
+            held.hurtAndBreak(1, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.7F, 1.3F);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 3.0, "mouldings:" + BuiltInRegistries.BLOCK.getKey(moulding));
             return;
@@ -194,12 +207,12 @@ public final class ConstructionCraftPerks {
             return;
         }
 
-        // 5. Murder Holes: sneak-use a pickaxe on a stone brick wall block to carve a defensive firing slit
-        if (held.is(ItemTags.PICKAXES) && (state.is(BlockTags.STONE_BRICKS) || state.is(Blocks.COBBLESTONE))
-                && ExileSkills.has(p, MURDER_HOLES)) {
+        // A closed shutter is solid masonry. An open one leaves crouching eye height clear.
+        if (held.is(ItemTags.PICKAXES) && !BrokenGear.isBroken(held) && ExileSkills.has(p, MURDER_HOLES)
+                && BuiltWork.shutter(level, pos, state)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            level.setBlockAndUpdate(pos, Blocks.IRON_BARS.defaultBlockState());
+            held.hurtAndBreak(1, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             level.playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.8F, 1.1F);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 4.0, "murder_holes");
             return;
@@ -257,14 +270,18 @@ public final class ConstructionCraftPerks {
         }
 
         // 2. Stained Glass: dye onto glass or glass pane -> direct stained glass
-        if ((base.is(Items.GLASS) || base.is(Items.GLASS_PANE)) && carried.getItem() instanceof DyeItem dye
+        boolean pane = base.is(Items.GLASS_PANE) || Block.byItem(base.getItem()) instanceof StainedGlassPaneBlock;
+        if ((pane || base.is(Items.GLASS) || Block.byItem(base.getItem()) instanceof StainedGlassBlock)
+                && !base.has(DataComponents.BLOCK_ENTITY_DATA) && !com.cybersicilian.exile_core.shop.ShopPrice.marked(base)
+                && carried.getItem() instanceof DyeItem dye
                 && ExileSkills.has(p, STAINED_GLASS)) {
+            Item colour = stainedGlassFor(dye.getDyeColor(), pane);
+            if (base.is(colour)) return;
             e.setCanceled(true);
             int n = Math.min(8, base.getCount());
-            boolean isPane = base.is(Items.GLASS_PANE);
             base.shrink(n);
             if (!p.getAbilities().instabuild) carried.shrink(1);
-            ItemStack tinted = new ItemStack(stainedGlassFor(dye.getDyeColor(), isPane), n);
+            ItemStack tinted = new ItemStack(colour, n);
             if (!p.getInventory().add(tinted)) p.drop(tinted, false);
             e.getSlot().setChanged();
             p.level().playSound(null, p.blockPosition(), SoundEvents.DYE_USE, SoundSource.PLAYERS, 0.7F, 1.15F);
@@ -276,11 +293,11 @@ public final class ConstructionCraftPerks {
     private static void onDrops(BlockDropsEvent e) {
         if (!(e.getBreaker() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, CULLET)) return;
         BlockState s = e.getState();
-        String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
-        if (!s.is(Blocks.GLASS) && !s.is(Blocks.GLASS_PANE) && !path.contains("glass")) return;
-        if (e.getDrops().isEmpty()) {
+        boolean pane = s.is(Blocks.GLASS_PANE) || s.getBlock() instanceof StainedGlassPaneBlock;
+        if (!pane && !s.is(Blocks.GLASS) && !(s.getBlock() instanceof StainedGlassBlock)) return;
+        if (e.getDrops().isEmpty() && !p.getAbilities().instabuild) {
             BlockPos pos = e.getPos();
-            Item salvage = path.contains("pane") ? Items.GLASS_PANE : Items.GLASS;
+            Item salvage = pane ? Items.GLASS_PANE : Items.GLASS;
             e.getDrops().add(new ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(salvage)));
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 2.0, "cullet");
         }

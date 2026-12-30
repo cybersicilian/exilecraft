@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.Food;
+import com.cybersicilian.exile.rules.FoodTier;
+import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.body.Treatments;
@@ -82,11 +84,11 @@ public final class CookingPerks {
         NeoForge.EVENT_BUS.addListener(CookingPerks::onFieldClamp);
     }
 
-    /** A pot meal just finished in {@code pot}: its cook's Big Pot brings the {@code made} servings up to four each. */
+    /** A pot meal just finished in {@code pot}: its cook's Big Pot brings the {@code made} servings up to four per batch, within the meal slot limit. */
     public static void bigPot(BlockEntity pot, ItemStack mealSlot, int made) {
         ServerPlayer cook = Vessels.cookOf(pot);
         if (cook == null || made <= 0 || mealSlot.isEmpty() || !ExileSkills.has(cook, BIG_POT)) return;
-        int extra = Math.min(made * (SERVES - 1), mealSlot.getMaxStackSize() - mealSlot.getCount());
+        int extra = Math.min(SERVES - made, mealSlot.getMaxStackSize() - mealSlot.getCount());
         if (extra > 0) mealSlot.grow(extra);
     }
 
@@ -195,42 +197,23 @@ public final class CookingPerks {
             return;
         }
 
-        // 3. Trail Rations: paper onto perishable food -> pack into non-rotting rations
-        if (carried.is(Items.PAPER) && FoodStacks.food(target) != null && ExileSkills.has(p, TRAIL_RATIONS)) {
-            FoodStamp s = target.get(ExileFood.STAMP.get());
-            if (s != null && !s.rots()) return;
+        boolean bottle = carried.is(Items.GLASS_BOTTLE);
+        if ((bottle || carried.is(Items.PAPER)) && !carried.has(DataComponents.CUSTOM_DATA)
+                && !carried.has(DataComponents.CUSTOM_NAME) && ExileSkills.has(p, bottle ? CANNER : TRAIL_RATIONS)) {
+            var food = FoodStacks.food(target);
+            if (food == null || !food.tier().isDish()) return;
+            long day = FoodStacks.today(p.level());
+            if (!packable(target, food, day, bottle)) return;
             e.setCanceled(true);
-            long today = FoodStacks.today(p.level());
-            FoodStamp next = s == null
-                    ? new FoodStamp(today, 0, 0, 999f, 999f, false)
-                    : new FoodStamp(today, s.grade(), s.cookLevel(), s.freshDays(), s.rotDays(), false);
-            target.set(ExileFood.STAMP.get(), next);
-            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(RATIONS_KEY, true));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
+            ItemStack portion = target.split(bottle ? 1 : Math.min(4, target.getCount()));
+            pack(portion, day, bottle);
+            carried.consume(1, p);
             e.getSlot().setChanged();
-            ExileXp.awardFirst(p, Skill.COOKING, 3.0, "rations:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
-            p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 0.9F);
-            return;
-        }
-
-        // 4. Canner: glass bottle onto cooked dish -> seal permanently keeping table effects
-        if (carried.is(Items.GLASS_BOTTLE) && FoodStacks.food(target) != null && ExileSkills.has(p, CANNER)) {
-            e.setCanceled(true);
-            if (canned(target)) {
-                Cue.no(p, Why.DONE);
-                return;
-            }
-            long today = FoodStacks.today(p.level());
-            FoodStamp s = target.get(ExileFood.STAMP.get());
-            FoodStamp next = s == null
-                    ? new FoodStamp(today, 1, 65, 999f, 999f, false)
-                    : new FoodStamp(today, s.grade(), Math.max(s.cookLevel(), 65), s.freshDays(), s.rotDays(), false);
-            target.set(ExileFood.STAMP.get(), next);
-            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(CANNED_KEY, true));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
-            e.getSlot().setChanged();
-            ExileXp.awardFirst(p, Skill.COOKING, 5.0, "canner:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
-            p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8F, 1.1F);
+            ExileXp.awardFirst(p, Skill.COOKING, bottle ? 5.0 : 3.0,
+                    (bottle ? "canner:" : "rations:") + BuiltInRegistries.ITEM.getKey(portion.getItem()));
+            p.getInventory().placeItemBackInInventory(portion);
+            p.level().playSound(null, p.blockPosition(), bottle ? SoundEvents.BOTTLE_FILL : SoundEvents.BOOK_PAGE_TURN,
+                    SoundSource.PLAYERS, 0.8F, bottle ? 1.1F : 0.9F);
             return;
         }
 
@@ -239,6 +222,25 @@ public final class CookingPerks {
             e.setCanceled(true);
             e.getSlot().setChanged();
         }
+    }
+
+    static boolean packed(ItemStack stack) {
+        var data = stack.get(DataComponents.CUSTOM_DATA);
+        return data != null && (data.contains(RATIONS_KEY) || data.contains(CANNED_KEY));
+    }
+
+    static boolean packable(ItemStack stack, Food food, long day, boolean bottle) {
+        return food.tier().isDish() && (bottle || food.tier() != FoodTier.COMPLEX)
+                && !packed(stack) && FoodStacks.shelf(stack, food).rots()
+                && FoodStacks.stage(stack, day).ordinal() <= Spoilage.Stage.GOOD.ordinal();
+    }
+
+    /** Preserve the maker's grade, skill and effects. A bottle also extends table effects when eaten. */
+    static void pack(ItemStack portion, long day, boolean bottle) {
+        var stamp = portion.get(ExileFood.STAMP.get());
+        CustomData.update(DataComponents.CUSTOM_DATA, portion, tag -> tag.putBoolean(bottle ? CANNED_KEY : RATIONS_KEY, true));
+        portion.set(ExileFood.STAMP.get(), stamp == null ? FoodStamp.of(day, 0, 0, Spoilage.Shelf.NEVER)
+                : stamp.withShelf(Spoilage.Shelf.NEVER));
     }
 
     static boolean isRoot(ItemStack stack) {

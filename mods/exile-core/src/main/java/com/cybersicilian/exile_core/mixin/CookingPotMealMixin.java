@@ -106,7 +106,7 @@ abstract class CookingPotMealMixin extends BlockEntity {
         GrownWhere.carryBatch(getMeal(), exile$taint, made);   // tainted ingredients taint the meal, pooled (#2456, #2811)
         LandContamination.carryBatch(getMeal(), exile$load, made);   // hot ones load it (#2797)
         Vessels.batchDone(this, meal);
-        com.cybersicilian.exile_core.food.CookingPerks.bigPot(this, getMeal(), meal.getCount());   // Big Pot (#2421)
+        com.cybersicilian.exile_core.food.CookingPerks.bigPot(this, getMeal(), made);   // Big Pot (#2421)
     }
 
     /** Farmer's Delight's pot: six ingredient slots first, then the meal display, container and output. */

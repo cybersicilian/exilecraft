@@ -71,8 +71,8 @@
           "name": "Render",
           "text": "melt fat trimmings in a pan into dripping, which fries a dish with no oil",
           "level": 10,
-          "needs": "fat or raw pork and a hot pan",
-          "how": "Alt + Use · Render dripping. Use it with raw meat to fry."
+          "needs": "fat or raw pork and a heat source",
+          "how": "Alt + Use · Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion."
         },
         {
           "id": "butchery",
@@ -131,10 +131,10 @@
         {
           "id": "salt_down",
           "name": "Salt Down",
-          "text": "rub salt into raw meat by hand, with no rack, and it keeps for a few days more",
+          "text": "salt a fresh raw cut or fish by hand to triple its ordinary shelf life",
           "level": 10,
-          "needs": "raw meat and off-hand salt",
-          "how": "Alt + Use · Salt one portion."
+          "needs": "raw meat or fish and off-hand salt",
+          "how": "Alt + Use · Salt one Fresh or Good portion. Keep it cool and cook it before it turns."
         },
         {
           "id": "curing_chamber",
@@ -163,18 +163,18 @@
         {
           "id": "canner",
           "name": "Canner",
-          "text": "can whole meals, keeping their table effects",
+          "text": "can a whole dish, including complex meals, to stop spoilage and extend table effects by a quarter",
           "level": 65,
-          "needs": "a kitchen and jars",
-          "how": "Can a whole meal in jars; it keeps its table effects."
+          "needs": "a glass bottle and a perishable dish",
+          "how": "In your pack, right-click a Fresh or Good dish with a glass bottle. One bottle preserves one portion with its grade and table effects."
         },
         {
           "id": "larder_lord",
           "name": "Larder Lord",
           "text": "food in your storehouse never passes Good",
           "level": 90,
-          "needs": "a storehouse",
-          "how": "Works by itself: food in containers inside your home never falls below Good while you keep it there."
+          "needs": "a container in your home",
+          "how": "Store Fresh or Good food inside your home. Open and close the container yourself to settle it. Food already past Good stays that way."
         }
       ]
     },
@@ -201,18 +201,18 @@
         {
           "id": "trail_rations",
           "name": "Trail Rations",
-          "text": "pack meals into rations that keep in any bag",
+          "text": "wrap up to four simple meals per sheet of paper so they keep in any bag",
           "level": 15,
-          "needs": "a kitchen and meals",
-          "how": "Pack meals into rations at the kitchen so they keep in any bag."
+          "needs": "blank paper and a perishable non-complex dish",
+          "how": "In your pack, right-click Fresh or Good campfire or cooked food with blank paper. Use a glass bottle and Canner for complex dishes."
         },
         {
           "id": "big_pot",
           "name": "Big Pot",
-          "text": "one pot serves four",
+          "text": "a successful cooking pot batch makes at least four servings when there is room",
           "level": 25,
           "needs": "a cooking pot",
-          "how": "Works by itself: a meal you cook in a cooking pot serves four."
+          "how": "Leave four spaces in the pot’s meal stack before cooking. Smaller batches fill out to four servings and larger recipes keep their full yield."
         },
         {
           "id": "tavern_keeper",

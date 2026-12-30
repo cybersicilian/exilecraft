@@ -57,7 +57,7 @@ public final class SaltRecipe extends CustomRecipe {
         return out;
     }
 
-    static boolean isSalt(ItemStack s) {
+    public static boolean isSalt(ItemStack s) {
         return s.is(SALT) || s.is(com.cybersicilian.exile_core.food.campfire.SaltPanBlock.saltItem())
                 || s.is(com.cybersicilian.exile_core.alchemy.AlchemyRegistry.ROCK_SALT.get());
     }

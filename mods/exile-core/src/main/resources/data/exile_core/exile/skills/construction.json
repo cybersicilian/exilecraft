@@ -95,10 +95,10 @@
         {
           "id": "mouldings",
           "name": "Mouldings",
-          "text": "carve profiles into wood for new block shapes",
+          "text": "carve placed planks into matching upright or inverted stair profiles",
           "level": 25,
-          "needs": "a carpentry bench and wood",
-          "how": "Carve a wooden block into a new shape at the carpentry bench."
+          "needs": "an axe and planks with matching stairs",
+          "how": "Crouch and use an axe on the upper or lower half of a plank. Face the direction the steps should rise."
         },
         {
           "id": "heirloom",
@@ -174,10 +174,10 @@
         {
           "id": "murder_holes",
           "name": "Murder Holes",
-          "text": "defensive features that raiders have to deal with",
+          "text": "open a crouching firing slit in a wall and shut it again between shots",
           "level": 40,
-          "needs": "a wall you built",
-          "how": "Build a defensive slot or hole into a wall."
+          "needs": "a pickaxe and a stone brick or cobblestone wall",
+          "how": "Crouch and use a pick on stone bricks or cobblestone at head height. Shoot through the gap. Use the pick on the overhang to seal it."
         },
         {
           "id": "breach_mender",
@@ -204,10 +204,10 @@
         {
           "id": "cullet",
           "name": "Cullet",
-          "text": "broken glass you sweep up melts back into glass",
+          "text": "salvage clear glass or panes from broken windows",
           "level": 5,
-          "needs": "broken glass",
-          "how": "Sweep up broken glass and melt it back into glass."
+          "needs": "a glass block or pane",
+          "how": "Break a plain or stained window without Silk Touch. A block returns clear glass and a pane returns a clear pane."
         },
         {
           "id": "one_way_pane",
@@ -228,10 +228,10 @@
         {
           "id": "stained_glass",
           "name": "Stained Glass",
-          "text": "glass in a decor style of its own",
+          "text": "dye or recolour up to eight glass blocks or panes with one dye in your pack",
           "level": 25,
-          "needs": "glass and dye",
-          "how": "Place stained glass to give a room a decor style of its own."
+          "needs": "dye and clear or stained glass",
+          "how": "Right-click clear or stained glass with a different dye. The new colour keeps the same number of panes or blocks."
         },
         {
           "id": "skylights",

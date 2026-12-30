@@ -86,6 +86,35 @@ public final class BuiltWork {
             level.setBlockAndUpdate(pos,state.setValue(BlockStateProperties.WATERLOGGED,false));
     }
 
+    /** The existing wall provides the shutter. A loose slab can never be upgraded to a block. */
+    static boolean shutter(ServerLevel level, BlockPos pos, BlockState state) {
+        if (level.getBlockEntity(pos) != null || !state.getFluidState().isEmpty()) return false;
+        var chunk = level.getChunkAt(pos);
+        var old = at(chunk, pos);
+        boolean open = state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS);
+        BlockState next;
+        if (open) {
+            var slab = state.is(Blocks.COBBLESTONE) ? Blocks.COBBLESTONE_SLAB : Blocks.STONE_BRICK_SLAB;
+            next = slab.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE,
+                    net.minecraft.world.level.block.state.properties.SlabType.TOP);
+        } else {
+            if (old == null || !old.getBoolean("shutter") ||
+                    state.getOptionalValue(BlockStateProperties.SLAB_TYPE).orElse(null)
+                            != net.minecraft.world.level.block.state.properties.SlabType.TOP) return false;
+            if (state.is(Blocks.COBBLESTONE_SLAB)) next = Blocks.COBBLESTONE.defaultBlockState();
+            else if (state.is(Blocks.STONE_BRICK_SLAB)) next = Blocks.STONE_BRICKS.defaultBlockState();
+            else return false;
+            if (!level.isUnobstructed(next, pos, CollisionContext.empty())) return false;
+        }
+        var data = old == null ? new CompoundTag() : old.copy();
+        if (!level.setBlockAndUpdate(pos, next)) return false;
+        if (open) data.putBoolean("shutter", true);
+        else data.remove("shutter");
+        data.putString("block", BuiltInRegistries.BLOCK.getKey(next.getBlock()).toString());
+        remember(chunk, pos, data);
+        return true;
+    }
+
     static void cupboard(ServerLevel level,BlockPos b) {
         var chunk=level.getChunkAt(b);
         var data=new CompoundTag();
@@ -185,7 +214,9 @@ public final class BuiltWork {
             return;
         }
         if(data.getBoolean("gap") && after.isAir())return;
-        if(!data.getBoolean("gap") && data.getString("block").equals(BuiltInRegistries.BLOCK.getKey(after.getBlock()).toString()))return;
+        if(!data.getBoolean("gap") && data.getString("block").equals(BuiltInRegistries.BLOCK.getKey(after.getBlock()).toString())
+                && (!data.getBoolean("shutter") || after.getOptionalValue(BlockStateProperties.SLAB_TYPE).orElse(null)
+                    == net.minecraft.world.level.block.state.properties.SlabType.TOP))return;
         chunk.getData(ExileAttachments.BUILT_WORK.get()).remove(b.asLong());
         chunk.setUnsaved(true);
         if(before.is(Blocks.GRAVEL) || masonry(before)) {

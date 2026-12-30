@@ -832,8 +832,8 @@
   "how": "Lay planks and listen for other footsteps on them. Stay nearby to see who stepped there."
  },
  "construction.cullet": {
-  "needs": "broken glass",
-  "how": "Sweep up broken glass and melt it back into glass."
+  "needs": "a glass block or pane",
+  "how": "Break a plain or stained window without Silk Touch. A block returns clear glass and a pane returns a clear pane."
  },
  "construction.dry_stone": {
   "needs": "stone or masonry",
@@ -872,12 +872,12 @@
   "how": "Crouch and use planks with a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
  },
  "construction.mouldings": {
-  "needs": "a carpentry bench and wood",
-  "how": "Carve a wooden block into a new shape at the carpentry bench."
+  "needs": "an axe and planks with matching stairs",
+  "how": "Crouch and use an axe on the upper or lower half of a plank. Face the direction the steps should rise."
  },
  "construction.murder_holes": {
-  "needs": "a wall you built",
-  "how": "Build a defensive slot or hole into a wall."
+  "needs": "a pickaxe and a stone brick or cobblestone wall",
+  "how": "Crouch and use a pick on stone bricks or cobblestone at head height. Shoot through the gap. Use the pick on the overhang to seal it."
  },
  "construction.one_way_pane": {
   "needs": "a glass pane and a silver or iron nugget",
@@ -892,8 +892,8 @@
   "how": "Works by itself: a room of your home with glass in its roof under open sky counts as fully lit, lamps or none."
  },
  "construction.stained_glass": {
-  "needs": "glass and dye",
-  "how": "Place stained glass to give a room a decor style of its own."
+  "needs": "dye and clear or stained glass",
+  "how": "Right-click clear or stained glass with a different dye. The new colour keeps the same number of panes or blocks."
  },
  "cooking.banquet": {
   "needs": "other diners within six blocks",
@@ -901,15 +901,15 @@
  },
  "cooking.big_pot": {
   "needs": "a cooking pot",
-  "how": "Works by itself: a meal you cook in a cooking pot serves four."
+  "how": "Leave four spaces in the pot’s meal stack before cooking. Smaller batches fill out to four servings and larger recipes keep their full yield."
  },
  "cooking.butchery": {
   "needs": "a knife and fresh game",
   "how": "Hunt with a knife in your off hand. Use Whole Game on the ground with the knife still there. You can also right-click raw chicken, beef, pork or mutton with the knife."
  },
  "cooking.canner": {
-  "needs": "a kitchen and jars",
-  "how": "Can a whole meal in jars; it keeps its table effects."
+  "needs": "a glass bottle and a perishable dish",
+  "how": "In your pack, right-click a Fresh or Good dish with a glass bottle. One bottle preserves one portion with its grade and table effects."
  },
  "cooking.clamp_storage": {
   "needs": "raw roots and outdoor soil or hay",
@@ -924,8 +924,8 @@
   "how": "Eat together. Each diner can press Alt + Use to choose one table effect from the dishes served."
  },
  "cooking.larder_lord": {
-  "needs": "a storehouse",
-  "how": "Works by itself: food in containers inside your home never falls below Good while you keep it there."
+  "needs": "a container in your home",
+  "how": "Store Fresh or Good food inside your home. Open and close the container yourself to settle it. Food already past Good stays that way."
  },
  "cooking.live_cultures": {
   "needs": "a storage jar and yeast, bread or vinegar",
@@ -952,8 +952,8 @@
   "how": "Crouch and serve a dish to hear about local requests and prices."
  },
  "cooking.trail_rations": {
-  "needs": "a kitchen and meals",
-  "how": "Pack meals into rations at the kitchen so they keep in any bag."
+  "needs": "blank paper and a perishable non-complex dish",
+  "how": "In your pack, right-click Fresh or Good campfire or cooked food with blank paper. Use a glass bottle and Canner for complex dishes."
  },
  "corrosion.etch": {
   "needs": "a vial of acid",
@@ -4957,16 +4957,16 @@
   "how": "Alt + Use · Stir in the next item in drop order."
  },
  "cooking.render": {
-  "needs": "fat or raw pork and a hot pan",
-  "how": "Alt + Use · Render dripping. Use it with raw meat to fry."
+  "needs": "fat or raw pork and a heat source",
+  "how": "Alt + Use · Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion."
  },
  "cooking.wax_seal": {
   "needs": "wax and a filled jar or crock",
   "how": "Alt + Use · Cap the vessel. Use an empty hand to break the seal."
  },
  "cooking.salt_down": {
-  "needs": "raw meat and off-hand salt",
-  "how": "Alt + Use · Salt one portion."
+  "needs": "raw meat or fish and off-hand salt",
+  "how": "Alt + Use · Salt one Fresh or Good portion. Keep it cool and cook it before it turns."
  },
  "cooking.dinner_bell": {
   "needs": "a bell beside your table",

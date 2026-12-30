@@ -127,7 +127,7 @@
       "dry_stone", "arches", "murder_holes", "breach_mender", "bastion"
     ],
     "glazier": [
-      {"id": "cullet", "name": "Cullet", "text": "broken glass you sweep up melts back into glass"},
+      {"id": "cullet", "name": "Cullet", "text": "salvage clear glass or panes from broken windows"},
       {"id": "one_way_pane", "name": "One-Way Pane", "text": "a pane you silver lets you see out while nobody sees in"},
       "leaded_lights", "stained_glass", "skylights", "lamplighter", "grand_hall"
     ]
@@ -283,7 +283,7 @@
     ],
     "cellar": [
       {"id": "wax_seal", "name": "Wax Seal", "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal"},
-      {"id": "salt_down", "name": "Salt Down", "text": "rub salt into raw meat by hand, with no rack, and it keeps for a few days more"},
+      {"id": "salt_down", "name": "Salt Down", "text": "salt a fresh raw cut or fish by hand to triple its ordinary shelf life"},
       "curing_chamber", "clamp_storage", "live_cultures", "canner", "larder_lord"
     ],
     "feast": [
