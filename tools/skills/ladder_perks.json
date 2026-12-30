@@ -186,18 +186,18 @@
   },
   "smithing": {
     "bladesmith": [
-      {"id": "spark_test", "name": "Spark Test", "text": "grind a scrap of metal and its sparks tell you what it is"},
+      {"id": "spark_test", "name": "Spark Test", "text": "read a tool’s repair metal, its welded edge and any recoverable ingots before recycling"},
       {"id": "draw_out", "name": "Draw Out", "text": "hammer a bar out long and a blade or part takes less metal"},
       "forge_welding", "edge_sense", "damascus", "differential_hardening", "maker_s_mark"
     ],
     "armourer": [
-      {"id": "ringmaker", "name": "Ringmaker", "text": "coil scrap wire into rings and knit mail from them"},
+      {"id": "ringmaker", "name": "Ringmaker", "text": "knit four metal nuggets into two chains for reinforcing armour"},
       {"id": "padding", "name": "Padding", "text": "line armour with wool or felt and it keeps the cold out"},
       "field_rivets", "articulation", "layering", "tempered_shell", "bulwark"
     ],
     "founder": [
-      {"id": "hand_crucible", "name": "Hand Crucible", "text": "melt a nugget's worth of metal over a campfire for small castings: rings, pins, buttons"},
-      {"id": "remelt", "name": "Remelt", "text": "a flawed casting melts back down with nothing lost"},
+      {"id": "hand_crucible", "name": "Hand Crucible", "text": "melt a nugget directly in a carried crucible over heat and speed up placed crucibles"},
+      {"id": "remelt", "name": "Remelt", "text": "reclaim the full pour from a cooled mould before opening it"},
       "lost_wax_casting", "alloy_lore", "twin_cast", "slag_glass", "bell_founding"
     ]
   },

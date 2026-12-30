@@ -3798,16 +3798,16 @@
   "how": "Ride a boat on snow as on ice."
  },
  "smithing.alloy_lore": {
-  "needs": "a forge",
-  "how": "Works by itself: alloy mixes forgive a wider ratio."
+  "needs": "two fired crucibles with room for a matching metal",
+  "how": "Alt + Use · Transfer up to one ingot from the main hand into the other crucible. Different metals stay separate."
  },
  "smithing.articulation": {
   "needs": "armour",
-  "how": "Works by itself: your armour joints don't block parkour moves."
+  "how": "Perform the same moves in armour for their unarmoured stamina cost. Normal injuries and stamina limits still apply."
  },
  "smithing.bell_founding": {
-  "needs": "a large mould pit",
-  "how": "Cast bells and cannon too large for any mould."
+  "needs": "a bronze, brass or gold block and an anvil or lit blast furnace",
+  "how": "Crouch and use the metal block at an anvil or a lit blast furnace. Place the bell to call residents."
  },
  "smithing.bulwark": {
   "needs": "",
@@ -3819,7 +3819,7 @@
  },
  "smithing.differential_hardening": {
   "needs": "a forge, an anvil and water",
-  "how": "Quench only the edge: a straw-hard quench never cracks the part."
+  "how": "Quench at straw temper for a hard edge without the usual cracking risk. A fold can still carry a separate trait."
  },
  "smithing.draw_out": {
   "needs": "a hammer and an anvil",
@@ -3830,52 +3830,52 @@
   "how": "Works by itself: while you draw metal out on the anvil, a spark marks the pixel your best next blow lands on."
  },
  "smithing.field_rivets": {
-  "needs": "armour and rivets",
-  "how": "Right-click damaged armour with rivets to repair it away from a bench."
+  "needs": "a metal nugget and worn armour",
+  "how": "In your pack, right-click a damaged, unbroken armour piece with one metal nugget to restore a quarter of its durability."
  },
  "smithing.forge_welding": {
-  "needs": "a forge and an anvil",
-  "how": "Weld two metals into one part at the anvil."
+  "needs": "an unwelded metal tool and a different metal ingot",
+  "how": "In your pack, right-click an intact metal tool or weapon with a different ingot. Its welded edge adds one melee damage and can recover wear."
  },
  "smithing.hand_crucible": {
-  "needs": "a fired crucible over a fire and metal to melt",
-  "how": "Works by itself: metal you put in a crucible over a fire melts twice as fast."
+  "needs": "a fired crucible and an off-hand nugget",
+  "how": "Alt + Use · Hold the crucible over a lit campfire or furnace to melt one compatible nugget. Placed crucibles also melt your charges twice as fast."
  },
  "smithing.layering": {
-  "needs": "mail under plate",
-  "how": "Wear mail under plate for stacked protection."
+  "needs": "armour and a chain",
+  "how": "In your pack, right-click armour with a chain. Wear the reinforced piece for 2.5% less physical damage per piece, up to 10%."
  },
  "smithing.lost_wax_casting": {
-  "needs": "wax, a mould and a forge",
-  "how": "Cast intricate parts like gears in a single pour."
+  "needs": "a clay mould, molten metal and a honeycomb",
+  "how": "Hold honeycomb off hand when pouring from a crucible. Once the cast cools, take it empty-handed. The mould stays in place for another pour."
  },
  "smithing.maker_s_mark": {
-  "needs": "a stamp or hammer",
-  "how": "Sign a piece you made; marked gear can be traced back to you."
+  "needs": "an anvil and gear to sign",
+  "how": "Alt + Use · Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 blocks."
  },
  "smithing.padding": {
   "needs": "wool and a piece of armour",
   "how": "Right-click wool onto a piece of armour in your pack to line it; a lined piece resists the cold."
  },
  "smithing.remelt": {
-  "needs": "a flawed casting and a forge",
-  "how": "Melt a flawed casting back down for all its metal."
+  "needs": "a fired crucible and a cooled mould by heat",
+  "how": "Alt + Use · Reclaim a whole pour before opening its mould. To salvage plain broken gear, crouch and use it at a lit furnace with shears off hand."
  },
  "smithing.ringmaker": {
-  "needs": "scrap wire",
-  "how": "Coil scrap wire into rings and knit mail from them."
+  "needs": "four metal nuggets, shears and an anvil",
+  "how": "Crouch and use four metal nuggets on an anvil with shears off hand. Use the resulting chains for Layering."
  },
  "smithing.slag_glass": {
-  "needs": "slag and a forge",
-  "how": "Smelt slag into glass and building blocks."
+  "needs": "slag and a lit campfire or furnace",
+  "how": "Use slag on a lit campfire or furnace for tinted glass. Crouch to make smooth basalt instead."
  },
  "smithing.spark_test": {
-  "needs": "a grinder and a scrap of metal",
-  "how": "Grind a scrap of metal to learn what it is."
+  "needs": "a grindstone and metal stock or gear",
+  "how": "Crouch and use a metal tool or sample on a grindstone. For meltable stock, read the liquid metal and volume per piece."
  },
  "smithing.tempered_shell": {
-  "needs": "tempered armour",
-  "how": "Works by itself: tempered armour you wear resists armour break."
+  "needs": "an armour piece and matching metal ingot",
+  "how": "In your pack, right-click undamaged armour with its repair ingot. Tempering saves the last point of durability once. Repair the piece and temper it again."
  },
  "smithing.twin_cast": {
   "needs": "a mould and a crucible",

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -46,7 +48,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Layering</b> ({@code smithing.layering}): right-click chains onto an armour piece to layer mail beneath
  *       it; each layered piece reduces incoming physical damage by 2.5% (up to 10% for a full suit).</li>
  *   <li><b>Tempered Shell</b> ({@code smithing.tempered_shell}): while wearing armour, reduces armour-piercing damage
- *       by 10% and cushions armour wear on heavy hits.</li>
+ *       by up to 10% and spends each treated piece’s temper to prevent one break.</li>
  *   <li><b>Maker's Mark</b> ({@code smithing.maker_s_mark}): sneak-use an anvil with a piece of gear in hand to sign
  *       it with your maker's mark (shown on tooltip and cushions wear when carried by its maker).</li>
  *   <li><b>Articulation</b> ({@code smithing.articulation}): fitted armour joints remove armour's parkour stamina
@@ -72,16 +74,20 @@ public final class SmithingMakePerks {
     public static final TagKey<Item> SLAG = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("c", "slag"));
     static final String LAYERED_KEY = "exile_layered", MAKER_NAME_KEY = "exile_maker_name", MAKER_UUID_KEY = "exile_maker_uuid",
-            FORGE_WELDED_KEY = "exile_forge_welded", LOST_WAX_KEY = "exile_lost_wax";
+            FORGE_WELDED_KEY = "exile_forge_welded";
 
-    /** Alloy Lore ({@link #ALLOY_LORE}): grants +25% wider tolerance on alloy ratio blends. */
-    public static double alloyToleranceBonus(ServerPlayer p) {
-        return NicheActs.real(p) && ExileSkills.has(p, ALLOY_LORE) ? 0.25 : 0.0;
+    private static final String TEMPERED = "exile_tempered_shell";
+
+    public static boolean tempered(ItemStack item) {
+        return item.getItem() instanceof ArmorItem && PerkAction.tag(item).getBoolean(TEMPERED);
     }
 
-    /** Whether {@code stack} was poured via Lost-Wax Casting ({@link #LOST_WAX}). */
-    public static boolean isLostWax(ItemStack stack) {
-        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(LOST_WAX_KEY);
+    /** Spend this piece's temper at the breaking point, leaving one last serviceable point. */
+    public static boolean saveShell(ItemStack item) {
+        if (!tempered(item) || !item.isDamageableItem() || BrokenGear.isBroken(item)) return false;
+        CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> tag.remove(TEMPERED));
+        item.setDamageValue(item.getMaxDamage() - 1);
+        return true;
     }
 
     /** Spark Test ({@link #SPARK_TEST}): classifies a metal scrap by its grindstone spark signature. */
@@ -99,11 +105,10 @@ public final class SmithingMakePerks {
     public static ItemStack remeltYield(ItemStack gear) {
         if (gear.isEmpty() || !gear.isDamageableItem()) return ItemStack.EMPTY;
         String path = BuiltInRegistries.ITEM.getKey(gear.getItem()).getPath();
-        if (path.contains("iron") || path.contains("chainmail")) return new ItemStack(Items.IRON_INGOT, 2);
-        if (path.contains("golden") || path.contains("gold")) return new ItemStack(Items.GOLD_INGOT, 2);
-        if (path.contains("copper")) return new ItemStack(Items.COPPER_INGOT, 2);
-        if (path.contains("netherite")) return new ItemStack(Items.NETHERITE_SCRAP, 1);
-        return ItemStack.EMPTY;
+        if (!BuiltInRegistries.ITEM.getKey(gear.getItem()).getNamespace().equals("minecraft")) return ItemStack.EMPTY;
+        if (!path.matches("(iron|golden|chainmail)_(sword|shovel|pickaxe|hoe|axe|boots|leggings|chestplate|helmet)")) return ItemStack.EMPTY;
+        Item metal = path.startsWith("golden_") ? Items.GOLD_INGOT : Items.IRON_INGOT;
+        return new ItemStack(metal, path.endsWith("_shovel") || path.startsWith("chainmail_") ? 1 : 2);
     }
 
     private SmithingMakePerks() {}
@@ -143,13 +148,16 @@ public final class SmithingMakePerks {
 
         // Forge Welding: metal ingot onto a damageable weapon/tool -> welded edge (+1 melee damage, wear cushion)
         if (!(target.getItem() instanceof ArmorItem) && target.isDamageableItem()
-                && carried.is(INGOTS) && ExileSkills.has(p, FORGE_WELDING)) {
+                && ExileSkills.has(p, FORGE_WELDING) && SmithingFieldWork.weldable(target, carried)) {
             e.setCanceled(true);
             if (forgeWelded(target)) {
                 Cue.no(p, Why.DONE);
                 return;
             }
-            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(FORGE_WELDED_KEY, true));
+            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> {
+                tag.putBoolean(FORGE_WELDED_KEY, true);
+                tag.putString("exile_weld_metal", BuiltInRegistries.ITEM.getKey(carried.getItem()).toString());
+            });
             if (!p.getAbilities().instabuild) carried.shrink(1);
             e.getSlot().setChanged();
             ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "weld:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
@@ -157,7 +165,16 @@ public final class SmithingMakePerks {
             return;
         }
 
-        if (!(target.getItem() instanceof ArmorItem)) return;
+        if (!(target.getItem() instanceof ArmorItem) || BrokenGear.isBroken(target) || !BrokenGear.managed(target)) return;
+
+        if (carried.is(INGOTS) && ExileSkills.has(p, TEMPERED_SHELL) && BrokenGear.fits(target, carried)
+                && target.isDamageableItem() && !tempered(target) && !target.isDamaged()) {
+            e.setCanceled(true);
+            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(TEMPERED, true));
+            carried.consume(1,p);
+            e.getSlot().setChanged();
+            return;
+        }
 
         // Field Rivets: metal nugget repairs 25% of damaged armour in the field
         if (carried.is(NUGGETS) && ExileSkills.has(p, FIELD_RIVETS)) {
@@ -195,7 +212,7 @@ public final class SmithingMakePerks {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty()) return;
+        if (held.isEmpty() || !BuilderPlans.mayEdit(p, e.getPos())) return;
         BlockState state = e.getLevel().getBlockState(e.getPos());
 
         // 1. Maker's Mark: sneak-use an anvil with damageable gear to stamp your mark
@@ -203,12 +220,12 @@ public final class SmithingMakePerks {
                 && held.isDamageableItem() && ExileSkills.has(p, MAKER_S_MARK)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!makerName(held).isEmpty()) {
+            if (!makerName(held).isEmpty() || com.cybersicilian.exile_core.shop.ShopPrice.marked(held)) {
                 Cue.no(p, e.getPos(), Why.DONE);
                 return;
             }
             String name = p.getGameProfile().getName();
-            String uuid = p.getUUID().toString();
+            String uuid = Characters.id(p).toString();
             CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> {
                 tag.putString(MAKER_NAME_KEY, name);
                 tag.putString(MAKER_UUID_KEY, uuid);
@@ -237,7 +254,7 @@ public final class SmithingMakePerks {
         // 3. Spark Test: sneak-grind metal on a Grindstone to read its spark signature
         if (state.is(net.minecraft.world.level.block.Blocks.GRINDSTONE) && ExileSkills.has(p, SPARK_TEST)) {
             String sig = sparkClass(held);
-            if (!sig.isEmpty()) {
+            if (SmithingFieldWork.identify(p,held)) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 float fill = switch (sig) {
@@ -269,8 +286,11 @@ public final class SmithingMakePerks {
             return;
         }
 
-        // 5. Remelt: sneak-use a damaged metal tool or armour piece on a lit furnace -> recover ingots with no loss
-        if (isLitForge(state) && held.isDamaged() && ExileSkills.has(p, REMELT)) {
+        // Broken plain gear yields capped scrap. Full casting recovery happens before opening a mould.
+        if (isLitForge(state) && BrokenGear.isBroken(held) && !held.isEnchanted()
+                && !held.has(DataComponents.CUSTOM_NAME) && !held.has(DataComponents.CONTAINER)
+                && p.getOffhandItem().is(Items.SHEARS)
+                && !com.cybersicilian.exile_core.shop.ShopPrice.marked(held) && ExileSkills.has(p, REMELT)) {
             ItemStack recovered = remeltYield(held);
             if (!recovered.isEmpty()) {
                 e.setCanceled(true);
@@ -284,29 +304,12 @@ public final class SmithingMakePerks {
             }
         }
 
-        // 6. Lost-Wax Casting: sneak-use Honeycomb with metal ingot in off-hand on lit forge -> cast precision gear/filigree
-        if (isLitForge(state) && held.is(Items.HONEYCOMB) && p.getOffhandItem().is(INGOTS)
-                && ExileSkills.has(p, LOST_WAX)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            ItemStack cast = p.getOffhandItem().copyWithCount(1);
-            CustomData.update(DataComponents.CUSTOM_DATA, cast, tag -> tag.putBoolean(LOST_WAX_KEY, true));
-            if (!p.getAbilities().instabuild) {
-                held.shrink(1);
-                p.getOffhandItem().shrink(1);
-            }
-            if (!p.getInventory().add(cast)) p.drop(cast, false);
-            Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.5, 0), SoundEvents.LAVA_POP,
-                    0.7F, 1.2F, ParticleTypes.FLAME, 6);
-            Cue.done(p.serverLevel(), e.getPos());
-            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "lost_wax:" + BuiltInRegistries.ITEM.getKey(cast.getItem()));
-            return;
-        }
-
-        // 7. Bell Founding: sneak-use a Gold Block on a lit Blast Furnace or Anvil -> cast a full Bell
+        // Bell Founding uses a full block of bell metal.
         if ((state.is(net.minecraft.world.level.block.Blocks.BLAST_FURNACE) && isLitForge(state)
                 || state.getBlock() instanceof AnvilBlock)
-                && held.is(Items.GOLD_BLOCK) && ExileSkills.has(p, BELL_FOUNDING)) {
+                && (held.is(Items.GOLD_BLOCK) || held.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:storage_blocks/bronze")))
+                        || held.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:storage_blocks/brass"))))
+                && ExileSkills.has(p, BELL_FOUNDING)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!p.getAbilities().instabuild) held.shrink(1);
@@ -339,7 +342,7 @@ public final class SmithingMakePerks {
         // Offensive: Forge Welding adds +1 melee damage and 25% wear cushion on hit
         if (e.getSource().getEntity() instanceof ServerPlayer attacker && NicheActs.real(attacker)) {
             ItemStack weapon = attacker.getMainHandItem();
-            if (forgeWelded(weapon) && e.getNewDamage() > 0) {
+            if (e.getSource().getDirectEntity() == attacker && !BrokenGear.isBroken(weapon) && forgeWelded(weapon) && e.getNewDamage() > 0) {
                 e.setNewDamage(e.getNewDamage() + 1.0F);
                 if (weapon.isDamaged() && attacker.getRandom().nextFloat() < 0.25F) {
                     weapon.setDamageValue(Math.max(0, weapon.getDamageValue() - 1));
@@ -350,30 +353,30 @@ public final class SmithingMakePerks {
         float dmg = e.getNewDamage();
         if (dmg <= 0) return;
         int layeredPieces = 0;
-        int wornPieces = 0;
+        int temperedPieces = 0;
         for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack piece = p.getItemBySlot(slot);
-            if (piece.isEmpty()) continue;
-            wornPieces++;
+            if (!(piece.getItem() instanceof ArmorItem) || BrokenGear.isBroken(piece)) continue;
+            if (tempered(piece)) temperedPieces++;
             if (layered(piece)) layeredPieces++;
             // Maker's Mark & Tempered Shell cushion 1 point of wear back on worn pieces
-            if (piece.isDamaged() && (ExileSkills.has(p, TEMPERED_SHELL)
-                    || p.getUUID().toString().equals(piece.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
-                    .copyTag().getString(MAKER_UUID_KEY))) && p.getRandom().nextFloat() < 0.25F) {
+            if (piece.isDamaged() && SmithingFieldWork.signed(p,piece) && p.getRandom().nextFloat() < 0.25F) {
                 piece.setDamageValue(Math.max(0, piece.getDamageValue() - 1));
             }
         }
         if (layeredPieces > 0 && !e.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) {
             dmg *= (1.0F - Math.min(0.10F, layeredPieces * 0.025F));
         }
-        if (wornPieces > 0 && e.getSource().is(DamageTypeTags.BYPASSES_ARMOR) && ExileSkills.has(p, TEMPERED_SHELL)) {
-            dmg *= 0.90F;
+        if (temperedPieces > 0 && e.getSource().is(DamageTypeTags.BYPASSES_ARMOR)
+                && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            dmg *= 1.0F - Math.min(0.10F, temperedPieces * 0.025F);
         }
         if (dmg != e.getNewDamage()) e.setNewDamage(dmg);
     }
 
     private static void onTooltip(ItemTooltipEvent e) {
         ItemStack stack = e.getItemStack();
+        if (tempered(stack)) e.getToolTip().add(Component.literal("Tempered Shell · 1").withStyle(ChatFormatting.GOLD));
         if (layered(stack)) {
             e.getToolTip().add(Component.translatable("exile_core.smithing.layered").withStyle(ChatFormatting.GRAY));
         }

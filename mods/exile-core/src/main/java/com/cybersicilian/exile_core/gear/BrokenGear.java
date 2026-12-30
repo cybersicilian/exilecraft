@@ -76,6 +76,7 @@ public final class BrokenGear {
 
     /** Preserve the tool itself as the head. No second copy of a named or enchanted tool is created. */
     public static void breakItem(ItemStack stack, net.minecraft.world.entity.LivingEntity user) {
+        if (com.cybersicilian.exile_core.skills.SmithingMakePerks.saveShell(stack)) return;
         breakItem(stack);
         if (stack.has(DataComponents.TOOL) && user instanceof net.minecraft.server.level.ServerPlayer p
                 && com.cybersicilian.exile_core.skills.FeatKit.feat(p, "tinker_s_luck")) stack.set(HEAD, true);

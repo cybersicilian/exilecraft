@@ -79,6 +79,7 @@ final class PerkAction {
         MiningPerks.registerCuts();
         FieldAnimals.init();
         FieldLab.init();
+        SmithingFieldWork.init();
         FieldCraft.init();
         FieldWays.init();
         FieldShots.init();
