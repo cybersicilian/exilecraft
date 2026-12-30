@@ -95,16 +95,24 @@ final class PerkAction {
         FeatKit.init();
     }
 
+    private static UUID vehicleOf(ServerPlayer p) {
+        return p.getVehicle() == null ? null : p.getVehicle().getUUID();
+    }
+
     // A menu is a short-lived offer, never authority to run an action on another target.
     record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
-            UUID owner, UUID target, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
+            UUID owner, UUID target, UUID vehicle, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
             boolean crouched, ItemStack selected, Map<String,ItemStack> hats) {
         boolean valid(PerkAction c,String id) {
-            return world.equals(c.l.dimension()) && expires>=c.now && ids.contains(id)
-                    && owner.equals(Characters.id(c.p)) && Objects.equals(target,c.target==null?null:Characters.idOf(c.target))
+            if (!world.equals(c.l.dimension()) || expires < c.now || !ids.contains(id)
+                    || !owner.equals(Characters.id(c.p)) || !ItemStack.matches(main,c.h) || !ItemStack.matches(off,c.o))
+                return false;
+            // On moving water the block under the cursor changes every few ticks. The vessel and
+            // any named swimmer are the actual targets. RescueLine rechecks the swimmer on selection.
+            if (id.startsWith("helm.")) return Objects.equals(vehicle,vehicleOf(c.p));
+            return Objects.equals(target,c.target==null?null:Characters.idOf(c.target))
                     && (!id.equals("feat.trusted_hand") || crouched || ItemStack.matches(selected,c.selected()))
-                    && (fluid==null || Objects.equals(fluid,c.pool()))
-                    && Objects.equals(block,c.block?c.b:null) && ItemStack.matches(main,c.h) && ItemStack.matches(off,c.o);
+                    && (fluid==null || Objects.equals(fluid,c.pool())) && Objects.equals(block,c.block?c.b:null);
         }
     }
     static final Map<ServerPlayer,Offer> offers=new WeakHashMap<>();
@@ -159,12 +167,13 @@ final class PerkAction {
                     rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+a.how);
             }
             var hats = HatTricks.options(c,rows,ids);
+            RescueLine.options(c,rows,ids);
             GiftHorse.options(c,rows,ids);
             SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
             else {
                 offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
-                        c.target==null?null:Characters.idOf(c.target),c.block?c.b:null,c.fluid,
+                        c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.block?c.b:null,c.fluid,
                         c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
                 ToClient.send(p,new Choices(rows));
             }
@@ -180,13 +189,18 @@ final class PerkAction {
             var hats = HatTricks.options(c,rows,ids,Integer.parseInt(id.substring(HatTricks.MORE.length())));
             if (hats.isEmpty()) { Cue.no(p); return; }
             offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
-                    c.target==null?null:Characters.idOf(c.target),c.block?c.b:null,c.fluid,
+                    c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.block?c.b:null,c.fluid,
                     c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
             ToClient.send(p,new Choices(rows));
             return;
         }
         if (offer.hats().containsKey(id)) {
             if (!HatTricks.recall(c,id,offer.hats().get(id))) Cue.no(p);
+            else p.swing(InteractionHand.MAIN_HAND,true);
+            return;
+        }
+        if (id.startsWith(RescueLine.PREFIX)) {
+            if (!RescueLine.pick(c.p,id)) Cue.no(p);
             else p.swing(InteractionHand.MAIN_HAND,true);
             return;
         }

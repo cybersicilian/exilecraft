@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -52,6 +53,8 @@ public final class AffinityPerks {
     private AffinityPerks() {}
 
     public static void init() {
+        SpellContact.init();
+        NeoForge.EVENT_BUS.addListener(AffinityPerks::flight);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, AffinityPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(AffinityPerks::onDamaged);
         NeoForge.EVENT_BUS.addListener(AffinityPerks::onEffect);
@@ -68,13 +71,9 @@ public final class AffinityPerks {
             e.setCanceled(true);
             return;
         }
-        if (r == Resist.ARCANE) {
-            PerkAction.state(p).putLong(ARCANE_AT, p.level().getGameTime());
-            if (ExileSkills.has(p, READ_IT)) {
-                Entity mark = e.getSource().getEntity() != null ? e.getSource().getEntity()
-                        : e.getSource().getDirectEntity() != null ? e.getSource().getDirectEntity() : p;
-                Cue.overheard(p, mark, spellName(e.getSource()));
-            }
+        if (SpellContact.spell(e.getSource())) {
+            if (SpellContact.sheltered(p)) { e.setCanceled(true); return; }
+            PerkAction.state(p).putLong(ARCANE_AT,p.level().getGameTime());
         }
     }
 
@@ -87,36 +86,55 @@ public final class AffinityPerks {
         }
     }
 
-    /** Return to Sender (grazing spell turnback), Fan It Out (swing blows clouds). */
+    /** Fan It Out blows clouds on the first swing frame. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || !NicheActs.real(p)) return;
-        if (p.tickCount % 2 == 0 && ExileSkills.has(p, RETURN_TO_SENDER)) returnGrazingSpells(p);
         if (p.swinging && p.swingTime == 1 && ExileSkills.has(p, FAN_IT_OUT)) fanClouds(p);
     }
 
-    static int returnGrazingSpells(ServerPlayer p) {
-        int turned = 0;
-        for (Projectile proj : p.level().getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(GRAZE_RADIUS))) {
-            if (!proj.isAlive() || proj.getPersistentData().getBoolean(RETURNED)) continue;
-            if (!(proj.getOwner() instanceof LivingEntity caster) || caster == p || !isSpellProjectile(proj)) continue;
+    /** The closest approach must be on a completed flight segment, outside the collision box. */
+    static boolean grazed(AABB target, Vec3 before, Vec3 after, Vec3 velocity) {
+        Vec3 travel = after.subtract(before);
+        double length2 = travel.lengthSqr();
+        if (length2 < 1e-8 || travel.dot(velocity) <= 0) return false;
+        Vec3 middle = target.getCenter();
+        double t = middle.subtract(before).dot(travel) / length2;
+        if (t < 0 || t >= 1 || velocity.dot(after.subtract(middle)) <= 0) return false;
+        if (target.contains(before) || target.contains(after) || target.clip(before, after).isPresent()) return false;
+        return target.distanceToSqr(before.add(travel.scale(t))) <= GRAZE_RADIUS * GRAZE_RADIUS;
+    }
+
+    /** Sample the completed segment, including a fast bolt which left the radius in one tick. */
+    private static void flight(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
+        if (!(e.getEntity() instanceof Projectile proj) || !(proj.level() instanceof net.minecraft.server.level.ServerLevel level)
+                || !proj.isAlive() || proj.tickCount<1) return;
+        var school=SpellContact.school(proj);
+        if (school==null && !(proj instanceof net.minecraft.world.entity.projectile.WitherSkull
+                || proj instanceof net.minecraft.world.entity.projectile.DragonFireball
+                || proj instanceof SpellContact.Guided)) return;
+        if (proj.getPersistentData().getBoolean(RETURNED) || !(proj.getOwner() instanceof LivingEntity caster)
+                || !caster.isAlive() || caster.level()!=level) return;
+        double dy=proj.getBbHeight()*.5, dx=proj.getBbWidth()*.5;
+        Vec3 before=proj.getPosition(0).add(0,dy,0), after=proj.position().add(0,dy,0);
+        if (before.distanceToSqr(after)>64*64) return;
+        var swept=new AABB(before,after).inflate(GRAZE_RADIUS+dx,GRAZE_RADIUS+dy,GRAZE_RADIUS+dx);
+        for (var p:level.getEntitiesOfClass(ServerPlayer.class,swept)) {
+            if (p==caster || !p.isAlive() || p.isSpectator() || !NicheActs.real(p)
+                    || !ExileSkills.has(p,RETURN_TO_SENDER)) continue;
+            if (!grazed(p.getBoundingBox().inflate(dx,dy,dx),before,after,proj.getDeltaMovement()) || !p.hasLineOfSight(proj)) continue;
             Vec3 toCaster = caster.getEyePosition().subtract(proj.position());
             if (toCaster.lengthSqr() < 1e-4) continue;
             double speed = Math.max(0.8, proj.getDeltaMovement().length());
             proj.setDeltaMovement(toCaster.normalize().scale(speed));
             proj.setOwner(p);
+            if (school!=null) school.turn(proj,p,caster);
+            if (proj instanceof SpellContact.Guided bullet) bullet.exile$turn(caster);
             proj.hurtMarked = true;
             proj.getPersistentData().putBoolean(RETURNED, true);
             p.serverLevel().sendParticles(ParticleTypes.ENCHANT, proj.getX(), proj.getY(), proj.getZ(), 8, 0.2, 0.2, 0.2, 0.05);
             p.level().playSound(null, proj.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.7F, 1.5F);
-            turned++;
+            break;
         }
-        return turned;
-    }
-
-    private static boolean isSpellProjectile(Projectile proj) {
-        String path = BuiltInRegistries.ENTITY_TYPE.getKey(proj.getType()).getPath();
-        return path.contains("spell") || path.contains("bolt") || path.contains("missile") || path.contains("magic")
-                || path.contains("orb") || path.contains("fireball") || path.contains("icicle") || path.contains("shard");
     }
 
     static int fanClouds(ServerPlayer p) {

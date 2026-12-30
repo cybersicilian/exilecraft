@@ -38,6 +38,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     /** Every perk a client needs to know it holds. */
     static final List<String> CLIENT_PERKS = List.of(OddJobsWaveNinePerks.JUNK_SENSE, ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
+            HelmPerks.ICE_RUN, HelmPerks.STEADY_DECK,
             NavigationPerks.STAR_BEARING, NavigationPerks.WAYMARK, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
             Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING, NoticePerks.EMBER_EYES, WeatherAndSensePerks.COUNT_THE_SECONDS,
             com.cybersicilian.exile_core.body.TreatmentItem.SPLINT_SELF,
@@ -63,6 +64,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     public static boolean clientHas(String perk) { return client.contains(perk); }
 
     public static void init(IEventBus modBus) {
+        DarkVoyage.init(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(TYPE, CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> client = Set.copyOf(msg.perks()))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
@@ -71,12 +73,16 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer sp) send(sp, true);
         });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) send(sp, true);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
     }
 
     static void send(ServerPlayer sp, boolean always) {
         List<String> held = new ArrayList<>();
         for (String perk : CLIENT_PERKS) if (ExileSkills.has(sp, perk)) held.add(perk);
+        if (HelmPerks.braking(sp)) held.add(HelmPerks.BRAKE + sp.getVehicle().getUUID());
         if (Stance.sliding(sp)) held.add("sprinting.slide");
         if (GlidePerks.strafing(sp)) held.add(GlidePerks.STRAFE);
         if (WaterPerks.canTread(sp)) held.add("swimming.tread_water");

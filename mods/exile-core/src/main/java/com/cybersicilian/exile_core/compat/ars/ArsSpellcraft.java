@@ -65,6 +65,7 @@ public final class ArsSpellcraft {
     private static final Map<UUID, Double> MIRROR = new ConcurrentHashMap<>();
 
     public static void init() {
+        GlyphContact.init();
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p) mirror(p);
         });

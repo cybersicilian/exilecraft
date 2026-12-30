@@ -2119,24 +2119,24 @@
   "how": "Wear a new kind of hat for a craft that uses two or more ingredients. Reversible crafts, reusable tools and returned containers do not qualify."
  },
  "helm.dark_running": {
-  "needs": "a boat or ship",
-  "how": "Works by itself: at night, with no light in anyone's hand aboard, nothing more than 32 blocks off can see you."
+  "needs": "an unlit boat",
+  "how": "Pilot at night beyond 32 blocks. Keep the hull and every passenger out of light. Fire, glow or a held light reveals everyone to mobs and other players."
  },
  "helm.hard_about": {
-  "needs": "a ship",
-  "how": "Turn a ship on the spot."
+  "needs": "at the helm of a boat",
+  "how": "Alt + Use · Stop and turn your boat around."
  },
  "helm.ice_run": {
   "needs": "a boat",
-  "how": "Steer a boat on ice and it turns as sharp as on water."
+  "how": "Steer on ice to turn as on water while keeping your speed."
  },
  "helm.man_overboard": {
-  "needs": "a lead and a boat",
-  "how": "Aboard, use a lead on a player in the water: they're hauled into a free seat, or pulled to your side."
+  "needs": "a lead, a boat and a party member in the water",
+  "how": "On a boat, hold a lead and press Alt + Use to choose a swimmer. They have ten seconds to press Alt + Use and take the line. If full, pull them alongside."
  },
  "helm.steady_deck": {
   "needs": "a boat or ship",
-  "how": "Works by itself: nausea and seasickness wear off while you're aboard."
+  "how": "Board a boat or ship to steady the horizon and clear nausea or seasickness."
  },
  "highway_robbery.legend_of_the_road": {
   "needs": "a mask",
@@ -3983,7 +3983,7 @@
  },
  "spellshock.hold_the_thought": {
   "needs": "",
-  "how": "Works by itself: a spell that hits you can't break yours."
+  "how": "Keep casting through a spell hit or counterspell. A heavy physical blow can still interrupt you."
  },
  "spellshock.read_it": {
   "needs": "",
@@ -3991,7 +3991,7 @@
  },
  "spellshock.return_to_sender": {
   "needs": "",
-  "how": "Works by itself: a spell that just misses you turns on its caster."
+  "how": "Let an enemy spell fly just past you. It turns toward the caster after it misses."
  },
  "spelunking.cave_ears": {
   "needs": "",
@@ -5421,8 +5421,8 @@
   "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
  },
  "helm.heave_to": {
-  "needs": "aboard a vessel",
-  "how": "Alt + Use · Stop your vessel."
+  "needs": "at the helm of a boat",
+  "how": "Alt + Use · Hold your boat still for three seconds."
  },
  "helm.read_the_wind": {
   "needs": "aboard a vessel",
@@ -6110,11 +6110,11 @@
  },
  "spellshock.hackles": {
   "needs": "",
-  "how": "Nothing; you feel it."
+  "how": "A private chime warns you when an unseen caster targets you."
  },
  "spellshock.ground_out": {
-  "needs": "",
-  "how": "Alt + Use · Ground one lingering spell while standing on solid earth."
+  "needs": "a lingering hostile spell and solid footing",
+  "how": "Alt + Use · Drain one spell effect through your feet. Ordinary ailments stay."
  },
  "spelunking.drop_a_stone": {
   "needs": "a pebble",

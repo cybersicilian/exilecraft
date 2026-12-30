@@ -101,7 +101,8 @@ public final class Concentrating {
     }
 
     private static void hurt(LivingDamageEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer p) struck(p, e.getNewDamage());
+        if (e.getEntity() instanceof ServerPlayer p && HELD.containsKey(p.getUUID())
+                && !com.cybersicilian.exile_core.skills.SpellContact.holds(p,e.getSource())) struck(p,e.getNewDamage());
     }
 
     /** {@code p} took a hit of {@code damage}: a heavy one breaks what they hold, unless Channeling or a charm holds. */

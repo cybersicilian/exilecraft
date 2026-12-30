@@ -50,6 +50,14 @@ final class PerkPicker extends Screen {
     static void register(net.neoforged.bus.api.IEventBus bus) {
         ThunderCount.register();
         bus.addListener(CampRenderer::register);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,
+                (net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles e) -> {
+            var p = Minecraft.getInstance().player;
+            if (p != null && e.getCamera().getEntity() == p && HelmPerks.aboard(p) && FightSync.clientHas(HelmPerks.STEADY_DECK)
+                    && !com.cybersicilian.exile_core.scene.client.SceneClient.active()
+                    && !com.cybersicilian.exile_core.killcam.client.KillCamClient.active()
+                    && !com.cybersicilian.exile_core.scene.client.DreamView.active()) e.setRoll(0);
+        });
         NeoForge.EVENT_BUS.addListener(PerkPicker::flag);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
             if (ContainerHide.seated(e.getEntity())) e.setCanceled(true);
@@ -260,7 +268,8 @@ final class PerkPicker extends Screen {
             String base=id.substring(id.indexOf('.')+1);
             if (fields.length != 4) continue;
             String name=fields[1];
-            icons.add(new Icon(id.startsWith("hats.mad_hatter.")?"hats.mad_hatter":id.startsWith("feast.")?"cooking.feastmaker":id.startsWith("feat.")?base:id,left-19,y+2));
+            icons.add(new Icon(id.startsWith(RescueLine.PREFIX)?HelmPerks.MAN_OVERBOARD:
+                    id.startsWith("hats.mad_hatter.")?"hats.mad_hatter":id.startsWith("feast.")?"cooking.feastmaker":id.startsWith("feat.")?base:id,left-19,y+2));
             String help=fields[2].isEmpty()?fields[3]:fields[2]+"\n"+fields[3];
             addRenderableWidget(Button.builder(Component.literal(name),b->{
                 onClose();

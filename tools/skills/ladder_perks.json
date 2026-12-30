@@ -614,8 +614,8 @@
   },
   "helm": {
     "seamanship": [
-      {"id": "heave_to", "name": "Heave To", "text": "bring a ship to a stop in open water without dropping anchor"},
-      {"id": "read_the_wind", "name": "Read the Wind", "text": "wet a finger and hold it up, and a streamer on your bow shows the wind"},
+      {"id": "heave_to", "name": "Heave To", "text": "hold a boat still for three seconds, even with the oars out"},
+      {"id": "read_the_wind", "name": "Read the Wind", "text": "a streamer at the bow shows the local wind"},
       "steady_deck", "ice_run", "man_overboard", "hard_about", "dark_running"
     ]
   },

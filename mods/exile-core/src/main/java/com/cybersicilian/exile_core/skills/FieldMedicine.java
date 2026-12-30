@@ -39,7 +39,6 @@ public final class FieldMedicine {
         add(HugLickPerks.LICK_WOUNDS,"an empty hand","Lick a bleeding cut to close it.",
                 c -> c.h.isEmpty() && WardBonds.bleeding(c.p), c -> WardBonds.staunch(c.p));
         NeoForge.EVENT_BUS.addListener(FieldMedicine::wound);
-        NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::drink);
         SicknessSources.ward(Sickness.PRESSURE_SICKNESS,p -> has(p,"under_pressure.slow_rise") && p.isInWater()
                 && is(p.getMainHandItem(),"string|lead|.*rope") && p.getDeltaMovement().y<=0.12);
@@ -117,12 +116,9 @@ public final class FieldMedicine {
             for(BodyPart part:BodyPart.values()) lines.add(ExileBody.name(part).copy().append("  "+(int)health.health(part)+"/"+health.max(part)));
             Cue.read(c.p,lines); return true;
         });
-        add("spellshock.ground_out", "", "Ground one lingering spell while standing on solid earth.",
-                c -> c.p.onGround(), c -> {
-            for(var m:List.of(MobEffects.WEAKNESS,MobEffects.BLINDNESS,MobEffects.LEVITATION,MobEffects.CONFUSION,MobEffects.DIG_SLOWDOWN))
-                if(c.p.removeEffect(m)) return true;
-            return false;
-        });
+        add("spellshock.ground_out", "a lingering hostile spell and solid footing",
+                "Drain one spell effect through your feet. Ordinary ailments stay.",
+                c -> SpellContact.lingering(c.p)!=null, SpellContact::ground);
         add("vampire.clot", "an empty hand", "Close a bleeding wound.",
                 c -> c.h.isEmpty() && WardBonds.bleeding(c.p), c -> WardBonds.staunch(c.p));
         com.cybersicilian.exile_core.character.CharacterVerbs.sight(p ->
@@ -238,23 +234,12 @@ public final class FieldMedicine {
                 poison.isInfiniteDuration() ? "Persistent poison" : "Poison · "+(poison.getDuration()+19)/20+" s"));
     }
 
-    private static void hit(LivingIncomingDamageEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer p)) return;
-
-        if(e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)
-                && has(p,"spellshock.hackles")) sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
-    }
     private static void tick(ServerPlayer p) {
         if(p.tickCount%10!=0) return;
         if(state(p).contains("biteUntil") && !active(p,"biteUntil")) {
             for (String key:new String[]{"bite","bittenBy","biteWorld","biteUntil"}) state(p).remove(key);
         }
         if(!p.isShiftKeyDown() && state(p).getBoolean("sneeze")) { state(p).remove("sneeze"); NicheTicks.sneeze(p); }
-        if(has(p,"spellshock.hackles")) for(Projectile bolt:near(p,Projectile.class,12))
-            if((bolt instanceof AbstractHurtingProjectile || bolt instanceof ThrownPotion)
-                    && bolt.getDeltaMovement().dot(p.position().subtract(bolt.position()))>0
-                    && p.getLookAngle().dot(bolt.position().subtract(p.position()))<0 && ready(p,"hackles",30))
-                sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
         if(p.tickCount%40!=0) return;
         if(has(p,"afterglow.count_the_ticks") && p.getDeltaMovement().horizontalDistanceSqr()<.001) {
             int units=GeigerCounterItem.units(GeigerCounterItem.dose(p));

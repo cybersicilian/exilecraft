@@ -4,6 +4,8 @@
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "IllagerCastMixin",
+    "ReturnedBulletMixin",
     "RubbleFillMixin",
     "WallResistanceMixin",
     "CreeperFuseMixin",
@@ -277,6 +279,7 @@
     "SpiritBodyMixin",
     "DreamOverlayMixin",
     "EatingStrideMixin",
+    "DarkVoyageMixin",
     "KnockdownRenderMixin",
     "RollingCastMixin",
     "WideEyedMixin",

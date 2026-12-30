@@ -77,16 +77,18 @@ final class FieldMovement {
             }
             return true;
         });
-        add("helm.heave_to", "aboard a vessel", "Stop your vessel.",
-                c -> HelmPerks.aboard(c.p) && c.p.getVehicle().getControllingPassenger()==c.p, c -> {
-                    c.data.putUUID("heaveVessel",c.p.getVehicle().getUUID());
-                    push(c.p.getVehicle(),Vec3.ZERO);
-                    return c.buff("heave",60);
-                });
+        add("helm.heave_to", "at the helm of a boat", "Hold your boat still for three seconds.",
+                c -> HelmPerks.pilot(c.p), c -> HelmPerks.manoeuvre(c.p,false));
+        add("helm.hard_about", "at the helm of a boat", "Stop and turn your boat around.",
+                c -> HelmPerks.pilot(c.p), c -> HelmPerks.manoeuvre(c.p,true));
         add("helm.read_the_wind", "aboard a vessel", "Read the wind from the bow.",
-                c -> c.p.isPassenger(), c -> {
-            Vec3 bow=c.p.getVehicle().position().add(c.p.getVehicle().getForward().scale(1.4)).add(0,1,0);
-            line(c.p,bow,bow.add(wind(c.l))); return true;
+                c -> HelmPerks.aboard(c.p), c -> {
+            Entity ship = c.p.getVehicle();
+            Vec3 wind = com.cybersicilian.exile_core.world.weather.Sky.wind(c.l,ship.blockPosition()).multiply(1,0,1);
+            if (wind.lengthSqr() < 1e-6) return c.say("Calm");
+            Vec3 bow = ship.position().add(ship.getForward().scale(1.4)).add(0,1,0);
+            line(c.p,bow,bow.add(wind.normalize().scale(Math.min(6,2 + 2 * wind.length()))));
+            return true;
         });
         add("hitchhiking.thumb", "an empty hand", "Signal a passing boat or cart.",
                 c -> c.h.isEmpty() && !c.p.isPassenger(), c -> {
@@ -162,10 +164,6 @@ final class FieldMovement {
         return true;
     }
 
-    static Vec3 wind(ServerLevel l) {
-        double angle=l.getGameTime()/2400.0;
-        return new Vec3(Math.sin(angle),0,Math.cos(angle)).scale(l.isRaining()?4:2);
-    }
     private static boolean readyToDodge(PerkAction c) { return !active(c.p,"dodged") && c.mob.isAggressive(); }
     /** Rising jump edges are requests. The server checks the current body and pays once per flight. */
     static void jumpPressed(ServerPlayer p, boolean getUp) {
@@ -322,9 +320,6 @@ final class FieldMovement {
             else if(p.distanceTo(q)>1.5) push(q,p.position().subtract(q.position()).scale(.23));
         }
         if(p.tickCount%5!=0) return;
-        if(active(p,"heave") && p.isPassenger() && p.getVehicle().getControllingPassenger()==p
-                && d.hasUUID("heaveVessel") && d.getUUID("heaveVessel").equals(p.getVehicle().getUUID()))
-            push(p.getVehicle(),Vec3.ZERO);
         if(has(p,"jumping.puddle_jump")) {
             if(p.isInWater() && active(p,"landing")) {
                 for(LivingEntity t:near(p,LivingEntity.class,3)) { t.clearFire(); Cue.motes(p.serverLevel(),t.getEyePosition(),ParticleTypes.SPLASH,10,.5); }
