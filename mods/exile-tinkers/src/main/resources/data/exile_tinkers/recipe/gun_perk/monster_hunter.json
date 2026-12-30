@@ -2,20 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "minecraft:bone"
+    "F": {
+      "tag": "c:bones"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "W": {
+      "tag": "c:wires/silver"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:plates/iron"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    "WFW",
+    " P ",
+    " P "
   ],
   "result": {
     "count": 1,

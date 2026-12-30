@@ -2,20 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "minecraft:ink_sac"
+    "F": {
+      "item": "hexalia:ghost_powder"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "W": {
+      "tag": "c:wires/silver"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:plates/steel"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    "WFW",
+    " P ",
+    " P "
   ],
   "result": {
     "count": 1,

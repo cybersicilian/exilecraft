@@ -4135,6 +4135,10 @@
     "action": "mine",
     "hint": "Mine lead ore. Hold back 2 raw pieces per batch of Lead Glass for roasting."
   },
+  "tide:fishing_line": {
+    "recipe": "tide:fishing_line",
+    "hint": "Stack three lengths of cordage or string in a column. Tie the Fishing Line to a spruce fence with two more lengths of cordage for a Weir Tripline."
+  },
   "twilightforest:oak_drying_rack": {
     "recipe": "twilightforest:wood/oak_drying_rack",
     "hint": "Tie a stick to 2 oak planks with cordage. Set the rack out of the rain. Place a fire below to speed drying."

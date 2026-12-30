@@ -2156,13 +2156,13 @@ mcwholidays,mcwholidays:purple_garland_wall_deco_2,Purple Garland Wall Deco 2,bl
 mcwholidays,mcwholidays:purple_ornament,Purple Ornament,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:purple_ornament_wall_deco_1,Purple Ornament Wall Deco 1,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:purple_ornament_wall_deco_2,Purple Ornament Wall Deco 2,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
-exile_legends,exile_legends:chronicle,The Chronicle,item,0,"A book and quill, leather and copper",,,,keep,none,,"The town's history book: deaths, raids, relief and storied items, read in hand (#175) (#682)"
-exile_legends,exile_legends:carving_chisel,Carving Chisel,item,1,Iron and a stick,,,,keep,none,,Carves a name into a memorial stone or plaque (#682)
+exile_legends,exile_legends:chronicle,The Chronicle,item,0,"Bind a book and quill with a hide and a copper ingot",,,,keep,none,,"The town's history book: deaths, raids, relief and storied items, read in hand (#175) (#682)"
+exile_legends,exile_legends:carving_chisel,Carving Chisel,item,1,"An iron rod over a wooden rod on the stump",,,,keep,none,,Carves a name into a memorial stone or plaque (#682)
 exile_legends,exile_legends:memorial_stone,Memorial Stone,block,0,Stone bricks,,,,keep,none,,A carved memorial; its text shows on use (renderer #175) (#682)
 exile_legends,exile_legends:memorial_plaque,Memorial Plaque,block,0,Smooth stone slabs,,,,keep,none,,The wall memorial (#682)
 exile_legends,exile_legends:display_case,Display Case,block,0,Glass panes and planks,,,,keep,none,,Shows a storied item; scores as a trophy in rooms (museum) (#682)
 exile_legends,exile_legends:census_board,Census Board,block,0,"Planks, a book and an ink sac",,,,keep,none,,The town's roll of its people (Legends folk) (#682)
-exile_legends,exile_legends:notice_board,Notice Board,block,0,"Planks, paper and sticks",,,,keep,none,,The reeve's asks and relief; goods are delivered on it (#682)
+exile_legends,exile_legends:notice_board,Notice Board,block,0,"Three planks over three sheets of parchment or paper and two sticks",,,,keep,none,,The reeve's asks and relief; goods are delivered on it (#682)
 exile_legends,exile_legends:coffin,Coffin,block,0,Planks,,,,keep,none,,Burial: the dead rest and their shade stays quiet (#682)
 exile_legends,exile_legends:headstone,Headstone,block,0,Stone bricks and cobblestone,,,,keep,none,,Marks a grave (GRAVE and TOMB rooms) (#682)
 exile_legends,exile_legends:rat_trap,Rat Trap,block,1,"Iron nuggets, string and wooden slabs",,,,keep,none,,Catches vermin at the stores (#177; the recipe is a placeholder) (#682)

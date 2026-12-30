@@ -16,7 +16,7 @@
       "count": 1
     },
     "extra": {
-      "item": "minecraft:copper_ingot",
+      "item": "create:copper_sheet",
       "count": 3
     },
     "kind": "PRODUCT",
@@ -42,7 +42,7 @@
       "count": 1
     },
     "extra": {
-      "item": "minecraft:copper_ingot",
+      "item": "create:copper_sheet",
       "count": 3
     },
     "kind": "PRODUCT",

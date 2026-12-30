@@ -1,0 +1,7 @@
+{
+  "values": [
+    { "id": "farmersdelight:canvas", "required": false },
+    "exile_core:parchment",
+    "minecraft:paper"
+  ]
+}

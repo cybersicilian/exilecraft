@@ -141,7 +141,11 @@
   },
   "exile_command:command_post": {
     "recipe": "exile_command:command_post",
-    "hint": "Fit an empty map between 2 sheets of paper. Complete the post with 5 planks. Choose high ground for the view."
+    "hint": "Fit an empty map between two sheets of parchment or paper. Complete the post with five planks. Give it an enclosed room in town."
+  },
+  "exile_commons:charter": {
+    "recipe": "exile_commons:charter",
+    "hint": "Place three sheets of parchment or paper above a book. Put another sheet on either side of the book and three planks below. Use the Charter on unclaimed land."
   },
   "exile_commons:cellar_counter": {
     "recipe": "exile_commons:cellar_counter",
@@ -153,7 +157,7 @@
   },
   "exile_commons:market_board": {
     "recipe": "exile_commons:market_board",
-    "hint": "Frame a garnet bead with 3 planks, 2 cobbled deepslate and 2 sticks. Carry paper to copy prices."
+    "hint": "Frame a garnet bead with 3 planks, 2 cobbled deepslate and 2 sticks. Carry parchment or paper to copy prices."
   },
   "exile_commons:market_stall": {
     "recipe": "exile_commons:market_stall",
@@ -201,7 +205,7 @@
   },
   "exile_core:barbed_coping": {
     "recipe": "exile_core:barbed_coping",
-    "hint": "Top 3 chiseled stone bricks with 3 iron nuggets for 3 sections of coping. Fit them to the lip of the wall."
+    "hint": "Set barbed wire between two iron rods above three stone bricks. Fit the three sections to the lip of the wall."
   },
   "exile_core:basket": {
     "recipe": "exile_core:basket",
@@ -345,7 +349,7 @@
   },
   "exile_core:mortar_and_pestle": {
     "recipe": "exile_core:mortar_and_pestle",
-    "hint": "Put a bowl, a stone block and a stick together at a stump. Fire a clay bowl first if you have none."
+    "hint": "Put a bowl, a stone block and a wooden rod together at a stump. Fire a clay bowl first if you have none."
   },
   "exile_core:munitions_rack": {
     "recipe": "exile_core:munitions_rack",
@@ -370,6 +374,10 @@
   "exile_core:paddle": {
     "recipe": "exile_core:paddle",
     "hint": "Set a plank above 2 sticks in a column. Buy a paddle from a woodcutter or builder. Fit one to a boat or use it to stir a batch."
+  },
+  "exile_core:parchment": {
+    "recipe": "exile_core:roles/parchment",
+    "hint": "Combine a raw hide with slaked lime at the stump to make three sheets of parchment."
   },
   "exile_core:parts_pouch": {
     "recipe": "exile_core:parts_pouch",
@@ -621,7 +629,7 @@
   },
   "exile_legends:carving_chisel": {
     "recipe": "exile_legends:carving_chisel",
-    "hint": "Fit an iron ingot to a stick on a stump. Carry the chisel to a carving surface."
+    "hint": "Fit an iron rod to a wooden rod on a stump. Carry the chisel to a carving surface."
   },
   "exile_legends:census_board": {
     "recipe": "exile_legends:census_board",
@@ -649,7 +657,7 @@
   },
   "exile_legends:notice_board": {
     "recipe": "exile_legends:notice_board",
-    "hint": "Mount 3 sheets of paper on 3 planks and 2 sticks at the stump."
+    "hint": "Mount three sheets of parchment or paper on three planks and two sticks at the stump."
   },
   "exile_legends:rat": {
     "action": "site",
@@ -685,7 +693,7 @@
   },
   "exile_tinkers:gunsmith_vise": {
     "recipe": "exile_tinkers:gunsmith_vise",
-    "hint": "Set an iron block between 2 iron ingots. Add an ingot above each end and a row of 3 smooth stone slabs below at the stump."
+    "hint": "At a stump, set an iron block between 2 iron rods. Put one iron plate over each rod and 3 smooth stone slabs below."
   },
   "exile_tinkers:lapidary_wheel": {
     "recipe": "exile_tinkers:lapidary_wheel",
@@ -814,6 +822,10 @@
   "farmersdelight:tomato": {
     "action": "gather",
     "hint": "Pick wild tomatoes. Sow tomato seeds on farmland for a repeat harvest."
+  },
+  "handcrafted:oak_desk": {
+    "recipe": "handcrafted:oak_desk",
+    "hint": "Set three oak slabs over a wooden chest between two oak planks. At the bench, add a fastener below the left leg. Crouch and use the top to open Council."
   },
   "hbm:depleted_uranium": {
     "recipe": "hbm:centrifuge/enrich_natural_uranium_hexafluoride",

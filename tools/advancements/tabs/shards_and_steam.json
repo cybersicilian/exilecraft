@@ -2159,7 +2159,7 @@
       "required": false,
       "icon": "minecraft:chest_minecart",
       "title": "Mind the Gap",
-      "description": "Crouch and use paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+      "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
       "criteria": [
         {
           "kind": "hint",
@@ -2167,6 +2167,10 @@
           "match": "gap",
           "say": "Move goods between the marked stores"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_bellbronze": {
@@ -2306,7 +2310,7 @@
       "icon": "create:brass_hand",
       "title": "Mind the Gap",
       "frame": "task",
-      "description": "Crouch and use paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+      "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2317,6 +2321,10 @@
       "parent": "route_steam",
       "after": [
         "route_precision"
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_crafter": {

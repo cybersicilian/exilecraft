@@ -11,10 +11,10 @@
       "tag": "c:nether_stars"
     },
     "A": {
-      "item": "minecraft:gold_ingot"
+      "item": "botania:livingrock"
     },
     "B": {
-      "item": "minecraft:obsidian"
+      "tag": "c:gems/source"
     }
   },
   "result": {

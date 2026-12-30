@@ -1,6 +1,6 @@
 {
-  "fish_weir": {"P": {"id": "weir_tripline", "effect": "speed", "style": "fiber", "stock": ["minecraft:spruce_fence", "#exile_core:cordage", "minecraft:stick"]}},
-  "grain_silo": {"H": {"id": "silo_meter", "effect": "capacity", "style": "timber", "stock": ["minecraft:spruce_trapdoor", "minecraft:stick", "minecraft:flint"]}},
+  "fish_weir": {"P": {"id": "weir_tripline", "effect": "speed", "style": "fiber", "stock": ["minecraft:spruce_fence", "#exile_core:cordage", "tide:fishing_line"]}},
+  "grain_silo": {"H": {"id": "silo_meter", "effect": "capacity", "style": "timber", "stock": ["minecraft:spruce_trapdoor", "#c:rods/iron", "create:cogwheel"]}},
   "glazing_lehr": {"c": {"id": "lehr_damper", "effect": "speed", "style": "heat", "stock": ["minecraft:copper_grate", "exile_core:bronze_rod", "minecraft:glass"]}},
   "milking_parlour": {"P": {"id": "milk_manifold", "effect": "speed", "style": "pump", "stock": ["create:mechanical_pump", "exile_core:bronze_rod", "minecraft:bucket"]}},
   "pulp_beater": {"c": {"id": "pulp_cam", "effect": "speed", "style": "drive", "stock": ["create:cogwheel", "exile_core:bronze_rod", "exile_core:bronze_gear"]}},

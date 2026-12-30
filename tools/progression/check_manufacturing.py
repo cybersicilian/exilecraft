@@ -16,6 +16,7 @@ from manufacturing.conflicts import collisions
 from manufacturing.conservation import examine
 from manufacturing.generated import add_generated
 from manufacturing.inventory import Inventory
+from manufacturing.pack_materials import audit as pack_materials
 from manufacturing.providers import index, read_index
 from manufacturing.sources import market_sources, supplement
 from manufacturing.stock import joinery_routes, stock_routes, work_finishes
@@ -53,6 +54,9 @@ def review(inv, economy, prior, routes=None):
         ("Tool Station and early hand production", access),
     ]:
         count += report(name, checker(inv))
+    problems, totals = pack_materials(inv)
+    print("Pack materials", ", ".join(f"{n:,} {name}" for name, n in sorted(totals.items())))
+    count += report("Pack material sources and act gates", problems)
     count += report("Unified workshop stock", stock_routes(inv))
     problems, finishes = work_finishes(inv)
     print("Finishes", ", ".join(f"{n:,} {name}" for name, n in sorted(finishes.items())))

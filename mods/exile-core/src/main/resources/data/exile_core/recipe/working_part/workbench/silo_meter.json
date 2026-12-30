@@ -10,10 +10,10 @@
       "item": "minecraft:spruce_trapdoor"
     },
     "A": {
-      "item": "minecraft:stick"
+      "tag": "c:rods/iron"
     },
     "B": {
-      "item": "minecraft:flint"
+      "item": "create:cogwheel"
     }
   },
   "result": {

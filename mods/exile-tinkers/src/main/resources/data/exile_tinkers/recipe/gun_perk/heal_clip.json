@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "hexalia:fragrant_nectar"
+    },
+    "W": {
+      "tag": "c:wires/silver"
+    },
     "S": {
-      "item": "minecraft:glistering_melon_slice"
+      "tag": "c:springs/steel"
     },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:ingots/manasteel"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

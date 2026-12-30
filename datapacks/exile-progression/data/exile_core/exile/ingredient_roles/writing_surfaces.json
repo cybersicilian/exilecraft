@@ -16,7 +16,6 @@
     "exile_commons:*",
     "exile_command:command_post",
     "exile_legends:notice_board",
-    "supplementaries:notice_board",
     "numismatics:crafting/*",
     "modulargolems:target_filter_*",
     "modulargolems:craft_config_card",

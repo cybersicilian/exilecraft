@@ -14,15 +14,15 @@
   "exile_core.multiblock.fortifications/artillery_battery": "Artillery Battery",
   "exile_core.multiblock.use.fortifications/artillery_battery": "Aim a mounted Create Big Cannon. Face the mount toward fire control. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/frost_spire": "Frost Spire",
-  "exile_core.multiblock.use.fortifications/frost_spire": "Spend snowballs to freeze groups of enemies. Use the controller empty-handed to activate.",
+  "exile_core.multiblock.use.fortifications/frost_spire": "Freeze groups of enemies. Load Frost Sac (8 pulses) or snowball (1 pulse) below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/grave_bell": "Grave Bell",
-  "exile_core.multiblock.use.fortifications/grave_bell": "Feed rotten flesh to call spirits that hunt nearby enemies. Use the controller empty-handed to activate.",
+  "exile_core.multiblock.use.fortifications/grave_bell": "Call spirits to hunt nearby enemies. Load Congealed Blood (8 pulses) or rotten flesh (1 pulse) below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/storm_coil": "Storm Coil",
-  "exile_core.multiblock.use.fortifications/storm_coil": "Spend redstone dust to strike visible enemies with lightning. Use the controller empty-handed to activate.",
+  "exile_core.multiblock.use.fortifications/storm_coil": "Strike visible enemies with lightning. Load Charged Certus Quartz Crystal (12 pulses) or redstone dust (1 pulse) below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/anti_air_battery": "Anti-Air Battery",
   "exile_core.multiblock.use.fortifications/anti_air_battery": "Track flying enemies. Load bullets or charged cells below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/arcane_shield_generator": "Arcane Shield Generator",
-  "exile_core.multiblock.use.fortifications/arcane_shield_generator": "Spend amethyst shards to intercept hostile projectiles. Use the controller empty-handed to activate.",
+  "exile_core.multiblock.use.fortifications/arcane_shield_generator": "Intercept hostile projectiles. Load Source Gem (8 pulses) or amethyst shard (1 pulse) below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/strategic_defense_array": "Strategic Defense Array",
-  "exile_core.multiblock.use.fortifications/strategic_defense_array": "Spend glowstone dust to mark targets and intercept incoming fire. Use the controller empty-handed to activate."
+  "exile_core.multiblock.use.fortifications/strategic_defense_array": "Mark targets and intercept incoming fire. Load Prismium Dust (16 pulses) or glowstone dust (1 pulse) below. Use the controller empty-handed to activate."
 }

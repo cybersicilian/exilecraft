@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.multiblock.service;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
+import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.progress.ProgressTabs;
 import com.cybersicilian.exile_core.gear.ChargeCells;
 import com.google.gson.JsonParser;
@@ -51,10 +53,10 @@ public final class RouteGameTest {
             var first = install(h, 1, "exile_core:chemists_bench");
             var last = install(h, 4, "exile_core:alchemy_bench");
             p.getInventory().clearContent();
-            var feed = new ItemStack(Items.DANDELION, 4);
+            var feed = new ItemStack(CampfireRegistry.DRIED_HERBS.get(), 4);
             p.setItemInHand(InteractionHand.MAIN_HAND, feed);
             p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BOOK));
-            p.getInventory().setItem(3, new ItemStack(Items.PAPER, 8));
+            p.getInventory().setItem(3, new ItemStack(RoleMaterials.PARCHMENT.get(), 8));
             use(p, first);
             use(p, last);
             use(p, last);
@@ -70,12 +72,12 @@ public final class RouteGameTest {
             var observer = p.level().getBlockState(eye);
             p.level().removeBlock(eye, false);
             use(p, last);
-            h.assertTrue(feed.getCount() == 4 && p.getInventory().countItem(Items.PAPER) == 8, "broken route charged");
+            h.assertTrue(feed.getCount() == 4 && p.getInventory().countItem(RoleMaterials.PARCHMENT.get()) == 8, "broken route charged");
             p.level().setBlockAndUpdate(eye, observer);
             use(p, last);
             use(p, last);
             var bandage = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("exile_core:bandage")).orElseThrow();
-            h.assertTrue(feed.getCount() == 2 && p.getInventory().countItem(Items.PAPER) == 4
+            h.assertTrue(feed.getCount() == 2 && p.getInventory().countItem(RoleMaterials.PARCHMENT.get()) == 4
                     && p.getInventory().countItem(bandage) == 3, "payment, delivery or cooldown");
             h.succeed();
         } finally {

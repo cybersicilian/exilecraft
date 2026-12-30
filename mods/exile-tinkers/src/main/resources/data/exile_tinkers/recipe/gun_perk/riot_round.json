@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "minecraft:slime_ball"
+    "C": {
+      "tag": "c:rubber"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "P": {
+      "tag": "c:plates/iron"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "F": {
+      "tag": "c:gunpowders"
+    },
+    "B": {
+      "tag": "c:foils/brass"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " C ",
+    "PFP",
+    " B "
   ],
   "result": {
     "count": 1,

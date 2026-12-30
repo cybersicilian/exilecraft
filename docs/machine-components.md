@@ -58,8 +58,8 @@ Counts include the centre block and all surrounding materials for one craft. The
 
 | Act | Part | Standard recipe | Four more to tune |
 | ---: | --- | --- | --- |
-| 2 | Weir Tripline | 2 × `#exile_core:cordage`, 1 × `minecraft:stick`, 1 × `minecraft:spruce_fence` | `minecraft:copper_ingot` |
-| 2 | Silo Meter | 2 × `minecraft:stick`, 1 × `minecraft:flint`, 1 × `minecraft:spruce_trapdoor` | `minecraft:copper_ingot` |
+| 2 | Weir Tripline | 2 × `#exile_core:cordage`, 1 × `tide:fishing_line`, 1 × `minecraft:spruce_fence` | `create:copper_sheet` |
+| 2 | Silo Meter | 2 × `#c:rods/iron`, 1 × `create:cogwheel`, 1 × `minecraft:spruce_trapdoor` | `create:copper_sheet` |
 | 3 | Lehr Damper | 2 × `exile_core:bronze_rod`, 2 × `minecraft:glass`, 1 × `minecraft:copper_grate` | `alloyed:bronze_ingot` |
 | 3 | Milk Manifold | 2 × `exile_core:bronze_rod`, 2 × `minecraft:bucket`, 1 × `create:mechanical_pump` | `alloyed:bronze_ingot` |
 | 3 | Pulp Cam | 2 × `exile_core:bronze_rod`, 2 × `exile_core:bronze_gear`, 1 × `create:cogwheel` | `alloyed:bronze_ingot` |

@@ -13,7 +13,7 @@ and ingredient roles applied, ingredient_rewrite.py) and the ledger, and returns
   resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
   enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
 """
-import glob, json, os, re
+import glob, json, os, re, tomllib
 from collections import defaultdict
 from types import SimpleNamespace
 import build
@@ -33,10 +33,13 @@ def rid_from(path, base, kind):
 
 
 def our_resources():
-    """Resource roots of the mods built from this repository: mods/<mod>/src/{main,generated}/resources, and one level
-    deeper for a multi-loader fork (mods/oritech/common/...)."""
-    return sorted(p for depth in ("*", "*/*") for kind in ("main", "generated")
-                  for p in glob.glob(os.path.join(ROOT, "mods", depth, "src", kind, "resources")))
+    """Source builds, including multi-loader subprojects and versioned roots such as Tide's (index_pack.sh)."""
+    with open(os.path.join(ROOT, "pack", "pack.toml"), "rb") as pack:
+        version = tomllib.load(pack)["versions"]["minecraft"]
+    roots = ("main/resources", "generated/resources", f"main/resources-{version}",
+             f"generated-{version}/resources", f"generated-{version}/neoforge-resources")
+    return sorted(p for depth in ("*", "*/*") for root in roots
+                  for p in glob.glob(os.path.join(ROOT, "mods", depth, "src", root)))
 
 
 def _entry(x):

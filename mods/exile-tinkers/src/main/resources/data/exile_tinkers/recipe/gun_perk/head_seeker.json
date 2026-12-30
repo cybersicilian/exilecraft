@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "exile_core:focus_lens"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "S": {
-      "item": "minecraft:spyglass"
+      "tag": "c:springs/bronze"
     },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:plates/brass"
     }
   },
   "pattern": [
-    " S ",
-    "IGI",
-    " I "
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
+    "F": {
       "item": "minecraft:blaze_rod"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "W": {
+      "tag": "c:wires/electrum"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "S": {
+      "tag": "c:springs/steel"
+    },
+    "P": {
+      "tag": "c:plates/brass"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

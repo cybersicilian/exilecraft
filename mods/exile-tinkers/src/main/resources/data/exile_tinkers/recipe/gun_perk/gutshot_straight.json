@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "create:polished_rose_quartz"
+    },
+    "W": {
+      "tag": "c:wires/iron"
+    },
     "S": {
-      "item": "minecraft:rotten_flesh"
+      "tag": "c:springs/steel"
     },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:plates/bronze"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

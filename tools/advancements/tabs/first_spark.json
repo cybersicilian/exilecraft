@@ -2093,7 +2093,7 @@
       "required": false,
       "icon": "minecraft:paper",
       "title": "Enough Is Enough",
-      "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+      "description": "Crouch and use parchment or paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
       "criteria": [
         {
           "kind": "hint",
@@ -2101,6 +2101,10 @@
           "match": "regulated",
           "say": "Hold the stock target after a draw"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_core": {
@@ -2257,7 +2261,7 @@
       "icon": "exile_core:and_gate",
       "title": "Enough Is Enough",
       "frame": "task",
-      "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+      "description": "Crouch and use parchment or paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2265,7 +2269,11 @@
           "say": "Enough Is Enough"
         }
       ],
-      "parent": "route_spark"
+      "parent": "route_spark",
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
+      ]
     },
     "route_wheels": {
       "pillar": "move",

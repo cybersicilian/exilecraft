@@ -1437,7 +1437,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
   ring placement, so a spot the ground refused (too wet or steep) can be charted and found empty. Villages join the
   record when settlements are named (#131).
 - **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
-- **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
+- **The Atlas** (`world/atlas/`) holds maps. Bind a book, an empty map and a sheet of parchment.
   - It fills itself: nothing needs feeding to it (no paper, #2245). Filled maps carried loose go into it by themselves,
     except those in either hand and locked ones (kept for walls). Those show on a Bind strip in the open atlas's
     top-left corner: click one, or Bind all (`client/AtlasBinding`, `world/atlas/AtlasBind`, #2270).

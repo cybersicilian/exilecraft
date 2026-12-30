@@ -8,7 +8,7 @@
   ],
   "key": {
     "D": {
-      "item": "minecraft:copper_ingot"
+      "item": "create:copper_sheet"
     },
     "C": {
       "item": "exile_core:silo_meter"

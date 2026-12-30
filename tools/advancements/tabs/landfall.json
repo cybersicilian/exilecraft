@@ -113,13 +113,21 @@
       "required": false,
       "icon": "exile_core:bandage",
       "title": "Basic Medicine",
-      "description": "Look for bandages in the barrels by the pod. At a crafting stump, combine 2 paper and 1 string for 2 bandages, or 2 sticks and 1 string for a splint. Legs need splints.",
+      "description": "Look in the pod barrels. At a stump, tie two pieces of canvas, parchment or paper with cordage or string for two bandages. Tie two wooden rods the same way for a leg splint.",
       "criteria": [
         {
           "kind": "have",
           "match": "exile_core:bandage|exile_core:splint",
           "say": "Carry a bandage or a splint"
         }
+      ],
+      "recipe_items": [
+        "exile_core:bandage",
+        "exile_core:splint",
+        "exile_tinkers:cordage",
+        "farmersdelight:canvas",
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "bandage": {
@@ -1537,7 +1545,7 @@
       "required": false,
       "icon": "exile_core:sketching_kit",
       "title": "The Surveyor’s Pack",
-      "description": "Plant cane along the bank. Put three cut canes in a row over a wooden frame to make paper. Add a feather and a stick for a sketching kit.",
+      "description": "Plant cane along the bank. Lay three cut canes over a wooden frame for paper. Combine paper or parchment with a feather and a wooden rod for a Sketching Kit.",
       "frame": "task",
       "criteria": [
         {
@@ -1557,7 +1565,8 @@
       "recipe_items": [
         "minecraft:paper",
         "exile_core:wooden_frame",
-        "exile_core:sketching_kit"
+        "exile_core:sketching_kit",
+        "exile_core:parchment"
       ]
     },
     "trail_under": {
@@ -1641,9 +1650,9 @@
       "pillar": "survive",
       "parent": "watch_twist",
       "required": false,
-      "icon": "minecraft:paper",
+      "icon": "exile_core:parchment",
       "title": "First Aid Post",
-      "description": "Use paper and string for bandages, keep a splint to hand and leave a basket for supplies.",
+      "description": "Bind canvas, parchment or paper with cordage for bandages. Keep a splint handy and leave a basket for supplies.",
       "frame": "goal",
       "criteria": [
         {
@@ -1663,6 +1672,15 @@
           "say": "Place a supply basket",
           "match": "exile_core:basket"
         }
+      ],
+      "recipe_items": [
+        "exile_core:bandage",
+        "exile_core:splint",
+        "exile_core:basket",
+        "exile_tinkers:cordage",
+        "farmersdelight:canvas",
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "watch_door": {
@@ -1995,7 +2013,7 @@
       "required": false,
       "icon": "exile_core:dew_cairn",
       "title": "Water from the Air",
-      "description": "Pile cobblestone into a dew cairn for dawn. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
+      "description": "Set one cobblestone above two rows of three for a Dew Cairn. Cobbled slate works too. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
       "frame": "task",
       "criteria": [
         {

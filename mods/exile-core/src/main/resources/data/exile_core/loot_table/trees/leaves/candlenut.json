@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:rubber_seed",
+          "name": "dynamictrees:jungle_seed",
           "conditions": [
             {
               "condition": "minecraft:survives_explosion"

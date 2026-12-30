@@ -902,7 +902,11 @@
   ],
   "exile_core:landfall/basic_medicine": [
     "exile_core:bandage",
-    "exile_core:splint"
+    "exile_core:splint",
+    "exile_tinkers:cordage",
+    "farmersdelight:canvas",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_core:landfall/basket": [
     "exile_core:basket"
@@ -1334,7 +1338,8 @@
   "exile_core:landfall/trail_paper": [
     "minecraft:paper",
     "exile_core:wooden_frame",
-    "exile_core:sketching_kit"
+    "exile_core:sketching_kit",
+    "exile_core:parchment"
   ],
   "exile_core:landfall/trail_press": [
     "exile_core:yarrow",
@@ -1360,7 +1365,11 @@
   "exile_core:landfall/watch_cloth": [
     "exile_core:bandage",
     "exile_core:splint",
-    "exile_core:basket"
+    "exile_core:basket",
+    "exile_tinkers:cordage",
+    "farmersdelight:canvas",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_core:landfall/watch_door": [
     "minecraft:oak_door",
@@ -1709,6 +1718,10 @@
   "exile_frontier:above_the_sky/lumen": [
     "exile_core:lumen_lens"
   ],
+  "exile_frontier:above_the_sky/moon_food": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:above_the_sky/nebula_condenser": [
     "celestech:nebula_condenser"
   ],
@@ -1780,7 +1793,9 @@
     "rocketnautics:titanium_alloy"
   ],
   "exile_frontier:above_the_sky/route_ward": [
-    "magnumtorch:diamond_magnum_torch"
+    "magnumtorch:diamond_magnum_torch",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:above_the_sky/selenarch": [
     "exile_frontier:lodestar"
@@ -1809,6 +1824,7 @@
     "oritech:atomic_forge_block"
   ],
   "exile_frontier:ender_dragon/autocraft": [
+    "exile_core:parchment",
     "minecraft:paper",
     "ae2:molecular_assembler",
     "ae2:pattern_provider",
@@ -1940,6 +1956,7 @@
     "irons_spellbooks:netherite_spell_book"
   ],
   "exile_frontier:ender_dragon/route_autocraft": [
+    "exile_core:parchment",
     "minecraft:paper",
     "ae2:molecular_assembler",
     "ae2:pattern_provider",
@@ -2234,6 +2251,10 @@
     "create:smart_chute",
     "create:brass_funnel"
   ],
+  "exile_frontier:first_spark/regulated": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:first_spark/relay_oven": [
     "exile_core:timer_3s",
     "exile_core:blue_signal_wire",
@@ -2264,6 +2285,10 @@
   ],
   "exile_frontier:first_spark/route_library": [
     "exile_core:arcana_bench"
+  ],
+  "exile_frontier:first_spark/route_logic": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:first_spark/route_magnet": [
     "alexscaves:scarlet_magnet",
@@ -2411,7 +2436,8 @@
     "create:package_frogport",
     "create:packager",
     "create:chain_conveyor",
-    "minecraft:paper"
+    "minecraft:paper",
+    "exile_core:parchment"
   ],
   "exile_frontier:foundry_keeper/froststeel": [
     "undergarden:froststeel_ingot"
@@ -2457,7 +2483,8 @@
     "create:package_frogport",
     "create:packager",
     "create:chain_conveyor",
-    "minecraft:paper"
+    "minecraft:paper",
+    "exile_core:parchment"
   ],
   "exile_frontier:foundry_keeper/route_gatling": [
     "cgs:gatling",
@@ -2833,6 +2860,10 @@
   "exile_frontier:shards_and_steam/frame_fish_weir": [
     "minecraft:oak_fence"
   ],
+  "exile_frontier:shards_and_steam/gap": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:shards_and_steam/graft": [
     "exile_core:bayberry_seed",
     "exile_core:durian_seed",
@@ -2927,6 +2958,10 @@
   "exile_frontier:shards_and_steam/route_alloys": [
     "tconstruct:rose_gold_ingot",
     "tconstruct:slimesteel_ingot"
+  ],
+  "exile_frontier:shards_and_steam/route_arm": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:shards_and_steam/route_backpack": [
     "sophisticatedbackpacks:backpack"
@@ -3176,6 +3211,10 @@
   "exile_frontier:slag_regent/manyullyn": [
     "tconstruct:manyullyn_ingot"
   ],
+  "exile_frontier:slag_regent/nether_depot": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:slag_regent/netherite": [
     "minecraft:netherite_ingot"
   ],
@@ -3214,7 +3253,9 @@
   ],
   "exile_frontier:slag_regent/route_fireproof": [
     "minecraft:crimson_planks",
-    "minecraft:warped_planks"
+    "minecraft:warped_planks",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:slag_regent/route_foundry": [
     "tconstruct:foundry_controller"
@@ -3675,6 +3716,10 @@
     "tfmg:fireclay_ball",
     "tfmg:fireclay"
   ],
+  "exile_frontier:tolling_ring/route_fluids": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:tolling_ring/route_fork": [
     "exile_frontier:cracked_tuning_fork"
   ],
@@ -3739,6 +3784,10 @@
   "exile_frontier:tolling_ring/survey": [
     "exile_core:survey_chain",
     "exile_core:brass_compass"
+  ],
+  "exile_frontier:tolling_ring/water": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:tolling_ring/wire": [
     "createaddition:rolling_mill",
@@ -3807,6 +3856,10 @@
   "exile_frontier:warden/listening_shelf": [
     "exile_core:listening_shelf"
   ],
+  "exile_frontier:warden/quiet": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:warden/rich_ground": [
     "satiscraftory:resource_scanner"
   ],
@@ -3852,6 +3905,10 @@
   ],
   "exile_frontier:warden/route_skyroot": [
     "aether:skyroot_planks"
+  ],
+  "exile_frontier:warden/route_soundproof": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:warden/route_terrasteel": [
     "botania:terrasteel_ingot"
@@ -3904,6 +3961,10 @@
   ],
   "exile_frontier:wither/certus": [
     "ae2:certus_quartz_crystal"
+  ],
+  "exile_frontier:wither/clean_delivery": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:wither/crafting_terminal": [
     "ae2:crafting_terminal"
@@ -4044,7 +4105,9 @@
   ],
   "exile_frontier:wither/route_engine": [
     "createdieselgenerators:diesel_engine",
-    "createdieselgenerators:large_diesel_engine"
+    "createdieselgenerators:large_diesel_engine",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:wither/route_extruder": [
     "create_mechanical_extruder:mechanical_extruder",

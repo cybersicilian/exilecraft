@@ -89,7 +89,12 @@ def sources(pack, recipes, problems):
             problems.append(f"sniffer lost {seed}")
     if dug & retired:
         problems.append("sniffer digs a retired seed")
-    for rid, recipe in fit.orchard.grafts().items():
+    stocks = fit.rootstocks()["species"]
+    for rid, recipe in fit.orchard.grafts(stocks).items():
+        for part in recipe["ingredients"]:
+            item = part["item"]
+            if item not in pack.items or item in pack.cut or pack.last.get(item, {}).get("change") in {"hide", "merge", "cut"}:
+                problems.append(f"unavailable graft stock {item} in {rid}")
         if recipes.get(rid) != world.recipe_io(recipe, pack):
             problems.append(f"wrong stock, scion or result for {rid}")
     for stem in fit.TREE_KEEP:

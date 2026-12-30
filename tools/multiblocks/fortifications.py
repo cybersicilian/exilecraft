@@ -20,19 +20,21 @@ BARRELS = ['exile_core:oak_barrel', '#exile_core:pack_barrels', 'barrel']
 # Keep prior worlds and commands valid, while the visible bill uses available drives.
 DRIVES = {
     'fletching_table':'exile_core:arrow_rack', 'smithing_table':'exile_core:ammo_crate',
+    'iron_block':'create:gearbox',
     'anvil':'tconstruct:tinkers_anvil', 'observer':'create:content_observer', 'beacon':'ars_nouveau:arcane_core'
 }
 PALETTE = {
-    'F':['stone_bricks','deepslate_bricks','bricks','polished_andesite','cobblestone','mud_bricks'],
+    'F':['stone_bricks','tconstruct:seared_bricks','deepslate_bricks','bricks','polished_andesite','cobblestone','mud_bricks'],
     'P':['spruce_log','#logs','#planks'], 'W':['spruce_planks','#planks','#logs'],
-    'I':['iron_block', *CUT_METAL], 'B':'iron_bars', 'T':SOLID_METAL,
+    'I':['iron_block','create:industrial_iron_block', *CUT_METAL], 'B':['iron_bars','create:metal_girder'], 'T':SOLID_METAL,
     'A':'amethyst_block', 'N':['polished_deepslate','blackstone','polished_blackstone','polished_blackstone_bricks'], 'Q':'quartz_block',
     'S':'soul_sand', 'V':'soul_lantern', 'Y':'sea_lantern', 'L':'lantern', 'E':['lightning_rod','end_rod'],
     'X':'chain','R':'lightning_rod','H':'hay_block','J':'jack_o_lantern','Z':'blue_ice',
     'G':'oak_fence_gate', 'D':'exile_core:listening_drum','U':'createbigcannons:cannon_mount',
-    'M':BARRELS,'O':['glass','tinted_glass'],'K':CUT_METAL + SOLID_METAL,
-    'f':['stone_bricks','obsidian'], 'r':['quartz_block','amethyst_block'],
-    'c':['iron_block','packed_ice'], 's':['spruce_planks','target'], 'b':['iron_bars','create:deployer','dispenser'],
+    'M':BARRELS,'O':['glass','botania:managlass','exile_wilderness:crystal_glass','ae2:quartz_glass','tinted_glass'],
+    'K':CUT_METAL + SOLID_METAL + ['create:brass_block','ae2:fluix_block'],
+    'f':['stone_bricks','alloyed:steel_block','obsidian'], 'r':['quartz_block','ars_nouveau:source_gem_block','amethyst_block'],
+    'c':['iron_block','packed_ice'], 's':['spruce_planks','create:redstone_link','target'], 'b':['iron_bars','create:deployer','dispenser'],
     'm':['spruce_planks', *BARRELS]
 }
 UPGRADES = dict(O='lens',K='capacitor',f='foundation',r='rune',c='cooling',s='link',b='barrel',m='magazine')
@@ -47,6 +49,14 @@ SURFACES = {
     'radar':dict(iron='II',dark='N',glow='O'), 'halo':dict(glow='Y'),
     'dish':dict(iron='II',dark='N',glow='Y')
 }
+# A prepared supply pays for a whole batch. Ordinary fuel still buys a single pulse.
+BATCHES = {
+    'frost': ('hexalia:frost_sac', 8),
+    'grave': ('exile_core:congealed_blood', 8),
+    'storm': ('ae2:charged_certus_quartz_crystal', 12),
+    'shield': ('ars_nouveau:source_gem', 8),
+    'command': ('exile_core:prismium_dust', 16),
+}
 SPECS = {}
 def ids(values):
     return [v if ':' in v else '#minecraft:'+v[1:] if v.startswith('#') else 'minecraft:'+v
@@ -58,7 +68,12 @@ class Drawing:
         self.anchor = 'exile_core:'+anchor
         self.cells = {}
         self.spec = dict(job=job, range=reach, interval=ticks, motion=motion)
-        if fuel: self.spec['fuel'] = 'minecraft:'+fuel
+        if fuel:
+            self.spec['fuel'] = ids(fuel)[0]
+            if job in BATCHES:
+                item,uses = BATCHES[job]
+                assert 2 <= uses <= 64 and item != self.spec['fuel'], name
+                self.spec['batch'] = {'item':item, 'uses':uses}
         self.drive = drive
         SPECS[name] = self
 
@@ -321,19 +336,30 @@ USES={
     'seismic':("Seismic Listening Station","Locate sappers and reveal nearby attackers as they dig."),
     'bolt':("Ballista Tower","Launch heavy, critical arrows. Feed arrows below."),
     'cannon':("Artillery Battery","Aim a mounted Create Big Cannon. Face the mount toward fire control."),
-    'frost':("Frost Spire","Spend snowballs to freeze groups of enemies."),
-    'grave':("Grave Bell","Feed rotten flesh to call spirits that hunt nearby enemies."),
-    'storm':("Storm Coil","Spend redstone dust to strike visible enemies with lightning."),
+    'frost':("Frost Spire","Freeze groups of enemies."),
+    'grave':("Grave Bell","Call spirits to hunt nearby enemies."),
+    'storm':("Storm Coil","Strike visible enemies with lightning."),
     'flak':("Anti-Air Battery","Track flying enemies. Load bullets or charged cells below."),
-    'shield':("Arcane Shield Generator","Spend amethyst shards to intercept hostile projectiles."),
-    'command':("Strategic Defense Array","Spend glowstone dust to mark targets and intercept incoming fire.")
+    'shield':("Arcane Shield Generator","Intercept hostile projectiles."),
+    'command':("Strategic Defense Array","Mark targets and intercept incoming fire.")
 }
+
+def supply_text(drawing):
+    fuel=drawing.spec['fuel'].split(':')[1].replace('_',' ')
+    fuel={'redstone':'redstone dust'}.get(fuel,fuel)
+    if 'batch' not in drawing.spec: return fuel
+    batch=drawing.spec['batch']
+    name=batch['item'].split(':')[1].replace('_',' ').title()
+    return f"{name} ({batch['uses']} pulses) or {fuel} (1 pulse)"
+
 
 def language():
     entries={}
     for name,d in SPECS.items():
         title,use=USES[d.spec['job']]
         entries['exile_core.multiblock.fortifications/'+name]=title
+        if 'fuel' in d.spec:
+            use+=' Load '+supply_text(d)+' below.'
         entries['exile_core.multiblock.use.fortifications/'+name]=use+' Use the controller empty-handed to activate.'
     return json.dumps(entries,indent=2,ensure_ascii=False)+'\n'
 
@@ -351,8 +377,9 @@ def guide():
     for name,d in SPECS.items():
         label=USES[d.spec['job']][0]
         controller=d.anchor.split(':')[1].replace('_',' ').title()
-        supply=d.spec.get('fuel',{'arrow_turret':'arrows','musket_turret':'bullets or charged cells'}.get(
-            d.anchor.split(':')[1],'CBC rounds' if d.spec['job']=='cannon' else 'none')).split(':')[-1].replace('_',' ')
+        supply=supply_text(d) if 'fuel' in d.spec else {
+            'arrow_turret':'arrows','musket_turret':'bullets or charged cells'}.get(
+            d.anchor.split(':')[1],'CBC rounds' if d.spec['job']=='cannon' else 'none')
         size=' × '.join(map(str,d.size))
         table.append(f"| {d.act} | {label} | {size} | {len(d.cells)} | {controller} | {supply} | {d.spec['range']} |")
         points={k:pos for pos,k in d.cells.items() if k in 'C!' or k in UPGRADES}
@@ -379,14 +406,14 @@ collisions stay with it. Moving parts copy the block states at the plan’s
 surface coordinates. For example, use two woods on opposite sides of a Ballista
 Tower to give its moving arms different finishes.
 
-## Field guide
+## Field Guide
 
 Sizes are width × depth × height. The block total includes the controller and
 magazine, and excludes the separate cannon and consumables.
 
 {table}
 
-### Working positions
+### Working Positions
 
 - The Archer’s Nest draws a bow and fires over the parapet. The Musket Emplacement
   cycles a sliding breech. The Ballista Tower winds two torsion arms and shoots
@@ -402,7 +429,7 @@ magazine, and excludes the separate cannon and consumables.
 - Face the Create Big Cannons mount toward Fire Control. Assemble the actual
   cannon and supply matching munitions. Keep the swept arc clear. The loading
   lift follows the fire signal. The cannon still controls which rounds it accepts.
-- The Frost Spire slows groups. The Grave Bell converts rotten flesh into a
+- The Frost Spire slows groups. The Grave Bell calls a
   short-lived soul that pursues one enemy. A solid obstruction stops it. The Storm
   Coil arcs at visible hostiles without starting fires.
 - The Anti-Air Battery tracks flying enemies. The Arcane Shield intercepts
@@ -410,7 +437,7 @@ magazine, and excludes the separate cannon and consumables.
   Defense Array sweeps a larger area, intercepts volleys and designates enemies
   for linked guns. It spends one charge per interception group or marking sweep.
 
-## Supply, damage and upgrades
+## Supply, Damage and Upgrades
 
 Build any Exilecraft barrel for the block directly below the controller. At a
 carpentry bench, band six oak planks with two copper ingots for one oak barrel.
@@ -420,9 +447,15 @@ the controller for refills. Powered defenses draw only from the main barrel.
 Start dark walls with polished deepslate and the radar tip with a lightning rod.
 Set the Smart Observer against a horizontal face at the centre of the radar.
 Leave the arcane core above the shield tower clear. Existing drives still fit.
-Supply powered defenses with the listed consumable. The Command Post’s stand-down
-order suspends the defense. Removing a controller ends its commission. The
-ordinary turret still works on its own before commissioning.
+Load a prepared supply in the first available slot and keep single-use fuel behind it.
+A powered defense takes the first usable item in slot order when a target calls for a pulse.
+One pulse covers a whole group. The gauge shows the charges left in the current batch.
+Stand-down and unloading preserve unused charges. Removing the controller ends its
+commission and discards the reserve. The ordinary turret works before commissioning.
+
+Use Seared Bricks in the masonry, Industrial Iron Blocks in the frame and Metal
+Girders in place of iron bars. The Gatehouse winch takes a Create Gearbox or an iron block.
+Use the Command Post for orders.
 
 The controller checks the site once a second. A missing drive, main barrel or
 cannon mount stops it. Losing the optic halves detection range. A missing
@@ -436,26 +469,27 @@ plan positive X is east, positive Y is up and positive Z is south.
 
 | Socket | Replacement | Effect |
 | --- | --- | --- |
-| Lens | Tinted glass | Eight extra blocks of range |
-| Foundation | Obsidian | Tolerates a larger breach |
+| Lens | Managlass, Crystal Glass, Quartz Glass or tinted glass | Eight extra blocks of range |
+| Foundation | Steel block or obsidian | Tolerates a larger breach |
 | Magazine | Any Exilecraft barrel | Another adjoining inventory for rounds |
 | Barrel | Deployer | Fires a second shot after four ticks if ammunition and a target remain |
 | Cooling | Packed ice | Shortens the cycle by a quarter, rounded down to whole ticks |
-| Capacitor | Full copper block, including waxed or aged | Shortens the cycle by a fifth, rounded down to whole ticks |
-| Link | Target | Prioritizes marked enemies, extends designation or marks intercepted attackers |
-| Rune | Amethyst block | Doubles the targets or interceptions in a group |
+| Capacitor | Brass, Fluix or full copper block, including waxed or aged copper | Shortens the cycle by a fifth, rounded down to whole ticks |
+| Link | Redstone Link or target | Prioritizes marked enemies, extends designation or marks intercepted attackers |
+| Rune | Source Gem Block or amethyst block | Doubles the targets or interceptions in a group |
 
 No cycle runs faster than four ticks.
 
 {positions}
 
-## Authoring and verification
+## Authoring and Verification
 
 Use `tools/multiblocks/fortifications.py` to regenerate the ordinary patterns under
 `exile/multiblocks/fortifications/`, the Ledger text and this guide. Run with
 `--check` to verify all three. The server reads the patterns directly on startup
 and datapack reload. The `properties.fortification` section selects the action,
-range, interval in ticks, motion, optional fuel and socket effects. New drawings
+range, interval in ticks, motion, optional fuel and socket effects. A powered
+drawing may add a batch item worth 2 to 64 pulses in BATCHES. New drawings
 can reuse these behaviors. New actions and animation types require Java.
 
 The surfaces map names source cells using (X, Y, Z) offsets from the controller.

@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
+    "F": {
       "item": "minecraft:golden_apple"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "W": {
+      "item": "exile_core:bandage"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "S": {
+      "tag": "c:springs/steel"
+    },
+    "P": {
+      "tag": "c:plates/silver"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

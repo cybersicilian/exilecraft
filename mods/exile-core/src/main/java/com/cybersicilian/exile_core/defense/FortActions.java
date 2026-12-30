@@ -6,7 +6,6 @@ import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -54,7 +53,7 @@ final class FortActions {
                     && p.position().distanceToSqr(centre)<radius*radius && p.getDeltaMovement().dot(centre.subtract(p.position()))>0);
             shots.sort(Comparator.comparingDouble(p -> p.position().distanceToSqr(centre)));
             if (!shots.isEmpty()) {
-                if (!pay(level,pos,site)) return;
+                if (!pay(level,be,site)) return;
                 for (var shot : shots.subList(0,Math.min(shots.size(),power*(job==COMMAND?6:3)))) {
                     path(level,source,shot.position(),ParticleTypes.END_ROD);
                     if (site.has(LINK) && shot.getOwner() instanceof Mob owner) mark(owner,level,120);
@@ -88,7 +87,7 @@ final class FortActions {
             return;
         }
         if (foes.isEmpty()) return;
-        if (plan.fuel()!=null && !pay(level,pos,site)) return;
+        if (plan.fuel()!=null && !pay(level,be,site)) return;
         int n=switch (job) {
             case COMMAND -> 12;
             case WATCH -> 3;
@@ -144,16 +143,13 @@ final class FortActions {
         }
     }
 
-    private static boolean pay(ServerLevel level, BlockPos pos, Fortification site) {
+    private static boolean pay(ServerLevel level, TurretBlockEntity be, Fortification site) {
         site.readings.supplyChecked=true;
-        var supply=level.getCapability(Capabilities.ItemHandler.BLOCK,pos.below(),net.minecraft.core.Direction.UP);
-        if (supply!=null) for (int i=0;i<supply.getSlots();i++) {
-            var s=supply.extractItem(i,1,true);
-            if (!s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).equals(site.plan().fuel())
-                    && !supply.extractItem(i,1,false).isEmpty()) return true;
-        }
-        site.shortage(true);
-        return false;
+        var supply=level.getCapability(Capabilities.ItemHandler.BLOCK,be.getBlockPos().below(),net.minecraft.core.Direction.UP);
+        boolean paid=site.reserve.pay(site.plan().fuel(),supply);
+        site.shortage(!paid);
+        if (paid) be.setChanged();
+        return paid;
     }
 
     private static void pulse(ServerLevel level,TurretBlockEntity be,Fortification site,BlockPos drive) {
