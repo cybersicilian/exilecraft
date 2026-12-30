@@ -104,20 +104,20 @@ public final class FieldCraft {
         add("gemcutting.loupe", "rough gem and off-hand spyglass", "Inspect the stone’s flaws and purity before cutting.",
                 c -> c.o.is(Items.SPYGLASS) && com.cybersicilian.exile_core.bestiary.GemStacks.gem(c.h).isPresent()
                         && !GemcuttingPerks.cut(c.h), GemcuttingPerks::inspect);
-        add("gemcutting.tumble", "rough stone and flowing water", "Set a stone tumbling. Return after a night.",
-                c -> (c.data.contains("tumble") || c.hand(".*(stone|gem|quartz|shard)")) && byWater(c), c -> tumble(c));
-        add("gemcutting.pry", "a set gem and off-hand knife", "Break the setting to remove the gem.",
-                c -> marked(c.h,"setting") && c.off(".*knife"), c -> {
+        add("gemcutting.tumble", "stone or cobblestone and a bank beside flowing water", "Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor.",
+                StreamStones::canTumble, StreamStones::tumble);
+        add("gemcutting.pry", "a gem in a gold setting and an off-hand knife", "Use a knife to free the cut gem from its luck setting. The gold is lost.",
+                c -> marked(c.h,"setting") && (c.o.is(HuntingPerks.KNIVES) || HandlerPerks.knife(c.o)), c -> {
                     var data = tag(c.h);
                     return c.make(data.contains("stone") ? ItemStack.parseOptional(c.p.registryAccess(), data.getCompound("stone"))
                             : item(read(c.h, "setting")));
                 });
-        add("gemcutting.test_fit", "cut gem and off-hand gear", "Preview the socket effect. To make a setting, right-click one cut gem with a gold nugget in your inventory.",
+        add("gemcutting.test_fit", "a cut gem and off-hand gear", "Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck.",
                 c -> GemcuttingPerks.cut(c.h) && !c.o.isEmpty(), GemcuttingPerks::testFit);
-        add("gemcutting.streak_test", "raw ore and unfired pottery", "Make a streak test.",
-                c -> c.hand("raw_.*|.*_ore") && c.off("unfired_.*|clay_ball"), c -> c.say(label(c.h)+" · "+SmithingMakePerks.sparkClass(c.h)));
-        add("gemcutting.pan_for_chips", "gravel and off-hand bowl", "Pan for chips at water.",
-                c -> c.h.is(Items.GRAVEL) && c.o.is(Items.BOWL) && byWater(c), c -> c.make(new ItemStack(c.p.getRandom().nextInt(12)==0?Items.AMETHYST_SHARD:Items.FLINT)));
+        add("gemcutting.streak_test", "a vein or gem-bearing rock and off-hand clay or unfired pottery", "Look at exposed ore with clay or unfired pottery off hand. Compare touching faces with the Heartstone threshold. Other gem-bearing rock shows a possible find.",
+                c -> c.block && c.off("unfired_.*|clay_ball") && StreamStones.sample(c)!=null, StreamStones::streak);
+        add("gemcutting.pan_for_chips", "twelve gravel, an off-hand bowl and flowing water", "Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine.",
+                StreamStones::canPan, StreamStones::pan);
         add("improvised_weapons.chair_leg", "a wooden chair", "Break the chair into a club.",
                 c -> c.hand(".*chair"), c -> c.make(named(Items.WOODEN_SWORD,"Chair leg")));
         add("improvised_weapons.fling_a_drink", "a bottle and a foe", "Splash your drink in its face.",
@@ -238,14 +238,6 @@ public final class FieldCraft {
         return true;
     }
     public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed")); }
-    static boolean tumble(PerkAction c) {
-        var d=c.data;
-        if(d.contains("tumble")) {
-            if(!d.getString("tumbleWorld").equals(c.l.dimension().location().toString()) || d.getLong("tumble")!=c.b.asLong() || active(c.p,"smooth")) return false;
-            d.remove("tumble"); give(c.p,named(Items.FLINT,"Tumbled pebble")); return true;
-        }
-        d.putString("tumbleWorld",c.l.dimension().location().toString()); d.putLong("tumble",c.b.asLong()); c.h.shrink(1); return c.buff("smooth",12000);
-    }
     static boolean dry(PerkAction c) {
         if(c.data.contains("beam")) {
             if(!c.data.getString("beamWorld").equals(c.l.dimension().location().toString()) || c.data.getLong("beam")!=c.b.asLong() || active(c.p,"drying")) return false;

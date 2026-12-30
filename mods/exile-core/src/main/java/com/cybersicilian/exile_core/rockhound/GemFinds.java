@@ -60,9 +60,16 @@ public final class GemFinds {
 
     /** Whether this break is a Heartstone find: the player holds the perk and the block was a heart of the row's ore. */
     static boolean heart(ServerPlayer player, ServerLevel level, BlockPos pos, SpecimenTable.Row row) {
-        if (!ExileSkills.has(player, HEARTSTONE)) return false;
+        return ExileSkills.has(player, HEARTSTONE) && touching(level, pos, row) >= row.heart();
+    }
+
+    /** Shared by Streak Test and the actual break. Do not load adjacent terrain to look for ore. */
+    public static int touching(ServerLevel level, BlockPos pos, SpecimenTable.Row row) {
         int touching = 0;
-        for (Direction d : Direction.values()) if (level.getBlockState(pos.relative(d)).is(row.in())) touching++;
-        return touching >= row.heart();
+        for (Direction d : Direction.values()) {
+            var other = pos.relative(d);
+            if (level.hasChunkAt(other) && level.getBlockState(other).is(row.in())) touching++;
+        }
+        return touching;
     }
 }

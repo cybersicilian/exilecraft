@@ -25,7 +25,8 @@ public final class GemAdornments {
 
     static boolean place(ServerPlayer player, BlockPos pos, ItemStack gem, boolean display) {
         ServerLevel level = player.serverLevel();
-        if (!GemcuttingPerks.cut(gem) || !FieldSites.mark(player, pos, SITE)) return false;
+        if (!(GemcuttingPerks.cut(gem) || !display && StreamStones.pebble(gem))) return false;
+        if (!FieldSites.mark(player, pos, SITE)) return false;
         var site = FieldMarks.get(level).sites.get(pos.asLong());
         ItemStack stone = gem.copyWithCount(1);
         site.putBoolean("case", display);
@@ -93,7 +94,7 @@ public final class GemAdornments {
             var site = marks.sites.get(BlockPos.asLong(pos.x(), pos.y(), pos.z()));
             if (site == null) continue;
             var gem = ItemStack.parseOptional(level.registryAccess(),site.getCompound("stone"));
-            if (gem.isEmpty()) continue;
+            if (gem.isEmpty() || StreamStones.pebble(gem)) continue;
             var effect = switch (GemFacets.index(gem)) {
                 case 0 -> net.minecraft.world.effect.MobEffects.REGENERATION;
                 case 1 -> net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;

@@ -244,10 +244,13 @@ public final class GemcuttingPerks {
             return;
         }
 
-        if (!cut(held)) return;
         boolean display = isDisplayCase(state);
-        if (!(display ? ExileSkills.has(p, SPECIMEN_CASE) : isFurniture(state) && ExileSkills.has(p, INLAY))) return;
-        String id = GemStacks.gem(held).orElse("");
+        boolean pebble = StreamStones.pebble(held);
+        if (pebble) {
+            if (display || !isFurniture(state) || !ExileSkills.has(p,"gemcutting.tumble")) return;
+        } else if (!cut(held) || !(display ? ExileSkills.has(p, SPECIMEN_CASE)
+                : isFurniture(state) && ExileSkills.has(p, INLAY))) return;
+        String id = pebble ? "pebble" : GemStacks.gem(held).orElse("");
         if (!GemAdornments.place(p, pos, held, display)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);

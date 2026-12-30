@@ -598,17 +598,17 @@
   "gemcutting": {
     "lapidary": [
       {"id": "loupe", "name": "Loupe", "text": "look at a rough gem through a loupe and see its flaws before you cut"},
-      {"id": "tumble", "name": "Tumble", "text": "leave rough stones in running water overnight and they come out smooth pebbles fit for inlay"},
+      {"id": "tumble", "name": "Tumble", "text": "tumble a pebble for a simple furniture inlay that counts as room decor"},
       "cleave_rough", "facet_choice", "recut", "matched_set", "resonant_cut"
     ],
     "setter": [
-      {"id": "pry", "name": "Pry", "text": "lever a gem out of its setting with a knife; the setting breaks and the gem is kept"},
+      {"id": "pry", "name": "Pry", "text": "break a gold setting to recover the gem for a new use"},
       {"id": "test_fit", "name": "Test Fit", "text": "hold a gem against an item to see what it would do there before you set it"},
       "socketwright", "swap_setting", "bezel", "unmake", "inlay"
     ],
     "rockhound": [
-      {"id": "streak_test", "name": "Streak Test", "text": "scratch a stone across unglazed pottery to tell which ore it holds"},
-      {"id": "pan_for_chips", "name": "Pan for Chips", "text": "swirl gravel in a pan in running water and gem chips stay behind"},
+      {"id": "streak_test", "name": "Streak Test", "text": "test a vein before breaking it to find the best block to mine first"},
+      {"id": "pan_for_chips", "name": "Pan for Chips", "text": "wash twelve gravel into an amethyst shard for rough citrine"},
       "geode_sense", "crack_geode", "fossil_hunter", "specimen_case", "heartstone"
     ]
   },

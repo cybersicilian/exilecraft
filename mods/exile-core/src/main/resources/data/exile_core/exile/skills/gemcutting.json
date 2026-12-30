@@ -61,17 +61,17 @@
         {
           "id": "tumble",
           "name": "Tumble",
-          "text": "leave rough stones in running water overnight and they come out smooth pebbles fit for inlay",
+          "text": "tumble a pebble for a simple furniture inlay that counts as room decor",
           "level": 10,
-          "needs": "rough stone and flowing water",
-          "how": "Alt + Use · Set a stone tumbling. Return after a night."
+          "needs": "stone or cobblestone and a bank beside flowing water",
+          "how": "Alt + Use · Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor."
         },
         {
           "id": "cleave_rough",
           "name": "Cleave Rough",
           "text": "split a raw gem into two smaller ones",
           "level": 15,
-          "needs": "a raw gem and a lapidary wheel",
+          "needs": "a rough gem and a pickaxe or knife",
           "how": "Right-click a rough gem with a pickaxe or knife in your inventory. Each half drops one purity grade. Cracked gems cannot split."
         },
         {
@@ -79,7 +79,7 @@
           "name": "Facet Choice",
           "text": "choose which affix a cut favours",
           "level": 25,
-          "needs": "a gem and a lapidary wheel",
+          "needs": "a rough gem and a wheel, grindstone or stonecutter",
           "how": "Crouch and use a rough gem at a lapidary wheel or grindstone to cycle its bonus. Cut it and set it to activate the bonus."
         },
         {
@@ -87,7 +87,7 @@
           "name": "Recut",
           "text": "recut a socketed gem in place",
           "level": 40,
-          "needs": "a socketed gem and a lapidary wheel",
+          "needs": "socketed gear and a wheel, grindstone or stonecutter",
           "how": "Crouch and use socketed gear at a grindstone or lapidary wheel to change the last gem’s bonus."
         },
         {
@@ -103,7 +103,7 @@
           "name": "Resonant Cut",
           "text": "a gem cut to a Resonance pitch also serves as a crystal's fused card",
           "level": 90,
-          "needs": "a gem and a lapidary wheel",
+          "needs": "a cut gem, a crystal chip and a growing crystal of that school",
           "how": "Right-click one cut gem with a crystal chip. Use it on a growing crystal of the same school to fuse a shard spell."
         }
       ]
@@ -115,18 +115,18 @@
         {
           "id": "pry",
           "name": "Pry",
-          "text": "lever a gem out of its setting with a knife; the setting breaks and the gem is kept",
+          "text": "break a gold setting to recover the gem for a new use",
           "level": 5,
-          "needs": "a set gem and off-hand knife",
-          "how": "Alt + Use · Break the setting to remove the gem."
+          "needs": "a gem in a gold setting and an off-hand knife",
+          "how": "Alt + Use · Use a knife to free the cut gem from its luck setting. The gold is lost."
         },
         {
           "id": "test_fit",
           "name": "Test Fit",
           "text": "hold a gem against an item to see what it would do there before you set it",
           "level": 10,
-          "needs": "cut gem and off-hand gear",
-          "how": "Alt + Use · Preview the socket effect. To make a setting, right-click one cut gem with a gold nugget in your inventory."
+          "needs": "a cut gem and off-hand gear",
+          "how": "Alt + Use · Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck."
         },
         {
           "id": "socketwright",
@@ -177,18 +177,18 @@
         {
           "id": "streak_test",
           "name": "Streak Test",
-          "text": "scratch a stone across unglazed pottery to tell which ore it holds",
+          "text": "test a vein before breaking it to find the best block to mine first",
           "level": 5,
-          "needs": "raw ore and unfired pottery",
-          "how": "Alt + Use · Make a streak test."
+          "needs": "a vein or gem-bearing rock and off-hand clay or unfired pottery",
+          "how": "Alt + Use · Look at exposed ore with clay or unfired pottery off hand. Compare touching faces with the Heartstone threshold. Other gem-bearing rock shows a possible find."
         },
         {
           "id": "pan_for_chips",
           "name": "Pan for Chips",
-          "text": "swirl gravel in a pan in running water and gem chips stay behind",
+          "text": "wash twelve gravel into an amethyst shard for rough citrine",
           "level": 10,
-          "needs": "gravel and off-hand bowl",
-          "how": "Alt + Use · Pan for chips at water."
+          "needs": "twelve gravel, an off-hand bowl and flowing water",
+          "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
         },
         {
           "id": "geode_sense",
@@ -225,10 +225,10 @@
         {
           "id": "heartstone",
           "name": "Heartstone",
-          "text": "find a vein's heart, one block that drops a crystal of that ore, cut as a gem",
+          "text": "mine the heart of an intact vein for an extra gem or rough stone",
           "level": 90,
-          "needs": "a pickaxe and a vein",
-          "how": "Find a vein's heart, one block that drops a crystal of that ore to cut as a gem."
+          "needs": "a pickaxe and an intact vein",
+          "how": "Mine well-connected ore first. Iron and copper need three matching neighbours, coal four, lapis three, diamond and emerald two. Streak Test shows the count."
         }
       ]
     }

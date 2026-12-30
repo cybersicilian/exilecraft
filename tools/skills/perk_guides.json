@@ -1783,7 +1783,7 @@
   "how": "Your socketed gems return when you respawn. The dropped gear keeps its empty sockets."
  },
  "gemcutting.cleave_rough": {
-  "needs": "a raw gem and a lapidary wheel",
+  "needs": "a rough gem and a pickaxe or knife",
   "how": "Right-click a rough gem with a pickaxe or knife in your inventory. Each half drops one purity grade. Cracked gems cannot split."
  },
  "gemcutting.crack_geode": {
@@ -1791,7 +1791,7 @@
   "how": "Break a geode nodule or wild amethyst growth with a forging or forming hammer to recover a whole crystal."
  },
  "gemcutting.facet_choice": {
-  "needs": "a gem and a lapidary wheel",
+  "needs": "a rough gem and a wheel, grindstone or stonecutter",
   "how": "Crouch and use a rough gem at a lapidary wheel or grindstone to cycle its bonus. Cut it and set it to activate the bonus."
  },
  "gemcutting.fossil_hunter": {
@@ -1803,8 +1803,8 @@
   "how": "Follow the pale glints toward budding geodes and geode nodules."
  },
  "gemcutting.heartstone": {
-  "needs": "a pickaxe and a vein",
-  "how": "Find a vein's heart, one block that drops a crystal of that ore to cut as a gem."
+  "needs": "a pickaxe and an intact vein",
+  "how": "Mine well-connected ore first. Iron and copper need three matching neighbours, coal four, lapis three, diamond and emerald two. Streak Test shows the count."
  },
  "gemcutting.inlay": {
   "needs": "a cut gem and furniture",
@@ -1815,11 +1815,11 @@
   "how": "Wear both halves of a split stone in sockets. Each gains an extra bonus."
  },
  "gemcutting.recut": {
-  "needs": "a socketed gem and a lapidary wheel",
+  "needs": "socketed gear and a wheel, grindstone or stonecutter",
   "how": "Crouch and use socketed gear at a grindstone or lapidary wheel to change the last gem’s bonus."
  },
  "gemcutting.resonant_cut": {
-  "needs": "a gem and a lapidary wheel",
+  "needs": "a cut gem, a crystal chip and a growing crystal of that school",
   "how": "Right-click one cut gem with a crystal chip. Use it on a growing crystal of the same school to fuse a shard spell."
  },
  "gemcutting.socketwright": {
@@ -5401,24 +5401,24 @@
   "how": "Alt + Use · Inspect the stone’s flaws and purity before cutting."
  },
  "gemcutting.tumble": {
-  "needs": "rough stone and flowing water",
-  "how": "Alt + Use · Set a stone tumbling. Return after a night."
+  "needs": "stone or cobblestone and a bank beside flowing water",
+  "how": "Alt + Use · Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor."
  },
  "gemcutting.pry": {
-  "needs": "a set gem and off-hand knife",
-  "how": "Alt + Use · Break the setting to remove the gem."
+  "needs": "a gem in a gold setting and an off-hand knife",
+  "how": "Alt + Use · Use a knife to free the cut gem from its luck setting. The gold is lost."
  },
  "gemcutting.test_fit": {
-  "needs": "cut gem and off-hand gear",
-  "how": "Alt + Use · Preview the socket effect. To make a setting, right-click one cut gem with a gold nugget in your inventory."
+  "needs": "a cut gem and off-hand gear",
+  "how": "Alt + Use · Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck."
  },
  "gemcutting.streak_test": {
-  "needs": "raw ore and unfired pottery",
-  "how": "Alt + Use · Make a streak test."
+  "needs": "a vein or gem-bearing rock and off-hand clay or unfired pottery",
+  "how": "Alt + Use · Look at exposed ore with clay or unfired pottery off hand. Compare touching faces with the Heartstone threshold. Other gem-bearing rock shows a possible find."
  },
  "gemcutting.pan_for_chips": {
-  "needs": "gravel and off-hand bowl",
-  "how": "Alt + Use · Pan for chips at water."
+  "needs": "twelve gravel, an off-hand bowl and flowing water",
+  "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
  },
  "helm.heave_to": {
   "needs": "aboard a vessel",
