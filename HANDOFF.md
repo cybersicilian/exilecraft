@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 22:35 MST, by codex-mcp-client: #3827 uses gem beads through 29e8f928d2. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:37 MST, by codex-mcp-client: Starfall Wiki #3839 live at 425af82999. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -94,7 +94,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Guides link retained items covered by wildcard rules. Recipe replay shares `replay-rules.txt` with manufacturing so Pages includes GeneratedTimber. Check Meals, apple packing, candles, copper and pixie dust in the player guides. Isolated omissions stay private.
 
-**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs and 60 entries per page. [Recipe Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) · Live. Hover, focus or tap # to browse tags. [Checks](tools/wiki/README.md#recipe-chains).
+**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs, 60 entries per page. [Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) live. [Processes #3839](https://github.com/cybersicilian/exilecraft/issues/3839) live at `425af82999`. Choose a station or open # for the full tag. [Checks](tools/wiki/README.md#recipe-chains).
 
 **2026-12-29 · Metal Sprites #3838** · Local `c7a7a1dfbc` adds 16 `mod_look` icons. Check Andesite Alloy in the next pack and published wiki.
 
@@ -528,9 +528,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 22:37 MST** · codex-mcp-client · `h-0310d4` — Starfall Wiki #3839 live at 425af82999. **Next:** Complete. **Issues:** opened #3839; closed #3839.
 - **2026-12-29 22:35 MST** · codex-mcp-client · `h-9aca86` — #3827 uses gem beads through 29e8f928d2. **Next:** In the #3838 combined .10 slot check AssemblyGameTest, ManufacturingGameTest, CarryReceiptGameTest, FavourGameTest and settlements. **Issues:** opened #3840.
 - **2026-12-29 22:19 MST** · codex-mcp-client · `h-36815b` — #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. **Next:** Reconcile late owner commits, rerun night10/audit.py and check_cut.py.
-- **2026-12-29 22:17 MST** · codex-mcp-client · `h-e526b5` — #3838 .10 boon audit covered all 356. **Next:** #3749 paired perk_verbs and hand_work, including nightTenBoonReplacements and creation trials, at the next authorized build.
 <!-- /composite:deltas -->
 
 ## Updating this document
