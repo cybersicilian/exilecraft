@@ -42,6 +42,7 @@ final class Receivers {
                         b.resale.keySet().removeIf(i->b.deals.get(i).holder().equals(borrower));
                         f.missed=incrementExact(f.missed);
                         f.failed=f.id!=1;
+                        if(f.failed) Venues.close(b,f);
                         f.report(f.failed?News.LIQUIDATED:News.RUN,b.day);
                         for(Order o:List.copyOf(b.orders.values()))
                             if(o.asset().substring(1).equals(""+f.id)) b.cancel(o.who(),o.id());

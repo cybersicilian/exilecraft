@@ -63,10 +63,15 @@ try {
     for(const title of ['Operations','Capital','Ownership','Common'])
       assert.equal(await current.getByRole('table',{name:title,exact:true}).count(),1);
     assert.match(await current.innerText(),/shares in these trades/);
+    const desks=current.getByRole("table",{name:"Common Desks"});
+    assert.match(await desks.innerText(),/Ask №1/);
+    assert(await desks.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     if(out&&width!==320&&!process.env.CHAIN)await p.screenshot({path:out+'/finance-'+width+'.png',fullPage:true});
     if(out&&width!==320&&!process.env.CHAIN){
-      await current.locator('.accounts').evaluate(element=>element.scrollIntoView({block:"start"}));
+      await current.getByRole("table",{name:"Operations",exact:true}).evaluate(element=>element.scrollIntoView({block:"start"}));
       await p.screenshot({path:out+'/accounts-'+width+'.png',fullPage:true});
+      await desks.evaluate(element=>element.scrollIntoView({block:"start"}));
+      await p.screenshot({path:out+'/desks-'+width+'.png',fullPage:true});
     }
     const sizes=await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#filings').scrollWidth,document.querySelector('#filings').clientWidth]);
     console.log(width,sizes,errors);assert(sizes[0]<=width && sizes[1]<=sizes[2]+1);

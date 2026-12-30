@@ -206,13 +206,13 @@ public final class TradingScreen extends Screen {
         line(w/2,81,w/2,"Yours "+s.owned()+" / "+s.issued()+" · free "+s.free(),INK);
         int third=w/3;
         line(1,96,third,"Price →",INK);
-        line(third,96,third,"Bid × Size",INK);
-        line(third*2,96,third,"Ask × Size",INK);
+        line(third,96,third,"Bid × Size #Desk",INK);
+        line(third*2,96,third,"Ask × Size #Desk",INK);
         for(int i=0;i<3;i++) {
             int k=i;
             for(int j=1;j<=2;j++) {
                 var book=j==1?s.bids():s.asks();
-                String value=k<book.size()?book.get(k).price()+" × "+book.get(k).size():"—";
+                String value=k<book.size()?book.get(k).price()+" × "+book.get(k).size()+" #"+book.get(k).venue():"—";
                 line(j*third,109+i*12,third-1,value,INK);
             }
         }
@@ -220,8 +220,8 @@ public final class TradingScreen extends Screen {
         line(1,148,w-2,"Earnings "+s.earnings()+" · dividends paid "+s.paid()+" · "+(s.director()?"Director":"Holder register"),INK);
         if(!s.closed()) {
             int size=w/3;
-            button(0,162,size-2,"Buy",()->ticket(Products.order(s,true)));
-            button(size,162,size-2,"Sell",()->ticket(Products.order(s,false)));
+            button(0,162,size-2,"Buy",()->ticket(Products.order(state,s,true)));
+            button(size,162,size-2,"Sell",()->ticket(Products.order(state,s,false)));
             String id=s.asset().substring(1);
             if(s.director()) button(size*2,162,size,"Dividend",()->preview("dividend "+id));
             else if(state.account()==0 && s.asset().startsWith("c") && s.owned()>0)
@@ -299,7 +299,7 @@ public final class TradingScreen extends Screen {
             for(var d:state.claims()) if(d.writer() || d.holder()) rows.add(row(d));
         } else if(category==1) {
             for(var o:state.orders()) rows.add(new Row((o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.limit()+
-                " · day "+o.day(),"Cancel",()->preview("cancel "+o.id())));
+                " #"+o.venue()+" · day "+o.day(),"Cancel",()->preview("cancel "+o.id())));
             for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
         } else if(category==2) {
             for(String entry:state.recoveries()) rows.add(new Row(entry,"Terms",()->{

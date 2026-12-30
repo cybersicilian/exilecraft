@@ -529,6 +529,10 @@ Crouch and use the top of a Town Ledger or a market board. You can also crouch a
 
 **At the Counter.** Vellum holds six shares and Tithe holds four. They invest from their own dividends. Vellum considers deposits at solvent competitors. Tithe looks for expedition shares at half the branch’s estimate of ore or less. A shortage of capital, war or severe danger puts Vellum back in control. Recent Settlements shows up to five institutional receipts. Private forward negotiations stay between the parties.
 
+**Filing Desks.** On **Stocks**, the number after each price and quantity identifies the desk. Leave the ticket on **Best** to search all local desks by price and then filing time. Pick a desk number to trade only there. An unfilled balance stays with that desk. Best sends the balance to the most reliable desk, favouring lower fees. If the desk closes, its unfilled orders return to their owners.
+
+Each secondary seller pays one bead per full twenty of each share’s sale price at The Eternal Hoard. Banks charge one per 25, brokers and cooperatives one per 40, and rival exchanges one per 50. The seller sees the fee before confirming a fill. New issues pay the issuer in full. Vellum calls the exemption a temporary misunderstanding of eternity.
+
 **Options** shows calls and puts by expiry and strike. The premium covers the entire lot. Write against available shares or cash, buy an open offer or exercise a right before its deadline. **Contracts** lists open deeds, bond sales, goods and your signed terms. Use **New Contract or Charter** for deposits, borrowing, shipments, insurance, public subscriptions, a new firm or an expedition. A charter director can file an expedition return from the personal account. A treasury can commission work or raise debt on its own.
 
 **Review** asks the branch to calculate the actual trade. **Sign This Receipt** confirms it within thirty seconds. A changed book requires a fresh quote. Vellum calls this the grace period. Tithe charges interest on the word “grace”.

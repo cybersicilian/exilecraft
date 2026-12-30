@@ -96,12 +96,42 @@ def filings(town, day, goods):
     def count(n, cap=MAX_VALUE):
         return type(n) is int and 0 <= n <= cap
 
+    rates = {'BANK':25, 'COOP':40, 'HOARD':20, 'BROKER':40, 'EXCHANGE':50}
+
+    def depth(q, size):
+        if 'desks' not in q:
+            return True
+        levels = q['desks']
+        if not isinstance(levels,list) or not 1 <= len(levels) <= 6:
+            return False
+        seen, prior, counts = set(), [None,None], [0,0]
+        for level in levels:
+            if not isinstance(level,list) or len(level)!=5:
+                return False
+            desk, bid, limit, units, rate = level
+            if not (price(desk) and desk<=999999999 and count(bid,1) and price(limit)
+                    and price(units) and units<=(512000000 if bid else size)
+                    and price(rate) and rate in rates.values()):
+                return False
+            key = desk,bid,limit
+            if key in seen or counts[bid]>=3:
+                return False
+            if prior[bid] is None:
+                if limit != q['bid' if bid else 'ask']:
+                    return False
+            elif (limit>prior[bid] if bid else limit<prior[bid]):
+                return False
+            counts[bid]+=1
+            prior[bid]=limit
+            seen.add(key)
+        return bool(counts[0])==bool(q['ask']) and bool(counts[1])==bool(q['bid'])
+
     def quote(q, size):
-        if not isinstance(q, dict) or set(q) != {'bid', 'ask', 'issued', 'depth', 'tape'}:
+        if not isinstance(q, dict) or set(q)-{'desks'} != {'bid', 'ask', 'issued', 'depth', 'tape'}:
             return False
         tape = q['tape']
         return (count(q['issued'], size) and count(q['depth'], size) and count(q['bid']) and count(q['ask'])
-                and isinstance(tape, list) and len(tape) <= 7 and all(
+                and depth(q,size) and isinstance(tape, list) and len(tape) <= 7 and all(
                     isinstance(p, list) and len(p) == 4 and count(p[0], day) and price(p[1])
                     and price(p[2]) and p[2] <= size and count(p[3], 1) for p in tape))
 
@@ -217,7 +247,8 @@ def filings(town, day, goods):
             return True
         d = f['desk']
         return (f['kind'] in ('BANK', 'COOP', 'HOARD', 'BROKER', 'EXCHANGE') and isinstance(d, list)
-                and len(d) == 3 and count(d[0]) and count(d[1], 100) and count(d[2], f['cash']))
+                and len(d) in (3,5) and count(d[0]) and count(d[1], 100) and count(d[2], f['cash'])
+                and (len(d)==3 or (price(d[3]) and d[3]==rates[f['kind']] and count(d[4],f['income']))))
 
     def basket(f):
         if 'basket' not in f:

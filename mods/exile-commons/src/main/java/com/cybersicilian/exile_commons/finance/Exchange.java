@@ -20,7 +20,7 @@ public final class Exchange {
         int id, scale = 1, missed;
         Trade kind;
         String director, clerk;
-        long income, wages, inputs, fees, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        long income, wages, inputs, fees, commissions, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
         boolean failed, retain;
         List<BranchRecord.Entry> events=new ArrayList<>();
@@ -31,7 +31,10 @@ public final class Exchange {
         long earnings() { return income-wages-inputs-fees; }
         void report(News event, long day) { news = event; newsDay = day; }
     }
-    record Order(int id, String who, String asset, boolean bid, long price, long units, long day) {}
+    record Order(int id, String who, String asset, boolean bid, long price, long units, long day, int venue) {
+        // Orders before directed trading used the founding desk.
+        Order { if(venue==0) venue=1; }
+    }
     record Print(long day, String asset, long price, long units, boolean primary) {}
     private int version = 1;
     int next = 2;
@@ -200,6 +203,7 @@ public final class Exchange {
                 default -> { }
             }
         }
+        for(var o:orders.values()) require(firms.containsKey(o.venue) && Banking.registrar(firms.get(o.venue)),"Order at closed desk");
         for(var o:orders.values()) require(get(lock(o.id),o.bid?CASH:o.asset)==
                 (o.bid?multiplyExact(o.units,o.price):o.units),"Unfunded order");
         census();
@@ -234,8 +238,8 @@ public final class Exchange {
         pay(who,f.key(),multiplyExact(2,price));
         TradingDesk.stock(this,who,f.key(),multiplyExact(2,price));
         print("c"+f.id,price,2,true);
-        order(f.key(),"c"+f.id,false,8,price);
-        order(f.key(),"p"+f.id,false,4,addExact(price,1));
+        order(f.key(),"c"+f.id,false,8,price,counter);
+        order(f.key(),"p"+f.id,false,4,addExact(price,1),counter);
         return f.id;
     }
     void print(String asset,long price,long units,boolean issue) {
@@ -243,36 +247,46 @@ public final class Exchange {
         if(tape.size()>256) tape.removeFirst();
     }
     Order best(String asset,boolean bid,String skip) {
-        return orders.values().stream().filter(o->o.asset.equals(asset)&&o.bid==bid&&!o.who.equals(skip))
-                .min(Comparator.comparingLong((Order o)->bid?-o.price:o.price).thenComparingInt(Order::id)).orElse(null);
+        return best(asset,bid,skip,0);
+    }
+    private Order best(String asset,boolean bid,String skip,int venue) {
+        return orders.values().stream().filter(o->o.asset.equals(asset) && o.bid==bid && !o.who.equals(skip)
+                && (venue==0 || o.venue==venue))
+                .min(Venues.priority(bid)).orElse(null);
     }
     void order(String who,String asset,boolean buy,long units,long limit) {
+        order(who,asset,buy,units,limit,0);
+    }
+    void order(String who,String asset,boolean buy,long units,long limit,int venue) {
+        int restAt=Venues.route(this,venue);
         Firm f=security(asset);
         require(units>0 && limit>0 && orders.size()<512,"Bad lot or book full");
         require(!buy || !who.equals(f.key()),"No treasury wash sales");
-        Order opposite=best(asset,!buy,"");
+        Order opposite=best(asset,!buy,"",venue);
         if(opposite!=null && opposite.who.equals(who))
             require(buy?limit<opposite.price:limit>opposite.price,"Cancel your crossing order first");
         int id=serial();
         send(who,lock(id),buy?CASH:asset,buy?multiplyExact(units,limit):units);
         while(units>0) {
-            Order m=best(asset,!buy,"");
+            Order m=best(asset,!buy,"",venue);
             if(m==null || (buy?m.price>limit:m.price<limit)) break;
             require(!who.equals(m.who),"No wash trades");
             long size=min(units,m.units);
             String buyer=buy?who:m.who, seller=buy?m.who:who;
-            pay(lock(buy?id:m.id),seller,multiplyExact(size,m.price));
+            long fee=Venues.settle(this,m,seller,lock(buy?id:m.id),seller.equals(f.key()),size);
             send(lock(buy?m.id:id),buyer,asset,size);
             if(buy && limit>m.price) pay(lock(id),who,multiplyExact(size,limit-m.price));
-            entry(buyer,"Bought "+size+" "+asset+" @ "+m.price);
-            entry(seller,"Sold "+size+" "+asset+" @ "+m.price);
-            TradingDesk.stock(this,buyer,seller,multiplyExact(size,m.price));
+            String fill=size+" "+asset+" @ "+m.price+" · desk #"+m.venue;
+            entry(buyer,"Bought "+fill);
+            entry(seller,"Sold "+fill+" · fee "+fee);
+            TradingDesk.flow(this,buyer,multiplyExact(size,m.price),0,0,0);
+            TradingDesk.flow(this,seller,0,multiplyExact(size,m.price)-fee,0,0);
             print(asset,m.price,size,seller.equals(f.key()));
             orders.remove(m.id);
-            if(size<m.units) orders.put(m.id,new Order(m.id,m.who,asset,m.bid,m.price,m.units-size,m.day));
+            if(size<m.units) orders.put(m.id,new Order(m.id,m.who,asset,m.bid,m.price,m.units-size,m.day,m.venue));
             units-=size;
         }
-        if(units>0) orders.put(id,new Order(id,who,asset,buy,limit,units,day));
+        if(units>0) orders.put(id,new Order(id,who,asset,buy,limit,units,day,restAt));
     }
     void cancel(String who,int id) {
         Order o=orders.get(id);
@@ -335,7 +349,7 @@ public final class Exchange {
         statements.remove(dead);
         estates.inherit(dead,heir);
         flows.remove(dead); // the heir receives title, not the deceased’s trade history
-        orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day):o);
+        orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day,o.venue):o);
         resale.keySet().removeIf(i->deals.get(i).holder().equals(dead));
         deals.replaceAll((i,d)->d.inherit(dead,heir));
         for(var f:firms.values()) {
@@ -468,8 +482,9 @@ public final class Exchange {
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
                     found(actor,Trade.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2]),a.length==4?(int)number(a[3]):1); }
                 case "buy","sell" -> {
-                    require(a.length==4,"buy/sell cN quantity price");
-                    order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));
+                    require(a.length==4 || a.length==5,"buy/sell cN quantity price [desk]");
+                    int venue=a.length==4 || a[4].equals("best")?0:(int)number(a[4]);
+                    order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]),venue);
                 }
                 case "branch","recall" -> {
                     require(!actor.equals(who),"Select the lending bank first");

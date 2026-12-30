@@ -19,10 +19,27 @@ const news={
 const kinds="CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS CALAMITY WRIT".split(" ");
 const counters="fishmonger chandler smelter gem_dealer sawyer mason corn_factor greengrocer draper tanner collier victualler ironmonger glazier joiner stationer apothecary armourer importer".split(" ");
 const figures="cash reserve income wages inputs fees debt dividends".split(" ");
+const commission={BANK:25,COOP:40,HOARD:20,BROKER:40,EXCHANGE:50};
+function validDepth(q,max,integer){
+  if(!Object.hasOwn(q,"desks"))return true;
+  if(!Array.isArray(q.desks)||!q.desks.length||q.desks.length>6)return false;
+  const seen=new Set(),prior=[0,0],count=[0,0];
+  for(const line of q.desks){
+    if(!Array.isArray(line)||line.length!==5)return false;
+    const [desk,bid,price,size,rate]=line;
+    if(!integer(desk,1,999999999)||!integer(bid,0,1)||!integer(price,1,1e12)||
+       !integer(size,1,bid?512000000:max)||!Object.values(commission).includes(rate))return false;
+    const key=[desk,bid,price].join("-");
+    if(seen.has(key)||++count[bid]>3)return false;
+    if(prior[bid]?(bid?price>prior[bid]:price<prior[bid]):price!==(bid?q.bid:q.ask))return false;
+    seen.add(key);prior[bid]=price;
+  }
+  return !!count[0]===!!q.ask&&!!count[1]===!!q.bid;
+}
 export function validFinance(e,{list,row,integer}){
   if(!Object.hasOwn(e,"finance"))return true;
   const keys=new Set(),amount=n=>integer(n,0,1e12);
-  const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape"])&&integer(q.issued,0,max)&&
+  const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape",...(q&&Object.hasOwn(q,"desks")?["desks"]:[])])&&validDepth(q,max,integer)&&integer(q.issued,0,max)&&
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
@@ -32,7 +49,8 @@ export function validFinance(e,{list,row,integer}){
     if(keys.has(key))return false;
     keys.add(key);
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
-       !Array.isArray(f.desk)||f.desk.length!==3||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
+       !Array.isArray(f.desk)||![3,5].includes(f.desk.length)||
+       f.desk.length===5&&(f.desk[3]!==commission[f.kind]||!amount(f.desk[4])||f.desk[4]>f.income)||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
     if(Object.hasOwn(f,"steward")&&(f.kind!=="HOARD"||!["VELLUM","TITHE"].includes(f.steward)))return false;
     let prior=e.day;
@@ -393,6 +411,17 @@ function voyage(a){
     Award ${fmt(a.award)} − wages ${fmt(a.wages)} − restitution ${fmt(a.restitution)} − fee ${fmt(a.fee)}
     = <b>${fmt(a.award-a.wages-a.restitution-a.fee)} net</b></p>`;
 }
+function depthTable(f){
+  const book=(q,title)=>{
+    if(!q.desks)return "";
+    const levels=q.desks.map(([desk,bid,price,size,divisor])=>[
+      (bid?"↓ Bid":"↑ Ask")+" №"+desk,price,size,"1 / "+divisor]);
+    return schedule(title,["Price","Shares","Fee"],levels);
+  };
+  if(!f.common.desks&&!f.preferred.desks)return "";
+  return `<div class="depth">${book(f.common,"Common Desks")}${book(f.preferred,"Preferred Desks")}</div>
+    <small>Up to three levels per side. Secondary sellers pay the desk fee per share, rounded down. New issues are exempt.</small>`;
+}
 function filing(f,day,market,rank,filings){
   const q=f.common,last=q.tape[0],profit=f.income-f.wages-f.inputs-f.fees;
 
@@ -408,8 +437,10 @@ function filing(f,day,market,rank,filings){
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
    ${activity(f)}
    ${accounts(f,profit,day)}
+   ${depthTable(f)}
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
-     ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.</p>`:""}
+     ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.
+     ${f.desk.length===5?`<br>One bead per ${f.desk[3]} of each secondary sale per share · ${fmt(f.desk[4])} earned in trading fees.`:""}</p>`:""}
 
    ${f.counter?`<p><b>${f.counter.shop.split("_").map(label).join(" ")} Counter</b> · ${day>=f.counter.end?"Ended":"Term to"} day ${f.counter.end}<br>
      ${fmt(f.counter.gross)} in receipts · ${fmt(f.counter.earned)} in commissions · 6 paid up front</p>`:""}
@@ -467,6 +498,7 @@ export const financeStyle=`
 #filings .report{padding:0 20px 16px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 #filings p{margin:8px 0}
 #filings .columns,#filings .accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0}
+#filings .depth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
 #filings .statement{font-size:13px}
 #filings .statement [role=row]{display:grid;grid-template-columns:1.45fr repeat(var(--measures),minmax(0,1fr));padding:5px 0;gap:5px;border-bottom:1px solid var(--rule);text-align:right;align-items:baseline}
 #filings .statement [role=row]>:first-child{color:var(--dim);text-align:left}

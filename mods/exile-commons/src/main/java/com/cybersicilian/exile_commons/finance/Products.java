@@ -95,7 +95,17 @@ public final class Products {
     public static Form option(Statement s,Stock i,boolean call) {
         return write(s,call?Kind.CALL:Kind.PUT,i.asset(),false);
     }
-    public static Form order(Stock i,boolean buy) {
+    public static Form order(Statement state,Stock i,boolean buy) {
+        Form base=order(i,buy);
+        if(state.registrars().size()<2) return base;
+        var choices=new ArrayList<String>();
+        choices.add("best");
+        state.registrars().forEach(id->choices.add(""+id));
+        var fields=new ArrayList<>(base.fields());
+        fields.add(select("Desk",choices));
+        return new Form(base.label(),"Best searches all desks by price then time. Choose a desk number to trade only there. Sellers pay commission.",base.verb(),fields);
+    }
+    static Form order(Stock i,boolean buy) {
         var depth=buy?i.asks():i.bids();
         int price=depth.isEmpty()?1:(int)Math.min(1_000_000,depth.getFirst().price());
         return form((buy?"Buy ":"Sell ")+i.asset(),"Limit order. Unfilled balances stay in custody until cancelled or expired.",

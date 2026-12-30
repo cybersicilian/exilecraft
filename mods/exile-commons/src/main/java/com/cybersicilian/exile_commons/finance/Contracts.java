@@ -348,6 +348,7 @@ final class Contracts {
                 d.asset.equals("c"+sub.id)||d.asset.equals("p"+sub.id)),"Settle outstanding deeds first");
         for(Order o:List.copyOf(b.orders.values())) if(o.who().equals(sub.key()) || o.asset().substring(1).equals(""+sub.id))
             b.cancel(o.who(),o.id());
+        Venues.close(b,sub);
         b.release(sub.key(),parent.key());
         sub.failed=true; parent.scale+=sub.scale;
         parent.report(News.MERGER,b.day); sub.report(News.MERGER,b.day);

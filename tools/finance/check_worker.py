@@ -40,6 +40,13 @@ def check(path, filings, contracts, works, inspect=False):
         rows = e['finance']
         for bad in [dict(market=1), dict(kind='constructor'), dict(desk=[1, 25, "name"]), dict(basket=[[3,1,0]]), dict(owner='private'), dict(terms=[['CALL','secret',1,1,1,3,False]])]:
             assert put([rows[0] | bad]) == 400
+        book=rows[1]["common"]
+        level=book["desks"][0]
+        assert level[0]==1 and level[2]==book["ask"] and level[-1]==20
+        for bad in [[*level,"private"],[0,*level[1:]],[*level[:2],0,*level[3:]],[*level[:-1],100]]:
+            assert put([rows[1] | dict(common=book | dict(desks=[bad]))])==400
+        assert put([rows[1] | dict(common=book | dict(desks=[level,level]))])==400
+        assert put([rows[0] | dict(desk=[0,30,0,40,0])])==400
         assert put(rows*2)==400 and put(rows)==204
         html = session.get(site+'/economy?view=finance').text
         assert 'Filing Desk №1' in html and 'The Eternal Hoard' in html and "Formerly Lehman Brother's" in html and 'Widows’ Walk' in html

@@ -5,7 +5,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 
 /** No party keys, private orders, account names, external locations or arbitrary text cross this boundary. */
 final class Gazette {
-    record Quote(long issued,long bid,long ask,long depth,List<long[]> tape) {}
+    record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
                   long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
@@ -20,7 +20,12 @@ final class Gazette {
         Order bid=b.best(a,true,""),ask=b.best(a,false,"");
         List<long[]> prints=b.tape.reversed().stream().filter(p->p.asset().equals(a)).limit(7)
                 .map(p->new long[]{p.day(),p.price(),p.units(),p.primary()?1:0}).toList();
-        return new Quote(b.issued(a),bid==null?0:bid.price(),ask==null?0:ask.price(),ask==null?0:ask.units(),prints);
+        List<long[]> desks=new ArrayList<>();
+        for(boolean side:List.of(true,false)) for(var l:Venues.levels(b,a,side))
+            desks.add(new long[]{l.venue(),side?1:0,l.price(),l.size(),l.divisor()});
+        long depth=ask==null?0:b.orders.values().stream().filter(o->!o.bid() && o.asset().equals(a) &&
+                o.price()==ask.price()).mapToLong(Order::units).sum();
+        return new Quote(b.issued(a),bid==null?0:bid.price(),ask==null?0:ask.price(),depth,prints,desks.isEmpty()?null:desks);
     }
     static String publish(Exchange b) {
         List<Filing> out=new ArrayList<>();
@@ -53,7 +58,7 @@ final class Gazette {
             }
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
-                    Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f)}:null,f.id==1?b.projects.last:null,
+                    Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f),Venues.divisor(f),f.commissions}:null,f.id==1?b.projects.last:null,
                     f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key()),
                     f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null));
         }

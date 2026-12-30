@@ -7,11 +7,11 @@ import static java.lang.Math.*;
 /** A single character's branch statement. Never send the clearing book to a client. */
 public final class TradingDesk {
     private TradingDesk() {}
-    public record Level(long price,long size) {}
+    public record Level(long price,long size,int venue,int divisor) {}
     public record Tick(long day,long price,long size) {}
     public record Stock(String asset,String name,Trade kind,long issued,long owned,long free,long paid,long earnings,
                         boolean director,boolean closed,List<Level> bids,List<Level> asks,List<Tick> tape) {}
-    public record Resting(int id,String asset,boolean bid,long units,long limit,long day) {}
+    public record Resting(int id,String asset,boolean bid,long units,long limit,long day,int venue) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
                         String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence) {
         public boolean option() { return kind.equals("CALL") || kind.equals("PUT"); }
@@ -76,13 +76,6 @@ public final class TradingDesk {
         flow(b,buyer,value,0,0,0);
         flow(b,seller,0,value,0,0);
     }
-    private static List<Level> levels(Exchange b,String asset,boolean bid) {
-        var depth=new TreeMap<Long,Long>();
-        for(var o:b.orders.values()) if(o.bid()==bid && o.asset().equals(asset))
-            depth.merge(o.price(),o.units(),Math::addExact);
-        return (bid?depth.descendingMap():depth).entrySet().stream().limit(3)
-            .map(e->new Level(e.getKey(),e.getValue())).toList();
-    }
     private static Claim claim(Exchange b,Contracts.Deal d,String who) {
         boolean writer=d.writer().equals(who);
         boolean liable=d.live() && !writer && (d.kind()==Contracts.Kind.SHORT || d.kind()==Contracts.Kind.FUTURE);
@@ -113,10 +106,10 @@ public final class TradingDesk {
             }
             stocks.add(new Stock(asset,f.id==1?BANK:f.kind.name()+" #"+f.id,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),who.equals(f.director),f.failed,
-                    levels(b,asset,true),levels(b,asset,false),ticks));
+                    Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks));
         }
         var orders=b.orders.values().stream().filter(o->o.who().equals(who))
-                .map(o->new Resting(o.id(),o.asset(),o.bid(),o.units(),o.price(),o.day())).toList();
+                .map(o->new Resting(o.id(),o.asset(),o.bid(),o.units(),o.price(),o.day(),o.venue())).toList();
         var claims=b.deals.values().stream().filter(d->d.writer().equals(who)||d.holder().equals(who)||
             b.resale.containsKey(d.id()) || !d.live() && b.invited.getOrDefault(d.id(),who).equals(who))
             .map(d->claim(b,d,who)).sorted(Comparator.comparingLong(Claim::end).thenComparingLong(Claim::strike)
@@ -144,6 +137,13 @@ public final class TradingDesk {
             case "sell","buy" -> {
                 var rest=after.orders.get(before.next);
                 long open=rest==null?0:rest.units();
+                long fees=0;
+                for(Firm desk:after.firms.values()) fees+=desk.commissions-before.firms.get(desk.id).commissions;
+                note+=" Seller fee on these fills "+fees+".";
+                if(rest!=null) {
+                    Firm desk=after.firm(rest.venue());
+                    note+=" Remaining at desk #"+desk.id+". Secondary seller pays one per "+Venues.divisor(desk)+" beads per share, rounded down.";
+                }
                 impact+="\nFilled "+(number(a[2])-open)+" · resting "+open+" · free "+a[1]+" "+
                     before.get(who,a[1])+" → "+after.get(who,a[1]);
             }
