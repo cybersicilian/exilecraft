@@ -493,6 +493,88 @@ including generated sprites and inspect lit machines, transducers,
 chunk geometry, overrides and shader packs. Check first draw, reload,
 rejoin, frame tails and physical footprint on matched routes.
 
+### Pixel Access After Model Upload
+
+**Keep the original images in the game.** A private storage replay in
+`work/pixel9/evidence.zip` tested whether palette encoding could preserve
+model reads through the original NativeImage object. The first version
+answered single pixel reads from the palette. A bulk read, edit or request
+for an address restored a full allocation once. The second version packed
+only images up to 1,024 pixels and restored them on the first valid pixel
+read too. Both require exclusive ownership when releasing the original
+buffer. A previously borrowed pointer could remain in use.
+
+The .9 Lens control logged nine mixins targeting NativeImage. Seven
+interfaces expose its native address through five distinct method names.
+The scanner checked 193,578 class entries in 819 archives plus the two
+NeoForge developer files. Particular's leaf color utility reads the mip
+array directly and can request a native address. Both prototypes returned
+the same nonzero address across repeated calls through each of the seven
+interfaces in isolated tests. The original image and mip array entry kept
+their identity. Copies, resize destinations, edits, invalid coordinates,
+release before and after restoration, and repeated closes were exercised.
+
+Three external field reads can bypass these interfaces. Moonlight
+3.8.5 reads the pointer in SpriteUtils.readImageWithStb and checks it
+in TextureImage.isAllocated. Iris has a direct read in its better mipmaps
+mixin, absent from this log. Skin Layers also checks the field in a
+mixin. A packed image has a zero address in the underlying field. A reader
+bypassing restoration could see a closed image. Static references do not
+prove those callers reach these sprites. The fixture omits the Skin Layers
+check, Veil redirect and full transformation chain. Verify lifetime and
+access before any client trial.
+
+The file replay used the same .9 inputs as the earlier palette test,
+including Sodium's mip generator and RGB fill. It checked 81,236 static
+candidates in Compact and 81,211 in Standard after simulating synchronous
+upload. Each packed image had every RGBA pixel and transparency result
+checked, with a second upload preparation sampled by enumeration order.
+Both fixtures bypass animations, custom constructors and resource pack
+replacements at the loader boundary. No GPU texture changed.
+
+The table compares modeled native pixel bytes released minus the extra
+live heap for the stored image data. Java 21 measured 48 bytes for a
+NativeImage with and without the extra field. Restoring an image costs
+another 48-byte owner object. The first variant also keeps a 24-byte
+holder. Positive numbers mean fewer live bytes. Every tenth and largest
+1% are separate hypothetical access patterns. These estimates overlap
+the earlier palette and glow mask estimates. None measures the Mac
+process or the amount of data rendered in a scene.
+
+| Mode | Storage | Packed | Unopened MiB | Every Tenth Restored MiB | Largest 1% Restored MiB | All Restored MiB |
+|---|---|---:|---:|---:|---:|---:|
+| Compact | Palette reads | 80,449 | 91.66 | 81.73 | 56.72 | −5.52 |
+| Standard | Palette reads | 80,162 | 236.49 | 217.27 | 95.78 | −5.50 |
+| Compact | Small images | 80,196 | 60.42 | 53.98 | 57.73 | −3.67 |
+| Standard | Small images | 77,573 | 75.71 | 67.80 | 73.32 | −3.55 |
+
+On Java 21 the isolated test read 524,288 pixels from 1,024 shuffled
+16 × 16 images. Each process warmed seven passes before timing nine.
+For each condition compare the mean of two process medians per arm,
+reversing order, using one active processor and caller CPU time. The
+original palette version took 3.01 times stock with no images restored
+and 5.21 times stock with half restored. Even after restoring all of
+them, it took 3.82 times stock. In the separate file replay the slowest
+single full restoration used 16.20 ms in Compact and 35.95 ms in Standard.
+These are CPU samples on a busy machine, outside the game.
+
+The small-image variant dropped the extra holder and restored the image
+on first use. The slowest individual restore took 0.195 ms in Compact and
+0.165 ms in Standard. First reads of 1,024 separate 16 × 16 images took
+3.12–3.41 ms of caller CPU versus 0.05–0.07 ms on stock. Warm reads took
+2.10 times stock when all images were restored. Replacing restored
+images with ordinary uncompressed images in the same patched class
+still cost 1.55 times stock when none of the restored images remained.
+The access check affects a common path even when few images are eligible.
+
+The original timing pair used the Sodium accessor. The smaller variant
+also included the six extra accessor interfaces on the trial side. The
+stock control kept Sodium throughout. The two timing series exercise
+different mixes of images. Compare each against its own control. Neither
+establishes FPS, first-frame latency, live occupancy or a reduction in
+physical memory. Keep both overlays out of .10 and the private game
+queue. Track live reads and address lifetimes under #3709 and #3750.
+
 ### Blur Shader Reloads
 
 A private #3709 patch releases the full-window color image that owo-lib
