@@ -60,7 +60,7 @@ final class PortTable {
     }
 
     static String mode(Port p) {
-        if (p.access() != Access.DIRECT && p.access() != Access.PAIRED)
+        if (p.access() != Access.DIRECT && p.access() != Access.PAIRED && !p.sharedHatch())
             return p.access().name().toLowerCase(Locale.ROOT);
         return switch (p.link()) {
             case ITEM_IN, FLUID_IN, POWER_IN, FUEL, WATER, BEAM -> "in";
@@ -95,6 +95,7 @@ final class PortTable {
     static Component name(Port p) {
         var result = part(p).copy().append(" · ").append(type(p)).append(" · ").append(tr("mode." + mode(p)));
         if (p.face() != null) result.append(" · ").append(tr("face." + p.face().getSerializedName()));
+        if (p.sharedHatch()) result.append(" · ").append(tr("mode.fitted"));
         if (p.access() == Access.PAIRED) result.append(" · ").append(tr("mode.paired"));
         return result;
     }

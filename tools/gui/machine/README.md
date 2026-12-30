@@ -226,6 +226,21 @@ is targeted. The server checks reach, session, both block positions, line of sig
 and command type. It reuses the open panel's authoritative operation. The shared v4 bands have an
 independent baseline per sight session. Use matching Core versions. `MachineHost.Monitor` is read-only.
 
+### Fit an Operator Wall
+
+On machines enabled by `interface_frames.json`, fit panels to eligible outward faces.
+Each connected group on one face has a working cabinet at its upper left as seen by the player.
+The next cells enlarge individual public readings in order. Extra cells show the mechanism,
+then the public dials beyond the mechanism range. Hold, failures and calibration follow the
+original controller. Aim at the operator for direct controls. Use an empty hand on another
+panel to open the full interface. An installation change cancels an active grip.
+
+Locate shows each loaded transport hatch on its fitted side. The primary store owns the
+reading and transfer limits. A matching hatch can show that reading on hover. An ambiguous
+or unavailable store has no borrowed reading. A Charge Relay can request work without
+emitting local redstone. The Signal dial shows measured strength from 0 to 15. The interlock
+uses both sources, identifies a relay-only request and always respects Hold.
+
 ## Arrange the Cabinet Windows
 
 Put common defaults in `assets/exile_core/exile_instruments/cabinet.json`. An assembly can

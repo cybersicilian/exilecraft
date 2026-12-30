@@ -234,7 +234,9 @@ public final class MachinePanels {
                 && plate.hitsLever(hit.getDirection(), hit.getLocation().subtract(Vec3.atCenterOf(cell)))
                 && host.settings().contains(MachineSettings.RUN)) {
             if (player.isSpectator() || !player.isAlive() || !player.getMainHandItem().isEmpty()
-                    || !player.canInteractWithBlock(cell, 1.0) || !player.level().mayInteract(player, cell)) return;
+                    || host instanceof MachineHost.Monitor || !player.canInteractWithBlock(cell, 1.0)
+                    || !player.level().mayInteract(player, cell)
+                    || !player.serverLevel().mayInteract(player, host.controllerPos())) return;
             int next = 1 - MachineSettings.get(host, MachineSettings.RUN);
             MachineSettings.set(host, MachineSettings.RUN, next);
             host.refreshPlate();
@@ -292,8 +294,14 @@ public final class MachinePanels {
         if (player.distanceToSqr(Vec3.atCenterOf(pos)) <= REACH * REACH) return true;
         var level = player.level();
         if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof FormedMasterBlockEntity master)) return false;
-        return MachinePlates.of(master.data()).map(plate ->
-                player.distanceToSqr(Vec3.atCenterOf(pos.offset(plate.control()))) <= REACH * REACH).orElse(false);
+        var base = MachinePlates.of(master.data());
+        if (base.isEmpty()) return false;
+        if (player.distanceToSqr(Vec3.atCenterOf(pos.offset(base.get().control()))) <= REACH * REACH) return true;
+        for (var tile : PanelWall.tiles(master)) {
+            BlockPos cell = pos.offset(tile.offset());
+            if (player.distanceToSqr(Vec3.atCenterOf(cell)) <= REACH * REACH && level.mayInteract(player, cell)) return true;
+        }
+        return false;
     }
 
     private static void act(ServerPlayer player, Act msg) {

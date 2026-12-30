@@ -71,7 +71,7 @@ public final class MachineSettings {
         if (get(machine, RUN) == 1) return false;
         int redstone = get(machine, REDSTONE);
         if (redstone == 0) return true;
-        return powered(machine) == (redstone == 1);
+        return Signal.accepts(redstone, powered(machine));
     }
 
     /** The State band for a machine {@link #running} stops: held from its panel, or waiting on its redstone setting (#2582). */
@@ -80,8 +80,28 @@ public final class MachineSettings {
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why." + why));
     }
 
-    /** Whether any of the host's {@link PanelHost#signalCells} has a redstone signal coming in. */
-    public static boolean powered(PanelHost machine) {
+    /** The local meter is physical redstone. A relay requests work without injecting a
+     * fictitious level into that meter. The interlock uses the same policy as the drive. */
+    record Signal(int strength, boolean demand) {
+        static boolean accepts(int mode, boolean requested) {
+            return mode == 0 || (mode == 1) == requested;
+        }
+
+        boolean admits(int mode) { return accepts(mode, strength > 0 || demand); }
+        boolean relayOnly() { return demand && strength == 0; }
+    }
+
+    static Signal signal(PanelHost machine) {
+        Level level = machine.level();
+        int strength = 0;
+        for (BlockPos cell : machine.signalCells()) {
+            if (level.isLoaded(cell)) strength = Math.max(strength, level.getBestNeighborSignal(cell));
+            if (strength == 15) break;
+        }
+        return new Signal(strength, frameDemand(machine));
+    }
+
+    private static boolean frameDemand(PanelHost machine) {
         Level level = machine.level();
         PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
         if (target instanceof FormedMasterBlockEntity m) {
@@ -90,6 +110,13 @@ public final class MachineSettings {
                     return true;
             }
         }
+        return false;
+    }
+
+    /** Hot path for work and transport. Stop at the first source without sampling a meter. */
+    public static boolean powered(PanelHost machine) {
+        if (frameDemand(machine)) return true;
+        Level level = machine.level();
         for (BlockPos cell : machine.signalCells()) {
             if (level.isLoaded(cell) && level.hasNeighborSignal(cell)) return true;
         }

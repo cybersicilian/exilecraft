@@ -115,4 +115,60 @@ class PlateSightTest {
             }
         }
     }
+
+    @Test void wallOperatorsFollowTheTopLeftOfEachIslandAndNeverBorrowAGrip() {
+        for (var face:Direction.Plane.HORIZONTAL) {
+            var base=new Plate(BlockPos.ZERO,face,MachinePanel.Era.HEARTH,List.of(),Mount.FULL,Lever.RUN);
+            var left=BlockPos.ZERO.relative(face,2);
+            var right=left.relative(face.getCounterClockWise());
+            var cells=new java.util.HashMap<BlockPos,Direction>();
+            cells.put(left,face);
+            cells.put(left.below(),face);
+            cells.put(right,face);
+            cells.put(left.above(2),face);
+            cells.put(right.above(),face.getOpposite());
+            var wall=PanelWall.arrange(cells);
+            assertEquals(5,wall.size());
+            assertEquals(3,wall.stream().filter(PanelWall.Tile::operator).count());
+            assertEquals(Lever.RUN,PanelWall.operator(wall,base,left).lever());
+            assertEquals(face.getOpposite(),PanelWall.operator(wall,base,right.above()).face());
+            assertNull(PanelWall.operator(wall,base,right));
+            assertNull(PanelWall.operator(wall,base,left.below()));
+            for (var tile:wall) {
+                var mounted=tile.mount(base);
+                assertEquals(tile.offset(),mounted.control());
+                assertEquals(tile.operator()?Lever.RUN:Lever.NONE,mounted.lever());
+            }
+            cells.remove(left);
+            var split=PanelWall.arrange(cells);
+            assertEquals(4,split.stream().filter(PanelWall.Tile::operator).count());
+            assertNotNull(PanelWall.operator(split,base,right));
+            assertNull(PanelWall.operator(split,base,left));
+        }
+    }
+
+    @Test void replacingTheSamePanelOrMovingToTheNextOneRequiresANewSession() {
+        var c=new PlateSight.Cursor();
+        Object host=new Object(), part=new Object();
+        var at=GlobalPos.of(Level.OVERWORLD,BlockPos.ZERO);
+        c.watch=new MachinePanels.Watch(at);
+        c.owner=host;
+        c.last=30;
+        c.session=44;
+        var cell=BlockPos.ZERO.north();
+        var side=Direction.NORTH;
+        c.target=new PlateSight.Target(cell,side,Mount.FULL,part,5);
+        assertFalse(c.invalidated(at,host,44,34,new PlateSight.Target(cell,side,Mount.FULL,part,5)));
+        for (var changed:List.of(new PlateSight.Target(cell,side,Mount.FULL,part,6),
+                new PlateSight.Target(cell,side,Mount.FULL,new Object(),5),
+                new PlateSight.Target(cell.east(),side,Mount.FULL,part,5),
+                new PlateSight.Target(cell,side.getOpposite(),Mount.FULL,part,5))) {
+            assertTrue(c.invalidated(at,host,44,34,changed));
+            assertFalse(c.invalidated(at,host,45,34,changed));
+        }
+        assertTrue(c.invalidated(at,host,44,34,null));
+        assertTrue(c.invalidated(at,host,44,51,c.target));
+        c.watch=null;
+        assertTrue(c.invalidated(at,host,44,34,c.target));
+    }
 }

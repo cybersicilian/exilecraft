@@ -251,7 +251,9 @@ final class ServiceRack {
         if (port!=null) RackPlate.arrow(ink,84,30,14,0,CREAM);
         ink.pop();
         var label=title.copy().append(" · ").append(text);
-        var hit=cell(box,label,port==null?null:PortTable.help(port),port==null?null:()->locate.accept(port));
+        var help=port==null?null:PortTable.help(port);
+        if (port!=null && port.sharedHatch()) help=MachineModel.details(data,port,help);
+        var hit=cell(box,label,help,port==null?null:()->locate.accept(port));
         if (port!=null) hit=hit.pointing(port.at());
         if (resource!=null && !resource.item().isEmpty()) hit=hit.withItem(resource.item());
         hits.add(new Hit(box,hit,null,-1));

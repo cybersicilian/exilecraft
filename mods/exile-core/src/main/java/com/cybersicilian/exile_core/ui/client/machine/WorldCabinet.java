@@ -35,6 +35,14 @@ final class WorldCabinet {
 
     static void draw(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
                         Kind state,PlateOperator operator) {
+        drawMount(level,origin,plate,pose,buffers,state,operator,-1,plate);
+    }
+
+    /** -1 is the original cabinet, 0 an island operator, positive indices are passive dials.
+     * Project onto the mounted cell, but drive every moving part from the complete controller
+     * sample. A single enlarged dial still needs the real Hold state and the original gearing. */
+    static void drawMount(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
+                          Kind state,PlateOperator operator,int tileIndex,Plate source) {
         var mc=Minecraft.getInstance();
         if (mc.level!=level || rendering) return;
         var cell=origin.offset(plate.control());
@@ -62,9 +70,11 @@ final class WorldCabinet {
                     light,close,lateral,-eye.y/max(.06,range));
             if (operator!=null) operator.render(ink);
             else {
-                Kind kind=state!=null?state:plate.glance().state();
-                if (range>world.mechanisms()) distant(mc,ink,origin,plate,kind,book);
-                else glance(mc,ink,origin,cell,plate,kind,book);
+                Kind kind=state!=null?state:source.glance().state();
+                if (range>world.mechanisms()) {
+                    var rig=InstrumentAssets.resolve(book,mc,origin,source.glance().title());
+                    drawDistant(ink,source,kind,book,rig,tileIndex);
+                } else glance(mc,ink,origin,cell,source,kind,book,tileIndex);
             }
             mesh.emit(pose.last(),buffers);
         } finally {
@@ -74,21 +84,24 @@ final class WorldCabinet {
         }
     }
 
-    private static void distant(Minecraft mc,WorldInk ink,BlockPos origin,Plate plate,Kind kind,InstrumentBook book) {
-        var rig=InstrumentAssets.resolve(book,mc,origin,plate.glance().title());
+    static void drawDistant(WorldInk ink,Plate plate,Kind kind,InstrumentBook book,InstrumentBook.Rig rig,int tileIndex) {
         var layout=book.layouts().get(rig.layout());
         ink.mount(book.housing().select(plate.era(),rig.id()));
         ink.style(book.craft().select(plate.era(),rig.id()));
         cabinet(ink,plate.era(),kind,plate.glance().stroke()/255.,false);
         int n=min(MAX_GAUGES,plate.gauges().size());
-        for (int i=0;i<n;i++) {
-            var travel=PlateMotion.gaugePart(layout,i).travel();
-            PanelMeters.distant(ink,distantGauge(n,i),travel,InstrumentResponse.bounded(plate.gauges().get(i).share()));
+        // Extra cells show the process up close. At a distance, repeat the public bank.
+        boolean enlarged=tileIndex>0 && tileIndex<=n;
+        int count=enlarged?1:n;
+        for (int i=0;i<count;i++) {
+            int source=enlarged?tileIndex-1:i;
+            var travel=PlateMotion.gaugePart(layout,source).travel();
+            PanelMeters.distant(ink,distantGauge(count,i),travel,InstrumentResponse.bounded(plate.gauges().get(source).share()));
         }
     }
 
     private static void glance(Minecraft mc,WorldInk ink,BlockPos origin,BlockPos cell,Plate plate,
-                               Kind kind,InstrumentBook book) {
+                               Kind kind,InstrumentBook book,int tileIndex) {
         var level=mc.level;
         if (lastLevel!=System.identityHashCode(level)) {
             nearby.clear();
@@ -101,17 +114,18 @@ final class WorldCabinet {
             name=Component.translatableWithFallback(plate.glance().title(),name.getString());
         var id=name.getContents() instanceof TranslatableContents t?t.getKey():"";
         var rig=InstrumentAssets.resolve(book,mc,origin,id);
-        var motion=nearby.get(origin);
+        var motion=nearby.get(cell);
         long tick=level.getGameTime();
         double now=tick+mc.getTimer().getGameTimeDeltaPartialTick(false);
-        if (motion==null || motion.book!=book || motion.rig!=rig) {
+        if (motion==null || motion.book!=book || motion.rig!=rig || motion.tileIndex!=tileIndex) {
             if (nearby.size()>=96) nearby.remove(nearby.keySet().iterator().next());
-            motion=new PlateMotion(book,rig,plate,now);
-            nearby.put(origin.immutable(),motion);
+            motion=new PlateMotion(book,rig,plate,now,tileIndex);
+            nearby.put(cell.immutable(),motion);
         }
         boolean working=master==null?kind==Kind.WORKING:master.body().moving(master,tick);
         boolean moving=motion.update(plate,kind,working,now,clip-> {
-            if (mc.screen==null && ink.close) PlateOperator.play(level,cell,clip);
+            if (tileIndex<0 && mc.screen==null && ink.close && !PlateOperator.operating(level,origin))
+                PlateOperator.play(level,cell,clip);
         });
         drawGlance(ink,name,plate,kind,motion,moving);
     }
@@ -123,6 +137,17 @@ final class WorldCabinet {
         ink.plane(6);
         ink.text(name,264,32,477,23,CREAM);
         int n=min(MAX_GAUGES,plate.gauges().size());
+        var status=plate.lever()==Lever.HOLD?tr("setting.run.1"):tr("state."+kind.id());
+        if (motion.tileIndex>0) {
+            int i=motion.tileIndex-1;
+            var box=new Area(12,60,504,241);
+            if (i<n) PanelMeters.mounted(ink,box,motion.scale(i,plate.gauges().get(i)),motion.travel(i),motion.needle(i));
+            else engine(ink,motion.rig,box,motion.phase(),moving,(plate.glance().load()&1)!=0,
+                    (plate.glance().load()&2)!=0,PlateMotion.fault(kind));
+            ink.plane(9.55);
+            ink.text(status,288,330,416,24,CREAM);
+            return;
+        }
         boolean hasLever=plate.lever()!=Lever.NONE;
         var plan=motion.book.windows().forRig(motion.rig.id());
         int a=n==0?12:plan.begin(),b=hasLever || n>2?plan.edge()-2:516;
@@ -141,7 +166,6 @@ final class WorldCabinet {
             ink.pop();
         }
         ink.plane(9.55);
-        var status=plate.lever()==Lever.HOLD?tr("setting.run.1"):tr("state."+kind.id());
         ink.text(status,288,330,416,24,CREAM);
     }
 }

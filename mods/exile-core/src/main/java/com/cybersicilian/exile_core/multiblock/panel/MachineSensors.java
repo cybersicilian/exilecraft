@@ -59,14 +59,9 @@ final class MachineSensors {
         }
         var signal=p.settings().stream().filter(a->a.id().equals(MachineSettings.REDSTONE.id())).findFirst();
         if (signal.isPresent()) {
-            int strongest=0;
-            for (var cell:h.signalCells()) {
-                if (level.isLoaded(cell)) strongest=Math.max(strongest,level.getBestNeighborSignal(cell));
-                if (strongest==15) break;
-            }
-            s.add(new Point("signal",strongest,15,0,"",KEY+"signal"));
-            int policy=signal.get().chosen();
-            s.gate("signal",policy==0 || (policy==1)==(strongest>0));
+            var sample=MachineSettings.signal(h);
+            s.add(new Point("signal",sample.strength(),15,0,"",KEY+"signal"));
+            s.add(signalGate(sample,signal.get().chosen()));
         }
         // Prefer a machine's actual working pressure. Environmental pressure is a different, explicitly labelled fallback.
         s.collect();
@@ -77,6 +72,11 @@ final class MachineSensors {
             if (Double.isFinite(value)) s.add(new Point("pressure",value,100,0,KEY+"unit.percent",KEY+"air_pressure"));
         }
         return new SignalTrace.Sample(level.getGameTime(),level.getDayTime(),p.state(),s.signals());
+    }
+
+    static Point signalGate(MachineSettings.Signal input,int mode) {
+        var label=mode!=0 && input.relayOnly()?"exile_core.frame.relay":KEY+"signal";
+        return new Point("gate.signal",input.admits(mode)?1:0,1,1,"",label);
     }
 
     static PanelSignals readings(MachinePanel p) {

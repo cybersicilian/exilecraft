@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Port;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Access;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_core.multiblock.panel.PanelSignals.Point;
@@ -48,5 +53,42 @@ final class SignalTraceTest {
         assertThrows(IllegalArgumentException.class,()->new PanelSignals(List.of(p,p),List.of()));
         assertThrows(IllegalArgumentException.class,()->new Point("tank",Double.NaN,1,0,"",""));
         assertThrows(IllegalArgumentException.class,()->new Point("tank",0,-1,0,"",""));
+    }
+
+    @Test void demandAndLocalStrengthHaveDistinctReadoutsAndOneInterlock() {
+        for (int level=0;level<=15;level++) for (boolean demand:List.of(false,true)) {
+            var signal=new MachineSettings.Signal(level,demand);
+            for (int mode=0;mode<=2;mode++) {
+                boolean active=demand || level>0;
+                boolean accepted=mode==0 || (mode==1 ? active : !active);
+                var gate=MachineSensors.signalGate(signal,mode);
+                assertEquals(accepted,gate.value()>=gate.threshold());
+                assertEquals(accepted,MachineSettings.Signal.accepts(mode,active));
+                assertEquals(level,signal.strength());
+                assertEquals("gate.signal",gate.key());
+                assertEquals(mode!=0 && demand && level==0,"exile_core.frame.relay".equals(gate.label()));
+            }
+        }
+    }
+
+    @Test void fittedHatchesShareOnlyAnUnambiguousMatchingNativeResource() {
+        for (var link:List.of(Link.ITEM_IN,Link.ITEM_OUT,Link.POWER_IN,Link.POWER_OUT,Link.FLUID_IN)) {
+            var cell=BlockPos.ZERO;
+            var nativePort=new Port(link,cell,"store",Access.DIRECT,null);
+            var different=new Port(link,cell.above(),"other",Access.DIRECT,null);
+            var wrongKind=new Port(Link.DIAL,cell.below(),"store",Access.DIRECT,null);
+            var offline=new Port(link,cell,"store",Access.UNLOADED,null);
+            var hatch=new Port(link,cell.north(),"store",Access.FITTED,Direction.NORTH);
+            var next=new Port(link,cell.east(),"store",Access.FITTED,Direction.EAST);
+            var ports=List.of(different,wrongKind,nativePort,hatch,next);
+            assertEquals(2,hatch.resourceIndex(ports));
+            assertEquals(2,next.resourceIndex(ports));
+            assertEquals(2,nativePort.resourceIndex(ports));
+            assertEquals(-1,hatch.resourceIndex(List.of(different,wrongKind,offline,hatch)));
+            assertEquals(-1,hatch.resourceIndex(List.of(nativePort,next)));
+            assertEquals(-1,hatch.resourceIndex(List.of(nativePort,hatch,
+                    new Port(link,cell.west(),"store",Access.DIRECT,null))));
+            assertFalse(new Port(Link.CHUTE,cell,"store",Access.FITTED,Direction.SOUTH).sharedHatch());
+        }
     }
 }

@@ -162,6 +162,10 @@ final class PlateOperator {
             PacketDistributor.sendToServer(new PlateSight.Request(session,command));
     }
 
+    static boolean operating(ClientLevel level,BlockPos origin) {
+        return current!=null && current.level==level && current.origin.equals(origin) && current.desk!=null;
+    }
+
     static void play(ClientLevel level,BlockPos at,InstrumentBook.Clip clip) {
         if (clip.volume()>0)
             BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.parse(clip.sound())).ifPresent(sound ->

@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels.Act;
@@ -79,6 +82,15 @@ public final class PlateSight {
 
     static void forget(UUID id) { viewers.remove(id); }
 
+    // Gauge values and lever position can change while the player holds a control.
+    // Only the identity of the physical mount and its installation invalidate the grip.
+    record Target(BlockPos offset, Direction face, MachinePlates.Mount mount, Object part, long revision) {
+        static Target of(MachinePlates.Plate plate, Object part) {
+            return new Target(plate.control(), plate.face(), plate.mount(), part,
+                    part instanceof FormedPartBlockEntity f ? f.fitRevision() : 0);
+        }
+    }
+
     static final class Cursor {
         int last;
         int asked, touched;
@@ -86,6 +98,7 @@ public final class PlateSight {
         int session;
         MachinePanels.Watch watch;
         Object owner;
+        Target target;
 
         boolean due(int tick, boolean look) {
             if (look && sampled && tick - asked < PERIOD - 1) return false;
@@ -93,6 +106,23 @@ public final class PlateSight {
             if (look) { sampled = true; asked = tick; }
             else { operated = true; touched = tick; }
             return true;
+        }
+
+        boolean matches(GlobalPos at, Object owner, int id, int now, Target next) {
+            return matches(at, owner, id, now) && next != null && next.equals(target);
+        }
+
+        /** A heartbeat may keep one grip alive. It cannot transfer it to another fitting. */
+        boolean invalidated(GlobalPos at, Object owner, int id, int now, Target next) {
+            return session == id && !matches(at, owner, id, now, next);
+        }
+
+        void release(ServerPlayer player) {
+            if (watch == null) return;
+            ToClient.send(player, new Frame(session, new Show(new PanelBands(new byte[PanelBands.COUNT][]), false)));
+            watch = null;
+            owner = null;
+            target = null;
         }
 
         boolean matches(GlobalPos at, Object owner, int id, int now) {
@@ -107,16 +137,24 @@ public final class PlateSight {
         };
     }
 
-    /** Match the actual mount, not just an arbitrary position supplied by the client. */
-    static boolean aimed(ServerPlayer p, BlockPos origin, MachinePlates.Plate plate) {
-        var cell = origin.offset(plate.control());
-        if (!p.serverLevel().isLoaded(cell) || !p.canInteractWithBlock(cell, .25)
-                || !p.serverLevel().mayInteract(p, cell) || !p.serverLevel().mayInteract(p, origin)) return false;
+    /** Resolve the server's ray first. No client-supplied extension position or gauge index. */
+    static Target aimed(ServerPlayer p, BlockPos origin, MachinePlates.Plate base) {
+        var level = p.serverLevel();
         var hit = p.pick(p.blockInteractionRange() + .25, 1, false);
-        if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK
-                || !cell.equals(block.getBlockPos()) || block.getDirection() != plate.face()) return false;
+        if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK) return null;
+        var cell = block.getBlockPos();
+        if (!level.isLoaded(cell) || !p.canInteractWithBlock(cell, .25)
+                || !level.mayInteract(p, cell) || !level.mayInteract(p, origin)) return null;
+        var plate = base;
+        var offset = cell.subtract(origin);
+        if (!base.control().equals(offset)) {
+            if (!(level.getBlockEntity(origin) instanceof FormedMasterBlockEntity master)
+                    || !master.frameOffsets().contains(offset)) return null;
+            plate = PanelWall.operator(PanelWall.tiles(master), base, offset);
+        }
+        if (plate == null || block.getDirection() != plate.face()) return null;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
-        return plate.aimedAtCabinet(eye, p.getLookAngle());
+        return plate.aimedAtCabinet(eye, p.getLookAngle()) ? Target.of(plate, level.getBlockEntity(cell)) : null;
     }
 
     private static void handle(ServerPlayer p, Request request) {
@@ -130,26 +168,28 @@ public final class PlateSight {
         int now = level.getServer().getTickCount();
         var cursor = viewers.computeIfAbsent(p.getUUID(), ignored -> new Cursor());
         if (!cursor.due(now, look)) return;
-        if (!level.isLoaded(pos) || !MachinePanels.inReach(p, pos)) return;
-        var plate = MachinePlates.at(level, pos);
-        if (plate.isEmpty() || !aimed(p, pos, plate.get())) {
-            if (cursor.session == id && cursor.watch != null) {
-                ToClient.send(p, new Frame(id, new Show(new PanelBands(new byte[PanelBands.COUNT][]), false)));
-                cursor.watch = null;
-                cursor.owner = null;
-            }
+        if (!level.isLoaded(pos) || !MachinePanels.inReach(p, pos)) {
+            if (cursor.session == id) cursor.release(p);
             return;
         }
+        var plate = MachinePlates.at(level, pos);
+        var target = plate.isEmpty() ? null : aimed(p, pos, plate.get());
         var at = GlobalPos.of(level.dimension(), pos);
         var be = level.getBlockEntity(pos);
         Object owner = be != null ? be : level.getChunkAt(pos);
-        boolean fresh = !cursor.matches(at, owner, id, now);
+        if (cursor.invalidated(at, owner, id, now, target)) {
+            cursor.release(p);
+            return;
+        }
+        if (target == null) return;
+        boolean fresh = cursor.session != id;
         if (fresh && !look) return;
         var host = MachinePanels.host(level, pos).filter(h -> h.controllerPos().equals(pos)).orElse(null);
         if (host == null) return;
         if (fresh) {
             cursor.watch = new MachinePanels.Watch(at);
             cursor.owner = owner;
+            cursor.target = target;
             cursor.session = id;
         }
         cursor.last = now;

@@ -201,7 +201,7 @@ final class MachineModel {
     }
 
     static Component details(MachinePanel panel,MachinePanel.Port port,Component help) {
-        int index=panel.ports().indexOf(port);
+        int index=port.resourceIndex(panel.ports());
         if (index<0) return help;
         var result=Component.empty();
         int n=0;

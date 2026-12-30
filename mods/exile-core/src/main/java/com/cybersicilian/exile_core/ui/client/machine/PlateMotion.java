@@ -16,6 +16,7 @@ import java.util.function.Consumer;
 final class PlateMotion {
     final Rig rig;
     final InstrumentBook book;
+    final int tileIndex;
     private final Material body;
     private final Layout layout;
     private final InstrumentResponse[] needles=new InstrumentResponse[MachinePlates.MAX_GAUGES];
@@ -32,6 +33,11 @@ final class PlateMotion {
     private double corrected;
 
     PlateMotion(InstrumentBook book,Rig rig,Plate plate,double now) {
+        this(book,rig,plate,now,0);
+    }
+
+    PlateMotion(InstrumentBook book,Rig rig,Plate plate,double now,int tileIndex) {
+        this.tileIndex=tileIndex;
         this.book=book;
         this.rig=rig;
         layout=book.layouts().get(rig.layout());
@@ -61,7 +67,8 @@ final class PlateMotion {
         return scales[i];
     }
 
-    Travel travel(int i) { return gaugePart(layout,i).travel(); }
+    private Part part(int i) { return gaugePart(layout,i); }
+    Travel travel(int i) { return part(i).travel(); }
     double needle(int i) { return bounded(needles[i].x); }
     double progress() { return bounded(progress.x); }
     double lever() { return bounded(lever.x); }
@@ -80,7 +87,7 @@ final class PlateMotion {
         if (moving && !wasMoving) started=now;
         for (int i=0;i<min(needles.length,plate.gauges().size());i++) {
             double v=bounded(plate.gauges().get(i).share());
-            if (needles[i]==null) needles[i]=response(gaugePart(layout,i),v);
+            if (needles[i]==null) needles[i]=response(part(i),v);
             needles[i].to(v);
             needles[i].advance(dt);
         }

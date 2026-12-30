@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
@@ -34,9 +35,12 @@ public final class MachinePlate {
         Optional<MachinePlates.Plate> found = MachinePlates.of(be.data());
         if (found.isEmpty() || be.getLevel()==null) return;
         draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers, be.body().state());
-        for (var tile:com.cybersicilian.exile_core.multiblock.panel.PanelWall.extensions(be,found.get())) {
-            if (seen(be.getBlockPos(),tile))
-                WorldCabinet.draw(be.getLevel(),be.getBlockPos(),tile,pose,buffers,be.body().state(),null);
+        for (var tile : PanelWall.tiles(be)) {
+            var plate = tile.mount(found.get());
+            if (!seen(be.getBlockPos(),plate)) continue;
+            var operator = tile.operator() ? PlateOperator.target(Minecraft.getInstance(),be.getBlockPos(),plate) : null;
+            WorldCabinet.drawMount(be.getLevel(),be.getBlockPos(),plate,pose,buffers,
+                    be.body().state(),operator,tile.index(),found.get());
         }
     }
 

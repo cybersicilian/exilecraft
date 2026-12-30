@@ -191,6 +191,28 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
     /** An actual connection, or a socket for a fitting. The wire carries no arbitrary block or command. */
     public record Port(Link link, BlockPos at, String part, Access access, @Nullable Direction face) {
         public Port(Link link, BlockPos at) { this(link, at, "", Access.DIRECT, null); }
+
+        /** An alternate hatch shares a native channel. Never borrow a reading from a
+         * different part, direction or ambiguous store. Only the hatch location changes. */
+        public boolean sharedHatch() {
+            return access==Access.FITTED && face!=null && !part.isBlank() && switch (link) {
+                case ITEM_IN, ITEM_OUT, POWER_IN, POWER_OUT, FLUID_IN -> true;
+                default -> false;
+            };
+        }
+
+        public int resourceIndex(List<Port> ports) {
+            int own=ports.indexOf(this);
+            if (own<0 || !sharedHatch()) return own;
+            int source=-1;
+            for (int i=0;i<ports.size();i++) {
+                var p=ports.get(i);
+                if (p.access()!=Access.DIRECT || p.link()!=link || !part.equals(p.part())) continue;
+                if (source>=0) return -1;
+                source=i;
+            }
+            return source;
+        }
     }
 
     /** Direct states describe an endpoint, never a guess about an adjacent cable's inventory. */

@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
+import java.util.ArrayList;
+import java.util.List;
 import com.cybersicilian.exile.rules.units.EnergyUnits;
 import com.cybersicilian.exile.rules.wiring.ChargeSignal;
 import net.minecraft.core.BlockPos;
@@ -39,5 +43,41 @@ public final class FrameTelemetry {
         var m=FormedParts.loadedMaster(level,pos).orElse(null);
         return m!=null && FrameSocket.allows(m,pos,FrameSocket.Role.RELAY,
                 part.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
+    }
+
+    /** Fitted hatches are alternate routes to existing stores. Use the capability's own
+     * resolver and mask. Reading the panel never simulates a transfer or consumes a lane. */
+    public static List<MachinePanel.Port> connections(FormedMasterBlockEntity master) {
+        var level=master.level();
+        if (master.frameOffsets().isEmpty() || level==null || level.isClientSide) return List.of();
+        var ports=new ArrayList<MachinePanel.Port>();
+        for (var offset:master.frameOffsets()) {
+            var at=master.controllerPos().offset(offset);
+            if (!level.isLoaded(at)) continue;
+            var state=level.getBlockState(at);
+            if (!(state.getBlock() instanceof FrameSocket)) continue;
+            var role=state.getValue(FrameSocket.ROLE);
+            var link=switch (role) {
+                case INPUT -> Link.ITEM_IN;
+                case OUTPUT -> Link.ITEM_OUT;
+                case FLUID -> Link.FLUID_IN;
+                case RECEIVER -> Link.POWER_IN;
+                case GENERATOR -> Link.POWER_OUT;
+                default -> null;
+            };
+            if (link==null) continue;
+            var face=state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            var route=FramePort.resolve(level,at,face,role,role);
+            if (route==null || route.link().master()!=master || !route.open()) continue;
+            boolean bound=switch (role) {
+                case INPUT, OUTPUT -> FormedItemFaces.at(level,route.target())!=null;
+                case RECEIVER, GENERATOR -> FormedEnergyFaces.at(level,route.target())!=null;
+                case FLUID -> FormedFluidFaces.at(level,route.target())!=null;
+                default -> false;
+            };
+            if (bound) ports.add(new MachinePanel.Port(link,at,route.plan().ports().get(role.getSerializedName()),
+                    MachinePanel.Access.FITTED,face));
+        }
+        return List.copyOf(ports);
     }
 }

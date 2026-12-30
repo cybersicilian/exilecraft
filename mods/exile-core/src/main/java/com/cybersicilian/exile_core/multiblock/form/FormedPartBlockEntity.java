@@ -29,7 +29,8 @@ public final class FormedPartBlockEntity extends BlockEntity {
         if (level!=null) level.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());
     }
     private long fitRevision;
-    long fitRevision() { return fitRevision; }
+    /** A grip and a cached handler both expire if a socket is removed and refitted. */
+    public long fitRevision() { return fitRevision; }
     void refitted() { fitRevision++; demand(false); }
 
     @Nullable private FrameRates rates;
