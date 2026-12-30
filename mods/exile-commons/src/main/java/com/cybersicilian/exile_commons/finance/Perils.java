@@ -10,11 +10,17 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET, WRECK;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid) {}
     private boolean lean,mill;
+    private long landed=-7;
+    static final String CARGO="cargo";
+    void manifest(Exchange b,boolean imports,boolean wreck,long cash) {
+        if(imports) landed=b.day;
+        if(wreck) record(b,Cause.WRECK,b.day,cash);
+    }
     // One of each at the local counter. Missing prices are not free food.
     private Map<Long,Long> basket=new TreeMap<>();
     void prices(Exchange b,Map<String,Long> prices) {
@@ -78,10 +84,11 @@ public final class Perils {
     }
     public static boolean record(Exchange b,Cause cause,long day,long lost) {
         Perils r=b.perils;
-        if((cause==Cause.FREIGHT?lost<1:!cause.covered() && cause!=Cause.SACK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
+        if((cause==Cause.FREIGHT?lost<1:!cause.covered() && cause!=Cause.SACK && cause!=Cause.WRECK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
         long before=b.census(),paid=0;
-        if(cause.covered() && lost>0) for(Deal d:List.copyOf(b.deals.values())) {
-            if(d.kind()!=Kind.CALAMITY || !TOWN.equals(d.holder()) || d.opened()>day || d.end()<=day) continue;
+        if((cause.covered() || cause==Cause.WRECK) && lost>0) for(Deal d:List.copyOf(b.deals.values())) {
+            if(d.kind()!=Kind.CALAMITY || !d.asset().equals(cause==Cause.WRECK?CARGO:CASH) ||
+               cause==Cause.WRECK && d.opened()>=day || !TOWN.equals(d.holder()) || d.opened()>day || d.end()<=day) continue;
             paid=min(lost,d.face());
             b.pay(lock(d.id()),TOWN,paid);
             BranchRecord.record(b,d,BranchRecord.Result.CLAIM);
@@ -102,19 +109,24 @@ public final class Perils {
     /** No speculative insurance on someone else's stores. A town buys only if it
      * can still meet debt and keep a cash floor. Compare cap per bead of premium. */
     void insure(Exchange b,int people) {
+        if(landed<=b.day && b.day-landed<7) insure(b,people,CARGO);
+        insure(b,people,CASH);
+    }
+    private void insure(Exchange b,int people,String property) {
         if(people==0 || b.deals.size()>230 || b.cash(TOWN)<=due(b,TOWN)+max(10,people*2L)) return;
-        if(b.deals.values().stream().anyMatch(d->d.kind()==Kind.CALAMITY && d.live() && d.end()>b.day)) return;
+        if(b.deals.values().stream().anyMatch(d->d.kind()==Kind.CALAMITY && property.equals(d.asset()) && d.live() && d.end()>b.day)) return;
         for(Firm f:b.firms.values()) {
             if(f.failed || f.missed>0 || !(f.kind==Trade.HOARD || f.kind==Trade.INSURER && CorporateControl.resident(b,f))) continue;
             long cap=min(24,Banking.liquid(b,f)/2);
-            if(cap<6 || b.deals.size()>=240 || b.deals.values().stream().anyMatch(d->d.kind()==Kind.CALAMITY && f.key().equals(d.writer()))) continue;
+            if(cap<6 || b.deals.size()>=240 || b.deals.values().stream().anyMatch(d->d.kind()==Kind.CALAMITY && property.equals(d.asset()) && f.key().equals(d.writer()))) continue;
             long premium=min(cap/4,ceilDiv(cap,f.kind==Trade.INSURER?8L:6L));
-            offer(b,f.key(),Kind.CALAMITY,CASH,1,cap,premium,7);
+            if(property.equals(CARGO) && active(b.day,Cause.WRECK)) premium=cap/4;
+            offer(b,f.key(),Kind.CALAMITY,property,1,cap,premium,7);
         }
         Deal best=null;
         long budget=(b.cash(TOWN)-due(b,TOWN)-max(10,people*2L))/4;
         for(Deal d:b.deals.values()) {
-            if(d.kind()!=Kind.CALAMITY || d.live() || d.end()-b.day<5 || d.fee()>budget ||
+            if(d.kind()!=Kind.CALAMITY || !property.equals(d.asset()) || d.live() || d.end()-b.day<5 || d.fee()>budget ||
                     d.face()<4*d.fee() || d.writer().equals(TOWN)) continue;
             if(best==null || d.face()*best.fee()>best.face()*d.fee()) best=d;
         }

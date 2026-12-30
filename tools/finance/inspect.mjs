@@ -14,6 +14,21 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.MARINE){
+      const book=p.locator('[name=book]');
+      await book.selectOption('Other');
+      assert((await p.locator("#contracts").innerText()).includes("Marine · cash invoices only"));
+      await book.selectOption('Claims');
+      const loss=p.locator("#claimsList [data-claim]").filter({hasText:"Shipwreck"});
+      assert.equal((await loss.innerText()).split("20 beads").length,3);
+      assert((await loss.innerText()).includes("Port invoices"));
+      assert.equal(await loss.locator("a").count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/marine-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.PROBATE){
       await p.locator('[name=book]').selectOption('Banks');
       const bank=p.locator('#filings details[data-sector="BANK"]');

@@ -229,8 +229,9 @@ final class Contracts {
         long face=d.face();
         String escrow=lock(id);
         boolean goods=kind==Kind.FUTURE||kind==Kind.FORWARD||kind==Kind.SWAP || kind==Kind.WRIT && asset.equals("ore");
-        if(goods) require(b.quotes.containsKey(asset) && !asset.equals(CASH),"No local commodity fixing");
-        else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.WRIT||kind==Kind.CALAMITY||kind==Kind.POLICY||kind==Kind.BOND)
+        if(kind==Kind.CALAMITY) require(asset.equals(CASH)||asset.equals(Perils.CARGO),"Choose stores or cargo");
+        else if(goods) require(b.quotes.containsKey(asset) && !asset.equals(CASH),"No local commodity fixing");
+        else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.WRIT||kind==Kind.POLICY||kind==Kind.BOND)
             require(asset.equals(CASH),"Use beads");
         else b.security(asset);
         switch(kind) {

@@ -112,7 +112,10 @@ public final class TownTrade {
      * the tab rather than paid in coin, and the toll.
      */
     public record Shipment(UUID from, UUID to, String commodity, int units, double received, long paid, long owed,
-                           long toll) {
+                           long toll,boolean sea,boolean wrecked) {
+        public Shipment(UUID from,UUID to,String good,int units,double received,long paid,long owed,long toll) {
+            this(from,to,good,units,received,paid,owed,toll,false,false);
+        }
     }
 
     private TownTrade() {

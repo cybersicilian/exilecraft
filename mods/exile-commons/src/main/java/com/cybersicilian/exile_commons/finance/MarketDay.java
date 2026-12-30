@@ -24,6 +24,17 @@ public final class MarketDay {
         if(sent>0 && received>=0 && received<sent)
             shortfalls.merge(commodity,sent-received,Double::sum);
     }
+    private boolean imports,wreck;
+    private long destroyed;
+    /** Only cash already spent qualifies. Credit remains payable to the seller. */
+    public void invoice(long price,long onTab,boolean lost) {
+        if(price<=0 || onTab<0 || onTab>price) return;
+        imports|=price>onTab;
+        if(lost) {
+            wreck=true;
+            destroyed=min(1_000_000_000_000L,addExact(destroyed,min(price-onTab,1_000_000_000_000L)));
+        }
+    }
     public long treasury;
     public int workshops;
     public boolean local;
@@ -40,6 +51,7 @@ public final class MarketDay {
             b.perils.prices(b,prices);
             b.perils.observe(b,leanCrop,mill);
             b.perils.measure(b,harvest,shortfalls);
+            b.perils.manifest(b,imports,wreck,destroyed);
         }
         var hazards=Underwriting.hazards(b,85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads));
         b.danger=hazards.danger();

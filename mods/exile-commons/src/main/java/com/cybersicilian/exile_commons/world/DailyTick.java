@@ -157,7 +157,7 @@ public final class DailyTick {
             TownHaggle.dawn(town);   // offences whose days are up are forgiven (#2280)
             ensureTownClaim(server, data, town, day);
         }
-        data.stepLinks(server);
+        data.stepLinks(server,day);
         RoadWorks.tend(server, data);
         upkeep(server, data);
         CountingHouse.dawn(server, data, day, crops, TownLinks.lastHaul());

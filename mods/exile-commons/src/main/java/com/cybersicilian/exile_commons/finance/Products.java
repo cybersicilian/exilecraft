@@ -8,7 +8,11 @@ import static com.cybersicilian.exile_commons.finance.Contracts.Kind;
 /** One exhaustive list for drafting and explaining products. No client-supplied owner. */
 public final class Products {
     private Products() {}
-    public record Field(String label,List<String> choices,int initial,int max) {
+    public record Field(String label,List<String> choices,int initial,int max,List<String> captions) {
+        public Field(String label,List<String> choices,int initial,int max) {
+            this(label,choices,initial,max,choices);
+        }
+        public String caption(int n) { return numeric()?value(n):captions.get(n); }
         public boolean numeric() { return max>0; }
         public String value(int n) { return numeric()?String.valueOf(n):choices.get(n); }
     }
@@ -38,7 +42,7 @@ public final class Products {
             case LOAN,MORTGAGE -> "Lock shares. Miss repayment and the lender takes the pledge. A mortgage requires shop or factory stock.";
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
             case POLICY -> "First loss only. At 25% of cap or more, cover armed levies and empty tombs. Sign before departure and file before expiry. Empty tombs pay at most the lost net bounty.";
-            case CALAMITY -> "Lock seven days of town cover. Flood, wildfire or tornado only. Premium up to one quarter.";
+            case CALAMITY -> "Town Stores covers flood, wildfire and tornado. Sea Cargo covers cash invoices from next dawn. Only the town buys. Lock the cap for seven days.";
             case WRIT -> "Beads require proof from the restless dead. Family claims take a third. Read the threshold and story before recovery to seek a hearing. Ore buys three fresh units.";
             case FUTURE -> "Seller locks goods. Buyer posts a quarter plus fee. Miss margin or final payment and cover is at risk.";
             case FORWARD -> "Lock goods against full payment. Physical delivery at maturity. Buyer pays fee.";
@@ -62,7 +66,7 @@ public final class Products {
             case SWAP -> "Commodity Swap";
             case CREDIT -> "Letter of Credit";
             case SAVINGS -> "Term Deposit";
-            case CALAMITY -> "Insure Town Stores";
+            case CALAMITY -> "Insure Stores or Cargo";
             case WRIT -> "Expedition Writ";
         };
     }
@@ -79,6 +83,7 @@ public final class Products {
                     .filter(a->k!=Kind.CONVERTIBLE || a.substring(1).equals(""+s.account())).toList();
                 fields.add(new Field("Security",keys,Math.max(0,keys.indexOf(security)),0));
             }
+            case CALAMITY -> fields.add(new Field("Cover",List.of("beads","cargo"),0,0,List.of("Town Stores","Sea Cargo")));
             case WRIT -> fields.add(select("Writ",s.quotes().containsKey("ore")?List.of("beads","ore"):List.of("beads")));
             default -> fields.add(select("Currency",List.of("beads")));
         }
@@ -87,7 +92,7 @@ public final class Products {
             default -> false;
         };
         fields.add(amount("Units",1,k==Kind.WRIT || k==Kind.CALAMITY?1:1_000_000));
-        fields.add(amount(debt?"Principal Each":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
+        fields.add(amount(debt?"Principal Each":k==Kind.CALAMITY?"Claim Cap":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
         fields.add(amount(debt?"Total Interest":"Total Premium",1));
         fields.add(k==Kind.CALAMITY?select("Days",List.of("7")):amount("Days",7,120));
         if(k==Kind.MORTGAGE || k==Kind.LOAN) fields.add(select("Repayment",List.of("Maturity","Daily")));

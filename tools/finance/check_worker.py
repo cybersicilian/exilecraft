@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,23 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if marine:
+            report["day"]=5
+            register=dict(town,filings=marine)
+            e=project(dict(day=5,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==1 and put(entries)==204 and "hidden" not in json.dumps(e)
+            issuer=entries[0]
+            accident=issuer["incidents"][-1]
+            assert accident==dict(cause="WRECK",day=5,lost=20,paid=20)
+            for bad in (dict(incidents=[accident|dict(paid=21)]),dict(incidents=[accident|dict(origin="hidden")]),
+                        dict(incidents=[accident|dict(cause="FREIGHT")]),dict(terms=[["CALAMITY","ore",1,8,1,8,False]])):
+                assert "finance" not in project(dict(day=5,towns=[dict(town,filings=[marine[0]|bad])]),report,{})
+                assert put([issuer|bad])==400
+            assert put(entries)==204
+            print("PASS marine terms, cash loss and indemnity, hidden origin, overclaim and false freight cover rejected",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,MARINE="1"))
         if probate:
             report["day"]=1
             register=dict(town,filings=probate)
@@ -372,4 +389,5 @@ if __name__ == '__main__':
               next((json.loads(line[6:]) for line in lines if line.startswith("COURT ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("CROWN ")), None),
               next((json.loads(line[8:]) for line in lines if line.startswith("HISTORY ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("PROBATE ")), None))
+              next((json.loads(line[8:]) for line in lines if line.startswith("PROBATE ")), None),
+              next((json.loads(line[7:]) for line in lines if line.startswith("MARINE ")), None))

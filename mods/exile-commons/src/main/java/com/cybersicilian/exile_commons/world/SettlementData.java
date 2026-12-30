@@ -424,7 +424,11 @@ public final class SettlementData extends SavedData {
 
     /** The daily link step (open, plan, build) with explicit server context. */
     void stepLinks(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server) {
-        TownLinks.step(server, this, links);
+        stepLinks(server,-1);
+    }
+
+    void stepLinks(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server,long day) {
+        TownLinks.step(server, this, links,day);
         setDirty();
     }
 

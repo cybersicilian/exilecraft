@@ -329,7 +329,7 @@ public final class TradingScreen extends Screen {
         }
     }
     private Row row(Claim d) {
-        String title=(d.directed()?"◆ Private · ":"")+d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
+        String title=d.kind().equals("CALAMITY")?d.terms():(d.directed()?"◆ Private · ":"")+d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
         if(!d.evidence().isEmpty()) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
         if(d.margin()>0) title="! +"+d.margin()+" "+title;
         if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
@@ -483,7 +483,7 @@ public final class TradingScreen extends Screen {
             boolean editable=f.numeric()?f.max()>1:f.choices().size()>1;
             if(editable) {
                 int slot=buttons.size();
-                String label=f.value(values[i]);
+                String label=f.caption(values[i]);
                 button(x+24,y,w-x-48,label+" ›",f.label()+" · "+label+(f.numeric()?" · Enter Amount":" · Choose"),()->{
                     entryIndex=index; entrySlot=slot; entryPage=page;
                     input=new TicketInput(f,values[index]);
@@ -491,9 +491,9 @@ public final class TradingScreen extends Screen {
                     sheet=Sheet.ENTRY; rebuildWidgets();
                     focus(f.numeric()?1:firstRow+values[index]%TicketInput.rows(h,25));
                 });
-            } else line(x+24,y+5,w-x-48,f.value(values[i]),INK);
+            } else line(x+24,y+5,w-x-48,f.caption(values[i]),INK);
             for(int direction:new int[]{-1,1}) {
-                String hint=f.label()+" · "+f.value(values[i])+(direction<0?" · Decrease":" · Increase");
+                String hint=f.label()+" · "+f.caption(values[i])+(direction<0?" · Decrease":" · Increase");
                 int slot=buttons.size();
                 button(direction<0?x:w-22,y,22,direction<0?"−":"+",hint,()->{
                     int n=values[index];

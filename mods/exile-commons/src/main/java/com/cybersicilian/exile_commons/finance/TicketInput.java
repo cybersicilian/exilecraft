@@ -48,7 +48,7 @@ public final class TicketInput {
         if(code.equals("best")) return "Best Price Across Desks";
         if(field.label().equals("Charter"))
             return code.charAt(0)+code.substring(1).toLowerCase(Locale.ROOT);
-        return code;
+        return field.caption(index);
     }
 
     public static int rows(int height,int y) { return Math.max(1,(height-y-48)/20); }

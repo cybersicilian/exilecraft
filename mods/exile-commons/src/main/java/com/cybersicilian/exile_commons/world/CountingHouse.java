@@ -27,7 +27,7 @@ final class CountingHouse {
     private static final Map<ServerPlayer,Signature> pending=new WeakHashMap<>();
     private static final String PREFIX="/finance ";
     private static String key(UUID id) { return "p"+id; }
-    private static boolean local() {
+    static boolean local() {
         // Annal restores visible balances from this save. A hosted delta mirror never owns them.
         return SimSetup.target().isEmpty() && !EconomyLink.financeBusy();
     }
@@ -343,8 +343,10 @@ final class CountingHouse {
                 m.local=owned;
                 m.crownSeat=owned && TownTrade.law().crownSeat(s.id);
                 m.harvest=crops.getOrDefault(s.id,Map.of());
-                for(var load:arrivals.getOrDefault(s.id,List.of()))
+                for(var load:arrivals.getOrDefault(s.id,List.of())) {
                     m.freight(load.commodity(),load.units(),load.received());
+                    if(load.sea()) m.invoice(load.paid(),load.owed(),load.wrecked());
+                }
                 m.leanCrop=s.yieldOf(DailyTick.goods,"produce")<0.75;
                 m.mill=s.features.contains("mill");
                 m.workshops=s.rooms.getOrDefault(com.cybersicilian.exile_commons.room.RoomType.WORKSHOP,0);

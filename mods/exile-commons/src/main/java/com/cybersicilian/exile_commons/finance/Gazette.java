@@ -77,6 +77,7 @@ final class Gazette {
                 case BASKET -> "Market board · Grain, produce and a meal cost at least 25% more together than a week ago. Smaller loans through day "+(e.day()+2)+". Tithe: Bread has outbid the smith.";
                 case GRAIN -> "Weighhouse · Grain fell by at least half since yesterday. Expedition quartermasters are buying ahead. Tithe suggests smaller heroes.";
                 case CROP -> "Weighhouse · Produce fell by at least half since yesterday. The quartermaster has begun buying tomorrow’s supper.";
+                case WRECK -> "Shipwreck · convoy "+e.day()+" · "+e.lost()+" beads spent, "+e.paid()+" covered. The manifest floated. The merchandise declined.";
                 case FREIGHT -> "Freight receipts · "+e.lost()+" whole units short. Unsecured trader credit tightened for seven days. The policy covers the warehouse, not its ambitions.";
                 case MILL -> "Survey · Mill recorded. One extra processing slot needs an extra lot, wage and toll.";
                 case LEAN -> "Crop calendar · Lean season. Check the local produce book before promising meals.";

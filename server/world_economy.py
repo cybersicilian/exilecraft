@@ -180,8 +180,8 @@ def filings(town, day, goods):
         return (isinstance(kind, str) and kind in DEEDS and isinstance(asset, str)
                 and (kind != 'WRIT' or (asset in ('beads','ore') and units == 1 and price(fee) and price(strike)
                                         and strike >= 8 and fee*4 <= strike))
-                and (kind != 'CALAMITY' or (asset == 'beads' and units == 1 and price(fee) and price(strike) and fee*4 <= strike))
-                and (asset == 'beads' or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
+                and (kind != 'CALAMITY' or (asset in ('beads','cargo') and units == 1 and price(fee) and price(strike) and fee*4 <= strike))
+                and (asset == 'beads' or (kind=='CALAMITY' and asset=='cargo') or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
 
@@ -247,7 +247,7 @@ def filings(town, day, goods):
         cause, lost, paid = a['cause'], a['lost'], a['paid']
         if not (count(a['day'],day) and count(lost) and count(paid,min(10**6,lost))):
             return False
-        if cause in ('FLOOD','TORNADO','WILDFIRE'):
+        if cause in ('FLOOD','TORNADO','WILDFIRE','WRECK'):
             return True
         if cause == 'FREIGHT':
             return paid == 0 and lost > 0

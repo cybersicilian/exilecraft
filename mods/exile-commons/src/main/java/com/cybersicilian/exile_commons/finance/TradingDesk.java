@@ -20,6 +20,7 @@ public final class TradingDesk {
             return new OptionPayoff(kind.equals("CALL"),writer,units,strike,premium);
         }
         public String action() {
+            if(kind.equals("CALAMITY") && !writer) return "";
             if(!live && counter>0) return writer?"Agree":"Retract";
             if(!live) return writer?"Close":option()?"Buy":"Take";
             if(!holder && !writer) return "Purchase";
@@ -39,6 +40,7 @@ public final class TradingDesk {
         }
         public String terms() {
             String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
+            if(kind.equals("CALAMITY")) terms=(asset.equals("cargo")?"Sea Cargo · cash invoices":"Town Stores · units lost")+" up to "+strike+" · day "+end;
             if(kind.equals("WRIT") && asset.equals("ore")) terms="Ore Writ · 3 fresh ore · bounty "+strike+" · day "+end;
             if(prepaid>0) terms+=" · principal paid "+prepaid+" · still due "+(units*strike+premium-prepaid);
             if(!evidence.isEmpty()) terms+=" · "+evidence;
@@ -170,7 +172,7 @@ public final class TradingDesk {
                 var c=claim(a[0].equals("offer")?after:before,d,who);
                 note=c.terms()+(c.option()?"":"\n"+Products.risk(c.kind())+
                     (a[0].equals("take") || a[0].equals("offer")?" "+note:""));
-                impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
+                if(d.kind()!=Contracts.Kind.CALAMITY) impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
                 if(a[0].equals("offer") && !d.debt()) note+=" Premium arrives only if taken.";
                 if(c.option() && !a[0].equals("close")) note+="\n"+c.payoff().summary();
                 if(d.debt()) note+=" Total due "+d.balance()+" by day "+d.end()+".";

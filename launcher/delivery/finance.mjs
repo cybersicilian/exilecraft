@@ -154,7 +154,7 @@ export function validFinance(e,{list,row,integer}){
            (live?ask<Math.floor(size*price*(e.day-paid)/(end-paid)):ask!==0)))return false;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
-        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||asset==="beads"&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
+        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||["beads","cargo"].includes(asset)&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||kind==="CALAMITY"&&asset==="cargo"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
           e.markets[f.market].quotes.some(q=>q[0]===asset))&&[size,price,fee].every(n=>integer(n,1,1e6))&&
           integer(end,e.day+1,e.day+120)&&typeof live==="boolean";
       });
@@ -262,7 +262,7 @@ function instruments(filings,markets){
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
     for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
       const rate=kind==="POLICY"?`<small>${rider(n*price,fee)}</small>`:kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
-        "<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?"<small>Storm and fire cover · town stores</small>":group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
+        "<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?(asset==="cargo"?"<small>Marine · cash invoices only</small>":"<small>Storm and fire cover · town stores</small>"):group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
       const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
       output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
@@ -339,7 +339,7 @@ function filterFilings(form,term){
     document.querySelector("#count").textContent=count+(count===1?" project":" projects");
   }
   if(group==="Claims"){
-    document.querySelector("#hint").textContent="Four recent local reports per market. Stores cover pays one bead per lost unit up to the cap. A dash marks a report without a store loss.";
+    document.querySelector("#hint").textContent="Four recent reports per market. Stores cover pays one bead per unit. Marine cover pays cash invoices. Both stop at the signed cap.";
     none.textContent="No local reports for these markets.";
     document.querySelector("#count").textContent=count+(count===1?" report":" reports");
   }
@@ -385,6 +385,7 @@ const risks={
   BASKET:["Food Price Surge","Market board","A basket of grain, produce and a prepared meal costs at least 25% more than a week ago. Banks cut new loan limits for three days. “Bread has outbid the smith.”"],
   GRAIN:["Grain Shortfall","Weighhouse","Recorded output fell by at least half in a day. Expedition crews can buy ahead. “Or hire smaller heroes.”"],
   CROP:["Produce Shortfall","Weighhouse","Recorded output fell by at least half in a day. Shops can hedge their costs."],
+  WRECK:["Shipwreck","Port invoices","Cash invoices only. “The manifest floated. The merchandise declined.”"],
   FREIGHT:["Cargo Shortfall","Delivery receipts","Banks halve the capital they count for unsecured trader loans for seven days."],
   MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]
 };
@@ -392,23 +393,23 @@ function validLoss(a,day,row,integer){
   if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
      !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
   if(a.cause==="FREIGHT")return a.lost>0&&a.paid===0;
-  return ["FLOOD","WILDFIRE","TORNADO"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
+  return ["FLOOD","WILDFIRE","TORNADO","WRECK"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
 }
 function claimsTable(filings,markets){
   const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
   items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
   return `<div id="claimsList" role="table" aria-label="Risks and Claims" hidden>
-    <div role="row" class="project headers">${["Event / Market","Day","Source","Units Lost","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    <div role="row" class="project headers">${["Event / Market","Day","Source","Loss","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${items.map(({day,market,cause,lost,paid})=>{
       const [label,office,note]=risks[cause];
-      const freight=cause==="FREIGHT",excluded=cause==="SACK"||freight,source=office||"Relief ledger";
+      const marine=cause==="WRECK",freight=cause==="FREIGHT",excluded=cause==="SACK"||freight,source=office||"Relief ledger";
       const status=note||(excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed");
       return `<div class="project" role="row" data-claim="1" data-market="${market}">
        <span role="cell"><b>${label}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
        <span role="cell"><i>Day</i>${fmt(day)}</span>
        <span role="cell"><i>Source</i>${source}</span>
-       <span role="cell"><i>Units Lost</i>${office&&!freight?"—":fmt(lost)+" units"}</span>
-       <span role="cell"><i>Paid</i>${office&&!freight?"—":excluded?"Excluded":fmt(paid)+" beads"}</span>
+       <span role="cell"><i>Loss</i>${marine?fmt(lost)+" beads":office&&!freight?"—":fmt(lost)+" units"}</span>
+       <span role="cell"><i>Paid</i>${marine?fmt(paid)+" beads":office&&!freight?"—":freight?"Excluded from stores":excluded?"Excluded":fmt(paid)+" beads"}</span>
       </div>`;
     }).join("")}</div>`;
 }
@@ -582,6 +583,6 @@ export function financePanel(e,rows){
     ${claimsTable(filings,markets)}
     ${comparison(filings,markets,e.day)}
     <p id="noFilings" class="blank" hidden data-message="${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}">${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
-    <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
+    <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to 28 trading days, seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
   </section>`;
 }
