@@ -82,11 +82,21 @@ public final class TrickPerks {
     }
 
     private static void onTouch(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
-                || !e.getItemStack().isEmpty() || !(e.getTarget() instanceof Animal a) || !NicheActs.real(p) || !ExileSkills.has(p, GENTLE)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
+                || !p.isShiftKeyDown() || !e.getItemStack().isEmpty() || !(e.getTarget() instanceof Animal a)
+                || !NicheActs.real(p) || !ExileSkills.has(p,GENTLE) || !StockHandling.free(p,a)) return;
         Lead was = LED_BY.get(a);
-        if (was != null && was.by() == p) LED_BY.remove(a);
-        else LED_BY.put(a, new Lead(p, p.level().getGameTime() + LED));
+        if (was != null && was.by() != p) return;
+        if (was == null) {
+            LED_BY.values().removeIf(old -> old.by() == p);
+            LED_BY.put(a,new Lead(p,p.level().getGameTime()+LED));
+        }
+        else {
+            LED_BY.remove(a);
+            a.getNavigation().stop();
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
 
     private static void onServerTick(ServerTickEvent.Post e) {
@@ -100,7 +110,7 @@ public final class TrickPerks {
                 continue;
             }
             double d = a.distanceToSqr(by);
-            if (d > 24 * 24) a.teleportTo(by.getX(), by.getY(), by.getZ());
+            if (d > 24 * 24 || !StockHandling.free(by,a) || !ExileSkills.has(by,GENTLE)) it.remove();
             else if (d > 9) a.getNavigation().moveTo(by, 1.2);
         }
     }

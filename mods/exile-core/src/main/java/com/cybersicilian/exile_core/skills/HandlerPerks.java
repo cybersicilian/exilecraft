@@ -23,7 +23,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,7 +40,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       air: every animal near that eats that feed comes to you.</li>
  *   <li><b>Knee Halter</b> ({@code husbandry.knee_halter}): cord on an animal ties it where it stands ({@link Tether});
  *       crouch with an empty hand on it to untie and have the cord back.</li>
- *   <li><b>Check the Teeth</b> ({@code husbandry.check_the_teeth}): crouch and use an empty hand on a calm animal: a dial
+ *   <li><b>Check the Teeth</b> ({@code husbandry.check_the_teeth}): inspect a calm animal with the action picker for a dial
  *       for how far grown a young one is, or how ready a grown one is to breed again.</li>
  *   <li><b>Laying On</b> ({@code warding.laying_on}): touch an ally with empty hands and stay still together while they
  *       mend slowly.</li>
@@ -109,7 +108,7 @@ public final class HandlerPerks {
     private static boolean feedBucket(ServerPlayer p, ItemStack feed) {
         int come = 0;
         for (Animal a : p.serverLevel().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(FEED_REACH),
-                m -> m.isAlive() && m.isFood(feed) && !m.isLeashed())) {
+                m -> StockHandling.free(p,m) && m.isFood(feed))) {
             a.getNavigation().moveTo(p, 1.2);
             come++;
         }
@@ -138,21 +137,18 @@ public final class HandlerPerks {
         ItemStack held = p.getMainHandItem();
         boolean done = false;
         if (target instanceof Animal a && !a.isVehicle()) {
-            if (held.is(HandVerbPerks.CORDAGE) && ExileSkills.has(p, KNEE_HALTER) && Tether.pin(a, HALTER)) {
+            if (held.is(HandVerbPerks.CORDAGE) && ExileSkills.has(p, KNEE_HALTER) && StockHandling.free(p,a) && Tether.pin(a, HALTER)) {
                 a.getPersistentData().putString(HALTER_CORD, BuiltInRegistries.ITEM.getKey(held.getItem()).toString());
                 if (!p.getAbilities().instabuild) held.shrink(1);
                 p.serverLevel().playSound(null, a.blockPosition(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.NEUTRAL, 0.7f, 1.0f);
                 ExileXp.awardFirst(p, Skill.named("husbandry"), 3.0, "knee_halter");
                 done = true;
-            } else if (held.isEmpty() && p.isSecondaryUseActive() && Tether.free(a, HALTER)) {
+            } else if (held.isEmpty() && p.isSecondaryUseActive() && StockHandling.mayHandle(p,a) && Tether.free(a, HALTER)) {
                 String cord = a.getPersistentData().getString(HALTER_CORD);
                 a.getPersistentData().remove(HALTER_CORD);
                 Item back = cord.isEmpty() ? Items.STRING : BuiltInRegistries.ITEM.get(ResourceLocation.parse(cord));
                 give(p, new ItemStack(back == Items.AIR ? Items.STRING : back));
                 p.serverLevel().playSound(null, a.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.NEUTRAL, 0.7f, 1.0f);
-                done = true;
-            } else if (held.isEmpty() && p.isSecondaryUseActive() && !(a instanceof AbstractHorse) && ExileSkills.has(p, CHECK_THE_TEETH)) {
-                checkTeeth(p, a);
                 done = true;
             }
         } else if (target instanceof ServerPlayer ally && held.isEmpty() && ExileSkills.has(p, LAYING_ON)) {
@@ -165,10 +161,13 @@ public final class HandlerPerks {
     }
 
     /** Check the Teeth: a growth dial for the young, a readiness dial for the grown. */
-    private static void checkTeeth(ServerPlayer p, Animal a) {
+    static void checkTeeth(ServerPlayer p, Animal a) {
         int age = a.getAge();
         double share = age < 0 ? 1.0 + age / (double) GROWING : age == 0 ? 1.0 : 1.0 - age / (double) BREED_REST;
         Cue.glance(p, a.getEyePosition(), a.isBaby() ? Cue.Gauge.PROGRESS : Cue.Gauge.LIFE, Math.max(0, Math.min(1, share)));
+        String timing = age == 0 ? "Adult · no breeding cooldown"
+                : (age < 0 ? "Adult in " : "Breeding rest · ") + (Math.abs(age)+19)/20 + " s";
+        Cue.overheard(p,a,net.minecraft.network.chat.Component.literal(timing));
         ExileXp.awardFirst(p, Skill.named("husbandry"), 2.0, "check_the_teeth:" + BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()));
     }
 

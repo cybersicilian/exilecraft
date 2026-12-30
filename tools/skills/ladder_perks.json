@@ -413,7 +413,7 @@
   },
   "husbandry": {
     "herder": [
-      {"id": "feed_bucket", "name": "Feed Bucket", "text": "rattle a bucket of feed and your animals come to you from across the field"},
+      {"id": "feed_bucket", "name": "Feed Bucket", "text": "call loose animals that eat your chosen feed from across a field"},
       {"id": "knee_halter", "name": "Knee Halter", "text": "tie an animal's foreleg to its halter with cord and it grazes where it stands and does not wander"},
       "gentle_touch", "milking_parlour", "rotational_grazing", "training", "drover"
     ],
@@ -423,8 +423,8 @@
       "smoker", "swarm_calling", "hive_reading", "pollination_routes", "true_queen"
     ],
     "stockbreeder": [
-      {"id": "check_the_teeth", "name": "Check the Teeth", "text": "look in an animal's mouth to read its age and how many breeding years it has left"},
-      {"id": "ear_notch", "name": "Ear Notch", "text": "notch the ear of your stock: a notched animal shows its line and its owner to anyone who looks"},
+      {"id": "check_the_teeth", "name": "Check the Teeth", "text": "inspect livestock for time to maturity or remaining breeding rest"},
+      {"id": "ear_notch", "name": "Ear Notch", "text": "mark your stock with a visible keeper and breeding line"},
       "pedigree", "crossbreed", "draft_line", "hardy_line", "wild_blood"
     ]
   },

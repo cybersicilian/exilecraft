@@ -179,6 +179,17 @@ public final class SettlePerksWaveTwoGameTest {
                 "Vein Map should count 2 connected iron ore blocks");
         h.assertTrue(HusbandryPerks.isParlourStation(Blocks.CAULDRON.defaultBlockState()),
                 "Cauldron counts as a Milking Parlour station");
+        h.assertTrue(!HusbandryPerks.isParlourStation(Blocks.HOPPER.defaultBlockState()),
+                "An ordinary storage hopper must not attract livestock");
+        var sire = h.spawn(EntityType.COW,new BlockPos(3,2,3));
+        var dam = h.spawn(EntityType.COW,new BlockPos(4,2,3));
+        var calf = h.spawn(EntityType.COW,new BlockPos(5,2,3));
+        StockHandling.inherit(calf,sire,dam,null);
+        h.assertTrue(!HusbandryPerks.isDraftStock(calf),"Ordinary parents do not train a cart animal");
+        sire.getPersistentData().putBoolean(HusbandryPerks.DRAFT_KEY,true);
+        dam.getPersistentData().putBoolean(HusbandryPerks.DRAFT_KEY,true);
+        StockHandling.inherit(calf,sire,dam,null);
+        h.assertTrue(HusbandryPerks.isDraftStock(calf),"Draft stock breeds true");
 
         // Settle Wave 5: Foraging & Logging completion helpers
         var berry = Blocks.SWEET_BERRY_BUSH.defaultBlockState();

@@ -158,7 +158,7 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.h.is(Items.BOWL), c -> place(c,"seat",1,12000));
         add("hosting.light_in_the_window", "a candle", "Invite visitors at a window.",
                 c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*"), c -> place(c,"window",1,12000));
-        add("husbandry.bait_hive", "honeycomb and empty hive", "Prepare a bait hive for spring.",
+        add("husbandry.bait_hive", "honeycomb and empty hive", "Bait an empty hive with honeycomb for the local spring.",
                 c -> c.edit() && c.h.is(Items.HONEYCOMB) && c.l.getBlockEntity(c.b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty(), c -> place(c,"hive",1,4800000));
         add("hydrology.puddle_clay", "clay", "Line a water channel bank.",
                 c -> c.edit() && c.h.is(Items.CLAY_BALL) && FieldCraft.byWater(c) && c.s.is(BlockTags.DIRT), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
@@ -502,9 +502,12 @@ public final class FieldMarks extends SavedData {
             }
             case "mulch" -> { if(s.getValue(FarmBlock.MOISTURE)<7) l.setBlockAndUpdate(b,s.setValue(FarmBlock.MOISTURE,7)); }
             case "hive" -> {
-                if(WorldCalendar.date(l.getServer()).month()<3 && l.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty()) {
+                if(!(l.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive)
+                        || !hive.isEmpty()) return false;
+                if(com.cybersicilian.exile_core.sky.LocalSeasons.at(l,b).season()==com.cybersicilian.exile.rules.calendar.Season.SPRING) {
                     Bee bee=EntityType.BEE.create(l);
-                    if(bee!=null) { bee.setPos(b.getCenter()); hive.addOccupant(bee); }
+                    if(bee==null) return true;
+                    bee.setPos(b.getCenter()); hive.addOccupant(bee); hive.setChanged();
                     return false;
                 }
             }

@@ -110,13 +110,14 @@ final class FieldAnimals {
                 c -> c.block, QuarrySigns::scat);
         add("hunting.mud_up", "mud", "Coat yourself in mud to mask your scent.",
                 c -> c.block && c.at("mud|muddy_mangrove_roots"), c -> c.buff("mud",24000));
+        StockHandling.register();
         add("husbandry.bee_line", "a bee", "Watch its route home.",
                 c -> c.mob instanceof Bee bee && bee.getHivePos()!=null, c -> {
             var home=((Bee)c.mob).getHivePos(); line(c.p,c.mob.position(),home.getCenter());
             NavigationPerks.lead(c.p,home,600); return true;
         });
-        add("husbandry.ear_notch", "shears", "Notch stock with your name and its line.",
-                c -> stock(c) && c.h.is(Items.SHEARS) && !state(c.mob).contains("brand"), c -> brand(c));
+        add("husbandry.ear_notch", "shears", "Notch your stock. The mark keeps them out of other keepers’ herds.",
+                c -> stock(c) && c.h.is(Items.SHEARS) && !state(c.mob).contains("brand") && allowed(c.p,c.mob.blockPosition()), c -> brand(c));
         add("naturalist.open_hand", "food", "Offer food to nearby animals.",
                 c -> !c.h.isEmpty(), c -> c.buff("feed",200));
         add("naturalist.foster", "a baby animal", "Find an adult of its kind to foster it.",
@@ -198,7 +199,8 @@ final class FieldAnimals {
     }
     static boolean brand(PerkAction c) {
         var d=state(c.mob);
-        String line=d.hasUUID("mother")?d.getUUID("mother").toString().substring(0,6):kind(c.mob);
+        String line=StockHandling.line(c.mob);
+        d.putUUID("keeper",c.p.getUUID());
         d.putString("brand",label(c.p)); c.mob.setCustomName(Component.literal(label(c.p)+" · "+line));
         c.mob.setCustomNameVisible(true); c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND); return true;
     }

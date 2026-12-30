@@ -2320,39 +2320,39 @@
  },
  "husbandry.crossbreed": {
   "needs": "two animals of different breeds",
-  "how": "Breed two animals of different breeds to get a new line."
+  "how": "Pair animals with different lines or expressed traits. Inspect the offspring’s new line with a Breeder’s Loupe."
  },
  "husbandry.draft_line": {
-  "needs": "horses or oxen",
-  "how": "Breed horses and oxen strong enough to pull carts and contraptions."
+  "needs": "a lead and grown draft stock",
+  "how": "Alt + Use · Hitch an adult you bred to a nearby cart or unhitch it. Lead the animal to haul the load."
  },
  "husbandry.drover": {
-  "needs": "a herd",
-  "how": "Drive a herd cross-country to a market or another town."
+  "needs": "wheat or a lead",
+  "how": "Crouch and use wheat or a lead to start or stop a drive. Keep up to twelve animals within 32 blocks."
  },
  "husbandry.gentle_touch": {
-  "needs": "an animal",
-  "how": "Lead animals by hand; right-click one to walk it along without a lead."
+  "needs": "empty hand",
+  "how": "Crouch and use an empty hand on loose stock. Repeat to let go. Stay within 24 blocks."
  },
  "husbandry.hardy_line": {
   "needs": "a line bred in one climate",
-  "how": "Works by itself: a line bred in one climate lives there through winter without a barn."
+  "how": "Breed outdoors in the cold or dry. Compare the offspring’s yield there without shelter or water."
  },
  "husbandry.hive_reading": {
-  "needs": "a hive",
-  "how": "Look at a hive to hear what it lacks: an old queen, the wrong climate, or missing flowers."
+  "needs": "beehive or bee nest",
+  "how": "Crouch and use an empty hand on a hive to check bees, honey, cold, rain and flowers."
  },
  "husbandry.milking_parlour": {
-  "needs": "a dairy animal and a milking machine",
-  "how": "Works by itself: dairy animals line up for a milking machine."
+  "needs": "a parlour post, cauldron or basin",
+  "how": "Alt + Use · Call cows and goats to the open stalls or the side of a basin."
  },
  "husbandry.pedigree": {
-  "needs": "animals you breed",
-  "how": "Works by itself: animals you breed carry a card showing three generations."
+  "needs": "a Breeder’s Loupe",
+  "how": "Use a Breeder’s Loupe on your offspring to read parents, grandparents and great-grandparents."
  },
  "husbandry.pollination_routes": {
   "needs": "hives near you",
-  "how": "Works by itself: bees from hives near you pollinate the crops around their hive."
+  "how": "Plant crops within eight blocks of a hive. Give the bees flowers and an open route home."
  },
  "husbandry.rotational_grazing": {
   "needs": "livestock",
@@ -2363,20 +2363,20 @@
   "how": "Works by itself: bees never turn on you unless you hit one."
  },
  "husbandry.swarm_calling": {
-  "needs": "a hive",
-  "how": "Split a hive into a new colony when you choose."
+  "needs": "empty beehive",
+  "how": "Crouch and use an empty hive on a populated one. The starter colony costs two honey levels."
  },
  "husbandry.training": {
-  "needs": "a dog or a horse and a whistle",
-  "how": "Teach a dog to herd or guard, and a horse to come when whistled."
+  "needs": "a dog and bone or stick, or a horse and stick",
+  "how": "Crouch and use a bone on your dog to guard or a stick to herd. Stand it up to work. Crouch and use a stick in the air to call your horse."
  },
  "husbandry.true_queen": {
-  "needs": "a hive",
-  "how": "Works by itself: a true-breeding queen you keep passes her line on without a drone."
+  "needs": "honey bottle and hive with one bee",
+  "how": "Crouch and use honey on a hive holding a single bee. The new bee lets you split the hive again."
  },
  "husbandry.wild_blood": {
   "needs": "a tame animal and a wild one",
-  "how": "Cross a tame animal with a wild one for a breed with a wild trait."
+  "how": "Breed a named line with an unnamed landrace. Check yield, fertility and hardiness in the offspring."
  },
  "hydrology.both_banks": {
   "needs": "a channel",
@@ -5146,11 +5146,11 @@
  },
  "husbandry.feed_bucket": {
   "needs": "an empty bucket and the feed",
-  "how": "Hold the feed in your other hand and use the empty bucket in the air."
+  "how": "Use an empty bucket with feed in the other hand to call matching animals within 32 blocks."
  },
  "husbandry.knee_halter": {
   "needs": "cord",
-  "how": "Use cord on an animal; crouch and use an empty hand on it to untie."
+  "how": "Tie a loose animal with cord. Crouch and use an empty hand to recover the cord and release it."
  },
  "husbandry.bee_line": {
   "needs": "a bee",
@@ -5158,15 +5158,15 @@
  },
  "husbandry.bait_hive": {
   "needs": "honeycomb and empty hive",
-  "how": "Alt + Use · Prepare a bait hive for spring."
+  "how": "Alt + Use · Bait an empty hive with honeycomb for the local spring."
  },
  "husbandry.check_the_teeth": {
-  "needs": "",
-  "how": "Crouch and use an empty hand on a calm animal's head."
+  "needs": "a calm animal",
+  "how": "Alt + Use · Read growth or the remaining breeding cooldown."
  },
  "husbandry.ear_notch": {
   "needs": "shears",
-  "how": "Alt + Use · Notch stock with your name and its line."
+  "how": "Alt + Use · Notch your stock. The mark keeps them out of other keepers’ herds."
  },
  "naturalist.open_hand": {
   "needs": "food",
