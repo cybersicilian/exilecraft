@@ -57,58 +57,58 @@
         {
           "id": "knock_on_wood",
           "name": "Knock on Wood",
-          "text": "knock on wood after bad luck, and the same mishap cannot strike twice running",
+          "text": "knock on wood to prevent the next repeat of an accident",
           "level": 5,
-          "needs": "bare hand on wood after an accident",
-          "how": "Alt + Use · Ward off a repeat of that accident."
+          "needs": "a bare hand and wood",
+          "how": "Alt + Use · Touch a log or planks after environmental damage. Your next accident is cancelled if it has the same cause."
         },
         {
           "id": "salt_line",
           "name": "Salt Line",
-          "text": "pour salt across a doorway and no cursed thing can be carried over it",
+          "text": "ward a doorway against people carrying cursed gear for one day",
           "level": 10,
-          "needs": "salt",
-          "how": "Alt + Use · Ward a threshold against cursed items."
+          "needs": "salt and a doorway or your own line",
+          "how": "Alt + Use · Salt a door or gate. Carriers of cursed gear turn back when crossing. Use your empty hand to clear your line."
         },
         {
           "id": "bad_luck_charm",
           "name": "Bad Luck Charm",
-          "text": "a foe that hits you may drop its weapon",
+          "text": "take a melee blow with an empty hand to disarm a foe",
           "level": 15,
-          "needs": "",
-          "how": "Works by itself: a foe that hits you may drop its weapon."
+          "needs": "an empty main hand and an armed foe",
+          "how": "Leave your main hand empty as an armed enemy hits you. The weapon drops. Wait thirty seconds before disarming again. Bosses resist."
         },
         {
           "id": "pass_it_on",
           "name": "Pass It On",
-          "text": "hand a cursed item to a friend and its binding lets go of you",
+          "text": "pass a bound piece of armour into a willing party member’s hand",
           "level": 25,
-          "needs": "a cursed item and a friend",
-          "how": "Hand a cursed item to a friend; its binding lets go of you."
+          "needs": "an empty hand, binding gear and a willing ally",
+          "how": "Alt + Use · Aim at a crouching party member with an empty main hand. Pass them one bound piece, boots first."
         },
         {
           "id": "hexed_ground",
           "name": "Hexed Ground",
           "text": "stand still a moment and the block under you is cursed: foes that step on it stumble",
           "level": 40,
-          "needs": "",
-          "how": "Stand still a moment; the block under you is cursed and foes that step on it stumble."
+          "needs": "firm footing",
+          "how": "Stand still for two seconds, then lure enemies over the spot. Within 32 blocks they stumble and weaken. A new hex replaces the old one."
         },
         {
           "id": "mirror_curse",
           "name": "Mirror Curse",
-          "text": "a curse cast on you rebounds on its caster",
+          "text": "turn a harmful effect from another caster back on them",
           "level": 65,
-          "needs": "",
-          "how": "Works by itself: a curse cast on you rebounds on its caster."
+          "needs": "a hostile caster",
+          "how": "Face a foe that applies a harmful effect directly. It receives the effect instead. Environmental effects and friendly casts stay with you."
         },
         {
           "id": "thirteen",
           "name": "Thirteen",
-          "text": "every thirteenth hit you take, the misfortune lands on the attacker instead",
+          "text": "send every thirteenth attack back at the attacker",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: every thirteenth hit you take, the attacker suffers it instead."
+          "needs": "a fight",
+          "how": "After twelve wounds from other creatures, listen for the warning. The next attack rebounds. Thorns and accidents do not count."
         }
       ]
     }

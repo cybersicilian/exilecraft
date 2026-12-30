@@ -115,8 +115,10 @@ public final class FieldMarks extends SavedData {
         add("bushcraft.fire_reflector", "two logs and a lit campfire", "Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days.",
                 c -> c.edit() && CampfireBlock.isLitCampfire(c.s) && c.h.is(ItemTags.LOGS), c -> place(c,"reflect",2,48000));
         AcidWork.init();
-        add("cursed.salt_line", "salt", "Ward a threshold against cursed items.",
-                c -> c.edit() && c.h.is(com.cybersicilian.exile_core.chemistry.SaltLine.SALTS), c -> place(c,"salt",1,24000));
+        SaltThreshold.init();
+        add("cursed.salt_line", "salt and a doorway or your own line", "Salt a door or gate. Carriers of cursed gear turn back when crossing. Use your empty hand to clear your line.",
+                c -> c.edit() && SaltThreshold.door(c.s) && (c.h.is(com.cybersicilian.exile_core.chemistry.SaltLine.SALTS)
+                        || c.h.isEmpty() && SaltThreshold.own(c)), SaltThreshold::use);
         add("farming.mulch", "straw or leaves", "Mulch farmland.",
                 c -> c.edit() && c.s.is(Blocks.FARMLAND) && (c.h.is(ItemTags.LEAVES) || c.hand("wheat|.*straw")), c -> place(c,"mulch",1,72000));
         add("farming.line_tag", "a named tag", "Label a crop and its seed drops.",
@@ -542,12 +544,11 @@ public final class FieldMarks extends SavedData {
                     if(k.equals("seat")) break;
                 }
             }
-            case "trefoil","ground","salt" -> {
-                for(ServerPlayer p:l.players()) if(p.blockPosition().closerThan(b,k.equals("salt")?1.6:5)) {
+            case "salt" -> SaltThreshold.show(l,b,s);
+            case "trefoil","ground" -> {
+                for(ServerPlayer p:l.players()) if(p.blockPosition().closerThan(b,5)) {
                     if(k.equals("trefoil")) sound(p,SoundEvents.UI_BUTTON_CLICK.value(),1.6f);
                     if(k.equals("ground")) start(p,"earth",20);
-                    if(k.equals("salt") && p.getInventory().items.stream().anyMatch(CurseSight::cursed))
-                        push(p,p.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.6));
                 }
             }
             case "chalk","stakes" -> {

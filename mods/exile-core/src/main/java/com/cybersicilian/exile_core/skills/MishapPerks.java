@@ -42,8 +42,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Falling's Spring Heels</b>: land on a bed, hay bale, wool or slime and bounce {@link #SPRING} of the way
  *       back up, unhurt (crouch to land without the bounce).</li>
  *   <li><b>Bomb Squad's Hit the Deck</b>: crouching when a blast goes off halves its knockback and its damage.</li>
- *   <li><b>Cursed's Bad Luck Charm</b>: a creature that strikes you in melee may drop its weapon ({@link #FUMBLE};
- *       never a boss).</li>
+ *   <li><b>Cursed's Bad Luck Charm</b>: take a blow with your main hand free to disarm the attacker. Bosses keep their gear.</li>
  *   <li><b>Getting Ambushed's Back to the Wall</b>: with a solid block at your back, a blow from behind doesn't land.</li>
  *   <li><b>Getting Ambushed's Counter-Ambush</b>: struck from behind, your next melee blow within {@link #COUNTER}
  *       ticks is a critical.</li>
@@ -73,7 +72,7 @@ public final class MishapPerks {
     /** Hit the Deck: what a crouched body still takes of a blast. */
     static final float DECK = 0.5F;
     /** Bad Luck Charm: the chance a hit knocks the weapon from the striker's hand. */
-    static final double FUMBLE = 0.1;
+    private static final int DISARM_GAP = 600;
     /** Back to the Wall: how far behind (in the look's opposite direction) a blow counts as from behind. */
     static final double BEHIND = -0.3;
     /** Counter-Ambush: ticks after a blow from behind that your own blow is a critical. */
@@ -187,15 +186,17 @@ public final class MishapPerks {
         }
         if (from != null && from != p && fromBehind(p, from) && ExileSkills.has(p, COUNTER_AMBUSH))
             ambushed.put(p, p.level().getGameTime());
-        if (source.getEntity() instanceof LivingEntity striker && striker != p && ExileSkills.has(p, THIRTEEN)) {
-            int blows = p.getPersistentData().getInt(BLOWS) + 1;
-            p.getPersistentData().putInt(BLOWS, blows % 13);
-            if (blows % 13 == 0) {
-                striker.hurt(p.damageSources().thorns(p), e.getAmount());
-                p.level().playSound(null, p.blockPosition(), SoundEvents.WITCH_CELEBRATE, SoundSource.PLAYERS, 0.6F, 1.3F);
-                e.setCanceled(true);
-            }
-        }
+        if (e.getAmount()<=0 || e.isCanceled() || !counts(p,source) || PerkAction.state(p).getInt(BLOWS)<12) return;
+        PerkAction.state(p).putInt(BLOWS,0);
+        e.setCanceled(true);
+        source.getEntity().hurt(p.damageSources().thorns(p), e.getAmount());
+        p.level().playSound(null,p.blockPosition(),SoundEvents.WITCH_CELEBRATE,SoundSource.PLAYERS,.6F,1.3F);
+    }
+
+    private static boolean counts(ServerPlayer p,DamageSource source) {
+        return source.getEntity() instanceof LivingEntity striker && striker!=p
+                && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)
+                && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && ExileSkills.has(p,THIRTEEN);
     }
 
     /** Counter-Ambush: a melee blow soon after one from behind is a critical. */
@@ -236,13 +237,23 @@ public final class MishapPerks {
     /** Bad Luck Charm and Clumsiness's Chain of Events. */
     private static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || !NicheActs.real(p)) return;
+        if (counts(p,e.getSource())) {
+            var d=PerkAction.state(p);
+            int blows=Math.min(12,d.getInt(BLOWS)+1);
+            d.putInt(BLOWS,blows);
+            if (blows==12) {
+                PerkAction.sound(p,SoundEvents.WITCH_AMBIENT,1.7f);
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("12 / 13 · Next hit rebounds"),true);
+            }
+        }
         if (isMishap(e.getSource(), p) && ExileSkills.has(p, CHAIN_OF_EVENTS)
                 && !PerkAction.active(p,"chainOfEvents") && chainOfEvents(p) > 0)
             PerkAction.start(p, "chainOfEvents", CHAIN_EVERY);
         if (!(e.getSource().getDirectEntity() instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES)) return;
         ItemStack weapon = m.getMainHandItem();
-        if (weapon.isEmpty() || p.getRandom().nextDouble() >= FUMBLE || !ExileSkills.has(p, BAD_LUCK_CHARM)) return;
-        m.spawnAtLocation(weapon.copy());
+        if (weapon.isEmpty() || !p.getMainHandItem().isEmpty() || !ExileSkills.has(p, BAD_LUCK_CHARM)
+                || !foe(p,m) || PerkAction.active(p,"disarmGap") || m.spawnAtLocation(weapon.copy())==null) return;
+        PerkAction.start(p,"disarmGap",DISARM_GAP);
         m.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         p.level().playSound(null, m.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.HOSTILE, 0.7F, 1.4F);
     }

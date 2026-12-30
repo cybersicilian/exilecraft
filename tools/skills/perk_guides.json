@@ -1008,24 +1008,24 @@
   "how": "Check the tooltip on your catches and specimens for the finder, location and day. Crouch when picking up ordinary goods to keep them separate as signed finds."
  },
  "cursed.bad_luck_charm": {
-  "needs": "",
-  "how": "Works by itself: a foe that hits you may drop its weapon."
+  "needs": "an empty main hand and an armed foe",
+  "how": "Leave your main hand empty as an armed enemy hits you. The weapon drops. Wait thirty seconds before disarming again. Bosses resist."
  },
  "cursed.hexed_ground": {
-  "needs": "",
-  "how": "Stand still a moment; the block under you is cursed and foes that step on it stumble."
+  "needs": "firm footing",
+  "how": "Stand still for two seconds, then lure enemies over the spot. Within 32 blocks they stumble and weaken. A new hex replaces the old one."
  },
  "cursed.mirror_curse": {
-  "needs": "",
-  "how": "Works by itself: a curse cast on you rebounds on its caster."
+  "needs": "a hostile caster",
+  "how": "Face a foe that applies a harmful effect directly. It receives the effect instead. Environmental effects and friendly casts stay with you."
  },
  "cursed.pass_it_on": {
-  "needs": "a cursed item and a friend",
-  "how": "Hand a cursed item to a friend; its binding lets go of you."
+  "needs": "an empty hand, binding gear and a willing ally",
+  "how": "Alt + Use · Aim at a crouching party member with an empty main hand. Pass them one bound piece, boots first."
  },
  "cursed.thirteen": {
-  "needs": "",
-  "how": "Works by itself: every thirteenth hit you take, the attacker suffers it instead."
+  "needs": "a fight",
+  "how": "After twelve wounds from other creatures, listen for the warning. The next attack rebounds. Thorns and accidents do not count."
  },
  "cybernetics.hardened": {
   "needs": "an implant",
@@ -5813,12 +5813,12 @@
   "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks."
  },
  "cursed.knock_on_wood": {
-  "needs": "bare hand on wood after an accident",
-  "how": "Alt + Use · Ward off a repeat of that accident."
+  "needs": "a bare hand and wood",
+  "how": "Alt + Use · Touch a log or planks after environmental damage. Your next accident is cancelled if it has the same cause."
  },
  "cursed.salt_line": {
-  "needs": "salt",
-  "how": "Alt + Use · Ward a threshold against cursed items."
+  "needs": "salt and a doorway or your own line",
+  "how": "Alt + Use · Salt a door or gate. Carriers of cursed gear turn back when crossing. Use your empty hand to clear your line."
  },
  "deep_breaths.test_the_air": {
   "needs": "a candle",

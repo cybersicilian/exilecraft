@@ -928,8 +928,8 @@
   },
   "cursed": {
     "jinx": [
-      {"id": "knock_on_wood", "name": "Knock on Wood", "text": "knock on wood after bad luck, and the same mishap cannot strike twice running"},
-      {"id": "salt_line", "name": "Salt Line", "text": "pour salt across a doorway and no cursed thing can be carried over it"},
+      {"id": "knock_on_wood", "name": "Knock on Wood", "text": "knock on wood to prevent the next repeat of an accident"},
+      {"id": "salt_line", "name": "Salt Line", "text": "ward a doorway against people carrying cursed gear for one day"},
       "bad_luck_charm", "pass_it_on", "hexed_ground", "mirror_curse", "thirteen"
     ]
   },

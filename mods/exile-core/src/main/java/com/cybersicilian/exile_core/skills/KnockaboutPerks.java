@@ -48,7 +48,7 @@ public final class KnockaboutPerks {
     static final int HEX_STILL = 40, STUMBLE = 40, STUN = 20;
 
     /** A hexed block: its dimension and place. */
-    private record Hex(ResourceKey<Level> dim, BlockPos pos) {}
+    private record Hex(ResourceKey<Level> dim, BlockPos pos, net.minecraft.world.level.block.Block block) {}
 
     private static final Map<UUID, Hex> HEXES = new ConcurrentHashMap<>();
 
@@ -86,15 +86,21 @@ public final class KnockaboutPerks {
             return;
         }
         if (StillnessPerks.stillTicks(p) >= HEX_STILL && p.onGround()) {
-            Hex laid = new Hex(p.level().dimension(), p.blockPosition().below());
+            var at=p.getOnPos();
+            Hex laid = new Hex(p.level().dimension(), at, p.level().getBlockState(at).getBlock());
             if (!laid.equals(HEXES.put(p.getUUID(), laid))) {
                 p.serverLevel().sendParticles(ParticleTypes.WITCH, p.getX(), p.getY() + 0.1, p.getZ(), 8, 0.3, 0.05, 0.3, 0);
             }
         }
         Hex hex = HEXES.get(p.getUUID());
         if (hex == null || hex.dim() != p.level().dimension() || !hex.pos().closerToCenterThan(p.position(), HEX_REACH)) return;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, new AABB(hex.pos().above()),
-                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES))) {
+        if (!p.level().hasChunkAt(hex.pos()) || !p.level().getBlockState(hex.pos()).is(hex.block())) {
+            HEXES.remove(p.getUUID());
+            return;
+        }
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, new AABB(hex.pos()).expandTowards(0,1,0),
+                m -> m instanceof Enemy && m.isAlive() && m.onGround() && m.getOnPos().equals(hex.pos())
+                        && !m.isAlliedTo(p) && !m.getType().is(Tags.EntityTypes.BOSSES))) {
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUMBLE, 3), p);
             m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STUMBLE, 0), p);
         }

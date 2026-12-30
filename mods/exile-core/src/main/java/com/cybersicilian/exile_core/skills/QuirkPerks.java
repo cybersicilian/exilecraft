@@ -31,7 +31,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
@@ -50,7 +49,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Allergies' Clear the Air</b>: each sneeze blows apart the lingering clouds within 5 blocks in front of you.</li>
  *   <li><b>Antivenom's Spit It Out</b>: poisoned, crouch and use an empty hand at nothing and you spit your poison at
  *       the creature you look at within 6 blocks: it takes the rest of your dose.</li>
- *   <li><b>Cursed's Mirror Curse</b>: a harmful effect a creature puts on you goes back on it as well.</li>
+ *   <li><b>Cursed's Mirror Curse</b>: a hostile cast rebounds before it can take hold.</li>
  *   <li><b>Getting Ambushed's I Knew It</b>: once a day, whatever hits you from where you couldn't see glows for
  *       thirty seconds, for everyone.</li>
  * </ul>
@@ -85,7 +84,6 @@ public final class QuirkPerks {
             for (var m : MovePerks.chasers(p))
                 if (!m.getType().is(Tags.EntityTypes.BOSSES)) MovePerks.lose(m);
         });
-        NeoForge.EVENT_BUS.addListener(QuirkPerks::onEffect);
     }
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
@@ -289,14 +287,16 @@ public final class QuirkPerks {
         p.level().playSound(null, p.blockPosition(), SoundEvents.LLAMA_SPIT, SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
-    /** Mirror Curse. */
-    private static void onEffect(MobEffectEvent.Added e) {
-        if (mirroring || !(e.getEntity() instanceof ServerPlayer p) || !(e.getEffectSource() instanceof LivingEntity caster) || caster == p
-                || e.getEffectInstance().getEffect().value().getCategory() != MobEffectCategory.HARMFUL || !has(p, MIRROR)) return;
-        MobEffectInstance fx = e.getEffectInstance();
+    /** Redirect before vanilla installs or extends an effect. Avoid erasing a prior dose on the victim. */
+    public static boolean mirror(ServerPlayer p, MobEffectInstance fx, net.minecraft.world.entity.Entity source) {
+        if (mirroring || !(source instanceof LivingEntity caster) || caster == p
+                || fx.getEffect().value().getCategory() != MobEffectCategory.HARMFUL || !has(p,MIRROR)) return false;
+        if (p.isAlliedTo(caster) || SentinelPerks.ally(p,caster)
+                || caster instanceof ServerPlayer other && !p.canHarmPlayer(other)) return false;
         mirroring = true;
         try {
-            caster.addEffect(new MobEffectInstance(fx.getEffect(), fx.getDuration(), fx.getAmplifier()));
+            caster.addEffect(new MobEffectInstance(fx),p);
+            return true;
         } finally {
             mirroring = false;
         }

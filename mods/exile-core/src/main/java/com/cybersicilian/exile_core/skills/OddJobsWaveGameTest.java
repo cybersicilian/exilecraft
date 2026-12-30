@@ -26,6 +26,20 @@ public final class OddJobsWaveGameTest {
         h.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void saltLineGuardsOnlyTheOpening(GameTestHelper h) {
+        var pos=net.minecraft.core.BlockPos.ZERO;
+        var a=new net.minecraft.world.phys.Vec3(-1,0,.5);
+        var b=new net.minecraft.world.phys.Vec3(2,0,.5);
+        h.assertTrue(SaltThreshold.crosses(a,b,pos,true) && SaltThreshold.crosses(b,a,pos,true),
+                "a single sprint crosses the ward from either side");
+        h.assertFalse(SaltThreshold.crosses(a,b,pos,false) || SaltThreshold.crosses(a,b.subtract(2,0,0),pos,true),
+                "walking along it or stopping short is safe");
+        h.assertFalse(SaltThreshold.crosses(a.add(0,2,0),b.add(0,2,0),pos,true)
+                || SaltThreshold.crosses(a.add(0,0,1),b.add(0,0,1),pos,true), "no wall or upper-floor spillover");
+        h.succeed();
+    }
+
     static void checkExhibit() {
         var a = new java.util.UUID(1,1);
         var b = new java.util.UUID(1,2);

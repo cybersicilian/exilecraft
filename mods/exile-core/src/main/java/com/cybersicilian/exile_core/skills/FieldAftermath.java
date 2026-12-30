@@ -30,11 +30,15 @@ final class FieldAftermath {
         NeoForge.EVENT_BUS.addListener(FieldAftermath::death);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FieldAftermath::drops);
         NeoForge.EVENT_BUS.addListener(FieldAftermath::incoming);
+        NeoForge.EVENT_BUS.addListener(FieldAftermath::accident);
+        CompanyPerks.registerHandoff();
         NeoForge.EVENT_BUS.addListener(FieldAftermath::dig);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
-        add("cursed.knock_on_wood", "bare hand on wood after an accident", "Ward off a repeat of that accident.",
-                c -> c.edit() && c.h.isEmpty() && (c.s.is(BlockTags.LOGS) || c.s.is(BlockTags.PLANKS)) && active(c.p,"mishap"), c -> {
-            c.data.remove("mishap"); sound(c.p,SoundEvents.WOOD_HIT,1); return c.buff("knocked",1200);
+        add("cursed.knock_on_wood", "a bare hand and wood", "Touch a log or planks after environmental damage. Your next accident is cancelled if it has the same cause.",
+                c -> c.edit() && c.h.isEmpty() && (c.s.is(BlockTags.LOGS) || c.s.is(BlockTags.PLANKS)) && c.data.contains("lastAccident"), c -> {
+            c.data.putString("avert",c.data.getString("lastAccident"));
+            c.data.remove("lastAccident");
+            sound(c.p,SoundEvents.WOOD_HIT,1); return true;
         });
         add("hunting.carry_pole", "a stick near whole game or with game in your off hand", "Sling the carcass. Dress it on the ground with an off-hand knife.",
                 FieldGear::match, FieldGear::carry);
@@ -138,14 +142,28 @@ final class FieldAftermath {
         c.data.remove("soul"); var bottle=named(Items.GLASS_BOTTLE,"Bottled soul"); mark(bottle,"soul","1");
         return c.make(bottle);
     }
+    private static String mishap(ServerPlayer p,net.minecraft.world.damagesource.DamageSource source) {
+        if (source.getEntity()!=null || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || !has(p,"cursed.knock_on_wood")) return "";
+        return source.typeHolder().unwrapKey().map(key -> key.location().toString()).orElse(source.getMsgId());
+    }
+
+    private static void accident(LivingDamageEvent.Post e) {
+        if (e.getNewDamage()<=0 || !(e.getEntity() instanceof ServerPlayer p)) return;
+        String type=mishap(p,e.getSource());
+        if (type.isEmpty()) return;
+        var d=state(p);
+        d.remove("avert");
+        d.putString("lastAccident",type);
+    }
+
     static void incoming(LivingIncomingDamageEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer p) || !has(p,"cursed.knock_on_wood") || e.getSource().getEntity()!=null
-                || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-        String why=e.getSource().getMsgId();
-        if(active(p,"knocked") && why.equals(state(p).getString("why"))) {
-            e.setCanceled(true); state(p).remove("knocked"); return;
-        }
-        state(p).remove("knocked"); state(p).putString("why",why); start(p,"mishap",200);
+        if(e.isCanceled() || e.getAmount()<=0 || !(e.getEntity() instanceof ServerPlayer p)) return;
+        String type=mishap(p,e.getSource());
+        if (type.isEmpty() || !type.equals(state(p).getString("avert"))) return;
+        state(p).remove("avert");
+        sound(p,SoundEvents.WOOD_HIT,.65f);
+        e.setCanceled(true);
     }
     static void dig(PlayerEvent.BreakSpeed e) {
         if(e.getEntity() instanceof ServerPlayer p && p.getMainHandItem().isEmpty() && has(p,"werewolf.paw_the_earth") && Werewolf.beast(p)
