@@ -30,6 +30,7 @@
   "technologies": {
     "namespace": "exile",
     "stations": ["exile:workbench", "exile:engineering_bench", "exile:forge"],
+    "capstone_stations": ["exile:grand_assembly_table"],
     "changes": ["keep", "recipe", "gate", "hook"],
     "min_items": 3,
     "small": "workshop",
