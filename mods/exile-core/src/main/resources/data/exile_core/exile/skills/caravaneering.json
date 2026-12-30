@@ -43,10 +43,10 @@
         {
           "id": "hitch_on",
           "name": "Hitch On",
-          "text": "tie a pack animal to a caravan's tail and it follows the caravan",
+          "text": "hitch a free llama to the tail of a caravan you lead",
           "level": 5,
-          "needs": "lead",
-          "how": "Alt + Use · Hitch a llama to a nearby caravan."
+          "needs": "a lead, a free llama and a train you lead",
+          "how": "Alt + Use · Hold a lead and select a free llama within eight blocks of your caravan’s tail."
         },
         {
           "id": "road_news",

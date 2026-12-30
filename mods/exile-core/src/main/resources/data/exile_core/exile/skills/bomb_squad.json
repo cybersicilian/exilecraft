@@ -66,10 +66,10 @@
         {
           "id": "hit_the_deck",
           "name": "Hit the Deck",
-          "text": "crouching halves blast knockback and limb damage",
+          "text": "crouching halves blast damage and knockback",
           "level": 15,
           "needs": "",
-          "how": "Crouch when a blast goes off to halve its knockback and limb damage."
+          "how": "Crouch as the blast hits to halve its damage and knockback."
         },
         {
           "id": "hot_potato",
@@ -90,10 +90,10 @@
         {
           "id": "chain_break",
           "name": "Chain Break",
-          "text": "snuffing one charge stops the chain beside it",
+          "text": "snuff one thrown charge to snuff the others within three blocks",
           "level": 65,
-          "needs": "an empty hand",
-          "how": "Snuff a lit charge with an empty hand and the ones within 3 blocks of it go out too."
+          "needs": "an empty hand and a lit thrown charge",
+          "how": "Use an empty hand on a lit thrown charge. At Bomb Squad 99, crouch as you do it or you throw the charge back."
         },
         {
           "id": "shaped_charge",

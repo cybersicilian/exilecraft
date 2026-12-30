@@ -188,9 +188,18 @@ final class FieldMovement {
         return p.level().getBlockCollisions(p, reach).iterator().hasNext();
     }
     private static void pushback(LivingKnockBackEvent e) {
-        if(e.getEntity() instanceof ServerPlayer p && has(p,"bravery.stand_your_ground") && p.onGround()
-                && near(p,Mob.class,8).stream().anyMatch(m->m.getTarget()==p && p.getLookAngle().dot(m.position().subtract(p.position()))>0))
-            e.setCanceled(true);
+        if(!(e.getEntity() instanceof ServerPlayer p) || !p.onGround() || !has(p,"bravery.stand_your_ground")) return;
+        // Knockback ratios point towards the source. A threat ahead cannot cover a blow from behind.
+        Vec3 from = new Vec3(e.getRatioX(), 0, e.getRatioZ()).normalize();
+        if(p.getLookAngle().dot(from) <= 0) return;
+        for(Mob m : near(p,Mob.class,8)) {
+            if(m.getTarget()!=p || !p.hasLineOfSight(m)) continue;
+            Vec3 facing = m.position().subtract(p.position()).multiply(1,0,1).normalize();
+            if(facing.dot(from) > .8 && p.getLookAngle().dot(facing) > 0) {
+                e.setCanceled(true);
+                return;
+            }
+        }
     }
     private static void damage(LivingIncomingDamageEvent e) {
         if(e.getSource().getEntity() instanceof Mob m && active(m,"feint")) e.setCanceled(true);

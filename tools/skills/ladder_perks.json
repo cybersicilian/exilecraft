@@ -861,7 +861,7 @@
   },
   "bravery": {
     "nerve": [
-      {"id": "stand_your_ground", "name": "Stand Your Ground", "text": "a creature that roars or rears at you cannot make you step back"},
+      {"id": "stand_your_ground", "name": "Stand Your Ground", "text": "stand firm against knockback from a creature you face"},
       {"id": "stare_down", "name": "Stare Down", "text": "hold a beast's eye and it circles you instead of charging"},
       "first_in", "step_in", "outnumbered", "lead_by_example", "don_t_look_away"
     ]
@@ -889,7 +889,7 @@
   },
   "caravaneering": {
     "wagon_road": [
-      {"id": "hitch_on", "name": "Hitch On", "text": "tie a pack animal to a caravan's tail and it follows the caravan"},
+      {"id": "hitch_on", "name": "Hitch On", "text": "hitch a free llama to the tail of a caravan you lead"},
       {"id": "road_news", "name": "Road News", "text": "check a merchant’s route, border toll and safety at both ends"},
       "load_check", "spare_wheel", "fair_share", "ambush_sense", "partner"
     ]
@@ -1266,7 +1266,7 @@
   "bird_feeding": {
     "bird_brain": [
       {"id": "scatter_seed", "name": "Scatter Seed", "text": "throw seed and the birds land where it falls"},
-      {"id": "perch", "name": "Perch", "text": "hold out an arm and a fed bird lands on it"},
+      {"id": "perch", "name": "Perch", "text": "carry a fed bird on your arm for up to a minute"},
       "birdsong", "molt", "scout_bird", "trinket", "murmuration"
     ]
   },

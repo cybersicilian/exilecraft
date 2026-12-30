@@ -404,16 +404,16 @@
   "how": "Drop a gold nugget and piglins gather round it."
  },
  "bird_feeding.birdsong": {
-  "needs": "",
-  "how": "Whistle a bird's call and it comes to you."
+  "needs": "an empty hand or wheat seeds",
+  "how": "Alt + Use · Whistle to bring free birds within 24 blocks to you."
  },
  "bird_feeding.molt": {
   "needs": "bird seed",
   "how": "Feed birds and they drop feathers where you stand."
  },
  "bird_feeding.murmuration": {
-  "needs": "a fed flock",
-  "how": "Call a flock to blot out the sky and blind the foes beneath it."
+  "needs": "a feather and three birds in sight",
+  "how": "Crouch-use a feather near three free birds, including one you fed. A visible monster within six blocks of a bird and fourteen of you loses sight of players. Wait fifteen seconds to call again."
  },
  "bird_feeding.scout_bird": {
   "needs": "a fed bird",
@@ -424,12 +424,12 @@
   "how": "Feed birds and one sometimes brings you a nugget or a seed."
  },
  "bomb_squad.chain_break": {
-  "needs": "an empty hand",
-  "how": "Snuff a lit charge with an empty hand and the ones within 3 blocks of it go out too."
+  "needs": "an empty hand and a lit thrown charge",
+  "how": "Use an empty hand on a lit thrown charge. At Bomb Squad 99, crouch as you do it or you throw the charge back."
  },
  "bomb_squad.hit_the_deck": {
   "needs": "",
-  "how": "Crouch when a blast goes off to halve its knockback and limb damage."
+  "how": "Crouch as the blast hits to halve its damage and knockback."
  },
  "bomb_squad.hot_potato": {
   "needs": "an empty hand",
@@ -469,7 +469,7 @@
  },
  "bravery.first_in": {
   "needs": "a weapon",
-  "how": "Land your first blow on an unhurt foe with twice your health to draw it and stagger it."
+  "how": "Land the opening hit on an unhurt boss or a hostile with at least twice your maximum health to draw it and stagger it."
  },
  "bravery.lead_by_example": {
   "needs": "a weapon",
@@ -5734,7 +5734,7 @@
  },
  "bravery.stand_your_ground": {
   "needs": "",
-  "how": "Face the creature."
+  "how": "Keep your feet on the ground and face a creature targeting you within eight blocks. A blow from behind still pushes you."
  },
  "bravery.stare_down": {
   "needs": "",
@@ -5765,8 +5765,8 @@
   "how": "Alt + Use · Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days."
  },
  "caravaneering.hitch_on": {
-  "needs": "lead",
-  "how": "Alt + Use · Hitch a llama to a nearby caravan."
+  "needs": "a lead, a free llama and a train you lead",
+  "how": "Alt + Use · Hold a lead and select a free llama within eight blocks of your caravan’s tail."
  },
  "caravaneering.road_news": {
   "needs": "a merchant on the road",
@@ -6209,8 +6209,8 @@
   "how": "Throw seed at the ground."
  },
  "bird_feeding.perch": {
-  "needs": "empty hand and a fed bird",
-  "how": "Alt + Use · Hold out your arm to a bird you have fed."
+  "needs": "empty hand and a free bird you fed",
+  "how": "Alt + Use · Pick up a bird you fed. Crouch on the ground to set it down."
  },
  "carousing.run_a_tab": {
   "needs": "a merchant in the same tavern",

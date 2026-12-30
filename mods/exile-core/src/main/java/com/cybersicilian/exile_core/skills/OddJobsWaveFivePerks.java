@@ -6,21 +6,16 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
@@ -126,39 +121,11 @@ public final class OddJobsWaveFivePerks {
         ServerLevel level = p.serverLevel();
         ItemStack held = e.getItemStack();
 
-        // 1. Birdsong: crouch-whistle with seeds or empty hand to summon nearby birds
-        if ((held.isEmpty() || held.is(Items.WHEAT_SEEDS)) && ExileSkills.has(p, BIRDSONG)) {
-            int called = 0;
-            for (Mob bird : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24.0),
-                    m -> m instanceof Parrot || m instanceof Chicken)) {
-                bird.getNavigation().moveTo(p.getX(), p.getY(), p.getZ(), 1.3);
-                called++;
-            }
-            if (called > 0) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                Cue.burst(level, p.getEyePosition(), SoundEvents.PARROT_AMBIENT, 0.8F, 1.3F, ParticleTypes.NOTE, 5);
-                ExileXp.awardFirst(p, Skill.named("bird_feeding"), 3.0, "birdsong:" + (level.getDayTime() / 24000L));
-                return;
-            }
-        }
-
-        // 2. Murmuration: crouch-wave a feather when birds are nearby to blind hostiles beneath the flock
-        if (held.is(Items.FEATHER) && ExileSkills.has(p, MURMURATION)) {
-            long birds = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(18.0),
-                    m -> m instanceof Parrot || m instanceof Chicken).size();
-            if (birds >= 1) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(14.0), LivingEntity::isAlive)) {
-                    m.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
-                    m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 0));
-                }
-                if (!p.getAbilities().instabuild) held.shrink(1);
-                Cue.burst(level, p.position().add(0, 2.5, 0), SoundEvents.PARROT_FLY, 1.0F, 0.9F, ParticleTypes.CLOUD, 14);
-                ExileXp.awardFirst(p, Skill.named("bird_feeding"), 5.0, "murmuration:" + (level.getDayTime() / 24000L));
-                return;
-            }
+        if ((held.isEmpty() || held.is(Items.WHEAT_SEEDS)) && ExileSkills.has(p, BIRDSONG) && BirdCalls.whistle(p)
+                || held.is(Items.FEATHER) && ExileSkills.has(p, MURMURATION) && BirdCalls.screen(p, held)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            return;
         }
 
         // 3. Just in Case: once a day, crouch-use a bundle to pull stocked emergency supplies from home

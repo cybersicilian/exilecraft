@@ -67,6 +67,15 @@ final class FieldAnimals {
     static boolean ours(Mob m,ServerPlayer p) {
         return !(m instanceof OwnableEntity o) || o.getOwnerUUID()==null || p.getUUID().equals(o.getOwnerUUID());
     }
+    /** A train is only available when its head is being led by this player. Never take another owner’s tail. */
+    static boolean availableTrain(Llama tail, ServerPlayer p) {
+        Llama current = tail;
+        for (int n = 0; n < 8 && current != null && ours(current, p); n++) {
+            if (current.isLeashed()) return current.getLeashHolder() == p;
+            current = current.getCaravanHead();
+        }
+        return false;
+    }
     static boolean stock(PerkAction c) { return c.mob instanceof Animal && ours(c.mob,c.p); }
     static void init() {
         ServerPerkTicks.add(e -> {if(!flights.isEmpty())flight((ServerPlayer)e.getEntity());});
@@ -76,15 +85,18 @@ final class FieldAnimals {
         NeoForge.EVENT_BUS.addListener(FieldAnimals::track);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::lure);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::mobTick);
-        add("bird_feeding.perch", "empty hand and a fed bird", "Hold out your arm to a bird you have fed.",
+        add("bird_feeding.birdsong", "an empty hand or wheat seeds", "Whistle to bring free birds within 24 blocks to you.",
+                c -> (c.h.isEmpty() || c.h.is(Items.WHEAT_SEEDS)) && BirdCalls.canCall(c.p), c -> BirdCalls.whistle(c.p));
+        add("bird_feeding.perch", "empty hand and a free bird you fed", "Pick up a bird you fed. Crouch on the ground to set it down.",
                 c -> stock(c) && bird(c.mob) && c.h.isEmpty() && !c.p.isVehicle() && !c.mob.isPassenger()
-                        && state(c.mob).hasUUID("fedBy") && com.cybersicilian.exile_core.character.Characters.is(c.p,state(c.mob).getUUID("fedBy")), c -> {
+                        && BirdCalls.fed(c.mob,c.p) && BirdCalls.free(c.mob,c.p), c -> {
             if(!c.mob.startRiding(c.p,true)) return false;
-            c.p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true); start(c.mob,"perch",200); return true;
+            c.p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true); start(c.mob,"perch",1200);
+            state(c.mob).putBoolean("carriedBird",true); return true;
         });
-        add("caravaneering.hitch_on", "lead", "Hitch a llama to a nearby caravan.",
+        add("caravaneering.hitch_on", "a lead, a free llama and a train you lead", "Hold a lead and select a free llama within eight blocks of your caravan’s tail.",
                 c -> stock(c) && c.mob instanceof Llama && c.h.is(Items.LEAD), c -> {
-            for(Llama tail:near(c.mob,Llama.class,8)) if(!tail.hasCaravanTail() && (tail.inCaravan() || tail.isLeashed())) {
+            for(Llama tail:near(c.mob,Llama.class,8)) if(!tail.hasCaravanTail() && availableTrain(tail, c.p)) {
                 var llama=(Llama)c.mob;
                 if(llama.inCaravan() || llama.isLeashed() || llama.hasCaravanTail()) return false;
                 llama.joinCaravan(tail); return true;
@@ -260,6 +272,7 @@ final class FieldAnimals {
     }
     private static void target(LivingChangeTargetEvent e) {
         if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
+        if(active(m,"murmuration")) { e.setNewAboutToBeSetTarget(null); return; }
         if(m instanceof Animal && (active(m,"calm") || state(m).hasUUID("friend") && p.getUUID().equals(state(m).getUUID("friend")))
             || NightPerks.unalarmed(m,p))
             e.setNewAboutToBeSetTarget(null);
@@ -370,7 +383,11 @@ final class FieldAnimals {
             if(m.getVehicle() instanceof Player) m.stopRiding();
             d.remove("cupped");
         }
-        if(d.contains("perch") && !active(m,"perch")) { if(m.getVehicle() instanceof Player) m.stopRiding(); d.remove("perch"); }
+        if(d.contains("perch") && (!active(m,"perch") || !(m.getVehicle() instanceof Player rider)
+                || d.getBoolean("carriedBird") && rider.isShiftKeyDown() && rider.onGround())) {
+            if(m.getVehicle() instanceof Player) m.stopRiding();
+            d.remove("perch"); d.remove("carriedBird");
+        }
         if(d.hasUUID("mother") && m.isBaby() && l.getEntity(d.getUUID("mother")) instanceof Animal mother) {
             if(m.distanceTo(mother)>3) m.getNavigation().moveTo(mother,1);
             else m.heal(.25f);
