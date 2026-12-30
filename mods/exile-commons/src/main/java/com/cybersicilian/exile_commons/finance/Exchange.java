@@ -21,7 +21,7 @@ public final class Exchange {
         Trade kind;
         Associations.Charter association;
         String director, clerk;
-        long proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        long probate, proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
         Improvements.Order work;
         RoomHire.Mandate hire;
@@ -72,6 +72,7 @@ public final class Exchange {
     final Remittances remittances=new Remittances();
     public Correspondents branches=new Correspondents();
     Estates estates=new Estates();
+    final Trustees trustees=new Trustees();
     public final Harvests harvests=new Harvests();
     Perils perils=new Perils();
     public Projects projects=new Projects();
@@ -118,6 +119,7 @@ public final class Exchange {
         x.branches.restore();
         x.remittances.restore();
         x.estates.restore();
+        x.trustees.restore();
         x.harvests.restore();
         x.perils.restore();
         x.shops.restore();
@@ -175,6 +177,7 @@ public final class Exchange {
         remittances.audit(this);
         intelligence.audit(this);
         estates.audit(this);
+        trustees.audit(this);
         shops.audit(this);
         writs.audit(this);
         if(projects.debt!=0) {
@@ -190,6 +193,7 @@ public final class Exchange {
             Improvements.audit(this,f);
             require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
             require(f.proceeds>=0 && f.proceeds<=f.income && (f.proceeds==0 || f.failed),"Invalid receiver proceeds");
+            require(f.probate>=0 && f.probate<=f.income-f.commissions-f.postage,"Invalid probate fees");
             require(f.postage>=0 && f.postage<=f.income-f.commissions,"Invalid remittance fees");
             require(f.events.size()<=5 && f.events.stream().allMatch(e->e.day()>=0 && e.day()<=day && e.kind()!=null && e.result()!=null),
                 "Invalid public receipts");
@@ -394,12 +398,13 @@ public final class Exchange {
         }
     }
     public boolean hasEstate(String who) {
-        return estates.owed(who) || invited.containsValue(who) || holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
+        return trustees.selected(who)!=0 || estates.owed(who) || invited.containsValue(who) || holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
                 deals.values().stream().anyMatch(d->d.writer().equals(who)||d.holder().equals(who)) ||
                 firms.values().stream().anyMatch(f->who.equals(f.director)) || projects.mandates.containsKey(who);
     }
     public void inherit(String dead,String heir) {
         require(!dead.equals(heir),"Self inheritance");
+        trustees.execute(this,dead,heir);
         // If both sides pass to the same estate, unwind any funded counter first.
         for(var d:List.copyOf(deals.values())) {
             String buyer=invited.get(d.id());
@@ -480,7 +485,9 @@ public final class Exchange {
                     "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
             }
             case "stock","deliver" -> "Final delivery against the signed town quote.";
-            case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
+            case "trustee" -> Trustees.TERMS;
+            case "revoke" -> "Cancel the appointment. The bead returns now. On succession orders and liabilities pass together.";
+            case "will" -> "Assets and debts pass together when this sleeper leaves the register. A serving trustee cancels unsigned instructions.";
             case "hearing" -> "File both accounts. One bead to the registrar. A sixth of the award goes to the family claim. Final.";
             case "file" -> "Release the award and publish the outcome. The venture keeps only the balance after wages, restitution and its signing fee.";
             case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
@@ -535,7 +542,13 @@ public final class Exchange {
         require(request.length()<=160 && a.length>=2,"Read the prospectus first");
         String op=a[0];
         houses.authorize(who,op);
-        if(op.equals("will")) {
+        if(op.equals("trustee")) {
+            require(a.length==2,"Choose a bank");
+            trustees.appoint(this,who,(int)number(a[1]));
+        } else if(op.equals("revoke")) {
+            require(a.length==2 && a[1].equals("trustee"),"Choose an appointment");
+            trustees.revoke(this,who);
+        } else if(op.equals("will")) {
             require(a.length==2 && a[1].matches("p[0-9a-f-]{36}") && !who.equals(a[1]),"Name another sleeper");
             heirs.put(who,a[1]);
         } else if(op.equals("deposit") || op.equals("withdraw")) {

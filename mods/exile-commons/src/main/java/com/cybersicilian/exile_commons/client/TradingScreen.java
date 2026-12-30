@@ -414,6 +414,10 @@ public final class TradingScreen extends Screen {
                 " #"+o.venue()+" · day "+o.day(),"Cancel",()->preview("cancel "+o.id())));
             for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
         } else if(category==2) {
+            Products.succession(state).ifPresent(form->{
+                if(state.trustee()>0) rows.add(new Row("Trustee #"+state.trustee()+" · 1 bead held","Revoke",()->preview(form.verb())));
+                else rows.add(new Row("Estate · open orders pass to heirs","Appoint",()->ticket(form)));
+            });
             for(String entry:state.recoveries()) rows.add(new Row(entry,"Terms",()->{
                 returnTo=Sheet.MAIN; message=entry+(entry.startsWith("Branch")?". A closed road can strand payment. The borrower can default.":
                     ". The receiver sells to real bidders. Unpaid deposits rank before bonds. There may be no further recovery.");

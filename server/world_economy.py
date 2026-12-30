@@ -297,6 +297,12 @@ def filings(town, day, goods):
                 and count(a['collected'],a['promised']-1) and price(a['due']) and a['due']<=day+14
                 and type(a['impaired']) is bool and (a['impaired'] or not a['collected']))
 
+    def probate(f):
+        if "probate" not in f:
+            return True
+        fees = sum(f.get("desk", [])[4:])
+        return f["kind"] in ("BANK","COOP","HOARD") and price(f["probate"]) and f["probate"] <= f["income"]-fees
+
     def desk(f):
         if 'desk' not in f:
             return True
@@ -328,7 +334,7 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -342,7 +348,7 @@ def filings(town, day, goods):
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
-                and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])

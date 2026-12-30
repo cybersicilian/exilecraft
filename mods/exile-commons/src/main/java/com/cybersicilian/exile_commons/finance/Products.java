@@ -127,6 +127,11 @@ public final class Products {
         return form("Buy From Receiver",lot.label()+". Final sale. Proceeds go to creditors.",
             "receiver "+lot.issuer()+" "+lot.good(),amount("Units",1,(int)lot.available()));
     }
+    public static Optional<Form> succession(Statement s) {
+        if(s.trustee()>0) return Optional.of(form("Revoke Trustee #"+s.trustee(),"Release the bead and pass orders to the heir.","revoke trustee"));
+        if(s.trustees()==null || s.trustees().isEmpty()) return Optional.empty();
+        return Optional.of(form("Appoint Trustee",Trustees.TERMS,"trustee",select("Bank #",s.trustees())));
+    }
     public static List<Form> create(Statement s,String asset) {
         var out=new ArrayList<Form>();
         if(s.account()==0) {
@@ -167,6 +172,7 @@ public final class Products {
         }
         if(s.account()==0) {
             if(!s.heirs().isEmpty()) out.add(form("Name Heir","Transfer assets and liabilities together on retirement.","will",select("Sleeper",s.heirs())));
+            succession(s).ifPresent(out::add);
             out.add(form("Publish Ore Rumour","Publication costs two. A false report risks a fine.","rumour",amount("Claimed Price",1)));
             var directors=s.stocks().stream().filter(i->i.director()&&i.asset().startsWith("c")&&!i.closed()).map(i->i.asset().substring(1)).toList();
             if(!directors.isEmpty()) {

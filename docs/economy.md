@@ -585,7 +585,8 @@ Put beads into your character's town account at the desk first. Use the followin
 | `return 9`, `margin 9 2`, `assign 9 3` | Return borrowed shares, add margin, or give a loan claim to a charter. |
 | `list 9 8`, `unlist 9`, `purchase 9` | Offer a held bond for eight beads, withdraw the offer or buy an available claim. Payment goes to the current lender. The borrower still owes the original sum at maturity. |
 | `subscribe 10`, `unsubscribe now` | Authorise a single public works loan from the local vault up to ten beads or revoke the instruction before allocation. Cash stays spendable until a loan is made. |
-| `will Ada` | Name another created sleeper on your register. The estate includes debts and outstanding orders. It passes at a finance dawn after the character leaves the register. |
+| `trustee 2` / `revoke trustee` | Reserve one vault bead for bank #2 to cancel open instructions at succession, or reclaim the fee now. |
+| `will Ada` | Name another created sleeper on your register. Debts pass with the estate. A serving trustee can cancel open orders. It passes at a finance dawn after the character leaves the register. |
 | `relief 10`, `rumour 20` | Give to the treasury or circulate an ore price. Publication costs two beads. A false circular risks a fine of six more. |
 
 **Short Sales.** Open a share loan under Contracts → Offers. Take borrows the shares. Borrow and Sell also sells the entire loan into one funded outside bid. You post the face value and pay a lending fee. The desk collects its commission on the sale. A higher last trade can bring a margin call. Before recall or maturity, return free shares or choose Buy to Cover. The branch first checks every missing share can be bought. It uses this loan’s margin first, then free cash. The review shows the cost and any margin left. A shortfall at recall costs the borrower the posted margin. The lender can lose the shares. “Tithe regrets that the last hero to sell you a share has already sold it.”
@@ -647,6 +648,8 @@ The buyer first checks local merchant stock. A courier or a funded branch must b
 A staffed workshop, shop or factory may buy an input if the shift can cover its costs. Recovery can reach a bank in time to pay its depositors. A late recovery still pays waiting creditors in order of priority. It cannot reopen a failed bank. The Explorer counts receiver sales once within reported revenue. The last trade and the closure of the order book are separate facts.
 
 **Family Estates.** The family register passes a deceased resident’s financial holdings, signed debts, orders and directorships to a surviving spouse, then a living child, parent or sibling. Where nobody qualifies, the town takes the estate. A standing instruction to make new loans ends on death.
+
+**Appoint Trustee.** Open Portfolio → Risk and choose Appoint. Name your heir separately. A bank holds one bead in custody and earns it only on succession. It cancels resting orders and unsigned offers, returns counteroffer payments and releases the remaining assets to the estate. Signed contracts and their collateral stay together. Revoke to recover the bead. If the bank cannot serve, the heir gets the bead and the open instructions. Married residents can make the same appointment and reclaim the fee when food runs short. “We regret your loss. Our fee is a matter of public record.”
 
 **Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”
 

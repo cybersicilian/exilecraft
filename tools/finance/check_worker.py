@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,24 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if probate:
+            report["day"]=1
+            register=dict(town,filings=probate)
+            e=project(dict(day=1,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==3 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("n-banker","p-parent","p-child","hidden","00000000-"))
+            bank=entries[1]
+            assert bank["probate"]==1
+            for bad in (dict(probate=0),dict(probate=True),dict(probate=2),dict(heir="secret"),
+                        dict(probate=1,desk=bank["desk"][:4]+[1,0])):
+                assert "finance" not in project(dict(day=1,towns=[dict(town,filings=[probate[1]|bad])]),report,{})
+                assert put([bank|bad])==400
+            assert put([entries[-1]|dict(probate=1,income=1)])==400
+            assert put(entries)==204
+            print("PASS only earned bank fees, private heirs, invalid probate and double counting rejected",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,PROBATE="1"))
         if timeseries:
             report["day"]=65
             register=dict(town,filings=timeseries)
@@ -353,4 +371,5 @@ if __name__ == '__main__':
               next((json.loads(line[7:]) for line in lines if line.startswith("BRIDGE ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("COURT ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("CROWN ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("HISTORY ")), None))
+              next((json.loads(line[8:]) for line in lines if line.startswith("HISTORY ")), None),
+              next((json.loads(line[8:]) for line in lines if line.startswith("PROBATE ")), None))

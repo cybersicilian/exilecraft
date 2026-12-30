@@ -66,7 +66,10 @@ public final class MarketDay {
             }
             households.priceFood(this);
             Map<String,Long> needs=new HashMap<>();
-            for(var p:people) needs.put(p.id,households.reserve(p));
+            for(var p:people) {
+                needs.put(p.id,households.reserve(p));
+                b.trustees.protect(b,this,p,needs.get(p.id));
+            }
             // A frightened or hungry depositor can demand principal, never a
             // guaranteed payout. Later requests face the remaining reserves.
             for(var d:List.copyOf(b.deals.values())) {
@@ -189,6 +192,7 @@ public final class MarketDay {
             Founders.consider(b,this,p,c,risk);
         }
         if(b.orders.size()<=490) place(p,c,risk);
+        if(!c.shut) b.trustees.consider(this,b,p,risk);
 
     }
 
