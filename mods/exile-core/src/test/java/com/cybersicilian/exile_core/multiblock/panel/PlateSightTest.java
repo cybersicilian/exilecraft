@@ -171,4 +171,29 @@ class PlateSightTest {
         c.watch=null;
         assertTrue(c.invalidated(at,host,44,34,c.target));
     }
+
+    @Test void nativeDrawerUseCannotThrowTheLeverBehindAnActiveDesk() {
+        var at=GlobalPos.of(Level.OVERWORLD,BlockPos.ZERO);
+        for (var face:Direction.Plane.HORIZONTAL) for (var offset:List.of(BlockPos.ZERO,BlockPos.ZERO.east(2))) {
+            var plate=new Plate(offset,face,MachinePanel.Era.MILL,List.of(),Mount.FULL,Lever.RUN);
+            var cursor=new PlateSight.Cursor();
+            assertFalse(cursor.covers(at,plate,5));
+            cursor.watch=new MachinePanels.Watch(at);
+            cursor.target=PlateSight.Target.of(plate,new Object());
+            cursor.last=10;
+            // Centre of the Machine Shop's Balance reading from a two-block approach.
+            var point=Vec3.atLowerCornerOf(face.getCounterClockWise().getNormal())
+                    .scale(.84*(432.5/528-.5)*1.05).add(0,.56*(.5-118./384)*1.05,0);
+            assertTrue(plate.hitsLever(face,point));
+            assertTrue(cursor.covers(at,plate,15));
+            assertTrue(cursor.covers(at,new Plate(offset,face,plate.era(),List.of(),Mount.FULL,Lever.HOLD),15));
+            assertFalse(cursor.covers(at,new Plate(offset.above(),face,plate.era(),List.of(),Mount.FULL,Lever.RUN),15));
+            assertFalse(cursor.covers(at,new Plate(offset,face.getOpposite(),plate.era(),List.of(),Mount.FULL,Lever.RUN),15));
+            assertFalse(cursor.covers(GlobalPos.of(Level.END,at.pos()),plate,15));
+            assertFalse(cursor.covers(GlobalPos.of(Level.OVERWORLD,at.pos().north()),plate,15));
+            assertFalse(cursor.covers(at,plate,31));
+            cursor.watch=null;
+            assertFalse(cursor.covers(at,plate,15));
+        }
+    }
 }

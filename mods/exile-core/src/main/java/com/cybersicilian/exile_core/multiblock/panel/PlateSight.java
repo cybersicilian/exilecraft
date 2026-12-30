@@ -117,6 +117,13 @@ public final class PlateSight {
             return session == id && !matches(at, owner, id, now, next);
         }
 
+        /** The physical lever is covered while this user sees the detailed desk on this
+         * face. A native use can still open the inventory. It must not throw a hidden lever. */
+        boolean covers(GlobalPos at, MachinePlates.Plate plate, int now) {
+            return watch != null && at.equals(watch.at) && now - last <= LEASE && target != null
+                    && target.offset().equals(plate.control()) && target.face() == plate.face();
+        }
+
         void release(ServerPlayer player) {
             if (watch == null) return;
             ToClient.send(player, new Frame(session, new Show(new PanelBands(new byte[PanelBands.COUNT][]), false)));
@@ -128,6 +135,13 @@ public final class PlateSight {
         boolean matches(GlobalPos at, Object owner, int id, int now) {
             return watch != null && now - last <= LEASE && session == id && this.owner == owner && at.equals(watch.at);
         }
+    }
+
+    static boolean covers(ServerPlayer player, BlockPos origin, MachinePlates.Plate plate) {
+        var cursor = viewers.get(player.getUUID());
+        var level = player.serverLevel();
+        return cursor != null && cursor.covers(GlobalPos.of(level.dimension(), origin), plate,
+                level.getServer().getTickCount());
     }
 
     static boolean operation(String action) {

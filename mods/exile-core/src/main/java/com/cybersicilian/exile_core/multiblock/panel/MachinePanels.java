@@ -237,6 +237,12 @@ public final class MachinePanels {
                     || host instanceof MachineHost.Monitor || !player.canInteractWithBlock(cell, 1.0)
                     || !player.level().mayInteract(player, cell)
                     || !player.serverLevel().mayInteract(player, host.controllerPos())) return;
+            // Desk gestures use the validated sight channel. A native use over the old lever
+            // region belongs to the visible drawer, reading or bezel.
+            if (PlateSight.covers(player, host.controllerPos(), plate)) {
+                open(player, host);
+                return;
+            }
             int next = 1 - MachineSettings.get(host, MachineSettings.RUN);
             MachineSettings.set(host, MachineSettings.RUN, next);
             host.refreshPlate();
