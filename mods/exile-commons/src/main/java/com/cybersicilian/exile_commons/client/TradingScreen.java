@@ -298,7 +298,7 @@ public final class TradingScreen extends Screen {
         }
     }
     private void contracts() {
-        categories("Offers","Bond Sales","Goods","My Deeds");
+        categories("Offers","Bond Sales","Goods","My Deeds","Estates");
         boolean personal=state.account()==0;
         button(0,78,personal?w-123:w,"+ New Contract or Charter",()->show(Sheet.NEW));
         if(personal) {
@@ -307,6 +307,11 @@ public final class TradingScreen extends Screen {
                 open?"Desk #"+state.receiving()+" · Share this number locally for one personal forward. Click to stop.":
                 "Get a temporary number for one private forward. This never accepts an offer.",
                 ()->send(open?"receive off":"receive on"));
+        }
+        if(category==4) {
+            table("Receiver · Lot × Available @ Price",state.lots().stream().map(lot->
+                new Row(lot.label(),"Buy",()->ticket(Products.receiver(lot)))).toList(),100,"No goods for sale by a receiver.");
+            return;
         }
         if(category==2) {
             List<Row> rows=new ArrayList<>();

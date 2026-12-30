@@ -294,6 +294,7 @@ public final class MarketDay {
                 take(b,who,d); break;
             }
         }
+        if(local) ReceiverSales.supply(b,f,input,output,wage+toll,lots);
         // Delivered forward, futures and documentary credit stock belongs to the
         // firm. Its purchase was booked at settlement. Never charge for it twice.
         long cash=Banking.liquid(b,f);

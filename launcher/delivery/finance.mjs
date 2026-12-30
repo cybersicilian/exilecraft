@@ -45,7 +45,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -56,6 +56,7 @@ export function validFinance(e,{list,row,integer}){
          f.desk[5]&&!["HOARD","BANK","COOP"].includes(f.kind))||
        f.desk.length>=5&&(f.desk[3]!==commission[f.kind]||!amount(f.desk[4])||f.desk[4]>f.income)||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"proceeds")&&(!f.failed||f.id===1||!integer(f.proceeds,1,f.income)))return false;
     if(Object.hasOwn(f,"charter")&&!(f.kind==="BANK"&&f.charter==="FAMILY"||
        f.kind==="COOP"&&["GUILD","ORDER"].includes(f.charter)))return false;
     if(Object.hasOwn(f,"plant")){
@@ -476,12 +477,14 @@ function filing(f,day,market,rank,filings){
   return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${f.newsDay}">
    <summary><span><strong>${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
-    <span>${f.failed?"Closed":last?fmt(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
-    <span>${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small></span>
+    <span>${last?fmt(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
+    <span>${f.failed?"Closed":`${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small>`}</span>
     <span class="earn"><span class="compact">Net </span>${fmt(profit)}<small>${fmt(f.dividends)} paid</small></span>
     <span class="dispatch">${news[f.news]}<small>Day ${f.newsDay}</small></span></summary>
    <div class="report">${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
    ${voyage(f.voyage)}
+   ${f.proceeds?`<p><b>Receiver Sales</b> · ${fmt(f.proceeds)} beads included in revenue through day ${fmt(day)}.<br>
+     Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
    ${f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
    ${activity(f)}

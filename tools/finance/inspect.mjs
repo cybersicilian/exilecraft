@@ -14,6 +14,22 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.CASCADE){
+      await p.locator('[name=q]').fill("Receiver Sales");
+      const estate=p.locator('#filings details:visible');
+      assert.equal(await estate.count(),1);
+      await estate.locator("summary").click();
+      assert.match(await estate.innerText(),/8 beads included in revenue/);
+      assert.match(await estate.innerText(),/Debt remaining · 1/);
+      const summary=estate.locator("summary");
+      assert.match(await summary.locator(":scope > span").nth(1).innerText(),/1\s*Day 1/);
+      assert.match(await summary.locator(":scope > span").nth(2).innerText(),/Closed/);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/estate-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.ASSAY){
       await p.locator('[name=q]').fill("fresh ore");
       const venture=p.locator('#filings details:visible');

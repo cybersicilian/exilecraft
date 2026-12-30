@@ -123,6 +123,10 @@ public final class Products {
         return form(verb.equals("stock")?"Buy Goods":"Deliver Goods","The town quotes the whole lot before signing.",
             verb,new Field("Commodity",goods,Math.max(0,goods.indexOf(chosen)),0),amount("Units",1,100));
     }
+    public static Form receiver(ReceiverSales.Lot lot) {
+        return form("Buy From Receiver",lot.label()+". Final sale. Proceeds go to creditors.",
+            "receiver "+lot.issuer()+" "+lot.good(),amount("Units",1,(int)lot.available()));
+    }
     public static List<Form> create(Statement s,String asset) {
         var out=new ArrayList<Form>();
         if(s.account()==0) {

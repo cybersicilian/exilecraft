@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -167,6 +167,20 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS funded ore writ, one visible recovery, forged payment and identity rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,ASSAY="1"))
+        if cascade:
+            report["day"]=3
+            visible=dict(town,filings=cascade)
+            e=project(dict(day=3,towns=[visible,dict(visible,x=32,id="unseen")]),report,{})
+            assert len(e["finance"])==len(cascade)==4
+            assert not any(key in json.dumps(e) for key in ("p-depositor","n-bank","n-forge","n-smith","unseen"))
+            row=next(f for f in e["finance"] if "proceeds" in f)
+            assert row["failed"] and row["proceeds"]==row["income"]==8 and row["debt"]==1
+            for bad in [dict(proceeds=9),dict(failed=False),dict(buyer="private"),dict(proceeds=False)]:
+                assert put([row|bad])==400
+            assert put(e["finance"])==204
+            print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
         if credit:
             report['day']=17
             visible=dict(town,filings=credit)
@@ -192,4 +206,5 @@ if __name__ == '__main__':
               sys.argv[2] if len(sys.argv)>2 else None,
               next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None),
               [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")],
-              next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None))
+              next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None),
+              next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None))

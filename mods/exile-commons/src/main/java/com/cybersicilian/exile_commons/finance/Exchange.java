@@ -21,7 +21,7 @@ public final class Exchange {
         Trade kind;
         Associations.Charter association;
         String director, clerk;
-        long income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        long proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
         Improvements.Order work;
         boolean failed, retain;
@@ -173,6 +173,7 @@ public final class Exchange {
         for(var f:firms.values()) {
             Improvements.audit(this,f);
             require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
+            require(f.proceeds>=0 && f.proceeds<=f.income && (f.proceeds==0 || f.failed),"Invalid receiver proceeds");
             require(f.postage>=0 && f.postage<=f.income-f.commissions,"Invalid remittance fees");
             require(f.events.size()<=5 && f.events.stream().allMatch(e->e.day()>=0 && e.day()<=day && e.kind()!=null && e.result()!=null),
                 "Invalid public receipts");
@@ -456,6 +457,7 @@ public final class Exchange {
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
             case "dispatch" -> Intelligence.TERMS;
+            case "receiver" -> "Purchase loose goods from a closed charter. Payment is final. Depositors rank ahead of bonds.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
             case "expand" -> Improvements.terms(firm((int)number(a[1])));
             case "halt" -> "Cancel before construction. Return the entire building fund to the charter.";
@@ -520,9 +522,9 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall","dispatch").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
@@ -544,6 +546,10 @@ public final class Exchange {
                 }
                 case "subscribe" -> projects.authorize(this,actor,number(a[1]));
                 case "unsubscribe" -> { require(a[1].equals("now"),"unsubscribe now"); projects.authorize(this,actor,0); }
+                case "receiver" -> {
+                    require(a.length==4,"Select the estate, goods and quantity");
+                    ReceiverSales.buy(this,actor,(int)number(a[1]),a[2],number(a[3]));
+                }
                 case "dispatch" -> {
                     require(a[1].equals("sealed"),"Choose a sealed dispatch");
                     intelligence.subscribe(this,actor);

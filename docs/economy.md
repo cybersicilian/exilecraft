@@ -620,6 +620,10 @@ The buyer first checks local merchant stock. A courier or a funded branch must b
 
 **Letters Home.** Spouses living apart can request a contribution to food and dependents. The receiving office checks the household still needs help. A fed partner may send up to half the money left after reserves and debt, with a bead for postage. A bank without spare capital cannot relay the letter. Only the collecting bank reports the fee. “Your family has our sympathy. Kindly enclose it with the exact change.”
 
+**Receiver Sales.** Open Contracts → Estates to buy unpledged inventory from a failed business. The number identifies the closed charter. Check the quantity, price and final transfer to your vault before signing. The reserve price is three quarters of the current local fixing, rounded up. The receiver offers no more units than the outstanding claims can absorb. The board rotates up to 64 lots a day. No bid means no proceeds.
+
+A staffed workshop, shop or factory may buy an input if the shift can cover its costs. Recovery can reach a bank in time to pay its depositors. A late recovery still pays waiting creditors in order of priority. It cannot reopen a failed bank. The Explorer counts receiver sales once within reported revenue. The last trade and the closure of the order book are separate facts.
+
 **Family Estates.** The family register passes a deceased resident’s financial holdings, signed debts, orders and directorships to a surviving spouse, then a living child, parent or sibling. Where nobody qualifies, the town takes the estate. A standing instruction to make new loans ends on death.
 
 **Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”

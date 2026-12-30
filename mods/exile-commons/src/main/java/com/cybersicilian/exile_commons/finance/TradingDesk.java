@@ -67,7 +67,7 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots) {
         public String encode() {
             String json=JSON.toJson(this);
             require(json.length()<=230_000,"Statement too large. Read the paged register.");
@@ -130,7 +130,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks));
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -203,6 +203,13 @@ public final class TradingDesk {
             }
             case "assign" -> note="Give the entire claim and its recovery rights to charter #"+a[2]+" for no payment.";
             case "list" -> note="Accept "+a[2]+" beads on sale. The buyer keeps repayment and collateral rights.";
+            case "receiver" -> {
+                int id=(int)number(a[1]);
+                long units=number(a[3]);
+                var sale=ReceiverSales.quote(before,id,a[2]);
+                impact+="\nEstate #"+id+" · "+units+" "+sale.good()+" × "+sale.each()+" = "+units*sale.each()+
+                        " beads. Free units "+before.get(who,a[2])+" → "+after.get(who,a[2]);
+            }
             case "stock","deliver" -> {
                 note="Physical stock · "+a[1]+" "+before.get(who,a[1])+" → "+after.get(who,a[1])+". Final at this quote.";
             }

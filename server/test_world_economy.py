@@ -80,6 +80,16 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[dict(f,terms=[bad])]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_receiver_proceeds(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="TRADER",cash=0,reserve=2,income=8,wages=0,inputs=10,fees=0,debt=1,
+               dividends=0,newsDay=12,news="LIQUIDATED",failed=True,common=q,preferred=q,terms=[],proceeds=8)
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["proceeds"],8)
+        for bad in [dict(failed=False),dict(buyer="private"),dict(proceeds=True),dict(proceeds=9),dict(proceeds=0)]:
+            self.town["filings"]=[f|bad]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_counter(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         c=dict(shop="smelter",end=17,gross=123,earned=6)
