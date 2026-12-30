@@ -38,7 +38,6 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.food.*;
 import com.cybersicilian.exile_core.hunt.pelt.SaltRecipe;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
-import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.world.item.alchemy.*;
 import net.minecraft.util.Unit;
 import net.neoforged.neoforge.items.*;
@@ -173,13 +172,7 @@ public final class FieldCraft {
                     return c.make(pot);
                 });
         PreservingWork.init();
-        add("salvage.pull_nails", "four planks and an off-hand hammer", "Salvage nails from planks.",
-                c -> c.h.is(ItemTags.PLANKS) && c.h.getCount()>=4 && c.off(".*hammer") && c.o.isDamageableItem(), c -> {
-            c.h.shrink(3); c.o.hurtAndBreak(1,c.p,EquipmentSlot.OFFHAND);
-            return c.make(TradePerks.reclaimed(named(Items.IRON_NUGGET,"Reclaimed nails")));
-        });
-        add("salvage.strip_wire", "a broken machine", "Salvage one length of wire.",
-                c -> BrokenGear.isBroken(c.h) || c.hand("broken_.*(motor|machine|generator)"), c -> c.make(TradePerks.reclaimed(item("createaddition:copper_wire","immersiveengineering:wire_copper","exile_core:red_wire"))));
+        SalvageWork.actions();
         add("survivor.make_do", "a stick, bone or flint", "Use one piece for an axe, shovel, pick or shears stroke at a station.",
                 c -> c.edit() && c.hand("stick|bone|flint") && c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.work.Workable.Station, c -> {
             var station=(com.cybersicilian.exile_core.work.Workable.Station)c.l.getBlockEntity(c.b);

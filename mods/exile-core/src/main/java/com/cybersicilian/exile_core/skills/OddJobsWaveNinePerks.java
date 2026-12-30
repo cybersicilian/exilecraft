@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -38,7 +37,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -101,15 +99,14 @@ public final class OddJobsWaveNinePerks {
     public static final String KINTSUGI_KEY = "exile_pottery_kintsugi",
             BRINED_KEY = "exile_preserving_brined",
             JERKY_KEY = "exile_preserving_jerky",
-            WAXED_RIND_KEY = "exile_preserving_waxed",
-            SALVAGE_REBUILT_KEY = "exile_salvage_rebuilt";
+            WAXED_RIND_KEY = "exile_preserving_waxed";
 
 
     private OddJobsWaveNinePerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockBreak);
+        SalvageWork.listen();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onEntityUse);
         MountCare.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onTick);
@@ -176,31 +173,6 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-    }
-
-    private static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-        BlockState state = event.getState();
-        String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        boolean scrapBlock = state.is(BlockTags.PLANKS) || path.contains("iron") || path.contains("copper")
-                || path.contains("gear") || path.contains("cog") || path.contains("machine");
-        if (scrapBlock) {
-            if (ExileSkills.has(p, PICK_CLEAN) && level.random.nextFloat() < 0.25f) {
-                ItemStack fitting = TradePerks.reclaimed(new ItemStack(Items.IRON_NUGGET, 2));
-                if (!p.getInventory().add(fitting)) p.drop(fitting, false);
-                ExileXp.awardFirst(p, Skill.named("salvage"), 4.0, "pick_clean:" + event.getPos().asLong());
-            }
-            if (ExileSkills.has(p, SORT_THE_SCRAP)) ExileXp.awardFirst(p, Skill.named("salvage"), 4.0, "sort_the_scrap");
-            if (ExileSkills.has(p, PARTS_CATALOGUE)) ExileXp.awardFirst(p, Skill.named("salvage"), 5.0, "parts_catalogue");
-            if (ExileSkills.has(p, REBUILT)) {
-                ItemStack held = p.getMainHandItem();
-                if (!held.isEmpty()) {
-                    CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(SALVAGE_REBUILT_KEY, true));
-                }
-                ExileXp.awardFirst(p, Skill.named("salvage"), 7.0, "rebuilt");
-            }
-        }
     }
 
     private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {

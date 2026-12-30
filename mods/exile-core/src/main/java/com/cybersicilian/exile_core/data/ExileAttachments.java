@@ -20,6 +20,12 @@ public final class ExileAttachments {
     public static final DeferredRegister<AttachmentType<?>> TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
 
+    /** A replaced board cannot generate a second set of wreck fittings. Server-only, per chunk. */
+    public static final Supplier<AttachmentType<java.util.Set<Long>>> STRIPPED =
+            TYPES.register("stripped", () -> AttachmentType.<java.util.Set<Long>>builder(() -> new java.util.HashSet<>())
+                    .serialize(com.mojang.serialization.Codec.LONG.listOf().xmap(java.util.HashSet::new,java.util.List::copyOf),
+                            set -> !set.isEmpty()).build());
+
     public static final Supplier<AttachmentType<java.util.Set<Long>>> FLUES =
             TYPES.register("flues", com.cybersicilian.exile_core.food.campfire.Flues::type);
 

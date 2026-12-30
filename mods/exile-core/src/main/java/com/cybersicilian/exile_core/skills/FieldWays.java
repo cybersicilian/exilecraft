@@ -111,8 +111,10 @@ final class FieldWays {
                 c -> c.town() && FieldSociety.host != null, OffMap::ask);
         add("getting_lost.climb_for_a_look", "a treetop", "Follow the nearest light or smoke pot on your compass for thirty seconds.",
                 c -> c.l.getBlockState(c.p.getOnPos()).is(BlockTags.LEAVES), c -> light(c));
-        add("history.date_it", "ruin stone", "Inspect the age of its masonry.",
-                c -> c.at(".*(stone|brick|ruin|pillar).*"), c -> c.say(c.at(".*(mossy|cracked|weathered).*")?"Weathered":c.at(".*(ancient|ruin|chiseled).*")?"Ancient":"Dressed"));
+        add("history.date_it", "masonry", "Inspect the masonry for a date. Without a building date, look for a record within 24 blocks.",
+                c -> c.at(".*(stone|brick|ruin|pillar|deepslate|tuff|basalt|andesite|granite|diorite).*"),
+                c -> c.say(com.cybersicilian.exile_core.history.SiteHistory.inspect(c.p,c.b)
+                        .orElse("No date survives here.")));
         add("navigation.thumb_a_bearing", "", "Take a distant bearing.",
                 c -> true, c -> { NavigationPerks.lead(c.p,BlockPos.containing(c.p.pick(128,1,false).getLocation()),12000); return true; });
         add("navigation.follow_the_water", "a stream", "Read the flow.",

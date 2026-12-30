@@ -51,7 +51,8 @@ public final class History {
     static final double LECTURE_RANGE = 16;
 
     /** Each player's last chunk looked over, so standing still costs nothing. */
-    private static final Map<UUID, Long> LOOKED = new ConcurrentHashMap<>();
+    private record Visit(UUID character, String dimension, long section, int reach) {}
+    private static final Map<UUID,Visit> LOOKED = new ConcurrentHashMap<>();
 
     private History() {}
 
@@ -74,12 +75,12 @@ public final class History {
 
     /** What the ground around a player tells: checked when they come into a new chunk. Public so GameTests can step it. */
     public static void look(ServerPlayer p, boolean again) {
-        long here = SectionPos.asLong(p.blockPosition());
-        Long last = LOOKED.put(p.getUUID(), here);
-        if (!again && last != null && last == here) return;
-        Annals annals = p.getData(ANNALS);
-        int reach = Recall.reach(ExileSkills.bonus(p, "history.reach"), ExileSkills.has(p, "history.ground_sense"));
+        int reach = Recall.reach(ExileSkills.bonus(p,"history.reach"),ExileSkills.has(p,"history.ground_sense"));
         String dim = p.level().dimension().location().toString();
+        var here = new Visit(Characters.id(p),dim,SectionPos.asLong(p.blockPosition()),reach);
+        Visit last = LOOKED.put(p.getUUID(),here);
+        if (!again && here.equals(last)) return;
+        Annals annals = p.getData(ANNALS);
         for (Event e : List.copyOf(events(p.server))) {
             if (!e.within(dim, p.getX(), p.getZ(), reach) || annals.knows(e.id())) continue;
             if (Recall.onGround(level(p), e.major()) == Recall.State.KNOWN) learn(p, e);
@@ -122,16 +123,33 @@ public final class History {
 
     /** A day's reading of the Chronicle: its newest lines not yet known, the major ones first. */
     public static void study(ServerPlayer p) {
-        if (!NicheActs.real(p) || !NicheActs.oncePerDay(p, "chronicle")) return;
+        if (!NicheActs.real(p)) return;
+        long day = com.cybersicilian.exile_core.calendar.WorldCalendar.today(p.server);
         int left = Recall.linesADay(level(p), ExileSkills.has(p, "history.annalist"));
         Annals annals = p.getData(ANNALS);
+        if (annals.studiedOn == day || annals.studiedOn == Long.MIN_VALUE
+                && NicheActs.memo(p).getLong("chronicle") == p.level().getDayTime()/24000L + 1) return;
         List<? extends Event> all = List.copyOf(events(p.server));
         for (boolean major : new boolean[] {true, false}) {
             for (int i = all.size() - 1; i >= 0 && left > 0; i--) {
                 Event e = all.get(i);
-                if (e.major() == major && !annals.knows(e.id()) && learn(p, e)) left--;
+                if (e.major() == major && !annals.knows(e.id()) && learn(p,e)) {
+                    annals.studiedOn = day;
+                    left--;
+                }
             }
         }
+    }
+
+    /** One successful telling per listener and day, across all speakers and towns. */
+    public static Optional<String> oralHistory(ServerPlayer p, BlockPos at, int radius) {
+        if (!ExileSkills.has(p,"history.oral_history")) return Optional.empty();
+        var annals = p.getData(ANNALS);
+        long day = com.cybersicilian.exile_core.calendar.WorldCalendar.today(p.server);
+        if (annals.heardOn == day) return Optional.empty();
+        var line = tale(p,at,radius);
+        if (line.isPresent()) annals.heardOn = day;
+        return line;
     }
 
     /** A tale someone has to tell of the country round them, that this player didn't know: learned, and written out. */
@@ -143,8 +161,9 @@ public final class History {
             if (annals.knows(e.id()) || !e.within(dim, at.getX(), at.getZ(), radius)) continue;
             if (best == null || e.major() && !best.major() || e.major() == best.major()) best = e;   // the newest, a major one first
         }
-        if (best == null || !learn(p, best)) return Optional.empty();
-        return Optional.of(ExileServices.chronicle().line(p.server, best));
+        if (best == null) return Optional.empty();
+        String line = ExileServices.chronicle().line(p.server,best);
+        return !line.isBlank() && learn(p,best) ? Optional.of(line) : Optional.empty();
     }
 
     /** The player reads of one event by its id (a memorial carved with it). */

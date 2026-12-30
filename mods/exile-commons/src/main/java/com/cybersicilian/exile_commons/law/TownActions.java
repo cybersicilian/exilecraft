@@ -92,10 +92,9 @@ final class TownActions implements FieldSociety.Town {
                 yield price>0 ? Purse.format(price) : "";
             }
             case "founder" -> {
-                var founder=s.people.stream().filter(t->t.founder).findFirst().orElse(null);
-                var player=town.charteredBy==null?null:Characters.awake(p.server,town.charteredBy);
-                var elder=founder==null?null:p.serverLevel().getEntity(founder.id);
-                yield s.name+" · "+(player!=null?Characters.name(player):elder!=null?elder.getName().getString():"Founding families");
+                if (resident == null || !resident.founder || !(m instanceof TownspersonEntity) || m.isBaby()) yield "";
+                var player = town.charteredBy == null ? null : Characters.awake(p.server,town.charteredBy);
+                yield player == null ? "I helped found " + s.name + "." : Characters.name(player) + " chartered " + s.name + ".";
             }
             case "sob","sample" -> offer(p,m,resident,topic) ? topic : "";
             case "stake" -> resident != null && m instanceof TownspersonEntity adult && !adult.isBaby()

@@ -55,6 +55,7 @@ public final class Assembly {
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        com.cybersicilian.exile_core.skills.OddmentPerks.registerRig(com.cybersicilian.exile_tinkers.station.ToolBrace::rig);
         ToolPlans.register(TrimPlans.INSTANCE);
         ToolPlans.register(com.cybersicilian.exile_tinkers.station.ArrowPlans.INSTANCE);
         ToolPlans.register(com.cybersicilian.exile_tinkers.station.Salvage.INSTANCE);   // salvage is assembly backwards (#2415)

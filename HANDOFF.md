@@ -100,17 +100,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. Configured tabs on 78 assemblies, raised housings, real port contents and opt-in [Lens](tools/lens/README.md) timing. Reconciled #3845 frame routes and relay interlocks. Guarded native drawer clicks against hidden controls. Offline checks cover 65 tests, 180 variants, 216 wall projections and 6,128 rotated port views. The earlier private furnace film is silent. Verify both Jade targets, crouch cues, remote demand with local zero, both plate distances, permissions, automation and 45 devices with sound on M3838-Devices in the paired P01 test.
 
-**2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. #3798 verified 173 labels per profile, 27 crafting and tag checks, 16 recipe states and 48 inventory snapshots. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
-
-**2026-12-29 · [Item Tooltips #3831](https://github.com/cybersicilian/exilecraft/issues/3831)** · Dusk item cards place rarity gems and one Alt key below the wrapped name. Focused Java 21 checks and an offline scale-3 preview passed. Client check pending.
-
-**2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · See docs/emporium.md for the waiver, The Fine Print and Meatboy’s lab. Nine new eyes, wings and tails coexist with living limbs, cybernetics and shared jars. Focused compilation and 58 tests passed. Illustrated charts checked offscreen at three sizes. Post-cut paired gameplay pending.
-
-**2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `08a9e11ba8` fixes the reveal and adds the death burst. “Purveyor of Odds and Untimely Ends” fits the card. Scoped javac, 24 tests and an isolated 1080p game recording passed. The attacker was a stand-in.
-
-**2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
-
-**2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including quantity quotes, whole-lot routes and cart capacity. Counter previews now respect one-stack sales and local-order quotes exclude unsold remainder. Earlier 20 focused tests, offline tab checks and market GameTests passed; these corrections need combined client and trade verification in #3829.
+[December 29 materials, item tooltips, Emporium, Rhev, map menus and cargo checks](docs/handoff/items-and-maps-2026-12-29.md)
 
 **2026-12-30 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Pages b49e33ff3 verified four guides and nine item links. [Gameplay ledger](http://exo/office/o-ccf1884fa338) L–M tracks private .9 trials. Ten Standard omissions recorded 190 scenes. Bare Diamond Factory removal broke two recipes. Same-client reload and local return passed. #42 still needs another speaker and visible dialogue. Server control 136/150, 13 of 63 groups had failing methods. See ~/Documents/Codex/2026-12-29/alr/work/trials/client-evidence.json and trial111. Keep .10 corrections separate.
 
@@ -122,7 +112,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-30 · #1821 #3838** · 33 reviews open. Compare 693596cd9. Pair-test #3838 P01 including CraftOS, turtle camera, caravan mule flight and road witnesses.
+**2026-12-30 · #1821 #3838** · 24 reviews open. Compare 693596cd9. Pair-test #3838 P01 including Salvage, broken tools, machine failures, dated landmarks and town elders.
 
 **2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
 

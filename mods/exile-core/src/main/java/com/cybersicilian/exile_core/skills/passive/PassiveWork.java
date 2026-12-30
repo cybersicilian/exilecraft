@@ -153,7 +153,7 @@ public final class PassiveWork {
                 + com.cybersicilian.exile_core.skills.Overachiever.spareWear(p, stack));   // Muscle Memory (#2421)
         int kept = amount;
         if (skip > 0) for (int i = 0; i < amount; i++) if (p.getRandom().nextDouble() < skip) kept--;
-        return com.cybersicilian.exile_core.skills.OddmentPerks.juryRig(p, stack, kept);   // Salvage's Jury Rig (#2421)
+        return kept;
     }
 
     /** The share of a stamina cost the player pays: their own rows and the best ally's aura. */

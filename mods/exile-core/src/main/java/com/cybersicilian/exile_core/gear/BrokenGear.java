@@ -50,6 +50,7 @@ public final class BrokenGear {
             gear.setDamageValue(0);
             gear.remove(HEAD);
             gear.remove(BROKEN);
+            com.cybersicilian.exile_core.skills.OddmentPerks.repaired(gear);
             return true;
         }
         int purity = com.cybersicilian.exile_core.chemistry.ChemistryPerks.assayGrade(material);
@@ -71,6 +72,7 @@ public final class BrokenGear {
         gear.set(DataComponents.MAX_DAMAGE, maximum);
         gear.setDamageValue(damage);
         gear.remove(BROKEN);
+        com.cybersicilian.exile_core.skills.OddmentPerks.repaired(gear);
         return true;
     }
 

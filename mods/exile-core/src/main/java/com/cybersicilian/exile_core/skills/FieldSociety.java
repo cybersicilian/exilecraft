@@ -59,6 +59,8 @@ public final class FieldSociety {
     public static Town host;
     /** The roads module supplies the current trip, including unseen members of an escort. */
     public static java.util.function.Predicate<Mob> roadWalker = m -> false;
+    public static java.util.function.BiFunction<ServerPlayer,Mob,String> elders =
+            (p,m) -> host == null ? "" : host.story(p,m,"founder");
     static boolean speaker(PerkAction c) { return c.town() && host!=null; }
     static boolean talk(PerkAction c,String topic) {
         String answer=host.story(c.p,c.mob,topic);
@@ -145,8 +147,11 @@ public final class FieldSociety {
         add("highway_robbery.stand_and_deliver", "a lone traveller on the road", "Stop a lone traveller for five seconds.",
                 c -> speaker(c) && host.road(c.p) && (roadWalker.test(c.mob) || c.mob instanceof net.minecraft.world.entity.npc.WanderingTrader)
                         && near(c.p,Mob.class,8).stream().noneMatch(m -> m != c.mob && town(m)), FieldSociety::halt);
-        add("history.ask_the_elders", "a town elder", "Ask who founded the town.",
-                c -> speaker(c), c -> talk(c,"founder"));
+        add("history.ask_the_elders", "an adult townsperson", "Ask about the founder. Younger residents point you to their eldest.",
+                c -> speaker(c) && !c.mob.isBaby() && !c.mob.isSleeping(), c -> {
+            String answer = elders.apply(c.p,c.mob);
+            return !answer.isBlank() && c.say(answer);
+        });
         add("hugging.group_hug", "two friends", "Embrace two nearby party members.",
                 c -> c.h.isEmpty(), c -> hug(c.p,2));
         add("hugging.open_arms", "empty arms", "Invite a running friend to hug.",

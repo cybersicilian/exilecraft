@@ -13,6 +13,7 @@ public final class TalkInit {
     private TalkInit() {}
 
     public static void init(IEventBus modBus) {
+        com.cybersicilian.exile_core.skills.FieldSociety.elders = Founders::ask;
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(TalkBook.INSTANCE);
             e.addListener(LocalSpeech.INSTANCE);

@@ -2176,7 +2176,7 @@
  },
  "history.oral_history": {
   "needs": "a townsperson",
-  "how": "Ask a townsperson for news; once a day each tells you one thing that happened near their town."
+  "how": "Ask for news. Only a new tale uses your daily turn, shared across towns."
  },
  "hitchhiking.are_we_there_yet": {
   "needs": "a passenger seat",
@@ -3543,23 +3543,23 @@
  },
  "salvage.jury_rig": {
   "needs": "a broken tool",
-  "how": "Use a broken tool one more time when you need it."
+  "how": "Alt + Use · Brace it for one more use. Repair it properly before another brace."
  },
  "salvage.parts_catalogue": {
   "needs": "",
-  "how": "Open the Ledger to see every part you have salvaged and what it fits."
+  "how": "Open the Ledger to see each recovered part and what it fits."
  },
  "salvage.pick_clean": {
-  "needs": "a crowbar or tool",
-  "how": "Strip a shipwreck or ruin to get its nails, hinges and fittings."
+  "needs": "a shipwreck or ruin",
+  "how": "Strip the original boards or masonry for hinges and iron fittings. Pull nails from salvaged boards with a hammer."
  },
  "salvage.rebuilt": {
-  "needs": "a salvaged machine",
-  "how": "Rebuild a machine you salvaged from its own parts, nothing new needed."
+  "needs": "an empty machine or its recovered parts at an anvil",
+  "how": "Alt + Use · Dismantle one machine. To rebuild, hold the assembly with its matching copper wire off hand."
  },
  "salvage.sort_the_scrap": {
   "needs": "",
-  "how": "Works by itself: salvage sorts itself by metal as it comes off."
+  "how": "Recovered parts group by material in your pack. Your hotbar stays in place."
  },
  "scholar.known_quantity": {
   "needs": "a spyglass",
@@ -5429,12 +5429,12 @@
   "how": "Alt + Use · Read the wind from the bow."
  },
  "history.ask_the_elders": {
-  "needs": "a town elder",
-  "how": "Alt + Use · Ask who founded the town."
+  "needs": "an adult townsperson",
+  "how": "Alt + Use · Ask about the founder. Younger residents point you to their eldest."
  },
  "history.date_it": {
-  "needs": "ruin stone",
-  "how": "Alt + Use · Inspect the age of its masonry."
+  "needs": "masonry",
+  "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 blocks."
  },
  "hydrology.dowse": {
   "needs": "a stick",
@@ -5573,12 +5573,12 @@
   "how": "Crouch as you dismount."
  },
  "salvage.pull_nails": {
-  "needs": "four planks and an off-hand hammer",
-  "how": "Alt + Use · Salvage nails from planks."
+  "needs": "a nailed wreck plank and an off-hand hammer",
+  "how": "Alt + Use · Pull a reusable nail and keep the bare plank."
  },
  "salvage.strip_wire": {
-  "needs": "a broken machine",
-  "how": "Alt + Use · Salvage one length of wire."
+  "needs": "a failed electric motor or alternator",
+  "how": "Alt + Use · Hold the dropped machine and aim at the face beside its failure to recover the copper wire and shaft."
  },
  "sneaking.snuff": {
   "needs": "",

@@ -621,8 +621,8 @@
   },
   "history": {
     "annals": [
-      {"id": "ask_the_elders", "name": "Ask the Elders", "text": "the oldest townsperson in a town tells you who founded it"},
-      {"id": "date_it", "name": "Date It", "text": "look at a ruin's stonework to tell which age it was built in"},
+      {"id": "ask_the_elders", "name": "Ask the Elders", "text": "the eldest resident names the founder of a town"},
+      {"id": "date_it", "name": "Date It", "text": "read the building season of a landmark or learn the oldest nearby record"},
       "ground_sense", "oral_history", "annalist", "cold_trail", "lecture"
     ]
   },

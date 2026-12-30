@@ -199,9 +199,18 @@ public class AssemblyBlockEntity extends BlockEntity {
                 com.cybersicilian.exile_core.skills.AlongsidePerks.safetyCatch(player,tool);
             tool.onCraftedBy(server, player, tool.getCount());
         }
+        boolean collected=false;
+        if (chosen.act().filter(id -> id.getNamespace().equals("exile_tinkers") && id.getPath().equals("salvage")).isPresent()) {
+            var recovered=new ArrayList<ItemStack>();
+            recovered.add(tool);
+            recovered.addAll(byproducts);
+            collected=com.cybersicilian.exile_core.skills.PartsBook.bench(player,chosen.ordered().getFirst(),recovered,
+                    part -> slimeknights.tconstruct.library.tools.part.IMaterialItem.getMaterialFromStack(part).getId().toString());
+        }
         parts.clear();
         Cue.done(server, worldPosition);
         server.removeBlock(worldPosition, false);
+        if (collected) return;
         Block.popResource(server, worldPosition, tool);
         for (ItemStack more : byproducts) Block.popResource(server, worldPosition, more.copy());
     }

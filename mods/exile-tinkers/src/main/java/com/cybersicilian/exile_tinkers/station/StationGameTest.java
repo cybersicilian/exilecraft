@@ -71,6 +71,8 @@ public final class StationGameTest {
         tool.setDamage(tool.getDamage() + tool.getCurrentDurability());
         ItemStack broken = tool.createStack();
         helper.assertTrue(ToolStack.from(broken).isBroken(), "the pickaxe is broken");
+        helper.assertTrue(ToolBrace.rig(broken,true) && !ToolStack.from(broken).isBroken(),"one brace");
+        helper.assertTrue(ToolBrace.spend(ToolStack.from(broken),1) && !ToolBrace.rig(broken,true),"a spent brace");
         List<ItemStack> parts = Salvage.parts(broken);
         helper.assertTrue(parts.size() == 2, "handle and binding only, got " + parts);
         assertPart(helper, parts, "tool_handle", "tconstruct:wood");
