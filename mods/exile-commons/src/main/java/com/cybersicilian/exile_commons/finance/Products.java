@@ -145,6 +145,7 @@ public final class Products {
             out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
         }
         for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));
+        out.add(form("Sealed Dispatch",Intelligence.TERMS,"dispatch sealed"));
         for(var k:Kind.values()) {
             if(k==Kind.SOVEREIGN) continue; // Only the treasury can originate these.
             if(s.account()==0 && (k==Kind.BOND || k==Kind.CONVERTIBLE || k==Kind.SAVINGS)) continue;

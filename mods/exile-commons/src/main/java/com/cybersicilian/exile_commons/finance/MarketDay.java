@@ -42,6 +42,7 @@ public final class MarketDay {
         var hazards=Underwriting.hazards(b,85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads));
         b.danger=hazards.danger();
         b.dispatches.dawn(b);
+        b.intelligence.dawn(b);
         b.remittances.expire(c.day);
         // Relief already in the local chest is paid to the town only when its balance is authoritative.
         b.change(TOWN,CASH,treasury);
@@ -259,6 +260,7 @@ public final class MarketDay {
             if(b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&!d.live()&&d.kind()==Kind.SAVINGS) && due(b,who)<=b.cash(who))
                 offer(b,who,Kind.SAVINGS,CASH,1,8,f.kind==Trade.COOP?2:1,7);
         }
+        if(b.intelligence.research(b,f)) return;
         if(f.kind==Trade.INDEX || f.kind==Trade.FUND || f.kind==Trade.BROKER || "Tithe".equals(f.director)) {
             for(Firm target:b.firms.values()) {
                 if(target.failed || target==f || target.id==1 || target.kind==Trade.INDEX || target.kind==Trade.FUND) continue;

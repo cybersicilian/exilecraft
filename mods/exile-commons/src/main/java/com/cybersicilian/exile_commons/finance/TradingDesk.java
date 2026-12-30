@@ -126,7 +126,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,Gazette.reports(b),receiving,b.performance.statement(b,who,stocks));
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -146,6 +146,8 @@ public final class TradingDesk {
                 long open=rest==null?0:rest.units();
                 long fees=0;
                 for(Firm desk:after.firms.values()) fees+=desk.commissions-before.firms.get(desk.id).commissions;
+                if(before.intelligence.exposed(before,who) && before.security(a[1]).kind==Trade.VENTURE)
+                    note+=" A fill before publication forfeits your six-bead deposit.";
                 note+=" Seller fee on these fills "+fees+".";
                 if(rest!=null) {
                     Firm desk=after.firm(rest.venue());

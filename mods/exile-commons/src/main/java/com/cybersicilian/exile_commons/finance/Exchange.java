@@ -56,6 +56,7 @@ public final class Exchange {
         rows.addFirst("Day "+day+" · "+note);
         if(rows.size()>16) rows.removeLast();
     }
+    final Intelligence intelligence=new Intelligence();
     final Performance performance=new Performance();
     Map<String,TradingDesk.Flows> flows=new TreeMap<>();
     List<Print> tape = new ArrayList<>();
@@ -91,6 +92,7 @@ public final class Exchange {
         x.statements=new TreeMap<>(x.statements);
         x.flows=new TreeMap<>(x.flows);
         x.performance.restore();
+        x.intelligence.restore();
         x.orders=new TreeMap<>(x.orders);
         x.deals=new TreeMap<>(x.deals);
         x.counters=new TreeMap<>(x.counters);
@@ -155,6 +157,7 @@ public final class Exchange {
     void audit() {
         branches.audit(this);
         remittances.audit(this);
+        intelligence.audit(this);
         estates.audit(this);
         shops.audit(this);
         writs.audit(this);
@@ -282,6 +285,7 @@ public final class Exchange {
         if(opposite!=null && opposite.who.equals(who))
             require(buy?limit<opposite.price:limit>opposite.price,"Cancel your crossing order first");
         int id=serial();
+        intelligence.submit(this,f,id,who);
         send(who,lock(id),buy?CASH:asset,buy?multiplyExact(units,limit):units);
         while(units>0) {
             Order m=best(asset,!buy,"",venue);
@@ -297,6 +301,8 @@ public final class Exchange {
             entry(seller,"Sold "+fill+" · fee "+fee);
             TradingDesk.flow(this,buyer,multiplyExact(size,m.price),0,0,0);
             if(!seller.equals(f.key())) TradingDesk.flow(this,seller,0,multiplyExact(size,m.price)-fee,0,0);
+            intelligence.fill(id);
+            intelligence.fill(m.id);
             performance.exchange(this,asset,buyer,seller,size,multiplyExact(size,m.price),fee);
             print(asset,m.price,size,seller.equals(f.key()));
             orders.remove(m.id);
@@ -310,6 +316,7 @@ public final class Exchange {
         require(o!=null && o.who.equals(who),"No such order of yours");
         release(lock(id),who);
         orders.remove(id);
+        intelligence.cancel(id);
     }
     Map<String,Long> owners(String asset) {
         Map<String,Long> out=new TreeMap<>();
@@ -374,6 +381,7 @@ public final class Exchange {
         release(dead,heir);
         statements.remove(dead);
         remittances.revoke(dead);
+        intelligence.inherit(dead,heir);
         estates.inherit(dead,heir);
         performance.retire(dead);
         flows.remove(dead); // the heir receives title, not the deceased’s trade history
@@ -447,6 +455,7 @@ public final class Exchange {
             case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
+            case "dispatch" -> Intelligence.TERMS;
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
             case "expand" -> Improvements.terms(firm((int)number(a[1])));
             case "halt" -> "Cancel before construction. Return the entire building fund to the charter.";
@@ -511,7 +520,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall","dispatch").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
@@ -535,6 +544,10 @@ public final class Exchange {
                 }
                 case "subscribe" -> projects.authorize(this,actor,number(a[1]));
                 case "unsubscribe" -> { require(a[1].equals("now"),"unsubscribe now"); projects.authorize(this,actor,0); }
+                case "dispatch" -> {
+                    require(a[1].equals("sealed"),"Choose a sealed dispatch");
+                    intelligence.subscribe(this,actor);
+                }
                 case "rumour" -> dispatches.rumour(this,actor,number(a[1]));
                 case "relief" -> {
                     long amount=number(a[1]);
@@ -572,7 +585,7 @@ public final class Exchange {
             if(actor.startsWith("f")) {
                 Firm f=firm(Integer.parseInt(actor.substring(1)));
                 require(cash(actor)>=f.reserve,"Operating reserve");
-                if(op.equals("buy")||op.equals("purchase")||op.equals("counter")||op.equals("repay")||op.equals("instalment")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
+                if(op.equals("dispatch")||op.equals("buy")||op.equals("purchase")||op.equals("counter")||op.equals("repay")||op.equals("instalment")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
             }
         }
         audit();

@@ -24,6 +24,17 @@ public final class Dispatches {
             letters.add(new Letter(source,from.day,from.day+1,price,loss,false,true,offers,credit));
         while(letters.size()>256) letters.removeFirst();
     }
+    record Copy(Letter secret,long publicDay) {}
+    Copy leak(long day) {
+        for(Letter s:letters.reversed()) {
+            if(!s.spirit || s.rumour || s.ore<=0 || s.ore>1_000_000 || s.arrives>day || day-s.observed>=10) continue;
+            if(letters.stream().anyMatch(l->!l.spirit && !l.rumour && l.origin.equals(s.origin) &&
+                    l.observed>=s.observed && l.arrives<=day)) continue;
+            for(Letter l:letters) if(!l.spirit && !l.rumour && l.origin.equals(s.origin) &&
+                    l.observed==s.observed && l.arrives>day && l.arrives-l.observed<=10) return new Copy(s,l.arrives);
+        }
+        return null;
+    }
     void rumour(Exchange b,String author,long claim) {
         require(!b.quotes.isEmpty()&&b.quotes.containsKey("ore")&&letters.size()<250,"No local ore board");
         require(letters.stream().noneMatch(l->l.rumour&&l.origin.equals(author)),"One outstanding circular per author");
