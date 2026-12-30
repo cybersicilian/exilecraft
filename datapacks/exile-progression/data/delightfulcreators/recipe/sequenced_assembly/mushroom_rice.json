@@ -60,17 +60,14 @@
         {
           "item": "delightfulcreators:incomplete_mushroom_rice"
         },
-        {
-          "children": [
-            {
-              "tag": "c:foods/carrot"
-            },
-            {
-              "tag": "c:foods/potato"
-            }
-          ],
-          "type": "neoforge:compound"
-        }
+        [
+          {
+            "tag": "c:foods/carrot"
+          },
+          {
+            "tag": "c:foods/potato"
+          }
+        ]
       ],
       "results": [
         {

@@ -17,23 +17,20 @@
     {
       "tag": "c:crops/cabbage"
     },
-    {
-      "children": [
-        {
-          "tag": "c:foods/raw_meat"
-        },
-        {
-          "tag": "c:foods/safe_raw_fish"
-        },
-        {
-          "tag": "c:foods/vegetable"
-        },
-        {
-          "tag": "c:mushrooms"
-        }
-      ],
-      "type": "neoforge:compound"
-    }
+    [
+      {
+        "tag": "c:foods/raw_meat"
+      },
+      {
+        "tag": "c:foods/safe_raw_fish"
+      },
+      {
+        "tag": "c:foods/vegetable"
+      },
+      {
+        "tag": "c:mushrooms"
+      }
+    ]
   ],
   "results": [
     {
