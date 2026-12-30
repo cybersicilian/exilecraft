@@ -248,6 +248,9 @@ public final class WarriorPerks {
     }
 
     /** Bleed: a cut foe loses a little health each second for four seconds, and drips. */
+    static boolean bleeding(LivingEntity target) { return BLEEDING.containsKey(target); }
+    static void staunch(LivingEntity target) { BLEEDING.remove(target); }
+
     static boolean bleedPulse(int left) {
         return left >= 0 && left < BLEED_TICKS && left % BLEED_EVERY == 0;
     }

@@ -66,17 +66,11 @@ public final class FieldSongs {
             c.data.putUUID("audience",c.mob.getUUID()); c.data.putString("request",song);
             return c.say("Play “"+song+"” for me.");
         });
-        add("performance.count_in", "an instrument", "Count four beats to bring nearby players in together.",
+        add("performance.count_in", "an instrument", "Keep holding the instrument for four beats. Musicians within ten blocks crouch to join.",
                 c -> instrument(c), c -> {
-            int n=active(c.p,"counting")?c.data.getInt("count")+1:1;
-            c.data.putInt("count",n%4); start(c.p,"counting",100); sound(c.p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
-            if(n<4) return c.say(Integer.toString(n));
-            if (!play(c)) return false;
-            for (ServerPlayer q : near(c.p,ServerPlayer.class,10)) {
-                if (!q.isShiftKeyDown() || !OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) continue;
-                join(c.p,q);
-                Ensemble.countIn(c.p, q, title(q.getMainHandItem()));
-            }
+            if (counts.containsKey(c.p)) return false;
+            counts.put(c.p,new Count(c.h,c.now));
+            sound(c.p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
             return true;
         });
         add("performance.hum_along", "an instrument near a crouching ally", "Lead a chorus. Nearby allies can hum along.",
@@ -158,7 +152,31 @@ public final class FieldSongs {
         if(has(p,"performance.tune_up") || has(p,"performance.count_in") || has(p,"performance.hum_along")
                 || has(p,"carousing.bar_song") || has(p,"musicianship.busk")) join(p);
     }
+    private record Count(ItemStack instrument,long start) {}
+    private static final Map<ServerPlayer,Count> counts = new WeakHashMap<>();
+
+    private static void countIn(ServerPlayer p,Count count) {
+        long elapsed = p.level().getGameTime() - count.start;
+        if (!p.isAlive() || !has(p,"performance.count_in") || p.getMainHandItem()!=count.instrument
+                || elapsed < 0 || elapsed > 30) {
+            counts.remove(p);
+            return;
+        }
+        if (elapsed == 0 || elapsed % 10 != 0) return;
+        sound(p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
+        if (elapsed != 30) return;
+        counts.remove(p);
+        if (!play(new PerkAction(p))) return;
+        for (ServerPlayer q : near(p,ServerPlayer.class,10)) {
+            if (!q.isShiftKeyDown() || !OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) continue;
+            join(p,q);
+            Ensemble.countIn(p,q,title(q.getMainHandItem()));
+        }
+    }
+
     static void tick(ServerPlayer p) {
+        var count = counts.get(p);
+        if (count != null) countIn(p,count);
         Ensemble.tick(p);
     }
     static boolean twilight(PerkAction c) {

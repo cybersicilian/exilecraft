@@ -367,13 +367,13 @@
       "snap_shot", "fan_the_hammer", "two_guns", "point_blank", "last_round"
     ],
     "long_gun": [
-      {"id": "sight_in", "name": "Sight In", "text": "fire three rounds at one mark and the gun is sighted to that range: at that distance your round no longer drops"},
-      {"id": "sling", "name": "Sling", "text": "a long gun on your back swings into your hands when you start to aim, and goes back when you stop"},
+      {"id": "sight_in", "name": "Sight In", "text": "hit one block three times from the same spot to set a long gun’s range. Crouch for the corrected shot"},
+      {"id": "sling", "name": "Sling", "text": "draw a long gun straight from your pack while crouched, then sling it again as you stand"},
       "rest", "windage", "crippling_shot", "through_and_through", "one_shot"
     ],
     "heavy": [
-      {"id": "dig_in", "name": "Dig In", "text": "crouch two seconds with a heavy gun on soft ground and you scrape up a low bank of earth to fire over"},
-      {"id": "tracers", "name": "Tracers", "text": "every fifth round you fire glows, and your group sees where your fire is going"},
+      {"id": "dig_in", "name": "Dig In", "text": "crouch with a heavy gun on dirt to build a low firing bank from one carried dirt block"},
+      {"id": "tracers", "name": "Tracers", "text": "every fifth shot draws a bright line for nearby party members"},
       "hip_brace", "spin_up", "suppress", "shell_shock", "backblast"
     ]
   },
@@ -509,8 +509,8 @@
   },
   "warding": {
     "mender": [
-      {"id": "laying_on", "name": "Laying On", "text": "hold an ally still under your hands and they mend slowly, with no spell and no focus"},
-      {"id": "bedside_watch", "name": "Bedside Watch", "text": "sit by an ally who is resting and they heal as if in a better bed"},
+      {"id": "laying_on", "name": "Laying On", "text": "touch a hurt ally with empty hands and hold still together for three seconds to help them mend"},
+      {"id": "bedside_watch", "name": "Bedside Watch", "text": "crouch by a sleeping ally to mend their worst injuries while they rest"},
       "radiance", "soothe", "triage", "lifeline", "rekindle"
     ],
     "aegis": [
@@ -519,8 +519,8 @@
       "aegis_ward", "threshold", "spell_ward", "warded_rest", "sanctuary"
     ],
     "surgeon": [
-      {"id": "clean_the_wound", "name": "Clean the Wound", "text": "wash a wound with clean water or spirits and it cannot fester"},
-      {"id": "shoulder_carry", "name": "Shoulder Carry", "text": "lift a downed ally onto your shoulders and carry them out"},
+      {"id": "clean_the_wound", "name": "Clean the Wound", "text": "wash a wound to protect it from infection for two minutes"},
+      {"id": "shoulder_carry", "name": "Shoulder Carry", "text": "carry an ally with a broken leg or a quarter health or less"},
       "tourniquet", "splint_self", "second_breath", "field_surgeon", "last_stand"
     ]
   },
@@ -680,7 +680,7 @@
   },
   "performance": {
     "herald": [
-      {"id": "muster", "name": "Muster", "text": "a call that tells every ally in earshot which way you are"},
+      {"id": "muster", "name": "Muster", "text": "give allies within 32 blocks a short bearing to you without moving the meeting point"},
       {"id": "sound_the_hour", "name": "Sound the Hour", "text": "a call at dawn or dusk wakes every sleeper in earshot and tells them the hour"},
       "charge_call", "warning_note", "stand_fast", "shatter_note", "dawn_horn"
     ],
@@ -690,7 +690,7 @@
       "lullaby", "work_song", "dirge", "medley", "anthem"
     ],
     "chorus": [
-      {"id": "count_in", "name": "Count In", "text": "count a song in and everyone who joins it starts on the same beat"},
+      {"id": "count_in", "name": "Count In", "text": "count in the band with one cue and start everyone together on the fourth beat"},
       {"id": "hum_along", "name": "Hum Along", "text": "an ally with no instrument can hum, and joins your song"},
       "harmony", "duet", "call_and_response", "townsong", "grand_chorus"
     ]

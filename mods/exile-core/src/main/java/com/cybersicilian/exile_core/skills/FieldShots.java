@@ -60,6 +60,12 @@ public final class FieldShots {
             c.h.shrink(1); c.data.putLong("stake",c.b.asLong());
             c.data.putString("rangeWorld",c.l.dimension().location().toString()); return true;
         });
+        add("archery.barrage", "a bow", "Toggle repeating shots. Hold a full draw to fire every half second.",
+                c -> com.cybersicilian.exile_core.combat.RangedGear.bow(c.h), c -> {
+                    boolean repeat = !c.data.getBoolean("repeatBow");
+                    c.data.putBoolean("repeatBow",repeat);
+                    return c.say(displayName("archery.barrage") + (repeat ? " ✓" : " ×"));
+                });
         add("archery.pull_arrows", "empty hand", "Gather your spent arrows here.",
                 c -> c.h.isEmpty(), c -> gather(c));
         add("archery.whistler", "arrow and off-hand sugar cane", "Tie a reed to one arrow.",
@@ -68,8 +74,8 @@ public final class FieldShots {
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.STRING) || c.h.getItem() instanceof BowItem && active(c.p,"hook"), c -> c.h.is(ItemTags.ARROWS)?tie(c,"line"):pull(c));
         add("gunnery.tap_and_rack", "misfired gun and empty off hand", "Clear the lock for the next shot.",
                 c -> gun(c.h) && c.o.isEmpty() && marked(c.h,"jam"), c -> clean(c));
-        add("gunnery.sling", "a gun on your hotbar", "Draw the gun. Crouch and release to return it.",
-                c -> c.h.isEmpty() && !c.data.contains("sling"), c -> sling(c));
+        add("gunnery.sling", "an empty hand and a long gun outside the hotbar", "Crouch to draw the first long gun in your pack. Stand to stow it.",
+                c -> c.h.isEmpty() && c.p.isShiftKeyDown() && !drawn.containsKey(c.p) && carriedGun(c.p)>=0, FieldShots::sling);
         add("gunsmithing.sight_the_bore", "a gun", "Read barrel wear and check for fouling.",
                 c -> gun(c.h), c -> c.say(c.h.getDamageValue()+"/"+c.h.getMaxDamage()+(marked(c.h,"jam")?" · Jammed":"")));
         add("gunsmithing.lap_the_bore", "gun, sand in the off hand and oil in pack", "Clean at a gun bench.",
@@ -127,17 +133,37 @@ public final class FieldShots {
         ItemStack round=load.getItems().getFirst().copyWithCount(1);
         c.h.remove(DataComponents.CHARGED_PROJECTILES); give(c.p,round); return true;
     }
-    static boolean sling(PerkAction c) {
-        for(int i=0;i<9;i++) if(gun(c.p.getInventory().getItem(i))) {
-            c.data.putInt("sling",c.p.getInventory().selected);
-            select(c.p,i); return true;
+    private record Sling(int origin,int hand,ItemStack gun) {}
+    private static final Map<ServerPlayer,Sling> drawn = new WeakHashMap<>();
+
+    static int carriedGun(ServerPlayer p) {
+        var inv = p.getInventory().items;
+        for (int i=9;i<inv.size();i++) {
+            var item = inv.get(i);
+            if (gun(item) && (!ntgl() || !NtglPerks.sidearm(item))) return i;
         }
-        return false;
+        return -1;
     }
-    static void select(ServerPlayer p,int i) {
-        p.getInventory().selected=i;
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(i));
+
+    static boolean sling(PerkAction c) {
+        int from = carriedGun(c.p);
+        var inv = c.p.getInventory();
+        if (from < 0 || !c.h.isEmpty()) return false;
+        var gun = inv.removeItemNoUpdate(from);
+        inv.setItem(inv.selected,gun);
+        drawn.put(c.p,new Sling(from,inv.selected,gun));
+        return true;
     }
+
+    private static void stow(ServerPlayer p) {
+        var sling = drawn.get(p);
+        if (sling == null || p.isShiftKeyDown() && p.isAlive() && p.getInventory().selected == sling.hand) return;
+        drawn.remove(p);
+        var inv = p.getInventory();
+        if (!p.isAlive() || inv.getItem(sling.hand) != sling.gun || !inv.getItem(sling.origin).isEmpty()) return;
+        inv.setItem(sling.origin,inv.removeItemNoUpdate(sling.hand));
+    }
+
     static void cycle(ServerPlayer p,int delta) {
         if(!has(p,"archery.pick_the_shaft") || !(p.getUseItem().getItem() instanceof BowItem)) return;
         var inv=p.getInventory().items;
@@ -222,7 +248,8 @@ public final class FieldShots {
 
     static void launch(EntityJoinLevelEvent e) {
         if(e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow a) || !(a.getOwner() instanceof ServerPlayer p)) return;
-        if(gun(p.getMainHandItem())) round(p,a,p.getMainHandItem());
+        if(gun(p.getMainHandItem()) && com.cybersicilian.exile_core.event.CombatEvents.isGun(p.getMainHandItem()))
+            round(p,a,p.getMainHandItem());
         var arrow=a.getPickupItemStackOrigin();
         if(marked(arrow,"whistle") && has(p,"archery.whistler")) a.addTag(WHISTLE);
         if(marked(arrow,"line") && has(p,"archery.line_arrow")) a.addTag(LINE);
@@ -234,14 +261,15 @@ public final class FieldShots {
         if(marked(gun,"wadding")) mark(gun,"wadding","");
         if(has(p,"gunnery.tracers")) {
             int n=d.getInt("tracer")+1; d.putInt("tracer",n%5);
-            if(n==5) shot.setGlowingTag(true);
-        }
-        if(has(p,"gunnery.sight_in")) {
-            var pos=BlockPos.containing(p.pick(96,1,false).getLocation());
-            int n=pos.asLong()==d.getLong("aim")?d.getInt("hits")+1:1;
-            d.putLong("aim",pos.asLong()); d.putInt("hits",n);
-            if(n==3) CustomData.update(DataComponents.CUSTOM_DATA,gun,t->t.putInt("rangeBlocks",(int)p.position().distanceTo(pos.getCenter())));
-            if(tag(gun).contains("rangeBlocks") && Math.abs(tag(gun).getInt("rangeBlocks")-p.position().distanceTo(pos.getCenter()))<2) shot.setNoGravity(true);
+            if(n==5) {
+                Vec3 from = p.getEyePosition(), motion = shot.getDeltaMovement();
+                if (motion.lengthSqr() > .0001) {
+                    Vec3 end = from.add(motion.normalize().scale(48));
+                    var hit = p.level().clip(new net.minecraft.world.level.ClipContext(from, end,
+                            net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+                    for (var ally : Fellows.partyNear(p,p.position(),48)) line(ally,from,hit.getLocation());
+                }
+            }
         }
     }
     static void hit(LivingDamageEvent.Post e) {
@@ -249,7 +277,7 @@ public final class FieldShots {
                 && arrow.getOwner() instanceof ServerPlayer archer && e.getEntity() instanceof Mob mob)
             embed(arrow, archer, mob);
         if(e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity()==p
-                && has(p,"gunnery.pistol_whip") && gun(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
+                && e.getNewDamage()>0 && has(p,"gunnery.pistol_whip") && ntgl() && NtglPerks.sidearm(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
             e.getEntity().knockback(.65,p.getX()-e.getEntity().getX(),p.getZ()-e.getEntity().getZ());
     }
     private static final String WHISTLE = "exile_whistler";
@@ -347,10 +375,8 @@ public final class FieldShots {
             Entity caught = p.serverLevel().getEntity(d.getUUID("line"));
             if (caught != null && caught.distanceTo(p) <= 32) line(p, p.getEyePosition(), caught.position());
         }
-        if(d.contains("sling")) {
-            if(p.isShiftKeyDown()) d.putBoolean("aiming",true);
-            else if(d.getBoolean("aiming")) { select(p,d.getInt("sling")); d.remove("sling"); d.remove("aiming"); }
-        }
+        stow(p);
+        if (p.tickCount%4 == 0) GunPractice.sight(p);
         if(p.tickCount%10!=0) return;
         if(has(p,"archery.range_stake") && d.contains("stake") && p.getUseItem().getItem() instanceof BowItem
                 && d.getString("rangeWorld").equals(p.level().dimension().location().toString())) {
@@ -359,12 +385,16 @@ public final class FieldShots {
         }
         if(has(p,"hats.feather_in_your_cap") && marked(p.getItemBySlot(EquipmentSlot.HEAD),"feather"))
             for(var q:Fellows.partyNear(p,p.position(),24)) if(q!=p) Cue.show(q,p.blockPosition().above(),new ItemStack(Items.FEATHER));
-        if(has(p,"gunnery.dig_in") && Stance.crouchingFor(p)>=40 && gun(p.getMainHandItem()) && p.level().getBlockState(p.getOnPos()).is(BlockTags.DIRT)) {
+        if(has(p,"gunnery.dig_in") && Stance.crouchingFor(p)>=40 && ntgl() && NtglPerks.heavy(p.getMainHandItem()) && p.level().getBlockState(p.getOnPos()).is(BlockTags.DIRT)) {
             var b=p.blockPosition().relative(p.getDirection());
-            if(allowed(p,b) && p.level().isEmptyBlock(b) && ready(p,"dug",200)) {
-                var s=Blocks.MUD_BRICK_SLAB.defaultBlockState();
-                if(p.getInventory().contains(new ItemStack(Items.DIRT)) && p.level().setBlockAndUpdate(b,s))
+            if (allowed(p,b) && p.level().isEmptyBlock(b) && !active(p,"dug") && p.level().getBlockState(b.below()).isFaceSturdy(p.level(),b.below(),Direction.UP)) {
+                var bank=Blocks.DIRT_PATH.defaultBlockState();
+                if(p.getInventory().contains(new ItemStack(Items.DIRT)) && bank.canSurvive(p.level(),b)
+                        && p.level().isUnobstructed(bank,b,net.minecraft.world.phys.shapes.CollisionContext.empty())
+                        && p.level().setBlockAndUpdate(b,bank)) {
                     p.getInventory().clearOrCountMatchingItems(i->i.is(Items.DIRT),1,p.inventoryMenu.getCraftSlots());
+                    start(p,"dug",200);
+                }
             }
         }
     }

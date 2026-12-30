@@ -36,7 +36,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             FIELD_OF_FIRE = "siegecraft.field_of_fire", SALT_SENSE = "alchemy.salt_sense",
             CORE_SAMPLES = "exploration.core_samples";
     /** Every perk a client needs to know it holds. */
-    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
+    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
             NavigationPerks.STAR_BEARING, NavigationPerks.WAYMARK, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
             Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING,

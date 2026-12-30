@@ -34,6 +34,21 @@ public final class HornPerks {
     /** Charge Call and Stand Fast: game time each lasts until, on the ally. */
     public static final String FREE_SPRINT = "exile_free_sprint_until", STEADY = "exile_stand_fast_until";
 
+    private static final Map<Mob,Long> dozing = new WeakHashMap<>();
+
+    private static void wake(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getNewDamage() > 0 && e.getEntity() instanceof Mob mob && dozing.remove(mob) != null)
+            mob.getNavigation().stop();
+    }
+
+    private static void sleep(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (e.getNewAboutToBeSetTarget() == null || !(e.getEntity() instanceof Mob mob)) return;
+        Long until = dozing.get(mob);
+        if (until == null) return;
+        if (mob.level().getGameTime() >= until) dozing.remove(mob);
+        else e.setCanceled(true);
+    }
+
     private HornPerks() {}
 
     private record Anthem(UUID boss, String song) {}
@@ -49,6 +64,8 @@ public final class HornPerks {
                     && !(warnings.isEmpty() && songs.isEmpty() && dawn.isEmpty() && ThrowPerks.stormReady(player))) maintain(player);
         });
         NeoForge.EVENT_BUS.addListener(HornPerks::onHorn);
+        NeoForge.EVENT_BUS.addListener(HornPerks::wake);
+        NeoForge.EVENT_BUS.addListener(HornPerks::sleep);
         NeoForge.EVENT_BUS.addListener(HornPerks::onKnockback);
     }
 
@@ -74,7 +91,7 @@ public final class HornPerks {
 
     static List<Mob> foes(ServerPlayer p, double reach) {
         return p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(reach),
-                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES));
+                m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= reach*reach && !m.getType().is(Tags.EntityTypes.BOSSES));
     }
 
     private static void onHorn(PlayerInteractEvent.RightClickItem e) {
@@ -104,10 +121,12 @@ public final class HornPerks {
             for (ServerPlayer a : allies(p)) Stamina.refill(a);
         } else if (call.startsWith("dream") && ExileSkills.has(p, LULLABY)) {
             for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(EARSHOT),
-                    m -> m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES) && (m instanceof Animal || m instanceof Enemy && m.getTarget() == null))) {
+                    m -> m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES) && m.getTarget() == null && (m instanceof Animal || m instanceof Enemy)
+                            && m.distanceToSqr(p) <= EARSHOT*EARSHOT && !m.isVehicle())) {
                 m.getNavigation().stop();
-                m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SLEEP, 9, false, false), p);
-                m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SLEEP, 9, false, false), p);
+                dozing.put(m, now + SLEEP);
+                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE,
+                        m.getX(),m.getEyeY()+.3,m.getZ(),1,0,0,0,0);
             }
         } else if ((call.startsWith("admire") || call.startsWith("feel")) && ExileSkills.has(p, WORK)) {
             for (ServerPlayer a : allies(p)) a.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, WORK_TICKS, 0), p);

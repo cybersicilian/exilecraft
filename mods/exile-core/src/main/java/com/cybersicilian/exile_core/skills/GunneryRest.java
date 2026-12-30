@@ -13,7 +13,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
  * Gunnery's rested shots (#2421). A gunner is <i>rested</i> crouched behind a solid block at chest height, right in
@@ -37,7 +37,7 @@ public final class GunneryRest {
     }
 
     /** Crouched, with a solid block at chest height just in front. */
-    public static boolean rested(ServerPlayer p) {
+    public static boolean rested(net.minecraft.world.entity.player.Player p) {
         if (!p.isShiftKeyDown() || !p.onGround()) return false;
         Vec3 ahead = p.getLookAngle().multiply(1, 0, 1);
         if (ahead.lengthSqr() < 1.0E-4) return false;
@@ -55,16 +55,22 @@ public final class GunneryRest {
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof Projectile shot)
                 || !(shot.getOwner() instanceof ServerPlayer p) || !NicheActs.real(p) || !CombatEvents.isWeaponShot(shot)) return;
-        if (CombatEvents.shotSkill(shot, p) == Skill.GUNNERY && rested(p) && StillnessPerks.stillTicks(p) >= AIMED && ExileSkills.has(p, ONE_SHOT)) {
+        if (CombatEvents.shotSkill(shot,p) == Skill.GUNNERY) mark(p,shot);
+    }
+
+    public static void mark(ServerPlayer p,net.minecraft.world.entity.Entity shot) {
+        if (rested(p) && StillnessPerks.stillTicks(p) >= AIMED && ExileSkills.has(p, ONE_SHOT)) {
             shot.addTag(AIMED_TAG);
         }
     }
 
-    private static void onIncoming(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || !(e.getSource().getDirectEntity() instanceof Projectile shot) || !shot.getTags().contains(AIMED_TAG)
-                || !(shot.getOwner() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob foe) || foe.getTarget() != null
-                || foe.getType().is(Tags.EntityTypes.BOSSES)) return;
+    private static void onIncoming(LivingDamageEvent.Pre e) {
+        var shot = e.getSource().getDirectEntity();
+        if (e.getNewDamage() <= 0 || shot == null || !shot.getTags().contains(AIMED_TAG)
+                || !(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob foe)
+                || foe.getTarget() != null || foe.getType().is(Tags.EntityTypes.BOSSES) || foe.isAlliedTo(p)
+                || SentinelPerks.ally(p,foe)) return;
         if (MobLevels.of(foe, p, Skill.GUNNERY) >= com.cybersicilian.exile.rules.Scaling.levelOfSkill(ExileSkills.level(p, Skill.GUNNERY))) return;
-        e.setAmount(Math.max(e.getAmount(), foe.getHealth() + foe.getAbsorptionAmount() + 1));
+        e.setNewDamage(Math.max(e.getNewDamage(), foe.getHealth() + 1));
     }
 }

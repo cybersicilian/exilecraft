@@ -97,8 +97,13 @@ final class FieldWays {
         });
         add("observation.count_heads", "", "Count everyone in sight.",
                 c -> true, c -> c.say("× "+near(c.p,LivingEntity.class,24).stream().filter(c.p::hasLineOfSight).count()));
-        add("performance.muster", "", "Call allies to your position.",
-                c -> true, c -> { sound(c.p,SoundEvents.BELL_BLOCK,1); party(c,c.p.blockPosition()); return true; });
+        add("performance.muster", "", "Call nearby allies to your position for fifteen seconds.",
+                c -> true, c -> {
+                    sound(c.p,SoundEvents.BELL_BLOCK,1);
+                    for (var ally : Fellows.partyNear(c.p,c.p.position(),32)) if (ally != c.p)
+                        NavigationPerks.lead(ally,c.p.blockPosition(),300);
+                    return true;
+                });
         add("plundering.all_clear", "a clear campfire", "Signal that camp is clear.",
                 c -> c.block && CampfireBlock.isLitCampfire(c.s) && near(c.p,net.minecraft.world.entity.monster.Monster.class,16).isEmpty(), c -> { party(c,c.b); return true; });
         add("scholar.margin_notes", "spyglass", "Save the block in your Ledger and follow the bearing for one minute.",

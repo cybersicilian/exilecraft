@@ -3,9 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -19,7 +17,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,7 +24,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -40,23 +36,21 @@ public final class SuperAndFightWaveOnePerks {
 
     // Fight Wave 1 (14 -> finishes Archery, Throwing, Warding, Gunnery, Sentinel, Channeling)
     public static final String TRIPWIRE = "archery.tripwire",
-            TRIAGE = "warding.triage",
-            WINDAGE = "gunnery.windage",
-            SPIN_UP = "gunnery.spin_up",
             SHIELD_UP = "sentinel.shield_up",
             HEAVY_FRAME = "sentinel.heavy_frame",
             IRON_GRIP = "sentinel.iron_grip";
 
-    private static final Map<UUID, Long> SPIN_UP_UNTIL = new HashMap<>();
-    private static final Map<UUID, Integer> SPIN_UP_STACKS = new HashMap<>();
-    private static final Set<Long> RIGGED_TRIPWIRES = new HashSet<>();
+    private static final Map<ServerLevel,Map<BlockPos, UUID>> SNARES = new java.util.WeakHashMap<>();
 
     private SuperAndFightWaveOnePerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(SuperAndFightWaveOnePerks::onCraft);
         NeoForge.EVENT_BUS.addListener(SuperAndFightWaveOnePerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(SuperAndFightWaveOnePerks::onDamage);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) -> {
+            if (e.getLevel() instanceof ServerLevel level && SNARES.containsKey(level) && !e.isCanceled())
+                SNARES.get(level).remove(e.getPos());
+        });
         NeoForge.EVENT_BUS.addListener(SuperAndFightWaveOnePerks::onTick);
     }
 
@@ -96,57 +90,33 @@ public final class SuperAndFightWaveOnePerks {
         if (held.is(Items.STRING) && state.is(Blocks.TRIPWIRE_HOOK) && ExileSkills.has(p, TRIPWIRE)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            RIGGED_TRIPWIRES.add(pos.asLong());
+            if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)
+                    || SNARES.computeIfAbsent(level, key -> new HashMap<>()).putIfAbsent(
+                            pos.immutable(), com.cybersicilian.exile_core.character.Characters.id(p)) != null) return;
             if (!p.getAbilities().instabuild) held.shrink(1);
             level.playSound(null, pos, SoundEvents.TRIPWIRE_ATTACH, SoundSource.BLOCKS, 0.8F, 1.2F);
             ExileXp.awardFirst(p, Skill.ARCHERY, 4.0, "tripwire:" + pos.asLong());
         }
     }
 
-    /** Combat hooks for firearms. */
-    private static void onDamage(LivingIncomingDamageEvent e) {
-        if (!(e.getSource().getEntity() instanceof ServerPlayer attacker) || !NicheActs.real(attacker)) return;
-        LivingEntity target = e.getEntity();
-        float dmg = e.getAmount();
-        // Gunnery Windage & Spin-Up
-        if (!e.getSource().isDirect()) {
-            if (ExileSkills.has(attacker, WINDAGE) && (Sky.rainingNear(attacker.level(), attacker.blockPosition()) || attacker.getY() > 90)) {
-                dmg *= 1.15F;
-            }
-            if (ExileSkills.has(attacker, SPIN_UP)) {
-                long now = attacker.level().getGameTime();
-                int stacks = now <= SPIN_UP_UNTIL.getOrDefault(attacker.getUUID(), 0L)
-                        ? Math.min(5, SPIN_UP_STACKS.getOrDefault(attacker.getUUID(), 0) + 1) : 1;
-                SPIN_UP_STACKS.put(attacker.getUUID(), stacks);
-                SPIN_UP_UNTIL.put(attacker.getUUID(), now + 100L);
-                dmg *= 1.0F + 0.05F * stacks;
-            }
-        }
-
-        e.setAmount(dmg);
-    }
-
-    /** Warding Triage and Archery Tripwire. */
+    /** The trap is live only in the owner’s world and only while its hook survives. */
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 17 || !p.isAlive() || !NicheActs.real(p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 5 != 2 || !p.isAlive() || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
-
-        if (ExileSkills.has(p, TRIAGE)) {
-            for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(24.0),
-                    a -> a != p && a.isAlive() && a.getHealth() < a.getMaxHealth())) {
-                ally.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false, false));
-            }
-        }
-
-        // Tripwire snare activation
-        if (!RIGGED_TRIPWIRES.isEmpty() && ExileSkills.has(p, TRIPWIRE)) {
+        var snares = SNARES.get(level);
+        if (snares != null && !snares.isEmpty() && ExileSkills.has(p, TRIPWIRE)) {
             BlockPos here = p.blockPosition();
-            for (Long key : Set.copyOf(RIGGED_TRIPWIRES)) {
-                BlockPos tp = BlockPos.of(key);
-                if (tp.distSqr(here) > 1024 || !level.isLoaded(tp)) continue;
-                var foes = level.getEntitiesOfClass(Monster.class, new AABB(tp).inflate(2.5), LivingEntity::isAlive);
+            for (BlockPos tp : Set.copyOf(snares.keySet())) {
+                if (tp.distSqr(here) > 1024 || !level.hasChunkAt(tp)) continue;
+                if (!level.getBlockState(tp).is(Blocks.TRIPWIRE_HOOK)) {
+                    snares.remove(tp);
+                    continue;
+                }
+                if (!com.cybersicilian.exile_core.character.Characters.id(p).equals(snares.get(tp))) continue;
+                var foes = level.getEntitiesOfClass(Monster.class, new AABB(tp).inflate(2.5),
+                        m -> m.isAlive() && !m.isAlliedTo(p) && !SentinelPerks.ally(p,m));
                 if (!foes.isEmpty()) {
-                    RIGGED_TRIPWIRES.remove(key);
+                    snares.remove(tp);
                     for (Monster m : foes) {
                         m.hurt(level.damageSources().playerAttack(p), 8.0F);
                         m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));

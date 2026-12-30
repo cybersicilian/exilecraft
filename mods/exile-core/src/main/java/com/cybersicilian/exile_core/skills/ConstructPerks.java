@@ -14,9 +14,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
@@ -27,7 +24,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Summoning's perks on your minions ({@code #exile_core:minions} you own: the warband and the constructs, #2421). The
@@ -45,21 +41,17 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class ConstructPerks {
     public static final String FORMATION = "summoning.formation", REWIND = "summoning.rewind", SPOTTER = "summoning.spotter";
     static final double REACH = 32, SPOT = 16;
-    static final int HOLD = 4, SPOT_EVERY = 20, PINNED = 30;
+    static final int HOLD = 4;
 
     private ConstructPerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ConstructPerks::onMark);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, ConstructPerks::onBreak);
-        NeoForge.EVENT_BUS.addListener(ConstructPerks::onTick);
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(ConstructPerks::spotted);
     }
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
-
-    private static boolean mine(Entity e, ServerPlayer p) {
-        return e.getType().is(SkillActs.MINIONS) && e instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID());
-    }
 
     /** Formation. */
     private static void onMark(PlayerInteractEvent.RightClickBlock e) {
@@ -116,14 +108,16 @@ public final class ConstructPerks {
         }
     }
 
-    /** Spotter: once a second, each holder's constructs pin what they see. */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % SPOT_EVERY != 0 || !has(p, SPOTTER)) return;
-        for (Mob golem : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(REACH), m -> m.isAlive() && mine(m, p) && Golems.isGolem(m))) {
-            for (Mob foe : golem.level().getEntitiesOfClass(Mob.class, golem.getBoundingBox().inflate(SPOT),
-                    f -> f.isAlive() && f instanceof Enemy && golem.hasLineOfSight(f))) {
-                foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, PINNED, 0, false, false), p);
-            }
+    /** Only the controller sees a scout's contacts. */
+    static java.util.Collection<Mob> spotted(ServerPlayer p) {
+        if (!has(p,SPOTTER)) return java.util.List.of();
+        var targets = new java.util.HashSet<Mob>();
+        for (var scout : PerkAction.near(p,Mob.class,REACH)) {
+            if (!FieldOrders.mine(scout,p)) continue;
+            for (var foe : PerkAction.near(scout,Mob.class,SPOT))
+                if (foe instanceof Enemy && !foe.isAlliedTo(p) && !FieldOrders.mine(foe,p) && scout.hasLineOfSight(foe))
+                    targets.add(foe);
         }
+        return targets;
     }
 }

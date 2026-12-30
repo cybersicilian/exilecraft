@@ -48,10 +48,10 @@
         {
           "id": "muster",
           "name": "Muster",
-          "text": "a call that tells every ally in earshot which way you are",
+          "text": "give allies within 32 blocks a short bearing to you without moving the meeting point",
           "level": 5,
           "needs": "",
-          "how": "Alt + Use · Call allies to your position."
+          "how": "Alt + Use · Call nearby allies to your position for fifteen seconds."
         },
         {
           "id": "sound_the_hour",
@@ -126,26 +126,26 @@
         {
           "id": "lullaby",
           "name": "Lullaby",
-          "text": "a song that puts animals and unalert mobs to sleep",
+          "text": "play a Dream horn to slip past unwary creatures for ten seconds",
           "level": 15,
-          "needs": "an instrument",
-          "how": "Play a song to put animals and unalert mobs to sleep."
+          "needs": "Dream horn",
+          "how": "Blow before an animal or hostile notices you. A hit wakes it. Bosses resist."
         },
         {
           "id": "work_song",
           "name": "Work Song",
-          "text": "your group mines and fells faster while it plays",
+          "text": "an Admire or Feel horn gives nearby allies half a minute of Haste",
           "level": 25,
-          "needs": "an instrument",
-          "how": "Play a song and your group mines and fells faster while it plays."
+          "needs": "Admire or Feel horn",
+          "how": "Sound the horn within 16 blocks of a mining or logging crew."
         },
         {
           "id": "dirge",
           "name": "Dirge",
-          "text": "a song that slows foes in earshot",
+          "text": "play a Yearn horn to slow nearby foes for six seconds",
           "level": 40,
-          "needs": "an instrument",
-          "how": "Play a song to slow foes in earshot."
+          "needs": "Yearn horn",
+          "how": "Slow enemies within 16 blocks even after they give chase. Bosses resist."
         },
         {
           "id": "medley",
@@ -172,10 +172,10 @@
         {
           "id": "count_in",
           "name": "Count In",
-          "text": "count a song in and everyone who joins it starts on the same beat",
+          "text": "count in the band with one cue and start everyone together on the fourth beat",
           "level": 5,
           "needs": "an instrument",
-          "how": "Alt + Use · Count four beats to bring nearby players in together."
+          "how": "Alt + Use · Keep holding the instrument for four beats. Musicians within ten blocks crouch to join."
         },
         {
           "id": "hum_along",
@@ -196,10 +196,10 @@
         {
           "id": "duet",
           "name": "Duet",
-          "text": "two bards' songs join into a chorus with a third effect",
+          "text": "perform different songs together to give the chorus Resistance",
           "level": 25,
           "needs": "an instrument",
-          "how": "Play a different song beside another bard to join a chorus."
+          "how": "Join another bard on the beat within 16 blocks and play a different song."
         },
         {
           "id": "call_and_response",

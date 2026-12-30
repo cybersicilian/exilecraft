@@ -20,8 +20,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Animal;
@@ -45,7 +43,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       crouch with an empty hand on it to untie and have the cord back.</li>
  *   <li><b>Check the Teeth</b> ({@code husbandry.check_the_teeth}): crouch and use an empty hand on a calm animal: a dial
  *       for how far grown a young one is, or how ready a grown one is to breed again.</li>
- *   <li><b>Laying On</b> ({@code warding.laying_on}): hold use with an empty hand on an ally standing still and they
+ *   <li><b>Laying On</b> ({@code warding.laying_on}): touch an ally with empty hands and stay still together while they
  *       mend slowly.</li>
  *   <li><b>Ring Test</b> ({@code enchanting.ring_test}): crouch and use an item on an enchanting table: it rings with
  *       the count of enchantments it can still hold.</li>
@@ -76,6 +74,7 @@ public final class HandlerPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(HandlerPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(HandlerPerks::onEntityUse);
+        ServerPerkTicks.add(e -> tend((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, HandlerPerks::onBlockUse);
     }
 
@@ -173,18 +172,45 @@ public final class HandlerPerks {
         ExileXp.awardFirst(p, Skill.named("husbandry"), 2.0, "check_the_teeth:" + BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()));
     }
 
-    /** Laying On: an ally standing still under your hands mends; held use keeps it going. */
+    private record Care(java.util.UUID ally, long until) {}
+    private static final java.util.Map<ServerPlayer,Care> patients = new java.util.WeakHashMap<>();
+
+    /** One touch starts three pulses. Moving apart or drawing gear ends the treatment. */
+    private static boolean mayTend(ServerPlayer p, ServerPlayer ally) {
+        return p.isAlive() && ally.isAlive() && !ally.isSpectator() && SentinelPerks.ally(p, ally)
+                && p.getMainHandItem().isEmpty() && p.getOffhandItem().isEmpty()
+                && p.distanceToSqr(ally) <= 9 && p.hasLineOfSight(ally)
+                && p.position().distanceToSqr(p.xo,p.yo,p.zo) <= .001
+                && ally.position().distanceToSqr(ally.xo,ally.yo,ally.zo) <= .001;
+    }
+
     private static boolean layOn(ServerPlayer p, ServerPlayer ally) {
-        if (ally.getDeltaMovement().horizontalDistanceSqr() > 1.0E-3 || ally.getHealth() >= ally.getMaxHealth()) return false;
-        MobEffectInstance now = ally.getEffect(MobEffects.REGENERATION);
-        if (now == null || now.getDuration() < MEND / 3) {
-            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, MEND, 0, false, true, true), p);
-        }
-        ExileXp.awardFirst(p, Skill.named("warding"), 3.0, "laying_on");
+        if (!mayTend(p,ally) || patients.containsKey(p)
+                || com.cybersicilian.exile_core.body.ExileBody.ailing(ally).missing() <= 0) return false;
+        patients.put(p,new Care(ally.getUUID(), p.level().getGameTime() + MEND));
         return true;
     }
 
-    /** Ring Test: an offhand item at the Arcana bench shows how many enchantments it can still take. */
+    private static void tend(ServerPlayer p) {
+        Care care = patients.get(p);
+        if (care == null) return;
+        long left = care.until() - p.level().getGameTime();
+        if (left < 0 || !(p.level().getPlayerByUUID(care.ally()) instanceof ServerPlayer ally)
+                || !ExileSkills.has(p,LAYING_ON) || !mayTend(p,ally)) {
+            patients.remove(p);
+            return;
+        }
+        if (left >= MEND || left % 20 != 0) return;
+        if (left == 0) patients.remove(p);
+        if (com.cybersicilian.exile_core.body.ExileBody.knit(ally, .5f) <= 0) {
+            patients.remove(p);
+            return;
+        }
+        p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, ally.getX(), ally.getY(.7), ally.getZ(), 1, .1,.1,.1,0);
+        SoothePerks.healed(p,ally);
+        ExileXp.awardFirst(p, Skill.named("warding"), 3.0, "laying_on");
+    }
+
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !p.isSecondaryUseActive()) return;

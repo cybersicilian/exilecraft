@@ -51,6 +51,9 @@ public final class AimSway {
 
     static double spread(LocalPlayer p, Skill skill) {
         if (skill == null) return 0;
+        if (skill == Skill.GUNNERY && com.cybersicilian.exile_core.skills.FightSync.clientHas(
+                com.cybersicilian.exile_core.skills.GunneryRest.REST)
+                && com.cybersicilian.exile_core.skills.GunneryRest.rested(p)) return 0;
         if (skill == Skill.ARCHERY && AimSync.clientHoldsBreath() && p.isUsingItem()
                 && RangedGear.draw(p.getUseItem(), p, p.getTicksUsingItem()).full()) return 0;
         return AimSpread.degrees(AimSync.clientLevel(skill));

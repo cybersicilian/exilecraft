@@ -68,7 +68,7 @@
         {
           "id": "bleed",
           "name": "Bleed",
-          "text": "cuts bleed",
+          "text": "blade cuts bleed for four seconds",
           "level": 25,
           "needs": "a sword or other blade",
           "how": "Hit a foe with a blade: it bleeds a little each second for four seconds."
@@ -138,10 +138,10 @@
         {
           "id": "sunder",
           "name": "Sunder",
-          "text": "armour you break stays broken until it's repaired",
+          "text": "blunt hits batter each piece of armour until it breaks and needs repair",
           "level": 40,
           "needs": "a hammer, mace or club",
-          "how": "Hit an armoured foe with a blunt weapon to break its armour."
+          "how": "Use a blunt weapon against an armoured foe. Each hit wears each piece by an eighth of its full durability."
         },
         {
           "id": "shatter",
@@ -154,10 +154,10 @@
         {
           "id": "earthsplitter",
           "name": "Earthsplitter",
-          "text": "the smash cracks the ground in a line",
+          "text": "strike the ground with a blunt weapon to throw a line of foes into the air",
           "level": 90,
           "needs": "a hammer, mace or club",
-          "how": "Strike the ground to send a crack running out ahead of you."
+          "how": "Hit the ground at your feet or just ahead. The shock travels eight blocks and recovers in three seconds."
         }
       ]
     },
@@ -192,10 +192,10 @@
         {
           "id": "mounted",
           "name": "Mounted",
-          "text": "fight from a mount or vehicle",
+          "text": "a moving mount or vehicle adds its speed to your melee blow, up to double damage",
           "level": 25,
           "needs": "a mount or vehicle",
-          "how": "Strike with a melee weapon from a moving mount or vehicle."
+          "how": "Drive through the target and strike while moving. A stopped mount adds nothing."
         },
         {
           "id": "pin",

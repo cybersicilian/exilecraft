@@ -38,6 +38,9 @@ import com.cybersicilian.exile_core.implant.Implants;
 import com.cybersicilian.exile_core.event.NicheTicks;
 
 public final class FieldMedicine {
+    private static final TagKey<Item> SPIRITS = TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core","drinks/spirits"));
+
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
@@ -96,17 +99,63 @@ public final class FieldMedicine {
         });
         add("vampire.clot", "an empty hand", "Close a bleeding wound.",
                 c -> c.h.isEmpty() && c.p.getHealth()<c.p.getMaxHealth(), c -> ExileBody.treatNeediest(c.p,Treatment.BANDAGE).isPresent());
-        add("warding.clean_the_wound", "water bottle or water bucket", "Wash yourself or an ally.",
-                c -> (c.target==null || c.ally()) && (c.h.is(Items.WATER_BUCKET) || c.h.getOrDefault(DataComponents.POTION_CONTENTS,net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)), c -> {
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(p ->
+                has(p,"warding.triage") ? casualties(p) : List.of());
+        add("warding.triage", "an empty hand", "Read nearby party injuries, worst first, and follow the bearing to the most urgent.",
+                c -> c.h.isEmpty() && !casualties(c.p).isEmpty(), FieldMedicine::triage);
+        add("warding.lifeline", "an empty hand and a party member", "Link one ally within reach. Repeat to break the link.",
+                c -> c.ally() && c.h.isEmpty(), WardBonds::link);
+        add("warding.aegis_ward", "an empty hand and a party member", "Protect this ally from the next hit for one minute.",
+                c -> c.ally() && c.h.isEmpty(), c -> WardBonds.ward(c,false));
+        add("warding.spell_ward", "an empty hand and a party member", "Protect this ally from the next spell for one minute.",
+                c -> c.ally() && c.h.isEmpty(), c -> WardBonds.ward(c,true));
+        add("warding.clean_the_wound", "a water bottle, water bucket or spirits", "Wash yourself or a party member with water or spirits.",
+                c -> (c.target==null || c.ally()) && (c.h.is(Items.WATER_BUCKET) || c.h.is(SPIRITS) || c.h.getOrDefault(DataComponents.POTION_CONTENTS,net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)), c -> {
             var t=patient(c); start(t,"washed",2400); ExileBody.treatNeediest(t,Treatment.BANDAGE);
+            if (c.h.is(SPIRITS)) {
+                var empty = c.h.getCraftingRemainingItem();
+                c.h.shrink(1);
+                if (!empty.isEmpty()) give(c.p,empty);
+                return true;
+            }
             return c.make(new ItemStack(c.h.is(Items.WATER_BUCKET)?Items.BUCKET:Items.GLASS_BOTTLE));
         });
-        add("warding.shoulder_carry", "a downed party member", "Lift your ally. They can dismount to get down.",
-                c -> c.ally() && weak(c.living) && !c.living.isPassenger(), c -> c.living.startRiding(c.p,true));
+        add("warding.shoulder_carry", "an injured party member", "Lift your ally. They can dismount to get down.",
+                c -> c.ally() && weak(c.living) && !c.p.isVehicle() && !c.living.isPassenger(), c -> c.living.startRiding(c.p,true));
+    }
+
+    private static List<ServerPlayer> casualties(ServerPlayer p) {
+        return Fellows.partyNear(p,p.position(),24).stream().filter(q -> q != p && q.isAlive()
+                && ExileBody.ailing(q).missing() > 0).toList();
+    }
+
+    private record Injury(ServerPlayer ally, double fraction, Component line) {}
+
+    private static Injury worst(ServerPlayer patient, ServerPlayer viewer) {
+        var body = ExileBody.health(patient);
+        var line = patient.getDisplayName().copy().append(" · " + Math.round(viewer.distanceTo(patient)) + " m · ");
+        if (body == null) return new Injury(patient,patient.getHealth()/patient.getMaxHealth(),
+                line.append(Math.round(patient.getHealth()) + "/" + Math.round(patient.getMaxHealth())));
+        BodyPart worst = Arrays.stream(BodyPart.values()).min(Comparator.comparingDouble(body::fraction)).orElseThrow();
+        return new Injury(patient, body.fraction(worst), line.append(ExileBody.name(worst))
+                .append(" " + Math.round(100*body.fraction(worst)) + "%"));
+    }
+
+    static boolean triage(PerkAction c) {
+        var injured = casualties(c.p).stream().map(q -> worst(q,c.p))
+                .sorted(Comparator.comparingDouble(Injury::fraction)).toList();
+        if (injured.isEmpty()) return false;
+        NavigationPerks.lead(c.p, injured.getFirst().ally().blockPosition(), 200);
+        Cue.read(c.p, injured.stream().map(Injury::line).toList());
+        return true;
     }
 
     private static ServerPlayer patient(PerkAction c) { return c.ally()?(ServerPlayer)c.target:c.p; }
-    static boolean weak(LivingEntity p) { return p.getHealth()<=p.getMaxHealth()*.25 || p.hasEffect(MobEffects.MOVEMENT_SLOWDOWN); }
+    static boolean weak(LivingEntity p) {
+        if (p.getHealth() <= p.getMaxHealth() * .25) return true;
+        var body = p instanceof ServerPlayer q ? ExileBody.health(q) : null;
+        return body != null && Arrays.stream(BodyPart.values()).anyMatch(part -> part.isLeg() && body.broken(part));
+    }
 
     public static boolean asleep(ServerPlayer p,BodyPart part,int slot) {
         return slot==0 && part.id().equals(state(p).getString("sleepImplant")) && has(p,"cybernetics.tap_to_wake");
@@ -160,6 +209,6 @@ public final class FieldMedicine {
         }
         if(p.isSleeping() && has(p,"recovery.sleep_it_off") && ExileBody.mendWounds(p)>0) p.stopSleepInBed(true,true);
         if(has(p,"warding.bedside_watch") && p.isShiftKeyDown()) for(var friend:near(p,ServerPlayer.class,4))
-            if(friend.isSleeping() && Fellows.sameParty(p,friend)) ExileBody.mendWounds(friend);
+            if(friend.isSleeping() && Fellows.sameParty(p,friend) && p.hasLineOfSight(friend)) ExileBody.knit(friend,1);
     }
 }

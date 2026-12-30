@@ -269,11 +269,11 @@
  },
  "archery.barrage": {
   "needs": "a bow",
-  "how": "Hold the use button to loose arrows over and over."
+  "how": "Alt + Use · Toggle repeating shots. Hold a full draw to fire every half second."
  },
  "archery.deadeye": {
   "needs": "a bow",
-  "how": "Draw fully and time slows."
+  "how": "Keep your bow drawn to slow visible foes within 24 blocks. Bosses resist."
  },
  "archery.hold_breath": {
   "needs": "a bow or crossbow",
@@ -316,8 +316,8 @@
   "how": "Works by itself: Rain volleys carry your arrow's coating."
  },
  "archery.tripwire": {
-  "needs": "string and a hook",
-  "how": "Craft tripwire traps."
+  "needs": "string and a tripwire hook",
+  "how": "Crouch and use string on a tripwire hook. Stay within 32 blocks for the ambush."
  },
  "archery.weak_spot": {
   "needs": "a bow or crossbow",
@@ -1987,8 +1987,8 @@
   "how": "Shoot a foe in the leg to drop it to a crawl."
  },
  "gunnery.fan_the_hammer": {
-  "needs": "a revolver",
-  "how": "Use the revolver; it empties its cylinder in one wide burst."
+  "needs": "a revolver and a free off hand",
+  "how": "Crouch and fire with an empty off hand. Stand to fire one shot."
  },
  "gunnery.hip_brace": {
   "needs": "a heavy gun: gatling, launcher, ballistazooka or blazegun",
@@ -1996,11 +1996,11 @@
  },
  "gunnery.last_round": {
   "needs": "a sidearm",
-  "how": "Kill a foe with a sidearm and it loads one round back."
+  "how": "Keep the firing sidearm in your pack or either hand until the round lands."
  },
  "gunnery.one_shot": {
   "needs": "a gun",
-  "how": "Fully aim a rested shot at an unaware foe below your level to kill it outright."
+  "how": "Rest your gun on a block and stay still for one second. Fire before a lower-level foe acquires a target. Bosses resist."
  },
  "gunnery.point_blank": {
   "needs": "a gun",
@@ -2008,35 +2008,35 @@
  },
  "gunnery.rest": {
   "needs": "a gun and a block to rest on",
-  "how": "Crouch against a block with a gun to rest the barrel for no sway and no recoil."
+  "how": "Crouch behind solid cover at chest height and aim across it. Recoil still kicks after the shot."
  },
  "gunnery.shell_shock": {
   "needs": "a launcher",
-  "how": "Fire a launcher; the blast deafens foes and they lose track of you."
+  "how": "Blast pursuers with a launcher and use the pause to move. Bosses resist."
  },
  "gunnery.snap_shot": {
   "needs": "a pistol on the hotbar",
-  "how": "Draw a pistol from the hotbar and it fires at once."
+  "how": "Sprint and select the sidearm’s hotbar slot. Walk to draw without firing."
  },
  "gunnery.spin_up": {
   "needs": "a gatling gun",
-  "how": "Works by itself: a gatling stays spun for a few seconds after you let go."
+  "how": "Fire three rounds less than a second apart. Each further shot screens your front until the gun idles for three seconds."
  },
  "gunnery.suppress": {
   "needs": "a gun",
-  "how": "Keep firing at foes; they won't advance toward you."
+  "how": "Keep hitting the same foe to stop its advance. Bosses resist."
  },
  "gunnery.through_and_through": {
   "needs": "a gun",
-  "how": "Works by itself: your rounds pass through wood, glass and leaves."
+  "how": "Fire through wooden cover, glass or leaves with ordinary rounds. Launchers still detonate."
  },
  "gunnery.two_guns": {
   "needs": "a gun in each hand",
   "how": "Hold a gun in each hand and fire; both fire. Without the perk, the off-hand gun refuses while the main hand holds a gun."
  },
  "gunnery.windage": {
-  "needs": "a gun with a sight",
-  "how": "Works by itself: your sight shows how the wind will push the round."
+  "needs": "a loaded gun",
+  "how": "Sight a moving hostile with a loaded gun. The light shows its expected position when your shot arrives."
  },
  "gunsmithing.choke_bore": {
   "needs": "a scattergun barrel",
@@ -3111,12 +3111,12 @@
   "how": "Sound it once per fight to refill your group’s stamina."
  },
  "performance.dirge": {
-  "needs": "an instrument",
-  "how": "Play a song to slow foes in earshot."
+  "needs": "Yearn horn",
+  "how": "Slow enemies within 16 blocks even after they give chase. Bosses resist."
  },
  "performance.duet": {
   "needs": "an instrument",
-  "how": "Play a different song beside another bard to join a chorus."
+  "how": "Join another bard on the beat within 16 blocks and play a different song."
  },
  "performance.grand_chorus": {
   "needs": "three participants",
@@ -3127,8 +3127,8 @@
   "how": "Play together within 16 blocks to fill each other’s Inspiration."
  },
  "performance.lullaby": {
-  "needs": "an instrument",
-  "how": "Play a song to put animals and unalert mobs to sleep."
+  "needs": "Dream horn",
+  "how": "Blow before an animal or hostile notices you. A hit wakes it. Bosses resist."
  },
  "performance.medley": {
   "needs": "two different songs",
@@ -3151,8 +3151,8 @@
   "how": "Reveal hostiles within 32 blocks to your group for five seconds."
  },
  "performance.work_song": {
-  "needs": "an instrument",
-  "how": "Play a song and your group mines and fells faster while it plays."
+  "needs": "Admire or Feel horn",
+  "how": "Sound the horn within 16 blocks of a mining or logging crew."
  },
  "pest_control.fumigate": {
   "needs": "a splash brew",
@@ -4135,15 +4135,15 @@
  },
  "summoning.spotter": {
   "needs": "your constructs",
-  "how": "Works by itself: foes your constructs can see glow through walls."
+  "how": "Send a scout round a corner. Stay within 32 blocks to see the foes it spots within 16."
  },
  "summoning.standing_guard": {
   "needs": "a spell sentry with a deck",
   "how": "Leave the post and your sentry watches for enemies while the area stays loaded."
  },
  "summoning.swap": {
-  "needs": "a construct",
-  "how": "Trade places with one of your constructs."
+  "needs": "an empty hand and your construct",
+  "how": "Crouch and use an empty hand on your construct. Both of you need room at the other end."
  },
  "summoning.tripline": {
   "needs": "string on a spell sentry beside a tripwire",
@@ -4585,20 +4585,20 @@
   "how": "Shove a bookshelf, barrel or crate onto a foe to pin it."
  },
  "warding.aegis_ward": {
-  "needs": "a ward spell",
-  "how": "Ward an ally's limb to take its next hit."
+  "needs": "an empty hand and a party member",
+  "how": "Alt + Use · Protect this ally from the next hit for one minute."
  },
  "warding.field_surgeon": {
   "needs": "a bandage or splint",
-  "how": "Dress an ally's limb and a second limb of theirs is dressed too."
+  "how": "Use a dressing on another player. If a second injury takes that dressing, it is treated at no extra cost."
  },
  "warding.last_stand": {
   "needs": "",
-  "how": "Works by itself: at near-zero torso health you get a few seconds of immunity, once a fight."
+  "how": "Use the three seconds to dress your torso or escape. Recover above a tenth before another fight."
  },
  "warding.lifeline": {
-  "needs": "",
-  "how": "Link to one ally; damage past half their health splits with you."
+  "needs": "an empty hand and a party member",
+  "how": "Alt + Use · Link one ally within reach. Repeat to break the link."
  },
  "warding.radiance": {
   "needs": "a bolt spell",
@@ -4606,11 +4606,11 @@
  },
  "warding.rekindle": {
   "needs": "",
-  "how": "Raise a downed ally once a fight."
+  "how": "Stay near an ally in danger. Their first fatal hit calls you to raise them."
  },
  "warding.sanctuary": {
   "needs": "",
-  "how": "Once a fight, no ally within six blocks drops below one heart for ten seconds."
+  "how": "Stay within six blocks. A hit that would drop you or a nearby ally below one heart opens ten seconds of protection."
  },
  "warding.second_breath": {
   "needs": "",
@@ -4621,24 +4621,24 @@
   "how": "Heal a party member who is Resonance-sick, with a healing spell or a bandage or splint, to stop their hallucinations for five minutes."
  },
  "warding.spell_ward": {
-  "needs": "a ward spell",
-  "how": "Ward an ally; it takes the next spell that hits them."
+  "needs": "an empty hand and a party member",
+  "how": "Alt + Use · Protect this ally from the next spell for one minute."
  },
  "warding.splint_self": {
   "needs": "a splint",
-  "how": "Your own splint goes on in half the time."
+  "how": "Hold Use with a splint. A broken limb takes priority."
  },
  "warding.threshold": {
   "needs": "a door",
   "how": "Sneak and use an empty hand on a door to ward it; while you stay near, hostiles can't pass."
  },
  "warding.tourniquet": {
-  "needs": "bandage",
-  "how": "Use a bandage on a bleeding limb of your own."
+  "needs": "an empty hand",
+  "how": "Crouch and use an empty hand in the air to stop blood loss, once every ten seconds."
  },
  "warding.triage": {
-  "needs": "",
-  "how": "Works by itself: you see allies' limb health through walls."
+  "needs": "an empty hand",
+  "how": "Alt + Use · Read nearby party injuries, worst first, and follow the bearing to the most urgent."
  },
  "warding.warded_rest": {
   "needs": "a bed near a door you warded",
@@ -4670,7 +4670,7 @@
  },
  "warrior.earthsplitter": {
   "needs": "a hammer, mace or club",
-  "how": "Strike the ground to send a crack running out ahead of you."
+  "how": "Hit the ground at your feet or just ahead. The shock travels eight blocks and recovers in three seconds."
  },
  "warrior.execution": {
   "needs": "",
@@ -4694,7 +4694,7 @@
  },
  "warrior.mounted": {
   "needs": "a mount or vehicle",
-  "how": "Strike with a melee weapon from a moving mount or vehicle."
+  "how": "Drive through the target and strike while moving. A stopped mount adds nothing."
  },
  "warrior.pin": {
   "needs": "a spear or other polearm",
@@ -4718,7 +4718,7 @@
  },
  "warrior.sunder": {
   "needs": "a hammer, mace or club",
-  "how": "Hit an armoured foe with a blunt weapon to break its armour."
+  "how": "Use a blunt weapon against an armoured foe. Each hit wears each piece by an eighth of its full durability."
  },
  "warrior.swordsaint": {
   "needs": "a sword or other blade",
@@ -5074,7 +5074,7 @@
  },
  "gunnery.pistol_whip": {
   "needs": "an empty pistol",
-  "how": "Hit a foe with a pistol that has no round loaded."
+  "how": "Strike with an empty sidearm to make space to reload."
  },
  "gunnery.tap_and_rack": {
   "needs": "misfired gun and empty off hand",
@@ -5082,19 +5082,19 @@
  },
  "gunnery.sight_in": {
   "needs": "a long gun",
-  "how": "Fire three rounds at the same block from where you stand."
+  "how": "Land three rounds on a mark 3 to 96 blocks away. Crouch for drop correction, or stand to shoot normally."
  },
  "gunnery.sling": {
-  "needs": "a gun on your hotbar",
-  "how": "Alt + Use · Draw the gun. Crouch and release to return it."
+  "needs": "an empty hand and a long gun outside the hotbar",
+  "how": "Alt + Use · Crouch to draw the first long gun in your pack. Stand to stow it."
  },
  "gunnery.dig_in": {
-  "needs": "a gun and dirt",
-  "how": "Crouch still on dirt for two seconds with a gun and dirt in your pack."
+  "needs": "a heavy gun and a dirt block",
+  "how": "Crouch for two seconds facing open ground. Leave room for a block in front of you."
  },
  "gunnery.tracers": {
   "needs": "",
-  "how": "Every fifth shot glows."
+  "how": "Fire five rounds. Allies within 48 blocks see the last shot’s direction as far as the first obstruction."
  },
  "gunsmithing.sight_the_bore": {
   "needs": "a gun",
@@ -5282,11 +5282,11 @@
  },
  "warding.laying_on": {
   "needs": "empty hands",
-  "how": "Hold use on an ally who is standing still."
+  "how": "Use an empty hand on a party member. Stay within three blocks, in sight and still for each pulse."
  },
  "warding.bedside_watch": {
   "needs": "",
-  "how": "Crouch beside a sleeping party member."
+  "how": "Stay within four blocks and in sight of the sleeper. You can tend the whole group while they sleep."
  },
  "warding.chalk_line": {
   "needs": "chalk or white dye",
@@ -5297,11 +5297,11 @@
   "how": "Alt + Use · Give one to the ally. It signals their fall."
  },
  "warding.clean_the_wound": {
-  "needs": "water bottle or water bucket",
-  "how": "Alt + Use · Wash yourself or an ally."
+  "needs": "a water bottle, water bucket or spirits",
+  "how": "Alt + Use · Wash yourself or a party member with water or spirits."
  },
  "warding.shoulder_carry": {
-  "needs": "a downed party member",
+  "needs": "an injured party member",
   "how": "Alt + Use · Lift your ally. They can dismount to get down."
  },
  "agility.skid_stop": {
@@ -5502,7 +5502,7 @@
  },
  "performance.muster": {
   "needs": "",
-  "how": "Alt + Use · Call allies to your position."
+  "how": "Alt + Use · Call nearby allies to your position for fifteen seconds."
  },
  "performance.sound_the_hour": {
   "needs": "a horn at twilight",
@@ -5518,7 +5518,7 @@
  },
  "performance.count_in": {
   "needs": "an instrument",
-  "how": "Alt + Use · Count four beats to bring nearby players in together."
+  "how": "Alt + Use · Keep holding the instrument for four beats. Musicians within ten blocks crouch to join."
  },
  "performance.hum_along": {
   "needs": "an instrument near a crouching ally",

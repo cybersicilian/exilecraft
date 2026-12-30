@@ -31,7 +31,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.Item;
@@ -40,7 +39,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 
 /**
  * Gunnery's perks on Create: Gunsmithing's guns, which run on NTGL (#2421). NTGL is compile-only: call {@link #init}
@@ -48,8 +46,8 @@ import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
  * {@code weapons/revolvers}, {@code weapons/launchers}, {@code weapons/heavy_guns} (gatling, launchers, ballistazooka,
  * blazegun).
  * <ul>
- *   <li><b>Snap Shot</b>: switching to a loaded sidearm on the hotbar fires it at once, where you look.</li>
- *   <li><b>Fan the Hammer</b>: a revolver's shot empties the rest of its cylinder in the same breath, each round
+ *   <li><b>Snap Shot</b>: sprinting and switching to a loaded sidearm on the hotbar fires it at once, where you look.</li>
+ *   <li><b>Fan the Hammer</b>: a crouched revolver shot with a free hand empties the rest of its cylinder in the same breath, each round
  *       thrown up to {@link #FAN_SPREAD} degrees wide.</li>
  *   <li><b>Last Round</b>: a kill by a round from the sidearm in your hand loads one round back into it.</li>
  *   <li><b>Backblast</b>: a launcher's shot throws you back, and every hostile within {@link #BLAST_REACH} blocks
@@ -88,9 +86,10 @@ public final class NtglPerks {
         NeoForge.EVENT_BUS.addListener(NtglPerks::onSwitch);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onRound);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onFired);
-        NeoForge.EVENT_BUS.addListener(NtglPerks::onKill);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, NtglPerks::onKill);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onOffHand);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onHeavyRound);
+        NeoForge.EVENT_BUS.addListener(NtglPerks::impact);
         // a coated gun's oil rides its rounds, which are plain entities, not vanilla projectiles
         com.cybersicilian.exile_core.alchemy.ProjectileCoatings.reader(e -> e instanceof ProjectileEntity shot
                 && shot.getShooter() instanceof net.minecraft.world.entity.LivingEntity l
@@ -103,32 +102,36 @@ public final class NtglPerks {
         return new WeaponData(gun, p).setWeaponMode(WeaponMode.PRIMARY);
     }
 
-    /** Snap Shot: a sidearm newly in the main hand fires a tick later, if it is still there and loaded. */
-    private static void onSwitch(LivingEquipmentChangeEvent e) {
-        if (e.getSlot() != EquipmentSlot.MAINHAND || !(e.getEntity() instanceof ServerPlayer p) || p.tickCount < SETTLED) return;
-        ItemStack to = e.getTo();
-        if (!to.is(SIDEARMS) || e.getFrom().getItem() == to.getItem() || !has(p, SNAP_SHOT)) return;
-        MinecraftServer server = p.serverLevel().getServer();
-        server.tell(new TickTask(server.getTickCount() + 1, () -> {
-            ItemStack held = p.getMainHandItem();
-            if (!p.isAlive() || held.getItem() != to.getItem() || !WeaponStateHelper.hasAmmo(data(held, p))) return;
-            ServerPlayHandler.handleShoot(new C2SMessageShoot(p.getId(), p.getYRot(), p.getXRot(), 0F, 0F,
-                    InteractionHand.MAIN_HAND, WeaponMode.PRIMARY), p);
-        }));
+    private static final java.util.Map<ServerPlayer,Integer> SELECTED = new java.util.WeakHashMap<>();
+
+    /** A change of the selected slot while sprinting is an intentional draw. Picking up an item is not. */
+    private static void onSwitch(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        int selected = p.getInventory().selected;
+        Integer previous = SELECTED.put(p,selected);
+        if (previous == null || previous == selected || p.tickCount < SETTLED || !p.isSprinting() || !p.isAlive()
+                || p.isSpectator() || p.isUsingItem() || p.containerMenu != p.inventoryMenu) return;
+        ItemStack held = p.getMainHandItem();
+        if (!held.is(SIDEARMS) || !has(p,SNAP_SHOT) || !WeaponStateHelper.hasAmmo(data(held,p))) return;
+        ServerPlayHandler.handleShoot(new C2SMessageShoot(p.getId(), p.getYRot(), p.getXRot(), 0F, 0F,
+                InteractionHand.MAIN_HAND, WeaponMode.PRIMARY), p);
     }
 
     /** Fan the Hammer: a revolver's round joining the world brings the rest of the cylinder a tick behind it. */
     private static void onRound(EntityJoinLevelEvent e) {
         if (fanning || e.loadedFromDisk() || !(e.getEntity() instanceof ProjectileEntity shot) || !(e.getLevel() instanceof ServerLevel level)
-                || !(shot.getShooter() instanceof ServerPlayer p) || !p.getMainHandItem().is(REVOLVERS) || !has(p, FAN)) return;
+                || !(shot.getShooter() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !p.getOffhandItem().isEmpty()
+                || shot.getWeapon() != p.getMainHandItem() || !shot.getWeapon().is(REVOLVERS) || !has(p, FAN)) return;
+        ItemStack original = shot.getWeapon();
         EntityType<? extends Entity> type = shot.getType();
         MinecraftServer server = level.getServer();
-        server.tell(new TickTask(server.getTickCount() + 1, () -> fan(level, p, type)));
+        server.tell(new TickTask(server.getTickCount() + 1, () -> fan(level, p, type, original)));
     }
 
-    private static void fan(ServerLevel level, ServerPlayer p, EntityType<? extends Entity> type) {
+    private static void fan(ServerLevel level, ServerPlayer p, EntityType<? extends Entity> type, ItemStack original) {
         ItemStack gun = p.getMainHandItem();
-        if (!p.isAlive() || !gun.is(REVOLVERS)) return;
+        if (!p.isAlive() || p.level() != level || gun != original || !p.getOffhandItem().isEmpty()
+                || !gun.is(REVOLVERS) || !has(p,FAN)) return;
         WeaponData data = data(gun, p);
         int left = WeaponStateHelper.getAmmoCount(data);
         if (left <= 0) return;
@@ -139,12 +142,12 @@ public final class NtglPerks {
                 ProjectileEntity round = new ProjectileEntity(type, level, data);
                 Vec3 v = round.getDeltaMovement();
                 if (v.lengthSqr() > 1.0E-6) round.setDeltaMovement(RangedAim.turn(v, Math.toRadians(r.nextDouble() * FAN_SPREAD), r));
-                level.addFreshEntity(round);
+                if (!level.addFreshEntity(round)) break;
+                WeaponStateHelper.setAmmoCount(data, left - i - 1);
             }
         } finally {
             fanning = false;
         }
-        WeaponStateHelper.setAmmoCount(data, 0);
         level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4F, 1.8F);
     }
 
@@ -168,12 +171,19 @@ public final class NtglPerks {
         }
     }
 
-    /** Last Round: a kill by a round, with a sidearm in hand that has room, loads one back. */
+    private static boolean carried(ServerPlayer p,ItemStack gun) {
+        for (int i = 0; i < p.getInventory().getContainerSize(); ++i)
+            if (p.getInventory().getItem(i) == gun) return true;
+        return false;
+    }
+
+    /** A live NTGL shot retains its firing stack, including off-hand shots. Never pay a replacement gun. */
     private static void onKill(LivingDeathEvent e) {
-        if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getSource().getDirectEntity() instanceof ProjectileEntity)
+        if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p)
+                || !(e.getSource().getDirectEntity() instanceof ProjectileEntity shot) || shot.getShooter() != p
                 || e.getEntity() == p || !has(p, LAST_ROUND)) return;
-        ItemStack gun = p.getMainHandItem();
-        if (!gun.is(SIDEARMS)) return;
+        ItemStack gun = shot.getWeapon();
+        if (gun == null || !gun.is(SIDEARMS) || !carried(p,gun)) return;
         WeaponData data = data(gun, p);
         if (WeaponStateHelper.isWeaponFull(data)) return;
         WeaponStateHelper.addAmmo(data, 1);
@@ -211,12 +221,40 @@ public final class NtglPerks {
         return true;
     }
 
+    public static boolean heavy(ItemStack gun) { return gun.is(HEAVY); }
+    public static boolean sidearm(ItemStack gun) { return gun.is(SIDEARMS); }
+
+    public static float shotSpeed(ServerPlayer p, ItemStack gun) {
+        if (!weapon(gun) || !loaded(gun,p)) return 0;
+        var config = WeaponStateHelper.getProjectileConfig(data(gun,p));
+        return config == null ? 0 : config.getSpeed();
+    }
+
+    private static void impact(com.nukateam.ntgl.common.event.GunProjectileHitEvent event) {
+        var shot = event.getProjectile();
+        if (event.isCanceled() || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !(event.getRayTrace() instanceof net.minecraft.world.phys.BlockHitResult hit)
+                || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
+        ItemStack gun = shot.getWeapon();
+        if (gun == null || gun.isEmpty()) return;
+        if (!gun.is(LAUNCHERS) && com.cybersicilian.exile_core.skills.ArmsPerks.through(p,p.level().getBlockState(hit.getBlockPos()))) {
+            event.setCanceled(true);
+            return;
+        }
+        if (carried(p,gun) && !gun.is(SIDEARMS))
+            com.cybersicilian.exile_core.skills.GunPractice.strike(p,gun,shot,hit.getBlockPos());
+    }
+
     private static void onHeavyRound(EntityJoinLevelEvent e) {
         if (fanning || e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof ProjectileEntity shot)
                 || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack gun = shot.getWeapon();
-        com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,p.getMainHandItem());
-        if (gun == null || gun.isEmpty()) gun = p.getMainHandItem();
+        if (gun == null || gun.isEmpty()) return;
+        com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,gun);
+        com.cybersicilian.exile_core.skills.GunneryRest.mark(p,shot);
+        com.cybersicilian.exile_core.skills.GunPractice.fire(p,gun,shot,gun.is(SIDEARMS),
+                shot.getProjectile().isGravity() ? shot.getModifiedGravity() : 0);
+        if (gun.is(LAUNCHERS)) shot.getPersistentData().putUUID("exile_launcher_owner",p.getUUID());
         if (!gun.is(HEAVY) || !onTheMove(p) || ExileSkills.has(p, HIP_BRACE)) return;
         Vec3 v = shot.getDeltaMovement();
         if (v.lengthSqr() < 1.0E-6) return;
