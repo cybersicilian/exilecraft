@@ -39,7 +39,7 @@ Match the wood and finish of the base to the glass table you want. A stripped ta
 
 For a Dreadwood path, use a saw, one plank and a peg for six pieces. Leave out the peg to cut sticks. A Mechanical Saw cuts the path from one plank. Select the path on its filter. Dreadwood and chip wood use picket fences and glass trapdoors where a build needs those fittings.
 
-A draper sells canvas. For four insulated coils, Mechanical Crafters save three canvas, worth 36 copper at base prices. Keep copper coils together for LV and electrum together for MV. Wire cutters strip one insulated coil back to one bare coil.
+A draper sells canvas. For four insulated coils, Mechanical Crafters save three pieces of canvas, worth 36 garnet beads at base prices. Keep copper coils together for LV and electrum together for MV. Wire cutters strip one insulated coil back to one bare coil.
 
 ## Reclaim Materials
 

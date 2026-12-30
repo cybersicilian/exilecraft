@@ -434,6 +434,32 @@ class EconomyTest(unittest.TestCase):
     def test_actual_stock(self):
         self.assertEqual([], self.original.check())
 
+    def test_guide_prices_use_garnet_beads_and_match_the_catalogue(self):
+        root = Path(__file__).resolve().parents[2]
+        goods = self.original.goods
+
+        def cost(bill):
+            return sum(goods[item]["base_value"] * count for item, count in bill.items())
+
+        casement = self.original.orders["casements"]["make"]
+        self.assertEqual(1, casement["units"])
+        self.assertEqual(["minecraft:copper_ingot"], self.original.items["copper"])
+        parts = cost(casement["from"])
+        ready = goods["casements"]["base_value"]
+        door = cost({"boards": 4, "hinges": 2, "frames": 1, "pegs": 1, "straps": 1})
+        canvas = goods["cloth"]["base_value"]
+        for path, amounts in (
+            ("docs/economy.md", (ready, parts, ready - parts)),
+            ("docs/progression/manufacturing.md", (door, parts, door + parts, canvas, 3 * canvas)),
+            ("tools/wiki/player/guide-shelter.md", (ready, parts, door + parts)),
+            ("tools/wiki/player/guide-crafting.md", (3 * canvas,)),
+        ):
+            text = (root / path).read_text()
+            with self.subTest(guide=path):
+                for amount in amounts:
+                    self.assertRegex(text, rf"(?<![0-9]){amount} garnet beads")
+                self.assertNotRegex(text, r"(?i)\b(?:coppers|prices? (?:are )?in copper|\d+ copper (?:at|apiece|each|per))\b")
+
     def test_optional_inventory_requires_the_whole_set(self):
         basic = Economy.read(present=lambda _: False)
         partial = Economy.read(present=lambda i: i != "exile_core:brass_foil")

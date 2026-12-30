@@ -124,12 +124,12 @@ def doc(src, es):
              "A found Artefact drops from its act's places: each boss kill (or, at Act 0, one shipwreck treasure "
              "chest in four) rolls one of the act's four finds, and one that already exists yields nothing "
              "(agent default).", "",
-             f"Bought ones sell at Rhev's Emporium for {price(src, 0)} copper at Act 0, x{src['price']['growth']} an "
-             "act (agent default).", ""]
+             f"At Rhev’s Emporium, an Act 0 artefact costs {price(src, 0)} garnet beads. Each act multiplies the base "
+             f"price by {src['price']['growth']}. Prices round to the nearest 50 garnet beads.", ""]
     for act in sorted(by):
         lines += [f"## Act {act}", "", "| Archetype | Artefact | Form | Verb | Born | Source |", "|---|---|---|---|---|---|"]
         for e in by[act]:
-            where = e["where"] + (f", {price(src, act)} copper" if e["source"] == "buy" else "")
+            where = e["where"] + (f", {price(src, act)} garnet beads" if e["source"] == "buy" else "")
             if e["source"] == "craft":
                 where += " with " + ", ".join(i.split(":", 1)[1].replace("_", " ") for i in src["fittings"][e["id"]])
             lines.append(f"| {e['archetype']} | **{e['name']}** (`{e['id']}`) | {e['form'].replace('_', ' ')} | "

@@ -19,7 +19,7 @@ Most of the market was built before this pass; this doc ties it together and fil
 | Price | Price follows stock against target: `base × clamp((target / stock)^0.6, ¼, 4)` | `economy/PriceRule`, now over `libs/exile-rules` `economy/PriceCurve` |
 | Price level | One server-wide multiplier from the money in circulation (inflation); stepped at the economy database's dawn while linked (#2323: the game sends the census its rows lack, `EconomyExport.inflation`, and reads the level back) | `economy/PriceLevel`, `WorldEconomy`; rules crate `econ::price_level` |
 | Ring factor | Each town's prices times its globe ring's factor (Ian's Q6, 2026-12-16): Wake 1, Settling 1.5, Frontier 3, Hardlands 8, Outlands 20, as money found grows ring on ring. Buying and selling alike, with the server's level on top; a travelling merchant and a room's rent go by the ring the player stands in. Not saved: the daily tick sets it from the town's centre each second | `economy/RingPrices`, `Market.level()` |
-| Price level's 4x cap | Checked 2026-12-16 against `money.json` and the goods' daily spend: the level reaches 4 only when coin is 16 times the demand. A world of twelve towns holds about 236,000 garnets of demand; a player's reserve is 500 x step^2 (5 million at level 999). Four level-600 players holding 2 million each set the target at 1.05; one level-999 player holding 50 million at 3.1; eight holding 100 million each reach 4. So the cap binds only for very rich late-game hoards, never in Acts 0-7; the ring factor multiplies on top of it | `PriceLevel`, `econ::price_level` |
+| Price level's 4x cap | Checked 2026-12-16 against `money.json` and the goods' daily spend: the level reaches 4 only when the value of beads in circulation reaches 16 times demand. A world of twelve towns holds about 236,000 garnets of demand; a player's reserve is 500 x step^2 (5 million at level 999). Four level-600 players holding 2 million each set the target at 1.05; one level-999 player holding 50 million at 3.1; eight holding 100 million each reach 4. So the cap binds only for very rich late-game hoards, never in Acts 0-7; the ring factor multiplies on top of it | `PriceLevel`, `econ::price_level` |
 | Production | Each worker makes their trade's product from its inputs, by skill and mood | `town/Settlement.produce`, `exile/economy/defaults.json` professions |
 | Jobs by pay | A newcomer takes the trade that pays best at today's prices | `Settlement.pay`, `work/Wages` |
 | Shops | Workers sell their product, selected supplies and spare workshop batches. Funded bids take their inputs. Keep a day of needs on hand. | `world/TownShop`, `economy/ShopLots`, `economy/WorkshopCatalog` |
@@ -148,7 +148,7 @@ the loss up as players' trades. Now:
   **Show needs** displays a supply gauge and how many units would cover today's shortfall. None of these
   moves an item. At the shop, right-click a sale to haggle. A check means a deal, arrows a counteroffer,
   a cross a refusal and an exclamation mark offence. Hover for the terms.
-- Another keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
+- Another keeper with nothing to trade says why: out of their goods, too few beads in the treasury to buy, no shop room of their own
   (docs/townsfolk-talk.md).
 - **The jobless hawk from a basket** (#2280, #3456). A grown townsperson with no trade, post or calling
   sells a small lot (8 at most) of two goods the town has to spare and buys one small lot of the good it is shortest
@@ -179,9 +179,10 @@ Each order names one product. Its item tag determines the stack. A production ro
 whole-batch inputs, yield, buyers, additional sellers and shop types. The Act 0 rope hinge uses a
 peg and cordage. Nails and screws can fasten furniture and boats later.
 
-**Choosing a supplier.** At base values, a casement costs 70 copper ready-made. Buy two boards,
-two pegs, a rope hinge, two panes, a frame and a copper ingot for 51 copper, then assemble it
-yourself. A village builder can supply the finished casement from Act 1. Compare the local bid
+**Choosing a Supplier.** A ready-made casement costs 70 garnet beads at base prices.
+Two boards, two pegs, a rope hinge, two panes, a frame and a copper ingot cost 51 garnet beads
+in all. Assembling the casement yourself saves 19 garnet beads. A village builder can supply
+the finished casement from Act 1. Compare the local bid
 before making one for sale. A trader may sell ingredients in lots or already have a full shelf.
 
 **Restocking.** A newcomer can exchange up to half the value of their ordinary stock in trade
@@ -202,13 +203,18 @@ prevents the next shelf survey from adding that material a second time.
 
 ## Prices and Reserves
 
+Markets settle trades in gem beads. The catalogue records each base price in garnet beads.
+100 garnet beads make one topaz bead, 100 topaz beads make one sapphire bead, and 100 sapphire
+beads make one diamond bead. For example, the purse shows a bucket priced at 150 garnet beads
+as 1 topaz bead and 50 garnet beads.
+
 Use the local stock curve, price level and ring, then apply the seller's mood, the buyer's
 goodwill, hygiene and negotiated terms. For small orders, add one order size to both stock and
 target in the curve. A craftsman can sell several pieces without the last fraction of a day's
 demand moving the price to its cap. The town keeps one day of needs back. Wants have no reserve.
 
 A local order can absorb up to the larger of one order size and twice target stock, less stock
-already held. Treasury, storage policy and representable coin lots limit delivery. The quote
+already held. Treasury, storage policy and the size of a payable lot limit delivery. The quote
 rechecks the real depth at one price. If a merchant and the counter can spend the same order,
 the seller gets the better executable bid for this stack. They keep the remainder. Workshop
 orders receive no unlimited travelling bid or generic perk payout. Ordinary goods retain the
@@ -255,13 +261,12 @@ money census). Each day, in `Households` (libs/exile-rules) through `TownWants.p
 1. **Wages.** Every adult with a trade who is at work (not employed by a player, not away) is owed half the town's pay
    (`Settlement.pay`) from the treasury. A short treasury pays everyone the same share of what they are owed.
 2. **Needs first.** Each good's needed portions are taken along the demand curve and shared out when stores run short.
-   Each pays what they can at today's price; the town covers the rest as alms, so nobody freezes for want of a coin, but
-   it costs the treasury.
+   Each resident pays what they can at today’s price. The town treasury covers the rest as alms.
 3. **Wants after,** from what is left, each only as far as their purse reaches: a good wage buys a drink, an empty purse
    does not. A dear want is bought less, and bought less still by the poor.
-4. A day's buy of a good is paid rounded up to the whole copper (garnet bead), so small daily portions are never free.
+4. Round the daily cost of each good up to the next whole garnet bead so even a small portion has a cost.
 
-Coin only moves between purses and the treasury, so the census still balances. A town's wages flow back through its
+Beads move only between purses and the treasury, so the census still balances. A town's wages flow back through its
 stores, and a rich trade's folk drink better than a poor one's.
 
 ## What the player sees
@@ -369,7 +374,7 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   goodwill, your Bartering and the tongue (`folk/Haggle`, Core `shop/Haggling`, Commons `world/TownHaggle`). Each
   people has a trade custom (open, gift first, fixed price, tea first, barter only, credit to kin).
 - **Barter** (#2280): goods on the counter are credit at the town's own price for them (`MarketBuyer`: stock against
-  target), so what a town is short of buys more there; coins fill the gap.
+  target), so what a town is short of buys more there. Beads cover the difference.
 
 ## Seeing it outside the game
 

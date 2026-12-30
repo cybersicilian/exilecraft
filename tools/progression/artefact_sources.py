@@ -142,7 +142,7 @@ def gate(src, e, price):
         return f"Artefact, once per server: {e['form'].replace('_', ' ')} parts with {laid} on the assembly bench"
     if e["source"] == "find":
         return f"Artefact, once per server: found from {e['where']}"
-    return f"Artefact, once per server: Rhev's Emporium, {price} copper"
+    return f"Artefact, once per server: Rhev's Emporium, {price} garnet beads"
 
 
 def ledger_rows(src, es, price):

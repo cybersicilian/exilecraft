@@ -1,8 +1,8 @@
 # Making, Buying and Manufacturing
 
-A builder can open a workshop, buy fittings, or buy the whole casement. The same frame fits a door, a boat, a trough and a paper screen. Order sizes count pieces. Shop prices are in copper and change with local stock. [The Economy](../economy.md#manufacturing-and-trade) covers the settlement rules.
+A builder can open a workshop, buy fittings, or buy the whole casement. The same frame fits a door, a boat, a trough and a paper screen. Order sizes count pieces. Shops quote prices in gem beads. Local stock affects the price. [The Economy](../economy.md#manufacturing-and-trade) covers the settlement rules.
 
-For **one plain oak door and one casement**, buy six oak planks, three rope hinges, two frames, three pegs, one rawhide strip, two panes and a copper ingot. At the catalogue's base values that is **98 copper**. Individual counters quote their own lots. A maker with planks can replace the purchased timber parts. A street of plain doors rewards a different investment. Six planks feed a powered grid for two doors.
+For **one plain oak door and one casement**, buy six oak planks, three rope hinges, two frames, three pegs, one rawhide strip, two panes and a copper ingot. At base prices, the door parts cost **47 garnet beads** and the casement parts cost **51 garnet beads**, for **98 garnet beads** in all. Check each counter’s lot size before buying. A maker with planks can replace the purchased timber parts. A street of plain doors rewards a different investment. Six planks feed a powered grid for two doors.
 
 | Door | Left | Centre | Right | Casement | Left | Centre | Right |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -170,13 +170,13 @@ In the combined world, run `handAndPoweredProfiles`, `workshopProfiles` and `han
 - Place a glass block over a matching coffee table. A matching end table works where one exists. Preserve the wood and stripped finish. Seal by hand with clay or pitch, or press the glass directly onto the base with Mechanical Crafters.
 - For Dreadwood, cut each pair of half boards from a plank and peg the joint by hand. A saw and a plank already make sticks, so add one peg for six path pieces. The powered saw uses the plank alone. Use matching pickets or glazed hatches for Dreadwood and chip wood where the normal profile is absent.
 - Recolour the 16 chairs and 16 floor chairs with their current frame. For a dark cherry hedge, treat ordinary cherry leaves and a cherry log with brown dye. Salvaging a cellar cabinet with an axe gives a 75% chance of one ordinary cherry plank.
-- Use four bare coils of the same voltage for four insulated coils. Place five canvas around the diamond by hand. Two powered rows of coil, canvas, coil save three cloth at 12 copper apiece before local adjustments. A tailor makes canvas from four straw. Drapers and shepherds can supply cloth from village stock. The cutter recovers one bare coil.
+- Use four bare coils of the same voltage for four insulated coils. Place five canvas around the diamond by hand. Two powered rows of coil, canvas, coil save three pieces of canvas. At 12 garnet beads each, that saves 36 garnet beads per batch. A tailor makes canvas from four straw. Drapers and shepherds can supply cloth from village stock. The cutter recovers one bare coil.
 
 The source and capture check finds 180 matching glass tables, 32 chair tints and two insulated coil types. All 32,235 encoded wood substitutions resolve in the source model. Repeated pattern cells account for 81,842 occupied wood slots. Check the registered children, recipes and saw filter in the next loaded world.
 
 ### Optional Stock
 
-A desk bell takes coiled copper wire and a whistle gets its reed from brass sheet. When the material set provides a copper spring or brass foil, the fitter chooses that part. The six specialist lines in `workshops_fittings.json` activate as a group only with the matching registered items. That file also prices the sprung contact. A partial set cannot create orders for missing parts.
+A desk bell takes coiled copper wire and a whistle gets its reed from brass sheet. When the material set provides a copper spring or brass foil, the fitter chooses that part. The six specialist lines in `workshops_fittings.json` activate as a group only with the matching registered items. At base prices, a Redstone Contact costs 84 garnet beads with wire alone or 1 topaz bead and 42 garnet beads with wire and a spring. A partial set cannot create orders for missing parts.
 
 ### Compatibility and Recovery
 

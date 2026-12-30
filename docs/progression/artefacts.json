@@ -2,7 +2,7 @@
   "_note": "The Artefact catalogue (#2486), the one source. Each act gives each archetype three Artefacts: the first is crafted (a prefab plan on the assembly bench, graded by the fit), the second found (where), the third bought (Rhev's Emporium, at the act's price). Each entry is [id, name, Tinkers form, its one verb in plain player words]. tools/progression/artefacts.py --emit writes the loader's specs (data/exile_tinkers/exile/artefacts), the lang names and artefacts.md; --check validates. Each act's `tables` are the loot tables its finds hook onto (`chance` per roll where given); `fittings` and the sources it writes are #2510's (artefact_sources.py). The items themselves (exile_tinkers:<id>, a Tinkers tool of the form with the verb as its born trait) are #2486's follow-ups; until one is registered, its spec is skipped at load.",
   "seller": "exile_legends:emporium",
   "namespace": "exile_tinkers",
-  "price": {"_note": "copper; agent default: 500 at Act 0, x1.5 an act, rounded to 50", "base": 500, "growth": 1.5},
+  "price": {"_note": "Garnet beads. Base 500 at Act 0, multiplied by 1.5 per act and rounded to the nearest 50.", "base": 500, "growth": 1.5},
   "forms": {
     "melee": ["sword", "dagger", "hand_axe", "broad_axe", "cleaver", "scythe", "mace", "quarterstaff", "spear", "warhammer", "sledge_hammer"],
     "ranged": ["longbow", "crossbow", "sling", "chakram", "throwing_knife"],
