@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -20,6 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -55,6 +58,34 @@ public final class PerkVerbsGameTest {
         p.setShiftKeyDown(crouched);
         NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at,
                 new BlockHitResult(at.getCenter(), Direction.UP, at, false)));
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void lightFingersRespectsBothLocks(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        ServerPlayer p = player(h, "quiet_chest", new BlockPos(2, 1, 3), "trapfinding", SensePerks.LIGHT_FINGERS);
+        MockPlayers.check(h, List.of(p), () -> {
+            var level = h.getLevel();
+            var left = Blocks.TRAPPED_CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH)
+                    .setValue(ChestBlock.TYPE, ChestType.LEFT);
+            BlockPos a = h.absolutePos(at), b = a.relative(ChestBlock.getConnectedDirection(left));
+            level.setBlock(a, left, 2);
+            level.setBlock(b, left.setValue(ChestBlock.TYPE, ChestType.RIGHT), 2);
+            var other = level.getBlockEntity(b);
+            if (other == null) return "missing second chest";
+            CompoundTag lock = new CompoundTag();
+            lock.putString("Lock", "test key");
+            other.loadCustomOnly(lock, level.registryAccess());
+            use(h, p, at, ItemStack.EMPTY, false);
+            if (p.containerMenu != p.inventoryMenu) return "Light Fingers bypassed the other lock";
+            other.loadCustomOnly(new CompoundTag(), level.registryAccess());
+            use(h, p, at, ItemStack.EMPTY, false);
+            if (!(p.containerMenu instanceof net.minecraft.world.inventory.ChestMenu menu)
+                    || menu.getRowCount() != 6) return "unlocked double chest did not open";
+            if (level.hasNeighborSignal(a.below()) || level.hasNeighborSignal(b.below())) return "chest signalled";
+            p.closeContainer();
+            return null;
+        });
     }
 
     private static BlockState campfire(boolean lit) {
