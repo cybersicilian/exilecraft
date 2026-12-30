@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 08:20 MST, by codex-mcp-client: #3709 Tested two lossless sprite layouts across seven address accessors. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 08:41 MST, by codex-mcp-client: #3709 Checked 159,384 model files and one-pass lookup across two supplier mixes. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Let common owners elect a board and keep crowded registers playable](docs/finance/implementation-3820.md). 166 Java groups, 63 Python checks and responsive Worker passed. Verified all 512 orders and 256 contracts round-trip. Hosted writes blocked. Check matched controls in #3838.
 
-**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [sprite storage](docs/state-memory.md#pixel-access-after-model-upload) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
+**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [model files](docs/model-files.md#single-lookup-model-files) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
@@ -489,6 +489,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 08:41 MST** · codex-mcp-client · `main` `65c67f8`→`6351836` (5 commits) · `h-055763` — #3709 Checked 159,384 model files and one-pass lookup across two supplier mixes. **Next:** Measure actual cache misses, reload, physical memory and frame times via #3750. **Decided:** Keep files9/listing.patch private. Scans allocate less but some misses and membership checks took longer.
 - **2026-12-30 08:20 MST** · codex-mcp-client · `main` `a4e670a`→`4bdcfe7` (7 commits) · `h-fa461a` — #3709 Tested two lossless sprite layouts across seven address accessors. **Next:** Check live model reads and raw pointer lifetimes via #3750. **Decided:** Keep both private. Pixel reads slowed and external fields can bypass restoration.
 - **2026-12-30 07:38 MST** · codex-mcp-client · `main` `9e98e59`→`a4e670a` (50 commits) · `h-ceb6f4` — Starfall Wiki #3841 live at 71dad888d2. Grid tags, linked stations, chain icons and filterable Used In passed eight live browser suites. All 22,400 deployed pages matched. No broken targets. **Next:** Complete for #3838. All 13,549 grids and 32,952 uses checked. Shared skill-link and recipe tests passed. Separate Field Guide work remains with its owner. No game build or launch. **Decided:** Published 23 tested tools/wiki files only. Shared main integrated 1f71ef1858c07227d40ff28ababbef113ef12463. Stations use the progression assignment and link to an article or process list. The graph picker keeps separate links for navigation and selection. **Issues:** opened #3841; closed #3841.
 - **2026-12-30 07:32 MST** · codex-mcp-client · `main` `95c5136`→`eb1af54` (4 commits) · `h-c3ce8a` — #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. **Next:** Check source reads, state occupancy, frame times and physical RAM via #3750. **Decided:** Keep both patches private. Full reads erase gains and cost CPU.

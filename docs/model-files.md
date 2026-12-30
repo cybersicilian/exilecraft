@@ -86,6 +86,64 @@ indexing cost was 192 ms of thread CPU time. A membership check plus a successfu
 132 ns before and 776 ns after indexing in the warm loop. This deliberately omits opening and parsing.
 ModernFix caches parsed models. Check actual reload and frame timing before judging this tradeoff.
 
+## Single Lookup Model Files
+
+The .9 Lens log shows the ModernFix loader, CompactModelPathsMixin,
+ModelIndexMixin and ResourceAccess on the control route. In ModernFix
+5.28.0, the outer map checks the key set and uses a loading cache. On a
+cache miss, loadSingleBlockModel calls get on the private file map.
+That map checks membership and then searches the same namespace and
+filename a second time to build a resource.
+
+The private patch looks up the row once. It also uses the current row to
+enumerate entries in order. The first version added about 2.43 MiB of
+temporary allocation for a complete entry scan and 3.65 MiB for a values
+scan under C1. The revision assembles each complete path in a byte buffer
+local to one iterator. The result string copies those validated ASCII
+bytes. This avoids a temporary string for every packed name. The same
+iterator handles blockstate filenames. The stored index is unchanged.
+
+The replay pins the .9 ModernFix archive and 14 archives for Chipped,
+Macaw and Exile Core. In the .9 Lens control cache, Every Compat added
+123,836 paths to the archives' 35,548. The frozen listing and first trial
+read the same 60,258,100 bytes across 159,384 files. Both trials checked
+each ordered key, selected pack and supplier against the frozen map.
+The extended test also covers long paths, interleaved iterators, overlay
+precedence, collisions, original resource identity, metadata, deletions,
+reloads and immutable entries. The prefix option ran separately in the
+functional tests. Neither the directory replay nor the synthetic supplier
+mix establishes which providers are present at runtime.
+
+These are median thread CPU milliseconds and allocated MiB for one batch
+on Java 21. Each JVM ran four warmup pairs and seven alternating measured
+pairs. Lookups used 65,536 shuffled IDs. Scans walked the whole listing.
+The left number uses the current implementation and the right uses the
+revised patch.
+
+| Operation | C1 ms | Tiered ms | Tiered MiB |
+|---|---:|---:|---:|
+| Hit | 54.41 → 41.05 | 46.33 → 44.51 | 2.72 → 2.72 |
+| Miss | 15.27 → 14.95 | 12.02 → 13.00 | 0 → 0 |
+| One miss in eight | 51.05 → 41.59 | 46.51 → 41.07 | 2.38 → 2.38 |
+| Membership | 39.45 → 40.26 | 34.35 → 35.97 | 0 → 0 |
+| Entries | 191.17 → 126.21 | 96.98 → 48.65 | 37.49 → 28.44 |
+| Values | 189.95 → 114.89 | 92.97 → 41.56 | 33.84 → 26.01 |
+| Keys | 130.02 → 122.91 | 60.77 → 58.03 | 27.23 → 15.74 |
+
+With every fourth supplier replaced by a custom opener, tiered entry scans
+fell from 108.24 to 45.94 ms and allocated 6.18 MiB less. Key scans saved
+8.62 MiB but took about the same time. Membership took 6.2% longer.
+The mixed lookups and entry scans were faster in all seven pairs in both
+JVMs for both supplier mixes. The tests exercise one process per compiler
+configuration for the revision. Small timing differences need replication.
+
+Keep the patch private. The scan savings are temporary allocations for
+alternative operations. They cannot be added to one another or subtracted
+from process memory. Before adopting it, measure actual map reads, cache
+misses and resource providers during join and reload. Compare first draw,
+frame times and physical memory on the same route under #3750. Replay
+inputs, raw windows and the patch are in the #3709 files9 evidence archive.
+
 ## Remaining 11.13 MiB of paths
 
 The blockstate and Punchy rows account for 5.66 MiB of the old path arrays.
