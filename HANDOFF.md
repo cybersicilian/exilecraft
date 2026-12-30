@@ -84,7 +84,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [45 fittings](tools/gui/machine/README.md) for #3838. Panel v4 reads the working shears at the parlour. Live capture and paired play pending.
+**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [45 fittings](tools/gui/machine/README.md) for #3838. Panel v4 reads belt limits and working tools. 25 tests pass. Capture and paired play pending.
 
 **2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. #3798 verified 173 labels per profile, 27 crafting and tag checks, 16 recipe states and 48 inventory snapshots. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
 

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelSignals.Point;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
@@ -93,6 +94,16 @@ public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
 
     @Override
     protected Optional<BlockPlates.Placing> plateAt() { return Optional.of(new BlockPlates.Placing(BlockPos.ZERO, drumSide(be.getBlockState()), DRUM)); }
+
+    @Override
+    public List<Point> instruments() {
+        // The belt body sets the tachometer scale, even when stopped. A beam is a shot, never a stored buffer.
+        var rpm = new Point("speed", Math.abs(pulley.running()), BeltBodies.of(be).capRpm(), 0,
+                KEY + "unit.rpm", KEY + "gauge.speed");
+        if (pulley.beam()) return List.of(rpm);
+        return List.of(rpm, new Point("charge", pulley.stored(), BeltDrive.BUFFER_FE, 0,
+                KEY + "unit.fe", KEY + "gauge.buffer"));
+    }
 
     @Override
     public List<MachinePanel.Gauge> gauges() {

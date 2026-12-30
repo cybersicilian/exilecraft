@@ -201,6 +201,11 @@ public final class PortContractGameTest {
             var reading = MachineSensors.readings(slot).get("wear");
             check(action == MachinePanel.Buffer.PUT ? reading == null : wear.equals(reading), "display icons have no wear");
         }
+        var cold = new MachinePanel.Gauge(com.cybersicilian.exile_core.cue.Cue.Gauge.HEAT, Items.TORCH, 0, "-", "", "idle");
+        var idle = new MachinePanel(panel.at(), panel.name(), panel.era(), panel.state(), List.of(cold), panel.flow(),
+                panel.recipe(), panel.settings(), panel.upgrades(), panel.crew(), panel.worked(), panel.record(), panel.jobs(),
+                panel.ports(), true);
+        check(MachineSensors.readings(idle).get("heat") == null, "an absent workpiece has no temperature");
         var trace = new PanelSignals(List.of(wear, PanelSignals.Point.cycle(170, 600)),
                 List.of(new PanelSignals.Change(70, 12345, MachinePanel.Kind.BLOCKED, Component.literal("Full"))));
         var observed = new MachinePanel(panel.at(), panel.name(), panel.era(), panel.state(), panel.gauges(), panel.flow(),

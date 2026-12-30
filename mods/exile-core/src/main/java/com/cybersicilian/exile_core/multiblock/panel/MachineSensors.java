@@ -147,7 +147,7 @@ final class MachineSensors {
     private void gauge(Gauge g,int index) {
         var matcher=AMOUNT.matcher(g.figure());
         boolean numeric=matcher.matches();
-        if (!Float.isFinite(g.share())) return;
+        if (!Float.isFinite(g.share()) || g.figure().isBlank() || g.figure().equals("-") || g.figure().equals("—")) return;
         double value=numeric?Double.parseDouble(matcher.group(1)):100*g.share();
         boolean pct=!numeric || matcher.group(3)!=null;
         double cap=numeric && matcher.group(2)!=null?Double.parseDouble(matcher.group(2)):pct?100:0;

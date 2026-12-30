@@ -220,6 +220,20 @@ final class InstrumentBookTest {
         assertEquals(24,shapes.size());
     }
 
+    @Test void greenhouseDialKeepsTheClimateScaleAcrossTheFreezingPoint() {
+        var kit=load();
+        for (int size:new int[] {5,7,9}) {
+            var glass=kit.find("exile_core:greenhouse_"+size+"x"+size,"");
+            var heat=kit.rack().forRig(glass.id()).stream().filter(x->x.face()==InstrumentRack.Face.HEAT).findFirst().orElseThrow();
+            assertEquals(-10,heat.floor(heat.ceiling(0,4)));
+            assertEquals(35,heat.ceiling(0,4));
+            assertEquals(35,heat.ceiling(0,31));
+            assertEquals(26,heat.threshold());
+        }
+        assertTrue(kit.rack().defaults().stream().filter(x->x.face()==InstrumentRack.Face.HEAT)
+                .noneMatch(x->Double.isFinite(x.max())));
+    }
+
     @Test void fittingOverridesPreserveOrderAndBase() {
         var a=assemblies.get("exile_core:gravel_riddle");
         a.add("controls",JsonParser.parseString("""

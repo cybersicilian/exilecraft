@@ -20,7 +20,7 @@
     {"shape": "power_reserve", "bind": "charge", "page": "checks", "event": "warning"},
     {"shape": "interlocks", "bind": "gates", "page": "checks", "material": "ceramic"},
     {"shape": "direction", "bind": "direction", "page": "checks", "event": "snap"},
-    {"shape": "wear", "bind": "wear", "page": "checks", "event": "warning", "segments": 8},
+    {"shape": "wear", "bind": "wear", "page": "checks", "event": "seat", "segments": 8, "ms": 540},
     {"shape": "fault_log", "bind": "log", "page": "checks", "ms": 520, "material": "timber", "event": "release"}
   ],
   "controls": [

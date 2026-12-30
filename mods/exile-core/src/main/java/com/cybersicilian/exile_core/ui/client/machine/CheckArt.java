@@ -216,6 +216,8 @@ final class CheckArt {
     private static void wear(CabinetInk ink,MeterMotion m) {
         ink.die(HOSE,1,19,74,22);
         rotate(ink,SAW,38,30,58,58,m.turn()*360);
+        double flash=1-m.age();
+        if (flash>0) ink.shade(InstrumentSprite.HALO,14,6,48,48,m.sample.dial().accent(),flash*.75);
         ink.die(BULKHEAD,72,2,23,56);
         int count=m.sample.dial().segments();
         double dh=46./count;

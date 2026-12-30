@@ -13,7 +13,7 @@ final class MeterMotion {
     private final InstrumentResponse spring;
     private long changedAt,receivedAt,flowAt;
     private double time,rotation;
-    private double previousReading;
+    private double previousReading,cutStart;
     MeterSample sample;
 
     MeterMotion(InstrumentMotion drive,MeterSample first,long now) {
@@ -34,6 +34,7 @@ final class MeterMotion {
         if (transfer) flowAt=now;
         if (changed) {
             previousReading=old.amount();
+            cutStart=rotation;
             changedAt=now;
             spring.to(next.target());
         }
@@ -51,7 +52,8 @@ final class MeterMotion {
             case FLOW,BALANCE -> old.point()!=null && next.point()!=null && signum(old.amount())!=signum(next.amount());
             case LOAD,CHARGE,TANK,SPEED -> old.warning()!=next.warning()
                     || (int)(old.target()*next.dial().segments())!=(int)(next.target()*next.dial().segments());
-            case PRESSURE,HEAT,POWER_RESERVE,WEAR -> next.warning() && !old.warning();
+            case WEAR -> next.amount()!=old.amount() || next.point().capacity()!=old.point().capacity();
+            case PRESSURE,HEAT,POWER_RESERVE -> next.warning() && !old.warning();
             default -> changed;
         };
         if (sound) drive.sound(next.dial(),now);
@@ -81,6 +83,13 @@ final class MeterMotion {
             }
             case OUTLET -> {
                 if (!sample.warning() && now-flowAt<600) rotation+=scaled*1.43;
+            }
+            case WEAR -> {
+                // The machine can be running between cuts. Only a real wear delta advances this ratchet.
+                if (previousReading>sample.amount()) {
+                    double duration=sample.dial().travel().ms()/sample.dial().speed();
+                    rotation=cutStart+.5*smooth((now-changedAt)/duration);
+                }
             }
             case DIRECTION -> {
                 var rpm=sample.panel().signals().get("speed");
