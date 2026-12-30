@@ -12,10 +12,13 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -44,6 +47,37 @@ public final class TraitIsolationGameTest {
             if (!Characters.has(silver,"silver_tongue") || !Characters.has(silver,"notorious"))
                 return "Cancelling standing removed another verb";
             return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void aFatalFallLocksTheSleeperUntilLastStandEnds(GameTestHelper h) {
+        var p = CreatureFeatVerbsGameTest.player(h,"stand_fall",new BlockPos(2,1,2),"last_stand");
+        var foe = h.spawn(EntityType.ZOMBIE,new BlockPos(3,1,2));
+        MockPlayers.check(h,List.of(p),() -> {
+            var verbs = new BoonVerbs();
+            var forced = new LivingDeathEvent(p,p.damageSources().source(DamageTypes.GENERIC_KILL));
+            if (RescuePolicy.available(forced,p)) return "An expired stand could spend a second rescue";
+            var fatal = new LivingDeathEvent(p,p.damageSources().fall());
+            verbs.onDying(fatal);
+            if (!fatal.isCanceled() || !SleeperSwap.refusal(p).orElse("").equals("last_stand"))
+                return "A fall without a recent attacker allowed a sleeper swap";
+            var saved = BoonVerbs.kept(p).copy();
+            p.getPersistentData().remove(Player.PERSISTED_NBT_TAG);
+            boolean leaked = BoonVerbs.pendingStand(p);
+            p.getPersistentData().put(Player.PERSISTED_NBT_TAG,saved);
+            if (leaked || !BoonVerbs.pendingStand(p)) return "Stand did not follow its own saved body";
+            var kill = new LivingDeathEvent(foe,p.damageSources().playerAttack(p));
+            kill.setCanceled(true);
+            verbs.onKill(kill);
+            if (!BoonVerbs.pendingStand(p)) return "Cancelled kill paid a stand";
+            kill.setCanceled(false);
+            verbs.onKill(kill);
+            if (BoonVerbs.pendingStand(p) || p.getHealth()!=BoonVerbs.STAND_LEFT)
+                return "A completed kill did not resolve the stand";
+            var again = new LivingDeathEvent(p,p.damageSources().fall());
+            verbs.onDying(again);
+            return again.isCanceled() ? "Stand was granted twice in a day" : null;
         });
     }
 

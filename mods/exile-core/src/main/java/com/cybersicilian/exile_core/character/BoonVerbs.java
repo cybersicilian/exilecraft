@@ -154,8 +154,18 @@ public final class BoonVerbs {
     private static final String GRUDGE_TAG = "exile_core:grudge", STAND_TAG = "exile_core:last_stand", GRIP_TAG = "exile_core:death_grip",
             HOME_TAG = "exile_core:went_home", GRAVE_TAG = "exile_core:shallow_grave";
 
-    /** Who is on a last stand, and until which game time. */
-    private static final Map<UUID, Long> STANDING = new ConcurrentHashMap<>();
+    /** A pending stand and the day's use are distinct. Both belong to the saved body. */
+    private static final String STAND_UNTIL = "exile_core:stand_until";
+
+    private static long standUntil(ServerPlayer p) {
+        return p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getLong(STAND_UNTIL);
+    }
+
+    /** Still pending on the expiry tick until the server resolves the fall. */
+    static boolean pendingStand(ServerPlayer p) {
+        return standUntil(p) != 0;
+    }
+
     /** Where a shallow grave was dug for whom, from the respawn's choosing until it has been read. */
     private static final Map<UUID, Vec3> GRAVES = new ConcurrentHashMap<>();
 
@@ -250,10 +260,13 @@ public final class BoonVerbs {
 
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
-        Long until = STANDING.get(p.getUUID());
-        if (until != null && p.level().getGameTime() >= until) fall(p);
-        if (p.tickCount % 2 == 0 && has(p, MAGPIE) && p.isAlive()) gather(p);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        long until = standUntil(p);
+        if (until != 0 && p.level().getGameTime() >= until) {
+            fall(p);
+            return;
+        }
+        if (!p.isSpectator() && p.tickCount % 2 == 0 && has(p, MAGPIE) && p.isAlive()) gather(p);
     }
 
     /** Gather every item within reach once its vanilla pickup delay has elapsed. */
@@ -326,7 +339,7 @@ public final class BoonVerbs {
         DamageSource src = e.getSource();
         if (e.getEntity() instanceof ServerPlayer p) {
             boolean mine = src.is(DamageTypeTags.IS_EXPLOSION) && src.getEntity() == p && has(p, SAPPER);
-            boolean standing = STANDING.containsKey(p.getUUID()) && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+            boolean standing = standUntil(p) > p.level().getGameTime() && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
             boolean braced = src.is(DamageTypeTags.IS_EXPLOSION) && has(p, SAPPER) && p.isCrouching()
                     && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && StrikeVerbs.ready(p, SAPPER);
             if (mine || standing || braced) {
@@ -415,11 +428,11 @@ public final class BoonVerbs {
         if (e.getEntity() instanceof ServerPlayer p) {
             long today = Sleep.today(p);
             CompoundTag kept = kept(p);
-            if (!has(p, LAST_STAND) || kept.contains(STAND_TAG) && kept.getLong(STAND_TAG) == today) return;
+            if (!has(p, LAST_STAND) || pendingStand(p) || !RescuePolicy.available(e, p)
+                    || kept.contains(STAND_TAG) && kept.getLong(STAND_TAG) == today) return;
             kept.putLong(STAND_TAG, today);
-            STANDING.put(p.getUUID(), p.level().getGameTime() + STAND_TICKS);
-            e.setCanceled(true);
-            ExileBody.keepAlive(p, 1f);
+            kept.putLong(STAND_UNTIL, p.level().getGameTime() + STAND_TICKS);
+            RescuePolicy.save(e, p, 1f, RescuePolicy.Source.LAST_STAND);
             Cue.burst(p.serverLevel(), p.position().add(0, 1, 0), SoundEvents.RAVAGER_ROAR, 0.8f, 1.3f, ParticleTypes.ANGRY_VILLAGER, 8);
         } else if (e.getEntity() instanceof TamableAnimal beast && beast.getOwner() instanceof ServerPlayer owner && has(owner, LOYAL_BEASTS)) {
             if (sendHome(beast, owner)) e.setCanceled(true);
@@ -446,7 +459,9 @@ public final class BoonVerbs {
     public void onKill(LivingDeathEvent e) {
         if (e.isCanceled()) return;
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || p == e.getEntity()) return;
-        if ((e.getEntity() instanceof Enemy || e.getEntity() instanceof Player) && STANDING.remove(p.getUUID()) != null) {
+        if ((e.getEntity() instanceof Enemy || e.getEntity() instanceof Player)
+                && standUntil(p) > p.level().getGameTime() && !p.isAlliedTo(e.getEntity())) {
+            kept(p).remove(STAND_UNTIL);
             ExileBody.keepAlive(p, STAND_LEFT);
             Cue.motes(p.serverLevel(), p.position().add(0, 1, 0), ParticleTypes.HEART, 5, 0.3);
         }
@@ -458,7 +473,7 @@ public final class BoonVerbs {
     }
 
     private static void fall(ServerPlayer p) {
-        STANDING.remove(p.getUUID());
+        kept(p).remove(STAND_UNTIL);
         if (p.isAlive()) p.hurt(p.damageSources().source(DamageTypes.GENERIC_KILL), Float.MAX_VALUE);
     }
 
@@ -466,7 +481,7 @@ public final class BoonVerbs {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onDead(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p)) return;
-        STANDING.remove(p.getUUID());
+        kept(p).remove(STAND_UNTIL);
         if (e.getSource().getEntity() instanceof LivingEntity killer && !(killer instanceof Player)) {
             kept(p).putString(GRUDGE_TAG, EntityType.getKey(killer.getType()).toString());
         }
@@ -593,6 +608,6 @@ public final class BoonVerbs {
     /** A stand doesn't outlast the player leaving it. */
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && STANDING.containsKey(p.getUUID())) fall(p);
+        if (e.getEntity() instanceof ServerPlayer p && pendingStand(p)) fall(p);
     }
 }

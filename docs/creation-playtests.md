@@ -51,9 +51,10 @@ Use a disposable account with two sleepers. Log the character ID, remaining time
 
 | First Character | Control on Second Character | Return to First Character |
 |---|---|---|
+| At a handover point, take a lethal fall with Last Stand and no recent attacker. Try Wake and Create during the six seconds. | Both attempts must be refused. After resolution, B has no protection or delayed death and keeps a separate daily use. | Compare killing a foe, a cancelled kill, timeout, logout and reconnect. Check the expiry tick and a second lethal hit that day. With the single rescue rule active, try after spending another rescue. |
 | Trigger Switch Jitters on a crafting table and a longer recovery penalty. | Check full reach and normal recovery. Neither the short reach penalty nor the longer strain should transfer. | Resume only the time remaining. Reconnect during recovery and check the original expiry. |
 | Mark a target, track it through cover and stand still. | Look for stale outlines or an immediate stillness bonus at the same spot. | Acquire a new mark and wait the usual time to count as still. |
-| Hold paper with Silver Tongue and Notorious. | Use neither on the same species. Compare standing with a stranger. | Check the same standing and the independent paper scouting action. |
+| Hold paper, then pack parchment with Silver Tongue and Notorious. | Use neither on the same species. Compare standing with a stranger. | Check the same standing and the independent paper scouting action. |
 | Pay one garnet for Garnet Patch and collect the first bead of the day. | Repeat on another eligible sleeper. Compare balances and one daily bonus apiece. | A second repair during cooldown and another pickup today cannot claim a new bonus. |
 
 ## Boons
