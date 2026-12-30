@@ -83,7 +83,7 @@ public final class NoticeBoard {
         } else if (id.startsWith(Bounties.PREFIX)) {
             Bounties.pick(level, pos, player, town, id, deliver);
         } else if (id.startsWith(GreatHunts.PREFIX)) {   // its quarry is found a place and spawned fresh (#1472)
-            GreatHunts.pick(level, pos, player, town, id);
+            if(ReeveRules.hasReeve(town.settlement)) GreatHunts.pick(level, pos, player, town, id);
         } else if (id.startsWith(LairAsks.PREFIX)) {
             LairAsks.pick(level, pos, player, town, id, false);
         } else if (id.startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
@@ -136,7 +136,7 @@ public final class NoticeBoard {
         all.addAll(LairAsks.posters(level, town, player));   // raid leaders at large (#2939); none without a reeve
         if (ReeveRules.hasReeve(s)) {
             all.addAll(Bounties.posters(level, s, player, today, shift));
-            all.addAll(GreatHunts.posters(level, player));   // one per monster, by act (#1472)
+            all.addAll(GreatHunts.posters(level, town, player));   // one per monster, by act (#1472)
         }
         for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) all.add(errand(p));
         List<BuildAsks.Posting> orders = BuildAsks.postings(player, town);

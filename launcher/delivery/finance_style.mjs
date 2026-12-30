@@ -48,6 +48,14 @@ export const financeStyle=`
 #filings .scrollDays [role=row]:first-child{position:sticky;top:0;background:#211e19;z-index:1}
 #filings .premiums{overflow:auto;margin:12px 0}
 #filings .premiums .statement{min-width:260px}
+#filings .huntReport{display:grid;grid-template-columns:1.4fr minmax(220px,1fr);gap:6px 24px;align-items:center;border-block:1px solid var(--rule);padding:10px 0 12px;margin:12px 0}
+#filings .huntReport p{margin:0}
+#filings .huntReport small{grid-column:1/-1}
+#filings .huntReport .statement [role=row]:last-child{font-weight:700;color:var(--gold)}
+@media(max-width:680px){
+ #filings{max-height:none;overflow:visible}
+ #filings .huntReport{grid-template-columns:1fr;gap:10px}
+}
 #filings .statement{font-size:13px}
 #filings .statement [role=row]{display:grid;grid-template-columns:1.45fr repeat(var(--measures),minmax(0,1fr));padding:5px 0;gap:5px;border-bottom:1px solid var(--rule);text-align:right;align-items:baseline}
 #filings .statement [role=row]>:first-child{color:var(--dim);text-align:left}

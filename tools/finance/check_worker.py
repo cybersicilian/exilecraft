@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -349,6 +349,33 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS treasury charter, bank service, no government identity, hidden realm and wrong charter rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CROWN="1"))
+        if hunt:
+            report["day"]=2
+            register=dict(town,filings=hunt)
+            e=project(dict(day=2,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==3 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("p-officer","p-patron","n-insurer","hunter","quarry","hidden","standing"))
+            bounty,company,insurer=entries
+            term=["WRIT","hunt",1,24,1,16,False]
+            assert bounty["terms"]==[term] and bounty["incidents"][0]["cause"]=="BEAST"
+            result=company["voyage"]
+            assert result==dict(result="RIVAL",day=2,award=12,wages=3,restitution=0,fee=2,
+                                cover=dict(day=2,bounty=24,limit=12,premium=3,paid=9))
+            for bad in (dict(policy=8),dict(day=1),dict(premium=2),dict(paid=10),dict(bounty=26),dict(limit=8),dict(paid=False)):
+                assert put([company|dict(voyage=result|dict(cover=result["cover"]|bad))])==400
+            assert insurer["income"]-insurer["wages"]-insurer["fees"]==-6
+            for bad in (dict(hunter="private"),dict(act=4),dict(species="dragon"),dict(town="hidden"),
+                        dict(result="constructor"),dict(award=4),dict(wages=2),dict(fee=7),dict(restitution=1)):
+                altered=dict(hunt[1],voyage=result|bad)
+                assert "finance" not in project(dict(day=2,towns=[dict(town,filings=[altered])]),report,{})
+                assert put([company|dict(voyage=result|bad)])==400
+            for bad in (["BOND",*term[1:]],["WRIT","hunt",2,*term[3:]],["WRIT","hunt",1,24,7,16,False]):
+                assert put([bounty|dict(terms=[bad])])==400
+            assert put(entries)==204
+            print("PASS Great Hunt, matched wages, real policy loss and funded town commission without disclosing hunters or quarry",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,HUNT="1"))
         if court:
             report["day"]=2
             register=dict(town,filings=court)
@@ -483,4 +510,5 @@ if __name__ == '__main__':
               next((json.loads(line[5:]) for line in lines if line.startswith("WEEK ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None))
+              next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None),
+              next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None))

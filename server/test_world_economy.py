@@ -80,6 +80,40 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[dict(f,terms=[bad])]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_bonded_hunt(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        a=dict(result="PEST",day=12,award=12,wages=3,restitution=0,fee=6)
+        t=['WRIT','hunt',1,24,6,15,False]
+        f=dict(id=2,kind="VENTURE",cash=12,reserve=2,income=12,wages=3,inputs=0,fees=6,debt=0,
+               dividends=0,newsDay=12,news="WRIT",failed=False,common=q,preferred=q,terms=[t],voyage=a)
+        def view(**override):
+            self.town["filings"]=[f | override]
+            return project(self.raw,self.report,{})
+        self.assertEqual(view()["finance"][0]["voyage"],a)
+        self.assertIn("finance",view(voyage=a | dict(result='RIVAL')))
+        self.assertIn("finance",view(voyage=a | dict(result='QUARRY',award=24,wages=6)))
+        for bad in (dict(hunter="private"),dict(quarry=[2]),dict(act=4),dict(result="QUARRY"),dict(fee=7),dict(wages=4)):
+            self.assertNotIn("finance",view(voyage=a | bad))
+        for bad in (['BOND',*t[1:]],['WRIT','hunt',2,*t[3:]],['WRIT','hunt',1,24,7,15,False]):
+            self.assertNotIn("finance",view(terms=[bad]))
+
+    def test_linked_writ_policy(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        c=dict(day=12,bounty=25,premium=3,limit=12,paid=10)
+        a=dict(result='RIVAL',day=11,award=12,wages=3,restitution=0,fee=2,cover=c)
+        f=dict(id=2,kind="VENTURE",cash=14,reserve=2,income=22,wages=3,inputs=0,fees=5,debt=0,
+               dividends=0,newsDay=12,news="RECOVERY",failed=False,common=q,preferred=q,terms=[])
+        def accepted(result='RIVAL',**patch):
+            self.town["filings"]=[dict(f,voyage=a|dict(result=result,cover=c|patch))]
+            return "finance" in project(self.raw,self.report,{})
+        self.assertTrue(accepted())
+        self.assertTrue(accepted(result='CLEAR',limit=8,paid=8))
+        self.assertTrue(accepted(result='PEST',paid=0))
+        self.assertTrue(accepted(premium=2,paid=0))
+        for bad in [dict(paid=9),dict(result='PEST'),dict(result='QUARRY'),dict(premium=2),dict(paid=True),
+                    dict(day=10),dict(day=13),dict(policy=3),dict(limit=0),dict(bounty=26),dict(officer='x')]:
+            self.assertFalse(accepted(**bad))
+
     def test_receiver_proceeds(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         f=dict(id=2,kind="TRADER",cash=0,reserve=2,income=8,wages=0,inputs=10,fees=0,debt=1,

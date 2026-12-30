@@ -49,6 +49,7 @@ public final class TradingDesk {
             String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
             if(kind.equals("CALAMITY")) terms=(asset.equals("cargo")?"Sea Cargo · cash invoices":"Town Stores · units lost")+" up to "+strike+" · day "+end;
             if(kind.equals("WRIT") && asset.equals("ore")) terms="Ore Writ · 3 fresh ore · bounty "+strike+" · day "+end;
+            if(kind.equals("WRIT") && asset.equals("hunt")) terms="Great Hunt · bounty "+strike+" · day "+end;
             if(prepaid>0) terms+=" · principal paid "+prepaid+" · still due "+(units*strike+premium-prepaid);
             if(!evidence.isEmpty()) terms+=" · "+evidence;
             if(counter>0) terms+=" · counter "+counter+" each plus "+counterFee;
@@ -81,7 +82,10 @@ public final class TradingDesk {
                 "A move carries the account. Death ends future payments. No voting or resale.";
         }
     }
-    public record Visit(DeskStaff.Greeting speaker,List<ShopRight> rights,long purchase) {
+    public record Visit(DeskStaff.Greeting speaker,List<ShopRight> rights,long purchase,Expeditions.Filing filing) {
+        public Visit(DeskStaff.Greeting speaker,List<ShopRight> rights,long purchase) {
+            this(speaker,rights,purchase,null);
+        }
         public static final Visit NONE=new Visit(null,List.of(),0);
         public Visit { rights=List.copyOf(rights); }
         public int initial(List<Stock> stocks) {
@@ -177,13 +181,15 @@ public final class TradingDesk {
                 .thenComparing(Claim::kind).thenComparingInt(Claim::id)).toList();
         var claimsOwed=b.estates.statement(who);
         if(account!=0 || house || !principal.startsWith("p")) visit=Visit.NONE;
+        else visit=new Visit(visit.speaker(),visit.rights(),visit.purchase(),b.writs.filing(b,who));
         var reports=b.intelligence.reports(b,who);
         if(visit.speaker()!=null) reports.addFirst(visit.speaker().title()+" · Desk #"+
             visit.speaker().office()+" · "+visit.speaker().words());
         if(account>0) claimsOwed.addAll(b.branches.statement(account));
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
-            b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
+            b.statements.getOrDefault(who,List.of()),visit.filing()!=null && visit.filing().ready()?List.of(visit.filing().id()):List.of(),
+            account==0 && b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
             b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,reports,receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
             stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of(),b.ground.view(b,who),account==0?null:DeskStaff.pending(b.firm(account)),
             account==0?List.of():DeskStaff.roles(b.firm(account)),visit);
@@ -221,8 +227,9 @@ public final class TradingDesk {
                 var c=claim(a[0].equals("offer")?after:before,d,who);
                 note=c.terms()+(c.option()?"":"\n"+Products.risk(c.kind())+
                     (a[0].equals("take") || a[0].equals("offer")?" "+note:""));
-                if(d.kind()!=Contracts.Kind.CALAMITY) impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
-                if(a[0].equals("offer") && !d.debt()) note+=" Premium arrives only if taken.";
+                if(d.kind()==Contracts.Kind.WRIT) note=c.terms()+"\n"+after.warning(order);
+                if(d.kind()!=Contracts.Kind.CALAMITY && d.kind()!=Contracts.Kind.WRIT) impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
+                if(a[0].equals("offer") && !d.debt()) note+=d.kind()==Contracts.Kind.WRIT?" The fee arrives only if taken.":" Premium arrives only if taken.";
                 if(c.option() && !a[0].equals("close")) note+="\n"+c.payoff().summary();
                 if(d.debt()) note+=" Total due "+d.balance()+" by day "+d.end()+".";
                 if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
@@ -240,13 +247,17 @@ public final class TradingDesk {
                 long net=result.award()-result.wages()-result.restitution()-result.fee()-(tribunal?1:0);
                 note="Award "+result.award()+" − wages "+result.wages()+" − family claim "+result.restitution()+
                     " − signing fee "+result.fee()+(tribunal?" − court fee 1":"")+" = "+net+" net for the venture.";
+                if(Expeditions.hunt(d))
+                    note=(result.result()==Expeditions.Outcome.PEST?"Under Act IV · nuisance schedule":
+                        result.result()==Expeditions.Outcome.RIVAL?"Final blow uncredited":"Hunter credited")+
+                        ". Refund "+(d.face()-result.award())+" to patron. "+note;
                 if(before.writs.hearing(before,who)) {
                     long saved=result.award()/3-result.award()/6-1;
                     note+=" A hearing saves "+saved+" after fees.";
                 }
                 var company=after.firms.get(Integer.parseInt(d.holder().substring(1)));
-                if(result.result()==Expeditions.Outcome.CLEAR && company.evidence!=null &&
-                        company.evidence.cause()==Underwriting.Cause.EMPTY) {
+                if(Expeditions.partial(result.result()) && company.evidence!=null &&
+                        company.evidence.loss()>0 && !company.evidence.equals(before.firms.get(company.id).evidence)) {
                     var policy=after.deals.get(company.evidence.policy());
                     if(policy!=null) note+=" "+Underwriting.notice(after,policy)+". Claim separately.";
                 }

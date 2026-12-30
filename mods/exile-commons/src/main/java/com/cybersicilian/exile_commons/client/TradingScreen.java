@@ -451,6 +451,17 @@ public final class TradingScreen extends Screen {
                     tab=Tab.Stocks; choose(index);
                 }));
             }
+            if(state.visit()!=null && state.visit().filing()!=null) {
+                var writ=state.visit().filing();
+                boolean ready=writ.ready() && !state.readOnly();
+                var label=writ.title()+" · "+writ.detail();
+                if(ready && state.hearing()) rows.addFirst(new Row(writ.title()+" · Seek Reduced Family Claim","Hearing",
+                    ()->preview("hearing "+writ.id())));
+                rows.addFirst(new Row(label,ready?"File":"View",()->{
+                    if(ready) { preview("file "+writ.id()); return; }
+                    returnTo=Sheet.MAIN; message=label; reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+                }));
+            }
             if(state.visit()!=null) for(var right:state.visit().rights()) rows.add(new Row(right.label(),"Shop",()->{
                 returnTo=Sheet.MAIN; message=right.details(); reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
             }));

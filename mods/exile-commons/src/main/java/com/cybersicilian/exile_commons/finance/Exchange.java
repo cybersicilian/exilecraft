@@ -241,6 +241,9 @@ public final class Exchange {
             require(!d.daily() || d.secured() && d.face()>=2 && d.opened()<=day &&
                     d.end()>d.opened() && d.end()-d.opened()<=120,"Invalid daily schedule");
             require(d.prepaid()==0 || d.live() && d.secured() && d.prepaid()>0 && d.prepaid()<d.face(),"Invalid principal receipt");
+            if(d.kind()==Contracts.Kind.WRIT)
+                require((CASH.equals(d.asset()) || Salvage.ore(d) || Expeditions.hunt(d)) && d.units()==1 && d.price()>=8 &&
+                    d.price()<=1_000_000 && d.fee()>0 && d.fee()<=d.face()/4,"Invalid writ terms");
             long pledged=switch(d.kind()) {
                 case PUT,SWAP,CREDIT,POLICY,CALAMITY,WRIT -> d.face();
                 default -> 0L;
@@ -488,6 +491,7 @@ public final class Exchange {
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
                 if(Salvage.ore(d)) yield Salvage.terms(d.face(),d.fee());
+                if(Expeditions.hunt(d)) yield Expeditions.huntTerms(d);
                 if(d.kind()==Contracts.Kind.WRIT) yield "Bounty "+d.face()+" locked until day "+d.end()+". Venture pays "+d.fee()+" on signing. Report a new restless dead resolution here. No prize after combat halves the award. Officer takes a quarter, prior kin claims a third on recovered heirlooms. No report, no award.";
                 if(d.kind()==Contracts.Kind.CALAMITY && d.asset().equals(Perils.CARGO))
                     yield "Lock "+d.face()+" until day "+d.end()+". If bought, earn "+d.fee()+". First insured shipwreck from next dawn pays the town up to its cash invoice. Credit and routine losses excluded.";

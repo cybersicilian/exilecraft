@@ -97,3 +97,15 @@ export function deskWork(f,headline,fmt){
   return {headline:recent?title:headline,day:Math.max(s.day,f.newsDay),
     detail:`<p class="deskWork"><b>${role}</b> · Day ${fmt(s.day)} · Desk payroll<br>${description}${prior}</p>`};
 }
+
+// Only an adjudicated shortfall may carry a matched receipt. A smaller award
+// reduces wages too. Calculate the actual forgone net before applying the cap.
+export function validIndemnity(a,day,row,integer){
+  if(!Object.hasOwn(a,"cover"))return true;
+  const c=a.cover;
+  if(!["CLEAR","PEST","RIVAL"].includes(a.result)||!row(c,["bounty","premium","limit","paid","day"])||
+     !integer(c.bounty,8,1e6)||Math.floor(c.bounty/2)!==a.award||!integer(c.day,a.day,day)||
+     !integer(c.limit,1,1e12)||!integer(c.premium,1,1e6)||!integer(c.paid,0,1e6))return false;
+  const net=c.bounty-Math.floor(c.bounty/4)-(a.award-a.wages);
+  return c.paid===(a.result!=="PEST"&&c.premium*4>=c.limit?Math.min(net,c.limit):0);
+}

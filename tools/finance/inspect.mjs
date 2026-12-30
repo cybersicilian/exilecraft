@@ -158,6 +158,47 @@ try {
       await p.close();
       continue;
     }
+    if(process.env.HUNT){
+      const book=p.locator("[name=book]");
+      await book.selectOption("Expeditions");
+      const shown=p.locator("#filings details:visible");
+      assert.equal(await shown.count(),1);
+      const heading=shown.locator("summary");
+      if(!await shown.evaluate(el=>el.open)){
+        await heading.focus();
+        await p.keyboard.press("Enter");
+      }
+      const result=shown.getByRole("table",{name:"Writ Settlement"});
+      assert.match(await result.innerText(),/Bounty paid\s+12\s+Hunter’s wage\s+[-−]3\s+Signing fee\s+[-−]2\s+Writ proceeds\s+7\s+Insurance premium\s+[-−]3\s+Claim paid\s+9\s+After insurance\s+13/);
+      assert.match(await shown.innerText(),/Final blow uncredited/);
+      assert.match(await shown.innerText(),/Patron recovered 12/);
+      if(width<681)assert(await p.locator("#filings").evaluate(s=>s.scrollHeight<=s.clientHeight+1));
+      const offer=p.locator("#contracts [data-kind=WRIT]:visible");
+      assert.equal(await offer.count(),1);
+      assert.match(await offer.innerText(),/Great Hunt/);
+      const query=p.locator("[name=q]");
+      await query.fill("Great Hunt");
+      assert.equal(await shown.count(),1);
+      assert.equal(await offer.count(),1);
+      assert.equal(await p.locator("#count").textContent(),"1 venture · 1 writ");
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      await heading.evaluate(el=>el.scrollIntoView({block:"start"}));
+      if(out)await p.screenshot({path:out+"/hunt-"+width+".png",fullPage:true});
+      await query.fill("Final blow uncredited");
+      assert.equal(await offer.count(),0);
+      assert.equal(await shown.count(),1);
+      await query.fill("Town Treasury");
+      assert.equal(await shown.count(),0);
+      assert.equal(await offer.count(),1);
+      await query.fill("");
+      assert(await shown.evaluate(el=>el.open));
+      await book.selectOption("All");
+      assert.equal(await shown.count(),0);
+      assert.equal(await offer.count(),1);
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.COURT){
       const issuer=p.locator('#filings details[data-sector="VENTURE"]');
       if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();

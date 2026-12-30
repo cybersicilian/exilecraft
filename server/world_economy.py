@@ -193,10 +193,11 @@ def filings(town, day, goods):
                     and (ask or paid) and (paid or not when)):
                 return False
         return (isinstance(kind, str) and kind in DEEDS and isinstance(asset, str)
-                and (kind != 'WRIT' or (asset in ('beads','ore') and units == 1 and price(fee) and price(strike)
+                and (kind != 'WRIT' or (asset in ('beads','ore','hunt') and units == 1 and price(fee) and price(strike)
                                         and strike >= 8 and fee*4 <= strike))
                 and (kind != 'CALAMITY' or (asset in ('beads','cargo') and units == 1 and price(fee) and price(strike) and fee*4 <= strike))
-                and (asset in ('beads','ground') or (kind=='CALAMITY' and asset=='cargo') or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
+                and (asset != 'hunt' or kind == 'WRIT')
+                and (asset in ('beads','ground','hunt') or (kind=='CALAMITY' and asset=='cargo') or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
 
@@ -229,15 +230,27 @@ def filings(town, day, goods):
             return True
         a=f['voyage']
         if not (f['kind']=='VENTURE' and isinstance(a,dict) and
-                set(a)=={'result','day','award','wages','restitution','fee'} and count(a['day'],day)):
+                set(a)-{'cover'}=={'result','day','award','wages','restitution','fee'} and count(a['day'],day)):
             return False
         result, award, fee = a['result'],a['award'],a['fee']
         if not (price(fee) and fee<=250000 and count(award,10**6) and count(a['wages']) and count(a['restitution'])):
             return False
+        if 'cover' in a:
+            c=a['cover']
+            if not (result in ('CLEAR','PEST','RIVAL') and isinstance(c,dict)
+                    and set(c)=={'bounty','limit','premium','paid','day'}
+                    and count(c['day'],day) and c['day']>=a['day']
+                    and price(c['bounty']) and 8<=c['bounty']<=10**6 and c['bounty']//2==award
+                    and price(c['limit']) and price(c['premium']) and c['premium']<=10**6 and count(c['paid'])):
+                return False
+            lost=c['bounty']-c['bounty']//4-(award-a['wages'])
+            covered=result!='PEST' and 4*c['premium']>=c['limit']
+            if c['paid']!=(min(c['limit'],lost) if covered else 0):
+                return False
         if result in ('LAPSED','LOST'):
             return award==a['wages']==a['restitution']==0
-        return (result in ('REST','CLEAR','PRIZE','KIN','HEARING','ASSAY')
-                and (max(4,2*fee)<=award<=500000 if result=='CLEAR' else max(8,4*fee)<=award)
+        return (result in ('REST','CLEAR','PRIZE','KIN','HEARING','ASSAY','QUARRY','PEST','RIVAL')
+                and (max(4,2*fee)<=award<=500000 if result in ('CLEAR','PEST','RIVAL') else max(8,4*fee)<=award)
                 and a['wages']==award//4 and a['restitution']==(award//3 if result=='KIN' else award//6 if result=='HEARING' else 0))
 
     def ownership(f):

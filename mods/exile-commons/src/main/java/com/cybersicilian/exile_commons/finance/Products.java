@@ -42,9 +42,9 @@ public final class Products {
             case LOAN -> "Lock shares. Miss repayment and the lender takes the pledge.";
             case MORTGAGE -> "Pledge shop or factory shares, or use Market Ground to pledge a lease. Miss repayment and the lender takes the pledge.";
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
-            case POLICY -> "First loss only. At 25% of cap or more, cover armed levies and empty tombs. Sign before departure and file before expiry. Empty tombs pay at most the lost net bounty.";
+            case POLICY -> "First loss only. A premium of at least 25% of cover includes levies, empty tombs and lost final blows. Writs cover only lost net pay. Lesser quarry excluded. Insure before departure.";
             case CALAMITY -> "Town Stores covers flood, wildfire and tornado. Sea Cargo covers cash invoices from next dawn. Only the town buys. Lock the cap for seven days.";
-            case WRIT -> "Beads require proof from the restless dead. Family claims take a third. Read the threshold and story before recovery to seek a hearing. Ore buys three fresh units.";
+            case WRIT -> "Choose the job. Pay the fee on signing. A late crew forfeits the award. Great Hunts pay half for lesser quarry or another killer. Family claims take a third on heirlooms.";
             case FUTURE -> "Seller locks goods. Buyer posts a quarter plus fee. Miss margin or final payment and cover is at risk.";
             case FORWARD -> "Lock goods against full payment. Physical delivery at maturity. Buyer pays fee.";
             case CREDIT -> "Both sides pledge face. Holder can name a charter to receive payment before expiry.";
@@ -85,7 +85,11 @@ public final class Products {
                 fields.add(new Field("Security",keys,Math.max(0,keys.indexOf(security)),0));
             }
             case CALAMITY -> fields.add(new Field("Cover",List.of("beads","cargo"),0,0,List.of("Town Stores","Sea Cargo")));
-            case WRIT -> fields.add(select("Writ",s.quotes().containsKey("ore")?List.of("beads","ore"):List.of("beads")));
+            case WRIT -> {
+                boolean ore=s.quotes().containsKey("ore");
+                fields.add(new Field("Writ",ore?List.of("beads","ore","hunt"):List.of("beads","hunt"),0,0,
+                    ore?List.of("Restless Dead","Ore Delivery","Great Hunt"):List.of("Restless Dead","Great Hunt")));
+            }
             default -> fields.add(select("Currency",List.of("beads")));
         }
         boolean debt=switch(k) {
@@ -93,8 +97,8 @@ public final class Products {
             default -> false;
         };
         fields.add(amount("Units",1,k==Kind.WRIT || k==Kind.CALAMITY?1:1_000_000));
-        fields.add(amount(debt?"Principal Each":k==Kind.CALAMITY?"Claim Cap":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
-        fields.add(amount(debt?"Total Interest":"Total Premium",1));
+        fields.add(amount(debt?"Principal Each":k==Kind.CALAMITY?"Claim Cap":k==Kind.WRIT?"Bounty":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
+        fields.add(amount(debt?"Total Interest":k==Kind.WRIT?"Signing Fee":"Total Premium",1));
         fields.add(k==Kind.CALAMITY?select("Days",List.of("7")):amount("Days",7,120));
         if(k==Kind.MORTGAGE || k==Kind.LOAN) fields.add(select("Repayment",List.of("Maturity","Daily")));
         return new Form(privateOffer?"Private Forward":label(k),risk(k),privateOffer?"forward":

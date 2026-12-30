@@ -1,4 +1,4 @@
-import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork} from "./finance_reports.mjs";
+import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork, validIndemnity} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -93,11 +93,11 @@ export function validFinance(e,{list,row,integer}){
     }))return false;
     if(Object.hasOwn(f,"voyage")){
       const a=f.voyage;
-      if(f.kind!=="VENTURE"||!row(a,["result","day","award","wages","restitution","fee"])||
+      if(f.kind!=="VENTURE"||!row(a,["result","day","award","wages","restitution","fee",...(a&&Object.hasOwn(a,"cover")?["cover"]:[])])||
          typeof a.result!=="string"||!Object.hasOwn(outcomes,a.result)||!integer(a.day,0,e.day)||
-         !integer(a.fee,1,250000)||!integer(a.award,0,1e6)||a.wages!==Math.floor(a.award/4)||
+         !integer(a.fee,1,250000)||!integer(a.award,0,1e6)||a.wages!==Math.floor(a.award/4)||!validIndemnity(a,e.day,row,integer)||
          a.restitution!==(a.result==="KIN"?Math.floor(a.award/3):a.result==="HEARING"?Math.floor(a.award/6):0))return false;
-      if(["LAPSED","LOST"].includes(a.result)?a.award!==0:a.result==="CLEAR"?
+      if(["LAPSED","LOST"].includes(a.result)?a.award!==0:["CLEAR","RIVAL","PEST"].includes(a.result)?
           a.award<Math.max(4,2*a.fee)||a.award>5e5:a.award<Math.max(8,4*a.fee))return false;
     }
     if(Object.hasOwn(f,"corporate")&&(!Array.isArray(f.corporate)||f.corporate.length!==2||
@@ -145,7 +145,7 @@ export function validFinance(e,{list,row,integer}){
            (live?ask<Math.floor(size*price*(e.day-paid)/(end-paid)):ask!==0)))return false;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
-        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||["beads","cargo"].includes(asset)&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||asset==="ground"||kind==="CALAMITY"&&asset==="cargo"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
+        return kinds.includes(kind)&&(kind!=="WRIT"||["beads","ore","hunt"].includes(asset)&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||["beads","cargo"].includes(asset)&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset!=="hunt"||kind==="WRIT")&&(asset==="beads"||asset==="ground"||asset==="hunt"||kind==="CALAMITY"&&asset==="cargo"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
           e.markets[f.market].quotes.some(q=>q[0]===asset))&&[size,price,fee].every(n=>integer(n,1,1e6))&&
           integer(end,e.day+1,e.day+120)&&typeof live==="boolean";
       });
@@ -169,12 +169,12 @@ function transfer(kind,ask,paid,when,due,fee,end,live){
   return resale(ask,paid,when,due);
 }
 function rider(face,premium){
-  return premium*4<face?"Excludes levies and empty tombs":"Includes levies and empty tombs · net bounty loss only";
+  return (premium*4<face?"Excludes levies, empty tombs and lost final blows":"Includes levies, empty tombs and lost final blows · net bounty loss only")+" · lesser quarry excluded";
 }
 function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset==="ground"?"Market Ground":asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
+  return `<li><b>${label(kind)}</b> · ${asset==="ground"?"Market Ground":asset==="hunt"?"Great Hunt":asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
 }
 // Finance is nested in the market page, whose goods table owns its own sort controls.
 function schedule(title,head,rows){
@@ -263,14 +263,14 @@ function instruments(filings,markets){
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
     for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
       const rate=kind==="POLICY"?`<small>${rider(n*price,fee)}</small>`:kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
-        "<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?(asset==="cargo"?"<small>Marine · cash invoices only</small>":"<small>Storm and fire cover · town stores</small>"):group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
+        asset==="hunt"?"<small>Great Hunt · half for a lesser quarry or a lost final blow</small>":"<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?(asset==="cargo"?"<small>Marine · cash invoices only</small>":"<small>Storm and fire cover · town stores</small>"):group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
-      const title=asset==="ground"?"Market Ground":/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
-      output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
-        <span role="cell"><b>${label(kind)}</b> · ${title}<small>${market} · Filing ${issuer}</small></span>
+      const title=asset==="hunt"?"Great Hunt":asset==="ground"?"Market Ground":/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
+      output.push(`<div role="row" class="contract" data-kind="${kind}" data-group="${group}" data-market="${market}">
+        <span role="cell"><b>${label(kind)}</b> · ${title}<small>${market} · ${kind==="WRIT"?"Patron":"Filing"} ${issuer}</small></span>
         <span role="cell"><i>Expires </i>Day ${fmt(end)}</span>
         <span role="cell"><i>Units </i>${fmt(n)}</span>
-        <span role="cell"><i>${group==="Options"?"Strike":"Price"} </i>${fmt(price)}</span>
+        <span role="cell"><i>${group==="Options"?"Strike":kind==="WRIT"?"Bounty":"Price"} </i>${fmt(price)}</span>
         <span role="cell"><i>${group==="Credit"?"Interest":"Fee"} </i>${fmt(fee)}${rate}</span>
         <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</small></span></div>`);
     }
@@ -283,7 +283,7 @@ export function filingFilters(){
   return `<select hidden name="book" aria-label="Finance view">
     <option value="">All Charters</option><option value="Compare">Compare Charters</option><option value="Options">Option Chains</option>
     <option value="Credit">Bonds and Loans</option><option value="Commodities">Commodity Contracts</option>
-    <option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
+    <option value="Expeditions">Expeditions and Writs</option><option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
     <option value="Works">Public Works</option><option value="Claims">Risks and Claims</option><option value="News">Latest Notices</option></select>`;
 }
@@ -314,21 +314,23 @@ function filterFilings(form,term){
     detail.querySelector("summary").focus({preventScroll:true});
     detail.scrollIntoView({block:"nearest"});
   };
-  section.querySelector("#contracts").hidden=!contracts;
+  const expeditions=group==="Expeditions";
+  section.querySelector("#contracts").hidden=!contracts&&!expeditions;
   section.querySelector("#claimsList").hidden=group!=="Claims";
   section.querySelector("#worksList").hidden=group!=="Works";
   section.querySelector(".ruling").hidden=compare||contracts||group==="Works"||group==="Claims";
   section.querySelector(".totals").hidden=compare||group==="Works"||group==="Claims";
-  let count=0,earnings=0,dividends=0;
+  let count=0,earnings=0,dividends=0,writs=0;
   for(const row of section.querySelectorAll("details,.contract[data-market],.project[data-market],[data-balance]")){
     const match=(market===""||market===row.dataset.market)&&row.textContent.toLowerCase().includes(term);
     const sector=row.dataset.sector;
-    const view=compare?row.dataset.balance!==undefined:group==="Claims"?row.dataset.claim==="1":group==="Works"?row.dataset.project==="1":contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
+    const view=expeditions?sector==="VENTURE"||row.dataset.kind==="WRIT":compare?row.dataset.balance!==undefined:group==="Claims"?row.dataset.claim==="1":group==="Works"?row.dataset.project==="1":contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
       !!sector&&(news||!group||group==="Funds"&&["FUND","INDEX"].includes(sector)||
         group==="Banks"&&["HOARD","BANK","COOP","INSURER","BROKER","EXCHANGE"].includes(sector));
     row.hidden=!(match&&view);
     if(!row.hidden){
       count++;
+      if(expeditions&&row.dataset.kind==="WRIT")writs++;
       if(compare){earnings+=Number(row.dataset.earn);dividends+=Number(row.dataset.income);}
     }
   }
@@ -341,6 +343,15 @@ function filterFilings(form,term){
   if(compare){
     document.querySelector("#hint").textContent="Selected filings · "+earnings.toLocaleString("en-US")+" net · "+
       dividends.toLocaleString("en-US")+" paid. Caps exclude stale prices. 7d uses common closes exactly a week apart plus cash dividends before fees.";
+  }
+  if(expeditions){
+    const companies=count-writs;
+    section.querySelector("#contracts").hidden=!writs;
+    section.querySelector(".ruling").hidden=!companies;
+    section.querySelector(".totals").hidden=true;
+    document.querySelector("#count").textContent=companies+(companies===1?" venture":" ventures")+" · "+writs+(writs===1?" writ":" writs");
+    document.querySelector("#hint").textContent="Latest local returns and unexpired writs. Only a signed crew can earn the bounty. Proof stays private until filed.";
+    none.textContent="No matching expeditions or public writs in these markets.";
   }
   if(group==="Works"){
     document.querySelector("#hint").textContent="Latest town borrowing for food, repairs, roads and tools. Quantities show what arrived after losses.";
@@ -455,6 +466,9 @@ function activity(f){
     (rows.length?schedule("Recent Settlements",["Side","Result"],rows):"");
 }
 const outcomes={
+  QUARRY:"The named hunter struck the final blow. The assessor signs in pencil, in case the beast appeals.",
+  PEST:"Below Act IV. The nuisance schedule pays half. The insurer classifies the teeth as a dental expense.",
+  RIVAL:"Final blow uncredited. Half the bounty returns to the patron. A bystander is an act of competition.",
   ASSAY:"Three fresh ore delivered. The guild weighed the claim before it weighed the ore.",
   LOST:"The shift was lost. The patron recovered the bounty. The guild disputes ownership of the teeth.",
   REST:"The dead were laid to rest. Their creditors remain active.",
@@ -467,6 +481,20 @@ const outcomes={
 function voyage(a){
   if(!a)return "";
   const shift=["ASSAY","LOST"].includes(a.result),court=a.result==="HEARING"?1:0;
+  if(a.cover||["QUARRY","PEST","RIVAL"].includes(a.result)){
+    const net=a.award-a.wages-a.fee,c=a.cover,hunt=a.result!=="CLEAR";
+    const title=hunt?"Great Hunt":"Empty Tomb";
+    const rows=[["Bounty paid",a.award],[hunt?"Hunter’s wage":"Officer’s wage",-a.wages],
+      ["Signing fee",-a.fee],["Writ proceeds",net]];
+    if(c)rows.push(["Insurance premium",-c.premium],["Claim paid",c.paid],
+      ["After insurance",net+c.paid-c.premium]);
+    return `<section class="huntReport" aria-label="${title} Return">
+      <p><b>${title} · Day ${fmt(a.day)}</b><br>${outcomes[a.result]}
+      ${c?`<small>Day ${fmt(c.day)} · ${c.paid?"Claim paid":"Claim denied"} · Limit ${fmt(c.limit)} · Patron recovered ${fmt(c.bounty-a.award)}</small>`:""}</p>
+      ${schedule("Writ Settlement",["Beads"],rows)}
+      <small>${hunt?"The reeve pays the hunter separately. ":""}${c?"Only this writ and its settled claim are shown.":"No linked insurance settlement reported."}</small>
+    </section>`;
+  }
   return `<p><b>Expedition Return · Day ${fmt(a.day)}</b><br>${outcomes[a.result]}<br>
     Award ${fmt(a.award)} − ${shift?"crew bonus":"wages"} ${fmt(a.wages)} − restitution ${fmt(a.restitution)} − fee ${fmt(a.fee)}
     ${court?"− court fee 1":""} = <b>${fmt(a.award-a.wages-a.restitution-a.fee-court)} ${shift?"before shift costs":"net"}</b></p>`;
@@ -511,7 +539,7 @@ function filing(f,day,market,rank,filings){
      “We waive the requirement that the client attend.”</p>`:""}
    ${activity(f)}
    ${accounts(f,profit,day)}
-   ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} lots per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
+   ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} ${f.plant[0]===1?"lot":"lots"} per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
    ${sessions(q,"Common",day,fmt,schedule)}${sessions(f.preferred,"Preferred",day,fmt,schedule)}
    ${depthTable(f)}
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>

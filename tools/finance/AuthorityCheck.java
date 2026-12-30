@@ -63,6 +63,7 @@ public final class AuthorityCheck {
         HarvestReceipts.gathered(null,null,null);
         var data=new SettlementData();
         assert !data.witnessedDelve(A,1,false,true,false,false);
+        assert data.attachHunt(A,B,1,4)==0 && !data.witnessedHunt(A,B,3,1,1,true);
         data.settleInvestor(A,C,true);
         assert !data.flushFinance();
         var counter=new SettlementData.Town(new Settlement(A,"West Dock",10),"minecraft:overworld",BlockPos.ZERO);

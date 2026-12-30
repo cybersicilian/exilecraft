@@ -236,6 +236,36 @@ public final class SettlementData extends SavedData {
         return markerShops.get(level.getServer().getTickCount(), town, t -> TownShops.keepers(level, t));
     }
 
+    /** The reeve calls these only for a new card and the matching marked quarry.
+     * Like delve testimony, a witnessed fact carries no settlement permission. */
+    public static com.cybersicilian.exile_commons.finance.Expeditions.HuntCard huntCard(Town t,UUID actor,long day,int act) {
+        if(!t.finance.writs.carries("p"+actor) || !EconomyLink.financeAccess().localEvidence()) return null;
+        return t.finance.writs.card(t.finance,"p"+actor,day,act);
+    }
+    public int attachHunt(UUID townId,UUID actor,long day,int act) {
+        if(!EconomyLink.financeAccess().localEvidence()) return 0;
+        Town t=towns.get(townId);
+        String officer="p"+actor;
+        if(t==null || !t.finance.writs.carries(officer)) return 0;
+        var draft=t.finance.draft();
+        int id=draft.writs.attachHunt(draft,officer,day,act);
+        if(id!=0) {
+            t.finance=draft;
+            setDirty();
+        }
+        return id;
+    }
+    public boolean witnessedHunt(UUID townId,UUID actor,int serial,long taken,long day,boolean lastBlow) {
+        if(!EconomyLink.financeAccess().localEvidence()) return false;
+        Town t=towns.get(townId);
+        if(t==null || !t.finance.writs.carries("p"+actor)) return false;
+        var draft=t.finance.draft();
+        if(!draft.writs.hunted(draft,"p"+actor,serial,taken,day,lastBlow)) return false;
+        t.finance=draft;
+        setDirty();
+        return true;
+    }
+
     /** A result is carried by the character. No public news until they return. */
     public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin,boolean testimony) {
         if(!EconomyLink.financeAccess().localEvidence()) return false;

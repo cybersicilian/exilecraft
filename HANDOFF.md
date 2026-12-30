@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Settle witnessed Great Hunts and disclose matched insurance payments](docs/finance/implementation-3820.md). 151 Java groups, 60 Python checks and responsive Worker passed. Hosted writes blocked. Check the reeve, final blow and migration under #3838.
+
 **2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [cutout and state estimates](docs/state-memory.md#cutout-layers-in-baked-models). Check occupancy and frames via #3750.
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.

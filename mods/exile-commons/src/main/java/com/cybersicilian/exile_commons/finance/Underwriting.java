@@ -9,7 +9,7 @@ import static java.lang.Math.*;
  * already in force when the crew sets out can acquire evidence. */
 final class Underwriting {
     private Underwriting() {}
-    enum Cause { WILDS, BEAST, LEVY, LEGACY, EMPTY }
+    enum Cause { WILDS, BEAST, LEVY, LEGACY, EMPTY, PEST, RIVAL }
     record Evidence(int policy,long day,Cause cause,long loss) {
         Evidence(int policy,long day,Cause cause) { this(policy,day,cause,0); }
     }
@@ -54,33 +54,43 @@ final class Underwriting {
     }
     /** Insure only the net bounty at risk. The smaller award already
      * reduces the crew's wage. Nothing becomes public before filing. */
-    static void shortfall(Exchange b,Firm company,int policy,long witnessed,long bounty,long award) {
+    static boolean shortfall(Exchange b,Firm company,int policy,long witnessed,long bounty,long award,Expeditions.Outcome result) {
         Deal d=b.deals.get(policy);
         if(d==null || d.kind()!=Kind.POLICY || !company.key().equals(d.holder()) ||
-                d.opened()>witnessed || b.day>=d.end() || proof(b,d)!=null) return;
+                d.opened()>witnessed || b.day>=d.end() || proof(b,d)!=null) return false;
         long loss=(bounty-bounty/4)-(award-award/4);
-        if(loss<=0) return;
-        company.evidence=new Evidence(d.id(),witnessed,Cause.EMPTY,loss);
+        if(loss<=0) return false;
+        Cause cause=switch(result) {
+            case PEST -> Cause.PEST;
+            case RIVAL -> Cause.RIVAL;
+            case CLEAR -> Cause.EMPTY;
+            default -> throw new IllegalArgumentException("No shortfall on this writ");
+        };
+        company.evidence=new Evidence(d.id(),witnessed,cause,loss);
         b.entry(company.key(),notice(b,d));
         b.entry(d.writer(),notice(b,d));
+        return true;
     }
     private static long benefit(Deal d,Evidence e) {
-        return e.cause==Cause.EMPTY?min(d.face(),e.loss):d.face();
+        return e.loss>0?min(d.face(),e.loss):d.face();
     }
     private static boolean excluded(Deal d,Evidence e) {
-        return (e.cause==Cause.LEVY || e.cause==Cause.EMPTY) && d.fee()*4<d.face();
+        return e.cause==Cause.PEST || (e.cause==Cause.LEVY || e.cause==Cause.EMPTY || e.cause==Cause.RIVAL) && d.fee()*4<d.face();
     }
     static String notice(Exchange b,Deal d) {
         Evidence e=proof(b,d);
         if(e==null) return "";
         String reason=switch(e.cause) {
             case EMPTY -> "Empty tomb · net loss "+e.loss;
+            case PEST -> "Act below IV · nuisance schedule";
+            case RIVAL -> "Final blow uncredited · net loss "+e.loss;
             case LEVY -> "Armed tax collector";
             case WILDS -> "Wilderness loss";
             case BEAST -> "Beast raid";
             case LEGACY -> "Old register";
         };
-        String exclusion=e.cause==Cause.EMPTY?" · no prize rider, pays 0":" · toll exclusion, pays 0";
+        String exclusion=e.cause==Cause.PEST?" · never covered, pays 0":
+            e.cause==Cause.RIVAL?" · no rival rider, pays 0":e.cause==Cause.EMPTY?" · no prize rider, pays 0":" · toll exclusion, pays 0";
         return reason+" · day "+e.day+(excluded(d,e)?exclusion:" · pays "+benefit(d,e));
     }
     static BranchRecord.Result adjudicate(Exchange b,Deal d) {
@@ -93,7 +103,10 @@ final class Underwriting {
             income(b,d.holder(),paid);
             expense(b,d.writer(),paid);
         }
-        String denial=e.cause==Cause.EMPTY?"Denied · absence of treasure is not a species of monster":
+        b.writs.settled(b,d,disputed?0:paid);
+        String denial=e.cause==Cause.PEST?"Denied · A monster below Act IV is a pest. Your receipt for its teeth is admissible as a dental expense.":
+                e.cause==Cause.RIVAL?"Denied · A successful bystander is an act of competition, excluded under the basic policy.":
+                e.cause==Cause.EMPTY?"Denied · absence of treasure is not a species of monster":
                 "Toll exclusion upheld · the bite marks carry a seal";
         String receipt=disputed?denial:"Claim paid "+paid;
         b.entry(d.holder(),receipt);

@@ -60,6 +60,8 @@ public final class ReeveInit {
                 (net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(GreatHunts.INSTANCE));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GreatHunts::onTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GreatHunts::onDeath);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.bus.api.EventPriority.LOWEST, true, GreatHunts::bondedKill);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(NoticePayloads.View.TYPE, NoticePayloads.View.CODEC, (m, ctx) -> ctx.enqueueWork(
                         () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.open(m)))

@@ -115,7 +115,7 @@ final class Gazette {
         lines.add("◆ "+BANK+" · "+SIGN);
         lines.add(BranchRecord.voice(b.firm(1)));
         lines.addAll(reports(b));
-        b.writs.describe(who,lines);
+        b.writs.describe(b,who,lines);
         b.shops.describe(b,lines);
         var ground=b.ground.view(b,who);
         if(ground!=null) lines.add(ground.label());

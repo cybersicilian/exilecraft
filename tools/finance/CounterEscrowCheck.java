@@ -18,14 +18,14 @@ public final class CounterEscrowCheck {
     private static Town town(long id,long cash) {
         return new Town(new Settlement(new UUID(22,id),"Slate",cash),"minecraft:overworld",BlockPos.ZERO);
     }
-    private static SettlementData world(Town... towns) throws Exception {
+    static SettlementData world(Town... towns) throws Exception {
         SettlementData data=new SettlementData();
         var add=SettlementData.class.getDeclaredMethod("registerTown",Town.class);
         add.setAccessible(true);
         for(var town:towns) add.invoke(data,town);
         return data;
     }
-    private static Town roundTrip(Town t) throws Exception {
+    static Town roundTrip(Town t) throws Exception {
         var write=SettlementData.class.getDeclaredMethod("writeTown",Town.class);
         var read=SettlementData.class.getDeclaredMethod("readTown",CompoundTag.class);
         write.setAccessible(true);
