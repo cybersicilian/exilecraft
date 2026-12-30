@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.role;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile.rules.work.goal.WorkGoal;
 import com.cybersicilian.exile.rules.work.job.WorkPlan;
+import com.cybersicilian.exile.rules.work.job.WorkRota.SupplyTrip;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.role.work.Guard;
@@ -31,7 +32,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * hostiles are near. The town's alarm (#1922) sets its duty: what each role does under an alert and in battle. Same priority as {@code OrderGoal} (0) and never at the same time: an order stops it at once.
  * With nothing to do it lets the unit's own routine run (a townsperson's wandering, a golem's patrol).
  */
-public final class RoleGoal extends Goal {
+public final class RoleGoal extends Goal implements SupplyTrip {
     private static final int LOOK_EVERY = 20;
     /** A job with no measurable progress for a minute is dropped and looked for again later. */
     private static final int GIVE_UP = 1200;
@@ -236,6 +237,8 @@ public final class RoleGoal extends Goal {
         // Work gives way to shelter when hostiles come near; shelter ends by itself when they're gone.
         return active == shelter || active == nearHome || !role.shelters() || Work.hostiles(mob, Shelter.NEAR).isEmpty();
     }
+
+    @Override public boolean onSupplyTrip() { return SupplyTrip.active(busy, active); }
 
     @Override
     public void start() {

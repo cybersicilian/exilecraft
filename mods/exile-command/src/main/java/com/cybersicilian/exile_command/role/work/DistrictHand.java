@@ -339,7 +339,7 @@ public final class DistrictHand extends Work {
         if (!walk(job.at(), job instanceof Mining.Pit ? Math.min(reach, 3.5) : reach)) {
             if (!lost()) return true;
             if (onRota) Prospecting.failed(level, district, job.at());
-            finish(level);         // out of reach after a fresh path and a hop: drop it and look again later
+            finish(level);         // the fresh path also failed, so look again later
             job = null;
             quietUntil = level.getGameTime() + RESCAN;
             return false;
@@ -511,6 +511,8 @@ public final class DistrictHand extends Work {
         task = Task.WORKING;
         wait = 0;
     }
+
+    @Override public boolean onSupplyTrip() { return harvest != null; }
 
     @Override
     public Task task() {

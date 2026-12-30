@@ -241,7 +241,7 @@ public final class RaiseGameTest {
     }
 
     /** Loads every chunk of the town's ground, which the room ledger reads only whole. */
-    static void loadTown(ServerLevel level, BlockPos hall) {
+    public static void loadTown(ServerLevel level, BlockPos hall) {
         int r = SettlementData.TOWN_RADIUS;
         for (int cx = (hall.getX() - r) >> 4; cx <= (hall.getX() + r) >> 4; cx++) {
             for (int cz = (hall.getZ() - r) >> 4; cz <= (hall.getZ() + r) >> 4; cz++) level.getChunk(cx, cz);

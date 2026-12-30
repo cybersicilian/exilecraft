@@ -12,7 +12,6 @@ import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.compat.CoreRepairs;
 import com.cybersicilian.exile_command.role.PlanBook;
 import com.cybersicilian.exile_command.compat.CoreTrees;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
@@ -25,27 +24,21 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /** Surveys continue between trips. Search only for unpaid orders, in loaded, unzoned ground of this town.
  * A discovered stand joins the visible woodlot. A loose pickup or exposed face never expands an open pit. */
 final class Prospecting {
-    private static final int RANGE = 80, COLUMNS = 384, RETRY = 2400;
+    private static final int RANGE = 80, COLUMNS = 384;
     private static final Map<District, Prospecting> WORK = new WeakHashMap<>();
-    private final Map<Long, Long> refused = new HashMap<>();
+    private final BlockedStops refused = new BlockedStops();
     private final SearchRing stands = new SearchRing(RANGE), loose = new SearchRing(RANGE);
     private long nextStand, nextLoose;
 
     private static Prospecting forLot(District d) { return WORK.computeIfAbsent(d, ignored -> new Prospecting()); }
 
     static void failed(ServerLevel level, District district, BlockPos p) {
-        var dates = forLot(district).refused;
-        long now = level.getGameTime();
-        dates.values().removeIf(when -> when <= now || when > now + RETRY);
-        if (dates.size() >= 128) dates.clear();
-        dates.put(p.asLong(), now + RETRY);
+        forLot(district).refused.fail(p, level.getGameTime());
     }
 
     static boolean skip(ServerLevel level, District district, BlockPos p) {
         var record = WORK.get(district);
-        if (record == null) return false;
-        long until = record.refused.getOrDefault(p.asLong(), 0L);
-        return level.getGameTime() < until && until <= level.getGameTime() + RETRY;
+        return record != null && record.refused.skip(p, level.getGameTime());
     }
 
     static boolean looking(ServerLevel level, District district) {
@@ -57,9 +50,7 @@ final class Prospecting {
 
     static boolean detour(ServerLevel level, District district) {
         var record = WORK.get(district);
-        if (record == null) return false;
-        long now = level.getGameTime();
-        return record.refused.values().stream().anyMatch(t -> t > now && t <= now + RETRY);
+        return record != null && record.refused.any(level.getGameTime());
     }
 
     static boolean free(ServerLevel level, Home home, BlockPos p) {

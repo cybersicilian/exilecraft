@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.work.job.WorkRota.SupplyTrip;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.Characters;
@@ -344,6 +345,14 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         nextGesture = level().getGameTime() + ticks;
     }
 
+    /** A scheduled trip may legitimately cross the stray radius. Its own walking watchdog handles failure. */
+    private boolean onSupplyTrip() {
+        for (var goal : goalSelector.getAvailableGoals()) {
+            if (goal.getGoal() instanceof SupplyTrip trip && SupplyTrip.active(goal.isRunning(), trip)) return true;
+        }
+        return false;
+    }
+
     boolean busyMoving() {
         return goalSelector.getAvailableGoals().stream().anyMatch(g -> g.isRunning()
                 && g.getPriority() <= 2 && g.getFlags().contains(Goal.Flag.MOVE));
@@ -636,7 +645,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             getLookControl().setLookAt(facing);
         } else if (!bound && !isMigrating() && !march.active() && level() instanceof ServerLevel server) day.tick(server);
         if (!isMigrating() && !showing.on() && !march.active() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
-                && level().getNearestPlayer(this, 24.0) == null) {
+                && level().getNearestPlayer(this, 24.0) == null && !onSupplyTrip()) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
         if (level() instanceof ServerLevel server) watch.tick(server);

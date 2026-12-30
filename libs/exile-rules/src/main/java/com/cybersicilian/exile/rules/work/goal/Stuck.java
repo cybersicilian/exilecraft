@@ -41,6 +41,12 @@ public final class Stuck {
         };
     }
 
+    /** A physical delivery gets a fresh path, then refuses an unreachable stop without skipping the walk. */
+    public Step onFoot(long now, double distance) {
+        Step step = travel(now, distance);
+        return step == Step.HOP ? Step.GIVE_UP : step;
+    }
+
     /** The walker arrived or changed goals: the watch starts over. */
     public void reset() {
         since = -1;
