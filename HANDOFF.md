@@ -523,7 +523,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 21:48 MST** · codex-mcp-client · `h-9b42e2` — #3709 Measured baked face reuse and hashing on two furniture catalogs. **Next:** Verify actual loader, residency, shaders and frame times on paired routes only after #3750 clearance.
 - **2026-12-29 21:36 MST** · codex-mcp-client · `h-98e4c5` — #3838 .10 intake checked 117 chats and 47 receipts. **Next:** Verify late sources, #3751 trials and #3774 retests before pinning. **Issues:** opened #3838.
 - **2026-12-29 21:20 MST** · codex-mcp-client · `h-eeb7aa` — Manufacturing #3827 passed 424 specialist trials after 135a9a752b fixed tied dawn forecasts and 4e039937fd raised two input limits. **Next:** On the next combined pack verify package contents, both GameTest suites and settlement trades through dawn and reload.
