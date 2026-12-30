@@ -69,6 +69,7 @@ public final class Exchange {
     final Remittances remittances=new Remittances();
     public Correspondents branches=new Correspondents();
     Estates estates=new Estates();
+    public final Harvests harvests=new Harvests();
     Perils perils=new Perils();
     public Projects projects=new Projects();
     public Dispatches dispatches=new Dispatches();
@@ -112,6 +113,7 @@ public final class Exchange {
         x.branches.restore();
         x.remittances.restore();
         x.estates.restore();
+        x.harvests.restore();
         x.perils.restore();
         x.shops.restore();
         x.writs.restore();

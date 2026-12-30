@@ -506,7 +506,9 @@ public final class CheckFinance {
 
     static void world() {
         b=new Exchange();
+        assert b.harvests.gathered(0,"grain",8);
         var m=dawn(1,false);
+        assert b.harvests.gathered(1,"grain",3);
         assert m.purses.get("n3")==200 && b.issued("c2")>=3 && b.cash("f1")>0;
         assert b.firms.get(2).wages>0 && m.stock.get("grain")==9;
         assert b.act(A,10,b.revision,"deposit 10")==0;
@@ -573,7 +575,7 @@ public final class CheckFinance {
         b.act("investor",0,b.revision,"take "+loan);
         command(b,"f6",new String[]{"instalment",""+loan,"1"});
         b.audit();
-        b.perils.measure(b,null,Map.of("ore",2.5));
+        b.perils.measure(b,Map.of(),Map.of("ore",2.5));
         System.out.println("CONTRACTS "+b.bulletin());
         System.out.println(snapshot);
     }

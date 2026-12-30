@@ -17,7 +17,7 @@ public final class MarketDay {
     public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
     public boolean shortage,leanCrop,mill,shrine;
-    public Double harvest;
+    public Map<String,Double> harvest=Map.of();
     private final Map<String,Double> shortfalls=new TreeMap<>();
     /** Observe receipts after transport has booked the loss. Never debit stores twice. */
     public void freight(String commodity,int sent,double received) {

@@ -183,6 +183,10 @@ try {
       assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),2);
       assert.match(await p.locator("#contracts").innerText(),/1 principal paid · 3 due · Daily · Next 1 on day 6/);
       await book.selectOption('Claims');
+      const crop=p.locator('#claimsList [data-claim]').filter({hasText:'Grain Shortfall'});
+      assert.match(await crop.innerText(),/Expedition crews/);
+      assert.equal(await crop.locator('a').count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
       const losses=p.locator("#claimsList [data-claim]").filter({hasText:'Cargo Shortfall'});
       assert.match(await losses.innerText(),/2 units/);
       assert.match(await losses.innerText(),/Excluded/);

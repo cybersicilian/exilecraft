@@ -110,6 +110,12 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         extra = project(dict(day=2, towns=[dict(town, filings=contracts)]), report, {})['finance']
         assert len(extra)==len(rows) and put(extra)==204
         html = session.get(site+'/economy?view=finance&book=Options').text
+        assert 'Grain Shortfall' in html and 'smaller heroes' in html
+        grain=dict(cause='GRAIN',day=2,lost=0,paid=0)
+        assert extra[0]['incidents'][0]==grain
+        for bad in (dict(farm="private"),dict(lost=1),dict(paid=1)):
+            assert put([extra[0] | dict(incidents=[grain | bad])])==400
+        print('PASS grain receipts, field identity and false insurance rejection',flush=True)
         assert 'Cargo Shortfall' in html and 'Delivery receipts' in html
         for bad in [dict(lost=0),dict(paid=1),dict(origin='hidden')]:
             freight=dict(day=2,cause="FREIGHT",lost=2,paid=0)

@@ -44,10 +44,10 @@ public final class CheckEffects {
         b.change(TOWN,"produce",5);
         b.change(seller.key(),"produce",1);
         long total=b.census();
-        b.perils.measure(b,8.0,Map.of());
+        b.perils.measure(b,Map.of("produce",8.0),Map.of());
         b=b.draft();
         b.day=source==3?3:2;
-        b.perils.measure(b,source==4?null:Double.valueOf(source==1 || source==3?4:5),
+        b.perils.measure(b,source==4?Map.of():Map.of("produce",source==1 || source==3?4.0:5.0),
             source==2?Map.of("produce",1.2):source==5?Map.of("ore",1.2):Map.of());
         boolean hedged=lean || source==1 || source==2;
         new InstitutionalOrders(b,new MarketDay.Conditions(b.day,85,false,false,1,2),lean).trade();
@@ -60,6 +60,42 @@ public final class CheckEffects {
         assert b.get(buyer.key(),"produce")== (hedged?1:0);
         assert b.get(seller.key(),"produce")== (hedged?0:1);
         assert b.get(TOWN,"produce")==5 && b.census()==total;
+        b.audit();
+    }
+    static void field(String mode) {
+        var b=new Exchange();
+        b.day=1;
+        boolean physical=!mode.equals("local");
+        boolean hedge=mode.equals("field") || !physical;
+        var trader=start(b,"n-trader",Trade.TRADER);
+        var crew=start(b,"n-crew",Trade.VENTURE);
+        b.quotes.put("grain",4L);
+        b.change(TOWN,"grain",5);
+        b.change(trader.key(),"grain",1);
+        long total=b.census();
+        if(physical) {
+            assert !b.harvests.gathered(0,"ore",9);
+            assert b.harvests.gathered(0,"grain",3);
+            b=b.draft();
+            assert b.harvests.gathered(0,"grain",5);
+        }
+        b.harvests.close(b,physical?Map.of():Map.of("grain",8.0));
+        if(physical && !mode.equals("switch") && !mode.equals("missing"))
+            assert b.harvests.gathered(1,"grain",mode.equals("stable")?5:4);
+        b=b.draft();
+        b.day=mode.equals("gap")?3:2;
+        b.harvests.close(b,mode.equals("switch") || mode.equals("mixed") || !physical?Map.of("grain",4.0):Map.of());
+        assert b.perils.atRisk(b.day,"grain")==hedge && !b.perils.atRisk(b.day,"produce");
+        assert b.bulletin().contains("GRAIN")==hedge && !b.bulletin().contains("n-trader");
+        new InstitutionalOrders(b,new MarketDay.Conditions(b.day,85,false,false,1,2),false).trade();
+        var sale=b.deals.values().stream().filter(d->d.kind()==Kind.FUTURE).findFirst().orElseThrow();
+        assert sale.live()==hedge;
+        if(hedge) assert sale.holder().equals(crew.key());
+        b=b.draft();
+        b.day=sale.end();
+        settle(b);
+        assert b.get(crew.key(),"grain")== (hedge?1:0) && b.get(trader.key(),"grain")== (hedge?0:1);
+        assert b.get(TOWN,"grain")==5 && b.census()==total;
         b.audit();
     }
     static void freight() {
@@ -199,6 +235,8 @@ public final class CheckEffects {
         System.out.println("PASS mill converts twice the inputs at twice the wages, no production without labour");
         hedge(true); hedge(false);
         for(int source=1;source<=5;source++) hedge(false,source);
+        for(String mode:List.of("local","field","mixed","stable","gap","missing","switch")) field(mode);
+        System.out.println("PASS completed harvest versus a missing, mixed or changed source, actual grain futures delivery and reload");
         freight();
         System.out.println("PASS measured crop and freight shocks, missing reports, unrelated goods, real futures delivery and trader credit recovery");
         System.out.println("PASS lean crop triggers an otherwise declined physical hedge, settlement and restart");

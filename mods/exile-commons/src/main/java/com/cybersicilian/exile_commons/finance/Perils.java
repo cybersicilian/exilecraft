@@ -10,7 +10,7 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, FREIGHT, BASKET;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid) {}
@@ -35,8 +35,6 @@ public final class Perils {
         long observed=seen.getOrDefault(Cause.BASKET,-10L);
         return observed<=day && day-observed<3;
     }
-    private long harvestDay=-1;
-    private double produce;
     private Map<String,Long> late=new TreeMap<>();
     private Map<Cause,Long> seen=new TreeMap<>();
     private final List<Entry> log=new ArrayList<>();
@@ -61,12 +59,8 @@ public final class Perils {
         lean=leanCrop;
         mill=millRunning;
     }
-    void measure(Exchange b,Double harvest,Map<String,Double> shortfalls) {
-        if(harvest!=null && Double.isFinite(harvest) && harvest>=0 && b.day>harvestDay) {
-            if(harvestDay==b.day-1 && produce>=2 && harvest<=produce/2) record(b,Cause.CROP,b.day,0);
-            harvestDay=b.day;
-            produce=harvest;
-        }
+    void measure(Exchange b,Map<String,Double> harvest,Map<String,Double> shortfalls) {
+        b.harvests.close(b,harvest);
         late.values().removeIf(day->day+3<=b.day);
         long total=0;
         for(var entry:shortfalls.entrySet()) {
@@ -79,7 +73,8 @@ public final class Perils {
     }
     boolean atRisk(long day,String good) {
         long missed=late.getOrDefault(good,-4L);
-        return missed<=day && day-missed<3 || good.equals("produce") && active(day,Cause.CROP);
+        return missed<=day && day-missed<3 || good.equals("produce") && active(day,Cause.CROP)
+                || good.equals("grain") && active(day,Cause.GRAIN);
     }
     public static boolean record(Exchange b,Cause cause,long day,long lost) {
         Perils r=b.perils;

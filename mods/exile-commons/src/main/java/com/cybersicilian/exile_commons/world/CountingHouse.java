@@ -312,7 +312,7 @@ final class CountingHouse {
     static boolean dawn(MinecraftServer server,SettlementData data,long day) {
         return dawn(server,data,day,Map.of(),List.of());
     }
-    static boolean dawn(MinecraftServer server,SettlementData data,long day,Map<UUID,Double> crops,
+    static boolean dawn(MinecraftServer server,SettlementData data,long day,Map<UUID,Map<String,Double>> crops,
                         List<TownTrade.Shipment> freight) {
         if(EconomyLink.financeBusy()) return false; // retry after the in-flight Annal checkpoint
         boolean pendingDay=false;
@@ -340,7 +340,7 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=owned;
-                m.harvest=crops.get(s.id);
+                m.harvest=crops.getOrDefault(s.id,Map.of());
                 for(var load:arrivals.getOrDefault(s.id,List.of()))
                     m.freight(load.commodity(),load.units(),load.received());
                 m.leanCrop=s.yieldOf(DailyTick.goods,"produce")<0.75;

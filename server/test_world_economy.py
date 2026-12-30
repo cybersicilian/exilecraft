@@ -160,7 +160,7 @@ class MarketTest(unittest.TestCase):
         q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])
         f = dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
                  dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
-        for cause in ("REVOLT","PARTITION","BEAST","LEAN","MILL","CROP","BASKET"):
+        for cause in ("REVOLT","PARTITION","BEAST","LEAN","MILL","CROP","GRAIN","BASKET"):
             hit = dict(cause=cause,day=4,lost=0,paid=0)
             self.town["filings"]=[f | dict(incidents=[hit])]
             self.assertEqual(project(self.raw,self.report,{})["finance"][0]["incidents"],[hit])

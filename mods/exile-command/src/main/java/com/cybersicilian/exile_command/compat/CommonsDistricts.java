@@ -13,6 +13,11 @@ import net.minecraft.server.level.ServerLevel;
 public final class CommonsDistricts {
     private CommonsDistricts() {}
 
+    /** The day's physical yield is recorded once, when the job ends. */
+    public static void gathered(ServerLevel level, BlockPos hall, java.util.Map<String, Long> items) {
+        com.cybersicilian.exile_commons.world.HarvestReceipts.gathered(level, hall, items);
+    }
+
     /** A town's book and its hall. */
     public record Book(Districts districts, BlockPos hall) {}
 

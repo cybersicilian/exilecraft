@@ -111,7 +111,7 @@ public final class DailyTick {
     }
 
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
-        Map<UUID,Double> crops = new java.util.HashMap<>();
+        Map<UUID,Map<String,Double>> crops = new java.util.HashMap<>();
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> {
@@ -125,11 +125,9 @@ public final class DailyTick {
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             town.shelves.afterWork(materials, town.settlement.market.stockView());
-            // Only the local production run has gross receipts here. A mirror's empty
-            // report says nothing about a remotely simulated or physical harvest.
-            if (!Settlement.SIMULATED.test(town.settlement)
-                    && !Settlement.REAL_WORK.test(town.settlement, "farmer")) {
-                crops.put(town.settlement.id, report.produced().getOrDefault("produce", 0.0));
+            if (!Settlement.SIMULATED.test(town.settlement)) {
+                crops.put(town.settlement.id, HarvestReceipts.local(report.produced(), professions.values(),
+                        job -> Settlement.REAL_WORK.test(town.settlement, job.id())));
             }
             world.ifPresent(l -> {
                 spawnPending(l, data, town);

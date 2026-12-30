@@ -66,6 +66,10 @@ public final class DistrictYields extends SavedData {
         book.setDirty();
         if (job.units == 0 || !RENEWS.containsKey(d.kind)) return;
         book.tally(hall, d).record(job.units, job.made);
+        if ((d.kind == DistrictKind.FIELD || d.kind == DistrictKind.GARDEN) && !job.made.isEmpty()
+                && ModList.get().isLoaded("exile_commons")) {
+            CommonsDistricts.gathered(level, hall, job.made);
+        }
         book.setDirty();
     }
 
