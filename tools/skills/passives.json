@@ -190,7 +190,7 @@
    {
     "stat": "bounty_hunting.bounty_coin",
     "at99": 0.3,
-    "text": "bounty coin",
+    "text": "bounty beads",
     "kind": "custom"
    }
   ],
@@ -215,7 +215,7 @@
    {
     "stat": "bribery.coin_bribe_needs",
     "at99": 0.3,
-    "text": "less coin a bribe needs",
+    "text": "lower bribe cost",
     "kind": "custom"
    },
    {
@@ -906,7 +906,7 @@
    {
     "stat": "hoarding.coin_sell_hoard",
     "at99": 0.2,
-    "text": "coin when you sell from a hoard",
+    "text": "beads when you sell from a hoard",
     "kind": "custom"
    }
   ],
@@ -1199,7 +1199,7 @@
    {
     "stat": "musicianship.coin_busking",
     "at99": 0.3,
-    "text": "coin from busking",
+    "text": "beads from busking",
     "kind": "custom"
    }
   ],

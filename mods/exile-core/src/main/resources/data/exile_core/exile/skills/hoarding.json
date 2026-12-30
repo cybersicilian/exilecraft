@@ -13,7 +13,7 @@
     {
       "stat": "hoarding.coin_sell_hoard",
       "at99": 0.2,
-      "text": "coin when you sell from a hoard",
+      "text": "beads when you sell from a hoard",
       "kind": "custom"
     }
   ],
@@ -28,7 +28,7 @@
     },
     {
       "level": 70,
-      "text": "Treasure Bed: a heap of coin or gold blocks counts as a bed"
+      "text": "Treasure Bed: a heap of beads or gold blocks counts as a bed"
     },
     {
       "level": 99,

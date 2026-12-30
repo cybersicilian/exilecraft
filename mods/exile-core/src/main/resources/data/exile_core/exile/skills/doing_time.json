@@ -70,7 +70,7 @@
           "name": "Commissary",
           "text": "buy bread from the jailer",
           "level": 15,
-          "needs": "coins",
+          "needs": "beads",
           "how": "While serving a sentence, talk to the jailer to buy food."
         },
         {

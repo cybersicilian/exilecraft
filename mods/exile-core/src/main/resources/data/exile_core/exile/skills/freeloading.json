@@ -83,10 +83,10 @@
         {
           "id": "sob_story",
           "name": "Sob Story",
-          "text": "a townsfolk who likes you lends you coin you never repay",
+          "text": "a townsfolk who likes you lends you beads you never repay",
           "level": 65,
           "needs": "a townsfolk who likes you",
-          "how": "Tell a townsfolk who likes you a sob story; they lend you coin you never repay."
+          "how": "Tell a townsfolk who likes you a sob story; they lend you beads you never repay."
         },
         {
           "id": "guilt_trip",

@@ -63,7 +63,7 @@
         {
           "id": "barter",
           "name": "Barter",
-          "text": "trade goods for goods without coin",
+          "text": "trade goods for goods without beads",
           "level": 30
         },
         {
@@ -141,7 +141,7 @@
         {
           "id": "investor",
           "name": "Investor",
-          "text": "put coin into a shop for a share of its sales",
+          "text": "put beads into a shop for a share of its sales",
           "level": 50
         },
         {

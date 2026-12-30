@@ -46,6 +46,11 @@
     "book.neovitae.guide.utility.glossary.lp.text": "Throughout this grimoire, [#](4A0080)Resonance[#]() is often shortened to [#](4A0080)R[#](). It pools in the basin of your Ara Vitae and is spent in altar crafting and by sigils.",
     "book.neovitae.guide.utility.glossary.refinement.text": "To distill the essence of this lexicon:\\\n\\\n- [#](8B0000)Blood[#]() (raw): torn from living flesh by blade or sacrifice\n- [#](4A0080)Resonance[#]() (refined): sanctified within the [#](8B0000)Ara Vitae[#](), pooling as luminous crimson fluid\\\n\\\nThe Ara Vitae transmutes blood into R."
   },
+  "numismatics": {
+    "block.numismatics.andesite_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ with a card or gem beads in hand to pay and send a pulse of power.",
+    "block.numismatics.brass_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ to pay with a held card or gem beads from your inventory and send a pulse of power.",
+    "numismatics.ponder.depositor_automation.text_1": "At a price of zero, Brass Depositors accept gem beads by item transfer without sending a pulse of power."
+  },
   "minecraft": {
     "advMode.mode.redstoneTriggered": "Needs Power",
     "block.minecraft.comparator": "Signal Comparator",

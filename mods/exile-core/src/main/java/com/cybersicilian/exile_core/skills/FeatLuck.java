@@ -43,17 +43,21 @@ public final class FeatLuck {
                 start(p, "drunk", 2400);
         });
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
-        act("marked_coin", "Mark and release one copper for its return in a week.",
-                c -> !c.data.contains("returnCoin"), c -> {
-                    if (Purse.free(c.p) || !Purse.pay(c.p, 1))
-                        return false;
-                    start(c.p, "returnCoin", 7 * 24000);
+        // Saved characters and outstanding Emporium bargains use the original grant IDs.
+        act("marked_coin", "Mend a worn tool with one garnet bead.",
+                c -> patchable(c.h) && !active(c.p, "garnetPatch"), c -> {
+                    if (!Purse.pay(c.p, 1)) return false;
+                    c.h.setDamageValue(Math.max(0, c.h.getDamageValue() - Math.max(1, c.h.getMaxDamage() / 8)));
+                    start(c.p, "garnetPatch", 24000);
+                    sound(c.p, SoundEvents.ANVIL_USE, 1.4f);
                     return true;
                 });
-        act("coin_flip", "Call heads, or crouch to call tails.",
-                c -> Purse.spendable(c.p) > 0 || Purse.value(c.h) > 0, c -> {
-                    sound(c.p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.4f);
-                    return c.say(c.p.isShiftKeyDown() ? "Tails" : "Heads");
+        act("coin_flip", "Break away at half health or less.",
+                c -> c.p.getHealth() <= c.p.getMaxHealth() / 2 && !active(c.p, "breakaway"), c -> {
+                    c.p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                    com.cybersicilian.exile_core.stamina.Stamina.refill(c.p);
+                    fx(c.p, MobEffects.MOVEMENT_SPEED, 120);
+                    return c.buff("breakaway", 1200);
                 });
         act("four_leaf", "Pick a clover or a tuft of grass.",
                 c -> c.edit() && c.at(".*clover.*|short_grass|tall_grass"), c -> {
@@ -79,6 +83,10 @@ public final class FeatLuck {
                 });
         act("gambler_s_eye", "Compare two nearby unlocked chests.",
                 c -> c.edit() && c.s.getBlock() instanceof ChestBlock, c -> compare(c));
+    }
+    static boolean patchable(ItemStack item) {
+        return item.has(net.minecraft.core.component.DataComponents.TOOL) && item.isDamaged()
+                && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(item);
     }
     public static int penny(ServerPlayer p) {
         return feat(p, "lucky_penny") && once(p, "lucky_penny", 1) ? 1 : 0;
@@ -210,8 +218,12 @@ public final class FeatLuck {
     }
 
     static void tick(ServerPlayer p) {
-        if (p.getVehicle() instanceof Boat boat && (feat(p, "bailer")
-                || feat(p, "sailor_s_luck") && p.level().isRaining()) && boat.isInWater()) {
+        if (feat(p, "sailor_s_luck") && p.isInWater() && p.level().isRaining()
+                && !p.isPassenger() && p.tickCount % 20 == 0) {
+            fx(p, MobEffects.DOLPHINS_GRACE, 60);
+            p.setAirSupply(p.getMaxAirSupply());
+        }
+        if (p.getVehicle() instanceof Boat boat && feat(p, "bailer") && boat.isInWater()) {
             var motion = boat.getDeltaMovement();
             double buoyancy = boat.isUnderWater() ? .25 : 0;
             if (motion.y < buoyancy)
@@ -219,6 +231,7 @@ public final class FeatLuck {
         }
         if (p.tickCount % 20 != 0)
             return;
+        // Settle any pre-.10 deposit exactly once. New repairs never issue refunds.
         if (state(p).contains("returnCoin") && !active(p, "returnCoin")) {
             state(p).remove("returnCoin");
             Purse.add(p, 1);

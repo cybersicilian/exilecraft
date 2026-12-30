@@ -125,8 +125,8 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Bat Ears | `bat_ears` | Compare both characters under the same conditions. In the dark, you hear where walls and drops are: tap a block and the cave's shape rings back. |
 | Bloodhound | `bloodhound` | Smell the nearest kitchen or fire. Compare with the control character. Smell which way the nearest campfire, kitchen or cooking pot lies. |
 | Hawk Eyes | `hawk_eyes` | Look at a distant name or sign. Compare with the control character. Names over heads and signs read from as far as you can see them. |
-| Cold Nose | `cold_nose` | Compare both characters under the same conditions. Smell snow coming before it falls. |
-| Sixth Toe | `sixth_toe` | Compare both characters under the same conditions. You never stumble on stairs, slabs or carpet edges at a sprint. |
+| Cold Nose | `cold_nose` | Compare a cold valley near a campfire before snow with a warm valley and an unlit campfire. |
+| Sixth Toe | `sixth_toe` | Approach stairs, a slab and a full block at walking and sprint speed. |
 | Owl Neck | `owl_neck` | Hold Alt + Pick Block while walking past a marker. Release it and compare heading and camera mode. |
 | Whisker Sense | `whisker_sense` | Compare both characters under the same conditions. Feel a wall, a ledge or a drop one step before you reach it in the dark. |
 | Lodestone Head | `lodestone_head` | Find north. Compare with the control character. You always know which way is north, with no compass and no sky. |
@@ -134,7 +134,7 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Deep Sense | `deep_sense` | Gauge the depth. Compare with the control character. You know how far below the surface you stand. |
 | Home Sick | `home_sick` | Feel for your bed. Compare with the control character. You feel how far you are from your bed, as a pull that grows with the distance. |
 | Salt Tongue | `salt_tongue` | Sample water within reach. Compare with the control character. Taste water and know whether it is fresh, salt or foul before you drink. |
-| Cave Shout | `cave_shout` | Call out underground. Compare with the control character. Shout in a cave and hear how big it is. |
+| Cave Shout | `cave_shout` | Call in a lit cave and a dark cave with visible and screened monsters. Compare with Bat Ears. |
 | Rail Ear | `rail_ear` | Listen at a rail or pipe. Compare with the control character. Put your ear to a rail or a pipe and hear what moves along it, far off. |
 | Snake Tongue | `snake_tongue` | Sample a passing scent. Compare with the control character. Taste the air and know whether a creature has passed this way in the last minute. |
 | Thunder Knee | `thunder_knee` | Draw lightning during a storm. Move on the warning sound and check that the bolt hits the original spot one second later. |
@@ -144,10 +144,10 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Smoke Eater | `smoke_eater` | Compare both characters under the same conditions. You can see and breathe in a burning room for as long as it takes to cross it. |
 | Dark Adapted | `dark_adapted` | Compare both characters under the same conditions. Step from light into dark and your eyes are ready at once. |
 | Undazzled | `undazzled` | Compare both characters under the same conditions. Looking into the sun or a bright flash never dazzles you. |
-| Wide Eyed | `wide_eyed` | Compare both characters under the same conditions. Things at the edge of your sight show as clearly as those ahead. |
+| Wide Eyed | `wide_eyed` | Compare a flanking mob with one behind a wall. |
 | Night Ears | `night_ears` | Compare both characters under the same conditions. Asleep, you still hear what is said near you, and remember it on waking. |
-| Dream Reader | `dream_reader` | Compare both characters under the same conditions. You remember your dreams: each morning one shows a place you have not been. |
-| Early Riser | `early_riser` | Compare both characters under the same conditions. You wake at first light whatever the bed, and nothing follows you out of sleep. |
+| Dream Reader | `dream_reader` | Visit two chunks before learning the boon. Sleep and compare the dream with recorded terrain. |
+| Early Riser | `early_riser` | Sleep through dawn with each effect and compare the control. |
 | Heavy Sleeper | `heavy_sleeper` | Compare both characters under the same conditions. Thunder, raids and noise never wake you, and you wake fully rested. |
 | Sleepwalker | `sleepwalker` | Leave bed before the vote completes. Check the sleep count, then repeat on the same night. |
 | Standing Sleeper | `standing_sleeper` | Lean against a wall at night. Sneak to wake. Compare with the control character. You can sleep standing up, leaning on a wall, with no bed. |
@@ -156,29 +156,29 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Boat Sleeper | `boat_sleeper` | Rest in your boat at night. Compare with the control character. You can sleep in a boat, and it drifts with the current, never onto rocks. |
 | Cat Napper | `cat_napper` | Compare both characters under the same conditions. A bed lets you sleep at any hour, day or night. |
 | Yawn | `yawn` | Yawn near animals or townsfolk. Compare with the control character. Yawn, and townsfolk and animals near you grow drowsy. |
-| Lullaby Voice | `lullaby_voice` | Hum to a frightened youngster. Compare with the control character. Hum to a crying baby animal or a frightened child and it settles. |
+| Lullaby Voice | `lullaby_voice` | Hum to a hurt baby animal and compare an adult. |
 | Sweet Tooth | `sweet_tooth` | Compare both characters under the same conditions. Honey, sugar and sweet berries never rot your stomach, however much you eat. |
-| Hot Mouth | `hot_mouth` | Compare both characters under the same conditions. Peppers, hot drinks and scalding food never burn you. |
+| Hot Mouth | `hot_mouth` | Finish hot food while alight. Compare a cold meal. |
 | Raw Fish | `raw_fish` | Compare both characters under the same conditions. Fresh fish eaten raw sits as well with you as cooked. |
 | Forager's Gut | `forager_s_gut` | Compare both characters under the same conditions. Mushrooms, unknown berries and wild roots never poison you. |
 | Camel | `camel` | Drink water, sprint in heat and sleep. Compare water reserves just before and after 24,000 world ticks. |
 | Dry Mouth | `dry_mouth` | Compare water reserves after salted food and a crouched empty-hand drink at the coast. Repeat inland. |
-| Clean Bowl | `clean_bowl` | Compare both characters under the same conditions. A meal you eat leaves no scraps, bones or bowl to carry. |
+| Clean Bowl | `clean_bowl` | Eat stew upright and crouched with low stamina. Compare bowl return with a plain snack. |
 | Grace | `grace` | Say grace over food. Compare with the control character. Say a word over a meal and those who eat with you eat as well as you do. |
 | Shared Crust | `shared_crust` | Offer bread to someone. Compare with the control character. Break bread with a stranger and they will not raise a hand to you that day. |
 | Taster | `taster` | Sample food or drink. Compare with the control character. Taste a drink or a dish and know if it has been poisoned or drugged. |
-| Spit Take | `spit_take` | Prepare to spit out your next bite. Compare with the control character. Something you have just swallowed can be spat back out whole. |
+| Spit Take | `spit_take` | Prepare, eat with Poison and Hunger, then repeat after ten seconds. Check stack counts and calories. |
 | Cud | `cud` | Chew over your last meal. Compare with the control character. Food you ate today can be chewed again to settle your stomach. |
 | Stone Soup | `stone_soup` | Boil a stone over a fire with an off-hand water bottle. Compare with the control character. Boil a clean stone in water and it makes a thin soup that warms you. |
-| Smoke Breath | `smoke_breath` | Blow a smoke ring. Compare with the control character. You can blow a smoke ring that hangs where you leave it for a minute. |
+| Smoke Breath | `smoke_breath` | Compare pursuing, idle and screened enemies. Try again before 30 seconds. |
 | Piercing Whistle | `piercing_whistle` | Whistle across the valley. Compare with the control character. You can whistle loud enough to be heard a hundred blocks away. |
 | Mimic | `mimic` | Repeat an animal call. Compare with the control character. You can repeat the last animal call you heard, well enough to fool its kind. |
 | Throw Voice | `throw_voice` | Throw your voice where you look. Compare with the control character. Your call can seem to come from a spot you look at. |
-| Bell Voice | `bell_voice` | Ring nearby bells. Compare with the control character. Your shout rings bells and wind chimes near you. |
-| Glass Voice | `glass_voice` | Crack a pane or an empty bottle. Compare with the control character. A held note cracks a glass pane or a bottle you look at. |
+| Bell Voice | `bell_voice` | Check a bell, a wind chime, a protected bell and a bell outside ten blocks. |
+| Glass Voice | `glass_voice` | Compare a bottle, a permitted pane and a protected pane. Check nearby attackers and the cooldown. |
 | Rain Voice | `rain_voice` | Sing under open rain. Compare with the control character. Sing in the rain and it falls harder where you stand. |
 | Stage Whisper | `stage_whisper` | Hold named paper and aim at a friend. Compare with the control character. A whisper of yours reaches one person you look at, however far, and no one else. |
-| Horse Whisper | `horse_whisper` | Get thrown by an untamed horse, then try the same horse and another one. |
+| Horse Whisper | `horse_whisper` | Compare a deliberate dismount with a thrown rider. |
 | Hive Ear | `hive_ear` | Listen at a tree. Compare with the control character. Put your ear to a tree and know if bees nest inside it. |
 | Ant Track | `ant_track` | Drop food across a chunk boundary and watch the column. Test an accessible pantry, locked chest and blocked route. |
 | Frog Friend | `frog_friend` | Compare both characters under the same conditions. Frogs gather where you sleep and keep the slimes off. |
@@ -186,201 +186,201 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Crow Friend | `crow_friend` | Watch a crow reach the door and drop one shiny gift. Block its approach and check for duplicates. |
 | Bat Friend | `bat_friend` | Compare both characters under the same conditions. Bats hang where you camp underground and wake you if anything comes. |
 | Cat Friend | `cat_friend` | Compare both characters under the same conditions. A cat sleeps on your bed and no creeper comes near the house. |
-| Dog Friend | `dog_friend` | Compare both characters under the same conditions. Any town's dogs know you and walk you through the streets. |
+| Dog Friend | `dog_friend` | Lure a pursuer past a calm wild wolf in a village. Compare with a pet and outside town. |
 | Owl Friend | `owl_friend` | Bring a hostile to camp at night. Locate the owl and count two calls. Compare a quiet camp. |
 | Rat Friend | `rat_friend` | Follow the rat around a cellar wall. Seal every passage and repeat. |
 | Toad Friend | `toad_friend` | Watch a toad at the door before rain. Compare a dry forecast. |
 | Turtle Friend | `turtle_friend` | Hold a swimming turtle with an empty hand. Compare with the control character. Turtles let you hold their shell and tow you through the water. |
-| Squid Ink | `squid_ink` | Catch ink from a startled squid in a bottle. Compare with the control character. Squid ink you are sprayed with never blinds you, and you may carry it off in a bottle. |
-| Axolotl Friend | `axolotl_friend` | Compare both characters under the same conditions. Axolotls come to you in the water and play dead beside you when you do. Crouch and stay still in water. |
+| Squid Ink | `squid_ink` | Test both effects beside a squid and beyond ten blocks. Try an empty bottle. |
+| Axolotl Friend | `axolotl_friend` | Wait underwater with and without a nearby axolotl. Test moving and a second attempt. |
 | Parrot Tongue | `parrot_tongue` | Ask a parrot what it heard. Compare with the control character. Parrots repeat to you the last thing said near them. |
 | Camel Friend | `camel_friend` | Ask a camel to kneel. Compare with the control character. Camels kneel for you without a saddle. |
 | Sniffer Friend | `sniffer_friend` | Point a nearby sniffer at soil. Compare with the control character. A sniffer near you digs where you point. |
-| Armadillo Friend | `armadillo_friend` | Compare both characters under the same conditions. Armadillos never roll up from you. |
-| Panda Friend | `panda_friend` | Ask a panda for some bamboo. Compare with the control character. A panda shares its bamboo with you. |
+| Armadillo Friend | `armadillo_friend` | Approach a curled adult and a young armadillo. Hold a brush and check which comes. |
+| Panda Friend | `panda_friend` | Ask a panda with and without bamboo. Check held stack and Haste duration. |
 | Llama Friend | `llama_friend` | Ask a llama to follow or stay. Compare with the control character. Llamas carry for you without being led by a caravan. |
 | Mule Sense | `mule_sense` | Compare both characters under the same conditions. A pack animal of yours stops dead at an edge it would have walked off. |
 | Allay Friend | `allay_friend` | Compare both characters under the same conditions. An allay that sees you drop something brings it back. |
 | Villager's Cat | `villager_s_cat` | Ask a stray cat to find a town. Compare with the control character. Stray cats lead you to the nearest town. |
 | Scarecrow | `scarecrow` | Stretch your arms in a field. Compare with the control character. Stand still in a field with your arms out and birds and rabbits keep off the crops. |
 | Shepherd's Eye | `shepherd_s_eye` | Count animals of the same kind. Compare with the control character. You can count a flock or a herd at a glance and know if one is missing. |
-| Milk Hand | `milk_hand` | Compare both characters under the same conditions. Any animal that gives milk stands still for you. |
-| Shearer | `shearer` | Compare both characters under the same conditions. A sheep you shear is never nicked and never bolts. |
+| Milk Hand | `milk_hand` | Call an adult, a calf and a tethered cow. Try milking the adult. |
+| Shearer | `shearer` | Compare woolly, shorn, leashed and baby sheep. |
 | Broody | `broody` | Compare both characters under the same conditions. An egg you carry in your coat for a day hatches. |
-| Hoof Pick | `hoof_pick` | Inspect a mount’s hooves. Compare with the control character. You see a stone in a mount's hoof before it goes lame. |
-| Calm Seat | `calm_seat` | Compare both characters under the same conditions. A mount under you never rears at fire, snakes or thunder. |
-| Bareback | `bareback` | Ride a tame horse without a saddle and verify steering. Dismount and check the saddle slot. |
-| Mounting Leap | `mounting_leap` | Compare both characters under the same conditions. You mount at a run without stopping. |
+| Hoof Pick | `hoof_pick` | Tend a slowed horse and an injured horse twice. Check the warning on gravel. |
+| Calm Seat | `calm_seat` | Ride a burning mount, repeat within 30 seconds and compare while dismounted. |
+| Bareback | `bareback` | Mount a tamed horse with an empty slot, compare an untamed one and check steering. |
+| Mounting Leap | `mounting_leap` | Compare a sprinting approach with a standing mount. |
 | Ferryman | `ferryman` | Compare both characters under the same conditions. A boat you row never spins or sticks on a bank. |
-| Bailer | `bailer` | Compare both characters under the same conditions. A boat you are in never founders in rain or rough water. |
+| Bailer | `bailer` | Compare vertical motion in clear weather and rain, then dismount. |
 | Portage | `portage` | Lift an empty boat or put it down. Compare with the control character. You carry a boat on your back over land at a walk. |
-| Ice Legs | `ice_legs` | Compare both characters under the same conditions. You walk on thin ice without breaking it. |
+| Ice Legs | `ice_legs` | Cross ageing ice on your own ground and in a protected plot. |
 | Reed Breather | `reed_breather` | Compare both characters under the same conditions. Lie under water breathing through a reed for as long as you hold still. |
-| Bog Foot | `bog_foot` | Compare both characters under the same conditions. Mud, bog and quicksand hold your weight if you keep moving. |
-| Scree Runner | `scree_runner` | Compare both characters under the same conditions. Loose gravel and scree never slide under you. |
-| Dune Walker | `dune_walker` | Compare both characters under the same conditions. Sand never slows your walking. |
+| Bog Foot | `bog_foot` | Compare a moving start on mud with dry ground. |
+| Scree Runner | `scree_runner` | Time an equal stretch of gravel and stone. |
+| Dune Walker | `dune_walker` | Compare walking speed on sand, red sand and stone. |
 | Snowshoe | `snowshoe` | Compare both characters under the same conditions. You walk on top of deep snow. |
 | Thicket Slip | `thicket_slip` | Compare both characters under the same conditions. Hedges, vines and leaves part for you at a walk. |
 | Cliff Sitter | `cliff_sitter` | Compare both characters under the same conditions. You can sit on a ledge with your legs over and never fall. |
 | Rope Walker | `rope_walker` | Compare both characters under the same conditions. You walk a fence rail, a rope or a chain as if it were a path. |
-| Roof Runner | `roof_runner` | Compare both characters under the same conditions. Roof tiles and thatch never slip or break under you. |
+| Roof Runner | `roof_runner` | Run across stairs and compare an ordinary stone edge. |
 | Ladder Slide | `ladder_slide` | Compare both characters under the same conditions. You slide down a ladder or a rope without burning your hands. |
-| Chimney Sweep | `chimney_sweep` | Compare both characters under the same conditions. You climb up and down chimneys, lit or not, and come out clean. |
+| Chimney Sweep | `chimney_sweep` | Try a narrow chimney while alight, then repeat in an open shaft. |
 | Window Hop | `window_hop` | Vault through a clear opening at a run. Compare with the control character. You go through an open window at a run. |
 | Doorstop | `doorstop` | Compare both characters under the same conditions. A door you stand in cannot be shut or locked against you. |
 | Latchkey | `latchkey` | Open, close and knock. Fit a lock belonging to another character and repeat the knock. |
-| Stair Counter | `stair_counter` | Count floors at a building. Compare with the control character. You know how many floors a building has above and below you. |
+| Stair Counter | `stair_counter` | Compare a low crawlspace, a tall room and two floors. |
 | Draught Finder | `draught_finder` | Compare both characters under the same conditions. You feel the draught from a hidden door or a hollow wall when you pass it. |
 | Plumb Eye | `plumb_eye` | Sight along a tower or wall. Compare with the control character. You see at a glance whether a wall or a tower is out of true. |
-| Beam Walker | `beam_walker` | Compare both characters under the same conditions. Scaffolding and bare beams never sway under you. |
-| Nail Finder | `nail_finder` | Compare both characters under the same conditions. Nails, pins and small metal bits on the ground come to your hand as you pass. |
-| Gem Wink | `gem_wink` | Compare both characters under the same conditions. Gems in rock wink at you when your light crosses them. |
+| Beam Walker | `beam_walker` | Cross scaffolding and a beam. Test crouching. |
+| Nail Finder | `nail_finder` | Place a nail, wire, ingot and dirt ten blocks away. Repeat behind a wall. |
+| Gem Wink | `gem_wink` | Test a hidden vein, a visible vein, plain stone and an empty hand. |
 | Clay Thumb | `clay_thumb` | Compare both characters under the same conditions. Clay you shape by hand never cracks as it dries. |
-| Flint Eye | `flint_eye` | Read the fracture in stone. Compare with the control character. You see where a stone will break before you strike it. |
-| Splinter Proof | `splinter_proof` | Compare both characters under the same conditions. Wood, bamboo and bone never splinter into your hands. |
-| Blister Proof | `blister_proof` | Mine continuously with Soft Hands. Compare break time before and after the blister threshold. |
+| Flint Eye | `flint_eye` | Compare the same rock with two picks and test unbreakable stone. |
+| Splinter Proof | `splinter_proof` | Compare tool damage on wood and iron. Walk through berries. |
+| Blister Proof | `blister_proof` | Mine continuously under Mining Fatigue, compare empty hands and repeat without Soft Hands. |
 | Left Handed | `left_handed` | Use your off-hand item. Compare with the control character. Whatever you can do with one hand, you can do with the other, without swapping. |
-| Juggler | `juggler` | Juggle three small items in adjacent hotbar slots. Compare with the control character. You can keep three small things in the air and still walk. |
-| Pocket Sense | `pocket_sense` | Feel the contents of your pockets in the dark. Compare with the control character. You know by feel what is in your pockets and where, in the dark. |
-| Knot Master | `knot_master` | Untie a lead from a knot. Compare with the control character. A knot you tie never slips, and you can undo any knot. |
-| Whittler | `whittler` | Carve an off-hand stick with a knife. Compare with the control character. With a knife and a stick you carve a small figure while you wait. |
-| Tinker's Luck | `tinker_s_luck` | Compare both characters under the same conditions. A tool of yours that breaks leaves its head whole. |
+| Juggler | `juggler` | Perform near two residents and one behind a wall. Wait a minute and check repeat favour. |
+| Pocket Sense | `pocket_sense` | Use matching blocks, a named variant and a full stack. Check counts and the other hotbar slots. |
+| Knot Master | `knot_master` | Tie two animals and another player’s pet to a fence. Test both release and transfer. |
+| Whittler | `whittler` | Compare a ladder and a button. Check that each uses one stick with a knife. |
+| Tinker's Luck | `tinker_s_luck` | Destroy a mining tool, check for one broken copy, then compare a consumed item. |
 | Sharpening Song | `sharpening_song` | Hone a worn blade against a grindstone. Compare with the control character. Hum as you whet a blade and it takes its edge in half the strokes. |
-| Oilskin | `oilskin` | Compare both characters under the same conditions. What you carry stays dry when you swim. |
-| Sealed Pockets | `sealed_pockets` | Compare both characters under the same conditions. Nothing falls from your pockets when you are thrown, flipped or knocked down. |
-| Tumbler | `tumbler` | Compare both characters under the same conditions. What you carry never breaks when you fall. |
-| Egg Carrier | `egg_carrier` | Compare both characters under the same conditions. Eggs, bottles and lanterns in your pack survive any knock. |
-| Balanced Load | `balanced_load` | Compare both characters under the same conditions. A yoke or pole lets you carry two full buckets at a run without a spill. |
+| Oilskin | `oilskin` | Compare wetness after a storm and fire a flintlock while soaked. |
+| Sealed Pockets | `sealed_pockets` | Compare a tossed item with someone else’s drop and a drop behind a wall. Check early pickup and Butterfingers. |
+| Tumbler | `tumbler` | Compare two crouching landings within 15 seconds with an upright landing. |
+| Egg Carrier | `egg_carrier` | Drop from a height with a lantern in hand, in the pack and absent. Test a short hop. |
+| Balanced Load | `balanced_load` | Spend stamina running with and without the second bucket. |
 | Head Carrier | `head_carrier` | Balance a jar or basket on your bare head. Compare with the control character. You carry a basket or a jar on your head and keep both hands free. |
 | Deep Pockets | `deep_pockets` | Try to open the pocket from behind. Check that neither the offer nor a stale selection allows a lift. |
 | Light Sleeper's Purse | `light_sleeper_s_purse` | Open a sleeping player’s pocket. Repeat with a hostile hit and an ordinary spectator. |
-| Marked Coin | `marked_coin` | Mark a copper, log out and return a week later. Check the balance twice. |
-| Haggler's Ear | `haggler_s_ear` | Listen to a merchant’s first quote. Compare with the control character. You hear when a merchant names a price above what they would take. |
+| Garnet Patch | `marked_coin` | Check a chipped pick, a broken pick, a full pick, an empty purse and a second attempt. Check one legacy refund. |
+| Haggler's Ear | `haggler_s_ear` | Compare the two prices, then check a one-bead sale and an expired quote. |
 | Honest Face | `honest_face` | Compare both characters under the same conditions. A guard who has not seen you do wrong never searches you. |
 | Forgettable | `forgettable` | Compare both characters under the same conditions. Townsfolk who meet you once do not remember your face. |
-| Unforgettable | `unforgettable` | Compare both characters under the same conditions. Townsfolk who meet you once know you by name ever after. |
-| Name Keeper | `name_keeper` | Learn a name, or recall names with an empty hand. Compare with the control character. You never forget the name of anyone who has told it to you. |
-| Peacemaker | `peacemaker` | Compare both characters under the same conditions. Two townsfolk who quarrel near you make it up. |
-| Wet Blanket | `wet_blanket` | Compare both characters under the same conditions. A brawl that starts near you fizzles out. |
+| Unforgettable | `unforgettable` | Meet a resident twice, wait for another greeting and return after a week. Compare favour. |
+| Name Keeper | `name_keeper` | Learn names in two places. Recall the list, then crouch to trace the second meeting. Check another dimension. |
+| Peacemaker | `peacemaker` | Provoke a quarrel between residents, then repeat outside ten blocks and against a monster. |
+| Fire Blanket | `wet_blanket` | Test a burning ally, pet, resident and enemy. Repeat behind a wall and during cooldown. |
 | Good Listener | `good_listener` | Compare both characters under the same conditions. Townsfolk tell you their troubles without being asked. |
-| Gossip Proof | `gossip_proof` | Compare both characters under the same conditions. Rumours about you die in a day. |
-| Rumour Mill | `rumour_mill` | Tell a townsperson news from a named paper. Compare with the control character. A rumour you start reaches the next town before you do. |
+| Gossip Proof | `gossip_proof` | Approach a hostile resident at −1. Check neutrality, another attempt that day, and rumour expiry. |
+| Rumour Mill | `rumour_mill` | Ask empty-handed, send a named paper and check the report against the nearest town in this dimension. Try an isolated town. |
 | Old Friend | `old_friend` | Compare both characters under the same conditions. A town you have not seen for a season greets you as if you had never left. |
 | Stranger's Welcome | `stranger_s_welcome` | Knock at your first door in town. Compare with the control character. The first house you knock at in a new town gives you a bed for the night. |
 | Guest Right | `guest_right` | Compare both characters under the same conditions. Under a roof where you have eaten, no one may lay a hand on you. |
 | Hearth Friend | `hearth_friend` | Rest at a lit hearth. Compare with the control character. Any lit hearth counts as your own for warming, drying and resting. |
 | Borrower | `borrower` | Compare both characters under the same conditions. Tools lent to you by a townsperson are never asked back while you use them. |
-| Free Sample | `free_sample` | Sample one item. Compare stock and coin, then request another sample that day. |
-| Good Tipper | `good_tipper` | Tip a keeper one copper to reserve the best. Compare with the control character. A keeper you have tipped saves the best for you. |
-| Regular | `regular` | Return to your usual seat after three visits. Compare with the control character. In a tavern you have visited three times, your seat is kept for you. |
-| Card Sharp | `card_sharp` | Play dice for a copper. Compare with the control character. Dice and cards fall your way when townsfolk play you. |
-| Coin Flip | `coin_flip` | Call heads, or crouch to call tails. Compare with the control character. A coin you toss lands the way you call it. |
-| Lucky Penny | `lucky_penny` | Collect three single coins, sleep and collect another. Check the bonus on the first pickup of each day. |
+| Free Sample | `free_sample` | Sample one item. Compare stock and gem beads, then request another sample that day. |
+| Good Tipper | `good_tipper` | Compare stock and purse before and after one tip. Try an empty purse. |
+| Regular | `regular` | Visit the same tavern three times. Follow the seat guide. Return wet by day and try sleeping there at night. |
+| Card Sharp | `card_sharp` | Check one garnet bead at stake on dice and cards, a tie, and refusal without funds. |
+| Breakaway | `coin_flip` | Try above and at half health with Slowness and drained stamina. Repeat before and after a minute. |
+| Lucky Garnet | `lucky_penny` | Pick up a topaz bead, then two more. Check for exactly one extra garnet bead. Repeat after dawn. |
 | Rabbit's Foot | `rabbit_s_foot` | Take two falls in one day, then try a stray arrow the next day. Compare actual health loss. |
-| Four Leaf | `four_leaf` | Pick a clover or a tuft of grass. Compare with the control character. The first clover you pick each week has four leaves, and is worth keeping. |
-| Wishbone | `wishbone` | Break a bone with a companion. Compare with the control character. Snap a wishbone with a friend and the one with the long end rolls better for a day. |
-| Black Cat | `black_cat` | Compare both characters under the same conditions. Bad luck meant for you crosses to whoever stands nearest. |
+| Four Leaf | `four_leaf` | Pick twice and check Luck while carrying and after storing it. |
+| Wishbone | `wishbone` | Compare party and non-party targets. Check the cost and both players. |
+| Black Cat | `black_cat` | Test with no neighbours, a creature and a protected ally. |
 | Horseshoe | `horseshoe` | Hang a horseshoe or iron ingot over a door. Compare with the control character. A horseshoe over your door keeps the next raid's first blow from your house. |
 | Evil Eye | `evil_eye` | Hold a townsperson’s gaze. Compare with the control character. Stare at a townsperson and they drop what they carry. |
 | Third Time Lucky | `third_time_lucky` | Lose two wagers with high rolls and win one with a low roll. Check the next wager, ties, lock pins and streak separation. |
-| Beginner's Luck | `beginner_s_luck` | Compare both characters under the same conditions. The first time you try any craft, it comes out well. |
+| Beginner's Luck | `beginner_s_luck` | Craft a tool, a meal and a block twice each. Check only the first of each kind. |
 | Fool's Luck | `fool_s_luck` | Compare both characters under the same conditions. A fall that would kill you lands you in water, hay or a bush if any is near. |
 | Drunkard's Luck | `drunkard_s_luck` | Compare both characters under the same conditions. Drunk, you never fall off an edge. Drink ale, mead or wine. |
-| Sailor's Luck | `sailor_s_luck` | Compare both characters under the same conditions. A storm at sea never sinks the boat you are in. |
+| Sailor's Luck | `sailor_s_luck` | Dive in rain, board a boat and repeat in dry weather. Compare with Bailer. |
 | Gambler's Eye | `gambler_s_eye` | Compare two nearby unlocked chests. Compare with the control character. You see which of two closed chests holds more. |
-| Charmed Hat | `charmed_hat` | Compare both characters under the same conditions. A hat blown or knocked off your head comes back to you. |
-| Holey Pockets | `holey_pockets` | Die with an odd balance, then open two chests. Reconcile drops, balance and recovered coins. |
-| Key Bender | `key_bender` | Bend a spare key for one town lock. Compare with the control character. A key that fits no lock you carry can be bent to fit one, once. |
+| Charmed Hat | `charmed_hat` | Drop the hat, stand behind a wall and try with another hat on. |
+| Holey Pockets | `holey_pockets` | Die with an odd balance. Check the drops and open two chests to verify a single recovery. |
+| Key Bender | `key_bender` | Test a town lock, a player lock and a protected plot. Check the item cost. |
 | Skeleton Hand | `skeleton_hand` | Reach through bars to take a loose item. Compare with the control character. Your hand slips through bars and gratings to reach what lies beyond. |
 | Double Jointed | `double_jointed` | Slip restraints or dismount. Compare with the control character. Ropes, cuffs and stocks cannot hold you. |
 | Small Frame | `small_frame` | Walk crouched through a one-block opening. Release crouch inside and check dimensions again outside. |
 | Contortionist | `contortionist` | Enter a closed barrel and chest. Check seat position and concealment from another client. Open, move, hit, lock and relog. Check inventory and exit. |
 | Limp | `limp` | Feign a limp until you run. Compare with the control character. You can feign a limp that makes guards and raiders take you for no threat. |
-| Scent of Home | `scent_of_home` | Compare both characters under the same conditions. Your own animals know you in any disguise, and never give you away. |
+| Scent of Home | `scent_of_home` | Compare your own pet, a sitting wolf, an occupied mount and a stranger’s pet. |
 | Blank Face | `blank_face` | Compare both characters under the same conditions. No one can tell from your face whether you lie. |
 | Crocodile Tears | `crocodile_tears` | Weep in front of a townsperson. Compare with the control character. You can weep at will, and townsfolk soften. |
 | Belly Laugh | `belly_laugh` | Laugh with the crowd. Compare with the control character. Your laugh carries: townsfolk near you cheer up. |
-| Stone Face | `stone_face` | Compare both characters under the same conditions. Jesters, pranks and startling noises never make you flinch or drop what you hold. |
+| Stone Face | `stone_face` | Apply nausea twice within 30 seconds. Check its removal and time Resistance. |
 | Brave Whistle | `brave_whistle` | Whistle in the dark. Compare with the control character. Whistling in the dark keeps your nerve: darkness alone never frightens you. |
 | Ghost Sight | `ghost_sight` | Visit a death site with a second player after a restart. Check who sees the spirit, its gaze and expiry. |
 | Grave Calm | `grave_calm` | Compare both characters under the same conditions. The dead in a graveyard do not rise while you walk quietly through. |
-| Corpse Light | `corpse_light` | Compare both characters under the same conditions. A pale light hangs where someone died in the last day. |
-| Bone Reader | `bone_reader` | Read bones at a death site. Compare with the control character. Old bones tell you what kind of creature they were and how it died. |
+| Corpse Light | `corpse_light` | Compare a fresh site 40 blocks away with an older nearby site. Wait a day. |
+| Bone Reader | `bone_reader` | Compare an ordinary bone near a death with a marked bone far from any site. |
 | Omen Bird | `omen_bird` | Watch a bird cross your path before the first raid wave, an incoming storm and an eclipse. |
 | Tea Leaves | `tea_leaves` | Read the dregs, then check the next dawn for coming of age, a feast or a scheduled market visit. |
 | Palm Reader | `palm_reader` | Read a townsperson’s palm. Compare with the control character. Read a townsperson's palm and learn their trade and their trouble. |
-| Star Born | `star_born` | Compare the birth star from two longitudes at night. Check cloud cover, horizon and the route home. |
-| Comet Chaser | `comet_chaser` | Watch open sky and shelter in daylight on a Starfall date. Check for streaks without extra daytime loot. |
-| Eclipse Eye | `eclipse_eye` | Compare both players looking at overlapping discs above the horizon and at a separated moon. Check sky darkening, glare and revealed enemies. |
-| Rainbow's End | `rainbow_s_end` | Watch a shower clear with a low sun behind you. Follow a band to terrain. Repeat at noon. |
-| Dew Reader | `dew_reader` | Read dawn tracks in the grass. Compare with the control character. Dew on the grass tells you who walked there before dawn. |
+| Star Born | `star_born` | Record a clear night, move away and compare when the star is up and below the horizon. |
+| Comet Chaser | `comet_chaser` | Compare Starfall daytime streaks and loose star items in daylight, under cover and at night. |
+| Eclipse Eye | `eclipse_eye` | Try an invisible mob indoors and outside, then an ordinary enemy during an eclipse. |
+| Rainbow's End | `rainbow_s_end` | Follow a clearing shower to the endpoint. Revisit, wait out the trail, and try another shower that day. |
+| Dew Reader | `dew_reader` | Trace a crossing before dawn, then compare daytime tracks, bare stone and an older print. |
 | Frost Writer | `frost_writer` | Write on cold glass. Have another player read it while you are logged out. Warm or break the glass. |
-| Sun Catcher | `sun_catcher` | Reflect sunlight with glass or a blade. Compare with the control character. A glass or a blade in your hand can throw a spot of sunlight where you look. |
-| Shadow Clock | `shadow_clock` | Read your shadow in sunlight. Compare with the control character. Your own shadow tells you the hour. |
-| Shadow Puppet | `shadow_puppet` | Cast a beast’s shadow on a wall. Name it on paper. Compare with the control character. Your shadow on a wall can be made to look like any beast. |
+| Sun Catcher | `sun_catcher` | Test a sunlit group, an obscured enemy, a second flash and shade. |
+| Shadow Clock | `shadow_clock` | Compare morning and late afternoon with a sheltered spot. |
+| Shadow Puppet | `shadow_puppet` | Compare a sheep shadow near a flock, a tethered sheep, an owned wolf and a blank hand. |
 | Long Shadow | `long_shadow` | Compare both characters under the same conditions. At dawn and dusk your shadow reaches twice as far, and foes mistake where you stand. |
-| No Shadow | `no_shadow` | Compare both characters under the same conditions. You cast no shadow, and sundials and light-wary things do not mark you. |
+| No Shadow | `no_shadow` | Compare phantom targeting and visible shadows with the control. |
 | Lantern Jaw | `lantern_jaw` | Put away one of two lanterns, save, return and take it back. Count both items and check old lights disappear. |
-| Candle Saver | `candle_saver` | Compare both characters under the same conditions. A candle or a torch you carry burns only while you look where you are going. |
+| Candle Saver | `candle_saver` | Walk forward, stop and back up with the same torch. |
 | Firefly | `firefly` | Follow moving lights at night. Check that lights clear after sunrise, logout and chunk reload. |
 | Glow Hands | `glow_hands` | Rub glow berries, ink or lichen onto your hands. Compare with the control character. Glow lichen, glow berries and glow ink stay on your hands and light what you touch. |
 | Ember Keeper | `ember_keeper` | Take a live coal from a fire with a bare hand. Compare with the control character. You can carry a live coal in your bare hand. |
 | Fire Reader | `fire_reader` | Compare offering an item with burning it in a fire. Ask another player to read the ashes after a restart. |
-| Smoke Shaper | `smoke_shaper` | Send a smoke ring from a fire. Crouch for puffs. Compare with the control character. You can send smoke from your fire up in rings or puffs as a signal. |
+| Smoke Shaper | `smoke_shaper` | Compare both signals with a companion inside and outside range and a nearby stranger. |
 | Ash Walker | `ash_walker` | Walk from snow onto stone. Use another character to read both stretches. |
 | Soot Face | `soot_face` | Blacken your face with charcoal. Compare with the control character. Blackened with soot, your face cannot be told at night. |
-| Kindling Eye | `kindling_eye` | Inspect wood for moisture. Compare with the control character. You see which wood is dry enough to burn. |
-| Flue | `flue` | Compare both characters under the same conditions. A fire you light indoors never smokes the room. |
+| Kindling Eye | `kindling_eye` | Compare shelter, exposed wood in rain and an area with no dry wood. |
+| Flue | `flue` | Test blindness and air on a party member by an indoor fire. Move outside or behind a wall. |
 | Hot Stone | `hot_stone` | Compare both characters under the same conditions. A stone warmed in your fire keeps you warm in bed all night. |
 | Ice Fisher | `ice_fisher` | Open ice with a tool, then stay beside the hole. Compare with the control character. You can cut a hole in ice with any tool and it stays open while you sit by it. |
 | Icicle | `icicle` | Snap a dagger from hanging ice. Compare with the control character. You can snap off an icicle and use it once as a dagger. |
 | Snow Cave | `snow_cave` | Compare both characters under the same conditions. A hole dug in a snow bank is as warm as a house. |
-| Cold Hands | `cold_hands` | Compare both characters under the same conditions. What you hold never melts. |
-| Warm Hands | `warm_hands` | Thaw the edge of ice, a frozen pipe or a lock. Compare with the control character. Your hands thaw a frozen lock, pipe or pond edge. |
+| Cold Hands | `cold_hands` | Compare an icicle in hand and in a pack away from frost. Check temperature. |
+| Warm Hands | `warm_hands` | Test ice by a pipe and a lock without ice. Compare pick wear during and after two minutes. |
 | Rain Catcher | `rain_catcher` | Catch rain in your hands. Compare with the control character. Your hat or your cupped hands fill with rain enough to drink. |
 | Puddle Reader | `puddle_reader` | Look down into a puddle. Compare with the control character. A puddle shows you what stands behind you. |
-| Mud Reader | `mud_reader` | Read mud at two sites after local rain, then reload. A site with no observation should give no invented date. |
+| Mud Reader | `mud_reader` | Test a recorded wet site and an unrecorded dry site before the forecast changes. |
 | Wind Reader | `wind_reader` | Feel the wind. Compare with the control character. You know which way the wind blows without wetting a finger. |
 | Kite Flyer | `kite_flyer` | Fly wool with an off-hand string in a breeze. Compare with the control character. Cloth on a string flies for you in any breeze, and marks you to friends. |
 | Leaf Boat | `leaf_boat` | Launch a leaf on water. Compare with the control character. A leaf you set on water floats where the current goes, and shows you the way downstream. |
 | Stream Leaper | `stream_leaper` | Step across a narrow stream. Compare with the control character. You cross a narrow stream on stepping stones that are not there for others. |
 | River Reader | `river_reader` | Look for shallow water. Compare with the control character. You see where a river is shallow enough to ford. |
-| Well Wisher | `well_wisher` | Drop a copper into a town well. Compare with the control character. A coin dropped in a well buys you one small favour from the town that drinks from it. |
+| Well Wisher | `well_wisher` | Compare favour and balance with a local at a filled well, then away from town. |
 | Rope Swing | `rope_swing` | Swing from a hanging rope or vine. Compare with the control character. Any hanging vine or rope will bear your swing. |
-| Vine Sense | `vine_sense` | Test a vine’s support. Compare with the control character. You know which vines will hold you. |
-| Burr Proof | `burr_proof` | Compare both characters under the same conditions. Burrs, seeds and stickers never cling to you. |
-| Nettle Hand | `nettle_hand` | Pick nettles with a bare hand. Compare with the control character. Nettles never sting you, and you may pick them bare-handed. |
+| Vine Sense | `vine_sense` | Test a firm vine, a loose support and a solid wall. Time the descent. |
+| Burr Proof | `burr_proof` | Cross a berry bush, brush a cactus and strike Thorns armour. Check speed only in brush. |
+| Nettle Hand | `nettle_hand` | Pick a berry bush, try a protected plot, then repeat holding a tool. |
 | Thorn Reader | `thorn_reader` | Look for a gap in thorns. Compare with the control character. You see the gap in a bramble where a body can pass. |
-| Moss Reader | `moss_reader` | Read north on a tree trunk. Compare with the control character. Moss on a trunk shows you north. |
-| Ring Counter | `ring_counter` | Plant two saplings on different days, grow and cut them. Count after a year and a restart. Try placed logs and an old unrecorded stump. |
-| Sap Taster | `sap_taster` | Taste a tree’s sap. Compare with the control character. You taste sap and know which trees will give syrup. |
+| Moss Reader | `moss_reader` | Read a tree near water and one on dry land. Compare the north cue and water trail. |
+| Ring Counter | `ring_counter` | Compare a planted trunk, stacked lumber and natural timber. Check the count against the harvest. |
+| Sap Taster | `sap_taster` | Compare thirst at spruce and birch, then taste another sweet trunk before two minutes. |
 | Acorn Pocket | `acorn_pocket` | Keep a seed for a week, plant it, then plant a fresh seed. Compare growth and count. |
 | Green Thumbprint | `green_thumbprint` | Compare both characters under the same conditions. A seedling you plant by hand always takes. |
-| Seed Memory | `seed_memory` | Identify a seed. Compare with the control character. You know a plant from its seed. |
+| Seed Memory | `seed_memory` | Hold wheat seeds near young wheat, ripe wheat and carrots. Harvest the ripe crop and try again. |
 | Root Finder | `root_finder` | Look for roots in the soil. Compare with the control character. You see where roots and tubers lie under the soil. |
 | Mushroom Ring | `mushroom_ring` | Compare both characters under the same conditions. You find a mushroom ring wherever you sleep in a wood. |
 | Berry Stain | `berry_stain` | Stain your fingers with berries. Compare with the control character. Berry juice on your hands shows only to you, and marks what you touch. |
-| Pollen Proof | `pollen_proof` | Compare both characters under the same conditions. Flowers, spores and blossom never make you sneeze. |
-| Web Reader | `web_reader` | Inspect a web. Compare with the control character. A spider's web tells you what passed through it. |
+| Pollen Proof | `pollen_proof` | Take Poison, then compare a flower with a stick. Repeat without an allergy. |
+| Web Reader | `web_reader` | Have a mob cross a web and move on. Inspect a second untouched web. |
 | Worm Charmer | `worm_charmer` | Stamp the soil for bait. Compare with the control character. Stamp the ground and worms come up for bait. |
 | Cricket Count | `cricket_count` | Count crickets on a clear night. Compare with the control character. You count the crickets and know how warm the night is. |
-| Bird Clock | `bird_clock` | Listen to birdsong. Compare with the control character. You know the hour from which birds sing. |
-| Feather Reader | `feather_reader` | Read a feather. Compare with the control character. You know a bird from one feather. |
+| Bird Clock | `bird_clock` | Test with and without a bird, then add hidden monsters and compare the count. |
+| Feather Reader | `feather_reader` | Compare a marked feather near its species, a plain feather near chickens and an empty wood. |
 | Track Reader | `track_reader` | Inspect the ground. Compare with the control character. You know an animal from one print. |
 | Scat Reader | `scat_reader` | Feed an animal, let it walk and wait for droppings. Compare time since feeding to the age of its latest print. |
 | Trail Blaze | `trail_blaze` | Cut a blaze. Compare the view for a party member and a bystander at the same distance. |
 | Path Memory | `path_memory` | Compare both characters under the same conditions. A path you have walked twice you can walk in the dark. |
-| Map Folder | `map_folder` | Compare both characters under the same conditions. A map in your hands never tears, blows away or gets wet. |
+| Map Folder | `map_folder` | Run the same route with a filled map, then a blank map. Compare stamina and grip. |
 | Thumb Map | `thumb_map` | Draw today's trail on paper. Compare with the control character. You can draw a rough map of where you walked today on any flat surface. |
 | Landmark | `landmark` | Name a landmark with paper. Recall with an empty hand. Compare with the control character. You never forget a hill, a tower or a tree you have used to find your way. |
 | Homing | `homing` | Follow your trail back. Compare with the control character. Blindfolded or turned about, you still know the way you came. |
 | Shortcut Nose | `shortcut_nose` | Look along a passage to check your trail. Compare with the control character. You sense when a path through a building or a cave leads back to where you were. |
-| Dead End Sense | `dead_end_sense` | Look down a tunnel. Compare with the control character. You know a tunnel is blind before you reach its end. |
-| Bridge Sense | `bridge_sense` | Inspect a bridge or branch. Compare with the control character. You know whether a bridge, a plank or a branch will bear you. |
-| Ford Finder | `ford_finder` | Watch an animal beside water. Compare with the control character. Animals show you where to cross. |
+| Dead End Sense | `dead_end_sense` | Compare a blind end with a straight passage and a tight bend. |
+| Bridge Sense | `bridge_sense` | Inspect a plank, gravel and an unsupported edge. |
+| Ford Finder | `ford_finder` | Read an animal by a ford, then one on dry land. Compare with River Reader. |
 | Pass Finder | `pass_finder` | Survey the hills ahead. Compare with the control character. From a height, you see the lowest way over the hills ahead. |
 | Camp Nose | `camp_nose` | Sniff for a sheltered camp. Compare with the control character. You know a good camp site: dry, sheltered and out of sight. |
-| Tent Peg | `tent_peg` | Peg down a shelter with a stick. Compare with the control character. A tent or shelter you pitch never blows down. |
+| Tent Peg | `tent_peg` | Peg one block beside an unmarked one and compare blast damage. |
 | Dry Bed | `dry_bed` | Enter bed while soaked. Compare wetness through the night and on waking. |
 | Pillow Stone | `pillow_stone` | Rest on stone after sunset. Compare with the control character. Any stone will do you for a pillow. |
 | Fire Circle | `fire_circle` | Try fire spread beside wood before and after laying a ring. Break the fire and rebuild without stones. |
@@ -388,7 +388,7 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Story Teller | `story_teller` | Tell a story beside the fire at night. Compare with the control character. A story told at your fire keeps those who hear it from tiring that night. |
 | Night Watch | `night_watch` | Take the night watch. Compare with the control character. You can keep watch all night once a week and not feel it. |
 | Dawn Chorus | `dawn_chorus` | Compare both characters under the same conditions. Birds wake you just before anything hostile reaches your camp at dawn. |
-| Pack Mule | `pack_mule` | Try lifting a wounded party member standing, then crouched. Test sprint and dismount. |
+| Pack Mule | `pack_mule` | Lift a companion at low health and check the recovery limit. Compare with Fireman’s Lift. |
 | Fireman's Lift | `fireman_s_lift` | Lift a crouching companion at low health. Compare with the control character. You can lift someone who is down and run with them. |
 | Strong Swimmer | `strong_swimmer` | Tow a crouching companion through water. Compare with the control character. You can tow someone through water. |
 | Human Ladder | `human_ladder` | Let a crouching friend stand on your shoulders. Compare with the control character. A friend may climb on your shoulders to reach a ledge. |
@@ -396,15 +396,15 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Shield Friend | `shield_friend` | Compare both characters under the same conditions. A friend who stands behind you is not seen by what you face. |
 | Back to Back | `back_to_back` | Compare both characters under the same conditions. With a friend at your back, nothing takes either of you from behind. |
 | Trusted Hand | `trusted_hand` | Offer once and try to take an item. Reciprocate, transfer one, revoke and try again. Reconcile both packs. |
-| Common Purse | `common_purse` | Offer once, then reciprocate. Pay across two purses and check both balances. Repeat after revocation, with too little and beyond 16 blocks. |
+| Common Purse | `common_purse` | Offer once, then reciprocate. Pay across purses, check both balances and repeat after revocation, with too little and beyond 16 blocks. |
 | Blood Oath | `blood_oath` | Swear together. Take a hit in another dimension and verify only the partner receives the warning. |
 | Twin Speech | `twin_speech` | Link two party members and send a sign near a third. Verify who sees the message. |
 | Message Stick | `message_stick` | Pass the same notched stick to a bystander and its addressee. Compare what each learns. |
-| Parting Gift | `parting_gift` | Compare both characters under the same conditions. When you leave a town, someone gives you bread for the road. |
-| Homecoming | `homecoming` | Compare both characters under the same conditions. When you come home after a week away, the fire is lit. |
-| Old Soldier | `old_soldier` | Compare both characters under the same conditions. Guards and soldiers nod you through as one of their own. |
-| Scar Teller | `scar_teller` | Compare both characters under the same conditions. Your scars tell their own stories: townsfolk who see them do not doubt your tales. |
-| Veteran's Calm | `veteran_s_calm` | Compare both characters under the same conditions. Horns, drums and war cries never unsettle you. |
+| Parting Gift | `parting_gift` | Cross a town boundary twice, then repeat on a new day. Count loaves. |
+| Homecoming | `homecoming` | Return wet and tired after a day away, then revisit immediately. Repeat with a protected fire. |
+| Old Soldier | `old_soldier` | Compare a witness and a guard who saw nothing with Honest Face. |
+| Scar Teller | `scar_teller` | Compare a visible scar with invisibility and a fresh injury. Check weekly favour. |
+| Veteran's Calm | `veteran_s_calm` | Compare raider pursuit with an idle raider, a zombie and a distant raider. |
 | Field Dresser | `field_dresser` | Dress a wound, then repeat on a healthy companion. Compare the cloth cost and remaining injuries. |
 
 ## Flaws

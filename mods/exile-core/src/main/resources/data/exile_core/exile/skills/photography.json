@@ -91,10 +91,10 @@
         {
           "id": "photo_finish",
           "name": "Photo Finish",
-          "text": "a print of a boss you beat sells to any town for a fortune in coin",
+          "text": "a print of a boss you beat sells to any town for a fortune in beads",
           "level": 90,
           "needs": "a print of a boss you beat",
-          "how": "Sell a print of a boss you beat to any town for a fortune in coin."
+          "how": "Sell a print of a boss you beat to any town for a fortune in beads."
         }
       ]
     }

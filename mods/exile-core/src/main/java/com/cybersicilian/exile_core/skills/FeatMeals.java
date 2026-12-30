@@ -130,9 +130,9 @@ public final class FeatMeals {
         if (e.getEntity() instanceof ServerPlayer p && e.getDuration() <= 2 && e.getDuration() > 0
                 && feat(p, "spit_take") && active(p, "spit") && e.getItem().has(DataComponents.FOOD)) {
             state(p).remove("spit");
-            var item = e.getItem().split(1);
             p.stopUsingItem();
-            p.drop(item, false);
+            p.removeEffect(MobEffects.POISON);
+            p.removeEffect(MobEffects.HUNGER);
         }
     }
     static void finish(LivingEntityUseItemEvent.Finish e) {
@@ -144,8 +144,10 @@ public final class FeatMeals {
             p.clearFire();
             BodyTemperature.coolFor(p, 300);
         }
-        if (feat(p, "clean_bowl") && is(e.getResultStack(), "bowl|bone|.*scraps"))
-            e.setResultStack(ItemStack.EMPTY);
+        if (feat(p, "clean_bowl") && is(e.getResultStack(), "bowl|bone|.*scraps")) {
+            Stamina.refill(p);
+            if (p.isShiftKeyDown()) e.setResultStack(ItemStack.EMPTY);
+        }
         if (!item.has(DataComponents.FOOD))
             return;
         if (feat(p, "guest_right") && !p.level().canSeeSky(p.blockPosition()))

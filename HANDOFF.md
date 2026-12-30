@@ -102,7 +102,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-29 · #1821 #3461 #3749** [Audit](tools/skills/mechanics_review.tsv) · h-2d6f65 · 950 open at 0c8a107db. See feats.json for later isolated work. [Controls](docs/progression/DESIGN-CALLS.md#perk-controls-and-verification-2026-12-28-3461) · hand_work and perk_verbs pending.
+**2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
 
 **2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. [Both cast iron finishes](docs/progression/manufacturing.md#choosing-a-finish-with-shared-stock) use the same stock. The audit checks overlapping tags and regular recipes on the powered grid. Both pack replays passed. Verify in #3798.
 
@@ -527,6 +527,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 22:19 MST** · codex-mcp-client · `h-36815b` — #3838 .10 integrated city data, wearables, tofu recipes and tutorial fixes at 6a67d26c8d and 0cd1f13c70. **Next:** Reconcile late owner commits, rerun night10/audit.py and check_cut.py.
+- **2026-12-29 22:17 MST** · codex-mcp-client · `h-e526b5` — #3838 .10 boon audit covered all 356. **Next:** #3749 paired perk_verbs and hand_work, including nightTenBoonReplacements and creation trials, at the next authorized build.
 <!-- /composite:deltas -->
 
 ## Updating this document

@@ -84,10 +84,10 @@
         {
           "id": "barter",
           "name": "Barter",
-          "text": "trade goods for goods without coin",
+          "text": "trade goods for goods without beads",
           "level": 25,
           "needs": "goods",
-          "how": "Trade goods for goods without coin."
+          "how": "Trade goods for goods without beads."
         },
         {
           "id": "hard_bargain",
@@ -195,7 +195,7 @@
           "text": "split a tally stick with a merchant to buy now and pay when you next come",
           "level": 10,
           "needs": "a stick and a merchant",
-          "how": "Alt + Use · Buy the first available coin offer on credit."
+          "how": "Alt + Use · Buy the first available bead offer on credit."
         },
         {
           "id": "ledger_keeping",
@@ -216,10 +216,10 @@
         {
           "id": "investor",
           "name": "Investor",
-          "text": "put coin into a shop for a share of its sales",
+          "text": "put beads into a shop for a share of its sales",
           "level": 40,
-          "needs": "coins",
-          "how": "Put coin into a shop for a share of its sales."
+          "needs": "beads",
+          "how": "Put beads into a shop for a share of its sales."
         },
         {
           "id": "guild_ties",

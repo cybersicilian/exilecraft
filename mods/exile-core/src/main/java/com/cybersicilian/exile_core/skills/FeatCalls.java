@@ -33,6 +33,12 @@ public final class FeatCalls {
         NeoForge.EVENT_BUS.addListener(FeatCalls::hear);
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         act("smoke_breath", "Blow a smoke ring.", c -> true, c -> {
+            if (!ready(c.p, "smokeScreen", 600)) return false;
+            for (Mob mob : near(c.p, Mob.class, 6))
+                if (mob.getTarget() == c.p && mob.hasLineOfSight(c.p)) {
+                    fx(mob, MobEffects.MOVEMENT_SLOWDOWN, 100);
+                    mob.setTarget(null);
+                }
             pin(c.p, "ringSmoke", BlockPos.containing(c.p.getEyePosition().add(c.p.getLookAngle().scale(2))));
             return c.buff("smokeRing", 1200);
         });
@@ -78,10 +84,12 @@ public final class FeatCalls {
         });
         act("glass_voice", "Crack a pane or an empty bottle.",
                 c -> c.h.is(Items.GLASS_BOTTLE) || c.edit() && c.at(".*glass_pane"), c -> {
+                    if (!ready(c.p, "shatter", 300)) return false;
                     if (c.h.is(Items.GLASS_BOTTLE))
                         c.h.shrink(1);
-                    else if (!c.p.gameMode.destroyBlock(c.b))
-                        return false;
+                    else if (!c.p.gameMode.destroyBlock(c.b)) return false;
+                    for (Mob m : near(c.p, Mob.class, 8))
+                        if (m.getTarget() == c.p && m.hasLineOfSight(c.p)) fx(m, MobEffects.WEAKNESS, 160);
                     sound(c.p, SoundEvents.GLASS_BREAK, 1.5f);
                     return true;
                 });

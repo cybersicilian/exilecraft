@@ -75,10 +75,10 @@
         {
           "id": "trade_writ",
           "name": "Trade Writ",
-          "text": "a forged toll writ passes a toll post in place of coin",
+          "text": "a forged toll writ passes a toll post in place of beads",
           "level": 40,
           "needs": "a forged toll writ",
-          "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of coin, once; seen through, it is fraud."
+          "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of beads, once; seen through, it is fraud."
         },
         {
           "id": "pin_it_on_them",

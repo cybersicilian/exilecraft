@@ -92,7 +92,11 @@ final class FeatTrails {
                 -> c.say(c.s.isFaceSturdy(c.l, c.b, Direction.UP) && !(c.s.getBlock() instanceof FallingBlock) ? "✓"
                                                                                                                : "↓"));
         act("ford_finder", "Watch an animal beside water.",
-                c -> c.mob instanceof Animal, c -> ford(c, c.mob.blockPosition()));
+                c -> c.mob instanceof Animal, c -> {
+                    if (!ford(c, c.mob.blockPosition())) return false;
+                    fx(c.p, MobEffects.WATER_BREATHING, 600);
+                    return true;
+                });
         act("pass_finder", "Survey the hills ahead.", c -> true, c -> pass(c));
         act("camp_nose", "Sniff for a sheltered camp.", c -> true, c -> camp(c));
         act("river_reader", "Look for shallow water.", c -> true, c -> ford(c, c.p.blockPosition()));
@@ -132,7 +136,17 @@ final class FeatTrails {
                         || mode.equals("web") && !v.web || mode.equals("dew") && v.hour < 18000
                         || mode.equals("meal") && v.meal.isBlank())
                     continue;
-                point(c.p, v.pos);
+                if (mode.equals("dew") || mode.equals("web")) {
+                    // Follow a more recent print of this kind, even if the creature has already moved on.
+                    for (Print later : list) {
+                        if (later.time <= v.time) break;
+                        if (later.name.equals(v.name) && close(c.p, later.pos, 48)) {
+                            guide(c.p, later.pos);
+                            break;
+                        }
+                    }
+                    if (mode.equals("web")) fx(c.p, MobEffects.DIG_SPEED, 300);
+                } else point(c.p, v.pos);
                 return c.say(
                         v.name + " · " + (c.now - (mode.equals("meal")?v.ate:v.time)) / 20 + " s" + (mode.equals("meal") ? " · " + v.meal : ""));
             }

@@ -56,6 +56,17 @@ final class FeatMasks {
                     || feat(p, "no_shadow") && m instanceof net.minecraft.world.entity.monster.Phantom)
                 e.setNewAboutToBeSetTarget(null);
         });
+        act("scent_of_home", "Call your animals back with an empty hand.", c -> c.h.isEmpty(), c -> {
+            boolean called = false;
+            for (Mob m : near(c.p, Mob.class, 32)) {
+                if (!owns(m, c.p) || m.isLeashed() || m.isVehicle() || m.isPassenger()) continue;
+                if (m instanceof TamableAnimal pet && pet.isOrderedToSit()) continue;
+                glance(c.p, m);
+                m.getNavigation().moveTo(c.p, 1.2);
+                called = true;
+            }
+            return called;
+        });
         act("key_bender", "Bend a spare key for one town lock.",
                 c
                 -> c.block && c.hand(".*key|lockpick") && allowed(c.p, c.b) && Locks.keepsOut(c.l, c.b, c.p)

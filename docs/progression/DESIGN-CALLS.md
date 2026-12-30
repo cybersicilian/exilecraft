@@ -299,6 +299,25 @@ container, a working kitchen station or the last tool that builds its successor.
 
 Run `python3 -I tools/progression/check_household.py` against the pack index.
 
+## Nightly .10 Boons (#3838, #3749)
+
+Give each choice a concrete use in play. A signal must guide a decision or reach someone.
+The [mechanics review](../../tools/skills/mechanics_review.tsv) records that use for every
+boon. Four replacements and 62 reworks change play, 49 clarifications describe existing
+mechanics and 241 retain their existing role. Creation offers ten of 356 eligible choices.
+The full perk pool has four entries to spare above its minimum. Reuse grant IDs so saved
+characters and Emporium forfeits retain their slots.
+
+- Breakaway replaces the called toss. Garnet Patch pays for field repairs. Outstanding
+  deposits return once under the previous timer. Fire Blanket rescues people from flames
+  while Peacemaker prevents fights. Sailor’s Luck helps a swimmer overboard in rain.
+- Rumour Mill reports the nearest settlement’s offset, beds and guards before departure.
+  Named paper still sends news. The server supplies catalog names for the action picker.
+- Use garnet, topaz, sapphire and diamond beads in speech, prices and rewards. Retain
+  save keys and tag paths. Check money_words.py and check_mechanics.py with --prefix feat.
+  and --strict on the latter. Paired play uses [creation trials](../creation-playtests.md#boons)
+  and the perk_verbs batch, including nightTenBoonReplacements.
+
 ## Character feats (2026-12-28, #3461)
 
 The 356 feats supply both the level-up pool and the creation boon draw. Each new sleeper sees ten eligible boons and ten eligible flaws. Keep a pending seed in the account’s world register until creation succeeds so changing class or reconnecting cannot reroll it. The 30 knacks stay level-up only. The 284 additions have the ordinary one-point creation cost. `characters/feats.json` grants the verbs, `trait_groups.json` assigns their creation rows and the written sprite table supplies the icons. The client shows these same icons beside actions. Scroll or use the two arrows to change pages.

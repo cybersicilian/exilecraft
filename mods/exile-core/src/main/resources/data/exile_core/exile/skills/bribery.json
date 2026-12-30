@@ -13,7 +13,7 @@
     {
       "stat": "bribery.coin_bribe_needs",
       "at99": 0.3,
-      "text": "less coin a bribe needs",
+      "text": "lower bribe cost",
       "kind": "custom"
     },
     {
@@ -49,7 +49,7 @@
         {
           "id": "size_up",
           "name": "Size Up",
-          "text": "watch a mark's hands and learn what they want: coin, drink or a favour",
+          "text": "watch a mark's hands and learn what they want: beads, drink or a favour",
           "level": 5,
           "needs": "a townsperson",
           "how": "Alt + Use · Read what they will accept."
@@ -57,9 +57,9 @@
         {
           "id": "leave_a_tip",
           "name": "Leave a Tip",
-          "text": "a coin left on the counter gets you the day's news with your order",
+          "text": "a gem bead left on the counter gets you the day's news with your order",
           "level": 10,
-          "needs": "a townsperson and one copper",
+          "needs": "a townsperson and one garnet bead",
           "how": "Alt + Use · Pay for today’s news."
         },
         {
@@ -67,7 +67,7 @@
           "name": "No Hard Feelings",
           "text": "a refused bribe doesn't make things worse",
           "level": 15,
-          "needs": "coins",
+          "needs": "beads",
           "how": "Offer a bribe; if it is refused, things don't get worse."
         },
         {
@@ -83,7 +83,7 @@
           "name": "Hush Money",
           "text": "one bribe quiets every witness to the same crime",
           "level": 40,
-          "needs": "coins",
+          "needs": "beads",
           "how": "Bribe a witness to a crime and every witness to it goes quiet."
         },
         {
@@ -91,7 +91,7 @@
           "name": "Wave Through",
           "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
           "level": 65,
-          "needs": "coins",
+          "needs": "beads",
           "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
         },
         {

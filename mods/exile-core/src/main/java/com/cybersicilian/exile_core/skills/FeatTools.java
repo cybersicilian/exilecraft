@@ -48,32 +48,47 @@ public final class FeatTools {
         });
         act("left_handed", "Use your off-hand item.", c -> !c.o.isEmpty() && !c.p.isUsingItem(), c -> offhand(c));
         act("juggler", "Juggle three small items in adjacent hotbar slots.", c -> hands(c.p), c -> {
+            if (!ready(c.p, "show", 1200)) return false;
+            for (Mob mob : near(c.p, Mob.class, 8)) {
+                if (!village(mob) || !mob.hasLineOfSight(c.p)) continue;
+                mob.getLookControl().setLookAt(c.p);
+                mob.getNavigation().stop();
+                if (FieldSociety.host != null && once(c.p, "show:" + mob.getUUID(), 1))
+                    FieldSociety.host.favour(c.p, mob, 1);
+            }
             start(c.p, "juggler", 600);
             return true;
         });
-        act("pocket_sense", "Feel the contents of your pockets in the dark.", c -> dark(c.p), c -> {
-            var slots = new StringJoiner(" · ");
-            for (int i = 0; i < 36; i++) {
-                ItemStack s = c.p.getInventory().getItem(i);
-                if (!s.isEmpty())
-                    slots.add((i + 1) + " " + label(s) + " ×" + s.getCount());
-            }
-            return c.say(slots.length() == 0 ? "Empty" : slots.toString());
-        });
-        act("knot_master", "Untie a lead from a knot.",
+        act("pocket_sense", "Top up a held stack from your pack.",
+                c -> c.h.isStackable() && c.h.getCount() < c.h.getMaxStackSize(), c -> {
+                    int before = c.h.getCount();
+                    var pack = c.p.getInventory();
+                    for (int i = 9; i < pack.items.size() && c.h.getCount() < c.h.getMaxStackSize(); i++) {
+                        ItemStack source = pack.getItem(i);
+                        if (!ItemStack.isSameItemSameComponents(c.h, source)) continue;
+                        int n = Math.min(source.getCount(), c.h.getMaxStackSize() - c.h.getCount());
+                        source.shrink(n);
+                        c.h.grow(n);
+                    }
+                    if (before == c.h.getCount()) return false;
+                    pack.setChanged();
+                    return c.say(label(c.h) + " ×" + c.h.getCount());
+                });
+        act("knot_master", "Untie leads from a knot. Crouch to take the leads in hand.",
                 c -> c.target instanceof LeashFenceKnotEntity && allowed(c.p, c.target.blockPosition()), c -> {
                     boolean freed = false;
                     for (Mob m : near(c.p, Mob.class, 12))
-                        if (m.getLeashHolder() == c.target) {
-                            m.dropLeash(true, true);
+                        if (m.getLeashHolder() == c.target && FieldAnimals.ours(m, c.p)) {
+                            if (c.p.isShiftKeyDown()) m.setLeashedTo(c.p, true);
+                            else m.dropLeash(true, true);
                             freed = true;
                         }
                     return freed;
                 });
-        act("whittler", "Carve an off-hand stick with a knife.",
+        act("whittler", "Carve an off-hand stick with a knife. Crouch for a button.",
                 c -> c.hand(".*(knife|dagger).*") && c.o.is(Items.STICK) && still(c.p), c -> {
                     c.o.shrink(1);
-                    give(c.p, named(Items.OAK_BUTTON, "Carved sparrow"));
+                    give(c.p, new ItemStack(c.p.isShiftKeyDown() ? Items.OAK_BUTTON : Items.LADDER));
                     return true;
                 });
         act("sharpening_song", "Hone a worn blade against a grindstone.",
@@ -126,7 +141,7 @@ public final class FeatTools {
         return n >= 2 && pole;
     }
     public static boolean secure(ServerPlayer p) {
-        return any(p, "sealed_pockets", "stone_face", "veteran_s_calm")
+        return feat(p, "sealed_pockets")
                 || feat(p, "map_folder") && p.isHolding(Items.FILLED_MAP)
                 || feat(p, "egg_carrier") && is(p.getMainHandItem(), ".*(egg|bottle|lantern).*")
                 || feat(p, "balanced_load") && balanced(p);
@@ -144,6 +159,9 @@ public final class FeatTools {
     static void hurt(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
             return;
+        if (e.getSource().is(DamageTypeTags.IS_FALL) && feat(p, "tumbler") && p.isShiftKeyDown()
+                && e.getAmount() > 0 && ready(p, "tuck", 300))
+            e.setAmount(Math.max(0, e.getAmount() - 4));
         if (e.getSource().is(DamageTypeTags.IS_FALL) && feat(p, "tumbler"))
             start(p, "safeFall", 3);
         if (e.getSource().is(DamageTypes.SWEET_BERRY_BUSH) && feat(p, "splinter_proof"))
@@ -185,7 +203,12 @@ public final class FeatTools {
         BrokenGear.breakItem(head);
         give(p, head);
     }
+    private static boolean gemOre(net.minecraft.world.level.block.state.BlockState s) {
+        return name(s).matches(".*(diamond|emerald|gem|quartz|ruby|sapphire|garnet|topaz).*ore");
+    }
     static void tick(ServerPlayer p) {
+        if (p.tickCount % 20 == 0 && feat(p, "map_folder") && p.isHolding(Items.FILLED_MAP)
+                && p.isSprinting()) Stamina.restore(p, 2);
         if (feat(p, "juggler") && active(p, "juggler") && hands(p)) {
             for (int i = 0; i < 3; i++) {
                 double phase = p.tickCount * .21 + i * 2 * Math.PI / 3;
@@ -199,13 +222,37 @@ public final class FeatTools {
         }
         if (p.tickCount % 10 != 0)
             return;
+        if (feat(p, "egg_carrier") && p.isHolding(s -> is(s, ".*(egg|bottle|lantern).*"))
+                && p.fallDistance > 2) fx(p, MobEffects.SLOW_FALLING, 60);
+        if (feat(p, "veteran_s_calm") && p.tickCount % 40 == 0
+                && near(p, net.minecraft.world.entity.raid.Raider.class, 24).stream().anyMatch(m -> m.getTarget() == p)) {
+            p.removeEffect(MobEffects.CONFUSION);
+            Stamina.restore(p, 4);
+        }
+        if (feat(p, "stone_face") && p.removeEffect(MobEffects.CONFUSION)
+                && ready(p, "composure", 600)) fx(p, MobEffects.DAMAGE_RESISTANCE, 120);
+        if (feat(p, "sealed_pockets") && p.isShiftKeyDown() && p.tickCount % 20 == 0)
+            for (ItemEntity item : near(p, ItemEntity.class, 8))
+                if (item.getOwner() == p && !item.hasPickUpDelay() && p.hasLineOfSight(item))
+                    push(item, p.position().subtract(item.position()).normalize().scale(.6));
+        if (feat(p, "blister_proof") && p.getMainHandItem().has(DataComponents.TOOL)
+                && p.swinging && p.tickCount % 20 == 0) {
+            p.removeEffect(MobEffects.DIG_SLOWDOWN);
+            Stamina.restore(p, 2);
+        }
+        if (feat(p, "oilskin") && (p.isInWater() || p.level().isRainingAt(p.blockPosition())) && p.tickCount % 20 == 0)
+            com.cybersicilian.exile_core.body.BodyTemperature.dry(p);
         if (feat(p, "nail_finder"))
-            for (ItemEntity i : near(p, ItemEntity.class, 4))
-                if (is(i.getItem(), ".*(nail|pin|nugget|rivet|screw|metal_bit)") && p.hasLineOfSight(i))
+            for (ItemEntity i : near(p, ItemEntity.class, 12))
+                if (is(i.getItem(), ".*(nail|pin|nugget|rivet|screw|metal_bit|bolt|washer|ingot|wire)") && p.hasLineOfSight(i))
                     push(i, p.position().subtract(i.position()).normalize().scale(.45));
         if (feat(p, "gem_wink") && p.tickCount % 20 == 0 && p.isHolding(s -> is(s, ".*(lantern|torch).*"))) {
+            if (p.isShiftKeyDown() && ready(p, "prospect", 100)) {
+                BlockPos ore = find(p, 6, FeatTools::gemOre);
+                if (ore != null) point(p, ore);
+            }
             BlockPos b = look(p, 8);
-            if (name(p.level().getBlockState(b)).matches(".*(diamond|emerald|gem|quartz|ruby|sapphire).*ore"))
+            if (p.level().hasChunkAt(b) && gemOre(p.level().getBlockState(b)))
                 p.serverLevel().sendParticles(p, ParticleTypes.END_ROD, true, b.getX() + .5, b.getY() + .5,
                         b.getZ() + .5, 8, .5, .5, .5, .02);
         }

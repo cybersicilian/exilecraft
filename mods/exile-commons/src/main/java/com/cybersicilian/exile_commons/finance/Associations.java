@@ -9,7 +9,7 @@ import static com.cybersicilian.exile_commons.finance.MarketDay.*;
  * the founding institution. Each share, vote and dividend stays with its owner. */
 final class Associations {
     enum Charter {
-        FAMILY(Trade.BANK,"Family Bank"), GUILD(Trade.COOP,"Craft Mutual"), ORDER(Trade.COOP,"Order of the Last Penny"),
+        FAMILY(Trade.BANK,"Family Bank"), GUILD(Trade.COOP,"Craft Mutual"), ORDER(Trade.COOP,"Order of the Last Garnet"),
         CROWN(Trade.BANK,"Royal Bank of Last Resort");
         final Trade kind;
         final String title;

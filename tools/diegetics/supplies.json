@@ -245,7 +245,7 @@
   },
   "exile_core:coin_turret": {
     "recipe": "exile_commons:coin_turret",
-    "hint": "Set a Coin Cannon into 4 iron ingots and fit a one-second timer. Keep the ammunition nearby."
+    "hint": "Set a Bead Cannon into 4 iron ingots and fit a one-second timer. Keep the ammunition nearby."
   },
   "exile_core:cooks_table": {
     "recipe": "exile_core:cooks_table",
@@ -641,7 +641,7 @@
   },
   "exile_legends:magma_hearth": {
     "action": "site",
-    "hint": "Find the damper in the forge hall. Carry 40 copper for a day of heat while the overseers charge a fee."
+    "hint": "Find the damper in the forge hall. Carry 40 garnet beads for a day of heat while the overseers charge a fee."
   },
   "exile_legends:memorial_stone": {
     "recipe": "exile_legends:memorial_stone",

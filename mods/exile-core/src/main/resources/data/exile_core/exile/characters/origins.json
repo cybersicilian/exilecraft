@@ -52,7 +52,7 @@
     {
       "id": "busker",
       "name": "Busker",
-      "text": "You played for coppers in squares and taverns.",
+      "text": "You played for garnet beads in squares and taverns.",
       "head_start": [
         "musicianship",
         "carousing"

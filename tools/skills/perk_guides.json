@@ -392,8 +392,8 @@
   "how": "Offer a stack of gold to a piglin to trade it all at once."
  },
  "bartering.gold_standard": {
-  "needs": "a coin",
-  "how": "Offer a coin to a piglin as you would gold."
+  "needs": "a gem bead",
+  "how": "Offer a gem bead to a piglin as you would gold."
  },
  "bartering.hoglin_calm": {
   "needs": "",
@@ -488,7 +488,7 @@
   "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
  },
  "bribery.hush_money": {
-  "needs": "coins",
+  "needs": "beads",
   "how": "Bribe a witness to a crime and every witness to it goes quiet."
  },
  "bribery.iou": {
@@ -496,11 +496,11 @@
   "how": "Offer a bribe on credit and pay within a week or the mark doubles."
  },
  "bribery.no_hard_feelings": {
-  "needs": "coins",
+  "needs": "beads",
   "how": "Offer a bribe; if it is refused, things don't get worse."
  },
  "bribery.wave_through": {
-  "needs": "coins",
+  "needs": "beads",
   "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
  },
  "burglary.ghost": {
@@ -1132,7 +1132,7 @@
   "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
  },
  "doing_time.commissary": {
-  "needs": "coins",
+  "needs": "beads",
   "how": "While serving a sentence, talk to the jailer to buy food."
  },
  "doing_time.connections": {
@@ -1736,7 +1736,7 @@
  },
  "forgery.trade_writ": {
   "needs": "a forged toll writ",
-  "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of coin, once; seen through, it is fraud."
+  "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of beads, once; seen through, it is fraud."
  },
  "freeloading.dine_and_dash": {
   "needs": "a tavern tab",
@@ -1756,7 +1756,7 @@
  },
  "freeloading.sob_story": {
   "needs": "a townsfolk who likes you",
-  "how": "Tell a townsfolk who likes you a sob story; they lend you coin you never repay."
+  "how": "Tell a townsfolk who likes you a sob story; they lend you beads you never repay."
  },
  "gardening.cutting": {
   "needs": "shears",
@@ -3036,7 +3036,7 @@
  },
  "observation.appraiser": {
   "needs": "",
-  "how": "Look at an item in a frame: the panel shows what it would fetch in coin."
+  "how": "Look at an item in a frame: the panel shows what it would fetch in beads."
  },
  "observation.field_notes": {
   "needs": "",
@@ -3204,7 +3204,7 @@
  },
  "photography.photo_finish": {
   "needs": "a print of a boss you beat",
-  "how": "Sell a print of a boss you beat to any town for a fortune in coin."
+  "how": "Sell a print of a boss you beat to any town for a fortune in beads."
  },
  "photography.postcard": {
   "needs": "a photo and an ally",
@@ -3883,7 +3883,7 @@
  },
  "smuggling.dead_drop": {
   "needs": "a barrel and contraband",
-  "how": "Place a barrel in a town that has a fence and leave banned goods in it: at the turn of the day, while you're about, the fence's runner takes them and leaves coins."
+  "how": "Place a barrel in a town that has a fence and leave banned goods in it: at the turn of the day, while you're about, the fence's runner takes them and leaves beads."
  },
  "smuggling.mule": {
   "needs": "a pack animal",
@@ -4254,8 +4254,8 @@
   "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
  },
  "tax_evasion.charitable_foundation": {
-  "needs": "coins on the town's ledger",
-  "how": "Put coin on a town's ledger; a toll that town keeps is met from it first, each bead counting as two."
+  "needs": "beads on the town's ledger",
+  "how": "Put beads on a town's ledger; a toll that town keeps is met from it first, each bead counting as two."
  },
  "tax_evasion.cooked_books": {
   "needs": "",
@@ -4367,7 +4367,7 @@
  },
  "trade.barter": {
   "needs": "goods",
-  "how": "Trade goods for goods without coin."
+  "how": "Trade goods for goods without beads."
  },
  "trade.beloved": {
   "needs": "",
@@ -4394,8 +4394,8 @@
   "how": "Haggle a second time in the same deal."
  },
  "trade.investor": {
-  "needs": "coins",
-  "how": "Put coin into a shop for a share of its sales."
+  "needs": "beads",
+  "how": "Put beads into a shop for a share of its sales."
  },
  "trade.ledger_keeping": {
   "needs": "",
@@ -4730,7 +4730,7 @@
  },
  "waste_management.garbage_day": {
   "needs": "a landfill",
-  "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a coin."
+  "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a gem bead."
  },
  "waste_management.hold_your_nose": {
   "needs": "",
@@ -5278,7 +5278,7 @@
  },
  "trade.tally_stick": {
   "needs": "a stick and a merchant",
-  "how": "Alt + Use · Buy the first available coin offer on credit."
+  "how": "Alt + Use · Buy the first available bead offer on credit."
  },
  "warding.laying_on": {
   "needs": "empty hands",
@@ -5745,7 +5745,7 @@
   "how": "Alt + Use · Read what they will accept."
  },
  "bribery.leave_a_tip": {
-  "needs": "a townsperson and one copper",
+  "needs": "a townsperson and one garnet bead",
   "how": "Alt + Use · Pay for today’s news."
  },
  "burglary.case_the_joint": {

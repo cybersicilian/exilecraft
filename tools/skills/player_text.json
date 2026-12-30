@@ -231,7 +231,7 @@
     "mining.vein_chaser": "follow the same vein across different kinds of rock",
     "mining.lodestar": "a compass points toward nearby ore",
     "mining.vein_map": "count nearby pieces of the same ore across host rocks",
-    "forgery.trade_writ": "a forged toll writ passes a toll post in place of coin",
+    "forgery.trade_writ": "a forged toll writ passes a toll post in place of beads",
     "cybernetics.interface": "work a terminal or computer by touch, without a keyboard",
     "digging.clay_nose": "clay beds and dig sites glint within 16 blocks",
     "enchanting.index": "retrieve the first stored enchanted book near a lectern",

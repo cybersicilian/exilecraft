@@ -22,7 +22,7 @@ import net.minecraft.util.FormattedCharSequence;
 /**
  * The character sheet at the right of the creation sheet: who this sleeper is so far, filled in as each page is
  * chosen: the species with its racial verb and price, the home once one is known, the class and background, the
- * dialogue tags those give (a row of pictures, each tag's name on hover, #2116), and the traits: the trait points as coins, then every boon and flaw the sleeper will have (the background's marked with it),
+ * dialogue tags those give (a row of pictures, each tag's name on hover, #2116), and the traits: the trait points as gems, then every boon and flaw the sleeper will have (the background's marked with it),
  * and a dotted slot for each still free. Each is only its icon and name; hovering one writes it out (head start, kit,
  * keepsake, what a trait does) in a tooltip. Clicking a
  * boon or flaw taken drops it, and clicking a free slot turns to the Traits page. Scrolls when it runs long.

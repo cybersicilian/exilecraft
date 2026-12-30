@@ -26,6 +26,40 @@ public final class PerkActionsGameTest {
         h.succeed();
     }
 
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void nightTenBoonReplacements(GameTestHelper h) {
+        var p = com.cybersicilian.exile_core.character.CreatureFeatVerbsGameTest.player(
+                h, "carver", new BlockPos(3, 1, 1), "marked_coin", "coin_flip", "pocket_sense");
+        MockPlayers.check(h, List.of(p), () -> {
+            var tool = new ItemStack(Items.IRON_PICKAXE);
+            tool.setDamageValue(80);
+            p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+            var patch = PerkAction.actions.get("feat.marked_coin");
+            var c = new PerkAction(p);
+            if (!patch.matches().test(c) || patch.run().test(c) || tool.getDamageValue() != 80)
+                return "A failed repair spent durability or the cooldown";
+            com.cybersicilian.exile_core.purse.Purse.add(p, 2);
+            if (!patch.matches().test(c) || !patch.run().test(c) || tool.getDamageValue() != 80 - tool.getMaxDamage() / 8
+                    || com.cybersicilian.exile_core.purse.Purse.balance(p) != 1 || patch.matches().test(c))
+                return "Repair amount, one-bead payment or cooldown";
+            var escape = PerkAction.actions.get("feat.coin_flip");
+            p.setHealth(p.getMaxHealth());
+            if (escape.matches().test(c)) return "Breakaway offered at full health";
+            p.setHealth(p.getMaxHealth() / 2);
+            if (!escape.matches().test(c) || !escape.run().test(c) || escape.matches().test(c)
+                    || !p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)) return "Breakaway threshold";
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIRT, 62));
+            p.getInventory().setItem(9, new ItemStack(Items.STONE, 5));
+            p.getInventory().setItem(10, new ItemStack(Items.DIRT, 6));
+            var top = PerkAction.actions.get("feat.pocket_sense");
+            var stack = new PerkAction(p);
+            if (!top.matches().test(stack) || !top.run().test(stack) || stack.h.getCount() != 64
+                    || p.getInventory().getItem(9).getCount() != 5 || p.getInventory().getItem(10).getCount() != 4
+                    || top.matches().test(stack)) return "Top-up changed the wrong stack or lost items";
+            return null;
+        });
+    }
+
     static void checkRoutes() {
         for (var shape : net.minecraft.world.level.block.state.properties.RailShape.values()) {
             int ends = 0, raised = 0;
@@ -130,7 +164,7 @@ public final class PerkActionsGameTest {
                 if((offer!=null&&offer.ids().contains(id))!=(p==trained))return "Wrong owner offered a feat";
                 PerkAction.use(p,id);
                 if(p.getMainHandItem().getCount()!=(p==plain?2:1))return "Lantern cost";
-                if(FeatLuck.penny(p)!=(p==plain?0:1)||FeatLuck.penny(p)!=0)return "Penny once per day";
+                if(FeatLuck.penny(p)!=(p==plain?0:1)||FeatLuck.penny(p)!=0)return "One bonus garnet bead per day";
                 FeatLuck.tried(p,"pick",false);
                 FeatLuck.tried(p,"pick",false);
                 if(FeatLuck.third(p,"pick")!=(p==trained)||FeatLuck.third(p,"dice"))return "Wrong streak";
@@ -169,6 +203,12 @@ public final class PerkActionsGameTest {
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
     public static void everyActionHasAGuide(GameTestHelper h) {
+        if (!PerkAction.displayName("feat.coin_flip").equals("Breakaway")
+                || !PerkAction.displayName("feat.marked_coin").equals("Garnet Patch")
+                || !PerkAction.displayName("feat.wet_blanket").equals("Fire Blanket")) {
+            h.fail("The action picker exposed a legacy grant name");
+            return;
+        }
         if(PerkAction.actions.isEmpty()) { h.fail("Empty action registry"); return; }
         for(var entry:PerkAction.actions.entrySet()) {
             if(entry.getKey().startsWith("feat.")) {

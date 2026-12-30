@@ -90,7 +90,7 @@ ODD_SKILLS = {
     "bomb_squad": ([A + "chestplate", A + "shield"], "Blastproof", "of the Defused Fuse"),
     "bounty_hunting": ([A + "melee_weapon", A + "bow"], "Bounty-Seeker's", "of the Warrant"),
     "bravery": ([A + "chestplate", ACC], "Stalwart", "of the Bold Heart"),
-    "bribery": ([ACC], "Gilded-Tongue", "of the Quiet Coin"),
+    "bribery": ([ACC], "Gilded-Tongue", "of the Quiet Garnet"),
     "burglary": ([A + "boots", ACC], "Prowler's", "of the Dark Hall"),
     "bushcraft": ([A + "boots", ACC], "Woodlander's", "of the Campfire"),
     "coaching": ([A + "helmet", ACC], "Captain's", "of the Rally"),
@@ -222,7 +222,7 @@ STAT_AFFIXES = {
     "mining.dig_speed": ([A + "breaker"], "Vein-Cutting", "of Fast Picks", 7),
     "mining.hand_ore": ([A + "breaker"], "Ore-Divining", "of Rich Veins", 6),
     "mining.underwater": ([A + "helmet", A + "breaker"], "Current-Braced", "of Flooded Drifts", 5),
-    "trade.prices": ([ACC], "Bargaining", "of Fair Coin", 5),
+    "trade.prices": ([ACC], "Bargaining", "of Fair Trade", 5),
     "trade.relationships": ([ACC], "Trusted", "of Good Standing", 5),
     # Super (12)
     "architect.learning": ([ACC], "Studious", "of Fine Drafting", 4),

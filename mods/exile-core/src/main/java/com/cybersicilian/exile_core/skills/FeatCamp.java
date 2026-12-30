@@ -206,8 +206,11 @@ public final class FeatCamp {
                 q.stopRiding();
                 return;
             }
-            if (mode.equals("walk"))
+            if (mode.equals("walk") && feat(p, "pack_mule")) {
                 p.setSprinting(false);
+                if (p.tickCount % 20 == 0 && q.getHealth() < q.getMaxHealth() / 2)
+                    q.heal(Math.min(1, q.getMaxHealth() / 2 - q.getHealth()));
+            }
             if (mode.equals("run") && feat(p, "fireman_s_lift") && p.tickCount % 20 == 0)
                 Stamina.restore(p, 8);
             if (mode.equals("swim") && p.isInWater())
@@ -218,6 +221,8 @@ public final class FeatCamp {
         if (p.tickCount % 20 != 0)
             return;
         var d = state(p);
+        if (!(p.getFirstPassenger() instanceof ServerPlayer))
+            d.remove("lift");
         if (active(p, "storyNight")) {
             if (night(p))
                 Stamina.refill(p);
@@ -233,7 +238,10 @@ public final class FeatCamp {
         if (s.is(Items.STICK) && Characters.id(p).toString().equals(read(s, "to")) && ready(p, "read", 100))
             tellSelf(p, read(s, "message"));
         if (feat(p, "homecoming") && close(p, home(p), 12)) {
-            if (d.contains("lastHome") && day(p) - d.getLong("lastHome") >= 7) {
+            if (d.contains("lastHome") && day(p) - d.getLong("lastHome") >= 1) {
+                com.cybersicilian.exile_core.body.BodyTemperature.dry(p);
+                com.cybersicilian.exile_core.body.BodyTemperature.warmFor(p, 1200);
+                Stamina.refill(p);
                 BlockPos b = find(p, 10,
                         x
                         -> x.getBlock() instanceof CampfireBlock && !x.getValue(CampfireBlock.LIT)

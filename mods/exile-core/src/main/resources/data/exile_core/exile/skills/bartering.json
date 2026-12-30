@@ -50,7 +50,7 @@
       "nodes": [
         {
           "id": "bite_the_coin",
-          "name": "Bite the Coin",
+          "name": "Test the Gold",
           "text": "bite a gold piece to tell real gold from gilt",
           "level": 5,
           "needs": "a gold item",
@@ -99,10 +99,10 @@
         {
           "id": "gold_standard",
           "name": "Gold Standard",
-          "text": "piglins take coins as well as gold",
+          "text": "piglins take beads as well as gold",
           "level": 90,
-          "needs": "a coin",
-          "how": "Offer a coin to a piglin as you would gold."
+          "needs": "a gem bead",
+          "how": "Offer a gem bead to a piglin as you would gold."
         }
       ]
     }

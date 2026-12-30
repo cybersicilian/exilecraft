@@ -112,6 +112,18 @@ final class PerkAction {
         return result;
     }
 
+    // Saved grant IDs may predate the current name. Resolve them in the server catalog.
+    static String displayName(String key) {
+        if (key.startsWith("feat."))
+            return SkillTable.feat(key.substring(5)).map(f -> f.name()).orElse("Feat");
+        return SkillTable.node(key).map(n -> n.name()).orElseGet(() -> {
+            String id = key.substring(key.indexOf('.') + 1);
+            return java.util.Arrays.stream(id.split("_")).filter(s -> !s.isBlank())
+                    .map(s -> Character.toUpperCase(s.charAt(0)) + s.substring(1))
+                    .collect(java.util.stream.Collectors.joining(" "));
+        });
+    }
+
     static void use(ServerPlayer p, String id) {
         if (!p.isAlive() || p.isSpectator() || ContainerHide.seated(p) || p.isSleeping() || !p.mayBuild()) return;
         if (id.equals("kip_up") || id.equals("air_dash")) {
@@ -129,7 +141,7 @@ final class PerkAction {
             for (String key : candidates(ExileSkills.progress(p).perks(), verbs)) {
                 Action a = actions.get(key);
                 if (has(p,key) && a.matches.test(c) && ids.add(key))
-                    rows.add(key+"\n"+a.needs+"\n"+a.how);
+                    rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+a.how);
             }
             if (rows.isEmpty()) Cue.no(p);
             else {

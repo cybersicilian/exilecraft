@@ -668,7 +668,7 @@
       ]
     },
     "coin_turret": {
-      "family": "power", "skill": "engineering", "title": "Coin Turret", "card": "exile_core.hint.process.coin_turret", "components": ["exile_core:coin_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "power", "skill": "engineering", "title": "Bead Turret", "card": "exile_core.hint.process.coin_turret", "components": ["exile_core:coin_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "exile_core:coin_turret", "at": [2, 1, 2]}, {"id": "exile_core:oak_chest[facing=south]", "at": [3, 1, 2]}], "item": "minecraft:gold_nugget", "focus": [2, 1, 2], "say": "Place a container of beads against the turret."},
         {"focus": [2, 1, 2], "say": "Each shot at a hostile within 16 blocks costs one bead, and you can check the balance at the turret."}

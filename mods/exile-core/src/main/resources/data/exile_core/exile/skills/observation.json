@@ -82,10 +82,10 @@
         {
           "id": "appraiser",
           "name": "Appraiser",
-          "text": "the panel shows what an item on display or in a frame would fetch in coin",
+          "text": "the panel shows what an item on display or in a frame would fetch in beads",
           "level": 65,
           "needs": "",
-          "how": "Look at an item in a frame: the panel shows what it would fetch in coin."
+          "how": "Look at an item in a frame: the panel shows what it would fetch in beads."
         },
         {
           "id": "long_look",

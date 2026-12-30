@@ -76,7 +76,7 @@ public final class FieldSociety {
         });
         add("bribery.size_up", "a townsperson", "Read what they will accept.",
                 c -> speaker(c), c -> talk(c,"wants"));
-        add("bribery.leave_a_tip", "a townsperson and one copper", "Pay for today’s news.",
+        add("bribery.leave_a_tip", "a townsperson and one garnet bead", "Pay for today’s news.",
                 c -> speaker(c), c -> Purse.pay(c.p,1) && talk(c,"news"));
         add("burglary.case_the_joint", "a house door", "Watch the doorway for occupancy.",
                 c -> c.at(".*door"), c -> { c.data.putLong("case",c.b.asLong()); return c.buff("watchHome",600); });
@@ -163,7 +163,7 @@ public final class FieldSociety {
             c.data.putLong("stall",c.b.asLong()); c.data.putString("goods",name(c.h));
             Cue.show(c.p,c.b,c.h); return c.buff("selling",1200);
         });
-        add("trade.tally_stick", "a stick and a merchant", "Buy the first available coin offer on credit.",
+        add("trade.tally_stick", "a stick and a merchant", "Buy the first available bead offer on credit.",
                 c -> speaker(c) && c.mob instanceof Merchant && c.h.is(Items.STICK), c -> borrow(c,false));
         add("vampire.invitation", "a resident", "Ask for an invitation after dark.",
                 c -> speaker(c), c -> { c.data.putLong("house",c.mob.blockPosition().asLong()); return c.buff("invited",24000); });

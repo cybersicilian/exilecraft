@@ -114,7 +114,10 @@ final class FeatSky {
                 }
             }
         }
-        if (best != null)
+        if (best != null) {
+            pin(p, "rainbowEnd", best);
+            start(p, "rainbowTrail", 2400);
             guide(p, best);
+        }
     }
 }

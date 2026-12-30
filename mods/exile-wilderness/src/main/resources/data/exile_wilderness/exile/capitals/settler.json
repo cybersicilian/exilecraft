@@ -125,7 +125,7 @@
       {"role": "notice_board", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/settler_library", "by": "jev pass2 r2"},
       {"role": "bench", "at": "around", "near": "long_table", "n": 2, "by": "jev pass3 r2"}]},
-    "treasury": {"purpose": "the treasury, where the crown keeps its coin and its valuables under guard", "type": "storehouse", "items": [
+    "treasury": {"purpose": "the treasury, where the crown keeps its beads and its valuables under guard", "type": "storehouse", "items": [
       {"role": "safe", "at": "focal"},
       {"role": "chest", "at": "wall", "n": 4, "loot": "exile_wilderness:chests/capital/settler_treasury"},
       {"role": "crate", "at": "corner", "n": 2},

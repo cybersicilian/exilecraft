@@ -133,8 +133,7 @@ public final class OddJobsWaveFivePerks {
     static boolean isCoinLike(ItemStack stack) {
         if (stack.isEmpty()) return false;
         if (stack.is(Tags.Items.NUGGETS_GOLD) || stack.is(Tags.Items.INGOTS_GOLD)) return true;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("coin") || path.contains("bead");
+        return com.cybersicilian.exile_core.purse.Purse.value(stack) > 0;
     }
 
     /** Birdsong, Murmuration, and Hoarding Just in Case item activations. */

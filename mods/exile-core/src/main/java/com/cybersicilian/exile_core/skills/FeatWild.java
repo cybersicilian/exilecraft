@@ -91,8 +91,11 @@ final class FeatWild {
         act("mud_reader", "Read mud for the last rainfall.",
                 c
                 -> c.at(".*mud.*|dirt"),
-                c
-                -> c.say(FieldHistory.get(c.l).rainAt(c.b,c.now)));
+                c -> {
+                    var sky = Sky.outlook(c.l, c.b);
+                    return c.say(FieldHistory.get(c.l).rainAt(c.b, c.now) + " · " + sky.next()
+                            + " in " + Math.max(0, sky.inTicks() / 20) + " s");
+                });
         act("wind_reader", "Feel the wind.", c -> true, c -> {
             Vec3 v = Sky.wind(c.l, c.b);
             if (v.lengthSqr() < .0001)
@@ -140,11 +143,19 @@ final class FeatWild {
             return true;
         });
         act("vine_sense", "Test a vine’s support.", FeatWild::vine,
-                c -> c.say(c.s.canSurvive(c.l, c.b) && c.s.is(BlockTags.CLIMBABLE) ? "Firm" : "Loose"));
+                c -> {
+                    if (!c.s.canSurvive(c.l, c.b) || !c.s.is(BlockTags.CLIMBABLE)) return c.say("Loose");
+                    fx(c.p, MobEffects.SLOW_FALLING, 300);
+                    return c.say("Firm");
+                });
         act("nettle_hand", "Pick nettles with a bare hand.",
                 c
                 -> c.edit() && c.h.isEmpty() && c.at(".*nettle.*|sweet_berry_bush"),
-                c -> c.p.gameMode.destroyBlock(c.b));
+                c -> {
+                    if (!c.p.gameMode.destroyBlock(c.b)) return false;
+                    fx(c.p, MobEffects.REGENERATION, 100);
+                    return true;
+                });
         act("thorn_reader", "Look for a gap in thorns.", c -> c.at(".*(thorn|bramble|berry_bush|cactus).*"), c -> {
             for (BlockPos b : BlockPos.withinManhattan(c.b, 5, 1, 5))
                 if (c.l.isEmptyBlock(b) && c.l.isEmptyBlock(b.above()) && c.l.getBlockState(b.below()).isSolid()
@@ -155,15 +166,34 @@ final class FeatWild {
         });
         act("moss_reader", "Read north on a tree trunk.", c -> c.s.is(BlockTags.LOGS), c -> {
             point(c.p, c.b.north(6));
-            return c.say("↑ N");
+            BlockPos water = find(c.p, 12, s -> s.is(Blocks.WATER));
+            if (water != null) guide(c.p, water);
+            return c.say(water == null ? "↑ N · No water nearby" : "↑ N · Water trail");
         });
-        act("ring_counter", "Count a stump’s rings.", c -> c.s.is(BlockTags.LOGS), TreeRings::read);
+        act("ring_counter", "Count a stump’s rings.", c -> c.s.is(BlockTags.LOGS), c -> {
+                    int height = 1;
+                    while (height < 64 && c.l.getBlockState(c.b.above(height)).is(c.s.getBlock())) height++;
+                    c.say("↑ " + height + (height == 64 ? "+" : "") + " logs");
+                    return TreeRings.read(c);
+                });
         act("sap_taster", "Taste a tree’s sap.",
-                c -> c.s.is(BlockTags.LOGS), c -> c.say(c.at(".*(maple|birch|oak).*") ? "Sweet · syrup" : "Bitter"));
+                c -> c.s.is(BlockTags.LOGS), c -> {
+                    if (c.at(".*(maple|birch|oak).*")) {
+                        if (ready(c.p, "sapDrink", 2400)) WaterReserve.drink(c.p);
+                        return c.say("Sweet sap");
+                    }
+                    return c.say("Bitter");
+                });
         act("seed_memory", "Identify a seed.",
                 c
                 -> seed(c.h),
-                c -> c.say(c.h.getItem() instanceof BlockItem i ? i.getBlock().getName().getString() : label(c.h)));
+                c -> {
+                    if (!(c.h.getItem() instanceof BlockItem i)) return c.say(label(c.h));
+                    BlockPos ripe = find(c.p, 12, s -> s.is(i.getBlock())
+                            && (!(s.getBlock() instanceof CropBlock crop) || crop.isMaxAge(s)));
+                    if (ripe != null) guide(c.p, ripe);
+                    return c.say(i.getBlock().getName().getString());
+                });
         act("root_finder", "Look for roots in the soil.",
                 c
                 -> c.s.is(BlockTags.DIRT) || c.s.is(Blocks.FARMLAND),
@@ -207,14 +237,21 @@ final class FeatWild {
                     return c.say(chirps == 0 ? "Silent" : Math.round(chirps) + " chirps/min · " + Math.round(temperature) + " °C");
                 });
         act("bird_clock", "Listen to birdsong.",
-                c -> near(c.p, Mob.class, 24).stream().anyMatch(FieldAnimals::bird), c -> c.say(hour(c.p)));
-        act("feather_reader", "Read a feather.",
-                c
-                -> c.hand(".*feather.*"),
-                c
-                -> c.say(marked(c.h, "bird")            ? read(c.h, "bird")
-                                : c.h.is(Items.FEATHER) ? "Chicken"
-                                                        : label(c.h)));
+                c -> near(c.p, Mob.class, 24).stream().anyMatch(FieldAnimals::bird), c -> {
+                    int threats = 0;
+                    for (Mob m : near(c.p, Mob.class, 24))
+                        if (m instanceof net.minecraft.world.entity.monster.Enemy) {
+                            if (threats++ < 4) point(c.p, m.blockPosition());
+                        }
+                    return c.say(hour(c.p) + " · " + threats + " threats");
+                });
+        act("feather_reader", "Read a feather.", c -> c.hand(".*feather.*"), c -> {
+            String bird = marked(c.h, "bird") ? read(c.h, "bird") : c.h.is(Items.FEATHER) ? "Chicken" : label(c.h);
+            near(c.p, Mob.class, 32).stream().filter(m -> FieldAnimals.bird(m) && label(m).equals(bird))
+                    .min(Comparator.comparingDouble(m -> m.distanceToSqr(c.p)))
+                    .ifPresent(m -> guide(c.p, m.blockPosition()));
+            return c.say(bird);
+        });
     }
     static boolean seed(ItemStack s) {
         return is(s, ".*(seeds?|acorn|sapling)$");
@@ -228,6 +265,8 @@ final class FeatWild {
             e.setAmount(e.getAmount() + 5);
             p.getMainHandItem().shrink(1);
         }
+        if (e.getEntity() instanceof ServerPlayer p && feat(p, "burr_proof")
+                && (e.getSource().is(DamageTypes.CACTUS) || e.getSource().is(DamageTypes.THORNS))) e.setCanceled(true);
         if (e.getEntity() instanceof ServerPlayer p && any(p, "burr_proof", "nettle_hand")
                 && e.getSource().is(DamageTypes.SWEET_BERRY_BUSH))
             e.setCanceled(true);
@@ -281,6 +320,10 @@ final class FeatWild {
                 else if (l.getGameTime() >= end && !FrostWord.cold(l,p.blockPosition()))
                     held.shrink(1);
             }
+        if (feat(p, "burr_proof") && l.getBlockState(p.blockPosition()).is(Blocks.SWEET_BERRY_BUSH))
+            fx(p, MobEffects.MOVEMENT_SPEED, 80);
+        if (feat(p, "pollen_proof") && p.isHolding(s -> s.is(ItemTags.FLOWERS)))
+            p.removeEffect(MobEffects.POISON);
         if (feat(p, "mud_reader") && Sky.rainingNear(l, p.blockPosition()))
             FieldHistory.get(l).wet(p.blockPosition(),l.getGameTime());
         if (feat(p, "ice_fisher") && still(p) && close(p, pin(p, "hole"), 5)) {

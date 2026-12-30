@@ -13,7 +13,7 @@
     {
       "stat": "musicianship.coin_busking",
       "at99": 0.3,
-      "text": "coin from busking",
+      "text": "beads from busking",
       "kind": "custom"
     }
   ],
@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Busking: play in a town square, and townsfolk drop coin in your open case"
+      "text": "Busking: play in a town square, and townsfolk drop beads in your open case"
     },
     {
       "level": 70,
@@ -51,7 +51,7 @@
         {
           "id": "busk",
           "name": "Busk",
-          "text": "set a hat down while you play and passers-by drop coins in it",
+          "text": "set a hat down while you play and passers-by drop beads in it",
           "level": 10,
           "needs": "a hat on solid ground",
           "how": "Alt + Use · Set out your hat. Play nearby for tips, then retrieve it."

@@ -1,7 +1,7 @@
 {
-  "block.numismatics.andesite_depositor.tooltip.summary": "_Shift click_ the _top_ to configure, _right click_ to pay the given amount either with either the card or coins in your hand, at which point a pulse of power is emitted.",
-  "block.numismatics.brass_depositor.tooltip.summary": "_Shift click_ the _top_ to configure, _right click_ to pay the given amount either with either the card in your hand or the coins in your inventory, at which point a pulse of power is emitted.",
-  "numismatics.ponder.depositor_automation.text_1": "Brass Depositors with a price of zero accept coins from item transfer, but will not trigger power.",
+  "block.numismatics.andesite_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ with a card or gem beads in hand to pay and send a pulse of power.",
+  "block.numismatics.brass_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ to pay with a held card or gem beads from your inventory and send a pulse of power.",
+  "numismatics.ponder.depositor_automation.text_1": "At a price of zero, Brass Depositors accept gem beads by item transfer without sending a pulse of power.",
   "numismatics.ponder.depositor_intro.text_1": "Depositors emit a pulse of power in exchange for payment.",
   "numismatics.ponder.depositor_redstone.header": "Power Control",
   "numismatics.ponder.depositor_redstone.text_1": "Power will lock depositors."

@@ -847,7 +847,7 @@
   },
   "bartering": {
     "gold_rush": [
-      {"id": "bite_the_coin", "name": "Bite the Coin", "text": "bite a gold piece to tell real gold from gilt"},
+      {"id": "bite_the_coin", "name": "Test the Gold", "text": "bite a gold piece to tell real gold from gilt"},
       {"id": "trade_call", "name": "Trade Call", "text": "grunt the piglins' trade call and they hold their fire long enough to see your gold"},
       "shiny", "bulk_deal", "hoglin_calm", "brute_respect", "gold_standard"
     ]
@@ -868,8 +868,8 @@
   },
   "bribery": {
     "palm_greaser": [
-      {"id": "size_up", "name": "Size Up", "text": "watch a mark's hands and learn what they want: coin, drink or a favour"},
-      {"id": "leave_a_tip", "name": "Leave a Tip", "text": "a coin left on the counter gets you the day's news with your order"},
+      {"id": "size_up", "name": "Size Up", "text": "watch a mark's hands and learn what they want: beads, drink or a favour"},
+      {"id": "leave_a_tip", "name": "Leave a Tip", "text": "a gem bead left on the counter gets you the day's news with your order"},
       "no_hard_feelings", "iou", "hush_money", "wave_through", "bought"
     ]
   },
@@ -1083,7 +1083,7 @@
   "musicianship": {
     "repertoire": [
       {"id": "hum_a_few_bars", "name": "Hum a Few Bars", "text": "hum a tune you heard and write it down later"},
-      {"id": "busk", "name": "Busk", "text": "set a hat down while you play and passers-by drop coins in it"},
+      {"id": "busk", "name": "Busk", "text": "set a hat down while you play and passers-by drop beads in it"},
       "campfire_song", "serenade", "encore", "perfect_pitch", "town_song"
     ]
   },

@@ -46,8 +46,10 @@ final class FeatLight {
         });
         act("bone_reader", "Read bones at a death site.", c -> c.h.is(Items.BONE), c -> {
             for (var d : recent(c.l))
-                if (close(c.p, d.at, 16))
+                if (close(c.p, d.at, 16)) {
+                    guide(c.p, d.at);
                     return c.say(d.what);
+                }
             return !read(c.h, "bones").isBlank() && c.say(read(c.h, "bones"));
         });
         act("star_born", "Find your birth star under a clear night sky.",
@@ -61,13 +63,21 @@ final class FeatLight {
                 -> !night(c.p) && c.l.canSeeSky(c.p.blockPosition())
                         && (c.hand(".*glass.*") || c.h.is(ItemTags.SWORDS)),
                 c -> {
+                    if (!ready(c.p, "glareFlash", 300)) return false;
                     var b = look(c.p, 24);
+                    for (Mob m : near(c.p, Mob.class, 28))
+                        if (m instanceof Enemy && m.blockPosition().closerThan(b, 4) && c.p.hasLineOfSight(m))
+                            fx(m, MobEffects.MOVEMENT_SLOWDOWN, 100);
                     line(c.p, c.p.getEyePosition(), b.getCenter());
                     c.l.sendParticles(ParticleTypes.FLASH, b.getX() + .5, b.getY() + 1, b.getZ() + .5, 1, 0, 0, 0, 0);
                     return true;
                 });
         act("shadow_clock", "Read your shadow in sunlight.",
-                c -> !night(c.p) && c.l.canSeeSky(c.p.blockPosition()), c -> c.say(hour(c.p)));
+                c -> !night(c.p) && c.l.canSeeSky(c.p.blockPosition()), c -> {
+                    int until = (int) Math.floorMod(12000L - clock(c.p), 24000L);
+                    return c.say(hour(c.p) + " · sunset in " + until / 1000 + " h "
+                            + (until % 1000 * 60 / 1000) + " min");
+                });
         act("shadow_puppet", "Cast a beast’s shadow on a wall. Name it on paper.",
                 c -> c.block && c.face.getAxis().isHorizontal(), c -> puppet(c));
         act("lantern_jaw", "Hold a lantern in your teeth or take it back.",
@@ -97,6 +107,10 @@ final class FeatLight {
                 });
         act("fire_reader", "Read the ashes of a fire.", c -> hearth(c.s) || c.at(".*(fire|furnace).*"), c -> ash(c));
         act("smoke_shaper", "Send a smoke ring from a fire. Crouch for puffs.", c -> hearth(c.s), c -> {
+            if (!ready(c.p, "smokeSignal", 200)) return false;
+            for (var friend : com.cybersicilian.exile_core.company.Fellows.partyNear(c.p, c.p.position(), 192))
+                if (friend != c.p) tellSelf(friend, label(c.p) + " · " + c.b.toShortString()
+                        + (c.p.isShiftKeyDown() ? " · Danger" : " · Camp"));
             for (int i = 0; i < 24; i++) {
                 double a = i * Math.PI / 12, r = c.p.isShiftKeyDown() ? .15 : 1;
                 c.l.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, c.b.getX() + .5 + r * Math.sin(a),
@@ -107,7 +121,16 @@ final class FeatLight {
         act("kindling_eye", "Inspect wood for moisture.",
                 c
                 -> c.block && (c.s.is(BlockTags.LOGS) || c.s.is(BlockTags.PLANKS)),
-                c -> c.say(Sky.wetFromSky(c.l, c.b.above()) || !c.s.getFluidState().isEmpty() ? "Wet" : "Dry"));
+                c -> {
+                    if (!Sky.wetFromSky(c.l, c.b.above()) && c.s.getFluidState().isEmpty()) return c.say("Dry");
+                    for (var b : BlockPos.withinManhattan(c.b, 8, 3, 8)) {
+                        if (!c.l.hasChunkAt(b)) continue;
+                        var s = c.l.getBlockState(b);
+                        if ((s.is(BlockTags.LOGS) || s.is(BlockTags.PLANKS)) && s.getFluidState().isEmpty()
+                                && !Sky.wetFromSky(c.l, b.above())) return guide(c.p, b.immutable());
+                    }
+                    return c.say("Wet");
+                });
         NeoForge.EVENT_BUS.addListener((LivingDropsEvent e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel l)
                     || near(e.getEntity(), ServerPlayer.class, 32).stream().noneMatch(p -> feat(p, "bone_reader")))
@@ -171,6 +194,9 @@ final class FeatLight {
             c.l.sendParticles(ParticleTypes.SQUID_INK, center.x + (c.face.getStepZ() * x), center.y + y,
                     center.z + (c.face.getStepX() * x), 1, 0, 0, 0, 0);
         }
+        for (Animal a : near(c.p, Animal.class, 16))
+            if (a.getType() == type.get() && wild(a) && !a.isLeashed())
+                a.getNavigation().moveTo(center.x, center.y, center.z, 1.2);
         return c.say(animal);
     }
     static void glow(ServerPlayer p, BlockPos b) {
@@ -196,6 +222,10 @@ final class FeatLight {
         var d = state(p);
         var l = p.serverLevel();
         var b = p.blockPosition();
+        if (feat(p, "comet_chaser") && !night(p) && l.canSeeSky(b) && p.isShiftKeyDown()
+                && ready(p, "skyFall", 100))
+            for (ItemEntity drop : near(p, ItemEntity.class, 32))
+                if (is(drop.getItem(), ".*(star|meteor|comet|astral).*")) glance(p, drop);
         if (feat(p, "star_born")) FeatSky.birth(p);
         boolean flies = feat(p, "firefly") && night(p);
         if (flies) CampWildlife.swarm(p);
@@ -209,9 +239,12 @@ final class FeatLight {
             BodyTemperature.warmFor(p, 60);
         if (p.tickCount % 40 != 0)
             return;
+        if (feat(p, "corpse_light") && p.isShiftKeyDown() && ready(p, "graveTrail", 100))
+            recent(l).stream().filter(site -> close(p, site.at, 48)).findFirst()
+                    .ifPresent(site -> guide(p, site.at));
         if (any(p, "ghost_sight", "corpse_light"))
             for (var site : recent(l))
-                if (close(p, site.at, 24)) {
+                if (close(p, site.at, feat(p, "corpse_light") ? 48 : 24)) {
                     var at = site.at;
                     l.sendParticles(p, feat(p, "ghost_sight") ? ParticleTypes.SOUL : ParticleTypes.SOUL_FIRE_FLAME,
                             true, at.getX() + .5, at.getY() + 1, at.getZ() + .5, 4, .2, .3, .2, .01);
@@ -237,11 +270,20 @@ final class FeatLight {
                 start(p,"omen",1200);
             }
         }
-        if (feat(p, "eclipse_eye") && eclipse(p))
-            for (Mob m : near(p, Mob.class, 20))
-                if (m instanceof Enemy || m.isInvisible())
-                    glance(p, m);
+        if (feat(p, "eclipse_eye")) {
+            boolean obscured = eclipse(p);
+            if (obscured || p.isShiftKeyDown())
+                for (Mob m : near(p, Mob.class, 20))
+                    if (m.isInvisible() || obscured && m instanceof Enemy) glance(p, m);
+        }
         if (feat(p, "rainbow_s_end")) {
+            if (active(p, "rainbowTrail") && close(p, pin(p, "rainbowEnd"), 4)) {
+                d.remove("rainbowTrail");
+                if (once(p, "rainbowPrize", 1)) {
+                    fx(p, MobEffects.LUCK, 24000);
+                    give(p, new ItemStack(Items.AMETHYST_SHARD));
+                }
+            }
             boolean rain = Sky.rainingNear(l, b);
             if (!rain && d.getBoolean("rainbow")) FeatSky.rainbow(p);
             d.putBoolean("rainbow", rain);

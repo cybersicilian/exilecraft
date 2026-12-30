@@ -102,7 +102,7 @@ final class Workshop {
                 if(!town(m) || !m.hasLineOfSight(p) || m.getLookAngle().dot(p.getEyePosition().subtract(m.getEyePosition()).normalize())<.4)continue;
                 int price=isKintsugi(out)?6:out.isDamageableItem()?3:1;
                 offers.put(p,new Bid(m.getUUID(),out.copyWithCount(1),p.level().getGameTime()+400,price));
-                tell(p,m,price+" copper for "+label(out)+"?  Alt + Use");
+                tell(p,m,com.cybersicilian.exile_core.purse.BeadText.format(price)+" for "+label(out)+"?  Alt + Use");
                 break;
             }
         }

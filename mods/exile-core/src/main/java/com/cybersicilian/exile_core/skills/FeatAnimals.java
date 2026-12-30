@@ -37,6 +37,10 @@ final class FeatAnimals {
         NeoForge.EVENT_BUS.addListener(FeatAnimals::touch);
         NeoForge.EVENT_BUS.addListener(FeatAnimals::drop);
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
+        act("milk_hand", "Call milk animals with an empty bucket.", c -> c.h.is(Items.BUCKET),
+                c -> gather(c.p, false));
+        act("shearer", "Call woolly sheep with shears.", c -> c.h.is(Items.SHEARS),
+                c -> gather(c.p, true));
         act("hive_ear", "Listen at a tree.",
                 c -> c.block && (c.s.is(BlockTags.LOGS) || c.s.getBlock() instanceof BeehiveBlock), c -> {
                     // Follow this trunk and its branches, never another tree across a gap.
@@ -89,6 +93,7 @@ final class FeatAnimals {
         act("panda_friend", "Ask a panda for some bamboo.",
                 c -> c.mob instanceof Panda && c.mob.getMainHandItem().is(Items.BAMBOO), c -> {
                     give(c.p, c.mob.getMainHandItem().split(1));
+                    fx(c.p, MobEffects.DIG_SPEED, 1200);
                     return true;
                 });
         act("llama_friend", "Ask a llama to follow or stay.", c -> c.mob instanceof Llama && owns(c.mob, c.p), c -> {
@@ -115,12 +120,15 @@ final class FeatAnimals {
             c.data.putInt(key, n);
             return c.say(n + " " + label(c.mob) + (old > n ? " · " + (old - n) + " missing" : ""));
         });
-        act("hoof_pick", "Inspect a mount’s hooves.",
-                c
-                -> c.mob instanceof AbstractHorse,
-                c
-                -> c.say(c.mob.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) || rough(c.mob) ? "Stone underfoot"
-                                                                                       : "Hooves clear"));
+        act("hoof_pick", "Tend a mount with an empty hand.",
+                c -> c.mob instanceof AbstractHorse && c.h.isEmpty() && FieldAnimals.ours(c.mob, c.p), c -> {
+                    if (c.mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN)) return c.say("Hooves clear");
+                    if (c.mob.getHealth() < c.mob.getMaxHealth() && ready(c.mob, "hoofCare", 1200)) {
+                        c.mob.heal(4);
+                        return true;
+                    }
+                    return c.say(rough(c.mob) ? "Stone underfoot" : "Hooves clear");
+                });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) -> {
             if (e.getEntity() instanceof Sniffer m && !m.level().isClientSide && active(m, "digHere")) {
                 BlockPos b = BlockPos.of(state(m).getLong("digAt"));
@@ -130,6 +138,20 @@ final class FeatAnimals {
                 }
             }
         });
+    }
+    static boolean gather(ServerPlayer p, boolean fleece) {
+        boolean found = false;
+        for (Animal a : near(p, Animal.class, 16)) {
+            if (a.isBaby() || a.isLeashed() || !FieldAnimals.ours(a, p)) continue;
+            if (fleece ? a instanceof Sheep sheep && !sheep.isSheared()
+                    : a instanceof Cow || a instanceof net.minecraft.world.entity.animal.goat.Goat) {
+                if (a.distanceTo(p) > 2) a.getNavigation().moveTo(p, 1.1);
+                else a.getNavigation().stop();
+                glance(p, a);
+                found = true;
+            }
+        }
+        return found;
     }
     static void pinForDig(Mob m, BlockPos b) {
         state(m).putLong("digAt", b.asLong());
@@ -215,8 +237,13 @@ final class FeatAnimals {
             }
             if (feat(p, "hoof_pick") && rough(h) && ready(p, "hoof", 100))
                 tellSelf(p, "Stone underfoot");
-            if (feat(p, "calm_seat"))
+            if (feat(p, "calm_seat")) {
                 h.setStanding(false);
+                if (h.isOnFire() && ready(h, "steadySeat", 600)) {
+                    h.clearFire();
+                    fx(h, MobEffects.FIRE_RESISTANCE, 100);
+                }
+            }
         }
         if (active(p, "tow") && state(p).hasUUID("shell")
                 && p.serverLevel().getEntity(state(p).getUUID("shell")) instanceof Turtle t) {
@@ -282,14 +309,25 @@ final class FeatAnimals {
                     give(p, m.getMainHandItem().split(1));
             }
             if (feat(p, "dog_friend") && m instanceof Wolf && p.serverLevel().isVillage(p.blockPosition())
-                    && m.getTarget() == null)
+                    && wild(m) && m.getTarget() == null) {
                 m.getNavigation().moveTo(p, 1);
-            if (feat(p, "armadillo_friend") && m instanceof Armadillo a && a.isScared())
-                a.rollOut();
+                for (Mob threat : list)
+                    if (threat instanceof Enemy && threat.getTarget() == p && threat.distanceTo(m) < 8)
+                        flee(threat, p);
+            }
+            if (feat(p, "armadillo_friend") && m instanceof Armadillo a) {
+                if (a.isScared()) a.rollOut();
+                if (p.isHolding(Items.BRUSH) && !a.isBaby()) {
+                    glance(p, a);
+                    a.getNavigation().moveTo(p, 1);
+                }
+            }
             if (feat(p, "axolotl_friend") && p.isInWater() && m instanceof Axolotl a) {
                 a.getNavigation().moveTo(p, 1);
-                if (p.isShiftKeyDown() && still(p))
+                if (p.isShiftKeyDown() && still(p) && a.distanceTo(p) <= 5) {
                     a.setPlayingDead(true);
+                    if (ready(p, "playDead", 600)) fx(p, MobEffects.REGENERATION, 160);
+                }
             }
             if (active(p, "scarecrow") && (FieldAnimals.bird(m) || m instanceof Rabbit))
                 flee(m, p);

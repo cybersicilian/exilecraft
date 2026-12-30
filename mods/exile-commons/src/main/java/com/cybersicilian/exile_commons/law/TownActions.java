@@ -45,20 +45,31 @@ final class TownActions implements FieldSociety.Town {
                 var elder=founder==null?null:p.serverLevel().getEntity(founder.id);
                 yield s.name+" · "+(player!=null?Characters.name(player):elder!=null?elder.getName().getString():"Founding families");
             }
-            case "wants" -> resident==null?"":resident.relationship(Characters.id(p))<0?"A favour":resident.purse<5?"Coin":"A drink";
+            case "wants" -> resident==null?"":resident.relationship(Characters.id(p))<0?"A favour":resident.purse<5?"Gem beads":"A drink";
             case "job" -> resident==null?"":resident.profession+" · "+(resident.employed()?"On shift":"Off duty");
             case "likes" -> {
                 var who=other(p,m);
                 yield who==null?"":p.serverLevel().getEntity(who.id).getName().getString()+" · "+who.likesKey();
             }
             case "town" -> s.name;
-            case "nextTown" -> {
+            case "standing" -> resident == null ? "" : Integer.toString(resident.relationship(Characters.id(p)));
+            case "nextTown", "neighbour" -> {
                 double best=Double.POSITIVE_INFINITY;
                 String name="";
                 for(var other:SettlementData.get(p.server).towns()){
                     if(other==town||!other.dimension.equals(town.dimension))continue;
                     double d=other.center.distSqr(town.center);
-                    if(d<best){best=d;name=other.settlement.name;}
+                    if (d >= best) continue;
+                    best = d;
+                    name = other.settlement.name;
+                    if (topic.equals("neighbour")) {
+                        int dx = other.center.getX() - town.center.getX();
+                        int dz = other.center.getZ() - town.center.getZ();
+                        var dest = other.settlement;
+                        name += " · " + Math.abs(dx) + (dx < 0 ? " W" : " E") + " · "
+                                + Math.abs(dz) + (dz < 0 ? " N" : " S") + " · "
+                                + dest.freeBeds + " free beds · " + dest.guards + " guards";
+                    }
                 }
                 yield name;
             }

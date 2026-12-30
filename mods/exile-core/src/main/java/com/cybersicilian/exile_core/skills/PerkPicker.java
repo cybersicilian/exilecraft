@@ -14,7 +14,7 @@ final class PerkPicker extends Screen {
     private final List<String> rows;
     private int page;
     private PerkPicker(List<String> rows) {
-        super(Component.literal("Perks and feats"));
+        super(Component.literal("Perks and Feats"));
         this.rows=rows;
     }
     private static final java.util.Map<String,net.minecraft.core.BlockPos> pins=new java.util.LinkedHashMap<>();
@@ -187,13 +187,13 @@ final class PerkPicker extends Screen {
         int y=(height-(last-first)*22-(pages>1?22:0))/2;
         int span=Math.min(width-34,218),left=(width-span+20)/2;
         for(int i=first;i<last;i++,y+=22) {
-            String[] fields=rows.get(i).split("\n",3);
+            String[] fields=rows.get(i).split("\n",4);
             String id=fields[0];
             String base=id.substring(id.indexOf('.')+1);
-            String name=base.replace("_s_","’s ").replace('_',' ');
-            name=Character.toUpperCase(name.charAt(0))+name.substring(1);
+            if (fields.length != 4) continue;
+            String name=fields[1];
             icons.add(new Icon(id.startsWith("feat.")?base:id,left-19,y+2));
-            String help=fields[1].isEmpty()?fields[2]:fields[1]+"\n"+fields[2];
+            String help=fields[2].isEmpty()?fields[3]:fields[2]+"\n"+fields[3];
             addRenderableWidget(Button.builder(Component.literal(name),b->{
                 onClose();
                 PacketDistributor.sendToServer(new PerkAction.Request(id));
@@ -201,13 +201,13 @@ final class PerkPicker extends Screen {
         }
         if(pages>1) {
             addRenderableWidget(Button.builder(Component.literal("‹"),b->turn(-1))
-                .bounds(width/2-54,y,26,20).tooltip(Tooltip.create(Component.literal("Previous page"))).build());
+                .bounds(width/2-54,y,26,20).tooltip(Tooltip.create(Component.literal("Previous Page"))).build());
             var number=Button.builder(Component.literal((page+1)+" / "+pages),b->{})
                 .bounds(width/2-26,y,52,20).build();
             number.active=false;
             addRenderableWidget(number);
             addRenderableWidget(Button.builder(Component.literal("›"),b->turn(1))
-                .bounds(width/2+28,y,26,20).tooltip(Tooltip.create(Component.literal("Next page"))).build());
+                .bounds(width/2+28,y,26,20).tooltip(Tooltip.create(Component.literal("Next Page"))).build());
         }
     }
 }

@@ -67,10 +67,10 @@
         {
           "id": "garbage_day",
           "name": "Garbage Day",
-          "text": "once a week, townsfolk bring their garbage to your landfill and leave a coin",
+          "text": "once a week, townsfolk bring their garbage to your landfill and leave a gem bead",
           "level": 25,
           "needs": "a landfill",
-          "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a coin."
+          "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a gem bead."
         },
         {
           "id": "stink_bomb",

@@ -22,7 +22,7 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 | Every attachment (Exile skills, background, feats, body ailments, the Ledger, Curios) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
 | Advancements (each sleeper's own file) | Scoreboard teams: a lock's team pass is the owner's account's team, but never for the account's other sleepers |
 | Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
-| Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
+| Town standing: every townsperson's feelings, bead accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
 | Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
 | Skill credit for what a character built, set or took (#1676): machines' builds and first runs, CC programs' authors, Create trains' builders, cook's tables, rod holders, workshop batches, cooking vessels, fish trap nets, the overclocked machine, a store's first take. A sleeper earns nothing until it wakes | |
 
@@ -272,9 +272,9 @@ traits!)". So:
 - **Racial traits are icons.** A species' verb and price (`species/<id>/verb`, `/price`) stand at the end of its row in
   the Species list and as icon rows under its name on the sheet; hovering one writes it out under the figure.
 - **The Traits page is one table** (`client/TraitTable`): a row per trait group, its boons left of the rule and its
-  flaws right of it, each as its icon; the name and what it does wait on hover. Above it the **trait points as coins**
-  (gold free, hollow spent on a boon, red past the budget) and each column's slots taken (Boons 1/2). The class grants appear on the sheet. Optional choices fade when both slots are occupied.
-- **The sheet's Traits block** shows the same coins, then every boon and flaw the sleeper will have: the background's
+  flaws right of it, each as its icon; the name and what it does wait on hover. Above it the **trait points as gems**
+  (filled when free, hollow when spent, crossed when over budget) and each column's slots taken (Boons 1/2). The class grants appear on the sheet. Optional choices fade when both slots are occupied.
+- **The sheet's Traits block** shows the same gems, then every boon and flaw the sleeper will have: the background's
   (marked), those taken (click to drop), and a dotted slot for each still free (click to turn to the Traits page).
 
 The groups are `exile/characters/trait_groups.json` (Body, Senses, Moving, Combat, Stealth, Beasts, Daily life), shared by
@@ -578,7 +578,7 @@ Characters made before the page have none.
 | Urchin | You grew up on the streets. | Pickpocketing and rummaging | two heels of bread |
 | Convict | You served time, and broke out of some of it. | Doing time and intimidation | a prison bowl |
 | Gentry | You were born to land and a title. | Hosting and tax evasion | four gold nuggets |
-| Busker | You played for coppers in squares and taverns. | Musicianship and carousing | a flute |
+| Busker | You played for garnet beads in squares and taverns. | Musicianship and carousing | a flute |
 | Temple novice | You kept a temple's books and buried its dead. | Reading and undertaking | two candles |
 | Archivist | You kept a library's records. | History and linguistics | a book |
 | Veteran | You fought a long campaign and led others in it. | Commanding and coaching | two bandages |
