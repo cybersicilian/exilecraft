@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 161.** The .9 control reproduced two active copies and free short uses. The .10 source charges the first active tick and allows one sigil. Run the short activation and duplicate GameTests with Neo Vitae 1.1.54 in the next combined check. The .9 omission trials remain private.
+
 **2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Pay local editors to carry verified news and fund work one road farther](docs/finance/implementation-3820.md). 171 Java groups, 65 Python checks and responsive Worker passed. Hosted writes blocked. Check linked towns and controls in #3838.
 
 **2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [pickaxe scan](docs/model-files.md#ghostly-pickaxe-model-scan) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.

@@ -70,6 +70,7 @@
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
+    "vitae.SigilUpkeepMixin",
     "botania.ManaItemHandlerBodyBarMixin",
     "botania.GaiaCairnMixin",
     "botania.FlowerFirstRunMixin",

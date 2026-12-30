@@ -5,9 +5,7 @@ import com.cybersicilian.exile.rules.spellcraft.Concentration.Sustained;
 import com.cybersicilian.exile_core.spellcraft.Concentrating;
 import com.breakinblocks.neovitae.common.item.IActivatable;
 import com.breakinblocks.neovitae.common.item.sigil.ISigil;
-import java.util.LinkedHashSet;
 import java.util.Optional;
-import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,8 +15,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Neo Vitae's switched-on sigils are sustained spells under concentration (docs/progression/spellcraft.md, Casting
- * feel): switch a second one on and the first switches off. Neo Vitae has no toggle event, so the carried sigils are
- * looked over twice a second; a sigil found on that wasn't the one held is the newest. Loaded only with Neo Vitae.
+ * feel): switch a second one on and the first switches off. The use hook selects the activated stack immediately.
+ * Reconcile restored and transferred stacks twice a second. Loaded only with Neo Vitae.
  */
 public final class SigilConcentration {
     private SigilConcentration() {}
@@ -32,23 +30,40 @@ public final class SigilConcentration {
         });
     }
 
-    /** Settles concentration with the sigils {@code p} has switched on. */
-    public static void look(ServerPlayer p) {
-        Set<Sustained> on = switchedOn(p.getInventory());
-        Optional<Sustained> held = Concentrating.held(p);
-        held.filter(h -> h.kind() == Kind.SIGIL && !on.contains(h)).ifPresent(h -> Concentrating.drop(p, h));
-        for (Sustained s : on) {
-            if (!Concentrating.held(p).map(s::equals).orElse(false)) Concentrating.begin(p, s);
-        }
+    /** A manual toggle identifies the exact stack, even among two copies of one sigil. */
+    public static void toggled(ServerPlayer p, ItemStack stack) {
+        if (active(stack)) select(p, stack);
+        else look(p);
     }
 
-    private static Set<Sustained> switchedOn(Inventory inv) {
-        Set<Sustained> out = new LinkedHashSet<>();
+    /** Resolve one winner before ending anything. A later slot must never restart a sigil just switched off. */
+    public static void look(ServerPlayer p) {
+        Inventory inv = p.getInventory();
+        Optional<Sustained> held = Concentrating.held(p).filter(h -> h.kind() == Kind.SIGIL);
+        ItemStack winner = ItemStack.EMPTY;
+        boolean multiple = false;
         for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack st = inv.getItem(i);
-            if (isSigil(st) && st.getItem() instanceof IActivatable a && a.getActivated(st)) out.add(sigil(st));
+            ItemStack stack = inv.getItem(i);
+            if (!active(stack)) continue;
+            if (!winner.isEmpty()) multiple = true;
+            if (winner.isEmpty() || held.isPresent() && !held.get().equals(sigil(stack))) winner = stack;
         }
-        return out;
+        if (winner.isEmpty()) held.ifPresent(h -> Concentrating.drop(p, h));
+        else if (multiple || held.isEmpty() || !held.get().equals(sigil(winner))) select(p, winner);
+    }
+
+    private static boolean active(ItemStack stack) {
+        return isSigil(stack) && stack.getItem() instanceof IActivatable a && a.getActivated(stack);
+    }
+
+    private static void select(ServerPlayer p, ItemStack winner) {
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack other = inv.getItem(i);
+            if (other != winner && active(other)) ((IActivatable) other.getItem()).setActivatedState(other, false);
+        }
+        Sustained next = sigil(winner);
+        if (Concentrating.held(p).filter(next::equals).isEmpty()) Concentrating.begin(p, next);
     }
 
     private static boolean isSigil(ItemStack st) { return st.getItem() instanceof ISigil; }
