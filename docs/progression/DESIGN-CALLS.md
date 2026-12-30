@@ -8281,7 +8281,7 @@ Check a historical room and the palace portrait, a sample of delve plots and occ
 
 ### Nightly .10 City (#3834)
 
-[Full scope and acceptance](https://github.com/cybersicilian/exilecraft/issues/3834). Keep this out of the .9 cut. Include the contents of `pack/tools/nightly-10/house-of-boul` as a server data pack in the .10 candidate. Its `exile_legends:house/city.json` marker selects the new arrival. Without the marker, the arch opens on the old archive. The overlay is staged only. Verify actual inclusion separately.
+[Full scope and acceptance](https://github.com/cybersicilian/exilecraft/issues/3834). For Nightly .10, the standard data pack sync picks up `datapacks/house-of-boul`. Its `exile_legends:house/city.json` marker selects the new arrival. Without the marker, the arch opens on the old archive. Check the loaded server resources on new and existing worlds before release.
 
 The balcony faces north over a new plot centred on (0, 64, -512). Walk up to the west register to reach the old archive. The east register there leads back. The arch behind the balcony and the original inner arch both lead home. No existing journey is repointed. The circle links seven ward registers. Each opens its local assignment when the Diary reaches it. The archive remains a shortcut. The last Exchange sign opens a separate warehouse. Its rear counter returns to the Exchange. The original shop door still owns its roll, ban, inventory, private function and return. No shop back door.
 
