@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.crafting.rules.FittedRecipes.*;
 
 import com.cybersicilian.exile_core.crafting.rules.WorkshopRecipes.Batch;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 /** Keep the value of a cut piece when another station accepts it for dressing or salvage. */
@@ -24,17 +25,39 @@ final class Recovery {
         // Create and its add-ons put full blocks, stairs and walls in the same item tag.
         // Two blocks and two slabs make four stairs. Valuing a stair as a block creates stock.
         return material.startsWith("#") && material.contains(":stone_types/")
-                || material.equals("#garnished:amber_remnant_blocks");
+                || material.equals("#garnished:amber_remnant_blocks")
+                || material.equals("#dndecor:dark_metal_decor");
+    }
+
+    private static String profile(JsonElement input) {
+        // Some providers put even a single material in an alternatives array.
+        return input instanceof JsonArray choices && choices.size() == 1 ? id(choices.get(0)) : id(input);
+    }
+
+    private static long pieces(Batch b, String suffix) {
+        return b.parts.stream().filter(p -> profile(p).endsWith(suffix)).count();
+    }
+
+    private static boolean limit(Batch b, int count) {
+        if (b.count <= count) return false;
+        b.hand = b.source.deepCopy();
+        b.hand.getAsJsonObject("result").addProperty("count", count);
+        return true;
     }
 
     static boolean cut(Batch b) {
+        // A powered saw splits each roof block into two salvageable slabs. Two planks
+        // and two slabs pay for three whole blocks, regardless of the wood species.
+        if (b.shaped && b.out.endsWith("_shingles") && b.shape(2, 4)
+                && pieces(b, "_slab") == 2 && pieces(b, "_planks") == 2) return limit(b, 3);
+        // One slab, post and peg per length. Some rails are salvageable as fences
+        // for six chips each. The full-plank and balcony layouts keep four lengths.
+        if (b.shaped && (b.out.endsWith("_railing") || b.out.endsWith("_banister"))
+                && b.shape(3, 6) && b.has(PEG) && b.has("minecraft:stick")
+                && pieces(b, "_slab") == 2) return limit(b, 2);
         // A recovered button can return one plank at a cutting board or up to eight chips.
         if (!b.shaped && !b.stone && b.out.endsWith("_button") && b.shape(1, 1)
-                && b.material(0).endsWith("_planks") && b.count > 1) {
-            b.hand = b.source.deepCopy();
-            b.hand.getAsJsonObject("result").addProperty("count", 1);
-            return true;
-        }
+                && b.material(0).endsWith("_planks")) return limit(b, 1);
         if (b.stone && mixedStone(b.material(0))) {
             // A stone-type tag includes all the profiles. A slab can change finish at 1:1,
             // but a half block must never become a whole block. Keep all full-block finishes.

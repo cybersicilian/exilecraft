@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "rocketnautics:lunar_shattered_regolith"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "rocketnautics:lunar_loose_regolith"
+    },
+    {
+      "chance": 0.1,
+      "id": "rocketnautics:lunar_rock_smooth"
+    },
+    {
+      "chance": 0.1,
+      "id": "rocketnautics:lunar_rock_spiky"
+    },
+    {
+      "chance": 0.1,
+      "id": "rocketnautics:lunar_rock_tall"
+    },
+    {
+      "chance": 0.1,
+      "id": "rocketnautics:lunar_loose_regolith"
+    }
+  ],
+  "type": "create:crushing"
+}
