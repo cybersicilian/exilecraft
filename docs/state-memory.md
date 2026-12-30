@@ -265,6 +265,8 @@ considering integration. This candidate is outside the .9 cut.
 
 ### Standalone Textures and Atlas Headroom
 
+See the [generated sprite replay](#generated-sprites-and-atlas-rows) for the revised Compact estimate. The table below omits the dynamic cache.
+
 **Keep the combined trial private.** On the .9 files, test the three
 filters together and repeat with [row trimming](atlas-rows.md). In
 Compact the smaller padded atlas has less than 2 MiB of spare space
@@ -338,6 +340,75 @@ For #3750 check generated models, HUD overlays, particles, item icons,
 first and third person rendering, lights and shaders through reload
 and rejoin. Compare process footprint, first draw and frame times on
 matched routes. No process or FPS improvement has been measured here.
+
+### Generated Sprites and Atlas Rows
+
+**Use this estimate for Compact in place of the earlier 168 MiB estimate.**
+With the generated sprites included, the 99 exclusions alone no longer
+shrink the padded Compact atlas. Test them with row trimming in Compact.
+In Standard the exclusions still halve the padded allocation. Trimming
+adds only 21.31 MiB of savings there and changes texture coordinates.
+
+| Modeled RGBA8 MiB | Original | Trim only | Skip 99 only | Skip 99 and trim |
+|---|---:|---:|---:|---:|
+| Compact, mip 2 | 336 | 325.50 | 336 | 199.50 |
+| Compact, mip 4 | 341 | 330.34 | 341 | 202.47 |
+| Standard, mip 4 | 1,364 | 895.13 | 682 | 660.69 |
+
+The .9 Lens control cache added 12,679 frame IDs to the previous table.
+The installed .8 cache had the same additional IDs and header layouts,
+with different file hashes. In each cache the scan checked 125,274
+generated model files and 11,882 block-state files for the 99 excluded
+names. It found no direct JSON values referencing them. Runtime references
+remain possible. The replay uses the .9 cache pixels and the .9 release
+pack lists. It also includes 21 new sprites and 445 replacements from
+built-in packs. NeoForge resolved all 82 animation size sentinels.
+Compact's existing override budget changed 1,819 frame sizes compared
+with Standard. The modeled new frames occupied 18.75 and 63.37 MiB
+respectively before mipmaps.
+
+Neither cache capture itself would enable the private 99-image filter.
+Lens changed pack order, added its own mod and omitted Fluid & Foolish.
+The installed .8 log included Exilecraft Icons. Keep the two original
+.9 pack order checks. Treat the combined table as a projection for those
+lists. Check actual loaded packs before comparing runs.
+
+ModernFix placed 106,295 tiles including the missing sprite, or 106,196
+after exclusions. With both options on, Compact used 8,192 × 4,864 and
+Standard used 16,384 × 7,936. All 11,474,514 queries across the Fabric,
+AE2 and GuideME finders matched. Sodium's corrected default terrain
+calculation kept all 2,549,892 tested vertical endpoints inside. These
+checks cover complete sprite edges at eight subtexel bits. Check fractional
+UVs, alternate shaders, moving edges and foliage in game. A reload can
+keep a larger allocation because SpriteLoader uses the previous dimensions
+as minimums. Start comparisons in fresh processes.
+
+#### Releasing Generated Mip Images
+
+The separate `work/generated9/generated.patch` uses the existing
+[static sprite lifetime](static-sprite-memory.md#change-in-8) for
+Every Compat block and item images from `moonlight:merged_pack`.
+It preserves the override budget, base image and GPU mip levels. Only
+a successful synchronous upload can release the secondary CPU images.
+The private opt-in is `exilecraft.experiment.generatedMips`. Standard
+also needs `exilecraft.experiment.shared`. No .10 defaults changed.
+
+| Mode | Eligible static sprites | Secondary pixels released |
+|---|---:|---:|
+| Compact, mip 2 | 11,859 | 5.43 MiB |
+| Compact, mip 4 | 11,859 | 5.77 MiB |
+| Standard, mip 4 | 11,859 | 20.59 MiB |
+
+Java 21 used the .9 sprite loader and Sodium mip hooks with the recorded
+pack ID supplied by the test. Stock, disabled and enabled runs matched
+on frame dimensions and the digest of all decoded mip pixels. The replay
+simulated upload completion, checked that released buffers were closed,
+compared every regenerated level pixel by pixel and kept the rebuilt
+chain on subsequent use. It also checked 64 switch combinations, queued
+uploads, animations, user packs and custom constructors. The source ID,
+real upload, lazy model readers, repeat uploads, frame times, physical
+memory and Windows remain open under #3709 and #3750. Keep native image
+bytes separate from graphics estimates and process measurements.
 
 ### CelesTech Machine Glow Masks
 
