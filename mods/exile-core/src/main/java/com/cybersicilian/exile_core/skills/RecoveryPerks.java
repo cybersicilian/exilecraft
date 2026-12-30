@@ -63,7 +63,13 @@ public final class RecoveryPerks {
         boolean slow = p.tickCount % 100 == 0;
         if (slow && hurt && p.isPassenger() && nearFire(p) && ExileSkills.has(p, FEET_UP)) ExileBody.knit(p, SLOW_KNIT);
         if (slow && hurt && coldHere(p) && ExileSkills.has(p, WARM_BLOOD)) ExileBody.knit(p, SLOW_KNIT);
-        if (hurtLeg(p) && p.onGround() && p.walkDist - d.getFloat("walked") > 1 && ExileSkills.has(p, WALK_IT_OFF)) ExileBody.knit(p, WALK_KNIT);
+        if (p.onGround() && !p.isPassenger() && d.contains("walked") && p.walkDist - d.getFloat("walked") > 1
+                && hurtLeg(p) && ExileSkills.has(p, WALK_IT_OFF)) {
+            var body = ExileBody.health(p);
+            BodyPart leg = body.fraction(BodyPart.LEFT_LEG) <= body.fraction(BodyPart.RIGHT_LEG)
+                    ? BodyPart.LEFT_LEG : BodyPart.RIGHT_LEG;
+            ExileBody.knit(p, leg, WALK_KNIT);
+        }
         d.putFloat("walked", p.walkDist);
         if (StillnessPerks.stillTicks(p) >= 20 && ExileSkills.has(p, SCAB_OVER)) scab(p);
         if (d.getBoolean("fought") && !hurt) {

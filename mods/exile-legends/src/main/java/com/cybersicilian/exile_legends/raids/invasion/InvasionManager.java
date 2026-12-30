@@ -105,7 +105,7 @@ public final class InvasionManager {
                 ServerLevel level = RaidManager.level(server, town.get().dimension);
                 if (level != null) InvasionSpawner.shoreLights(level, town.get().center, watchers(level, town.get().center));
             }
-        } else if (RaidData.get(server).active == null && !first(server, data, day) && night && data.lastRollDay != day) {
+        } else if (!RaidData.get(server).busy() && !first(server, data, day) && night && data.lastRollDay != day) {
             data.lastRollDay = day;
             data.setDirty();
             roll(server, data, day);
@@ -226,7 +226,7 @@ public final class InvasionManager {
      */
     public static boolean heraldNow(MinecraftServer server, String id, java.util.function.Predicate<SettlementData.Town> also) {
         InvasionData data = InvasionData.get(server);
-        if (data.herald != null || data.active != null || RaidData.get(server).active != null) return false;
+        if (data.herald != null || data.active != null || RaidData.get(server).busy()) return false;
         Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(id);
         if (def.isEmpty() || !unlocked(server, def.get())) return false;
         List<SettlementData.Town> fit = eligibleTowns(server, def.get()).stream().filter(also).toList();
@@ -302,7 +302,7 @@ public final class InvasionManager {
     public static Optional<Component> begin(MinecraftServer server, InvasionData data, InvasionDefinition def,
                                             SettlementData.Town town, long day, double angle, List<RaidRole> named) {
         if (data.active != null) return Optional.of(Component.translatable("commands.exile_legends.invasion.busy"));
-        if (RaidData.get(server).active != null) {
+        if (RaidData.get(server).busy()) {
             return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
         }
         ServerLevel level = RaidManager.level(server, town.dimension);

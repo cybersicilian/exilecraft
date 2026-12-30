@@ -2,6 +2,10 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.Iterator;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,6 +41,37 @@ public final class FireworkPerks {
 
     private FireworkPerks() {}
 
+    private static final String HEIGHT = "exile_burst_height", ARTIST = "exile_pyrotechnician";
+    public static final String TARGET = "exile_burst_y";
+
+    @FunctionalInterface public interface Audience {
+        void watch(FireworkRocketEntity rocket, ServerPlayer artist, boolean finale);
+    }
+    private static Audience audience = (r, p, last) -> {};
+    public static void audience(Audience listener) { audience = listener; }
+
+    static int setHeight(ItemStack stack, float pitch) {
+        int blocks = Math.clamp(1 + Math.round((90 - pitch) * 63 / 180), 1, 64);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(HEIGHT, blocks));
+        return blocks;
+    }
+
+    static int height(ItemStack stack) {
+        return Math.clamp(stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(HEIGHT), 0, 64);
+    }
+
+    /** Only real bursts count. A saved rocket retains the identity of the character who launched it. */
+    public static void burst(FireworkRocketEntity rocket) {
+        if (rocket.isRemoved() || rocket.level().isClientSide()) return;
+        var data = rocket.getPersistentData();
+        if (!data.hasUUID(ARTIST)) return;
+        var p = launcher(rocket);
+        if (p == null || !Characters.is(p,data.getUUID(ARTIST)) || p.level() != rocket.level()) return;
+        data.remove(ARTIST);
+        boolean finale = TrickPerks.finale(p, rocket);
+        if (finale || ExileSkills.has(p, OddJobsWaveThreePerks.CROWD_PLEASER)) audience.watch(rocket, p, finale);
+    }
+
     public static void init() {
         NeoForge.EVENT_BUS.addListener(FireworkPerks::onJoin);
         NeoForge.EVENT_BUS.addListener(FireworkPerks::onLeave);
@@ -50,9 +85,19 @@ public final class FireworkPerks {
     /** Homing Rocket: pick the mark as the rocket leaves the crossbow. */
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof FireworkRocketEntity rocket)
-                || !rocket.isShotAtAngle()) return;
+                ) return;
         ServerPlayer p = launcher(rocket);
-        if (p == null || !ExileSkills.has(p, HOMING)) return;
+        if (p == null) return;
+        if (!rocket.isShotAtAngle()) {
+            if (p.isFallFlying()) return;
+            if (ExileSkills.has(p, OddJobsWaveThreePerks.CROWD_PLEASER) || ExileSkills.has(p, TrickPerks.FINALE))
+                rocket.getPersistentData().putUUID(ARTIST, Characters.id(p));
+            int blocks = height(rocket.getItem());
+            if (blocks > 0 && ExileSkills.has(p, OddJobsWaveThreePerks.FUSE_TIMING))
+                rocket.getPersistentData().putDouble(TARGET, rocket.getY() + blocks);
+            return;
+        }
+        if (!ExileSkills.has(p, HOMING)) return;
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         LivingEntity best = null;
         double bestDot = AIM_DOT;

@@ -134,6 +134,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(0, new TownCall(this));
         showing = new Showing(this);
         goalSelector.addGoal(1, showing);
         watch = new com.cybersicilian.exile_commons.law.watch.GuardWatch(this);

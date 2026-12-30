@@ -32,6 +32,8 @@ public final class NightWatch {
     static final int DROP = 4;
     /** How far out the drop is looked for. */
     static final int EDGE = 2;
+    /** One minute of server time, independent of changes to daylight. */
+    public static final int WARNING = 1200;
     /** How far from a raid's muster a watcher sees it start: twice the muster's distance out from a town's centre. */
     static final int SPOT = 96;
 
@@ -39,6 +41,7 @@ public final class NightWatch {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(NightWatch::onTick);
+        WatchDuty.init();
         // Core asks whether a town stands near a place (Bushcraft's wild camp, #3015): a town's ground is a circle round its centre
         ExileServices.installTownsNear((level, at, blocks) ->
                 SettlementData.get(level.getServer()).nearest(level, at, SettlementData.TOWN_RADIUS + blocks).isPresent());
@@ -129,6 +132,28 @@ public final class NightWatch {
         return seen;
     }
 
+    /** Resolve the first sighting before a leader leaves camp. Any simultaneous lookout can sound the alarm. */
+    public static boolean forewarn(ServerLevel level, SettlementData.Town town, BlockPos muster) {
+        boolean wake = false, warn = false;
+        for (var p : level.players()) {
+            if (!p.isAlive() || !NicheActs.real(p) || !watching(p) || !WatchDuty.inTown(p, town.settlement.id)) continue;
+            warn |= com.cybersicilian.exile_core.skills.ExileSkills.has(p,
+                    com.cybersicilian.exile_core.skills.OddJobsWaveTenPerks.NEVER_SURPRISED);
+            wake |= p.blockPosition().distSqr(muster) <= SPOT * SPOT && com.cybersicilian.exile_core.skills.ExileSkills.has(p,
+                    com.cybersicilian.exile_core.skills.OddJobsWaveTenPerks.WAKE_THE_TOWN);
+        }
+        if (!wake && !warn) return false;
+        if (wake) TownCall.call(level, town, true, level.getGameTime() + WARNING);
+        com.cybersicilian.exile_core.skills.Naps.warning(level, town.center);
+        for (var p : level.players()) {
+            if (!WatchDuty.inTown(p, town.settlement.id)) continue;
+            com.cybersicilian.exile_core.cue.Cue.mark(p, muster);
+            p.playNotifySound(net.minecraft.sounds.SoundEvents.RAID_HORN.value(), net.minecraft.sounds.SoundSource.HOSTILE, 1, 1);
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Raid in 60s · " + muster.toShortString()), true);
+        }
+        return true;
+    }
+
     /** Whether {@code p} stands watch now: a town's lookout, at night, on their feet. */
     static boolean watching(ServerPlayer p) {
         if (!p.onGround() || p.isSleeping() || p.isSpectator() || p.isPassenger()) return false;
@@ -142,7 +167,7 @@ public final class NightWatch {
     static boolean overDrop(ServerLevel level, BlockPos at) {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             BlockPos out = at.relative(d, EDGE);
-            if (level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, out.getX(), out.getZ()) <= at.getY() - DROP) return true;
+            if (level.hasChunkAt(out) && level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, out.getX(), out.getZ()) <= at.getY() - DROP) return true;
         }
         return false;
     }

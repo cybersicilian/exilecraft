@@ -68,7 +68,7 @@ import org.joml.Vector3f;
  *   <li><b>Rustling — Horse Thief &amp; Long Rope</b> ({@code rustling.horse_thief}, {@code rustling.long_rope}):
  *       yank a hostile rider off their mount and ride away; sneak-leash up to 5 nearby animals at once.</li>
  *   <li><b>Pyrotechnics — Fuse Timing &amp; Crowd Pleaser</b> ({@code pyrotechnics.fuse_timing},
- *       {@code pyrotechnics.crowd_pleaser}): sneak-use a firework rocket to dial its flight duration (1–3); launching
+ *       {@code pyrotechnics.crowd_pleaser}): sneak-use a firework rocket to set its burst height by pitch; launching
  *       rockets delights nearby townsfolk.</li>
  *   <li><b>Vandalism — Tag &amp; Demolition Derby</b> ({@code vandalism.tag}, {@code vandalism.demolition_derby}):
  *       sneak-use any dye on a wall to paint a team waypoint mark; riding fast smashes fences and panes ahead.</li>
@@ -187,32 +187,21 @@ public final class OddJobsWaveThreePerks {
             return;
         }
 
-        // 3. Crowd Pleaser: launching a firework rocket near villagers delights them
-        if (held.is(Items.FIREWORK_ROCKET) && !p.isSecondaryUseActive() && ExileSkills.has(p, CROWD_PLEASER)) {
-            List<AbstractVillager> crowd = level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(20.0));
-            if (!crowd.isEmpty()) {
-                for (AbstractVillager v : crowd) {
-                    v.heal(4.0F);
-                    level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 1.8, v.getZ(), 3, 0.3, 0.2, 0.3, 0.0);
-                }
-                ExileXp.awardFirst(p, Skill.named("pyrotechnics"), 4.0, "crowd:" + crowd.size());
-            }
-        }
     }
 
-    /** Acquired Taste (sneak-lick mob drop) and Fuse Timing (sneak-cycle firework flight duration 1..3). */
+    /** Acquired Taste (sneak-lick mob drop) and Fuse Timing (set burst height). */
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
         ItemStack held = e.getItemStack();
 
-        // 1. Fuse Timing: dial firework rocket flight duration 1 -> 2 -> 3 -> 1
+        // 1. Fuse Timing: choose height with pitch
         if (held.is(Items.FIREWORK_ROCKET) && ExileSkills.has(p, FUSE_TIMING)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            int next = cycleFuse(held);
-            Cue.glance(p, p.blockPosition(), Cue.Gauge.TIME, next / 3.0);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.6F, 0.9F + next * 0.2F);
+            int height = FireworkPerks.setHeight(held, p.getXRot());
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Burst · " + height + " blocks"), true);
+            Cue.glance(p, p.blockPosition(), Cue.Gauge.TIME, height / 64.0);
             return;
         }
 
@@ -226,15 +215,6 @@ public final class OddJobsWaveThreePerks {
             Cue.done(p.serverLevel(), p.blockPosition());
             ExileXp.awardFirst(p, Skill.named("licking"), 4.0, "taste:" + mob);
         }
-    }
-
-    /** Cycles {@code rocket}'s flight duration 1 -> 2 -> 3 -> 1 and returns the new duration. */
-    public static int cycleFuse(ItemStack rocket) {
-        Fireworks cur = rocket.get(DataComponents.FIREWORKS);
-        int flight = cur == null ? 1 : cur.flightDuration();
-        int next = (flight % 3) + 1;
-        rocket.set(DataComponents.FIREWORKS, new Fireworks(next, cur == null ? List.of() : cur.explosions()));
-        return next;
     }
 
     /** Horse Thief (pull hostile off mount) and Long Rope (sneak-lead up to 5 nearby animals). */

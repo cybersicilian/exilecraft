@@ -258,7 +258,7 @@ public final class ShopFronts {
     }
 
     /** Somewhere to stand: something underfoot, and nothing in the way of feet or head. */
-    private static boolean walkable(ServerLevel level, BlockPos p) {
+    static boolean walkable(ServerLevel level, BlockPos p) {
         if (!level.isLoaded(p)) return false;
         BlockPos under = p.below(), head = p.above();
         return !level.getBlockState(under).getCollisionShape(level, under).isEmpty()

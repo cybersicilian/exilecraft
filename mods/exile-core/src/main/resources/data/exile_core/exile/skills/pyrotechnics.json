@@ -70,7 +70,7 @@
           "text": "townsfolk who watch your show like you more",
           "level": 15,
           "needs": "fireworks and townsfolk watching",
-          "how": "Launch fireworks in view of townsfolk; those who watch your show like you more."
+          "how": "Launch a firework where awake residents can see it burst to earn their regard."
         },
         {
           "id": "scatter",
@@ -86,7 +86,7 @@
           "text": "choose exactly how high a rocket bursts",
           "level": 40,
           "needs": "a firework rocket",
-          "how": "Choose exactly how high a rocket bursts."
+          "how": "Crouch-use a rocket in the air. Aim down for 1 block or up for 64. Launch from the ground."
         },
         {
           "id": "homing_rocket",
@@ -102,7 +102,7 @@
           "text": "a show of thirty rockets at night calls every townsfolk outside, and hostiles flee the light",
           "level": 90,
           "needs": "thirty rockets and night",
-          "how": "Launch a show of thirty rockets at night to call every townsfolk outside; hostiles flee the light."
+          "how": "Burst thirty rockets near town within a minute at night to draw residents out and scatter hostiles."
         }
       ]
     }

@@ -68,7 +68,9 @@ public final class TrickPerks {
     private record Lead(ServerPlayer by, long until) {}
     private static final Map<Animal, Lead> LED_BY = new WeakHashMap<>();
     /** Finale: each player's rocket times in the last minute. */
-    private static final Map<UUID, Deque<Long>> SHOWS = new ConcurrentHashMap<>();
+    private record Show(UUID character, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> level,
+                        BlockPos origin, Deque<Long> times) {}
+    private static final Map<ServerPlayer, Show> SHOWS = new java.util.WeakHashMap<>();
 
     private TrickPerks() {}
 
@@ -77,7 +79,7 @@ public final class TrickPerks {
         NeoForge.EVENT_BUS.addListener(TrickPerks::onServerTick);
         NeoForge.EVENT_BUS.addListener(TrickPerks::onUseItem);
         NeoForge.EVENT_BUS.addListener(TrickPerks::onImpact);
-        NeoForge.EVENT_BUS.addListener(TrickPerks::onJoin);
+
         NeoForge.EVENT_BUS.addListener(TrickPerks::onUseBlock);
     }
 
@@ -144,25 +146,31 @@ public final class TrickPerks {
         s.level().addFreshEntity(back);
     }
 
-    /** Finale: counts each rocket a player sets off. */
-    private static void onJoin(EntityJoinLevelEvent e) {
-        if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof FireworkRocketEntity rocket)
-                || !(rocket.getOwner() instanceof ServerPlayer p) || p.isFallFlying() || !LocalSky.isNightAt(p.level(), p.blockPosition()) || !NicheActs.real(p)
-                || !ExileSkills.has(p, FINALE)) return;
+    /** Count a single local show for this character, excluding boosts, bolts and unloaded rockets. */
+    static boolean finale(ServerPlayer p, FireworkRocketEntity rocket) {
+        if (!LocalSky.isNightAt(p.level(), rocket.blockPosition()) || !ExileSkills.has(p, FINALE)) return false;
         long now = p.level().getGameTime();
-        Deque<Long> show = SHOWS.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+        var who = com.cybersicilian.exile_core.character.Characters.id(p);
+        var last = SHOWS.get(p);
+        if (last == null || !who.equals(last.character) || last.level != p.level().dimension()
+                || !last.origin.closerThan(p.blockPosition(), FLEE)) {
+            last = new Show(who,p.level().dimension(),p.blockPosition(),new ArrayDeque<>());
+            SHOWS.put(p,last);
+        }
+        var show = last.times;
         show.addLast(now);
         while (!show.isEmpty() && now - show.peekFirst() > SHOW) show.removeFirst();
-        if (show.size() < ROCKETS) return;
+        if (show.size() < ROCKETS) return false;
         show.clear();
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(FLEE),
                 m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES))) {
             m.setTarget(null);
             if (m instanceof PathfinderMob runner) {
-                Vec3 away = DefaultRandomPos.getPosAway(runner, 24, 7, p.position());
+                Vec3 away = DefaultRandomPos.getPosAway(runner, 24, 7, rocket.position());
                 if (away != null) m.getNavigation().moveTo(away.x, away.y, away.z, 1.4);
             }
         }
+        return true;
     }
 
     private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {

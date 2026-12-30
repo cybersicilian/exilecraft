@@ -60,14 +60,13 @@ public final class BruntPerks {
 
     /** Pass It On. */
     private static void onHit(LivingDamageEvent.Post e) {
-        if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
+        if (e.getNewDamage() <= 0 || !(e.getSource().getEntity() instanceof ServerPlayer p)
+                || e.getEntity() == p || p.isAlliedTo(e.getEntity()) || !NicheActs.real(p)) return;
         MobEffectInstance wither = p.getEffect(MobEffects.WITHER);
         if (wither == null || !ExileSkills.has(p, PASS_IT_ON)) return;
         LivingEntity foe = e.getEntity();
-        p.removeEffect(MobEffects.WITHER);
-        if (!foe.getType().is(Tags.EntityTypes.BOSSES)) {
-            foe.addEffect(new MobEffectInstance(MobEffects.WITHER, wither.getDuration(), wither.getAmplifier()), p);
-        }
+        if (foe.isAlive() && !foe.getType().is(Tags.EntityTypes.BOSSES)
+                && foe.addEffect(new MobEffectInstance(wither), p)) p.removeEffect(MobEffects.WITHER);
     }
 
     /** Ride Down: twice a second. */

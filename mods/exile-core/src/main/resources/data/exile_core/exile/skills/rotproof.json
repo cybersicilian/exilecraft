@@ -46,7 +46,7 @@
           "text": "rub salt in and withering cannot spread to another limb",
           "level": 5,
           "needs": "salt",
-          "how": "Alt + Use · Stop withering before it spreads."
+          "how": "Alt + Use · Keep the Wither on its current limb."
         },
         {
           "id": "bind_it",
@@ -54,7 +54,7 @@
           "text": "bind a withered limb in cloth and it keeps its use",
           "level": 10,
           "needs": "cloth",
-          "how": "Alt + Use · Bind your worst limb during withering."
+          "how": "Alt + Use · Wrap a withered limb to keep it usable."
         },
         {
           "id": "bleed_it_out",
@@ -93,7 +93,7 @@
           "text": "your next hit gives your withering to the foe",
           "level": 65,
           "needs": "",
-          "how": "Hit a foe while withered to give your withering to it."
+          "how": "Hit a foe while withering. If the foe takes your Wither, you lose it."
         },
         {
           "id": "already_dead",

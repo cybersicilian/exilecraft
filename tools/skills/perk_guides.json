@@ -3356,15 +3356,15 @@
  },
  "pyrotechnics.crowd_pleaser": {
   "needs": "fireworks and townsfolk watching",
-  "how": "Launch fireworks in view of townsfolk; those who watch your show like you more."
+  "how": "Launch a firework where awake residents can see it burst to earn their regard."
  },
  "pyrotechnics.finale": {
   "needs": "thirty rockets and night",
-  "how": "Launch a show of thirty rockets at night to call every townsfolk outside; hostiles flee the light."
+  "how": "Burst thirty rockets near town within a minute at night to draw residents out and scatter hostiles."
  },
  "pyrotechnics.fuse_timing": {
   "needs": "a firework rocket",
-  "how": "Choose exactly how high a rocket bursts."
+  "how": "Crouch-use a rocket in the air. Aim down for 1 block or up for 64. Launch from the ground."
  },
  "pyrotechnics.homing_rocket": {
   "needs": "a crossbow and fireworks",
@@ -3475,7 +3475,7 @@
  },
  "rotproof.pass_it_on": {
   "needs": "",
-  "how": "Hit a foe while withered to give your withering to it."
+  "how": "Hit a foe while withering. If the foe takes your Wither, you lose it."
  },
  "rotproof.sour_blood": {
   "needs": "",
@@ -4749,8 +4749,8 @@
   "how": "Use a full stack of garbage in the air to throw it. Mobs flee the landing spot."
  },
  "watchkeeping.alarm_line": {
-  "needs": "string and a bell",
-  "how": "String a line at the town's edge that rings a bell when crossed."
+  "needs": "string, a bell and a working tripwire",
+  "how": "Crouch-use string on a bell, then on an attached hook in the outer twelve blocks of the same town."
  },
  "watchkeeping.never_surprised": {
   "needs": "",
@@ -4758,11 +4758,11 @@
  },
  "watchkeeping.night_shift": {
   "needs": "a wall, tower or roof near a town",
-  "how": "Stand watch on a wall, tower or roof near a town at night to count it as rest at dawn."
+  "how": "Stand watch at a town lookout for at least five minutes through dawn to rest."
  },
  "watchkeeping.tracks_at_dawn": {
   "needs": "",
-  "how": "Works by itself: after a night on watch, you see where each hostile came from."
+  "how": "Stand watch at a town lookout for at least five minutes through dawn to see hostile trails."
  },
  "watchkeeping.wake_the_town": {
   "needs": "",
@@ -6062,11 +6062,11 @@
  },
  "rotproof.salt_the_wound": {
   "needs": "salt",
-  "how": "Alt + Use · Stop withering before it spreads."
+  "how": "Alt + Use · Keep the Wither on its current limb."
  },
  "rotproof.bind_it": {
   "needs": "cloth",
-  "how": "Alt + Use · Bind your worst limb during withering."
+  "how": "Alt + Use · Wrap a withered limb to keep it usable."
  },
  "rummaging.shake_it": {
   "needs": "",

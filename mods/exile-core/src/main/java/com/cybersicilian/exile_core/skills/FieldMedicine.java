@@ -45,6 +45,7 @@ public final class FieldMedicine {
 
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
+        WitherCare.init();
         NeoForge.EVENT_BUS.addListener(FieldMedicine::wound);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::drink);
@@ -113,10 +114,10 @@ public final class FieldMedicine {
             if (c.hand("snow|snow_block|snowball")) c.h.shrink(1);
             return true;
         });
-        add("rotproof.salt_the_wound", "salt", "Stop withering before it spreads.",
-                c -> c.hand("salt|.*_salt") && c.p.hasEffect(MobEffects.WITHER), c -> { c.h.shrink(1); return c.p.removeEffect(MobEffects.WITHER); });
-        add("rotproof.bind_it", "cloth", "Bind your worst limb during withering.",
-                c -> c.hand(".*(cloth|wool|bandage)") && c.p.hasEffect(MobEffects.WITHER), c -> { c.h.shrink(1); ExileBody.treatNeediest(c.p,Treatment.SPLINT); return c.buff("bound",600); });
+        add("rotproof.salt_the_wound", "salt", "Keep the Wither on its current limb.",
+                c -> c.hand("salt|.*_salt") && WitherCare.canDress(c.p, false), c -> WitherCare.dress(c.p,c.h,false));
+        add("rotproof.bind_it", "cloth", "Wrap a withered limb to keep it usable.",
+                c -> c.hand(".*(cloth|wool|bandage)") && WitherCare.canDress(c.p, true), c -> WitherCare.dress(c.p,c.h,true));
         add("self_awareness.check_yourself", "a mirror or still water", "Check each limb.",
                 c -> c.at(".*mirror") || c.p.isInWater() || c.l.getFluidState(c.b.above()).isSource(), c -> {
             var health=ExileBody.health(c.p); if(health==null) return false;
@@ -247,8 +248,6 @@ public final class FieldMedicine {
     private static void hit(LivingIncomingDamageEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
 
-        if(e.getSource().is(net.minecraft.world.damagesource.DamageTypes.WITHER) && active(p,"bound"))
-            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if(e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)
                 && has(p,"spellshock.hackles")) sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
     }
@@ -258,7 +257,6 @@ public final class FieldMedicine {
             for (String key:new String[]{"bite","bittenBy","biteWorld","biteUntil"}) state(p).remove(key);
         }
         if(!p.isShiftKeyDown() && state(p).getBoolean("sneeze")) { state(p).remove("sneeze"); NicheTicks.sneeze(p); }
-        if(active(p,"bound")) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if(has(p,"spellshock.hackles")) for(Projectile bolt:near(p,Projectile.class,12))
             if((bolt instanceof AbstractHurtingProjectile || bolt instanceof ThrownPotion)
                     && bolt.getDeltaMovement().dot(p.position().subtract(bolt.position()))>0
