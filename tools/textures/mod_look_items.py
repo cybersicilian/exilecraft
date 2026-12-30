@@ -1,11 +1,13 @@
 """Original inventory art for shared sprites in the mod_look top pack. No jar writes."""
 import argparse
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 from gems import ramp
 from crop_mineral_drafts import kernel
+from sprite_kit import ascii_canvas
 
 OUT = Path(__file__).resolve().parents[2] / "mods/exile-core/src/main/resources/resourcepacks/mod_look/assets"
 SEEDS = {
@@ -100,7 +102,26 @@ def vial(colour, mark, suffix):
     return im
 
 
+def metal_icons():
+    """Hand-fitted draft. Digits shade the metal, letters its second material."""
+    sheet = Path(__file__).with_name("item_drafts") / "foundry_metals_fit.json"
+    data = json.loads(sheet.read_text(encoding="utf-8"))
+    for item, cell in data["icons"].items():
+        namespace, name = item.split(":")
+        keys = ("0123456789", "ABCDEFGHIJ")
+        if not 1 <= len(cell["ramps"]) <= len(keys):
+            raise ValueError(f"Expected one or two ramps for {item}")
+        legend = {keys[slot][shade]: (material, shade)
+                  for slot, material in enumerate(cell["ramps"])
+                  for shade in range(len(data["ramps"][material]))}
+        rows = cell["pixels"]
+        if unknown := set("".join(rows)) - legend.keys() - {"."}:
+            raise ValueError(f"Unknown shades in {item}: {sorted(unknown)}")
+        yield namespace, name, ascii_canvas(rows, legend).render(data["ramps"])
+
+
 def icons():
+    yield from metal_icons()
     for name, (number, colour) in SEEDS.items():
         yield "pamhc2crops", name+"seeditem", kernel(number, 0, ramp(colour))
     for name, spec in CUTS.items():

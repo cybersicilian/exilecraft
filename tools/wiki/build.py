@@ -24,6 +24,7 @@ import argparse, io
 import base64
 import csv
 import datetime as dt
+from fnmatch import fnmatchcase
 import html
 import json
 import re
@@ -439,6 +440,14 @@ def read_assets(roots):
         W.tex[f"{f.parent.name}:face/{f.stem}"] = f
 
 
+def game_item_art(ns: str, path: str) -> bool:
+    """Selected items use the archive only when their game art is missing."""
+    if not path.startswith("item/"):
+        return False
+    item = ns + ":" + path[5:]
+    return any(fnmatchcase(item, pattern) for pattern in CONF.get("game_item_art", {}).get("ids", ()))
+
+
 def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> None:
     """Assets from a mod or client jar: lang, item/block models, blockstates and textures, and the jars it
     bundles (META-INF/jarjar). Read after the repository's own assets, so the pack's art (which replaces
@@ -513,12 +522,13 @@ def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> No
         if not m:
             continue
         ns, kind, rel, ext = m.groups()
+        replace = override and not game_item_art(ns, rel)
         try:
             if kind == "textures" and ext == "png" and not re.match(r"(gui|font|painting|environment|misc|colormap|map|particle|trims|models/armor)/", rel):
-                if override or f"{ns}:{rel}" not in W.tex:
+                if replace or f"{ns}:{rel}" not in W.tex:
                     W.tex[f"{ns}:{rel}"] = z.read(n)
             elif kind == "models" and ext == "json" and re.match(r"(item|block)/", rel):
-                if override or f"{ns}:{rel}" not in W.models:
+                if replace or f"{ns}:{rel}" not in W.models:
                     W.models[f"{ns}:{rel}"] = json.loads(z.read(n))
             elif kind == "blockstates" and ext == "json":
                 W.blockstates.add(f"{ns}:{rel}")
@@ -552,8 +562,7 @@ def read_vanilla(path: str | None):
 
 
 def read_art_packs() -> int:
-    """The art pipeline's finished art (wiki.json -> art_packs: zips in resource-pack layout). It replaces
-    placeholder models and textures, the repository's own included, as the art PR will in game."""
+    """Apply archive fallbacks, then the game's always-on inventory packs in priority order."""
     n = 0
     for rel in CONF.get("art_packs", []):
         f = (HERE / rel).resolve()
@@ -562,6 +571,18 @@ def read_art_packs() -> int:
             n += 1
         else:
             WARN.append(f"art pack {rel} missing")
+    for rel in CONF.get("game_item_art", {}).get("packs", []):
+        assets = (HERE / rel / "assets").resolve()
+        if not assets.is_dir():
+            WARN.append(f"item pack {rel} missing")
+            continue
+        for kind, ext, dest in (("models", "json", W.models), ("textures", "png", W.tex)):
+            for f in assets.glob(f"*/{kind}/item/**/*.{ext}"):
+                ns, _, *parts = f.relative_to(assets).with_suffix("").parts
+                key = "/".join(parts)
+                if game_item_art(ns, key):
+                    dest[f"{ns}:{key}"] = (jload(f) or {}) if kind == "models" else f
+        n += 1
     return n
 
 
@@ -771,7 +792,13 @@ def sprite_for(rid: str):
                 if tex and tex + suffix in W.tex:
                     return {"i": tex + suffix}
         if m.get("parent") == "chemlib:item/builtin_entity" and ns == "chemlib":
-            form = "chemlib:item/" + pth.split("_")[-1]
+            element, _, shape = pth.rpartition("_")
+            form = "chemlib:item/" + shape
+            if shape in ("ingot", "nugget") and form in W.tex:
+                color = next((e.get("color") for e in W.elements if e.get("name") == element), None)
+                if isinstance(color, str) and re.fullmatch("[0-9a-fA-F]{6}", color):
+                    # ChemicalItem.getColor uses clampMinColorValue(rgb, 68), a bitwise OR per channel.
+                    return {"i": form, "tint": int(color, 16) | 0x444444}
             if form in W.tex and im not in W.tex:
                 return {"i": form}
         if m.get("loader") == "tconstruct:tool" and m.get("parts"):
@@ -3280,10 +3307,10 @@ def main() -> int:
     if LEDGER_ROOT != ROOT and extra.is_dir():
         ALL_ROOTS.append(("exile-progression", extra))
     read_assets(ALL_ROOTS)
-    read_art_packs()
     read_portraits()
     read_vanilla(a.vanilla)
     read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
+    read_art_packs()
     check_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
     inputs = RI.inputs(Path(a.jars or HERE / ".jars"))
     if inputs:

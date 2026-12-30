@@ -1002,6 +1002,13 @@
   "art_packs": [
     "art/pixellab-art.zip"
   ],
+  "game_item_art": {
+    "packs": ["../../mods/exile-core/src/main/resources/resourcepacks/mod_look"],
+    "ids": [
+      "*:*_ingot", "*:*_nugget", "create:andesite_alloy",
+      "minecraft:raw_copper", "minecraft:raw_gold", "minecraft:raw_iron", "create:raw_zinc", "oritech:raw_*"
+    ]
+  },
   "families": [
     {
       "title": "Coins",

@@ -61,6 +61,8 @@ def _draw(job: tuple[str, dict, str]) -> tuple[str, bool]:
 
 
 def _textures_of(spec: dict, quads: dict[str, list]) -> list[str]:
+    if "i" in spec:
+        return [spec["i"]]
     if "q" in spec:
         return sorted({q[0] for q in quads.get(spec["q"]) or []})
     if "p" in spec:
