@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 19:40 MST, by codex-mcp-client: #3709 private model list patch saved 0.16 MiB of arrays for 100 sampled definitions and showed no Mac process saving. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 19:57 MST, by codex-mcp-client: #3709 .9 Compact filled 4 GiB at startup. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -132,7 +132,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Variant lists](docs/state-memory.md#mutable-variant-lists), [renderer reads](docs/state-memory.md#keeping-renderer-reads-direct), [archive trials](docs/compact-archives.md#reading-classes-and-models) off.
+**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Compact startup full GC 598 ms. Compare bakeKeys + bakeVariants first. Private trials off.
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -517,6 +517,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 19:57 MST** · codex-mcp-client · `h-49d190` — #3709 .9 Compact filled 4 GiB at startup. **Next:** Compare bakeKeys and bakeVariants together against Compact on the same route after clearance.
 - **2026-12-29 19:40 MST** · codex-mcp-client · `h-165af8` — #3709 private model list patch saved 0.16 MiB of arrays for 100 sampled definitions and showed no Mac process saving. **Next:** After #3750 check actual model residency first, then reload, play frames, physical memory and first-use latency.
 - **2026-12-29 19:29 MST** · codex-mcp-client · `h-459720` — #3709 private state patch preserves direct renderer reads and saved 53 MiB of heap in a census fixture. **Next:** Check live trait sharing, redstone, interactions, lighting, frames and process memory after #3750.
 - **2026-12-29 19:24 MST** · me · `h-2fef04` — Audited existing #3827 source checks and added explicit combined settlement verification scenarios. **Next:** Run pinned-provider replay with immersivelanterns-1.0.7.jar, then complete #3827 runtime and Survival checks in #3798.

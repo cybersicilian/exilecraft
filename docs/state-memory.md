@@ -79,6 +79,107 @@ the concrete targets in the [diagnostic class log](compact-residency.md)
 through title, reload, play and rejoin. Test attribute registration for
 early links and check first-spawn frame time.
 
+### Nightly .9 Startup and Model Memory
+
+**Test `bakeKeys` and `bakeVariants` together first on Compact.** They
+target temporary allocation in a phase that filled the 4 GiB heap. Use
+the same release without the flags as control. This result does not
+establish that either option prevents a full collection. Keep the
+[matched play route](play-measurements.md) separate from attribution runs.
+
+The published client manifest starts with `bc98cbc57710`. All 32 #3709
+runtime commits are ancestors of the .9 tag `d5a2a9661f`. Of the 435 mod
+paths, 419 matched published .8 byte for byte. Of 16 changed archives,
+14 had changed file contents. Across them 2,209 class entries, 46 block
+state descriptions and 237 model files were added, changed or removed.
+No nested JAR payload changed. The full recursive scan counted 384 nested
+occurrences, including dependencies in other dependencies, for 761 distinct
+archive digests including roots. These are package counts. Loader selection
+matters. For example, both startup logs selected Accessories beta.54 and
+left the copy of beta.48 inside Aether out of the state replay.
+
+#### Recorded Startup
+
+The release owner's two offline starts both reported 4,801 permanent
+top-level models, 4,802 after initial baking, and 2,755 FramedBlocks
+metadata caches for 74,180 states. The interval below begins at ModernFix's
+initial bake completion and ends at the creation log for the blocks atlas.
+Count G1 pauses by their end timestamp inside that interval.
+
+| Profile | Heap Limit | Interval | Pauses | Total Pause Time |
+|---|---:|---:|---:|---:|
+| Compact | 4 GiB | 14.736 s | 12 | 789.35 ms |
+| Standard | 8 GiB | 15.060 s | 5 | 166.00 ms |
+
+Compact recorded five evacuation failures across startup. Two ended 580
+and 1,387 ms after initial baking. GC 125 then compacted 4,096 MiB to
+2,440 MiB in **598.446 ms**. Standard recorded no evacuation failure or
+full collection. The profiles used different worker settings, heaps and
+atlas sizes. A single startup per profile cannot establish causality,
+steady memory or FPS. In particular, reducing the heap cap without
+first reducing peak demand risks longer pauses.
+
+#### Published Code Replays
+
+Use the .9 Core and Compat bytecode with dependencies checked against
+the .9 manifest. The offline Mixin service uses the logged selection,
+grouping state hooks by package. It does not reproduce the whole game
+loader or unrelated mod initialization.
+
+* **State layout.** Both logs had the same 34 state hooks, adding Iris
+  and Footing to the .8 Light selection. The three-class layout measured
+  128 bytes per state, 88 with traits, 120 with slots or 80 with both.
+  Charge 48 bytes per distinct traits record and 24 per populated slot
+  row separately. The replay checked constructor writes, callbacks,
+  lighting branches and cache races. These are object sizes. The number
+  of live rows and the cost of extra reads still need measurement.
+* **Ponder.** In each profile the 395 callbacks linked 12 of 129 scene
+  classes with deferral. All 129 resolved later. The Metaspace difference
+  fell from 2.53 MiB at registration to 0.48 MiB after resolution.
+  The slowest first resolution took 1.18 and 1.62 ms of thread CPU in
+  opposite orders. Actual first scene rendering remains untested.
+* **Handcrafted.** The paired replay matched vertices, sprite identity,
+  tint, direction, shade and ambient occlusion for 471,450 faces in
+  11,903 models using stand-in textures. Face order alone saved 31.96 MiB
+  of allocation per fresh bake, faster in four of eight fresh and seven
+  of eight repeat comparisons. Whole-face sharing lost all eight repeat
+  comparisons, separately and together with face order. Keep it off.
+
+#### Model Key Allocation
+
+The recursive file scan yielded 14,439 complete grids with 319,198 keys.
+Add 573,706 keys from the **older Light generated cache** as a stress
+input. File order, duplicate handling and generation follow the
+[combined replay](#combined-model-key-replay). The input does not claim
+to reproduce the .9 registry. The 892,904 keys had 28,720 distinct variant
+strings. Run Java 21 G1 with one active processor, C1 and a 448 MiB maximum.
+Each row averages two fresh processes in opposite orders. The repeat keeps
+FerriteCore's string pool. The heap column measures the first set live
+after collection, relative to the warmed harness.
+
+| Builder and Index | First Allocation MiB | Repeat Allocation MiB | First Heap MiB | First CPU ms | Repeat CPU ms |
+|---|---:|---:|---:|---:|---:|
+| Original | 148.49 | 146.36 | 49.99 | 795 | 796 |
+| Both published options | 40.05 | 37.92 | 32.19 | 409 | 385 |
+| Both plus direct row generation | 38.89 | 36.76 | 32.17 | 428 | 413 |
+
+The private patch advances property indices directly on cache misses,
+including the first encounter. A second patch reuses the unchanged
+prefix of each row. It saved 1.15 MiB over the published pair, with first
+CPU 395 versus 432 ms and repeat 401 versus 393 ms in its own comparison.
+Neither change materially improved the live set. Keep both private.
+Order, distinct keys, pooled string identity and membership matched
+for the catalog and 624,859 additional keys across 400 varied grids.
+Controls included duplicates, collisions, reordered options, cache
+limits and 131,072 keys from unique grids.
+
+The 108.44 MiB per-pass allocation difference includes temporary work.
+Do not add it to the 17.80 MiB live difference or subtract either from
+Mac physical memory. Check peak, idle, rejoin, reload, model replacement,
+first use and frame-time tails before changing a profile. Private evidence
+for #3709 is under `work/night9/evidence.zip`, including the archive
+inventory, timing windows, source pins, two patches and failed probes.
+
 ### What the .8 Light pilot adds
 
 One closed Compact Light recording on the busy Mac used the pre-release ABCD
