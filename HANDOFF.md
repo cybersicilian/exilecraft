@@ -523,6 +523,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-29 19:14 MST** · codex-mcp-client · `h-c7cf45` — #3709 isolated class and model reads. **Next:** Check loader integration, GC and frame times after #3750.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 18:58 MST** · codex-mcp-client · `h-b2d8e3` — #3709 Public ZIP replay matched 638,527 files across 418 active jars and reduced retained heap by 65 MiB. **Next:** Check cold mounts, loader integration, physical memory and frame times after #3750.
+- **2026-12-29 18:46 MST** · codex-mcp-client · `h-0e2aed` — #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. **Next:** Verify corrected previews against real trades in the combined client, including storage and local orders; keep #3829 open.
 <!-- /composite:deltas -->
 
 ## Updating this document
