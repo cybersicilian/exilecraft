@@ -1,69 +1,40 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.compat.guns.NtglPerks;
+import com.cybersicilian.exile_core.compat.guns.NtglChamber;
+import com.cybersicilian.exile_core.compat.guns.NtglGunsmithing;
+import com.cybersicilian.exile_core.event.CombatEvents;
+import java.util.function.Predicate;
+import java.util.function.Consumer;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/**
- * Gunsmithing's remaining Make perks (#1819, Wave 5 — finishes Gunsmithing to 100% live):
- * <ul>
- *   <li><b>Choke Bore</b> ({@link #CHOKE_BORE}): sneak-use a firearm on an anvil/bench to toggle tight vs wide choke.</li>
- *   <li><b>Swivel Mount</b> ({@link #SWIVEL_MOUNT}): sneak-use a firearm on a wall/fence (or brace in a boat/cart) to
- *       mount it on a swivel for steady aim and recoil bracing.</li>
- *   <li><b>Twin Barrel</b> ({@link #TWIN_BARREL}): secondary-click iron/barrel stock onto a firearm to fit twin barrels
- *       and cycle sequential vs volley fire.</li>
- *   <li><b>Hand Cannon</b> ({@link #HAND_CANNON}): sneak-use a fire charge on an anvil while carrying iron/cannon blank
- *       to forge a single-shot shoulder Hand Cannon.</li>
- *   <li><b>Clockwork Feed</b> ({@link #CLOCKWORK_FEED}): secondary-click a clock/gear onto a firearm so it auto-chambers
- *       each round cleanly.</li>
- *   <li><b>Many-Lock</b> ({@link #MANY_LOCK}): secondary-click flint &amp; steel onto a firearm to add a second lock;
- *       sneak-use in air to flip between its two ammo chambers.</li>
- *   <li><b>Paper Cartridges</b> ({@link #PAPER_CARTRIDGES}): secondary-click paper onto gunpowder or ammo to roll fast-reloading
- *       paper cartridges.</li>
- *   <li><b>Metal Rounds</b> ({@link #METAL_ROUNDS}): secondary-click a metal ingot/nugget onto ammo to cast metal-trait rounds.</li>
- *   <li><b>Loads</b> ({@link #LOADS}): secondary-click gunpowder onto a firearm to cycle light, standard, or heavy charge.</li>
- *   <li><b>Coated Rounds</b> ({@link #COATED_ROUNDS}): secondary-click a potion onto ammo to coat rounds with alchemy effects.</li>
- *   <li><b>Resonant Rounds</b> ({@link #RESONANT_ROUNDS}): sneak-use ammo on an enchanting table or Resonance machine to
- *       charge rounds with a resonant burst on hit.</li>
- * </ul>
- */
+/** Gun fittings live on the assembled weapon. Consumable treatments move to the round when it leaves. */
 public final class GunsmithingPerks {
     public static final String CHOKE_BORE = "gunsmithing.choke_bore",
             SWIVEL_MOUNT = "gunsmithing.swivel_mount",
@@ -77,19 +48,70 @@ public final class GunsmithingPerks {
             COATED_ROUNDS = "gunsmithing.coated_rounds",
             RESONANT_ROUNDS = "gunsmithing.resonant_rounds";
 
-    static final String CHOKE_KEY = "exile_choke_bore",
+    public static final String CHOKE_KEY = "exile_choke_bore",
             TWIN_KEY = "exile_twin_barrel",
             HAND_CANNON_KEY = "exile_hand_cannon",
             CLOCKWORK_KEY = "exile_clockwork_feed",
             MANY_LOCK_KEY = "exile_many_lock",
-            LOCK_SLOT_KEY = "exile_lock_slot",
             PAPER_KEY = "exile_paper_cartridge",
             METAL_KEY = "exile_metal_round",
             LOAD_KEY = "exile_powder_load",
             COATED_KEY = "exile_coated_round",
             RESONANT_KEY = "exile_resonant_round";
 
-    private static final Map<UUID, Long> SWIVEL_UNTIL = new HashMap<>();
+    public static final String WIND = "exile_wind";
+    private static Predicate<ItemStack> roughLock = s -> false;
+    private static Consumer<ItemStack> extraWear = s -> {};
+
+    public static void lockCheck(Predicate<ItemStack> rough, Consumer<ItemStack> wear) {
+        roughLock = rough;
+        extraWear = wear;
+    }
+
+    public static void wear(ItemStack gun) { extraWear.accept(gun); }
+
+    public static boolean checked(ItemStack gun) { return marked(gun,"tested"); }
+
+    static boolean supported(ItemStack gun) {
+        return FieldShots.ntgl() && CombatEvents.isGun(gun) && NtglPerks.weapon(gun);
+    }
+
+    static boolean ordinary(ItemStack gun) {
+        return supported(gun) && NtglChamber.ordinary(gun);
+    }
+
+    static boolean inspect(PerkAction c) {
+        var gun = c.h;
+        var info = new java.util.StringJoiner(" · ");
+        if (gun.isDamageableItem()) info.add(Math.max(0,gun.getMaxDamage()-gun.getDamageValue())+" wear left");
+        if (marked(gun,"jam")) info.add("Fouled");
+        if (marked(gun,"half")) info.add("Half cock");
+        if (checked(gun)) info.add("Tested");
+        if (FieldShots.primed(gun)) info.add("Primed");
+        var settings = tag(gun);
+        if (settings.getBoolean(CLOCKWORK_KEY)) info.add(settings.getInt(WIND)+" turns");
+        if (settings.getBoolean(TWIN_KEY)) info.add("Volley");
+        if (settings.contains(CHOKE_KEY)) info.add(settings.getString(CHOKE_KEY));
+        if (settings.contains(LOAD_KEY)) info.add(settings.getString(LOAD_KEY));
+        if (settings.contains(METAL_KEY)) info.add(settings.getString(METAL_KEY));
+        if (settings.contains(COATED_KEY)) info.add("Coated");
+        if (settings.contains(RESONANT_KEY)) info.add(settings.getString(RESONANT_KEY));
+        info.add(NtglChamber.contents(c.p,gun));
+        return c.say(info.toString());
+    }
+
+    static boolean dryFire(PerkAction c) {
+        var gun = c.h;
+        boolean worn = gun.isDamageableItem() && gun.getDamageValue() >= gun.getMaxDamage();
+        boolean wet = NtglGunsmithing.wetRisk(c.p,gun);
+        boolean rough = roughLock.test(gun);
+        boolean dirty = marked(gun,"jam");
+        if (!worn && rough) mark(gun,"tested","1");
+        sound(c.p,SoundEvents.DISPENSER_FAIL,worn || wet || dirty ? .5f : 1.6f);
+        if (worn) return c.say("Worn through · mend the barrel");
+        return c.say((rough ? "Rough lock set for one shot" : "Lock sound")
+                + (wet ? " · Wet misfire risk" : "") + (dirty ? " · Fouled" : ""));
+    }
 
     private GunsmithingPerks() {}
 
@@ -97,8 +119,7 @@ public final class GunsmithingPerks {
         NeoForge.EVENT_BUS.addListener(GunsmithingPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(GunsmithingPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(GunsmithingPerks::onStacked);
-        NeoForge.EVENT_BUS.addListener(GunsmithingPerks::onProjectileHit);
-        NeoForge.EVENT_BUS.addListener(GunsmithingPerks::onTick);
+        GunsmithShots.init();
     }
 
     /** Builds a single-shot shoulder Hand Cannon ({@link #HAND_CANNON}). */
@@ -121,7 +142,7 @@ public final class GunsmithingPerks {
         return next;
     }
 
-    /** Loads: cycles powder charge light -> standard -> heavy -> light and returns the new load. */
+    /** Loads: cycles powder charge light -> heavy -> standard -> light and returns the new load. */
     public static String cycleLoad(ItemStack gun) {
         String cur = gun.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(LOAD_KEY);
         String next = switch (cur) {
@@ -133,40 +154,19 @@ public final class GunsmithingPerks {
         return next;
     }
 
-    /** Metal Rounds: resolves a metal trait tag from an ingot/nugget item. */
+    /** Metal Rounds: resolves a supported metal from an ingot. */
     public static String metalTraitOf(ItemStack metal) {
-        if (metal.isEmpty()) return "";
+        if (!metal.is(Tags.Items.INGOTS)) return "";
         String path = BuiltInRegistries.ITEM.getKey(metal.getItem()).getPath();
-        if (path.contains("silver")) return "silver";
-        if (path.contains("lead")) return "lead";
-        if (path.contains("copper")) return "copper";
-        if (path.contains("gold")) return "gold";
-        if (path.contains("steel")) return "steel";
-        if (metal.is(Tags.Items.INGOTS) || metal.is(Tags.Items.NUGGETS)) return "iron";
+        for (String id : java.util.List.of("iron","copper","steel","gold","lead","silver"))
+            if (path.equals(id+"_ingot") || path.equals("ingot_"+id)) return id;
         return "";
     }
 
     public static boolean isFirearm(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        if (stack.is(Items.CROSSBOW) || isHandCannon(stack)) return true;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("gun") || path.contains("rifle") || path.contains("pistol") || path.contains("musket")
-                || path.contains("shotgun") || path.contains("blunderbuss") || path.contains("revolver")
-                || path.contains("carbine") || path.contains("cannon") || path.contains("flintlock")
-                || path.contains("matchlock") || path.contains("sniper");
+        return stack.is(Items.CROSSBOW) || CombatEvents.isGun(stack) || FieldShots.ntgl() && NtglPerks.weapon(stack);
     }
 
-    public static boolean isAmmo(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        if (stack.is(Items.ARROW) || stack.is(Items.SPECTRAL_ARROW) || stack.is(Items.TIPPED_ARROW)
-                || stack.is(Items.FIREWORK_ROCKET) || stack.is(Items.IRON_NUGGET)) return true;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("bullet") || path.contains("round") || path.contains("shell")
-                || path.contains("cartridge") || path.contains("slug") || path.contains("ammo")
-                || path.contains("shot") || path.contains("pellet");
-    }
-
-    /** Choke Bore, Swivel Mount, Hand Cannon forging, and Resonant Rounds charging at blocks. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -177,10 +177,12 @@ public final class GunsmithingPerks {
         BlockState state = level.getBlockState(pos);
 
         // 1. Choke Bore: sneak-use a firearm on an anvil/bench to toggle tight vs wide choke
-        if (isFirearm(held) && isGunBench(state) && ExileSkills.has(p, CHOKE_BORE)) {
+        if (!allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)) return;
+        if (ordinary(held) && name(held).equals("shotgun") && isGunBench(state) && ExileSkills.has(p, CHOKE_BORE)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             String mode = toggleChoke(held);
+            p.displayClientMessage(Component.literal("Choke · "+mode),true);
             level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.7F, "tight".equals(mode) ? 1.3F : 0.9F);
             ExileXp.awardFirst(p, Skill.named("gunsmithing"), 4.0, "choke:" + mode);
             return;
@@ -205,235 +207,78 @@ public final class GunsmithingPerks {
             }
         }
 
-        // 3. Swivel Mount: sneak-use a firearm on a wall or fence to brace it on a swivel mount
-        if (isFirearm(held) && (state.is(BlockTags.WALLS) || state.is(BlockTags.FENCES)) && ExileSkills.has(p, SWIVEL_MOUNT)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            SWIVEL_UNTIL.put(p.getUUID(), level.getGameTime() + 600L);
-            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0, true, false, true));
-            level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.8F, 1.2F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 4.0, "swivel_mount");
-            return;
-        }
-
-        // 4. Resonant Rounds: sneak-use ammo on an enchanting table, amethyst block, or Resonance machine to charge it
-        if (isAmmo(held) && isResonanceBench(state) && ExileSkills.has(p, RESONANT_ROUNDS)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(RESONANT_KEY, true));
-            Cue.burst(level, pos.getCenter().add(0, 0.5, 0), SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8F, 1.4F,
-                    ParticleTypes.END_ROD, 8);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 5.0, "resonant_rounds");
-        }
     }
 
-    /** Many-Lock chamber toggle and Hand Cannon shoulder blast. */
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !NicheActs.real(p)) return;
-        ItemStack held = e.getItemStack();
-        if (held.isEmpty()) return;
-
-        // Many-Lock: crouch-tap with a two-lock firearm to switch between primary and secondary chambers
-        if (p.isSecondaryUseActive() && isFirearm(held)
-                && held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(MANY_LOCK_KEY)
-                && ExileSkills.has(p, MANY_LOCK)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            int cur = held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(LOCK_SLOT_KEY);
-            int next = cur == 0 ? 1 : 0;
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putInt(LOCK_SLOT_KEY, next));
-            p.level().playSound(null, p.blockPosition(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.7F, next == 0 ? 1.0F : 1.4F);
-            return;
-        }
-
-        // Hand Cannon: fires a heavy single-shot shoulder blast
-        if (isHandCannon(held) && !p.getCooldowns().isOnCooldown(held.getItem()) && ExileSkills.has(p, HAND_CANNON)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            ServerLevel level = p.serverLevel();
-            Vec3 eye = p.getEyePosition();
-            Vec3 look = p.getLookAngle();
-            AABB blast = new AABB(eye, eye.add(look.scale(14.0))).inflate(1.5);
-            for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, blast,
-                    t -> t != p && t.isAlive() && t.position().subtract(eye).normalize().dot(look) > 0.75)) {
-                target.hurt(level.damageSources().playerAttack(p), 16.0F);
-                target.knockback(1.4, -look.x, -look.z);
-            }
-            p.push(-look.x * 0.45, 0.12, -look.z * 0.45);
-            p.getCooldowns().addCooldown(held.getItem(), 80);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            Cue.burst(level, eye.add(look.scale(1.5)), SoundEvents.GENERIC_EXPLODE.value(), 0.9F, 0.9F,
-                    ParticleTypes.EXPLOSION, 3);
-        }
-    }
-
-    /** Inventory benchwork: Twin Barrel, Clockwork Feed, Many-Lock, Loads, Paper Cartridges, Metal Rounds, Coated Rounds. */
-    private static void onStacked(ItemStackedOnOtherEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
-                || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
-        ItemStack base = e.getStackedOnItem();
-        ItemStack mat = e.getCarriedItem();
-        if (base.isEmpty() || mat.isEmpty()) return;
-
-        // 1. Twin Barrel: iron ingot onto firearm -> twin barrels (volley mode)
-        if (isFirearm(base) && mat.is(Tags.Items.INGOTS_IRON) && ExileSkills.has(p, TWIN_BARREL)) {
-            e.setCanceled(true);
-            boolean volley = !base.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TWIN_KEY);
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putBoolean(TWIN_KEY, volley));
-            if (!p.getAbilities().instabuild) mat.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.6F, 1.25F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 5.0, "twin_barrel");
-            return;
-        }
-
-        // 2. Clockwork Feed: clock or cog onto firearm -> self-chambering clockwork feed
-        if (isFirearm(base) && isClockworkPart(mat) && ExileSkills.has(p, CLOCKWORK_FEED)) {
-            e.setCanceled(true);
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putBoolean(CLOCKWORK_KEY, true));
-            if (!p.getAbilities().instabuild) mat.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 0.6F, 1.4F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 5.0, "clockwork_feed");
-            return;
-        }
-
-        // 3. Many-Lock: flint & steel onto firearm -> dual lock
-        if (isFirearm(base) && mat.is(Items.FLINT_AND_STEEL) && ExileSkills.has(p, MANY_LOCK)) {
-            e.setCanceled(true);
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putBoolean(MANY_LOCK_KEY, true));
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.7F, 1.2F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 5.0, "many_lock");
-            return;
-        }
-
-        // 4. Loads: gunpowder onto firearm -> cycle light/standard/heavy charge
-        if (isFirearm(base) && mat.is(Items.GUNPOWDER) && ExileSkills.has(p, LOADS)) {
-            e.setCanceled(true);
-            String load = cycleLoad(base);
-            if (!p.getAbilities().instabuild) mat.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.SAND_PLACE, SoundSource.PLAYERS, 0.7F, "heavy".equals(load) ? 0.8F : 1.2F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 3.0, "loads:" + load);
-            return;
-        }
-
-        // 5. Paper Cartridges: paper onto ammo or gunpowder -> fast-reload paper cartridges
-        if ((isAmmo(base) || base.is(Items.GUNPOWDER)) && mat.is(Items.PAPER) && ExileSkills.has(p, PAPER_CARTRIDGES)) {
-            e.setCanceled(true);
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putBoolean(PAPER_KEY, true));
-            if (!p.getAbilities().instabuild) mat.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.7F, 1.2F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 3.0, "paper_cartridges");
-            return;
-        }
-
-        // 6. Metal Rounds: metal ingot/nugget onto ammo -> cast metal-trait rounds
-        String metal = metalTraitOf(mat);
-        if (isAmmo(base) && !metal.isEmpty() && ExileSkills.has(p, METAL_ROUNDS)) {
-            e.setCanceled(true);
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putString(METAL_KEY, metal));
-            if (!p.getAbilities().instabuild) mat.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.5F, 1.4F);
-            ExileXp.awardFirst(p, Skill.named("gunsmithing"), 4.0, "metal_rounds:" + metal);
-            return;
-        }
-
-        // 7. Coated Rounds: potion onto ammo -> alchemy-coated rounds
-        if (isAmmo(base) && (mat.is(Items.POTION) || mat.is(Items.SPLASH_POTION) || mat.is(Items.LINGERING_POTION))
-                && ExileSkills.has(p, COATED_ROUNDS)) {
-            PotionContents pc = mat.get(DataComponents.POTION_CONTENTS);
-            if (pc != null) {
-                e.setCanceled(true);
-                base.set(DataComponents.POTION_CONTENTS, pc);
-                CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putBoolean(COATED_KEY, true));
-                if (!p.getAbilities().instabuild) mat.shrink(1);
-                e.getSlot().setChanged();
-                p.level().playSound(null, p.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.7F, 1.25F);
-                ExileXp.awardFirst(p, Skill.named("gunsmithing"), 4.0, "coated_rounds");
-            }
-        }
-    }
-
-    /** Applies Metal Rounds, Loads, Twin Barrel volley, Coated Rounds, and Resonant Rounds on ranged hit. */
-    private static void onProjectileHit(LivingIncomingDamageEvent e) {
-        if (e.getSource().isDirect() || !(e.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        LivingEntity target = e.getEntity();
-        ItemStack gun = p.getMainHandItem();
-        if (!isFirearm(gun)) gun = p.getOffhandItem();
-        float dmg = e.getAmount();
-
-        if (isFirearm(gun)) {
-            var gtag = gun.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            String load = gtag.getString(LOAD_KEY);
-            if ("heavy".equals(load) && ExileSkills.has(p, LOADS)) {
-                dmg *= 1.25F;
-                target.knockback(0.5, p.getX() - target.getX(), p.getZ() - target.getZ());
-            } else if ("light".equals(load) && ExileSkills.has(p, LOADS)) {
-                dmg *= 0.85F;
-            }
-            if (gtag.getBoolean(TWIN_KEY) && ExileSkills.has(p, TWIN_BARREL)) {
-                dmg *= 1.20F;
-            }
-        }
-
-        // Check special carried ammo (Metal, Coated, Resonant)
-        ItemStack ammo = findSpecialAmmo(p);
-        if (!ammo.isEmpty()) {
-            var atag = ammo.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            String metal = atag.getString(METAL_KEY);
-            if ("silver".equals(metal) && target.getType().is(EntityTypeTags.UNDEAD)) dmg *= 1.35F;
-            else if ("lead".equals(metal)) target.knockback(0.7, p.getX() - target.getX(), p.getZ() - target.getZ());
-            else if ("copper".equals(metal)) dmg += 1.5F;
-
-            if (atag.getBoolean(COATED_KEY)) {
-                PotionContents pc = ammo.get(DataComponents.POTION_CONTENTS);
-                if (pc != null) pc.forEachEffect(inst -> target.addEffect(new MobEffectInstance(inst)));
-            }
-            if (atag.getBoolean(RESONANT_KEY) && target.level() instanceof ServerLevel sl) {
-                dmg += 3.0F;
-                sl.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY() + target.getBbHeight() * 0.5,
-                        target.getZ(), 8, 0.25, 0.25, 0.25, 0.04);
-                sl.playSound(null, target.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.5F);
-            }
-        }
-        e.setAmount(dmg);
-    }
-
-    /** Clockwork Feed & Paper Cartridges shorten firearm cooldowns; Swivel Mount braces riders in boats/carts. */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 3 || !NicheActs.real(p)) return;
-        ItemStack gun = p.getMainHandItem();
-        if (!isFirearm(gun)) return;
-        if (gun.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CLOCKWORK_KEY)
-                && ExileSkills.has(p, CLOCKWORK_FEED) && p.getCooldowns().isOnCooldown(gun.getItem())) {
-            p.getCooldowns().removeCooldown(gun.getItem());
-        }
-        if (p.isPassenger() && ExileSkills.has(p, SWIVEL_MOUNT)) {
-            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 30, 0, true, false, false));
-        }
-    }
-
-    private static ItemStack findSpecialAmmo(ServerPlayer p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (!isAmmo(s)) continue;
-            var tag = s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            if (!tag.getString(METAL_KEY).isEmpty() || tag.getBoolean(COATED_KEY) || tag.getBoolean(RESONANT_KEY)) return s;
-        }
-        return ItemStack.EMPTY;
+        if (e.getHand()!=InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
+                || !NicheActs.real(p) || !isHandCannon(e.getItemStack()) || !has(p,HAND_CANNON)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        GunsmithShots.fireCannon(p,e.getItemStack());
     }
 
     private static int findCannonBlank(ServerPlayer p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (s.is(Items.IRON_BLOCK) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("cannon")) return i;
+        for (int i = 0; i < p.getInventory().items.size(); i++) {
+            ItemStack s = p.getInventory().items.get(i);
+            if (s.is(Items.IRON_BLOCK) || name(s).equals("cannon_blank")) return i;
         }
         return -1;
+    }
+
+    private static void onStacked(ItemStackedOnOtherEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
+                || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
+        var gun = e.getStackedOnItem();
+        var mat = e.getCarriedItem();
+        if (mat.isEmpty() || !ordinary(gun) || gun.getCount()!=1) return;
+        var settings = tag(gun);
+        String key;
+        if ((mat.is(Tags.Items.INGOTS_IRON) || name(mat).equals("gun_barrel"))
+                && has(p,TWIN_BARREL) && !settings.contains(TWIN_KEY) && NtglChamber.canTwin(p,gun)) {
+            key = TWIN_KEY;
+        } else if (isClockworkPart(mat) && has(p,CLOCKWORK_FEED) && !settings.contains(CLOCKWORK_KEY)) {
+            key = CLOCKWORK_KEY;
+        } else if (mat.is(Items.FLINT_AND_STEEL) && has(p,MANY_LOCK)
+                && !settings.contains(MANY_LOCK_KEY) && NtglChamber.multiple(p,gun)) {
+            key = MANY_LOCK_KEY;
+        } else if (mat.is(Items.GUNPOWDER) && !marked(mat,"corned") && has(p,LOADS)) {
+            var load = cycleLoad(gun);
+            p.displayClientMessage(Component.literal("Load · "+load),true);
+            key = LOAD_KEY;
+        } else return;
+        e.setCanceled(true);
+        if (!LOAD_KEY.equals(key)) CustomData.update(DataComponents.CUSTOM_DATA,gun,t -> {
+            t.putBoolean(key,true);
+            if (key.equals(CLOCKWORK_KEY)) t.putInt(WIND,3);
+        });
+        mat.consume(1,p);
+        e.getSlot().setChanged();
+        sound(p,SoundEvents.ANVIL_USE,1.1f);
+    }
+
+    static void actions() {
+        add("gunsmithing.swivel_mount", "a long gun and a wall, fence, boat or cart", "Brace the gun on the support. Stay within three blocks or ride the same vehicle for steadier shots. Repeat to release.",
+                GunsmithShots::canBrace,GunsmithShots::brace);
+        add("gunsmithing.twin_barrel", "a repeating gun and an iron ingot or spare barrel", "Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds.",
+                c -> ordinary(c.h) && tag(c.h).contains(TWIN_KEY), c -> {
+                    boolean paired = !tag(c.h).getBoolean(TWIN_KEY);
+                    CustomData.update(DataComponents.CUSTOM_DATA,c.h,t -> t.putBoolean(TWIN_KEY,paired));
+                    return c.say(paired ? "Volley" : "Single");
+                });
+        add("gunsmithing.clockwork_feed", "a gun fitted with a clock and matching ammunition", "Right-click the gun with a clock in your pack. Wind it for three automatic top-ups from ammunition slots or your pack.",
+                c -> ordinary(c.h) && tag(c.h).getBoolean(CLOCKWORK_KEY) && tag(c.h).getInt(WIND)<=0,
+                c -> { CustomData.update(DataComponents.CUSTOM_DATA,c.h,t -> t.putInt(WIND,3)); return c.say("Wound · 3"); });
+        add("gunsmithing.many_lock", "a two-ammo gun, flint and steel and a different round off hand", "Right-click the gun with flint and steel in your pack. With at most one round loaded, exchange it for the other type in your off hand.",
+                c -> ordinary(c.h) && tag(c.h).getBoolean(MANY_LOCK_KEY) && NtglChamber.canSwap(c.p,c.h,c.o),
+                c -> NtglChamber.swap(c.p,c.h,c.o));
+        add("gunsmithing.paper_cartridges", "a gun, a matching round off hand and paper in your pack", "Spend one paper to chamber the round immediately. A wrapped cartridge needs no extra paper.",
+                c -> ordinary(c.h) && NtglChamber.canWrap(c.p,c.h,c.o), c -> NtglChamber.wrap(c.p,c.h,c.o));
+        add("gunsmithing.metal_rounds", "a loaded gun and an iron, copper, gold, silver, lead or steel ingot", "Tip the next shot with the off-hand ingot. Iron slows, copper adds damage, gold reveals, silver hurts undead, lead pushes and steel weakens.",
+                GunsmithShots::canTip,GunsmithShots::tip);
+        add("gunsmithing.coated_rounds", "a loaded gun and a potion off hand", "Dose your next projectile with one potion. The first enemy hit receives its effects. You keep the empty bottle.",
+                GunsmithShots::canCoat,GunsmithShots::coat);
+        add("gunsmithing.resonant_rounds", "a loaded gun, a crystal chip off hand and a resonance bench", "At an amethyst block or arcane bench, bind the chip to the next projectile. Its first hit releases the school’s shard spell.",
+                GunsmithShots::canTune,GunsmithShots::tune);
     }
 
     static boolean isClockworkPart(ItemStack stack) {

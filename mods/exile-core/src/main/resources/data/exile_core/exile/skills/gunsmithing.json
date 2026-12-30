@@ -47,58 +47,58 @@
         {
           "id": "sight_the_bore",
           "name": "Sight the Bore",
-          "text": "look down a barrel against the light to see how worn it is before it fails",
+          "text": "inspect remaining barrel life, loaded rounds and active fittings",
           "level": 5,
           "needs": "a gun",
-          "how": "Alt + Use · Read barrel wear and check for fouling."
+          "how": "Alt + Use · Inspect wear, ammunition, half cock, fouling, wind and the treatments waiting on this gun."
         },
         {
           "id": "lap_the_bore",
           "name": "Lap the Bore",
-          "text": "work sand and oil through a fouled barrel at the vise to clear it without spending a part",
+          "text": "lap a worn bore at a bench to restore five shots and clear fouling",
           "level": 10,
-          "needs": "gun, sand in the off hand and oil in pack",
-          "how": "Alt + Use · Clean at a gun bench."
+          "needs": "a worn or fouled gun, off-hand sand and oil or dripping in your pack",
+          "how": "Alt + Use · At a gun bench, vise or anvil, spend one sand and one oil or dripping to clear fouling, restore up to five shots and guard the next shot against damp."
         },
         {
           "id": "choke_bore",
           "name": "Choke Bore",
-          "text": "cut a scattergun barrel for a tight or wide spread",
+          "text": "switch a scattergun between a tight pattern and a wide spread",
           "level": 15,
-          "needs": "a scattergun barrel",
-          "how": "Cut a scattergun barrel at the assembly bench for a tight or wide spread."
+          "needs": "a shotgun and an anvil or gun bench",
+          "how": "Crouch-use the shotgun on an anvil or gun bench. Choose tight for distant targets or wide for groups."
         },
         {
           "id": "swivel_mount",
           "name": "Swivel Mount",
-          "text": "fit a long gun to a cart, boat or wall",
+          "text": "brace a long gun against a wall or ride a moving firing platform",
           "level": 25,
-          "needs": "a long gun",
-          "how": "Fit a long gun to a cart, boat or wall."
+          "needs": "a long gun and a wall, fence, boat or cart",
+          "how": "Alt + Use · Brace the gun on the support. Stay within three blocks or ride the same vehicle for steadier shots. Repeat to release."
         },
         {
           "id": "twin_barrel",
           "name": "Twin Barrel",
-          "text": "a gun with two barrels fires both at once or in turn",
+          "text": "switch a fitted gun between firing one round and firing a pair",
           "level": 40,
-          "needs": "a gun with two barrels",
-          "how": "Fire a double-barrelled gun to shoot both barrels or one after the other."
+          "needs": "a repeating gun and an iron ingot or spare barrel",
+          "how": "Alt + Use · Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds."
         },
         {
           "id": "suppressor",
           "name": "Suppressor",
-          "text": "pack a gun's muzzle with felt baffles, so its shots are hushed, show no flash and draw no mobs",
+          "text": "baffle a gun to quiet its report and avoid alerting nearby mobs",
           "level": 65,
-          "needs": "wool and a gun (not a launcher)",
-          "how": "Right-click wool onto a gun in your pack to baffle its muzzle for good."
+          "needs": "wool and a gun other than a launcher",
+          "how": "Right-click a gun with wool in your pack. The baffle stays on the gun and keeps its shots from drawing nearby mobs by sound."
         },
         {
           "id": "hand_cannon",
           "name": "Hand Cannon",
-          "text": "build a one-shot shoulder piece from a cannon blank that fires Create Big Cannons shells",
+          "text": "fire a single-use hand cannon that bursts against the first obstacle",
           "level": 90,
-          "needs": "a cannon blank",
-          "how": "Build a shoulder piece from a cannon blank to fire cannon shells once."
+          "needs": "a fire charge, an iron block and an anvil or gun bench",
+          "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within three blocks of impact. Solid cover stops the blast."
         }
       ]
     },
@@ -109,42 +109,42 @@
         {
           "id": "dry_fire",
           "name": "Dry Fire",
-          "text": "cock and click an empty gun to test its lock; a lock that will misfire shows itself before you load",
+          "text": "test a lock before loading and steady a rough lock for one shot",
           "level": 5,
           "needs": "an empty gun",
-          "how": "Alt + Use · Test the lock before loading."
+          "how": "Alt + Use · Test an empty gun. The check spots damp, wear and fouling. A rough lock passes its next grade check, but a worn barrel or wet powder can still stop it."
         },
         {
           "id": "half_cock",
           "name": "Half Cock",
-          "text": "set a gun's lock to half cock and it cannot go off when you fall or are struck",
+          "text": "prevent a gun going off during a fall or just after a hit",
           "level": 10,
           "needs": "a gun",
-          "how": "Alt + Use · Toggle half cock to prevent a shot during a fall or hit."
+          "how": "Alt + Use · Toggle half cock. A high click arms the catch. It blocks a shot while hurt or after falling more than a block."
         },
         {
           "id": "percussion_lock",
           "name": "Percussion Lock",
-          "text": "your flintlocks fire on caps, which don't misfire in rain or water",
+          "text": "keep rain and water from spoiling a flintlock shot",
           "level": 15,
           "needs": "a flintlock gun",
-          "how": "Works by itself: a wet flintlock often misfires, but never in your hands."
+          "how": "A wet flintlock fires on caps automatically. A rough lock or worn barrel can still fail."
         },
         {
           "id": "clockwork_feed",
           "name": "Clockwork Feed",
-          "text": "a wound clockwork chambers each round by itself",
+          "text": "wind a clockwork feed for three automatic reloads",
           "level": 25,
-          "needs": "a wound gun",
-          "how": "Wind a clockwork gun and it chambers each round by itself."
+          "needs": "a gun fitted with a clock and matching ammunition",
+          "how": "Alt + Use · Right-click the gun with a clock in your pack. Wind it for three automatic top-ups from ammunition slots or your pack."
         },
         {
           "id": "safety_catch",
           "name": "Safety Catch",
-          "text": "a gun you build can't hit an ally",
+          "text": "guns you build protect party members and your pets from direct shots",
           "level": 40,
-          "needs": "a gun you built",
-          "how": "Works by itself: a gun you build cannot hit an ally."
+          "needs": "a newly assembled gun",
+          "how": "Assemble a gun while you know Safety Catch. The catch travels with the gun. Its shots spare the shooter’s party and pets even after a hand swap."
         },
         {
           "id": "field_strip",
@@ -157,10 +157,10 @@
         {
           "id": "many_lock",
           "name": "Many-Lock",
-          "text": "a gun with two locks takes two kinds of round and switches with a tap",
+          "text": "swap ammunition types without discarding the last round",
           "level": 90,
-          "needs": "a gun with two locks",
-          "how": "Tap to switch between the two kinds of round a two-lock gun takes."
+          "needs": "a two-ammo gun, flint and steel and a different round off hand",
+          "how": "Alt + Use · Right-click the gun with flint and steel in your pack. With at most one round loaded, exchange it for the other type in your off hand."
         }
       ]
     },
@@ -171,58 +171,58 @@
         {
           "id": "pull_the_ball",
           "name": "Pull the Ball",
-          "text": "unload a loaded gun and get its round and powder back whole",
+          "text": "unload an intact round and recover any added corned powder",
           "level": 5,
-          "needs": "a loaded gun",
-          "how": "Alt + Use · Recover a complete round, including its charge."
+          "needs": "a loaded gun or crossbow",
+          "how": "Alt + Use · Unload a single returnable round. If you primed it with corned powder, that extra charge comes back separately. A crossbow returns the loaded bolt."
         },
         {
           "id": "wadding",
           "name": "Wadding",
-          "text": "ram cloth down on a load, and the ball stays put when the muzzle points at the ground",
+          "text": "pack cloth around a load to resist damp and steady a downhill shot",
           "level": 10,
-          "needs": "loaded gun and off-hand cloth",
-          "how": "Alt + Use · Seat the charge against damp or a downward shot."
+          "needs": "a loaded gun and off-hand cloth or wool",
+          "how": "Alt + Use · Spend cloth or wool on a loaded gun. The next shot resists damp and has less spread when aimed at least fifteen degrees down."
         },
         {
           "id": "paper_cartridges",
           "name": "Paper Cartridges",
-          "text": "wrap powder and ball together, a step less per reload",
+          "text": "spend paper to chamber a matching round immediately",
           "level": 15,
-          "needs": "powder and ball",
-          "how": "Wrap powder and ball into a paper cartridge to reload a step faster."
+          "needs": "a gun, a matching round off hand and paper in your pack",
+          "how": "Alt + Use · Spend one paper to chamber the round immediately. A wrapped cartridge needs no extra paper."
         },
         {
           "id": "metal_rounds",
           "name": "Metal Rounds",
-          "text": "rounds cast of a Tinkers metal take its trait",
+          "text": "choose a metal tip for the next shot to counter a particular foe",
           "level": 25,
-          "needs": "a metal",
-          "how": "Cast rounds of a metal to give them its trait."
+          "needs": "a loaded gun and an iron, copper, gold, silver, lead or steel ingot",
+          "how": "Alt + Use · Tip the next shot with the off-hand ingot. Iron slows, copper adds damage, gold reveals, silver hurts undead, lead pushes and steel weakens."
         },
         {
           "id": "loads",
           "name": "Loads",
-          "text": "choose a light charge (quiet, short) or a heavy one (far, more wear)",
+          "text": "trade range and barrel life for a harder hit",
           "level": 40,
-          "needs": "powder and a gun",
-          "how": "Choose a light charge or a heavy one when you load."
+          "needs": "gunpowder and a gun that fires ordinary rounds",
+          "how": "Right-click a gun with gunpowder to cycle light, heavy and standard loads. Light shots travel slower and hit softer. Heavy shots travel faster, hit harder and add wear to a fitted barrel."
         },
         {
           "id": "coated_rounds",
           "name": "Coated Rounds",
-          "text": "rounds take an alchemy coating, as arrows do",
+          "text": "coat the next projectile with a potion for the first enemy it wounds",
           "level": 65,
-          "needs": "a round and an alchemy coating",
-          "how": "Coat rounds with an alchemy coating as you would an arrow."
+          "needs": "a loaded gun and a potion off hand",
+          "how": "Alt + Use · Dose your next projectile with one potion. The first enemy hit receives its effects. You keep the empty bottle."
         },
         {
           "id": "resonant_rounds",
           "name": "Resonant Rounds",
-          "text": "rounds charged in a Resonance machine cast a spell card on hit",
+          "text": "bind a crystal chip’s shard spell to your next projectile",
           "level": 90,
-          "needs": "rounds and a Resonance machine",
-          "how": "Charge rounds in a Resonance machine so they cast a spell card on hit."
+          "needs": "a loaded gun, a crystal chip off hand and a resonance bench",
+          "how": "Alt + Use · At an amethyst block or arcane bench, bind the chip to the next projectile. Its first hit releases the school’s shard spell."
         }
       ]
     }

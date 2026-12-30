@@ -379,18 +379,18 @@
   },
   "gunsmithing": {
     "bore": [
-      {"id": "sight_the_bore", "name": "Sight the Bore", "text": "look down a barrel against the light to see how worn it is before it fails"},
-      {"id": "lap_the_bore", "name": "Lap the Bore", "text": "work sand and oil through a fouled barrel at the vise to clear it without spending a part"},
+      {"id": "sight_the_bore", "name": "Sight the Bore", "text": "inspect remaining barrel life, loaded rounds and active fittings"},
+      {"id": "lap_the_bore", "name": "Lap the Bore", "text": "lap a worn bore at a bench to restore five shots and clear fouling"},
       "choke_bore", "swivel_mount", "twin_barrel", "suppressor", "hand_cannon"
     ],
     "action": [
-      {"id": "dry_fire", "name": "Dry Fire", "text": "cock and click an empty gun to test its lock; a lock that will misfire shows itself before you load"},
-      {"id": "half_cock", "name": "Half Cock", "text": "set a gun's lock to half cock and it cannot go off when you fall or are struck"},
+      {"id": "dry_fire", "name": "Dry Fire", "text": "test a lock before loading and steady a rough lock for one shot"},
+      {"id": "half_cock", "name": "Half Cock", "text": "prevent a gun going off during a fall or just after a hit"},
       "percussion_lock", "clockwork_feed", "safety_catch", "field_strip", "many_lock"
     ],
     "powder": [
-      {"id": "pull_the_ball", "name": "Pull the Ball", "text": "unload a loaded gun and get its round and powder back whole"},
-      {"id": "wadding", "name": "Wadding", "text": "ram cloth down on a load, and the ball stays put when the muzzle points at the ground"},
+      {"id": "pull_the_ball", "name": "Pull the Ball", "text": "unload an intact round and recover any added corned powder"},
+      {"id": "wadding", "name": "Wadding", "text": "pack cloth around a load to resist damp and steady a downhill shot"},
       "paper_cartridges", "metal_rounds", "loads", "coated_rounds", "resonant_rounds"
     ]
   },

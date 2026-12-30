@@ -81,6 +81,7 @@ public final class Gunsmith {
             e.addListener(GunForms.INSTANCE);
         });
         ShotMemory.register();
+        com.cybersicilian.exile_core.skills.GunsmithingPerks.lockCheck(GunWear::rough, GunWear::fired);
         GunsmithPerks.init();
         GunPerks.register(modBus);
         com.cybersicilian.exile_tinkers.modifier.GunHats.register();

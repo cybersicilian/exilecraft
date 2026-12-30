@@ -161,6 +161,7 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         CompoundTag override = weapon.getCompound("Gun");
         CompoundTag g = new CompoundTag();
         machinePerks(gun, base.getCompound("General"), g);
+        com.cybersicilian.exile_core.compat.guns.NtglGunsmithing.keepBaffle(override, override, g);
         if (g.isEmpty()) {
             override.remove("General");
         } else {
@@ -219,6 +220,7 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
             override.put("AmmoData", ammo);
         }
         CompoundTag weapon = NtglComponents.getWeaponTag(gun);
+        com.cybersicilian.exile_core.compat.guns.NtglGunsmithing.keepBaffle(weapon.getCompound("Gun"), override, g);
         weapon.put("Gun", override);
         gun.set(NtglComponents.WEAPON_COMPONENT.get(), weapon);
     }

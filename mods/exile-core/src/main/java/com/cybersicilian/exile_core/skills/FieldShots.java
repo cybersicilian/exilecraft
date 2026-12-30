@@ -76,26 +76,26 @@ public final class FieldShots {
                 c -> gun(c.h) && c.o.isEmpty() && marked(c.h,"jam"), c -> clean(c));
         add("gunnery.sling", "an empty hand and a long gun outside the hotbar", "Crouch to draw the first long gun in your pack. Stand to stow it.",
                 c -> c.h.isEmpty() && c.p.isShiftKeyDown() && !drawn.containsKey(c.p) && carriedGun(c.p)>=0, FieldShots::sling);
-        add("gunsmithing.sight_the_bore", "a gun", "Read barrel wear and check for fouling.",
-                c -> gun(c.h), c -> c.say(c.h.getDamageValue()+"/"+c.h.getMaxDamage()+(marked(c.h,"jam")?" · Jammed":"")));
-        add("gunsmithing.lap_the_bore", "gun, sand in the off hand and oil in pack", "Clean at a gun bench.",
-                c -> gun(c.h) && c.o.is(Items.SAND) && (GunsmithingPerks.isGunBench(c.s) || c.at(".*(vise|anvil|workbench)")), c -> {
-            for(ItemStack s:c.p.getInventory().items) if(is(s,".*oil")) {
-                s.shrink(1); c.o.shrink(1); c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-5)); return clean(c);
+        GunsmithingPerks.actions();
+        add("gunsmithing.sight_the_bore", "a gun", "Inspect wear, ammunition, half cock, fouling, wind and the treatments waiting on this gun.",
+                c -> GunsmithingPerks.supported(c.h), GunsmithingPerks::inspect);
+        add("gunsmithing.lap_the_bore", "a worn or fouled gun, off-hand sand and oil or dripping in your pack", "At a gun bench, vise or anvil, spend one sand and one oil or dripping to clear fouling, restore up to five shots and guard the next shot against damp.",
+                c -> c.edit() && GunsmithingPerks.supported(c.h) && (c.h.isDamaged() || marked(c.h,"jam"))
+                        && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(c.h) && c.o.is(Items.SAND) && (GunsmithingPerks.isGunBench(c.s) || c.at(".*(vise|anvil|workbench)")), c -> {
+            for(ItemStack s:c.p.getInventory().items) if((is(s,"oil|.*_oil") || marked(s,"fat")) && s!=c.h && s!=c.o) {
+                s.consume(1,c.p); c.o.consume(1,c.p);
+                if (c.h.isDamaged()) c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-5));
+                return clean(c);
             } return false;
         });
-        add("gunsmithing.dry_fire", "an empty gun", "Test the lock before loading.",
-                c -> gun(c.h) && !loaded(c.p,c.h), c -> {
-            boolean risk=marked(c.h,"jam") || FeatKit.wetGear(c.p) && !has(c.p,"gunsmithing.percussion_lock") && c.hand(".*flintlock") && !primed(c.h);
-            sound(c.p,SoundEvents.DISPENSER_FAIL,risk?.5f:1.6f);
-            return c.say(risk?"Misfire risk":"✓");
-        });
-        add("gunsmithing.half_cock", "a gun", "Toggle half cock to prevent a shot during a fall or hit.",
-                c -> gun(c.h), c -> { mark(c.h,"half",marked(c.h,"half")?"":"1"); sound(c.p,SoundEvents.LEVER_CLICK,marked(c.h,"half")?.5f:1.5f); return true; });
-        add("gunsmithing.pull_the_ball", "a loaded gun", "Recover a complete round, including its charge.",
+        add("gunsmithing.dry_fire", "an empty gun", "Test an empty gun. The check spots damp, wear and fouling. A rough lock passes its next grade check, but a worn barrel or wet powder can still stop it.",
+                c -> GunsmithingPerks.supported(c.h) && !loaded(c.p,c.h), GunsmithingPerks::dryFire);
+        add("gunsmithing.half_cock", "a gun", "Toggle half cock. A high click arms the catch. It blocks a shot while hurt or after falling more than a block.",
+                c -> GunsmithingPerks.supported(c.h), c -> { mark(c.h,"half",marked(c.h,"half")?"":"1"); sound(c.p,SoundEvents.LEVER_CLICK,marked(c.h,"half")?.5f:1.5f); return true; });
+        add("gunsmithing.pull_the_ball", "a loaded gun or crossbow", "Unload a single returnable round. If you primed it with corned powder, that extra charge comes back separately. A crossbow returns the loaded bolt.",
                 c -> gun(c.h) && loaded(c.p,c.h), c -> unload(c));
-        add("gunsmithing.wadding", "loaded gun and off-hand cloth", "Seat the charge against damp or a downward shot.",
-                c -> gun(c.h) && c.off(".*(cloth|wool)") && loaded(c.p,c.h) && !marked(c.h,"wadding"), c -> { mark(c.h,"wadding","1"); c.o.shrink(1); return true; });
+        add("gunsmithing.wadding", "a loaded gun and off-hand cloth or wool", "Spend cloth or wool on a loaded gun. The next shot resists damp and has less spread when aimed at least fifteen degrees down.",
+                c -> GunsmithingPerks.supported(c.h) && c.off(".*(cloth|wool)") && loaded(c.p,c.h) && !marked(c.h,"wadding"), c -> { mark(c.h,"wadding","1"); c.o.shrink(1); return true; });
         add("hats.feather_in_your_cap", "feather and off-hand hat", "Add a plume to your hat.",
                 c -> c.h.is(Items.FEATHER) && c.off(".*(cap|hat|helmet)") && !marked(c.o,"feather"), c -> { c.h.shrink(1); mark(c.o,"feather","1"); return true; });
         add("hats.hat_trick", "a hat", "Catch a tossed item.",

@@ -72,6 +72,20 @@ final class CrystalCasting {
         return true;
     }
 
+    static float shard(ServerPlayer p, LivingEntity target, java.util.Set<School> schools) {
+        float damage = 0;
+        for (School element : schools) {
+            damage += Stains.spellHit(target, element, 4f / schools.size(), p);
+            switch (element) {
+                case NATURE -> PerkAction.fx(target, net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40);
+                case EVOCATION -> target.knockback(0.5, p.getX() - target.getX(), p.getZ() - target.getZ());
+                case ENDER -> PerkAction.fx(target, net.minecraft.world.effect.MobEffects.LEVITATION, 15);
+                default -> { } // Other schools apply their stains through spellHit.
+            }
+        }
+        return damage;
+    }
+
     static void impact(ProjectileImpactEvent e) {
         if (!(e.getProjectile() instanceof Snowball ball) || !(ball.getOwner() instanceof ServerPlayer p)
                 || p.level() != ball.level() || !ball.getPersistentData().contains(SHOT)) return;
@@ -83,17 +97,7 @@ final class CrystalCasting {
         ball.discard();
         for (var target : p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(hit, hit).inflate(2),
                 t -> t.isAlive() && t != p && !t.isAlliedTo(p) && !t.isInvulnerable())) {
-            float damage = 0;
-            for (School element : schools) {
-                damage += Stains.spellHit(target, element, 4f / schools.size(), p);
-                switch (element) {
-                    case NATURE -> PerkAction.fx(target, net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40);
-                    case EVOCATION -> target.knockback(0.5, hit.x - target.getX(), hit.z - target.getZ());
-                    case ENDER -> PerkAction.fx(target, net.minecraft.world.effect.MobEffects.LEVITATION, 15);
-                    default -> { } // Other schools apply their stains through spellHit.
-                }
-            }
-            target.hurt(p.damageSources().indirectMagic(ball, p), damage);
+            target.hurt(p.damageSources().indirectMagic(ball, p), shard(p,target,schools));
         }
         Spellcraft.mark(p, schools);
         Cue.burst(p.serverLevel(), hit, SoundEvents.AMETHYST_CLUSTER_BREAK, 0.8f, 1.4f, ParticleTypes.END_ROD, 12);

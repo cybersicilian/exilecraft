@@ -195,6 +195,8 @@ public class AssemblyBlockEntity extends BlockEntity {
         // A new piece was made by this hand (the vanilla call): Legends signs a skilled maker's work (#3049). A trim or
         // a salvage works on a piece that already was, so it isn't made again.
         if (chosen.act().isEmpty() && chosen.ordered().stream().noneMatch(p -> p.is(tool.getItem()))) {
+            if (chosen.skill() == com.cybersicilian.exile.rules.Skill.GUNSMITHING)
+                com.cybersicilian.exile_core.skills.AlongsidePerks.safetyCatch(player,tool);
             tool.onCraftedBy(server, player, tool.getCount());
         }
         parts.clear();

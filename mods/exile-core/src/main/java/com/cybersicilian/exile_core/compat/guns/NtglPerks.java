@@ -83,6 +83,7 @@ public final class NtglPerks {
     }
 
     public static void init() {
+        NtglChamber.init();
         NeoForge.EVENT_BUS.addListener(NtglPerks::onSwitch);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onRound);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onFired);
@@ -232,6 +233,12 @@ public final class NtglPerks {
 
     private static void impact(com.nukateam.ntgl.common.event.GunProjectileHitEvent event) {
         var shot = event.getProjectile();
+        if (!event.isCanceled() && shot.getShooter() instanceof ServerPlayer owner
+                && event.getRayTrace() instanceof net.minecraft.world.phys.EntityHitResult entity
+                && com.cybersicilian.exile_core.skills.GunsmithShots.protectedAlly(owner,entity.getEntity(),shot)) {
+            event.setCanceled(true);
+            return;
+        }
         if (event.isCanceled() || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !(event.getRayTrace() instanceof net.minecraft.world.phys.BlockHitResult hit)
                 || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
@@ -246,16 +253,18 @@ public final class NtglPerks {
     }
 
     private static void onHeavyRound(EntityJoinLevelEvent e) {
-        if (fanning || e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof ProjectileEntity shot)
+        if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof ProjectileEntity shot)
                 || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack gun = shot.getWeapon();
         if (gun == null || gun.isEmpty()) return;
+        boolean braced = com.cybersicilian.exile_core.skills.GunsmithShots.fire(p,shot,gun);
+        if (fanning) return;
         com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,gun);
         com.cybersicilian.exile_core.skills.GunneryRest.mark(p,shot);
         com.cybersicilian.exile_core.skills.GunPractice.fire(p,gun,shot,gun.is(SIDEARMS),
                 shot.getProjectile().isGravity() ? shot.getModifiedGravity() : 0);
         if (gun.is(LAUNCHERS)) shot.getPersistentData().putUUID("exile_launcher_owner",p.getUUID());
-        if (!gun.is(HEAVY) || !onTheMove(p) || ExileSkills.has(p, HIP_BRACE)) return;
+        if (braced || !gun.is(HEAVY) || !onTheMove(p) || ExileSkills.has(p, HIP_BRACE)) return;
         Vec3 v = shot.getDeltaMovement();
         if (v.lengthSqr() < 1.0E-6) return;
         double stray = Math.abs(AimSpread.onTheMove(p.getRandom().nextGaussian()));

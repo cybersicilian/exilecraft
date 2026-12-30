@@ -14,7 +14,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.Vec3;
@@ -43,7 +42,7 @@ public final class AlongsidePerks {
             NAP_IN_TRANSIT = "hitchhiking.nap_in_transit", FLYING_V = "gliding.flying_v", PASS_IT_OVER = "social.pass_it_over";
     static final double WATCH_REACH = 16, V_REACH = 8, PASS_REACH = 16;
     static final int GLOW = 100, NAP = 1200;
-    private static final String SAFETY = "exile_safety_catch";
+    static final String SAFETY = "exile_safety_catch";
 
     /** Nap in Transit: since when each player has ridden as a passenger. */
     private static final Map<UUID, Long> RIDING = new ConcurrentHashMap<>();
@@ -59,18 +58,20 @@ public final class AlongsidePerks {
 
     private static void onCraft(PlayerEvent.ItemCraftedEvent e) {
         ItemStack made = e.getCrafting();
-        if (e.getEntity() instanceof ServerPlayer p && made.is(CombatEvents.GUNS) && ExileSkills.has(p, SAFETY_CATCH) && NicheActs.real(p)) {
+        if (e.getEntity() instanceof ServerPlayer p) safetyCatch(p, made);
+    }
+
+    /** Shared by vanilla crafting and the actual gun assembly bench. The protection belongs to the build. */
+    public static void safetyCatch(ServerPlayer p, ItemStack made) {
+        if (made.is(CombatEvents.GUNS) && ExileSkills.has(p, SAFETY_CATCH) && NicheActs.real(p))
             CustomData.update(DataComponents.CUSTOM_DATA, made, t -> t.putBoolean(SAFETY, true));
-        }
     }
 
     private static void onHarm(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || e.getAmount() <= 0) return;
         LivingEntity hurt = e.getEntity();
         Entity by = e.getSource().getEntity();
-        if (e.getSource().getDirectEntity() instanceof Projectile shot && by instanceof ServerPlayer shooter && hurt != shooter
-                && SentinelPerks.ally(shooter, hurt) && CombatEvents.shotSkill(shot, shooter) == com.cybersicilian.exile.rules.Skill.GUNNERY
-                && shooter.getMainHandItem().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(SAFETY)) {
+        if (by instanceof ServerPlayer shooter && GunsmithShots.protectedAlly(shooter, hurt, e.getSource().getDirectEntity())) {
             e.setCanceled(true);
             return;
         }
