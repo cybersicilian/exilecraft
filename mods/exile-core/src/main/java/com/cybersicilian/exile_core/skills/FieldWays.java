@@ -65,12 +65,15 @@ final class FieldWays {
         });
         add("bomb_squad.flag_it", "red banner", "Flag the charge for your party.",
                 c -> c.h.is(Items.RED_BANNER) && c.edit() && ChargeMarks.near(c.l,c.b.relative(c.face)), ChargeMarks::flag);
-        add("coaching.blow_the_whistle", "whistle or horn", "Point out your line of sight.",
+        Coaching.init();
+        add("coaching.blow_the_whistle", "a whistle or horn and a party member", "Aim at a spot up to 48 blocks away. Party members within 32 blocks see it for fifteen seconds.",
                 c -> c.hand(".*(whistle|horn)"), c -> {
+            var party=Fellows.partyNear(c.p,c.p.position(),32).stream().filter(q -> q != c.p && q.isAlive()).toList();
+            if(party.isEmpty() || !ready(c.p,"whistle",60)) return false;
             sound(c.p,SoundEvents.NOTE_BLOCK_FLUTE.value(),2);
             var spot=c.p.pick(48,1,false).getLocation();
-            for(var q:Fellows.partyNear(c.p,c.p.position(),32)) if(q!=c.p) {
-                q.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,spot);
+            for(var q:party) {
+                Cue.mark(q,BlockPos.containing(spot));
                 NavigationPerks.lead(q,BlockPos.containing(spot),300);
             }
             return true;

@@ -80,6 +80,15 @@ public final class Adrenaline {
         return LEVEL.getOrDefault(player.getUUID(), 0.0F);
     }
 
+    /** A rally adds a fraction of the real meter, subject to the same rule and ceiling as proximity. */
+    public static void rally(ServerPlayer player, float amount) {
+        if (!player.serverLevel().getGameRules().getBoolean(RULE) || !Float.isFinite(amount) || amount <= 0) return;
+        float value = Math.min(1, level(player) + amount);
+        LEVEL.put(player.getUUID(), value);
+        SENT.put(player.getUUID(), value);
+        ToClient.send(player, new Sync(value, true));
+    }
+
     /** Fills the meter at once, for GameTests of the burst roll (Exile Compat's OneDodgeGameTest); play never calls it. */
     public static void fill(ServerPlayer player) {
         LEVEL.put(player.getUUID(), 1.0F);

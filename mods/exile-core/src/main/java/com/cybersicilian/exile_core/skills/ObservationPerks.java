@@ -46,7 +46,11 @@ public final class ObservationPerks {
      * its blow, drawing a bow or the like at them, or a creeper swelling.
      */
     public static boolean tell(ServerPlayer p, Entity e) {
-        if (!(e instanceof Mob m) || m.getTarget() != p || !m.isAlive() || !ExileSkills.has(p, TELLS)) return false;
+        return ExileSkills.has(p, TELLS) && windingUp(p, e);
+    }
+
+    static boolean windingUp(ServerPlayer p, Entity e) {
+        if (!(e instanceof Mob m) || m.getTarget() != p || !m.isAlive()) return false;
         if (m instanceof Creeper c) return c.getSwellDir() > 0;
         if (!m.hasLineOfSight(p)) return false;
         if (m.isUsingItem() && m.isAggressive()) {
@@ -64,7 +68,11 @@ public final class ObservationPerks {
 
     /** Weak Spot: the id of {@code e}'s part that breaks first, when {@code p} holds the perk. */
     public static Optional<String> weakSpot(ServerPlayer p, Entity e) {
-        return ExileSkills.has(p, WEAK_SPOT) ? weakSpots.apply(e) : Optional.empty();
+        return ExileSkills.has(p, WEAK_SPOT) ? part(e) : Optional.empty();
+    }
+
+    static Optional<String> part(Entity e) {
+        return weakSpots.apply(e);
     }
 
     /** Installs the reading of which part breaks first (Exile Frontier, at startup). */

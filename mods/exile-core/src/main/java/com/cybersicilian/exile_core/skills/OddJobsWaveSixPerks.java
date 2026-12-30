@@ -4,8 +4,6 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,26 +14,19 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -110,12 +101,6 @@ public final class OddJobsWaveSixPerks {
             HOUSE_STYLE_KEY = "exile_ferment_house_style",
             CAKE_FILE_KEY = "exile_cake_file";
 
-    private static final String CALLED_OUT_TAG = "exile_coached_target";
-
-    private static final Map<ServerPlayer, ScoutWatch> SCOUTING = new WeakHashMap<>();
-
-    private record ScoutWatch(LivingEntity target, int ticks) {}
-
     private OddJobsWaveSixPerks() {}
 
     public static void init() {
@@ -124,7 +109,6 @@ public final class OddJobsWaveSixPerks {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, OddJobsWaveSixPerks::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onItemUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onDamagePost);
         NeoForge.EVENT_BUS.addListener(Disguises::changed);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, OddJobsWaveSixPerks::onTarget);
@@ -310,51 +294,14 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Coaching: Hype — crouch-use empty hand to cheer nearby allies within 8 blocks
-        if (p.isSecondaryUseActive() && held.isEmpty() && ExileSkills.has(p, HYPE)) {
-            AABB area = p.getBoundingBox().inflate(8.0);
-            for (Player ally : level.getEntitiesOfClass(Player.class, area, a -> a != p && a.isAlive())) {
-                ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0));
-                ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 0));
-            }
-            level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.7f, 1.4f);
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("coaching"), 4.0, "hype:" + (level.getDayTime() / 24000L));
-        }
-    }
-
-    private static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        LivingEntity victim = event.getEntity();
-        if (!(victim.level() instanceof ServerLevel level)) return;
-
-        // Coaching: Championship Season — coached allies within 16 blocks resist hit stagger/knockback
-        if (victim instanceof ServerPlayer ally) {
-            for (ServerPlayer coach : level.players()) {
-                if (coach != ally && coach.distanceToSqr(ally) <= 256.0 && ExileSkills.has(coach, CHAMPIONSHIP_SEASON)) {
-                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0));
-                    ExileXp.awardFirst(coach, Skill.named("coaching"), 6.0, "championship_season");
-                    break;
-                }
-            }
-            // Coaching: Told You So — when a called-out foe hits an ally, both gain adrenaline (Speed + Strength)
-            if (event.getSource().getEntity() instanceof LivingEntity attacker
-                    && attacker.getPersistentData().getBoolean(CALLED_OUT_TAG)) {
-                for (ServerPlayer coach : level.players()) {
-                    if (coach != ally && coach.distanceToSqr(ally) <= 256.0 && ExileSkills.has(coach, TOLD_YOU_SO)) {
-                        ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0));
-                        coach.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0));
-                        ExileXp.awardFirst(coach, Skill.named("coaching"), 4.0, "told_you_so");
-                        break;
-                    }
-                }
-            }
-        }
     }
 
     private static void onDamagePost(LivingDamageEvent.Post event) {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level) || event.getNewDamage() <= 0f) return;
 
+        if (victim instanceof ServerPlayer ally && event.getSource().getEntity() instanceof LivingEntity attacker)
+            Coaching.hit(ally, attacker);
         if (event.getSource().getEntity() instanceof ServerPlayer attacker && attacker != victim)
             CampSkills.reveal(attacker);
         if (event.getSource().getEntity() instanceof ServerPlayer p && NicheActs.real(p)
@@ -392,50 +339,5 @@ public final class OddJobsWaveSixPerks {
         if (p.tickCount % 20 != 0) return;
 
         if (ExileSkills.has(p, OLD_HAUNT)) CampSkills.haunt(p);
-
-        // Coaching: Scouting Report & Read the Play — watching a foe for 3 seconds marks it for everyone
-        if (ExileSkills.has(p, SCOUTING_REPORT) || ExileSkills.has(p, READ_THE_PLAY)) {
-            LivingEntity looked = lookedEnemy(level, p, 24.0);
-            if (looked != null) {
-                ScoutWatch prev = SCOUTING.get(p);
-                int ticks = (prev != null && prev.target() == looked) ? prev.ticks() + 20 : 20;
-                SCOUTING.put(p, new ScoutWatch(looked, ticks));
-                if (ticks >= 60) {
-                    looked.getPersistentData().putBoolean(CALLED_OUT_TAG, true);
-                    looked.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-                    if (ExileSkills.has(p, READ_THE_PLAY)) {
-                        for (Player ally : level.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                            ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 0, false, false));
-                        }
-                        ExileXp.awardFirst(p, Skill.named("coaching"), 5.0, "read_the_play");
-                    }
-                    if (ExileSkills.has(p, SCOUTING_REPORT)) {
-                        ExileXp.awardFirst(p, Skill.named("coaching"), 4.0, "scouting_report");
-                    }
-                }
-            } else {
-                SCOUTING.remove(p);
-            }
-        }
-    }
-
-    private static LivingEntity lookedEnemy(ServerLevel level, ServerPlayer p, double range) {
-        Vec3 eye = p.getEyePosition();
-        Vec3 look = p.getLookAngle();
-        Vec3 end = eye.add(look.scale(range));
-        AABB box = p.getBoundingBox().expandTowards(look.scale(range)).inflate(1.0);
-        LivingEntity best = null;
-        double bestDist = range * range;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, m -> m instanceof Enemy && m.isAlive())) {
-            var hit = e.getBoundingBox().inflate(0.5).clip(eye, end);
-            if (hit.isPresent()) {
-                double d = eye.distanceToSqr(hit.get());
-                if (d < bestDist) {
-                    bestDist = d;
-                    best = e;
-                }
-            }
-        }
-        return best;
     }
 }

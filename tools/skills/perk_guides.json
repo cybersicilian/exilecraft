@@ -732,24 +732,24 @@
   "how": "Sprint straight into a visible foe. It slows for two seconds, you for one. Wait five seconds before tripping again."
  },
  "coaching.championship_season": {
-  "needs": "allies nearby",
-  "how": "Works by itself: while you coach, allies within 16 blocks never lose a charge or combo to a hit."
+  "needs": "a visible enemy and nearby party members",
+  "how": "Keep a visible enemy in your sights for a second. While watching, party members within sixteen blocks resist stagger and keep drawing, eating or charging."
  },
  "coaching.hype": {
-  "needs": "allies nearby",
-  "how": "Cheer; allies within 8 blocks gain adrenaline."
+  "needs": "an empty hand and nearby allies",
+  "how": "Alt + Use · Cheer to speed up party members within eight blocks and build adrenaline when enabled. Wait thirty seconds between cheers."
  },
  "coaching.read_the_play": {
-  "needs": "allies and a foe",
-  "how": "Works by itself: you and your allies see where a foe is about to strike."
+  "needs": "a foe in sight",
+  "how": "Watch an enemy wind up a strike at you or a party member within sixteen blocks. The warning marks the threatened player."
  },
  "coaching.scouting_report": {
-  "needs": "a foe",
-  "how": "Watch a foe for three seconds; everyone sees its weak limb."
+  "needs": "a visible foe",
+  "how": "Stay focused on a visible foe within 24 blocks for three seconds. Party members within sixteen see the report."
  },
  "coaching.told_you_so": {
-  "needs": "an ally",
-  "how": "Call out a foe; when it hits an ally, you both gain adrenaline."
+  "needs": "a visible enemy and your party",
+  "how": "Alt + Use · Call out a foe. If it hurts a nearby ally in the next ten seconds, you both recover stamina."
  },
  "collector.clear_the_shelves": {
   "needs": "a free inventory slot",
@@ -5773,12 +5773,12 @@
   "how": "Alt + Use · Check the route, border, toll and safety at both ends."
  },
  "coaching.blow_the_whistle": {
-  "needs": "whistle or horn",
-  "how": "Alt + Use · Point out your line of sight."
+  "needs": "a whistle or horn and a party member",
+  "how": "Alt + Use · Aim at a spot up to 48 blocks away. Party members within 32 blocks see it for fifteen seconds."
  },
  "coaching.spar": {
-  "needs": "wooden weapons",
-  "how": "Both hold a wooden weapon and bow to each other."
+  "needs": "a party member and two wooden weapons",
+  "how": "Both equip a wooden sword or axe and strike one another. A marker and a knock confirm contact."
  },
  "corrosion.litmus": {
   "needs": "paper",

@@ -207,9 +207,16 @@ final class FieldMovement {
         if(has(p,"improvised_armour.pot_lid") && p.isShiftKeyDown() && (is(p.getOffhandItem(),".*lid|bowl") || is(p.getMainHandItem(),".*lid|bowl"))
                 && e.getSource().getSourcePosition()!=null && p.getLookAngle().dot(e.getSource().getSourcePosition().subtract(p.position()))>0)
             e.setAmount(e.getAmount()*.4f);
-        if(e.getSource().getEntity() instanceof ServerPlayer other && Fellows.sameParty(p,other)
-                && (has(p,"coaching.spar") || has(other,"coaching.spar")) && is(p.getMainHandItem(),"wooden_.*") && is(other.getMainHandItem(),"wooden_.*"))
+        if(e.getSource().getDirectEntity() instanceof ServerPlayer other && Fellows.sameParty(p,other)
+                && (has(p,"coaching.spar") || has(other,"coaching.spar"))
+                && Coaching.practiceWeapon(p) && Coaching.practiceWeapon(other)) {
             e.setCanceled(true);
+            if (ready(other,"sparHit",8)) {
+                Cue.mark(other,p.blockPosition());
+                Cue.mark(p,other.blockPosition());
+                sound(p,SoundEvents.WOOD_HIT,1);
+            }
+        }
     }
     private static void toss(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {
         if(!e.isCanceled() && e.getPlayer() instanceof ServerPlayer p && has(p,"clumsiness.oops")

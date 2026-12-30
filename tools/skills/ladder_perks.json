@@ -896,8 +896,8 @@
   },
   "coaching": {
     "sideline": [
-      {"id": "blow_the_whistle", "name": "Blow the Whistle", "text": "blow a whistle and allies turn to look where you look"},
-      {"id": "spar", "name": "Spar", "text": "spar with an ally using wooden weapons, and neither of you is hurt"},
+      {"id": "blow_the_whistle", "name": "Blow the Whistle", "text": "mark a spot on the compass of nearby party members"},
+      {"id": "spar", "name": "Spar", "text": "practise harmless melee hits with a party member using wooden weapons"},
       "told_you_so", "hype", "scouting_report", "read_the_play", "championship_season"
     ]
   },

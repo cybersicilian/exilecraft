@@ -23,7 +23,7 @@ public final class CombatBalance {
     private CombatBalance() {}
 
     public static void stagger(LivingEntity target, int ticks, int slow, int weakness) {
-        if (target.level().isClientSide || !target.isAlive() || HornPerks.steady(target)) return;
+        if (target.level().isClientSide || !target.isAlive() || HornPerks.steady(target) || Coaching.protectedCharge(target)) return;
         STAGGER.merge(target, target.level().getGameTime() + ticks, Math::max);
         var speed = target.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) {
