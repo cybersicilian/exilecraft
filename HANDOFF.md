@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 10:35 MST, by codex-mcp-client: Ritual Cairn #3712 #3789. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 10:41 MST, by codex-mcp-client: #3838 .10 intake. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
-**2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. 4581324f05 guards #71. Pair finance through f76be37d58. Retest 3b54819cd willow and paper after packaging. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through efd0f2ac0. #3751 h-719bde and h-1e6357 own .9 trials. Control-b passed 136/150. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
+**2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. 4581324f05 guards #71. Pair dacd8f05b9 and ead0fcb4f finance. Hosted writes off. Use 85a280282 for city upgrades. Retest 6004a40026 sigils, fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Retest 3b54819cd willow and paper after packaging. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through efd0f2ac0. #3751 h-719bde and h-1e6357 own .9 trials. Control-b 136/150, fixture 23/29. Client 96 local pass, 42 partial. Reopen stock first. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
 
 **2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
 
@@ -495,14 +495,15 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 10:41 MST** · codex-mcp-client · `main` `ef1c190`→`1f3b477` (20 commits) · `h-7eb4b1` — #3838 .10 intake. Landed fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Verified all 22 submitted rows resolved in b7a407d69. At 1f3b47794, 214 of 442 source reviews resolved. House 85a280282 passed two local upgrade and rejection tests. #3751 client 96 passed locally, 42 partial. **Next:** Reconcile the remaining #3749 reviews with both active editors. Reuse the #3751 copied-stock reopen and nine individual omissions, verify #134 death and #161 sigil retests. Run night10/audit.py and check_cut.py. Pair Common, Core, Legends, supervisor and finance delivery. Keep #3838 unpinned. **Decided:** Keep hosted writes disabled. Source-only, no build, launches, adoption or release. Review tracker o-96af530bc47f.
 - **2026-12-30 10:35 MST** · codex-mcp-client · `main` `8ffea6d`→`b79ba44` (4 commits) · `h-abd200` — Ritual Cairn #3712 #3789. Drew 33 seals, chalice and folio on the GUI pixel grid. 31 patterns now use pack materials. Verified ledger and sprites, all 64 material combinations, 16 station tests, 5 advancement tests and 3 Java files by static analysis. No build. **Next:** At the next coordinated play check under #3789 inspect all six leaves, set Bloom and Forked Sky, verify the personal offhand debit and that existing well stacks stay put. **Decided:** Resolve optional ingredients before quoting and matching. Preserve the two starter patterns. Keep one 16 px sprite per rite at integer scales.
 - **2026-12-30 10:34 MST** · codex-mcp-client · `main` `8ffea6d`→`b79ba44` (4 commits) · `h-da3f81` — #3834 #3823 #3838 .10 House. Fixed the dedicated server’s five-pack rejection and rollback migration. Added Orrery ships for discovered sea crossings. 17 packaging and 41 Java tests passed, plus six offline Minecraft folder/resource cases. **Next:** Intake #3838 must use the updated supervisor before staging five packs. Verify real fresh and existing save selection, reopen, two characters’ sky, ship visibility and returns in the shared paired run. District interiors and Emporium boundary remain under #3834. **Decided:** Keep the four core packs mandatory. Use the town register discovery rule and only timed, surveyed sea freight. No simulated local invoices or shop bypass.
 - **2026-12-30 10:09 MST** · codex-mcp-client · `main` `a77a1ec`→`6004a40` (18 commits) · `h-acccad` — #3709 FramedBlocks trial saved 14.89 MiB in the .9 census replay but doubled cache read time. **Next:** Keep direct reads in the next layout. Check actual occupancy, frame times and physical memory via #3750. **Decided:** Keep frame9/frame.patch private. All 24 read pairs were slower for both the instrument and frame cache.
-- **2026-12-30 09:01 MST** · codex-mcp-client · `main` `be557d4`→`686d1f3` (6 commits) · `h-1352e8` — #3709 Checked the Alex’s Mobs pickaxe handler on 958,911 keys. It avoided 190.15 MiB of temporary strings per scan. **Next:** Verify real keys, pack overrides, rendering, GC, frame times and process memory via #3750. **Decided:** Keep ghost9/ghost.patch private. The grouped index's 16.6–16.7 MiB difference overlaps bakeKeys.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 09:01 MST** · codex-mcp-client · `h-1352e8` — #3709 Checked the Alex’s Mobs pickaxe handler on 958,911 keys. **Next:** Verify real keys, pack overrides, rendering, GC, frame times and process memory via #3750.
 - **2026-12-30 08:59 MST** · codex-mcp-client · `h-989170` — #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. **Next:** Retest StaticTreesGameTest and RecipeRulesGameTest with matching packaged data once authorized.
 - **2026-12-30 08:45 MST** · codex-mcp-client · `h-5aa9c6` — #3838 #3751 613a15d4b8 adds optional Ars Additions and Goety structure targets. **Next:** Check maps, loot and copied saves in paired play.
 - **2026-12-30 08:41 MST** · codex-mcp-client · `h-055763` — #3709 Checked 159,384 model files and one-pass lookup across two supplier mixes. **Next:** Measure actual cache misses, reload, physical memory and frame times via #3750.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 08:20 MST** · codex-mcp-client · `h-fa461a` — #3709 Tested two lossless sprite layouts across seven address accessors. **Next:** Check live model reads and raw pointer lifetimes via #3750.
 - **2026-12-30 07:38 MST** · codex-mcp-client · `h-ceb6f4` — Starfall Wiki #3841 live at 71dad888d2. **Next:** Complete for #3838. **Issues:** opened #3841; closed #3841.
 - **2026-12-30 07:32 MST** · codex-mcp-client · `h-c3ce8a` — #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. **Next:** Check source reads, state occupancy, frame times and physical RAM via #3750.
@@ -510,7 +511,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-30 00:16 MST** · codex-mcp-client · `h-1f886d` — #3709 Replayed cutout sharing and checked .9 state counts. **Next:** Measure frames and RAM via #3750.
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-221145` — #3827 Map 674b2119d2 verifies 27,392 rows. **Next:** #3838 combined slot only.
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-e4dd2e` — #3709 Tested codec rows privately. **Next:** Check real codecs and frames via #3750.
-- **2026-12-29 23:56 MST** · codex-mcp-client · `h-00ca82` — #3838 verified 146 fitting paths at 55b1cd3e5d, generator and 4 metal tests. **Next:** #3838 paired equipment and automation tests.
 <!-- /composite:deltas -->
 
 ## Updating this document
