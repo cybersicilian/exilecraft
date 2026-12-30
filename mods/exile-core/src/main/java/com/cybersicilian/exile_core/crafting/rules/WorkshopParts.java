@@ -51,7 +51,10 @@ final class WorkshopParts {
             return b.pair("0/J/0", "0 / 0");
         if (out.startsWith("immersive_melodies:")) return instrument(b);
         return switch (out) {
-            case "minecraft:scaffolding", "alexscaves:metal_scaffolding" -> b.bind(PEG, null);
+            // Twisty Twig is string. The frame uses the same poles with its tie at the top.
+            case "minecraft:scaffolding" -> b.bind(PEG, b.quantities(6, 1)
+                    && (raw.equals("#c:rods/wooden") || raw.equals("minecraft:stick")) ? "0 0/010/0 0" : null);
+            case "alexscaves:metal_scaffolding" -> b.bind(PEG, null);
             case "minecraft:lead" -> b.bind(HINGE, null);
             case "supplementaries:rope" -> b.with("exile_tinkers:cordage").fit("0/X/0");
             case "minecraft:composter" -> b.fit("0J0/0F0/000");

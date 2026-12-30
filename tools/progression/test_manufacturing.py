@@ -7,8 +7,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from check_duplicate_recipes import match_multiset, overlaps
 from manufacturing.checks import availability, bypasses, reachable
 from manufacturing.commerce import Economy
+from manufacturing.conflicts import collisions
 from manufacturing.conservation import examine, gains, split
 from manufacturing.families import family_of
 from manufacturing.inventory import Inventory
@@ -97,6 +99,52 @@ class TransformTest(unittest.TestCase):
             self.assertNotIn("a:rod", reachable(inv, {"a:log"}, 1, {"hand"}))
             self.assertNotIn("a:rod", reachable(inv, {"a:peg"}, 0, {"hand"}))
             self.assertIn("a:rod", reachable(inv, {"a:peg"}, 1, {"hand"}))
+
+
+class SharedGridTest(unittest.TestCase):
+    def test_shapeless_fittings_match_once_even_with_shared_tags(self):
+        # The first two slots compete for oak. A viable match moves one of them to pine.
+        timber = [{"oak", "pine"}, {"oak", "fir"}, {"fir", "birch"}]
+        self.assertTrue(match_multiset(timber, [{"oak"}, {"pine"}, {"fir"}], overlaps))
+        self.assertFalse(match_multiset(timber, [{"oak"}, {"birch"}, {"birch"}], overlaps))
+        boards = [{"oak"}] * 8
+        self.assertFalse(match_multiset(boards + [{"peg"}], boards + [{"screw"}], overlaps))
+
+    @staticmethod
+    def shaped(product, pattern, *items, powered=False):
+        return {"type": "create:mechanical_crafting" if powered else "minecraft:crafting_shaped",
+                "result": {"id": product}, "pattern": pattern.split("/"), "accept_mirrored": False,
+                "key": {str(i): {"tag": v[1:]} if v.startswith("#") else {"item": v}
+                        for i, v in enumerate(items)}}
+
+    def test_crafter_checks_mirrored_bench_recipes_before_its_own(self):
+        tags = {"minecraft:planks": {"test:pine_planks", "test:oak_planks"}}
+        bench = self.shaped("test:sawhorse", "00/1 ", "#minecraft:planks", "minecraft:stick")
+        machine = self.shaped("test:pine_desk", "00/ 1", "test:pine_planks", "minecraft:stick", powered=True)
+        prior = {"test:horse": bench}
+        rows = {**prior, "exile_core:workshop/test/desk": machine}
+        self.assertEqual(["intercepted"], [r[0] for r in collisions(fixture([], rows, tags, prior), prior)])
+        machine["pattern"] = [" 1", "00"]
+        self.assertFalse(collisions(fixture([], rows, tags, prior), prior))
+
+    def test_powered_patterns_share_iron_but_do_not_mirror(self):
+        deco, tfmg = "createdeco:industrial_iron_ingot", "tfmg:cast_iron_ingot"
+        tags = {"c:ingots/industrial_iron": {deco}, "c:ingots/cast_iron": {tfmg}}
+        first = self.shaped("createdeco:industrial_iron_ladder", "00/0 ", deco, powered=True)
+        second = self.shaped("tfmg:cast_iron_ladder", "00/ 0", tfmg, powered=True)
+        rows = {"test:deco": first, "test:tfmg": second}
+        self.assertFalse(collisions(fixture([], rows, tags), {}))
+        second["pattern"] = first["pattern"]
+        self.assertEqual(["overlap"], [r[0] for r in collisions(fixture([], rows, tags), {})])
+
+    def test_skyroot_wool_overlaps_the_slab_tag_for_one_species(self):
+        tags = {"minecraft:wool": {"test:red_wool", "test:white_wool"},
+                "minecraft:wooden_slabs": {"test:oak_slab", "test:skyroot_slab"}}
+        first = self.shaped("test:skyroot_stool", "000/111", "#minecraft:wool", "test:skyroot_slab")
+        second = self.shaped("test:red_stool", "000/111", "test:red_wool", "#minecraft:wooden_slabs")
+        rows = {"test:sky": first, "test:red": second}
+        self.assertEqual(["overlap"], [r[0] for r in collisions(fixture([], rows, tags), {})])
+        self.assertFalse(collisions(fixture([], rows, tags, rows), rows))
 
 
 class RecoveryTest(unittest.TestCase):

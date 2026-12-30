@@ -332,6 +332,75 @@ class WorkshopRecipesTest {
         assertTrue(hand("full").has("test:design_inlay"));
     }
 
+    @Test void drivenScaffoldingClearsTheTimberFrameWithoutChangingTheBambooRecipe() {
+        add("staging", "minecraft:scaffolding", 6, "010/0 0/0 0", "#c:rods/wooden", "undergarden:twistytwig");
+        add("bamboo", "minecraft:scaffolding", 6, "010/0 0/0 0", "minecraft:bamboo", "#c:strings");
+        apply(true);
+        for (String key : new String[]{"staging", "bamboo"}) {
+            assertTrue(hand(key).has(PEG));
+            assertFalse(powered(key).has(PEG));
+            assertTrue(powered(key).quantities(6, 1));
+            assertEquals(6, powered(key).count);
+        }
+        assertEquals("010", powered("bamboo").source.getAsJsonArray("pattern").get(0).getAsString());
+        assertEquals("010", powered("staging").source.getAsJsonArray("pattern").get(1).getAsString());
+        assertTrue(powered("staging").has("undergarden:twistytwig"));
+    }
+
+    @Test void generatedStoolsAndVerticalSlabsKeepTheirOriginalOutlinesFree() {
+        add("bench", "brewery:bench", 2, "000/0 0", "#minecraft:planks");
+        add("pub", "brewery:table", 1, "000/ 0 / 0 ", "#minecraft:planks");
+        var stool = add("cook", "kaleidoscope_cookery:kalc/trees/cook_stool_cedar", 1, "000/0 0", "minecraft:oak_planks");
+        var plank = swap(stool, "0");
+        var shutter = add("louver", "everycomp:mcw/trees/cedar_louvered_shutter", 3, "0/0/0", "minecraft:oak_slab");
+        var slab = swap(shutter, "0");
+        apply(true);
+        assertTrue(hand("bench").has("#exile_core:fasteners"));
+        assertTrue(hand("louver").has(HINGE));
+        assertNotEquals(hand("bench").source.get("pattern"), hand("cook").source.get("pattern"));
+        assertNotEquals(powered("bench").source.get("pattern"), powered("cook").source.get("pattern"));
+        assertNotEquals(powered("bench").source.get("pattern"), powered("pub").source.get("pattern"));
+        assertEquals(5, powered("bench").parts.size());
+        assertEquals(2, powered("bench").count);
+        assertEquals(plank, powered("cook").stock.getFirst());
+        assertNotEquals(shutter.get("pattern"), powered("louver").source.get("pattern"));
+        assertEquals(slab, powered("louver").stock.getFirst());
+        assertEquals(3, powered("louver").parts.size());
+        assertEquals(3, powered("louver").count);
+    }
+
+    @Test void sharedMaterialsKeepFurnitureAndBannersSelectableOnBothGrids() {
+        String stick = "minecraft:stick", boards = "test:pine_planks";
+        add("desk", "furniture:pine_desk", 1, "111/0 0/0 0", stick, boards);
+        add("table", "alpinewhispers:pine_table", 1, "111/0 0/0 0", stick, boards);
+        add("stand", "handcrafted:pine_nightstand", 2, "000/010", boards, "#handcrafted:chests");
+        var trim = add("trim", "hearth_and_timber:pine_window_casing", 3, "000/0 0/111", stick, "test:pine_slab");
+        trim.add("neoforge:conditions", new JsonArray());
+        trim.add("fabric:load_conditions", new JsonArray());
+        add("skyroot", "ascended_quark:skyroot_stool", 1, "000/111", "#minecraft:wool", "aether:skyroot_slab");
+        add("seat", "quark:red_stool", 4, "000/111", "minecraft:red_wool", "#minecraft:wooden_slabs");
+        add("tea", "kaleidoscope_cookery:tea_banner", 1, "000/000/1  ", "minecraft:red_wool", stick);
+        add("other", "test:pine_desk", 2, "11 /000/0 0", stick, boards);
+        var original = new HashMap<>(recipes);
+        apply(true);
+        for (String name : new String[]{"desk", "table", "stand", "trim", "skyroot", "tea", "other"}) {
+            JsonObject source = original.get("test:" + name).getAsJsonObject();
+            var before = new WorkshopRecipes.Batch(source, id(source.get("result")), text(source.get("type")));
+            var after = powered(name);
+            assertEquals(before.count, after.count);
+            assertEquals(before.parts.stream().map(Object::toString).sorted().toList(),
+                    after.parts.stream().map(Object::toString).sorted().toList());
+            assertEquals(name.equals("other"), source.get("pattern").equals(after.source.get("pattern")), name);
+        }
+        assertNotEquals(hand("seat").source.get("pattern"), hand("skyroot").source.get("pattern"));
+        assertNotEquals(powered("seat").source.get("pattern"), powered("skyroot").source.get("pattern"));
+        assertTrue(hand("skyroot").has("#exile_core:cordage"));
+        for (String key : new String[]{"neoforge:conditions", "fabric:load_conditions"}) {
+            assertEquals(trim.get(key), hand("trim").source.get(key));
+            assertEquals(trim.get(key), powered("trim").source.get(key));
+        }
+    }
+
     @Test void unifiedCastIronProfilesDoNotShareAnOutline() {
         add("bars", "tfmg:cast_iron_bars", 3, null, "#c:ingots/cast_iron");
         add("industrial", "createdeco:industrial_iron_bars", 16, "000/000", "#c:ingots/cast_iron");
@@ -339,6 +408,15 @@ class WorkshopRecipesTest {
         add("steps", "createdeco:industrial_iron_ladder", 2, null, "#c:ingots/cast_iron");
         apply(true);
         for (var pair : new String[][] {{"bars", "industrial"}, {"ladder", "steps"}}) {
+            for (String name : pair) {
+                var bill = hand(name);
+                assertTrue(bill.has("#c:rods/cast_iron"));
+                assertTrue(bill.has("#c:ingots/cast_iron"));
+                assertEquals(2, bill.stock.size());
+                int rods = pair[0].equals("bars") ? 4 : 2;
+                assertEquals(rods, bill.parts.stream().filter(x -> id(x).equals("#c:rods/cast_iron")).count());
+                assertEquals(rods == 4 ? 8 : 5, bill.parts.size());
+            }
             assertFalse(hand(pair[0]).source.get("pattern").equals(hand(pair[1]).source.get("pattern")));
             assertFalse(powered(pair[0]).source.get("pattern").equals(powered(pair[1]).source.get("pattern")));
         }

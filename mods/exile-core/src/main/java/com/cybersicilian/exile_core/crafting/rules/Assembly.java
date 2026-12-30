@@ -76,8 +76,9 @@ final class Assembly {
         if (out.endsWith("_roof") && b.stock.size() == 2 && timber(b.material(0))
                 && (b.has("minecraft:stick") || b.has("minecraft:glass")))
             return fasten(b, b.has("minecraft:glass") ? "#exile_core:seals" : FASTENERS);
-        if (out.endsWith("_banner") && b.shape(2, 7) && b.material(0).endsWith("_wool")
-                && b.material(1).endsWith(":stick")) return b.fit("000/000/1CN");
+        // Keep the banner clear of the Supplementaries flag when the crafter checks the bench first.
+        if (out.endsWith("_banner") && b.quantities(6, 1) && b.material(0).endsWith("_wool")
+                && b.material(1).endsWith(":stick")) return b.pair("000/000/1CN", "000/010/ 0 ");
         if (out.startsWith("createdeco:") && out.endsWith("_lamp") && b.shape(3, 3)
                 && b.material(2).startsWith("#c:plates/")) return b.fit(" 0 /G1G/ 2 ");
         if (out.endsWith("_pressure_plate") && b.shape(1, 2) && b.material(0).endsWith("planks"))
@@ -160,14 +161,38 @@ final class Assembly {
             if (b.shape(2, 3)) return b.bind(CORD, "00/ 1");
             return false;
         }
+        // The stool has a solid top, the table a T. Lay the bench across the middle of the powered grid.
+        if (b.out.equals("brewery:bench") && b.shape(1, 5) && b.material(0).equals("#minecraft:planks"))
+            return b.with(FASTENERS).pair("000/ X /0 0", " 0 /000/ 0 ");
+        // Skyroot is also a Quark wooden slab. Splay the feet to keep any wool colour usable.
+        if (b.out.equals("ascended_quark:skyroot_stool") && b.quantities(3, 3)
+                && b.material(0).equals("#minecraft:wool") && b.material(1).equals("aether:skyroot_slab"))
+            return b.pair("000/1C1/ 1 ", "000/1 1/ 1 ");
         if (b.out.endsWith("shutter") || b.out.endsWith("shutters")) return fasten(b, HINGE);
         return fasten(b, upholstery ? CORD : FASTENERS);
+    }
+
+    // The crafter tries bench recipes first. Avoid the sawhorse, sideboard and breadbox
+    // even when their tags accept every wood. Other bills keep the provider's layout.
+    private static String poweredLayout(Batch b) {
+        // A straight column of three slabs makes Quark vertical slabs in the same species.
+        if (b.out.endsWith("_louvered_shutter") && b.shape(1, 3) && b.material(0).endsWith("_slab"))
+            return "0 / 0/0 ";
+        if ((b.out.endsWith("_desk") || b.out.endsWith("_table")) && b.quantities(4, 3)
+                && b.material(0).equals("minecraft:stick") && b.material(1).endsWith("_planks"))
+            return "111/000/ 0 ";
+        if (b.out.endsWith("_nightstand") && b.quantities(5, 1) && b.material(0).endsWith("_planks")
+                && b.material(1).equals("#handcrafted:chests")) return "000/ 1 /0 0";
+        if (b.out.endsWith("_window_casing") && b.quantities(5, 3)
+                && b.material(0).equals("minecraft:stick") && b.material(1).endsWith("_slab"))
+            return "111/0 0/000";
+        return null;
     }
 
     /** Reuse the decorative joinery fitter. Keep a full layout intact and never replace a defining insert. */
     private static boolean fasten(Batch b, String part) {
         if (!b.source.get("result").isJsonObject()) return false;
         b.hand = DecorativeJoinery.fasten(b.source, b.count, part);
-        return b.hand != null && b.power(null);
+        return b.hand != null && b.power(poweredLayout(b));
     }
 }

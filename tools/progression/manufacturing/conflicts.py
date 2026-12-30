@@ -10,8 +10,8 @@ from .families import family_of
 def collisions(inventory, prior):
     """Return added conflicts, including a changed recipe hiding an unchanged one.
 
-    A regular stove and a metered casting line do not share a grid. This check deliberately
-    uses the progression checker's station assignment, mirror rules and Almost Unified aliases.
+    Check station assignment, tag intersections and Almost Unified aliases. A Mechanical
+    Crafter with regular recipes enabled also sees ordinary crafting inputs.
     """
     tags = inventory.tags
     stations = StationModel(tags, grids.OUR_ROOTS)
@@ -31,10 +31,8 @@ def collisions(inventory, prior):
                     rec.mirrors = row.get("accept_mirrored", True)
                 indexed.append(rec)
         found = set()
-        for case, a, b in grids.clashes(indexed):
+        for case, a, b in grids.clashes(indexed, workshop_ids=changed):
             if case in ("duplicate", "subsumed") and a.count == b.count:
-                continue
-            if not ({a.id, b.id} & changed):
                 continue
             if not (family_of(a.out) or family_of(b.out)):
                 continue

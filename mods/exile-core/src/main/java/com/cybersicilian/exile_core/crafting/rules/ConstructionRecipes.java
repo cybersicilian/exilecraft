@@ -25,6 +25,7 @@ public final class ConstructionRecipes {
 
     private static final String SHAPED = "minecraft:crafting_shaped", STONE = "minecraft:stonecutting";
     private static final Set<String> TIMBER = Set.of("minecraft:bamboo_mosaic", "framedblocks:framed_cube",
+            "mowziesmobs:painted_acacia", // A plank, despite the missing suffix. Chiselling it carves a bowl.
             "botania:dreamwood", "botania:livingwood", "botania:stripped_dreamwood", "botania:stripped_livingwood");
     private static final Set<String> LOOSE = Set.of("minecraft:cobblestone", "minecraft:mossy_cobblestone",
             "minecraft:cobbled_deepslate", "minecraft:blackstone");

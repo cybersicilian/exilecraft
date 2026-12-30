@@ -15,7 +15,8 @@ final class Fabrication {
         // Recipes can still carry Create Deco's old name before Almost Unified
         // folds industrial ingots and sheets into cast iron. Its block is distinct.
         String metal = switch (stock) {
-            case "createdeco:industrial_iron_ingot", "#c:ingots/industrial_iron",
+            case "tfmg:cast_iron_ingot", "createbigcannons:cast_iron_ingot",
+                 "createdeco:industrial_iron_ingot", "#c:ingots/industrial_iron",
                  "#c:plates/industrial_iron" -> "cast_iron";
             default -> stock.replace("#c:ingots/", "").replace("#c:plates/", "")
                     .replace("minecraft:", "").replace("_ingot", "");
@@ -43,9 +44,13 @@ final class Fabrication {
             if (out.startsWith("createdeco:") && out.endsWith("_hull")) return true;
             String stockRod = rod(raw);
             // Almost Unified makes Create Deco's industrial iron and TFMG's cast iron the same stock.
-            // Distinguish their two profiles on both grids, even after mirroring.
-            if (out.equals("tfmg:cast_iron_bars")) return b.batch(16).pair("0N0/0N0/0 0", "00 /0 0/ 00");
-            if (out.equals("tfmg:cast_iron_ladder")) return b.batch(6).pair("0 0/R0R", "0 / 0/0 ");
+            // Fit the same rods and ingots. Their positions select the finish, even after mirroring.
+            if ("#c:rods/cast_iron".equals(stockRod)) {
+                if (out.equals("tfmg:cast_iron_bars"))
+                    return b.with(stockRod).batch(16).pair("0X0/X X/0X0", "00 /0 0/ 00");
+                if (out.equals("tfmg:cast_iron_ladder"))
+                    return b.with(stockRod).batch(6).pair("0 0/X0X", "0 / 0/0 ");
+            }
             if (out.endsWith("_bars")) {
                 if (out.startsWith("createdeco:")) return true; // also supplied as a six-ingot grid
                 if (stockRod != null) return b.with(stockRod).batch(16).pair("X0X/0 0/X0X", "000/ 0 /0 0");

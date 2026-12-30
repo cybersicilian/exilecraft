@@ -46,6 +46,26 @@ class ConstructionRecipesTest {
         assertEquals(1, saw.getAsJsonArray("results").get(0).getAsJsonObject().get("count").getAsInt());
     }
 
+    @Test void paintedAcaciaIsSawnSoTheChiselCanStillCarveBowls() {
+        for (boolean create : new boolean[]{false, true}) {
+            recipes.clear();
+            add("slab", """
+                    {"type":"minecraft:crafting_shaped","pattern":["###"],
+                     "key":{"#":{"item":"mowziesmobs:painted_acacia"}},
+                     "result":{"id":"mowziesmobs:painted_acacia_slab"}}
+                    """);
+            apply(create);
+            var hand = at("slab");
+            var inputs = hand.getAsJsonArray("ingredients");
+            assertEquals(3, inputs.size());
+            assertEquals("#exile_core:tools/saws", FittedRecipes.id(inputs.get(2)));
+            assertEquals(4, hand.getAsJsonObject("result").get("count").getAsInt());
+            String saw = "exile_core:joinery/saw/mowziesmobs/painted_acacia_slab";
+            assertEquals(create, recipes.containsKey(saw));
+            if (create) assertEquals(2, at(saw).getAsJsonArray("results").get(0).getAsJsonObject().get("count").getAsInt());
+        }
+    }
+
     @Test void woodenAndClayShinglesFollowTheirMaterialsWithAndWithoutCreate() {
         for (boolean create : new boolean[] {false, true}) {
             recipes.clear();
