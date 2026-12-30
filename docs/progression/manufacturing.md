@@ -111,6 +111,8 @@ The table below counts **candidate products by output**, including unchanged var
 
 ### Source Checks on 29 December 2026
 
+On 30 December, the economy-only check passed with 141 goods, 118 workshop lines, 28 trades, 29 direct listings and three room recipes. The manufacturing unit suite passed 37 tests; the mixed-material suite passed ten and skipped nine. The missing Immersive Lanterns provider was downloaded from its pinned URL and matched the pack's SHA-512. A fresh full replay verified all 426 provider pins but stopped before applying the Core rules because this worktree lacked `mods/exile-core/build/moddev/gameTestServerLegacyClasspath.txt`. The earlier full replay results below are historical, not a verification of the current merged source. Run the replay in the combined build's populated checkout before treating its results as current.
+
 The table uses 426 pinned providers plus vanilla, NeoForge and project resources. **With Capture** adds an earlier server capture. **Hand and Drive** checks a sample bill and a distinct powered advantage per family. The scoped replay includes the shared stock and joinery changes, recovery corrections in `528fc57056` and the finishing rules in `6ea9c7a0e5`. The counts include complete brick blocks and walls as construction, numbered drawers, reversed material names, way signs and conductor coils. Each generated workshop and joinery grid or cut must have a family. The collision check also compares changed grids outside the family list.
 
 | Source Run | Surviving Recipes | Possible Recipes | Serializers | Family Products | Recipe and Output Pairs |
