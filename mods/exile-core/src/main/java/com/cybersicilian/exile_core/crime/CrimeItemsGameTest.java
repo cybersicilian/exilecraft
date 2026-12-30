@@ -26,6 +26,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CrimeItemsGameTest {
     private CrimeItemsGameTest() {}
 
+    @GameTest(template="empty", batch="perk_verbs")
+    public static void rejectedHoldKeepsEveryItem(GameTestHelper h) {
+        var stack=new ItemStack(Items.IRON_INGOT,9);
+        var box=new net.minecraft.world.SimpleContainer(1);
+        box.setItem(0,stack.copyWithCount(61));
+        var slot=net.minecraft.world.entity.SlotAccess.forContainer(box,0);
+        int remaining=Stores.stow(List.of(net.minecraft.world.entity.SlotAccess.NULL,slot),stack,9);
+        h.assertTrue(remaining==6 && slot.get().getCount()==64,"A refusal or full slot consumed plunder");
+        h.assertTrue(stack.getCount()==9,"The accounting snapshot was mutated");
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void containerDiffKeepsOrderAndComponents(GameTestHelper h) {
         ItemStack renamed = new ItemStack(Items.APPLE, 3);

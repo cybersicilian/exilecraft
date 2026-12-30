@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_legends:snare",
+      "required": false
+    },
+    {
+      "id": "#c:nets",
+      "required": false
+    },
+    {
+      "id": "#c:snares",
+      "required": false
+    }
+  ]
+}

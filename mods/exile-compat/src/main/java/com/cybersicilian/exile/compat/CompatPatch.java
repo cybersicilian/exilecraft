@@ -333,7 +333,7 @@ public enum CompatPatch {
      * A grave, its skull and the obituary show the character that died, by its name and as it looked
      * ({@code gravestone.DeathLikeness}; docs/characters.md § Wherever you are shown).
      */
-    GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin"), Set.of(),
+    GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin", "GraveGuardMixin", "LastBlowMixin"), Set.of(),
             Mods.GRAVESTONE, Mods.EXILE_CORE),
     /**
      * Other mods' books, letters, labels, bindings and owner lines name the character, not the account

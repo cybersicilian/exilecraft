@@ -55,8 +55,7 @@ final class FieldAftermath {
             c.mob.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,back);
             c.mob.getLookControl().setLookAt(back.x,back.y,back.z); return true;
         });
-        add("undertaking.lay_out", "empty hand near a fallen party member", "Keep their drops together for their return.",
-                c -> c.h.isEmpty() && active(c.p,"fallen"), c -> guard(c));
+        Undertaking.init();
     }
     static void death(LivingDeathEvent e) {
         if(e.getEntity() instanceof ServerPlayer p) {
@@ -72,26 +71,13 @@ final class FieldAftermath {
         }
     }
     static void drops(LivingDropsEvent e) {
-        if(e.getEntity() instanceof ServerPlayer p) {
-            for(var item:e.getDrops()) state(item).putUUID("fallen",p.getUUID());
-            for(var q:Fellows.partyNear(p,p.position(),24)) if(q!=p && has(q,"undertaking.lay_out")) {
-                state(q).putUUID("friend",p.getUUID()); start(q,"fallen",6000);
-            }
-        } else if (e.getSource().getEntity() instanceof ServerPlayer p) {
+        if (!(e.getEntity() instanceof ServerPlayer) && e.getSource().getEntity() instanceof ServerPlayer p) {
             if (e.getEntity() instanceof Animal animal && (has(p,"hunting.carry_pole")
                     || p.getOffhandItem().is(HuntingPerks.KNIVES) && has(p,"cooking.butchery")))
                 FieldGear.kill(e,animal,p);
             if (WolfKin.sharing(p) && !Servants.isServant(e.getEntity()))
                 for (var drop : e.getDrops()) WolfKin.share(drop, p);
         }
-    }
-    static boolean guard(PerkAction c) {
-        UUID friend=c.data.getUUID("friend");
-        boolean found=false;
-        for(var item:near(c.p,ItemEntity.class,5)) if(state(item).hasUUID("fallen") && state(item).getUUID("fallen").equals(friend)) {
-            item.setTarget(friend); item.setUnlimitedLifetime(); item.setDeltaMovement(Vec3.ZERO); found=true;
-        }
-        return found;
     }
     static boolean bones(PerkAction c) {
         if (c.h.is(Items.BONE)) {

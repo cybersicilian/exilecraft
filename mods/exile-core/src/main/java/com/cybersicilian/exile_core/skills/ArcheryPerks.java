@@ -63,6 +63,6 @@ public final class ArcheryPerks {
     private static void onHurt(LivingDamageEvent.Post e) {
         ServerPlayer p = archer(e.getSource());
         if (p == null || e.getEntity() == p || e.getNewDamage() <= 0 || !ExileSkills.has(p, SNARE_ARROWS)) return;
-        e.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SNARE_TICKS, SNARE_LEVEL), p);
+        KnackPerks.caught(e.getEntity(),new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SNARE_TICKS, SNARE_LEVEL), p);
     }
 }

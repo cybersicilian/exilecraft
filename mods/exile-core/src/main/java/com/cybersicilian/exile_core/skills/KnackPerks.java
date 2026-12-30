@@ -44,6 +44,8 @@ public final class KnackPerks {
     static final int CAVE_IN_MAX = 32;
     static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "vermin"));
+    static final TagKey<net.minecraft.world.level.block.Block> BINDINGS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,"bindings"));
     /** Cut Loose: a dig speed that takes any web in one swing, bare-handed (hardness 4 needs over 400). */
     static final float CUT_LOOSE_SPEED = 1000F;
     /** Down the Collar: frost ticks a hit leaves, just under the 140 that would start freeze damage. */
@@ -52,15 +54,46 @@ public final class KnackPerks {
     private KnackPerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(KnackPerks::escape);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onStrike);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onImpact);
     }
 
-    /** Cut Loose: webs (any block built on vanilla's web) give way at once. The server decides the break on the swing. */
+    // Only a snare applied by a known source may be cut. Do not clear potions or ordinary cold.
+    private record Binding(net.minecraft.world.effect.MobEffectInstance effect,int amp,long until) {}
+    private static final java.util.Map<ServerPlayer,Binding> CAUGHT = new java.util.WeakHashMap<>();
+
+    public static void caught(LivingEntity target, net.minecraft.world.effect.MobEffectInstance effect, LivingEntity source) {
+        if (!(target instanceof ServerPlayer p)) {
+            target.addEffect(effect,source);
+            return;
+        }
+        var old=p.getEffect(effect.getEffect());
+        boolean ours=old==null || CAUGHT.containsKey(p) && CAUGHT.get(p).effect()==old;
+        if (p.addEffect(effect,source) && ours && ExileSkills.has(p,CUT_LOOSE)) {
+            var active=p.getEffect(effect.getEffect());
+            if (active!=null) CAUGHT.put(p,new Binding(active,active.getAmplifier(),p.level().getGameTime()+active.getDuration()));
+        }
+    }
+
+    private static void escape(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (CAUGHT.isEmpty() || !(e.getEntity() instanceof ServerPlayer p)) return;
+        Binding hold=CAUGHT.get(p);
+        if (hold==null) return;
+        var effect=hold.effect();
+        if (p.getEffect(effect.getEffect())!=effect || effect.getAmplifier()!=hold.amp()
+                || p.level().getGameTime()+effect.getDuration()>hold.until()+1) {
+            CAUGHT.remove(p);
+        } else if (p.swinging && p.swingTime==1 && ExileSkills.has(p,CUT_LOOSE)) {
+            CAUGHT.remove(p);
+            p.removeEffect(effect.getEffect());
+        }
+    }
+
     private static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
-        if (!(e.getState().getBlock() instanceof WebBlock) || !(e.getEntity() instanceof ServerPlayer p)
+        if (!(e.getState().getBlock() instanceof WebBlock) && !e.getState().is(BINDINGS) || !(e.getEntity() instanceof ServerPlayer p)
                 || !ExileSkills.has(p, CUT_LOOSE)) return;
         e.setNewSpeed(Math.max(e.getNewSpeed(), CUT_LOOSE_SPEED));
     }

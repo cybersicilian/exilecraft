@@ -31,12 +31,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GravestoneRenderer.class, remap = false)
 public abstract class GraveSkullMixin {
     @Unique private Death exile_compat$death;
+    @Unique private ResourceLocation exile_compat$skin;
 
     @Inject(method = "render(Lde/maxhenkel/gravestone/tileentity/GraveStoneTileEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
             at = @At("HEAD"), remap = false)
     private void exile_compat$grave(GraveStoneTileEntity grave, float partialTicks, PoseStack pose, MultiBufferSource buffer,
                                     int light, int overlay, CallbackInfo ci) {
         exile_compat$death = grave.getDeath();
+        exile_compat$skin = null;
     }
 
     @WrapOperation(method = "renderSkull", remap = false, at = @At(value = "INVOKE",
@@ -44,8 +46,10 @@ public abstract class GraveSkullMixin {
     private ResourceLocation exile_compat$skull(UUID account, String name, Operation<ResourceLocation> original) {
         CompoundTag likeness = DeathLikeness.of(exile_compat$death);
         if (likeness.isEmpty()) return original.call(account, name);
-        if (!Likeness.look(likeness).own()) return KnownFaces.skin(Likeness.look(likeness), DefaultPlayerSkin.get(account)).texture();
-        return original.call(account, exile_compat$death.getPlayerName());
+        exile_compat$skin = !Likeness.look(likeness).own()
+                ? KnownFaces.skin(Likeness.look(likeness), DefaultPlayerSkin.get(account)).texture()
+                : original.call(account, exile_compat$death.getPlayerName());
+        return exile_compat$skin;
     }
 
     @Inject(method = "renderSkull", remap = false, at = @At(value = "INVOKE", shift = At.Shift.AFTER,
@@ -54,6 +58,27 @@ public abstract class GraveSkullMixin {
                                     int light, CallbackInfo ci) {
         if (exile_compat$death == null) return;
         CompoundTag likeness = DeathLikeness.of(exile_compat$death);
+        if (likeness.getBoolean("laidOut") && exile_compat$skin!=null) {
+            var out=buffer.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(exile_compat$skin));
+            // Cover each eye with the cheek just below it and a dark lower lash.
+            for (int x=-3;x<=1;x+=4) {
+                exile_compat$lid(pose,out,x,-4.0f,-3.22f,255,light);
+                exile_compat$lid(pose,out,x,-3.22f,-3.0f,52,light);
+            }
+        }
         if (!likeness.isEmpty()) HeadBoxes.draw(pose, buffer, Likeness.look(likeness), light, OverlayTexture.NO_OVERLAY);
+    }
+
+    @Unique
+    private static void exile_compat$lid(PoseStack stack,com.mojang.blaze3d.vertex.VertexConsumer out,
+                                         int x,float top,float bottom,int shade,int light) {
+        var p=stack.last();
+        for (int corner=0;corner<4;corner++) {
+            int dx=corner==1 || corner==2 ? 2 : 0;
+            float u=(12+x+(dx==0 ? .1f : 1.9f))/64;
+            out.addVertex(p,(x+dx)/16f,(corner<2 ? top : bottom)/16f,-4.03f/16)
+                    .setColor(shade,shade,shade,255).setUv(u,13.5f/64).setOverlay(OverlayTexture.NO_OVERLAY)
+                    .setLight(light).setNormal(p,0,0,-1);
+        }
     }
 }

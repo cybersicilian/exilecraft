@@ -95,6 +95,7 @@ public final class RaidData extends SavedData {
             c.putString("force", l.force);
             c.putBoolean("hasLair", l.hasLair);
             c.putBoolean("lairBuilt", l.lairBuilt);
+            c.putBoolean("deserted",l.deserted);
             c.putInt("lairX", l.lairX);
             c.putInt("lairZ", l.lairZ);
             if (l.lastSeen != null) c.put("seen", write(l.lastSeen));
@@ -154,6 +155,7 @@ public final class RaidData extends SavedData {
             l.force = c.getString("force");
             l.hasLair = c.getBoolean("hasLair");
             l.lairBuilt = c.getBoolean("lairBuilt");
+            l.deserted=c.getBoolean("deserted");
             l.lairX = c.getInt("lairX");
             l.lairZ = c.getInt("lairZ");
             if (c.contains("seen")) l.lastSeen = readSighting(c.getCompound("seen"));

@@ -37,7 +37,7 @@ public final class RaidLairs {
     /** Builds the lair of every escaped leader who has one, once a player comes within sight of it. */
     static void build(MinecraftServer server, RaidData data) {
         for (RaidLeader l : data.leaders.values()) {
-            if (l.status != RaidLeader.Status.ESCAPED || !l.hasLair || l.lairBuilt) continue;
+            if (l.status != RaidLeader.Status.ESCAPED || !l.hasLair || l.deserted) continue;
             Optional<SettlementData.Town> town = SettlementData.get(server).town(l.town);
             ServerLevel level = RaidManager.level(server, town.map(t -> t.dimension).orElse("minecraft:overworld"));
             if (level == null) continue;
@@ -47,9 +47,25 @@ public final class RaidLairs {
                 double dx = p.getX() - l.lairX, dz = p.getZ() - l.lairZ;
                 if (p.isSpectator() || dx * dx + dz * dz > LAIR_SIGHT * LAIR_SIGHT) continue;
                 seen = true;
-                dreaded |= CampCrimes.dreads(p, l.force);
+                dreaded |= p.isAlive() && p.isPassenger() && CampCrimes.dreads(p, l.force);
             }
-            if (!seen || !level.isPositionEntityTicking(probe)) continue;
+            if (!seen || l.lairBuilt && !dreaded || !level.isPositionEntityTicking(probe)) continue;
+            if (l.lairBuilt) {
+                // Another traveller already saw the camp. Evacuate only its own captain and guards.
+                l.deserted=true;
+                var id=data.leaderEntities.remove(l.id);
+                if (id!=null && level.getEntity(id) instanceof Mob chief) chief.discard();
+                var leaving=new java.util.ArrayList<Mob>();
+                for (var e:level.getAllEntities()) {
+                    if (!(e instanceof Mob guard)) continue;
+                    var tag=guard.getPersistentData();
+                    String key=RaidManager.LAIR_TAG+"_of";
+                    if (tag.hasUUID(key) && l.id.equals(tag.getUUID(key))) leaving.add(guard);
+                }
+                leaving.forEach(Mob::discard);
+                data.setDirty();
+                continue;
+            }
             BlockPos at = RaidManager.surface(level, probe);
             Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(l.force);
             if (!force.flatMap(RaidForce::lair).map(lair -> nest(level, at, lair)).orElse(false)) camp(level, at);
@@ -57,6 +73,7 @@ public final class RaidLairs {
             if (dreaded) {
                 // Dread Name (#1553): a plunderer this force has learnt to fear rides up, and the camp stands empty,
                 // its fire lit and its store left. The leader is still at large and leads again.
+                l.deserted=true;
                 l.lairBuilt = true;
                 data.setDirty();
                 continue;

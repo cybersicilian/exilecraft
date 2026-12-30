@@ -82,6 +82,8 @@
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",
     "gravestone.GraveNameMixin",
+    "gravestone.GraveGuardMixin",
+    "gravestone.LastBlowMixin",
     "names.ChosenNameMixin",
     "names.BindableNameMixin",
     "names.BindingNameMixin",

@@ -120,6 +120,7 @@ public final class OddJobsWaveTenPerks {
         NeoForge.EVENT_BUS.addListener(IceMoves::strikeBlock);
         SnowballFights.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(TrapSurvey::tick);
     }
 
     /** Tax Evasion: stamps a charitable donation receipt or cooked ledger entry. */
@@ -137,9 +138,7 @@ public final class OddJobsWaveTenPerks {
 
     /** Whether a block counts as a trap trigger for Trapfinding. */
     public static boolean isTrapBlock(BlockState state) {
-        return state.is(BlockTags.PRESSURE_PLATES) || state.is(Blocks.TRIPWIRE)
-                || state.is(Blocks.TRIPWIRE_HOOK) || state.is(Blocks.DISPENSER)
-                || state.is(Blocks.TNT) || state.is(Blocks.SCULK_SENSOR);
+        return TrapSurvey.trap(state);
     }
 
     /** Whether a block is ice or snow suitable for Skating. */
@@ -170,6 +169,15 @@ public final class OddJobsWaveTenPerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
+        if (held.is(Items.STICK) && ExileSkills.has(p,TEN_FOOT_POLE) && TrapSurvey.poke(p,pos)) {
+            level.playSound(null,pos,SoundEvents.TRIPWIRE_CLICK_ON,SoundSource.PLAYERS,.9f,1.2f);
+            Cue.done(level,pos);
+            ExileXp.awardFirst(p,Skill.named("trapfinding"),4.0,"ten_foot_pole:"+pos.asLong());
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        }
+
         // Tidying: Stocktake, Matching Set, Found It, Assigned Seating on containers
         if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
             if (ExileSkills.has(p, MATCHING_SET)) {
@@ -180,62 +188,6 @@ public final class OddJobsWaveTenPerks {
             if (ExileSkills.has(p, STOCKTAKE)) ExileXp.awardFirst(p, Skill.named("tidying"), 4.0, "stocktake");
             if (ExileSkills.has(p, FOUND_IT)) ExileXp.awardFirst(p, Skill.named("tidying"), 5.0, "found_it");
             if (ExileSkills.has(p, ASSIGNED_SEATING)) ExileXp.awardFirst(p, Skill.named("tidying"), 6.0, "assigned_seating");
-            return;
-        }
-
-        // Trapfinding: Ten-Foot Pole (poke trap from range with stick), Stepping Stones, Dungeon Sense
-        if (held.is(Items.STICK) && ExileSkills.has(p, TEN_FOOT_POLE) && isTrapBlock(state)) {
-            level.destroyBlock(pos, true, p);
-            level.playSound(null, pos, SoundEvents.TRIPWIRE_CLICK_OFF, SoundSource.PLAYERS, 0.9f, 1.2f);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("trapfinding"), 4.0, "ten_foot_pole:" + pos.asLong());
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
-            return;
-        }
-        if (p.isSecondaryUseActive() && (ExileSkills.has(p, STEPPING_STONES) || ExileSkills.has(p, DUNGEON_SENSE))) {
-            int traps = 0;
-            for (BlockPos scan : BlockPos.betweenClosed(pos.offset(-8, -2, -8), pos.offset(8, 3, 8))) {
-                if (isTrapBlock(level.getBlockState(scan))) {
-                    traps++;
-                    level.sendParticles(ParticleTypes.FLAME, scan.getX() + 0.5, scan.getY() + 0.8, scan.getZ() + 0.5, 3, 0.1, 0.1, 0.1, 0.01);
-                }
-            }
-            if (traps > 0) {
-                Cue.done(level, pos);
-                if (ExileSkills.has(p, STEPPING_STONES)) ExileXp.awardFirst(p, Skill.named("trapfinding"), 4.0, "stepping_stones");
-                if (ExileSkills.has(p, DUNGEON_SENSE)) ExileXp.awardFirst(p, Skill.named("trapfinding"), 6.0, "dungeon_sense");
-            }
-            return;
-        }
-
-        // Undertaking: Headstone, Grave Robber, Ghost Whisper, Wake, Rest in Peace on graves/stones/signs/bells
-        String bPath = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        if (p.isSecondaryUseActive() && (bPath.contains("grave") || bPath.contains("memorial") || state.is(BlockTags.ALL_SIGNS)
-                || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.SOUL_LANTERN))) {
-            if (ExileSkills.has(p, HEADSTONE) && !held.isEmpty()) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putString(HEADSTONE_NOTE_KEY, p.getScoreboardName()));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("undertaking"), 4.0, "headstone");
-            }
-            if (ExileSkills.has(p, GRAVE_ROBBER)) ExileXp.awardFirst(p, Skill.named("undertaking"), 4.0, "grave_robber");
-            if (ExileSkills.has(p, GHOST_WHISPER)) {
-                for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive)) {
-                    m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
-                }
-                ExileXp.awardFirst(p, Skill.named("undertaking"), 5.0, "ghost_whisper");
-            }
-            if (ExileSkills.has(p, WAKE)) {
-                for (Player ally : level.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
-                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 0));
-                }
-                ExileXp.awardFirst(p, Skill.named("undertaking"), 6.0, "wake");
-            }
-            if (ExileSkills.has(p, REST_IN_PEACE)) {
-                p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 0));
-                ExileXp.awardFirst(p, Skill.named("undertaking"), 7.0, "rest_in_peace");
-            }
             return;
         }
 

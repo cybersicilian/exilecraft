@@ -88,6 +88,27 @@ public final class PerkVerbsGameTest {
         });
     }
 
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void stickPressesWithoutBreakingPlate(GameTestHelper h) {
+        var rel=new BlockPos(1,1,1);
+        var p=player(h,"pole_user",new BlockPos(3,1,3),"trapfinding",OddJobsWaveTenPerks.TEN_FOOT_POLE);
+        MockPlayers.check(h,List.of(p),() -> {
+            var at=h.absolutePos(rel);
+            var level=h.getLevel();
+            level.setBlockAndUpdate(at.below(),Blocks.STONE.defaultBlockState());
+            if (!TrapSurvey.safe(level,at)) return "clear floor not safe";
+            level.setBlockAndUpdate(at,Blocks.STONE_PRESSURE_PLATE.defaultBlockState());
+            if (TrapSurvey.safe(level,at)) return "trap marked safe";
+            use(h,p,rel,new ItemStack(Items.BONE),false);
+            if (level.hasNeighborSignal(at.below())) return "a bone triggered the pole perk";
+            use(h,p,rel,new ItemStack(Items.STICK),false);
+            if (!level.getBlockState(at).is(Blocks.STONE_PRESSURE_PLATE)
+                    || !level.hasNeighborSignal(at.below())) return "the plate was broken or did not power its support";
+            level.getBlockState(at).tick(level,at,level.random);
+            return level.hasNeighborSignal(at.below()) ? "empty plate stayed powered" : null;
+        });
+    }
+
     private static BlockState campfire(boolean lit) {
         return Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, lit);
     }

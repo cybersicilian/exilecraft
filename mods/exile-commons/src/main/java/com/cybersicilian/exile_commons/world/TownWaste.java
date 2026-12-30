@@ -60,9 +60,16 @@ public final class TownWaste {
         return JOB+"_"+Characters.id(p)+"_"+town;
     }
 
+    private static CompoundTag saved(ServerPlayer p) {
+        var data=p.getPersistentData();
+        String key=net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG;
+        if (!data.contains(key)) data.put(key,new CompoundTag());
+        return data.getCompound(key);
+    }
+
     public static Request request(ServerPlayer p, SettlementData.Town town) {
         if (!ExileSkills.has(p,OddJobsWaveFourPerks.LANDLORD) || !eligible(p) || TownShop.shunned(p)) return null;
-        var data=p.getPersistentData().getCompound(key(p,town.settlement.id));
+        var data=saved(p).getCompound(key(p,town.settlement.id));
         long day=WorldCalendar.today(p.server);
         if (data.contains("paid") && data.getLong("paid")>=day) return null;
         if (data.contains("left")) return new Request(data.getInt("size"),data.getInt("left"),data.getInt("price"),true);
@@ -74,7 +81,7 @@ public final class TownWaste {
     public static boolean take(ServerPlayer p, SettlementData.Town town) {
         Request req=request(p,town);
         if (req==null) return false;
-        var tag=p.getPersistentData();
+        var tag=saved(p);
         String key=key(p,town.settlement.id);
         var market=town.settlement.market;
         if (market.treasury()<req.price()) return false;
@@ -103,7 +110,7 @@ public final class TownWaste {
 
     private static void buried(ServerPlayer p, int amount) {
         String active=JOB+Characters.id(p);
-        var tag=p.getPersistentData();
+        var tag=saved(p);
         if (!tag.hasUUID(active) || amount<=0 || !eligible(p)) return;
         var data=tag.getCompound(key(p,tag.getUUID(active)));
         if (!data.contains("left")) return;
@@ -129,14 +136,14 @@ public final class TownWaste {
         var data=new CompoundTag();
         data.putString("world",p.level().dimension().location().toString());
         data.putLong("at",pit.getBlockPos().asLong());
-        p.getPersistentData().put(SITE+Characters.id(p),data);
+        saved(p).put(SITE+Characters.id(p),data);
     }
 
     private static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount%100!=41
                 || !ExileSkills.has(p,OddJobsWaveFourPerks.GARBAGE_DAY) || !eligible(p)) return;
         var level=p.serverLevel();
-        var tag=p.getPersistentData();
+        var tag=saved(p);
         var site=tag.getCompound(SITE+Characters.id(p));
         long week=Math.floorDiv(WorldCalendar.today(p.server),7);
         String weekKey=WEEK+Characters.id(p);

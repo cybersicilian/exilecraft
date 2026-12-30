@@ -101,8 +101,8 @@ public final class HandVerbPerks {
     /** Tie It Off: where the waiting poison is kept on the player. */
     static final String TIED = "exile_tied_poison";
     /** Reaches, in blocks: how deep a test pit reads, how far a door is listened through, how far a level runs, how far
-     *  a plumb line drops and how far thrown flour shows a trap. */
-    static final int PIT_DEPTH = 12, LISTEN_REACH = 8, LEVEL_RUN = 16, PLUMB_DROP = 128, FLOUR_REACH = 10;
+     *  a plumb line drops. */
+    static final int PIT_DEPTH = 12, LISTEN_REACH = 8, LEVEL_RUN = 16, PLUMB_DROP = 128;
     /** What Singe burns off: things stuck to the skin. */
     static final List<Holder<MobEffect>> STUCK_ON = List.of(
             MobEffects.MOVEMENT_SLOWDOWN, MobEffects.POISON, MobEffects.WEAVING, MobEffects.INFESTED, MobEffects.OOZING);
@@ -256,20 +256,10 @@ public final class HandVerbPerks {
         ExileXp.awardFirst(p, Skill.named("precision"), 3.0, "plumb_bob");
     }
 
-    /** Flour Dust: one flour thrown ahead; every tripwire, plate and known trap in front is marked. */
+    /** The connected room includes wires behind the player and around corners. */
     private static void flourDust(ServerPlayer p, ServerLevel level, ItemStack flour) {
-        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        BlockPos c = p.blockPosition();
-        int marked = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(c.offset(-FLOUR_REACH, -3, -FLOUR_REACH), c.offset(FLOUR_REACH, 3, FLOUR_REACH))) {
-            if (marked >= 16) break;
-            BlockState s = level.getBlockState(pos);
-            if (!(s.is(Blocks.TRIPWIRE) || s.is(Blocks.TRIPWIRE_HOOK) || s.is(BlockTags.PRESSURE_PLATES) || s.is(NicheActs.TRAPS))) continue;
-            Vec3 to = Vec3.atCenterOf(pos).subtract(eye);
-            if (to.lengthSqr() > FLOUR_REACH * FLOUR_REACH || to.normalize().dot(look) < 0.3) continue;
-            Cue.mark(p, pos.immutable());
-            marked++;
-        }
+        Vec3 eye=p.getEyePosition(), look=p.getLookAngle();
+        int marked=TrapSurvey.dust(p);
         if (!p.getAbilities().instabuild) flour.shrink(1);
         Vec3 out = eye.add(look.scale(2));
         level.sendParticles(ParticleTypes.WHITE_ASH, out.x, out.y, out.z, 40, 1.5, 0.6, 1.5, 0.02);

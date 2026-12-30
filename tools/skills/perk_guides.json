@@ -4427,7 +4427,7 @@
  },
  "trapfinding.cut_loose": {
   "needs": "",
-  "how": "Break out of webs, nets and snares in one swing."
+  "how": "Strike a web or binding, or swing once after a snare catches you."
  },
  "trapfinding.dungeon_sense": {
   "needs": "",
@@ -4439,11 +4439,11 @@
  },
  "trapfinding.stepping_stones": {
   "needs": "a trapped floor",
-  "how": "Works by itself: you know which blocks of a trapped floor are safe."
+  "how": "Watch for green sparks on clear steps when traps are nearby."
  },
  "trapfinding.ten_foot_pole": {
   "needs": "a stick",
-  "how": "Poke the floor ahead with a stick to set traps off from range."
+  "how": "Use a stick on a pressure plate, tripwire or dispenser from a safe distance."
  },
  "under_pressure.equalise": {
   "needs": "",
@@ -4466,24 +4466,24 @@
   "how": "Works by itself: you walk the deep floor at a land pace."
  },
  "undertaking.ghost_whisper": {
-  "needs": "",
-  "how": "Visit a dead friend's grave to hear the last thing that hit them, and which way it went."
+  "needs": "a party member’s grave",
+  "how": "Alt + Use · Listen for the cause of death and the last direction of the attacker."
  },
  "undertaking.grave_robber": {
   "needs": "",
-  "how": "Open an old grave in a structure to get its goods."
+  "how": "Open a crypt chest with space in your pack. The first haul moves into your bag."
  },
  "undertaking.headstone": {
-  "needs": "a headstone and a chisel",
-  "how": "Carve a message on a friend's grave."
+  "needs": "named paper and a party member’s grave",
+  "how": "Alt + Use · Carve the paper’s name on the grave."
  },
  "undertaking.rest_in_peace": {
-  "needs": "a tended grave",
-  "how": "Works by itself: a friend whose grave you tended respawns with their table effects intact."
+  "needs": "a party member’s grave before they respawn",
+  "how": "Alt + Use · Tend the grave to preserve the full time left on their meal effects."
  },
  "undertaking.wake": {
-  "needs": "drink",
-  "how": "Hold a wake for a fallen friend at your home, with drink, for a short buff for everyone there."
+  "needs": "a drink and another guest at home",
+  "how": "Alt + Use · Share a toast at home after a party member dies."
  },
  "vampire.blood_bond": {
   "needs": "a thrall",
@@ -6166,7 +6166,7 @@
  },
  "trapfinding.flour_dust": {
   "needs": "flour",
-  "how": "Use flour while facing a room."
+  "how": "Use flour inside the room to reveal tripwires all around you."
  },
  "trapfinding.wedge": {
   "needs": "iron nugget",
@@ -6501,8 +6501,8 @@
   "how": "Alt + Use · Square it up."
  },
  "undertaking.lay_out": {
-  "needs": "empty hand near a fallen party member",
-  "how": "Alt + Use · Keep their drops together for their return."
+  "needs": "an empty hand and a party member’s grave",
+  "how": "Alt + Use · Close their eyes and reserve their belongings for their return."
  },
  "undertaking.flowers": {
   "needs": "a flower",

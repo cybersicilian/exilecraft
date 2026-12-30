@@ -175,7 +175,9 @@ public final class RaidManager {
         RaidLeader leader;
         boolean returning;
         Optional<RaidLeader> old = data.escapedFrom(s.id);
-        if (old.isPresent() && FactionHooks.spares(server, s.id, old.get().force)) // a friendly town is spared (#1239)
+        // Returning leaders skip ForceHabits.choose. Apply the same single Trophy roll here.
+        if (old.isPresent() && (FactionHooks.spares(server,s.id,old.get().force)
+                || CampCrimes.wards(server,s.id,old.get().force) && !level.random.nextBoolean()))
             return Optional.of(Component.translatable("commands.exile_legends.raid.spared"));
         if (old.isPresent()) {
             leader = old.get();
@@ -504,7 +506,7 @@ public final class RaidManager {
             if (data.active == null || !data.active.id.equals(tag.getUUID(RAID_TAG))) event.setCanceled(true);
         } else {
             RaidLeader l = data.leaders.get(tag.getUUID(LAIR_TAG + "_of"));
-            if (l == null || l.status != RaidLeader.Status.ESCAPED || !l.lairBuilt) event.setCanceled(true);
+            if (l == null || l.status != RaidLeader.Status.ESCAPED || !l.lairBuilt || l.deserted) event.setCanceled(true);
         }
     }
 

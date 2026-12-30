@@ -78,7 +78,7 @@ final class FieldObjects {
         add("gift_giving.gift_card", "a wrapped gift and off-hand named paper", "Add the paper’s line to the gift.",
                 c -> gift(c.h) && c.o.is(Items.PAPER) && c.o.has(DataComponents.CUSTOM_NAME), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
         add("grave_robbing.read_the_stone", "a headstone or grave", "Read the grave goods.",
-                c -> c.at(".*(grave|tomb|headstone|coffin).*"), c -> contents(c));
+                c -> c.block && c.l.getBlockEntity(c.b) instanceof Undertaking.Grave, Undertaking::appraise);
         add("grave_robbing.sound_the_lid", "a coffin or chest", "Listen for contents.",
                 c -> c.at(".*(coffin|chest|grave|sarcophagus).*"), c -> { boolean full=!items(c).isEmpty(); sound(c.p,SoundEvents.WOOD_HIT,full?.5f:1.7f); return true; });
         add("hoarding.sit_on_it", "a store", "Count your hoard.",

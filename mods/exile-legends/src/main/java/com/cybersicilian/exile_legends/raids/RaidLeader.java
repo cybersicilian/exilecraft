@@ -37,6 +37,8 @@ public final class RaidLeader {
     public boolean hasLair;
     /** The camp has been built and the leader placed there (it then lives in the lair's chunk). */
     public boolean lairBuilt;
+    /** Dread Name cleared this camp. Its stores stay and its guards must not reload. */
+    public boolean deserted;
     /** How the band of its last raid died. */
     public final Map<DeathCause, Integer> losses = new EnumMap<>(DeathCause.class);
 
@@ -68,6 +70,7 @@ public final class RaidLeader {
         this.lairZ = lairZ;
         hasLair = true;
         lairBuilt = false;
+        deserted = false;
     }
 
     /** It leads again: back on the road to its town, with the camp left behind. */
@@ -75,6 +78,7 @@ public final class RaidLeader {
         status = Status.RAIDING;
         raidsLed++;
         lairBuilt = false;
+        deserted = false;
     }
 
     public void die() {
