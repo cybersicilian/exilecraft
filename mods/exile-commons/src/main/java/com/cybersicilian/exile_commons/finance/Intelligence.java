@@ -40,8 +40,8 @@ final class Intelligence {
         if(seals.size()>=128 || b.holdings.size()>=4090 || held(reader)!=null || exposed(b,reader) ||
                 b.firms.get(1).missed>0 || Banking.liquid(b,b.firms.get(1))<1) return null;
         String director=principal(b,reader);
-        for(var f:b.firms.values()) if(f.kind==Trade.BROKER && f.director.startsWith("n") && !f.failed &&
-                f.missed==0 && !reader.equals(f.key()) && !director.equals(f.director) &&
+        for(var f:b.firms.values()) if(f.kind==Trade.BROKER && CorporateControl.resident(b,f) && !f.failed &&
+                f.missed==0 && !reader.equals(f.key()) && !director.equals(CorporateControl.officer(b,f)) &&
                 f.earnings()<=f.paid && Banking.liquid(b,f)>0) return f;
         return null;
     }
@@ -125,13 +125,13 @@ final class Intelligence {
     /** A speculative fund may pay to research a profitable venture whose ask
      * exceeds its public valuation. It must spend before learning the price. */
     boolean research(Exchange b,Firm fund) {
-        if(fund.kind!=Trade.FUND || !fund.director.startsWith("n") || fund.missed>0 ||
+        if(fund.kind!=Trade.FUND || !CorporateControl.resident(b,fund) || fund.missed>0 ||
                 b.danger>35 || b.orders.size()>=490 || b.quotes.getOrDefault("ore",0L)<=0) return false;
         long liquid=min(Banking.liquid(b,fund),b.free(fund));
         String reader=fund.key();
         long value=b.dispatches.estimate(b.day,b.quotes.get("ore"),false,false)/2;
         for(var crew:b.firms.values()) {
-            if(crew.failed || crew.kind!=Trade.VENTURE || crew.earnings()<=0 || crew.director.equals(fund.director)) continue;
+            if(crew.failed || crew.kind!=Trade.VENTURE || crew.earnings()<=0 || CorporateControl.officer(b,crew).equals(CorporateControl.officer(b,fund))) continue;
             String asset="c"+crew.id;
             var ask=b.best(asset,false,"");
             if(ask==null || ask.who().equals(reader) || b.get(reader,asset)>0 || ask.price()<=value ||

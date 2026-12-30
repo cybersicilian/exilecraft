@@ -24,7 +24,7 @@ final class InstitutionalOrders {
         this.leanCrop=leanCrop;
         this.b=b;
         this.conditions=conditions;
-        actors=b.firms.values().stream().filter(f->!f.failed && (f.director.startsWith("n") || f.id==1)).toList();
+        actors=b.firms.values().stream().filter(f->!f.failed && (CorporateControl.resident(b,f) || f.id==1)).toList();
     }
     static String input(Trade trade) {
         return switch(trade) {
@@ -36,10 +36,10 @@ final class InstitutionalOrders {
         };
     }
     private boolean independent(Firm f,String key) {
-        if(f.key().equals(key) || f.director.equals(key)) return false;
+        if(f.key().equals(key) || CorporateControl.officer(b,f).equals(Banking.control(b,key))) return false;
         if(!key.startsWith("f")) return true;
         var other=b.firms.get(Integer.parseInt(key.substring(1)));
-        return other!=null && !other.failed && !f.director.equals(other.director);
+        return other!=null && !other.failed;
     }
     private boolean has(Firm f,Kind kind) {
         for(var d:b.deals.values()) if(d.kind()==kind && (f.key().equals(d.writer()) || f.key().equals(d.holder()))) return true;

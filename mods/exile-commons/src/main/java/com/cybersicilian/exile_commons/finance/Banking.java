@@ -41,7 +41,7 @@ final class Banking {
     static Firm counter(Exchange b,String who) {
         // Familiar counters get repeat business. A default costs a bank its local custom.
         return b.firms.values().stream().filter(Banking::registrar)
-            .filter(f->!f.key().equals(who) && !who.equals(f.director) && !control(b,who).equals(f.director))
+            .filter(f->!f.key().equals(who) && !who.equals(f.director) && !control(b,who).equals(CorporateControl.officer(b,f)))
             .min(Comparator.comparingInt((Firm f)->f.missed)
                 .thenComparingInt(f->new SplittableRandom(((long)who.hashCode()<<32)^f.id).nextInt()))
             .orElse(b.firms.get(1));
@@ -70,13 +70,14 @@ final class Banking {
         }
     }
     static String control(Exchange b,String who) {
-        return who.startsWith("f")?b.firms.get(Integer.parseInt(who.substring(1))).director:who;
+        return who.startsWith("f")?CorporateControl.officer(b,b.firms.get(Integer.parseInt(who.substring(1)))):who;
     }
     static boolean accepts(Exchange b,Firm bank,Deal d) {
         if(b.estates.due(bank.id)>0 || !d.debt() || d.live() || d.end()<=b.day || d.kind()==Kind.SAVINGS ||
            d.writer().equals(bank.key()) || d.writer().equals(bank.director)) return false;
         String owner=control(b,d.writer());
-        if(bank.director.equals(owner) || bank.key().equals(owner)) return false;
+        String officer=CorporateControl.officer(b,bank);
+        if(officer.equals(owner) || bank.key().equals(owner)) return false;
         if(bank.association!=null && (!Associations.mandate(bank.association,d.kind()) ||
             b.owners("c"+bank.id).containsKey(owner))) return false;
         long available=liquid(b,bank);
@@ -90,7 +91,7 @@ final class Banking {
         if(d.kind()==Kind.SOVEREIGN) return d.face()<=10;
         if(d.kind()==Kind.BOND) {
             Firm firm=b.firms.get(Integer.parseInt(d.writer().substring(1)));
-            if(firm.failed || firm.missed>0 || bank.director.equals(firm.director) || firm.lastRun<0) return false;
+            if(firm.failed || firm.missed>0 || firm.lastRun<0) return false;
             long capital=max(0,b.cash(firm.key())+firm.earnings()-due(b,firm.key()));
             if(firm.kind==Trade.TRADER && b.perils.active(b.day,Perils.Cause.FREIGHT)) capital/=2;
             return d.face()<=capital*(100-cushion(bank))/100;
@@ -102,7 +103,7 @@ final class Banking {
         long gross=0,remaining=d.units();
         for(Order o:b.orders.values().stream().filter(o->o.bid() && o.asset().equals(d.asset()))
                 .filter(o->!o.who().equals(d.writer())&&!o.who().equals(bank.key()))
-                .filter(o->!control(b,o.who()).equals(owner) && !control(b,o.who()).equals(bank.director))
+                .filter(o->!control(b,o.who()).equals(owner) && !control(b,o.who()).equals(officer))
                 .sorted(Comparator.comparingLong(Order::price).reversed()).toList()) {
             long n=min(remaining,o.units());
             gross=addExact(gross,multiplyExact(n,o.price()));

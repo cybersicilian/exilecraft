@@ -67,6 +67,9 @@ final class Founders {
         if(investible>0 && !peers.containsKey(INDEX) && !peers.containsKey(FUND))
             plans.add(new Plan(profitable>0 && risk>25?FUND:INDEX,7,2));
         if(investible>=2 && profitable>0 && !peers.containsKey(FUND)) plans.add(new Plan(FUND,8,5));
+        if(investible>=2 && profitable>=2 && risk>=24 && skill(TRADER,p.trade())>0 &&
+                !peers.containsKey(CORPORATION) && !b.perils.unrest(b.day))
+            plans.add(new Plan(CORPORATION,17,18));
         if(b.orders.size()>=8 && !peers.containsKey(BROKER)) plans.add(new Plan(BROKER,6+skill(BROKER,p.trade()),5));
         if(b.tape.size()>=12 && !peers.containsKey(EXCHANGE)) plans.add(new Plan(EXCHANGE,6,4));
         plans.stream().filter(plan->plan.score>0 && 2*plan.price+1<=b.cash(p.id()))

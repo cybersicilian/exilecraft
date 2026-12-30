@@ -48,11 +48,11 @@ public final class Concessions {
     void staff(Exchange b,Map<String,String> current) {
         counters=new TreeMap<>(current);
         for(var f:b.firms.values()) {
-            if(!eligible(f) || !f.director.startsWith("n") || b.free(f)<12 || b.perils.unrest(b.day)) continue;
+            if(!eligible(f) || !CorporateControl.resident(b,f) || b.free(f)<12 || b.perils.unrest(b.day)) continue;
             Lease old=leases.get(f.id);
             if(old!=null && (old.end>b.day || old.earned<6)) continue;
             // A resident invests first in their own shop. Other directors can still bid by instruction.
-            for(var shop:counters.entrySet()) if(shop.getValue().equals(f.director)&&open(b,shop.getKey())) {
+            for(var shop:counters.entrySet()) if(shop.getValue().equals(CorporateControl.officer(b,f))&&open(b,shop.getKey())) {
                 sign(b,f,shop.getKey());
                 break;
             }

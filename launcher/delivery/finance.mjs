@@ -46,11 +46,13 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    if(Object.hasOwn(f,"parent")&&(f.failed||["HOARD","CORPORATION"].includes(f.kind)||!integer(f.parent,2,999999999)||
+       !e.finance.some(p=>p?.market===f.market&&p.id===f.parent&&p.kind==="CORPORATION"&&!p.failed)))return false;
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
        !Array.isArray(f.desk)||![3,5,6].includes(f.desk.length)||
        f.desk.length===6&&(!amount(f.desk[5])||f.desk[5]+f.desk[4]>f.income||
@@ -209,7 +211,6 @@ function tape(q,day,kind){
   return `<div>${schedule(kind,["Day","Price","Units"],rows)}
       <small>${fmt(volume)} shares in these trades${move}${stale}</small></div>`;
 }
-
 // Each entry is already public. Never derive a trader's identity or a price from an unfilled offer.
 function instruments(filings,markets){
   const batches=new Map();
@@ -245,7 +246,6 @@ function instruments(filings,markets){
     <div role="row" class="contract headings">${["Instrument / Market","Expiry","Units","Price / Strike","Fee / Interest","Status"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${output.join("")}</div>`;
 }
-
 export function filingFilters(){
   return `<select hidden name="book" aria-label="Finance view">
     <option value="">All Charters</option><option value="Compare">Compare Charters</option><option value="Options">Option Chains</option>
@@ -262,10 +262,11 @@ function filterFilings(form,term){
   section.classList.toggle("works",group==="Works");
   const compare=group==="Compare",summary=section.querySelector("#comparison");
   summary.hidden=!compare;
-  summary.onclick=event=>{
+  section.onclick=event=>{
     const button=event.target.closest("button[data-open]");
     if(!button)return;
     const detail=section.querySelector('details[data-rank="'+button.dataset.open+'"]');
+    if(!detail.textContent.toLowerCase().includes(term))form.elements.q.value="";
     form.elements.book.value="";
     form.elements.book.dispatchEvent(new Event("input",{bubbles:true}));
     detail.open=true;
@@ -321,7 +322,6 @@ function filterFilings(form,term){
 }
 export const filingClient=filterFilings.toString();
 
-
 const causes={
   FOOD:{title:"Food Relief",goods:["grain","produce","meals","fish","meat"]},
   ROAD:{title:"Road Materials",goods:["stone","ingots","create_parts"]},
@@ -341,7 +341,6 @@ function publicWorks(f,filings,market){
       a.status==="REPAID"?"Repaid in full.":"Repayment pending."}
     <a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></p>`;
 }
-
 
 const titleReport=["Title register","Public credit paused for seven days"];
 const risks={
@@ -402,7 +401,6 @@ function worksTable(filings,markets){
     }).join("")}
   </div>`;
 }
-
 function fundReport(f,filings,day){
   if(!f.basket)return "";
   if(!f.basket.length)return "<p>No equity positions reported.</p>";
@@ -421,7 +419,6 @@ function fundReport(f,filings,day){
   return `<p><b>Equity Basket · ${complete?fmt(value)+" beads":"Unpriced"}</b><br>
     Latest trades up to two days old. Excludes cash and other claims.</p><ul>${labels.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 }
-
 const loans=["BOND","SOVEREIGN","SAVINGS","CONVERTIBLE","LOAN","MORTGAGE"];
 const results={
   SIGNED:kinds,EXERCISED:["CALL","PUT","CONVERTIBLE","CREDIT"],DELIVERED:["FUTURE","FORWARD","WRIT"],
@@ -472,9 +469,14 @@ function depthTable(f){
   return `<div class="depth">${book(f.common,"Common Desks")}${book(f.preferred,"Preferred Desks")}</div>
     <small>Up to three levels per side. Secondary sellers pay the desk fee per share, rounded down. New issues are exempt.</small>`;
 }
+function board(f,filings){
+  if(!f.parent&&f.kind!=="CORPORATION")return "";
+  const links=filings.flatMap((p,i)=>p.market===f.market&&(p.id===f.parent||p.parent===f.id)?
+    [`<button type="button" data-open="${i}">${nameOf(p)} №${p.id} ↗</button>`]:[]);
+  return links.length?`<p><b>${f.parent?"Elected Director":"Directs"}</b> · ${links.join(" · ")}<br>“The chair has changed hands. The debts prefer to sit where they are.”</p>`:"";
+}
 function filing(f,day,market,rank,filings){
   const q=f.common,last=q.tape[0],profit=f.income-f.wages-f.inputs-f.fees;
-
   return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${f.newsDay}">
    <summary><span><strong>${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
@@ -483,7 +485,7 @@ function filing(f,day,market,rank,filings){
     <span class="earn"><span class="compact">Net </span>${fmt(profit)}<small>${fmt(f.dividends)} paid</small></span>
     <span class="dispatch">${news[f.news]}<small>Day ${f.newsDay}</small></span></summary>
    <div class="report">${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
-   ${voyage(f.voyage)}
+   ${board(f,filings)}${voyage(f.voyage)}
    ${f.proceeds?`<p><b>Receiver Sales</b> · ${fmt(f.proceeds)} beads included in revenue through day ${fmt(day)}.<br>
      Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
@@ -496,7 +498,6 @@ function filing(f,day,market,rank,filings){
      ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.
      ${f.desk.length>=5?`<br>One bead per ${f.desk[3]} of each secondary sale per share · ${fmt(f.desk[4])} earned in trading fees.`:""}
      ${f.desk.length===6&&["HOARD","BANK","COOP"].includes(f.kind)?`<br>Household transfers · 1 bead each · ${fmt(f.desk[5])} earned. The address is sealed. The postage is public.`:""}</p>`:""}
-
    ${f.counter?`<p><b>${f.counter.shop.split("_").map(label).join(" ")} Counter</b> · ${day>=f.counter.end?"Ended":"Term to"} day ${f.counter.end}<br>
      ${fmt(f.counter.gross)} in receipts · ${fmt(f.counter.earned)} in commissions · 6 paid up front</p>`:""}
    ${fundReport(f,filings,day)}
@@ -522,15 +523,15 @@ export function financePanel(e,rows){
 export const financeStyle=`
 #ledger{flex-wrap:wrap}
 #filings .project{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr .9fr;align-items:center;gap:15px;padding:18px;border-top:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
-#comparison button{color:var(--gold);background:none;border:0;text-align:left;min-height:32px;padding:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#comparison button:is(:hover,:focus-visible){text-decoration:underline}
+#filings button[data-open]{color:var(--gold);background:none;border:0;text-align:left;min-height:32px;padding:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#filings button[data-open]:is(:hover,:focus-visible){text-decoration:underline}
 #filings .headers{color:var(--dim);font-size:12px;padding-block:10px}
 #filings .project span b{color:var(--gold)}
 #filings .project i{display:none}
 #filings .project a{display:inline-block;margin-top:8px}
 @media(max-width:740px){
  #filings .project{grid-template-columns:1fr 1fr;gap:14px;padding:14px}
- #comparison button{min-height:44px}
+ #filings button[data-open]{min-height:44px}
  #filings .headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
  #filings .project span:first-child{grid-column:1/-1}
  #filings .project i{display:block;color:var(--dim);font-style:normal;font-size:12px;margin-bottom:3px}
@@ -592,7 +593,6 @@ export const financeStyle=`
  #filings summary>span:nth-child(2):before{content:"Last "}
  #filings summary>span:nth-child(3):before{content:"Bid / Ask ";display:block;color:var(--dim);font-size:12px}
  #filings summary>span:nth-child(3) small{display:none}
-
  #filings .ruling{font-size:11px}
 }
 `;

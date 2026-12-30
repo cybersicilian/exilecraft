@@ -105,7 +105,7 @@ public final class Perils {
         if(people==0 || b.deals.size()>230 || b.cash(TOWN)<=due(b,TOWN)+max(10,people*2L)) return;
         if(b.deals.values().stream().anyMatch(d->d.kind()==Kind.CALAMITY && d.live() && d.end()>b.day)) return;
         for(Firm f:b.firms.values()) {
-            if(f.failed || f.missed>0 || !(f.kind==Trade.HOARD || f.kind==Trade.INSURER && f.director.startsWith("n"))) continue;
+            if(f.failed || f.missed>0 || !(f.kind==Trade.HOARD || f.kind==Trade.INSURER && CorporateControl.resident(b,f))) continue;
             long cap=min(24,Banking.liquid(b,f)/2);
             if(cap<6 || b.deals.size()>=240 || b.deals.values().stream().anyMatch(d->d.kind()==Kind.CALAMITY && f.key().equals(d.writer()))) continue;
             long premium=min(cap/4,ceilDiv(cap,f.kind==Trade.INSURER?8L:6L));

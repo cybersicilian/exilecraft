@@ -217,6 +217,22 @@ class MarketTest(unittest.TestCase):
         self.town['x']=-15
         self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_board_requires_visible_live_local_parent(self):
+        q = dict(issued=0, bid=0, ask=0, depth=0, tape=[])
+        f = dict(id=2, kind="FACTORY", cash=9, reserve=2, income=2, wages=0, inputs=0, fees=0, debt=0,
+                 dividends=0, newsDay=1, news="CHARTER", failed=False, common=q, preferred=q, terms=[])
+        parent = dict(f, id=5, kind="CORPORATION")
+        target = dict(f, parent=5)
+        def rows(*items):
+            self.town["filings"] = list(items)
+            return project(self.raw,self.report,{}).get("finance",[])
+        self.assertEqual(rows(target,parent)[0]["parent"],5)
+        for other in (dict(parent, failed=True),dict(parent,kind="BANK"),dict(parent,owner="private")):
+            self.assertNotIn("parent",rows(target,other)[0])
+        self.assertNotIn("parent",rows(target)[0])
+        for key in ("n-chair",True,0,2,[],None):
+            self.assertFalse(rows(dict(f,parent=key)))
+
     def test_charter_privacy(self):
         q = dict(issued=0, bid=0, ask=0, depth=0, tape=[])
         f = dict(id=1, kind="HOARD", cash=9, reserve=2, income=2, wages=0, inputs=0, fees=0, debt=0,

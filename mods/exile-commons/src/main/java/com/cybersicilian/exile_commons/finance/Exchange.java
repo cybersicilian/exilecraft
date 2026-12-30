@@ -264,7 +264,7 @@ public final class Exchange {
     int found(String who,Trade kind,long price,int counter) {
         require(kind!=Trade.HOARD && firms.size()<64,"Charter unavailable");
         Firm broker=firm(counter);
-        require(Banking.registrar(broker) && !who.equals(broker.director),"Use an independent bank, exchange or broker");
+        require(Banking.registrar(broker) && !who.equals(CorporateControl.officer(this,broker)),"Use an independent bank, exchange or broker");
         pay(who,broker.key(),1);
         Contracts.income(this,broker.key(),1);
         Firm f=new Firm();
@@ -359,10 +359,15 @@ public final class Exchange {
     void elect(String voter,Firm f,String candidate) {
         Map<String,Long> register=owners("c"+f.id);
         require(register.containsKey(voter)&&register.containsKey(candidate)&&!candidate.equals(f.key()),"Only common holders stand");
+        if(candidate.startsWith("f")) {
+            Firm office=firm(Integer.parseInt(candidate.substring(1)));
+            require(office.kind==Trade.CORPORATION && CorporateControl.eligible(f),"Only a holding corporation can stand for an operating charter");
+        }
         f.votes.put(voter,candidate);
         long votes=register.entrySet().stream().filter(e->candidate.equals(f.votes.get(e.getKey()))).mapToLong(Map.Entry::getValue).sum();
-        if(votes*2>issued("c"+f.id)) {
-            if(!f.director.equals(candidate)) branches.revoke(f.id);
+        if(votes*2>issued("c"+f.id) && !f.director.equals(candidate)) {
+            CorporateControl.revoke(this,f);
+            entry(f.key(),"New director · "+votes+" common votes. The chair is vacant only between signatures.");
             f.director=candidate; f.report(News.ELECTION,day);
         }
     }
@@ -410,7 +415,7 @@ public final class Exchange {
         resale.keySet().removeIf(i->deals.get(i).holder().equals(dead));
         deals.replaceAll((i,d)->d.inherit(dead,heir));
         for(var f:firms.values()) {
-            if(dead.equals(f.director)) { branches.revoke(f.id); f.director=heir; }
+            if(dead.equals(f.director)) { CorporateControl.revoke(this,f); f.director=heir; }
             f.votes.remove(dead);
             f.votes.values().removeIf(dead::equals);
         }
@@ -511,10 +516,7 @@ public final class Exchange {
     public boolean manages(String who,int id) {
         Firm f=firms.get(id);
         if(f==null || f.failed || id==1) return false;
-        if(who.equals(f.director)) return true;
-        if(!f.director.startsWith("f")) return false;
-        Firm parent=firms.get(Integer.parseInt(f.director.substring(1)));
-        return parent!=null && !parent.failed && who.equals(parent.director);
+        return who.equals(f.director) || who.equals(CorporateControl.officer(this,f));
     }
 
     /** A draft may be discarded after any error. The caller supplies the authentic Ledger balance. */
@@ -546,7 +548,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
+                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
@@ -591,7 +593,8 @@ public final class Exchange {
                 case "cancel" -> cancel(actor,(int)number(a[1]));
                 case "elect" -> {
                     Firm f=firm((int)number(a[1]));
-                    elect(actor,f,a.length==3 && a[2].equals("incumbent")?f.director:actor);
+                    require(a.length==2 || a.length==3 && a[2].equals("incumbent"),"Choose yourself or the incumbent");
+                    elect(actor,f,a.length==3?f.director:actor);
                 }
                 case "dividend","retain","expand","halt","merge" -> {
                     Firm f=firm((int)number(a[1]));

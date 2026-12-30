@@ -45,10 +45,11 @@ public final class Expeditions {
                 b.free(f)>=d.fee(),"Choose a free, independent venture with cash after debt");
             return;
         }
-        require(f.kind==Trade.VENTURE && f.director.startsWith("p") && !f.director.equals(d.writer()) &&
-            !busy(who) && !carries(f.director),"Choose an independent venture with an available character director");
+        String officer=CorporateControl.officer(b,f);
+        require(f.kind==Trade.VENTURE && officer.startsWith("p") && !officer.equals(Banking.control(b,d.writer())) &&
+            !busy(who) && !carries(officer),"Choose an independent venture with an available character director");
         require(b.free(f)>=d.fee(),"Wages and creditors have first claim on the fee");
-        away.put(d.id(),new Mission(f.director,who,d.end(),-1,null));
+        away.put(d.id(),new Mission(officer,who,d.end(),-1,null));
     }
     /** No chat-facing argument can select a location, outcome or prize. */
     public boolean witness(Exchange b,String actor,long day,boolean rest,boolean prize,boolean kin) {

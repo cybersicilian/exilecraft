@@ -102,6 +102,7 @@ public final class MarketDay {
         }
         var subscribers=local && !c.shut?Associations.organize(b,this,investors):Set.<String>of();
         for(var p:investors) if(!subscribers.contains(p.id)) invest(p,c);
+        if(local && !c.shut && !shortage) CorporateControl.invest(b);
         if(local) new InstitutionalOrders(b,c,leanCrop,lots).trade();
         var candidates=new ArrayList<>(people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList());
         boolean construction=local && !c.shut && !shortage;
@@ -115,11 +116,7 @@ public final class MarketDay {
             if(f.failed) continue;
             switch(f.kind) {
                 case HOARD,BANK,COOP,INSURER,BROKER,EXCHANGE,FUND,INDEX -> institution(f);
-                case CORPORATION -> {
-                    for(Firm sub:b.firms.values()) {
-                        if(sub!=f && !sub.failed && b.get(f.key(),"c"+sub.id)>0) b.elect(f.key(),sub,f.key());
-                    }
-                }
+                case CORPORATION -> { } // The holding company has no production line of its own.
                 default -> { if(!b.writs.busy(f.key())) employers.add(f); }
             }
         }
@@ -294,7 +291,7 @@ public final class MarketDay {
         long toll=f.kind==Trade.VENTURE?2:1;
         // A surviving crew bargains for hazard pay. The extra money reaches the worker.
         if(b.perils.active(b.day,Perils.Cause.PLAGUE) || f.kind==Trade.VENTURE && b.perils.unrest(b.day)) wage+=2;
-        if(f.kind==Trade.VENTURE && f.director.startsWith("n") && b.danger>35 &&
+        if(f.kind==Trade.VENTURE && CorporateControl.resident(b,f) && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
             for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&
                     !d.writer().equals(who) && (!b.perils.unrest(b.day) || d.fee()*4>=d.face()) && d.fee()+wage+toll+cost<=Banking.liquid(b,f) && d.fee()<=d.face()/3) {
@@ -344,7 +341,7 @@ public final class MarketDay {
             long sold=lots.sell(f,output,100,Long.MAX_VALUE);
             needed.computeIfPresent(output,(key,n)->max(0,n-sold));
         }
-        if(local && f.director.startsWith("n") && Banking.liquid(b,f)<cost+wage+toll && b.deals.size()<220 &&
+        if(local && CorporateControl.resident(b,f) && Banking.liquid(b,f)<cost+wage+toll && b.deals.size()<220 &&
                 b.deals.values().stream().noneMatch(d->d.writer().equals(who)))
             offer(b,who,Kind.BOND,CASH,1,8,1,6);
     }

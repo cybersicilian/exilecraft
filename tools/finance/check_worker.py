@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,24 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if group:
+            report["day"]=3
+            register=dict(town,filings=group)
+            e=project(dict(day=3,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==3 and put(entries)==204
+            _,factory,office=entries
+            assert factory["parent"]==office["id"] and factory["corporate"]==[3,0]
+            assert not any(k in json.dumps(e) for k in ("n-chair","p-original","hidden"))
+            assert put([factory])==400
+            for bad in ("private", True, 0, 1, factory["id"], [], None):
+                assert put([dict(factory,parent=bad),office])==400
+            for bad in (dict(failed=True),dict(kind="BANK"),dict(market=1)):
+                assert put([factory, office | bad])==400
+            assert put(entries)==204
+            print("PASS control filing, hidden town, identity, missing and closed board rejection",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,GROUP="1"))
         if hire:
             report["day"]=2
             register=dict(town,filings=hire)
@@ -253,4 +271,5 @@ if __name__ == '__main__':
               next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None),
               next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None),
               next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None),
-              next((json.loads(line[5:]) for line in lines if line.startswith("HIRE ")), None))
+              next((json.loads(line[5:]) for line in lines if line.startswith("HIRE ")), None),
+              next((json.loads(line[6:]) for line in lines if line.startswith("GROUP ")), None))

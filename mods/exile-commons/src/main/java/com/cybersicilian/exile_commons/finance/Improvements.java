@@ -49,7 +49,7 @@ final class Improvements {
     }
     static void prepare(Exchange b,Firm f,boolean local) {
         if(f.work!=null && f.work.end<=b.day) cancel(b,f);
-        if(!local || f.failed || f.work!=null || f.scale>=10 || !f.director.startsWith("n") ||
+        if(!local || f.failed || f.work!=null || f.scale>=10 || !CorporateControl.resident(b,f) ||
                 f.lastRun!=b.day-1 || b.perils.unrest(b.day) || f.missed!=0) return;
         String material=material(f.kind),input=InstitutionalOrders.input(f.kind),output=Founders.output(f.kind);
         long cost=b.quotes.getOrDefault(material,0L),raw=b.quotes.getOrDefault(input,0L),sale=b.quotes.getOrDefault(output,0L);

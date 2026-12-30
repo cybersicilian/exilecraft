@@ -15,10 +15,10 @@ final class Salvage {
         return null;
     }
     static boolean independent(Exchange b,Firm crew,String patron) {
-        if(crew.key().equals(patron) || crew.director.equals(patron)) return false;
+        if(crew.key().equals(patron) || CorporateControl.officer(b,crew).equals(Banking.control(b,patron))) return false;
         if(!patron.startsWith("f")) return true;
         var other=b.firms.get(Integer.parseInt(patron.substring(1)));
-        return other!=null && !other.failed && !crew.director.equals(other.director);
+        return other!=null && !other.failed;
     }
     static String terms(long award,long fee) {
         return "Lock "+award+" beads. The venture pays "+fee+" on signing. Next staffed trip before expiry supplies "+
@@ -45,7 +45,7 @@ final class Salvage {
         String who=crew.key();
         Deal live=signed(b,who);
         if(live!=null) return live.end()>b.day?live:null;
-        if(!crew.director.startsWith("n") || crew.missed>0 || b.danger>=80) return null;
+        if(!CorporateControl.resident(b,crew) || crew.missed>0 || b.danger>=80) return null;
         long paid=0,stock=b.get(TOWN,"ore"),budget=max(0,b.cash(TOWN)-due(b,TOWN));
         for(int i=0;i<LOT;i++) {
             long price=lots.unit("ore",stock+i,false);

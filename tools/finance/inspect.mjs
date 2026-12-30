@@ -14,6 +14,25 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.GROUP){
+      const issuer=p.locator('#filings details[data-sector="FACTORY"]');
+      const board=p.locator('#filings details[data-sector="CORPORATION"]');
+      await p.locator('input[name="q"]').fill("Elected Director");
+      if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
+      const control=issuer.getByRole("button",{name:/Several Limited Liabilities/});
+      assert.match(await issuer.innerText(),/Other charters\s+3/);
+      await control.scrollIntoViewIfNeeded();
+      if(out&&width!==320)await p.screenshot({path:out+'/control-'+width+'.png',fullPage:true});
+      await control.focus();
+      await p.keyboard.press("Enter");
+      assert(await board.evaluate(el=>el.open&&el.querySelector("summary")===document.activeElement));
+      await board.getByRole("button",{name:/The Night Shift/}).click();
+      assert(await issuer.evaluate(el=>el.open&&el.querySelector("summary")===document.activeElement));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.HIRE){
       const issuer=p.locator("#filings details").filter({hasText:"The Night Shift"});
       if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();

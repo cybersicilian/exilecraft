@@ -295,13 +295,15 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
                 and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
+                and ('parent' not in f or (price(f['parent']) and f['parent']<=999999999
+                     and f['parent']!=f['id'] and f['kind'] not in ('HOARD','CORPORATION') and not f['failed']))
                 and ('proceeds' not in f or (f['failed'] and f['id']!=1 and price(f['proceeds']) and f['proceeds']<=f['income']))
                 and ('charter' not in f or (f['kind']=='BANK' and f['charter']=='FAMILY')
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
@@ -372,6 +374,12 @@ def project(raw, report, history, ids=None):
     connections, truncated = routes(raw, ids, markets)
     result = dict(day=day, markets=markets, routes=connections, limited=limited or truncated)
     if finance:
+        # Resolve directors only among the same town's accepted, visible
+        # filings after applying the global cap. Never guess a missing charter.
+        boards = {(f["market"], f["id"]) for f in finance if f["kind"] == "CORPORATION" and not f["failed"]}
+        for f in finance:
+            if "parent" in f and (f["market"], f["parent"]) not in boards:
+                del f["parent"]
         result["finance"] = finance
     return result
 

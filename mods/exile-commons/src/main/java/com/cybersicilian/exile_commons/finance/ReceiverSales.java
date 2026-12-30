@@ -52,7 +52,7 @@ public final class ReceiverSales {
     /** An actual shift can take one input before a public purchase. A live
      * treasury bid or an output fixing still needs to justify the shift. */
     static void supply(Exchange b,Firm buyer,String input,String output,long overhead,LocalLots lots) {
-        if(!buyer.director.startsWith("n") || buyer.missed>0 || b.get(buyer.key(),input)>0 ||
+        if(!CorporateControl.resident(b,buyer) || buyer.missed>0 || b.get(buyer.key(),input)>0 ||
                 buyer.kind==Trade.VENTURE || buyer.kind==Trade.TRADER) return;
         long budget=b.free(buyer)-overhead;
         if(budget<=0) return;

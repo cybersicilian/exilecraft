@@ -120,7 +120,10 @@ public final class TradingDesk {
                 ticks.addFirst(new Tick(t.day(),t.price(),t.units()));
                 if(ticks.size()==16) break;
             }
-            stocks.add(new Stock(asset,f.id==1?BANK:(f.association==null?f.kind.name():f.association.title)+" #"+f.id,f.kind,issued,owners.getOrDefault(who,0L),
+            Firm parent=CorporateControl.parent(b,f);
+            String name=f.id==1?BANK:(f.association==null?f.kind.name():f.association.title)+" #"+f.id;
+            if(parent!=null && !f.failed) name+=" · Board #"+parent.id;
+            stocks.add(new Stock(asset,name,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,
                     f.scale,f.work==null?0:f.work.budget(),
                     Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks));
@@ -242,7 +245,16 @@ public final class TradingDesk {
                 else note=Improvements.terms(next);
             }
             case "retain" -> note="Suspend automatic dividends until a distribution is ordered.";
-            case "elect" -> note="Common votes replace the director when a majority agrees.";
+            case "elect" -> {
+                int id=(int)number(a[1]);
+                Firm firm=after.firm(id);
+                String candidate=firm.votes.get(who);
+                long votes=after.owners("c"+id).entrySet().stream()
+                    .filter(e->candidate.equals(firm.votes.get(e.getKey()))).mapToLong(Map.Entry::getValue).sum();
+                note=votes+" of "+after.issued("c"+id)+" common votes. "+
+                    (firm.director.equals(before.firm(id).director)?"Director unchanged.":
+                    "Replaces the director now. The new board can trade and borrow for this charter.");
+            }
             case "cancel" -> {
                 var o=before.orders.get((int)number(a[1]));
                 note="Release "+(o.bid()?o.price()*o.units()+" beads":o.units()+" "+o.asset())+" from the resting order.";

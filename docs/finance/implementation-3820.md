@@ -111,7 +111,7 @@ This table records implemented controls and the strongest local evidence. The pa
 | Receiver sales | Contracts → Estates, choose seller lot, quantity, review custody and sign | A staffed producer compares net output and competing town offers. CheckCascade compares a surviving bank with deposit default and later recovery. |
 | Evening work | Managed workshop or factory → Hire Evening Crew, cap and sign, or cancel before the hire | CheckHire follows actual marginal input cost, wage, rent and local sale for a resident and a signed player mandate. Check refusal when a second worker or room is unavailable. |
 | Counter agreements | Eligible firm picks a staffed counter. Sale commissions and expiry are automatic. | Staffed resident firms risk six beads. F and W check replacement, receipts and poor renewals. |
-| Corporations and succession | Manage portfolio, acquire shares, stand for election, retain, expand, merge or name another sleeper | Common votes can transfer control. F checks takeover and inheritance. Resident families use actual relatives. |
+| Corporations and succession | Manage portfolio, acquire shares, Seek Control as a corporation, stand for election, retain, expand, merge or name another sleeper | CheckControl verifies acquisitions, a merchant foundation, a financed shift, a bank and a contested board. F checks takeover and inheritance. Resident families use actual relatives. |
 
 **Remaining Evidence**
 
@@ -253,6 +253,12 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 
 - Use only the surveyed WORKSHOP parent count. Child types already contribute to it. Offer at most one evening per room, after ordinary shifts have picked their workers. Suppress hire on a closed road day or food shortage. Check a fresh bid, treasury less debt, operating reserves, material stock, plague pay, the remaining crew and active director. A player cap expires after seven days, is revocable and cannot survive a change of director at the close. No goods or coin are made by the lease itself.
 - WorkshopOrders exposes the offset and count it actually staffed, because its normalised recipe amount is per available worker. RoomVerbs records only successful work. Run WorkshopCrewCheck with Commons resources on the classpath. The stamp mill should leave a miner free after a forecast or missing ore, and occupied after successful crushing. CheckHire verifies the second wage, stock, treasury receipts, refusal and restart, plus a dated public report with no crew names. Recheck the survey, loaded stations, UI and database staff in paired play.
+
+### Corporate Control
+
+- CheckControl starts with one staffed shift. A resident board buys the first three newly issued votes at five each and displaces the founder with three of five. The next shift needs fifteen for ore. It pays a two-bead wage and one toll and delivers an ingot. The same board with a smaller budget cannot fund the purchase and the smith stays idle. The resale case pays eight to the founder and leaves company cash alone.
+- A prosperous merchant needs two profitable local opportunities, a suitable risk budget and no competing holding company. Each close, buy at most one whole controlling block from the front of the book. Refuse related offers, a distressed market or a loss-making target. For bank targets require actual loan service in the last week. A stale receipt fails. The newly controlled bank refuses an affiliated borrower's application. A change of parent officer voids unused mandates and restores the independent credit decision.
+- Common shareholders keep their shares after an election. Boards have a single level to prevent circular authority. A player must explicitly seek control. The local report links both ways between current charters in a visible town. Missing, truncated and closed boards have no link. Probe the links by keyboard and pointer at 320, 390 and 1320 pixels. Exercise the paired signature and lost-authority paths in the release queue.
 
 ### Follow-Ups
 

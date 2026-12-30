@@ -602,6 +602,10 @@ Put beads into your character's town account at the desk first. Use the followin
 
 If a new venture share order fills before publication, the town takes the six. The investigator checks who controlled the account when the order was placed, including managed charters. An older bid, a cancelled order without a fill or waiting for the public courier leaves the deposit intact. The receipt survives the signer. “The witness was the envelope.”
 
+**Corporate Control.** Open the account of a chartered corporation. In Stocks, buy common shares in a local business, select **Seek Control** and check the vote count before signing. A majority replaces the director. Return to your account picker to manage the business. The cash, stores and debts stay with the business. A new issue funds its operations. A resale pays the seller. A corporation cannot direct another holding company or The Eternal Hoard.
+
+**Merchant Bids.** Resident boards look for profitable businesses that worked in the past week or banks whose borrowers paid them back. A bid must cover the whole majority at the first offer and fit within half the board’s uncommitted cash. A change of director cancels unused branch and workshop instructions. Economy Explorer links the elected board to the businesses it directs.
+
 **House Equity.** A house leader or officer can open the account picker and choose House Equity → Open. Use House Capital and Charters under Contracts to deposit from that house’s town Ledger, withdraw to the same Ledger or found a commercial charter. Choose Stocks to buy shares, sell, vote and govern. Choose Manage a Charter to sign contracts from the controlled business. A traveling party has no house purse.
 
 House Equity itself holds cash and shares. A bank it controls can accept deposits, make loans and fail independently. Losing office ends authority. On dissolution the next local close cancels outstanding house orders and gives the town the remaining trading vault and titles. The house’s original town Ledger stays separate. The bank still owes its depositors.

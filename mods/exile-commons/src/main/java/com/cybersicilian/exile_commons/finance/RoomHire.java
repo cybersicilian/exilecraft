@@ -35,7 +35,7 @@ final class RoomHire {
         for(Firm f:firms) {
             if(rooms<=0 || crew.isEmpty()) return;
             if(!eligible(f.kind) || f.failed || f.missed>0 || f.lastRun!=b.day ||
-                    f.hire==null && !f.director.startsWith("n")) continue;
+                    f.hire==null && !CorporateControl.resident(b,f)) continue;
             String who=f.key(),input=InstitutionalOrders.input(f.kind),output=Founders.output(f.kind);
             if(b.get(who,output)>0 || b.get(TOWN,input)<1) continue;
             long cost=market.lots.ask(input),sale=market.lots.bid(output);

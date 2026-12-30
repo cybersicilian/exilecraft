@@ -82,7 +82,7 @@ public final class Correspondents {
         if(sent>=a.day || advances.size()>=64 || a.perils.unrest(a.day)) return 0;
         for(var bank:a.firms.values()) {
             if(bank.failed || bank.missed>0 || !isBank(a,bank.key()) || owed(bank.id)) continue;
-            boolean automatic=bank.id==1 || bank.director.startsWith("n");
+            boolean automatic=bank.id==1 || CorporateControl.resident(a,bank);
             long limit=min(Banking.liquid(a,bank)/2,automatic?10:mandates.getOrDefault(bank.id,0L));
             if(limit==0) continue;
             for(var quote:a.dispatches.offers(destination.toString(),a.day,bank.id==1)) {

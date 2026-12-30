@@ -305,8 +305,11 @@ public final class TradingScreen extends Screen {
             button(size,162,size-2,"Sell",()->ticket(Products.order(state,s,false)));
             String id=s.asset().substring(1);
             if(s.director()) button(size*2,162,size,"Dividend",()->preview("dividend "+id));
-            else if(state.account()==0 && s.asset().startsWith("c") && s.owned()>0)
-                button(size*2,162,size,"Stand for Vote",()->preview("elect "+id));
+            else if(s.asset().startsWith("c") && s.owned()>0 && (state.account()==0 ||
+                    s.kind()!=Exchange.Trade.CORPORATION && s.kind()!=Exchange.Trade.HOARD &&
+                    state.stocks().stream().anyMatch(i->i.asset().equals("c"+state.account()) &&
+                        i.kind()==Exchange.Trade.CORPORATION)))
+                button(size*2,162,size,state.account()==0?"Stand for Vote":"Seek Control",()->preview("elect "+id));
             else button(size*2,162,size,"Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
         }
         if(s.asset().equals("c1") && h>=251) wrap(state.voice(),206,3);

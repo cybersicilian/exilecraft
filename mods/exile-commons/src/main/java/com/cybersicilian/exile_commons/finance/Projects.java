@@ -34,7 +34,7 @@ public final class Projects {
         for(var e:mandates.entrySet())
             out.add(new Bid(e.getKey(),0,min(e.getValue(),b.cash(e.getKey())),5));
         for(Firm f:b.firms.values()) {
-            if(f.failed || f.missed>0 || !f.director.startsWith("n") && f.kind!=Trade.HOARD) continue;
+            if(f.failed || f.missed>0 || !CorporateControl.resident(b,f) && f.kind!=Trade.HOARD) continue;
             int rate=switch(f.kind) {
                 case COOP -> need==Need.FOOD?4:8;
                 case HOARD -> "Tithe".equals(f.director)?12:9;
@@ -66,7 +66,7 @@ public final class Projects {
         if(ask<=0) return 0;
         for(Firm seller:b.firms.values()) {
             long stock=b.get(seller.key(),good);
-            if(seller.failed || stock==0 || !seller.director.startsWith("n")) continue;
+            if(seller.failed || stock==0 || !CorporateControl.resident(b,seller)) continue;
             long before=b.census();
             var fill=fund(b,new Quote(need,good,(int)min(12,stock),missing,ask,0,0,""),seller.key());
             if(fill==null) continue;
