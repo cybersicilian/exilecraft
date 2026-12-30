@@ -286,7 +286,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, M, #3716 — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
 
-
 [Earlier trials from #3715 through #3705](docs/handoff/field-checks-2026-12-29.md#earlier-trials)
 
 - Owners, M, #3704 — Reconcile each recovered file with its owner and latest main before applying it.
@@ -516,11 +515,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 18:46 MST** · codex-mcp-client · `h-0e2aed` — #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. **Next:** Verify corrected previews against real trades in the combined client, including storage and local orders; keep #3829 open.
 - **2026-12-29 18:45 MST** · codex-mcp-client · `h-e949a3` — #3821 Dusk instruments cover 92 plans. **Next:** Pair after .9 for play, ports, audio and Tinkers.
 - **2026-12-29 18:29 MST** · codex-mcp-client · `h-8b2a8d` — #3709 tested 418 published .8 jar indexes. **Next:** Check supported read-only loader integration.
 - **2026-12-29 18:05 MST** · codex-mcp-client · `h-26f36e` — Local 00be1fb154 and ddcc687419 complete the stock and grid pass for #3825, #3819 and #3830. **Next:** #3798 combined pack including ddcc687419 or later.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 18:04 MST** · codex-mcp-client · `h-d4e643` — #3709 recorded .8 entity cube deferral. **Next:** After #3750 check unopened lists, transformed geometry, frame tails and footprint in both profiles.
 - **2026-12-29 17:58 MST** · codex-mcp-client · `h-b4ae89` — Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. **Next:** Wiki work complete.
 - **2026-12-29 17:52 MST** · codex-mcp-client · `h-c09fd9` — Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. **Next:** Paired build after .9 with Command protocol 11 and matching rules and provider. **Issues:** opened #3828, #3833.
