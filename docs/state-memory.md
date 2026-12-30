@@ -1194,6 +1194,118 @@ loader integration, measure actual repeat reads and when they happen,
 then compare first-use latency, reloads, frame times and physical memory
 in both profiles after #3750. No FPS or process savings are established.
 
+### Class Lists During Mod Discovery
+
+FML 4.0.45 keeps each file's scan results accessible through ModFile and
+ModList. The records contain ASM types, annotations and interface sets.
+They describe classes without loading them into the game. Deferring a
+record therefore saves heap independently of JVM class loading.
+
+The private #3709 survey checked 189,512 class files across all 435
+published .8 client jars and 282 embedded archives. It also checked
+NeoForge 21.1.267 and the pinned FML loader. Within the client jars, 21
+methods in 18 providers referenced getAllScanData. Only Twilight Forest's
+ListInjector directly referenced ModFileScanData.getClasses. Its bean
+context gets the owning file's scan result. The injector filters by
+package before loading classes. The experiment leaves its class selection
+and initialization alone. Static references include optional jars and
+method handles. They cannot rule out reflection or runtime transformations.
+
+The replay used published bytes with the Light pilot's 418 active and
+17 parked paths. The pilot and publication have 426 matching jar digests.
+The replay included top-level classes outside META-INF, excluding module
+descriptors. Nested providers were checked for calls and excluded from
+heap measurements because actual dependency selection was unavailable.
+This left 138,144 class records in 403 nonempty jars and 132,596 annotation
+records. There were 105,337 classes with no interfaces. The replay checked
+the scanner output of each input against a compact fixture without method
+bodies, including 3,161 comparisons requiring a deeper value check.
+
+**Private loader patch.** Collect annotations immediately, pooling equal
+annotation types, parents, single interfaces and member names per file.
+Keep annotation payload maps independent. Store class type, parent and
+interfaces in an ordered array. Preserve multi-interface sets verbatim.
+On first access, create the ordinary mutable LinkedHashSet of records,
+restore separate empty and singleton interface sets, and release the
+array. Synchronize that first access and publish through a volatile field.
+Retain no cross-file pool. The ordinary annotation path needs no lock.
+
+The candidate checks the exact scanner class digest. A small classpath
+test ran the actual scanner before and after patching with a file provider
+that enumerated the same input twice. A separate replay used FML's visitor
+and the patched collector for every fixture class. It checked record and
+annotation order, types, member names, nested payloads, duplicate handling
+and reference identity between each annotation and its class. Additional
+cases covered four concurrent readers, mutations, colliding interface
+names, Unicode and a missing parent.
+
+A first prototype copied the results after scanning. It cost an extra
+189 ms of setup CPU in a Java 21.0.11 replay without string deduplication.
+For the revised version, four fresh Minecraft Java 21.0.13.1 processes
+used G1, string deduplication, C1, one active processor and a 128 to
+512 MiB heap. The order was control, trial, trial, control. The table
+shows median thread CPU in milliseconds per operation across two runs.
+
+| Operation | Original | During Scan |
+|---|---:|---:|
+| Visit fixture classes and collect records | 929 | 968 |
+| Walk annotations after warmup | 29.94 | 30.89 |
+| Open Twilight Forest's 1,943 records | 0.009 | 1.20 |
+| Open and walk every tenth file | 8.57 | 19.83 |
+| Walk all files, opening the remainder | 52.65 | 97.74 |
+| Repeat full walk, median of five | 44.10 | 46.52 |
+
+The first access figure covers obtaining the set. It excludes bean
+creation and Class.forName. All timings exclude file discovery and
+explicit collections. The two prototypes used different JVM settings.
+Use only within-run comparisons.
+
+**Physical Footprint on the Mac**
+
+Eight further processes released the input bytes, forced collections
+and paused for five OS readings per stage. Each series used two pairs
+with reversed order. The first stage below opens only Twilight Forest's
+class list, leaving 136,201 records deferred. At the second stage every
+class list is open. All figures are MiB. The heap and physical columns
+show original minus trial for each pair. Positive numbers favor the patch.
+
+| Minimum and Maximum Heap | Lists Open | Heap Saved | Committed Heap Saved | Physical Footprint Saved |
+|---|---|---:|---:|---:|
+| 512 and 512 | Twilight Forest | 36.66, 36.66 | 0, 0 | 0.20, 2.42 |
+| 512 and 512 | All | 14.44, 14.45 | 0, 0 | −1.30, 0.14 |
+| 128 and 512 | Twilight Forest | 34.50, 34.37 | 117, 117 | 120.36, 123.52 |
+| 128 and 512 | All | 12.33, 12.36 | 117, 117 | 118.55, 120.95 |
+
+When G1 could shrink, its commitment after explicit collections fell from
+344 to 227 MiB. The original processes already used 7 to 9 MiB more
+physical memory at the input stage. The size of this effect depends on
+collection timing and heap sizing. No additional mod classes were
+loaded in either fixture. The class counts matched at the Twilight Forest
+stage and differed by two after opening all lists.
+
+Four control processes with the 128 to 512 MiB limits ran without
+forcing any collection. With only Twilight Forest's list open, the
+two pairs used **62.44 and 61.03 MiB less physical memory**. Their
+starting differences were +4.78 and −25.94 MiB. Next the test allocated
+1 GiB cumulatively in 8 KiB arrays, keeping the latest 128 in a ring.
+After this synthetic workload, the footprint differences grew to 156.00
+and 163.97 MiB alongside 153 and 160 MiB less committed heap. **Peak**
+footprint through the full test fell by just **23.27 and 30.98 MiB**.
+Uncollected heap readings changed sign across pairs. None of the larger
+commitment changes can be treated as bytes removed from the live records.
+The pilot's median committed game heap was 4 GiB during focused play.
+Do not subtract these figures from its measured footprint.
+
+**Keep the patch private.** An ordinary game mixin would arrive too late for
+this scanner. The experiment returns a subclass of ModFileScanData and
+shares immutable values. Check exact-class and identity assumptions, early
+loader integration, duplicate and invalid entries, module boundaries,
+dependencies and launcher rollback before considering a loader change.
+Measure both profiles through startup, first use, reload and rejoin after
+#3750. Verify real consumers, loaded classes, whole-process footprint,
+GC pauses and frame times. The private source patch and tests are in
+`work/scanheap/evidence.zip` under `fused/`. No runtime setting changed.
+
 ## Deferred block entity factories
 
 The client trial `blockSuppliers` keeps 554 of 580 concrete block entity classes
