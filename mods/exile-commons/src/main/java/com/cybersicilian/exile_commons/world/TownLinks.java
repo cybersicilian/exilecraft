@@ -105,7 +105,14 @@ public final class TownLinks {
             SettlementData data,Map<String,Transport.Link> links,long day) {
         List<TownTrade.Shipment> hauled = new ArrayList<>();
         List<SettlementData.Town> towns = new ArrayList<>();
-        data.towns().forEach(towns::add);
+        // An export may spend the same units a keeper counted on a shelf. Record
+        // the net draw once across all links, including goods received in transit.
+        Map<SettlementData.Town, Map<String, Long>> backed = new HashMap<>();
+        for (var town : data.towns()) {
+            towns.add(town);
+            var held = town.shelves.beforeWork(town.settlement.market.stockView(), good -> true);
+            if (!held.isEmpty()) backed.put(town, held);
+        }
         links.values().removeIf(l -> data.town(l.a).isEmpty() || data.town(l.b).isEmpty());
         Map<String, UUID> trunks = trunks(server, data);
         for (int i = 0; i < towns.size(); i++) {
@@ -154,6 +161,7 @@ public final class TownLinks {
                 } else hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }
         }
+        backed.forEach((town, held) -> town.shelves.afterWork(held, town.settlement.market.stockView()));
         lastHaul = List.copyOf(hauled);
     }
 
