@@ -372,7 +372,10 @@ public final class NicheActs {
      * town. Public so GameTests can wake on cue.
      */
     public static void campOut(ServerPlayer p, ServerLevel level, BlockPos bed) {
-        if (wild(level, bed)) pay(p, CAMP_OUT, null, 0);
+        if (wild(level, bed)) {
+            com.cybersicilian.exile_core.skills.CampSkills.rest(p, bed);
+            pay(p, CAMP_OUT, null, 0);
+        }
     }
 
     /** Whether no found home and no town lies within {@value #WILD} blocks of {@code at}. */

@@ -4,19 +4,16 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,7 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
@@ -36,8 +32,6 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -131,7 +125,7 @@ public final class OddJobsWaveSixPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(CollectionBook::tooltip);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onBlockBreak);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, OddJobsWaveSixPerks::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onIncomingDamage);
@@ -203,41 +197,7 @@ public final class OddJobsWaveSixPerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // Bushcraft: Bear Bag — crouch-use food on leaves/logs to hang safe from raiders
-        if (p.isSecondaryUseActive() && held.has(DataComponents.FOOD)
-                && (state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES))
-                && ExileSkills.has(p, BEAR_BAG)) {
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(BEAR_BAG_KEY, true));
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("bushcraft"), 4.0, "bear_bag:" + (level.getDayTime() / 24000L));
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
-            return;
-        }
-
-        // Bushcraft: Camp Kitchen — crouch-use raw food on campfire to cook directly without a pan
-        if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE))
-                && held.has(DataComponents.FOOD) && ExileSkills.has(p, CAMP_KITCHEN)) {
-            ItemStack cooked = quickCook(held);
-            if (!cooked.isEmpty()) {
-                held.shrink(1);
-                if (!p.getInventory().add(cooked)) p.drop(cooked, false);
-                level.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.PLAYERS, 0.8f, 1.2f);
-                level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.2, 0.2, 0.2, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("bushcraft"), 4.0, "camp_kitchen:" + (level.getDayTime() / 24000L));
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-        }
-
-        // Bushcraft: Trench the Tent — crouch-use shovel next to a bed to drain rain around camp
-        if (p.isSecondaryUseActive() && state.is(BlockTags.BEDS) && ExileSkills.has(p, TRENCH_THE_TENT)) {
-            p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
-            level.playSound(null, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.PLAYERS, 0.8f, 1.0f);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("bushcraft"), 4.0, "trench_the_tent");
+        if (p.isSecondaryUseActive() && CampSkills.use(p, pos, state, held)) {
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
             return;
@@ -304,15 +264,7 @@ public final class OddJobsWaveSixPerks {
     private static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         BlockState state = event.getState();
-        // Bushcraft: Leave No Trace — breaking a campfire or bed conceals your tracks for 2 minutes
-        if ((state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE) || state.is(BlockTags.BEDS))
-                && ExileSkills.has(p, LEAVE_NO_TRACE)) {
-            ServerLevel level = p.serverLevel();
-            p.getPersistentData().putLong(CAMP_UNTRACKABLE_UNTIL, level.getGameTime() + 2400L);
-            p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 160, 0, false, false));
-            Cue.done(level, event.getPos());
-            ExileXp.awardFirst(p, Skill.named("bushcraft"), 5.0, "leave_no_trace");
-        }
+        if (!event.isCanceled() && ExileSkills.has(p, LEAVE_NO_TRACE)) CampSkills.strike(p, event.getPos(), state);
     }
 
     private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {
@@ -443,6 +395,8 @@ public final class OddJobsWaveSixPerks {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level) || event.getNewDamage() <= 0f) return;
 
+        if (event.getSource().getEntity() instanceof ServerPlayer attacker && attacker != victim)
+            CampSkills.reveal(attacker);
         if (event.getSource().getEntity() instanceof ServerPlayer p && NicheActs.real(p)
                 && victim instanceof Mob mob && ExileSkills.has(p, TURNCOAT) && Disguises.first(p, mob)) {
             Cue.done(level, mob.blockPosition());
@@ -456,10 +410,8 @@ public final class OddJobsWaveSixPerks {
         if (!(event.getEntity() instanceof Mob mob) || !(event.getNewAboutToBeSetTarget() instanceof ServerPlayer p)) return;
         if (!(mob.level() instanceof ServerLevel level) || !NicheActs.real(p)) return;
 
-        // Bushcraft: Leave No Trace — cannot be tracked while untrackable
-        if (ExileSkills.has(p, LEAVE_NO_TRACE)
-                && level.getGameTime() < p.getPersistentData().getLong(CAMP_UNTRACKABLE_UNTIL)) {
-            event.setCanceled(true);
+        if (CampSkills.hidden(p, mob)) {
+            event.setNewAboutToBeSetTarget(null);
             return;
         }
 
@@ -479,14 +431,7 @@ public final class OddJobsWaveSixPerks {
         ServerLevel level = p.serverLevel();
         if (p.tickCount % 20 != 0) return;
 
-        // Bushcraft: Old Haunt — wild animals near your camp stay calm and close
-        if (ExileSkills.has(p, OLD_HAUNT)) {
-            for (Animal a : level.getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                if (a.distanceToSqr(p) > 36.0) {
-                    a.getNavigation().moveTo(p, 0.9);
-                }
-            }
-        }
+        if (ExileSkills.has(p, OLD_HAUNT)) CampSkills.haunt(p);
 
         // Caravaneering: Ambush Sense — highlights nearby raiders/hostiles ahead on the road
         if (ExileSkills.has(p, AMBUSH_SENSE)) {
@@ -539,17 +484,5 @@ public final class OddJobsWaveSixPerks {
             }
         }
         return best;
-    }
-
-    private static ItemStack quickCook(ItemStack raw) {
-        if (raw.is(Items.BEEF)) return new ItemStack(Items.COOKED_BEEF);
-        if (raw.is(Items.PORKCHOP)) return new ItemStack(Items.COOKED_PORKCHOP);
-        if (raw.is(Items.CHICKEN)) return new ItemStack(Items.COOKED_CHICKEN);
-        if (raw.is(Items.MUTTON)) return new ItemStack(Items.COOKED_MUTTON);
-        if (raw.is(Items.RABBIT)) return new ItemStack(Items.COOKED_RABBIT);
-        if (raw.is(Items.COD)) return new ItemStack(Items.COOKED_COD);
-        if (raw.is(Items.SALMON)) return new ItemStack(Items.COOKED_SALMON);
-        if (raw.is(Items.POTATO)) return new ItemStack(Items.BAKED_POTATO);
-        return ItemStack.EMPTY;
     }
 }

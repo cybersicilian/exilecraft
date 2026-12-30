@@ -882,8 +882,8 @@
   },
   "bushcraft": {
     "wild_camp": [
-      {"id": "lean_to", "name": "Lean-To", "text": "prop branches against a tree for a shelter that counts as a roof"},
-      {"id": "fire_reflector", "name": "Fire Reflector", "text": "stack logs behind a campfire and all its warmth comes your way"},
+      {"id": "lean_to", "name": "Lean-To", "text": "make a roof panel from three sticks against a tree"},
+      {"id": "fire_reflector", "name": "Fire Reflector", "text": "spend two logs to warm yourself within six blocks of a lit campfire"},
       "bear_bag", "trench_the_tent", "camp_kitchen", "leave_no_trace", "old_haunt"
     ]
   },

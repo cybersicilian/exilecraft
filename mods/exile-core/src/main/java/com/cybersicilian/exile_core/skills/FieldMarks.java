@@ -110,9 +110,9 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.h.getItem() instanceof BlockItem && Houses.inHome(c.p,c.b), c -> swap(c));
         add("arson.candle_timer", "candle on straw or hay", "Set the tinder alight in one minute.",
                 c -> c.edit() && c.hand(".*candle") && c.at(".*(straw|hay_block)") && c.l.isEmptyBlock(c.b.above()), c -> place(c,"timer",1,1200));
-        add("bushcraft.lean_to", "three sticks", "Prop a lean-to against a tree.",
+        add("bushcraft.lean_to", "three sticks and a log face", "Aim at the side of a log above head height to build a slab over the space beside it.",
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STICK), c -> roof(c));
-        add("bushcraft.fire_reflector", "two logs", "Reflect a campfire’s warmth.",
+        add("bushcraft.fire_reflector", "two logs and a lit campfire", "Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days.",
                 c -> c.edit() && CampfireBlock.isLitCampfire(c.s) && c.h.is(ItemTags.LOGS), c -> place(c,"reflect",2,48000));
         add("corrosion.neutralise", "ash or lime", "Neutralise acid underfoot.",
                 c -> c.edit() && c.at(".*acid.*") && c.hand(".*(ash|lime)|bone_meal") && !c.s.hasBlockEntity(), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
@@ -419,7 +419,7 @@ public final class FieldMarks extends SavedData {
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,"score","wall").contains(t.getString("kind"))) return;
+        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -430,6 +430,12 @@ public final class FieldMarks extends SavedData {
         var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
         if(t==null) return;
         switch(t.getString("kind")) {
+            case CampSkills.BAG -> {
+                if(p.isShiftKeyDown() && e.getItemStack().isEmpty() && CampSkills.take(p,e.getPos(),t)) {
+                    e.setCanceled(true);
+                    e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                }
+            }
             case FieldClamp.SITE -> {
                 if(p.isShiftKeyDown() && e.getItemStack().isEmpty() && FieldClamp.take(p,e.getPos(),t)){
                     e.setCanceled(true);
@@ -459,6 +465,7 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (CampSkills.BAG.equals(k)) return CampSkills.bag(l,b,s,t);
         if (GemAdornments.SITE.equals(k)) return GemAdornments.tick(l,b,t);
         if (k.equals("bones")) return !end && name(s).equals(t.getString("block"));
         if (k.equals("orchard")) return !FarmPerks.orchard() || OrchardWork.tick(l, b, t);
