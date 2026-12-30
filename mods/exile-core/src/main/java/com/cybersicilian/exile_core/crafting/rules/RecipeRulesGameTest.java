@@ -24,7 +24,7 @@ public final class RecipeRulesGameTest {
         for (String gone : new String[] {"minecraft:brewing_stand", "minecraft:cauldron"}) {
             h.assertTrue(recipes.byKey(ResourceLocation.parse(gone)).isEmpty(), gone + " should be removed by a rule");
         }
-        h.assertTrue(recipes.byKey(ResourceLocation.parse("minecraft:crafting_table")).isPresent(),
+        h.assertTrue(recipes.byKey(ResourceLocation.parse("minecraft:paper")).isPresent(),
                 "a recipe no rule names stays");
         RecipeRuleFiles.Stats stats = RecipeRuleFiles.last();
         h.assertTrue(stats.files() >= 1, "Core's rule file was read");
