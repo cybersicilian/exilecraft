@@ -72,7 +72,7 @@ final class Improvements {
         crew.remove(worker);
         b.change(TOWN,good,-1);
         b.pay(order.account(),TOWN,price+1);
-        b.pay(order.account(),worker.id(),4);
+        b.payShift(order.account(),worker.id(),4);
         b.release(order.account(),f.key());
         f.inputs=addExact(f.inputs,price);
         f.fees=incrementExact(f.fees);

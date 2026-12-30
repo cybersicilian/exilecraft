@@ -51,7 +51,7 @@ final class RoomHire {
             long wage=max(1,worker.wage())+hazard;
             b.change(TOWN,input,-1);
             b.pay(who,TOWN,addExact(cost,1));
-            b.pay(who,worker.id(),wage);
+            b.payShift(who,worker.id(),wage);
             f.wages=addExact(f.wages,wage);
             f.inputs=addExact(f.inputs,cost);
             f.fees=incrementExact(f.fees);

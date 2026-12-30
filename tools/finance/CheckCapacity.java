@@ -50,7 +50,7 @@ public final class CheckCapacity {
         assert s.stocks().size()==127 && s.orders().size()==512 && s.claims().size()==256;
         String plain=JSON.toJson(s);
         assert !plain.contains("n-private") && !plain.contains("p-underwriter");
-        System.out.println("Register characters "+plain.length());
+        System.err.println("Register characters "+plain.length());
         String wire=s.encode();
         assert plain.length()>TradingDesk.WIRE_LIMIT && wire.length()<=TradingDesk.WIRE_LIMIT;
         assert TradingDesk.read(wire).equals(s) && TradingDesk.read(wire).encode().equals(wire);

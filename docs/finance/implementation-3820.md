@@ -448,6 +448,14 @@ Source evidence for #3838 includes 190 finance groups, 1,568 inert layouts acros
 
 **Evidence.** Source probes passed 194 groups plus 1,604 inert screen layouts including a graphical subscription and a dated register visit. The 67 local projection checks include old filings, invalid payments and fog. `FACTORY` from `check_rules.py` drives the Worker and real browser checks, including the link to a reported ore quote and no link for a missing ingot quote. Check single spoken amounts for losses. The separate 162 Rust checks used a receipt test harness. Only the shared candidate can supply a matched executable. For [#3838](https://github.com/cybersicilian/exilecraft/issues/3838), `verifyLocalAnnal` belongs in the one release-owner request, with paired gameplay, migration, restart and reconnect still required. Keep hosted writes disabled.
 
+### Day Hires and Dated Shifts
+
+A day escort or companion uses the existing game-time contract even while unloaded. The last tick of the contract is still paid time. On the following tick, or after early release, the worker can qualify for the next open shift. The same absence rule feeds town jobs and the private roster. Membership, staffing and subsistence checks still apply.
+
+The private settlement book remembers who earned a factory, desk, building or evening wage on its latest completed market day. Management can check a particular resident and date before agreeing to hire them. Neither names nor individual pay records go into the Gazette. A second lot pays the same worker for the additional output. A room shift pays a separate worker. Older saves can identify the dated principal clerk and desk job only. Earlier building and evening hires left no named receipt.
+
+Run the rules as above for `CheckPaidShift`. Run `DayHireCheck` on the matched Commons classpath with assertions enabled to exercise the real NBT contract boundary. The funded and unfunded `FactoryRoute` comparison is unchanged. The capacity probe sends its diagnostic to stderr so stdout remains filings only. These source probes cover cash, replay, release and reopening. The paired check with [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) still needs the registered absence hook, post-quote assignment, an unrelated resident and a new day in the running game. Use a disposable case apart from W3838-01.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

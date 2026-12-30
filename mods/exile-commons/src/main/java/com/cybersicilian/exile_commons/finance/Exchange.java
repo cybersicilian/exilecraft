@@ -73,6 +73,29 @@ public final class Exchange {
     private int version = 1;
     int next = 2;
     public long day = -1, revision;
+    // Private, one market day only. Construction and evening workers are
+    // paid independently of the principal clerk. No employment title is granted.
+    private final TreeSet<String> paidHands=new TreeSet<>();
+    void openDay(long today) {
+        require(today>day,"Already settled");
+        paidHands.clear();
+        day=today;
+        revision=incrementExact(revision);
+    }
+    void payShift(String payer,String person,long wage) {
+        require(wage>0 && person.startsWith("n") && !paidHands.contains(person),"Invalid or duplicate shift");
+        pay(payer,person,wage);
+        paidHands.add(person);
+    }
+    public boolean paidShift(UUID resident,long today) {
+        if(resident==null || today<0 || day!=today) return false;
+        String person="n"+resident;
+        if(paidHands.contains(person)) return true;
+        // Old saves have dates for ordinary and desk shifts only.
+        for(Firm f:firms.values()) if(person.equals(f.clerk) &&
+                (f.lastRun==day || f.shift!=null && f.shift.day()==day)) return true;
+        return false;
+    }
     Map<Integer,Firm> firms = new TreeMap<>();
     Map<String, Map<String,Long>> holdings = new TreeMap<>();
     Map<Integer,Order> orders = new TreeMap<>();
@@ -211,6 +234,9 @@ public final class Exchange {
         return sum;
     }
     void audit() {
+        // At most one build, one regular shift and one evening crew per charter.
+        require(paidHands!=null && paidHands.size()<=3*64 && paidHands.stream().allMatch(s->s.startsWith("n") &&
+            s.length()>1 && s.length()<=64),"Invalid daily payroll");
         ground.audit(this);
         projects.audit(this);
         branches.audit(this);

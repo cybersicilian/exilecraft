@@ -141,7 +141,7 @@ public final class DeskStaff {
                 // poor odds. A sure spread and a screened loan use other tests.
                 var work=new Placements(b,market,c,desk,clerk,wage,limit-wage);
                 if(!work.fill(role,hands)) continue;
-                b.pay(desk.key(),clerk.id(),wage);
+                b.payShift(desk.key(),clerk.id(),wage);
                 desk.wages=addExact(desk.wages,wage);
                 desk.staff=null;
                 desk.shift=new Shift(role,b.day);
