@@ -1,0 +1,414 @@
+{
+  "base_revision": "e7ec0e3168d61c3002354d4893d65494a339b0b0",
+  "runtime": "Minecraft 1.21.1 / NeoForge 21.1.267",
+  "time": "2026-12-30T23:33:54.092140+00:00",
+  "passed": 13,
+  "harness": {
+    "TestEnd.java": "58a6297a3759068e7b0b984bcae84799e331083d45f26fe5bd7ae17660742e13",
+    "LineTest.java": "130c104cca64bcc5346ff45af345fc8ba3d095bf0d82eed3860b5698f9c94f1b",
+    "TestPlayers.java": "04057c8e43d73a971312b6b22f8deb06b7cda043df0774f4ff59b5815ccccbee",
+    "Suite.java": "1d22b46d0cdb159490de88cef9ba01df06aa76ee261c0d198688b89889596658",
+    "NativeTest.java": "7a5009bb60931d88c58c618c03e82fb968118551b3da099651f83ef6fba82d56"
+  },
+  "jars": {
+    "Apotheosis-1.21.1-8.9.0.jar": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+    "ApothicAttributes-1.21.1-2.11.0.jar": "17c42bb6dd5c0d820fe090e1bb5959578cd5ab7b70caf98a2a59b319fcc7e1ba",
+    "ApothicEnchanting-1.21.1-1.6.4.jar": "aff9837f45c1c981d47a9e60b780c37a151ef881937faf5f72092895104c8bbb",
+    "NeoMantle-1.21.1-1.21.0-v1.28.jar": "e3945d56f1216c8248944525c9f4d05d1a775f21ced4d332dadb33f708444e6f",
+    "NeoTinkers-1.21.1-3.12.1-v1.33-dev.jar": "3076e800731b1a26a33118fca59db28b40d4b0f9ccf3df9d1ec4d6047ebb152e",
+    "Placebo-1.21.1-9.9.4.jar": "d8952c019d6e54befe37155bc9876985ec57bf73dd33872115c7a65ac6bceba0",
+    "alloyed-3.0.7+1.21.1-neoforge.jar": "838f32f86ecfab96585dc05e2b90395809b9fa82b974a349a022c2e02dfcab78",
+    "appliedenergistics2-19.2.20.jar": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077",
+    "architectury-13.0.12-neoforge.jar": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+    "cc-tweaked-1.21.1-forge-1.122.0.jar": "d3b1153054d136dac1319c6d3c085865b7d174e40686aa1dc1f077d5485b8df0",
+    "celestech-0.1.10-alpha-1.21.1-neoforge.jar": "b62633ee0ed5bb03969355b7edfc7c4e0e5a883c6ff26d2d70892c8ad8914659",
+    "chemlib-1.21.1-2.1.5.jar": "4b78b10419084d5c9e1e99a974b6f13f0e28cf73eea425872eabe0f4e6baf0a0",
+    "chipped-neoforge-1.21.1-4.0.2.jar": "18ac6fd6b30db4922ccc6ee8bea5b113f69587505b7529834f37ace506427291",
+    "create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "createaddition-1.7.2.jar": "71e9c3ac39089e72c1e47a129a44e41eb55efc9534eecfdead8da8fb64313414",
+    "curios-neoforge-9.6.1+1.21.1.jar": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
+    "exile_tinkers-0.1.0.jar": "1242d703361168069777a825d89e9eadb1d3c5f0098ebcccd3313d3982db6fbb",
+    "geckolib-neoforge-1.21.1-4.9.5.jar": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+    "guideme-21.1.22.jar": "108337ff98c706b18ed2fbec077b3337ba72c08f8b46a273534886280e89ef0d",
+    "hexalia-1.3.8.3-1.21.1+neoforge.jar": "223129bf0254ac40e3566451dcc62d9ac1e26e5edcf3837cd02b6c868762b60e",
+    "manifold-0.6.2-alpha+fg27.jar": "4fb715411eaabbb51d3cdb54a10d8134dd8894e439296748153aaba6b974b3b2",
+    "oritech-neoforge-1.21.1-1.2.14.jar": "7bc5ebfaea9217d445e5a65f9a784795dab0fdf4441d08f3381cbc26e6cd9c8b",
+    "resourcefullib-neoforge-1.21-3.0.12.jar": "5e36f2c69de008dc5795f730c84ab767688f15c810944b585485349a0c911261",
+    "satiscraftory-0.6.2-alpha+fg27.jar": "597b933c480736b52c6703be31579cf890c0aaf5f94f52381898e00cf1af8caf"
+  },
+  "private_core_overlay": {
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FacadeGameTest.java": "e33428c8c810ad3ac673e0a3ca39b67a1bc40d383c109c44f49b5bb091c0cb1f",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FacadeItem.java": "9e4d6f6f9995169c0f2f583da8b7be05d0a081d7808a48445cd482213e3f4d73",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FaceRack.java": "fbdd21c72b06f028c8c36ead8e50b59749a6ea56d5db4c5a6ec41a0d61ce9bed",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FormRegistry.java": "d57d704dedf0c69906baa9c7ec1db49531104c4e77431b94ec569c2279b3b9e7",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FormService.java": "8b3076106cceb672ed0a6295eb7d3d00ad381c2dd47931f430dc40a20ab131cb",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FormUnform.java": "058bdfff513860670ece8a113d105f8214ed75bbfa674dfc7f147cca223bb512",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FormedItemFaces.java": "1c7f5aefd21768fd8d786ece532fb4abd19587e02fcd5883e351d9eb255ebc7a",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FormedPartBlockEntity.java": "5b7fe97fad489af45f2b453922e69601d38a6d0289a770515d23390727d83189",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FormedParts.java": "adc36dbde21711c860bf37d7d772fbb002a873137fde75e89c892beebc919917",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FrameCraftGameTest.java": "67d69834981ded763bafc1b76ef8a8f33aef48b64b2856ab9dbf15fe7bed6671",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FramePort.java": "8f5fe9dc216689e663faef1b2bf8c8bb679a18c9709c8bba21cd2bafa0973169",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FrameRates.java": "2f235df9901a401a52cff0a5ba71036ea5eba3b765dff87ea540e27c2ec073ef",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FrameSocket.java": "d9026f3427128b1de65d18412383c8bb358ea22e9c51707a0ff0ede8d98683f0",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FrameSocketGameTest.java": "87565f42654881518fd4dc70c0681e28ff17ed298fab9551c7741487f3dff05e",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/FrameTelemetry.java": "da18164b513d4eb889c23772d0d85e6fc4c5e5a66fc9b235db2615d0cbbe521d",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/MachineFrame.java": "e1f49517c585a06607d5ad709661a9c7fa31029a9623b0648ce17d7abb507bcb",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/client/FacadeRenderer.java": "a1c2d1857af749ce676061532fc820b28b02b60ad6947df9670fb53d8889f445",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/form/client/FormedMasterRenderer.java": "ec80bd89d38f21b3813fd12b3c94effbf2d0a9f0df1b499ef42d2912b68c165c",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/panel/PanelWall.java": "2bd6afae46d483d8b99e2ff9c343716f5420b44a6cdcbb8482a93e648bd9477e",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/panel/PlateSight.java": "0276c369d61822f501c28a678ba85198f089f69cab9ea87796ccae4a93dd1fed",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/stock/StockRegistry.java": "3609e38e97402d6b1d91dd1d95c234119fc71a7853e3bd3dd7e8ea5a97a6e9d8",
+    "mods/exile-core/src/main/resources/assets/exile_core/blockstates/duratium_machine_frame.json": "486483bbbb168a94188e5c52554b7563f3bae91faeb497409b737204e3e5cacd",
+    "mods/exile-core/src/main/resources/assets/exile_core/blockstates/fitted_machine_frame.json": "66c843f68024dacd9bea7cd311e921d240eb90bc9a4b5cbc604a02e2dccf5a13",
+    "mods/exile-core/src/main/resources/assets/exile_core/blockstates/primitive_machine_frame.json": "621eaee7b57aa784135c5fb0b47e60d1041ed2f4142284e8f1cbe9a911cb5bbb",
+    "mods/exile-core/src/main/resources/assets/exile_core/blockstates/steel_machine_frame.json": "5c873e987a3e13145bfcf7326406416507a60b18fcc69eaea20d37ae88f5b142",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/block/brass_machine_frame.json": "3f75100fe4dc3735824f810f8792cb926300ca6ec58e02c17a538a4a936f918f",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/block/bronze_machine_frame.json": "aaedea3cec4e1863f16459e7916722521e031cfbf271f185771ab77669054fe5",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/block/cobalt_machine_frame.json": "2394eeb01d3e2c5b80511da9fe4f74e1fa9d9835e454ed3aa9cb0a41108e7ce1",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/block/duratium_machine_frame.json": "c31e185bd718997910acc66edd25ac3fdad8c31e2cfb02c26b1814c18351e036",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/block/primitive_machine_frame.json": "9f3821bf0ce1b051f185e0186a394e7de129059daa14a90e485ff0fd55bbfd58",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/block/steel_machine_frame.json": "0add2b6306e12cb7de391190d6c8727184623b79340fb3936a9c97b27b4687ab",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_fluid_hatch.json": "983ac71f4e8804a83809aeefc916fa873cc9265f350895911958837ede809b17",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_fluid_hatch_moving.json": "1067f58a19ebb697256ab015a2ad3dce4cdf2749059edd001ba724fb2d021540",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_generator_module.json": "847a69d5f1461241a23b627815493c0c6ecc8015c1d1b2932e358dac6ad32e69",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_generator_module_moving.json": "7996952dbf38352eea4a468c2218b0ae93610542c4ed7f75a977919a3ae17dac",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_input_hatch.json": "ebda0e530818a41c232405e416db326934d73775f3dbb93697a1d470b5447b15",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_input_hatch_moving.json": "1067f58a19ebb697256ab015a2ad3dce4cdf2749059edd001ba724fb2d021540",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_output_hatch.json": "3e0cdc55c2aaeff43268828b1caf6710b511d8eda2afbe05ee6399c3297486ff",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_output_hatch_moving.json": "1067f58a19ebb697256ab015a2ad3dce4cdf2749059edd001ba724fb2d021540",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_power_receiver.json": "311af4885a21fade13697d6357370647c653aa5e989f6409478c466cee53cdc1",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/brass_power_receiver_moving.json": "7996952dbf38352eea4a468c2218b0ae93610542c4ed7f75a977919a3ae17dac",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_fluid_hatch.json": "e4f9908b4ea17235ef499c389343730d536f02a18364f1ecb67a5c1708f74f56",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_fluid_hatch_moving.json": "ba130058b325612a60566fc4d900d5962fca01b80677f2a19d4a492dac42b2bc",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_generator_module.json": "1565661d7c15e3b71409c39b88e4561f61f826886baa46e7cd8ce378e67bbf78",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_generator_module_moving.json": "393e9f8c48d51c91a83619804d2ce7496822e06ab74db024a41656a9fde91606",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_input_hatch.json": "6e2dd8764bd6bd5e703e522f1c1ee2699865d8dab39e6ba8d13a854f0843bd6c",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_input_hatch_moving.json": "ba130058b325612a60566fc4d900d5962fca01b80677f2a19d4a492dac42b2bc",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_output_hatch.json": "a4a82d259b852b850f8351872a99406dd05e96b27dc631b56e075f3ed019997b",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_output_hatch_moving.json": "ba130058b325612a60566fc4d900d5962fca01b80677f2a19d4a492dac42b2bc",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_power_receiver.json": "67d56564d81972e9dfaf182e084434ea5533157bbccbe255f5ee84a03a2c8cfb",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/bronze_power_receiver_moving.json": "393e9f8c48d51c91a83619804d2ce7496822e06ab74db024a41656a9fde91606",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/charge_meter.json": "66084ffb888be2befe670f46fa8ee73c6845fd6785c19a4cd1753bb246016aab",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/charge_relay.json": "6e384b7803fbf2d32fd3174883f7918a7148d159653a3663a1a089c80ede9833",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_fluid_hatch.json": "9efeccfd9b41554ad758658478688ae4d5972bec2c48bb03ad73850d93c4f067",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_fluid_hatch_moving.json": "5005f93fb5d254fd06302dd223364a5bb5de4b0757f83baa8e23326b6eb95955",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_generator_module.json": "dccc089f4e4b570e380888233a726448d111c4630751b1f4bb078a5e56e74814",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_generator_module_moving.json": "74cc15e4a098cc6f2c7b91b84560cf810feedbcf43cbc2d5fa0324f2528a27eb",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_input_hatch.json": "1c27f25250f36d868cb05db786b5fe66a22d943e21589f9c21b52aa600e67f40",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_input_hatch_moving.json": "5005f93fb5d254fd06302dd223364a5bb5de4b0757f83baa8e23326b6eb95955",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_output_hatch.json": "a6c598a1a4bf05aedb3cf4e21cd97721baebeeb860546337606835946292d1cf",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_output_hatch_moving.json": "5005f93fb5d254fd06302dd223364a5bb5de4b0757f83baa8e23326b6eb95955",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_power_receiver.json": "0613e8017b983c48215c9ef2d0ff16db00990d32b302ade7de13e287e3836530",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/cobalt_power_receiver_moving.json": "74cc15e4a098cc6f2c7b91b84560cf810feedbcf43cbc2d5fa0324f2528a27eb",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/formed/facades/operator_panel.json": "b140449132b300293773eea604776114d881ef46b26a2bcc6ec7889f2216bcf0",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/brass_fluid_hatch.json": "e3fdf83a1d8be1344b5e68d2adc7d82da57a1009b30c43735ad903020fe8ae00",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/brass_generator_module.json": "064f3e37f7bd5f514ecfc4032938f36122fdf28318b91af3467d08801479178c",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/brass_input_hatch.json": "628a44eb0f826c6e71a5c66e3b451a84792f5cc6878ee8980251b360be9ad8d5",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/brass_output_hatch.json": "2aeb9d1db27f7e16f6941ae8ef611d3d7d1d4f926e4356c04c07205117377296",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/brass_power_receiver.json": "570675bd699ad305bddcd49ac7eb3d455851021689e9291a6cf12778ddf5fcf1",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/brass_screw.json": "4f440d7e70ebd1aae06b3034a7f5603d3c490bc5767ff775f6ebd713e6cabb82",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/bronze_fluid_hatch.json": "293d496e2614e10781cb88e3a85496437eabe23a0a522575e036a0e608be5a76",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/bronze_generator_module.json": "f7604f183e082363e3929ce5c0256774902a84bee6078cada5e7333116534b38",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/bronze_input_hatch.json": "acc407907ca3dc6417b66b4e00a6bbac5732eb354d4923abf5e32920aba8759a",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/bronze_output_hatch.json": "1b3703453e6124cec107cd44a598aabe4c9006bcb6390b8114167ad974cedfa0",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/bronze_power_receiver.json": "66826b5df92372e3c85856407c3f15ba436e93b35a024fb76c6987109cbcabd4",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/bronze_screw.json": "6f7c4a695835026966a6a6b7eb8c099ceb6a32059090aab320e2291919e03592",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/charge_meter.json": "f411598a81f860b015209585a93a0bfc363917678fd832ba87f420cde917db3c",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/charge_relay.json": "fdaaca0ac0c2e6f571fda20bfdcc59aa1e9a400f419d39084a9ff4bf4897cf80",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_fluid_hatch.json": "232314ac64d2a73d394ca38a482340e4d25afa597b7625c942615412c6afd3d9",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_generator_module.json": "15ad4947f2a59f6dba153f3fb1911ffc23156d0011fa4a5a71a9e0f48001ea91",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_input_hatch.json": "004c55818a7f2df69b46631c30253718f08eac9cabcc6b3677161dad64a3c899",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_output_hatch.json": "4d75e18e36b9f275c661be93550384181aee1ceb3e9b233ad5511ae1f2b8a4ba",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_power_receiver.json": "d4c775fd4f27f868755c85c923d9b1712489ebd7fbeae21af5dff220dba91a00",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_rod.json": "2d7dc3d0b815dc9333f9f66df647f2ddb18a4ce3b239d8499ed06e770a2a179d",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/cobalt_screw.json": "2f1129f27d01c527ef910262d55d1664c8dabbb9d1397b1a93d28252e79b247a",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/duratium_machine_frame.json": "9482b4e2561b1457142f5bc49ef1918a4356ae90ba319ca1e29a90b920521abc",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/duratium_plate.json": "d623b0dad9b4554cca41337ff2d05d5e5886ca9d92951e7619254a76034d633c",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/duratium_rod.json": "e5e7af796c044ae4dc698598cc4a2fb016c3d72967fc11fc48f945223bfd67b3",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/duratium_screw.json": "ba0029802aacd7b20efa1506da65b0ca05b97da4706ef7e1b694170dd57aee58",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/operator_panel.json": "bf090d63f511ecbc1d96ad655290976e3c9b7d34297822e64c0cb356b6c90d10",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/primitive_machine_frame.json": "55b23d1e5c8856aae88bcfc42c0666ba2fcceb3c4d5253b8a4cb1f003aaec792",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/steel_machine_frame.json": "096737f530120e95eff91b95d8785d65aede6b27452c833106436073a4ed6c17",
+    "mods/exile-core/src/main/resources/assets/exile_core/models/item/steel_screw.json": "c029617c4977866c7e1feeb3d74b8ab033760618f701dda57df4ba9eecb731bf",
+    "mods/exile-core/src/main/resources/data/c/tags/item/plates/duratium.json": "b68d499d45e6960cefd70cee1d52780ac7cfc77305cd4bd31965a7b7143919de",
+    "mods/exile-core/src/main/resources/data/c/tags/item/rods/cobalt.json": "77ac947e20e987836c8baa5d3ef74131ea820d8e42917942962859278c7f7a9e",
+    "mods/exile-core/src/main/resources/data/c/tags/item/rods/duratium.json": "7a863906c6d66cbf6e12ff1b4ef2b1d31193fec3a55d370f9e7c5523f0d28c60",
+    "mods/exile-core/src/main/resources/data/c/tags/item/screws/brass.json": "0c5a94bc6b20a6b7cff62b2529b1ee274990fceabfa232d89e014afdf05d991b",
+    "mods/exile-core/src/main/resources/data/c/tags/item/screws/bronze.json": "8c6585646c46be023254683c6afb8887622f3e5dbd8984eebcb077d392e8c7c4",
+    "mods/exile-core/src/main/resources/data/c/tags/item/screws/cobalt.json": "99afcb54a3d1aedd75e4e0b191677b73b5704a2f186bd6ef02d5b416b52c9d4c",
+    "mods/exile-core/src/main/resources/data/c/tags/item/screws/duratium.json": "258371fcc2b572f27b64d6a357106968a12da3256495783d05f2fd2fbdbde9e1",
+    "mods/exile-core/src/main/resources/data/c/tags/item/screws/steel.json": "6036c2c8c1b584a4f6321e3c321b387693b54a40a3179eb770d79d219bdf570b",
+    "mods/exile-core/src/main/resources/data/exile_core/exile/stations/engineering_bench.json": "7ae7e3682a4ecd54b24cffc41fc68febc551e0899795a97828022b2635040c22",
+    "mods/exile-core/src/main/resources/data/exile_core/exile/stations/grand_assembly_table.json": "4385fb55c63bce142749e84554b3c3ee742e894fc6446044ce2dd41cfc851c9c",
+    "mods/exile-core/src/main/resources/data/exile_core/exile/stations/workbench.json": "c146136b339cd5db6ae4dc4e4d561b824a092ae76cdc719fe1d4debe0911ee69",
+    "mods/exile-core/src/main/resources/data/exile_core/loot_table/blocks/duratium_machine_frame.json": "092e8e4d5b743aa4f9bdc1e62cff0ee4085d280019b4d22b8c2cec4f53d00067",
+    "mods/exile-core/src/main/resources/data/exile_core/loot_table/blocks/primitive_machine_frame.json": "e8268f6539970c825b9f74e5059282d4314e7cd16b7cc1aca7b6815f867daacc",
+    "mods/exile-core/src/main/resources/data/exile_core/loot_table/blocks/steel_machine_frame.json": "061bc9f90f4cb37ddb2529bcb8bb6fd7ab020710b24c661bf3bd7b05ba087d23",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/brass_fluid_hatch.json": "df683c0a17ebb353830281c6bf8d371e6bde12a374ff951070f89a5d45c01d96",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/brass_generator_module.json": "beca294951128b56574cb57b3aa9c883461c3f60f86a8f1383d0bf860836bd4b",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/brass_input_hatch.json": "bea10f50f2e5fe19a4457fc2b923a1de66a2852315983f39850576123b1c8780",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/brass_machine_frame.json": "d597557963e204a80859770a72b7086fa6f880f0e897f84d89e6829e9f5f2c19",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/brass_output_hatch.json": "cf929be987827612a671314cab141ca6a5a75ae1ae4e272f1e094eb474d9297d",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/brass_power_receiver.json": "e222a05359c48bf76d76e46a35ede3d9aee21c6dbf9540e00365e4e9dc8db19f",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/bronze_fluid_hatch.json": "642557fc7b0fcc58e4b19ae7b2031085dec8ad88b51f74386421735348b76d40",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/bronze_generator_module.json": "ca28bca628b67423e1313a2b8d9bf5cfde7aa9cf7c5e4cb473ddbdbd4030096c",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/bronze_input_hatch.json": "719d1998adf45a481b4b0c7bff44bef45503bc321476de2b886f9b708bcfe2e8",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/bronze_machine_frame.json": "936bed06288d606319733e99875517f8f3fa98edaeada3141cb8012bebf73f47",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/bronze_output_hatch.json": "c2d39f515c5ed6c83883e279a7052a62528e219b3331527b59d0f9894b77d7f8",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/bronze_power_receiver.json": "c2f7a630da5bc05df7605b0bc08f120cb6954fcb567d4c7caea226a94dbd114c",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/charge_meter.json": "a850a85ed9ee5bc5711a05a5f2c7ccd1fd56deb4a8fd9628cef1d791f914e631",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/charge_relay.json": "eb65857a60f07a22298e5112f45d1ad144d0df7b27c0bf1d1f6cdfc6d14d3e3a",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/cobalt_fluid_hatch.json": "7cd361172d5d1f3708084ff5f77b82c8a591112ad26febaded6a54360b70d6ed",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/cobalt_generator_module.json": "859c3fbe287b83fd42788656957a31b9cd36ce3a263d309e119c5f3858004e3c",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/cobalt_input_hatch.json": "d4fd003e0afd6eee6401a49c3ec7bbaf46ff1aca0fcc127480e2eb0b0094a5cf",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/cobalt_machine_frame.json": "f74a336d49452effafcb61dbf4550e76021f2e024db616d30a8462b0adea7f83",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/cobalt_output_hatch.json": "b1a8a2396509e3f3b83549224fbfa1708c0dfa407f13bb46a0d216c50f11bf43",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/cobalt_power_receiver.json": "3b0642ff79db312dd67e60359cbc19d129990c5ef494f385db117fca376f5b95",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/duratium_machine_frame.json": "6d4a4bfec48de9c28c6a14bc9494ba47730ad3ca05a676d961d19a67eaec2421",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/brass_screw.json": "9237c2f8fce44e8fd588a7fae6ab156b3dc3ec67f619b3575ca1d65129317f45",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/bronze_screw.json": "491bafa115a314802c0add856f184b231737cbe7899b91797f61e7c034f3f496",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/cobalt_rod.json": "e2651265fe5d6cacaa779396dd4c72e696b146457f6848fbcddc80d633dca598",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/cobalt_rod_machine.json": "c08e893b7d2ada6e79618644549fe8fdf73d4b2f36c2914afb3c792e90f6f6e1",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/cobalt_screw.json": "4c8f1dc42d10ab7733c3b8eea9a0acb337df9563b2a1482e136b5a639ee454bc",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/duratium_plate.json": "37970d7cce1a2643b191f24d56bf4eb4b013942f9ea5c82d1516fb840f6c697b",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/duratium_plate_machine.json": "a4f554a782d8165bc0d6831048397005c4ae3237be2fab75124f7d9eb9c686e7",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/duratium_rod.json": "6db5608ddcddb538ec03b8a77547f39f2ebd9d32fc44627e0ff358b7643cc72e",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/duratium_rod_machine.json": "a5b7209a314da6262ff9b8703ccd7a58c3c9f216a032fab9d8ae4ebf3722eeb0",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/duratium_screw.json": "164f83781de3285c1023dc785a73ae3817fdebc1895c726f4af74207391974a6",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/frame_stock/steel_screw.json": "8f6d778b59c9ea0f823e4a9b62f24accec5942b685ca8e7580b5023b45bb1255",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/operator_panel.json": "1f0d3352818e1b8452dc8011f0ff5cf5a84cfb8213fea9b30f733830306d0b2f",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/primitive_machine_frame.json": "d341d08c1f162d25bd26f955a54989d13b0e251cac32b8a6401b5920e77058e4",
+    "mods/exile-core/src/main/resources/data/exile_core/recipe/steel_machine_frame.json": "5d668cde3b903c7c20b39501c2438070ae00b3aeeaa0fc1465573c4e9af0983b"
+  },
+  "bootstrap_fixes": [
+    "a8c4d2c2ee",
+    "23c79cb5e9"
+  ],
+  "commands": [
+    "tools/multiblocks/gametest/compare.py",
+    "tools/multiblocks/gametest/native_compare.py"
+  ],
+  "log_sha256": "ff2486c5c19358add6f623853d72bad6cea875dd26fe8aad48ee3cdca4bdcd49",
+  "comparison": {
+    "setups": {
+      "machine_shop": {
+        "start": 42,
+        "position": -3862228884041232443,
+        "next": 142,
+        "capacity": 24000
+      },
+      "lumber_factory": {
+        "start": 867,
+        "position": -3862225585506349115,
+        "next": 967,
+        "capacity": 16000
+      },
+      "lumber_factory_full": {
+        "start": 1867,
+        "position": -3862223936238878779,
+        "next": 1967,
+        "capacity": 16000
+      }
+    },
+    "cases": {
+      "machine_shop": {
+        "ticks": 15,
+        "different": 0,
+        "states": [
+          [
+            1,
+            "STARVED"
+          ]
+        ],
+        "counts": {},
+        "example": {},
+        "final": {
+          "case": "machine_shop",
+          "tick": "15",
+          "receiver_a": "0",
+          "receiver_b": "0",
+          "source_a": "8000",
+          "source_b": "8000",
+          "charge": "24000",
+          "inserted": "0",
+          "inputs": "0",
+          "outputs": "0",
+          "exported": "0",
+          "state": "STARVED",
+          "enabled": "1",
+          "next": "142"
+        }
+      },
+      "lumber_factory": {
+        "ticks": 325,
+        "different": 0,
+        "states": [
+          [
+            1,
+            "WORKING"
+          ],
+          [
+            85,
+            "IDLE"
+          ],
+          [
+            132,
+            "WORKING"
+          ],
+          [
+            308,
+            "STARVED"
+          ]
+        ],
+        "counts": {},
+        "example": {},
+        "final": {
+          "case": "lumber_factory",
+          "tick": "325",
+          "receiver_a": "0",
+          "receiver_b": "0",
+          "source_a": "0",
+          "source_b": "0",
+          "charge": "0",
+          "inserted": "8",
+          "inputs": "0",
+          "outputs": "6",
+          "exported": "42",
+          "state": "STARVED",
+          "enabled": "1",
+          "next": "1275"
+        }
+      },
+      "lumber_factory_full": {
+        "ticks": 325,
+        "different": 0,
+        "states": [
+          [
+            1,
+            "BLOCKED"
+          ],
+          [
+            145,
+            "WORKING"
+          ],
+          [
+            302,
+            "STARVED"
+          ]
+        ],
+        "counts": {},
+        "example": {},
+        "final": {
+          "case": "lumber_factory_full",
+          "tick": "325",
+          "receiver_a": "0",
+          "receiver_b": "0",
+          "source_a": "0",
+          "source_b": "0",
+          "charge": "0",
+          "inserted": "8",
+          "inputs": "0",
+          "outputs": "2934",
+          "exported": "186",
+          "state": "STARVED",
+          "enabled": "1",
+          "next": "2269"
+        }
+      }
+    },
+    "errors": [],
+    "sha256": {
+      "console.log": "ff2486c5c19358add6f623853d72bad6cea875dd26fe8aad48ee3cdca4bdcd49",
+      "launch.json": "e638a90d37f088b8a8b982bdabd47614d3937d7e4e2444217662a2ad87648f2f",
+      "machine-trace": "a646e251b25cc550918165521c401529757f91dd5dc80bac879e13c7526c520a",
+      "server.csv": "b2cf21d4c6b2c19b6d284977bd2a91aa8c23d93d4e0dff0979b3639580e5cdb2",
+      "simulation.csv": "b2cf21d4c6b2c19b6d284977bd2a91aa8c23d93d4e0dff0979b3639580e5cdb2"
+    }
+  },
+  "native-comparison": {
+    "cases": {
+      "furnace": {
+        "ticks": 400,
+        "different": 0,
+        "first": [],
+        "completed": 67,
+        "spent": 3886,
+        "states": [
+          [
+            1,
+            [
+              "processing"
+            ]
+          ],
+          [
+            67,
+            [
+              "produced"
+            ]
+          ]
+        ]
+      },
+      "pulverizer": {
+        "ticks": 750,
+        "different": 0,
+        "first": [],
+        "completed": 400,
+        "spent": 12000,
+        "states": [
+          [
+            1,
+            [
+              "ARRANQUE",
+              "0",
+              "true"
+            ]
+          ],
+          [
+            51,
+            [
+              "FUNCIONANDO",
+              "0",
+              "true"
+            ]
+          ],
+          [
+            401,
+            [
+              "FUNCIONANDO",
+              "1",
+              "true"
+            ]
+          ],
+          [
+            430,
+            [
+              "APAGADO",
+              "1",
+              "true"
+            ]
+          ],
+          [
+            480,
+            [
+              "REPOSO",
+              "1",
+              "true"
+            ]
+          ]
+        ]
+      }
+    },
+    "config": {
+      "pulverizer": "40000,3,REPOSO,1",
+      "furnace": "10000,66,57.600002,0.33333334"
+    },
+    "errors": [],
+    "sha256": {
+      "native-server.csv": "e1dcbb56f4ba34169ae6c40167ac0f21bcf7ba4e48d9c868db8c060148000cdf",
+      "native-simulation.csv": "e1dcbb56f4ba34169ae6c40167ac0f21bcf7ba4e48d9c868db8c060148000cdf",
+      "machine-trace": "a646e251b25cc550918165521c401529757f91dd5dc80bac879e13c7526c520a",
+      "launch.json": "e638a90d37f088b8a8b982bdabd47614d3937d7e4e2444217662a2ad87648f2f",
+      "console.log": "ff2486c5c19358add6f623853d72bad6cea875dd26fe8aad48ee3cdca4bdcd49"
+    }
+  }
+}

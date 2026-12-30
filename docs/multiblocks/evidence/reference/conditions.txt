@@ -1,0 +1,56 @@
+EXILE_MACHINE_START machine_shop hammer=1 exile_tinkers:loose_stone controller=Block{exile_core:drawing_bench}[facing=north,loaded=false]
+M3845-CONFIG machine_shop,42,-3862228884041232443,142,24000,256
+EXILE_MACHINE_END machine_shop
+M3845-SIDES celestech down/E3 up/E3 north/E3 south/E3 west/E3 east/E3
+M3845-SIDES celestech_part down/E3 up/E3 north/E3 south/E3 west/E3 east/E3
+M3845-NATIVE-CONFIG pulverizer,40000,3,REPOSO,1
+EXILE_MACHINE_START lumber_factory hammer=1 exile_tinkers:loose_stone controller=Block{create:mechanical_saw}[axis_along_first=true,facing=north,flipped=true]
+M3845-CONFIG lumber_factory,867,-3862225585506349115,967,16000,256
+EXILE_MACHINE_END lumber_factory
+EXILE_FRAME_CRAFT exile_core:primitive_machine_frame 3x2 2 exile_core:primitive_machine_frame exile_core:workbench
+EXILE_FRAME_CRAFT exile_core:brass_machine_frame 3x3 4 exile_core:brass_machine_frame exile_core:workbench
+EXILE_FRAME_CRAFT exile_core:bronze_machine_frame 4x3 4 exile_core:bronze_machine_frame exile_core:workbench
+EXILE_FRAME_CRAFT exile_core:steel_machine_frame 4x4 6 exile_core:steel_machine_frame exile_core:workbench
+EXILE_FRAME_CRAFT exile_core:cobalt_machine_frame 5x5 8 exile_core:cobalt_machine_frame exile_core:engineering_bench
+EXILE_FRAME_CRAFT exile_core:duratium_machine_frame 6x6 12 exile_core:duratium_machine_frame exile_core:grand_assembly_table
+EXILE_MACHINE_START sharedHatches
+EXILE_MACHINE_END sharedHatches
+M3845-SIDES oritech down/E2 up/E2 north/E2 south/E2 west/E2 east/E2
+M3845-SIDES oritech_core down/E2 up/E2 north/E2 south/E2 west/E2 east/E2
+M3845-NATIVE-CONFIG furnace,10000,66,57.600002,0.33333334
+EXILE_FRAME_PART frame_stock/brass_screw [1 createaddition:brass_rod, 1 createaddition:brass_rod, 1 exile_tinkers:file] -> 8 exile_core:brass_screw
+EXILE_FRAME_PART stock/hand/rod/brass [1 create:brass_ingot, 1 exile_tinkers:file] -> 1 createaddition:brass_rod
+EXILE_FRAME_PART frame_stock/bronze_screw [1 exile_core:bronze_rod, 1 exile_core:bronze_rod, 1 exile_tinkers:file] -> 8 exile_core:bronze_screw
+EXILE_FRAME_PART stock/hand/rod/bronze [1 alloyed:bronze_ingot, 1 exile_tinkers:file] -> 1 exile_core:bronze_rod
+EXILE_FRAME_PART frame_stock/steel_screw [1 exile_core:steel_rod, 1 exile_core:steel_rod, 1 exile_tinkers:file] -> 8 exile_core:steel_screw
+EXILE_FRAME_PART stock/hand/rod/steel [1 tconstruct:steel_ingot, 1 exile_tinkers:file] -> 1 exile_core:steel_rod
+EXILE_FRAME_PART frame_stock/cobalt_screw [1 exile_core:cobalt_rod, 1 exile_core:cobalt_rod, 1 exile_tinkers:file] -> 8 exile_core:cobalt_screw
+EXILE_FRAME_PART frame_stock/cobalt_rod [1 tconstruct:cobalt_ingot, 1 exile_tinkers:file] -> 1 exile_core:cobalt_rod
+EXILE_FRAME_PART frame_stock/duratium_screw [1 exile_core:duratium_rod, 1 exile_core:duratium_rod, 1 exile_tinkers:file] -> 8 exile_core:duratium_screw
+EXILE_FRAME_PART frame_stock/duratium_rod [1 oritech:duratium_ingot, 1 exile_tinkers:file] -> 1 exile_core:duratium_rod
+EXILE_FRAME_PART frame_stock/duratium_plate [1 oritech:duratium_ingot, 1 exile_tinkers:soft_mallet] -> 1 exile_core:duratium_plate
+EXILE_FRAME_PART brass_input_hatch [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 minecraft:hopper, 1 exile_core:brass_screw] -> 1 exile_core:brass_input_hatch
+EXILE_FRAME_PART bronze_input_hatch [1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_machine_core, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 minecraft:hopper, 1 exile_core:bronze_screw] -> 1 exile_core:bronze_input_hatch
+EXILE_FRAME_PART cobalt_input_hatch [1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_machine_core, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 minecraft:hopper, 1 exile_core:cobalt_screw] -> 1 exile_core:cobalt_input_hatch
+EXILE_FRAME_PART brass_output_hatch [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:andesite_funnel, 1 exile_core:brass_screw] -> 1 exile_core:brass_output_hatch
+EXILE_FRAME_PART bronze_output_hatch [1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_machine_core, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 create:andesite_funnel, 1 exile_core:bronze_screw] -> 1 exile_core:bronze_output_hatch
+EXILE_FRAME_PART cobalt_output_hatch [1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_machine_core, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 create:andesite_funnel, 1 exile_core:cobalt_screw] -> 1 exile_core:cobalt_output_hatch
+EXILE_FRAME_PART brass_fluid_hatch [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 minecraft:bucket, 1 exile_core:brass_screw] -> 1 exile_core:brass_fluid_hatch
+EXILE_FRAME_PART bronze_fluid_hatch [1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_machine_core, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 minecraft:bucket, 1 exile_core:bronze_screw] -> 1 exile_core:bronze_fluid_hatch
+EXILE_FRAME_PART cobalt_fluid_hatch [1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_machine_core, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 minecraft:bucket, 1 exile_core:cobalt_screw] -> 1 exile_core:cobalt_fluid_hatch
+EXILE_FRAME_PART brass_power_receiver [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 minecraft:lightning_rod, 1 exile_core:brass_screw] -> 1 exile_core:brass_power_receiver
+EXILE_FRAME_PART bronze_power_receiver [1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_machine_core, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 minecraft:lightning_rod, 1 exile_core:bronze_screw] -> 1 exile_core:bronze_power_receiver
+EXILE_FRAME_PART cobalt_power_receiver [1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_machine_core, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 minecraft:lightning_rod, 1 exile_core:cobalt_screw] -> 1 exile_core:cobalt_power_receiver
+EXILE_FRAME_PART brass_generator_module [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:clutch, 1 exile_core:brass_screw] -> 1 exile_core:brass_generator_module
+EXILE_FRAME_PART bronze_generator_module [1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 alloyed:bronze_sheet, 1 exile_core:bronze_machine_core, 1 alloyed:bronze_sheet, 1 exile_core:bronze_screw, 1 create:clutch, 1 exile_core:bronze_screw] -> 1 exile_core:bronze_generator_module
+EXILE_FRAME_PART cobalt_generator_module [1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_machine_core, 1 chemlib:cobalt_plate, 1 exile_core:cobalt_screw, 1 create:clutch, 1 exile_core:cobalt_screw] -> 1 exile_core:cobalt_generator_module
+EXILE_FRAME_PART operator_panel [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 minecraft:lever, 1 exile_core:brass_screw] -> 1 exile_core:operator_panel
+EXILE_FRAME_PART charge_meter [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 minecraft:compass, 1 exile_core:brass_screw] -> 1 exile_core:charge_meter
+EXILE_FRAME_PART charge_relay [1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:brass_sheet, 1 exile_core:brass_machine_core, 1 create:brass_sheet, 1 exile_core:brass_screw, 1 create:redstone_contact, 1 exile_core:brass_screw] -> 1 exile_core:charge_relay
+EXILE_MACHINE_START mountAndRecover
+EXILE_MACHINE_END mountAndRecover
+EXILE_MACHINE_START lumber_factory_full hammer=1 exile_tinkers:loose_stone controller=Block{create:mechanical_saw}[axis_along_first=true,facing=north,flipped=true]
+M3845-CONFIG lumber_factory_full,1867,-3862223936238878779,1967,16000,256
+EXILE_MACHINE_END lumber_factory_full
+EXILE_MACHINE_START twoFacesOneStore
+[16:34:48] [Server thread/INFO] [minecraft/GameTestServer]: All 13 required tests passed :)
