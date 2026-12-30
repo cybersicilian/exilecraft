@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "fluids", "craft", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:heartblood_circle"],
   "signatures": [],
   "material": "era",

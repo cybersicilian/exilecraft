@@ -10,21 +10,53 @@ import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
 /** A tab exists only when the host has something to read or operate there. */
-enum MachinePage {
-    WORK(HudGlyph.DIAL),
-    PROCESS(HudGlyph.TALLY),
-    METERS(HudGlyph.of("....#", "..#.#", "#.#.#", "#.#.#", "#####")),
-    CHECKS(HudGlyph.of("....#", "...#.", "#.#..", ".#...", ".....")),
-    TUNE(HudGlyph.of("..#..", "#####", "....#", "#####", "....#")),
-    PORTS(HudGlyph.of(".#.#.", ".#.#.", "#####", ".###.", "..#..")),
-    JOBS(HudGlyph.TALLY),
-    SETUP(HudGlyph.of("..#..", "####.", "..#..", ".####", "..#.."));
+final class MachinePage {
+    enum PageType { WORK, PROCESS, METERS, CHECKS, TUNE, PORTS, JOBS, SETUP, SERVICE }
+    static final MachinePage
+        WORK=new MachinePage(PageType.WORK,HudGlyph.DIAL),
+        PROCESS=new MachinePage(PageType.PROCESS,HudGlyph.TALLY),
+        METERS=new MachinePage(PageType.METERS,HudGlyph.of("....#", "..#.#", "#.#.#", "#.#.#", "#####")),
+        CHECKS=new MachinePage(PageType.CHECKS,HudGlyph.of("....#", "...#.", "#.#..", ".#...", ".....")),
+        TUNE=new MachinePage(PageType.TUNE,HudGlyph.of("..#..", "#####", "....#", "#####", "....#")),
+        PORTS=new MachinePage(PageType.PORTS,HudGlyph.of(".#.#.", ".#.#.", "#####", ".###.", "..#..")),
+        JOBS=new MachinePage(PageType.JOBS,HudGlyph.TALLY),
+        SETUP=new MachinePage(PageType.SETUP,HudGlyph.of("..#..", "####.", "..#..", ".####", "..#.."));
 
     final HudGlyph mark;
 
-    MachinePage(HudGlyph mark) { this.mark = mark; }
+    final PageType kind;
+    final ServiceTab service;
 
-    boolean deck() { return this==METERS || this==CHECKS || this==TUNE; }
+    private MachinePage(PageType kind,HudGlyph mark) {
+        this.kind=kind;
+        this.mark=mark;
+        this.service=null;
+    }
+    MachinePage(ServiceTab tab) {
+        kind=PageType.SERVICE;
+        service=tab;
+        mark=tab.icon();
+    }
+
+    static MachinePage stock(String id) {
+        return switch (id.toLowerCase(Locale.ROOT)) {
+            case "work" -> WORK;
+            case "process" -> PROCESS;
+            case "meters" -> METERS;
+            case "checks" -> CHECKS;
+            case "tune" -> TUNE;
+            case "ports" -> PORTS;
+            case "jobs" -> JOBS;
+            case "setup" -> SETUP;
+            default -> null;
+        };
+    }
+
+    String name() { return service!=null?service.id().toUpperCase(Locale.ROOT):kind.name(); }
+    @Override public String toString() { return name(); }
+    boolean deck() { return this==METERS || this==CHECKS || controls(); }
+    boolean controls() { return this==TUNE || service!=null; }
+    boolean inventory() { return service!=null && service.inventory(); }
 
     static List<MachinePage> pages(MachinePanel p) { return pages(p,null); }
     static List<MachinePage> pages(MachinePanel p,InstrumentDeck deck) {
@@ -36,7 +68,7 @@ enum MachinePage {
         if (!p.ports().isEmpty()) pages.add(PORTS);
         if (!p.jobs().isEmpty()) pages.add(JOBS);
         if (hasSetup(p)) pages.add(SETUP);
-        return List.copyOf(pages);
+        return deck==null?List.copyOf(pages):deck.order(pages);
     }
 
     static boolean hasSetup(MachinePanel p) {
@@ -45,11 +77,13 @@ enum MachinePage {
                 || !u.accepts().isEmpty();
     }
 
-    Component label() { return tr("tab." + name().toLowerCase(Locale.ROOT)); }
+    Component label() { return service!=null?service.label():tr("tab." + name().toLowerCase(Locale.ROOT)); }
+
+    Component compact() { return service!=null?service.compact():label(); }
 
     String count(MachinePanel p) {
-        return switch (this) {
-            case WORK, PROCESS, METERS, CHECKS, TUNE -> "";
+        return switch (kind) {
+            case WORK, PROCESS, METERS, CHECKS, TUNE, SERVICE -> "";
             case PORTS -> Integer.toString(p.ports().size());
             case JOBS -> Long.toString(p.jobs().stream().filter(MachinePanel.Job::stopped).count()) + "/" + p.jobs().size();
             case SETUP -> p.upgrades().slots() > 0 ? p.upgrades().fitted().size() + "/" + p.upgrades().slots() : "";
@@ -57,7 +91,8 @@ enum MachinePage {
     }
 
     Component description(MachinePanel p) {
-        return switch (this) {
+        return switch (kind) {
+            case SERVICE -> service.description();
             case WORK -> tr("tab.work.help");
             case METERS, CHECKS, TUNE -> tr("tab."+name().toLowerCase(Locale.ROOT)+".help");
             case PROCESS -> tr("hardware.inspector");

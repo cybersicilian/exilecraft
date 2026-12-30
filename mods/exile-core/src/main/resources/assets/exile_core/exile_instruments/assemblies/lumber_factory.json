@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:lumber_factory"],
   "signatures": ["blade"],
   "material": "era",

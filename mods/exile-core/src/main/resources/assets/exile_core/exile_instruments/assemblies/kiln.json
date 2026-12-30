@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "stock", "heat", "burn", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:kiln_1", "exile_core:kiln_2", "exile_core:kiln_2_mirrored", "exile_core:kiln_3", "exile_core:kiln_4", "exile_core:kiln_4_mirrored", "exile_core:kiln_5"],
   "signatures": ["damper"],
   "material": "timber",

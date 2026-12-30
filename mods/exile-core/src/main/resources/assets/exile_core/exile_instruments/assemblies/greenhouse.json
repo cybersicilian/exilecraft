@@ -1,4 +1,5 @@
 {
+  "windows": {"upper": ["meter.heat", "gauge.0"], "lower": ["control.redstone", "gauge.1"], "tabs": ["work", "crops", "water", "burn", "stock", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:greenhouse_5x5", "exile_core:greenhouse_7x7", "exile_core:greenhouse_9x9"],
   "signatures": ["louvre"],
   "material": "timber",

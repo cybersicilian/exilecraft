@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "drive", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:stoneworks_yard"],
   "signatures": [],
   "material": "era",

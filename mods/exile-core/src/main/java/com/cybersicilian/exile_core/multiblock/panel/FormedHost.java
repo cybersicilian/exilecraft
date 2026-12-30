@@ -69,6 +69,11 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
     }
 
     @Override
+    public List<PanelResource> panelContents() {
+        return source().map(s -> s.panelContents(machine)).orElse(List.of());
+    }
+
+    @Override
     public List<MachinePanel.Job> jobs() { return source().map(s -> s.jobs(machine)).orElse(List.of()); }
 
     @Override

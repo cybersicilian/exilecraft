@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "output", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:fish_weir"],
   "signatures": ["basket"],
   "material": "timber",

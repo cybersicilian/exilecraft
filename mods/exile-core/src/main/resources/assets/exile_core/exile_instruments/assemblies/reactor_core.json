@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "reactor", "power", "site", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/draconicevolution:reactor_core"],
   "signatures": [],

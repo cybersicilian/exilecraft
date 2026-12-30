@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.husbandry.parlour;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
@@ -374,6 +375,16 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return ParlourPanel.flow(m); }
+
+    @Override
+    public List<PanelResource> panelContents(FormedMachine m) {
+        IItemHandler rack = rack(m, m.level());
+        if (rack == null) return List.of();
+        int slot = shearsSlot(rack);
+        if (slot < 0) return List.of();
+        var shears = rack.getStackInSlot(slot);
+        return List.of(PanelResource.item("wear", -1, slot, shears, shears.getCount(), rack.getSlotLimit(slot)));
+    }
 
     @Override
     public List<Point> instruments(FormedMachine m) {

@@ -163,6 +163,7 @@ public final class PortContractGameTest {
                 List.of(), false, List.of(1), List.of(), ports, true);
         var encoded = MachinePanelCodec.encode(access, panel);
         instruments(access, panel, encoded);
+        contents(access, panel, encoded);
         check(encoded.since(MachinePanelCodec.encode(access, panel)).mask() == 0, "identical snapshots differ");
         stack.shrink(1);
         var delta = MachinePanelCodec.encode(access, panel).since(encoded);
@@ -214,5 +215,53 @@ public final class PortContractGameTest {
         var delta = MachinePanelCodec.encode(access, observed).since(original);
         check(Integer.bitCount(delta.mask()) == 1, "reading changed unrelated bands");
         check(trace.equals(MachinePanelCodec.decode(access, delta.applyTo(original), true).signals()), "lost the wear or fault");
+    }
+
+    /** Same acceptance path as the sight packet and the drawer. A band is replaced, never merged by slot. */
+    private static void contents(RegistryAccess access, MachinePanel panel, PanelBands base) {
+        var liquid=new FluidStack(Fluids.WATER,100);
+        liquid.set(DataComponents.CUSTOM_NAME,Component.literal("Filtered"));
+        var tool=new ItemStack(Items.SHEARS);
+        tool.setDamageValue(39);
+        var a=PanelResource.tank("tank.1.0",1,0,liquid,4000);
+        var b=PanelResource.tank("tank.1.1",1,1,FluidStack.EMPTY,2000);
+        var c=PanelResource.item("wear",-1,0,tool,1,1);
+        var d=PanelResource.energy("charge.43.0",43,0,net.minecraft.resources.ResourceLocation.parse("neoforge:energy"),1200,8000);
+        var frame=new PanelSignals(List.of(),List.of(),List.of(a,b,c,d));
+        liquid.setAmount(13);
+        tool.setDamageValue(201);
+        a.fluid().setAmount(900);
+        c.item().setDamageValue(220);
+        check(a.fluid().getAmount()==100 && c.item().getDamageValue()==39,"mutable resources escaped");
+        var full=base.withSignals(MachinePanelCodec.signals(access,frame));
+        var delta=full.since(base);
+        check(delta.mask()==1<<PanelBands.SIGNALS,"resource changes escaped their band");
+        var restored=MachinePanelCodec.decode(access,delta.applyTo(base),true).signals();
+        check(restored.content("tank")==null && restored.content("flow.1.0").amount()==100,"crossed tank channels");
+        check(restored.content("tank.1.1").empty() && restored.content("tank.2.0")==null,"empty treated as unknown");
+        check(a.sameChannel(restored.content("tank.1.0")) && c.sameChannel(restored.content("wear"))
+                && d.sameChannel(restored.content("balance")),"stack components or energy lost");
+        check(MachinePanelCodec.decode(access,base.since(full).applyTo(full),false).signals().contents().isEmpty(),
+                "stale identity after empty snapshot");
+        check(java.util.Arrays.equals(MachinePanelCodec.signals(access,frame.withoutContents()),
+                MachinePanelCodec.signals(access,PanelSignals.EMPTY)),"old peers received an extension");
+        var mismatched=new PanelSignals(List.of(new PanelSignals.Point("tank.1.0",99,4000,0,"mb","test")),
+                List.of(),List.of(a));
+        check(mismatched.content("tank.1.0")==null,"an unrelated vessel supplied the medium");
+        check(!PanelResource.fluidName(a.fluid()).getString().isBlank(),"missing fluid name");
+        var diverging=PanelResource.tank("tank.1.0",1,0,new FluidStack(Fluids.WATER,150),4000);
+        check(!a.sameChannel(diverging),"different fluid component counted as flow");
+        var trace=new SignalTrace();
+        java.util.function.BiFunction<Long,PanelResource,PanelSignals> take=(time,sample)->{
+            var amount=new PanelSignals.Point("tank",sample.amount(),4000,0,"mb","same");
+            var signals=new PanelSignals(List.of(amount,amount.named(sample.key())),List.of(),List.of(sample));
+            return trace.observe(new SignalTrace.Sample(time,0,panel.state(),signals));
+        };
+        check(take.apply(1L,a).get("flow")==null && take.apply(6L,diverging).get("flow")==null,"identity reset");
+        var hot=PanelResource.tank("tank.1.0",1,0,new FluidStack(Fluids.LAVA,700),4000);
+        check(take.apply(11L,hot).get("flow.1.0")==null,"fluid change looked like production");
+        var empty=PanelResource.tank("tank.1.0",1,0,FluidStack.EMPTY,4000);
+        var drained=take.apply(16L,empty);
+        check(drained.get("flow").value()==-140 && drained.get("flow.1.0").value()==-140,"missing final transfer");
     }
 }

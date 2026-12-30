@@ -102,6 +102,28 @@ public final class MachinePlates {
             return result.inside() ? Optional.of(result) : Optional.empty();
         }
 
+        /** Conservative envelope for resource-pack mounting depths, in local blocks. The block and
+         * exposed face must still have been hit. No client coordinates or cosmetic pack are trusted. */
+        public boolean aimedAtCabinet(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 ray) {
+            // A ray can enter by either side of the shallow box and leave before reaching the wall.
+            double forward = -(ray.x * face.getStepX() + ray.z * face.getStepZ());
+            if (forward <= 1e-5 || !(mount.scale() > 0)) return false;
+            double z = eye.x * face.getStepX() + eye.z * face.getStepZ() - (.502 - mount.inset());
+            double start = Math.max(0, (z - .16 * mount.scale()) / forward), end = z / forward;
+            if (!(end >= start)) return false;
+            double x = across(eye), dx = across(ray), w = HALF_W * mount.scale();
+            if (Math.abs(dx) < 1e-8) {
+                if (Math.abs(x) > w) return false;
+            } else {
+                start = Math.max(start, -x / dx - w / Math.abs(dx));
+                end = Math.min(end, -x / dx + w / Math.abs(dx));
+            }
+            double y = eye.y - mount.rise(), h = HALF_H * mount.scale();
+            if (Math.abs(ray.y) < 1e-8) return Math.abs(y) <= h && start <= end;
+            return Math.max(start, -y / ray.y - h / Math.abs(ray.y))
+                    <= Math.min(end, -y / ray.y + h / Math.abs(ray.y));
+        }
+
         /** A full plate, centred on the face (a formed machine's control part, IE's kept machines). */
         public Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges) {
             this(control, face, era, gauges, Mount.FULL);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels.Act;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels.Show;
@@ -63,20 +64,8 @@ public final class PlateSight {
             channel.playToServer(Request.TYPE, Request.CODEC, (request, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) handle(player, request);
             }));
-            channel.playToClient(Frame.TYPE, Frame.CODEC, (frame, ctx) -> ctx.enqueueWork(() -> {
-                var message = frame.view();
-                if (message.bands().mask() == 0) {
-                    if (receiving == frame.session()) clear();
-                    onSight.accept(frame.session(), null);
-                    return;
-                }
-                if (message.opens()) {
-                    baseline = null;
-                    receiving = frame.session();
-                } else if (receiving != frame.session() || baseline == null) return;
-                baseline = message.bands().applyTo(baseline);
-                onSight.accept(receiving, MachinePanelCodec.decode(ctx.player().registryAccess(), baseline, false));
-            }));
+            channel.playToClient(Frame.TYPE, Frame.CODEC, (frame, ctx) -> ctx.enqueueWork(() ->
+                    accept(frame,ctx.player().registryAccess())));
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> viewers.clear());
@@ -127,7 +116,7 @@ public final class PlateSight {
         if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK
                 || !cell.equals(block.getBlockPos()) || block.getDirection() != plate.face()) return false;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
-        return plate.aim(eye, p.getLookAngle(), 0).isPresent();
+        return plate.aimedAtCabinet(eye, p.getLookAngle());
     }
 
     private static void handle(ServerPlayer p, Request request) {
@@ -166,5 +155,20 @@ public final class PlateSight {
         cursor.last = now;
         if (!look && !MachinePanels.operate(p, host, msg)) return;
         cursor.watch.send(p, MachinePanels.common(host, true), cursor.watch.sent == null, id);
+    }
+
+    static void accept(Frame frame, RegistryAccess access) {
+        var message = frame.view();
+        if (message.bands().mask() == 0) {
+            if (receiving == frame.session()) clear();
+            onSight.accept(frame.session(), null);
+            return;
+        }
+        if (message.opens()) {
+            baseline = null;
+            receiving = frame.session();
+        } else if (receiving != frame.session() || baseline == null) return;
+        baseline = message.bands().applyTo(baseline);
+        onSight.accept(receiving, MachinePanelCodec.decode(access, baseline, false));
     }
 }

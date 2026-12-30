@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "craft", "output", "tools", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/draconicevolution:crafting_core"],
   "signatures": [],

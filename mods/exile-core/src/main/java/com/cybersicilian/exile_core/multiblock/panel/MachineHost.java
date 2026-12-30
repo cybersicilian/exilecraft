@@ -86,4 +86,7 @@ public interface MachineHost extends PanelHost {
     interface Resolver {
         Optional<MachineHost> at(ServerLevel level, BlockPos pos);
     }
+
+    /** Only contents the viewer may inspect. Missing channels are unknown, never an empty guess. */
+    default List<PanelResource> panelContents() { return List.of(); }
 }

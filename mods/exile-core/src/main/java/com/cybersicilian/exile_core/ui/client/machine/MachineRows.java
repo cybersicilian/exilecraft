@@ -125,8 +125,11 @@ final class MachineRows {
     static Component tr(String key, Object... args) { return Component.translatable(KEY + key, args); }
 
     static Component fit(Font font, Component c, int width) {
+        if (width <= 0) return Component.empty();
         if (font.width(c) <= width) return c;
-        return Component.literal(font.plainSubstrByWidth(c.getString(), Math.max(0, width - font.width("…"))) + "…");
+        int room = width - font.width("…");
+        if (room < 0) return Component.empty();
+        return Component.literal(font.plainSubstrByWidth(c.getString(), room) + "…");
     }
 
     private Runnable send(String action, String argument, int value) {
@@ -175,14 +178,13 @@ final class MachineRows {
             spare -= bonus;
             var title = Component.translatable(gauge.label());
             var label = title.copy().append(" · ").append(reading.figure());
-            var figure = fit(font, reading.figure(), w - 25);
-            var name = fit(font, title, w - 25);
+            var figure = reading.figure();
             cells.add(new Cell(w, label, null, (g, x, y, lit) -> {
                 // The same resource, pointer and scale as the plate, with room for the exact reading underneath.
                 DialFace.icon(g, x, y - 1, 20, gauge.kind().tint, gauge.share(), icon);
-                g.drawString(font, name, x + 23, y, DuskArt.opaque(metal.accent()), false);
-                g.drawString(font, figure, x + 23, y + 10, DuskArt.opaque(Dusk.TEXT), false);
-                int rail = Math.min(72, w - 33 - Math.max(font.width(figure), font.width(name)));
+                CabinetType.inline(g,font,title,x+23,y,w-25,DuskArt.opaque(metal.accent()),false);
+                CabinetType.inline(g,font,figure,x+23,y+10,w-25,DuskArt.opaque(Dusk.TEXT),false);
+                int rail = Math.min(72, w - 33 - Math.max(font.width(figure), font.width(title)));
                 if (rail >= 24) MachineInstruments.scale(g, x + w - rail - 4, y + 8, rail, gauge.share(), gauge.kind().tint);
             }));
         }
@@ -252,8 +254,6 @@ final class MachineRows {
         var amount = b.quantity().isEmpty() ? what : Component.literal(b.quantity());
         var title = detailed && !b.quantity().isEmpty() && font.width(what) <= span - 22 ? what : sideName;
         int w = detailed ? span : b.quantity().isEmpty() ? 18 : Math.min(width, 22 + font.width(amount));
-        var value = fit(font, amount, w - 22);
-        var heading = fit(font, title, w - 22);
         var ghost = sample(side, index, b);
         return new Cell(w, name, hint.getString().isEmpty() ? null : hint, take != null ? take : put, put, lock,
                 (g, x, y, lit) -> {
@@ -264,9 +264,10 @@ final class MachineRows {
                     if (!ghost.isEmpty()) GhostIcons.drawSample(g, ghost, sx + 1, y + 1);
                     else if (b.stack().isEmpty() && put != null) MachineKit.ghostSlot(g, font, sx, y, lit);
                     if (detailed) {
-                        g.drawString(font, heading, right ? sx - 3 - font.width(heading) : tx, y, DuskArt.opaque(metal.accent()), false);
-                        g.drawString(font, value, right ? sx - 3 - font.width(value) : tx, y + 10, DuskArt.opaque(Dusk.TEXT), false);
-                    } else if (!b.quantity().isEmpty()) g.drawString(font, value, tx, y + 5, DuskArt.opaque(Dusk.TEXT), false);
+                        CabinetType.inline(g,font,title,tx,y,w-22,DuskArt.opaque(metal.accent()),right);
+                        CabinetType.inline(g,font,amount,tx,y+10,w-22,DuskArt.opaque(Dusk.TEXT),right);
+                    } else if (!b.quantity().isEmpty())
+                        CabinetType.inline(g,font,amount,tx,y+5,w-22,DuskArt.opaque(Dusk.TEXT),false);
                 }).withItem(b.stack());
     }
 

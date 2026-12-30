@@ -81,13 +81,24 @@ final class CabinetHeader {
             var a=targets.get(3+i).area();
             boolean active=tab==selected;
             ink.die(active?DOWN:TAB,a);
-            ink.lettering(tab.label(),a.cx(),a.cy()-(active?1.4:2),a.w()-(tabs.size()>=6?5:9),9.1,active?CREAM:0x291205,active);
+            int colour=active?CREAM:0x291205;
+            Component label=tabs.size()>6?tab.compact():tab.label();
+            if (a.w()>=17 && ink.font.width(label)*.55+4<=a.w())
+                ink.lettering(label,a.cx(),a.cy()-(active?1.4:2),a.w()-(tabs.size()>=6?5:9),9.1,colour,active);
+            else {
+                int[] mask=tab.mark.rows();
+                double pitch=Math.min(1.9,(a.w()-3)/5.);
+                for (int r=0;r<5;r++) for (int c=0;c<5;c++) if ((mask[r]&(1<<c))!=0)
+                    ink.tile(a.cx()+(c-2.5)*pitch,a.cy()-1.5+(r-2.5)*pitch,pitch,pitch,0xff000000|colour);
+            }
         }
         ink.text("×",517,14,8.3,8.7,LETTER);
         hits.addAll(targets);
     }
 
     private static int weight(MachinePage tab,int size) {
-        return size<=5?1:Math.clamp(tab.label().getString().length()+2,6,10);
+        if (size<=5) return 1;
+        if (size>=8 && tab.service==null && tab!=MachinePage.WORK) return 4;
+        return Math.clamp(tab.compact().getString().length()+3,7,11);
     }
 }

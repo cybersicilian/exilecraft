@@ -57,7 +57,7 @@ final class WorldCabinet {
             pose.mulPose(Axis.YP.rotationDegrees(-face.toYRot()));
             float scale=mount.scale();
             pose.translate(-HALF_W*scale,mount.rise()+HALF_H*scale,MachinePlate.OUT-mount.inset());
-            pose.scale(2*HALF_W*scale/W,-2*HALF_H*scale/H,.0015f*scale);
+            pose.scale(2*HALF_W*scale/W,-2*HALF_H*scale/H,(float)HousingBook.UNIT*scale);
             var ink=new WorldInk(mc.font,pose,buffers,mesh,world.finish(plate.era()),MachinePlate.material(plate.era()),
                     light,close,lateral,-eye.y/max(.06,range));
             if (operator!=null) operator.render(ink);
@@ -77,6 +77,7 @@ final class WorldCabinet {
     private static void distant(Minecraft mc,WorldInk ink,BlockPos origin,Plate plate,Kind kind,InstrumentBook book) {
         var rig=InstrumentAssets.resolve(book,mc,origin,plate.glance().title());
         var layout=book.layouts().get(rig.layout());
+        ink.mount(book.housing().select(plate.era(),rig.id()));
         ink.style(book.craft().select(plate.era(),rig.id()));
         cabinet(ink,plate.era(),kind,plate.glance().stroke()/255.,false);
         int n=min(MAX_GAUGES,plate.gauges().size());
@@ -116,22 +117,30 @@ final class WorldCabinet {
     }
 
     static void drawGlance(WorldInk ink,Component name,Plate plate,Kind kind,PlateMotion motion,boolean moving) {
+        ink.mount(motion.book.housing().select(plate.era(),motion.rig.id()));
         ink.style(motion.book.craft().select(plate.era(),motion.rig.id()));
         cabinet(ink,plate.era(),kind,motion.progress(),true);
         ink.plane(6);
         ink.text(name,264,32,477,23,CREAM);
         int n=min(MAX_GAUGES,plate.gauges().size());
         boolean hasLever=plate.lever()!=Lever.NONE;
-        int a=n==0?12:130,b=hasLever || n>2?386:516;
+        var plan=motion.book.windows().forRig(motion.rig.id());
+        int a=n==0?12:plan.begin(),b=hasLever || n>2?plan.edge()-2:516;
         int load=plate.glance().load();
         var motor=new Area(a,60,b-a,241);
         engine(ink,motion.rig,motor,motion.phase(),moving,(load&1)!=0,(load&2)!=0,PlateMotion.fault(kind));
         for (int i=0;i<n;i++) {
-            var box=i==2?new Area(391,60,123,120):i==0?UPPER:LOWER;
+            var box=i==2?plan.run(true):i==0?plan.first():plan.second();
             PanelMeters.mounted(ink,box,motion.scale(i,plate.gauges().get(i)),motion.travel(i),motion.needle(i));
         }
-        if (hasLever) lever(ink,plate.lever(),motion.lever(),n==3);
-        ink.plane(12);
+        if (hasLever) {
+            var box=n==3?plan.stop():plan.run(false);
+            double scale=min(box.w()/128.,box.h()/241.);
+            ink.push(box.cx()-448*scale,box.cy()-192*scale,scale,scale);
+            lever(ink,plate.lever(),motion.lever(),false);
+            ink.pop();
+        }
+        ink.plane(9.55);
         var status=plate.lever()==Lever.HOLD?tr("setting.run.1"):tr("state."+kind.id());
         ink.text(status,288,330,416,24,CREAM);
     }

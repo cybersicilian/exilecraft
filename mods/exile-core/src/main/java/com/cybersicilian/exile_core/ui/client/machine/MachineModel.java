@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
+import net.minecraft.network.chat.Component;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.*;
@@ -108,7 +110,7 @@ final class MachineModel {
         }
         var selected=hovering;
         var name=selected==null?tr("hardware.model"):PortTable.name(selected);
-        var hint=tr("hardware.modelHelp");
+        var hint=selected==null?tr("hardware.modelHelp"):details(panel,selected,tr("hardware.modelHelp"));
         var c=new Cell(box.w(),name,hint,selected==null?locate:()->show.accept(selected),this::rotate,null,CabinetInput.PRINTED);
         hits.add(new Hit(box,c.pointing(selected==null?null:selected.at()),null,-1));
     }
@@ -178,9 +180,17 @@ final class MachineModel {
         int stride = max(1, ceilDiv(positions.size(), 96));
         for (int i = 0; i < positions.size(); i += stride) {
             var v = point(origin.offset(positions.get(i)));
-            canvas.tile(v.x - size / 2, v.y - size / 2, size, size, 0xff574837);
-            canvas.tile(v.x - size / 2, v.y - size / 2, size, 1.2, 0xffb19a70);
+            if (canvas instanceof WorldInk world) {
+                double depth=5.5+clamp(v.z*.064,-2.5,2.5);
+                world.slab(v.x-size/2,v.y-size/2,size,size,1.7,depth,world.stock.rim(),world.stock.face());
+                world.solid(v.x-size/2,v.y-size/2,size,.76,depth+.1,
+                        WorldInk.shade(world.stock.accent(),.87),world.print);
+            } else {
+                canvas.tile(v.x-size/2,v.y-size/2,size,size,0xff574837);
+                canvas.tile(v.x-size/2,v.y-size/2,size,1.2,0xffb19a70);
+            }
         }
+        if (canvas instanceof WorldInk world) world.plane(8.3);
         for (var port : panel.ports()) {
             var v = point(port.at());
             canvas.tile(v.x - 2, v.y - 2, 4, 4, 0xff7de0c5);
@@ -188,5 +198,29 @@ final class MachineModel {
         var focus = point(target);
         canvas.box(focus.x - 6, focus.y - 6, 12, 12, 1.8, 0xffffc657);
         canvas.pop();
+    }
+
+    static Component details(MachinePanel panel,MachinePanel.Port port,Component help) {
+        int index=panel.ports().indexOf(port);
+        if (index<0) return help;
+        var result=Component.empty();
+        int n=0;
+        for (var c:panel.signals().contents()) {
+            if (c.port()!=index || !c.matches(port.link())) continue;
+            if (n++>0) result.append("\n");
+            if (n>7) { result.append("…");break; }
+            result.append(Integer.toString(c.slot()+1)).append(" · ");
+            if (c.empty()) result.append(tr("empty"));
+            else switch(c.kind()) {
+                case FLUID -> result.append(PanelResource.fluidName(c.fluid()));
+                case ITEM -> result.append(c.item().getHoverName());
+                case ENERGY -> result.append(c.energy().toString());
+            }
+            result.append(" · ").append(CabinetInk.number(c.amount()));
+            if (c.capacity()>0) result.append("/").append(CabinetInk.number(c.capacity()));
+            if (c.kind()!=PanelResource.Kind.ITEM)
+                result.append(" ").append(tr(c.kind()==PanelResource.Kind.FLUID?"unit.mb":"unit.fe"));
+        }
+        return n==0?help:result.append("\n").append(help);
     }
 }

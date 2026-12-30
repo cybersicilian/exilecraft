@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "fluids", "mix", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:catalytic_plant"],
   "signatures": ["rotor"],
   "material": "era",

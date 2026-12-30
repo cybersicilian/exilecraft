@@ -55,4 +55,7 @@ public interface MachinePanelSource {
      * something; the panel is sent again either way.
      */
     default boolean act(FormedMachine machine, ServerPlayer player, String action, String arg, int value) { return false; }
+
+    /** Only contents the viewer may inspect. Missing channels are unknown, never an empty guess. */
+    default List<PanelResource> panelContents(FormedMachine machine) { return List.of(); }
 }

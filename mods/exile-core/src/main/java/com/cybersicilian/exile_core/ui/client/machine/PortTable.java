@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
-import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.fit;
 import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
@@ -127,7 +126,7 @@ final class PortTable {
     private Cell header(Column column, int w, Sort sort, Consumer<Sort> choose) {
         var name = tr("port.column." + column.name().toLowerCase(Locale.ROOT));
         boolean active = column == sort.column();
-        var title = fit(font, name, w - (active ? 14 : 4));
+        int available=w-(active?14:4);
         return new Cell(w, name, column == Column.POSITION ? tr("port.offset", origin.toShortString()) : tr("port.sort"),
                 () -> choose.accept(sort.by(column)), null, null, (g, x, y, lit) -> {
                     int colour = DuskArt.opaque(lit || active ? Dusk.GILT_HI : Dusk.HEADING);
@@ -137,16 +136,16 @@ final class PortTable {
                             String axis = "XYZ".substring(i, i + 1);
                             g.drawString(font, axis, edge - (2 - i) * (axes / 3) - font.width(axis), y + 5, colour, false);
                         }
-                    } else g.drawString(font, title, x + 2, y + 5, colour, false);
+                    } else CabinetType.column(g,font,name,x+2,y,available,colour);
                     if (active) MachineKit.caret(g, x + w - 8, y + 9, sort.descending(), colour);
                 });
     }
 
     private Cell entry(Port p) {
         var icon = new ItemStack(MachineKit.icon(p.link()));
-        var resource = fit(font, type(p), type - 21);
-        var partName = fit(font, part(p), part - 4);
-        var label = fit(font, tr("mode." + currentMode(p)), mode - 4);
+        var resource = type(p);
+        var partName = part(p);
+        var label = tr("mode." + currentMode(p));
         var d = p.at().subtract(origin);
         boolean fault = p.access() == Access.OBSTRUCTED || p.access() == Access.UNLOADED || p.access() == Access.UNPAIRED;
         var caption = currentMode(p).equals("closed") ? name(p).copy().append(" · ").append(tr("mode.closed")) : name(p);
@@ -154,10 +153,10 @@ final class PortTable {
             if (lit) g.fill(x, y, x + width, y + 18, DuskArt.opaque(Dusk.BUTTON_LIT));
             int cream = DuskArt.opaque(Dusk.TEXT);
             g.renderItem(icon, x, y + 1);
-            g.drawString(font, resource, x + 18, y + 5, cream, false);
-            g.drawString(font, partName, x + type + 2, y + 5, cream, false);
-            g.drawString(font, label, x + type + part + 2, y + 5,
-                    DuskArt.opaque(fault ? Dusk.CALORIES : p.access() == Access.FITTED ? Dusk.STAMINA : Dusk.GILT_HI), false);
+            CabinetType.column(g,font,resource,x+18,y,type-21,cream);
+            CabinetType.column(g,font,partName,x+type+2,y,part-4,cream);
+            CabinetType.column(g,font,label,x+type+part+2,y,mode-4,
+                    DuskArt.opaque(fault ? Dusk.CALORIES : p.access() == Access.FITTED ? Dusk.STAMINA : Dusk.GILT_HI));
             int end = x + width - 14;
             coordinate(g, end - 2 * (axes / 3), y, d.getX());
             coordinate(g, end - axes / 3, y, d.getY());
@@ -168,6 +167,8 @@ final class PortTable {
 
     private void coordinate(GuiGraphics g, int edge, int y, int n) {
         String s = n > 0 ? "+" + n : Integer.toString(n);
-        g.drawString(font, s, edge - font.width(s), y + 5, DuskArt.opaque(n == 0 ? Dusk.MUTED : Dusk.TEXT), false);
+        int span=axes/3-2;
+        CabinetType.inline(g,font,Component.literal(s),edge-span,y+5,span,
+                DuskArt.opaque(n==0?Dusk.MUTED:Dusk.TEXT),true);
     }
 }

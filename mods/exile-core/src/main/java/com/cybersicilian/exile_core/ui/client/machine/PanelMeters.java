@@ -77,12 +77,13 @@ final class PanelMeters {
     }
 
     /** Shared by the working face and the public readings. Only the operator knows batch requirements. */
-    static void mounted(WorldInk ink,Area box,Faceplate scale,Travel travel,double amount) {
+    static void mounted(InstrumentCanvas ink,Area box,Faceplate scale,Travel travel,double amount) {
         ink.recess(box);
         ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        var face=new Area(box.x()+5,box.y()+3,box.w()-10,box.h()-7);
+        int w=Math.min(box.w()-14,box.h()-14);
+        var face=new Area(box.x()+(box.w()-w)/2,box.y()+(box.h()-w)/2,w,w);
         draw(ink,scale,travel,amount,face,true);
-        ink.pane(face.x()+10,face.y()+11,face.w()-20,face.h()-24,ink.depth()+.77);
+        if (ink instanceof WorldInk world) world.pane(face.x()+10,face.y()+11,face.w()-20,face.h()-24,world.depth()+.77);
     }
 
     /** Three textured pieces per remote reading. Omit lettering, illuminated divisions and glass. */
@@ -126,8 +127,12 @@ final class PanelMeters {
             ink.text(scale.name(),53,scale.unit().getString().isBlank()?71:66.5,42,8.6,CREAM);
             ink.text(scale.unit(),53,76,29,7.35,CREAM);
         } else {
-            ink.text(labels[2],53,22,41,11,CREAM);
-            ink.text(scale.name(),53,73,67,13,CREAM);
+            // Use a graduation at the halfway point. The only number on this small
+            // face is the live value in the window below the needle.
+            ink.pivot(53,52.3,travel.initial()+travel.reach()*.5);
+            ink.tile(89.5,51.4,6.5,1.8,0xffffebbe);
+            ink.pop();
+            ink.text(scale.name(),53,74,60,12.2,CREAM);
         }
         hand(ink,travel,amount,amount<scale.cost());
         ink.die(SCALE,6.4,92.4,93.2,pocket?18:16);

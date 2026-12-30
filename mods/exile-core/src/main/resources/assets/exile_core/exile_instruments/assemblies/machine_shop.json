@@ -1,4 +1,5 @@
 {
+  "windows": {"upper": ["meter.batch_supply", "gauge.0"], "lower": ["control.redstone", "meter.outlet"], "tabs": ["work", "input", "power", "tools", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:machine_shop"],
   "signatures": ["chuck"],
   "material": "era",

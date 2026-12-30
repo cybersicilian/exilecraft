@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
 import com.cybersicilian.exile.rules.ProcessJob;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentResponse.bounded;
@@ -38,7 +39,12 @@ final class CheckArt {
                 case BATCH_SUPPLY -> {
                     var point=s.flags().get(j);
                     var quantity=cost(s.panel(),point);
-                    if (quantity!=null) text.append(quantity.name()).append(" · ");
+                    if (quantity!=null) {
+                        text.append(quantity.name()).append(" · ");
+                        var c=s.panel().signals().content(quantity.channel());
+                        if (c!=null && !c.empty() && c.kind()==PanelResource.Kind.FLUID)
+                            text.append(PanelResource.fluidName(c.fluid())).append(" · ");
+                    }
                     text.append(amount(point)).append(" ").append(MeterSample.unit(point));
                 }
                 case INTERLOCKS -> {
@@ -99,7 +105,12 @@ final class CheckArt {
                 ink.shade(InstrumentSprite.HALO,x-21,0,42,44,0xff3006,.5+.5*m.pulse());
                 ink.tint(BULKHEAD,x-15.25,6.6,30.5,34,0xff471f,1);
             } else ink.die(BULKHEAD,x-15.25,6.6,30.5,34);
-            if (q!=null) ink.item(q.icon(),x,23.8-drop,21,false,false);
+            if (q!=null) {
+                var glass=m.glass(q.channel());
+                if (glass!=null && glass.known() && glass.sample().kind()!=PanelResource.Kind.ITEM)
+                    MediumArt.window(ink,glass,x,23.8,17,25);
+                else ink.item(q.icon(),x,23.8-drop,21,false,flag.value()==0);
+            }
             if (low) {
                 ink.die(CROSS,x+6,2,11,11);
             }
@@ -138,7 +149,7 @@ final class CheckArt {
         for(int j=0;j<3;j++) {
             int x=18+j*32;
             ItemStack item=ItemStack.EMPTY;
-            boolean live=false,fault=false;
+            boolean live=false,fault=false,ghost=false;
             if(!chips.isEmpty()) {
                 if (offset+j>=chips.size()) continue;
                 var c=chips.get(offset+j);
@@ -146,24 +157,38 @@ final class CheckArt {
                 fault=c.status()==ProcessJob.Status.STOPPED;
                 item=c.icon();
             } else if (j==0) {
-                if(!p.flow().in().isEmpty()) item=p.flow().in().getFirst().stack();
-                if(item.isEmpty() && batch!=null && !batch.costs().isEmpty()) item=batch.costs().getFirst().icon();
+                item=first(p.flow().in());
+                if (item.isEmpty() && batch!=null && !batch.costs().isEmpty()) {
+                    item=batch.costs().getFirst().icon();
+                    ghost=true;
+                }
                 fault=p.state().kind()==MachinePanel.Kind.STARVED;
             } else if(j==1) {
                 live=m.drive.moving();
                 fault=p.state().kind()==MachinePanel.Kind.HOT;
             } else {
-                if (!p.flow().out().isEmpty()) item=p.flow().out().getFirst().stack();
-                if (item.isEmpty() && batch!=null && !batch.products().isEmpty()) item=batch.products().getFirst().icon();
+                item=first(p.flow().out());
+                if (item.isEmpty() && batch!=null && !batch.products().isEmpty()) {
+                    item=batch.products().getFirst().icon();
+                    ghost=true;
+                }
                 fault=p.state().kind()==MachinePanel.Kind.BLOCKED;
             }
             if(live || fault) ink.shade(InstrumentSprite.HALO,x-25,6,50,50,fault?0xff411e:0xffbd39,.9);
             ink.die(RING,x-16.9,13,33.8,33.8);
-            if(!item.isEmpty()) ink.item(item,x,30,18.7,false,false);
+            if(!item.isEmpty()) ink.item(item,x,30,18.7,false,ghost);
             else if(j==1 && m.drive.rig.firebox()) {
                 ink.die(InstrumentSprite.CHAMBER,x-11.3,19,22.6,22);
                 if(live) ink.die(InstrumentSprite.FIRE,x-8.2,24+sin(PI*6*m.turn()),16.4,11);
             } else if (j==1) rotate(ink,GEAR,x,30,21,21,m.turn()*360);
+            if (j==1 && live && chips.isEmpty() && batch!=null) {
+                double progress=bounded(m.drive.progress());
+                var from=first(p.flow().in());
+                if (!from.isEmpty() && progress<.48)
+                    ink.item(from,x-6+12*progress,30,14*(1-progress),false,false);
+                if (progress>.55 && !batch.products().isEmpty())
+                    ink.item(batch.products().getFirst().icon(),x+6*(progress-.55),30,16*progress,false,true);
+            }
             if(fault) ink.die(CROSS,x+6,11,11,11);
             else lamp(ink,x,12.3,3.63,live);
         }
@@ -215,7 +240,11 @@ final class CheckArt {
     }
     private static void wear(InstrumentCanvas ink,MeterMotion m) {
         ink.die(HOSE,1,19,74,22);
-        rotate(ink,SAW,38,30,58,58,m.turn()*360);
+        if (m.medium.present() && !m.medium.sample().item().isEmpty()) {
+            ink.pivot(38,30,14*sin(PI*m.age()));
+            ink.item(m.medium.sample().item(),38,30,43,false,false);
+            ink.pop();
+        } else rotate(ink,SAW,38,30,58,58,m.turn()*360);
         double flash=1-m.age();
         if (flash>0) ink.shade(InstrumentSprite.HALO,14,6,48,48,m.sample.dial().accent(),flash*.75);
         ink.die(BULKHEAD,72,2,23,56);
@@ -248,5 +277,10 @@ final class CheckArt {
         }
         ink.unclip();
         ink.pivot(81,38,90); ink.die(MARKER,77.8,35.1,6.4,5.8); ink.pop();
+    }
+
+    private static ItemStack first(List<MachinePanel.Buffer> slots) {
+        for (var b:slots) if (!b.stack().isEmpty()) return b.stack();
+        return ItemStack.EMPTY;
     }
 }

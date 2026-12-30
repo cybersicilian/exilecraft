@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "beam", "fluids", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:reclaimer"],
   "signatures": ["ram"],
   "material": "era",

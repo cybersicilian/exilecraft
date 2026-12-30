@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.ie;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockLevel;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;
@@ -232,6 +233,13 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
         if (kind != Kind.COKE_OVEN && slot(kind.in[1]).isEmpty() && furnaceView().map(FurnaceHandler.StateView::getBurnTime).orElse(0) <= 0)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.fuel")).pointing(front, ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.no_recipe", input.getHoverName()));
+    }
+
+    @Override
+    public List<PanelResource> panelContents() {
+        if (!(state instanceof CokeOvenLogic.State coke)) return List.of();
+        var tank=coke.getTank();
+        return List.of(PanelResource.tank("tank",-1,0,tank.getFluid(),CokeOvenLogic.TANK_CAPACITY));
     }
 
     @Override

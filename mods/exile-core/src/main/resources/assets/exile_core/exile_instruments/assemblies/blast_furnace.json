@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "ore", "fuel", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/immersiveengineering:blast_furnace", "block/immersiveengineering:advanced_blast_furnace"],
   "signatures": [],

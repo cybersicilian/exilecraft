@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "stock", "yard", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:storehouse_controller"],
   "signatures": [],
   "material": "timber",

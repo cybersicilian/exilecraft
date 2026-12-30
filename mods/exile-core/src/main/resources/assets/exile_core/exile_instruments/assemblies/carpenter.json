@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "craft", "output", "tools", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["title/exile_core.carpenter.panel.name"],
   "signatures": [],

@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "craft", "stock", "tools", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:grand_assembly"],
   "signatures": ["press"],
   "material": "brass",

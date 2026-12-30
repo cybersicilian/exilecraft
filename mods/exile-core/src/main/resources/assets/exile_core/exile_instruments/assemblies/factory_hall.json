@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "power", "fluids", "output", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:factory_controller"],
   "signatures": [],
   "material": "era",

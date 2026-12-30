@@ -45,10 +45,10 @@ final class SwitchArt {
                 ink.mounted(MICA,4,5,92,50,2.5);
                 ink.mounted(PORCELAIN,THROW_X-18,14,36,33,6);
                 ink.elevation(3);
-                ink.text("I",14,19,7,7.4,CREAM);
-                ink.text("O",14,41,8,7.3,CREAM);
-                ink.rule(18.5,19,21,19,1,0xffedcf93);
-                ink.rule(18.5,41,21,41,1,0xffedcf93);
+                ink.text("I",13,12.7,8,8,CREAM);
+                ink.text("O",13,47.3,9,8,CREAM);
+                ink.rule(17.5,12.7,21,12.7,1,0xffedcf93);
+                ink.rule(17.5,47.3,21,47.3,1,0xffedcf93);
                 ink.pivot(THROW_X,30,-28-124*(v+test));
                 ink.mounted(THROW,THROW_X-THROW_R,30-THROW_LENGTH,THROW_R*2,THROW_LENGTH+2.2,13.4-q,6.7);
                 ink.pop();

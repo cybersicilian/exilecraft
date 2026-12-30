@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "stock", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:grain_silo_5", "exile_core:grain_silo_7", "exile_core:grain_silo_9"],
   "signatures": ["gate"],
   "material": "era",

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import java.util.Map;
+import java.util.HashMap;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentResponse.bounded;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentResponse.smooth;
 import static java.lang.Math.*;
@@ -15,10 +17,19 @@ final class MeterMotion {
     private double time,rotation;
     private double previousReading,cutStart;
     MeterSample sample;
+    private final MediumBook.Selection selection;
+    MediumSurface medium;
+    private Map<String,MediumSurface> samples=Map.of();
+    private long disturbed;
+    private double energy;
 
     MeterMotion(InstrumentMotion drive,MeterSample first,long now) {
         this.drive=drive;
         this.sample=first;
+        selection=drive.book.media().select(first.panel().era(),drive.rig.id(),first.dial().face().id(),
+                first.dial().id(),first.dial().source());
+        medium=MediumSurface.resolve(selection,first.panel(),true);
+        collect(first);
         var part=first.dial().part();
         spring=new InstrumentResponse(part,drive.material(part),first.target());
         previousReading=first.amount();
@@ -28,8 +39,24 @@ final class MeterMotion {
 
     void accept(MeterSample next,long now,boolean audible) {
         var old=sample;
+        if (old.panel().signals().contents()!=next.panel().signals().contents()) collect(next);
         boolean changed=abs(next.target()-old.target())>1e-6 || old.amount()!=next.amount()
                 || old.warning()!=next.warning() || !old.flags().equals(next.flags());
+        var contents=next.panel().signals().content(selection.source());
+        var previous=medium.sample();
+        boolean replaced=previous==null?contents!=null:contents==null || !previous.sameChannel(contents);
+        if (replaced || previous!=null && previous.amount()!=contents.amount()) {
+            medium=MediumSurface.resolve(selection,next.panel(),true);
+            if (replaced) {
+                rotation=0;
+                energy=0;
+                spring.x=spring.start=spring.target=next.target();
+                spring.velocity=0;
+            } else {
+                disturbed=now;
+                energy=bounded(.44+abs(contents.amount()-previous.amount())*24./max(1,contents.capacity()));
+            }
+        }
         boolean transfer=outflow(old.panel(),next.panel());
         if (transfer) flowAt=now;
         if (changed) {
@@ -71,15 +98,14 @@ final class MeterMotion {
 
     void advance(double dt,long now) {
         spring.advance(dt);
-        double scaled=dt*sample.dial().speed();
+        double scaled=dt*sample.dial().speed()*medium.style().speed();
         switch(sample.dial().face()) {
             case FLOW -> {
                 // A rate belongs to an observed interval. Do not spin indefinitely after a lost update.
                 if (now-receivedAt<700 && sample.amount()!=0) rotation+=scaled*spring.x;
             }
             case TANK -> {
-                var flow=sample.panel().signals().get("flow");
-                if (now-receivedAt<700 && flow!=null && flow.value()!=0) rotation+=scaled*signum(flow.value());
+                if (medium.present() && impulse()>.001) rotation+=dt*sample.dial().speed()*medium.pace();
             }
             case OUTLET -> {
                 if (!sample.warning() && now-flowAt<600) rotation+=scaled*1.43;
@@ -101,6 +127,7 @@ final class MeterMotion {
         }
         time=now;
     }
+    double impulse() { return energy*exp(-max(0,time-disturbed)/520.); }
     double turn() { return rotation-floor(rotation); }
     double travel() { return sample.physical(spring.x); }
     double direct() { return sample.physical(sample.target()); }
@@ -108,4 +135,21 @@ final class MeterMotion {
     double pulse() { return sample.warning()?.54+.42*sin(time*.0051*sample.dial().speed()):0; }
     double last() { return previousReading; }
     double measure() { return bounded(travel()); }
+
+    /** Diagnostic trays may refer to several channels. Resolve their client extensions once
+     * per snapshot. A selected port never borrows another port's sample. */
+    private void collect(MeterSample reading) {
+        var face=reading.dial().face();
+        if (face!=InstrumentRack.Face.PORT_FINDER && face!=InstrumentRack.Face.BATCH_SUPPLY) return;
+        var values=new HashMap<String,MediumSurface>();
+        for (var c:reading.panel().signals().contents()) {
+            if (face==InstrumentRack.Face.PORT_FINDER && c.port()<0) continue;
+            values.put(c.key(),MediumSurface.resolve(selection,c,true));
+        }
+        samples=Map.copyOf(values);
+    }
+    MediumSurface glass(String name) {
+        var channel=sample.panel().signals().content(name);
+        return channel==null?null:samples.get(channel.key());
+    }
 }

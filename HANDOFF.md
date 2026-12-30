@@ -92,7 +92,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. 48 tests, 96 motion paths and 84 dials pass offline. Jade uses the panel name on controllers and formed parts. Isolated checks passed for 73 definitions. Check both Jade targets, the shared Work dials and the distant cabinet in the next #3838 client. Mounted controls take over floating gauges. Confirm marks and crouch readings remain. Private footage and paired play pending.
+**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. Configured tabs on 78 assemblies, raised housings, lettering, real port contents and opt-in [Lens](tools/lens/README.md) timing. Offline checks cover 60 tests, 180 variants and 6,128 rotated port views. Jade uses panel names on controllers and formed parts (73 definitions checked). The earlier private furnace film is silent. Verify both Jade targets, Work dials at distance, marks and crouch readings, transfers, automation, two viewers and 45 devices with sound in the shared P01 test on M3838-Devices.
 
 **2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. #3798 verified 173 labels per profile, 27 crafting and tag checks, 16 recipe states and 48 inventory snapshots. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
 
@@ -143,7 +143,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
-- Agents, M, #3821 — Check world controls and sounds on two matching v4 clients with different skills.
+- Agents, M, #3821 — Confirm powered and blocked work, tab controls, automation, privacy and sound in the paired #3838 device run.
 
 - Blocked, S, #3831 — Check ranked, wrapped and nested tooltips in the next authorized client build.
 
@@ -477,6 +477,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- #3821 · Both cabinet views use the same task bindings. Source indices survive filtering. Keep transfers on the opened panel and send actual resource identities only to compatible viewers.
 
 - [December 29 decisions](docs/handoff/decisions-2026-12-29-pm.md).
 

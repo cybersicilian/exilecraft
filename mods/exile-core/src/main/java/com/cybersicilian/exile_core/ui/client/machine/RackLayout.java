@@ -12,7 +12,7 @@ final class RackLayout {
     private RackLayout() {}
 
     record Plane(Area tile,double scale) {
-        static Plane fit(Area a,double scale) { return new Plane(a,scale*min((a.w()-10)/100.,(a.h()-32)/60.)); }
+        static Plane fit(Area a,double scale) { return new Plane(a,scale*min((a.w()-10)/100.,(a.h()-2*CabinetType.rail(a)-1)/60.)); }
         double x(double screen) { return 50+(screen-tile.cx())/scale; }
         double y(double screen) { return 30+(screen-tile.cy())/scale; }
         void enter(InstrumentCanvas ink) { ink.push(tile.cx()-50*scale,tile.cy()-30*scale,scale,scale); }
@@ -35,9 +35,14 @@ final class RackLayout {
         return arrange(available,span,requested,Bay.SCREEN);
     }
     static <T> Panel<T> arrange(List<T> available,ToIntFunction<T> span,int requested,Bay bay) {
+        return arrange(available,span,requested,bay,WindowBook.Grid.AUTO);
+    }
+    static <T> Panel<T> arrange(List<T> available,ToIntFunction<T> span,int requested,Bay bay,WindowBook.Grid grid) {
         int units=available.stream().mapToInt(span).sum();
         int cols=units<=1?1:units<=4?2:units<=9?3:4;
-        int size=cols*3;
+        if (grid.columns()>0) cols=grid.columns();
+        cols=max(cols,available.stream().mapToInt(span).max().orElse(1));
+        int size=cols*grid.rows();
         record Slot(int index,int page,int column,int row,int width) {}
         var slots=new ArrayList<Slot>();
         int at=0;
@@ -48,7 +53,7 @@ final class RackLayout {
             at+=width;
         }
         int pages=max(1,ceilDiv(at,size)),page=clamp(requested,0,pages-1);
-        int rows=pages>1?3:max(1,ceilDiv(at,cols));
+        int rows=pages>1?grid.rows():max(1,ceilDiv(at,cols));
         int height=bay.height()-(pages>1?18:0);
         var mounts=new ArrayList<Mount<T>>();
         for (var slot:slots) {

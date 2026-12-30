@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "power", "site", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/immersiveengineering:sample_drill"],
   "signatures": [],

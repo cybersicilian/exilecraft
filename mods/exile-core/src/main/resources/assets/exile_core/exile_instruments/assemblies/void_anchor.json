@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "process_heat", "stroke", "input", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:void_anchor"],
   "signatures": [],
   "material": "ceramic",

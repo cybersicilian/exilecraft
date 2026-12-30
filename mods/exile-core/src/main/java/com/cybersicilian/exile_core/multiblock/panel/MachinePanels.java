@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import net.minecraft.network.chat.HoverEvent;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
@@ -141,11 +142,15 @@ public final class MachinePanels {
         void send(ServerPlayer viewer, Common common, boolean opens, int sight) {
             skills.send(viewer);
             var frame = trace.observe(common.sample());
+            boolean detailed = ToClient.canReceive(viewer, ResourceFrame.TYPE);
+            if (!detailed) frame = frame.withoutContents();
             PanelBands current = common.forViewer(viewer).withSignals(MachinePanelCodec.signals(viewer.registryAccess(),frame));
             PanelBands changes = current.since(sent);
             if (changes.mask() == 0) return;
             var message = new Show(changes, opens);
-            if (ToClient.send(viewer, sight == 0 ? message : new PlateSight.Frame(sight, message))) sent = current;
+            CustomPacketPayload packet = detailed ? new ResourceFrame(sight, message)
+                    : sight == 0 ? message : new PlateSight.Frame(sight, message);
+            if (ToClient.send(viewer, packet)) sent = current;
         }
     }
 
@@ -163,16 +168,9 @@ public final class MachinePanels {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             PanelKnowledge.register(r);
-            e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
-                if (msg.bands.mask() == 0) {
-                    received = null;
-                    onRemoved.run();
-                    return;
-                }
-                received = msg.bands.applyTo(received);
-                onShow.accept(MachinePanelCodec.decode(ctx.player().registryAccess(), received, msg.opens));
-            }));
+            ResourceFrame.register(e.registrar("1"));
+            e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() ->
+                    accept(msg,ctx.player().registryAccess())));
             r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) act(player, msg);
             }));
@@ -541,5 +539,16 @@ public final class MachinePanels {
             case CRANK -> IN.equals(msg.arg()) && msg.value() == 0 && buffer.allows(MachinePanel.Buffer.STROKE);
             default -> false;
         };
+    }
+
+    static void accept(Show msg, RegistryAccess access) {
+        // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
+        if (msg.bands.mask() == 0) {
+            received = null;
+            onRemoved.run();
+            return;
+        }
+        received = msg.bands.applyTo(received);
+        onShow.accept(MachinePanelCodec.decode(access, received, msg.opens));
     }
 }

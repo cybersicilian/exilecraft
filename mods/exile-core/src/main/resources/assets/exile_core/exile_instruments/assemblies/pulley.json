@@ -1,4 +1,5 @@
 {
+  "windows": {"upper": ["meter.speed", "gauge.0"], "lower": ["control.direction", "control.redstone", "meter.direction"], "tabs": ["work", "drive", "traction", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["title/exile_core.belt_drive.beam_pulley", "title/item.exile_core.drive_pulley"],
   "source": "gauge.0",

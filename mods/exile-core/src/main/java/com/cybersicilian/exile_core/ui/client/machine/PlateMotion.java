@@ -92,9 +92,13 @@ final class PlateMotion {
         if (sample.stroke()<stroke && moving) progress.x=progress.target=sample.stroke()/255.;
         if (moving && rig.clock()==Clock.BATCH && sample.stroke()!=stroke)
             corrected=IEEEremainder(sample.stroke()/255.*rig.speed()-turn,1);
-        stroke=sample.stroke();
-        progress.to(stroke/255.);
-        progress.advance(dt);
+        // A scheduled check can expire under Hold without a single item moving.
+        // Catch up on a real restart only. Do not run the strip while the drive is at rest.
+        if (moving) {
+            stroke=sample.stroke();
+            progress.to(stroke/255.);
+            progress.advance(dt);
+        }
         wasMoving=moving;
         at=now;
         if (!moving) return false;

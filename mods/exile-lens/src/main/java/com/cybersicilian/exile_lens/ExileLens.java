@@ -22,6 +22,7 @@ public final class ExileLens {
     public ExileLens(IEventBus modBus, ModContainer container) {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.register(new LensClient());
+            LensEffects.install();
         }
     }
 }

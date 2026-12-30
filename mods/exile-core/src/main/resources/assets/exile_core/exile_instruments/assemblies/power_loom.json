@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "textile", "drive", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:power_loom"],
   "signatures": ["heddles"],
   "material": "brass",

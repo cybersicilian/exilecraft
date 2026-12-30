@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "stock", "heat", "burn", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:bloomery_3", "exile_core:bloomery_4", "exile_core:bloomery_5", "exile_core:bloomery_6", "exile_core:bloomery_7", "exile_core:bloomery_8"],
   "signatures": ["bellows"],
   "material": "timber",

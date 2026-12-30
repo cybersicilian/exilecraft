@@ -48,7 +48,8 @@ final class InstrumentRack {
         var face=value(Face.class,string(o,"shape"));
         String id=text(o,"id",face.id()), bind=string(o,"bind");
         check(id.matches("[a-z][a-z0-9_.-]{0,63}"),"Invalid instrument ID");
-        boolean numeric=CHANNELS.contains(bind) || bind.matches("gauge\\.([0-9]|[12][0-9]|3[01])")
+        boolean numeric=bind.matches("(?:tank|charge|flow|balance)\\.[0-9]{1,3}\\.[0-9]{1,5}")
+                || CHANNELS.contains(bind) || bind.matches("gauge\\.([0-9]|[12][0-9]|3[01])")
                 || bind.matches("(?:extra|gate)\\.[a-z0-9_.-]{1,52}");
         check(switch(face) {
             case HISTORY -> bind.equals("record");

@@ -90,4 +90,29 @@ class PlateSightTest {
         for (String id:List.of("crew_on","crew_off","close","pick","take","put","order","why","job","ghost","all",""))
             assertFalse(PlateSight.operation(id),id);
     }
+
+    @Test void projectedHitsFitTheServerEnvelopeButNeverReachBackwards() {
+        for (var side:Direction.Plane.HORIZONTAL) for (var mount:List.of(Mount.FULL,Mount.ofTexels(.5f,6,2))) {
+            var plate=face(side,mount);
+            var across=Vec3.atLowerCornerOf(side.getCounterClockWise().getNormal());
+            var out=Vec3.atLowerCornerOf(side.getNormal());
+            var eye=out.scale(2).add(across.scale(1.43)).add(0,.48,0);
+            var ray=out.scale(-1);
+            assertFalse(plate.aimedAtCabinet(eye,ray));
+            assertFalse(plate.aimedAtCabinet(eye,out));
+            assertFalse(plate.aimedAtCabinet(eye,across));
+            assertFalse(plate.aimedAtCabinet(Vec3.ZERO,ray));
+            for (int i=0;i<20;i++) for(double u:new double[]{.002,.44,.998}) for(double v:new double[]{.002,.81,.998}) {
+                var d=.153*i/19;
+                var at=out.scale(.502-mount.inset()+d*mount.scale())
+                        .add(across.scale((u-.5)*.84*mount.scale()))
+                        .add(0,mount.rise()-(v-.5)*.56*mount.scale(),0);
+                var look=at.subtract(eye).normalize();
+                var aim=plate.aim(eye,look,d).orElseThrow();
+                assertEquals(u,aim.u(),1e-5);
+                assertEquals(v,aim.v(),1e-5);
+                assertTrue(plate.aimedAtCabinet(eye,look));
+            }
+        }
+    }
 }
