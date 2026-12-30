@@ -230,11 +230,11 @@ public final class SettlementData extends SavedData {
     }
 
     /** A result is carried by the character. No public news until they return. */
-    public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin) {
+    public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin,boolean testimony) {
         String officer="p"+actor;
         for(Town town:towns.values()) if(town.finance.writs.carries(officer)) {
             var draft=town.finance.draft();
-            if(!draft.writs.witness(draft,officer,day,rest,prize,kin)) return false;
+            if(!draft.writs.witness(draft,officer,day,rest,prize,kin,testimony)) return false;
             town.finance=draft;
             setDirty();
             return true;

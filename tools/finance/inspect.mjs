@@ -14,6 +14,17 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.COURT){
+      const issuer=p.locator('#filings details[data-sector="VENTURE"]');
+      if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
+      assert.match(await issuer.innerText(),/restitution 4.*fee 2\s+− court fee 1 = 11 net/);
+      await issuer.locator("summary").evaluate(el=>el.scrollIntoView({block:"start"}));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/hearing-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.BRIDGE){
       const bank=p.locator('#filings details[data-sector="BANK"]');
       if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();

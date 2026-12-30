@@ -199,9 +199,9 @@ def filings(town, day, goods):
             return False
         if result in ('LAPSED','LOST'):
             return award==a['wages']==a['restitution']==0
-        return (result in ('REST','CLEAR','PRIZE','KIN','ASSAY')
+        return (result in ('REST','CLEAR','PRIZE','KIN','HEARING','ASSAY')
                 and (max(4,2*fee)<=award<=500000 if result=='CLEAR' else max(8,4*fee)<=award)
-                and a['wages']==award//4 and a['restitution']==(award//3 if result=='KIN' else 0))
+                and a['wages']==award//4 and a['restitution']==(award//3 if result=='KIN' else award//6 if result=='HEARING' else 0))
 
     def ownership(f):
         if 'corporate' not in f:

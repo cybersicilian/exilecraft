@@ -90,7 +90,7 @@ export function validFinance(e,{list,row,integer}){
       if(f.kind!=="VENTURE"||!row(a,["result","day","award","wages","restitution","fee"])||
          typeof a.result!=="string"||!Object.hasOwn(outcomes,a.result)||!integer(a.day,0,e.day)||
          !integer(a.fee,1,250000)||!integer(a.award,0,1e6)||a.wages!==Math.floor(a.award/4)||
-         a.restitution!==(a.result==="KIN"?Math.floor(a.award/3):0))return false;
+         a.restitution!==(a.result==="KIN"?Math.floor(a.award/3):a.result==="HEARING"?Math.floor(a.award/6):0))return false;
       if(["LAPSED","LOST"].includes(a.result)?a.award!==0:a.result==="CLEAR"?
           a.award<Math.max(4,2*a.fee)||a.award>5e5:a.award<Math.max(8,4*a.fee))return false;
     }
@@ -157,10 +157,13 @@ function transfer(kind,ask,paid,when,due,fee,end,live){
   }
   return resale(ask,paid,when,due);
 }
+function rider(face,premium){
+  return premium*4<face?"Excludes levies and empty tombs":"Includes levies and empty tombs · net bounty loss only";
+}
 function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
+  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
 }
 // Finance is nested in the market page, whose goods table owns its own sort controls.
 function schedule(title,head,rows){
@@ -237,7 +240,7 @@ function instruments(filings,markets){
   for(const {group,market,asset,end,price,items} of [...batches.values()].sort((a,b)=>
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
     for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
-      const rate=kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
+      const rate=kind==="POLICY"?`<small>${rider(n*price,fee)}</small>`:kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
         "<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?"<small>Storm and fire cover · town stores</small>":group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
       const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
@@ -465,15 +468,16 @@ const outcomes={
   REST:"The dead were laid to rest. Their creditors remain active.",
   CLEAR:"Site cleared without a prize. The patron reclaimed the unpaid balance.",
   PRIZE:"The heirloom was recovered. No prior family claim was filed.",
+  HEARING:"The guild proved the cost of salvage. The treasury held a sixth for the family. The clerk charged for dividing by six.",
   KIN:"The family recognised the heirloom before the auditors could misplace it.",
   LAPSED:"No timely return. The patron recovered the bounty. The venture lost its fee."
 };
 function voyage(a){
   if(!a)return "";
-  const shift=["ASSAY","LOST"].includes(a.result);
+  const shift=["ASSAY","LOST"].includes(a.result),court=a.result==="HEARING"?1:0;
   return `<p><b>Expedition Return · Day ${fmt(a.day)}</b><br>${outcomes[a.result]}<br>
     Award ${fmt(a.award)} − ${shift?"crew bonus":"wages"} ${fmt(a.wages)} − restitution ${fmt(a.restitution)} − fee ${fmt(a.fee)}
-    = <b>${fmt(a.award-a.wages-a.restitution-a.fee)} ${shift?"before shift costs":"net"}</b></p>`;
+    ${court?"− court fee 1":""} = <b>${fmt(a.award-a.wages-a.restitution-a.fee-court)} ${shift?"before shift costs":"net"}</b></p>`;
 }
 function depthTable(f){
   const book=(q,title)=>{

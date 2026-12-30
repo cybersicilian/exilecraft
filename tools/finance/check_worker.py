@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,25 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if court:
+            report["day"]=2
+            register=dict(town,filings=court)
+            e=project(dict(day=2,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==2 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("p-bearer","p-patron","hidden","testimony"))
+            row=entries[1]
+            result=row["voyage"]
+            assert result==dict(result="HEARING",day=2,award=24,wages=6,restitution=4,fee=2)
+            assert row["income"]-row["wages"]-row["fees"]==11
+            for bad in (dict(officer="private"),dict(testimony=True),dict(result="KIN"),dict(restitution=8),dict(fee=0)):
+                altered=dict(court[1],voyage=result|bad)
+                assert "finance" not in project(dict(day=2,towns=[dict(town,filings=[altered])]),report,{})
+                assert put([row|dict(voyage=result|bad)])==400
+            assert put(entries)==204
+            print("PASS public court ruling with private evidence, rejected relabelled and forged prior charges",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,COURT="1"))
         if bridge:
             report["day"]=7
             register=dict(town,filings=bridge)
@@ -293,4 +312,5 @@ if __name__ == '__main__':
               next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None),
               next((json.loads(line[5:]) for line in lines if line.startswith("HIRE ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("GROUP ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("BRIDGE ")), None))
+              next((json.loads(line[7:]) for line in lines if line.startswith("BRIDGE ")), None),
+              next((json.loads(line[6:]) for line in lines if line.startswith("COURT ")), None))

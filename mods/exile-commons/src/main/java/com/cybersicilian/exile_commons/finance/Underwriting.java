@@ -9,8 +9,10 @@ import static java.lang.Math.*;
  * already in force when the crew sets out can acquire evidence. */
 final class Underwriting {
     private Underwriting() {}
-    enum Cause { WILDS, BEAST, LEVY, LEGACY }
-    record Evidence(int policy,long day,Cause cause) {}
+    enum Cause { WILDS, BEAST, LEVY, LEGACY, EMPTY }
+    record Evidence(int policy,long day,Cause cause,long loss) {
+        Evidence(int policy,long day,Cause cause) { this(policy,day,cause,0); }
+    }
     record Hazards(int wilds,int beast,int levy) {
         int danger() { return wilds+beast+levy; }
         Cause draw(int roll) {
@@ -50,30 +52,50 @@ final class Underwriting {
                 f.evidence=new Evidence(d.id(),f.lastLoss,Cause.LEGACY);
         }
     }
+    /** Insure only the net bounty at risk. The smaller award already
+     * reduces the crew's wage. Nothing becomes public before filing. */
+    static void shortfall(Exchange b,Firm company,int policy,long witnessed,long bounty,long award) {
+        Deal d=b.deals.get(policy);
+        if(d==null || d.kind()!=Kind.POLICY || !company.key().equals(d.holder()) ||
+                d.opened()>witnessed || b.day>=d.end() || proof(b,d)!=null) return;
+        long loss=(bounty-bounty/4)-(award-award/4);
+        if(loss<=0) return;
+        company.evidence=new Evidence(d.id(),witnessed,Cause.EMPTY,loss);
+        b.entry(company.key(),notice(b,d));
+        b.entry(d.writer(),notice(b,d));
+    }
+    private static long benefit(Deal d,Evidence e) {
+        return e.cause==Cause.EMPTY?min(d.face(),e.loss):d.face();
+    }
     private static boolean excluded(Deal d,Evidence e) {
-        return e.cause==Cause.LEVY && d.fee()*4<d.face();
+        return (e.cause==Cause.LEVY || e.cause==Cause.EMPTY) && d.fee()*4<d.face();
     }
     static String notice(Exchange b,Deal d) {
         Evidence e=proof(b,d);
         if(e==null) return "";
         String reason=switch(e.cause) {
+            case EMPTY -> "Empty tomb · net loss "+e.loss;
             case LEVY -> "Armed tax collector";
             case WILDS -> "Wilderness loss";
             case BEAST -> "Beast raid";
             case LEGACY -> "Old register";
         };
-        return reason+" · day "+e.day+(excluded(d,e)?" · toll exclusion, pays 0":" · pays "+d.face());
+        String exclusion=e.cause==Cause.EMPTY?" · no prize rider, pays 0":" · toll exclusion, pays 0";
+        return reason+" · day "+e.day+(excluded(d,e)?exclusion:" · pays "+benefit(d,e));
     }
     static BranchRecord.Result adjudicate(Exchange b,Deal d) {
         Evidence e=proof(b,d);
         if(e==null) return LAPSED;
         boolean disputed=excluded(d,e);
+        long paid=benefit(d,e);
         if(!disputed) {
-            b.pay(lock(d.id()),d.holder(),d.face());
-            income(b,d.holder(),d.face());
-            expense(b,d.writer(),d.face());
+            b.pay(lock(d.id()),d.holder(),paid);
+            income(b,d.holder(),paid);
+            expense(b,d.writer(),paid);
         }
-        String receipt=disputed?"Toll exclusion upheld · the bite marks carry a seal":"Claim paid "+d.face();
+        String denial=e.cause==Cause.EMPTY?"Denied · absence of treasure is not a species of monster":
+                "Toll exclusion upheld · the bite marks carry a seal";
+        String receipt=disputed?denial:"Claim paid "+paid;
         b.entry(d.holder(),receipt);
         b.entry(d.writer(),receipt);
         var firm=b.firms.get(Integer.parseInt(d.holder().substring(1)));

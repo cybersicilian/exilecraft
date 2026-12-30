@@ -478,6 +478,7 @@ public final class Exchange {
             }
             case "stock","deliver" -> "Final delivery against the signed town quote.";
             case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
+            case "hearing" -> "File both accounts. One bead to the registrar. A sixth of the award goes to the family claim. Final.";
             case "file" -> "Release the award and publish the outcome. The venture keeps only the balance after wages, restitution and its signing fee.";
             case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
@@ -570,7 +571,7 @@ public final class Exchange {
                     if(op.equals("recall")) require(a[1].equals("now"),"Choose recall now");
                     branches.mandate(this,firm(Integer.parseInt(actor.substring(1))),op.equals("branch")?number(a[1]):0);
                 }
-                case "file" -> writs.file(this,who,(int)number(a[1]));
+                case "file","hearing" -> writs.file(this,who,(int)number(a[1]),op.equals("hearing"));
                 case "sponsor" -> {
                     require(!actor.equals(who),"Use manage charter-number sponsor counter");
                     shops.sign(this,firm(Integer.parseInt(actor.substring(1))),a[1]);

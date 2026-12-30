@@ -465,7 +465,7 @@ public final class CheckFinance {
 
     static void writs() {
         for(var result:Expeditions.Outcome.values()) {
-            if(result==Expeditions.Outcome.ASSAY || result==Expeditions.Outcome.LOST) continue;
+            if(result==Expeditions.Outcome.HEARING || result==Expeditions.Outcome.ASSAY || result==Expeditions.Outcome.LOST) continue;
             reset();
             trade(A,"found venture 6");
             int firm=b.next-3;

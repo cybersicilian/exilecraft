@@ -37,9 +37,9 @@ public final class Products {
             case CONVERTIBLE -> "Lock treasury shares. The lender can take them instead of repayment before maturity.";
             case LOAN,MORTGAGE -> "Lock shares. Miss repayment and the lender takes the pledge. A mortgage requires shop or factory stock.";
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
-            case POLICY -> "One policy per venture. First loss only. Below 25% of the cap, armed tax collectors count as civil servants.";
+            case POLICY -> "First loss only. At 25% of cap or more, cover armed levies and empty tombs. Sign before departure and file before expiry. Empty tombs pay at most the lost net bounty.";
             case CALAMITY -> "Lock seven days of town cover. Flood, wildfire or tornado only. Premium up to one quarter.";
-            case WRIT -> "Beads require proof from the restless dead. Ore buys three fresh units from the next staffed trip. The venture risks its fee.";
+            case WRIT -> "Beads require proof from the restless dead. Family claims take a third. Read the threshold and story before recovery to seek a hearing. Ore buys three fresh units.";
             case FUTURE -> "Seller locks goods. Buyer posts a quarter plus fee. Miss margin or final payment and cover is at risk.";
             case FORWARD -> "Lock goods against full payment. Physical delivery at maturity. Buyer pays fee.";
             case CREDIT -> "Both sides pledge face. Holder can name a charter to receive payment before expiry.";
@@ -138,6 +138,8 @@ public final class Products {
             out.add(form("Public Works","One loan up to this amount. Seven days at 5% rounded up. Current cap "+s.subscription(),
                 "subscribe",amount("Limit",10)));
             if(s.subscription()>0) out.add(form("Cancel Subscription","Withdraw the unfilled instruction.","unsubscribe now"));
+            if(s.hearing()) out.add(form("Salvage Hearing","One court bead. The family receives one sixth. Review both costs before filing.",
+                "hearing",select("Writ",s.writs())));
             if(!s.writs().isEmpty()) out.add(form("File Expedition Proof","Report at the issuing branch.","file",select("Writ",s.writs())));
             out.add(form("Town Relief","Permanent treasury gift.","relief",amount("Beads",1)));
         } else {
