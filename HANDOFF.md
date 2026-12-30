@@ -90,7 +90,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · [Nightly .9](https://github.com/cybersicilian/exilecraft/tree/modpack-v0.1.0-alpha.20261227.9) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Client `bc98cbc57710` and server `2fb1fccfc65f` live. Seattle runs a new world with separate simulation and map history. Automatic updates remain paused. Tag parent 357e5c966f includes the 12 foundry corrections from 357acffa4. Build inputs and notes live under `pack/release-inputs/20261227.9` on the tag. Signed launcher 1.1.7 build 108 is live and was used for both Standard and Compact. Offline launches checked startup and 173 active labels each. The disposable server passed 27 crafting and tag checks, 12 foundry reads and 213 loaded routes. Multiplayer and visual checks remain under #3798. [Bathhouse tutorial #3836](https://github.com/cybersicilian/exilecraft/issues/3836) lacks an item link.
 
-**2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `f19071edb1` includes the first yard, tool replacement `eaadb2ae2d`, staffing, skills, paired Council and District Overview. Command 15. Source ready. #3838 owns the single private P01 build. First retry seed 35173 with the normal clock and no supplies. The older full client had no deposits. Then run local Commons W3838-01 with #3820. Retain the failed saves and original captures. Evidence in night10/scales/N10-3838-P01/3833.
+**2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `1b4c6c6f0c` includes district joins and sight previews, supply trips `ee3d498662`, yard, tools, staffing, skills and Council. Command 15. P01 source checks pass. The single private game remains with #3838. Retry seed 35173 first. Keep the direct setup distinct from actual Charter controls and distant pickup. W3838-01 uses local Commons with #3820. Preserve original saves and captures. The route and checks are in the linked guide.
 
 **2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
 
@@ -133,7 +133,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 - Agents, L, #3845 — Extend the four Machine Frame profiles and compare real transfers to the retained simulation cases through the serial test owner.
 - Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
-- Blocked, M, #3833 — On the shared P01 retry, trace Settle through the first deposit, four paid sites and four staffed posts. Check reload and the two Woodlot seams.
+- Blocked, M, #3833 — Verify the first deposit, four paid and staffed sites, two Woodlot seams and reload. Run the separate 78-block pickup and off-duty recall on the matched candidate.
 - Blocked, M, #3828 — Follow a paid ingot, hire, Council release, freight, Toolsmith shift, sale and reconnect on W3838-01 with #3820.
 
 - Blocked, M, #3827 — Check assembly, manufacturing, delivery and favours in .10.

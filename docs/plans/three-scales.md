@@ -46,17 +46,23 @@ route remains open on [#3833](https://github.com/cybersicilian/exilecraft/issues
 1. **Place the Charter.** Leave more than 192 blocks from another town center and
    standing room around the block. Ordinary use opens the Town Book. Crouch and
    use it with an empty main hand to open **Camp**. The founder and eligible house
-   officers can plan within sight and up to 48 blocks from the Charter.
+   officers can plan from the Charter. Reach follows the person standing there,
+   up to 48 blocks. Raising the camera gives a wider view. The sight line stays
+   at the player’s eyes.
 2. **Draw districts.** In the ledger press **Z** for **Zones**. Choose an icon and
    drag to mark a Stockpile, Woodlot, Mine and Field. Allow a dry 6 × 6 for a yard,
    including a safe rim. Leave grass in the Woodlot, mark accessible stone near
    coal, and keep a way out of the pit. Multiple patches can serve the same trade.
+   Start or end the drag in sight. The brush counts the blocks inside the allowed
+   footprint. A diagonal hatch marks excluded ground. Each side stops at 64 blocks.
 3. **Plan shelter and work.** Press **N** for **Build**. Give a Camp Lodge first
    claim on supplies. Leave walking space between its door, the yard, a Croft
    beside the Field and two Joiner’s Shops. **R** rotates the entrance. The
    timber icons or **[** and **]** select a species. **M** changes the wall type.
    **Home** returns to the recommendation. It takes local timber and stone into
-   account. A saved site keeps the material you chose.
+   account. A saved site keeps the material you chose. A cross on a lot warns
+   that the center is out of sight or the row is too long. Move the plan, shorten
+   the row or stand elsewhere beside the Charter and reopen the view.
 4. **Decide what starts.** Click to place or drag a row. Release with **Shift** to
    reserve drafts. In **Works**, **P** starts the selected draft and **I** marks
    Build First. Commission each lot that should proceed without another order.
@@ -67,7 +73,10 @@ route remains open on [#3833](https://github.com/cybersicilian/exilecraft/issues
    cover and can trim small rises. A pile of goods beside the Charter does not
    count as stored stock. Watch the deposit, the public balance and the bill in
    **Works**. A worker may travel through several pickup and assembly steps
-   before the next building block appears.
+   before the next building block appears. A worker on an active public supply
+   trip can keep walking beyond the normal recall distance. An unreachable
+   pickup waits while the hauler considers another one. If the way to a store
+   is blocked, the worker can try another public stop with the same load.
 7. **Grow the crew.** The first resident claims a bunk after the lodge survey.
    Each of the next three arrivals needs another free bunk and two public meals.
    Pause arrivals in **Camp** to conserve food. Compare the room survey in
@@ -101,6 +110,11 @@ logs respectively when all the boards and stairs must be made from scratch.
   a dark divider. Dashed borders indicate paused work. Press **Z** in Zones for
   a north-up District Overview. **Z** again restores the previous view. In a
   narrow window use **Restore View** to bring back the table.
+- **Keep two Woodlots separate** by drawing their edges side by side. Drag
+  through both interiors to join them. Both outlines and table rows light up
+  together before release. The first plot reached by the survey keeps its name
+  and settings. **Esc** during the drag cancels. **Shift** at the start of a drag
+  erases every district and road on the covered ground inside the allowed area.
 - **Workers** sets a person’s priorities for hauling, construction, making supplies,
   felling, mining, farming and their trade. Arrows select a cell. Use **1** for
   first, **2** for normal, **3** for last or **0** for off. Hold **Shift** to compare
@@ -126,6 +140,7 @@ logs respectively when all the boards and stairs must be made from scratch.
 | A draft is quiet | Select it in Works and press P. Clear new obstructions and try again if the survey fails. |
 | No usable axe or pickaxe | Check the supply of cutting stone, handles and bindings. The crew can make replacements. A district toolbox must be accessible on site. |
 | No matching trees | Check Search and look for reachable mature trees of the chosen species. Allow time for replanted trees to grow. |
+| A load waits | Check both the approach and a public destination with space. A tagged bundle belongs to its town. Another shift can retrieve it while it remains in the world. |
 | No usable cut | Check the exit, protected land and the Gathering policy. Search can find exposed rock. A new Mine can order another cut. |
 | No public yard | Check the marked area for dry, accessible ground. Watch the pioneer prepare the footprint. A barrel alone cannot hold bulk building blocks. |
 | A fitting is missing | Expand the bill. Give ingredients to the stores or select the shortage and choose Give, then Confirm. Escape cancels. |
@@ -241,6 +256,14 @@ covers obstruction and recovery, including a serialized load. The calendar case
 uses the ordinary town survey and holds the surrounding ground loaded. The other
 cases hold working hours open to isolate the construction path.
 
+Keep the distant carry separate from the original near-hall spill. In
+`SupplyWalkGameTest` (batch `pioneer_walk`), a sealed parcel of two flints
+stays in place. A worker goes 78 blocks to retrieve five marked flints and
+returns them to public storage once. Three unmarked flints remain untouched.
+Verify the far walk without a nearby observer, then check recall with the
+crew stood down. The controlled test supplies the parcels and fixes working
+hours. It cannot demonstrate founding from an empty town.
+
 For the combined check, use the same matched Command 15, Rules, Commons, Legends, Core,
 Tinkers and pack resources. On a fresh private normal Overworld at seed 35173, record
 the eight Alderwick zones and four commissioned lots before Settle. Compare the
@@ -251,6 +274,17 @@ Check the paid yard and first deposit before crediting work. Follow actual felli
 mining, tool wear, replanting, loads, assembly, construction and four distinct beds,
 residents and filled posts. Verify held goods across a reload in the authorized
 recovery check. Preserve the original failed save.
+
+The original setup writes district rectangles and sites directly. Repeat it to
+compare worker behavior. Verify the player controls on fresh ground separately.
+Use the actual Charter and count the accepted cells and signed lots before
+Settle. From the original eye at (84.5, 65.62, 564.5), a 48-block radius alone
+excludes 29 of the Northeast and 93 of the Northwest Woodlot cells. Sight and
+terrain can exclude more. Try a second shop center at (77, 64, 569) if the
+original center at (101, 67, 575) stays hidden. This is a surveyed alternative.
+Only an accepted order proves placement. Check both touching Woodlots, the Pit
+and the join preview. Cancel before release and compare both original plot IDs.
+Release over a panel and verify the district book and site count stay unchanged.
 
 In a separate local Commons world on those same binaries, follow one paid ingot
 delivery and the factory bond through a later Council release, freight loss, a paid
