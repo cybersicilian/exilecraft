@@ -886,6 +886,95 @@ graphics, gameplay, reloads, most classes and the rest of the live heap.
 The 4 GiB game heap can keep pages committed even if objects shrink.
 Keep these options off until the frame, memory and content checks pass.
 
+### Keeping Renderer Reads Direct
+
+The private #3709 patch keeps the state fields that the inspected
+renderers read. Sodium 0.8.13 calls emissiveRendering and isViewBlocking
+in LightDataAccess.compute. BlockRenderer.renderModel calls
+hasOffsetFunction and getOffset. The NeoForge 21.1.267 renderer also
+checks these properties, and its particle path reads the terrain
+particle flag. These are direct call sites. The scan cannot measure
+their frequency or rule out indirect calls.
+
+The trial uses the same early lava and piston byte as full traits.
+After the map-color callback it shares destroy speed, conductor,
+suffocation, post-processing and instrument values in a 32-byte record.
+It compares float bits and reference identity, keeping only a weak hint
+to the last record per constructing thread. All other late reads stay
+on the state. This is an alternative to full traits.
+
+The Light pilot order with 32 mixins from 27 verified archives produced
+identical instruction traces for nine retained methods with and without
+the slot patch. The replay executed the constructor spans with changed
+callback inputs and rejected eleven altered layouts. It also exercised
+the private selection through a mock loader on both profiles. The trial
+uses a separate field so the existing diagnostic cannot misidentify the
+32-byte record as a 48-byte full snapshot.
+
+#### After Opening Property Maps
+
+Repeat the [census](#full-census-replay) with 2,405,090 states, all
+2,404,646 eligible 16-byte map wrappers present and slots off. Keep
+one trait snapshot per block. The fixture preserves field widths and
+inheritance and supplies synthetic values. It excludes actual game
+objects behind the references. Each row averages two Java 21 G1
+processes in forward and reverse order with a fixed 600 MiB heap.
+Heap and physical growth are measured from each warmed empty fixture.
+The last column is absolute macOS process footprint after collection.
+
+Layout | State Bytes | Heap Growth MiB | Physical Growth MiB | Process MiB
+--- | ---: | ---: | ---: | ---:
+Stock | 128 | 339.99 | 331.27 | 409.46
+Full traits | 88 | 250.71 | 249.55 | 316.49
+Direct renderer reads | 104 | 286.70 | 265.00 | 344.69
+
+The new patch saved **53.30 MiB of heap** against stock. Its absolute
+process footprint was 64.77 MiB lower. With slots the shallow state was
+96 bytes. The deferred view flag fit both sizes. Neither combination
+was included in these census numbers.
+
+The saving depends on sharing. At 24 bytes saved per state and 32 bytes
+per record, more than 1,803,817 records would erase the advantage.
+A separate stress run changed speed on every state. Both trial layouts
+used about 18.5 MiB more heap than stock. Real record counts are unknown.
+
+#### Read Costs
+
+The timing fixture used the actual snapshot helpers with field-only
+state classes, simple predicate functions and synthetic accesses.
+The first distribution used the first 262,144 states of the largest
+58 blocks. The second spread 262,144 states across all 51,697 blocks.
+Each comparison took 262,144 reads per layout after twelve warmups,
+rotating the three layouts, with twelve measured rounds in each of two
+fresh tiered JVMs with opposite ordering. Values are median paired
+changes in thread CPU relative to stock. Positive numbers took longer.
+
+Access Across All Blocks | Full Traits | Direct Renderer Reads
+--- | ---: | ---:
+512-state palette, light and view | +11.0% | −0.8%
+512-state palette, offset and particles | +20.7% | 0.0%
+512-state palette, mixed | +27.0% | +0.8%
+Random, light and view | +16.0% | −0.5%
+Random, offset and particles | +25.8% | −2.7%
+Random, mixed | +22.1% | −3.1%
+Sequential, mixed | +47.4% | −1.7%
+Random, speed and three shared predicates | +42.4% | +43.3%
+
+Mixed combines both renderer groups with the ID, tool and replacement
+flags. On the largest blocks the direct trial's mixed reads ranged
+from 2.5% to 0.9% faster than stock. Reading speed and the shared
+predicates together was slower in every round in both distributions.
+Those calls matter for interactions, redstone and world updates.
+These timings do not measure FPS.
+
+Keep this private. Before selecting a layout, measure the number of
+actual records with a separate diagnostic, then compare lighting, chunk
+rebuilds, interactions, saves, reload, physical footprint and frame
+times after #3750. Use the same route and renderer. No .9 default
+changed. The private patch and logs are in work/meshtraits/evidence.zip.
+Run `python3 -B verify.py` after extraction. REPLAY lists the inputs,
+the guard checks and the commands for fresh runs.
+
 ### Measuring state cache occupancy
 
 Run separately from frame comparisons on an operator-approved build containing
