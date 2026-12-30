@@ -68,7 +68,10 @@ public final class Spellcraft {
             com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();
             com.cybersicilian.exile_core.compat.irons.IronsTomes.register(modBus);   // tomes hold cards as pages (#735)
         }
-        if (mods.isLoaded("ars_nouveau")) com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
+        if (mods.isLoaded("ars_nouveau")) {
+            com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
+            com.cybersicilian.exile_core.compat.ars.runes.Runes.init(modBus);
+        }
         if (mods.isLoaded("neovitae")) com.cybersicilian.exile_core.compat.vitae.SigilConcentration.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             com.cybersicilian.exile_core.spellcraft.client.ComponentTooltip.init();

@@ -22253,7 +22253,7 @@
    "name": "Glyph spellcraft: spell books, the scribe's table, turrets and runes",
    "pillar": "magic",
    "act": 3,
-   "role": "Composed utility magic: glyphs learned at the scribe's table are combined in a novice, apprentice or archmage book (Acts 3, 5, 8) to break, place, harvest, grow, light, blink and leap; turrets and runes cast the same spells in the world. No damage glyphs: fighting is Iron's.",
+   "role": "Build spells from glyphs in three tiers of books. A Resonance Rune holds one written spell and casts it on contact, hostile entry, a redstone pulse, a timer, dawn or dusk. An adjacent Source Jar supplies Resonance.",
    "gap": "",
    "takes": [
     {
@@ -34379,9 +34379,9 @@
    "mods": 273
   },
   "ledger": {
-   "rows": 27395,
+   "rows": 27396,
    "byChange": {
-    "keep": 14000,
+    "keep": 14001,
     "loot": 525,
     "cut": 5643,
     "hide": 2641,
@@ -34476,7 +34476,7 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1378,
+     "keep": 1379,
      "merge": 72,
      "recipe": 195,
      "gate": 115,
@@ -34753,7 +34753,7 @@
      "6": 59,
      "5": 109,
      "2": 111,
-     "3": 119,
+     "3": 120,
      "10": 25,
      "7": 52,
      "9": 47

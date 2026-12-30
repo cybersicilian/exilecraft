@@ -14438,6 +14438,7 @@
 ["gear","exile_core:resonance_cell_charged","Resonance Cell Charged","item",0,"Not an item: the charged resonance cell's model","hide","","","",""],
 ["gear","exile_core:fallen_star","Fallen Star","item",0,"Falls in the open near players on clear nights; fades at dawn","keep","","","",""],
 ["gear","exile_core:deck_card","Deck Card","item",3,"Buy from a town Scribe or find cards in libraries and boss loot. Twin Cast, Trigger and Timer open at Act 3.","keep","","","",""],
+["gear","exile_core:resonance_rune","Resonance Rune","block",3,"Craft a Rune glyph, a Source Gem, two amethyst shards and chiseled stone bricks into a Resonance Rune.","keep","","","",""],
 ["gear","exile_core:logic_card","Logic Card","item",6,"Found: boss loot by act (Branch and Seek from Act 6, Repeat 7)","keep","","","",""],
 ["gear","exile_core:test_wand","Test Wand","item",0,"Hidden test vessel for deck checks.","hide","","","",""],
 ["gear","exile_core:optic_lens","Optic Lens","item",7,"Cut from code (#2969): CelesTech owns implants","cut","","","","celestech implants (mana: docs/implants.md)"],

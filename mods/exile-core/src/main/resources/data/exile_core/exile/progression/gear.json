@@ -5195,6 +5195,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:resonance_rune",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:retort",
       "act": 1,
       "change": "keep",

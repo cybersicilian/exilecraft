@@ -112,6 +112,27 @@ Use the book you already carry so the upgrade keeps its spells. Group duplicate 
 
 Use the parchment as a card in a [[guide-wand-decks|wand or staff]], or set it on a tome as a page. You can give another player the parchment. They need a suitable book or vessel and enough Channeling to cast the spell.
 
+## Set a Resonance Rune
+
+A **Resonance Rune** holds one written spell. It can fire while you are away if its chunk stays active. For a guard at the gate, copy **Projectile → Harm → Amplify** onto parchment. Leave the space above the Rune clear.
+
+1. Place a **Glyph of Rune** above a **Source Gem**, with an **amethyst shard** on either side of the gem and **chiseled stone bricks** below. This makes the block. Keep the trigger separate from the spell you write.
+2. Place the block and use a written **Circle 1** parchment on it. Start with Projectile or Touch. Use a clock to cycle triggers and a compass to set the direction you are facing.
+3. Place a **Source Jar** against a face. The Rune draws enough for one cast. To charge it yourself, use an amethyst shard. Each use transfers up to 50 Resonance and leaves the shard in your hand.
+4. Use an empty hand to read the trigger, cost and charge. The Rune lights up when charged. Sneak and use an empty hand to take the parchment back. Breaking the block releases the parchment and loses the charge.
+
+| Trigger | What Happens |
+| --- | --- |
+| Hostile Enters | Targets the nearest enemy that comes into view within five blocks. |
+| On Contact | Targets a living creature on top of the Rune. The owner is safe from this trigger. |
+| Redstone Pulse | Fires when the signal turns on. Keep it on for at least four ticks. |
+| Every 10 Seconds | Fires once per interval. |
+| Dawn or Dusk | Fires at the chosen change of day. |
+
+For a signal, timer or time of day, Projectile flies horizontally. Touch targets the block beside the Rune in the chosen direction. Leave a clear line of fire. A missed bolt still costs Resonance.
+
+The Rune holds **450 Resonance** and rests for **three seconds** after a cast. A creature that entered while the Rune was empty must leave and come back. A steady signal must switch off before it can trigger another cast.
+
 ## Put a Spell in a Tome
 
 Lay the tome on an Arcana Bench cell. Use the parchment or a spell scroll on the same cell to add a page. With an empty hand, sneak-use the book on the worktop to take back the last card page. Stand up and use an empty hand to pick up the book. Choose its page as you would any other spell in that tome.
