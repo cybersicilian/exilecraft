@@ -29,11 +29,32 @@ public final class DitchBlock extends Block {
 
     public DitchBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(WET, false));
+        BlockState state = stateDefinition.any().setValue(WET, false);
+        for (var d : Irrigators.sides()) state = state.setValue(ClayLining.side(d), false);
+        registerDefaultState(state);
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(WET); }
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(WET);
+        for (var d : Irrigators.sides()) builder.add(ClayLining.side(d));
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+        BlockState result = state;
+        for (var side : Irrigators.sides())
+            result = result.setValue(ClayLining.side(rotation.rotate(side)), state.getValue(ClayLining.side(side)));
+        return result;
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+        BlockState result = state;
+        for (var side : Irrigators.sides())
+            result = result.setValue(ClayLining.side(mirror.mirror(side)), state.getValue(ClayLining.side(side)));
+        return result;
+    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
@@ -54,7 +75,11 @@ public final class DitchBlock extends Block {
         if (dir == Direction.UP && level instanceof ServerLevel server
                 && com.cybersicilian.exile_core.skills.FieldMarks.markedAt(server, pos.above(), "sluice"))
             Ditches.refreshRun(server, pos);
-        if (!level.isClientSide() && dir.getAxis().isHorizontal()) level.scheduleTick(pos, this, SETTLE);
+        if (dir.getAxis().isHorizontal()) {
+            if (!level.isClientSide()) level.scheduleTick(pos, this, SETTLE);
+            if (state.getValue(ClayLining.side(dir)) && !ClayLining.bank(neighbour))
+                return state.setValue(ClayLining.side(dir), false);
+        }
         return state;
     }
 

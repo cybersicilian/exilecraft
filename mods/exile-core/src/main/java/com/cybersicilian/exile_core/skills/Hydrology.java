@@ -28,6 +28,29 @@ final class Hydrology {
     private record Run(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> level, BlockPos last, int slot) {}
     private static final Map<ServerPlayer, Run> digging = new WeakHashMap<>();
 
+    /** Use the bank face touching the channel, or the only adjacent channel when aiming from above. */
+    static boolean line(PerkAction c, boolean apply) {
+        if (!c.h.is(net.minecraft.world.item.Items.CLAY_BALL) || !c.edit() || !ClayLining.bank(c.s)) return false;
+        Direction side = null;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            var at = c.b.relative(d);
+            if (!c.l.hasChunkAt(at) || !(c.l.getBlockState(at).getBlock() instanceof DitchBlock)) continue;
+            if (d == c.face) { side = d; break; }
+            if (!c.face.getAxis().isHorizontal() && side != null) return false;
+            side = d;
+        }
+        if (side == null || (c.face.getAxis().isHorizontal() && side != c.face)) return false;
+        var at = c.b.relative(side);
+        var ditch = c.l.getBlockState(at);
+        var bank = side.getOpposite();
+        if (!ClayLining.open(ditch, bank) || !allowed(c.p, at) || Locks.keepsOut(c.l, at, c.p)) return false;
+        if (!apply) return true;
+        if (!c.l.setBlockAndUpdate(at, ClayLining.seal(ditch, bank))) return false;
+        c.h.consume(1, c.p);
+        Cue.done(c.l, at);
+        return true;
+    }
+
     static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Hydrology::placed);
         ServerPerkTicks.add(e -> walk((ServerPlayer)e.getEntity()));

@@ -32,7 +32,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -44,8 +43,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Firemaking — Firebreak</b> ({@code firemaking.firebreak}): smother nearby flames with a shovel.</li>
  *   <li><b>Spelunking — Glow Smear</b> ({@code spelunking.glow_smear}): sneak-use glow lichen on cave rock to smear a
  *       lasting trail mark using one lichen.</li>
- *   <li><b>Hugging — Don't Let Go</b> ({@code hugging.don_t_let_go}): a friend standing safely within 4 blocks catches
- *       you when you fall, cancelling fall damage.</li>
+ *   <li><b>Hugging — Don't Let Go</b> ({@code hugging.don_t_let_go}): two party members take hands.
+ *       A friend on firm ground can pull the other back from a fall.</li>
  *   <li><b>Licking — Acquired Taste</b> ({@code licking.acquired_taste}): sneak-use a mob drop to study its creature
  *       in the Bestiary.</li>
  *   <li><b>Getting Ambushed — Check Corners</b> ({@code getting_ambushed.check_corners}): crouching beside a wall
@@ -105,7 +104,7 @@ public final class OddJobsWaveThreePerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onEntityInteract);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onFall);
+        Handholds.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onTick);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onDamagePost);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onIncoming);
@@ -238,27 +237,6 @@ public final class OddJobsWaveThreePerks {
         // Horse Thief: the real behaviour lives with the law now (#1501).
 
         // Long Rope: the real behaviour lives with the law now (#1501).
-    }
-
-    /** Don't Let Go: a friend standing safely on the ground within 4 blocks catches a falling player. */
-    private static void onFall(LivingFallEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getDistance() < 4.0F || !NicheActs.real(p)) return;
-        boolean selfHas = ExileSkills.has(p, DONT_LET_GO);
-        ServerPlayer catcher = null;
-        for (ServerPlayer friend : p.serverLevel().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(4.0),
-                f -> f != p && f.isAlive() && f.onGround() && !f.isSpectator())) {
-            if (selfHas || ExileSkills.has(friend, DONT_LET_GO)) {
-                catcher = friend;
-                break;
-            }
-        }
-        if (catcher == null) return;
-        e.setCanceled(true);
-        Vec3 pull = catcher.position().subtract(p.position()).scale(0.35);
-        p.setDeltaMovement(pull.x, 0.1, pull.z);
-        p.hurtMarked = true;
-        Cue.burst(p.serverLevel(), p.position().add(0, 1.2, 0), SoundEvents.AMETHYST_BLOCK_CHIME,
-                0.7F, 1.3F, ParticleTypes.HEART, 5);
     }
 
     /** Check Corners (crouch beside wall to glimpse hidden hostiles) and Demolition Derby (fast mount smashes fences/panes). */

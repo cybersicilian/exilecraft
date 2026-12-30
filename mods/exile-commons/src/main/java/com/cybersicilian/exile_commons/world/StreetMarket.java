@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.ShopPrice;
+import com.cybersicilian.exile_core.skills.HoardStock;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -16,6 +17,48 @@ import net.minecraft.world.item.ItemStack;
 /** A resident buys one displayed unit or bargains once for all the goods offered together. */
 public final class StreetMarket {
     private StreetMarket() {}
+
+    /** Price as one lot. Recheck the exact offered terms before transferring plain, unmarked stock. */
+    public static HoardStock.Quote bulk(ServerPlayer seller, SettlementData.Town home, Townsperson resident,
+                                         Mob customer, HoardStock.Quote agreed) {
+        var sample = seller.getMainHandItem();
+        var town = home.settlement;
+        var level = seller.serverLevel();
+        if (!CountingHouse.local() || sample.isEmpty() || !sample.getComponentsPatch().isEmpty() || ShopPrice.marked(sample)
+                || Purse.value(sample) != 0 || Purse.refuses(sample) || !customer.isAlive() || customer.isSleeping()
+                || resident.isChild(town.day) || !customer.hasLineOfSight(seller) || TownShop.shunned(seller)) return null;
+        var good = EconomyData.commodityFor(sample).orElse(null);
+        if (good == null || good.localOrder() || !good.canSupply(town.tier,ProfessionWares.townAct(level,home.center))) return null;
+        long unit = MarketBuyer.travellerPrice(good,RingPrices.levelAt(level,customer.blockPosition()));
+        var lots = seller.getInventory().items.stream()
+                .filter(s -> !s.isEmpty() && ItemStack.isSameItemSameComponents(s,sample)).toList();
+        int available = lots.stream().mapToInt(ItemStack::getCount).sum();
+        var quote = HoardStock.price(available,unit,resident.purse,Purse.balance(seller));
+        if (quote == null) return null;
+        int capacity = quote.count() - TownStock.put(level,home,sample.copyWithCount(quote.count()),true).getCount();
+        quote = HoardStock.price(capacity,unit,resident.purse,Purse.balance(seller));
+        if (agreed == null) return quote;
+        if (!agreed.equals(quote)) return null;
+        var label = sample.getHoverName().copy();
+        int moved = quote.count() - TownStock.put(level,home,sample.copyWithCount(quote.count()),false).getCount();
+        if (moved <= 0) return null;
+        int left = moved;
+        for (var stack : lots) {
+            int n = Math.min(left,stack.getCount());
+            stack.shrink(n);
+            left -= n;
+            if (left == 0) break;
+        }
+        long price = moved * unit;
+        town.market.addStock(good.id(),moved);
+        PriceBook.traded(seller.server,town,good.id(),moved);
+        resident.purse -= price;
+        Purse.add(seller,price);
+        seller.getInventory().setChanged();
+        SettlementData.get(seller.server).setDirty();
+        Cue.say(customer,Component.literal(moved+" × ").append(label).append(" · +"+Purse.format(price)));
+        return new HoardStock.Quote(moved,price);
+    }
 
     public static boolean trade(ServerPlayer seller, SettlementData.Town home, Townsperson resident,
                                 Mob customer, List<ItemStack> stacks) {
@@ -51,7 +94,7 @@ public final class StreetMarket {
             PriceBook.traded(seller.server,town,id,sold.getCount());
         }
         Purse.add(seller,total);
-        Cue.say(customer,Component.literal("+"+total));
+        Cue.say(customer,Component.literal("+"+Purse.format(total)));
         SettlementData.get(seller.server).setDirty();
         return true;
     }

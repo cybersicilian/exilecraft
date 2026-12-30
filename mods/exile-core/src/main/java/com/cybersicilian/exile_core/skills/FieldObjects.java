@@ -90,10 +90,12 @@ final class FieldObjects {
             sound(c.p,SoundEvents.WOOD_HIT,answer.pitch);
             return c.say(answer.message);
         });
-        add("hoarding.sit_on_it", "a store", "Count your hoard.",
-                c -> c.edit() && c.l.getBlockEntity(c.b) instanceof Container, c -> contents(c));
-        add("hoarding.squirrel_away", "soil", "Bury a stack. Return empty-handed to dig it up.",
-                c -> c.edit() && c.s.is(BlockTags.DIRT), c -> cache(c,"soil"));
+        HoardStock.register();
+        add("hoarding.sit_on_it", "a store within two blocks", "Sit on the store and count each kind of item. Crouch to get up.",
+                c -> c.block && HomeChests.accessible(c.p,c.b,false), FieldObjects::contents);
+        add("hoarding.squirrel_away", "soil", "Bury one stack. Return empty-handed to that patch of soil to dig it up.",
+                c -> c.edit() && c.s.is(BlockTags.DIRT) && (c.data.contains("soil") ? atCache(c,"soil") : !c.h.isEmpty()),
+                c -> cache(c,"soil"));
         FreightPerks.actions();
         add("overachiever.gold_star", "an item made at mastery", "Affix a gold star.",
                 c -> marked(c.h,"master") && !marked(c.h,"star")
@@ -151,7 +153,7 @@ final class FieldObjects {
         }
         if(c.h.isEmpty()) return false;
         var box=new CompoundTag(); box.putLong("where",c.b.asLong()); box.putString("world",c.l.dimension().location().toString());
-        box.put("item",c.h.save(c.l.registryAccess())); c.data.put(key,box); c.h.setCount(0);
+        box.put("item",GiftDelivery.stamped(c.l,c.h).save(c.l.registryAccess())); c.data.put(key,box); c.h.setCount(0);
         FieldWays.note(c,"◆"); return true;
     }
     private static boolean bottom(PerkAction c) {
@@ -249,8 +251,11 @@ final class FieldObjects {
         return out;
     }
     static boolean contents(PerkAction c) {
-        var view=items(c);
-        if(view.isEmpty()) return c.say("∅");
+        if (!HomeChests.accessible(c.p,c.b,false) || !(c.l.getBlockEntity(c.b) instanceof Container chest)) return false;
+        if (!Naps.onStore(c)) return false;
+        var view = new ArrayList<ItemStack>();
+        for (int i=0; i<HomeChests.size(chest); i++) if (!chest.getItem(i).isEmpty()) view.add(chest.getItem(i));
+        if (view.isEmpty()) return c.say("∅");
         Map<String,Integer> counts=new TreeMap<>();
         for(var stack:view) counts.merge(label(stack),stack.getCount(),Integer::sum);
         Cue.read(c.p,counts.entrySet().stream().map(e->Component.literal(e.getKey()+" × "+e.getValue())).toList());

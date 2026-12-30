@@ -229,6 +229,16 @@ final class TownActions implements FieldSociety.Town {
                 && Fences.fenceIn(p.serverLevel(),town.settlement.id).filter(m.getUUID()::equals).isPresent();
     }
 
+    @Override public com.cybersicilian.exile_core.skills.HoardStock.Quote bulk(ServerPlayer p, Mob customer,
+            com.cybersicilian.exile_core.skills.HoardStock.Quote agreed) {
+        var town = here(p);
+        if (town == null || !(customer instanceof TownspersonEntity resident) || resident.isBaby()
+                || resident.getTradingPlayer() != null || p.level() != customer.level() || !p.hasLineOfSight(customer)
+                || p.distanceToSqr(customer) > 36) return null;
+        var person = town.settlement.person(resident.getUUID()).orElse(null);
+        return person == null ? null : StreetMarket.bulk(p,town,person,resident,agreed);
+    }
+
     @Override public boolean deal(ServerPlayer p,Mob m,String kind) {
         var town=here(p); var t=person(p,m);
         if(town==null || t==null) return false;

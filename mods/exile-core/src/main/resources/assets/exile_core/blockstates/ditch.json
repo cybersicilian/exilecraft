@@ -1,10 +1,55 @@
 {
-  "variants": {
-    "wet=false": {
-      "model": "exile_core:block/ditch"
+  "multipart": [
+    {
+      "when": {
+        "wet": "false"
+      },
+      "apply": {
+        "model": "exile_core:block/ditch"
+      }
     },
-    "wet=true": {
-      "model": "exile_core:block/ditch_wet"
+    {
+      "when": {
+        "wet": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/ditch_wet"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/ditch_lining"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/ditch_lining",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/ditch_lining",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/ditch_lining",
+        "y": 270
+      }
     }
-  }
+  ]
 }

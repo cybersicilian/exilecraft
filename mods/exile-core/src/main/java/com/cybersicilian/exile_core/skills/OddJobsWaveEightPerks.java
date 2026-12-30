@@ -48,7 +48,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Intimidation (3)</b>: {@code good_cop}, {@code leave_town}, {@code bogeyman}</li>
  *   <li><b>Logistics (5)</b>: {@code sealed}, {@code consolidate}, {@code milk_run}, {@code cross_dock}, {@code just_in_time}</li>
  *   <li><b>Masonry (3)</b>: {@code seam_read}, {@code mortar}, {@code living_rock}</li>
- *   <li><b>Middle Management (5)</b>: {@code pep_rally}, {@code team_building}, {@code casual_friday}, {@code restructuring}, {@code hostile_takeover}</li>
+ *   <li><b>Middle Management (2)</b>: {@code team_building}, {@code casual_friday}</li>
  *   <li><b>Musicianship (3)</b>: {@code serenade}, {@code encore}, {@code town_song}</li>
  *   <li><b>Napping (3)</b>: {@code sleep_talk}, {@code early_bird}, {@code dream_walk}</li>
  *   <li><b>Pest Control (3)</b>: {@code smoke_out}, {@code fumigate}, {@code squeaky_clean}</li>
@@ -80,11 +80,8 @@ public final class OddJobsWaveEightPerks {
             MORTAR = "masonry.mortar",
             LIVING_ROCK = "masonry.living_rock";
     // Middle Management
-    public static final String PEP_RALLY = "middle_management.pep_rally",
-            TEAM_BUILDING = "middle_management.team_building",
-            CASUAL_FRIDAY = "middle_management.casual_friday",
-            RESTRUCTURING = "middle_management.restructuring",
-            HOSTILE_TAKEOVER = "middle_management.hostile_takeover";
+    public static final String TEAM_BUILDING = "middle_management.team_building",
+            CASUAL_FRIDAY = "middle_management.casual_friday";
     // Musicianship
     public static final String SERENADE = "musicianship.serenade",
             ENCORE = "musicianship.encore",
@@ -235,7 +232,7 @@ public final class OddJobsWaveEightPerks {
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
             // Bogeyman: the real behaviour lives with the law now (#1501).
 
-            // Middle Management: Team Building, Casual Friday, Restructuring, Hostile Takeover
+            // Middle Management: Team Building and Casual Friday. Talks and the Crew panel handle the other three.
             if (ExileSkills.has(p, TEAM_BUILDING)) {
                 v.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 0));
                 ExileXp.awardFirst(p, Skill.named("middle_management"), 4.0, "team_building");
@@ -248,14 +245,6 @@ public final class OddJobsWaveEightPerks {
                     ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "casual_friday:" + week);
                 }
             }
-            if (ExileSkills.has(p, RESTRUCTURING)) {
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "restructuring");
-            }
-            if (ExileSkills.has(p, HOSTILE_TAKEOVER)) {
-                v.getNavigation().moveTo(p, 1.05);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 7.0, "hostile_takeover");
-            }
         }
     }
 
@@ -264,21 +253,6 @@ public final class OddJobsWaveEightPerks {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
-
-        // Middle Management: Pep Rally — crouch-use empty hand to lift nearby workers' mood
-        if (p.isSecondaryUseActive() && held.isEmpty() && ExileSkills.has(p, PEP_RALLY)) {
-            int rallied = 0;
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0));
-                v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
-                rallied++;
-            }
-            if (rallied > 0) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 4.0, "pep_rally:" + (level.getDayTime() / 24000L));
-            }
-            return;
-        }
 
         // Musicianship: Serenade, Encore, Town Song when playing an instrument
         if (isInstrument(held)) {

@@ -172,6 +172,7 @@ final class PerkAction {
             }
             var hats = HatTricks.options(c,rows,ids);
             RescueLine.options(c,rows,ids);
+            HoardStock.options(c,rows,ids);
             GiftHorse.options(c,rows,ids);
             SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
@@ -205,6 +206,11 @@ final class PerkAction {
         }
         if (id.startsWith(RescueLine.PREFIX)) {
             if (!RescueLine.pick(c.p,id)) Cue.no(p);
+            else p.swing(InteractionHand.MAIN_HAND,true);
+            return;
+        }
+        if (id.startsWith(HoardStock.LOT)) {
+            if (!HoardStock.sell(c,id)) Cue.no(p);
             else p.swing(InteractionHand.MAIN_HAND,true);
             return;
         }

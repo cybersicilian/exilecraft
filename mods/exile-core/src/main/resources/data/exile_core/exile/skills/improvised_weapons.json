@@ -89,7 +89,7 @@
           "text": "a tool's charged swing knocks the foe's held item away",
           "level": 65,
           "needs": "a tool",
-          "how": "Charge a swing with a tool to knock the foe's held item away."
+          "how": "Land a charged tool blow on a foe to knock away one held stack. A shielded or missed blow leaves it in hand."
         },
         {
           "id": "tavern_legend",

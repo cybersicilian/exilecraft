@@ -41,13 +41,29 @@ public final class Naps {
 
     static boolean sit(PerkAction c) {
         if (!wall(c.p) || !allowed(c.p,c.p.blockPosition())) return false;
+        return mount(c,c.p.position(),true);
+    }
+
+    static boolean onStore(PerkAction c) {
+        if (c.p.isPassenger() || c.p.isSleeping() || c.p.isSpectator() || c.p.isFallFlying()) return false;
+        var shape=c.s.getCollisionShape(c.l,c.b);
+        if (shape.isEmpty()) return false;
+        double y=shape.max(Direction.Axis.Y);
+        var top=c.b.getBottomCenter().add(0,y,0);
+        if (y<=0 || !top.closerThan(c.p.position(),2.25)
+                || !c.l.noCollision(c.p,c.p.getBoundingBox().move(top.subtract(c.p.position())).deflate(.02))) return false;
+        return mount(c,top,false);
+    }
+
+    private static boolean mount(PerkAction c, net.minecraft.world.phys.Vec3 at, boolean rest) {
         var seat = EntityType.INTERACTION.create(c.l);
         if (seat == null) return false;
         var tag = seat.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         tag.putFloat("width",.01f);
         tag.putFloat("height",.32f);
         seat.load(tag);
-        seat.setPos(c.p.position());
+        seat.setPos(at);
+        if (!rest) seat.getPersistentData().putLong("exile_hoard_seat",c.b.asLong());
         seat.getPersistentData().putLong(SEAT,c.now+200);
         if (!c.l.addFreshEntity(seat)) return false;
         if (!c.p.startRiding(seat,true)) {
@@ -61,9 +77,14 @@ public final class Naps {
         if (!(e.getEntity() instanceof Interaction seat) || !(seat.level() instanceof ServerLevel level)
                 || !seat.getPersistentData().contains(SEAT)) return;
         if (seat.getFirstPassenger() instanceof ServerPlayer p && p.isAlive() && p.hurtTime==0) {
-            if (level.getGameTime()<seat.getPersistentData().getLong(SEAT)) return;
-            Stamina.refill(p);
-            Cue.done(level,p.blockPosition());
+            var data=seat.getPersistentData();
+            boolean store=data.contains("exile_hoard_seat");
+            if (level.getGameTime()<data.getLong(SEAT) && (!store ||
+                    level.getBlockEntity(BlockPos.of(data.getLong("exile_hoard_seat"))) instanceof net.minecraft.world.Container)) return;
+            if (!store) {
+                Stamina.refill(p);
+                Cue.done(level,p.blockPosition());
+            }
         }
         seat.ejectPassengers();
         seat.discard();

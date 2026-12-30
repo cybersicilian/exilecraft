@@ -2199,24 +2199,24 @@
   "how": "Alt + Use · Sit where you stand on a train or ship. Crouch to dismount. From a seat, change to a passing cart or party boat."
  },
  "hoarding.bulk_lot": {
-  "needs": "",
-  "how": "Sell a pile of a thousand of one thing to a merchant as one lot."
+  "needs": "a resident, matching goods and town storage",
+  "how": "Hold a plain sample, face a town buyer and use Alt + Use. Check the count and bead payment before selling."
  },
  "hoarding.guard_dog": {
-  "needs": "a tamed animal",
-  "how": "Leave a tamed animal sitting by a container in your home; when someone takes from it, it gets up and bites them."
+  "needs": "an empty hand and a sitting guard pet beside a bed at home",
+  "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within eight blocks."
  },
  "hoarding.hoard_glare": {
-  "needs": "",
-  "how": "Works by itself: hostiles that see your hoard go for it."
+  "needs": "a chest with 16 loose gem beads",
+  "how": "Alt + Use · Draw up to six nearby monsters to the chest for ten seconds."
  },
  "hoarding.jealous": {
   "needs": "",
-  "how": "Works by itself: when anyone takes from a container in your home, you are told who and what."
+  "how": "When a visitor closes storage, see what they took. Your home saves the latest 16 reports while you sleep."
  },
  "hoarding.just_in_case": {
-  "needs": "",
-  "how": "Once a day, pull one item you've stockpiled at home out of your bag."
+  "needs": "an item at home or an empty hand",
+  "how": "Alt + Use · Set aside one item at home. Retrieve it anywhere once a day."
  },
  "hosting.dinner_party": {
   "needs": "",
@@ -2243,8 +2243,8 @@
   "how": "Hug a foe and hold it for two seconds."
  },
  "hugging.don_t_let_go": {
-  "needs": "a friend's hand",
-  "how": "Hold a friend's hand; if one of you falls, the other catches them."
+  "needs": "a party member and two empty main hands",
+  "how": "Crouch and use an empty hand on each other within 10 seconds. Stay within four blocks. A friend on firm ground can catch one fall. Repeat the gesture or hold an item to release."
  },
  "hugging.long_embrace": {
   "needs": "a friend",
@@ -2424,7 +2424,7 @@
  },
  "improvised_weapons.haymaker": {
   "needs": "a tool",
-  "how": "Charge a swing with a tool to knock the foe's held item away."
+  "how": "Land a charged tool blow on a foe to knock away one held stack. A shielded or missed blow leaves it in hand."
  },
  "improvised_weapons.pan_block": {
   "needs": "a pan or pot",
@@ -2863,16 +2863,16 @@
   "how": "Once per player per week, sneak-use a villager with your main hand. The villager gains Regeneration I for 20 seconds."
  },
  "middle_management.hostile_takeover": {
-  "needs": "",
-  "how": "Hire a worker away from another town without its grudge."
+  "needs": "a station employee in a town you belong to",
+  "how": "Ask your employee to hire a worker you know from another town for a day. Available workers cost the full displayed wage and keep their home and standing."
  },
  "middle_management.pep_rally": {
-  "needs": "",
-  "how": "Give a speech to lift every worker's mood in earshot."
+  "needs": "a worker with colleagues in earshot",
+  "how": "Talk to a worker and choose Give a Pep Talk. Workers within sight and 16 blocks gain morale once a day."
  },
  "middle_management.restructuring": {
-  "needs": "a worker",
-  "how": "Move a worker to another station without them quitting."
+  "needs": "a nearby worker at your station",
+  "how": "Open Setup on the destination machine. In Crew choose Move beside your worker to keep their paid shift and any missed pay."
  },
  "middle_management.team_building": {
   "needs": "a villager",
@@ -5441,8 +5441,8 @@
   "how": "Walk with a stick in hand; it dips over water hidden under the ground."
  },
  "hydrology.puddle_clay": {
-  "needs": "clay",
-  "how": "Alt + Use · Line a water channel bank."
+  "needs": "a clay ball and a bank beside a dug ditch",
+  "how": "Alt + Use · Pack one side of the ditch. Water still runs along it and seeps through the open banks."
  },
  "lich.speak_with_the_dead": {
   "needs": "",
@@ -6317,12 +6317,12 @@
   "how": "Alt + Use · Tell the driver a story within two minutes. Choose one adjoining town. Only border tolls apply."
  },
  "hoarding.sit_on_it": {
-  "needs": "a store",
-  "how": "Alt + Use · Count your hoard."
+  "needs": "a store within two blocks",
+  "how": "Alt + Use · Sit on the store and count each kind of item. Crouch to get up."
  },
  "hoarding.squirrel_away": {
   "needs": "soil",
-  "how": "Alt + Use · Bury a stack. Return empty-handed to dig it up."
+  "how": "Alt + Use · Bury one stack. Return empty-handed to that patch of soil to dig it up."
  },
  "hugging.group_hug": {
   "needs": "two friends",
