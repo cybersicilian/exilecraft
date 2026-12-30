@@ -1868,6 +1868,15 @@ def mod_name(ns: str) -> str:
 LEDGER_MODS: dict[str, str] = {}
 
 
+def guide_ledger_rows(entries, family, wanted):
+    """Resolve direct guide links covered by a wildcard, preserving explicit rows and cuts."""
+    for entry in entries:
+        key = entry.get("id")
+        if key in wanted and entry.get("change") == "keep":
+            yield {"item": key, "_family": family,
+                   **{k: str(entry[k]) for k in ("act", "skill", "level", "station", "change") if k in entry}}
+
+
 def read_ledger():
     """The progression ledger: docs/progression/ledger/<family>.csv (schema in docs/progression/README.md).
 
@@ -1891,8 +1900,24 @@ def read_ledger():
     expanded: dict[str, list[str]] = defaultdict(list)
     pdir = LEDGER_ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/progression"
     if pdir.is_dir():
-        for f in pdir.glob("*.json"):
-            expanded[f.stem] = [e["id"] for e in (jload(f) or {}).get("entries", []) if e.get("id")]
+        wanted = {rid for guide in (HERE / "player").glob("*.md")
+                  for rid in re.findall(r"\[\[([a-z0-9_.-]+:[a-z0-9_./-]+)(?=\||\]\])", guide.read_text(encoding="utf-8"))}
+        wanted.difference_update((r.get("item") or "").strip() for r in rows)
+        for f in sorted(pdir.glob("*.json")):
+            entries = (jload(f) or {}).get("entries", [])
+            expanded[f.stem] = [e["id"] for e in entries if e.get("id")]
+            for row in guide_ledger_rows(entries, f.stem, wanted):
+                rows.append(row)
+                ns, item = row["item"].split(":")
+                lang = pdir.parents[3] / "resourcepacks/one_name/assets" / ns / "lang/en_us.json"
+                if lang.is_file():
+                    names = jload(lang) or {}
+                    for prefix in ("item", "block"):
+                        token = f"{prefix}.{ns}.{item}"
+                        if token in names:
+                            W.lang[token] = names[token]
+                            if row["item"] in W.by_id:
+                                W.item_page(row["item"])["t"] = names[token]
     # mod names from catch-all rows ("cataclysm:*", "Cataclysm (anything not listed below)")
     for r in rows:
         it, nm = (r.get("item") or "").strip(), (r.get("name") or "").strip()

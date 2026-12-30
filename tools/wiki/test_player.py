@@ -10,6 +10,14 @@ from views import Site
 
 
 class PlayerWikiTests(unittest.TestCase):
+    def test_guide_references_keep_only_named_survivors(self):
+        items = [{"id": "q:crate", "change": "keep", "act": 1, "station": "create:mechanical_press"},
+                 {"id": "q:replaced", "change": "merge"}, {"id": "q:unused", "change": "keep"},
+                 {"id": "q:hidden", "change": "hide"}, {"id": "q:removed", "change": "cut"}]
+        rows = build.guide_ledger_rows(items, "q", {"q:crate", "q:replaced", "q:hidden", "q:removed"})
+        self.assertEqual(list(rows), [{"item": "q:crate", "_family": "q", "act": "1",
+                                       "change": "keep", "station": "create:mechanical_press"}])
+
     def test_editorial_notes_stay_out_of_requirements(self):
         for suffix in (" (Ian, 28 Nov 2026)", " (Ian, 2026-11-28)", " (#1234)"):
             self.assertEqual(gameplay_text("Steel anvil" + suffix), "Steel anvil")
