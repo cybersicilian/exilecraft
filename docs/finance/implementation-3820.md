@@ -88,7 +88,7 @@ This table records implemented controls and the strongest local evidence. The pa
 
 | Instrument | Graphical Actions and Settlement | Economic Motive and Evidence |
 | --- | --- | --- |
-| Common / preferred shares | Found Charter, Stocks class picker, chart, priced depth by desk, directed or consolidated orders, cancel, vote and dividend | Households protect dependents. Staff favour employers, conservative holders can seek preferred dividends. D, F and H cover ownership, fills, dividend priority and distressed sale. |
+| Common / preferred shares | Found Charter, Stocks class picker, chart, priced depth by desk, directed or consolidated orders, cancel, vote, dividend and net Returns | Households protect dependents. Staff favour employers, conservative holders can seek preferred dividends. D, F and H cover ownership, fills, dividend priority and distressed sale. |
 | Investment / index funds | Found Charter and trade fund shares, switch to managed account to rebalance | Profitable targets for active funds, a basket for trackers. Index can lend against demand. I and F cover lending and positions. |
 | Calls and puts | Write, price, set whole premium, expiry, take, close or exercise. Review writer cover and holder payoff. | Covered writer versus an optimistic fund, secured put versus a worried holder. I exercises both. D checks account separation, F covers lapse. |
 | Futures | Buy Goods, offer or take, add margin, automatic delivery or closeout, Deliver Goods | Trader locks local surplus. A manufacturer buys cover for shortage or storm. A shop can hedge a lean crop. I checks existing stock, F checks margin and recall. |
@@ -181,6 +181,11 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 - A local application needs eligible capital and no willing incumbent. Two residents with a shared purpose can subscribe. The lead pays seventeen for two shares and the fee. The partner subscribes eight on the existing book for one share. Both need the household risk budget. Neither spends it a second time. A rejected loan on the trial book cancels the whole proposal before any cash changes hands.
 - A merchant and spouse need reciprocal ties. A guild requires two respected workers of one craft. The Order of the Last Penny requires a recorded place of worship and two clerics in good standing. No new town room is inferred. A private bank can lend to public or commercial borrowers. A guild mutual lends privately. An order lends to treasuries. These lending rules also apply to distant applications.
 - CheckAssociations compares identical demands with and without hungry partners, existing willing banks, reciprocal marriage, serviceable issuer and shrine. It verifies 2:1 votes by title, protected balances, actual underwriting, two beads of realised interest, inheritance, reload and census. Prefix the combined Worker probe with CheckAssociations --export stdout for all three filings. No participant identity or relationship is exported. Paired game still needs demographic reach, GUI and migration checks.
+
+### Private Share Returns
+
+- Open Portfolio → Returns → Details for each common or preferred holding, including closed positions. Check signed cash change and percentage of gross outlay against purchases, founding fees, net sales and dividends. Open positions use the most recent local trade up to two days old. Display executable bid coverage separately, using only free units, actual desk priority and commissions up to a crossing self-order. Quotes can move. Contract premiums and loan costs stay separate. Corporate issuance is financing.
+- CheckPerformance round-trips the private statement and save, including a partial sale, a dividend, a stale print, a migrated book without basis, an heir and a final sale. Confirm private records stay off the public tape. Verify 1–4 for main tabs, bracket keys for adjacent classes, tab focus, narrated actions and controller access in paired play. Keyboard shortcuts do not sign a ticket.
 
 ### Follow-Ups
 

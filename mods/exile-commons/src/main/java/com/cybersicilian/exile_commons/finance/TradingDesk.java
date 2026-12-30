@@ -62,7 +62,7 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns) {
         public String encode() {
             String json=JSON.toJson(this);
             require(json.length()<=230_000,"Statement too large. Read the paged register.");
@@ -73,9 +73,10 @@ public final class TradingDesk {
     static void flow(Exchange b,String who,long cost,long sale,long dividend,long premium) {
         if(who.startsWith("p") || who.startsWith("f")) b.flows.merge(who,new Flows(cost,sale,dividend,premium),Flows::plus);
     }
-    static void stock(Exchange b,String buyer,String seller,long value) {
-        flow(b,buyer,value,0,0,0);
-        flow(b,seller,0,value,0,0);
+    static void stock(Exchange b,String asset,String buyer,String seller,long units,long value) {
+        b.performance.exchange(b,asset,buyer,seller,units,value,0);
+        if(!buyer.equals("f"+asset.substring(1))) flow(b,buyer,value,0,0,0);
+        if(!seller.equals("f"+asset.substring(1))) flow(b,seller,0,value,0,0);
     }
     private static Claim claim(Exchange b,Contracts.Deal d,String who) {
         boolean writer=d.writer().equals(who);
@@ -124,7 +125,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,Gazette.reports(b),receiving);
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,Gazette.reports(b),receiving,b.performance.statement(b,who,stocks));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */

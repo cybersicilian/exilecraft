@@ -56,6 +56,7 @@ public final class Exchange {
         rows.addFirst("Day "+day+" · "+note);
         if(rows.size()>16) rows.removeLast();
     }
+    final Performance performance=new Performance();
     Map<String,TradingDesk.Flows> flows=new TreeMap<>();
     List<Print> tape = new ArrayList<>();
     public Map<String,String> heirs = new TreeMap<>();
@@ -89,6 +90,7 @@ public final class Exchange {
         x.firms=new TreeMap<>(x.firms);
         x.statements=new TreeMap<>(x.statements);
         x.flows=new TreeMap<>(x.flows);
+        x.performance.restore();
         x.orders=new TreeMap<>(x.orders);
         x.deals=new TreeMap<>(x.deals);
         x.counters=new TreeMap<>(x.counters);
@@ -248,7 +250,9 @@ public final class Exchange {
         change(f.key(),"p"+f.id,4);
         send(f.key(),who,"c"+f.id,2);
         pay(who,f.key(),multiplyExact(2,price));
-        TradingDesk.stock(this,who,f.key(),multiplyExact(2,price));
+        long cost=addExact(multiplyExact(2,price),1);
+        TradingDesk.flow(this,who,cost,0,0,0);
+        performance.record(this,who,"c"+f.id,2,cost,0,0);
         print("c"+f.id,price,2,true);
         order(f.key(),"c"+f.id,false,8,price,counter);
         order(f.key(),"p"+f.id,false,4,addExact(price,1),counter);
@@ -292,7 +296,8 @@ public final class Exchange {
             entry(buyer,"Bought "+fill);
             entry(seller,"Sold "+fill+" · fee "+fee);
             TradingDesk.flow(this,buyer,multiplyExact(size,m.price),0,0,0);
-            TradingDesk.flow(this,seller,0,multiplyExact(size,m.price)-fee,0,0);
+            if(!seller.equals(f.key())) TradingDesk.flow(this,seller,0,multiplyExact(size,m.price)-fee,0,0);
+            performance.exchange(this,asset,buyer,seller,size,multiplyExact(size,m.price),fee);
             print(asset,m.price,size,seller.equals(f.key()));
             orders.remove(m.id);
             if(size<m.units) orders.put(m.id,new Order(m.id,m.who,asset,m.bid,m.price,m.units-size,m.day,m.venue));
@@ -345,6 +350,7 @@ public final class Exchange {
                 pay(f.key(),e.getKey(),amount);
                 entry(e.getKey(),key+" dividends +"+amount);
                 TradingDesk.flow(this,e.getKey(),0,0,amount,0);
+                performance.record(this,e.getKey(),key,0,0,0,amount);
                 Contracts.income(this,e.getKey(),amount);
                 available-=amount; f.paid+=amount;
             }
@@ -369,6 +375,7 @@ public final class Exchange {
         statements.remove(dead);
         remittances.revoke(dead);
         estates.inherit(dead,heir);
+        performance.retire(dead);
         flows.remove(dead); // the heir receives title, not the deceased’s trade history
         orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day,o.venue):o);
         resale.keySet().removeIf(i->deals.get(i).holder().equals(dead));

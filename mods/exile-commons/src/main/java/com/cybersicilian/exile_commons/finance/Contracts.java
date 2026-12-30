@@ -168,8 +168,8 @@ final class Contracts {
                     default -> throw new IllegalArgumentException("Settles at maturity");
                 }
                 BranchRecord.record(b,d,EXERCISED);
-                if(d.kind==Kind.CALL) TradingDesk.stock(b,who,d.writer,d.face());
-                if(d.kind==Kind.PUT) TradingDesk.stock(b,d.writer,who,d.face());
+                if(d.kind==Kind.CALL) TradingDesk.stock(b,d.asset,who,d.writer,d.units,d.face());
+                if(d.kind==Kind.PUT) TradingDesk.stock(b,d.asset,d.writer,who,d.units,d.face());
                 b.release(escrow,who); remove(b,d);
             }
             case "return" -> {

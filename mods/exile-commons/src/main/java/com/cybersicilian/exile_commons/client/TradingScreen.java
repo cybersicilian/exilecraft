@@ -106,6 +106,23 @@ public final class TradingScreen extends Screen {
         if(values.length==0) preview(f.instruction(values));
         else { sheet=Sheet.TICKET; rebuildWidgets(); }
     }
+    @Override public boolean keyPressed(int key,int scan,int modifiers) {
+        if(sheet==Sheet.MAIN && !waiting && modifiers==0) {
+            int first=org.lwjgl.glfw.GLFW.GLFW_KEY_1;
+            if(key>=first && key<first+Tab.values().length) {
+                tab=Tab.values()[key-first]; category=0; message=""; show(Sheet.MAIN); return true;
+            }
+            if(tab==Tab.Stocks || tab==Tab.Options) {
+                if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_BRACKET) {
+                    choose(floorMod(selection-1,state.stocks().size())); return true;
+                }
+                if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_BRACKET) {
+                    choose((selection+1)%state.stocks().size()); return true;
+                }
+            }
+        }
+        return super.keyPressed(key,scan,modifiers);
+    }
     private void choose(int index) { selection=index; show(Sheet.MAIN); }
     private void focus(int i) {
         if(i>=0 && i<buttons.size() && buttons.get(i).active) setFocused(buttons.get(i));
@@ -182,16 +199,16 @@ public final class TradingScreen extends Screen {
         int col=w/4;
         for(var t:Tab.values()) {
             int x=t.ordinal()*col;
-            button(x,21,col-2,t.name(),()->{ tab=t; category=0; message=""; show(Sheet.MAIN); }).active=!waiting && t!=tab;
+            button(x,21,col-2,t.name(),t.name()+" · "+(t.ordinal()+1),()->{ tab=t; category=0; message=""; show(Sheet.MAIN); }).active=!waiting && t!=tab;
             if(t==tab) paint.add(()->canvas.fill(left+x,top+39,left+x+col-2,top+41,RED_INK));
         }
         line(2,45,w-4,"Vault "+state.vault()+" · Ledger "+state.ledger()+" · "+account(),INK);
         switch(tab) {
             case Stocks,Options -> {
-                button(0,57,22,"‹","Previous Security",()->choose(floorMod(selection-1,state.stocks().size())));
+                button(0,57,22,"‹","Previous Security · [",()->choose(floorMod(selection-1,state.stocks().size())));
                 button(24,57,w-48,stock().name()+" · "+stock().asset()+
                     (stock().asset().startsWith("p")?" Preferred":" Common"),()->show(Sheet.PICK));
-                button(w-22,57,22,"›","Next Security",()->choose((selection+1)%state.stocks().size()));
+                button(w-22,57,22,"›","Next Security · ]",()->choose((selection+1)%state.stocks().size()));
                 if(tab==Tab.Stocks) stocks(); else chain();
             }
             case Contracts -> contracts();
@@ -294,7 +311,7 @@ public final class TradingScreen extends Screen {
         }).map(this::row).toList(),100,"No matching contracts at this branch.");
     }
     private void portfolio() {
-        categories("Positions","Orders","Risk","Receipts","News");
+        categories("Positions","Orders","Risk","Receipts","News","Returns");
         var f=state.flows();
         line(1,81,w-2,"Paid "+f.purchases()+" · sold "+f.sales()+" · dividends +"+f.dividends()+" · option net "+f.premiums(),INK);
         List<Row> rows=new ArrayList<>();
@@ -302,7 +319,8 @@ public final class TradingScreen extends Screen {
             for(int i=0;i<state.stocks().size();i++) {
                 var s=state.stocks().get(i);
                 int index=i;
-                if(s.owned()>0) rows.add(new Row(s.asset()+" · "+s.owned()+" held / "+s.free()+" free · "+price(s),"Trade",()->{
+                if(s.owned()>0) rows.add(new Row(s.asset()+" · "+s.owned()+
+                    (s.asset().substring(1).equals(""+state.account())?" unissued / ":" held / ")+s.free()+" free · "+price(s),"Trade",()->{
                     tab=Tab.Stocks; choose(index);
                 }));
             }
@@ -319,6 +337,10 @@ public final class TradingScreen extends Screen {
             }));
             state.claims().stream().filter(d->d.writer() || d.holder()).sorted(Comparator.comparingLong(Claim::margin).reversed())
                 .map(this::row).forEach(rows::add);
+        } else if(category==5) {
+            for(var result:state.returns()) rows.add(new Row(result.row(),"Details",()->{
+                returnTo=Sheet.MAIN; message=result.details(); sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
+            }));
         } else for(String entry:category==4?state.reports():state.history()) rows.add(new Row(entry,"Read",()->{
             returnTo=Sheet.MAIN; message=entry; sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
         }));
@@ -326,6 +348,7 @@ public final class TradingScreen extends Screen {
             case 0 -> "Positions and Obligations";
             case 1 -> "Open Orders and Offers";
             case 2 -> "! Margin Needed · Exposure by Maturity";
+            case 5 -> "Share Returns · Net of Trading Fees";
             case 4 -> "Branch News · Local Reports and Couriers";
             default -> "Latest Receipts · This Account";
         },rows,96,"No entries for this account.");
@@ -406,7 +429,7 @@ public final class TradingScreen extends Screen {
         }
         if(sign) button(0,h-23,w,"Sign This Receipt",message+" · Sign This Receipt",()->send("sign "+receipt))
             .active=!waiting && reviewPage+1==pages;
-        else button(0,h-23,w,"Refresh Account",()->send("view 0"));
+        else button(0,h-23,w,"Refresh Account",()->send("view "+state.account()));
     }
     @Override public void render(GuiGraphics g,int x,int y,float partial) {
         canvas=g;
