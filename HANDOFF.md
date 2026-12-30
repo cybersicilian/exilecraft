@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 21:20 MST, by codex-mcp-client: Manufacturing #3827 passed 424 specialist trials after 135a9a752b fixed tied dawn forecasts and 4e039937fd raised two input limits. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 21:36 MST, by codex-mcp-client: #3838 .10 intake checked 117 chats and 47 receipts. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). From main use ~/Documents/Codex/2026-12-27/so/work/night10/audit.py. Reconcile drift before pinning. #3751 h-719bde client and h-1e6357 server own the .9 trials. No duplicate runs or default cuts.
 
 **2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
 
@@ -158,6 +160,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
+- Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Link the bathhouse demonstration to a registered item and check both profiles.
 - Blocked, M, #3833 — In a paired build after .9, follow one draft through a paid citizen build and room survey.
 - Blocked, M, #3828 — In that build, follow one workshop shortage from an Export Post through a seasonal ruling.
@@ -312,6 +315,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
 - [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Restore the bathhouse tutorial link in both profiles.
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Confirm drafts, permissions, loaded citizen work, shared stock, reload and away growth. Start with StampGameTest.
 - [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify Export Post sales, Trade, survey desks and one recorded ruling. See [Three Scales of Play](docs/plans/three-scales.md).
@@ -520,11 +524,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 21:36 MST** · codex-mcp-client · `h-98e4c5` — #3838 .10 intake checked 117 chats and 47 receipts. **Next:** Verify late sources, #3751 trials and #3774 retests before pinning. **Issues:** opened #3838.
 - **2026-12-29 21:20 MST** · codex-mcp-client · `h-eeb7aa` — Manufacturing #3827 passed 424 specialist trials after 135a9a752b fixed tied dawn forecasts and 4e039937fd raised two input limits. **Next:** On the next combined pack verify package contents, both GameTest suites and settlement trades through dawn and reload.
 - **2026-12-29 21:10 MST** · codex-mcp-client · `h-c631a8` — #3709 Compared three private state layouts on the 34-hook .9 replay. **Next:** After #3750 clearance verify loader, note placement, Hollow Knock, joins, FPS, frame time tails and actual process memory.
-- **2026-12-29 20:48 MST** · me · `h-866d3a` — #3811 Sorting and restocking credit nearby witnesses using the existing shared-work rule. **Next:** Run #3811 combined Survival checks on the current build: alternate transports, negative cases, old saves, multiplayer, train calls, ore, precision, vacuum, Cannon and ending; .9 predates this fix.
-- **2026-12-29 20:46 MST** · codex-mcp-client · `h-f3356c` — #3709 Keep isAir for the NeoForge outer reader. **Next:** Leave full traits and lighting off on those releases.
-- **2026-12-29 20:33 MST** · codex-mcp-client · `h-aa538b` — Manufacturing #3827 passed all 15 source rows through 6ea9c7a0e5. **Next:** Check the next combined package, both GameTest suites and settlement stock through dawn and reload on #3827.
 <!-- /composite:deltas -->
 
 ## Updating this document
