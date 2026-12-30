@@ -1206,6 +1206,77 @@ tabs, world generation, particles, spawns, server joins, startup, GC, frame time
 and physical footprint on the release JDK. These checks establish neither FPS nor
 whole-process memory savings.
 
+### Mixed Registry Suppliers
+
+Private #3709 trial against the .9 client. Keep the existing option and
+this extension off by default. The patch shares a supplier class across
+up to 96 local callbacks with different result types. Registration still
+happens in order. Each switch arm calls the original private static body
+with its original return descriptor. Only the shared supplier uses the
+erased Object result, so linking the factory need not resolve each result
+type. No game object is cached and no render hook is added.
+
+The scan checked 193,578 class entries across all 435 root archives and
+384 nested occurrences. It inspected 82,578 lambda sites in static
+initializers. Eligible additions require a top-level archive, matching
+mod ID and version in both launch logs, a non-interface owner outside the
+existing list and at least eight matching sites. They use literal names,
+capture-free local lambdas and the exact NeoForge register overload on
+DeferredRegister, Items or Blocks. Source line markers stay in place.
+The scan excludes interface owners, including 12 callbacks on NeoVitae's
+SentientEntityEffect. Those registrations stay unchanged.
+
+The patch covers **2,548 more sites** in 111 classes across 52 mods.
+Of those, 51 classes mix return types. The new groups use 117 supplier classes.
+Compare all arms on the same 19,242 sites including the 16,694 already
+eligible for the published option.
+
+| .9 Replay, Compact / Standard | Published Off | Published On | With Private Extension |
+|---|---:|---:|---:|
+| Supplier classes | 19,242 | 2,800 | 369 |
+| Metaspace growth after calls, MiB | 34.51 | 11.30 | 7.92 |
+| Heap growth after GC, MiB | 11.59 | 3.03 / 3.36 | 3.86 |
+| Linking thread allocation, MiB | 146.63 | 23.81 | 4.86 |
+| Link CPU, ms | 673 / 563 | 187 / 122 | 74 / 80 |
+| First calls CPU, ms | 34.36 / 26.68 | 27.89 / 23.68 | 22.41 / 23.55 |
+| Passes 3–32 median CPU, ms | 3.72 / 3.16 | 3.03 / 2.70 | 2.60 / 3.07 |
+
+**Test the published option first.** Adding the private extension
+avoided 2,431 generated classes, 3.38 MiB of Metaspace growth and
+18.95 MiB of allocation over the published option. Post-GC heap growth
+was 0.49–0.83 MiB higher. The 19,242 suppliers themselves occupied
+307,872 shallow bytes in every arm. Repeat CPU moved in opposite
+directions. These figures cannot establish FPS or process savings.
+
+A separate loader probe used the 386 distinct result names of the
+additional sites with stand-in classes. The published option loaded
+all 386 at registration, the extension zero, and the extension with
+its flag off all 386. All three resolved every type by the first pass.
+Other game paths can load these types earlier. This is a timing shift
+and gives no permanent reduction in result classes.
+
+The test used the .9 client plugin with a fixture mod list. It checked
+exact instruction traces after undoing the supplier substitutions,
+bytecode validity, version and profile gates, eight mutations per
+transformed owner, original keys, ordering, supplier identity, return
+types, repeated calls and a thrown exception’s identity. Registration
+writes and game construction used stand-ins. Each timing arm ran in a fresh
+single-core Java 21 C1 JVM with the same 388 result types preloaded.
+For 11 owners the comparison needed a control pass through Mixin’s
+frame writer on the unchanged input to match recomputed stack maps.
+Timing excludes transformation. Heap deltas include the harness.
+
+Reproduce from the private `work/reg9/evidence.zip` with the matched
+release files and paths in `inputs`. Run `refresh.sh` then `all.sh` in
+the shared queue. The archive includes the private `mixed.patch`,
+`selected.tsv`, scan and replay sources, rejected attempts and logs.
+The trial requires NeoForge 21.1.267, the published `registrySuppliers`
+option and the additional `exilecraft.experiment.mixedSuppliers` flag.
+Standard also requires `exilecraft.experiment.shared`. Before considering
+promotion, compare registry keys and IDs, client and server sync,
+first-use stalls, GC, rejoin, reload, frame times and physical memory
+with the actual loader. No profile or release inputs changed.
+
 ### Registrate Builder Callbacks
 
 Private #3709 experiment in `work/registrate/builder-callbacks.patch`, outside .9.
