@@ -459,7 +459,7 @@ final class SeaVerbs {
                         c.flag(SeaCreature.LOADED, true);
                         held.consume(1, player);
                         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, c.position())
-                                .withParameter(LootContextParams.THIS_ENTITY, c).create(LootContextParamSets.GIFT);
+                                .withParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.GIFT);
                         level.getServer().reloadableRegistries().getLootTable(HERMIT_TRADE).getRandomItems(params).forEach(c::spawnAtLocation);
                         level.playSound(null, c, SoundEvents.TURTLE_EGG_CRACK, SoundSource.NEUTRAL, 1.0F, 1.4F);
                     }
