@@ -20,6 +20,17 @@
                 "min": 4,
                 "max": 10
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farm_and_charm:strawberry",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -35,6 +46,17 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "expandeddelight:cinnamon",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -65,6 +87,17 @@
                 "min": 1,
                 "max": 2
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "vinery:red_grape",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

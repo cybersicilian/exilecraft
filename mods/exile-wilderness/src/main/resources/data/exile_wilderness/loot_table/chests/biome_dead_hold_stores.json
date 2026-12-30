@@ -35,6 +35,17 @@
                 "min": 1,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "garnished:dried_dulse_kelp",
+              "limit": 4,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -50,6 +61,17 @@
                 "min": 3,
                 "max": 8
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:rock_salt",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },

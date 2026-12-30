@@ -45,6 +45,17 @@
               }
             },
             {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:ash_flatbread",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
+            },
+            {
               "function": "exile_core:spoil",
               "stage": "stale"
             }
@@ -66,6 +77,17 @@
                 "min": 1,
                 "max": 2
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "brewery:sausage",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             },
             {
               "function": "exile_core:spoil",

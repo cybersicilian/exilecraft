@@ -50,6 +50,21 @@
                 "min": 3,
                 "max": 8
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "createdieselgenerators:wood_chip",
+              "limit": 4,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -65,6 +80,21 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_wilderness:pine_resin",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

@@ -20,6 +20,17 @@
                 "min": 2,
                 "max": 6
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "tide:pike",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.85
+                }
+              ]
             }
           ]
         },
@@ -35,6 +46,17 @@
                 "min": 1,
                 "max": 3
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "tide:rainbow_trout",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -50,6 +72,21 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "tide:permafrost_hook",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -95,6 +132,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "tide:fish_bone",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

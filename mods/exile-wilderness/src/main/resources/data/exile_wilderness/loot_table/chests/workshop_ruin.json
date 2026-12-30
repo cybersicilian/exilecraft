@@ -116,6 +116,17 @@
                 "min": 2,
                 "max": 6
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_tinkers:loose_stone",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -131,6 +142,17 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "chemlib:iron_oxide_dust",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },

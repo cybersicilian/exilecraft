@@ -20,6 +20,17 @@
                 "min": 1,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:herb_tea",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -50,6 +61,17 @@
                 "min": 1,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:dried_herbs",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -95,6 +117,17 @@
                 "min": 1,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "expandeddelight:cinnamon",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },

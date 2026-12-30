@@ -50,6 +50,17 @@
                 "min": 2,
                 "max": 6
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:onion",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -80,6 +91,21 @@
                 "min": 1,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_wilderness:pine_resin",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }
