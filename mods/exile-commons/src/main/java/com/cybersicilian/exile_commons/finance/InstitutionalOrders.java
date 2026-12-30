@@ -11,7 +11,12 @@ final class InstitutionalOrders {
     private final Exchange b;
     private final MarketDay.Conditions conditions;
     private final List<Firm> actors;
+    private final boolean leanCrop;
     InstitutionalOrders(Exchange b,MarketDay.Conditions conditions) {
+        this(b,conditions,false);
+    }
+    InstitutionalOrders(Exchange b,MarketDay.Conditions conditions,boolean leanCrop) {
+        this.leanCrop=leanCrop;
         this.b=b;
         this.conditions=conditions;
         actors=b.firms.values().stream().filter(f->!f.failed && (f.director.startsWith("n") || f.id==1)).toList();
@@ -154,7 +159,8 @@ final class InstitutionalOrders {
             switch(d.kind()) {
                 case FUTURE,FORWARD -> {
                     if(!input(f.kind).equals(a) || b.get(who,a)>0 || spot(a)==0 || funds<cost+3 ||
-                        b.get(TOWN,a)>f.scale && !conditions.storm() || cost>spot(a)+1) continue;
+                        b.get(TOWN,a)>f.scale && !conditions.storm() && !(leanCrop && a.equals("produce")) ||
+                        cost>spot(a)+1) continue;
                 }
                 case SWAP -> {
                     if(!a.equals(input(f.kind)) || spot(a)==0 || funds<cost*2 ||
@@ -216,6 +222,9 @@ final class InstitutionalOrders {
                 if(need>0 && need<=min(1_000_000L,limit(f))) command(b,who,new String[]{"margin",id,""+need});
             }
             switch(d.kind()) {
+                case POLICY -> {
+                    if(Underwriting.proof(b,d)!=null) command(b,who,new String[]{"claim",id});
+                }
                 case CALL,PUT,CONVERTIBLE -> {
                     var bid=b.best(a,true,who);
                     if(d.kind()==Kind.PUT) {

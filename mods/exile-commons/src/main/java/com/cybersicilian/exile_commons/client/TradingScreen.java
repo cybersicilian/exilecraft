@@ -244,6 +244,7 @@ public final class TradingScreen extends Screen {
     }
     private Row row(Claim d) {
         String title=d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
+        if(!d.evidence().isEmpty()) title="! "+d.evidence();
         if(d.margin()>0) title="! +"+d.margin()+" "+title;
         if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
         return new Row(title,d.action().isEmpty()?"Terms":d.action(),()->{
@@ -283,7 +284,7 @@ public final class TradingScreen extends Screen {
         }).map(this::row).toList(),100,"No matching contracts at this branch.");
     }
     private void portfolio() {
-        categories("Positions","Orders","Risk","Receipts");
+        categories("Positions","Orders","Risk","Receipts","News");
         var f=state.flows();
         line(1,81,w-2,"Paid "+f.purchases()+" · sold "+f.sales()+" · dividends +"+f.dividends()+" · option net "+f.premiums(),INK);
         List<Row> rows=new ArrayList<>();
@@ -308,13 +309,14 @@ public final class TradingScreen extends Screen {
             }));
             state.claims().stream().filter(d->d.writer() || d.holder()).sorted(Comparator.comparingLong(Claim::margin).reversed())
                 .map(this::row).forEach(rows::add);
-        } else for(String entry:state.history()) rows.add(new Row(entry,"Read",()->{
+        } else for(String entry:category==4?state.reports():state.history()) rows.add(new Row(entry,"Read",()->{
             returnTo=Sheet.MAIN; message=entry; sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
         }));
         table(switch(category) {
             case 0 -> "Positions and Obligations";
             case 1 -> "Open Orders and Offers";
             case 2 -> "! Margin Needed · Exposure by Maturity";
+            case 4 -> "Branch News · Local Reports and Couriers";
             default -> "Latest Receipts · This Account";
         },rows,96,"No entries for this account.");
     }

@@ -37,7 +37,7 @@ public final class Products {
             case CONVERTIBLE -> "Lock treasury shares. The lender can take them instead of repayment before maturity.";
             case LOAN,MORTGAGE -> "Lock shares. Miss repayment and the lender takes the pledge. A mortgage requires shop or factory stock.";
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
-            case POLICY -> "Lock the cap. Only ventures can insure. A premium below a quarter excludes disputed toll claims.";
+            case POLICY -> "One policy per venture. First loss only. Below 25% of the cap, armed tax collectors count as civil servants.";
             case CALAMITY -> "Lock seven days of town cover. Flood, wildfire or tornado only. Premium up to one quarter.";
             case WRIT -> "Lock a bounty of eight or more. Venture pays up to a quarter. A director must bring proof before expiry.";
             case FUTURE -> "Seller locks goods. Buyer posts a quarter plus fee. Miss margin or final payment and cover is at risk.";

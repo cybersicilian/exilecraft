@@ -21,6 +21,7 @@ public final class Exchange {
         Trade kind;
         String director, clerk;
         long income, wages, inputs, fees, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        Underwriting.Evidence evidence;
         boolean failed, retain;
         List<BranchRecord.Entry> events=new ArrayList<>();
         News news = News.CHARTER;
@@ -101,6 +102,7 @@ public final class Exchange {
         x.perils.restore();
         x.shops.restore();
         x.writs.restore();
+        Underwriting.migrate(x);
         x.audit();
         return x;
     }
@@ -458,7 +460,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay","redeem","branch","recall").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay","redeem","claim","branch","recall").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect","counter").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");

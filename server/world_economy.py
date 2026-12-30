@@ -187,7 +187,7 @@ def filings(town, day, goods):
             return False
         if cause in ('FLOOD','TORNADO','WILDFIRE'):
             return True
-        return paid == 0 and (cause == 'SACK' or (cause in ('CONTEST','WAR','PLAGUE') and lost == 0))
+        return paid == 0 and (cause == 'SACK' or (cause in ('CONTEST','WAR','PLAGUE','REVOLT','PARTITION','BEAST','LEAN','MILL') and lost == 0))
 
     def incidents(f):
         if 'incidents' not in f:

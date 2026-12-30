@@ -123,12 +123,12 @@ public final class CheckFinance {
         assert b.firm(2).director.equals(A);
         trade(B,"offer policy beads 1 7 1 4");
         trade(A,"manage 2 take "+(b.next-1));
-        b.firm(2).lastLoss=3;
+        b.day=3; Underwriting.loss(b,b.firm(2),Underwriting.Cause.LEVY);
         mature();
         assert b.firm(2).news==News.DISPUTE;
         trade(B,"offer policy beads 1 7 2 4");
         trade(A,"manage 2 take "+(b.next-1));
-        b.firm(2).lastLoss=9;
+        b.day=9; Underwriting.loss(b,b.firm(2),Underwriting.Cause.LEVY);
         mature();
         assert b.firm(2).news==News.RECOVERY;
         System.out.println("PASS spot stock, wash rejection, dividend waterfall, takeover, disputed and paid loss");
@@ -531,6 +531,7 @@ public final class CheckFinance {
         assert Perils.record(lender,Perils.Cause.FLOOD,2,18) && lender.cash(TOWN)==61;
         assert Perils.record(lender,Perils.Cause.SACK,2,5);
         assert Perils.record(lender,Perils.Cause.CONTEST,2,0);
+        assert Perils.record(lender,Perils.Cause.BEAST,2,0);
         assert !lender.bulletin().contains("underwriter");
         lender.act("shop-owner",60,lender.revision,"deposit 60");
         lender.act("shop-owner",0,lender.revision,"found shop 10");

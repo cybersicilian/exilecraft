@@ -100,6 +100,12 @@ final class Contracts {
                 require(b.cash(who)>=addExact(d.face(),d.fee),"Full principal and interest required");
                 Receivers.repay(b,d);
             }
+            case "claim" -> {
+                require(d.kind==Kind.POLICY && d.holder.equals(who) && Underwriting.proof(b,d)!=null,
+                        "Only the insured venture can file a recorded loss");
+                BranchRecord.record(b,d,Underwriting.adjudicate(b,d));
+                finish(b,d);
+            }
             case "close" -> {
                 require(!d.live() && d.writer.equals(who),"Only the writer can withdraw an unsigned offer");
                 finish(b,d);
@@ -199,7 +205,11 @@ final class Contracts {
         else {
             if(d.kind==Kind.WRIT) b.writs.depart(b,d,who);
             if(d.kind==Kind.CALAMITY) require(who.equals(TOWN),"Only the town owns these stores");
-            if(d.kind==Kind.POLICY) require(who.startsWith("f")&&b.firm(Integer.parseInt(who.substring(1))).kind==Trade.VENTURE,"Expedition cover only");
+            if(d.kind==Kind.POLICY) {
+                require(who.startsWith("f") && b.firm(Integer.parseInt(who.substring(1))).kind==Trade.VENTURE,"Expedition cover only");
+                require(b.deals.values().stream().noneMatch(p->p.kind==Kind.POLICY && who.equals(p.holder)),
+                    "Only one policy per expedition company");
+            }
             switch(d.kind) {
                 case FUTURE -> b.pay(who,escrow,ceilDiv(d.face(),4L));
                 case FORWARD,SWAP,CREDIT -> b.pay(who,escrow,d.face());
@@ -306,18 +316,7 @@ final class Contracts {
                     b.send(e,h,d.asset,d.units);
                     income(b,w,d.face()); expense(b,h,d.face());
                 }
-                case POLICY -> {
-                    Firm venture=b.firms.get(Integer.parseInt(h.substring(1)));
-                    if(venture.lastLoss>d.opened) {
-                        // Toll collectors are civil servants unless the higher rider was paid.
-                        boolean disputed=venture.lastLoss%3==0 && d.fee*4<d.face();
-                        outcome=disputed?DENIED:CLAIM;
-                        if(!disputed) { b.pay(e,h,d.face()); income(b,h,d.face()); expense(b,w,d.face()); }
-                        b.entry(h,disputed?"Claim disputed · toll exclusion":"Claim paid "+d.face());
-                        b.entry(w,disputed?"Toll exclusion upheld":"Claim paid "+d.face());
-                        venture.report(disputed?News.DISPUTE:News.RECOVERY,b.day);
-                    }
-                }
+                case POLICY -> outcome=Underwriting.adjudicate(b,d);
                 case SHORT -> {
                     outcome=b.get(h,d.asset)>=d.units?RETURNED:DEFAULT;
                     if(b.get(h,d.asset)>=d.units) {

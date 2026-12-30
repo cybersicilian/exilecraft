@@ -73,6 +73,10 @@ def check(path, filings, contracts, works, inspect=False):
         incident=civic[0]['incidents'][0]
         assert incident==dict(cause='FLOOD',day=2,lost=18,paid=12)
         assert "underwriter" not in json.dumps(civic)
+        warning=civic[0]["incidents"][-1]
+        assert warning==dict(cause="BEAST",day=2,lost=0,paid=0)
+        for bad in [dict(lair=3),dict(lost=1),dict(paid=1),dict(officer="private")]:
+            assert put([civic[0] | dict(incidents=[warning | bad])])==400
         for bad in [dict(beneficiary='private'),dict(cause='SACK'),dict(paid=19),dict(lost=-1),dict(day=3),dict(cause='constructor')]:
             assert put([civic[0] | dict(incidents=[incident | bad])])==400
         print('PASS capped loss, hidden writer and invalid incident rejection', flush=True)

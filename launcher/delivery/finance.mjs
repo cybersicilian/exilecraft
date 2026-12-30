@@ -200,7 +200,7 @@ export function filingFilters(){
     <option value="Credit">Bonds and Loans</option><option value="Commodities">Commodity Contracts</option>
     <option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
-    <option value="Works">Public Works</option><option value="Claims">Losses and Claims</option><option value="News">Latest Notices</option></select>`;
+    <option value="Works">Public Works</option><option value="Claims">Risks and Claims</option><option value="News">Latest Notices</option></select>`;
 }
 
 function filterFilings(form,term){
@@ -255,8 +255,8 @@ function filterFilings(form,term){
     document.querySelector("#count").textContent=count+(count===1?" project":" projects");
   }
   if(group==="Claims"){
-    document.querySelector("#hint").textContent="Four recent local reports per market. Stores cover pays one bead per lost unit up to the cap. War and plague are excluded.";
-    none.textContent="No local loss reports for these markets.";
+    document.querySelector("#hint").textContent="Four recent local reports per market. Stores cover pays one bead per lost unit up to the cap. A dash marks a report without a store loss.";
+    none.textContent="No local reports for these markets.";
     document.querySelector("#count").textContent=count+(count===1?" report":" reports");
   }
   if(news)document.querySelector("#hint").textContent="The latest filed event for each visible charter, newest first.";
@@ -292,7 +292,16 @@ function publicWorks(f,filings,market){
 }
 
 
-const risks={WILDFIRE:"Wildfire",FLOOD:"Flood",TORNADO:"Tornado",SACK:"Sacking",WAR:"War Declared",PLAGUE:"Plague",CONTEST:"Contested Succession"};
+const titleReport=["Title register","Public credit paused for seven days"];
+const risks={
+  WILDFIRE:["Wildfire"],FLOOD:["Flood"],TORNADO:["Tornado"],SACK:["Sacking"],
+  WAR:["War Declared",...titleReport],CONTEST:["Contested Succession",...titleReport],
+  REVOLT:["Revolt",...titleReport],PARTITION:["Title Divided",...titleReport],
+  PLAGUE:["Plague","Fall of town","Hazard pay for returning workers"],
+  BEAST:["Beast Raid","Town watch","Higher expedition risk for seven days. “Please retain the tooth as proof of service.”"],
+  LEAN:["Lean Season","Crop calendar","Shops can hedge produce costs before stocks run low."],
+  MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]
+};
 function validLoss(a,day,row,integer){
   if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
      !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
@@ -301,18 +310,18 @@ function validLoss(a,day,row,integer){
 function claimsTable(filings,markets){
   const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
   items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
-  return `<div id="claimsList" role="table" aria-label="Losses and Claims" hidden>
+  return `<div id="claimsList" role="table" aria-label="Risks and Claims" hidden>
     <div role="row" class="project headers">${["Event / Market","Day","Source","Stores Lost","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${items.map(({day,market,cause,lost,paid})=>{
-      const realm=cause==="WAR"||cause==="CONTEST", plague=cause==="PLAGUE", excluded=cause==="SACK";
-      const source=realm?"Title register":plague?"Fall of town":"Relief ledger";
-      const status=realm?"Lenders review public credit":plague?"Hazard pay for returning workers":excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed";
+      const [label,office,note]=risks[cause];
+      const excluded=cause==="SACK",source=office||"Relief ledger";
+      const status=note||(excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed");
       return `<div class="project" role="row" data-claim="1" data-market="${market}">
-       <span role="cell"><b>${risks[cause]}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
+       <span role="cell"><b>${label}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
        <span role="cell"><i>Day</i>${fmt(day)}</span>
        <span role="cell"><i>Source</i>${source}</span>
-       <span role="cell"><i>Stores Lost</i>${realm||plague?"—":fmt(lost)+" units"}</span>
-       <span role="cell"><i>Paid</i>${realm||plague?"—":excluded?"Excluded":fmt(paid)+" beads"}</span>
+       <span role="cell"><i>Stores Lost</i>${office?"—":fmt(lost)+" units"}</span>
+       <span role="cell"><i>Paid</i>${office?"—":excluded?"Excluded":fmt(paid)+" beads"}</span>
       </div>`;
     }).join("")}</div>`;
 }

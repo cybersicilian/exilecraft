@@ -10,10 +10,11 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid) {}
+    private boolean lean,mill;
     private Map<Cause,Long> seen=new TreeMap<>();
     private final List<Entry> log=new ArrayList<>();
 
@@ -26,11 +27,20 @@ public final class Perils {
         return observed<=day && day-observed<7;
     }
     boolean unrest(long day) {
-        return active(day,Cause.CONTEST) || active(day,Cause.WAR) || active(day,Cause.SACK);
+        return active(day,Cause.CONTEST) || active(day,Cause.WAR) || active(day,Cause.SACK)
+                || active(day,Cause.REVOLT) || active(day,Cause.PARTITION);
+    }
+
+    // Only observed changes enter the bulletin. Daily decisions use current conditions.
+    void observe(Exchange b,boolean leanCrop,boolean millRunning) {
+        if(!lean && leanCrop) record(b,Cause.LEAN,b.day,0);
+        if(!mill && millRunning) record(b,Cause.MILL,b.day,0);
+        lean=leanCrop;
+        mill=millRunning;
     }
     public static boolean record(Exchange b,Cause cause,long day,long lost) {
         Perils r=b.perils;
-        if(day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
+        if((!cause.covered() && cause!=Cause.SACK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
         long before=b.census(),paid=0;
         if(cause.covered() && lost>0) for(Deal d:List.copyOf(b.deals.values())) {
             if(d.kind()!=Kind.CALAMITY || !TOWN.equals(d.holder()) || d.opened()>day || d.end()<=day) continue;

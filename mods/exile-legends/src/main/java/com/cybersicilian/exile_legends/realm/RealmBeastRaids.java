@@ -97,6 +97,9 @@ public final class RealmBeastRaids {
         BlockPos at = new BlockPos(rx, Math.max(level.getMinBuildHeight() + 1, ry), rz);
         Optional<Mob> spawned = DelveBeasts.spawn(level, at, lairSite, beastId, info);
         if (spawned.isPresent()) {
+            // The horn is public evidence here. A distant lair or an unsuccessful spawn is not.
+            SettlementData.get(level.getServer()).incident(town,
+                    com.cybersicilian.exile_commons.finance.Perils.Cause.BEAST,level.getDayTime()/24000L,0);
             level.playSound(null, town.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64F, 0.75F);
             String townName = town.settlement.name == null ? "" : town.settlement.name;
             ChronicleData.record(level, "beast_raid", town.center,

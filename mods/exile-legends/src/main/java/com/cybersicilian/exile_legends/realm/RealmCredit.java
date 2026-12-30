@@ -12,22 +12,25 @@ import net.minecraft.server.MinecraftServer;
  * standing to see secret plots, other parties, march orders or remote losses. */
 final class RealmCredit {
     private RealmCredit() {}
+    private record Notice(com.cybersicilian.exile.rules.realm.model.Ids.HoldingId title,Cause cause) {}
     static void file(MinecraftServer server,SimService.Season season) {
         var index=RealmTrade.index(server);
         if(index.isEmpty()) return;
         Map<LandId,EnumSet<Cause>> affected=new HashMap<>();
         for(RealmEvent event:season.events()) {
-            var id=switch(event) {
-                case RealmEvent.WarDeclared e -> e.war().goal();
-                case RealmEvent.Contested e -> e.holding();
+            var notice=switch(event) {
+                case RealmEvent.WarDeclared e -> new Notice(e.war().goal(),Cause.WAR);
+                case RealmEvent.Contested e -> new Notice(e.holding(),Cause.CONTEST);
+                case RealmEvent.Revolted e -> new Notice(e.rebel(),Cause.REVOLT);
+                case RealmEvent.TitleSplit e -> new Notice(e.holding(),Cause.PARTITION);
                 default -> null;
             };
-            if(id==null) continue;
-            var title=index.get().holding(id);
+            if(notice==null) continue;
+            var title=index.get().holding(notice.title);
             if(title==null) continue;
             for(var land:title.lands())
                 affected.computeIfAbsent(land,k->EnumSet.noneOf(Cause.class))
-                        .add(event instanceof RealmEvent.WarDeclared ? Cause.WAR : Cause.CONTEST);
+                        .add(notice.cause);
         }
         if(affected.isEmpty()) return;
         var data=SettlementData.get(server);

@@ -16,7 +16,7 @@ public final class MarketDay {
     public final List<Resident> people=new ArrayList<>();
     public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
-    public boolean shortage;
+    public boolean shortage,leanCrop,mill;
     public long treasury;
     public boolean local;
     private final Exchange b;
@@ -27,7 +27,9 @@ public final class MarketDay {
         long before=addExact(b.census(),treasury);
         b.day=c.day; b.revision=incrementExact(b.revision);
         b.quotes=new TreeMap<>(prices);
-        b.danger=clamp(85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads),5,97);
+        if(local) b.perils.observe(b,leanCrop,mill);
+        var hazards=Underwriting.hazards(b,85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads));
+        b.danger=hazards.danger();
         b.dispatches.dawn(b);
         // Relief already in the local chest is paid to the town only when its balance is authoritative.
         b.change(TOWN,CASH,treasury);
@@ -70,7 +72,7 @@ public final class MarketDay {
                 households.recover(b,p);
             }
         }
-        if(local) new InstitutionalOrders(b,c).trade();
+        if(local) new InstitutionalOrders(b,c,leanCrop).trade();
         var candidates=people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList();
         int crew=0;
         for(Firm f:List.copyOf(b.firms.values())) {
@@ -83,7 +85,7 @@ public final class MarketDay {
                     }
                 }
                 default -> {
-                    if(!b.writs.busy(f.key()) && crew<candidates.size()) operate(f,candidates.get(crew++),c);
+                    if(!b.writs.busy(f.key()) && crew<candidates.size()) operate(f,candidates.get(crew++),c,hazards);
                 }
             }
         }
@@ -135,23 +137,7 @@ public final class MarketDay {
         long funds=b.cash(p.id);
         if(funds>=5 && b.orders.size()<480 && b.firms.size()<min(32,2+people.size()/3)
                 && b.firms.values().stream().noneMatch(f->p.id.equals(f.director))) {
-            Trade kind=b.firms.size()==1?Trade.VENTURE:
-                switch(floorMod(p.trade.hashCode()+p.id.hashCode(),8)) {
-                    case 0 -> Trade.BANK;
-                    case 1 -> Trade.FUND;
-                    case 2 -> Trade.INSURER;
-                    case 3 -> Trade.WORKSHOP;
-                    case 4 -> Trade.INDEX;
-                    case 5 -> Trade.TRADER;
-                    case 6 -> Trade.COOP;
-                    default -> switch(floorMod(p.id.hashCode(),5)) {
-                        case 0 -> Trade.BROKER;
-                        case 1 -> Trade.EXCHANGE;
-                        case 2 -> Trade.FACTORY;
-                        default -> Trade.SHOP;
-                    };
-                };
-            b.found(p.id,kind,2,Banking.counter(b,p.id).id);
+            Founders.consider(b,this,p,c,risk);
         }
         if(b.orders.size()<=490) place(p,c,risk);
 
@@ -220,8 +206,9 @@ public final class MarketDay {
         }
         if(b.estates.due(f.id)>0 || Banking.liquid(b,f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
         if(f.kind==Trade.INSURER || f.kind==Trade.HOARD) {
-            if(Banking.liquid(b,f)>=4 && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
-                offer(b,who,Kind.POLICY,CASH,1,4,1,4);
+            long cap=b.perils.active(b.day,Perils.Cause.BEAST)?6:4;
+            if(Banking.liquid(b,f)>=cap && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
+                offer(b,who,Kind.POLICY,CASH,1,cap,cap==6?2:1,4);
         }
         if(isBank(b,who)) {
             if(b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&!d.live()&&d.kind()==Kind.SAVINGS) && due(b,who)<=b.cash(who))
@@ -246,16 +233,11 @@ public final class MarketDay {
         }
     }
 
-    private void operate(Firm f,Resident worker,Conditions c) {
+    private void operate(Firm f,Resident worker,Conditions c,Underwriting.Hazards hazards) {
         String who=f.key();
         if(c.shut || !worker.fed || shortage && f.kind==Trade.VENTURE) return;
         String input=InstitutionalOrders.input(f.kind);
-        String output=switch(f.kind) {
-            case VENTURE -> "ore";
-            case WORKSHOP -> "furniture";
-            case FACTORY -> "ingots";
-            default -> "meals";
-        };
+        String output=Founders.output(f.kind);
         if(!b.quotes.containsKey(output)||!b.quotes.containsKey(input)) return;
         long cost=b.quotes.get(input),wage=clamp(worker.wage,1,10);
         long toll=f.kind==Trade.VENTURE?2:1;
@@ -264,15 +246,17 @@ public final class MarketDay {
         if(f.kind==Trade.VENTURE && f.director.startsWith("n") && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
             for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&
-                    !d.writer().equals(who) && d.fee()+wage+toll+cost<=Banking.liquid(b,f) && d.fee()<=d.face()/3) {
+                    !d.writer().equals(who) && (!b.perils.unrest(b.day) || d.fee()*4>=d.face()) && d.fee()+wage+toll+cost<=Banking.liquid(b,f) && d.fee()<=d.face()/3) {
                 take(b,who,d); break;
             }
         }
         // Delivered forward, futures and documentary credit stock belongs to the
         // firm. Its purchase was booked at settlement. Never charge for it twice.
         long cash=Banking.liquid(b,f);
-        long held=min(min(f.scale,b.get(who,input)),cash/(wage+toll));
-        long buy=min(min(f.scale-held,b.get(TOWN,input)),(cash-held*(wage+toll))/(cost+wage+toll));
+        // A mill adds one processing slot. It consumes a real extra lot, wage and toll.
+        long capacity=f.scale+(mill && f.kind==Trade.SHOP?1L:0L);
+        long held=min(min(capacity,b.get(who,input)),cash/(wage+toll));
+        long buy=min(min(capacity-held,b.get(TOWN,input)),(cash-held*(wage+toll))/(cost+wage+toll));
         long count=held+buy;
         if(f.kind==Trade.TRADER && c.roads==0) count=0;
         if(local && count>0) {
@@ -284,9 +268,10 @@ public final class MarketDay {
             income(b,HOARD,toll*count);
             f.wages+=wage*count; f.inputs+=cost*buy; f.fees+=toll*count;
             f.clerk=worker.id; f.lastRun=b.day;
-            boolean lost=f.kind==Trade.VENTURE && new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)<b.danger;
-            if(lost) {
-                f.lastLoss=b.day; f.report(News.EATEN,b.day);
+            var cause=f.kind==Trade.VENTURE?
+                hazards.draw(new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)):null;
+            if(cause!=null) {
+                Underwriting.loss(b,f,cause);
             } else {
                 long units=f.kind==Trade.VENTURE?count*5:count;
                 if(f.kind==Trade.VENTURE && c.day%4==0) {

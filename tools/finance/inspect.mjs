@@ -42,7 +42,10 @@ try {
       assert.deepEqual(errors,[]);
       await p.locator('[name=book]').selectOption('Claims');
       const claims=p.locator('#claimsList [data-claim]:visible');
-      assert.equal(await claims.count(),3);
+      assert.equal(await claims.count(),4);
+      assert.match(await claims.last().innerText(),/Beast Raid/);
+      assert.match(await claims.last().innerText(),/Town watch/);
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
       assert.match(await claims.first().innerText(),/12 beads/);
       await p.reload();
       assert.equal(await p.locator('[name=book]').inputValue(),'Claims');

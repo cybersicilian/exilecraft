@@ -124,7 +124,7 @@ final class CountingHouse {
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
             if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
-                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay|redeem) .*")) Exchange.require(
+                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay|redeem|claim) .*")) Exchange.require(
                     draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
@@ -272,6 +272,8 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=owned;
+                m.leanCrop=s.yieldOf(DailyTick.goods,"produce")<0.75;
+                m.mill=s.features.contains("mill");
                 if(owned) com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);
                 m.shortage=DailyTick.goods.all().stream().filter(g->g.food()).mapToDouble(g->s.market.stock(g.id())).sum()<s.population();
                 m.treasury=owned?s.market.treasury():0;

@@ -31,12 +31,16 @@ public final class CheckHouseholds {
         var clearing=new Exchange();
         var households=new MarketDay(clearing);
         households.local=true;
+        households.onDuty.add("n100"); // Isolate the untouched purse from a separate crew wage.
+        households.treasury=60;
+        households.stock.putAll(Map.of("grain",8L,"ore",0L));
+        households.prices.putAll(Map.of("grain",2L,"ore",12L));
         for(int i=0;i<26;i++) households.people.add(new MarketDay.Resident("n"+(100+i),200,1,85,true,"worker",0));
         households.run(new MarketDay.Conditions(1,90,false,false,1,27));
         assert clearing.firms.values().stream().filter(f->f.kind==Trade.VENTURE).findFirst().orElseThrow().director.equals("n101");
         assert households.purses.get("n100")==200;
         long counted=households.purses.values().stream().mapToLong(Long::longValue).sum();
-        assert counted+clearing.census()+households.treasury==5200;
+        assert counted+clearing.census()+households.treasury==5260;
         var b=new Exchange();
         b.day=1;
         for(String w:List.of("n1","n2","n3","p")) b.change(w,CASH,100);
