@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.finance.Exchange;
+import com.cybersicilian.exile_commons.finance.PostalNetwork;
 import com.cybersicilian.exile_commons.finance.TradingDesk;
 import com.cybersicilian.exile_commons.finance.MarketDay;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -242,21 +243,13 @@ final class CountingHouse {
         return TownTrade.law().terms(TownTrade.stall(from),TownTrade.stall(to)).open();
     }
 
-    private static void correspondents(SettlementData data,long day) {
+    private static void correspondents(SettlementData data,long day,PostalNetwork post) {
         List<SettlementData.Town> towns=new ArrayList<>();
         data.towns().forEach(towns::add);
         towns.sort(Comparator.comparing(t->t.settlement.id));
-        Map<UUID,Set<UUID>> residents=new HashMap<>();
-        Set<UUID> seen=new HashSet<>(),ambiguous=new HashSet<>();
-        for(var town:towns) {
-            var adults=new HashSet<UUID>();
-            for(var p:town.settlement.people) {
-                if(!seen.add(p.id)) ambiguous.add(p.id);
-                if(!p.isChild(town.settlement.day)) adults.add(p.id);
-            }
-            residents.put(town.settlement.id,adults);
-        }
-        residents.values().forEach(ids->ids.removeAll(ambiguous));
+        Set<UUID> seen=new HashSet<>();
+        for(var town:towns) for(var p:town.settlement.people)
+            if(!seen.add(p.id)) post.ambiguous(p.id);
         for(var from:towns) {
             var s=from.settlement;
             if(from.finance.day!=day || Settlement.SHUT.test(s)) continue;
@@ -278,17 +271,25 @@ final class CountingHouse {
                     }
                     UUID destination=other.settlement.id;
                     int travel=Math.max(1,Math.ceilDiv(link.length,Math.max(1,(int)link.built.cargoPerDay*4)));
-                    var mail=com.cybersicilian.exile_commons.finance.Remittances.route(s.id,from.finance,
-                        residents.get(s.id),destination,other.finance,residents.get(destination),travel,true);
-                    if(mail!=null) {
-                        from.finance=mail.source();
-                        other.finance=mail.destination();
-                        data.setDirty();
-                    }
+                    post.connect(s.id,destination,travel);
                 } catch(IllegalArgumentException | ArithmeticException ex) {
                     ExileCommons.LOG.warn("Correspondent transfer refused on day {}: {}",day,ex.getMessage());
                 }
             }
+        }
+        Map<UUID,Exchange> books=new TreeMap<>();
+        for(var t:towns) if(t.finance.day==day && !Settlement.SHUT.test(t.settlement))
+            books.put(t.settlement.id,t.finance);
+        try {
+            var debits=post.close(books,day);
+            // All purse deductions and seals have already been checked. Publish
+            // together on the server thread in the same settlement save.
+            for(var t:towns) {
+                t.finance=books.getOrDefault(t.settlement.id,t.finance);
+                for(var p:t.settlement.people) p.purse-=debits.getOrDefault("n"+p.id,0L);
+            }
+        } catch(IllegalArgumentException | ArithmeticException ex) {
+            ExileCommons.LOG.warn("Household post refused on day {}: {}",day,ex.getMessage());
         }
     }
     static boolean dawn(MinecraftServer server,SettlementData data,long day) {
@@ -301,6 +302,7 @@ final class CountingHouse {
         for(var town:data.towns()) if(town.finance.day<day) { pendingDay=true; break; }
         if(!pendingDay) return false;
         boolean owned=local(),changed=false;
+        var post=new PostalNetwork();
         Map<UUID,List<TownTrade.Shipment>> arrivals=new HashMap<>();
         for(var load:freight) arrivals.computeIfAbsent(load.to(),id->new ArrayList<>()).add(load);
         // Freeze all origins at the previous close so iteration order cannot create instant news.
@@ -379,6 +381,7 @@ final class CountingHouse {
                     s.market.addTreasury(m.treasury-s.market.treasury());
                     before.replaceAll((g,n)->m.stock.get(g)-n);
                     FinanceStock.apply(t.shelves,s.market,before);
+                    post.register(s.id,m);
                     for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 }
                 t.finance=b;
@@ -390,7 +393,7 @@ final class CountingHouse {
         }
         if(changed && owned) {
             PublicWorks.close(data,day);
-            correspondents(data,day);
+            correspondents(data,day,post);
         }
         return changed;
     }

@@ -12,6 +12,7 @@ public final class Households {
     private final Map<String,Integer> dependents=new HashMap<>(), appetite=new HashMap<>();
     private long staple;
     public void married(String person,String partner) { spouse.put(person,partner); }
+    String partner(String who) { return spouse.get(who); }
     boolean partners(String a,String b) { return b.equals(spouse.get(a)) && a.equals(spouse.get(b)); }
     public void dependent(String parent) { dependents.merge(parent,1,Integer::sum); }
     public void temperament(String person,int preference) { appetite.put(person,clamp(preference,-10,10)); }
