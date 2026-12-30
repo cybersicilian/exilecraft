@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.TradePrices;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.economy.trade.MarketDepth;
 import com.cybersicilian.exile_commons.economy.trade.MarketDepth.Book;
@@ -51,12 +52,13 @@ class MarketDepthTest {
                 var market = new Market(funds);
                 market.setStock("grain", stock);
                 market.setRingFactor(1.5);
-                long price = market.price(c, 20);
+                long price = TradePrices.bid(market, c, stock, 20, 1, false);
                 var bid = MarketDepth.counter(Book.EMPTY, market, c, 20, 1, 64).sell();
                 assertEquals(funds, market.treasury());
                 assertEquals(stock, market.stock(c.id()));
                 int units = 0;
-                while (units < 64 && market.price(c, 20) == price && market.sellToTown(c, 1, 20, 1).units() == 1)
+                while (units < 64 && TradePrices.bid(market, c, market.stock(c.id()), 20, 1, false) == price
+                        && market.sellToTown(c, 1, 20, 1).units() == 1)
                     units++;
                 assertEquals(units == 0 ? null : new Lot(1, price, units), bid);
             }

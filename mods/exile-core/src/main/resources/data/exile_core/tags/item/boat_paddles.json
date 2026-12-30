@@ -1,0 +1,9 @@
+{
+  "values": [
+    "exile_core:paddle",
+    {
+      "id": "create_high_seas:oar_of_boat",
+      "required": false
+    }
+  ]
+}

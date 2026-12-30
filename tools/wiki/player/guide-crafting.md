@@ -18,6 +18,19 @@ To craft in your **inventory**, train [[skill:construction|Construction]] to lev
 
 For a [[workbench]], lash three planks to four logs with one cordage at the stump. Keep the bench inside a joinery. Use the side to check recipes there too.
 
+## Make or Buy the Fittings
+
+Use a chisel on one plank for a wooden bowl. A saw turns a stick into two pegs. A Mechanical Saw cuts four. A fletcher sells pegs and rope hinges, and a builder sells frames. For a single project, check the [[guide-towns|town shops]] before setting up a second trade.
+
+| Job | By Hand | With Power |
+| --- | --- | --- |
+| Shape a bucket | Bend an iron rod over three ingots in a V. | Fold a handle from the same three ingots. |
+| Launch a boat | Lay a paddle, cordage and a peg across the top. Put a frame between two matching planks over three more. A nail, screw or pitch can replace the peg. | Feed the five planks into Mechanical Crafters in a U. |
+| Glaze a wall | Score six glass blocks with a chisel for 16 panes. | Feed the same six blocks to a grid in two rows of three for 20 panes. |
+| Bind a book | Put three sheets over a cover and cordage. Leather or canvas works. | Feed the sheets and cover directly into the grid. |
+
+For a candle, put one wick over the wax. A short piece of string or cordage works. To make three at once, set a length of string above the middle of a row of three wax in Mechanical Crafters.
+
 ## Why Can’t I Make This?
 
 1. **Check the station.** Look up the item in the Ledger’s Catalogue. A recipe that fits the grid can still need another station, a room or a larger working area.

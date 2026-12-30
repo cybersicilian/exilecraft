@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:rope_hinge",
+      "required": false
+    }
+  ]
+}

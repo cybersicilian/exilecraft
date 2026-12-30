@@ -16,6 +16,7 @@ import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
 import com.cybersicilian.exile_commons.resident.verbs.Wares;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.economy.ShopLots;
+import com.cybersicilian.exile_commons.economy.TradePrices;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.economy.trade.LocalMarket;
 import com.cybersicilian.exile_commons.economy.trade.ShopRoster;
@@ -76,8 +77,16 @@ public final class TownShop {
      * A specialist's ware on offer this visit: its key in the town's daily tally and what one sale pays; {@code bought}
      * when the townsperson buys it from the customer (a trade's {@code buys}, #1537), so the treasury pays it out.
      */
-    public record WareLot(String key, long copper, boolean bought) {
+    public record WareLot(String key, long copper, boolean bought, long limit, int perDay) {
+        public WareLot(String key, long copper, boolean bought) {
+            this(key, copper, bought, bought ? Long.MAX_VALUE : 1, Integer.MAX_VALUE);
+        }
         public WareLot(String key, long copper) { this(key, copper, false); }
+
+        WareLot discount(int percent) {
+            long price = ShopLots.charge(ShopLots.off(copper, percent), limit, true);
+            return new WareLot(key, price, false, limit, perDay);
+        }
     }
 
     /** A content mod's reason a person's shop is shut today (an envoy's, while its faction is hostile, #1281). */
@@ -199,8 +208,17 @@ public final class TownShop {
         if (job != null) {
             // What they make they sell, whatever the town's size: a hamlet's smith still sells their ingots (2026-12-11).
             offer(stall, s, job.product(), ShopLots.Side.SELLS, markup, exact, true);
+            var line = DailyTick.goods.workshops().counter(job.id());
+            for (String good : line.sells()) {
+                int before = stall.offers().size();
+                offer(stall, s, good, ShopLots.Side.SELLS, markup, exact);
+                if (before == stall.offers().size() && line.restocks().contains(good))
+                    offer(stall, s, good, ShopLots.Side.BUYS, markup, exact);
+            }
+            for (String good : line.buys()) offer(stall, s, good, ShopLots.Side.BUYS, markup, exact);
             final double buyMarkup = markup;   // markup is reassigned above (the shakedown), so the lambda takes a copy
-            job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, buyMarkup, exact));
+            job.inputs().keySet().stream().sorted().filter(id -> !line.sells().contains(id))
+                    .forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, buyMarkup, exact));
         }
         if (p.profession != null) professionWares(level, town, p.profession, stall, markup, exact);   // the Scribe's words (#549)
         ShopRoster.Kind kind = roster.get(p.id);
@@ -209,7 +227,37 @@ public final class TownShop {
         if (stall.offers().isEmpty() && (p == keeper || hawks(s, p))) {
             basket(stall, s, p, markup, exact, p == keeper);
         }
+        // Apply retail gates last. A basket, an import or an odd lot must not open a later technology.
+        int act = ProfessionWares.townAct(level, town.center);
+        stall.offers().removeIf(offer -> {
+            ShopLots.Lot lot = stall.lots().get(offer);
+            if (lot == null) {
+                WareLot ware = stall.wares().get(offer);
+                if (ware == null || available(town, offer, ware, act)) return false;
+                stall.wares().remove(offer);
+                return true;
+            }
+            if (lot.side() != ShopLots.Side.SELLS) return false;
+            Commodity c = DailyTick.goods.get(lot.commodity()).orElseThrow();
+            if (c.canSupply(s.tier, act)) return false;
+            stall.lots().remove(offer);
+            return true;
+        });
         if (customer instanceof ServerPlayer seller) priceHoard(stall, seller, s.market.treasury(), exact);
+        // Keep the quoted volume executable for cargo bought or sold at one price.
+        for (int i = 0; i < stall.offers().size(); i++) {
+            MerchantOffer offer = stall.offers().get(i);
+            ShopLots.Lot lot = stall.lots().get(offer);
+            if (lot == null || lot.uses() <= 1) continue;
+            Commodity c = DailyTick.goods.require(lot.commodity());
+            int uses = TradePrices.uses(s.market, c, s.target(c), lot);
+            if (uses == lot.uses()) continue;
+            var revised = new MerchantOffer(offer.getItemCostA(), offer.getItemCostB(), offer.getResult(),
+                    0, uses, 0, 0F);
+            stall.offers().set(i, revised);
+            stall.lots().remove(offer);
+            stall.lots().put(revised, lot.withUses(uses));
+        }
         return stall;
     }
 
@@ -224,10 +272,10 @@ public final class TownShop {
             Item item = offer.getBaseCostA().getItem();
             if (!com.cybersicilian.exile_core.house.HomeCollections.stockpiled(seller,
                     net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item))) continue;
-            long pay = ShopLots.payout(Math.round(lot.copper() * (1 + extra)), exact).value();
+            long pay = ShopLots.boundedPayout(Math.round(lot.copper() * (1 + extra)), lot.limit(), exact);
             if (pay <= lot.copper() || pay > funds) continue;
             var priced = new ShopLots.Lot(lot.side(), lot.commodity(), lot.units(), pay,
-                    (int) Math.min(lot.uses(), funds / pay));
+                    (int) Math.min(lot.uses(), funds / pay), lot.limit());
             MerchantOffer replacement = offerFor(priced, item);
             stall.offers().set(i, replacement);
             stall.lots().remove(offer);
@@ -256,7 +304,7 @@ public final class TownShop {
         ShopLots.Lot bid = null;
         double least = 1;
         for (Commodity c : DailyTick.goods.all()) {
-            if (!deals(s, c.id())) continue;
+            if (c.localOrder() || !deals(s, c.id())) continue;
             double target = s.target(c), stock = s.market.stock(c.id());
             // The local counter may sell down to the same one-day reserve as a professional shop.
             double reserve = TownWants.reserve(s, c);
@@ -277,9 +325,9 @@ public final class TownShop {
             Item item = goods(c.id()).orElseThrow();
             ShopLots.sells(s.market, c, s.target(c), Math.min(BASKET_UNITS, item.getDefaultMaxStackSize()), markup,
                     TownWants.reserve(s, c), exact)
-                    .ifPresent(l -> lot(stall, new ShopLots.Lot(l.side(), l.commodity(), l.units(), l.copper(), 1), item));
+                    .ifPresent(l -> lot(stall, l.withUses(1), item));
         }
-        if (bid != null) lot(stall, new ShopLots.Lot(bid.side(), bid.commodity(), bid.units(), bid.copper(), 1),
+        if (bid != null) lot(stall, bid.withUses(1),
                 goods(bid.commodity()).orElseThrow());
     }
 
@@ -383,16 +431,38 @@ public final class TownShop {
     }
 
     private static void check(ServerLevel level, SettlementData.Town town, Stall stall) {
+        int act = ProfessionWares.townAct(level, town.center);
         stall.lots().forEach((o, lot) -> {
-            if (!o.isOutOfStock() && !movable(level, town, lot)) o.setToOutOfStock();
+            if (!o.isOutOfStock() && !movable(level, town, lot, act)) o.setToOutOfStock();
+        });
+        stall.wares().forEach((o, ware) -> {
+            if (!o.isOutOfStock() && !available(town, o, ware, act)) o.setToOutOfStock();
         });
     }
 
-    private static boolean movable(ServerLevel level, SettlementData.Town town, ShopLots.Lot lot) {
+    /** Specialty imports have their own daily quota. A renamed or bundled ware still has a local resale price. */
+    private static long wareLimit(Settlement s, Commodity c, int units, boolean bought) {
+        return TradePrices.bundle(s.market, c, s.target(c), units, bought);
+    }
+
+    static boolean available(SettlementData.Town town, MerchantOffer offer, WareLot ware, int act) {
+        if (soldToday(town, ware.key()) >= ware.perDay()) return false;
+        var s = town.settlement;
+        if (ware.bought() && s.market.treasury() < ware.copper()) return false;
+        ItemStack stack = ware.bought() ? offer.getItemCostA().itemStack() : offer.getResult();
+        Commodity c = EconomyData.commodityFor(stack).orElse(null);
+        if (c == null) return true;
+        long limit = wareLimit(s, c, stack.getCount(), ware.bought());
+        return ware.bought() ? ware.copper() <= limit : c.canSupply(s.tier, act) && ware.copper() >= limit;
+    }
+
+    private static boolean movable(ServerLevel level, SettlementData.Town town, ShopLots.Lot lot, int act) {
+        Commodity c = DailyTick.goods.get(lot.commodity()).orElse(null);
+        if (c == null || !TradePrices.covers(town.settlement.market, c, town.settlement.target(c), lot)) return false;
         if (lot.side() == ShopLots.Side.SELLS) {
+            if (!c.canSupply(town.settlement.tier, act)) return false;
             double books = town.settlement.market.stock(lot.commodity());
-            Commodity c = DailyTick.goods.get(lot.commodity()).orElse(null);
-            if (c == null || !(books - TownWants.reserve(town.settlement, c) >= lot.units())) return false;
+            if (books - TownWants.reserve(town.settlement, c) < lot.units()) return false;
             int needed = town.shelves.required(lot.commodity(), books, lot.units());
             return needed == 0 || TownStock.take(level, town, lot.commodity(), needed, true) == needed;
         }
@@ -474,11 +544,15 @@ public final class TownShop {
         int left = w.perDay() - soldToday(town, w.key());
         long copper = ShopLots.warePrice(w.copper(), town.settlement.market.level(), 1.0);
         if (left <= 0 || copper > town.settlement.market.treasury()) return;
-        ShopLots.Coin pay = ShopLots.payout(copper, exact);
+        long limit = EconomyData.commodityFor(w.goods())
+                .map(c -> wareLimit(town.settlement, c, w.goods().getCount(), true)).orElse(Long.MAX_VALUE);
+        long value = ShopLots.boundedPayout(copper, limit, exact);
+        if (value < 1 || value > town.settlement.market.treasury()) return;
+        ShopLots.Coin pay = ShopLots.payout(value);
         MerchantOffer o = new MerchantOffer(new ItemCost(w.goods().getItem(), w.goods().getCount()), Optional.empty(),
                 new ItemStack(CommonsRegistries.coin(pay.kind()), pay.count()), 0, left, 0, 0F);
         stall.offers().add(o);
-        stall.wares().put(o, new WareLot(w.key(), pay.value(), true));
+        stall.wares().put(o, new WareLot(w.key(), pay.value(), true, limit, w.perDay()));
     }
 
     /**
@@ -502,16 +576,20 @@ public final class TownShop {
     }
 
     /** One of a specialist's own goods on offer, {@code perDay} a day under {@code key}, at its base price times {@code price}. */
-    private static void sellWare(Stall stall, SettlementData.Town town, ItemStack goods, String key, int perDay, long base,
+    static void sellWare(Stall stall, SettlementData.Town town, ItemStack goods, String key, int perDay, long base,
                                  double price, boolean exact) {
         int left = perDay - soldToday(town, key);
         if (goods.isEmpty() || left <= 0) return;
-        long copper = ShopLots.warePrice(base, town.settlement.market.level(), price);
-        List<ShopLots.Coin> coins = ShopLots.cost(copper, exact);
+        long nominal = ShopLots.warePrice(base, town.settlement.market.level(), price);
+        long limit = EconomyData.commodityFor(goods)
+                .map(c -> wareLimit(town.settlement, c, goods.getCount(), false)).orElse(1L);
+        long copper = ShopLots.charge(nominal, limit, exact);
+        if (copper < limit) return;
+        List<ShopLots.Coin> coins = ShopLots.cost(copper);
         Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
         MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);
         stall.offers().add(o);
-        stall.wares().put(o, new WareLot(key, copper));
+        stall.wares().put(o, new WareLot(key, copper, false, limit, perDay));
     }
 
     /**
@@ -649,6 +727,8 @@ public final class TownShop {
                 ? ShopLots.sells(s.market, c, s.target(c), stack, markup,
                         TownWants.reserve(s, c), exact)
                 : ShopLots.buys(s.market, c, s.target(c), stack, exact);
+        if (c.localOrder() && side == ShopLots.Side.BUYS && lot.isEmpty() && s.market.treasury() > 0)
+            lot = LocalMarket.bid(s, c, stack, exact);
         lot.ifPresent(l -> {
             MerchantOffer o = offerFor(l, item);
             stall.offers().add(o);

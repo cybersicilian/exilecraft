@@ -38,11 +38,16 @@ class RoomVerbsTest {
 
     @Test
     void everyVerbSaysWhatItDoesWithTradesAndGoodsTheEconomyKnows() throws Exception {
-        JsonObject economy;
-        try (var in = RoomVerbsTest.class.getResourceAsStream("/data/exile_commons/exile/economy/defaults.json")) {
-            economy = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        var goods = new JsonObject();
+        var trades = new JsonObject();
+        for (String file : new String[]{"defaults", "workshops"}) {
+            try (var in = RoomVerbsTest.class.getResourceAsStream("/data/exile_commons/exile/economy/" + file + ".json")) {
+                var economy = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+                economy.getAsJsonObject("commodities").entrySet().forEach(e -> goods.add(e.getKey(), e.getValue()));
+                if (economy.has("professions"))
+                    economy.getAsJsonObject("professions").entrySet().forEach(e -> trades.add(e.getKey(), e.getValue()));
+            }
         }
-        JsonObject trades = economy.getAsJsonObject("professions"), goods = economy.getAsJsonObject("commodities");
         for (RoomType t : RoomCatalog.types()) {
             for (RoomCatalog.Unlock u : RoomCatalog.get(t).unlocks()) {
                 String where = t + " " + u.verb();

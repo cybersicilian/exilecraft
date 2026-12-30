@@ -14,12 +14,29 @@ import java.util.Objects;
  * @param minTier       the settlement tier from which towns want it
  * @param kind          where it comes from (#1422)
  * @param spoil         share of a town's stock that spoils a day in summer; the season scales it (docs/seasons.md § N2)
+ * @param orderSize     minimum depth of a funded workshop order, 0 for ordinary traveller goods
+ * @param minAct        earliest town act for retail availability
  * @param seasonYield   twelve monthly yields from the land, Thaw to Hunger, averaging 1; empty for the same all year
  *                      ({@link com.cybersicilian.exile.rules.economy.SeasonYield}, docs/seasons.md § N1)
  */
 public record Commodity(String id, long baseValue, double dailyUse, boolean food, Tier minTier, CommodityKind kind,
-                        double spoil, List<Double> seasonYield) {
+                        double spoil, List<Double> seasonYield, int orderSize, int minAct) {
+    /** Local orders are real units of inventory. A vendor cannot buy their overflow with a bottomless purse. */
+    public boolean localOrder() { return orderSize > 0; }
+
+    /** Keep the traditional small-village outlet for a craftsperson's own staples. */
+    public boolean canSupply(Tier tier, int act) {
+        return minAct <= act && (!localOrder() || minTier.compareTo(tier) <= 0);
+    }
+
+    public Commodity(String id, long baseValue, double dailyUse, boolean food, Tier minTier, CommodityKind kind,
+                     double spoil, List<Double> seasonYield) {
+        this(id, baseValue, dailyUse, food, minTier, kind, spoil, seasonYield, 0, 0);
+    }
+
     public Commodity {
+        if (orderSize < 0 || orderSize > 64 || minAct < 0 || minAct > 10)
+            throw new IllegalArgumentException("invalid order size or act: " + id);
         Objects.requireNonNull(id);
         Objects.requireNonNull(minTier);
         Objects.requireNonNull(kind);

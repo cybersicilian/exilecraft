@@ -22,7 +22,7 @@ Most of the market was built before this pass; this doc ties it together and fil
 | Price level's 4x cap | Checked 2026-12-16 against `money.json` and the goods' daily spend: the level reaches 4 only when coin is 16 times the demand. A world of twelve towns holds about 236,000 garnets of demand; a player's reserve is 500 x step^2 (5 million at level 999). Four level-600 players holding 2 million each set the target at 1.05; one level-999 player holding 50 million at 3.1; eight holding 100 million each reach 4. So the cap binds only for very rich late-game hoards, never in Acts 0-7; the ring factor multiplies on top of it | `PriceLevel`, `econ::price_level` |
 | Production | Each worker makes their trade's product from its inputs, by skill and mood | `town/Settlement.produce`, `exile/economy/defaults.json` professions |
 | Jobs by pay | A newcomer takes the trade that pays best at today's prices | `Settlement.pay`, `work/Wages` |
-| Shops | A working townsperson sells their product (whatever the town's size) and buys their inputs, in lots, at the town's prices × mood × goodwill × hygiene, out of the town's stock: their own workroom's shelves, then the stores, then the books (§ Shop stock) | `world/TownShop`, `world/TownStock`, `economy/ShopLots` |
+| Shops | Workers sell their product, selected supplies and spare workshop batches. Funded bids take their inputs. Keep a day of needs on hand. | `world/TownShop`, `economy/ShopLots`, `economy/WorkshopCatalog` |
 | Market counter | Point at a tray to hear its price; beads on the counter buy it; hold a good to it to sell | `world/MarketStallBlock` (#1838) |
 | Export Post | Sells piped-in goods to the town | `world/TradePostBlockEntity` |
 | Town to town | Each day surplus goes down each link to a town short of it, at the midpoint price, under the realm's tolls, food and staples on the tab | `economy/trade/TownTrade`, `world/TownLinks` |
@@ -141,7 +141,7 @@ the loss up as players' trades. Now:
   (`Settlement.bringStockInTrade`), so a new town's shops open with goods on the first day.
 - **A local counter.** A new realm hamlet or converted village starts with up to two local staples, eight
   units each. The first free adult keeps the counter. A worker fills in if needed. The keeper can sell down
-  to a day's reserve, and the counter still takes market goods when the shelves and treasury are empty.
+  to a day's reserve. Travellers take ordinary surplus. A local order ends when the demand or money runs out.
   A basket can buy a smaller lot when money is tight. Opening a shop never replenishes the stock.
 - **Gestures.** Choose **Find a trader** empty-handed for a bearing, distance and a glimpse of the goods.
   With a sample in hand, **Show item** marks nearby buyers and sellers and shows their lot sizes and prices.
@@ -154,11 +154,72 @@ the loss up as players' trades. Now:
   sells a small lot (8 at most) of two goods the town has to spare and buys one small lot of the good it is shortest
   of, one lot of each a visit, at the town's prices (`TownShop.basket`; `TownShopGameTest.theJoblessSellFromABasket`).
 
-## Prices, and the shopkeeper's reserve
+## Manufacturing and Trade
 
-Prices are as built: the stock curve, the price level, then the seller's mood, the buyer's goodwill and hygiene. One
-addition: **a shopkeeper keeps a day of the town's need back** (`TownWants.reserve`). The last of the fuel in a cold town
-is not for sale at any price; the tray for it shows sold out. Wants have no reserve.
+See [Making, Buying and Manufacturing](progression/manufacturing.md) for the family matrix,
+a builder's shopping list and the offline and in-world checks.
+
+**Finding a part.** Start at the trade that makes it. A fletcher sells rope hinges and a builder
+uses them. A joiner can sell the same hinge from town stock. The builder can put in a bid when
+the shelf is empty. An ironmonger carries selected fittings. A glazier carries panes and casements.
+An available shop type never guarantees that the settlement has a piece ready today.
+
+| Stage | Examples | What Opens the Sale |
+| --- | --- | --- |
+| Hamlet | Prepared boards, pegs, frames, hinges, cordage, paddles, baskets, bricks and bowls | Available from Act 0 with the right producer or stock |
+| Village | Panes, sails, shafts, cogs, belts, candles and wooden wheels | The trade and village stock |
+| Village Metalwork | Iron, rods, sheets, screws, chain, rails and ordinary lanterns | Village and Act 1 |
+| Town Metalwork | Hoppers, carts, brass stock, pipes and pumps | Town and Act 1 |
+| Specialist Stock | Electron tubes, nails and later binders | Town and Act 2 for tubes, Act 3 for nails and binders |
+
+**Supplying the workshop.** `exile/economy/workshops.json` adds 109 physical products to
+the existing commodity table. Its 118 market rows also connect established goods. A row names
+the producing trade, whole-batch inputs, output count, buyers, additional sellers and shop types.
+The item tag controls the actual stack. One order means one product. Iron, copper, gold, zinc,
+raw ore, wire, spring, shaft and gearbox lines cannot stand in for each other. The Act 0 timber
+hinge uses a peg and cordage. Nails and screws can fasten furniture and boats later.
+
+**Restocking.** A newcomer can exchange up to half the value of their ordinary stock in trade
+for useful parts once. The market gives no free samples on reopening a shop. Each day
+`WorkshopOrders` favours the least filled shelves and rotates ties. It allocates a finite number
+of workers and workroom seats, reserves the parts for competing batches together, and skips a
+trade already doing physical work. Above the town's tier an order waits. The local act is checked
+at retail, including imports, baskets and trays. Scarce inputs and unfilled jobs leave room for
+players to supply a town from elsewhere.
+
+**Equipment.** An improved room can double the work rate at the ordinary cost per piece.
+A separate improved yield spends one bill on more pieces instead. A smith spends two ingots
+on two rods by hand or four with the rolling equipment. Java room work and the linked town
+simulation receive the same output rate and per-piece cost. Kilns fire clay into pots,
+tanneries cut strips from hides and the scriptorium pays three sheets and canvas per book.
+Physical storage and back-room stock share one count. A receipt for material already used
+prevents the next shelf survey from adding that material a second time.
+
+## Prices and Reserves
+
+Use the local stock curve, price level and ring, then apply the seller's mood, the buyer's
+goodwill, hygiene and negotiated terms. For small orders, add one order size to both stock and
+target in the curve. A craftsman can sell several pieces without the last fraction of a day's
+demand moving the price to its cap. The town keeps one day of needs back. Wants have no reserve.
+
+A local order can absorb up to the larger of one order size and twice target stock, less stock
+already held. Treasury, storage policy and representable coin lots limit delivery. The quote
+rechecks the real depth at one price. If a merchant and the counter can spend the same order,
+the seller gets the better executable bid for this stack. They keep the remainder. Workshop
+orders receive no unlimited travelling bid or generic perk payout. Ordinary goods retain the
+traveller at 60% of base value adjusted for the price level.
+
+The ask at stock `S` and the bid to restore it from `S − 1` share a 90% boundary at `S`.
+Wholesale starts at 87.5% before adjustments. A fixed specialist import leaves local stock
+unchanged, so competing specialist bids and resale protection use `S + 1`. Quantity, remaining
+daily quota, town gates, Exact Change and haggling are checked on the whole offer. An import
+cannot fall below its resale floor by rounding or splitting a bundle. Packed chests and drafts
+are excluded from automatic payment and commodity sales.
+
+Pay for inputs, improve the product or carry it where demand is high. Those are separate
+sources of profit. The market tests purchase actual inputs and sell rods, frames, rails,
+rope, lanterns, cogs, pumps and flutes under neutral conditions. A crowded shelf or an
+unfunded buyer can change the result.
 
 ## Who trades with whom
 
@@ -236,8 +297,8 @@ unit prices. **Limit** explains why a trade would stop short.
 
 - **Shop** shows the offer that fills the most whole items in one visit, with the better total
   breaking a tie. Buys use your current purse. Bring enough room to carry the purchase.
-- **Counter** shows what the town itself will pay as the price falls. The travelling buyer
-  takes the rest at their own rate. A full store can leave more for that buyer.
+- **Counter** shows how much the town will take as the price falls. The travelling buyer
+  takes ordinary surplus at their own rate. For local workshop orders the balance stays in your hands.
 - **Tray** and **Stall** show the best standing stall prices for a single stack. Each unit
   changes the price of the next. Your purse gives a planning budget for the tray. At the
   stall the beads you set down are the actual budget.

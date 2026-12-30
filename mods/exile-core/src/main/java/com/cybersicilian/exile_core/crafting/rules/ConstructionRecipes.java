@@ -227,8 +227,10 @@ public final class ConstructionRecipes {
                 }
                 if (out.endsWith("_fence_gate") && rows.matches(".../.../") && timber(id(board)))
                     return fitted(r, board, 1, "HPJ", "HFP");
-                if (out.endsWith("_banister") || out.endsWith("_railing"))
-                    return fitted(r, board, 4, "PP", "SS", "JJ");
+                // A species can have both a banister and a railing. Keep the same six pieces
+                // and turn the assembly so a mirrored input can never pick the other profile.
+                if (out.endsWith("_banister")) return fitted(r, board, 4, "PSJ", "PSJ");
+                if (out.endsWith("_railing")) return fitted(r, board, 4, "PP", "SS", "JJ");
             }
         }
         return DecorativeJoinery.fit(r, out, ingredients);

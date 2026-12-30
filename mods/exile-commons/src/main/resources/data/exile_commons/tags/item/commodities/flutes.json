@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "immersive_melodies:flute",
+      "required": false
+    }
+  ]
+}

@@ -248,10 +248,10 @@
         "who": "glassblower",
         "verb": "Fire Wares",
         "does": "make",
-        "good": "furniture",
-        "amount": 0.1,
+        "good": "pots",
+        "amount": 0.5,
         "from": {
-          "stone": 4,
+          "clay": 3,
           "fuel": 1
         }
       }
@@ -1941,12 +1941,12 @@
     "unlocks": [
       {
         "who": "tailor",
-        "verb": "Tan Hides",
+        "verb": "Cut Straps",
         "does": "make",
-        "good": "cloth",
-        "amount": 0.5,
+        "good": "straps",
+        "amount": 1.5,
         "from": {
-          "hides": 1
+          "raw_hide": 0.3333333333333333
         }
       },
       {
@@ -2291,7 +2291,8 @@
         "good": "books",
         "amount": 0.25,
         "from": {
-          "paper": 2
+          "paper": 3,
+          "cloth": 1
         }
       }
     ]

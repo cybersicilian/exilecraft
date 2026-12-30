@@ -1,0 +1,13 @@
+{
+  "values": [
+    "exile_core:wooden_peg",
+    {
+      "id": "satiscraftory:screws",
+      "required": false
+    },
+    {
+      "id": "cgs:nail",
+      "required": false
+    }
+  ]
+}

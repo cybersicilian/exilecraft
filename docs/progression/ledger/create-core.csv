@@ -118,25 +118,25 @@ create,create:refined_radiance,,item,7,Chromatic Return's mixer recipes make Cre
 create,create:shadow_steel,,item,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them; paced: material-acts"
 create,create:refined_radiance_casing,,item,7,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them"
 create,create:shadow_steel_casing,,item,7,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them"
-create,create:shaft,Shaft,block,0,Engineering 1; Andesite alloy,exile:workbench,engineering,1,keep,none,,
-create,create:cogwheel,Cogwheel,block,0,Engineering 1; Shaft and planks,exile:workbench,engineering,1,keep,none,,
+create,create:shaft,Shaft,block,0,Peg two pieces of Andesite Alloy for eight shafts. A Mechanical Saw cuts six per alloy.,exile:workbench,engineering,1,keep,none,,
+create,create:cogwheel,Cogwheel,block,0,Peg a plank to a shaft or seat the plank with a Deployer.,exile:workbench,engineering,1,keep,none,,
 create,create:large_cogwheel,Large Cogwheel,block,0,Engineering 1; Shaft and planks,exile:workbench,engineering,1,keep,none,,
 create,create:andesite_casing,Andesite Casing,block,0,Engineering 1; Andesite alloy on a stripped log,exile:workbench,engineering,1,keep,none,,
 create,create:andesite_encased_shaft,,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
 create,create:andesite_encased_cogwheel,,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
 create,create:andesite_encased_large_cogwheel,,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
-create,create:gearbox,Gearbox,block,0,Engineering 1; Andesite casing and cogwheels,exile:workbench,engineering,1,keep,none,,
+create,create:gearbox,Gearbox,block,0,Join four cogwheels to an Andesite Casing with two wooden pegs.,exile:workbench,engineering,1,keep,none,,
 create,create:vertical_gearbox,,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
 create,create:hand_crank,Hand Crank,block,0,Engineering 1; Andesite alloy and planks,exile:workbench,engineering,1,keep,none,,
-create,create:water_wheel,Water Wheel,block,0,Engineering 1; Planks and a shaft,exile:workbench,engineering,1,keep,none,,
+create,create:water_wheel,Water Wheel,block,0,Fit two wooden frames and six planks around a shaft.,exile:workbench,engineering,1,keep,none,,
 create,create:large_water_wheel,Large Water Wheel,block,0,Engineering 1; Planks and a water wheel,exile:workbench,engineering,1,keep,none,,
 create,create:water_wheel_structure,,block,0,Engineering 1; Placed with the large water wheel,exile:workbench,engineering,1,keep,none,,
-create,create:windmill_bearing,Windmill Bearing,block,0,"Engineering 1; Stone, slab, shaft",exile:workbench,engineering,1,keep,none,,
+create,create:windmill_bearing,Windmill Bearing,block,0,Fit a Sail Boss to the stone bearing with a wooden slab and two pegs.,exile:workbench,engineering,1,keep,none,,
 create,create:sail_frame,Sail Frame,item,0,Engineering 1; Andesite alloy and sticks,exile:workbench,engineering,1,keep,none,,
 create,create:white_sail,Sail,block,0,Engineering 1; Wool,exile:workbench,engineering,1,keep,none,,
-create,create:mechanical_bearing,Mechanical Bearing,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
+create,create:mechanical_bearing,Mechanical Bearing,block,0,Fit a slab and shaft to an Andesite Casing with two pegs.,exile:workbench,engineering,1,keep,none,,
 create,create:turntable,Turntable,block,0,Engineering 1; Shaft and slab,exile:workbench,engineering,1,keep,none,,
-create,create:belt_connector,Mechanical Belt,item,0,Engineering 1; Dried kelp (raw rubber when it exists),exile:workbench,engineering,1,keep,none,,
+create,create:belt_connector,Mechanical Belt,item,0,Lace six dried kelp with two lengths of cordage. Mechanical Crafters press the sheets together.,exile:workbench,engineering,1,keep,none,,
 create,mechanic:belt_body:kelp,Kelp belt body,mechanic,0,Create's belt as it is; dried kelp re-laces a belt back to it,,,,keep,core-hook,,"verb: carry in a line: up to 64 RPM, one item a slot (#2392, compat/belt/BeltBodies, BeltBodyMixin)"
 create,mechanic:belt_body:brass_laced,Brass-laced belt body,mechanic,2,"A brass sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry faster: up to 128 RPM, one item a slot; even tunnel splits still to come (#2392)"
 create,mechanic:belt_body:steel_mesh,Steel mesh belt body,mechanic,4,"A steel sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry stacks: up to 256 RPM, a funnel's whole stack in a slot; hot ingots from the forge still to come (#2392)"
@@ -222,13 +222,13 @@ create,create:encased_fluid_pipe,,block,1,Engineering 5; Copper casing,exile:wor
 create,create:glass_fluid_pipe,,block,1,Engineering 5; Pipe and glass,exile:workbench,engineering,5,keep,none,,
 create,create:fluid_tank,Fluid Tank,block,1,Engineering 5; Copper sheet and a barrel,exile:workbench,engineering,5,keep,none,,
 create,create:fluid_valve,Fluid Valve,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,
-create,create:mechanical_pump,Mechanical Pump,block,1,Engineering 5; Pipe and cogwheel,exile:workbench,engineering,5,keep,none,,
+create,create:mechanical_pump,Mechanical Pump,block,1,Join a cogwheel to a fluid pipe by hand or with a Deployer.,exile:workbench,engineering,5,keep,none,,
 create,create:smart_fluid_pipe,Smart Fluid Pipe,block,1,"Engineering 5; Brass sheet, electron tube",exile:workbench,engineering,5,keep,none,,
 create,create:hose_pulley,Hose Pulley,block,1,Engineering 5; Copper sheet,exile:workbench,engineering,5,keep,none,,
 create,create:item_drain,Item Drain,block,1,Engineering 5; Iron bars,exile:workbench,engineering,5,keep,none,,
 create,create:portable_storage_interface,,block,1,Engineering 5; Chute,exile:workbench,engineering,5,keep,none,,
 create,create:portable_fluid_interface,,block,1,Engineering 5; Chute,exile:workbench,engineering,5,keep,none,,
-create,create:chute,Chute,block,1,Engineering 5; Iron,exile:workbench,engineering,5,keep,none,,
+create,create:chute,Chute,block,1,Join two iron plates with screws and a screwdriver. A powered crafter seats the screws.,exile:workbench,engineering,5,keep,none,,
 create,create:smart_chute,Smart Chute,block,2,"Engineering 10; Brass, electron tube",exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:brass_funnel,Brass Funnel,block,2,"Engineering 10; Brass, electron tube",exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:brass_belt_funnel,,block,1,Engineering 5; Brass funnel,exile:workbench,engineering,5,keep,none,,
@@ -274,7 +274,7 @@ create,create:pulse_extender,,block,-,Not offered: see replaced_by,,,,cut,datapa
 create,create:pulse_timer,,block,-,Not offered: see replaced_by,,,,cut,datapack,exile_core:timer_1s,"Pulses and delays are the timers' job (#3388). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:powered_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,keep,none,,"verb: remember: wiring's set-reset memory; a signal wire beside it sets or resets it (#3382), no Exile part holds state. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:powered_toggle_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,keep,none,,"verb: toggle: each pulse from a signal wire flips it (#3382), wiring's toggle memory. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
-create,create:redstone_contact,,block,1,Engineering; redstone components,exile:workbench,engineering,5,keep,none,,"verb: detect: one of Create's readers, a trigger when a contraption arrives, read by a signal wire beside it (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
+create,create:redstone_contact,,block,1,"An iron plate, copper wire and Cinnabar Dust on five cobblestone make two contacts.",exile:workbench,engineering,5,keep,none,,"verb: detect: one of Create's readers, a trigger when a contraption arrives, read by a signal wire beside it (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:empty_blaze_burner,Empty Blaze Burner,block,1,Engineering 5; iron sheets round a campfire,exile:workbench,engineering,5,recipe,datapack,,Netherrack (Act 4) became a campfire
 create,create:blaze_burner,Blaze Burner (coal-fired),block,1,Engineering 5; empty burner and a coal block: burns coal for Heated,exile:workbench,engineering,5,recipe,datapack,,"New recipe create:crafting/kinetics/blaze_burner_from_coal. Superheated needs a blaze cake (cinder flour, Act 4). Catching a blaze still works at Act 4. Retexture/rename to a coal burner until it is fed a cake (hook, resource pack)"
 create,create:blaze_cake_base,,item,4,"Cinder flour (Nether), egg, sugar",create:mechanical_press,engineering,22,keep,none,,

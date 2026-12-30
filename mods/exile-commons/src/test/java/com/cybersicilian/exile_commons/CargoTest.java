@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.TradePrices;
 import com.cybersicilian.exile_commons.economy.Market.Limit;
 import com.cybersicilian.exile_commons.economy.ShopLots;
 import com.cybersicilian.exile_commons.economy.Tier;
@@ -65,8 +66,9 @@ class CargoTest {
                 assertTrue(buying ? q.last() > q.first() : q.last() < q.first());
                 long total = 0;
                 for (int i = 0; i < q.units(); i++) {
-                    long price = market.price(GOOD, 20);
-                    long expected = buying ? Market.charged(price * factor, exact) : Market.paid(price / factor, exact);
+                    double held = market.stock(GOOD.id());
+                    long expected = buying ? TradePrices.ask(market, GOOD, held, 20, factor, exact)
+                            : TradePrices.bid(market, GOOD, held, 20, factor, exact);
                     if (i == 0) assertEquals(q.first(), expected);
                     if (i == q.units() - 1) assertEquals(q.last(), expected);
                     var trade = buying ? market.buyFromTown(GOOD, 1, 20, factor, 50000, exact)
@@ -103,7 +105,7 @@ class CargoTest {
         assertEquals(Limit.TRAVELLER, q.limit());
         assertTrue(q.last() >= GOOD.baseValue());
         assertEquals(q.trade(), m.sellToTown(GOOD, q.units(), 20, 1));
-        assertTrue(m.price(GOOD, 20) < GOOD.baseValue());
+        assertTrue(TradePrices.bid(m, GOOD, m.stock(GOOD.id()), 20, 1, false) < GOOD.baseValue());
         Market poor = new Market(q.coins());
         var bid = poor.quoteSale(GOOD, 64, 20, 1, false, 0);
         assertEquals(Limit.TREASURY, bid.limit());

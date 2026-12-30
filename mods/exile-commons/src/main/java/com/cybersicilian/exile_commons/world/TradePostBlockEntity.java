@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.PriceBook;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.TradePrices;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -107,8 +108,8 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         if (town == null || commodity.minTier().ordinal() > town.settlement.tier.ordinal()) return;
         TownStock.refresh(server, town);
         Market market = town.settlement.market;
-        long price = market.price(commodity, town.settlement.target(commodity));
-        if (market.treasury() < price || !post.canPay(price)) return;
+        long price = TradePrices.bid(market, commodity, market.stock(commodity.id()), town.settlement.target(commodity), 1, false);
+        if (price <= 0 || market.treasury() < price || !post.canPay(price)) return;
         ItemStack one = input.copyWithCount(1);
         if (!TownStock.put(server, town, one, true).isEmpty()) return;
         if (!TownStock.put(server, town, one, false).isEmpty()) return;

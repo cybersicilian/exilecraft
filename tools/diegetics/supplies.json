@@ -51,6 +51,10 @@
     "recipe": "butterflies:butterfly_net",
     "hint": "Tie 3 string to 3 sticks at the stump. Take the net to flowers."
   },
+  "create:belt_connector": {
+    "recipe": "create:crafting/kinetics/belt_connector",
+    "hint": "Lace 2 rows of 3 dried kelp with cordage at each end of the middle row. Mechanical Crafters press the two rows together. Ask a tailor for a belt."
+  },
   "create:crushed_raw_iron": {
     "recipe": "create:crushing/raw_iron",
     "hint": "Feed raw iron into a pair of turning Crushing Wheels. Catch the crushed ore below them."
@@ -58,6 +62,14 @@
   "create:dough": {
     "recipe": "create:splashing/wheat_flour",
     "hint": "Pass wheat flour through the spray from an Encased Fan blowing through water. Collect the dough on the far side."
+  },
+  "create:pulp": {
+    "recipe": "create:mixing/cardboard_pulp",
+    "hint": "Mix 4 pieces of suitable plant fibre with 250 mB of water in a basin. A scribe can supply pulp. Cut it into sheets or press it for cardboard."
+  },
+  "create:redstone_contact": {
+    "recipe": "create:crafting/logistics/redstone_contact",
+    "hint": "Fit copper wire, an iron sheet and Cinnabar Dust to 5 cobblestone for 2 contacts. A powered crafter seats the contact without a separate wire."
   },
   "create:wrench": {
     "recipe": "create:crafting/kinetics/wrench",
@@ -191,6 +203,10 @@
     "recipe": "exile_core:barbed_coping",
     "hint": "Top 3 chiseled stone bricks with 3 iron nuggets for 3 sections of coping. Fit them to the lip of the wall."
   },
+  "exile_core:basket": {
+    "recipe": "exile_core:basket",
+    "hint": "Set 2 sticks across one diagonal and cordage across the other. This fits the first 4 stump cells. A fletcher or farmer can sell you a basket."
+  },
   "exile_core:blue_wire": {
     "recipe": "exile_core:wiring/blue_wire",
     "hint": "Wrap 2 copper wires in 5 Conduit Binder with a lead plate and blue dye for 8 blue wires. Use the wrench to direct each strand."
@@ -210,6 +226,10 @@
   "exile_core:brew_shelf": {
     "recipe": "exile_core:brew_shelf",
     "hint": "Pin a wooden frame between two pegs. Add a row of three planks above and below it. Keep each brew in its own place."
+  },
+  "exile_core:casement_window": {
+    "recipe": "exile_core:homecraft/casement_window",
+    "hint": "Fit 2 panes beside a wooden frame. Add 2 planks, 2 pegs, a rope hinge and a copper ingot. Builders and glassblowers carry finished casements."
   },
   "exile_core:cinderbloom": {
     "action": "gather",
@@ -349,7 +369,7 @@
   },
   "exile_core:paddle": {
     "recipe": "exile_core:paddle",
-    "hint": "Set a plank over 2 sticks in a column on a stump. Use the paddle on a filled cauldron to stir along the ingredient path."
+    "hint": "Set a plank above 2 sticks in a column. Buy a paddle from a woodcutter or builder. Fit one to a boat or use it to stir a batch."
   },
   "exile_core:parts_pouch": {
     "recipe": "exile_core:parts_pouch",
@@ -763,6 +783,10 @@
     "action": "site",
     "hint": "Wait on the Tidal Flats or at a tide pool rim. Mark the waterline as the tide rises and drains twice a day."
   },
+  "exile_wilderness:upholstered_chair": {
+    "recipe": "exile_core:homecraft/upholstered_chair",
+    "hint": "Use 2 planks, a peg, a frame and a rawhide strip. Pad with wool and 2 pieces of canvas. Check a builder or tailor for a finished chair."
+  },
   "exile_wilderness:warding_eye": {
     "action": "site",
     "hint": "Search the walls of ruins for a watching eye. Check its line of sight before stepping out."
@@ -867,6 +891,22 @@
     "recipe": "herbalbrews:tea_kettle",
     "hint": "Make a square of 4 iron ingots. Place 2 sticks up the right side, starting beside the top ingot."
   },
+  "immersive_melodies:flute": {
+    "recipe": "immersive_melodies:flute",
+    "hint": "Bind a bone to 2 sticks with cordage. A fletcher sells flutes and can supply parts for stringed instruments."
+  },
+  "immersive_melodies:tiny_drum": {
+    "recipe": "immersive_melodies:tiny_drum",
+    "hint": "Stretch 3 pieces of leather over a log with 2 lengths of cordage and a wooden frame. A tailor can supply the drum."
+  },
+  "immersive_melodies:vielle": {
+    "recipe": "immersive_melodies:vielle",
+    "hint": "Fit a stick, 3 logs and cordage to a wooden frame. A fletcher can make the instrument for you."
+  },
+  "immersive_melodies:handpan": {
+    "recipe": "immersive_melodies:handpan",
+    "hint": "Join 3 brass plates and 3 brass ingots with a brass rod. Ask an armorer or smith in a developed town for a finished handpan."
+  },
   "irons_artifice:bullet": {
     "recipe": "irons_artifice:bullet_from_copper",
     "hint": "Combine a copper ingot and gunpowder at the stump for 4 rounds."
@@ -927,21 +967,49 @@
     "action": "site",
     "hint": "Use turf already on the site. Let exposed dirt beside it turn green before planting."
   },
+  "minecraft:item_frame": {
+    "recipe": "minecraft:item_frame",
+    "hint": "Stretch leather between 2 wooden frames. Put a peg above and cordage below, with sticks at the corners. A builder can sell you the display."
+  },
   "minecraft:ladder": {
     "recipe": "quark:building/crafting/ladders/oak_ladder",
     "hint": "Set a column of 3 sticks on each side of an oak plank. Lash above and below the plank with cordage for 4 ladders."
   },
   "minecraft:lantern": {
     "recipe": "minecraft:lantern",
-    "hint": "Set a torch between two glass panes. Cap the top and bottom with three iron nuggets each."
+    "hint": "Set a torch between 2 panes, with 3 iron nuggets above and 3 below. Mechanical Crafters crimp the same cage with 4 nuggets. Smiths and glassblowers sell lanterns."
+  },
+  "minecraft:lead": {
+    "recipe": "minecraft:lead",
+    "hint": "Make a lead with 5 straw and a rope hinge. A second method uses 4 cordage, a binder and a hinge for 2 leads. Shepherds keep them in stock."
   },
   "minecraft:map": {
     "recipe": "minecraft:map",
     "hint": "Surround a compass with 8 paper at the stump. Leave the map blank for the Atlas."
   },
+  "minecraft:minecart": {
+    "recipe": "minecraft:minecart",
+    "hint": "Put 2 iron ingots over the ends of a row of 3 iron sheets. Add an iron rod between 2 iron nuggets underneath. Mechanical Crafters fold a cart from 5 ingots."
+  },
   "minecraft:moss_block": {
     "action": "gather",
     "hint": "Harvest moss in a lush cave. Spread a patch with bone meal to produce more."
+  },
+  "minecraft:oak_boat": {
+    "recipe": "minecraft:oak_boat",
+    "hint": "Fill the top row with a paddle, cordage and a peg, nail, screw or pitch. Put a frame between oak planks over 3 more planks. Mechanical Crafters need only the 5 planks."
+  },
+  "minecraft:oak_sign": {
+    "recipe": "minecraft:oak_sign",
+    "hint": "Put a stick between 2 pegs under 2 rows of 3 oak planks for 3 signs. A fletcher sells the finished boards."
+  },
+  "minecraft:oak_pressure_plate": {
+    "recipe": "minecraft:oak_pressure_plate",
+    "hint": "Set 2 oak planks above a peg and cordage. The peg pivots and the cord pulls. Mechanical Crafters can cut the spring into the boards."
+  },
+  "minecraft:painting": {
+    "recipe": "minecraft:painting",
+    "hint": "Stretch wool between 2 wooden frames. Set a peg above, cordage below and sticks at the corners. Dyers sell finished paintings."
   },
   "minecraft:potato": {
     "action": "gather",
@@ -954,6 +1022,14 @@
   "minecraft:rabbit": {
     "action": "site",
     "hint": "Find rabbits in open country. Bait a box trap with a carrot and wait out of the way."
+  },
+  "minecraft:rail": {
+    "recipe": "minecraft:rail",
+    "hint": "Stand 3 iron ingots on each side. Put a peg, stick and wooden slab down the middle for 16 rails. Mechanical Crafters use only the ingots and stick for 18."
+  },
+  "minecraft:scaffolding": {
+    "recipe": "minecraft:scaffolding",
+    "hint": "Tie 6 bamboo with cordage and a wooden peg for 6 scaffolds. Mechanical Crafters fasten the bamboo without the peg."
   },
   "minecraft:short_grass": {
     "action": "gather",
@@ -974,6 +1050,10 @@
   "minecraft:water_cauldron": {
     "action": "place",
     "hint": "Use a water bucket on an empty cauldron to fill it. Top it back up between loads."
+  },
+  "minecraft:white_carpet": {
+    "recipe": "minecraft:white_carpet",
+    "hint": "Put 2 white wool side by side with cordage below the right piece. Get 3 carpets by hand or 4 from the wool alone in Mechanical Crafters."
   },
   "minecraft:writable_book": {
     "recipe": "minecraft:writable_book",

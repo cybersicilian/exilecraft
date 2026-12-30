@@ -52,6 +52,27 @@ their own branches. New lessons do not open or close acts. The working definitio
 Run both workshop test modules and the `handToolsAndPoweredStockAgree` GameTest alongside
 the construction and fabrication checks.
 
+## Manufacturing and Supply (#3827)
+
+The [coverage matrix](manufacturing.md) ties product families to the same stock used in settlements.
+Charge for real material and labour. Use rods for handles and axles, nuggets for hubs and rivets,
+and a peg or rope hinge for early woodwork. Keep simple carving and dipping available by hand.
+Machines may form the joint, save a fitting, combine operations or recover more useful pieces.
+A crusher can return up to 28 chips from a composter. Its seven slabs must contain at least
+28 chips, so a driven press pays eight per board and a hand batch pays nine. Dyeing eight panes
+must consume eight panes, since washing can recover them.
+
+Separate the stock of a trade from its daily quota of specialty imports. Account for demand
+and cash once even when two counters quote the same order. Keep local bids finite, give
+makers a labour margin, and preserve profit from scarcity, hauling and improved equipment.
+Use the existing settlement workrooms, market, shelves and linked production bills. Each
+shop carries only the lines its work or role justifies.
+
+Recheck the registry and Survival trade in the combined build with
+[#3825](https://github.com/cybersicilian/exilecraft/issues/3825),
+[#3830](https://github.com/cybersicilian/exilecraft/issues/3830) and
+[#3827](https://github.com/cybersicilian/exilecraft/issues/3827).
+
 ## Workshop Fabrication (#3825)
 
 Work from the product and the material a recipe actually consumes. Apply the workshop rules
@@ -64,16 +85,16 @@ cannot claim that saving. Preserve paid changes of colour, casing, cargo and ori
 | Family | Handwork | Powered Route |
 | --- | --- | --- |
 | Metal Goods | Draw rods for handles and links. Beat sheets for hopper walls and pots. | Fold a bucket from 3 ingots or form 18 bars from 6 ingots. |
-| Watercraft | Lash oars and a wooden frame to 5 matching planks. Load a finished hull. | Form a hull directly from the planks. |
+| Watercraft | Fit a paddle, cordage, a joint and a frame to 5 matching planks. Load a finished hull. | Form a hull directly from the planks. |
 | Railways | Seat rails on sleepers. Fit a rod axle and nugget hubs to a sheeted cart. | Form 18 ordinary rails from 6 ingots and a stick, or a cart from 5 ingots. |
-| Glazing | Score a batch with a chisel. Set window glass in clay. | Cut 20 panes from 6 glass blocks without wearing a chisel. |
+| Glazing | Score a batch with a chisel. Seal new plank windows with clay or pitch. | Cut 20 panes from 6 glass blocks without wearing a chisel. |
 | Rigging | Tie ladder rungs, peg scaffolds and splice rope. | Weave or assemble directly from the provider’s stock. |
 | Textiles | Bind carpet edges, hang banners and stretch paintings on frames. | Cut 4 carpets from 2 matching wool blocks without separate ties. |
 | Stationery | Form paper on a screen, bind books and fit cases. | Press cane, beat pulp or bind pages directly into covers. |
 | Lighting | Wind wicks and build decorative cages around glazed lamps. | Stamp caps with fewer nuggets or cast a lantern around the torch. |
 | Tableware | Set fired bricks in clay, shape bottles and peg wooden bowls. | Form the batch without separate mould material. |
 | Signs | Peg posts and hanging mounts across wood and canvas sets. | Fix the board to its post or chains directly. |
-| Controls | Add a pivot to levers and a contact to pressure plates and signal torches. | Form contacts in place. |
+| Controls | Peg levers, tie wooden plates and fit metal contacts to stone plates and signal torches. | Form contacts in place. |
 | Drives | Fit shafts, gears, belts, bearings, pulleys and wheels with pegs, ties or frames. | Saw shafts, deploy cogs and assemble drives without loose fittings. Retain the Sail Boss. |
 | Agriculture | Fasten baskets, brace troughs and frame composters. | Weave or fit the original batch directly. |
 | Instruments | String sound boxes, bind pipes and fit brass rods to metal instruments. | Assemble the original parts in a driven jig. |

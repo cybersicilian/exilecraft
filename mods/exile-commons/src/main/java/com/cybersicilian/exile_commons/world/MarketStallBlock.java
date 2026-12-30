@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.TradePrices;
 import com.cybersicilian.exile_commons.economy.PriceBook;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -145,6 +146,10 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         Commodity commodity = DailyTick.goods.get(good).orElse(null);
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
+        if (!commodity.canSupply(town.settlement.tier, ProfessionWares.townAct(server, town.center))) {
+            StallOrder.cancel(player);
+            return no(player, pos, Why.EMPTY);
+        }
         double factor = factor(town, merchant, player);
         boolean exact = com.cybersicilian.exile_core.skills.Precision.exactChange(player);   // Exact Change (#2141)
         var s = town.settlement;
@@ -155,7 +160,7 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         BlockState pile = level.getBlockState(pos.above());
         if (!(pile.getBlock() instanceof CoinPileBlock coins)) {
             StallOrder.cancel(player);
-            long price = Market.charged(s.market.price(commodity, target) * factor, exact);
+            long price = TradePrices.ask(s.market, commodity, s.market.stock(good), target, factor, exact);
             quote(merchant, player, pos, commodity, price, (int) Math.max(0, s.market.stock(good) - reserve));
             return InteractionResult.SUCCESS;
         }

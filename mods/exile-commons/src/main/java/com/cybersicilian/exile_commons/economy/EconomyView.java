@@ -262,7 +262,7 @@ public final class EconomyView {
         Map<String, Double> yield = new TreeMap<>();
         JsonArray make = new JsonArray();
         long coin = 0;
-        for (RoomVerbs.Open o : RoomVerbs.open(s)) {
+        for (RoomVerbs.Open o : RoomVerbs.production(s, goods)) {
             RoomCatalog.Unlock u = o.unlock();
             switch (u.does()) {
                 case KEEP -> keep.merge(u.good(), u.amount(), Math::min);
@@ -276,9 +276,10 @@ public final class EconomyView {
                     m.addProperty("good", u.good());
                     m.addProperty("rooms", o.rooms());
                     m.addProperty("workers", RoomVerbs.makeWorkers(s, u.trade()));
-                    m.addProperty("amount", round(u.amount(), 4));
+                    // Fractions like one sheet for three pieces must survive the trip.
+                    m.addProperty("amount", u.amount());
                     JsonObject from = new JsonObject();
-                    new TreeMap<>(u.from()).forEach((g, n) -> from.addProperty(g, round(n, 4)));
+                    new TreeMap<>(u.from()).forEach(from::addProperty);
                     m.add("from", from);
                     make.add(m);
                 }

@@ -30,6 +30,20 @@ Use a tray empty-handed to check the price with a merchant nearby. Place beads f
 
 For another source of income, bring the reeve the goods on the [[adv:exile_commons:commons/calling|request board]] before the deadline. An [[Export Post]] takes goods in its input and pays out beads. Place a [[adv:exile_commons:commons/shop|Salepoint]] by your door to keep selling while you’re away.
 
+## Find a Supplier or a Buyer
+
+| Work | Where to Shop | Who Uses It |
+| --- | --- | --- |
+| Timber and fittings | Woodcutters cut planks, fletchers make pegs and hinges, and builders make frames. | Builders and furniture makers need parts for each new piece. |
+| Metal goods | Smiths and toolsmiths carry rods, screws and chain. Armorers shape sheet metal. Check a town ironmonger for nails. | Mechanics need sheets, wire and screws. Farmers need buckets. |
+| Glazing and cloth | A glassblower sells panes. A tailor sells cordage and carpets. | Builders need panes and canvas. Dyers stretch paintings on frames. |
+| Stationery | Check a scribe or bookbinder for paper and a fisher for ink. | Bookbinders need covers, cordage and paper. Scribes need ink and feathers. |
+| Machinery | Fletchers make cogwheels. Mechanics make shafts, pumps and bearings. | Mines and farms need parts for their lines. |
+
+For a first batch, compare the price of cordage and pegs with a builder’s bid for rope hinges. Put each peg over one cordage. Buy only enough for the order. You keep the surplus if the town runs out of beads or fills the order.
+
+A local shortage can pay better than a full shelf. Check the next village before loading a cart. An established workshop needs the right room, a worker and supplies to replace what you buy. Specialist parts also depend on the settlement’s size and progress.
+
 ## Assign Workers
 
 Place a [[Command Post]] at least 12 blocks above the surrounding ground. Survey the town empty-handed, select residents and right-click a station to assign them. Leave beads in the station’s input crates. Budget at least **one garnet per worker per day**. Workers quit after three unpaid days.

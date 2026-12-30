@@ -42,6 +42,10 @@ final class Fabrication {
             if (out.endsWith("_pressure_plate")) return true;
             if (out.startsWith("createdeco:") && out.endsWith("_hull")) return true;
             String stockRod = rod(raw);
+            // Almost Unified makes Create Deco's industrial iron and TFMG's cast iron the same stock.
+            // Distinguish their two profiles on both grids, even after mirroring.
+            if (out.equals("tfmg:cast_iron_bars")) return b.batch(16).pair("0N0/0N0/0 0", "00 /0 0/ 00");
+            if (out.equals("tfmg:cast_iron_ladder")) return b.batch(6).pair("0 0/R0R", "0 / 0/0 ");
             if (out.endsWith("_bars")) {
                 if (out.startsWith("createdeco:")) return true; // also supplied as a six-ingot grid
                 if (stockRod != null) return b.with(stockRod).batch(16).pair("X0X/0 0/X0X", "000/ 0 /0 0");
@@ -69,7 +73,9 @@ final class Fabrication {
                 return b.fit("0R0/0 0/101");
             case "create:white_sail":
                 return b.shape(3, 4) && b.bind("#exile_core:cordage", "100/ 2 ");
-            case "create_high_seas:oar_of_boat", "create_high_seas:rudder":
+            case "create_high_seas:rudder":
+                return b.shape(2, 2) && b.with("#exile_core:seals").fit("0X/C1");
+            case "create_high_seas:oar_of_boat":
                 return b.bind("#exile_core:cordage", null);
             case "minecraft:bucket":
                 return b.pair(" R /I I/ I ", "I I/ I ");
@@ -103,7 +109,8 @@ final class Fabrication {
         if (out.endsWith("_minecart") && b.shape(2, 6) && raw.contains("iron"))
             return b.fit("1/A");
         if ((out.endsWith("_boat") || out.endsWith("_raft")) && raw.endsWith("planks")) {
-            if (b.shape(1, 5)) return b.fit("SCS/0F0/000");
+            // A pegged skiff needs no resin industry. A boatyard can caulk the same frame with pitch.
+            if (b.shape(1, 5)) return b.fit("DCT/0F0/000");
             if (b.shape(2, 6) && (out.endsWith("_chest_boat") || out.endsWith("_chest_raft")))
                 return b.with(out.replace("_chest_boat", "_boat").replace("_chest_raft", "_raft")).fit("1/X");
         }

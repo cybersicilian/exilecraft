@@ -32,7 +32,16 @@ public final class WorkshopRecipes {
             var entry = it.next();
             if (!(entry.getValue() instanceof JsonObject source)) continue;
             String type = text(source.get("type"));
+            if (type.equals("create:crushing")) {
+                var adjusted = Recovery.crushing(source);
+                if (adjusted != source) entry.setValue(adjusted);
+                continue;
+            }
             String out = id(source.get("result"));
+            if (type.equals(CUT) && !out.isEmpty() && Recovery.identityCut(source, out)) {
+                it.remove();
+                continue;
+            }
             if (out.isEmpty() || out.startsWith("#")) continue;
             // Woodworks' table has no drive. Its log shortcuts skip both joint and mounting.
             if (type.equals("woodworks:sawmill") && (out.endsWith("_ladder") || out.endsWith("_sign")
@@ -44,7 +53,8 @@ public final class WorkshopRecipes {
             if (!present.test(out)) continue;
             Batch b = new Batch(source, out, type);
             if (b.stock.isEmpty()) continue;
-            if (!Fabrication.fit(b) && !Household.fit(b) && !WorkshopParts.fit(b)) continue;
+            if (!Recovery.cut(b) && !Fabrication.fit(b) && !Household.fit(b)
+                    && !Assembly.fit(b, present) && !WorkshopParts.fit(b)) continue;
             if (b.unsupported) continue;
             if (b.hand == null) it.remove();
             else entry.setValue(b.hand);
@@ -152,6 +162,8 @@ public final class WorkshopRecipes {
                 case 'F' -> FRAME;
                 case 'C' -> "#exile_core:cordage";
                 case 'S' -> "#c:rods/wooden";
+                case 'D' -> "#exile_core:boat_paddles";
+                case 'T' -> "#exile_core:boat_fasteners";
                 case 'R' -> "#c:rods/iron";
                 case 'I' -> "#c:ingots/iron";
                 case 'N' -> "#c:nuggets/iron";

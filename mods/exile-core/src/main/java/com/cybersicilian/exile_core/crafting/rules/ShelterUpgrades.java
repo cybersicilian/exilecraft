@@ -68,20 +68,33 @@ public final class ShelterUpgrades {
             return fit(recipe, stock, null, "HAJ", "FAA", "HAR");
         }
         // The oak variants left by the pack have distinct inserts. Keep their layouts distinct even mirrored.
-        if (out.startsWith("mcwdoors:") && key.size() == 2) {
+        if ((out.startsWith("mcwdoors:") || out.startsWith("everycomp:mcd/")) && key.size() == 2) {
             JsonElement a = key.get("A"), b = key.get("B");
             if (a == null || b == null) return source;
-            String stock = a.isJsonObject() ? text(a.getAsJsonObject().get("item")) : "";
-            if (!stock.endsWith("_planks") && !stock.endsWith("_log") && !stock.endsWith("_slab")) return source;
+            // Generated doors can number the glass, bars or paper before the timber.
+            // Identify the panel independently of the symbol and preserve its species wrapper.
+            if (!panel(a)) {
+                if (!panel(b)) return source;
+                JsonElement swap = a;
+                a = b;
+                b = swap;
+                pattern = pattern.replace('A', '#').replace('B', 'A').replace('#', 'B');
+            }
             return switch (pattern) {
                 case "  A/ABA/AAA" -> fit(recipe, a, b, "H A", "FBA", "RAA");
                 case "A/B/A" -> fit(recipe, a, b, "HAJ", "FB ", "HAR");
                 case "AB/AA/AB", "AB/BB/AB", "BB/AA/AA", "BB/BB/AA" ->
-                        fit(recipe, a, b, "H" + text(rows.get(0)), "F" + text(rows.get(1)), "R" + text(rows.get(2)));
+                        fit(recipe, a, b, "H" + pattern.substring(0, 2), "F" + pattern.substring(3, 5),
+                                "R" + pattern.substring(6));
                 default -> source;
             };
         }
         return source;
+    }
+
+    private static boolean panel(JsonElement slot) {
+        String stock = FittedRecipes.id(slot);
+        return stock.endsWith("_planks") || stock.endsWith("_log") || stock.endsWith("_slab");
     }
 
     /** A and B are the original ingredients (including tags). Every other symbol names a shared part. */

@@ -55,7 +55,7 @@ final class DecorativeJoinery {
     }
 
     /** Fill unused cells first. Never displace or discard an ingredient from a full grid. */
-    private static JsonObject fasten(JsonObject source, int limit, String... parts) {
+    static JsonObject fasten(JsonObject source, int limit, String... parts) {
         JsonObject r = source.deepCopy(), key = r.getAsJsonObject("key");
         List<StringBuilder> rows = new ArrayList<>();
         for (JsonElement row : r.getAsJsonArray("pattern")) {

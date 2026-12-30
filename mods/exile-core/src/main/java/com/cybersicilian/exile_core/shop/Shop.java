@@ -139,7 +139,7 @@ public final class Shop {
         Slot pay = m.getSlot(slot);
         for (int i = FIRST_INV; i < FIRST_INV + INV_SLOTS; i++) {
             ItemStack s = m.getSlot(i).getItem();
-            if (s.isEmpty() || !cost.test(s) || ShopPrice.marked(s)) continue;
+            if (s.isEmpty() || !cost.test(s) || ShopPrice.marked(s) || ShopValues.holdsContents(s)) continue;
             ItemStack in = pay.getItem();
             if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(s, in)) continue;
             int max = s.getMaxStackSize(), moved = Math.min(max - in.getCount(), s.getCount());

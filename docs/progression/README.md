@@ -394,6 +394,10 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 
 ## Families
 
+[Making, Buying and Manufacturing](manufacturing.md) cross-references the fourteen workshop families
+and Construction and Joinery by product. It covers hand and powered recipes, merchants, economic
+consumers, provider exceptions, the offline pack check and the combined-build acceptance steps.
+
 | Family | Mods (namespaces) |
 | --- | --- |
 | `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts, numismatics |

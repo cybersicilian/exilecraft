@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#exile_core:fasteners",
+    {
+      "id": "exile_wilderness:pitch",
+      "required": false
+    }
+  ]
+}

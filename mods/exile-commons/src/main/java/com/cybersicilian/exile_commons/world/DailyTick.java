@@ -120,8 +120,10 @@ public final class DailyTick {
                 com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
             });
             com.cybersicilian.exile_commons.economy.Tier was = town.settlement.tier;
+            var materials = town.shelves.beforeWork(town.settlement.market.stockView(), goods.workshops()::uses);
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
+            town.shelves.afterWork(materials, town.settlement.market.stockView());
             world.ifPresent(l -> {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));

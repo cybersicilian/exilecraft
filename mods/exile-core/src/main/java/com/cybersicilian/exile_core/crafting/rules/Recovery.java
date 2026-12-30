@@ -1,0 +1,87 @@
+package com.cybersicilian.exile_core.crafting.rules;
+
+import static com.cybersicilian.exile_core.crafting.rules.FittedRecipes.*;
+
+import com.cybersicilian.exile_core.crafting.rules.WorkshopRecipes.Batch;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+/** Keep the value of a cut piece when another station accepts it for dressing or salvage. */
+final class Recovery {
+    private static final String CHIPS = "createdieselgenerators:wood_chip";
+
+    private Recovery() {}
+
+    static boolean identityCut(JsonObject source, String out) {
+        // A provider can accidentally name the cut slab as both the stock and the result.
+        return source.get("ingredient") instanceof JsonObject in && in.size() == 1 && out.equals(text(in.get("item")))
+                && source.get("result") instanceof JsonObject stack && !stack.has("components")
+                && stack.has("count") && stack.get("count").isJsonPrimitive()
+                && stack.getAsJsonPrimitive("count").isNumber() && stack.get("count").getAsInt() > 1;
+    }
+
+    private static boolean mixedStone(String material) {
+        return material.startsWith("#garnished:stone_types/") || material.equals("#garnished:amber_remnant_blocks");
+    }
+
+    static boolean cut(Batch b) {
+        // A recovered button can return one plank at a cutting board or up to eight chips.
+        if (!b.shaped && !b.stone && b.out.endsWith("_button") && b.shape(1, 1)
+                && b.material(0).endsWith("_planks") && b.count > 1) {
+            b.hand = b.source.deepCopy();
+            b.hand.getAsJsonObject("result").addProperty("count", 1);
+            return true;
+        }
+        if (b.stone && mixedStone(b.material(0))) {
+            // A stone-type tag includes all the profiles. A slab can change finish at 1:1,
+            // but a half block must never become a whole block. Keep all full-block finishes.
+            if (b.out.endsWith("_slab") && b.count == 1) return false;
+            b.hand = b.source.deepCopy();
+            b.hand.add("ingredient", whole(b.stock.getFirst().getAsJsonObject()));
+            return true;
+        }
+        if (b.shaped && b.out.startsWith("bloomingnature:chiseled_") && b.shape(1, 4)
+                && b.material(0).endsWith("_slab") && b.count == 4) {
+            b.batch(2).tool(CHISEL);
+            b.machine.getAsJsonObject("result").addProperty("count", 2);
+            return true;
+        }
+        return false;
+    }
+
+    static JsonObject crushing(JsonObject r) {
+        if (!(r.get("ingredients") instanceof JsonArray inputs) || inputs.size() != 1
+                || !(inputs.get(0) instanceof JsonObject part)) return r;
+        if (mixedStone(id(part))) {
+            JsonObject copy = r.deepCopy();
+            copy.getAsJsonArray("ingredients").set(0, whole(part));
+            return copy;
+        }
+        // A pressed plank costs eight chips and gives four sticks. Include the possible
+        // bonus chip. The hand fence batch and powered saw both have to cover the refund.
+        int limit = switch (id(part)) {
+            case "minecraft:ladder" -> 3;           // seven sticks for three ladders
+            case "#minecraft:wooden_fences" -> 5;   // two boards and four sticks for four runs
+            case "#c:chests/wooden" -> 55;          // seven boards plus hardware
+            default -> 0;
+        };
+        if (limit == 0 || !(r.get("results") instanceof JsonArray drops)
+                || drops.isEmpty() || !(drops.get(0) instanceof JsonObject first) || !CHIPS.equals(id(first))
+                || !first.has("count") || !first.get("count").isJsonPrimitive()
+                || !first.getAsJsonPrimitive("count").isNumber() || first.get("count").getAsInt() <= limit) return r;
+        JsonObject copy = r.deepCopy();
+        copy.getAsJsonArray("results").get(0).getAsJsonObject().addProperty("count", limit);
+        return copy;
+    }
+
+    private static JsonObject whole(JsonObject stock) {
+        var partial = new JsonArray();
+        for (String profile : new String[]{"slabs", "stairs", "walls"})
+            partial.add(ingredient("#minecraft:" + profile));
+        var filter = new JsonObject();
+        filter.addProperty("type", "neoforge:difference");
+        filter.add("base", stock);
+        filter.add("subtracted", partial);
+        return filter;
+    }
+}

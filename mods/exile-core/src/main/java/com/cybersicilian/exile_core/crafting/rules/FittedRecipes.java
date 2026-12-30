@@ -17,6 +17,9 @@ final class FittedRecipes {
 
     static String id(JsonElement e) {
         if (!(e instanceof JsonObject o)) return text(e);
+        // Moonlight describes a species substitution around the original slot. Match its role
+        // here. The recipe builders keep the entire JSON ingredient, including the target wood.
+        if (text(o.get("type")).equals("moonlight:block_type_swap")) return id(o.get("ingredient"));
         if (o.has("item")) return text(o.get("item"));
         if (o.has("tag")) return "#" + text(o.get("tag"));
         return text(o.get("id"));

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:iron_sheet",
+      "required": false
+    }
+  ]
+}

@@ -68,7 +68,7 @@
     },
     "timber": {
       "base_value": 3,
-      "daily_use": 0.3,
+      "daily_use": 0.12,
       "food": false,
       "min_tier": "hamlet",
       "tag": "exile_commons:commodities/timber",
@@ -85,19 +85,23 @@
     },
     "ore": {
       "base_value": 8,
-      "daily_use": 0.1,
+      "daily_use": 0.02,
       "food": false,
       "min_tier": "village",
       "tag": "exile_commons:commodities/ore",
-      "kind": "regional"
+      "kind": "regional",
+      "min_act": 1,
+      "order_size": 8
     },
     "ingots": {
       "base_value": 25,
-      "daily_use": 0.1,
+      "daily_use": 0.02,
       "food": false,
       "min_tier": "village",
       "tag": "exile_commons:commodities/ingots",
-      "kind": "crafted"
+      "kind": "crafted",
+      "min_act": 1,
+      "order_size": 8
     },
     "cloth": {
       "base_value": 12,
@@ -117,7 +121,7 @@
     },
     "fuel": {
       "base_value": 4,
-      "daily_use": 0.2,
+      "daily_use": 0.08,
       "food": false,
       "min_tier": "hamlet",
       "tag": "exile_commons:commodities/fuel",
@@ -140,12 +144,13 @@
       "kind": "crafted"
     },
     "create_parts": {
-      "base_value": 120,
+      "base_value": 100,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "town",
       "tag": "exile_commons:commodities/create_parts",
-      "kind": "crafted"
+      "kind": "crafted",
+      "order_size": 2
     },
     "armor_parts": {
       "base_value": 150,
@@ -180,12 +185,13 @@
       "kind": "crafted"
     },
     "paper": {
-      "base_value": 5,
+      "base_value": 8,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "village",
       "tag": "exile_commons:commodities/paper",
-      "kind": "crafted"
+      "kind": "crafted",
+      "order_size": 9
     },
     "deeds": {
       "base_value": 2000,
@@ -236,12 +242,13 @@
       "tag": "exile_commons:commodities/dyes"
     },
     "books": {
-      "base_value": 30,
+      "base_value": 48,
       "daily_use": 0.005,
       "food": false,
       "min_tier": "town",
       "kind": "crafted",
-      "tag": "exile_commons:commodities/books"
+      "tag": "exile_commons:commodities/books",
+      "order_size": 3
     },
     "abyssal_goods": {
       "base_value": 90,
@@ -298,16 +305,14 @@
     "miner": {
       "work_room": "workshop",
       "product": "ore",
-      "output": 2,
-      "inputs": {
-        "tools": 0.01
-      },
+      "output": 3,
+      "inputs": {},
       "skill": "mining"
     },
     "smith": {
       "work_room": "workshop",
       "product": "ingots",
-      "output": 1,
+      "output": 2,
       "inputs": {
         "ore": 1,
         "fuel": 0.5
@@ -319,7 +324,9 @@
       "product": "create_parts",
       "output": 0.5,
       "inputs": {
-        "ingots": 1
+        "cogs": 4,
+        "casings": 1,
+        "pegs": 2
       },
       "skill": "engineering"
     },
@@ -328,7 +335,9 @@
       "product": "furniture",
       "output": 0.5,
       "inputs": {
-        "timber": 4
+        "boards": 4,
+        "frames": 1,
+        "pegs": 2
       },
       "skill": "construction"
     },
@@ -337,7 +346,8 @@
       "product": "paper",
       "output": 2,
       "inputs": {
-        "timber": 0.5
+        "reeds": 1,
+        "frames": 0.3333333333333333
       },
       "skill": "arcana"
     },
@@ -364,7 +374,7 @@
       "product": "cloth",
       "output": 1,
       "inputs": {
-        "wool": 1
+        "straw": 4
       },
       "skill": "tailoring"
     },
@@ -410,7 +420,7 @@
       "product": "armor_parts",
       "output": 0.4,
       "inputs": {
-        "ingots": 1
+        "iron_sheet": 1
       },
       "skill": "smithing"
     },
@@ -434,10 +444,8 @@
     "woodcutter": {
       "work_room": "workshop",
       "product": "timber",
-      "output": 3,
-      "inputs": {
-        "tools": 0.01
-      },
+      "output": 8,
+      "inputs": {},
       "skill": "logging"
     },
     "gardener": {
@@ -480,7 +488,7 @@
       "product": "glass",
       "output": 1,
       "inputs": {
-        "stone": 0.5,
+        "sand": 1,
         "fuel": 0.5
       },
       "skill": "pottery"
@@ -509,7 +517,7 @@
     "collier": {
       "work_room": "workshop",
       "product": "fuel",
-      "output": 2,
+      "output": 3,
       "inputs": {
         "timber": 1
       },
@@ -520,8 +528,9 @@
       "product": "books",
       "output": 0.5,
       "inputs": {
-        "paper": 1,
-        "hides": 0.25
+        "paper": 3,
+        "hides": 1,
+        "cordage": 1
       },
       "skill": "reading"
     }

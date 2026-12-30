@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · Fourteen recipe families and Joinery share fitted recipes and finite shop stock. Run `python3 -B tools/progression/check_manufacturing.py` with local pins. The combined settlement, Ledger and assembly checks stay with #3798.
+
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Local 2597aa8dfa. Hand tools cover pegs, rods, screws and wire. Powered work shares the outputs. The vise is optional. The Ledger adds 47 optional steps. All 92 construction plans pass by act. The saw replay covers 137 stair variants. Verify in the combined pack under #3798.
@@ -120,27 +122,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair company_marks v2. Test .9 Core and Commons shops, parties, Ledger, holding, workers and loot.
 
-**2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle shows eight layers and saved X/Z. Walking routes tested locally at 320–1440 px. Only at #3798 pair Core, Wilderness, Worker and exporter with [EXILECRAFT_LIVE_MAP=1](server/README.md#live-player-positions). Verify [shared photos](docs/location-screenshots.md) with two players, restart and live Jev.
-
-**2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
-
-**2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
-
 **2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory), [equipment scans](docs/mod-costs.md#equipment-scans), [Sky Weave](docs/cave-effects.md#sky-weave-depth) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
 **2026-12-29 · #3709** · [State text](docs/state-memory.md#read-only-property-access), Mixin, face and listener trials off.
 
-**2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
-
-**2026-12-29 · [Settlement Register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · New and existing towns gain Town Hall signs and a Census Board with the roll, vacancies and growth advice. Isolated checks passed for 32 bearings, 28 layouts and reloads. Paired play pending.
-
-**2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Stump stores and early stockpile credit lead to optional Act 1 chests and barrels after stockpile and copper. Fire and night still gate the route. See tools/advancements/test_landfall_storage.py.
-
-**2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
-
-**2026-12-29 · [Diary sketches](docs/dialogue/neighbours.md) #3702** · Stories, trades and tasks pick margin art. After the .9 source cut. Paired check pending.
+[Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
 [Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
 
@@ -165,6 +153,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Blocked, M, #3827 — Run AssemblyGameTest and ManufacturingGameTest, buy a casement, fulfil an order and recheck shelves after dawn in #3798.
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
@@ -320,6 +310,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) — [Making, Buying and Manufacturing](docs/progression/manufacturing.md) covers the hand, powered, market and recovery checks. Verify loaded variants and local and linked stock through a real restock in #3798.
 
 - [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
 
@@ -532,6 +524,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 17:06 MST** · codex-mcp-client · `h-5c65f7` — #3709 state text trial kept 32,640 maps closed and cut CPU in 48 paired comparisons. **Next:** Check #3750 clearance, saved worlds, names, map occupancy and frame times before integration.
+- **2026-12-29 16:59 MST** · codex-mcp-client · `h-662bd8` — Manufacturing #3827 covers fourteen families and Joinery. **Next:** Run AssemblyGameTest and ManufacturingGameTest, trade through dawn and reload in #3798. **Issues:** opened #3827.
 - **2026-12-29 16:42 MST** · codex-mcp-client · `h-011405` — #3709 verified 5,329 matching .8 mixins. **Next:** Check actual repeat reads, physical memory and frame times after #3750.
 - **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
 - **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.

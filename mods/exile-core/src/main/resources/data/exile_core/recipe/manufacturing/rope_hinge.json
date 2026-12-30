@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "exile_core:wooden_peg"
+    },
+    {
+      "tag": "exile_core:cordage"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:rope_hinge",
+      "count": 1
+    }
+  ]
+}

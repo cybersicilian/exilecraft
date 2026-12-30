@@ -37,8 +37,9 @@ public final class TownStock {
         for (var entry : StoreKeeping.held(level, town).orElse(java.util.Map.of()).entrySet()) {
             String good = entry.getKey();
             long count = entry.getValue();
-            boolean raised = town.settlement.market.stock(good) < count;
-            if (raised) town.settlement.market.setStock(good, count);
+            long available = town.shelves.available(good, count);
+            boolean raised = town.settlement.market.stock(good) < available;
+            if (raised) town.settlement.market.setStock(good, available);
             if (town.shelves.seen(good, count) || raised) SettlementData.get(level.getServer()).setDirty();
         }
     }

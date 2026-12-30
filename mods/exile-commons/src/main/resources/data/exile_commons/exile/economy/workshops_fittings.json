@@ -1,0 +1,241 @@
+{
+  "_comment": "Activate the matched wire, spring and foil work only when every fitting is registered.",
+  "requires_items": [
+    "exile_core:copper_spring",
+    "exile_core:copper_foil",
+    "exile_core:iron_spring",
+    "exile_core:iron_foil",
+    "exile_core:brass_spring",
+    "exile_core:brass_foil"
+  ],
+  "commodities": {
+    "copper_springs": {
+      "base_value": 98,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "village",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/copper_springs",
+      "order_size": 3,
+      "min_act": 1
+    },
+    "copper_foil": {
+      "base_value": 19,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "village",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/copper_foil",
+      "order_size": 6,
+      "min_act": 1
+    },
+    "iron_springs": {
+      "base_value": 148,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "village",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/iron_springs",
+      "order_size": 3,
+      "min_act": 1
+    },
+    "iron_foil": {
+      "base_value": 27,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "village",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/iron_foil",
+      "order_size": 6,
+      "min_act": 1
+    },
+    "brass_springs": {
+      "base_value": 248,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "town",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/brass_springs",
+      "order_size": 3,
+      "min_act": 1
+    },
+    "brass_foil": {
+      "base_value": 45,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "town",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/brass_foil",
+      "order_size": 6,
+      "min_act": 1
+    },
+    "redstone_contacts": {
+      "base_value": 142,
+      "daily_use": 0.002,
+      "food": false,
+      "min_tier": "town",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/redstone_contacts",
+      "order_size": 4,
+      "min_act": 1
+    }
+  },
+  "workshops": {
+    "copper_springs": {
+      "make": {
+        "trade": "toolsmith",
+        "units": 1,
+        "from": {
+          "copper_wire": 2,
+          "pegs": 1
+        },
+        "improved": "factory_floor",
+        "improved_units": 2
+      },
+      "buyers": {
+        "mechanic": 0.025,
+        "armorer": 0.01
+      },
+      "sellers": [
+        "smith"
+      ],
+      "outlets": [
+        "ironmonger"
+      ]
+    },
+    "copper_foil": {
+      "make": {
+        "trade": "armorer",
+        "units": 2,
+        "from": {
+          "copper_sheet": 1
+        },
+        "improved": "factory_floor",
+        "improved_units": 4
+      },
+      "buyers": {
+        "mechanic": 0.03,
+        "toolsmith": 0.022
+      },
+      "sellers": [
+        "smith"
+      ],
+      "outlets": [
+        "ironmonger",
+        "armourer"
+      ]
+    },
+    "iron_springs": {
+      "make": {
+        "trade": "toolsmith",
+        "units": 1,
+        "from": {
+          "iron_wire": 2,
+          "pegs": 1
+        },
+        "improved": "factory_floor",
+        "improved_units": 2
+      },
+      "buyers": {
+        "mechanic": 0.025,
+        "armorer": 0.01
+      },
+      "sellers": [
+        "smith"
+      ],
+      "outlets": [
+        "ironmonger"
+      ]
+    },
+    "iron_foil": {
+      "make": {
+        "trade": "armorer",
+        "units": 2,
+        "from": {
+          "iron_sheet": 1
+        },
+        "improved": "factory_floor",
+        "improved_units": 4
+      },
+      "buyers": {
+        "mechanic": 0.03,
+        "toolsmith": 0.022
+      },
+      "sellers": [
+        "smith"
+      ],
+      "outlets": [
+        "ironmonger",
+        "armourer"
+      ]
+    },
+    "brass_springs": {
+      "make": {
+        "trade": "toolsmith",
+        "units": 1,
+        "from": {
+          "brass_wire": 2,
+          "pegs": 1
+        },
+        "improved": "factory_floor",
+        "improved_units": 2
+      },
+      "buyers": {
+        "mechanic": 0.025,
+        "armorer": 0.01
+      },
+      "sellers": [
+        "smith"
+      ],
+      "outlets": [
+        "ironmonger"
+      ]
+    },
+    "brass_foil": {
+      "make": {
+        "trade": "armorer",
+        "units": 2,
+        "from": {
+          "brass_sheet": 1
+        },
+        "improved": "factory_floor",
+        "improved_units": 4
+      },
+      "buyers": {
+        "mechanic": 0.03,
+        "toolsmith": 0.022
+      },
+      "sellers": [
+        "smith"
+      ],
+      "outlets": [
+        "ironmonger",
+        "armourer"
+      ]
+    },
+    "redstone_contacts": {
+      "make": {
+        "trade": "mechanic",
+        "units": 2,
+        "from": {
+          "iron_sheet": 1,
+          "stone": 5,
+          "redstone": 1,
+          "copper_wire": 1,
+          "copper_springs": 1
+        },
+        "improved": "factory_floor"
+      },
+      "buyers": {
+        "miner": 0.025,
+        "builder": 0.01
+      },
+      "sellers": [
+        "toolsmith"
+      ],
+      "outlets": [
+        "ironmonger"
+      ]
+    }
+  }
+}

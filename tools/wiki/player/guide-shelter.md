@@ -17,6 +17,17 @@ At a fully grown coppice stool in the Grove of Einhar, use an empty hand to coll
 
 Only your best room of each kind counts in full. Try a dining room next. Give it its own table and chairs and check the room type in the Ledger. [[guide-skills|Your home and meals]] both affect how quickly you learn.
 
+## Buy Parts for a Timber House
+
+Bring a shopping list to a [[guide-towns|settlement]]. For one oak door and one casement, collect **six planks, three rope hinges, two frames, three pegs, a rawhide strip, two glass panes and a copper ingot**.
+
+- A woodcutter sells planks. Check a builder for frames and a fletcher for pegs and hinges. Tailors prepare rawhide strips.
+- Ask a glassblower for panes and a smith for copper. A developed village may already have a finished casement.
+- For the door, fill the left column with a hinge, frame and hinge. Fill the middle column with oak. Put a peg, an oak plank and rawhide down the right.
+- For the casement, put a frame between two panes. Set a peg, plank and hinge above them and a peg, plank and copper ingot below.
+
+A powered shop can save materials on a long street. Feed six matching planks to Mechanical Crafters in two columns of three for two plain doors.
+
 ## Treat an Injury
 
 Put the ingredients on a stump in any order. Hold Use for **two seconds** to treat yourself. Aim at an injured friend to treat them instead.

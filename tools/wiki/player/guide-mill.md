@@ -8,16 +8,16 @@ Start with a [[guide-crafting|3×3 stump and a workbench]]. Keep a stripped log,
 | --- | --- |
 | [[Andesite Alloy]] | Make a 2×2 square with andesite in opposite corners and copper or iron nuggets in the other two. |
 | [[adv:exile_core:landfall/route_alloy|Andesite Casing]] | Stand upright and use an empty main hand on a placed oak log. Use alloy on the stripped log and collect the casing. |
-| [[Shaft]] | Stack two alloy vertically to make eight shafts. |
-| [[Cogwheel]] | Fit a plank to a shaft. Two planks and a shaft make a large cogwheel. |
+| [[Shaft]] | Stack an alloy, a wooden peg and a second alloy for eight shafts. A Mechanical Saw cuts six shafts per alloy. |
+| [[Cogwheel]] | Fit a plank, a shaft and a wooden peg together. Add a second plank for a large cogwheel. |
 | [[Millstone]] | Stack a cogwheel above an andesite casing above stone. |
-| [[Water Wheel]] | Put a shaft in the centre and surround it with eight planks. |
+| [[Water Wheel]] | Place wooden frames above and below a shaft. Fill the six remaining spaces with planks. |
 
 ## Choose a Drive
 
-**Near a stream**, run flowing water against one side of the wheel. Line up the axle with the shaft. Use cogwheels to carry rotation to the millstone. For a change of direction, fit four cogwheels around a casing to make a gearbox.
+**Near a stream**, run flowing water against one side of the wheel. Line up the axle with the shaft. Use cogwheels to carry rotation to the millstone. For a change of direction, fit four cogwheels around a casing and peg the two top corners to make a gearbox.
 
-**On open high ground**, build a 3×3 tower five blocks tall with a door. Cap it with timber and a windmill bearing facing out. Strike the tower with a hammer to form a [[adv:exile_core:landfall/windmill|tower mill]]. The sails need clear sky. Run the shaft from the bearing to the millstone.
+**On open high ground**, build a 3×3 tower five blocks tall with a door. Fit a slab over stone and a Sail Boss below it. Peg both sides of the stone. Cap the tower with timber and this Windmill Bearing facing out. Strike the tower with a hammer to form a [[adv:exile_core:landfall/windmill|tower mill]]. The sails need clear sky. Run the shaft from the bearing to the millstone.
 
 Feed wheat into the turning stone. Mix the flour with water for dough and bake it on a campfire for [[adv:exile_core:landfall/mill_loaf|ash flatbread]].
 

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -43,6 +44,9 @@ public final class ShopValues {
 
         /** Buys what it will from the stack (shrinking it) and returns the copper paid. */
         long sell(ServerPlayer player, ItemStack stack);
+
+        /** A limited order can leave part of the stack for the player, outside generic perk offers. */
+        default boolean reservesRemainder(ItemStack stack) { return false; }
     }
 
     /**
@@ -91,7 +95,7 @@ public final class ShopValues {
     }
 
     static Optional<Quote> quote(ServerPlayer player, MerchantMenu m, ItemStack stack, CounterOffers display, int slot) {
-        if (stack.isEmpty()) return Optional.empty();
+        if (stack.isEmpty() || holdsContents(stack)) return Optional.empty();
         long coin = Purse.value(stack);
         if (coin > 0) return Optional.of(new Quote(coin * stack.getCount(), false));
         Optional<Fence> fence = fenceOf(player, m);
@@ -102,6 +106,8 @@ public final class ShopValues {
                     : fence.get().quote(player, stack);
         }
         if (ShopPrice.marked(stack)) return Optional.empty();
+        Optional<Order> order = order(player, m, stack);
+        if (order.isPresent()) return order.map(Order::quote);
         long marketUnit = marketUnit(player, stack);
         long paid = 0;
         int rest = stack.getCount();
@@ -145,7 +151,7 @@ public final class ShopValues {
      * it (#1430), and a fence prices marked goods from it.
      */
     public static long appraise(ServerPlayer player, ItemStack stack) {
-        if (stack.isEmpty()) return 0;
+        if (stack.isEmpty() || holdsContents(stack)) return 0;
         long coin = Purse.value(stack);
         if (coin > 0) return coin * stack.getCount();
         for (Buyer b : BUYERS) {
@@ -157,7 +163,7 @@ public final class ShopValues {
 
     /** Sells what the merchant will take from the stack (shrinking it) and returns the copper paid to the purse. */
     public static long sell(ServerPlayer player, MerchantMenu m, ItemStack stack) {
-        if (stack.isEmpty()) return 0;
+        if (stack.isEmpty() || holdsContents(stack)) return 0;
         long coin = Purse.value(stack);
         if (coin > 0) {
             long v = coin * stack.getCount();
@@ -175,6 +181,8 @@ public final class ShopValues {
             refused(player, stack);
             return 0;
         }
+        Optional<Order> order = order(player, m, stack);
+        if (order.isPresent()) return order.get().sell(player, m, stack);
         long paid = 0;
         long marketUnit = marketUnit(player, stack);
         MerchantOffers offers = m.getOffers();
@@ -206,6 +214,46 @@ public final class ShopValues {
      */
     static long lifted(ServerPlayer player, long copper) {
         return Math.round(copper * (1 + ExileSkills.bonus(player, "pickpocketing.lifted_items_sell")));
+    }
+
+    /** Never auto-fill a trade for blank goods from a packed chest or a book containing a draft. */
+    public static boolean holdsContents(ItemStack stack) {
+        var contents = stack.get(DataComponents.CONTAINER);
+        var draft = stack.get(DataComponents.WRITABLE_BOOK_CONTENT);
+        return (contents != null && contents.nonEmptyItems().iterator().hasNext())
+                || stack.has(DataComponents.BLOCK_ENTITY_DATA) || (draft != null && !draft.pages().isEmpty());
+    }
+
+    private record Order(Buyer buyer, int slot, Quote quote) {
+        long sell(ServerPlayer player, MerchantMenu menu, ItemStack stack) {
+            if (slot >= 0) return sellByOffer(player, menu, slot, stack);
+            long paid = buyer.sell(player, stack);
+            if (paid > 0) Purse.add(player, paid);
+            return paid;
+        }
+    }
+
+    /** The counter and a merchant can quote the same finite demand. Choose the best single executable bid
+     * for this stack. Adding the two previews would promise a second purse and consume the remainder twice. */
+    private static Optional<Order> order(ServerPlayer player, MerchantMenu menu, ItemStack stack) {
+        for (Buyer buyer : BUYERS) {
+            if (!buyer.reservesRemainder(stack)) continue;
+            long best = buyer.quote(player, stack).map(Quote::copper).orElse(0L);
+            int slot = -1;
+            MerchantOffers offers = menu.getOffers();
+            for (int i = 0; i < offers.size(); i++) {
+                var offer = offers.get(i);
+                if (!takes(offer, stack)) continue;
+                int trades = Math.min(stack.getCount() / offer.getCostA().getCount(), ShopPrice.left(offer));
+                long paid = trades * ShopPrice.payout(offer);
+                if (paid > best) {
+                    best = paid;
+                    slot = i;
+                }
+            }
+            return Optional.of(new Order(buyer, slot, new Quote(best, true)));
+        }
+        return Optional.empty();
     }
 
     /** What one unit fetches as a market good (0 when it isn't one), so a stingier offer is passed over. */

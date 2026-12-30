@@ -10,7 +10,7 @@ import java.util.Optional;
  * the same market the Export Post, the shop counter and the daily step move.
  *
  * <p>A lot is priced unit by unit as the stock moves, the way {@link Market#sellToTown} and
- * {@link Market#buyFromTown} price a sale, and that price holds for the visit: a customer may take up to
+ * {@link Market#buyFromTown} price a sale, and a quote holds while backed by the market. A customer may take up to
  * {@link #MAX_LOTS} lots before the shopkeeper prices again. Cheap goods come in lots worth about
  * {@link #SMALL_LOT} copper, goods over a silver each in lots worth about {@link #LARGE_LOT}, so a price is never
  * a handful of coins rounded badly.
@@ -34,7 +34,13 @@ public final class ShopLots {
      * One kind of trade at a shop: {@code units} of {@code commodity} for {@code copper}, at most {@code uses}
      * times this visit. For {@link Side#BUYS} the copper is what the payout coins are worth.
      */
-    public record Lot(Side side, String commodity, int units, long copper, int uses) {}
+    public record Lot(Side side, String commodity, int units, long copper, int uses, long limit) {
+        public Lot(Side side, String commodity, int units, long copper, int uses) {
+            this(side, commodity, units, copper, uses, side == Side.SELLS ? 1 : Long.MAX_VALUE);
+        }
+
+        public Lot withUses(int count) { return new Lot(side, commodity, units, copper, count, limit); }
+    }
 
     /** A stack of coins. */
     public record Coin(Coins.Kind kind, int count) {
@@ -75,11 +81,15 @@ public final class ShopLots {
         double spare = Math.max(0, stock - Math.max(0, reserve));
         int units = Math.min(units(unit(market, c, stock, target), maxStack), (int) Math.floor(spare));
         if (units < 1) return Optional.empty();
-        long total = 0;
-        for (int i = 0; i < units; i++) total += unit(market, c, stock - i, target);
-        long copper = value(cost(Market.charged(total * markup, exact), exact));
+        long total = 0, floor = 0;
+        for (int i = 0; i < units; i++) {
+            total += unit(market, c, stock - i, target);
+            floor += TradePrices.floor(market, c, stock - i, target);
+        }
+        long copper = Math.max(value(cost(floor)), value(cost(Market.charged(total * markup, exact), exact)));
+        if (copper < floor) return Optional.empty(); // the largest accepted coin stacks cannot carry this lot
         int uses = (int) Math.min(MAX_LOTS, Math.floor(spare / units));
-        return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses));
+        return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses, floor));
     }
 
     /** The lot a shopkeeper buys for the town, while the town wants more and its treasury can pay. */
@@ -90,14 +100,17 @@ public final class ShopLots {
     /** As above; {@code exact} (Precision's Exact Change) rounds the payout up to the next coin. */
     public static Optional<Lot> buys(Market market, Commodity c, double target, int maxStack, boolean exact) {
         double stock = market.stock(c.id());
-        double wanted = WANT * target - stock;
+        double wanted = TradePrices.remaining(c, stock, target);
         int units = Math.min(units(unit(market, c, stock, target), maxStack), (int) Math.floor(wanted));
         if (units < 1) return Optional.empty();
-        long total = 0;
-        for (int i = 0; i < units; i++) total += unit(market, c, stock + i, target);
-        long copper = payout(total, exact).value();
+        long total = 0, cap = 0;
+        for (int i = 0; i < units; i++) {
+            total += TradePrices.bid(market, c, stock + i, target, 1, exact);
+            cap += TradePrices.boundary(market, c, stock + i + 1, target);
+        }
+        long copper = boundedPayout(total, cap, exact);
         long uses = Math.min(MAX_LOTS, Math.min((long) Math.floor(wanted / units), market.treasury() / copper));
-        return uses < 1 ? Optional.empty() : Optional.of(new Lot(Side.BUYS, c.id(), units, copper, (int) uses));
+        return uses < 1 ? Optional.empty() : Optional.of(new Lot(Side.BUYS, c.id(), units, copper, (int) uses, cap));
     }
 
     /**
@@ -110,7 +123,8 @@ public final class ShopLots {
 
     /** A lot sold at a haggled price: the same goods, {@code percent} off. */
     public static Lot off(Lot lot, int percent) {
-        return new Lot(lot.side(), lot.commodity(), lot.units(), off(lot.copper(), percent), lot.uses());
+        long price = Math.max(value(cost(lot.limit())), off(lot.copper(), percent));
+        return new Lot(lot.side(), lot.commodity(), lot.units(), price, lot.uses(), lot.limit());
     }
 
     /**
@@ -119,7 +133,8 @@ public final class ShopLots {
      */
     public static Lot atLeast(Lot lot, long copper) {
         long floor = value(cost(Math.max(1, copper)));
-        return floor <= lot.copper() ? lot : new Lot(lot.side(), lot.commodity(), lot.units(), floor, lot.uses());
+        return new Lot(lot.side(), lot.commodity(), lot.units(), Math.max(floor, lot.copper()), lot.uses(),
+                Math.max(floor, lot.limit()));
     }
 
     /** One lot changing hands: the town's stock and treasury move by exactly the lot. */
@@ -175,6 +190,20 @@ public final class ShopLots {
         return new Coin(kinds[k], (int) Math.max(1, Math.min(COIN_STACK, n)));
     }
 
+    /** One stack must represent the displayed debit exactly, including at 101 and 10,001. */
+    public static long boundedPayout(long requested, long cap, boolean exact) {
+        Coin rounded = payout(Math.min(requested, cap), exact);
+        if (rounded.value() <= cap) return rounded.value();
+        long denomination = rounded.kind().value;
+        return cap / denomination * denomination;
+    }
+
+    /** The actual coins tendered for a bundle. Even Exact Change cannot round through a resale floor. */
+    public static long charge(long copper, long minimum, boolean exact) {
+        long paid = value(cost(Math.max(1, copper), exact));
+        return paid >= minimum ? paid : value(cost(minimum));
+    }
+
     static long value(List<Coin> coins) {
         long v = 0;
         for (Coin c : coins) v += c.value();
@@ -183,7 +212,7 @@ public final class ShopLots {
 
     /** A unit's price at a stock level, at the town's price level, as {@link Market#price} has it. */
     static long unit(Market market, Commodity c, double stock, double target) {
-        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), market.level());
+        return TradePrices.at(market, c, stock, target);
     }
 
     /**

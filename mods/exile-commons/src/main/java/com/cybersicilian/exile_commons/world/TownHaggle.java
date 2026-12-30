@@ -219,7 +219,7 @@ public final class TownHaggle implements Haggling.Trader {
         ShopLots.Lot lot = stall.lots().get(old);
         TownShop.WareLot ware = stall.wares().get(old);
         if (lot == null && ware == null) return;
-        long copper = ShopLots.off(lot != null ? lot.copper() : ware.copper(), percent);
+        long copper = lot != null ? ShopLots.off(lot, percent).copper() : ware.discount(percent).copper();
         MerchantOffer fresh = TownShop.repriced(old, copper);
         if (old.isOutOfStock()) fresh.setToOutOfStock();
         m.getOffers().set(index, fresh);
@@ -228,7 +228,7 @@ public final class TownHaggle implements Haggling.Trader {
             stall.lots().put(fresh, ShopLots.off(lot, percent));
         } else {
             stall.wares().remove(old);
-            stall.wares().put(fresh, new TownShop.WareLot(ware.key(), copper, false));
+            stall.wares().put(fresh, ware.discount(percent));
         }
         AGREED.put(fresh, percent);
     }

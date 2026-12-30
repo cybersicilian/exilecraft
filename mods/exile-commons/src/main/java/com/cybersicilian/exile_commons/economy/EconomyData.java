@@ -1,9 +1,8 @@
 package com.cybersicilian.exile_commons.economy;
 
-import com.cybersicilian.exile.rules.economy.Appetite;
+import static com.cybersicilian.exile_commons.economy.EconomyRows.num;
 import com.cybersicilian.exile.rules.economy.Appetites;
 import com.cybersicilian.exile_commons.ExileCommons;
-import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.google.gson.Gson;
@@ -12,11 +11,12 @@ import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
+import com.cybersicilian.exile_core.shop.ShopValues;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -40,47 +40,36 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
     @Override protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         CommodityRegistry goods = new CommodityRegistry();
         Map<String, Profession> jobs = new LinkedHashMap<>();
+        Map<String, JsonObject> workshops = new LinkedHashMap<>();
         Map<String, TagKey<Item>> itemTags = new LinkedHashMap<>();
         PriceLevel.Params[] money = {PriceLevel.Params.DEFAULTS};
         Set<String> needs = new TreeSet<>(TownWants.DEFAULT_NEEDS);
         List<Appetites.Basket> baskets = new ArrayList<>();
-        files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
+        for (var file : files.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
             try {
                 JsonObject root = file.getValue().getAsJsonObject();
+                if (!EconomyRows.enabled(root, id -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(id)))) continue;
                 if (root.has("commodities")) for (var entry : root.getAsJsonObject("commodities").entrySet()) {
                     JsonObject row = entry.getValue().getAsJsonObject();
                     String id = entry.getKey();
-                    List<Double> yields = new ArrayList<>();
-                    if (row.has("season_yield")) row.getAsJsonArray("season_yield").forEach(v -> yields.add(v.getAsDouble()));
-                    Commodity c = new Commodity(id, row.get("base_value").getAsLong(), row.get("daily_use").getAsDouble(),
-                            row.get("food").getAsBoolean(), Tier.valueOf(row.get("min_tier").getAsString().toUpperCase(Locale.ROOT)),
-                            row.has("kind") ? CommodityKind.valueOf(row.get("kind").getAsString().toUpperCase(Locale.ROOT))
-                                    : CommodityKind.STAPLE, num(row, "spoil", 0), yields);
+                    Commodity c = EconomyRows.commodity(id, row);
                     TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(row.get("tag").getAsString()));
-                    if (c.dailyUse() < 0 || !Double.isFinite(c.dailyUse())) throw new IllegalArgumentException("invalid daily_use " + id);
                     goods.add(c);
                     itemTags.put(id, tag);
                 }
+                if (root.has("workshops")) root.getAsJsonObject("workshops").entrySet()
+                        .forEach(e -> workshops.put(e.getKey(), e.getValue().getAsJsonObject()));
                 if (root.has("inflation")) money[0] = inflation(root.getAsJsonObject("inflation"), money[0]);
-                if (root.has("appetites")) appetites(root.getAsJsonObject("appetites"), needs, baskets);
+                if (root.has("appetites")) EconomyRows.appetites(root.getAsJsonObject("appetites"), needs, baskets);
                 if (root.has("professions")) for (var entry : root.getAsJsonObject("professions").entrySet()) {
                     JsonObject row = entry.getValue().getAsJsonObject();
-                    RoomType room = RoomType.byId(row.get("work_room").getAsString());
-                    if (room == null || room == RoomType.UNKNOWN) throw new IllegalArgumentException("invalid room " + entry.getKey());
-                    Map<String, Double> inputs = new LinkedHashMap<>();
-                    row.getAsJsonObject("inputs").entrySet().forEach(e -> inputs.put(e.getKey(), e.getValue().getAsDouble()));
-                    double output = row.get("output").getAsDouble();
-                    if (!Double.isFinite(output) || output <= 0 || inputs.values().stream().anyMatch(v -> !Double.isFinite(v) || v < 0))
-                        throw new IllegalArgumentException("invalid output or inputs " + entry.getKey());
-                    jobs.put(entry.getKey(), new Profession(entry.getKey(), room, row.get("product").getAsString(), output,
-                            Map.copyOf(inputs), row.get("skill").getAsString(),
-                            row.has("off_season") ? row.get("off_season").getAsString() : null,
-                            row.has("surplus") && row.get("surplus").getAsBoolean()));
+                    jobs.put(entry.getKey(), EconomyRows.profession(entry.getKey(), row));
                 }
             } catch (RuntimeException ex) {
-                ExileCommons.LOG.error("Invalid economy file {}: {}", file.getKey(), ex.getMessage());
+                ExileCommons.LOG.error("Invalid economy file {}, keeping the previous market", file.getKey(), ex);
+                return;
             }
-        });
+        }
         jobs.entrySet().removeIf(e -> {
             Profession p = e.getValue();
             boolean invalid = goods.get(p.product()).isEmpty() || p.inputs().keySet().stream().anyMatch(id -> goods.get(id).isEmpty())
@@ -93,10 +82,17 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
             if (unknown) ExileCommons.LOG.error("Appetite basket {} names unknown commodities", b.trait());
             return unknown;
         });
+        try {
+            goods.workshops(WorkshopCatalog.read(workshops, goods, jobs, baskets));
+        } catch (RuntimeException ex) {
+            ExileCommons.LOG.error("Invalid workshop catalogue, keeping the previous market", ex);
+            return;
+        }
         TownWants.setTable(new Appetites(baskets), needs);
         DailyTick.goods = goods;
         DailyTick.professions = Map.copyOf(jobs);
-        tags = Map.copyOf(itemTags);
+        // Chests and conveyors ask on every scan. Preserve tag precedence without sorting on the hot path.
+        tags = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(itemTags));
         inflation = money[0];
     }
 
@@ -110,36 +106,6 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                 o.has("level_cap") ? o.get("level_cap").getAsInt() : d.levelCap());
     }
 
-    /**
-     * An {@code appetites} block (docs/economy.md § Appetites): {@code needs}, goods whose daily use counts as a need
-     * for everyone, and {@code baskets}, trait to goods ({@code {"fuel": {"need": 0.2}}}) and an optional {@code scale}.
-     */
-    static void appetites(JsonObject o, Set<String> needs,
-                          List<Appetites.Basket> out) {
-        if (o.has("needs")) o.getAsJsonArray("needs").forEach(e -> needs.add(e.getAsString()));
-        if (!o.has("baskets")) return;
-        for (var basket : o.getAsJsonObject("baskets").entrySet()) {
-            JsonObject row = basket.getValue().getAsJsonObject();
-            double scale = num(row, "scale", 1);
-            Map<String, Appetite.Portion> goods = new LinkedHashMap<>();
-            for (var good : row.entrySet()) {
-                if (good.getKey().equals("scale")) continue;
-                JsonObject p = good.getValue().getAsJsonObject();
-                boolean need = p.has("need");
-                double perDay = p.get(need ? "need" : "want").getAsDouble();
-                goods.put(good.getKey(), new Appetite.Portion(perDay, need
-                        ? Appetite.Kind.NEED
-                        : Appetite.Kind.WANT));
-            }
-            out.add(new Appetites.Basket(basket.getKey(),
-                    new Appetite(goods), scale));
-        }
-    }
-
-    private static double num(JsonObject o, String key, double fallback) {
-        return o.has(key) ? o.get(key).getAsDouble() : fallback;
-    }
-
     /** The item tag that holds a commodity's goods. */
     public static Optional<TagKey<Item>> tag(String commodity) {
         return Optional.ofNullable(tags.get(commodity));
@@ -150,7 +116,7 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
             ResourceLocation.fromNamespaceAndPath("c", "gems/emerald"));
 
     public static Optional<Commodity> commodityFor(ItemStack stack) {
-        if (stack.is(EMERALDS) || stack.is(Items.EMERALD)) {
+        if (stack.isEmpty() || ShopValues.holdsContents(stack) || stack.is(EMERALDS) || stack.is(Items.EMERALD)) {
             return Optional.empty();
         }
         // A cured cut is the same item as the raw one, marked: it counts as the town's stores, not its meat (#2363)
@@ -160,7 +126,7 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                 return stores;
             }
         }
-        return tags.entrySet().stream().sorted(Map.Entry.comparingByKey())
+        return tags.entrySet().stream()
                 .filter(e -> stack.is(e.getValue())).map(e -> DailyTick.goods.get(e.getKey()).orElse(null))
                 .filter(java.util.Objects::nonNull).findFirst();
     }

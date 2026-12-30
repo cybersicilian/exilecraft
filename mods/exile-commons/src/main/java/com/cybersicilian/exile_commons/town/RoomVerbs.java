@@ -62,6 +62,13 @@ public final class RoomVerbs {
         };
     }
 
+    /** The two economies consume the same ordered work, including limited trade batches. */
+    public static List<Open> production(Settlement s, CommodityRegistry goods) {
+        List<Open> work = open(s);
+        work.addAll(WorkshopOrders.plan(s, goods));
+        return work;
+    }
+
     private static String path(String id) {
         return id == null ? null : id.substring(id.indexOf(':') + 1);
     }
@@ -155,7 +162,7 @@ public final class RoomVerbs {
     public static Map<String, Double> work(Settlement s, CommodityRegistry goods, Map<String, Profession> professions) {
         Map<String, Double> made = new HashMap<>();
         int teach = 0;
-        for (Open o : open(s)) {
+        for (Open o : production(s, goods)) {
             RoomCatalog.Unlock u = o.unlock();
             switch (u.does()) {
                 case MAKE -> make(s, goods, o, made);

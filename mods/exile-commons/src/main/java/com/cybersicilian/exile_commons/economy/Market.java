@@ -107,8 +107,12 @@ public final class Market implements Treasury {
                 limit = held < 1 ? Limit.STOCK : Limit.RESERVE;
                 break;
             }
-            long price = priceAt(c, target, held);
-            long unit = buying ? charged(price * factor, exact) : paid(price / Math.max(0.01, factor), exact);
+            long unit = buying ? TradePrices.ask(this, c, held, target, factor, exact)
+                    : TradePrices.bid(this, c, held, target, factor, exact);
+            if (unit <= 0) {
+                limit = Limit.OFFER;
+                break;
+            }
             if (unit < floor) {
                 limit = Limit.TRAVELLER;
                 break;

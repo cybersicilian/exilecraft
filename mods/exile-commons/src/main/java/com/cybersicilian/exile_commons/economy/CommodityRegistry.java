@@ -15,6 +15,12 @@ import java.util.Optional;
 public final class CommodityRegistry {
     private final Map<String, Commodity> byId = new LinkedHashMap<>();
 
+    private WorkshopCatalog workshops = new WorkshopCatalog();
+
+    public WorkshopCatalog workshops() { return workshops; }
+
+    void workshops(WorkshopCatalog value) { workshops = java.util.Objects.requireNonNull(value); }
+
     public CommodityRegistry add(Commodity c) {
         byId.put(c.id(), c);
         return this;

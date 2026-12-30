@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:red_signal_wire",
+      "required": false
+    }
+  ]
+}

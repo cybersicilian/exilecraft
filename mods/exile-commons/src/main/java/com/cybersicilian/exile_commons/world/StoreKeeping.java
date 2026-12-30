@@ -93,19 +93,29 @@ public final class StoreKeeping {
         UUID id = town.settlement.id;
         var count = held(level, town);
         if (count.isEmpty()) return false;
-        Map<String, Long> held = count.get();
+        Map<String, Long> held = new HashMap<>(count.get());
         Map<String, Long> lost = town.shelves.reconcile(held);
         lost.forEach((good, units) -> {
             double books = town.settlement.market.stock(good);
             town.settlement.market.setStock(good, Math.max(held.getOrDefault(good, 0L), books - units));
         });
-        int carried = 0;
+        // A loaded store hands over items already spent by today's workers. A shop refresh between
+        // dawn and this survey sees only the uncommitted pieces, even through a save and reload.
+        int collected = town.shelves.collect(CARRY_ALL, (good, units) -> {
+            int took = TownStock.take(level, town, good, Math.min(CARRY, units), false);
+            if (took > 0) held.computeIfPresent(good, (key, n) -> Math.max(0L, n - took));
+            return took;
+        });
+        int act = ProfessionWares.townAct(level, town.center);
+        int carried = collected;
         boolean full = false;
         for (Map.Entry<String, Double> e : town.settlement.market.stockView().entrySet()) {
             if (carried >= CARRY_ALL) break;
             long have = held.getOrDefault(e.getKey(), 0L);
             long beyond = (long) Math.floor(e.getValue()) - have;
             if (beyond <= 0) continue;
+            var good = DailyTick.goods.get(e.getKey());
+            if (good.isEmpty() || !good.get().canSupply(town.settlement.tier, act)) continue;
             Optional<Item> item = item(e.getKey());
             if (item.isEmpty()) continue;
             int n = (int) Math.min(Math.min(beyond, CARRY), CARRY_ALL - carried);
@@ -119,7 +129,7 @@ public final class StoreKeeping {
         }
         if (full) FULL.add(id);
         else FULL.remove(id);
-        return !lost.isEmpty();
+        return collected > 0 || !lost.isEmpty();
     }
 
     /** Whether the town's last look found its stores too full for its books' goods. */

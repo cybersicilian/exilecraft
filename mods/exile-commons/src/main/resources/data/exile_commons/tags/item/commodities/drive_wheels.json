@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:water_wheel",
+      "required": false
+    }
+  ]
+}

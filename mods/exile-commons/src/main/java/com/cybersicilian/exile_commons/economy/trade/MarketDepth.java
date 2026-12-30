@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.economy.trade;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.TradePrices;
 import com.cybersicilian.exile_commons.economy.Market.Limit;
 import com.cybersicilian.exile_commons.economy.Market.Quote;
 
@@ -41,8 +42,8 @@ public final class MarketDepth {
 
     /** The counter pays less as stock rises. Count only units at the first price, up to one stack. */
     public static Book counter(Book book, Market market, Commodity c, double target, long floor, int stack) {
-        long price = market.price(c, target);
-        if (price < floor) return book;
+        long price = TradePrices.bid(market, c, market.stock(c.id()), target, 1, false);
+        if (price <= 0 || price < floor) return book;
         var q = market.quoteSale(c, stack, target, 1, false, price);
         return q.units() == 0 ? book : book.with(false, new Lot(1, price, q.units()));
     }

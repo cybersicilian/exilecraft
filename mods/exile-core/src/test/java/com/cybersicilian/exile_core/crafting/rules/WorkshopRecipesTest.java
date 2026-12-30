@@ -190,6 +190,7 @@ class WorkshopRecipesTest {
         add("bearing", "create:windmill_bearing", 1, "0/1/2", "#minecraft:wooden_slabs", "#c:stones",
                 "exile_core:installation_sail_boss");
         add("plate", "mod:fir_pressure_plate", 1, "00", "mod:fir_planks");
+        add("trigger", "minecraft:stone_pressure_plate", 1, "00", "minecraft:stone");
         add("farm", "minecraft:composter", 1, "0 0/0 0/000", "#minecraft:wooden_slabs");
         add("drum", "immersive_melodies:tiny_drum", 1, "000/121", "minecraft:leather", "minecraft:string", "#minecraft:logs");
         apply(true);
@@ -197,7 +198,8 @@ class WorkshopRecipesTest {
         assertTrue(hand("wheel").shape(3, 9) && hand("wheel").has(FRAME));
         assertTrue(hand("bearing").has("exile_core:installation_sail_boss"));
         assertTrue(powered("bearing").has("exile_core:installation_sail_boss"));
-        assertTrue(hand("plate").has("#c:nuggets/iron"));
+        assertTrue(hand("plate").has(PEG) && hand("plate").has("#exile_core:cordage"));
+        assertTrue(hand("trigger").has("#c:nuggets/iron"));
         assertTrue(hand("farm").has(FRAME));
         assertTrue(hand("drum").has(FRAME));
     }
@@ -254,5 +256,258 @@ class WorkshopRecipesTest {
         assertTrue(hand("boat").has(FRAME));
         assertSame(alternate, recipes.get("test:rare"));
         assertEquals(2, recipes.size());
+    }
+
+    @Test void preparedPartsCanReplaceOperationsWithoutGivingTheBenchMachineYield() {
+        add("skiff", "everycomp:pack/test/cedar_boat", 1, "0 0/000", "test:cedar_planks");
+        add("contact", "create:redstone_contact", 2, " 1 /020/000",
+                "minecraft:cobblestone", "#c:plates/iron", "#c:dusts/redstone");
+        add("candle", "minecraft:candle", 1, "0/1", "#c:strings", "#c:wax");
+        add("rudder", "create_high_seas:rudder", 1, "0/1", "create:copycat_panel", "create_high_seas:white_sail");
+        add("casement", "create:cedar_window", 2, " 0 /010", "test:cedar_planks", "#c:glass_blocks/colorless");
+        apply(true);
+        assertTrue(hand("skiff").has("#exile_core:boat_paddles"));
+        assertTrue(hand("skiff").has("#exile_core:boat_fasteners"));
+        assertTrue(hand("skiff").has("#exile_core:cordage"));
+        assertEquals(5, powered("skiff").parts.size());
+        assertTrue(hand("contact").has("#c:wires/copper"));
+        assertFalse(powered("contact").has("#c:wires/copper"));
+        assertEquals(2, hand("contact").count);
+        assertEquals(2, powered("contact").count);
+        assertEquals(2, hand("candle").parts.size());
+        assertTrue(hand("candle").has("#exile_core:cordage"));
+        assertEquals(1, hand("candle").count);
+        assertEquals(3, powered("candle").count);
+        assertEquals(3, powered("candle").parts.stream().filter(i -> id(i).equals("#c:wax")).count());
+        for (var name : new String[]{"rudder", "casement"}) {
+            assertTrue(hand(name).has("#exile_core:seals"));
+            assertFalse(powered(name).has("#exile_core:seals"));
+        }
+    }
+
+    @Test void drivenDoorLineOnlyUsesTheSimpleFittedPanel() {
+        var wood = add("door", "trees:cedar_door", 3, "00/00/00", "trees:cedar_planks");
+        var iron = add("iron", "minecraft:iron_door", 3, "00/00/00", "#c:ingots/iron");
+        recipes.put("test:door", ShelterUpgrades.upgrade(wood));
+        recipes.put("test:iron", ShelterUpgrades.upgrade(iron));
+        apply(true);
+        assertTrue(hand("door").has(HINGE));
+        assertEquals(1, hand("door").count);
+        assertEquals(2, powered("door").count);
+        assertEquals(6, powered("door").parts.size());
+        assertTrue(powered("door").has("trees:cedar_planks"));
+        assertFalse(recipes.containsKey("exile_core:workshop/test/iron"));
+    }
+
+
+    @Test void finishingOnlyChargesNewWorkAndPreservesTheStockAndInserts() {
+        add("chest", "exile_core:elm_chest", 1, "010/0 0/000", "trees:elm_planks", "#c:ingots/copper");
+        add("plate", "everycomp:pack/trees/elm_pressure_plate", 1, "00", "trees:elm_planks");
+        add("lamp", "createdeco:green_brass_lamp", 1, "0/1/2", "#c:nuggets/brass",
+                "minecraft:glow_berries", "#c:plates/brass");
+        add("chair", "handcrafted:elm_chair", 2, "1 /00/22", "trees:elm_planks", "trees:elm_slab", "minecraft:stick");
+        add("seat", "create:red_seat", 1, "", "minecraft:red_wool", "#minecraft:wooden_slabs");
+        add("compat", "everycomp:if/trees/elm_chair", 1, "", "#minecraft:wooden_slabs",
+                "trees:elm_planks", "minecraft:red_wool");
+        add("dye", "create:blue_seat", 1, "", "#c:dyes/blue", "#create:seats");
+        add("mount", "interiors:red_chair", 1, "", "#minecraft:planks", "create:red_seat");
+        add("full", "test:elm_table", 1, "000/010/000", "trees:elm_planks", "test:design_inlay");
+        apply(true);
+        assertTrue(hand("plate").has("#exile_core:cordage"));
+        assertFalse(hand("plate").has("#c:nuggets/iron"));
+        assertTrue(hand("chest").has(HINGE));
+        assertTrue(hand("chest").has("#c:ingots/copper"));
+        assertEquals(8, powered("chest").parts.size());
+        assertTrue(hand("lamp").has("#c:glass_panes"));
+        assertTrue(powered("lamp").has("minecraft:glow_berries"));
+        assertTrue(hand("chair").has("#exile_core:fasteners"));
+        assertEquals(2, hand("chair").count);
+        assertEquals(5, powered("chair").parts.size());
+        for (var name : new String[]{"seat", "compat"}) {
+            assertTrue(hand(name).has("#exile_core:cordage"));
+            assertFalse(powered(name).has("#exile_core:cordage"));
+        }
+        for (var name : new String[]{"dye", "mount", "full"})
+            assertFalse(recipes.containsKey("exile_core:workshop/test/" + name));
+        assertTrue(hand("full").has("test:design_inlay"));
+    }
+
+    @Test void unifiedCastIronProfilesDoNotShareAnOutline() {
+        add("bars", "tfmg:cast_iron_bars", 3, null, "#c:ingots/cast_iron");
+        add("industrial", "createdeco:industrial_iron_bars", 16, "000/000", "#c:ingots/cast_iron");
+        add("ladder", "tfmg:cast_iron_ladder", 2, null, "#c:ingots/cast_iron");
+        add("steps", "createdeco:industrial_iron_ladder", 2, null, "#c:ingots/cast_iron");
+        apply(true);
+        for (var pair : new String[][] {{"bars", "industrial"}, {"ladder", "steps"}}) {
+            assertFalse(hand(pair[0]).source.get("pattern").equals(hand(pair[1]).source.get("pattern")));
+            assertFalse(powered(pair[0]).source.get("pattern").equals(powered(pair[1]).source.get("pattern")));
+        }
+        assertEquals(18, powered("bars").count);
+        assertEquals(6, powered("bars").parts.size());
+        assertEquals(3, powered("ladder").parts.size());
+    }
+
+    @Test void aPaneRecolourNeverTradesAwayTwoPanesForFittings() {
+        add("dye", "minecraft:red_stained_glass_pane", 8, "000/010/000", "minecraft:glass_pane", "#c:dyes/red");
+        add("trim", "beachparty:palm_glass_pane", 8, "000/010/000", "minecraft:glass_pane", "trees:palm_planks");
+        add("light", "bloomingnature:elm_window", 16, "000/010/000", "trees:elm_planks", "minecraft:glass_pane");
+        add("block", "twilightforest:canopy_window", 4, "101/000/101", "trees:elm_planks", "#c:glass_blocks");
+        apply(true);
+        for (String name : new String[]{"dye", "trim"}) {
+            assertEquals(8, hand(name).count);
+            assertEquals(8, hand(name).parts.stream().filter(i -> id(i).equals("minecraft:glass_pane")).count());
+            assertFalse(recipes.containsKey("exile_core:workshop/test/" + name));
+        }
+        for (String name : new String[]{"light", "block"}) {
+            assertTrue(hand(name).has(FRAME));
+            assertTrue(hand(name).has("#exile_core:seals"));
+            for (var window : new WorkshopRecipes.Batch[]{hand(name), powered(name)}) {
+                assertEquals(4, window.count);
+                assertEquals(4, window.parts.stream().filter(i -> id(i).contains("glass")).count());
+            }
+        }
+    }
+
+    @Test void aChestAndOnePlankAreNotACargoBoat() {
+        add("jacaranda", "werewolves:jacaranda_chest_boat", 1, "", "#c:chests/wooden", "werewolves:jacaranda_planks");
+        add("magic", "werewolves:magic_chest_boat", 1, "", "werewolves:magic_planks", "minecraft:chest");
+        add("upgrade", "minecraft:oak_chest_boat", 1, "", "minecraft:oak_boat", "minecraft:chest");
+        add("tea", "kaleidoscope_cookery:tea_banner", 1, "000/000/1  ", "minecraft:red_wool", "minecraft:stick");
+        apply(true);
+        assertTrue(hand("jacaranda").has("werewolves:jacaranda_boat") && hand("jacaranda").has("#c:chests/wooden"));
+        assertTrue(hand("magic").has("werewolves:magic_boat") && hand("magic").has("minecraft:chest"));
+        assertTrue(hand("upgrade").has("minecraft:oak_boat") && hand("upgrade").parts.size() == 2);
+        assertFalse(recipes.containsKey("exile_core:workshop/test/jacaranda"));
+        assertTrue(hand("tea").has("#exile_core:cordage") && hand("tea").has("#c:nuggets/iron"));
+        assertEquals(7, powered("tea").parts.size());
+    }
+
+    @Test void aPressedBoardPaysForBothSlabsEvenAtMaximumChipRecovery() {
+        add("board", "createdieselgenerators:chip_wood_block", 1, "00/00", "createdieselgenerators:wood_chip");
+        apply(true);
+        assertEquals(9, hand("board").parts.size());
+        assertEquals(8, powered("board").parts.size());
+        assertEquals(1, powered("board").count);
+    }
+
+    @Test void threeLogShaftVariantsKeepTheColumnAndAreNotFreeJoints() {
+        add("wood", "createcasing:oak_shaft", 12, "0/0/0", "minecraft:stripped_oak_log");
+        add("coat", "createcasing:brass_shaft", 1, "", "#create:shafts", "#c:plates/brass");
+        add("wick", "exile_core:davy_lamp", 1, " 0 /010/ 2 ", "#c:nuggets/iron", "minecraft:iron_bars", "#c:ingots/copper");
+        add("buoy", "create_high_seas:buoy", 1, "010/1 1/010", "minecraft:white_wool", "minecraft:red_wool");
+        apply(true);
+        assertTrue(hand("wood").has(PEG));
+        assertEquals(12, hand("wood").count);
+        assertEquals(3, powered("wood").parts.size());
+        assertFalse(hand("coat").has(PEG));
+        assertTrue(hand("wick").has("minecraft:iron_bars") && hand("wick").has("#exile_core:cordage"));
+        assertTrue(hand("buoy").has("#exile_core:cordage"));
+        assertEquals(8, powered("buoy").parts.size());
+    }
+
+    private JsonObject swap(JsonObject recipe, String symbol) {
+        var keys = recipe.getAsJsonObject("key");
+        var wrapper = new JsonObject();
+        wrapper.addProperty("type", "moonlight:block_type_swap");
+        wrapper.addProperty("block_type", "minecraft:wood_type");
+        wrapper.addProperty("from", "minecraft:oak");
+        wrapper.addProperty("to", "trees:cedar");
+        wrapper.add("ingredient", keys.get(symbol));
+        keys.add(symbol, wrapper);
+        return wrapper;
+    }
+
+    @Test void generatedStockRetainsSpeciesWhenGlassPrecedesTheWood() {
+        var door = add("door", "everycomp:mcd/trees/cedar_barn_glass_door", 3, "AA/BB/BB");
+        door.getAsJsonObject("key").add("A", ingredient("minecraft:glass_pane"));
+        door.getAsJsonObject("key").add("B", ingredient("minecraft:oak_planks"));
+        var pane = swap(door, "A");
+        var planks = swap(door, "B");
+        recipes.put("test:door", ShelterUpgrades.upgrade(door));
+        var window = add("window", "everycomp:c/trees/cedar_window", 2, " 0 /010",
+                "minecraft:oak_planks", "#c:glass_blocks/colorless");
+        swap(window, "0");
+        var block = swap(window, "1");
+        var ladder = add("ladder", "everycomp:q/trees/cedar_ladder", 3, "0 0/010/0 0",
+                "minecraft:stick", "minecraft:spruce_planks");
+        swap(ladder, "0");
+        var rung = swap(ladder, "1");
+        add("blind", "everycomp:mcw/trees/cedar_blinds", 3, "111/000/000",
+                "minecraft:stick", "minecraft:oak_slab");
+        add("ranch", "everycomp:mct/trees/cedar_ranch_trapdoor", 2, "101/000/101",
+                "minecraft:stick", "minecraft:oak_log");
+        apply(true);
+        assertTrue(hand("door").has(FRAME) && hand("door").has(HINGE));
+        assertEquals(1, hand("door").count);
+        assertEquals(2, hand("door").parts.stream().filter(pane::equals).count());
+        assertEquals(4, hand("door").parts.stream().filter(planks::equals).count());
+        assertTrue(hand("window").has("#exile_core:seals"));
+        for (var route : new WorkshopRecipes.Batch[]{hand("window"), powered("window")}) {
+            assertEquals(2, route.parts.stream().filter(block::equals).count());
+            assertTrue(route.parts.contains(planks));
+        }
+        assertTrue(hand("ladder").has("#exile_core:cordage"));
+        assertTrue(hand("ladder").parts.contains(rung));
+        assertTrue(hand("blind").has("#exile_core:cordage"));
+        assertTrue(hand("ranch").has(HINGE));
+        assertEquals(1, hand("ranch").count);
+        assertEquals(2, powered("ranch").count);
+    }
+
+    @Test void neverRecoverAWholeStoneFromOneSlabOrMoreChipsThanTheRungsCost() {
+        add("self", "test:stone_slab", 2, null, "test:stone_slab");
+        add("finish", "test:polished_stone", 1, null, "#garnished:stone_types/stone");
+        add("recut", "test:polished_stone_slab", 1, null, "#garnished:stone_types/stone");
+        add("full", "bloomingnature:chiseled_slate", 4, "00/00", "bloomingnature:slate_slab");
+        var crusher = new JsonObject();
+        crusher.addProperty("type", "create:crushing");
+        var drops = new JsonArray();
+        var bonus = result("createdieselgenerators:wood_chip", 1);
+        bonus.addProperty("chance", 0.5);
+        drops.add(result("createdieselgenerators:wood_chip", 8));
+        drops.add(bonus);
+        crusher.add("results", drops);
+        var inputs = new JsonArray();
+        inputs.add(ingredient("minecraft:ladder"));
+        crusher.add("ingredients", inputs);
+        recipes.put("alternate:wood", crusher);
+        apply(true);
+        assertFalse(recipes.containsKey("test:self"));
+        var filter = hand("finish").stock.getFirst().getAsJsonObject();
+        assertEquals("neoforge:difference", text(filter.get("type")));
+        assertEquals("#garnished:stone_types/stone", id(filter.get("base")));
+        assertTrue(filter.getAsJsonArray("subtracted").contains(ingredient("#minecraft:slabs")));
+        assertTrue(hand("recut").has("#garnished:stone_types/stone"));
+        assertEquals(2, hand("full").count);
+        assertTrue(hand("full").has(CHISEL));
+        assertEquals(2, powered("full").count);
+        var recovered = recipes.get("alternate:wood").getAsJsonObject().getAsJsonArray("results");
+        assertEquals(3, recovered.get(0).getAsJsonObject().get("count").getAsInt());
+        assertEquals(bonus, recovered.get(1));
+        assertEquals(8, drops.get(0).getAsJsonObject().get("count").getAsInt());
+    }
+
+    @Test void aSlidingPanelHasAControlEvenWhenTheMachineFormsThePivots() {
+        add("sliding", "mcwdoors:sliding_glass_door", 2, "01/01/01", "minecraft:iron_ingot", "minecraft:glass_pane");
+        var repaint = add("repaint", "mcwdoors:garage_black_door", 8, "000/010/000",
+                "mcwdoors:garage_white_door", "minecraft:black_dye").deepCopy();
+        apply(true);
+        assertTrue(hand("sliding").has("minecraft:lever") && hand("sliding").has("minecraft:copper_ingot"));
+        assertTrue(powered("sliding").has("minecraft:lever"));
+        assertFalse(powered("sliding").has("minecraft:copper_ingot"));
+        assertEquals(1, powered("sliding").count);
+        assertEquals(repaint, recipes.get("test:repaint"));
+    }
+
+    @Test void formingWireAndSheetByHandDoesNotNeedTheSpecialistParts() {
+        add("desk", "create:desk_bell", 1, "", "create:andesite_casing", "#c:plates/gold");
+        add("whistle", "railways:conductor_whistle", 1, "", "#c:ingots/copper", "#c:nuggets/brass");
+        add("button", "trees:palm_button", 2, "", "trees:palm_planks");
+        WorkshopRecipes.apply(recipes, s -> s, s -> !s.endsWith("_foil") && !s.endsWith("_spring"), true);
+        assertTrue(hand("desk").has("#c:wires/copper"));
+        assertTrue(hand("whistle").has("#c:plates/brass"));
+        assertEquals(1, hand("button").count);
+        assertFalse(powered("desk").has("#c:wires/copper"));
+        assertFalse(powered("whistle").has("#c:plates/brass"));
     }
 }

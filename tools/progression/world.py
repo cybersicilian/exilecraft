@@ -67,7 +67,8 @@ def unified_tags(resolve):
     return out - set(au.get("ignored_items", []))
 
 
-def load(idxdir):
+def load(idxdir, *, fit_recipes=None):
+    """Optional pack transforms run between the recipe ID and the parsed-output cuts, before ingredient swaps."""
     items, tags, recipes = set(), defaultdict(set), {}
     named = set()   # ids only a lang key names: a name is no registration (a phantom molten_uranium, #1624)
     transfer, effects = {}, {}   # Mantle's fluid transfers and Tinkers' fluid effects (index_jars.py, #1624)
@@ -184,6 +185,19 @@ def load(idxdir):
     rules = recipe_rules.load()
     # removed by a rule, whether or not the index knows the recipe; a keep wins, as it does in Core's RecipeRules
     disabled |= {r for r in rules.remove.exact if not rules.keep.matches(r)}
+    if fit_recipes is not None:
+        for r in list(recipes):
+            if rules.removes_by_id(r) or recipe_rules.is_removal(recipes[r]) or not isinstance(recipes[r], dict):
+                disabled.add(r)
+                recipes.pop(r)
+                touched.pop(r, None)
+        fit_recipes(recipes, items)
+        for r in list(touched):
+            if r in recipes:
+                touched[r] = recipes[r]
+            else:
+                touched.pop(r)
+                disabled.add(r)
     for r in rules.drop(recipes):
         disabled.add(r)
         touched.pop(r, None)

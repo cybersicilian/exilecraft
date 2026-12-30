@@ -8,9 +8,22 @@ Start with a [[guide-mill|wheel that can turn a millstone]]. Run a shaft to a Me
 
 For packed blocks, swap the depot for a basin. Put in nine of the material. Crops and coal pack cold. Powders need water. Ingots and raw ore need a lit blaze burner below the basin.
 
+Wire cutters give one wire per sheet. The Rolling Mill gives two. Use the same principle for rods. A file shapes one from an ingot, while the Bench Vise and Rolling Mill draw two.
+
+## Size the Batch
+
+| Product | By Hand | Mechanical Crafters |
+| --- | --- | --- |
+| Iron bars | Four rods and four ingots give 16. | Six ingots give 18. Fill the top row, centre and both bottom corners. |
+| Rails | Set a peg, stick and wooden slab between two columns of iron for 16. | Leave just the stick between the columns for 18. |
+| Carpets | Bind two matching wool blocks with cordage for three carpets. | Two wool blocks give four carpets. |
+| Lantern | Cap a torch and two panes with six iron nuggets. | Put one nugget above the torch and three beneath the row of panes and torch. |
+
+A powered line can finish only part of a job. Mechanical Crafters mould two unfired flower pots from five clay balls or four unfired bowls from nine. Fire the pieces in a kiln. For paper, press cane directly or feed pulp to a Mechanical Saw for three sheets at a time.
+
 ## Move Items Between Stations
 
-- **Belt.** Dry six kelp and lay them in two rows of three at the workbench. Use the [[adv:exile_core:landfall/belt|belt connector]] on two parallel shafts.
+- **Belt.** Put three dried kelp along the top and three along the bottom. Tie the sides with cordage. Mechanical Crafters press the two rows together. Use the [[adv:exile_core:landfall/belt|belt connector]] on two parallel shafts.
 - **Work Crate.** Place it against the station. Point the arrow **down for input** or **up for output**. Use an item on the lid as a sample. The input sample tells haulers what to stock. The output sample tells a crafting station what to make. Use chutes or belt funnels to feed and empty the crates.
 - **Mechanical Arm.** Select the pickup and delivery points **before** placing the [[adv:exile_frontier:shards_and_steam/arm|arm]].
 

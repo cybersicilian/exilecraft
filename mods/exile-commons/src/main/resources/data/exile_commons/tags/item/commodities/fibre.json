@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_tinkers:plant_fibre",
+      "required": false
+    }
+  ]
+}

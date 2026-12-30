@@ -326,7 +326,7 @@ public final class Settlement {
     public void bringStockInTrade(Townsperson p, CommodityRegistry goods, Map<String, Profession> professions) {
         Profession job = p.profession == null ? null : professions.get(p.profession);
         if (job == null || goods.get(job.product()).isEmpty()) return;
-        market.addStock(job.product(), Math.ceil(job.output() * STOCK_IN_TRADE_DAYS));
+        goods.workshops().arrive(market, goods, job, Math.ceil(job.output() * STOCK_IN_TRADE_DAYS));
     }
 
     /** The yield of a good from the land here this month. */

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "pattern": [
+    "C   C",
+    "CC CC",
+    " CCC "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "accept_mirrored": false,
+  "result": {
+    "id": "exile_core:unfired_bowl",
+    "count": 4
+  }
+}

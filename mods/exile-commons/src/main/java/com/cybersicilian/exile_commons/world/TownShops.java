@@ -62,6 +62,11 @@ public final class TownShops {
 
     private static final RegionalStaples LAND = RegionalStaples.defaults();
 
+    /** Include the workshop line in assignments, shop fronts, the readout and the importer exclusion alike. */
+    private static Set<String> line(ShopRoster.Kind kind) {
+        return DailyTick.goods.workshops().line(kind);
+    }
+
     private TownShops() {}
 
     /** A good that came down a link: what, from which town, and how far. */
@@ -117,7 +122,7 @@ public final class TownShops {
             Townsperson keeper = null;
             for (Townsperson p : free) {
                 Profession job = DailyTick.professions.get(p.profession);
-                if (job != null && job.product() != null && kind.goods.contains(job.product())) {
+                if (job != null && job.product() != null && line(kind).contains(job.product())) {
                     keeper = p;
                     break;
                 }
@@ -168,10 +173,10 @@ public final class TownShops {
         stall.lots().values().forEach(l -> offered.add(l.commodity()));
         Map<String, Import> imports = new LinkedHashMap<>();
         for (Import i : imports(level, town)) imports.put(i.commodity(), i);
-        List<String> line = new ArrayList<>(kind.goods);
+        List<String> line = new ArrayList<>(line(kind));
         if (kind == ShopRoster.Kind.IMPORTER) {
             Set<String> carried = new HashSet<>();
-            for (ShopRoster.Kind other : roster(level, town)) carried.addAll(other.goods);
+            for (ShopRoster.Kind other : roster(level, town)) carried.addAll(line(other));
             for (String good : imports.keySet()) if (!carried.contains(good)) line.add(good);
         }
         for (String good : line) {
@@ -187,7 +192,7 @@ public final class TownShops {
         Settlement s = town.settlement;
         List<String> pool = new ArrayList<>();
         for (Commodity c : DailyTick.goods.all()) {
-            if (offered.contains(c.id()) || kind.goods.contains(c.id()) || TownShop.goods(c.id()).isEmpty()) continue;
+            if (c.localOrder() || offered.contains(c.id()) || line(kind).contains(c.id()) || TownShop.goods(c.id()).isEmpty()) continue;
             if (s.market.stock(c.id()) - TownWants.reserve(s, c) >= 1) pool.add(c.id());
         }
         pool.sort(Comparator.naturalOrder());
@@ -208,7 +213,7 @@ public final class TownShops {
         stall.lots().values().forEach(l -> offered.add(l.commodity()));
         List<String> pool = new ArrayList<>();
         for (Commodity c : DailyTick.goods.all()) {
-            if (offered.contains(c.id()) || c.minTier().ordinal() > s.tier.ordinal() || TownShop.goods(c.id()).isEmpty()) continue;
+            if (c.localOrder() || offered.contains(c.id()) || c.minTier().ordinal() > s.tier.ordinal() || TownShop.goods(c.id()).isEmpty()) continue;
             if (s.market.stock(c.id()) - TownWants.reserve(s, c) >= 1) pool.add(c.id());
         }
         pool.sort(Comparator.naturalOrder());
@@ -260,12 +265,12 @@ public final class TownShops {
         Settlement s = town.settlement;
         Map<String, Import> imports = new LinkedHashMap<>();
         for (Import i : imports(level, town)) imports.put(i.commodity(), i);
-        List<String> line = new ArrayList<>(kind.goods);
+        List<String> line = new ArrayList<>(line(kind));
         if (kind == ShopRoster.Kind.IMPORTER) line.addAll(imports.keySet());
         for (String good : line) {
             Commodity c = DailyTick.goods.get(good).orElse(null);
             Item item = c == null ? null : TownShop.goods(good).orElse(null);
-            if (item == null) continue;
+            if (item == null || c.localOrder() && !imports.containsKey(good)) continue;
             if (ShopLots.sells(s.market, c, s.target(c), item.getDefaultMaxStackSize(), 1.0, TownWants.reserve(s, c), false).isPresent()) continue;
             Import from = imports.get(good);
             Component what = Component.translatableWithFallback("exile_commons.good." + good, good.replace('_', ' '));
@@ -328,14 +333,14 @@ public final class TownShops {
             UUID keeper = kept.get(kind);
             String who = keeper == null ? "-" : s.person(keeper).map(p -> p.profession).orElse("-");
             List<String> line = new ArrayList<>();
-            for (String good : kind.goods) {
+            for (String good : line(kind)) {
                 Import from = imports.get(good);
                 line.add(from == null ? good : good + " (" + from.from().settlement.name + ")");
             }
             if (kind == ShopRoster.Kind.IMPORTER) {
                 imports.values().forEach(i -> line.add(i.commodity() + " (" + i.from().settlement.name + ")"));
             }
-            Set<String> offered = new HashSet<>(kind.goods);
+            Set<String> offered = new HashSet<>(line(kind));
             out.add(Component.translatable("command.exile_commons.shops.row", Component.translatable("exile_commons.shop.kind." + kind.id()),
                     who, String.join(", ", line), String.join(", ", curios(level, town, kind, offered))));
         }

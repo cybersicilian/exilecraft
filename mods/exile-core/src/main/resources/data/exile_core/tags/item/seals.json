@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:clay_ball",
+    {
+      "id": "exile_wilderness:pitch",
+      "required": false
+    }
+  ]
+}

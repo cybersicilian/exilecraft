@@ -9,15 +9,20 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Market goods at any merchant's counter (Ian, 2026-11-29: "the market goods should be especially privileged for
- * trading"). A commodity always sells, each unit at the better of two prices: the town's market, when the player
+ * trading"). Ordinary goods sell at the better of two prices: the town's market, when the player
  * stands in a town that wants it (sold as the Export Post sells: stock rises, the treasury pays, each unit cheaper
  * than the last), or the merchant's own traveller's cut of the base value, which takes whatever the town won't or
  * can't afford. Everything quoted here is flagged as a market good, so the shop shows it apart. Other goods sell
- * only to a merchant's own "will buy" offers.
+ * only to a merchant's own "will buy" offers. Workshop orders stop when the town's order or purse is full.
+ * A partial fill leaves the other items in the customer's hands.
  */
 public final class MarketBuyer implements ShopValues.Buyer {
     /** What a travelling merchant pays for a commodity, as a share of its base value. */
-    public static final double TRAVELLER_CUT = 0.6;
+    public static final double TRAVELLER_CUT = TradePrices.TRAVELLER;
+
+    @Override public boolean reservesRemainder(ItemStack stack) {
+        return EconomyData.commodityFor(stack).filter(Commodity::localOrder).isPresent();
+    }
 
     /** Units the town takes from a sale of {@code units} and the copper it pays for them. */
     record TownTake(int units, long copper) {}
@@ -41,12 +46,14 @@ public final class MarketBuyer implements ShopValues.Buyer {
         if (units > 0 && town.isPresent()) {
             ItemStack offered = stack.copyWithCount(units);
             int stored = units - TownStock.put(player.serverLevel(), town.get(), offered, false).getCount();
-            Market.Trade t = town.get().settlement.market.sellToTown(c, stored, town.get().settlement.target(c), 1.0);
+            // A local order has workshop storage on the books, just like a professional shop lot.
+            Market.Trade t = town.get().settlement.market.sellToTown(c, c.localOrder() ? units : stored, town.get().settlement.target(c), 1.0);
             PriceBook.traded(player.getServer(), town.get().settlement, c.id(), t.units());
             stack.shrink(t.units());
             paid += t.coins();
             SettlementData.get(player.getServer()).setDirty();
         }
+        if (c.localOrder()) return paid;
         paid += stack.getCount() * travellerPrice(player, c);
         stack.setCount(0);
         return paid;
@@ -57,7 +64,8 @@ public final class MarketBuyer implements ShopValues.Buyer {
         Optional<SettlementData.Town> town = town(player, c);
         if (town.isEmpty()) return new TownTake(0, 0);
         TownStock.refresh(player.serverLevel(), town.get());
-        int units = stack.getCount() - TownStock.put(player.serverLevel(), town.get(), stack, true).getCount();
+        int units = c.localOrder() ? stack.getCount()
+                : stack.getCount() - TownStock.put(player.serverLevel(), town.get(), stack, true).getCount();
         Market market = town.get().settlement.market;
         double target = town.get().settlement.target(c);
         var quote = market.quoteSale(c, units, target, 1, false, travellerPrice(player, c));
@@ -70,7 +78,7 @@ public final class MarketBuyer implements ShopValues.Buyer {
     }
 
     public static long travellerPrice(Commodity c, double level) {
-        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT * level));
+        return TradePrices.traveller(c, level);
     }
 
     /** The town the player is standing in, when it is big enough to want this commodity. */

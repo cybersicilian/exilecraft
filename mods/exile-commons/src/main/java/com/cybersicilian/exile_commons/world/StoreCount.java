@@ -13,6 +13,8 @@ import net.minecraft.nbt.Tag;
  */
 final class StoreCount {
     private final Map<String, Long> expected = new HashMap<>();
+    // Paid for on the books by a dawn while these shelves were out of view.
+    private final Map<String, Long> used = new HashMap<>();
 
     // A missing legacy count is not a count of zero. Until the whole town has
     // been surveyed, remember which chunks contributed to the opening balance.
@@ -98,9 +100,49 @@ final class StoreCount {
         return true;
     }
 
+    /**
+     * Only a previously counted piece can fund a workshop. A book surplus is spent first.
+     * Never infer consumption from an opening balance or a partial view of a legacy town.
+     */
+    Map<String, Long> beforeWork(Map<String, Double> books, java.util.function.Predicate<String> material) {
+        if (!surveyed || expected.isEmpty()) return Map.of();
+        var backed = new HashMap<String, Long>();
+        expected.forEach((good, count) -> {
+            if (!material.test(good)) return;
+            long units = Math.min(available(good, count), (long) Math.floor(books.getOrDefault(good, 0.0)));
+            if (units > 0) backed.put(good, units);
+        });
+        return backed;
+    }
+
+    void afterWork(Map<String, Long> before, Map<String, Double> books) {
+        before.forEach((good, count) -> {
+            long spent = count - (long) Math.floor(books.getOrDefault(good, 0.0));
+            if (spent > 0) used.merge(good, spent, Long::sum);
+        });
+    }
+
+    long available(String good, long count) {
+        return Math.max(0L, count - used.getOrDefault(good, 0L));
+    }
+
+    /** Called after a complete survey. Only the units actually withdrawn clear a receipt. */
+    int collect(int budget, java.util.function.ToIntBiFunction<String, Integer> withdraw) {
+        int total = 0;
+        for (String good : new java.util.TreeSet<>(used.keySet())) {
+            int ask = (int) Math.min(used.get(good), budget - total);
+            if (ask <= 0) break;
+            int taken = withdraw.applyAsInt(good, ask);
+            if (taken < 0 || taken > ask) throw new IllegalArgumentException("withdrawn " + taken + " of " + ask);
+            set(used, good, used.get(good) - taken);
+            total += taken;
+        }
+        return total;
+    }
+
     /** Workshop goods can still be sold while a shelf is cold. The rest must be available to withdraw. */
     int required(String good, double books, int units) {
-        long workshop = Math.max(0L, (long) Math.floor(books) - expected.getOrDefault(good, 0L));
+        long workshop = Math.max(0L, (long) Math.floor(books) - available(good, expected.getOrDefault(good, 0L)));
         return (int) Math.max(0L, units - workshop);
     }
 
@@ -115,7 +157,12 @@ final class StoreCount {
             // fit both the frozen opening balance and actual freight received.
             long certain = count - overlap.getOrDefault(good, 0L) - actual;
             long limit = Math.max(certain, receipts.getOrDefault(good, 0L));
-            if (limit > 0) lost.put(good, Math.min(count - actual, limit));
+            if (limit <= 0) return;
+            long missing = Math.min(count - actual, limit);
+            long owing = used.getOrDefault(good, 0L);
+            // Do not debit a piece twice if it already left with a worker.
+            set(used, good, owing - missing);
+            if (missing > owing) lost.put(good, missing - owing);
         });
         finishOpening();
         overlap.clear();
@@ -148,6 +195,7 @@ final class StoreCount {
         if (!surveyed && !covered.isEmpty()) town.putLongArray("shelfCoverage", covered.stream()
                 .mapToLong(Long::longValue).sorted().toArray());
         save(town, "shelfCounts", expected, false);
+        save(town, "shelfUsed", used, false);
         // An empty frozen allowance is different from an older save with no snapshot.
         save(town, "shelfOpening", unseen, openingKnown);
         save(town, "shelfOverlap", overlap, false);
@@ -160,6 +208,9 @@ final class StoreCount {
         if (!surveyed) for (long column : town.getLongArray("shelfCoverage")) covered.add(column);
         openingKnown = !surveyed && !covered.isEmpty() && town.contains("shelfOpening", Tag.TAG_COMPOUND);
         load(town, "shelfCounts", expected);
+        load(town, "shelfUsed", used);
+        used.replaceAll((good, n) -> Math.min(n, expected.getOrDefault(good, 0L)));
+        used.values().removeIf(n -> n <= 0);
         load(town, "shelfOpening", unseen);
         if (!openingKnown) unseen.clear();
         load(town, "shelfOverlap", overlap);

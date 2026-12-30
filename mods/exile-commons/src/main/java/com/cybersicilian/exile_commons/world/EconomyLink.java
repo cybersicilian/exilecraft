@@ -297,7 +297,11 @@ public final class EconomyLink {
         }
         sim.figures().forEach((id, figures) -> data.town(id).ifPresent(t -> {
             EconomySync.Figures was = captured.get(id);
-            if (was != null) EconomySync.apply(t.settlement, figures, was);
+            if (was != null) {
+                var materials = t.shelves.beforeWork(t.settlement.market.stockView(), DailyTick.goods.workshops()::uses);
+                EconomySync.apply(t.settlement, figures, was);
+                t.shelves.afterWork(materials, t.settlement.market.stockView());
+            }
             met(t.settlement, figures, sim.day());
             BASE.put(id, figures);
             RUN.add(id);
