@@ -447,6 +447,14 @@ class EconomyTest(unittest.TestCase):
             uses = market.orders["redstone_contacts"]["make"]["from"]
             self.assertEqual("copper_springs" in market.goods, "copper_springs" in uses)
 
+    def test_input_bid_cannot_stall_below_one_batch(self):
+        market = copy.deepcopy(self.original)
+        market.goods["iron_sheet"]["order_size"] = 4
+        market.goods["books"]["order_size"] = 3
+        problems = "\n".join(market.check())
+        self.assertIn("iron_gears needs room for 4 whole iron_sheet", problems)
+        self.assertIn("shelves needs room for 3 whole books", problems)
+
     def test_broken_bill_and_missing_trade(self):
         market = copy.deepcopy(self.original)
         market.orders["pegs"]["make"]["from"] = {"frames": 4}

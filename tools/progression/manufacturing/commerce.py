@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+from math import ceil
 import json
 from check_workshops import ledger_acts
 from pathlib import Path
@@ -76,6 +77,11 @@ class Economy:
         growers = defaultdict(set)
         for trade, good, units, inputs in self.bills():
             growers[good].add(trade)
+            # A fraction left after household use still occupies one slot on a whole-piece bid.
+            for item, amount in inputs.items():
+                limit = self.goods[item].get("order_size", 0)
+                if limit and limit <= ceil(amount):
+                    problems.append(f"{good} needs room for {ceil(amount)} whole {item} plus fractional stock")
             if good not in required:
                 continue
             if trade not in self.jobs or not self.jobs[trade]["work_room"]:

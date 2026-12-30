@@ -6,7 +6,7 @@
     "raw_gold": {"base_value": 26, "daily_use": 0.0005, "food": false, "min_tier": "town", "kind": "crafted", "tag": "exile_commons:commodities/raw_gold", "order_size": 2, "min_act": 2},
     "gold": {"base_value": 55, "daily_use": 0.0005, "food": false, "min_tier": "town", "kind": "crafted", "tag": "exile_commons:commodities/gold", "order_size": 2, "min_act": 2},
     "iron_rods": {"base_value": 36, "daily_use": 0.01, "food": false, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/iron_rods", "order_size": 8, "min_act": 1},
-    "iron_sheet": {"base_value": 38, "daily_use": 0.006, "food": false, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/iron_sheet", "order_size": 4, "min_act": 1},
+    "iron_sheet": {"base_value": 38, "daily_use": 0.006, "food": false, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/iron_sheet", "order_size": 5, "min_act": 1},
     "iron_wire": {"base_value": 54, "daily_use": 0.002, "food": false, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/iron_wire", "order_size": 6, "min_act": 1},
     "copper_sheet": {"base_value": 25, "daily_use": 0.002, "food": false, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/copper_sheet", "order_size": 5, "min_act": 1},
     "copper_wire": {"base_value": 36, "daily_use": 0.005, "food": false, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/copper_wire", "order_size": 8, "min_act": 1},

@@ -108,6 +108,12 @@ makers a labour margin, and preserve profit from scarcity, hauling and improved 
 Use the existing settlement workrooms, market, shelves and linked production bills. Each
 shop carries only the lines its work or role justifies.
 
+Give a local input order room for a complete bill and one partly used item. A customer
+can leave a fraction on the books, while a delivery adds only whole pieces. Four sheets
+make an iron gear and three books fill a shelf, so the counters allow five sheets and
+four books. The maker still pays the full bill. Forecast a tied bench order with the
+coming morning's rotation, without spending stock or advancing the settlement clock.
+
 Recheck the registry and Survival trade in the combined build with
 [#3825](https://github.com/cybersicilian/exilecraft/issues/3825),
 [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) and

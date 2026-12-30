@@ -248,7 +248,7 @@
       "min_tier": "town",
       "kind": "crafted",
       "tag": "exile_commons:commodities/books",
-      "order_size": 3
+      "order_size": 4
     },
     "abyssal_goods": {
       "base_value": 90,

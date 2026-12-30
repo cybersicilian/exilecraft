@@ -126,6 +126,24 @@ class ManufacturingTest {
         assertTrue(missing.isEmpty(), missing.toString());
     }
 
+    @Test void aPartlyUsedPieceLeavesRoomForAWholeInputDelivery() {
+        for (var batch : goods.workshops().batches()) {
+            batch.perUnit().forEach((id, amount) -> {
+                Commodity input = goods.require(id);
+                if (!input.localOrder()) return;
+                var market = new Market(100_000);
+                market.setStock(id, 0.25);
+                int pieces = (int) Math.ceil(amount * batch.units() - 1e-9);
+                var delivery = market.sellToTown(input, pieces, 0, 1, true);
+                assertEquals(pieces, delivery.units(), batch.product() + " needs " + id);
+                assertEquals(pieces + 0.25, market.stock(id), 1e-6);
+                assertTrue(delivery.coins() > 0);
+                assertEquals(100_000 - delivery.coins(), market.treasury());
+                assertTrue(market.stock(id) <= input.orderSize());
+            });
+        }
+    }
+
     @Test void everyTradeCanFillEachOrderWithPaidInputsAndSellFromRealStock() {
         for (var b : goods.workshops().batches()) {
             Commodity c = goods.require(b.product());
