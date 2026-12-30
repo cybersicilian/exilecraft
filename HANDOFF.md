@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 07:32 MST, by codex-mcp-client: #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 07:38 MST, by codex-mcp-client: Starfall Wiki #3841 live at 71dad888d2. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -100,7 +100,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Guides link retained items covered by wildcard rules. Recipe replay shares `replay-rules.txt` with manufacturing so Pages includes GeneratedTimber. Check Meals, apple packing, candles, copper and pixie dust in the player guides. Isolated omissions stay private.
 
-**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs, 60 entries per page. [Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) live. [Processes #3839](https://github.com/cybersicilian/exilecraft/issues/3839) live at `425af82999`. Choose a station or open # for the full tag. [Checks](tools/wiki/README.md#recipe-chains).
+**2026-12-30 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs and 60 entries per page. [Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) and [Processes #3839](https://github.com/cybersicilian/exilecraft/issues/3839) live. [Grid Tags #3841](https://github.com/cybersicilian/exilecraft/issues/3841) live at `71dad888d2`. Select a marked slot for the full list. Station names and graph icons link separately. [Checks](tools/wiki/README.md#recipe-chains).
 
 **2026-12-29 · Metal Sprites #3838** · Local `c7a7a1dfbc` adds 16 `mod_look` icons. Check Andesite Alloy in the next pack and published wiki.
 
@@ -489,18 +489,22 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 07:38 MST** · codex-mcp-client · `main` `9e98e59`→`a4e670a` (50 commits) · `h-ceb6f4` — Starfall Wiki #3841 live at 71dad888d2. Grid tags, linked stations, chain icons and filterable Used In passed eight live browser suites. All 22,400 deployed pages matched. No broken targets. **Next:** Complete for #3838. All 13,549 grids and 32,952 uses checked. Shared skill-link and recipe tests passed. Separate Field Guide work remains with its owner. No game build or launch. **Decided:** Published 23 tested tools/wiki files only. Shared main integrated 1f71ef1858c07227d40ff28ababbef113ef12463. Stations use the progression assignment and link to an article or process list. The graph picker keeps separate links for navigation and selection. **Issues:** opened #3841; closed #3841.
 - **2026-12-30 07:32 MST** · codex-mcp-client · `main` `95c5136`→`eb1af54` (4 commits) · `h-c3ce8a` — #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. **Next:** Check source reads, state occupancy, frame times and physical RAM via #3750. **Decided:** Keep both patches private. Full reads erase gains and cost CPU.
 - **2026-12-30 07:09 MST** · codex-mcp-client · `main` `2d8cc38`→`fe17625` (6 commits) · `h-a4d47b` — #3709 Checked generated sprites. Compact needs trimming for atlas savings. **Next:** Verify source IDs, uploads and frames via #3750. **Decided:** Private generatedMips. Retain .9 pack gates.
 - **2026-12-30 00:16 MST** · codex-mcp-client · `main` `dca1ca6`→`4eacf65` (8 commits) · `h-1f886d` — #3709 Replayed cutout sharing and checked .9 state counts. **Next:** Measure frames and RAM via #3750. **Decided:** Keep bakedLayers private. Custom CPU cost and unknown live occupancy.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-221145` — #3827 Map 674b2119d2 verifies 27,392 rows. **Next:** #3838 combined slot only.
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-e4dd2e` — #3709 Tested codec rows privately. **Next:** Check real codecs and frames via #3750.
 - **2026-12-29 23:56 MST** · codex-mcp-client · `h-00ca82` — #3838 verified 146 fitting paths at 55b1cd3e5d, generator and 4 metal tests. **Next:** #3838 paired equipment and automation tests.
 - **2026-12-29 23:52 MST** · codex-mcp-client · `h-b2b54f` — #3827 Gem prices f5b97d05b9. **Next:** #3838 combined slot.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 23:46 MST** · codex-mcp-client · `h-11aed9` — #3821 added 21 Dusk instruments and 24 controls. **Next:** Capture live video and game sound after #3774 and #3751 turns.
 - **2026-12-29 23:36 MST** · codex-mcp-client · `h-26bb8f` — #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. **Next:** Reuse the serial owners for #3751 and #3774.
 - **2026-12-29 23:31 MST** · codex-mcp-client · `h-a16168` — #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. **Next:** #3838 and #3827 combined slot only. **Issues:** closed #3840.
 - **2026-12-29 23:29 MST** · codex-mcp-client · `h-2c9407` — #3709 Replayed 99 duplicate atlas entries. **Next:** Check frames and RAM via #3750.
+- **2026-12-29 22:59 MST** · codex-mcp-client · `h-e25666` — #3799 Doubled new pin and ping error. **Next:** #3799 paired play after .9.
+- **2026-12-29 22:56 MST** · codex-mcp-client · `h-43546c` — #3709 Replayed 34 CelesTech glow masks with the .9 sprite loader and ModernFix. **Next:** Check generated sprites, pack identity, lit machines, frame times and footprint through reload with #3750.
+- **2026-12-29 22:45 MST** · codex-mcp-client · `h-b2454c` — #3838 #3813 Reviewed 356 flaws and revised 214 catalog entries. **Next:** #3813 paired trials on the next authorized .10 build.
 <!-- /composite:deltas -->
 
 ## Updating this document
