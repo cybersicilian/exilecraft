@@ -252,10 +252,17 @@ public final class EconomyLink {
                 long time = EconomySync.num(result.get("time")).longValue();
                 long next = EconomySync.num(result.get("checkpoint")).longValue();
                 double level = EconomySync.num(result.get("level")).doubleValue();
+                if (next <= previous || time < 0 || !figures.keySet().equals(captured.keySet())) {
+                    throw new IllegalStateException("Annal returned a stale checkpoint or a different town register");
+                }
+                var production = HarvestReceipts.production(result.get("production"), time, captured.keySet());
                 server.execute(() -> {
                     if (SimSetup.annal().orElse(null) != wire) return;
                     try {
+                        if (!currentRound(financeAccess(), data.annalCheckpoint, previous, next)) return;
                         take(server, data, new Read(figures, List.of(), level, Map.of(), time / 24000, Map.of(), List.of()), captured);
+                        production.forEach((id, made) -> data.town(id).ifPresent(t ->
+                                t.finance.harvests.receive(t.finance.day, time / 24_000 - 1, made)));
                         data.annalCheckpoint = next;
                         ExileCommons.LOG.debug("Annal economy at {} ticks, {} towns, checkpoint {} -> {}",
                                 time, figures.size(), previous, next);
@@ -269,6 +276,10 @@ public final class EconomyLink {
                 BUSY.set(false);
             }
         });
+    }
+
+    static boolean currentRound(FinanceAccess access, long saved, long previous, long next) {
+        return access == FinanceAccess.CHECKPOINT && saved == previous && next > previous;
     }
 
     @SuppressWarnings("unchecked")

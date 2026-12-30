@@ -200,6 +200,27 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f|dict(common=q|dict(desks=bad))]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_dated_crop_measurements(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
+        def filed(event):
+            self.town["filings"]=[f|dict(incidents=[event])]
+            return project(self.raw,self.report,{}).get("finance",[])
+        for source,day in (("TOWN",8),("FIELD",7),("ANNAL",6)):
+            harvest=dict(source=source,observed=day,before=8,after=4)
+            event=dict(cause="CROP",day=8,lost=0,paid=0,harvest=harvest)
+            self.assertEqual(filed(event)[0]["incidents"],[event])
+            self.assertFalse(filed(event|dict(cause="MILL")))
+            for patch in (dict(resident="secret"),dict(before=1),dict(before=10**10),dict(after=4.01),
+                          dict(observed=True),dict(observed=day-1),dict(source=[]),dict(after=False),
+                          dict(after=-1),dict(after=float("nan")),dict(before=float("inf"))):
+                self.assertFalse(filed(event|dict(harvest=harvest|patch)))
+            self.assertEqual(bool(filed(event|dict(harvest=harvest|dict(after=0)))),source!="FIELD")
+            self.assertEqual(bool(filed(event|dict(harvest=harvest|dict(before=9.25)))),source!="FIELD")
+        self.raw["towns"]=[self.town|dict(x=32)]
+        self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_public_observations(self):
         q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])
         f = dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,

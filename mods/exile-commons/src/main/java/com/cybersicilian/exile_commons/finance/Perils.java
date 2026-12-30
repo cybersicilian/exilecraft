@@ -13,7 +13,7 @@ public final class Perils {
         FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, GRAIN, FREIGHT, BASKET, WRECK, LABOUR;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
-    record Entry(Cause cause,long day,long lost,long paid) {}
+    record Entry(Cause cause,long day,long lost,long paid,Harvests.Comparison harvest) {}
     private boolean lean,mill;
     private long landed=-7;
     static final String CARGO="cargo";
@@ -82,7 +82,14 @@ public final class Perils {
         return missed<=day && day-missed<3 || good.equals("produce") && active(day,Cause.CROP)
                 || good.equals("grain") && active(day,Cause.GRAIN);
     }
+    static void harvest(Exchange b,String crop,Harvests.Comparison receipt) {
+        record(b,crop.equals("grain")?Cause.GRAIN:Cause.CROP,b.day,0,receipt);
+    }
+
     public static boolean record(Exchange b,Cause cause,long day,long lost) {
+        return record(b,cause,day,lost,null);
+    }
+    private static boolean record(Exchange b,Cause cause,long day,long lost,Harvests.Comparison harvest) {
         Perils r=b.perils;
         if((cause==Cause.LABOUR?lost<1 || lost>63:cause==Cause.FREIGHT?lost<1:!cause.covered() && cause!=Cause.SACK && cause!=Cause.WRECK && lost!=0) || day<0 || lost<0 || day< b.day || r.seen.getOrDefault(cause,-1L)>=day) return false;
         long before=b.census(),paid=0;
@@ -98,7 +105,7 @@ public final class Perils {
             break;
         }
         r.seen.put(cause,day);
-        r.log.add(new Entry(cause,day,lost,paid));
+        r.log.add(new Entry(cause,day,lost,paid,harvest));
         if(r.log.size()>4) r.log.removeFirst();
         b.revision=incrementExact(b.revision);
         b.audit();

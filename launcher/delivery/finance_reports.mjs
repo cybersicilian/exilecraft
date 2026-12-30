@@ -16,9 +16,28 @@ const risks={
   FREIGHT:["Cargo Shortfall","Delivery receipts","Banks halve the capital they count for unsecured trader loans for seven days."],
   MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]
 };
+const sources={
+  ANNAL:["Annal Return",2],FIELD:["District Scales",1],TOWN:["Town Tally",0]
+};
+function validHarvest({cause,day,harvest:h},row,integer){
+  if(!["CROP","GRAIN"].includes(cause)||!row(h,["source","observed","before","after"])||
+    typeof h.source!=="string"||!Object.hasOwn(sources,h.source))return false;
+  return integer(h.observed,1,day)&&h.observed===day-sources[h.source][1]&&
+    Number.isFinite(h.before)&&h.before>=2&&h.before<=1e9&&
+    Number.isFinite(h.after)&&h.after>=0&&h.after<=h.before/2&&
+    (h.source!=="FIELD"||integer(h.before,2,1e9)&&integer(h.after,1,1e9));
+}
+function cropChange(h,fmt){
+  return `<b>${fmt(h.before)} <span aria-hidden="true">→</span><span class="yieldTo"> to </span>${fmt(h.after)}</b> units`;
+}
+function cropSource(h,fmt){
+  return `${sources[h.source][0]}<small>Days ${fmt(h.observed-1)}–${fmt(h.observed)}</small>`;
+}
 export function validLoss(a,day,row,integer){
-  if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
+  const crop=!!a&&Object.hasOwn(a,"harvest");
+  if(!row(a,["cause","day","lost","paid",...(crop?["harvest"]:[])])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
      !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
+  if(crop&&!validHarvest(a,row,integer))return false;
   if(a.cause==="LABOUR")return a.lost>0&&a.lost<=63&&a.paid===0;
   if(a.cause==="FREIGHT")return a.lost>0&&a.paid===0;
   return ["FLOOD","WILDFIRE","TORNADO","WRECK"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
@@ -33,8 +52,9 @@ export function period(events,market,day,rank,fmt){
   return `<div hidden role="row" id="reports-${rank}" class="interval"><div role="cell" aria-colspan="5">
     <b>${market} · Days ${fmt(day-6)}–${fmt(day)}</b>
     <small>Recent local filings during this return period. Price effects are unknown.</small>
-    <ol>${events.map(({cause,day,lost,paid})=>{
+    <ol>${events.map(({cause,day,lost,paid,harvest})=>{
       const [title,source]=risks[cause];
+      if(harvest)return `<li>Day ${fmt(day)} · ${title} · ${cropChange(harvest,fmt)}<small>${sources[harvest.source][0]} · Days ${fmt(harvest.observed-1)}–${fmt(harvest.observed)}</small></li>`;
       const amount=lost?` · ${measured(cause,lost,fmt)}`:"";
       const cover=paid?` · ${fmt(paid)} beads paid`:"";
       return `<li><b>Day ${fmt(day)}</b> · ${title}${amount}${cover}<small>${source||"Relief ledger"}</small></li>`;
@@ -46,16 +66,16 @@ export function claimsTable(filings,markets,fmt){
   const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
   items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
   return `<div id="claimsList" role="table" aria-label="Risks and Claims" hidden>
-    <div role="row" class="project headers">${["Event / Market","Day","Source","Impact","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
-    ${items.map(({day,market,cause,lost,paid})=>{
+    <div role="row" class="project headers">${["Event / Market","Filed","Source","Impact","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    ${items.map(({day,market,cause,lost,paid,harvest})=>{
       const [label,office,note]=risks[cause];
       const marine=cause==="WRECK",freight=cause==="FREIGHT",excluded=cause==="SACK"||freight,source=office||"Relief ledger";
       const status=note||(excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed");
       return `<div class="project" role="row" data-claim="1" data-market="${market}">
        <span role="cell"><b>${label}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
-       <span role="cell"><i>Day</i>${fmt(day)}</span>
-       <span role="cell"><i>Source</i>${source}</span>
-       <span role="cell"><i>Impact</i>${!lost&&office&&!marine?"—":measured(cause,lost,fmt)}</span>
+       <span role="cell"><i>Filed</i>${fmt(day)}</span>
+       <span role="cell"><i>Source</i>${harvest?cropSource(harvest,fmt):source}</span>
+       <span role="cell"><i>Impact</i>${harvest?cropChange(harvest,fmt):!lost&&office&&!marine?"—":measured(cause,lost,fmt)}</span>
        <span role="cell"><i>Paid</i>${marine?fmt(paid)+" beads":office&&!freight?"—":freight?"Excluded from stores":excluded?"Excluded":fmt(paid)+" beads"}</span>
       </div>`;
     }).join("")}</div>`;

@@ -269,11 +269,26 @@ def filings(town, day, goods):
                 and count(a['end'],day+7) and a['end']>=7 and count(a['gross']) and count(a['earned'])
                 and a['earned']==a['gross']//20 and a['earned']<=f['income'])
 
+    def harvest(a):
+        sample=a['harvest']
+        if (a['cause'] not in ('CROP','GRAIN') or not isinstance(sample,dict)
+                or set(sample)!={'source','observed','before','after'}):
+            return False
+        source=sample['source']
+        lag={'TOWN':0,'FIELD':1,'ANNAL':2}
+        return (isinstance(source,str) and source in lag and count(sample['observed'],day)
+                and sample['observed']==a['day']-lag[source] and sample['observed']>=1
+                and quantity(sample['before']) and 2<=sample['before']<=1_000_000_000
+                and quantity(sample['after']) and sample['after']<=sample['before']/2
+                and (source!='FIELD' or (sample['after']>=1 and sample['before']%1==sample['after']%1==0)))
+
     def incident(a):
-        if not isinstance(a,dict) or set(a) != {'cause','day','lost','paid'}:
+        if not isinstance(a,dict) or set(a)-{'harvest'} != {'cause','day','lost','paid'}:
             return False
         cause, lost, paid = a['cause'], a['lost'], a['paid']
         if not (count(a['day'],day) and count(lost) and count(paid,min(10**6,lost))):
+            return False
+        if 'harvest' in a and not harvest(a):
             return False
         if cause in ('FLOOD','TORNADO','WILDFIRE','WRECK'):
             return True

@@ -58,13 +58,6 @@ public final class CheckWorks {
         assert book.census()+close.treasury+close.purses.get("n-smith")==701;
     }
     public static void main(String[] args) {
-        var jobs=new HashMap<>(Profession.defaults());
-        var grower=jobs.get("farmer");
-        jobs.put("gardener",new Profession("gardener",grower.workRoom(),"produce",2.5,Map.of(),"gardening"));
-        var crops=HarvestReceipts.local(Map.of(),jobs.values(),j->j.id().equals("farmer"));
-        assert crops.equals(Map.of("produce",0.0));
-        assert HarvestReceipts.local(Map.of(),jobs.values(),j->j.id().equals("gardener")).equals(Map.of("grain",0.0));
-        System.out.println("PASS suppress only the physical trade's missing report, keep other measured zero harvests");
         matchedPricing(true);
         matchedPricing(false);
         System.out.println("PASS actual market ask and bid on fractional stores, missing bid leaves the ingot with the producer");

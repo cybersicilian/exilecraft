@@ -79,8 +79,9 @@ final class Gazette {
             String note=switch(e.cause()) {
                 case BEAST -> "Town watch · Beast raid. Higher expedition risk through day "+(e.day()+6)+". Retain the tooth as proof of service.";
                 case BASKET -> "Market board · Grain, produce and a meal cost at least 25% more together than a week ago. Smaller loans through day "+(e.day()+2)+". Tithe: Bread has outbid the smith.";
-                case GRAIN -> "Weighhouse · Grain fell by at least half since yesterday. Expedition quartermasters are buying ahead. Tithe suggests smaller heroes.";
-                case CROP -> "Weighhouse · Produce fell by at least half since yesterday. The quartermaster has begun buying tomorrow’s supper.";
+                case GRAIN, CROP -> (e.harvest()==null?"Weighhouse":e.harvest().text())+
+                    (e.cause()==Perils.Cause.GRAIN?". Grain shortfall. Crews can buy ahead. Tithe suggests smaller heroes.":
+                    ". Produce shortfall. Shops can hedge the cost of supper.");
                 case WRECK -> "Shipwreck · convoy "+e.day()+" · "+e.lost()+" beads spent, "+e.paid()+" covered. The manifest floated. The merchandise declined.";
                 case LABOUR -> "Hiring hall · "+e.lost()+(e.lost()==1?" funded shift":" funded shifts")+" unfilled. Cautious desks pause new unsecured credit to idle firms for up to three days. Vellum requests a second opinion from the other hand.";
                 case FREIGHT -> "Freight receipts · "+e.lost()+" whole units short. Unsecured trader credit tightened for seven days. The policy covers the warehouse, not its ambitions.";

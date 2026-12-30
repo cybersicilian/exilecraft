@@ -127,8 +127,7 @@ public final class DailyTick {
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             town.shelves.afterWork(materials, town.settlement.market.stockView());
             if (!Settlement.SIMULATED.test(town.settlement)) {
-                crops.put(town.settlement.id, HarvestReceipts.local(report.produced(), professions.values(),
-                        job -> Settlement.REAL_WORK.test(town.settlement, job.id())));
+                crops.put(town.settlement.id, report.produced());
             }
             world.ifPresent(l -> {
                 spawnPending(l, data, town);

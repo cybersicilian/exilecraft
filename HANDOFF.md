@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Settle witnessed Great Hunts and disclose matched insurance payments](docs/finance/implementation-3820.md). 151 Java groups, 60 Python checks and responsive Worker passed. Hosted writes blocked. Check the reeve, final blow and migration under #3838.
+**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Use measured Annal returns to hedge real harvest shortfalls](docs/finance/implementation-3820.md). 155 Java groups, 61 Python checks and responsive Worker passed. 162 Rust checks passed. Hosted writes blocked. Verify paired play and restart in #3838.
 
 **2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [Mixin replay](docs/state-memory.md#restoring-mixin-methods-on-reuse) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, uploads and frames via #3750.
 

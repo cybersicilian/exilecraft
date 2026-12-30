@@ -158,6 +158,27 @@ try {
       await p.close();
       continue;
     }
+    if(process.env.YIELD){
+      await p.locator("[name=book]").selectOption("Claims");
+      const row=p.locator("#claimsList [data-claim]:visible");
+      assert.equal(await row.count(),1);
+      const text=await row.innerText();
+      for(const value of ["Grain Shortfall","Annal Return","Days 0–1","8.25","→","0","units","smaller heroes"])assert(text.includes(value),text);
+      assert(!(await p.locator("body").innerText()).includes("n-crew"));
+      await p.locator("[name=q]").fill("district");
+      assert.equal(await row.count(),0);
+      await p.locator("[name=q]").fill("annal");
+      assert.equal(await row.count(),1);
+      await p.locator("[name=q]").fill("");
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await row.getByRole("link").focus();
+      if(out)await p.screenshot({path:out+"/annal-"+width+".png",fullPage:true});
+      await p.keyboard.press("Enter");
+      await p.waitForURL(/market=Salt(%20|\+)Bay/);
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.HUNT){
       const book=p.locator("[name=book]");
       await book.selectOption("Expeditions");
@@ -441,6 +462,7 @@ try {
       await book.selectOption('Claims');
       const crop=p.locator('#claimsList [data-claim]').filter({hasText:'Grain Shortfall'});
       assert.match(await crop.innerText(),/Expedition crews/);
+      assert.match(await crop.innerText(),/District Scales/);
       assert.equal(await crop.locator('a').count(),1);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
       const losses=p.locator("#claimsList [data-claim]").filter({hasText:'Cargo Shortfall'});

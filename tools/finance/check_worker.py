@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -111,7 +111,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         assert len(extra)==len(rows) and put(extra)==204
         html = session.get(site+'/economy?view=finance&book=Options').text
         assert 'Grain Shortfall' in html and 'smaller heroes' in html
-        grain=dict(cause='GRAIN',day=2,lost=0,paid=0)
+        grain=dict(cause='GRAIN',day=2,lost=0,paid=0,harvest=dict(source="FIELD",observed=1,before=8,after=3))
         assert extra[0]['incidents'][0]==grain
         for bad in (dict(farm="private"),dict(lost=1),dict(paid=1)):
             assert put([extra[0] | dict(incidents=[grain | bad])])==400
@@ -349,6 +349,25 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS treasury charter, bank service, no government identity, hidden realm and wrong charter rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CROWN="1"))
+        if output:
+            report["day"]=3
+            record=dict(town,filings=output)
+            e=project(dict(day=3,towns=[record,dict(record,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==3 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("private","n-factor","n-crew","hidden","production"))
+            event=entries[0]["incidents"][0]
+            sample=event["harvest"]
+            assert event==dict(cause="GRAIN",day=3,lost=0,paid=0,harvest=dict(source="ANNAL",observed=1,before=8.25,after=0))
+            for patch in (dict(before=True),dict(after=False),dict(observed=0),dict(observed=2),dict(after=4.13),
+                          dict(before=1),dict(source="constructor"),dict(source="FIELD"),dict(district=9)):
+                assert put([entries[0]|dict(incidents=[event|dict(harvest=sample|patch)])])==400
+            for bad in (dict(cause="SACK"),dict(paid=1),dict(lost=1),dict(worker="private"),dict(harvest=None)):
+                assert put([entries[0]|dict(incidents=[event|bad])])==400
+            assert put(entries)==204
+            print("PASS actual return, dated evidence, private roster, missing market and mixed scales rejected",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,YIELD="1"))
         if hunt:
             report["day"]=2
             register=dict(town,filings=hunt)
@@ -511,4 +530,5 @@ if __name__ == '__main__':
               next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None),
-              next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None))
+              next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None),
+              next((json.loads(line[6:]) for line in lines if line.startswith("YIELD ")), None))

@@ -69,6 +69,9 @@ final class WorkshopDay {
                 continue;
             }
             var work = s.today(goods, job);
+            // A staffed shift with no yield records zero. An unstaffed
+            // trade, winter substitution or a physical job has no receipt.
+            if (forecast == null) made.putIfAbsent(work.getKey(), 0.0);
             double capacity = job.output() * Profession.levelFactor(person.level(job.skill())) * Mood.outputFactor(person.needs.mood())
                     * RoomVerbs.yieldFactor(s, person.profession) * Settlement.WORK.applyAsDouble(s, person);
             double amount = consume(s, goods, stock, work.getKey(), capacity, job.inputs(), job.surplus(), forecast);

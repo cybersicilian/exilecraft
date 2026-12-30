@@ -96,4 +96,5 @@ export const financeStyle=`
  #filings summary>span:nth-child(3) small{display:none}
  #filings .ruling{font-size:11px}
 }
+.yieldTo{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 `;

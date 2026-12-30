@@ -21,6 +21,10 @@ use super::{Kind, demand_share, price_multiplier};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+#[path = "production.rs"]
+mod production;
+pub use production::Production;
+
 /// Ticks in a day, and the slice the clock runs in.
 pub const DAY_TICKS: i64 = 24_000;
 pub const SLICE: i64 = 100;
@@ -301,6 +305,9 @@ pub struct Tally {
     /// Signed production by good, net of intermediate inputs since dawn.
     #[serde(default)]
     pub output: BTreeMap<String, f64>,
+    /// Opt in to measurements of whole days. Omitted by legacy and hosted accounts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub production: Option<Production>,
     #[serde(default)]
     pub utility: f64,
     #[serde(default)]
@@ -310,6 +317,14 @@ pub struct Tally {
 }
 
 impl Tally {
+    /// Production increases both measures. Inputs only reduce net output.
+    fn produced(&mut self, good: &str, units: f64) {
+        *self.output.entry(good.to_owned()).or_default() += units;
+        if let Some(gross) = &mut self.production {
+            gross.record(good, units);
+        }
+    }
+
     /// One person's portion of a good at their market hour: the units asked and got.
     pub fn add(&mut self, good: &str, asked: f64, got: f64) {
         let t = self.today.entry(good.to_string()).or_insert([0.0, 0.0]);
@@ -469,6 +484,13 @@ pub fn advance(w: &mut World, to: i64) -> Report {
         }
         arrive(w, t1, &mut r);
         w.time = t1;
+        if t1.rem_euclid(DAY_TICKS) == 0 {
+            for p in &mut w.places {
+                if let Some(gross) = &mut p.tally.production {
+                    gross.close(t1);
+                }
+            }
+        }
     }
     r
 }
@@ -480,13 +502,16 @@ fn dawn(w: &mut World, t: i64, r: &mut Report) {
     for p in &mut w.places {
         p.town.spoil_factors = p.room_verbs.keep.clone();
         p.tally.output.clear();
+        if let Some(gross) = &mut p.tally.production {
+            gross.start(t);
+        }
         p.tally.taxes = 0;
         p.tally.transfers = 0;
         p.tally.utility = 0.0;
         p.town.harvest(&w.goods);
         for (id, amount) in &p.town.makes {
             let factor = w.goods.iter().find(|g| g.id == *id).map_or(1.0, |g| g.yield_at(&p.town));
-            p.tally.output.insert(id.clone(), amount * factor);
+            p.tally.produced(id, amount * factor);
         }
         room_work(p, &w.goods);
         policy::settle(p);
@@ -535,6 +560,9 @@ fn room_work(p: &mut Place, goods: &[Good]) {
             }
         }
         if amount <= 0.0 {
+            if workers > 0 && let Some(gross) = &mut p.tally.production {
+                gross.record(&m.good, 0.);
+            }
             continue;
         }
         for (in_good, &in_per) in &m.from {
@@ -542,7 +570,7 @@ fn room_work(p: &mut Place, goods: &[Good]) {
             *p.tally.output.entry(in_good.clone()).or_default() -= amount * in_per;
         }
         p.town.add(&m.good, amount);
-        *p.tally.output.entry(m.good.clone()).or_default() += amount;
+        p.tally.produced(&m.good, amount);
     }
     if p.room_verbs.coin != 0 {
         p.town.treasury += p.room_verbs.coin;
@@ -603,10 +631,20 @@ fn enter(w: &mut World, pi: usize, i: usize, was: Phase, now: Phase) {
 fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     let p = &w.places[pi].people[i];
     let Some((recipe, yields)) = w.today(&w.places[pi].town, &p.trade) else { return };
-    if p.child || output_factor(p.mood) <= 0.0 {
+    if p.child {
         return;
     }
     let yields = yields * w.places[pi].room_verbs.yield_factor(&p.trade);
+    let mood = p.mood;
+    let level = p.level;
+    // A staffed shift can genuinely yield zero. An absent trade, a child,
+    // or a district making the good in the game supplies no observation.
+    if let Some(gross) = &mut w.places[pi].tally.production {
+        gross.record(&recipe.product, 0.);
+    }
+    if output_factor(mood) <= 0.0 {
+        return;
+    }
     let acts = recipe.acts();
     let product = recipe.product.clone();
     // What the town keeps back from a surplus trade: its target stock of each input.
@@ -616,7 +654,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     } else {
         BTreeMap::new()
     };
-    let pace = level_factor(p.level) * output_factor(p.mood);
+    let pace = level_factor(level) * output_factor(mood);
     let place = &mut w.places[pi];
     let mut task = place.people[i].task;
     let mut guard = 0;
@@ -643,7 +681,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
         for (g, &u) in &done.outputs {
             let u = if *g == product { u * yields } else { u };
             place.town.add(g, u);
-            *place.tally.output.entry(g.clone()).or_default() += u;
+            place.tally.produced(g, u);
             if *g == product {
                 place.people[i].made += u;
             }
