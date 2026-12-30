@@ -31,7 +31,8 @@ public final class MarketBuyer implements ShopValues.Buyer {
     public Optional<ShopValues.Quote> quote(ServerPlayer player, ItemStack stack) {
         return EconomyData.commodityFor(stack).map(c -> {
             TownTake t = townTake(player, c, stack);
-            return new ShopValues.Quote(t.copper + (stack.getCount() - t.units) * travellerPrice(player, c), true);
+            long remainder = c.localOrder() ? 0 : (stack.getCount() - t.units) * travellerPrice(player, c);
+            return new ShopValues.Quote(t.copper + remainder, true);
         });
     }
 
