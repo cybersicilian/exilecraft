@@ -14,11 +14,20 @@ public final class Correspondents {
     private Map<String,Advance> advances=new TreeMap<>();
     private Map<Integer,Long> mandates=new TreeMap<>();
     private long sent=-1;
+    // A branch can have one uncollected advance. Only report what its
+    // teller has actually received. No address, route or remote ledger state.
+    record Exposure(long principal,long promised,long collected,long due,boolean impaired) {}
+    Exposure report(int id) {
+        for(var loan:advances.values()) if(loan.lender==id)
+            return new Exposure(loan.principal,loan.promised,loan.returned,loan.end,loan.impaired);
+        return null;
+    }
     void restore() { advances=new TreeMap<>(advances); mandates=new TreeMap<>(mandates); }
     void audit(Exchange b) {
         require(advances.size()<=64 && mandates.size()<=64,"Branch register full");
+        Set<Integer> lenders=new HashSet<>();
         for(var loan:advances.values())
-            require(b.firms.containsKey(loan.lender) && loan.serial>0 && loan.principal>0 && loan.promised>loan.principal
+            require(lenders.add(loan.lender) && b.firms.containsKey(loan.lender) && loan.serial>0 && loan.principal>0 && loan.promised>loan.principal
                     && loan.returned>=0 && loan.returned<=loan.promised,"Invalid correspondent claim");
     }
     boolean owed(int id) { return advances.values().stream().anyMatch(a->a.lender==id); }
@@ -35,7 +44,7 @@ public final class Correspondents {
         List<String> lines=new ArrayList<>();
         if(mandates.containsKey(id)) lines.add("Branch credit limit "+mandates.get(id)+" · one loan");
         for(var a:advances.values()) if(a.lender==id) lines.add("Branch "+a.kind+" · day "+a.end+
-            " · "+a.returned+" of "+a.promised+" received");
+            " · "+a.principal+" sent · "+a.returned+" of "+a.promised+" received"+(a.impaired?" · in recovery":""));
         return lines;
     }
     /** Observations travel with the same letter as ore quotes. No world lookup
@@ -80,10 +89,10 @@ public final class Correspondents {
     }
     private long lend(Exchange a,Exchange b,UUID source,UUID destination) {
         if(sent>=a.day || advances.size()>=64 || a.perils.unrest(a.day)) return 0;
-        for(var bank:a.firms.values()) {
-            if(bank.failed || bank.missed>0 || !isBank(a,bank.key()) || owed(bank.id)) continue;
+        for(var bank:Banking.lenders(a)) {
+            if(bank.missed>0 || owed(bank.id)) continue;
             boolean automatic=bank.id==1 || CorporateControl.resident(a,bank);
-            long limit=min(Banking.liquid(a,bank)/2,automatic?10:mandates.getOrDefault(bank.id,0L));
+            long limit=min(Banking.headroom(a,bank)/2,automatic?10:mandates.getOrDefault(bank.id,0L));
             if(limit==0) continue;
             for(var quote:a.dispatches.offers(destination.toString(),a.day,bank.id==1)) {
                 if(!Associations.mandate(bank.association,quote.kind)) continue;

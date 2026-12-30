@@ -14,6 +14,19 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.BRIDGE){
+      const bank=p.locator('#filings details[data-sector="BANK"]');
+      if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();
+      assert.match(await bank.innerText(),/In Recovery/);
+      const statement=bank.getByRole("table",{name:"Branch Advance"});
+      assert.match(await statement.innerText(),/Collected\s+4\s+Still due\s+5/);
+      await bank.locator("summary").evaluate(el=>el.scrollIntoView({block:"start"}));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/recovery-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.GROUP){
       const issuer=p.locator('#filings details[data-sector="FACTORY"]');
       const board=p.locator('#filings details[data-sector="CORPORATION"]');

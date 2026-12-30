@@ -1,4 +1,5 @@
 // The public tape contains no principal, order ID, town key or user-written text.
+export {financeStyle} from "./finance_style.mjs";
 const names={
   HOARD:"The Eternal Hoard",VENTURE:"Widows’ Walk Salvage",SHOP:"The Receipted Rat",WORKSHOP:"Saw & Surviving Son",
   FACTORY:"The Night Shift",TRADER:"Last Cart Out",BANK:"Garnet Trust",COOP:"Mutual Misfortune",
@@ -46,11 +47,18 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    if(Object.hasOwn(f,"advance")){
+      const a=f.advance;
+      if(!["BANK","COOP","HOARD"].includes(f.kind)||!row(a,["principal","promised","collected","due","impaired"])||
+         !integer(a.principal,2,1e6)||!integer(a.promised,a.principal+1,Math.floor(a.principal*1.5))||
+         !integer(a.collected,0,a.promised-1)||!integer(a.due,1,e.day+14)||
+         typeof a.impaired!=="boolean"||!a.impaired&&a.collected!==0)return false;
+    }
     if(Object.hasOwn(f,"parent")&&(f.failed||["HOARD","CORPORATION"].includes(f.kind)||!integer(f.parent,2,999999999)||
        !e.finance.some(p=>p?.market===f.market&&p.id===f.parent&&p.kind==="CORPORATION"&&!p.failed)))return false;
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
@@ -435,6 +443,15 @@ function settlementRole({kind,writer}){
   if(kind==="CREDIT")return writer?"Issuer":"Applicant";
   return writer?"Writer":"Holder";
 }
+function exposure(a,day){
+  if(!a)return "";
+  const state=a.impaired?"In Recovery":day>=a.due?"Awaiting Remittance":"Outstanding";
+  const note=a.impaired?"The receiver has acknowledged a shortfall. Further payments depend on the estate.":
+    day>=a.due?"The money has yet to arrive. A late courier proves no default.":"Funds in transit cannot pay local withdrawals.";
+  return `<p><b>Branch Lending · ${state}</b><br>Due day ${fmt(a.due)} · ${note}</p>`+
+    schedule("Branch Advance",["Beads"],[["Principal sent",a.principal],["Promised",a.promised],
+      ["Collected",a.collected],["Still due",a.promised-a.collected]]);
+}
 function activity(f){
   const spirit=f.steward==="TITHE"?"Tithe · “Vellum counts the living. I prefer to count the insured.”":
     f.steward==="VELLUM"?"Vellum · “Six crowns have fallen. Their debts are standing.”":"";
@@ -490,6 +507,7 @@ function filing(f,day,market,rank,filings){
      Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
    ${f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
+   ${exposure(f.advance,day)}
    ${activity(f)}
    ${accounts(f,profit,day)}
    ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} lots per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
@@ -520,79 +538,3 @@ export function financePanel(e,rows){
     <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
   </section>`;
 }
-export const financeStyle=`
-#ledger{flex-wrap:wrap}
-#filings .project{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr .9fr;align-items:center;gap:15px;padding:18px;border-top:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
-#filings button[data-open]{color:var(--gold);background:none;border:0;text-align:left;min-height:32px;padding:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#filings button[data-open]:is(:hover,:focus-visible){text-decoration:underline}
-#filings .headers{color:var(--dim);font-size:12px;padding-block:10px}
-#filings .project span b{color:var(--gold)}
-#filings .project i{display:none}
-#filings .project a{display:inline-block;margin-top:8px}
-@media(max-width:740px){
- #filings .project{grid-template-columns:1fr 1fr;gap:14px;padding:14px}
- #filings button[data-open]{min-height:44px}
- #filings .headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
- #filings .project span:first-child{grid-column:1/-1}
- #filings .project i{display:block;color:var(--dim);font-style:normal;font-size:12px;margin-bottom:3px}
-}
-#filings{font-variant-numeric:tabular-nums;max-height:max(330px,calc(100svh - 340px));overflow:auto}
-#filings .ruling,#filings summary{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.9fr;align-items:center;padding:12px 18px;gap:12px;border-top:1px solid var(--rule);font-size:14px}
-#contracts .contract{display:grid;grid-template-columns:2.1fr 1fr .6fr 1fr 1.15fr .85fr;gap:10px;align-items:center;font-size:14px;padding:12px 18px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
-#contracts .headings{font-size:12px;color:var(--dim)}
-#contracts .contract b:not([role]){color:var(--gold)}
-#contracts i{display:none}
-#filings .totals{padding:0 18px 12px;color:var(--dim);font-size:13px}
-#filings .ruling{color:var(--dim);font-size:12px}
-#filings summary{cursor:pointer;overflow-wrap:anywhere}
-#filings summary::-webkit-details-marker{display:none}
-#filings summary strong{color:var(--gold)}
-#filings summary strong:before{content:"▸ ";color:var(--sky)}
-#filings details[open] strong:before{content:"▾ "}
-#filings details[open],#filings summary:hover{background:#ffffff06}
-#filings small,#filings em{display:block;color:var(--dim);font-size:12px;margin-top:4px}
-#filings .report{padding:0 20px 16px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
-#filings p{margin:8px 0}
-#filings .columns,#filings .accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0}
-#filings .depth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
-#filings .statement{font-size:13px}
-#filings .statement [role=row]{display:grid;grid-template-columns:1.45fr repeat(var(--measures),minmax(0,1fr));padding:5px 0;gap:5px;border-bottom:1px solid var(--rule);text-align:right;align-items:baseline}
-#filings .statement [role=row]>:first-child{color:var(--dim);text-align:left}
-#filings .statement [role=row]:first-child{color:var(--dim);font-size:12px}
-#filings .statement [role=row]:first-child>:first-child{font-size:14px;color:var(--gold);font-weight:700}
-#filings .accounts .statement:nth-child(-n+2) [role=row]:last-child{font-weight:700}
-#filings .report small{line-height:1.4}
-@media(max-width:1000px){#filings .accounts,#filings .columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:740px){#filings .accounts,#filings .columns{grid-template-columns:1fr;gap:12px}}
-#filings ul{list-style:none;padding:0;margin:4px 0 12px;color:var(--dim)}
-#filings .mobileNews,#filings .compact{display:none}
-#filters:has([name=good][hidden]){grid-template-columns:1.5fr 1fr 1fr auto}
-@media(max-width:800px){
- #filings .ruling,#filings summary{grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;padding:10px;font-size:12px}
- #filings .dispatch{display:none}
- #filings.notices .dispatch{display:block;grid-column:1/-1}
- #filings.notices .mobileNews{display:none}
- #contracts .contract{grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px 10px}
- #contracts .headings{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
- #contracts .contract span:first-child{grid-column:span 2}
- #contracts i{display:block;color:var(--dim);font-size:12px;font-style:normal}
- #filters [name=book]{grid-column:1/-1}
- #filings .mobileNews{display:block}
- #filings .columns{grid-template-columns:1fr}
- #filings .report{padding:0 10px 10px}
- #filings .totals{padding-inline:10px}
- #filters:has([name=good][hidden]){grid-template-columns:1fr 1fr auto}
-}
-@media(max-width:480px){
- #ledger svg{display:none}
- #filings .ruling{display:none}
- #filings summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 5px;font-size:14px}
- #filings summary>span:first-child{grid-column:1/-1}
- #filings em,#filings summary>span:first-child small{margin-left:13px}
- #filings .compact{display:inline}
- #filings summary>span:nth-child(2):before{content:"Last "}
- #filings summary>span:nth-child(3):before{content:"Bid / Ask ";display:block;color:var(--dim);font-size:12px}
- #filings summary>span:nth-child(3) small{display:none}
- #filings .ruling{font-size:11px}
-}
-`;

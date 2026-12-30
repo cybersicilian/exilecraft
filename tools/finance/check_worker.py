@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,26 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if bridge:
+            report["day"]=7
+            register=dict(town,filings=bridge)
+            e=project(dict(day=7,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==2 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("n-saver","n-banker","hidden","00000000-"))
+            bank=entries[1]
+            advance=bank["advance"]
+            assert bank["failed"] and bank["debt"]==1 and advance["collected"]==4
+            for bad in (dict(address="secret"),dict(principal=True),dict(promised=13),dict(promised=8),
+                        dict(collected=9),dict(impaired=False),dict(impaired=1),dict(due=22)):
+                altered=dict(bridge[1],advance=advance|bad)
+                assert "finance" not in project(dict(day=7,towns=[dict(town,filings=[altered])]),report,{})
+                assert put([bank|dict(advance=advance|bad)])==400
+            assert put([bank|dict(kind="FACTORY")])==400
+            assert put(entries)==204
+            print("PASS cross-town collection, anonymous bank shortfall and malformed advance rejection",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,BRIDGE="1"))
         if group:
             report["day"]=3
             register=dict(town,filings=group)
@@ -272,4 +292,5 @@ if __name__ == '__main__':
               next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None),
               next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None),
               next((json.loads(line[5:]) for line in lines if line.startswith("HIRE ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("GROUP ")), None))
+              next((json.loads(line[6:]) for line in lines if line.startswith("GROUP ")), None),
+              next((json.loads(line[7:]) for line in lines if line.startswith("BRIDGE ")), None))

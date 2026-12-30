@@ -244,6 +244,13 @@ public final class TradingDesk {
                 if(next.work==null) note="Cancel the build. Return "+f.work.budget()+" to this charter.";
                 else note=Improvements.terms(next);
             }
+            case "branch" -> {
+                Firm bank=before.firm(Integer.parseInt(who.substring(1)));
+                long now=Math.min(number(a[1]),Banking.headroom(before,bank)/2);
+                if(before.branches.owed(bank.id) || before.perils.unrest(before.day) || bank.missed>0) now=0;
+                impact+="\nAvailable for this instruction today "+now+". No cash moves until matched.";
+                note+=" A late remittance can leave depositors unpaid.";
+            }
             case "retain" -> note="Suspend automatic dividends until a distribution is ordered.";
             case "elect" -> {
                 int id=(int)number(a[1]);

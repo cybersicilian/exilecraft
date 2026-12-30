@@ -55,12 +55,7 @@ final class Banking {
             .sorted(Comparator.comparingDouble((Deal d)->-(double)d.fee()/d.face()/(d.end()-b.day))
                 .thenComparingInt(Deal::id)).toList();
         if(requests.isEmpty()) return;
-        var lenders=b.firms.values().stream().filter(f->!f.failed && isBank(b,f.key()))
-            .filter(f->b.estates.due(f.id)==0 && liquid(b,f)>0)
-            .sorted(Comparator.comparingInt((Firm f)->f.missed)
-                .thenComparingLong(f->-liquid(b,f)).thenComparingInt(f->-Venues.divisor(f)).thenComparingInt(f->f.id))
-            .toList();
-        for(Firm lender:lenders) for(Deal request:requests) {
+        for(Firm lender:lenders(b)) for(Deal request:requests) {
             if(b.deals.get(request.id()).live() || !accepts(b,lender,request)) continue;
             take(b,lender.key(),request);
             b.entry(request.writer(),"Funded by desk #"+lender.id+" · "+request.face()+" received · "+request.balance()+
@@ -68,6 +63,20 @@ final class Banking {
             b.entry(lender.key(),"Deed #"+request.id()+" · lent "+request.face()+" · interest at risk "+request.fee());
             break;
         }
+    }
+    /** Both local applicants and delivered circulars use the same queue.
+     * The calling desk still has to know about the application. */
+    static List<Firm> lenders(Exchange b) {
+        return b.firms.values().stream().filter(f->!f.failed && isBank(b,f.key()))
+            .filter(f->b.estates.due(f.id)==0 && liquid(b,f)>0)
+            .sorted(Comparator.comparingInt((Firm f)->f.missed)
+                .thenComparingLong(f->-liquid(b,f)).thenComparingInt(f->-Venues.divisor(f)).thenComparingInt(f->f.id))
+            .toList();
+    }
+    static long headroom(Exchange b,Firm bank) {
+        long available=liquid(b,bank);
+        if(b.perils.pressure(b.day)) available-=ceilDiv(available,4L);
+        return available;
     }
     static String control(Exchange b,String who) {
         return who.startsWith("f")?CorporateControl.officer(b,b.firms.get(Integer.parseInt(who.substring(1)))):who;
@@ -80,9 +89,7 @@ final class Banking {
         if(officer.equals(owner) || bank.key().equals(owner)) return false;
         if(bank.association!=null && (!Associations.mandate(bank.association,d.kind()) ||
             b.owners("c"+bank.id).containsKey(owner))) return false;
-        long available=liquid(b,bank);
-        // Leave more cash against withdrawals. Existing promises are unchanged.
-        if(b.perils.pressure(b.day)) available-=ceilDiv(available,4L);
+        long available=headroom(b,bank);
         if(b.perils.unrest(b.day)) {
             if(d.kind()==Kind.SOVEREIGN) return false;
             available/=2;

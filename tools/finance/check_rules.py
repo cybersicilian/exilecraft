@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = "com.cybersicilian.exile_commons.finance"
 RULES = ROOT / "mods/exile-commons/src/main/java" / PACKAGE.replace(".", "/")
-EXPORTS = {"CheckControl": ("GROUP ", 1), "CheckHire": ("HIRE ", 1), "CheckSqueeze": ("SQUEEZE ", 1), "CheckCascade": ("CASCADE ", 1), "CheckAssociations": ("CIRCLE ", 3), "CheckCredit": ("CREDIT ", 1), "CheckSalvage": ("ASSAY ", 1)}
+EXPORTS = {"CheckContagion": ("BRIDGE ", 1), "CheckControl": ("GROUP ", 1), "CheckHire": ("HIRE ", 1), "CheckSqueeze": ("SQUEEZE ", 1), "CheckCascade": ("CASCADE ", 1), "CheckAssociations": ("CIRCLE ", 3), "CheckCredit": ("CREDIT ", 1), "CheckSalvage": ("ASSAY ", 1)}
 
 
 def parse_gson():
