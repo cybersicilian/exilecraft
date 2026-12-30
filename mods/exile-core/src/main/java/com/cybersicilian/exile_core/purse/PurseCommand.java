@@ -15,9 +15,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * {@code /exile coins add <amount> [garnet|topaz|sapphire|diamond] [<targets>]} (operators): puts coins straight into
- * purses, for testing and for staff. The amount counts beads of the kind named, garnets when none is; the targets
- * default to yourself. Coins still can't be made in play (README rule, #1359): this is a staff tool, like {@code /give}.
+ * {@code /exile beads add <amount> [garnet|topaz|sapphire|diamond] [<targets>]} adds gem beads
+ * to the selected purses. Operators can omit the kind for garnets or omit the target for themselves.
  */
 final class PurseCommand {
     /** The most beads one call adds, so a slip can't overflow a purse. */
@@ -34,7 +33,7 @@ final class PurseCommand {
                     .then(Commands.argument("targets", EntityArgument.players())
                             .executes(ctx -> add(ctx, EntityArgument.getPlayers(ctx, "targets"), kind))));
         }
-        dispatcher.register(Commands.literal("exile").then(Commands.literal("coins").requires(s -> s.hasPermission(2))
+        dispatcher.register(Commands.literal("exile").then(Commands.literal("beads").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("add").then(amount))));
     }
 

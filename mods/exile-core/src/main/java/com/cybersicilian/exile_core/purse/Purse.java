@@ -39,30 +39,22 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * The coin purse (Ian, 2026-11-29): coins live on the player, not in inventory slots. Coins picked up off the
- * ground go straight in, coins shift-clicked out of a container go straight in (Ian, 2026-12-07; {@link #quickMove}),
- * and coins left in the main inventory (not the hotbar) are swept in, so the purse holds one
- * amount in copper and the four coins convert on their own (100 of one make one of the next, {@link Coins}).
- * The inventory and every container screen show it as a leather purse beside the window; clicking a coin there takes
- * it out as a physical item (for a trade window, a chest, the Town Ledger or a coin pile), and clicking the purse with
- * coins on the cursor puts them back. On death the purse spills half its value, rounded up, as coin items with the
- * rest of the drops, so a gravestone keeps them with the inventory.
+ * A purse stores the value of gem beads in garnets. Each denomination is worth 100 of the one below it.
+ * Pickups and container transfers go straight in. The periodic sweep leaves hotbar beads available for use.
+ * On death, half the value (rounded up) spills as items with the other drops.
  *
- * <p>Creative players pay no coin costs (Ian, 2026-12-02): {@link #pay} and {@link #take} succeed and take nothing,
- * and {@link #spendable} has no limit, as vanilla's anvil skips its XP cost in creative. Operators add coins with
- * {@code /exile coins add} ({@link PurseCommand}).
- *
- * <p>Coins are whatever is in {@code #exile_core:coins/<copper|silver|gold|diamond>}; Exile Commons fills those
- * tags with its four coins, so Core never names another mod's items.
+ * <p>Creative players pay nothing. Operators can add beads with {@code /exile beads add}.
+ * The saved balance, network fields and {@code #exile_core:coins/<garnet|topaz|sapphire|diamond>}
+ * item tags keep their original identifiers across upgrades.
  */
 public final class Purse {
     public static final DeferredRegister<AttachmentType<?>> TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
-    /** The purse's value in copper. Kept through death; the dropped half is taken off first. */
+    /** The purse's value in garnets. Kept through death; the dropped half is taken off first. */
     public static final Supplier<AttachmentType<Long>> COPPER = TYPES.register("purse",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).copyOnDeath().build());
 
-    /** Money kinds (the four gem beads) from smallest to largest, with their tags and value in copper (garnets). */
+    /** Gem beads in ascending order, with item tags and garnet values. */
     public enum Kind {
         GARNET(1L), TOPAZ(100L), SAPPHIRE(10_000L), DIAMOND(1_000_000L);
 
@@ -78,7 +70,7 @@ public final class Purse {
 
     /** Ticks between sweeps of the main inventory. */
     static final int SWEEP_TICKS = 20;
-    /** Coin stacks the purse won't take (registered by content mods), so they stay physical items. */
+    /** Bead stacks the purse won't take (registered by content mods), so they stay physical items. */
     private static final java.util.List<java.util.function.Predicate<ItemStack>> REFUSED =
             new java.util.concurrent.CopyOnWriteArrayList<>();
 
@@ -86,7 +78,7 @@ public final class Purse {
 
     // ---- Network -------------------------------------------------------------------------------------------
 
-    /** Server to client: the purse's value in copper. */
+    /** Server to client: the purse's value in garnets. */
     public record Sync(long copper) implements CustomPacketPayload {
         public static final Type<Sync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "purse"));
         public static final StreamCodec<FriendlyByteBuf, Sync> CODEC = StreamCodec.of(
@@ -96,7 +88,7 @@ public final class Purse {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Client to server: take {@code count} coins of a kind out onto the cursor. */
+    /** Client to server: take {@code count} beads of a kind out onto the cursor. */
     public record Withdraw(int kind, int count) implements CustomPacketPayload {
         public static final Type<Withdraw> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "purse_withdraw"));
         public static final StreamCodec<FriendlyByteBuf, Withdraw> CODEC = StreamCodec.of(
@@ -107,7 +99,7 @@ public final class Purse {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Client to server: put the coins on the cursor back in the purse. */
+    /** Client to server: put the beads on the cursor back in the purse. */
     public record Deposit() implements CustomPacketPayload {
         public static final Type<Deposit> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "purse_deposit"));
         public static final StreamCodec<FriendlyByteBuf, Deposit> CODEC = StreamCodec.unit(new Deposit());
@@ -139,8 +131,7 @@ public final class Purse {
     // ---- API -----------------------------------------------------------------------------------------------
 
     /**
-     * Marks coin stacks the purse refuses: they are worth nothing to it, so pickup, the sweep, payments and the
-     * shop counter all leave them as items. (No consumer refuses any today; Exile Commons cut its forged coins, #1359.)
+     * Keep matching stacks physical. Pickup, inventory sweeps, payments and shop counters skip them.
      */
     public static void refuse(java.util.function.Predicate<ItemStack> rule) {
         REFUSED.add(java.util.Objects.requireNonNull(rule));
@@ -151,19 +142,19 @@ public final class Purse {
         return false;
     }
 
-    /** The purse's value in copper. */
+    /** The purse's value in garnets. */
     public static long balance(Player player) {
         return player.getData(COPPER);
     }
 
-    /** Adds coins (in copper) to the purse. */
+    /** Credit a value in garnets. */
     public static void add(ServerPlayer player, long copper) {
         if (copper <= 0) return;
         player.setData(COPPER, Math.addExact(balance(player), copper));
         sync(player);
     }
 
-    /** Creative players pay no coin costs: their payments succeed and take nothing. Either side. */
+    /** Creative payments succeed without a charge on either side. */
     public static boolean free(Player player) {
         return player.getAbilities().instabuild;
     }
@@ -171,7 +162,7 @@ public final class Purse {
     /** What a creative player can spend: no limit, kept well below overflow when other money is added to it. */
     public static final long UNLIMITED = Long.MAX_VALUE / 4;
 
-    /** What the purse can spend in copper: its balance, or {@link #UNLIMITED} for a creative player. */
+    /** Available garnets including a consenting partner, or {@link #UNLIMITED} in creative. */
     public static long spendable(Player player) {
         if(free(player))return UNLIMITED;
         var other=player instanceof ServerPlayer p?com.cybersicilian.exile_core.skills.FeatCamp.payer(p):null;
@@ -179,8 +170,7 @@ public final class Purse {
     }
 
     /**
-     * Takes coins (in copper) from the purse to spend them; false, and nothing taken, when it holds too little. A
-     * creative player spends without the purse going down.
+     * Pay from the purse, including an agreed shortfall from a nearby partner. Leave both balances intact on refusal.
      */
     public static boolean take(ServerPlayer player, long copper) {
         if (copper < 0) return false;
@@ -202,7 +192,7 @@ public final class Purse {
         if (!free(player)) add(player, copper);
     }
 
-    /** Moves coins (in copper) out of the purse, creative or not; false, and nothing moved, when it holds too little. */
+    /** Debit this purse alone, even in creative. Insufficient funds leave it untouched. */
     private static boolean remove(ServerPlayer player, long copper) {
         long have = balance(player);
         if (copper < 0 || have < copper) return false;
@@ -212,7 +202,7 @@ public final class Purse {
     }
 
     /**
-     * Pays a price in copper from the purse, then from loose coins in the inventory; change goes back into the
+     * Pays a price in garnets from the purse, then from loose beads in the inventory; change goes back into the
      * purse. False, and nothing taken, when the player can't cover it. Free for a creative player.
      */
     public static boolean pay(ServerPlayer player, long copper) {
@@ -225,14 +215,14 @@ public final class Purse {
         return remove(player, copper);
     }
 
-    /** What one item of this stack is worth in copper, or 0 for anything that isn't a coin or that the purse refuses. */
+    /** What one item of this stack is worth in garnets, or 0 for anything that isn't a bead or that the purse refuses. */
     public static long value(ItemStack stack) {
         if (stack.isEmpty() || refused(stack)) return 0;
         for (Kind k : Kind.values()) if (stack.is(k.tag)) return k.value;
         return 0;
     }
 
-    /** What one item of a coin tag is worth in copper, or 0 for a tag that isn't one of the four. */
+    /** What one item of a bead tag is worth in garnets, or 0 for a tag that isn't one of the four. */
     public static long value(TagKey<Item> tag) {
         for (Kind k : Kind.values()) if (k.tag.equals(tag)) return k.value;
         return 0;
@@ -243,7 +233,7 @@ public final class Purse {
         return !stack.isEmpty() && refused(stack);
     }
 
-    /** The coin item for a kind: the first item in its tag, or empty when no mod fills it. */
+    /** The bead item for a kind: the first item in its tag, or empty when no mod fills it. */
     public static ItemStack coin(Kind kind, int count) {
         for (Holder<Item> h : BuiltInRegistries.ITEM.getTagOrEmpty(kind.tag)) return new ItemStack(h, count);
         return ItemStack.EMPTY;
@@ -254,7 +244,7 @@ public final class Purse {
         return BeadText.format(copper);
     }
 
-    /** An amount in copper as the fewest coin stacks, largest first. */
+    /** An amount in garnets as the fewest bead stacks, largest first. */
     public static java.util.List<ItemStack> asCoins(long copper) {
         java.util.List<ItemStack> out = new java.util.ArrayList<>();
         Coins.Purse p = Coins.split(copper);
@@ -275,7 +265,7 @@ public final class Purse {
 
     // ---- Events --------------------------------------------------------------------------------------------
 
-    /** Coins picked up off the ground go into the purse, not a slot. */
+    /** Beads picked up off the ground go into the purse, not a slot. */
     static void pickup(ItemEntityPickupEvent.Pre event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isSpectator()) return;
         ItemEntity entity = event.getItemEntity();
@@ -322,7 +312,7 @@ public final class Purse {
                 SoundSource.PLAYERS, 0.4F, 1.6F + player.getRandom().nextFloat() * 0.3F);
     }
 
-    /** On death, half the purse (rounded up) spills as coins with the rest of the drops. */
+    /** On death, half the purse (rounded up) spills as beads with the rest of the drops. */
     static void drops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (player.serverLevel().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
@@ -338,7 +328,7 @@ public final class Purse {
         }
     }
 
-    /** Loose coins in the main inventory (not the hotbar, where you hold coins to use them) go into the purse. */
+    /** Loose beads in the main inventory (not the hotbar, where you hold beads to use them) go into the purse. */
     static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % SWEEP_TICKS != 0) return;
         if (player.isSpectator()) return;
@@ -346,7 +336,7 @@ public final class Purse {
         if (found > 0) add(player, found);
     }
 
-    /** Removes the coins in slots {@code from} up to the end of the main inventory and returns their value. */
+    /** Removes the beads in slots {@code from} up to the end of the main inventory and returns their value. */
     static long sweep(Inventory inv, int from) {
         long found = 0;
         for (int i = from; i < inv.items.size(); i++) {

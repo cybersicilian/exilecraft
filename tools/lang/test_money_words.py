@@ -48,6 +48,19 @@ class MoneyWordsTest(unittest.TestCase):
             self.assertEqual(set(found), {f"{lang.relative_to(root)}.demo.wage",
                                           f"{guide.relative_to(root)}:2", f"{field.relative_to(root)}:1"})
 
+    def test_commands_preserve_identifiers(self):
+        with TemporaryDirectory() as folder, patch.object(money_words, "ROOT", Path(folder)):
+            command = "mods/core/src/main/java/demo/PurseCommand.java"
+            function = "tools/diegetics/pack/data/demo/function/pay.mcfunction"
+            for path, text in {
+                command: 'Commands.literal("coins")\nCommands.literal("beads")\n"exile_core.coins.added"',
+                function: 'exile coins add 1\nexile beads add 1 garnet\n#exile_core:coins/garnet',
+            }.items():
+                file = Path(folder) / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(text, encoding="utf-8")
+            self.assertEqual(set(money_words.coin_lines()), {command + ":1", function + ":1"})
+
     def test_market_and_projections(self):
         with TemporaryDirectory() as folder, patch.object(money_words, "ROOT", Path(folder)):
             samples = {

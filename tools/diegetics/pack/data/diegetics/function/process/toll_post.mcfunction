@@ -6,6 +6,6 @@ execute if entity @s[y_rotation=45..135] rotated 90 0 run function diegetics:pro
 execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:process/setup/toll_post {toward:"south",away:"north",left:"west",right:"east",rot:180}
 execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/toll_post {toward:"west",away:"east",left:"north",right:"south",rot:-90}
 give @s minecraft:wheat 20
-exile coins add 1000 garnet
+exile beads add 1000 garnet
 exile demo_state toll_post
 tellraw @s [{"text": "toll_post: ", "color": "aqua"}, {"text": "stand by the post and use it to pay; with its boom laid, walking into it takes the toll and lifts it", "color": "gray"}]

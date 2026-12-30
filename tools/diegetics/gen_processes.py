@@ -12,7 +12,7 @@ An entry, coordinates from the block two ahead of the player at their feet (x ri
                    {"at": [-1, -1, 0], "to": [1, -1, 2], "block": "minecraft:stone", "mode": "hollow"}],
       "entities": [{"at": [0, 0, 2], "type": "minecraft:villager", "nbt": "{NoAI:1b}"}],
       "items":    ["minecraft:charcoal 8", "exile_core:bellows"],
-      "commands": ["commons found Demo Town", "exile coins add 1000 garnet"],
+      "commands": ["commons found Demo Town", "exile beads add 1000 garnet"],
       "note":     "what to do first",
       "gap":      "what a datapack can't set up yet (the tester does it by hand); each gap is an open issue"
     }

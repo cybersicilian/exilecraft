@@ -38,8 +38,21 @@ def copy(data, path="", flat=False, visible=VISIBLE):
                 yield from copy(value, at, visible=visible)
 
 
+# Check actual command words and invocations separately from tag and translation identifiers.
+COMMAND = re.compile(r'\bCommands\.literal\(\s*"coins?"\s*\)|\bexile\s+coins?\b', re.IGNORECASE)
+
+
+def command_lines():
+    for pattern in ("mods/*/src/main/java/**/*Command*.java", "tools/diegetics/processes.json",
+                    "tools/diegetics/gen_processes.py", "tools/diegetics/pack/**/*.mcfunction"):
+        for file in ROOT.glob(pattern):
+            for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+                if COMMAND.search(line):
+                    yield f"{file.relative_to(ROOT)}:{number}", line.strip()
+
+
 def coin_lines():
-    out = {}
+    out = dict(command_lines())
     for pattern, flat in [
         ("assets/*/lang/en_us.json", True),
         ("resourcepacks/*/assets/*/lang/en_us.json", True),

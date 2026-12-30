@@ -427,7 +427,7 @@
       {"at": [-2, 0, 2], "block": "exile_legends:toll_post[facing=right]"}
     ],
     "items": ["minecraft:wheat 20"],
-    "commands": ["exile coins add 1000 garnet", "exile demo_state toll_post"],
+    "commands": ["exile beads add 1000 garnet", "exile demo_state toll_post"],
     "note": "stand by the post and use it to pay; with its boom laid, walking into it takes the toll and lifts it"
   },
   "exile_core:first_log": {
