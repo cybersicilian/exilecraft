@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WPW"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:wires/bronze"
+    },
+    "P": {
+      "item": "exile_core:wooden_peg"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_spring",
+    "count": 1
+  }
+}

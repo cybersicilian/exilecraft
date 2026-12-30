@@ -5169,6 +5169,22 @@
       "station": "farmersdelight:cooking_pot"
     },
     {
+      "id": "exile_core:aluminum_foil",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:aluminum_spring",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:brass_chain",
       "act": 1,
       "change": "keep",
@@ -5180,6 +5196,14 @@
       "id": "exile_core:brass_dust",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:brass_foil",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:brass_grate",
@@ -5204,6 +5228,14 @@
       "skill": "construction",
       "level": 5,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_core:brass_spring",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:brass_wire",
@@ -5251,6 +5283,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:bronze_foil",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:bronze_gear",
       "act": 3,
       "change": "keep",
@@ -5281,6 +5321,14 @@
       "skill": "engineering",
       "level": 15,
       "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:bronze_spring",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:bronze_tiles",
@@ -5414,6 +5462,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "exile_core:copper_foil",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:copper_gear",
       "act": 1,
       "change": "keep",
@@ -5436,6 +5492,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_core:copper_spring",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:cut_brass",
@@ -5502,6 +5566,22 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "exile_core:electrum_foil",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:electrum_spring",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:ergot",
       "act": 0,
       "change": "keep"
@@ -5524,6 +5604,14 @@
       "act": 2,
       "change": "keep",
       "skill": "construction",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:gold_foil",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
       "level": 10,
       "station": "exile:workbench"
     },
@@ -5579,6 +5667,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "exile_core:iron_foil",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:iron_gear",
       "act": 1,
       "change": "keep",
@@ -5593,6 +5689,14 @@
       "skill": "construction",
       "level": 5,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_core:iron_spring",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:iron_tiles",
@@ -5629,6 +5733,14 @@
       "act": 2,
       "change": "keep",
       "skill": "construction",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:lead_foil",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
       "level": 10,
       "station": "exile:workbench"
     },
@@ -5707,6 +5819,30 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:nickel_foil",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:nickel_spring",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:nickel_wire",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "createaddition:rolling_mill"
+    },
+    {
       "id": "exile_core:nullium_dust",
       "act": 10,
       "change": "keep"
@@ -5715,6 +5851,22 @@
       "id": "exile_core:parchment",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:platinum_foil",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:platinum_wire",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "createaddition:rolling_mill"
     },
     {
       "id": "exile_core:prismium_dust",
@@ -5767,6 +5919,14 @@
       "act": 2,
       "change": "keep",
       "skill": "construction",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:silver_foil",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
       "level": 10,
       "station": "exile:workbench"
     },
@@ -5871,6 +6031,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:steel_foil",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:steel_gear",
       "act": 4,
       "change": "keep",
@@ -5909,6 +6077,14 @@
       "skill": "engineering",
       "level": 22,
       "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:steel_spring",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:steel_tiles",
@@ -5959,6 +6135,14 @@
       "id": "exile_core:tin_dust",
       "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "exile_core:tin_foil",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:tin_gear",
@@ -6048,6 +6232,14 @@
       "id": "exile_core:zinc_dust",
       "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "exile_core:zinc_foil",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:zinc_gear",

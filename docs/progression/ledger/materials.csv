@@ -1043,3 +1043,27 @@ exile_core,exile_core:raw_tin_block,Block of Cassiterite,block,1,"Nine cassiteri
 chemlib,chemlib:beryllium_ingot,Beryllium Ingot,item,8,Beryl crystal reduced at the lab,exile_core:lab,chemistry,45,keep,none,,Neutron reflectors and sources (#2782)
 chemlib,chemlib:zirconium_ingot,Zirconium Ingot,item,8,Zircon gem reduced at the lab,exile_core:lab,chemistry,45,keep,none,,RBMK fuel rod cladding (#2782)
 chemlib,chemlib:magnesium_chloride_dust,,item,3,bittern residue treated with quicklime and hydrochloric acid (#3536),exile_core:leaching_tub,chemistry,15,keep,datapack,,Feed for molten chloride electrolysis
+exile_core,exile_core:silver_foil,Silver Foil,item,2,Beat a sheet with a soft mallet,exile:workbench,engineering,10,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:steel_spring,Steel Spring,item,4,Wind two wires around a wooden peg,exile:workbench,engineering,22,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:copper_spring,Copper Spring,item,1,Wind two wires around a wooden peg,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:copper_foil,Copper Foil,item,1,Beat a sheet with a soft mallet,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:tin_foil,Tin Foil,item,1,Beat a sheet with a soft mallet,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:gold_foil,Gold Foil,item,2,Beat a sheet with a soft mallet,exile:workbench,engineering,10,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:iron_spring,Iron Spring,item,1,Wind two wires around a wooden peg,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:iron_foil,Iron Foil,item,1,Beat a sheet with a soft mallet,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:bronze_spring,Bronze Spring,item,3,Wind two wires around a wooden peg,exile:workbench,engineering,15,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:bronze_foil,Bronze Foil,item,3,Beat a sheet with a soft mallet,exile:workbench,engineering,15,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:brass_spring,Brass Spring,item,1,Wind two wires around a wooden peg,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:brass_foil,Brass Foil,item,1,Beat a sheet with a soft mallet,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:steel_foil,Steel Foil,item,4,Beat a sheet with a soft mallet,exile:workbench,engineering,22,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:zinc_foil,Zinc Foil,item,1,Beat a sheet with a soft mallet,exile:workbench,engineering,5,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:lead_foil,Lead Foil,item,2,Beat a sheet with a soft mallet,exile:workbench,engineering,10,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:nickel_wire,Nickel Wire,item,7,Rolled from a nickel sheet,createaddition:rolling_mill,engineering,45,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:nickel_spring,Nickel Spring,item,7,Wind two wires around a wooden peg,exile:workbench,engineering,45,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:nickel_foil,Nickel Foil,item,7,Beat a sheet with a soft mallet,exile:workbench,engineering,45,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:platinum_wire,Platinum Wire,item,8,Rolled from a platinum sheet,createaddition:rolling_mill,engineering,55,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:platinum_foil,Platinum Foil,item,8,Beat a sheet with a soft mallet,exile:workbench,engineering,55,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:electrum_spring,Electrum Spring,item,2,Wind two wires around a wooden peg,exile:workbench,engineering,10,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:electrum_foil,Electrum Foil,item,2,Beat a sheet with a soft mallet,exile:workbench,engineering,10,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:aluminum_spring,Aluminum Spring,item,9,Wind two wires around a wooden peg,exile:workbench,engineering,65,keep,none,,Metal family form (#1826): tools/textures/metal_family.py
+exile_core,exile_core:aluminum_foil,Aluminum Foil,item,9,Beat a sheet with a soft mallet,exile:workbench,engineering,65,keep,none,,Metal family form (#1826): tools/textures/metal_family.py

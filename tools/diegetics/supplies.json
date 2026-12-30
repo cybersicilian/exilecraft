@@ -317,7 +317,7 @@
   },
   "exile_core:implant_mirror": {
     "recipe": "exile_core:implant_mirror",
-    "hint": "Frame a crystal glass pane and a silver ingot with 6 sticks. Mount the mirror where you can stand in front."
+    "hint": "Frame a crystal glass pane and silver foil with 6 sticks. Mount the mirror where you can stand in front."
   },
   "exile_core:landfill": {
     "recipe": "exile_core:landfill",
@@ -1122,6 +1122,102 @@
   "vinery:wine_bottle": {
     "recipe": "vinery:wine_bottle",
     "hint": "Stack 2 glass bottles at the stump for 2 wine bottles. Save an empty one for the barrel."
+  },
+  "exile_core:silver_foil": {
+    "recipe": "exile_core:metal_family/foil/silver",
+    "hint": "Beat a silver sheet with a soft mallet for 2 foil, or use a Mechanical Press for 4. Use one foil behind a crystal pane in the Implant Mirror."
+  },
+  "exile_core:steel_spring": {
+    "recipe": "exile_core:metal_family/spring/steel",
+    "hint": "Set a wooden peg between 2 steel wires for a spring. Mechanical Crafters wind 2 springs from the same wires without the peg. Fit a pair to Coil-Spring Greaves."
+  },
+  "exile_core:copper_spring": {
+    "recipe": "exile_core:metal_family/spring/copper",
+    "hint": "Wind 2 copper wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:iron_spring": {
+    "recipe": "exile_core:metal_family/spring/iron",
+    "hint": "Wind 2 iron wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:brass_spring": {
+    "recipe": "exile_core:metal_family/spring/brass",
+    "hint": "Wind 2 brass wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:bronze_spring": {
+    "recipe": "exile_core:metal_family/spring/bronze",
+    "hint": "Wind 2 bronze wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:copper_foil": {
+    "recipe": "exile_core:metal_family/foil/copper",
+    "hint": "Beat a copper sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:tin_foil": {
+    "recipe": "exile_core:metal_family/foil/tin",
+    "hint": "Beat a tin sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:iron_foil": {
+    "recipe": "exile_core:metal_family/foil/iron",
+    "hint": "Beat a iron sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:brass_foil": {
+    "recipe": "exile_core:metal_family/foil/brass",
+    "hint": "Beat a brass sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:bronze_foil": {
+    "recipe": "exile_core:metal_family/foil/bronze",
+    "hint": "Beat a bronze sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:gold_foil": {
+    "recipe": "exile_core:metal_family/foil/gold",
+    "hint": "Beat a gold sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:steel_foil": {
+    "recipe": "exile_core:metal_family/foil/steel",
+    "hint": "Beat a steel sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:nickel_spring": {
+    "recipe": "exile_core:metal_family/spring/nickel",
+    "hint": "Wind 2 nickel wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:electrum_spring": {
+    "recipe": "exile_core:metal_family/spring/electrum",
+    "hint": "Wind 2 electrum wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:aluminum_spring": {
+    "recipe": "exile_core:metal_family/spring/aluminum",
+    "hint": "Wind 2 aluminum wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:zinc_foil": {
+    "recipe": "exile_core:metal_family/foil/zinc",
+    "hint": "Beat a zinc sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:lead_foil": {
+    "recipe": "exile_core:metal_family/foil/lead",
+    "hint": "Beat a lead sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:nickel_foil": {
+    "recipe": "exile_core:metal_family/foil/nickel",
+    "hint": "Beat a nickel sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:platinum_foil": {
+    "recipe": "exile_core:metal_family/foil/platinum",
+    "hint": "Beat a platinum sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:electrum_foil": {
+    "recipe": "exile_core:metal_family/foil/electrum",
+    "hint": "Beat a electrum sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:aluminum_foil": {
+    "recipe": "exile_core:metal_family/foil/aluminum",
+    "hint": "Beat a aluminum sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:nickel_wire": {
+    "recipe": "exile_core:metal_family/wire/nickel",
+    "hint": "Cut a nickel sheet with wire cutters for 1 wire, or roll it for 2."
+  },
+  "exile_core:platinum_wire": {
+    "recipe": "exile_core:metal_family/wire/platinum",
+    "hint": "Cut a platinum sheet with wire cutters for 1 wire, or roll it for 2."
   },
   "createhorsepower:horse_crank": {
     "recipe": "createhorsepower:horse_crank",

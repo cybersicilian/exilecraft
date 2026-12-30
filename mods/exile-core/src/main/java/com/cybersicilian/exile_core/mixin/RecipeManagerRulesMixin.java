@@ -58,6 +58,12 @@ abstract class RecipeManagerRulesMixin {
                         ResourceLocation id = ResourceLocation.tryParse(item);
                         return id != null && BuiltInRegistries.ITEM.containsKey(id);
                     }, mods.isLoaded("create"));
+            com.cybersicilian.exile_core.crafting.rules.MaterialFittings.apply(kept, ResourceLocation::parse,
+                    item -> {
+                        ResourceLocation id = ResourceLocation.tryParse(item);
+                        if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) return 0;
+                        return BuiltInRegistries.ITEM.get(id).getDefaultInstance().getMaxDamage();
+                    });
         }
         return kept;
     }

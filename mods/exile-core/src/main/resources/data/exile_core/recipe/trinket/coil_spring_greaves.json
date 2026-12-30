@@ -11,7 +11,7 @@
       "tag": "c:ingots/steel"
     },
     "C": {
-      "item": "minecraft:chain"
+      "tag": "c:springs/steel"
     },
     "L": {
       "tag": "c:leathers"

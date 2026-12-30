@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WPW"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:wires/aluminum"
+    },
+    "P": {
+      "item": "exile_core:wooden_peg"
+    }
+  },
+  "result": {
+    "id": "exile_core:aluminum_spring",
+    "count": 1
+  }
+}

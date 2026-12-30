@@ -2068,7 +2068,7 @@
   },
   "exile_core:resonance_coil": {
     "recipe": "exile_core:resonance_coil",
-    "hint": "Fit 4 copper sheets, a fluid pipe, 2 charged Certus crystals and a copper casing around a magnetic coil."
+    "hint": "Fit 2 copper wires beside the fluid pipe and 2 copper sheets beside the casing. Set a magnetic coil between 2 charged Certus crystals."
   },
   "exile_core:resonium_dust": {
     "recipe": "create:milling/starglass_shard",

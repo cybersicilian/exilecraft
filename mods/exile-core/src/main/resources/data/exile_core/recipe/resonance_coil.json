@@ -16,11 +16,14 @@
   ],
   "category": "redstone",
   "pattern": [
-    "PFP",
+    "WFW",
     "QMQ",
     "PCP"
   ],
   "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "P": {
       "tag": "c:plates/copper"
     },
