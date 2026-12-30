@@ -68,13 +68,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · Machine Frames [#3845](https://github.com/cybersicilian/exilecraft/issues/3845).** [Four opt-in patterns, signals, checks and replay](docs/multiblocks/machine-interfaces.md). Focused Java compile, 21 factory tests and two simulation tests passed. The 1,944-tick trace uses component stores. Full candidate, GameTests, gameplay, Oritech and CelesTech saves, and simulation versus live traces remain open. Respect #3838 and #3751 priorities.
 
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 134.** Four fatal-hit controls on .9 each credited two deaths and made two graves. First Aid finished the death inside the damage handler. The .10 source skips the outer death branch only after credit in that hit. Run FatalHitGameTest and count graves and contents after a rescue on the combined build. Keep the world rules unchanged.
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Only Extended Wrenches and Diamond & Factory lost stock. Keep both until migration. Trial 86, 87 and 133 together privately via #3838. Check 46 on the HUD. Keep 102, 184, 185 and 186 out of existing-world cuts pending terrain and saved sites. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
+
+Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a40026) in the combined .10 check. Count graves and credits after a rescue. Verify costs with Neo Vitae 1.1.54. Leave rescue defaults unchanged. Evidence under Codex/2026-12-27/goal-in-exilecraft-go-through-every/work/trial111/intake115.json.
 
 **2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. Tempest now uses positional cues, rising chalice levels, a compact cast display and a cosmetic fork. Verify all six leaves, offhand costs, bottle and pipe transfers, linked timing, cancellation and flash suppression in play.
 
 **2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Stage five packs with the updated supervisor. #3838 P01 owes 20 live checks and nine captures. Use disposable Annal H3838-Ports for committed crossings, never Commons W3838-01.
-
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 161.** The .9 control reproduced two active copies and free short uses. The .10 source charges the first active tick and allows one sigil. Run the short activation and duplicate GameTests with Neo Vitae 1.1.54 in the next combined check. The .9 omission trials remain private.
 
 **2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Trace Factory Bonds Through Wages, Stock and Settlement](docs/finance/implementation-3820.md). 194 Java groups, 67 Python checks and responsive Worker passed. 1,604 inert layouts. Hosted transfers off. Paired Annal, restart and game evidence pending #3838.
 
@@ -250,7 +250,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Human, S, #3757 — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
 
 - Blocked, L, #3750 — h-d65612 to verify explicit Mac clearance, finish the source review, then build, test and deploy the paired Nightly. Compare two isolated visits per profile.
-- Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
+- Agents, L, #3751 — Verify the combined private cuts, fatal hits and sigil payments. Check saved sites and migration on fixtures before retiring providers.
 - Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Human, S, #3737 — Verify live map and shared photos at #3798.
