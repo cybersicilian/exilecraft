@@ -178,7 +178,7 @@ is a collision (the Angler Earring was cut for it).
 |---|---|---|
 | Tackle Belt | 2 Dry Leather, string, 2 iron nuggets | A fish leaves the bait on the hook half the time |
 | Casting Glove | 2 Dry Leather, string, copper ingot | The cast goes 1.6 times as far |
-| Tandem Rig | 2 string, 2 iron nuggets, gold nugget | A fish brings a second roll of the same water; it uses bait again and wears the rod once more. No bait left, no second fish; crates bring none |
+| Tandem Rig | A Golden Line, steel wire and two Tide Fishing Hooks | A fish rolls a second catch in the same water, spending a second bait and another point of rod durability. This needs spare bait. Crates give no second catch. |
 
 **Angler's Kit** (combination, `datapacks/exile-progression/.../recipe/combo/anglers_kit.json`): the three pieces, a
 topaz bead and a bronze ingot at the crafting stump become one accessory in one slot that does all three.
@@ -188,15 +188,19 @@ Angler's Almanac combination (fish finder, weather radio and lunar calendar in o
 
 ## Errands
 
-Ian, 2026-12-18: fishing quests that pay in tackle. They are townsfolk errands (`exile/errands`, Exile Commons), not a
-second quest system. A fishing errand pays less coin than a plain delivery (0.8 of the fish's worth, not 1.2) and a
-prize of tackle on top (`ask/ErrandPrizes`: a done-tag on the errand names a gift loot table in
-`data/exile_core/exile/errand_prizes/`).
+Fishing errands start at 80% of the catch value in gem beads plus one or two rolls of tackle. Stars adjust
+pay and regard, and the giver can pay only what they hold. The town accepts cod,
+salmon, bluegill, brook trout, carp, mooneye, sturgeon, arapaima and frostbite flounder. Each distinct reward
+table rolls once at hand-in. Each choice checks the recipient's act and the available suppliers.
 
-| Errand | Asked when | Wants | Pays |
+| Errand | Who Can Take It | Delivery | Reward |
 |---|---|---|---|
-| Fish for the table | Any town that eats fish | Two days of the town's fish, in 3 days | Coin, regard 3, and tackle: dough balls, cut bait, glow bait or a lure |
-| The angler's due | You have fished for a town before and the giver's regard is 15+ | Five days of fish, in 5 days | Coin, regard 6, and fine tackle: prize bait, a cloud fly or a lure, with a chance of a worn piece, plus more bait |
+| Fish for the Table | Any town short of fish | Two days of fish in three days | 3 regard and one roll. Dough balls, cut bait and fishing line start the pool. Glow bait and lucky bait join at Act 1, and a lure at Act 5. |
+| The Angler's Due | A prior fishing errand and at least 15 regard with the giver | Five days of fish in five days | 6 regard, a tackle roll and a bait roll. Copper line and dough balls are available from arrival. Hooks and a belt join at Act 1, a glove and golden line at 2, a cloud fly and magnetic bait at 3, the rig at 4, prize bait and lures at 5, and deep baits at 8. |
+
+The town Angler also buys one daily catch per player. The sketch, Ledger and hand-in use the same selection.
+The Angler asks for a seasonal, nonlegendary fish in waters the player can fish, preferring local species.
+If the town cannot cover the gem beads, the player keeps the fish and the day's claim stays open.
 
 ## Traps
 

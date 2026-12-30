@@ -13,32 +13,109 @@
               "function": "minecraft:set_count",
               "count": 3
             }
+          ],
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 5
+            }
           ]
         },
         {
           "type": "minecraft:item",
           "name": "exile_core:cloud_fly",
-          "weight": 3
+          "weight": 3,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 3
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "exile_core:lure",
-          "weight": 3
+          "weight": 3,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 5
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "exile_core:tackle_belt",
-          "weight": 1
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 1
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "exile_core:casting_glove",
-          "weight": 1
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 2
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "exile_core:tandem_rig",
-          "weight": 1
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 4
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:dough_ball",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/copper",
+          "expand": true,
+          "weight": 3
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/hook",
+          "expand": true,
+          "weight": 2,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/gold",
+          "expand": true,
+          "weight": 2,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 2
+            }
+          ]
         }
       ]
     },
@@ -64,6 +141,36 @@
             {
               "function": "minecraft:set_count",
               "count": 4
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/magnetic",
+          "expand": true,
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/deep",
+          "expand": true,
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 8
             }
           ]
         }

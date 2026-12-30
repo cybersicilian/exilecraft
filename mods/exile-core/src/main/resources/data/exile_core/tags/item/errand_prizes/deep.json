@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tide:incandescent_bait",
+      "required": false
+    },
+    {
+      "id": "tide:abyss_bait",
+      "required": false
+    }
+  ]
+}

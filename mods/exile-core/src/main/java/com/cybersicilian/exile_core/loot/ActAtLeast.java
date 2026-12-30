@@ -38,6 +38,9 @@ public record ActAtLeast(int act, boolean whenNone) implements LootItemCondition
     public static final DeferredHolder<LootItemConditionType, LootItemConditionType> TYPE =
             TYPES.register("act_at_least", () -> new LootItemConditionType(CODEC));
 
+    static final DeferredHolder<LootItemConditionType, LootItemConditionType> PLAYER =
+            TYPES.register("player_act", () -> new LootItemConditionType(PlayerAct.CODEC));
+
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
     }
