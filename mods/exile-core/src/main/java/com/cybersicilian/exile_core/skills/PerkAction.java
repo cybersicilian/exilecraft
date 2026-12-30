@@ -95,9 +95,13 @@ final class PerkAction {
     }
 
     // A menu is a short-lived offer, never authority to run an action on another target.
-    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world, UUID target, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids) {
+    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
+            UUID owner, UUID target, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
+            boolean crouched, ItemStack selected) {
         boolean valid(PerkAction c,String id) {
-            return world.equals(c.l.dimension()) && expires>=c.now && ids.contains(id) && Objects.equals(target,c.target==null?null:c.target.getUUID())
+            return world.equals(c.l.dimension()) && expires>=c.now && ids.contains(id)
+                    && owner.equals(Characters.id(c.p)) && Objects.equals(target,c.target==null?null:Characters.idOf(c.target))
+                    && (!id.equals("feat.trusted_hand") || crouched || ItemStack.matches(selected,c.selected()))
                     && (fluid==null || Objects.equals(fluid,c.pool()))
                     && Objects.equals(block,c.block?c.b:null) && ItemStack.matches(main,c.h) && ItemStack.matches(off,c.o);
         }
@@ -156,15 +160,17 @@ final class PerkAction {
             SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
             else {
-                offers.put(p,new Offer(c.now+1200,c.l.dimension(),c.target==null?null:c.target.getUUID(),c.block?c.b:null,
-                        c.fluid,
-                        c.h.copy(),c.o.copy(),ids));
+                offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
+                        c.target==null?null:Characters.idOf(c.target),c.block?c.b:null,c.fluid,
+                        c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy()));
                 ToClient.send(p,new Choices(rows));
             }
             return;
         }
         Offer offer=offers.remove(p);
         if(offer==null || !offer.valid(c,id)) { Cue.no(p); return; }
+        // Closing the picker can release the crouch key. Preserve a request to revoke.
+        c.crouched = offer.crouched();
         if(id.startsWith("feast.")) {
             if(!SharedTable.pick(p,id,c.now))Cue.no(p);
             return;
@@ -174,6 +180,8 @@ final class PerkAction {
         else p.swing(InteractionHand.MAIN_HAND,true);
     }
 
+    boolean crouched;
+    private ItemStack selected() { return target instanceof ServerPlayer q ? q.getMainHandItem() : ItemStack.EMPTY; }
     final ServerPlayer p;
     final ServerLevel l;
     final ItemStack h, o;
@@ -188,7 +196,7 @@ final class PerkAction {
     final CompoundTag data;
 
     PerkAction(ServerPlayer player) {
-        p=player; l=p.serverLevel(); h=p.getMainHandItem(); o=p.getOffhandItem();
+        p=player; crouched=p.isShiftKeyDown(); l=p.serverLevel(); h=p.getMainHandItem(); o=p.getOffhandItem();
         now=l.getGameTime(); data=state(p);
         Vec3 start=p.getEyePosition();
         BlockHitResult hit=(BlockHitResult)p.pick(Math.min(5,p.blockInteractionRange()),1,false);

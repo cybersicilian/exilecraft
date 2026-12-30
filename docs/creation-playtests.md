@@ -406,8 +406,8 @@ Use a disposable account with two sleepers. Log the character ID, remaining time
 | Safe Hands | `safe_hands` | Drop a party member within reach and outside it. Compare fall damage with a bystander in the same place. |
 | Shield Friend | `shield_friend` | Compare both characters under the same conditions. A friend who stands behind you is not seen by what you face. |
 | Back to Back | `back_to_back` | Compare both characters under the same conditions. With a friend at your back, nothing takes either of you from behind. |
-| Trusted Hand | `trusted_hand` | Offer once and try to take an item. Reciprocate, transfer one, revoke and try again. Reconcile both packs. |
-| Common Purse | `common_purse` | Offer once, then reciprocate. Pay across purses, check both balances and repeat after revocation, with too little and beyond 16 blocks. |
+| Trusted Hand | `trusted_hand` | Offer twice, then reciprocate and take exactly one selected item. Change the held stack with the picker open. Revoke while looking away and check both packs. |
+| Common Purse | `common_purse` | Start with two and five garnet beads. Offer once, try to pay four, reciprocate, try eight, then pay four. Expect zero and three. Revoke out of range and while a partner sleeps. A new offer needs fresh acceptance. |
 | Blood Oath | `blood_oath` | Swear together. Take a hit in another dimension and verify only the partner receives the warning. |
 | Twin Speech | `twin_speech` | Link two party members and send a sign near a third. Verify who sees the message. |
 | Message Stick | `message_stick` | Pass the same notched stick to a bystander and its addressee. Compare what each learns. |

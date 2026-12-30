@@ -76,7 +76,7 @@ public final class CompanyGameTest {
     }
 
     /** Puts {@code a} and {@code b} in one party as the gesture does (an offer, then the same back), and refreshes them. */
-    private static void party(ServerPlayer a, ServerPlayer b) {
+    public static void party(ServerPlayer a, ServerPlayer b) {
         Companies all = Fellows.all(a.server);
         long now = System.currentTimeMillis();
         all.reach(member(a), member(b), Kind.PARTY, now, CompanyConfig.partySize(), UUID::randomUUID);
@@ -85,7 +85,7 @@ public final class CompanyGameTest {
     }
 
     /** Ends the party the test made, so the register and the scoreboard are as they were. */
-    private static void part(ServerPlayer a, ServerPlayer b) {
+    public static void part(ServerPlayer a, ServerPlayer b) {
         Companies all = Fellows.all(a.server);
         all.leave(Characters.id(a), Kind.PARTY);
         all.leave(Characters.id(b), Kind.PARTY);
