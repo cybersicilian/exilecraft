@@ -71,7 +71,10 @@ def main(argv=None):
     parser.add_argument("--cache", type=Path, help="Optional dedicated cache of verified external provider indexes.")
     parser.add_argument("--generated", type=Path, help="Also replay an explicit dynamic-data-pack-cache capture.")
     parser.add_argument("--routes", type=Path, help="Write matching output, station, materials and final JSON to CSV.")
+    parser.add_argument("--mixed", action="store_true", help="Check joint material flows with SciPy and exact arithmetic.")
     args = parser.parse_args(argv)
+    if args.mixed and args.economy_only:
+        parser.error("--mixed requires a pack replay")
     economy = Economy.read()
     print(f"{len(economy.goods)} goods, {len(economy.orders)} lines, {len(economy.jobs)} trades", flush=True)
     issues, stats = market_sources(economy)
@@ -89,7 +92,11 @@ def main(argv=None):
         if captured:
             print(f"{len(captured & pack.recipes.keys()):,} capture IDs survive, "
                   f"{len(captured & inv.changed):,} fitted in place.")
-        return int(bool(count + review(inv, economy, prior, args.routes)))
+        count += review(inv, economy, prior, args.routes)
+        if args.mixed:
+            from manufacturing.mixed import check
+            count += check(inv)
+        return int(bool(count))
 
 
 if __name__ == "__main__":
