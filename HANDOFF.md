@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 134.** Four fatal-hit controls on .9 each credited two deaths and made two graves. First Aid finished the death inside the damage handler. The .10 source skips the outer death branch only after credit in that hit. Run FatalHitGameTest and count graves and contents after a rescue on the combined build. Keep the world rules unchanged.
+
 **2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. The book and world chalices now show matching fill states. Verify the six leaves, offhand costs, partial pipe fill and bottle withdrawals in play.
 
 **2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Update the supervisor before staging five packs. #3838 reserved N10-3838-P01. In-game acceptance pending.
