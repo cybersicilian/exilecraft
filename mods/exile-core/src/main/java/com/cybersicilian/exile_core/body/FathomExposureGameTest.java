@@ -2,8 +2,12 @@ package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile.rules.body.Pressure;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -30,27 +34,36 @@ public final class FathomExposureGameTest {
     public static void submarineBoardingAndDamage(GameTestHelper helper) {
         var id = net.minecraft.resources.ResourceLocation.parse("alexscaves:submarine");
         var registry = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
-        if (!registry.containsKey(id)) { helper.succeed(); return; }
+        if (!registry.containsKey(id)) {
+            helper.assertFalse(ModList.get().isLoaded(id.getNamespace()), "Alex's Caves must register its submarine");
+            helper.succeed();
+            return;
+        }
         var vehicle = registry.get(id).create(helper.getLevel());
         helper.assertTrue(vehicle != null, "submarine entity exists");
         var at = helper.absolutePos(new net.minecraft.core.BlockPos(2, 2, 2));
         vehicle.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
-        helper.getLevel().addFreshEntity(vehicle);
-        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(helper.getLevel(),
-                new com.mojang.authlib.GameProfile(java.util.UUID.fromString("f1e7c400-0000-4000-8000-000000003689"), "fathom_test"));
-        player.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
-        helper.assertTrue(player.startRiding(vehicle, true), "player boards submarine");
-        helper.assertTrue(player.getVehicle() == vehicle && !FathomHull.leaking(vehicle), "boarded intact hull seals");
-        var state = vehicle.saveWithoutId(new net.minecraft.nbt.CompoundTag());
-        state.putInt("DamageLevel", 4);
-        vehicle.load(state);
-        helper.assertTrue(FathomHull.leaking(vehicle), "failed hull exposes its rider");
-        state.putInt("DamageLevel", 0);
-        vehicle.load(state);
-        helper.assertFalse(FathomHull.leaking(vehicle), "repair restores sealing");
-        player.stopRiding();
-        helper.assertTrue(player.getVehicle() == null, "dismount ends vehicle protection");
-        vehicle.discard();
+        // NeoForge's FakePlayer refuses every mount. Use the submarine's normal empty-hand interaction.
+        var player = MockPlayers.join(helper, "fathom_test");
+        try {
+            helper.assertTrue(helper.getLevel().addFreshEntity(vehicle), "submarine spawned");
+            player.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            helper.assertTrue(vehicle.interact(player, InteractionHand.MAIN_HAND).consumesAction(), "player boards submarine");
+            helper.assertTrue(player.getVehicle() == vehicle && !FathomHull.leaking(vehicle), "boarded intact hull seals");
+            var state = vehicle.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            state.putInt("DamageLevel", 4);
+            vehicle.load(state);
+            helper.assertTrue(FathomHull.leaking(vehicle), "failed hull exposes its rider");
+            state.putInt("DamageLevel", 0);
+            vehicle.load(state);
+            helper.assertFalse(FathomHull.leaking(vehicle), "repair restores sealing");
+            player.stopRiding();
+            helper.assertTrue(player.getVehicle() == null, "dismount ends vehicle protection");
+        } finally {
+            vehicle.discard();
+            MockPlayers.leave(player);
+        }
         helper.succeed();
     }
 
