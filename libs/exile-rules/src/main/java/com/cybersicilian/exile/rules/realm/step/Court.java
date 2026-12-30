@@ -38,7 +38,6 @@ import com.cybersicilian.exile.rules.realm.world.CompanyView;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -163,13 +162,10 @@ final class Court {
             HouseId h = from.house();
             CompanyView.Law law = laws.getOrDefault(h, CompanyView.Law.LEADER);
             Optional<PersonId> lead = Optional.ofNullable(leader.get(h));
-            if (law == CompanyView.Law.LEADER) return lead;
             boolean left = gone.contains(from.id()) || !from.alive() || !h.equals(now.get(from.id()));
-            if (!left) return Optional.empty();
-            Optional<PersonId> pick = law == CompanyView.Law.HEIR ? Optional.ofNullable(heirs.get(h))
-                    : roster.getOrDefault(h, List.of()).stream().map(ix::person).filter(p -> p != null && p.alive())
-                    .min(Comparator.comparingInt(Person::bornTurn).thenComparing(Person::id)).map(Person::id);
-            return pick.filter(p -> !p.equals(from.id())).or(() -> lead);
+            if (!left && law != CompanyView.Law.LEADER) return Optional.empty();
+            return Heirs.company(law, from.id(), lead, Optional.ofNullable(heirs.get(h)),
+                    roster.getOrDefault(h, List.of()).stream().map(ix::person));
         }
     }
 

@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
+import com.cybersicilian.exile.rules.realm.world.CompanyView;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -31,6 +32,40 @@ public final class Heirs {
 
     private static final Comparator<Person> ELDEST = Comparator.comparingInt(Person::bornTurn)
             .thenComparing(Person::id);
+
+    /** A reported vacancy. The caller owns eligibility, retirement and leader changes in the current season. */
+    public static Optional<PersonId> company(CompanyView.Law law, PersonId holder, Optional<PersonId> leader,
+                                              Optional<PersonId> named, java.util.stream.Stream<Person> roster) {
+        if (law == CompanyView.Law.LEADER) return leader;
+        Optional<PersonId> next = law == CompanyView.Law.HEIR ? named
+                : roster.filter(p -> p != null && p.alive()).min(ELDEST).map(Person::id);
+        return next.filter(id -> !id.equals(holder)).or(() -> leader);
+    }
+
+    static List<Holding> titles(Index ix, Person holder) {
+        return ix.heldBy(holder.id()).stream().sorted(Comparator.comparing(Holding::rank).reversed()
+                .thenComparing(Holding::id)).toList();
+    }
+
+    /** The eldest keeps the primary title. Younger siblings take turns on the remaining titles. */
+    static Person partition(List<Person> children, int title) {
+        if (title == 0 || children.size() == 1) return children.getFirst();
+        return children.get(1 + (title - 1) % (children.size() - 1));
+    }
+
+    /** Project the holder's death against the current roster. A partition depends on all the holder's titles. */
+    public static Optional<Pick> forecast(Index ix, Holding title, Person holder) {
+        if (ix.cultureOf(holder.house()).law() == SuccessionLaw.PARTITION) {
+            var children = eligible(ix, ix.children(holder.id()));
+            if (!children.isEmpty()) {
+                var held = titles(ix, holder);
+                for (int i = 0; i < held.size(); i++) {
+                    if (title.id().equals(held.get(i).id())) return Optional.of(new Pick(partition(children, i), true, false));
+                }
+            }
+        }
+        return pick(ix, title, holder);
+    }
 
     /** Living people whose people may hold land, eldest first. */
     static List<Person> eligible(Index ix, List<Person> ps) {

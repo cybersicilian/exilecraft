@@ -75,7 +75,8 @@ final class CourtAdvice {
             for (Person p : adults) {
                 if (prior.filter(p.id()::equals).isPresent()) continue;
                 String who = names.person(p.id());
-                String decision = name + " · " + adviser(office) + " → " + who + ". " + role(office, p.traits())
+                String decision = name + "  " + adviser(office) + " → " + who
+                        + "\n\nCurrent Advice\n" + rule + "\n\nIf Appointed\n" + role(office, p.traits())
                         + " This changes advice only. Signed orders stand.";
                 book.offer(OFFICES, who, name, decision, "Appoint " + name,
                         new CouncilFolio.Appointment(house, office, prior, Optional.of(p.id())));
@@ -127,7 +128,7 @@ final class CourtAdvice {
                     + names.holding(liege) + ". Fair share · " + share(ix.culture(v.culture()).fairTithe()) + "." + rate
                     + "\nEstimated opinion " + v.opinion() + " → " + m.opinion() + ". Pressures on the target · " + why
                     + "." + cause + (m.lowSeasons() > 0 ? " Low for " + m.lowSeasons() + " seasons if unchanged." : "");
-            book.note(TITLES, names.holding(v), v.opinion() + " → " + m.opinion(), detail);
+            book.note(TITLES, names.person(v.holder().orElseThrow()) + " · " + names.holding(v), v.opinion() + " → " + m.opinion(), detail);
             if (m.opinion() <= ix.c.tuning().lowOpinion()) book.note(COURT, names.holding(v), "Discontent", detail);
         });
     }

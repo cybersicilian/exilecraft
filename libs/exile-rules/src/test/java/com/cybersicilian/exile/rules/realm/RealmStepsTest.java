@@ -150,6 +150,9 @@ class RealmStepsTest {
         Holding second = h.barony(1, f[0], duchy, 0, 0);
         h.town(0, 5);
         h.town(1, 5);
+        var ix = h.index();
+        assertEquals(f[3].id(), Heirs.forecast(ix, duchy, f[0]).orElseThrow().heir().id());
+        assertEquals(f[4].id(), Heirs.forecast(ix, second, f[0]).orElseThrow().heir().id());
         h.dies(f[0]);
         TurnResult r = WorldTurn.run(h.state(), h.world(), h.config);
         assertTrue(r.events().stream().anyMatch(e -> e instanceof HeirSucceeded s2 && s2.holding().equals(duchy.id())
