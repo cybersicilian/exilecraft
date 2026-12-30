@@ -35,7 +35,7 @@ final class WorkshopParts {
         if (out.startsWith("exile_core:") && out.endsWith("_gear") && b.shape(2, 5)
                 && raw.startsWith("#c:plates/") && b.material(1).startsWith("#c:rods/"))
             return b.tool("#exile_core:tools/soft_mallets");
-        if (b.has("#c:screws") && (out.equals("create:metal_bracket")
+        if (b.has(SCREWS) && (out.equals("create:metal_bracket")
                 || out.equals("create:chute") || out.equals("create_connected:brass_chute")))
             return b.tool("#exile_core:tools/screwdrivers");
         if (out.endsWith("_pressure_plate")) {

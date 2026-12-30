@@ -62,8 +62,7 @@ final class Assembly {
                     "minecraft:copper_ingot");
             b.machine = DecorativeJoinery.fasten(b.source, 1, "minecraft:lever");
             if (b.hand == null || b.machine == null) return false;
-            b.machine.addProperty("type", "create:mechanical_crafting");
-            b.machine.addProperty("accept_mirrored", false);
+            mechanical(b.machine);
             return true;
         }
         // Powered shears align the slats. By hand, string them between paired rails.

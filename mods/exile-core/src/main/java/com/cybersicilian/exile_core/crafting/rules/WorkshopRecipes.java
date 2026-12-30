@@ -215,9 +215,7 @@ public final class WorkshopRecipes {
 
         boolean power(String plan) {
             if (plan == null && !shaped) return true;
-            machine = plan == null ? source.deepCopy() : grid(plan, count);
-            machine.addProperty("type", "create:mechanical_crafting");
-            machine.addProperty("accept_mirrored", false);
+            machine = mechanical(plan == null ? source.deepCopy() : grid(plan, count));
             return true;
         }
 

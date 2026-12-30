@@ -125,6 +125,23 @@ def amounts_paid(inv, reclaim):
     return values
 
 
+def restricted_stone_yield(route, prior):
+    """Excluding partial stone profiles does not introduce the provider's original ore yield."""
+    if route.row.get("type") not in ("create:crushing", "create:milling") or len(route.bill) != 1:
+        return False
+    slot = route.bill[0]
+    # Create disambiguates item and fluid tags with a one-entry alternatives list.
+    if isinstance(slot, list) and len(slot) == 1:
+        slot = slot[0]
+    if not isinstance(slot, dict) or slot.get("type") != "neoforge:difference" or not slot.get("subtracted"):
+        return False
+    base = slot.get("base")
+    if not isinstance(base, dict) or ":stone_types/" not in str(base.get("tag", "")):
+        return False
+    # Putting back the exact input must reproduce everything, including secondary chances and yields.
+    return {**route.row, "ingredients": [base]} == prior.get(route.id)
+
+
 def bills(inv, problems, count):
     reclaim = melt_values(inv)
     casting(inv, reclaim, problems, count)
@@ -163,6 +180,8 @@ def bills(inv, problems, count):
                             problems.append(f"{r.id} accepts unpriced {stock} stock {slot}")
                     have += min(amounts, default=0)
                 if not have and not (r.changed or r.id.startswith("exile_core:manufacturing/")):
+                    continue
+                if not have and restricted_stone_yield(r, inv.prior):
                     continue
                 if not have and stock == "glass" and any("seaglass" in x for x in r.names):
                     continue

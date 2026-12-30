@@ -7,7 +7,7 @@ import com.google.gson.JsonObject;
 /** Recipe shapes for one batch. Keep the provider's conditions, book group and result components. */
 final class FittedRecipes {
     static final String PEG = "exile_core:wooden_peg", FRAME = "exile_core:wooden_frame",
-            HINGE = "exile_core:rope_hinge";
+            HINGE = "exile_core:rope_hinge", SCREWS = "#c:screws";
     static final String SAW = "#exile_core:tools/saws", CHISEL = "#exile_core:tools/chisels";
     private FittedRecipes() {}
 
@@ -84,6 +84,13 @@ final class FittedRecipes {
         items.add(ingredient(tool));
         r.add("ingredients", items);
         return r;
+    }
+
+    /** The caller owns this grid. Copy a provider recipe first if the hand route still needs it. */
+    static JsonObject mechanical(JsonObject grid) {
+        grid.addProperty("type", "create:mechanical_crafting");
+        grid.addProperty("accept_mirrored", false);
+        return grid;
     }
 
     static JsonObject sawing(JsonObject source, JsonElement stock, int count) {

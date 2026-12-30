@@ -85,6 +85,38 @@ public final class ConstructionGameTest {
         h.succeed();
     }
 
+    private static void logStairs(GameTestHelper h, String wood, String prefix) {
+        var level = h.getLevel();
+        var manager = level.getRecipeManager();
+        String log = wood + "_log", stripped = wood.replace(":", ":stripped_") + "_log";
+        String frame = FittedRecipes.FRAME, peg = FittedRecipes.PEG;
+        grid(h, prefix + "_compact_stairs", 4, stripped, frame, peg, stripped, stripped, peg,
+                stripped, stripped, stripped);
+        grid(h, prefix + "_bulk_stairs", 4, stripped, frame, peg, log, stripped, peg, log, log, stripped);
+        for (String style : new String[]{"compact", "loft", "bulk", "skyline", "terrace"}) {
+            String out = prefix + "_" + style + "_stairs";
+            String id = out.replace(':', '/');
+            var saw = manager.byKey(ResourceLocation.parse("exile_core:joinery/saw/" + id));
+            var assembly = manager.byKey(ResourceLocation.parse("exile_core:joinery/assembly/" + id));
+            int logs = switch (style) {
+                case "bulk" -> 6;
+                case "skyline" -> 3;
+                case "terrace" -> 5;
+                default -> 1;
+            };
+            h.assertTrue(saw.isPresent() == (logs == 1) && assembly.isPresent() == (logs > 1),
+                    "Unexpected machine for " + out);
+            var powered = saw.orElseGet(assembly::orElseThrow).value();
+            var result = powered.getResultItem(level.registryAccess());
+            var stock = powered.getIngredients().stream().filter(i -> !i.isEmpty()).toList();
+            int bare = (logs + 1) / 2;
+            h.assertTrue(stock.size() == logs && stock.stream().filter(i -> i.test(item(stripped))).count() == bare
+                            && stock.stream().filter(i -> i.test(item(log))).count() == logs - bare
+                            && result.is(item(out).getItem()) && result.getCount() == (logs == 3 ? 4 : logs),
+                    "Wrong log bill or yield for " + out);
+        }
+    }
+
     @GameTest(template = "empty")
     public static void handAndPoweredProfiles(GameTestHelper h) {
         var mods = ModList.get();
@@ -111,6 +143,11 @@ public final class ConstructionGameTest {
                 h.assertTrue(saw.getIngredients().size() == 1 && saw.getIngredients().getFirst().test(item(p))
                         && result.is(item(stairs).getItem()) && result.getCount() == 1, "wrong saw cut " + stairs);
             }
+        }
+        if (mods.isLoaded("create") && mods.isLoaded("mcwstairs")) {
+            logStairs(h, "minecraft:oak", "mcwstairs:oak");
+            if (BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("everycomp:mws/spawn/date_bulk_stairs")))
+                logStairs(h, "spawn:date", "everycomp:mws/spawn/date");
         }
         String b = "minecraft:bricks", s = "minecraft:brick_slab", tool = "exile_tinkers:chisel";
         grid(h, "minecraft:brick_wall", 0, b, b, b, b, b, b);

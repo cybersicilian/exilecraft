@@ -46,6 +46,97 @@ class ConstructionRecipesTest {
         assertEquals(1, saw.getAsJsonArray("results").get(0).getAsJsonObject().get("count").getAsInt());
     }
 
+    @Test void aSawCutsOneLogButTheDrivenGridKeepsBothFinishesOfALogStair() {
+        for (boolean create : new boolean[]{false, true}) {
+            recipes.clear();
+            var compact = add("trees:compact", """
+                    {"type":"minecraft:crafting_shaped","pattern":["A  ","AA ","AAA"],
+                     "key":{"A":{"type":"moonlight:block_type_swap","block_type":"minecraft:wood_type",
+                     "from":"minecraft:oak","to":"trees:cedar","ingredient":{"item":"minecraft:stripped_oak_log"}}},
+                     "result":{"id":"everycomp:mws/trees/cedar_compact_stairs","count":6}}
+                    """);
+            add("trees:loft", """
+                    {"type":"minecraft:crafting_shaped","pattern":["A  "," A ","  A"],
+                     "key":{"A":{"item":"minecraft:stripped_oak_log"}},
+                     "result":{"id":"mcwstairs:oak_loft_stairs","count":3}}
+                    """);
+            var bulk = add("trees:bulk", """
+                    {"type":"minecraft:crafting_shaped","pattern":["A  ","BA ","BBA"],
+                     "neoforge:conditions":[{"type":"test:season"}],
+                     "key":{"A":{"item":"minecraft:stripped_oak_log"},"B":{"item":"minecraft:oak_log"}},
+                     "result":{"id":"mcwstairs:oak_bulk_stairs","count":6}}
+                    """);
+            if (create) add("cheap", """
+                    {"type":"create:cutting","ingredients":[{"item":"minecraft:oak_log"}],
+                     "results":[{"id":"mcwstairs:oak_bulk_stairs","count":6}]}
+                    """);
+            apply(create);
+            assertEquals(create ? 6 : 3, recipes.size());
+            assertEquals(4, at("trees:compact").getAsJsonObject("result").get("count").getAsInt());
+            assertEquals(6, at("trees:compact").get("pattern").toString().chars().filter(c -> c == 'A').count());
+            assertEquals(4, at("trees:bulk").getAsJsonObject("result").get("count").getAsInt());
+            assertEquals(3, at("trees:loft").getAsJsonObject("result").get("count").getAsInt());
+            if (!create) continue;
+            String saw = "exile_core:joinery/saw/";
+            assertTrue(recipes.containsKey(saw + "mcwstairs/oak_loft_stairs"));
+            assertFalse(recipes.containsKey(saw + "mcwstairs/oak_bulk_stairs"));
+            assertFalse(recipes.containsKey("cheap"));
+            var cut = at(saw + "everycomp/mws/trees/cedar_compact_stairs");
+            assertEquals(compact.getAsJsonObject("key").get("A"), cut.getAsJsonArray("ingredients").get(0));
+            assertEquals(1, cut.getAsJsonArray("results").get(0).getAsJsonObject().get("count").getAsInt());
+            assertEquals(50, cut.get("processing_time").getAsInt());
+            var crafter = at("exile_core:joinery/assembly/mcwstairs/oak_bulk_stairs");
+            assertEquals("create:mechanical_crafting", crafter.get("type").getAsString());
+            assertFalse(crafter.get("accept_mirrored").getAsBoolean());
+            for (String field : new String[]{"key", "pattern", "neoforge:conditions", "result"})
+                assertEquals(bulk.get(field), crafter.get(field));
+            assertEquals("minecraft:crafting_shaped", bulk.get("type").getAsString());
+        }
+    }
+
+    @Test void machineryReplacesFenceFastenersButNeverTheIronwork() {
+        var mesh = add("test:mesh", """
+                {"type":"minecraft:crafting_shaped","pattern":["pip","pip"],
+                 "key":{"p":{"tag":"c:plates/iron"},"i":{"item":"minecraft:string"}},
+                 "result":{"id":"createdeco:iron_mesh_fence","count":16}}
+                """);
+        var wired = add("test:wired", """
+                {"type":"minecraft:crafting_shaped","pattern":["aba","aca"],
+                 "key":{"a":{"item":"minecraft:stick"},"b":{"item":"minecraft:iron_bars"},
+                        "c":{"item":"minecraft:oak_log"}},
+                 "result":{"id":"mcwfences:oak_wired_fence","count":3}}
+                """);
+        apply(true);
+        assertEquals(4, recipes.size());
+        for (var source : new JsonObject[]{mesh, wired}) {
+            boolean metal = source == mesh;
+            String product = FittedRecipes.id(source.get("result"));
+            var hand = at(metal ? "test:mesh" : "test:wired");
+            String fitting = metal ? "#c:screws" : "exile_core:wooden_peg";
+            assertEquals(2, hand.getAsJsonObject("key").entrySet().stream()
+                    .filter(e -> fitting.equals(FittedRecipes.id(e.getValue()))).count());
+            var powered = at("exile_core:joinery/assembly/" + product.replace(':', '/'));
+            assertEquals(source.get("pattern"), powered.get("pattern"));
+            assertEquals(source.get("key"), powered.get("key"));
+            assertEquals(hand.get("result"), powered.get("result"));
+            assertEquals(metal ? 4 : 3, powered.getAsJsonObject("result").get("count").getAsInt());
+        }
+    }
+
+    @Test void aReducedPackCanRivetTheMeshWhenTheScrewSupplierIsAbsent() {
+        add("test:mesh", """
+                {"type":"minecraft:crafting_shaped","pattern":["pip","pip"],
+                 "key":{"p":{"tag":"c:plates/iron"},"i":{"item":"minecraft:string"}},
+                 "result":{"id":"createdeco:iron_mesh_fence","count":16}}
+                """);
+        ConstructionRecipes.apply(recipes, s -> s, s -> !s.equals("satiscraftory:screws"), false);
+        assertEquals(1, recipes.size());
+        var keys = at("test:mesh").getAsJsonObject("key");
+        assertEquals(2, keys.entrySet().stream()
+                .filter(e -> FittedRecipes.id(e.getValue()).equals("minecraft:iron_nugget")).count());
+        assertFalse(keys.toString().contains("screws"));
+    }
+
     @Test void paintedAcaciaIsSawnSoTheChiselCanStillCarveBowls() {
         for (boolean create : new boolean[]{false, true}) {
             recipes.clear();

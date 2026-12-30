@@ -15,6 +15,8 @@ from manufacturing.conservation import examine, gains, split
 from manufacturing.families import family_of
 from manufacturing.inventory import Inventory
 from manufacturing.generated import add_generated
+from manufacturing.stock import joinery_routes, stock_routes
+import workshop_stock
 
 
 def grid(item, count, *parts):
@@ -147,7 +149,86 @@ class SharedGridTest(unittest.TestCase):
         self.assertFalse(collisions(fixture([], rows, tags, rows), rows))
 
 
+class StockTest(unittest.TestCase):
+    def test_shared_rod_is_the_only_output_and_both_tools_keep_their_yield(self):
+        rod, old = "createaddition:iron_rod", "immersiveengineering:stick_iron"
+        tags = {"c:rods/iron": {rod, old}}
+        bill = workshop_stock.worked("files", {"tag": "c:ingots/iron"}, rod, 1)
+        mill = workshop_stock.rolled("c:ingots/iron", rod)
+        rows = {"test:hand": bill, "test:mill": mill}
+
+        def issues(**extra):
+            with patch.multiple(workshop_stock, RODS={"iron": rod}, WIRES={}, PLATES={},
+                                outputs=lambda: [("example", bill)]):
+                return stock_routes(fixture([rod, old], {**rows, **extra}, tags))
+
+        self.assertFalse(issues())
+        self.assertIn(old, str(issues(legacy=grid(old, 1, "minecraft:iron_ingot"))))
+        self.assertIn("competing", str(issues(second=mill)))
+        self.assertIn("hand route", str(issues(shortcut=grid(rod, 1, "minecraft:iron_ingot"))))
+        mill["results"][0]["count"] = 1
+        self.assertIn("powered batches", str(issues()))
+
+    def test_species_swaps_must_match_and_no_table_may_copy_the_saw(self):
+        product = "trees:cedar_stairs"
+        wrapped = {"type": "moonlight:block_type_swap", "from": "minecraft:oak", "to": "trees:cedar",
+                   "ingredient": {"item": "minecraft:oak_planks"}}
+        hand = grid(product, 4, "exile_core:wooden_peg", "exile_core:wooden_peg", "exile_core:wooden_frame")
+        hand["ingredients"].extend([wrapped] * 3)
+        saw = {"type": "create:cutting", "ingredients": [wrapped], "processing_time": 50,
+               "results": [{"id": product, "count": 1}]}
+
+        def issues(**rows):
+            return joinery_routes(fixture([product], {"hand": hand, **rows}))[0]
+
+        self.assertFalse(issues(saw=saw))
+        self.assertTrue(issues())
+        self.assertTrue(issues(saw=saw, duplicate=saw))
+        self.assertTrue(issues(saw=saw, oak={**saw, "type": "minecraft:stonecutting"}))
+        self.assertTrue(issues(saw={**saw, "ingredients": [{**wrapped, "to": "trees:pine"}]}))
+        self.assertTrue(issues(saw={**saw, "processing_time": 1}))
+        saw["results"][0]["count"] = 2
+        self.assertTrue(issues(saw=saw))
+
+    def test_assembled_profiles_require_every_original_part(self):
+        for product, parts, joints in (
+            ("trees:cedar_bulk_stairs", ["trees:cedar_log", "trees:stripped_cedar_log"] * 3,
+             ["exile_core:wooden_frame", "exile_core:wooden_peg", "exile_core:wooden_peg"]),
+            ("trees:cedar_wired_fence", ["minecraft:stick", "trees:cedar_log", "minecraft:iron_bars"],
+             ["exile_core:wooden_peg", "exile_core:wooden_peg"]),
+        ):
+            hand = grid(product, 4 if product.endswith("_stairs") else 3, *parts, *joints)
+            driven = {**grid(product, len(parts), *parts), "type": "create:mechanical_crafting"}
+            rows = {"hand": hand, "driven": driven}
+            self.assertFalse(joinery_routes(fixture([], rows))[0])
+            driven["ingredients"].pop()
+            self.assertTrue(joinery_routes(fixture([], rows))[0])
+
+
 class RecoveryTest(unittest.TestCase):
+    def test_restricting_whole_stone_keeps_only_the_original_mineral_yield(self):
+        stone, nugget = "test:ore_stone", "minecraft:iron_nugget"
+        tag = "test:stone_types/ore_stone"
+        original = {"type": "create:crushing", "ingredients": [{"tag": tag}],
+                    "results": [{"id": nugget, "chance": 0.3}]}
+        reduced = copy.deepcopy(original)
+        reduced["ingredients"] = [{"type": "neoforge:difference", "base": {"tag": tag},
+                                   "subtracted": [{"tag": "minecraft:stairs"}]}]
+
+        def review(row):
+            inv = fixture([stone, nugget], {"mod:crush": row}, {tag: {stone}}, {"mod:crush": original})
+            self.assertIn("mod:crush", inv.changed)
+            return examine(inv, EMPTY)[0]
+
+        self.assertFalse(review(reduced))
+        choice = reduced["ingredients"][0]
+        self.assertFalse(review({**reduced, "ingredients": [[choice]]}))
+        self.assertTrue(review({**reduced, "ingredients": [[choice, {"item": "minecraft:dirt"}]]}))
+        for more in ({"id": nugget, "chance": 0.4}, {"id": nugget, "chance": 0.3, "count": 2}):
+            self.assertTrue(review({**reduced, "results": [more]}))
+        reduced["ingredients"][0]["base"] = {"tag": "test:stone_types/other"}
+        self.assertTrue(review(reduced))
+
     def test_pressed_slab_composter_crusher_loop(self):
         for chips, safe in [(4, False), (8, True), (9, True)]:
             slab, board, waste, bin_ = "d:chip_wood_slab", "d:chip_wood_block", "d:wood_chip", "minecraft:composter"

@@ -47,6 +47,22 @@ The Mechanical Crafter can try an ordinary recipe first. Tie the poles of Underg
 
 For two Brewery benches, lay five planks in a cross on the powered grid. Use a T for the table. A cook stool takes a solid row with a plank below each end. For louvered shutters, place three matching slabs down the left, right and left sides of a two-column grid. A straight column gives vertical slabs where that style is available.
 
+### Log Stairs and Composite Fences
+
+For ordinary wooden stairs, fit three matching boards to a frame with two pegs to make four stairs. Filter a Mechanical Saw for stairs to cut one per board. Choose the slab filter to cut two slabs per board. Each cut takes 50 processing ticks.
+
+Macaw’s log stairs use the same wood throughout a batch. The hand recipe adds a frame and two pegs to the logs shown below. On a Mechanical Crafter, lay the stripped logs along the descending stair and the bark-covered logs beneath them.
+
+| Style | Stripped Logs | Bark-Covered Logs | Stairs by Hand | Powered Route |
+| --- | ---: | ---: | ---: | --- |
+| Compact | 6 | 0 | 4 | Saw one per stripped log |
+| Loft | 3 | 0 | 3 | Saw one per stripped log |
+| Skyline | 2 | 1 | 4 | Assemble 4 |
+| Terrace | 3 | 2 | 4 | Assemble 5 |
+| Bulk | 3 | 3 | 4 | Assemble 6 |
+
+A wired fence needs its iron bars on both grids. Mesh panels and sheet metal fences take two sets of screws by hand. In a pack without the screw supplier, two iron nuggets serve as rivets. The Mechanical Crafter seats the joints while keeping the posts, wire, sheet or bars and the same batch size.
+
 ## Suppliers, Consumers and Exceptions
 
 The named trades are examples. A shop can sell a part, use it in production and offer a bid when its shelf empties. A wholesale order needs money and open demand. Stock, staffing, the town's tier, the local act and existing regional restrictions all affect what appears.
@@ -101,6 +117,19 @@ Tested the manufacturing changes on top of `199d82b20e` with the other working c
 - Replayed a separate Moonlight, Every Compat and Supplementaries capture of 12,267 generated recipes and 919 tags (`db80e5e8a1f6`). Of these, 12,192 recipe IDs survived and 6,826 were fitted in place. The combined replay retained 58,798 recipes, with 57,014 possible. The capture records earlier generation. A fresh server must confirm the current registry.
 - Both passes reported zero findings for family samples, lost outputs, invalid materials, covered bypasses, new station conflicts, hand reachability, supply, pricing and tested conversion gains. The larger pass checked 987 material bills, 308 casting refunds, 783 melt pairs and 878 reversible groups. It covered 547 Chipped groups.
 - The base catalogue has 135 goods, 112 workshop lines, 28 trades, 29 other shop listings and three room bills in this check. All 27 focused Core tests, 108 Commons tests and 16 manufacturing audit tests passed. The Ledger check covered 92 layouts and 1,312 field directions. The two Core and five Commons GameTests compiled. They still need the combined world.
+
+### Stock and Joinery Checks
+
+The stock audit matches the chosen rod, wire and plate against unified tags and checks for a second output under another provider's ID. It compares tool use, quantities and powered stock after recipe removal and substitution. The joinery check compares the wood on both routes, including generated species, and checks for competing cuts, missing fittings and free table recipes.
+
+| Offline Inventory | Sawn Stairs | Assembled Stairs | Sawn Slabs | Sawn Fences | Assembled Fences |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pinned Providers | 139 | 3 | 140 | 99 | 25 |
+| Including the Generated Capture | 291 | 231 | 140 | 175 | 271 |
+
+Both runs passed the stock, joinery, grid and recovery checks. The captured set includes all five log stair styles across 77 woods. For ore-bearing stone, the original ore yield still applies if the only change excludes partial blocks. Restoring the old input must reproduce the entire provider recipe, including secondary drops and chances. Conversion cycles are checked independently.
+
+In the combined world, run `handAndPoweredProfiles`, `workshopProfiles` and `handToolsAndPoweredStockAgree`. Check the saw filter on oak and a generated wood, tool wear on old and new stock, and the two cast iron finishes on both grids.
 
 ### Optional Stock
 

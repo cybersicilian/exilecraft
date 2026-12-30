@@ -179,6 +179,7 @@ class Route:
 class Inventory:
     def __init__(self, pack, prior):
         self.pack = pack
+        self.prior = prior
         self.tags = Tags(pack)
         self.before = defaultdict(list)
         self.after = defaultdict(list)
