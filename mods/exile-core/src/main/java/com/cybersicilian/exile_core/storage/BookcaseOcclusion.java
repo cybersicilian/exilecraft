@@ -19,7 +19,10 @@ public final class BookcaseOcclusion {
     private BookcaseOcclusion() {}
 
     public static void changed(ServerLevel level, BlockPos pos, BlockState old, BlockState state) {
-        if (old == state || state.isAir() || level.restoringBlockSnapshots) return;
+        // WorldGenRegion also calls onBlockStateChange. Never request live chunks from a
+        // generation worker. startTickingChunk checks generated shelves once they are live.
+        if (!level.getServer().isSameThread() || old == state || state.isAir()
+                || level.restoringBlockSnapshots || !level.isLoaded(pos)) return;
         if (state.is(Blocks.CHISELED_BOOKSHELF)) {
             Direction front = state.getValue(HorizontalDirectionalBlock.FACING);
             if (old.is(Blocks.CHISELED_BOOKSHELF)) {
