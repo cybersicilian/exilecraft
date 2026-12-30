@@ -104,7 +104,7 @@ public final class FieldMarks extends SavedData {
         NeoForge.EVENT_BUS.addListener(FieldMarks::trample);
         NeoForge.EVENT_BUS.addListener(FieldMarks::readSite);
         Grounding.source(p->active(p,"earth"));
-        add("afterglow.trefoil", "yellow dye", "Paint a radiation warning.",
+        add("afterglow.trefoil", "yellow dye and a radioactive spot", "Mark a surface while exposed to radiation. Anyone within five blocks hears the warning, even without a counter. The mark lasts ten days.",
                 c -> c.edit() && c.h.is(Items.YELLOW_DYE) && GeigerCounterItem.dose(c.p)>0, c -> place(c,"trefoil",1,240000));
         add("architect.swap_out", "a building block in your home", "Swap ordinary solid blocks.",
                 c -> c.edit() && c.h.getItem() instanceof BlockItem && Houses.inHome(c.p,c.b), c -> swap(c));

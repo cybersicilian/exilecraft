@@ -80,7 +80,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       it stands.</li>
  *   <li><b>Compost</b> ({@code waste_management.compost}): bury scraps in worn or coarse ground and it turns to soil.</li>
  *   <li><b>Tie It Off</b> ({@code antivenom.tie_it_off}): use cord on yourself while poisoned and the poison waits
- *       (the arm is weak while tied); use cord again to untie.</li>
+ *       (the arm is weak while tied). Crouch-use an empty hand to release it.</li>
  *   <li><b>Savour</b> ({@code eating.savour}): eat crouched and each ingredient of the dish shows in turn.</li>
  *   <li><b>Flour Dust</b> ({@code trapfinding.flour_dust}): throw flour ahead and every tripwire and plate there is
  *       marked.</li>
@@ -179,7 +179,8 @@ public final class HandVerbPerks {
             else Cue.no(p);
             ExileXp.awardFirst(p, Skill.named("bartering"), 2.0, "bite:" + path(held));
             ok(e);
-        } else if (held.is(CORDAGE) && ExileSkills.has(p, TIE_IT_OFF) && tieOff(p, held)) {
+        } else if ((held.is(CORDAGE) || held.isEmpty() && p.isSecondaryUseActive() && p.getPersistentData().contains(TIED))
+                && (p.getPersistentData().contains(TIED) || ExileSkills.has(p,TIE_IT_OFF)) && tieOff(p,held)) {
             ok(e);
         } else if (p.isSecondaryUseActive() && held.is(Items.STRING) && weight(p.getOffhandItem())
                 && ExileSkills.has(p, FieldcraftPerks.SOUNDING_LINE) && FieldcraftPerks.sound(p, "fishing")) {
@@ -194,7 +195,7 @@ public final class HandVerbPerks {
     }
 
     /** Tie It Off: the poison lifted and kept while the cord is tied (the arm weak), and given back when untied. */
-    private static boolean tieOff(ServerPlayer p, ItemStack cord) {
+    static boolean tieOff(ServerPlayer p, ItemStack cord) {
         CompoundTag data = p.getPersistentData();
         if (data.contains(TIED)) {
             CompoundTag t = data.getCompound(TIED);
@@ -202,16 +203,20 @@ public final class HandVerbPerks {
             MobEffectInstance tied = p.getEffect(MobEffects.WEAKNESS);
             if (tied != null && tied.isInfiniteDuration()) p.removeEffect(MobEffects.WEAKNESS);   // only the tie's own
             p.addEffect(new MobEffectInstance(MobEffects.POISON, t.getInt("duration"), t.getInt("amplifier")));
-            ItemStack back = new ItemStack(cord.getItem());
-            if (!p.getInventory().add(back)) p.drop(back, false);
+            // Old saves only recorded the poison. Never create a copy of the item used to untie it.
+            ItemStack back = t.contains("cord") ? ItemStack.parseOptional(p.registryAccess(),t.getCompound("cord"))
+                    : t.getBoolean("creative") ? ItemStack.EMPTY : new ItemStack(Items.STRING);
+            if (!back.isEmpty()) PerkAction.give(p,back);
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 0.6f, 1.2f);
             return true;
         }
         MobEffectInstance poison = p.getEffect(MobEffects.POISON);
-        if (poison == null) return false;
+        if (poison == null || cord.isEmpty() || p.hasEffect(MobEffects.WEAKNESS)) return false;
         CompoundTag t = new CompoundTag();
         t.putInt("duration", poison.getDuration());
         t.putInt("amplifier", poison.getAmplifier());
+        if (p.getAbilities().instabuild) t.putBoolean("creative",true);
+        else t.put("cord",cord.copyWithCount(1).save(p.registryAccess()));
         data.put(TIED, t);
         p.removeEffect(MobEffects.POISON);
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, MobEffectInstance.INFINITE_DURATION, 0, false, false, true));

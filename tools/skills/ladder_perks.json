@@ -833,8 +833,8 @@
   },
   "antivenom": {
     "dose": [
-      {"id": "tie_it_off", "name": "Tie It Off", "text": "tie cord above a bite and the poison waits until you untie it"},
-      {"id": "know_the_bite", "name": "Know the Bite", "text": "look at a bite and tell which creature gave it"},
+      {"id": "tie_it_off", "name": "Tie It Off", "text": "pause poison at the cost of a weakened arm"},
+      {"id": "know_the_bite", "name": "Know the Bite", "text": "identify a recent venomous attacker and reveal it nearby"},
       "strong_stomach", "spit_it_out", "milking", "suck_it_out", "venomous"
     ]
   },
@@ -1258,8 +1258,8 @@
   },
   "allergies": {
     "achoo": [
-      {"id": "hold_it_in", "name": "Hold It In", "text": "pinch your nose and hold a sneeze until you choose"},
-      {"id": "bless_you", "name": "Bless You", "text": "sneeze near a townsperson and they bless you, and hand you a handkerchief"},
+      {"id": "hold_it_in", "name": "Hold It In", "text": "hold a sneeze while crouched and release it when you stand"},
+      {"id": "bless_you", "name": "Bless You", "text": "save pollen in a handkerchief to sneeze on demand"},
       "clear_the_air", "pollen_cloud", "snot_rocket", "honey_cure", "sneeze_of_doom"
     ]
   },

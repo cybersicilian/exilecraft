@@ -141,27 +141,27 @@
  },
  "allergies.clear_the_air": {
   "needs": "",
-  "how": "Sneeze to clear smoke, dust and spores in front of you."
+  "how": "Face a cloud within five blocks and release a sneeze to clear it. A wall shields the cloud."
  },
  "allergies.honey_cure": {
   "needs": "a honey bottle",
-  "how": "Drink a honey bottle to stop your sneezing for a day."
+  "how": "Drink honey for a full day without sneezing. It also cancels a held sneeze when you stand."
  },
  "allergies.pollen_cloud": {
   "needs": "a flower",
-  "how": "Shake a flower and everyone near it sneezes, foes too."
+  "how": "Strike a flower to release a cloud. Party members and pets are spared. Crouch with Hold It In to save your own sneeze."
  },
  "allergies.sneeze_of_doom": {
   "needs": "",
-  "how": "Once a day, sneeze so hard everything within 4 blocks falls flat."
+  "how": "Sneeze within four blocks of a visible target. An empty room keeps your daily use. Allies, pets and bosses are spared."
  },
  "allergies.snot_rocket": {
   "needs": "",
-  "how": "Sneeze at a foe to blind it for a moment."
+  "how": "Face nearby foes as you sneeze. Ordinary creatures within three blocks lose their target and stagger for two seconds."
  },
  "antivenom.milking": {
-  "needs": "a bottle",
-  "how": "Kill a venomous beast to get its venom."
+  "needs": "a venomous creature",
+  "how": "Defeat a venomous creature such as a spider or pufferfish and collect its poison vial."
  },
  "antivenom.spit_it_out": {
   "needs": "an empty hand",
@@ -5694,19 +5694,19 @@
  },
  "afterglow.count_the_ticks": {
   "needs": "",
-  "how": "Stand still near a hot spot."
+  "how": "Stop moving for two seconds to read the local radiation level. Compare the count before and after moving behind cover."
  },
  "afterglow.trefoil": {
-  "needs": "yellow dye",
-  "how": "Alt + Use · Paint a radiation warning."
+  "needs": "yellow dye and a radioactive spot",
+  "how": "Alt + Use · Mark a surface while exposed to radiation. Anyone within five blocks hears the warning, even without a counter. The mark lasts ten days."
  },
  "antivenom.tie_it_off": {
-  "needs": "cord",
-  "how": "Use cord on yourself while poisoned; use it again to untie."
+  "needs": "one cord and active poison",
+  "how": "Alt + Use · Tie with cord to pause poison. Untie with empty hands to recover the cord and resume the poison. You cannot bind a weakened arm."
  },
  "antivenom.know_the_bite": {
-  "needs": "a recent wound",
-  "how": "Alt + Use · Inspect yourself or a party member."
+  "needs": "a recent bite on you or a party member",
+  "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks."
  },
  "arson.tinder_bundle": {
   "needs": "grass or straw and off-hand string",
@@ -6198,11 +6198,11 @@
  },
  "allergies.hold_it_in": {
   "needs": "",
-  "how": "Hold crouch when a sneeze is coming."
+  "how": "Stay crouched through the urge. Stand to aim the sneeze or drink honey with Honey Cure to suppress it."
  },
  "allergies.bless_you": {
-  "needs": "",
-  "how": "Sneeze within earshot of a townsperson."
+  "needs": "a pollen handkerchief",
+  "how": "Alt + Use · Sneeze near a townsperson to get a handkerchief. Shake it later for one deliberate sneeze, even away from flowers."
  },
  "bird_feeding.scatter_seed": {
   "needs": "seed",

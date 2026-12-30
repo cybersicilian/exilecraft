@@ -49,42 +49,42 @@
         {
           "id": "hold_it_in",
           "name": "Hold It In",
-          "text": "pinch your nose and hold a sneeze until you choose",
+          "text": "hold a sneeze while crouched and release it when you stand",
           "level": 5,
           "needs": "",
-          "how": "Hold crouch when a sneeze is coming."
+          "how": "Stay crouched through the urge. Stand to aim the sneeze or drink honey with Honey Cure to suppress it."
         },
         {
           "id": "bless_you",
           "name": "Bless You",
-          "text": "sneeze near a townsperson and they bless you, and hand you a handkerchief",
+          "text": "save pollen in a handkerchief to sneeze on demand",
           "level": 10,
-          "needs": "",
-          "how": "Sneeze within earshot of a townsperson."
+          "needs": "a pollen handkerchief",
+          "how": "Alt + Use · Sneeze near a townsperson to get a handkerchief. Shake it later for one deliberate sneeze, even away from flowers."
         },
         {
           "id": "clear_the_air",
           "name": "Clear the Air",
-          "text": "a sneeze clears smoke, dust and spores in front of you",
+          "text": "a sneeze disperses lingering effect clouds ahead of you",
           "level": 15,
           "needs": "",
-          "how": "Sneeze to clear smoke, dust and spores in front of you."
+          "how": "Face a cloud within five blocks and release a sneeze to clear it. A wall shields the cloud."
         },
         {
           "id": "pollen_cloud",
           "name": "Pollen Cloud",
-          "text": "shake a flower and everyone near it sneezes, foes too",
+          "text": "shake a flower to trigger sneezes and stagger nearby creatures",
           "level": 25,
           "needs": "a flower",
-          "how": "Shake a flower and everyone near it sneezes, foes too."
+          "how": "Strike a flower to release a cloud. Party members and pets are spared. Crouch with Hold It In to save your own sneeze."
         },
         {
           "id": "snot_rocket",
           "name": "Snot Rocket",
-          "text": "a sneeze blinds the foe in front of you for a moment",
+          "text": "blind foes ahead of you and interrupt pursuing creatures",
           "level": 40,
           "needs": "",
-          "how": "Sneeze at a foe to blind it for a moment."
+          "how": "Face nearby foes as you sneeze. Ordinary creatures within three blocks lose their target and stagger for two seconds."
         },
         {
           "id": "honey_cure",
@@ -92,15 +92,15 @@
           "text": "a honey bottle stops your sneezing for a day",
           "level": 65,
           "needs": "a honey bottle",
-          "how": "Drink a honey bottle to stop your sneezing for a day."
+          "how": "Drink honey for a full day without sneezing. It also cancels a held sneeze when you stand."
         },
         {
           "id": "sneeze_of_doom",
           "name": "Sneeze of Doom",
-          "text": "once a day, a sneeze so big it knocks everything within 4 blocks flat",
+          "text": "once a day a sneeze knocks back and slows nearby creatures",
           "level": 90,
           "needs": "",
-          "how": "Once a day, sneeze so hard everything within 4 blocks falls flat."
+          "how": "Sneeze within four blocks of a visible target. An empty room keeps your daily use. Allies, pets and bosses are spared."
         }
       ]
     }

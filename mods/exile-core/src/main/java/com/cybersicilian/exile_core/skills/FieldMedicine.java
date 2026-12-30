@@ -43,13 +43,27 @@ public final class FieldMedicine {
 
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
+        NeoForge.EVENT_BUS.addListener(FieldMedicine::wound);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::drink);
         SicknessSources.ward(Sickness.PRESSURE_SICKNESS,p -> has(p,"under_pressure.slow_rise") && p.isInWater()
                 && is(p.getMainHandItem(),"string|lead|.*rope") && p.getDeltaMovement().y<=0.12);
         SicknessSources.ward(Sickness.INFECTION,p -> active(p,"washed"));
-        add("antivenom.know_the_bite", "a recent wound", "Inspect yourself or a party member.",
-                c -> c.target==null || c.ally(), c -> c.say(state(patient(c)).getString("bite").isEmpty()?"No bite":state(patient(c)).getString("bite")));
+        add("allergies.bless_you", "a pollen handkerchief", "Sneeze near a townsperson to get a handkerchief. Shake it later for one deliberate sneeze, even away from flowers.",
+                c -> c.h.is(Items.PAPER) && marked(c.h,"pollen") && !c.p.isShiftKeyDown()
+                        && !c.data.getBoolean("sneeze") && !QuirkPerks.honeyed(c.p) && !FeatKit.feat(c.p,"pollen_proof"),
+                c -> {
+                    start(c.p,"releasedPollen",10);
+                    c.h.consume(1,c.p);
+                    NicheTicks.sneeze(c.p);
+                    return true;
+                });
+        add("antivenom.tie_it_off", "one cord and active poison", "Tie with cord to pause poison. Untie with empty hands to recover the cord and resume the poison. You cannot bind a weakened arm.",
+                c -> c.p.getPersistentData().contains(HandVerbPerks.TIED) ? c.h.isEmpty()
+                        : c.h.is(HandVerbPerks.CORDAGE) && c.p.hasEffect(MobEffects.POISON) && !c.p.hasEffect(MobEffects.WEAKNESS),
+                c -> HandVerbPerks.tieOff(c.p,c.h));
+        add("antivenom.know_the_bite", "a recent bite on you or a party member", "Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks.",
+                c -> (c.target==null || c.ally()) && active(patient(c),"biteUntil"), FieldMedicine::readBite);
         add("cybernetics.self_surgery", "a workbench", "Remove the first fitted implant.",
                 c -> c.at(".*(workbench|crafting_table)") && Implants.count(c.p)>0, c -> implant(c,true));
         add("cybernetics.tap_to_wake", "an empty hand", "Sleep or wake the first fitted implant.",
@@ -171,10 +185,15 @@ public final class FieldMedicine {
         return false;
     }
     public static boolean holdSneeze(ServerPlayer p) {
-        if(FeatKit.feat(p,"pollen_proof"))return true;
+        if(FeatKit.feat(p,"pollen_proof") || QuirkPerks.honeyed(p))return true;
         if(has(p,"allergies.hold_it_in") && p.isShiftKeyDown()) { state(p).putBoolean("sneeze",true); return true; }
-        if(has(p,"allergies.bless_you")) for(Mob m:near(p,Mob.class,6)) if(town(m) && ready(m,"bless",1200)) {
-            tell(p,m,"Bless you!"); give(p,named(Items.PAPER,"Handkerchief")); break;
+        if(has(p,"allergies.bless_you") && !active(p,"releasedPollen"))
+            for(Mob m:near(p,Mob.class,6)) if(town(m) && p.hasLineOfSight(m) && ready(m,"bless",1200)) {
+            var cloth=named(Items.PAPER,"Pollen handkerchief");
+            mark(cloth,"pollen","1");
+            tell(p,m,"Bless you!");
+            give(p,cloth);
+            break;
         }
         return false;
     }
@@ -184,9 +203,31 @@ public final class FieldMedicine {
             start(p,"belt",2400); p.removeEffect(MobEffects.HUNGER);
         }
     }
+    private static void wound(LivingDamageEvent.Post e) {
+        if (e.getNewDamage()<=0 || !(e.getEntity() instanceof ServerPlayer p)
+                || !(e.getSource().getDirectEntity() instanceof Mob beast) || !HazardPerks.venomous(beast)) return;
+        var d=state(p);
+        d.putString("bite",label(beast));
+        d.putUUID("bittenBy",beast.getUUID());
+        d.putString("biteWorld",p.level().dimension().location().toString());
+        start(p,"biteUntil",1200);
+    }
+
+    private static boolean readBite(PerkAction c) {
+        var patient=patient(c);
+        var d=state(patient);
+        var culprit=d.hasUUID("bittenBy") && c.l.dimension().location().toString().equals(d.getString("biteWorld"))
+                ? c.l.getEntity(d.getUUID("bittenBy")) : null;
+        if (culprit instanceof Mob beast && beast.isAlive() && c.p.distanceToSqr(beast)<=24*24)
+            fx(beast,MobEffects.GLOWING,100);
+        var poison=patient.getEffect(MobEffects.POISON);
+        return c.say(d.getString("bite")+" · "+(poison==null ? "No active poison" :
+                poison.isInfiniteDuration() ? "Persistent poison" : "Poison · "+(poison.getDuration()+19)/20+" s"));
+    }
+
     private static void hit(LivingIncomingDamageEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
-        if(e.getSource().getEntity() instanceof Mob m) state(p).putString("bite",label(m));
+
         if(e.getSource().is(net.minecraft.world.damagesource.DamageTypes.WITHER) && active(p,"bound"))
             p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if(e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)
@@ -194,6 +235,9 @@ public final class FieldMedicine {
     }
     private static void tick(ServerPlayer p) {
         if(p.tickCount%10!=0) return;
+        if(state(p).contains("biteUntil") && !active(p,"biteUntil")) {
+            for (String key:new String[]{"bite","bittenBy","biteWorld","biteUntil"}) state(p).remove(key);
+        }
         if(!p.isShiftKeyDown() && state(p).getBoolean("sneeze")) { state(p).remove("sneeze"); NicheTicks.sneeze(p); }
         if(active(p,"bound")) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if(has(p,"spellshock.hackles")) for(Projectile bolt:near(p,Projectile.class,12))

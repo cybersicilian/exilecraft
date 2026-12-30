@@ -99,6 +99,12 @@ public final class QuirkPerks {
         return protectedNow && ExileSkills.has(p,HONEY);
     }
 
+    private static boolean exposed(ServerPlayer p, LivingEntity target, double range) {
+        return target!=p && target.isAlive() && !target.isSpectator() && !target.isInvulnerable()
+                && !target.getType().is(Tags.EntityTypes.BOSSES) && !SentinelPerks.ally(p,target) && !p.isAlliedTo(target)
+                && p.distanceToSqr(target)<=range*range && p.hasLineOfSight(target);
+    }
+
     /** After a sneeze (OddJobs.sneezed). */
     public static void sneezed(ServerPlayer p) {
         Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();
@@ -106,18 +112,28 @@ public final class QuirkPerks {
             for (net.minecraft.world.entity.AreaEffectCloud c : p.level().getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class,
                     p.getBoundingBox().inflate(CLEAR_REACH))) {
                 Vec3 to = c.position().subtract(p.position()).multiply(1, 0, 1);
-                if (to.lengthSqr() < 1e-4 || to.normalize().dot(look) > 0.5) c.discard();
+                if (to.lengthSqr()<=CLEAR_REACH*CLEAR_REACH && p.hasLineOfSight(c)
+                        && (to.lengthSqr()<1e-4 || to.normalize().dot(look)>.5)) c.discard();
             }
         }
         if (has(p, SNOT)) {
             for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(SNOT_REACH), e -> e != p)) {
                 Vec3 to = e.position().subtract(p.position()).multiply(1, 0, 1);
-                if (to.lengthSqr() > 0 && to.normalize().dot(look) > 0.7) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLIND, 0), p);
+                if (to.lengthSqr()>0 && to.normalize().dot(look)>.7 && exposed(p,e,SNOT_REACH)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,BLIND,0),p);
+                    if (e instanceof net.minecraft.world.entity.Mob mob) {
+                        mob.getNavigation().stop();
+                        mob.setTarget(null);
+                        CombatBalance.stagger(mob,BLIND,2,0);
+                    }
+                }
             }
         }
-        if (has(p, DOOM) && today(p, DOOM_DAY)) {
-            for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(DOOM_REACH),
-                    e -> e != p && e.distanceToSqr(p)<=DOOM_REACH*DOOM_REACH)) {
+        if (has(p, DOOM)) {
+            var targets=p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(DOOM_REACH),
+                    e -> exposed(p,e,DOOM_REACH));
+            if (targets.isEmpty() || !today(p,DOOM_DAY)) return;
+            for (LivingEntity e : targets) {
                 Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
                 if (away.lengthSqr() < 1e-4) away=look;
                 away = away.normalize();
@@ -141,9 +157,11 @@ public final class QuirkPerks {
                 || !p.level().getBlockState(e.getPos()).is(BlockTags.FLOWERS) || !has(p, POLLEN)
                 || !NicheActs.rationed(p, "pollen_cloud", POLLEN_EVERY)) return;
         BlockPos at = e.getPos();
+        if (!PerkAction.allowed(p,at)) return;
         AABB cloud = new AABB(at).inflate(POLLEN_REACH);
         if (p.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 30, 1.5, 0.6, 1.5, 0);
         for (LivingEntity w : p.level().getEntitiesOfClass(LivingEntity.class, cloud, LivingEntity::isAlive)) {
+            if (!p.hasLineOfSight(w) && w!=p || SentinelPerks.ally(p,w) || w!=p && p.isAlliedTo(w)) continue;
             if (w instanceof ServerPlayer other) {
                 if (!honeyed(other)) NicheTicks.sneeze(other);
             } else if (!w.getType().is(Tags.EntityTypes.BOSSES)) {
