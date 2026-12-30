@@ -21,12 +21,14 @@ public final class Households {
                 +appetite.getOrDefault(p.id(),0)-3*min(5,dependents.getOrDefault(p.id(),0)),5,45);
     }
     long reserve(Resident p) {
-        long basic=max(6,min(1_000_000,p.wage())*3);
+        long basic=max(6,3*max(staple,min(1_000_000,p.wage())));
         return addExact(basic,multiplyExact(3*staple,dependents.getOrDefault(p.id(),0)));
     }
-    void support(MarketDay day) {
+    void priceFood(MarketDay day) {
         staple=List.of("grain","produce","meat","meals","fish").stream()
                 .map(day.prices::get).filter(Objects::nonNull).filter(p->p>0).mapToLong(p->p).min().orElse(2);
+    }
+    void support(MarketDay day) {
         if(!day.local) return;
         Map<String,Resident> here=new HashMap<>();
         for(var p:day.people) here.put(p.id(),p);

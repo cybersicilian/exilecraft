@@ -80,6 +80,8 @@ final class Banking {
         if(bank.association!=null && (!Associations.mandate(bank.association,d.kind()) ||
             b.owners("c"+bank.id).containsKey(owner))) return false;
         long available=liquid(b,bank);
+        // Leave more cash against withdrawals. Existing promises are unchanged.
+        if(b.perils.pressure(b.day)) available-=ceilDiv(available,4L);
         if(b.perils.unrest(b.day)) {
             if(d.kind()==Kind.SOVEREIGN) return false;
             available/=2;

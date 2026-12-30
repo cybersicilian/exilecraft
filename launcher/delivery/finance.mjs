@@ -351,6 +351,7 @@ const risks={
   PLAGUE:["Plague","Fall of town","Hazard pay for returning workers"],
   BEAST:["Beast Raid","Town watch","Higher expedition risk for seven days. “Please retain the tooth as proof of service.”"],
   LEAN:["Lean Season","Crop calendar","Shops can hedge produce costs before stocks run low."],
+  BASKET:["Food Price Surge","Market board","A basket of grain, produce and a prepared meal costs at least 25% more than a week ago. Banks cut new loan limits for three days. “Bread has outbid the smith.”"],
   CROP:["Produce Shortfall","Weighhouse","Recorded output fell by at least half in a day. Shops can hedge their costs."],
   FREIGHT:["Cargo Shortfall","Delivery receipts","Banks halve the capital they count for unsecured trader loans for seven days."],
   MILL:["Mill Recorded","Town survey","An extra shift needs an extra lot, wage and toll."]

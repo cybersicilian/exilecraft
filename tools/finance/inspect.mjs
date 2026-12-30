@@ -70,6 +70,14 @@ try {
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
         if(out&&width!==320)await p.screenshot({path:out+'/'+role.toLowerCase()+'-'+width+'.png',fullPage:true});
       }
+      await p.locator('[name=q]').fill('');
+      await p.locator('[name=book]').selectOption('Claims');
+      const shock=p.locator('#claimsList [data-claim]').filter({hasText:'Food Price Surge'});
+      assert.match(await shock.innerText(),/25% more than a week ago/);
+      assert.match(await shock.innerText(),/three days/);
+      assert.equal(await shock.locator('a').count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/staples-'+width+'.png',fullPage:true});
       assert.deepEqual(errors,[]);
       await p.close();
       continue;

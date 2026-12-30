@@ -226,6 +226,12 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 - The existing town account funds a separate house equity vault. Equity ownership and votes survive leadership changes. Show the dissolution rule before signing. Restrict direct house instructions to equity and governance, and sign corporate debt, insurance and lending in a managed company’s own account. At confirmed dissolution cancel open orders, transfer the remaining trading vault and register to the town, leave ordinary house Ledger balances unchanged and preserve all corporate obligations.
 - CheckWorks exercises promotion, demotion, party and same-account character refusal with Company. CheckHouseBooks funds and governs an independent bank, verifies private receipts and disclosure filtering, reloads, disbands the house and pays an outstanding depositor. Test officer handoff, demotion during review and rejoining from the live Company screen with #3798.
 
+### Household Costs and Lending
+
+- Use the executable economy’s local price schedule including the existing price level. Preserve at most eight dated totals for grain, produce and meals. Compare exactly seven days apart, never a partial basket or a missing observation. A rise of at least 25% signals a three-day withdrawal risk. Reduce headroom for new local loan applications by a quarter. Do not reset open loans, set a share price or issue funds.
+- CheckCredit matches two 14-bead budgets with the same current quote, worker and forge. A basket moving from 12 to 15 leaves the mortgage unsigned. At 15 both weeks, six funds ore, wages and an ingot, followed by full loan service. A saver with eight draws eight early at a three-bead staple but waits at two. CheckHouseholds and CheckPost protect a working adult and child before helping a spouse. Recheck on a paired server with monetary and seasonal changes.
+- Risks and Claims publishes only the dated threshold event with a market link. No savings data or invented store loss. The exporter, Worker and browser check use the day 17 alert, one hidden town, synthetic invalid filings and widths 320, 390 and 1320.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

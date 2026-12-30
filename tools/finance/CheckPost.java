@@ -64,6 +64,7 @@ public final class CheckPost {
         day.purses.put(parent,22L);
         day.households.dependent(parent);
         if(married) day.households.married(parent,partner);
+        day.households.priceFood(day);
         day.households.support(day);
         p.register(a,day);
         p.register(partner,new PostalNetwork.Home(z,parent,0,6,false));
@@ -96,8 +97,8 @@ public final class CheckPost {
         take(b,HOARD,b.deals.get(b.next-1));
         assert due(b,parent)==7 && family(true,true).close(debt,12).isEmpty();
         var debits=family(true,true).close(books,12);
-        assert debits.equals(Map.of(parent,4L));
-        assert books.get(z).cash(partner)==3 && books.get(z).firm(1).postage==1;
+        assert debits.equals(Map.of(parent,3L));
+        assert books.get(z).cash(partner)==2 && books.get(z).firm(1).postage==1;
         assert total(books)+22-debits.get(parent)==before+22;
         assert family(true,true).close(books,12).isEmpty();
         advance(books,13);
@@ -105,7 +106,7 @@ public final class CheckPost {
         day.local=true;
         day.people.add(new MarketDay.Resident(partner,0,2,15,false,"",0));
         day.run(new MarketDay.Conditions(14,90,false,false,2,2));
-        assert day.purses.get(partner)==3 && books.get(z).cash(partner)==0;
+        assert day.purses.get(partner)==2 && books.get(z).cash(partner)==0;
         assert !books.get(z).bulletin().contains(partner);
         System.out.println("PASS actual spouse relief above dependent reserve, hunger, debt, failed relay and marriage veto, next purse and privacy");
     }

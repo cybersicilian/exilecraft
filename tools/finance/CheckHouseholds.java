@@ -19,7 +19,7 @@ public final class CheckHouseholds {
     public static void main(String[] args) {
         if(!CheckHouseholds.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
         var m=budget(true,true);
-        assert m.purses.get("n1")==15 && m.purses.get("n2")==9;
+        assert m.purses.get("n1")==18 && m.purses.get("n2")==6;
         assert budget(true,false).purses.get("n2")==0 && budget(false,true).purses.get("n2")==0;
         var owner=m.people.getFirst();
         int baseline=m.households.risk(owner);

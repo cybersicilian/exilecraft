@@ -193,6 +193,11 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert works["wages"]==2 and works["inputs"]==5 and works["debt"]==0
             assert put(published)==204
             html=session.get(site+'/economy?view=finance').text
+            alert=dict(cause="BASKET",day=17,lost=0,paid=0)
+            assert published[0]["incidents"]==[alert] and "Food Price Surge" in html
+            for bad in (dict(holder="private"),dict(lost=1),dict(paid=1),dict(day=18)):
+                assert put([published[0] | dict(incidents=[alert | bad])])==400
+            print("PASS measured weekly basket, no household or fictitious claim, future observation rejected",flush=True)
             assert "Borrower" in html and "Lender" in html and html.count("Day 17 · Mortgage")==2
             print("PASS real resident mortgage close, one public market, both sides and no identities",flush=True)
             if inspect:

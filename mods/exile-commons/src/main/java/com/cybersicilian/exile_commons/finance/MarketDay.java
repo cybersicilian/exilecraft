@@ -36,6 +36,7 @@ public final class MarketDay {
         b.day=c.day; b.revision=incrementExact(b.revision);
         b.quotes=new TreeMap<>(prices);
         if(local) {
+            b.perils.prices(b,prices);
             b.perils.observe(b,leanCrop,mill);
             b.perils.measure(b,harvest,shortfalls);
         }
@@ -62,13 +63,16 @@ public final class MarketDay {
                     purses.merge(resident.id,back,Math::addExact);
                 }
             }
+            households.priceFood(this);
+            Map<String,Long> needs=new HashMap<>();
+            for(var p:people) needs.put(p.id,households.reserve(p));
             // A frightened or hungry depositor can demand principal, never a
             // guaranteed payout. Later requests face the remaining reserves.
             for(var d:List.copyOf(b.deals.values())) {
                 if(!d.live() || d.kind()!=Kind.SAVINGS || d.end()<=b.day || !purses.containsKey(d.holder())) continue;
                 var bank=b.firms.get(Integer.parseInt(d.writer().substring(1)));
                 boolean alarm=bank.news==News.RUN || bank.missed>0 || b.perils.unrest(b.day) && b.cash(d.writer())<due(b,d.writer());
-                if(!alarm && purses.get(d.holder())>=6) continue;
+                if(!alarm && purses.get(d.holder())>=needs.get(d.holder())) continue;
                 if(b.cash(d.writer())>=d.face()) {
                     command(b,d.holder(),new String[]{"redeem",""+d.id()});
                     b.change(d.holder(),CASH,-d.face());

@@ -10,18 +10,38 @@ import static java.lang.Math.*;
  * Siege, disease and disputed titles are evidence for credit, never fire claims. */
 public final class Perils {
     public enum Cause {
-        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, FREIGHT;
+        FLOOD, WILDFIRE, TORNADO, SACK, PLAGUE, WAR, CONTEST, REVOLT, PARTITION, BEAST, LEAN, MILL, CROP, FREIGHT, BASKET;
         boolean covered() { return this==FLOOD || this==WILDFIRE || this==TORNADO; }
     }
     record Entry(Cause cause,long day,long lost,long paid) {}
     private boolean lean,mill;
+    // One of each at the local counter. Missing prices are not free food.
+    private Map<Long,Long> basket=new TreeMap<>();
+    void prices(Exchange b,Map<String,Long> prices) {
+        long day=b.day;
+        basket.keySet().removeIf(d->d<day-7);
+        if(basket.containsKey(day)) return;
+        long cost=0;
+        for(String food:List.of("grain","produce","meals")) {
+            long price=prices.getOrDefault(food,0L);
+            if(price<=0 || price>1_000_000) return;
+            cost+=price;
+        }
+        Long previous=basket.get(day-7);
+        basket.put(day,cost);
+        if(previous!=null && cost*4>=previous*5 && !pressure(day)) record(b,Cause.BASKET,day,0);
+    }
+    boolean pressure(long day) {
+        long observed=seen.getOrDefault(Cause.BASKET,-10L);
+        return observed<=day && day-observed<3;
+    }
     private long harvestDay=-1;
     private double produce;
     private Map<String,Long> late=new TreeMap<>();
     private Map<Cause,Long> seen=new TreeMap<>();
     private final List<Entry> log=new ArrayList<>();
 
-    void restore() { seen=new TreeMap<>(seen); late=new TreeMap<>(late); }
+    void restore() { basket=new TreeMap<>(basket); seen=new TreeMap<>(seen); late=new TreeMap<>(late); }
     List<Entry> filings(long day) {
         return log.stream().filter(e->e.day<=day).toList();
     }
