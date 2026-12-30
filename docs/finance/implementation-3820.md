@@ -392,6 +392,13 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 - Compare CheckBallot with and without a fed spouse, a paying issuer, an independently managed bank, index or fund. CheckCapacity uses 64 charters, real fills over sixteen days, 512 open orders and 256 puts. The private statement exceeded 230,000 characters. Only oversized, already filtered JSON is packed. The wire limit is unchanged. Decode is bounded to two MiB and rejects a broken stream. Both ends need the matched Commons source. Run the complete CheckCapacity fixture, migration, Worker BALLOT and keyboard controls after a paired restart in #3838.
 - ShopOffer quotes the hand in garnets and tests payment and stale confirmation against the actual held gem bead.
 
+### Paired Option Chains
+
+- In **Options**, focus a premium to compare like lots, buy, exercise, inspect the writer's duty or withdraw an open quote. Keep the expiry, side, class and holding separate. **Stocks → Last** opens class history. The shared table keeps focus and page changes inside the Ledger. The server still prices, previews and settles each ticket.
+- `CheckChain` exercises two competing writers. The buyer pays two for the right and four on exercise for one common share. The three-bead quote remains. A cheaper two-share lot, a put, a different class and another expiry stay separate. Run the existing capacity and signature checks alongside it.
+- The exporter drops orphan options when either the issuer or its underlying leaves the public selection. The Worker rejects cross-market, invalid and invisible references. The **PAIRS** fixture checks the public chain, filing links, keyboard focus, filter reset and premium contrast at 320, 390 and 1320 px. No private orders or names go to the site.
+- Source probes passed 168 Java groups and 64 exporter checks. Local Worker suites passed 34 finance and 15 world groups. Paired controller, restart and actual in-game focus checks remain with [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

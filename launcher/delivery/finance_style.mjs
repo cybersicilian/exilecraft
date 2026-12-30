@@ -97,4 +97,40 @@ export const financeStyle=`
  #filings .ruling{font-size:11px}
 }
 .yieldTo{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#chains .chain{font-size:14px;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+#chains .chainTitle{padding:6px 18px 12px}
+#chains .chainTitle small{display:block;margin:0;color:var(--dim)}
+#chains .pair{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;align-items:center;border-top:1px solid var(--rule);padding:2px 18px;gap:8px}
+#chains .heads{padding-block:9px;color:var(--dim);font-size:13px}
+#chains .pair>*:not(.terms):not(:first-child){text-align:center}
+#chains .strike{font-size:15px;background:#ffffff08;padding:7px 1px}
+#chains .leg{display:flex;align-items:center;flex-direction:column;min-width:0}
+#chains .leg button{display:flex;gap:8px;padding:4px;min-height:40px;align-items:center;justify-content:center}
+#chains .leg b{color:var(--fg);font-size:16px}
+#chains .leg span{font-size:13px;color:var(--gold)}
+#chains .leg:has([data-leg]):not(:has([data-leg]:not([hidden])))::before{content:"Filtered";color:var(--dim);font-size:12px}
+#chains [data-deal=signed] .terms{color:var(--dim)}
+#chains [data-deal=signed] .leg span{color:var(--sky)}
+#chains .pair>*{overflow-wrap:anywhere;min-width:0}
+#filters:has([name=expiry]:not([hidden])){grid-template-columns:minmax(0,1.6fr) 1.1fr 1.2fr .95fr 1fr auto}
+@media(max-width:980px){
+ #filters:has([name=expiry]:not([hidden])){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto}
+ #filters [name=expiry]{grid-row:2;grid-column:2}
+ #filters [name=deal]{grid-row:2;grid-column:3}
+}
+@media(max-width:800px){
+ #filters:has([name=expiry]:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ #filters [name=expiry]{grid-row:4;grid-column:1}
+ #filters [name=deal]{grid-row:4;grid-column:2/-1}
+ #chains .chainTitle{padding-inline:10px}
+ #chains .pair{padding-inline:10px}
+}
+@media(max-width:600px){
+ #chains .pair{grid-template-columns:1fr 1.15fr 1fr;gap:5px;padding-block:7px}
+ #chains .terms{grid-column:1/-1;font-size:13px;color:var(--dim)}
+ #chains .heads>:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #chains .leg button{flex-wrap:wrap;gap:2px 5px;max-width:100%}
+ #chains .leg span{font-size:12px}
+ #chains .strike{font-size:14px}
+}
 `;

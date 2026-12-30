@@ -173,6 +173,10 @@ def filings(town, day, goods):
         if not isinstance(t, list) or len(t) not in (7,8,9,10):
             return False
         kind, asset, units, strike, fee, end, signed = t[:7]
+        if kind in ('CALL','PUT'):
+            if (not isinstance(asset,str) or not re.fullmatch('[cp][1-9][0-9]{0,8}',asset) or asset=='p1'
+                    or kind=='CALL' and not count(units,4 if asset.startswith('p') else 10)):
+                return False
         if asset=='ground' and (kind!='MORTGAGE' or units!=1):
             return False
         if len(t)==8 and not (kind in ('LOAN','MORTGAGE') and signed is True and price(units)
@@ -509,7 +513,12 @@ def project(raw, report, history, ids=None):
         # Resolve directors only among the same town's accepted, visible
         # filings after applying the global cap. Never guess a missing charter.
         boards = {(f["market"], f["id"]) for f in finance if f["kind"] == "CORPORATION" and not f["failed"]}
+        securities={(f["market"],f["id"]) for f in finance if not f["failed"]}
         for f in finance:
+            # A nearby class with the same number is never a substitute for
+            # an omitted underlying. Resolve only after the visibility cap.
+            f["terms"]=[t for t in f["terms"] if t[0] not in ("CALL","PUT")
+                        or (f["market"],int(t[1][1:])) in securities]
             if "parent" in f and (f["market"], f["parent"]) not in boards:
                 del f["parent"]
         result["finance"] = finance

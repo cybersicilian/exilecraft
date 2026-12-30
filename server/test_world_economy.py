@@ -260,6 +260,24 @@ class MarketTest(unittest.TestCase):
         self.town["filings"]=[f | dict(incidents=[hit]*5)]
         self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_local_option_classes(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="SHOP",cash=2,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
+        def listed(kind,asset,size):
+            self.town["filings"]=[f|dict(terms=[[kind,asset,size,4,2,14,False]])]
+            return project(self.raw,self.report,{}).get("finance",[])
+        for a in ["c2","p2"]:
+            self.assertTrue(listed("CALL",a,2)[0]["terms"])
+        self.assertTrue(listed("PUT","c2",20)[0]["terms"])
+        for bad in ("beads","p1","iron_ore",None,[],"p-private"):
+            self.assertFalse(listed("PUT",bad,1))
+        self.assertFalse(listed("CALL","c2",11))
+        self.assertFalse(listed("CALL","p2",5))
+        self.assertEqual(listed("CALL","c7",1)[0]["terms"],[])
+        f["failed"]=True
+        self.assertEqual(listed("CALL","c2",1)[0]["terms"],[])
+
     def test_common_meeting(self):
         q=dict(issued=4,bid=0,ask=0,depth=0,tape=[])
         f=dict(id=2,kind="SHOP",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,

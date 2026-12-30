@@ -1,6 +1,6 @@
 import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork, validIndemnity, validTrial, trialResult} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
-import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
+import {validSeries, validWeek, weekly, sessions, optionFields, optionChains, filterChains} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
 const names={
   HOARD:"The Eternal Hoard",VENTURE:"Widows’ Walk Salvage",SHOP:"The Receipted Rat",WORKSHOP:"Saw & Surviving Son",
@@ -139,6 +139,11 @@ export function validFinance(e,{list,row,integer}){
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&validWeek(f,e.day,integer)&&list(f.terms,12,t=>{
         if(!Array.isArray(t)||![7,8,9,10].includes(t.length))return false;
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
+        if(kind==="CALL"||kind==="PUT"){
+          if(typeof asset!=="string"||!/^[cp][1-9][0-9]{0,8}$/.test(asset)||asset==="p1"||
+             kind==="CALL"&&!integer(size,1,asset.startsWith("p")?4:10)||
+             !e.finance.some(x=>x?.market===f.market&&x.id===Number(asset.slice(1))&&!x.failed))return false;
+        }
         if(asset==="ground"){
           const g=e.finance.find(x=>x?.market===f.market&&x.id===1)?.ground;
           if(kind!=="MORTGAGE"||size!==1||!g||g.ask!==0||end>=g.end||liens.has(f.market))return false;
@@ -288,13 +293,13 @@ function instruments(filings,markets){
     <div role="row" class="contract headings">${["Instrument / Market","Expiry","Units","Price / Strike","Fee / Interest","Status"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${output.join("")}</div>`;
 }
-export function filingFilters(){
+export function filingFilters(filings=[]){
   return `<select hidden name="book" aria-label="Finance view">
     <option value="">All Charters</option><option value="Compare">Compare Charters</option><option value="Options">Option Chains</option>
     <option value="Credit">Bonds and Loans</option><option value="Commodities">Commodity Contracts</option>
     <option value="Expeditions">Expeditions and Writs</option><option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
-    <option value="Works">Public Works</option><option value="Claims">Risks and Claims</option><option value="News">Latest Notices</option></select>`;
+    <option value="Works">Public Works</option><option value="Claims">Risks and Claims</option><option value="News">Latest Notices</option></select>${optionFields(filings)}`;
 }
 function filterFilings(form,term){
   const group=form.elements.book.value,market=form.elements.market.value;
@@ -324,11 +329,13 @@ function filterFilings(form,term){
     detail.scrollIntoView({block:"nearest"});
   };
   const expeditions=group==="Expeditions";
-  section.querySelector("#contracts").hidden=!contracts&&!expeditions;
+  const chains=group==="Options";
+  section.querySelector("#chains").hidden=!chains;
+  section.querySelector("#contracts").hidden=chains||!contracts&&!expeditions;
   section.querySelector("#claimsList").hidden=group!=="Claims";
   section.querySelector("#worksList").hidden=group!=="Works";
   section.querySelector(".ruling").hidden=compare||contracts||group==="Works"||group==="Claims";
-  section.querySelector(".totals").hidden=compare||group==="Works"||group==="Claims";
+  section.querySelector(".totals").hidden=chains||compare||group==="Works"||group==="Claims";
   let count=0,earnings=0,dividends=0,writs=0;
   for(const row of section.querySelectorAll("details,.contract[data-market],.project[data-market],[data-balance]")){
     const match=(market===""||market===row.dataset.market)&&row.textContent.toLowerCase().includes(term);
@@ -372,6 +379,7 @@ function filterFilings(form,term){
     none.textContent="No local reports for these markets.";
     document.querySelector("#count").textContent=count+(count===1?" report":" reports");
   }
+  if(chains)filterChains(form,term,market);
   if(news)document.querySelector("#hint").textContent="The latest filed event for each visible charter, newest first.";
   const list=section.querySelector(".charters");
   const details=Array.from(list.children).sort((a,b)=>news?Number(b.dataset.day)-Number(a.dataset.day)||a.dataset.rank-b.dataset.rank:a.dataset.rank-b.dataset.rank);
@@ -381,7 +389,7 @@ function filterFilings(form,term){
   }
   section.scrollTop=0;
 }
-export const filingClient=filterFilings.toString();
+export const filingClient=filterChains.toString()+"\n"+filterFilings.toString();
 
 const provisions=["grain","produce","meals","fish","meat"];
 const causes={
@@ -573,6 +581,7 @@ export function financePanel(e,rows){
     <div class="ruling"><b>Issuer / Branch</b><b>Common</b><b>Bid / Ask</b><b>Earnings</b><b class="dispatch">Latest Notice</b></div>
     <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
     ${instruments(filings,markets)}
+    ${optionChains(filings,markets,e.day,fmt,nameOf)}
     ${worksTable(filings,markets)}
     ${claimsTable(filings,markets,fmt)}
     ${comparison(filings,markets,e.day)}

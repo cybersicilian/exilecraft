@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -349,6 +349,20 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS treasury charter, bank service, no government identity, hidden realm and wrong charter rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CROWN="1"))
+        if pairs:
+            report["day"]=8
+            market=dict(town,filings=pairs)
+            e=project(dict(day=8,towns=[market,dict(market,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==4 and sum(len(f["terms"]) for f in entries)==8 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("private","first","second","p-buyer","hidden"))
+            for asset,qty in (("beads",1),("p1",1),("c99",1),("ore",1),("p2",5),("c2",11)):
+                assert put([entries[1]|dict(terms=[["CALL",asset,qty,4,1,13,False]])])==400
+            assert put([entries[-1]])==400
+            assert put(entries)==204
+            print("PASS paired option series, charter references, separate signed quotes, absent and concealed underlyings",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,PAIRS="1"))
         if ballot:
             report["day"]=1
             market=dict(town,filings=ballot)
@@ -571,4 +585,5 @@ if __name__ == '__main__':
               next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("YIELD ")), None),
               next((json.loads(line[7:]) for line in lines if line.startswith("OUTFIT ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("BALLOT ")), None))
+              next((json.loads(line[7:]) for line in lines if line.startswith("BALLOT ")), None),
+              next((json.loads(line[6:]) for line in lines if line.startswith("PAIRS ")), None))

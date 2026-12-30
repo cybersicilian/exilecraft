@@ -52,3 +52,97 @@ export function sessions(q,kind,day,fmt,schedule){
   if(q.premiums)body+=`<div class="premiums">${schedule(kind+" Options",["Expiry","Strike","Units","Paid"],q.premiums.map(([d,end,put,k,n,fee])=>[(put?"Put":"Call")+" · d"+d,end,k,n,fee]))}<small>Premiums paid per contract at signing · charter writers only</small></div>`;
   return body;
 }
+
+// A contract premium covers a whole lot. Compare only identical terms within
+// one discovered market. A filing can include an unnamed third party's offer.
+// Buttons therefore identify the public filing, never a presumed writer.
+export function optionFields(filings){
+  const ends=new Set();
+  for(const f of filings)for(const [kind,,,,,end] of f.terms)
+    if(kind==="CALL"||kind==="PUT")ends.add(end);
+  return `<select hidden name="expiry" aria-label="Option expiry">
+    <option value="">All Expiries</option>
+    ${[...ends].sort((a,b)=>a-b).map(e=>`<option value="${e}">Day ${e}</option>`).join("")}
+    </select><select hidden name="deal" aria-label="Option status">
+    <option value="">All Statuses</option><option value="offer">Offered</option><option value="signed">Signed</option></select>`;
+}
+
+export function optionChains(filings,markets,day,fmt,nameOf){
+  const classes=new Map();
+  const ids=new Map(filings.map((f,i)=>[[f.market,f.id].join("/"),i]));
+  const label=f=>nameOf(f)+" №"+f.id;
+  filings.forEach((f,rank)=>{
+    for(const [kind,asset,units,strike,fee,end,signed] of f.terms){
+      if(kind!=="CALL"&&kind!=="PUT")continue;
+      const issuer=ids.get([f.market,asset.slice(1)].join("/"));
+      if(issuer===undefined)continue;
+      const id=[f.market,asset].join("/");
+      const batch=classes.get(id)||{asset,issuer,market:markets.get(f.market),rows:new Map()};
+      classes.set(id,batch);
+      const key=[end,strike,units,signed].join("/");
+      const series=batch.rows.get(key)||{units,strike,end,signed,CALL:[],PUT:[]};
+      series[kind].push({rank,fee});
+      batch.rows.set(key,series);
+    }
+  });
+  const groups=[];
+  for(const {asset,issuer,market,rows} of [...classes.values()].sort((a,b)=>
+      a.market.localeCompare(b.market)||a.issuer-b.issuer||a.asset.localeCompare(b.asset))){
+    const charter=filings[issuer],common=asset.startsWith("c");
+    const name=(common?"Common":"Preferred")+" · "+label(charter);
+    const q=common?charter.common:charter.preferred;
+    const last=q.daily?.[0]||q.tape[0];
+    const price=last?`Last ${fmt(last[1])} · Day ${fmt(last[0])}${day-last[0]>2?" · Stale":""}`:"No Trade Reported";
+    function side(offers,type){
+      const entries=offers.sort((a,b)=>a.fee-b.fee||a.rank-b.rank).map(({rank,fee})=>{
+        const source=filings[rank],who=label(source);
+        return `<button type="button" data-leg="${type}" data-open="${rank}" data-filing="${who}"
+          aria-label="${type} premium ${fmt(fee)}. Open filing ${who}"><b>${fmt(fee)}</b>
+          <span>№${source.id} ↗</span></button>`;
+      });
+      return `<div role="cell" class="leg">${entries.join("")||'<span aria-label="No public quote">—</span>'}</div>`;
+    }
+    const series=[...rows.values()].sort((a,b)=>a.end-b.end||a.strike-b.strike||a.units-b.units||a.signed-b.signed);
+    const entries=series.map(r=>`<div class="pair" role="row" data-expiry="${r.end}" data-deal="${r.signed?"signed":"offer"}">
+      <div role="cell" class="terms"><b>Day ${fmt(r.end)}</b> · ${r.signed?"◆ Signed":"◇ Offered"}</div>
+      ${side(r.CALL,"Call")}
+      <div role="cell" class="strike"><b>${fmt(r.strike)}</b> × ${fmt(r.units)}</div>
+      ${side(r.PUT,"Put")}</div>`);
+    groups.push(`<div role="table" class="chain" aria-label="${name} · ${market}" data-market="${market}">
+      <div role="row" class="chainTitle"><div role="cell"><button type="button" data-open="${issuer}">${name} ↗</button>
+      <small>${market} · ${price}</small></div></div>
+      <div role="row" class="pair heads">${["Expiry / Status","Calls","Strike × Lot","Puts"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+      ${entries.join("")}</div>`);
+  }
+  return `<div id="chains" hidden>${groups.join("")}</div>`;
+}
+
+export function filterChains(form,term,market){
+  const {expiry,deal}=form.elements;
+  let count=0;
+  for(const group of document.querySelectorAll("#chains .chain")){
+    group.hidden=market!==""&&group.dataset.market!==market;
+    if(group.hidden)continue;
+    const title=group.getAttribute("aria-label").toLowerCase();
+    let total=0;
+    for(const row of group.querySelectorAll("[data-expiry]")){
+      row.hidden=!!(expiry.value&&expiry.value!==row.dataset.expiry||deal.value&&deal.value!==row.dataset.deal);
+      if(row.hidden)continue;
+      const common=title+" "+row.querySelector(".terms").textContent+" "+row.querySelector(".strike").textContent;
+      let matches=0;
+      for(const button of row.querySelectorAll("[data-leg]")){
+        button.hidden=!(common+" "+button.dataset.leg+" "+button.dataset.filing+" "+button.textContent).toLowerCase().includes(term);
+        if(!button.hidden)matches++;
+      }
+      row.hidden=!matches;
+      total+=matches;
+    }
+    group.hidden=!total;
+    count+=total;
+  }
+  document.querySelector("#count").textContent=count+(count===1?" option":" options");
+  document.querySelector("#hint").textContent="Premiums cover the whole lot. № opens the filing. Signed contracts are off the market. — means no public quote.";
+  const empty=document.querySelector("#noFilings");
+  empty.hidden=count>0;
+  empty.textContent="No matching options. Try another expiry or clear the filters.";
+}

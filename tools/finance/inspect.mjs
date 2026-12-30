@@ -158,6 +158,60 @@ try {
       await p.close();
       continue;
     }
+    if(process.env.PAIRS){
+      const book=p.locator("[name=book]"),expiry=p.locator("[name=expiry]"),status=p.locator("[name=deal]");
+      await book.selectOption("Options");
+      const row=p.locator("#chains [data-expiry]:visible"),leg=p.locator("#chains [data-leg]:visible");
+      assert.equal(await row.count(),6);
+      assert.equal(await leg.count(),8);
+      assert.equal(await p.locator("#chains .chain:visible").count(),2);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector("#filings").scrollWidth<=document.querySelector("#filings").clientWidth+1));
+      await expiry.selectOption("13");
+      assert.equal(await leg.count(),6);
+      await status.selectOption("offer");
+      assert.equal(await leg.count(),5);
+      await p.reload();
+      assert.equal(await expiry.inputValue(),"13");
+      assert.equal(await status.inputValue(),"offer");
+      const one=row.nth(1);
+      assert.match(await one.innerText(),/4 × 1/);
+      assert.equal(await one.locator("[data-leg]:visible").count(),2);
+      assert.equal(await one.locator("[data-leg=Call] b").innerText(),"3");
+      const contrast=await leg.locator("b").evaluateAll(labels=>{
+        const channels=css=>css.match(/[0-9.]+/g).map(Number);
+        function lum(css){
+          const [r,g,b]=channels(css).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+          return .2126*r+.7152*g+.0722*b+.05;
+        }
+        return labels.map(label=>{
+          let surface=label;
+          while(surface.parentElement&&channels(getComputedStyle(surface).backgroundColor)[3]===0)surface=surface.parentElement;
+          const fg=lum(getComputedStyle(label).color),bg=lum(getComputedStyle(surface).backgroundColor);
+          return Math.max(fg,bg)/Math.min(fg,bg);
+        });
+      });
+      assert(contrast.length===5 && Math.min(...contrast)>=4.5,contrast.join(","));
+      await one.locator("[data-leg=Call]").focus();
+      if(out)await p.screenshot({path:out+"/options-"+width+".png",fullPage:true});
+      await p.keyboard.press("Enter");
+      assert(await p.locator('#filings details[data-sector="BROKER"]').evaluate(el=>el.open));
+      await book.selectOption("Options");
+      await status.selectOption("signed");
+      assert.equal(await leg.count(),1);
+      assert.equal(await leg.locator("b").innerText(),"2");
+      await expiry.selectOption("14");
+      assert.equal(await leg.count(),0);
+      assert.match(await p.locator("#noFilings").innerText(),/No matching options/);
+      await p.locator("#prices").click();
+      assert.equal(await p.locator("tbody tr:visible").count(),1);
+      await p.locator("#capital").click();
+      await p.locator("#filters button[type=reset]").click();
+      await book.selectOption("Options");
+      assert.equal(await leg.count(),8);
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.BALLOT){
       const q=p.locator("[name=q]");
       await q.fill("Receipted Rat");
@@ -487,11 +541,12 @@ try {
     assert.match(await p.locator('#filings details:visible').textContent(),/Equity Basket|No equity positions/);
     await book.selectOption('Options');
     if(process.env.CHAIN){
-      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),2);
+      assert.equal(await p.locator('#chains .pair[data-expiry]:visible').count(),1);
+      assert.equal(await p.locator('#chains [data-leg]:visible').count(),2);
       await p.reload();
       assert.equal(await book.inputValue(),'Options');
       await p.locator('[name=q]').fill('put');
-      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
+      assert.equal(await p.locator('#chains [data-leg]:visible').count(),1);
       await p.locator('[name=q]').fill('');
       await book.selectOption('All');
       assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),5);

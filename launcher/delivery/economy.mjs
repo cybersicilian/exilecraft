@@ -131,7 +131,7 @@ function board(s){
       <select name="good" aria-label="Good"><option value="">All Goods</option>${goods.map(g=>`<option value="${g}">${title(g)}</option>`).join("")}</select>
       <select name="state" aria-label="Supply"><option value="">All Supply</option><option value="Short">▽ Short</option><option value="Even">◇ Even</option><option value="Surplus">△ Surplus</option></select>
       <select hidden name="travel" aria-label="Route status"><option value="">All Routes</option><option value="open">In Range</option><option value="closed">Out of Range</option></select>
-      ${filingFilters()}
+      ${filingFilters(e.finance)}
       <button type="reset">Clear</button>
     </form>
     <div id="range" hidden role="status"></div>
@@ -219,6 +219,7 @@ export const explorer=`(function(){
       q("#filings").hidden=!finance;
       form.elements.good.hidden=finance;
       form.elements.book.hidden=!finance;
+      form.elements.expiry.hidden=form.elements.deal.hidden=!finance||form.elements.book.value!=="Options";
       form.elements.q.placeholder=finance?"Find an issuer, market or deed":"Find a good or market";
       form.elements.q.setAttribute("aria-label",form.elements.q.placeholder);
       q("#routes").hidden=form.elements.travel.hidden=!routes;
@@ -240,7 +241,7 @@ export const explorer=`(function(){
       if(finance){filterFilings(form,term);return}
       for(const row of rows){
         row.hidden=!(row.dataset.good.replaceAll("_"," ")+" "+row.dataset.market).toLowerCase().includes(term)||
-          fields.some(f=>f.name!=="q"&&f.name!=="travel"&&f.name!=="book"&&f.value&&row.dataset[f.name]!==f.value);
+          fields.some(f=>["good","market","state"].includes(f.name)&&f.value&&row.dataset[f.name]!==f.value);
         if(!row.hidden)count++;
       }
       q("#count").textContent=count.toLocaleString("en-US")+(count===1?" listing":" listings");
