@@ -10,6 +10,27 @@ import java.util.UUID;
 final class FolkContacts {
     private FolkContacts() {}
 
+    /** Introduce four actual housemates. Keep every existing bond, including a rivalry or an apprenticeship. */
+    static boolean introduce(net.minecraft.server.MinecraftServer server, Settlement town, java.util.List<UUID> ids, boolean commit) {
+        if (ids.size() != 4 || new java.util.HashSet<>(ids).size() != 4) return false;
+        var data = FolkData.get(server);
+        var tenants = ids.stream().map(data.folk::get).toList();
+        for (Folk f : tenants) if (f == null || !town.id.equals(f.town) || town.person(f.id).isEmpty()) return false;
+        if (commit && befriend(tenants, town.day)) data.setDirty();
+        return true;
+    }
+
+    static boolean befriend(java.util.List<Folk> tenants, long day) {
+        boolean changed = false;
+        for (int i = 0; i < tenants.size(); i++) for (int j = i + 1; j < tenants.size(); j++) {
+            Folk a = tenants.get(i), b = tenants.get(j);
+            if (a.ties.containsKey(b.id) || b.ties.containsKey(a.id)) continue;
+            FolkRules.tie(a, b, Tie.Kind.FRIEND, Tie.Kind.FRIEND, day, "home");
+            changed = true;
+        }
+        return changed;
+    }
+
     static WorkerContacts read(Settlement s, Townsperson p) {
         return Towns.server().map(server -> view(s, p, FolkData.get(server).folk.get(p.id), Towns.day(server)))
                 .orElse(WorkerContacts.NONE);

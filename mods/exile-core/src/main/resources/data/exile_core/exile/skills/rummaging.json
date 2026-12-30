@@ -70,7 +70,7 @@
           "text": "shift-click takes everything worth having and leaves the junk",
           "level": 25,
           "needs": "a container",
-          "how": "Shift-click in a container to take everything worth having and leave the junk."
+          "how": "Shift-click a storage slot in a chest or barrel. Take what fits, leaving junk behind."
         },
         {
           "id": "junk_sense",
@@ -78,7 +78,7 @@
           "text": "junk in a container shows grey",
           "level": 40,
           "needs": "a container",
-          "how": "Works by itself: junk in a container shows grey."
+          "how": "Look for grey slots marked with a dash. Grab Bag leaves these items behind."
         },
         {
           "id": "pawn",
@@ -94,7 +94,7 @@
           "text": "once a day, a container gives its best roll",
           "level": 90,
           "needs": "a container",
-          "how": "Once a day, open a container to get its best roll."
+          "how": "Open a fresh loot chest. Once a day, each pool gives its most valuable eligible draw before your wishes are used."
         }
       ]
     }

@@ -76,10 +76,10 @@ final class FieldObjects {
                 DocumentWork::canBlot, c -> DocumentWork.blot(c.h,c.o,c.now));
         add("forgery.copyist", "a lawful filled map or signed book and off-hand blank paper or parchment", "Spend one sheet to copy it. A second-generation book cannot be copied.",
                 c -> !DocumentWork.copy(c.h,c.o).isEmpty(), DocumentWork::copy);
-        add("gift_giving.wrap", "one stack and off-hand paper", "Wrap a stack. Anyone can use the parcel to open it.",
-                c -> !c.h.isEmpty() && c.o.is(Items.PAPER) && packable(c.h), c -> wrap(c));
-        add("gift_giving.gift_card", "a wrapped gift and off-hand named paper", "Add the paper’s line to the gift.",
-                c -> gift(c.h) && c.o.is(Items.PAPER) && c.o.has(DataComponents.CUSTOM_NAME), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
+        add("gift_giving.wrap", "one stack and off-hand blank paper or parchment", "Wrap a stack. Anyone can use the parcel to open it.",
+                c -> !c.h.isEmpty() && GiftDelivery.wraps(c.o) && packable(c.h), FieldObjects::wrap);
+        add("gift_giving.gift_card", "a wrapped gift and off-hand named paper or parchment", "Add the sheet’s line to the gift.",
+                c -> gift(c.h) && !marked(c.h,"card") && GiftDelivery.card(c.o), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
         add("grave_robbing.read_the_stone", "a headstone or grave", "Read the grave goods.",
                 c -> c.block && c.l.getBlockEntity(c.b) instanceof Undertaking.Grave, Undertaking::appraise);
         add("grave_robbing.sound_the_lid", "a coffin or chest", "Listen for contents.",
@@ -103,8 +103,7 @@ final class FieldObjects {
                 c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s) && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> comment(c));
         add("programming.step_through", "a program with an adjacent button", "Pulse the clock by one step.",
                 c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s), c -> step(c));
-        add("property.inventory", "your house", "List furnishings in the Ledger.",
-                c -> Houses.inHome(c.p,c.b), c -> inventory(c));
+        PropertyPerks.actions();
         add("vandalism.kick_over", "a pot, sign or lantern", "Kick over the block in front of you.",
                 c -> c.block && c.p.onGround() && c.p.distanceToSqr(c.b.getCenter())<=6.25 && StancePerks.kickable(c.s),
                 c -> StancePerks.kickOver(c.p,c.l,c.b));
@@ -195,10 +194,11 @@ final class FieldObjects {
     static boolean wrap(PerkAction c) {
         var box=named(Items.KNOWLEDGE_BOOK,"Wrapped gift");
         box.set(DataComponents.MAX_STACK_SIZE,1);
-        CustomData.update(DataComponents.CUSTOM_DATA,box,t->t.put("exile_gift",c.h.save(c.l.registryAccess())));
+        var item = GiftDelivery.stamped(c.l,c.h);
+        CustomData.update(DataComponents.CUSTOM_DATA,box,t->t.put("exile_gift",item.save(c.l.registryAccess())));
         c.o.shrink(1); c.h.setCount(0); give(c.p,box); return true;
     }
-    private static ItemStack unwrap(ServerPlayer p,ItemStack s) {
+    static ItemStack unwrap(ServerPlayer p,ItemStack s) {
         return ItemStack.parse(p.registryAccess(),tag(s).get("exile_gift")).orElse(ItemStack.EMPTY);
     }
     static void use(PlayerInteractEvent.RightClickItem e) {
@@ -258,15 +258,6 @@ final class FieldObjects {
             var at=c.b.relative(dir); var s=c.l.getBlockState(at);
             if(s.getBlock() instanceof ButtonBlock button && allowed(c.p,at)) { button.press(s,c.l,at,c.p); return true; }
         } return false;
-    }
-    static boolean inventory(PerkAction c) {
-        Map<String,Integer> furniture=new TreeMap<>();
-        for(var pos:BlockPos.betweenClosed(c.p.blockPosition().offset(-6,-2,-6),c.p.blockPosition().offset(6,3,6))) {
-            var s=c.l.getBlockState(pos);
-            if((s.hasBlockEntity() || name(s).matches(".*(chair|carpet|table|sofa|shelf|bed|painting).*")) && Houses.inHome(c.p,pos))
-                furniture.merge(s.getBlock().getName().getString(),1,Integer::sum);
-        }
-        return FieldWays.note(c,String.join(", ",furniture.entrySet().stream().limit(24).map(e->e.getKey()+" × "+e.getValue()).toList()));
     }
     static boolean book(ItemStack s) { return s.has(DataComponents.WRITTEN_BOOK_CONTENT) || s.has(DataComponents.WRITABLE_BOOK_CONTENT) || s.is(Items.PAPER); }
     private static ItemStack reading(LivingEntity reader) {

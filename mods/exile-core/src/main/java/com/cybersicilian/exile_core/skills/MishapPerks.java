@@ -176,7 +176,7 @@ public final class MishapPerks {
             e.setAmount(e.getAmount() * DECK);
         }
         Entity from = source.getDirectEntity() != null ? source.getDirectEntity() : source.getEntity();
-        if (from != null && from != p && fromBehind(p, from) && wallAtBack(p) && ExileSkills.has(p, BACK_TO_THE_WALL)) {
+        if (from != null && from != p && fromBehind(p, from) && wallAtBack(p) && GiftPerks.has(p, BACK_TO_THE_WALL)) {
             e.setCanceled(true);
             return;
         }
@@ -206,7 +206,7 @@ public final class MishapPerks {
     /** Jumpy: an unseen hostile near you rustles where it stands; only you hear it. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % JUMPY_EVERY != 0 || !NicheActs.real(p)
-                || !ExileSkills.has(p, JUMPY)) return;
+                || !GiftPerks.has(p, JUMPY)) return;
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(JUMPY_REACH),
                 m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= JUMPY_REACH * JUMPY_REACH
                         && (fromBehind(p, m) || !p.hasLineOfSight(m)))) {

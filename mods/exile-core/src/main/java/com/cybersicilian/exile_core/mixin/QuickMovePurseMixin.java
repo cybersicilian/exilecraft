@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
@@ -29,6 +31,20 @@ abstract class QuickMovePurseMixin {
         AbstractContainerMenu self = (AbstractContainerMenu) (Object) this;
         if (slotId < 0 || slotId >= self.slots.size()) return;
         Slot slot = self.slots.get(slotId);
+        // Limit the sweep to open storage slots. The menu handles partial moves and each slot’s pickup rules.
+        if (player instanceof ServerPlayer p && !p.isSpectator() && p.containerMenu==self
+                && self instanceof ChestMenu chest && chest.stillValid(p) && slot.container==chest.getContainer()
+                && slot.hasItem() && slot.mayPickup(p) && ExileSkills.has(p,OddJobsWaveNinePerks.GRAB_BAG)) {
+            for (int i=0;i<self.slots.size();i++) {
+                var from=self.slots.get(i);
+                if (from.container!=chest.getContainer() || !from.isActive() || !from.mayPickup(p)
+                        || OddJobsWaveNinePerks.isRummageJunk(from.getItem())) continue;
+                if (Purse.quickMovable(p,from)) Purse.quickMove(p,from);
+                else chest.quickMoveStack(p,i);
+            }
+            ci.cancel();
+            return;
+        }
         if (!Purse.quickMovable(player, slot)) return;
         if (player instanceof ServerPlayer server) {
             Purse.quickMove(server, slot);

@@ -36,7 +36,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             FIELD_OF_FIRE = "siegecraft.field_of_fire", SALT_SENSE = "alchemy.salt_sense",
             CORE_SAMPLES = "exploration.core_samples";
     /** Every perk a client needs to know it holds. */
-    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
+    static final List<String> CLIENT_PERKS = List.of(OddJobsWaveNinePerks.JUNK_SENSE, ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
             NavigationPerks.STAR_BEARING, NavigationPerks.WAYMARK, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
             Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING, NoticePerks.EMBER_EYES, WeatherAndSensePerks.COUNT_THE_SECONDS,
@@ -80,6 +80,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
         if (Stance.sliding(sp)) held.add("sprinting.slide");
         if (GlidePerks.strafing(sp)) held.add(GlidePerks.STRAFE);
         if (WaterPerks.canTread(sp)) held.add("swimming.tread_water");
+        if (OffMap.bushwhack(sp)) held.add(OddJobsWaveSevenPerks.BUSHWHACK);
         if (StillnessPerks.steady(sp)) held.add(StillnessPerks.STEADY);
         if (GritPerks.fullStride(sp)) held.add(GritPerks.GRIT_TEETH);
         if (Naps.dreaming(sp)) held.add("napping.dream_walk");

@@ -53,6 +53,7 @@ public final class FieldSociety {
         default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
         default boolean road(ServerPlayer p) { return false; }
         default boolean guild(ServerPlayer p,BlockPos station) { return false; }
+        default Optional<BlockPos> nearestTown(ServerPlayer p, Mob speaker) { return Optional.empty(); }
         boolean memo(ServerPlayer p,BlockPos station);
     }
     public static Town host;

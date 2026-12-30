@@ -78,6 +78,7 @@ public final class RaidsInit {
         // Plundering and Arson read a leader's camp as a hostile camp (#1501).
         com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidLairs::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
+        com.cybersicilian.exile_core.crime.Looting.provideCaptains(RaidManager::isLeader,RaidLairs::nearestCamp);
         // The crime perks on leaders' camps: Trophy, Dread Name, First Pick and Stakeout (#1553).
         CampCrimes.register(game);
         // A delve is a tomb: its graves and hoard are grave goods to Grave Robbing (#1553).

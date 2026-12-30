@@ -104,8 +104,6 @@ public final class OddJobsWaveTenPerks {
             COOKED_LEDGER_KEY = "exile_tax_evasion_cooked",
             HEADSTONE_NOTE_KEY = "exile_undertaking_headstone";
 
-    private static final String WISH_NIGHT_KEY = "exile_stargaze_wish_night";
-
     private OddJobsWaveTenPerks() {}
 
     public static void init() {
@@ -203,26 +201,11 @@ public final class OddJobsWaveTenPerks {
             return;
         }
 
-        // Stargazing: North Star, Make a Wish, Meteor Watch, Star-Crossed under night sky
+        // Stargazing: North Star under the night sky
         if (p.isSecondaryUseActive() && LocalSky.isNightAt(level, p.blockPosition()) && level.canSeeSky(p.blockPosition().above())) {
             if (ExileSkills.has(p, NORTH_STAR)) {
                 level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 2.5, p.getZ() - 3.0, 6, 0.1, 0.1, 0.1, 0.01);
                 ExileXp.awardFirst(p, Skill.named("stargazing"), 4.0, "north_star");
-            }
-            long night = LocalSky.localDayAt(level, p.blockPosition());
-            if ((ExileSkills.has(p, MAKE_A_WISH) || ExileSkills.has(p, METEOR_WATCH) || ExileSkills.has(p, STAR_CROSSED))
-                    && (!p.getPersistentData().contains(WISH_NIGHT_KEY) || p.getPersistentData().getLong(WISH_NIGHT_KEY) != night)) {
-                p.getPersistentData().putLong(WISH_NIGHT_KEY, night);
-                p.addEffect(new MobEffectInstance(MobEffects.LUCK, 1200, 1));
-                if (ExileSkills.has(p, MAKE_A_WISH)) ExileXp.awardFirst(p, Skill.named("stargazing"), 5.0, "make_a_wish:" + night);
-                if (ExileSkills.has(p, METEOR_WATCH)) ExileXp.awardFirst(p, Skill.named("stargazing"), 5.0, "meteor_watch:" + night);
-                if (ExileSkills.has(p, STAR_CROSSED)) {
-                    for (Player partner : level.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(12.0), a -> a != p && a.isAlive())) {
-                        partner.addEffect(new MobEffectInstance(MobEffects.LUCK, 1200, 1));
-                    }
-                    ExileXp.awardFirst(p, Skill.named("stargazing"), 7.0, "star_crossed:" + night);
-                }
-                Cue.done(level, p.blockPosition());
             }
             return;
         }
@@ -234,6 +217,7 @@ public final class OddJobsWaveTenPerks {
         ServerLevel level = p.serverLevel();
 
         IceMoves.tick(p);
+        StarWishes.tick(p);
 
         // Skating: Sled — boat on snow glides fast
         if (p.isPassenger() && p.getVehicle() instanceof Boat boat && ExileSkills.has(p, SLED)) {

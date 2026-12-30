@@ -164,6 +164,17 @@ public final class RaidLairs {
         return leaderOfCamp(level, pos).isPresent();
     }
 
+    /** No structure lookup or chunk load for a camp already recorded in this world. */
+    static Optional<BlockPos> nearestCamp(ServerLevel level,BlockPos at) {
+        var data=RaidData.get(level.getServer());
+        var towns=SettlementData.get(level.getServer());
+        String dim=level.dimension().location().toString();
+        return data.leaders.values().stream().filter(l->l.hasLair && l.lairBuilt)
+                .filter(l->towns.town(l.town).map(t->t.dimension).orElse("minecraft:overworld").equals(dim))
+                .map(l->new BlockPos(l.lairX,at.getY(),l.lairZ))
+                .min(java.util.Comparator.comparingDouble(pos->pos.distSqr(at)));
+    }
+
     /** The raid leader whose built camp {@code pos} lies in, alive or dead (the crime perks on camps, #1553). */
     public static Optional<RaidLeader> leaderOfCamp(ServerLevel level, BlockPos pos) {
         RaidData data = RaidData.get(level.getServer());

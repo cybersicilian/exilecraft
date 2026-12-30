@@ -53,6 +53,7 @@ public final class FolkInit {
 
         TownEvents.register(FolkHooks.INSTANCE);
         MoodModifiers.register(FolkHooks::moodOffset);
+        com.cybersicilian.exile_commons.world.Tenancies.housemates(FolkContacts::introduce);
         com.cybersicilian.exile_commons.town.WorkerContacts.register(FolkContacts::read);
         Settlement.WORK = AgeHooks::work;   // elders work at half (#1898)
         Relationship.witness = WordHooks::felt;   // deeds become word of the player (§ Word gets around)

@@ -23,6 +23,13 @@ final class TownActions implements FieldSociety.Town {
         FieldSociety.host=new TownActions();
         TownWaste.init();
     }
+    @Override public java.util.Optional<BlockPos> nearestTown(ServerPlayer p, Mob speaker) {
+        if (!(speaker instanceof TownspersonEntity || speaker instanceof net.minecraft.world.entity.npc.AbstractVillager)
+                || !speaker.isAlive() || p.level() != speaker.level()) return java.util.Optional.empty();
+        return SettlementData.get(p.server).nearest(p.serverLevel(),p.blockPosition(),Double.POSITIVE_INFINITY)
+                .map(t -> t.center);
+    }
+
     @Override public boolean cellWall(ServerPlayer p, BlockPos wall) {
         var s=WatchData.get(p.server).sentence(Characters.id(p)).orElse(null);
         return s!=null && s.holds(p) && s.wall(wall)

@@ -114,6 +114,16 @@ public final class CrimePerksGameTest {
         });
     }
 
+    @GameTest(template="empty",batch="perk_verbs")
+    public static void anOrdinaryNameIsNotACommand(GameTestHelper h) {
+        var foe=still(h,EntityType.PILLAGER,1,1);
+        foe.setCustomName(Component.literal("Captain"));
+        h.assertTrue(!Looting.captain(foe),"a renamed enemy is not a captain");
+        foe.setPatrolLeader(true);
+        h.assertTrue(Looting.captain(foe),"an actual patrol leader counts");
+        h.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void turnOutTheirPocketsTakesWhatTheyCarried(GameTestHelper h) {
         ServerPlayer p = player(h, "cp_turn", "looting", Looting.TURN_OUT);

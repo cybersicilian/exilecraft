@@ -221,42 +221,8 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-        // Property: Fix It (bed/door/lantern) & Boarding House
-        if (p.isSecondaryUseActive() && (state.is(BlockTags.BEDS) || state.is(BlockTags.DOORS) || state.is(Blocks.LANTERN))) {
-            if (ExileSkills.has(p, FIX_IT)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));
-                }
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("property"), 4.0, "fix_it:" + pos.asLong());
-            }
-            if (ExileSkills.has(p, BOARDING_HOUSE)) {
-                ExileXp.awardFirst(p, Skill.named("property"), 6.0, "boarding_house");
-            }
-            return;
-        }
-
-        // Rummaging: Grab Bag & Junk Sense + Preserving: Siege Stores on containers
+        // Preserving: Siege Stores on containers
         if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, GRAB_BAG)) {
-                int taken = 0;
-                for (int i = 0; i < box.getContainerSize(); i++) {
-                    ItemStack s = box.getItem(i);
-                    if (s.isEmpty() || isRummageJunk(s)) continue;
-                    if (p.getInventory().add(s.copy())) {
-                        box.setItem(i, ItemStack.EMPTY);
-                        taken++;
-                    }
-                }
-                if (taken > 0) {
-                    box.setChanged();
-                    Cue.done(level, pos);
-                    ExileXp.awardFirst(p, Skill.named("rummaging"), 4.0, "grab_bag:" + pos.asLong());
-                }
-            }
-            if (ExileSkills.has(p, JUNK_SENSE)) {
-                ExileXp.awardFirst(p, Skill.named("rummaging"), 4.0, "junk_sense");
-            }
             if (ExileSkills.has(p, SIEGE_STORES)) {
                 int foodSlots = 0;
                 for (int i = 0; i < box.getContainerSize(); i++) {
@@ -309,22 +275,6 @@ public final class OddJobsWaveNinePerks {
         if (p.isSecondaryUseActive() && target instanceof AbstractHorse horse) {
             MountCare.inspect(event,p,horse);
             return;
-        }
-
-        // Property: Show Round, Rent Holiday, Notice
-        if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            if (ExileSkills.has(p, SHOW_ROUND)) {
-                v.getNavigation().moveTo(p, 1.0);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("property"), 4.0, "show_round");
-            }
-            if (ExileSkills.has(p, RENT_HOLIDAY)) {
-                level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 5, 0.3, 0.2, 0.3, 0.02);
-                ExileXp.awardFirst(p, Skill.named("property"), 5.0, "rent_holiday:" + (level.getDayTime() / 24000L));
-            }
-            if (ExileSkills.has(p, NOTICE)) {
-                ExileXp.awardFirst(p, Skill.named("property"), 5.0, "notice");
-            }
         }
     }
 

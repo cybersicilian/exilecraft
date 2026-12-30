@@ -14,18 +14,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -34,7 +28,6 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.sky.LocalSky;
-import net.minecraft.world.level.LightLayer;
 
 final class FieldWays {
     private static final Map<ServerPlayer,Deque<Step>> tracks=new WeakHashMap<>();
@@ -114,7 +107,9 @@ final class FieldWays {
                 if (q != c.p && q.level() == c.l) pin(q, "Crossing", arrival);
             return true;
         });
-        add("getting_lost.climb_for_a_look", "a treetop", "Find the nearest light or smoke.",
+        add("getting_lost.asking_for_directions", "a villager or townsperson", "Ask for a compass bearing to the nearest town in this world for one day.",
+                c -> c.town() && FieldSociety.host != null, OffMap::ask);
+        add("getting_lost.climb_for_a_look", "a treetop", "Follow the nearest light or smoke pot on your compass for thirty seconds.",
                 c -> c.l.getBlockState(c.p.getOnPos()).is(BlockTags.LEAVES), c -> light(c));
         add("history.date_it", "ruin stone", "Inspect the age of its masonry.",
                 c -> c.at(".*(stone|brick|ruin|pillar).*"), c -> c.say(c.at(".*(mossy|cracked|weathered).*")?"Weathered":c.at(".*(ancient|ruin|chiseled).*")?"Ancient":"Dressed"));
@@ -224,9 +219,11 @@ final class FieldWays {
         } return false;
     }
     static boolean light(PerkAction c) {
-        for(BlockPos b:BlockPos.withinManhattan(c.p.blockPosition(),10,12,10)) if(c.l.hasChunkAt(b) && c.l.getBlockState(b).getLightEmission()>0) {
-            Cue.mark(c.p,b); NavigationPerks.lead(c.p,b,600); return true;
-        } return false;
+        var b = OffMap.beacon(c.l,c.p.blockPosition());
+        if (b == null) return false;
+        Cue.mark(c.p,b);
+        NavigationPerks.lead(c.p,b,600);
+        return true;
     }
     static void pin(ServerPlayer p,String key,BlockPos pos) {
         state(p).putLong("pin"+key,pos.asLong());

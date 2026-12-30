@@ -1859,44 +1859,44 @@
   "how": "Works by itself: any unseen hostile within 6 blocks makes a sound you can hear."
  },
  "getting_lost.asking_for_directions": {
-  "needs": "",
-  "how": "Talk to any townsperson to learn the way to your nearest town."
+  "needs": "a villager or townsperson",
+  "how": "Alt + Use · Ask for a compass bearing to the nearest town in this world for one day."
  },
  "getting_lost.bushwhack": {
-  "needs": "",
-  "how": "Works by itself: while lost, brush, shallow water and snow don't slow you."
+  "needs": "a map that leaves this ground blank",
+  "how": "Carry a map and walk beyond its drawn area. Shallow water slows you less. Thorns and freezing can still hurt."
  },
  "getting_lost.feral": {
-  "needs": "",
-  "how": "Works by itself: after a day lost, wild animals treat you as one of their own."
+  "needs": "a map that leaves this ground blank",
+  "how": "Crouch with empty hands to draw a nearby wild animal. Provoked animals fight back. Returning to mapped ground resets the day."
  },
  "getting_lost.lucky_find": {
-  "needs": "",
-  "how": "Works by itself: a chest you find while lost is never empty."
+  "needs": "a map and an unopened treasure chest",
+  "how": "Open an untouched loot chest while off your maps. The bread fills one spare slot when the chest first rolls its loot."
  },
  "getting_lost.trail_gone_cold": {
   "needs": "",
   "how": "Works by itself: whatever hunts you loses your trail at every river you cross."
  },
  "gift_giving.care_package": {
-  "needs": "a wrapped bundle and a friend's bed",
-  "how": "Leave a wrapped bundle on a friend's bed; its food does not turn."
+  "needs": "a wrapped perishable meal and a party member’s home bed",
+  "how": "Alt + Use · Leave the meal on the bed. It stops ageing there. Your friend collects it with an empty hand."
  },
  "gift_giving.gift_horse": {
-  "needs": "a tamed animal",
-  "how": "Give a tamed animal to a friend; it stays tame for them."
+  "needs": "a party member and one tamed animal on a lead",
+  "how": "Alt + Use · Offer your leashed animal. Your friend accepts at the animal. Crouch to withdraw."
  },
  "gift_giving.keepsake": {
-  "needs": "a gift",
-  "how": "A gift its receiver wears lends them one of your perks."
+  "needs": "a party member and a helmet, breastplate or boots",
+  "how": "Alt + Use · Lend Jumpy by helmet, Back to the Wall by breastplate or Bushwhack by boots. Give them the signed piece to wear."
  },
  "gift_giving.ribbon": {
-  "needs": "a gift and a friend's chest",
-  "how": "Leave a gift in a friend's chest; a ribbon shows on the chest until they find it."
+  "needs": "a wrapped gift and a party member’s unlocked home chest",
+  "how": "Alt + Use · Put the gift in a free slot. A ribbon marks the chest until that parcel leaves."
  },
  "gift_giving.token": {
-  "needs": "a token",
-  "how": "Sneak and drop a single item for an ally; while they carry it, your place shows on their compass card."
+  "needs": "a single item",
+  "how": "Alt + Use · Sign a token for party members to carry. Crouch with your token to erase the mark."
  },
  "gliding.barrel_roll": {
   "needs": "wings or a paraglider",
@@ -2776,7 +2776,7 @@
  },
  "looting.keys_and_notes": {
   "needs": "",
-  "how": "Search a fallen captain; it carries a map to a hostile camp."
+  "how": "Search a patrol or raid captain for a chart of a built camp or a nearby hostile stronghold."
  },
  "looting.quick_hands": {
   "needs": "",
@@ -2784,11 +2784,11 @@
  },
  "looting.share_the_spoils": {
   "needs": "a group",
-  "how": "Search a fallen foe with groupmates within 8 blocks; each gets a roll of their own."
+  "how": "Search with party members or teammates within eight blocks. Each gets a separate roll."
  },
  "looting.vulture": {
   "needs": "",
-  "how": "Search the first body after each fight; it gives its best roll."
+  "how": "Search the first body from your fight. Take the highest-value eligible drop in each pool."
  },
  "lying.lost_my_way": {
   "needs": "",
@@ -3335,24 +3335,24 @@
   "how": "Works by itself: a program of yours that crashes restarts itself once."
  },
  "property.boarding_house": {
-  "needs": "a big house",
-  "how": "Works by itself: a big house you built takes four tenants and they become friends."
+  "needs": "four separate bedrooms you built",
+  "how": "Alt + Use · Welcome four local tenants and introduce them to one another."
  },
  "property.fix_it": {
-  "needs": "a tenant's broken bed, door or light",
-  "how": "Mend a tenant's broken bed, door or light and their mood lifts."
+  "needs": "a tenant’s broken bed, door or light",
+  "how": "Replace the damaged fixture in its original place to lift the tenant’s mood. Damage you caused yourself earns no credit."
  },
  "property.notice": {
-  "needs": "a tenant",
-  "how": "Ask a tenant to leave without the town holding a grudge."
+  "needs": "your tenant",
+  "how": "Alt + Use · Move this tenant to a suitable vacant bedroom in another house in town."
  },
  "property.rent_holiday": {
-  "needs": "a tenant",
-  "how": "Waive a week's rent and the tenant's liking jumps."
+  "needs": "your tenant with a marked rent chest",
+  "how": "Alt + Use · Forgive the next seven days of rent."
  },
  "property.show_round": {
-  "needs": "a newcomer",
-  "how": "Walk a newcomer through a house to see whether it suits them."
+  "needs": "a prospective tenant",
+  "how": "Alt + Use · Walk together into your vacant bedroom to hear what they think. Choose again to end the tour."
  },
  "pyrotechnics.crowd_pleaser": {
   "needs": "fireworks and townsfolk watching",
@@ -3483,15 +3483,15 @@
  },
  "rummaging.grab_bag": {
   "needs": "a container",
-  "how": "Shift-click in a container to take everything worth having and leave the junk."
+  "how": "Shift-click a storage slot in a chest or barrel. Take what fits, leaving junk behind."
  },
  "rummaging.jackpot": {
   "needs": "a container",
-  "how": "Once a day, open a container to get its best roll."
+  "how": "Open a fresh loot chest. Once a day, each pool gives its most valuable eligible draw before your wishes are used."
  },
  "rummaging.junk_sense": {
   "needs": "a container",
-  "how": "Works by itself: junk in a container shows grey."
+  "how": "Look for grey slots marked with a dash. Grab Bag leaves these items behind."
  },
  "rummaging.nose_for_it": {
   "needs": "",
@@ -4059,11 +4059,11 @@
  },
  "stargazing.make_a_wish": {
   "needs": "a spyglass",
-  "how": "Wish on a falling star and your next catch, harvest or chest gives its best."
+  "how": "Watch the clear night sky through a spyglass for two seconds. Your next catch, ripe crop or treasure chest draws the most valuable eligible loot. Bank up to three wishes."
  },
  "stargazing.meteor_watch": {
   "needs": "a spyglass",
-  "how": "Watch the night sky for a night and one more falling star may come."
+  "how": "Watch a clear night sky through a spyglass for ten seconds. Another falling star grants a wish once per night."
  },
  "stargazing.north_star": {
   "needs": "",
@@ -4071,7 +4071,7 @@
  },
  "stargazing.star_crossed": {
   "needs": "a spyglass and a friend",
-  "how": "Stargaze together with another player and each of you gets a wish."
+  "how": "Both look up through spyglasses for two seconds on a clear night within twelve blocks of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
  },
  "storm_chasing.charged_up": {
   "needs": "",
@@ -5549,12 +5549,12 @@
   "how": "Alt + Use · Pulse the clock by one step."
  },
  "property.to_let": {
-  "needs": "a sign",
-  "how": "Alt + Use · Offer a vacant home for inspection."
+  "needs": "a placed sign by the door or a chest at Property 45",
+  "how": "Alt + Use · Invite newcomers from inside. At a chest, mark it for one garnet bead per eligible tenant each week, or collect into the Ledger. Crouch to stop."
  },
  "property.inventory": {
   "needs": "your house",
-  "how": "Alt + Use · List furnishings in the Ledger."
+  "how": "Alt + Use · Record the furnishings in every room in your Ledger."
  },
  "resilience.set_your_feet": {
   "needs": "",
@@ -5901,12 +5901,12 @@
   "how": "Alt + Use · Stake a bed for four days. Keep animals back and protect the surrounding farmland."
  },
  "gift_giving.wrap": {
-  "needs": "one stack and off-hand paper",
+  "needs": "one stack and off-hand blank paper or parchment",
   "how": "Alt + Use · Wrap a stack. Anyone can use the parcel to open it."
  },
  "gift_giving.gift_card": {
-  "needs": "a wrapped gift and off-hand named paper",
-  "how": "Alt + Use · Add the paper’s line to the gift."
+  "needs": "a wrapped gift and off-hand named paper or parchment",
+  "how": "Alt + Use · Add the sheet’s line to the gift."
  },
  "gliding.wind_sock": {
   "needs": "dust or sand",
@@ -5970,7 +5970,7 @@
  },
  "looting.boot_check": {
   "needs": "",
-  "how": "Crouch and search a body."
+  "how": "Search a fallen enemy that wore boots. Find an extra small item in the lining."
  },
  "lying.straight_face": {
   "needs": "a friendly townsperson",
@@ -6290,7 +6290,7 @@
  },
  "getting_lost.climb_for_a_look": {
   "needs": "a treetop",
-  "how": "Alt + Use · Find the nearest light or smoke."
+  "how": "Alt + Use · Follow the nearest light or smoke pot on your compass for thirty seconds."
  },
  "gossip.did_you_hear": {
   "needs": "a neighbour",

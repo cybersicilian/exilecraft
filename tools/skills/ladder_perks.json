@@ -1005,7 +1005,7 @@
   },
   "gift_giving": {
     "generous": [
-      {"id": "wrap", "name": "Wrap", "text": "wrap an item in paper so its receiver cannot tell what it is until they open it"},
+      {"id": "wrap", "name": "Wrap", "text": "hide a stack in a parcel until someone unwraps it"},
       {"id": "gift_card", "name": "Gift Card", "text": "write a line that the receiver sees when they open your gift"},
       "gift_horse", "care_package", "ribbon", "token", "keepsake"
     ]
@@ -1333,7 +1333,7 @@
   "getting_lost": {
     "wanderer": [
       {"id": "retrace", "name": "Retrace", "text": "your own footprints show for a few minutes"},
-      {"id": "climb_for_a_look", "name": "Climb for a Look", "text": "from a treetop, the nearest smoke or light shows"},
+      {"id": "climb_for_a_look", "name": "Climb for a Look", "text": "spot the nearest local light or smoke signal from a treetop"},
       "bushwhack", "asking_for_directions", "lucky_find", "feral", "trail_gone_cold"
     ]
   },

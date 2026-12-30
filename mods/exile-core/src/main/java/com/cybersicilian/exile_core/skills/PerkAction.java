@@ -87,6 +87,7 @@ final class PerkAction {
         FieldMarks.init();
         FieldObjects.init();
         FieldSociety.init();
+        GiftPerks.register();
         FieldOrders.init();
         FieldSongs.init();
         FieldAftermath.init();
@@ -157,6 +158,7 @@ final class PerkAction {
                 if (has(p,key) && a.matches.test(c) && ids.add(key))
                     rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+a.how);
             }
+            GiftHorse.options(c,rows,ids);
             SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
             else {
@@ -171,6 +173,10 @@ final class PerkAction {
         if(offer==null || !offer.valid(c,id)) { Cue.no(p); return; }
         // Closing the picker can release the crouch key. Preserve a request to revoke.
         c.crouched = offer.crouched();
+        if (id.equals(GiftHorse.ACCEPT)) {
+            if (!GiftHorse.accept(c.p,c.mob)) Cue.no(p);
+            return;
+        }
         if(id.startsWith("feast.")) {
             if(!SharedTable.pick(p,id,c.now))Cue.no(p);
             return;

@@ -15,8 +15,20 @@ final class CounterEscrow {
      * earned coin here until a local close can credit the customer's Ledger. */
     private final Map<UUID,Long> closed=new TreeMap<>();
 
+    RentBook rents = new RentBook();
+
+    /** If the original chest is gone, release the private receipt to the same Ledger as a closed counter. */
+    Runnable release(RentBook draft, Map<UUID,Long> returned) {
+        var balances = new TreeMap<UUID,Long>();
+        returned.forEach((who, held) -> balances.put(who, addExact(closed.getOrDefault(who, 0L), held)));
+        return () -> {
+            rents = draft;
+            closed.putAll(balances);
+        };
+    }
+
     static long custody(Town t) {
-        long coin=t.finance.census();
+        long coin=addExact(t.finance.census(), t.counterEscrow.rents.custody());
         for(long v:t.accounts.values()) coin=addExact(coin,v);
         for(long v:t.counterEscrow.closed.values()) coin=addExact(coin,v);
         for(var keeper:t.settlement.people) for(var claim:keeper.haggles.values())
@@ -37,12 +49,14 @@ final class CounterEscrow {
         for(var id:moved.keySet()) keeper.haggles.get(id).release();
     }
     void write(CompoundTag tag) {
+        rents.write(tag);
         if(!pending()) return;
         var claims=new CompoundTag();
         closed.forEach((id,amount)->claims.putLong(id.toString(),amount));
         tag.put("counterEscrow",claims);
     }
     void read(CompoundTag tag) {
+        rents.read(tag);
         var claims=tag.getCompound("counterEscrow");
         for(var key:claims.getAllKeys()) {
             long money=claims.getLong(key);
@@ -84,7 +98,7 @@ final class CounterEscrow {
         require(Collections.disjoint(heirs.keySet(),heirs.values()),"Choose a surviving heir");
         var balances=new HashMap<UUID,Long>();
         heirs.forEach((dead,heir)->{
-            long amount=town.accounts.getOrDefault(dead,0L);
+            long amount=addExact(town.accounts.getOrDefault(dead,0L), town.counterEscrow.rents.held(dead));
             if(amount>0) balances.merge(heir,amount,Math::addExact);
         });
         balances.replaceAll((heir,amount)->addExact(town.accounts.getOrDefault(heir,0L),amount));
@@ -103,6 +117,7 @@ final class CounterEscrow {
             });
         }
         return ()->{
+            heirs.keySet().forEach(town.counterEscrow.rents::retire);
             heirs.keySet().forEach(town.accounts::remove);
             town.accounts.putAll(balances);
             changes.forEach(Runnable::run);

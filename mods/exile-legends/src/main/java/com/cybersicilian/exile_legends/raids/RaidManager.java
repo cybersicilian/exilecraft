@@ -494,6 +494,8 @@ public final class RaidManager {
     }
 
     /** Whether {@code e} marches in a raid band or leads one (Looting's Battlefield reaches its body, #1501). */
+    public static boolean isLeader(Entity e) { return e.getPersistentData().hasUUID(LEADER_TAG); }
+
     public static boolean inBand(Entity e) {
         return e.getPersistentData().hasUUID(RAID_TAG) || e.getPersistentData().hasUUID(LEADER_TAG);
     }

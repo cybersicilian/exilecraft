@@ -489,6 +489,7 @@ final class CountingHouse {
                 boolean thunder=day==server.overworld().getDayTime()/24_000L && server.overworld().isThundering();
                 m.run(new MarketDay.Conditions(day,(long)s.safetyWithGuards(),thunder,
                         Settlement.SHUT.test(s),roads,s.id.getLeastSignificantBits()));
+                var rents = RentDay.stage(server, t, day, b.day, m, duplicates, transfers.keySet());
                 EconomyLink.financeAccess().requireSettlement();
                 s.market.addTreasury(m.treasury-s.market.treasury());
                 before.replaceAll((g,n)->m.stock.get(g)-n);
@@ -496,6 +497,7 @@ final class CountingHouse {
                 post.register(s.id,m);
                 for(var q:s.people) if(!duplicates.contains(q.id)) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 bequests.run();
+                rents.run();
                 t.finance=b;
                 changed=true;
                 data.setDirty();

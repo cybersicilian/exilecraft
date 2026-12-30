@@ -191,8 +191,6 @@ public final class FieldMarks extends SavedData {
                 c -> Naps.wall(c.p), Naps::sit);
         add("napping.hammock", "two strings and two trees", "Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down.",
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STRING) && c.h.getCount()>=2, Hammocks::sling);
-        add("property.to_let", "a sign", "Offer a vacant home for inspection.",
-                c -> c.edit() && c.hand(".*sign") && Houses.inHome(c.p,c.b), c -> place(c,"vacant",1,24000));
         add("siegecraft.sponge_the_bore", "wet sponge", "Swab a cannon for its next charge.",
                 c -> c.edit() && com.cybersicilian.exile_core.compat.cbc.CbcMounts.isMount(c.s) && c.h.is(Items.WET_SPONGE), Artillery::sponge);
         add("siegecraft.lay_the_gun", "an assembled cannon mount", "Sight along the barrel.",
@@ -426,6 +424,7 @@ public final class FieldMarks extends SavedData {
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
+        if (t != null && GiftDelivery.BED.equals(t.getString("kind"))) return;
         if(t==null || FlowerCare.planted(t) || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
@@ -437,6 +436,7 @@ public final class FieldMarks extends SavedData {
         var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
         if(t==null) return;
         switch(t.getString("kind")) {
+            case GiftDelivery.BED -> GiftDelivery.collect(e,p,t);
             case "egg" -> {
                 if (!p.isShiftKeyDown() || !e.getItemStack().isEmpty()) return;
                 var marks = get(p.serverLevel());
@@ -478,7 +478,7 @@ public final class FieldMarks extends SavedData {
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
-                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece","timer").contains(t.getString("kind"))) {
+                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece","timer",GiftDelivery.BED).contains(t.getString("kind"))) {
                     m.sites.remove(pos.asLong()); m.setDirty();
                 }
                 continue;
@@ -491,6 +491,7 @@ public final class FieldMarks extends SavedData {
         boolean end=l.getGameTime()>=t.getLong("end");
         if (FlowerCare.planted(t)) return FlowerCare.tick(l,b,s,t);
         if (CampSkills.BAG.equals(k)) return CampSkills.bag(l,b,s,t);
+        if (GiftDelivery.BED.equals(k) || GiftDelivery.RIBBON.equals(k)) return GiftDelivery.tick(l,b,s,t);
         if (GemAdornments.SITE.equals(k)) return GemAdornments.tick(l,b,t);
         if (k.equals("egg")) {
             if (!s.is(BlockTags.DOORS) || !name(s).equals(t.getString("block"))) return false;
@@ -573,7 +574,10 @@ public final class FieldMarks extends SavedData {
                 GardenBeds.protect(l,b);
             }
             case "hedge" -> { return GardenBeds.turn(l,b,t); }
-            case "window","seat","vacant" -> {
+            case "vacant" -> {
+                if (!PropertyPerks.inspect(l, b, t)) return false;
+            }
+            case "window","seat" -> {
                 if(l.getGameTime()%60==0) for(Mob m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(12),PerkAction::town)) {
                     if(m.distanceToSqr(b.getCenter())<3) { if(k.equals("seat")) { m.getNavigation().stop(); m.setPose(Pose.SITTING); start(m,"seated",120); } }
                     else m.getNavigation().moveTo(b.getX()+.5,b.getY()+1,b.getZ()+.5,1);

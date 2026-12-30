@@ -6,22 +6,15 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +24,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -95,10 +87,7 @@ public final class OddJobsWaveSevenPerks {
 
     public static final String FORGED_KEY = "exile_forged_paper",
             FORGED_GRADE_KEY = "exile_forged_masterwork",
-            WRIT_KEY = "exile_forged_trade_writ",
-            CARE_PACKAGE_KEY = "exile_gift_care_package",
-            RIBBON_KEY = "exile_gift_ribbon",
-            KEEPSAKE_FROM_KEY = "exile_gift_keepsake_from";
+            WRIT_KEY = "exile_forged_trade_writ";
 
     private static final String NEXT_STEW_DAY = "exile_next_day_stew_day",
             HOST_VISITS_KEY = "exile_host_visits";
@@ -109,7 +98,7 @@ public final class OddJobsWaveSevenPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onItemUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onTarget);
+        OffMap.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onTick);
     }
 
@@ -127,20 +116,6 @@ public final class OddJobsWaveSevenPerks {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(FORGED_KEY);
     }
 
-    /** Gift Giving: wraps a bundle or chest gift with care-package / ribbon / keepsake markers. */
-    public static void wrapGift(ItemStack stack, String giverName, boolean carePackage, boolean ribbon) {
-        if (stack.isEmpty()) return;
-        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
-            tag.putString(KEEPSAKE_FROM_KEY, giverName);
-            if (carePackage) tag.putBoolean(CARE_PACKAGE_KEY, true);
-            if (ribbon) tag.putBoolean(RIBBON_KEY, true);
-        });
-    }
-
-    public static boolean isGiftWrapped(ItemStack stack) {
-        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(KEEPSAKE_FROM_KEY);
-    }
-
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
@@ -148,35 +123,6 @@ public final class OddJobsWaveSevenPerks {
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
-
-        // Getting Lost: Lucky Find — opening an empty container while far from spawn guarantees a find
-        if (level.getBlockEntity(pos) instanceof Container box && ExileSkills.has(p, LUCKY_FIND)) {
-            if (box.isEmpty() && pos.distSqr(level.getSharedSpawnPos()) > 256.0 * 256.0) {
-                box.setItem(0, new ItemStack(Items.BREAD, 2));
-                box.setChanged();
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("getting_lost"), 5.0, "lucky_find:" + pos.asLong());
-            }
-        }
-
-        // Gift Giving: Care Package on a bed, Ribbon on a chest
-        if (p.isSecondaryUseActive() && !held.isEmpty()) {
-            if (state.is(BlockTags.BEDS) && ExileSkills.has(p, CARE_PACKAGE)) {
-                wrapGift(held, p.getScoreboardName(), true, false);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("gift_giving"), 4.0, "care_package");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (level.getBlockEntity(pos) instanceof Container && ExileSkills.has(p, RIBBON)) {
-                wrapGift(held, p.getScoreboardName(), false, true);
-                level.sendParticles(ParticleTypes.HEART, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("gift_giving"), 4.0, "ribbon");
-                return;
-            }
-        }
 
         // Toll Collector: the real behaviour lives with the law now (#1501).
 
@@ -212,16 +158,6 @@ public final class OddJobsWaveSevenPerks {
         Entity target = event.getTarget();
         ItemStack held = p.getMainHandItem();
 
-        // Getting Lost: Asking for Directions — townsfolk point you toward spawn/nearest town
-        if (p.isSecondaryUseActive() && target instanceof AbstractVillager v && ExileSkills.has(p, ASKING_FOR_DIRECTIONS)) {
-            BlockPos spawn = level.getSharedSpawnPos();
-            Vec3 dir = Vec3.atCenterOf(spawn).subtract(p.position()).normalize();
-            level.sendParticles(ParticleTypes.END_ROD, p.getX() + dir.x * 2.0, p.getY() + 1.5, p.getZ() + dir.z * 2.0, 10, 0.2, 0.2, 0.2, 0.05);
-            Cue.done(level, v.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("getting_lost"), 4.0, "asking_for_directions");
-            return;
-        }
-
         // Hosting: visits at a resident
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
             if (ExileSkills.has(p, WELCOME_MAT)) {
@@ -237,26 +173,6 @@ public final class OddJobsWaveSevenPerks {
             return;
         }
 
-        // Gift Giving: Gift Horse (transfer tame ownership to a friend) & Keepsake (wearable gift)
-        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend) {
-            if (!held.isEmpty() && ExileSkills.has(p, KEEPSAKE)) {
-                wrapGift(held, p.getScoreboardName(), false, false);
-                friend.addEffect(new MobEffectInstance(MobEffects.LUCK, 600, 0));
-                Cue.done(level, friend.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("gift_giving"), 6.0, "keepsake");
-                return;
-            }
-            if (ExileSkills.has(p, GIFT_HORSE)) {
-                for (TamableAnimal pet : level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(8.0),
-                        a -> a.isTame() && p.getUUID().equals(a.getOwnerUUID()))) {
-                    pet.setOwnerUUID(friend.getUUID());
-                    Cue.done(level, pet.blockPosition());
-                    ExileXp.awardFirst(p, Skill.named("gift_giving"), 5.0, "gift_horse");
-                    break;
-                }
-                return;
-            }
-        }
     }
 
     private static void onItemUse(PlayerInteractEvent.RightClickItem event) {
@@ -283,36 +199,10 @@ public final class OddJobsWaveSevenPerks {
         }
     }
 
-    private static void onTarget(LivingChangeTargetEvent event) {
-        if (!(event.getEntity() instanceof Mob mob) || !(event.getNewAboutToBeSetTarget() instanceof ServerPlayer p)) return;
-        if (!(mob.level() instanceof ServerLevel level) || !NicheActs.real(p)) return;
-
-        // Getting Lost: Feral — wild animals treat a far-wandering player as one of their own
-        if (mob instanceof Animal && ExileSkills.has(p, FERAL)
-                && p.blockPosition().distSqr(level.getSharedSpawnPos()) > 256.0 * 256.0) {
-            event.setCanceled(true);
-            ExileXp.awardFirst(p, Skill.named("getting_lost"), 6.0, "feral");
-            return;
-        }
-
-        // Highway Robbery: Over the Hedge — stepping into leaves/brush off-road drops pursuit
-        BlockState feet = level.getBlockState(p.blockPosition());
-        BlockState below = level.getBlockState(p.blockPosition().below());
-        // Over The Hedge: the real behaviour lives with the law now (#1501).
-    }
-
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (p.tickCount % 20 != 0) return;
         ServerLevel level = p.serverLevel();
-
-        // Getting Lost: Bushwhack — brush, shallow water and snow don't slow you far from spawn
-        if (ExileSkills.has(p, BUSHWHACK) && p.blockPosition().distSqr(level.getSharedSpawnPos()) > 128.0 * 128.0) {
-            BlockState at = level.getBlockState(p.blockPosition());
-            if (at.is(Blocks.SNOW) || at.is(Blocks.SWEET_BERRY_BUSH) || p.isInWater()) {
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 0, false, false));
-            }
-        }
 
         // Lie In Wait: the real behaviour lives with the law now (#1501).
 
