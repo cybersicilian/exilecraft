@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
+import net.minecraft.world.level.saveddata.maps.MapBanner;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -56,8 +56,8 @@ import org.jetbrains.annotations.Nullable;
  *       hand: the whole stack takes the colour, one dye for every {@link #PER_DYE} items, and the vat loses a level.</li>
  *   <li><b>Tailoring's Dye Vats</b>: sneak-use a dyeable block in the world with a dye in hand and it takes the colour
  *       where it stands, one dye a block. Blocks that keep a block entity (beds, banners, boxes) are left alone.</li>
- *   <li><b>Dyeing's Banner Mark</b>: placing or sneak-using a banner you design pins it as your group's mark onto your
- *       and every ally's filled maps in that dimension.</li>
+ *   <li><b>Dyeing's Banner Mark</b>: placing or sneak-using a banner pins its colour and name onto your
+ *       and nearby or distant online allies' carried maps covering the spot.</li>
  *   <li><b>Dyeing's Camouflage</b>: wearing cloth dyed to the local biome's palette cuts hostile detection past 10
  *       blocks (especially when crouched).</li>
  *   <li><b>Dyeing's Colourfast</b>: gear you dye stamps its RGB into custom data and keeps its dye colour across every
@@ -118,6 +118,7 @@ public final class DyePerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
                 || !NicheActs.real(p)) return;
         BlockPos pos = e.getPos();
+        if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(), pos, p)) return;
         BlockState state = p.level().getBlockState(pos);
         if (state.is(Blocks.WATER_CAULDRON)) {
             if (dip(p, pos, state)) done(e, p, pos);
@@ -147,15 +148,17 @@ public final class DyePerks {
             if (o != p && (Fellows.sameParty(p, o) || Fellows.housemate(p, Characters.id(o)))) group.add(o);
         }
         int marked = 0;
-        String id = "banner_mark_" + pos.asLong();
+        var banner = MapBanner.fromWorld(level, pos);
+        if (banner == null) return 0;
+        var seen = new java.util.HashSet<MapItemSavedData>();
         for (ServerPlayer member : group) {
             for (int i = 0; i < member.getInventory().getContainerSize(); i++) {
                 ItemStack stack = member.getInventory().getItem(i);
                 if (!stack.is(Items.FILLED_MAP)) continue;
                 MapItemSavedData data = MapItem.getSavedData(stack, level);
                 if (data == null || !ChartPerks.covers(data, level, pos)) continue;
-                MapItemSavedData.addTargetDecoration(stack, pos, id, MapDecorationTypes.TARGET_POINT);
-                marked++;
+                // Copies share the map. A second toggle at the same banner would erase the rally point.
+                if (seen.add(data) && (data.getBanners().contains(banner) || data.toggleBanner(level, pos))) marked++;
             }
         }
         if (marked > 0) {
@@ -183,7 +186,7 @@ public final class DyePerks {
             ItemStack s = p.getItemBySlot(slot);
             if (s.isEmpty()) continue;
             DyedItemColor dyed = s.get(DataComponents.DYED_COLOR);
-            int rgb = dyed != null ? dyed.rgb() : carriedRgb(s);
+            int rgb = dyed != null ? dyed.rgb() & 0xffffff : carriedRgb(s);
             if (rgb >= 0 && matchesBiome(rgb, temp)) count++;
         }
         return count;
@@ -192,7 +195,7 @@ public final class DyePerks {
     private static int carriedRgb(ItemStack s) {
         ItemStack dye = CarriedDye.of(s);
         DyeColor c = dyeOf(dye);
-        return c != null ? c.getTextureDiffuseColor() : -1;
+        return c != null ? c.getTextureDiffuseColor() & 0xffffff : -1;
     }
 
     static boolean matchesBiome(int rgb, float temp) {
@@ -206,7 +209,7 @@ public final class DyePerks {
     private static void onAnvil(AnvilUpdateEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack left = e.getLeft(), out = e.getOutput();
-        if (left.isEmpty() || out.isEmpty()) return;
+        if (left.isEmpty() || out.isEmpty() || !left.is(out.getItem())) return;
         if (!ExileSkills.has(p, COLOURFAST) && !isColourfast(left)) return;
         DyedItemColor dyed = left.get(DataComponents.DYED_COLOR);
         if (dyed != null) {
@@ -231,7 +234,7 @@ public final class DyePerks {
         }
         for (int i = 0; i < e.getInventory().getContainerSize(); i++) {
             ItemStack in = e.getInventory().getItem(i);
-            if (!isColourfast(in)) continue;
+            if (!in.is(out.getItem()) || !isColourfast(in)) continue;
             int rgb = in.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(COLOURFAST_RGB);
             out.set(DataComponents.DYED_COLOR, new DyedItemColor(rgb, true));
             stampColourfast(out, rgb);
@@ -263,6 +266,66 @@ public final class DyePerks {
         return !s.isEmpty() && s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(COLOURFAST_RGB);
     }
 
+    static final String LINING_RGB = "exile_lining_rgb";
+
+    static void clearFinish(ItemStack stack) {
+        stack.remove(DataComponents.DYED_COLOR);
+        if (!stack.has(DataComponents.CUSTOM_DATA)) return;
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+            tag.remove(COLOURFAST_RGB);
+            tag.remove(LINING_RGB);
+        });
+    }
+
+    static int blend(int face, int dye) {
+        return (face & dye & 0xffffff) + (((face ^ dye) & 0xfefefe) >> 1);
+    }
+
+    static int shade(ItemStack gear, DyeColor dye) {
+        var face = gear.get(DataComponents.DYED_COLOR);
+        int rgb = dye.getTextureDiffuseColor() & 0xffffff;
+        return face == null ? rgb : blend(face.rgb(), rgb);
+    }
+
+    static boolean swatch(PerkAction c) {
+        var dye = ((DyeItem)c.h.getItem()).getDyeColor();
+        boolean paper = c.o.is(Items.PAPER);
+        int rgb = shade(c.o, dye);
+        var preview = paper ? new ItemStack(Items.LEATHER_CHESTPLATE) : c.o.copy();
+        preview.set(DataComponents.DYED_COLOR, new DyedItemColor(rgb, true));
+        c.show(preview);
+        return c.say(matchesBiome(rgb, c.l.getBiome(c.p.blockPosition()).value().getBaseTemperature())
+                ? "This shade blends in here." : "This shade stands out here.");
+    }
+
+    static boolean dyeCloth(PerkAction c) {
+        var dye = ((DyeItem)c.o.getItem()).getDyeColor();
+        var old = c.h.get(DataComponents.DYED_COLOR);
+        int rgb = shade(c.h, dye);
+        if (old != null && (old.rgb() & 0xffffff) == rgb) return false;
+        if (ExileSkills.has(c.p, COLOURFAST)) {
+            if (old != null) CustomData.update(DataComponents.CUSTOM_DATA, c.h,
+                    tag -> tag.putInt(LINING_RGB, old.rgb() & 0xffffff));
+            stampColourfast(c.h, rgb);
+        }
+        c.h.set(DataComponents.DYED_COLOR, new DyedItemColor(rgb,true));
+        c.o.consume(1,c.p);
+        return true;
+    }
+
+    static boolean reverse(ItemStack gear) {
+        var face = gear.get(DataComponents.DYED_COLOR);
+        var tag = PerkAction.tag(gear);
+        if (face == null || !tag.contains(LINING_RGB)) return false;
+        int next = tag.getInt(LINING_RGB);
+        gear.set(DataComponents.DYED_COLOR, new DyedItemColor(next,true));
+        CustomData.update(DataComponents.CUSTOM_DATA, gear, data -> {
+            data.putInt(LINING_RGB,face.rgb() & 0xffffff);
+            data.putInt(COLOURFAST_RGB,next);
+        });
+        return true;
+    }
+
     public static void stampColourfast(ItemStack s, int rgb) {
         CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> tag.putInt(COLOURFAST_RGB, rgb));
     }
@@ -282,7 +345,7 @@ public final class DyePerks {
         int cost = (stack.getCount() + PER_DYE - 1) / PER_DYE;
         if (to.isEmpty() || dye.getCount() < cost) return false;
         ItemStack out = stack.transmuteCopy(to.get(), stack.getCount());
-        if (ExileSkills.has(p, COLOURFAST)) stampColourfast(out, colour.getTextureDiffuseColor());
+        clearFinish(out);
         p.setItemInHand(InteractionHand.MAIN_HAND, out);
         if (!p.getAbilities().instabuild) dye.shrink(cost);
         LayeredCauldronBlock.lowerFillLevel(vat, p.level(), pos);
@@ -296,7 +359,7 @@ public final class DyePerks {
         if (colour == null || state.hasBlockEntity() || !ExileSkills.has(p, DYE_VATS)) return false;
         Optional<Block> to = recoloured(state.getBlock(), colour);
         if (to.isEmpty()) return false;
-        p.level().setBlock(pos, to.get().withPropertiesOf(state), Block.UPDATE_ALL);
+        if (!p.level().setBlock(pos, to.get().withPropertiesOf(state), Block.UPDATE_ALL)) return false;
         if (!p.getAbilities().instabuild) dye.shrink(1);
         return true;
     }

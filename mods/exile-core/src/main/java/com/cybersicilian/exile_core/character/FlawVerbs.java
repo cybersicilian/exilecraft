@@ -125,8 +125,8 @@ public final class FlawVerbs {
         boolean weak = p.getHealth() <= p.getMaxHealth() / 2 && has(p, THIN_BLOODED);
         boolean restless = RESTLESS.contains(p.getUUID());
         boolean altitude = has(p, "thin_air") && p.getBlockY() > 128;
-        boolean storm = has(p, "storm_nerves") && p.level().isThundering() && p.level().canSeeSky(p.blockPosition().above());
-        return cramped || weak || restless || altitude || storm ? 0.5f : 1f;
+        boolean storm = has(p, "storm_nerves") && Sky.wetFromSky(p.level(), p.blockPosition());
+        return cramped || weak || restless || altitude || storm || FlawEvents.strained(p) ? 0.5f : 1f;
     }
 
     // ---- once a second -----------------------------------------------------------------------------------------------
@@ -143,7 +143,7 @@ public final class FlawVerbs {
             CharacterVerbs.sap(p, true);
         }
         if (has(p, VERTIGO) && p.onGround() && atDrop(p)) slow(p, 30, 2, true);
-        if (has(p, JUMPY) && !has(p,"stone_face") && !has(p,"veteran_s_calm") && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
+        if (has(p, JUMPY) && !has(p,"stone_face") && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
         if (has(p, CLAUSTROPHOBIC) && narrow(p)) TIGHT.add(p.getUUID());
         else TIGHT.remove(p.getUUID());
         if (has(p, ROOTLESS) && !p.level().canSeeSky(p.blockPosition().above())) {
@@ -176,10 +176,10 @@ public final class FlawVerbs {
     }
 
     /** Whether one step any way goes over a drop of ten blocks or more. */
-    private static boolean atDrop(ServerPlayer p) {
+    static boolean atDrop(ServerPlayer p) {
         BlockPos feet = p.blockPosition();
         for (BlockPos by : BlockPos.betweenClosed(feet.offset(-1, 0, -1), feet.offset(1, 0, 1))) {
-            if (by.equals(feet)) continue;
+            if (by.equals(feet) || !p.level().hasChunkAt(by)) continue;
             int down = 0;
             while (down <= DROP && open(p.level(), by.below(down)) && p.level().getFluidState(by.below(down)).isEmpty()) down++;
             if (down > DROP) return true;
@@ -269,7 +269,8 @@ public final class FlawVerbs {
         return false;
     }
 
-    @SubscribeEvent
+    // Charge meal costs after FoodEvents credits the bite, even on an empty reserve.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onEaten(LivingEntityUseItemEvent.Finish e) {
         if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.FOOD)) rememberBite(p, e.getItem());
     }
@@ -317,20 +318,21 @@ public final class FlawVerbs {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onDead(LivingDeathEvent e) {
-        if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer p && has(p, ROOTLESS)) died.add(p.getUUID());
+        if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer p && has(p, ROOTLESS)) died.add(Characters.id(p));
     }
 
     /** Last, once the respawn has been read: the bed that brought a rootless body back won't again until slept in. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && died.remove(p.getUUID()) && !e.isEndConquered()) {
+        if (e.getEntity() instanceof ServerPlayer p && died.remove(Characters.id(p)) && !e.isEndConquered()) {
             p.setRespawnPosition(Level.OVERWORLD, null, 0, false, false);
         }
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
-        UUID id = e.getEntity().getUUID();
+    static void forget(ServerPlayer p) {
+        UUID id = p.getUUID();
+        var speed = p.getAttribute(Attributes.BLOCK_BREAK_SPEED);
+        if (speed != null) speed.removeModifier(BLISTERS);
         LAST_COVER.remove(id);
         RESTLESS.remove(id);
         DIGGING.remove(id);

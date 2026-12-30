@@ -11,6 +11,10 @@ import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.apotheosis.socket.SocketedGems;
 import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
+import com.cybersicilian.exile_core.skills.GemSockets;
+import com.cybersicilian.exile_core.skills.GemcuttingPerks;
+import com.cybersicilian.exile_tinkers.lapidary.Lapidary;
+import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,7 +37,7 @@ import net.minecraft.world.item.ItemStack;
  * Prying (sneak-use with an empty hand) lifts the last gem: whole from Gemcutting {@link #WHOLE_PRY_LEVEL}, otherwise
  * it cracks into gem dust. Setting and prying train Gemcutting.
  */
-public final class GemSetting implements ItemFitter {
+public final class GemSetting implements ItemFitter, GemSockets {
     public static final GemSetting INSTANCE = new GemSetting();
     /** The skill setting and prying train and read (Socketwright moved to Gemcutting, #548). */
     public static final Skill GEMCUTTING = Skill.GEMCUTTING;
@@ -49,6 +53,84 @@ public final class GemSetting implements ItemFitter {
     static final double XP_PER_PRY = 3.0;
 
     private GemSetting() {
+        GemcuttingPerks.sockets(this);
+    }
+
+    @Override
+    public boolean cutStone(ItemStack gem) { return cut(gem); }
+
+    @Override
+    public ItemStack smaller(ItemStack gem) {
+        if (!Lapidary.isRough(gem)) return ItemStack.EMPTY;
+        var purity = Lapidary.purity(gem).orElse(null);
+        if (purity == null || purity.lower() == purity) return ItemStack.EMPTY;
+        var half = Lapidary.atPurity(gem.copyWithCount(1), purity.lower());
+        var view = GemInstance.unsocketed(half);
+        return view.isValidUnsocketed() && Lapidary.purity(half).orElse(null) == purity.lower() ? half : ItemStack.EMPTY;
+    }
+
+    @Override
+    public Component preview(ServerPlayer wearer, ItemStack gear, ItemStack gem) {
+        if (!handles(gear) || !cut(gem) || !fits(gear, gem)) return Component.literal("No compatible socket");
+        boolean swap = !SocketHelper.canSocketGemInItem(gear, gem);
+        if (swap && !ExileSkills.has(wearer, SWAP_SETTING)) return Component.literal("All sockets full");
+        var copy = SocketHelper.socketGemInItem(swap ? withoutLast(gear) : gear.copy(), gem.copyWithCount(1));
+        if (copy.isEmpty()) return Component.literal("No compatible socket");
+        var context = net.neoforged.neoforge.common.util.AttributeTooltipContext.of(wearer,
+                net.minecraft.world.item.Item.TooltipContext.of(wearer.level()), net.minecraft.world.item.TooltipFlag.NORMAL);
+        for (var entry : SocketHelper.getGems(copy).gems()) {
+            if (entry.isValid() && ItemStack.isSameItemSameComponents(entry.gemStack(), gem))
+                return Component.literal(swap ? "Replace last · " : "Set · ").append(entry.getSocketBonusTooltip(context))
+                        .append(GemcuttingPerks.facetDescription(gem));
+        }
+        return Component.literal("No compatible socket");
+    }
+
+    @Override
+    public String recut(ItemStack gear) {
+        if (gear.isEmpty() || SocketHelper.getSockets(gear) == 0 || Hollowing.isSealed(gear)) return "";
+        int last = lastGem(gear);
+        if (last < 0) return "";
+        var gems = new ArrayList<>(SocketHelper.getGems(gear).gems());
+        var stone = gems.get(last).gemStack().copy();
+        String facet = GemcuttingPerks.cycleFacet(stone);
+        var recut = GemInstance.socketed(gear, stone, last);
+        if (!recut.isValid()) return "";
+        gems.set(last, recut);
+        SocketHelper.setGems(gear, new SocketedGems(gems));
+        com.cybersicilian.exile_tinkers.jewel.GemStaves.refresh(gear);
+        return facet;
+    }
+
+    @Override
+    public List<ItemStack> worn(ServerPlayer wearer) {
+        List<ItemStack> result = new ArrayList<>();
+        for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) collect(wearer.getItemBySlot(slot), result);
+        for (var item : com.cybersicilian.exile_core.accessory.AccessoryPool.worn(wearer)) collect(item, result);
+        return result;
+    }
+
+    private static void collect(ItemStack item, List<ItemStack> out) {
+        if (item.isEmpty() || SocketHelper.getSockets(item) == 0
+                || com.cybersicilian.exile_core.combat.Wielding.effectsOff(item)) return;
+        SocketHelper.getGems(item).streamValidGems().forEach(gem -> out.add(gem.gemStack()));
+    }
+
+    @Override
+    public List<ItemStack> withdraw(ItemStack gear) {
+        if (gear.isEmpty() || SocketHelper.getSockets(gear) == 0) return List.of();
+        var gems = new ArrayList<>(SocketHelper.getGems(gear).gems());
+        List<ItemStack> out = new ArrayList<>();
+        for (int i=0; i<gems.size(); i++) {
+            if (!gems.get(i).isValid()) continue;
+            out.add(gems.get(i).gemStack().copy());
+            gems.set(i, GemInstance.EMPTY);
+        }
+        if (!out.isEmpty()) {
+            SocketHelper.setGems(gear, new SocketedGems(gems));
+            com.cybersicilian.exile_tinkers.jewel.GemStaves.refresh(gear);
+        }
+        return out;
     }
 
     @Override

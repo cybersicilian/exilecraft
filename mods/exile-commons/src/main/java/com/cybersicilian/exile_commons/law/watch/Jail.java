@@ -65,9 +65,9 @@ final class Jail {
     /** Ticks between counts of a prisoner's time. */
     static final int STEP_TICKS = 20;
     /** How far from the cell its jailer (the nearest guard of the town) may be. */
-    private static final double JAILER_RANGE = 32;
+    static final double JAILER_RANGE = 32;
     private static final int FADE_TICKS = 40;
-    /** What the jailer asks for a loaf (Doing Time's Commissary), in copper. */
+    /** What the jailer asks for a loaf (Doing Time's Commissary), in garnet beads. */
     static final long COMMISSARY_COPPER = 4;
     /** Doing Time's branch perks that act in the cell (docs/progression/skills-niche-6.md). */
     static final String CELLMATE = "doing_time.cellmate", FILE_IN_A_CAKE = "doing_time.file_in_a_cake",
@@ -220,7 +220,7 @@ final class Jail {
      * rumour of the realm, once a sentence; asked sooner (used), they tell it then.
      */
     private static void cellmate(ServerPlayer p, WatchData.Sentence s) {
-        if (s.servedTicks >= CELLMATE_TICKS) rumour(p, s);
+        if (s.servedTicks >= CELLMATE_TICKS && (s.servedTicks-CELLMATE_TICKS) % 100 < STEP_TICKS) rumour(p, s);
     }
 
     /**
@@ -229,10 +229,11 @@ final class Jail {
      * as a knock on the wall and a note, as it did before there were prisoners. True when a rumour was told.
      */
     static boolean rumour(ServerPlayer p, WatchData.Sentence s) {
-        if (s.cellmateTold || !ExileSkills.has(p, CELLMATE)) return false;
-        s.cellmateTold = true;
+        if (s.cellmateTold || !s.holds(p) || !ExileSkills.has(p, CELLMATE)) return false;
         Optional<net.minecraft.network.chat.Component> line = Watch.cellmate.apply(p, s.inside);
         if (line.isEmpty()) return false;
+        s.cellmateTold = true;
+        WatchData.get(p.server).setDirty();
         Optional<TownspersonEntity> inmate = Inmates.in(p.serverLevel(), s);
         if (inmate.isPresent()) {
             Cue.say(inmate.get(), line.get());
@@ -284,7 +285,12 @@ final class Jail {
     private static void connections(ServerPlayer p, WatchData.Sentence s) {
         if (!ExileSkills.has(p, CONNECTIONS)) return;
         com.cybersicilian.exile_commons.law.LawPerks.nearestFenced(p.serverLevel(), s.inside, NOWHERE).ifPresent(town -> {
-            com.cybersicilian.exile_core.skills.NavigationPerks.lead(p, town.square(), CONNECTIONS_LEAD_TICKS);
+            com.cybersicilian.exile_commons.law.fence.FenceJob.post(p,town.settlement.id);
+            BlockPos destination = com.cybersicilian.exile_commons.law.fence.Fences.fenceIn(p.serverLevel(), town.settlement.id)
+                    .map(p.serverLevel()::getEntity).filter(TownspersonEntity.class::isInstance)
+                    .map(TownspersonEntity.class::cast).filter(TownspersonEntity::isAlive)
+                    .map(TownspersonEntity::blockPosition).orElse(town.square());
+            com.cybersicilian.exile_core.skills.NavigationPerks.lead(p, destination, CONNECTIONS_LEAD_TICKS);
             Cue.read(p, List.of(net.minecraft.network.chat.Component.translatable(
                     "exile_commons.law_talk.know_a_guy.done", town.settlement.name)));
         });
@@ -301,16 +307,22 @@ final class Jail {
         if (!com.cybersicilian.exile_core.skills.OddJobsWaveSixPerks.hasFileInCake(held)) return;
         ServerLevel level = p.serverLevel();
         WatchData.Sentence s = WatchData.get(level.getServer()).sentence(Characters.id(p)).orElse(null);
-        if (s == null || s.doors.isEmpty() || !s.holds(p.blockPosition())) return;
+        if (s == null || !s.holds(p)
+                || !com.cybersicilian.exile_core.skills.OddJobsWaveSixPerks.bakedFor(p,held)) return;
+        var doors = s.doors.stream().filter(d -> level.hasChunkAt(d)
+                && level.getBlockState(d).getBlock() instanceof DoorBlock
+                && Locks.at(level,d).filter(l -> !l.player() && !l.nightly() && l.owner().equals(s.keeper)).isPresent())
+                .toList();
+        if (doors.isEmpty() || doors.stream().anyMatch(d -> Locks.passUntil(level,p,d) > 0)) return;
         if (!ExileSkills.has(p, FILE_IN_A_CAKE)) {
             Cue.no(p, Why.UNSKILLED);
             return;
         }
         held.shrink(1);
         p.getFoodData().eat(2, 0.1f);
-        BlockPos door = s.doors.get(0);
+        BlockPos door = doors.get(0);
         level.playSound(null, door, SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.6f, 1.6f);
-        for (BlockPos d : s.doors) Locks.grantPass(level, p, d, level.getGameTime() + Locks.PASS_TICKS);
+        for (BlockPos d : doors) Locks.grantPass(level, p, d, level.getGameTime() + Locks.PASS_TICKS);
         Cue.mark(p, door);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         e.setCanceled(true);

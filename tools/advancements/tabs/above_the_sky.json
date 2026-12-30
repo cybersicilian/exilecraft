@@ -941,7 +941,7 @@
       "required": false,
       "icon": "minecraft:baked_potato",
       "title": "A Lunar Pantry",
-      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
       "criteria": [
         {
           "kind": "hint",
@@ -949,6 +949,10 @@
           "match": "moon_food",
           "say": "Replenish a lunar pantry"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_breath": {
@@ -1217,7 +1221,7 @@
       "icon": "magnumtorch:diamond_magnum_torch",
       "title": "Keep the Colony Supplied or Guarded",
       "frame": "task",
-      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1225,7 +1229,12 @@
           "say": "Choose one: A Lunar Pantry / A ward ove…"
         }
       ],
-      "parent": "route_moon_home"
+      "parent": "route_moon_home",
+      "recipe_items": [
+        "magnumtorch:diamond_magnum_torch",
+        "exile_core:parchment",
+        "minecraft:paper"
+      ]
     },
     "route_leviathan": {
       "pillar": "fight",

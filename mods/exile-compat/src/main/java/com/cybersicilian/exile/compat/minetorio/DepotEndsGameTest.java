@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,7 +54,7 @@ public final class DepotEndsGameTest {
                     ((DepotBlockEntity) level.getBlockEntity(provider)).setHeldItem(new ItemStack(Items.IRON_INGOT, 5));
                     FilteringBehaviour filter = BlockEntityBehaviour.get(level, h.absolutePos(FUNNEL), FilteringBehaviour.TYPE);
                     h.assertTrue(filter != null, "a brass funnel filters");
-                    filter.setFilter(new ItemStack(Items.IRON_INGOT));
+                    ItemStack iron = new ItemStack(Items.IRON_INGOT);
 
                     DepotEnd from = DepotEnds.at(level, provider);
                     h.assertTrue(from != null && from.role() == LogisticRole.PROVIDER, "an unfiltered depot provides");
@@ -62,9 +63,13 @@ public final class DepotEndsGameTest {
                     ItemStack taken = from.menuItems().extractItem(0, 2, false);
                     h.assertTrue(taken.getCount() == 2 && from.plainCount(Items.IRON_INGOT) == 3, "a robot's pickup takes from the depot");
 
-                    DepotEnd to = DepotEnds.at(level, requester);
-                    h.assertTrue(to != null && to.role() == LogisticRole.REQUESTER, "a depot with a filtered funnel taking from it requests");
-                    h.assertTrue(to.request(0).is(Items.IRON_INGOT) && to.requestCount(0) == 64, "it asks one stack of the funnel's item");
+                    // Re-read the same funnel after changing only the stack limit, then restore the pack default.
+                    for (int limit : new int[] {64, 16}) {
+                        ItemStack sized = iron.copy();
+                        sized.set(DataComponents.MAX_STACK_SIZE, limit);
+                        checkRequest(h, level, requester, filter, sized, limit);
+                    }
+                    DepotEnd to = checkRequest(h, level, requester, filter, iron, iron.getMaxStackSize());
                     to.expect(new ItemStack(Items.IRON_INGOT), 4);
                     h.assertTrue(to.expected(0) == 4, "deliveries on the way are counted");
                     to.automationItems().insertItem(0, new ItemStack(Items.IRON_INGOT, 2), false);
@@ -77,6 +82,16 @@ public final class DepotEndsGameTest {
                     h.assertTrue(from.isRemoved() && DepotEnds.at(level, provider) == null, "a broken depot leaves the network");
                 })
                 .thenSucceed();
+    }
+
+    private static DepotEnd checkRequest(GameTestHelper h, ServerLevel level, BlockPos pos,
+                                         FilteringBehaviour filter, ItemStack iron, int limit) {
+        h.assertTrue(filter.setFilter(iron), "the funnel accepts an iron filter with stack limit " + limit);
+        DepotEnd to = DepotEnds.at(level, pos);
+        h.assertTrue(to != null && to.role() == LogisticRole.REQUESTER, "a depot with a filtered funnel taking from it requests");
+        h.assertTrue(ItemStack.isSameItemSameComponents(to.request(0), iron), "the request keeps the funnel's item and components");
+        h.assertTrue(to.requestCount(0) == limit, "expected one stack of " + limit + ", got " + to.requestCount(0));
+        return to;
     }
 
     // By registry id, not AllBlocks: its entries are Registrate's BlockEntry, which exile-compat does not compile against.

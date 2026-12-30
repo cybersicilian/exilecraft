@@ -142,6 +142,9 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
         public final long taken;
         public BlockPos place;
         @Nullable public UUID quarry;
+        // Zero on legacy or independent hunts. Only the accepting reeve can bind a writ.
+        int writ;
+        boolean marked(UUID actual) { return actual!=null && actual.equals(quarry); }
 
         Standing(ResourceLocation hunt, UUID hunter, UUID town, String dimension, BlockPos place, long taken) {
             this.hunt = hunt;
@@ -184,6 +187,7 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
                 t.putLong("place", s.place.asLong());
                 t.putLong("taken", s.taken);
                 if (s.quarry != null) t.putUUID("quarry", s.quarry);
+                if(s.writ>0) t.putInt("writ",s.writ);
                 list.add(t);
             }
             tag.put("standing", list);
@@ -205,6 +209,7 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
                 Standing s = new Standing(hunt, t.getUUID("hunter"), t.getUUID("town"), t.getString("dimension"),
                         BlockPos.of(t.getLong("place")), t.getLong("taken"));
                 if (t.hasUUID("quarry")) s.quarry = t.getUUID("quarry");
+                s.writ=t.getInt("writ");
                 b.standing.put(s.key(), s);
             }
             CompoundTag p = tag.getCompound("paid");
@@ -250,7 +255,7 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
     // ---- The board -------------------------------------------------------------------------------------------
 
     /** The board's hunt cards for {@code player}: every hunt their act has opened that they are not resting from. */
-    static List<Poster> posters(ServerLevel level, ServerPlayer player) {
+    static List<Poster> posters(ServerLevel level, SettlementData.Town town, ServerPlayer player) {
         Book book = Book.get(level.getServer());
         UUID me = Characters.id(player);
         long today = Towns.day(level.getServer());
@@ -262,8 +267,11 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
             String key = Standing.key(me, e.getKey());
             boolean taken = book.standing.containsKey(key);
             if (!taken && resting(book, key, today)) continue;
-            out.add(new Poster(PREFIX + e.getKey(), Poster.Kind.WANTED, name(h),
-                    Component.translatable("exile_legends.poster.great_hunt", name(h)), Component.empty(),
+            var card=taken?null:SettlementData.huntCard(town,me,today,h.act());
+            var body=Component.translatable("exile_legends.poster.great_hunt",name(h));
+            if(card!=null) body=Component.literal(card.quote());
+            out.add(new Poster(PREFIX + e.getKey() + (card==null?"":card.stamp()), Poster.Kind.WANTED, name(h),
+                    body, card==null?Component.empty():Component.literal("Act "+card.act()+" · Writ"),
                     NoticeBoard.hint(taken, false), icon(h), ItemStack.EMPTY, h.species().toString(), 0, h.purse(), stars(h),
                     taken, false));
         }
@@ -282,7 +290,9 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
 
     /** Taking a hunt marks the quarry in its own dimension until the hunt ends. */
     static void pick(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, String cardId) {
-        ResourceLocation id = ResourceLocation.tryParse(cardId.substring(PREFIX.length()));
+        // A resource name cannot contain ~. The server recomputes all terms.
+        String keyAndStamp=cardId.substring(PREFIX.length());
+        ResourceLocation id = ResourceLocation.tryParse(keyAndStamp.split("~",2)[0]);
         Hunt h = id == null ? null : hunts.get(id);
         if (h == null || h.type() == null || h.act() > Acts.of(player)) return;
         MinecraftServer server = level.getServer();
@@ -293,12 +303,23 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
         Standing s = book.standing.get(key);
         if (s == null) {
             if (resting(book, key, today)) return;
+            var card=SettlementData.huntCard(town,me,today,h.act());
+            if(!cardId.equals(PREFIX+id+(card==null?"":card.stamp()))) {
+                player.displayClientMessage(Component.literal("Hunt terms changed. Read the card again."),true);
+                return;
+            }
             Optional<Standing> made = take(server, level, town, id, h, me, today);
             if (made.isEmpty()) {
                 Cue.no(player, pos, Why.PLACE);
                 return;
             }
             s = made.get();
+            if(card!=null) {
+                s.writ=SettlementData.get(server).attachHunt(s.town,me,today,h.act());
+                if(s.writ!=card.serial()) return;
+            }
+            if(s.writ>0) player.displayClientMessage(Component.literal("Great Hunt #"+s.writ+
+                (h.act()<4?" · Act below IV. The nuisance schedule pays half.":" · Land the final blow for full pay.")),false);
             book.standing.put(key, s);
             book.setDirty();
             Cue.took(level, pos);
@@ -419,7 +440,29 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
     static void onDeath(LivingDeathEvent e) {
         LivingEntity dead = e.getEntity();
         if (dead.level() instanceof ServerLevel level && dead.getPersistentData().contains(MARK)) {
-            fell(level.getServer(), dead.getPersistentData().getString(MARK));
+            var key=dead.getPersistentData().getString(MARK);
+            var s=Book.get(level.getServer()).standing.get(key);
+            if(s!=null && s.writ==0 && s.marked(dead.getUUID())) fell(level.getServer(),key);
+        }
+    }
+
+    /** A bonded hunt needs the actual death, after any revival or cancelled death.
+     * The loot event still proves death if another listener suppresses the drops. */
+    static void bondedKill(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
+        var dead=event.getEntity();
+        if(!(dead.level() instanceof ServerLevel level) || !dead.getPersistentData().contains(MARK)) return;
+        var server=level.getServer();
+        String key=dead.getPersistentData().getString(MARK);
+        var s=Book.get(server).standing.get(key);
+        if(s==null || s.writ<=0 || !s.marked(dead.getUUID())) return;
+        long today=Towns.day(server);
+        boolean struck=event.getSource().getEntity() instanceof ServerPlayer player &&
+            Characters.created(player) && s.hunter.equals(Characters.id(player));
+        if(fell(server,key) && today<=s.taken+HUNT_DAYS &&
+                SettlementData.get(server).witnessedHunt(s.town,s.hunter,s.writ,s.taken,today,struck)) {
+            var hunter=Characters.awake(server,s.hunter);
+            if(hunter!=null) hunter.displayClientMessage(Component.literal(
+                "Writ #"+s.writ+" · Proof ready. File at the issuing town in Portfolio → Positions."),false);
         }
     }
 

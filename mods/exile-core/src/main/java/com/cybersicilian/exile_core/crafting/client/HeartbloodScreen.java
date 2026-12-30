@@ -58,6 +58,10 @@ final class HeartbloodScreen extends Screen {
         Minecraft mc=Minecraft.getInstance();
         if (p.open()) mc.setScreen(new HeartbloodScreen(p));
         else if (mc.screen instanceof HeartbloodScreen s && s.panel.pos().equals(p.pos())) {
+            if (s.watching() && p.state()==State.DONE) {
+                s.onClose();
+                return;
+            }
             boolean follow=p.matched()!=s.panel.matched() || p.state()==State.CHANNEL;
             s.panel=p;
             if (follow) s.follow();
@@ -72,6 +76,7 @@ final class HeartbloodScreen extends Screen {
     }
 
     private boolean channel() { return panel.state()==State.CHANNEL; }
+    private boolean watching() { return channel() && panel.matched()==Action.TEMPEST; }
     private Spell spell() { return panel.rites().get(selected); }
     private boolean locked(Spell s) { return panel.state()==State.BUILD || s.tier()>panel.tier() || s.school().openAct()>panel.act() || s.action().star() && !panel.charged(); }
     private boolean bound(Spell s) {
@@ -94,7 +99,7 @@ final class HeartbloodScreen extends Screen {
         y=(height-H)/2;
         for(int i=0;i<tiers.length;i++) tiers[i]=addRenderableWidget(new Control(x+29+20*i,y+41,20,15,10+i,i==5 ? label("star.tab") : label("tier",ROMAN[i+1])));
         for(int i=0;i<rows.length;i++) rows[i]=addRenderableWidget(new Control(x+30,y+58,119,22,20+i,Component.empty()));
-        addRenderableWidget(new Control(x+29,y+176,34,16,1,label("blood")));
+        addRenderableWidget(new Control(x+26,y+176,35,16,1,label("blood")));
         addRenderableWidget(new Control(x+63,y+176,39,16,2,label("layers")));
         addRenderableWidget(new Control(x+102,y+176,46,16,3,label("fittings")));
         tiers[5].setTooltip(Tooltip.create(label("star.help")));
@@ -117,6 +122,17 @@ final class HeartbloodScreen extends Screen {
             row.setMessage(label(s.action().key()));
             row.setTooltip(Tooltip.create(label("inspect",row.getMessage(),ROMAN[s.tier()],s.school().openAct())));
         }
+        // Leave the world visible through the cast. Move the actual button so
+        // its mouse target, keyboard focus, tooltip and narration travel with it.
+        boolean watch=watching();
+        for (var child : children()) if (child instanceof Control control && control!=cast && control.id<20)
+            control.visible=!watch;
+        if (watch) {
+            page=0;
+            for (var row : rows) row.visible=false;
+            if (getFocused()!=null && getFocused()!=cast) setFocused(cast);
+        }
+        cast.setPosition(watch ? width/2+12 : x+181,watch ? height-55 : y+177);
         cast.visible=page==0;
         cast.active=channel() || panel.state()==State.READY && spell().action()==panel.matched();
         cast.setMessage(status());
@@ -166,11 +182,25 @@ final class HeartbloodScreen extends Screen {
     }
 
     @Override public void renderBackground(GuiGraphics g,int mx,int my,float pt) {
-        g.fill(0,0,width,height,0x8304040D);
+        if (!watching()) g.fill(0,0,width,height,0x8304040D);
     }
 
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
         hint=null;
+        if (watching()) {
+            Spell rite=spell();
+            int l=width/2-115, top=height-55;
+            float elapsed=Math.min(rite.ticks(),panel.elapsed()+Math.min(5,time+pt-received));
+            float part=elapsed/rite.ticks();
+            int tint=ink(rite.action());
+            g.fill(l-4,top-4,l+234,top+20,0xE3100E1C);
+            emblem(g,l+8,top+8,16,rite.action());
+            text(g,label(rite.action().key()),l+20,top+1,Dusk.GILT_HI,58);
+            text(g,label("ratio",(int)(part*rite.cost()),rite.cost()),l+79,top+1,tint,42);
+            DuskArt.bar(g,l+20,top+12,98,2,part,tint,false);
+            super.render(g,mx,my,pt);
+            return;
+        }
         book(g,x,y);
         center(g,title,x+88,y+27,RED);
         g.fill(x+40,y+172,x+136,y+173,0x70622D1C);
@@ -218,7 +248,7 @@ final class HeartbloodScreen extends Screen {
                 int l=cx+(int)Math.round(19*dx), top=y+65-(int)Math.round(19*(dy-1.16)-4*dz);
                 g.fill(l-1,top-1,l+1,top+1,opaque(accent));
             });
-        } else emblem(g,cx,y+65,54,s.action());
+        } else emblem(g,cx,y+65,48,s.action());
         center(g,detail(s),cx,y+98,Dusk.TEXT);
         Component line=s.action().ward() ? label("ward") : s.action().weather() ? label(panel.localSky() ? "local" : "world") :
                 s.action()==Action.SOUL_STITCH ? soulName() : s.count()>0 ? new ItemStack(s.offering()).getHoverName() :
@@ -242,7 +272,9 @@ final class HeartbloodScreen extends Screen {
             var need=new ItemStack(s.pattern().get(i));
             var actual=tray.item(i/3,i%3);
             boolean fit=actual.is(need.getItem()) && actual.getCount()==1;
-            g.fill(l,top,l+18,top+18,0xAF090A12);
+            g.fill(l,top,l+18,top+18,0xff080915);
+            g.fill(l+1,top+1,l+18,top+18,0xff534254);
+            g.fill(l+1,top+1,l+17,top+17,0xff100e1c);
             int mark=fit ? Dusk.GILT : actual.isEmpty() ? 0x60544C : ROSE;
             for(int corner=0;corner<4;corner++) {
                 int dx=corner%2==0 ? l : l+17,dy=corner<2 ? top : top+17;
@@ -257,11 +289,11 @@ final class HeartbloodScreen extends Screen {
         for(int i=0;i<4;i++) {
             int l=cx+(i%2==0 ? -46 : 46),top=y+129+i/2*19;
             boolean full=(panel.cups() & 1<<i)!=0;
-            cup(g,l,top,full,t);
+            cup(g,l,top,1,full,t);
             if(inside(mx,my,l-7,top-7,15,15)) hint=label(full ? "draw" : "pour");
         }
         int top=y+164;
-        emblem(g,cx-46,top+3,14,Action.NONE);
+        emblem(g,cx-46,top+3,16,Action.NONE);
         text(g,label("count",s.blood()),cx-37,top,Integer.bitCount(panel.cups())<s.blood() ? ROSE : Dusk.TEXT,20);
         if(inside(mx,my,cx-55,top-4,32,16)) hint=label("cost",Integer.bitCount(panel.cups()),s.blood());
         if(s.count()>0) {
@@ -277,8 +309,8 @@ final class HeartbloodScreen extends Screen {
     private void blood(GuiGraphics g,float t) {
         int cx=x+232;
         center(g,label("stored",Integer.bitCount(panel.cups())),cx,y+26,Dusk.GILT_HI);
-        emblem(g,cx,y+63,48,Action.NONE);
-        for(int i=0;i<4;i++) cup(g,cx-30+i*20,y+97,(panel.cups()&1<<i)!=0,t);
+        cup(g,cx,y+63,3,panel.cups()!=0,t);
+        for(int i=0;i<4;i++) cup(g,cx-30+i*20,y+97,1,(panel.cups()&1<<i)!=0,t);
         center(g,label("basin"),cx,y+111,Dusk.GILT_HI);
         center(g,label("feed"),cx,y+123,Dusk.TEXT);
         center(g,label("hunt"),cx,y+134,Dusk.TEXT);
@@ -380,7 +412,7 @@ final class HeartbloodScreen extends Screen {
                 boolean chosen=id-20==selected && page==0;
                 if(chosen) ribbon(g,l,top+1,width,height-2,lit);
                 else if(lit) g.fill(l,top+1,l+width,top+height-1,0x307D3017);
-                emblem(g,l+12,top+height/2,height-3,s.action());
+                emblem(g,l+12,top+height/2,16,s.action());
                 text(g,getMessage(),l+26,top+height/2-4,chosen ? Dusk.GILT_HI : locked(s) ? FADED : INK,80);
                 int x0=l+109,yy=top+height/2,color=opaque(chosen ? Dusk.GILT_HI : RED);
                 if(locked(s)) {

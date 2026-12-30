@@ -39,11 +39,7 @@ public final class DuskSlots {
     /** Keep the stack intact for modifier layers, rarity pips, durability, charge and custom counts. */
     public static void stack(GuiGraphics g, Font font, int x, int y, ItemStack stack, boolean selected, boolean lit) {
         well(g, x, y, false);
-        if (!stack.isEmpty()) {
-            ItemRank.glow(g, stack, x, y);
-            g.renderItem(stack, x, y);
-            g.renderItemDecorations(font, stack, x, y);
-        }
+        contents(g, font, x, y, stack);
         if (lit || selected) DuskArt.box(g, x - 1, y - 1, PITCH, PITCH, DuskArt.opaque(lit ? Dusk.GILT_HI : Dusk.GILT));
         if (selected) {
             int ink = DuskArt.opaque(Dusk.GILT_HI);
@@ -51,5 +47,19 @@ public final class DuskSlots {
             g.fill(x + 6, y, x + 10, y + 1, ink);
             g.fill(x + 7, y + 1, x + 9, y + 2, ink);
         }
+    }
+
+    /** Also used in shaped wells with their own rims. Keep the original native stack for every layer. */
+    public static void contents(GuiGraphics g, Font font, int x, int y, ItemStack stack) {
+        contents(g, font, x, y, stack, null);
+    }
+
+    /** A buffer with its own capacity reading can suppress the native count without changing its stack. */
+    public static void contents(GuiGraphics g, Font font, int x, int y, ItemStack stack, @javax.annotation.Nullable String count) {
+        if (stack.isEmpty()) return;
+        ItemRank.glow(g, stack, x, y);
+        g.renderItem(stack, x, y);
+        if (count == null) g.renderItemDecorations(font, stack, x, y);
+        else g.renderItemDecorations(font, stack, x, y, count);
     }
 }

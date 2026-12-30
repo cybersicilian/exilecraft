@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.skills.Teaching;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -498,6 +499,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             RecipeHolder<CraftingRecipe> h = m.holder();
             RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());   // a skill's recipe (grafting): its level, its XP
             if (rule != null && !rule.allows(player)) {
+                Teaching.failed(player,rule.skill(),rule.level(),"level");
+                Teaching.finish(player);
                 if (made == 0) RecipeSkills.refuse(player, worldPosition, rule);
                 break;
             }
@@ -512,6 +515,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                     || TierWork.botches(player, this, m.fit() != null ? m.fit().rank() : TierWork.rank(this, h.value()),
                             level.random.nextDouble());
             if (reaching) {
+                Teaching.failed(player, rule != null ? rule.skill() : station.skill(),
+                        rule != null ? rule.level() : 0, rule != null ? "level" : "tier");
+                Teaching.finish(player);
+                // Stop this batch. Retrying immediately would turn a saved set into unlimited rolls or XP.
+                if (Teaching.patient(player)) break;
                 // reaching above your skill (ReachRules): the set is spent, the lesson is kept
                 int spentSet = spend(layout, h, back -> give(player, back), true).used();
                 com.cybersicilian.exile.rules.Skill learns = rule != null ? rule.skill() : station.skill();
@@ -526,12 +534,14 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (m.fit() != null && TrayWork.upgrades(this, m.fit(), out)) {
                 // the next tier's station, made on this one: it becomes it where it stands
                 last = null;
+                Teaching.finish(player);
                 TrayWork.upgrade(this);
                 return;
             }
             if (made == 0 && !kind.tray()) StumpWork.beat(com.cybersicilian.exile_core.work.Worker.of(player), kind);   // the body's beat (#2884)
             int used = spent.used();
             List<ItemStack> consumed = spent.consumed();
+            com.cybersicilian.exile_core.lumber.Joinery.finish(out, consumed);
             out.onCraftedBy(level, player, out.getCount());
             // a Cooking station (the prep table) makes dishes: stamped with batch day and grade, trained as Cooking
             boolean dish = station.skill() == com.cybersicilian.exile.rules.Skill.COOKING
@@ -544,15 +554,21 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                     : com.cybersicilian.exile_core.storage.StorageGrade.made(TierWork.grade(player, this),   // rougher below its recipe's level
                             ExileXp.of(player).level(rule.skill()), rule.level()));
             String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece
-            if (saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
+            if (!com.cybersicilian.exile_core.skills.HatTricks.spare(player,out,consumed)
+                    && saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
             // the stump is a crafting grid too: hints and progression hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = rule != null && rule.xp() > 0 ? rule.xp() : used * station.xpPerIngredient();
             com.cybersicilian.exile.rules.Skill trains = rule != null ? rule.skill() : station.skill();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
+            com.cybersicilian.exile_core.skills.Overachiever.made(player,out,
+                    dish ? com.cybersicilian.exile.rules.Skill.COOKING : trains);
+            com.cybersicilian.exile_core.skills.TextileWork.sew(player,out,consumed);
+            com.cybersicilian.exile_core.skills.Workshop.crafted(player, out);
             if (shown.isEmpty()) shown = out.copy();
             give(player, TierWork.extra(player, this, out, level.random.nextDouble()));   // finer work wastes less
             give(player, out);
+            Teaching.finish(player);
             if (dish) { /* Cooking.dishCooked trained it */ }
             else if (n == 0) ExileXp.awardFirst(player, trains, xp, key);
             else ExileXp.award(player, trains, xp);

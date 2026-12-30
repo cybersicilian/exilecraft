@@ -1,0 +1,21 @@
+{
+  "windows": {"upper": ["meter.tank", "meter.pressure", "gauge.0"], "lower": ["control.redstone", "meter.flow", "gauge.1"], "tabs": ["work", "input", "wash", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:gas_wash_plant"],
+  "signatures": ["wheel"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3300,
+  "speed": 1,
+  "controls": [{"ref": "run", "shape": "knife_switch", "material": "iron", "ms": 355, "resistance": 0.76}, {"ref": "redstone", "shape": "mode_bank", "material": "ceramic"}, "*"],
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "wheel", "box": [38, 9, 83, 83], "motion": "turn", "angle": 360},
+    {"art": "vial", "box": [16, 23, 25, 70]},
+    {"art": "reagent", "box": [22, 53, 12, 27], "when": "loaded"},
+    {"art": "vial", "box": [120, 23, 25, 70]},
+    {"art": "reagent", "box": [126, 53, 12, 27], "when": "loaded"},
+    {"art": "fleck", "box": [63, 46, 31, 39], "motion": "fall"}
+  ]
+}

@@ -20,6 +20,17 @@ public final class FormState implements INBTSerializable<CompoundTag> {
     final Set<String> afflicted = new LinkedHashSet<>();
     final Set<String> held = new LinkedHashSet<>();
     long lastFed;
+    int trainingTicks;
+
+    void fed(long time) {
+        lastFed = time;
+        trainingTicks = 0;
+    }
+
+    // Training saves one tenth of a thirst tick. Feeding cooldowns and witnesses use the actual time.
+    boolean thirsty(long now, long duration) {
+        return (now - lastFed) * 10L - trainingTicks > duration * 10L;
+    }
     long lastTurnNight = -1;
     long calledNight = -1;
     String phylacteryDim = "";
@@ -31,6 +42,7 @@ public final class FormState implements INBTSerializable<CompoundTag> {
         tag.put("afflicted", list(afflicted));
         tag.put("held", list(held));
         tag.putLong("last_fed", lastFed);
+        if (trainingTicks > 0) tag.putInt("thirst_training", trainingTicks);
         tag.putLong("last_turn_night", lastTurnNight);
         tag.putLong("called_night", calledNight);
         tag.putString("phylactery_dim", phylacteryDim);
@@ -43,6 +55,7 @@ public final class FormState implements INBTSerializable<CompoundTag> {
         read(tag.getList("afflicted", Tag.TAG_STRING), afflicted);
         read(tag.getList("held", Tag.TAG_STRING), held);
         lastFed = tag.getLong("last_fed");
+        trainingTicks = Math.max(0, tag.getInt("thirst_training"));
         lastTurnNight = tag.contains("last_turn_night") ? tag.getLong("last_turn_night") : -1;
         calledNight = tag.contains("called_night") ? tag.getLong("called_night") : -1;
         phylacteryDim = tag.getString("phylactery_dim");

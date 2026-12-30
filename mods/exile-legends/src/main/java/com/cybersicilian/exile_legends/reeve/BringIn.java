@@ -45,7 +45,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 final class BringIn {
     /** Persistent data on a bound leader: its hunter's player id. */
-    static final String BOUND = "exile_legends_bound";
+    static final String BOUND = com.cybersicilian.exile_core.crime.Bounty.BOUND;
     private static final int LOOK_TICKS = 20;
     /** Leaders bound now, by leader id (not saved; a bound leader loading again is found by its mark). */
     private static final Set<UUID> BOUND_NOW = new HashSet<>();
@@ -144,6 +144,13 @@ final class BringIn {
             }
             ServerPlayer hunter = server.getPlayerList().getPlayer(foe.getPersistentData().getUUID(BOUND));
             boolean held = BountyRules.held(hunter != null && hunter.level() == level, hunter != null && foe.getLeashHolder() == hunter);
+            if (!held && LairAsks.stands(l) && com.cybersicilian.exile_core.crime.Bounty.cuffed(foe)) {
+                // A parted rope, unloaded escort or logout leaves a cuffed captive in place.
+                foe.getNavigation().stop();
+                if (hunter == null || hunter.level() != level || !hunter.isAlive() || hunter.distanceToSqr(foe) > 36) continue;
+                foe.setLeashedTo(hunter, true);
+                held = foe.getLeashHolder() == hunter;
+            }
             if (!held || !LairAsks.stands(l)) {
                 loose(foe, id);
                 continue;

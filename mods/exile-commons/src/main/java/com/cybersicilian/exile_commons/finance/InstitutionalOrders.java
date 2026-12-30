@@ -24,7 +24,7 @@ final class InstitutionalOrders {
         this.leanCrop=leanCrop;
         this.b=b;
         this.conditions=conditions;
-        actors=b.firms.values().stream().filter(f->!f.failed && (f.director.startsWith("n") || f.id==1)).toList();
+        actors=b.firms.values().stream().filter(f->!f.failed && (CorporateControl.resident(b,f) || f.id==1)).toList();
     }
     static String input(Trade trade) {
         return switch(trade) {
@@ -36,10 +36,10 @@ final class InstitutionalOrders {
         };
     }
     private boolean independent(Firm f,String key) {
-        if(f.key().equals(key) || f.director.equals(key)) return false;
+        if(f.key().equals(key) || CorporateControl.officer(b,f).equals(Banking.control(b,key))) return false;
         if(!key.startsWith("f")) return true;
         var other=b.firms.get(Integer.parseInt(key.substring(1)));
-        return other!=null && !other.failed && !f.director.equals(other.director);
+        return other!=null && !other.failed;
     }
     private boolean has(Firm f,Kind kind) {
         for(var d:b.deals.values()) if(d.kind()==kind && (f.key().equals(d.writer()) || f.key().equals(d.holder()))) return true;
@@ -60,7 +60,9 @@ final class InstitutionalOrders {
     private void originate(Firm f) {
         String who=f.key();
         long cash=limit(f);
-        if(f.missed>0) return;
+        if(f.missed>0 || Salvage.commission(b,f,lots)) return;
+        b.ground.consider(b,f);
+        cash=limit(f);
         if(isBank(b,who) && !b.perils.unrest(b.day) && cash>=20 && !has(f,Kind.CREDIT)) {
             for(Firm trader:b.firms.values()) if(trader.kind==Trade.TRADER && independent(f,trader.key()) &&
                     conditions.roads()>0 && b.cash(trader.key())>6) {
@@ -127,13 +129,17 @@ final class InstitutionalOrders {
         }
         if(input(f.kind).isEmpty() || f.lastRun<0 || cash>=spot(input(f.kind))+4 || due(b,who)>0 ||
             b.deals.values().stream().anyMatch(d->d.writer().equals(who)&&d.debt())) return;
+        if(b.ground.borrow(b,f)) return;
         for(var other:b.firms.values()) {
             String a="c"+other.id;
             if(other.failed || !independent(f,other.key()) || b.get(who,a)==0) continue;
             Order bid=b.best(a,true,who);
             if(bid==null || bid.price()<6) continue;
             Kind k=other.kind==Trade.SHOP || other.kind==Trade.FACTORY?Kind.MORTGAGE:Kind.LOAN;
-            offer(b,who,k,a,1,min(10,bid.price()/3),1,6);
+            // Borrow against predictable receipts only when a missed daily payment is affordable.
+            long amount=min(10,bid.price()/3);
+            boolean daily=f.earnings()-f.paid>=amount && f.missed==0 && f.lastRun>=b.day-1;
+            offer(b,who,k,a,1,amount,1,6,daily);
             return;
         }
         String own="c"+f.id;
@@ -151,7 +157,7 @@ final class InstitutionalOrders {
         String who=f.key();
         for(Deal d:List.copyOf(b.deals.values())) {
             if(d.live() || b.counters.containsKey(d.id()) || d.end()<=b.day || !independent(f,d.writer()) ||
-                    !b.invited.getOrDefault(d.id(),who).equals(who) || d.units()!=1 ||
+                    !b.invited.getOrDefault(d.id(),who).equals(who) || (d.units()!=1 && d.kind()!=Kind.SHORT) ||
                     b.deals.values().stream().anyMatch(l->l.kind()==d.kind() && who.equals(l.holder()))) continue;
             long funds=limit(f), value=d.face(), cost=addExact(value,d.fee());
             if(d.kind()==Kind.FORWARD && who.equals(b.invited.get(d.id())) && needsInput(f,d.asset()) &&
@@ -165,7 +171,7 @@ final class InstitutionalOrders {
             switch(d.kind()) {
                 case FUTURE,FORWARD -> {
                     if(!input(f.kind).equals(a) || b.get(who,a)>0 || spot(a)==0 || funds<cost+3 ||
-                        b.get(TOWN,a)>f.scale && !conditions.storm() && !(leanCrop && a.equals("produce")) ||
+                        b.get(TOWN,a)>f.scale && !conditions.storm() && !(leanCrop && a.equals("produce")) && !b.perils.atRisk(b.day,a) ||
                         cost>spot(a)+1) continue;
                 }
                 case SWAP -> {
@@ -185,11 +191,10 @@ final class InstitutionalOrders {
                     if(d.kind()==Kind.CALL && (bid==null || bid.price()<=cost || issuer.earnings()<=0)) continue;
                     if(d.kind()==Kind.PUT && (b.get(who,a)==0 || b.danger<45 || bid!=null && bid.price()+d.fee()>=value)) continue;
                     if(d.kind()==Kind.SHORT) {
-                        if(f.kind!=Trade.BROKER || bid==null || bid.price()<value || issuer.earnings()>=0 ||
+                        if(f.kind!=Trade.BROKER || bid==null || bid.units()<d.units() || bid.price()<d.price() || issuer.earnings()>=0 ||
                            funds<cost*3 || b.orders.size()>=490 || b.best(a,true,"")!=bid) continue;
-                        take(b,who,d);
-                        b.order(who,a,false,1,bid.price());
-                        return;
+                        if(ShortCover.open(b,d,who)) return;
+                        continue;
                     }
                 }
                 case CONVERTIBLE -> {
@@ -221,7 +226,7 @@ final class InstitutionalOrders {
                     command(b,who,new String[]{"agree",""+d.id()});
                 continue;
             }
-            if(d.secured() && d.live() && d.writer().equals(who) && d.end()>b.day) {
+            if(d.secured() && !d.daily() && d.live() && d.writer().equals(who) && d.end()>b.day) {
                 String id=""+d.id();
                 // Only uncommitted earnings. A struggling workshop needs its working capital.
                 long excess=min(b.free(f),max(0,f.earnings()-f.paid));
@@ -236,6 +241,13 @@ final class InstitutionalOrders {
             }
             if(!d.holder().equals(who) || d.end()<=b.day || !independent(f,d.writer())) continue;
             String a=d.asset(),id=""+d.id();
+            if(d.kind()==Kind.SHORT) {
+                if(b.get(who,a)>=d.units()) {
+                    command(b,who,new String[]{"return",id});
+                    continue;
+                }
+                if((b.calls.containsKey(d.id()) || d.end()==b.day+1) && ShortCover.execute(b,d)) continue;
+            }
             if(d.kind()==Kind.SHORT || d.kind()==Kind.FUTURE) {
                 long need=margin(b,d);
                 if(need>0 && need<=min(1_000_000L,limit(f))) command(b,who,new String[]{"margin",id,""+need});
@@ -251,16 +263,6 @@ final class InstitutionalOrders {
                     } else if(bid==null || bid.units()<d.units() || bid.price()*d.units()<=d.face()+d.fee() ||
                             d.kind()==Kind.CALL && limit(f)<d.face()) continue;
                     command(b,who,new String[]{"exercise",id});
-                }
-                case SHORT -> {
-                    if(b.get(who,a)<d.units() && d.end()==b.day+1 && b.orders.size()<490) {
-                        var ask=b.best(a,false,"");
-                        if(ask!=null && independent(f,ask.who()) && ask.units()>=d.units() &&
-                            ask.price()*d.units()<=limit(f) && !f.key().equals("f"+a.substring(1)) &&
-                            !b.firms.get(Integer.parseInt(a.substring(1))).failed)
-                            b.order(who,a,true,d.units(),ask.price());
-                    }
-                    if(b.get(who,a)>=d.units()) command(b,who,new String[]{"return",id});
                 }
                 case CREDIT -> {
                     if(f.kind!=Trade.TRADER || conditions.roads()==0) continue;

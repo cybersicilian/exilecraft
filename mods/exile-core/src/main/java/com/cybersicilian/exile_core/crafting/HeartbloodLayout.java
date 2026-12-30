@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Spell;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -132,6 +133,17 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
         return it;
     }
 
+    // Resolve once, before matching or quoting a price. A missing integration can never
+    // make a second, cheaper recipe available alongside the pack recipe.
+    private static Item ingredient(JsonElement value) {
+        if (value.isJsonPrimitive()) return item(value.getAsString());
+        var choice = value.getAsJsonObject();
+        var fallback = item(choice.get("fallback").getAsString());
+        var id = ResourceLocation.parse(choice.get("item").getAsString());
+        return BuiltInRegistries.ITEM.getOptional(id)
+                .filter(it -> it != net.minecraft.world.item.Items.AIR).orElse(fallback);
+    }
+
     private static Block block(JsonObject layer, String key) {
         Block b = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(layer.get(key).getAsString())).orElseThrow();
         if (b == Blocks.AIR) throw new IllegalArgumentException(key);
@@ -146,7 +158,7 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
         for (var row : o.getAsJsonArray("pattern")) {
             var line = row.getAsString();
             if (line.length() != 3) throw new IllegalArgumentException(name);
-            for (char c : line.toCharArray()) wells.add(item(keys.get(String.valueOf(c)).getAsString()));
+            for (char c : line.toCharArray()) wells.add(ingredient(keys.get(String.valueOf(c))));
         }
         var base = new RitualRules.Power(o.get("seconds").getAsInt(), o.get("radius").getAsInt(),
                 o.get("resonance").getAsInt(), o.get("ticks").getAsInt());
@@ -157,7 +169,7 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
         if (field != (base.radius()>0)) throw new IllegalArgumentException(name);
         var result = new Focus(action, School.byId(o.get("school").getAsString()).orElseThrow(), pattern,
                 o.get("tier").getAsInt(), o.get("blood").getAsInt(),
-                o.has("offering") ? item(o.get("offering").getAsString()) : net.minecraft.world.item.Items.AIR,
+                o.has("offering") ? ingredient(o.get("offering")) : net.minecraft.world.item.Items.AIR,
                 o.has("count") ? o.get("count").getAsInt() : 0);
         result.spell(5);
         return result;

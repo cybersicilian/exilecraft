@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:foils/silver",
+      "required": false
+    },
+    {
+      "id": "#c:foils/copper",
+      "required": false
+    },
+    {
+      "id": "#c:foils/tin",
+      "required": false
+    },
+    {
+      "id": "#c:foils/gold",
+      "required": false
+    },
+    {
+      "id": "#c:foils/iron",
+      "required": false
+    },
+    {
+      "id": "#c:foils/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:foils/brass",
+      "required": false
+    },
+    {
+      "id": "#c:foils/steel",
+      "required": false
+    },
+    {
+      "id": "#c:foils/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:foils/lead",
+      "required": false
+    },
+    {
+      "id": "#c:foils/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:foils/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:foils/electrum",
+      "required": false
+    },
+    {
+      "id": "#c:foils/aluminum",
+      "required": false
+    }
+  ]
+}

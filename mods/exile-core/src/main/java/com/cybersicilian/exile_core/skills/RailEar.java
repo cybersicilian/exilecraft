@@ -51,10 +51,12 @@ final class RailEar {
         return false;
     }
 
-    private static RailShape shape(PerkAction c, BlockPos pos) {
-        if (!c.l.hasChunkAt(pos)) return null;
-        var state = c.l.getBlockState(pos);
-        return state.getBlock() instanceof BaseRailBlock rail ? rail.getRailDirection(state, c.l, pos, null) : null;
+    private static RailShape shape(PerkAction c, BlockPos pos) { return shape(c.l,pos,null); }
+
+    static RailShape shape(net.minecraft.server.level.ServerLevel level, BlockPos pos, AbstractMinecart cart) {
+        if (!level.hasChunkAt(pos)) return null;
+        var state = level.getBlockState(pos);
+        return state.getBlock() instanceof BaseRailBlock rail ? rail.getRailDirection(state,level,pos,cart) : null;
     }
 
     static int height(RailShape shape, Direction d) {

@@ -44,6 +44,13 @@ public final class MakePerksWaveGameTest {
         h.setBlock(table.offset(2, 0, 0), Blocks.BOOKSHELF);
         h.setBlock(table.offset(-2, 0, 0), Blocks.BOOKSHELF);
         float power = EnchantingPerks.scanPower(h.getLevel(), h.absolutePos(table), false);
+        h.setBlock(table.offset(2, 0, 1), Blocks.CHISELED_BOOKSHELF);
+        var at = h.absolutePos(table);
+        float mirrored = EnchantingPerks.scanPower(h.getLevel(), at, false, true);
+        h.assertTrue(mirrored > power, "A chiseled shelf can borrow the adjacent shelf's power");
+        h.setBlock(table.offset(1, 0, 0), Blocks.STONE);
+        h.assertTrue(EnchantingPerks.scanPower(h.getLevel(), at, false, true) < mirrored,
+                "An obstructed path must also block the mirror");
         h.assertTrue(power >= 2.0f, "Two bookshelves should contribute at least 2.0 enchant power");
         h.succeed();
     }
@@ -134,7 +141,13 @@ public final class MakePerksWaveGameTest {
         h.assertTrue("cone".equals(ArcanaCraftPerks.cycleFocusShape(crystal)), "Second Focus Cutting cycle selects cone");
         h.assertTrue(ArcanaCraftPerks.isScroll(ArcanaCraftPerks.makeScroll()), "Arcane Scroll carries scroll marker");
         h.assertTrue(ArcanaCraftPerks.flawGrade(Blocks.AMETHYST_CLUSTER.defaultBlockState()) == 4, "Cluster reads flaw grade 4");
-        h.assertTrue(ConstructionCraftPerks.isMasterwork(ConstructionCraftPerks.makeMasterwork()), "Masterwork furniture carries marker");
+        if (net.neoforged.fml.ModList.get().isLoaded("handcrafted")) {
+            var oak = new ItemStack(Items.OAK_PLANKS,4);
+            var seat = BuilderPlans.furniture(oak,new ItemStack(Items.STICK));
+            var desk = BuilderPlans.furniture(oak,new ItemStack(Items.BOOK));
+            h.assertTrue(ConstructionCraftPerks.isMasterwork(seat) && ConstructionCraftPerks.isMasterwork(desk)
+                    && seat.getItem()!=desk.getItem(), "Parts change the actual furniture");
+        }
         h.assertTrue(ConstructionCraftPerks.isOneWayPane(ConstructionCraftPerks.makeOneWayPane(2)), "One-Way Pane carries marker");
         h.assertTrue(ConstructionCraftPerks.mouldingFor(Blocks.OAK_PLANKS.defaultBlockState()) == Blocks.OAK_STAIRS, "Oak planks carve oak stairs moulding");
 
@@ -146,10 +159,15 @@ public final class MakePerksWaveGameTest {
 
         // Super & Fight Wave 1 helpers
         ItemStack pot = new ItemStack(Items.POTION);
-        h.assertTrue(SuperAndFightWaveOnePerks.readFinePrint(pot) && SuperAndFightWaveOnePerks.isFinePrintRead(pot),
-                "Magic Fine Print stamps brew as read");
+        ItemStack before = pot.copy();
+        h.assertTrue(FinePrint.readable(pot) && ItemStack.matches(pot, before)
+                && FinePrint.readable(ArcanaCraftPerks.makeScroll()) && !FinePrint.readable(new ItemStack(Items.STICK)),
+                "Fine Print accepts magic without altering the stack");
+        h.assertTrue(FieldLab.sediment(new ItemStack(Items.COBBLESTONE)).is(Items.SAND)
+                && FieldLab.sediment(new ItemStack(Items.GRAVEL)).is(Items.CLAY_BALL)
+                && FieldLab.sediment(new ItemStack(Items.SAND)).isEmpty(), "spoil yields and no sand loop");
         h.assertTrue(SuperAndFightWaveOnePerks.isFocusTool(new ItemStack(Items.BLAZE_ROD)), "Blaze rod counts as focus tool");
-        h.assertTrue(SuperAndFightWaveOnePerks.isHeavyWeapon(new ItemStack(Items.IRON_AXE)), "Iron axe counts for Iron Grip");
+        h.assertFalse(SuperAndFightWaveOnePerks.isHeavyWeapon(new ItemStack(Items.IRON_AXE)), "Iron Grip only accepts hammers");
 
         // Fight Wave 2 helpers (100% of Fight live)
         h.assertTrue(FightWaveTwoPerks.isInstrument(new ItemStack(Items.GOAT_HORN)), "Goat horn counts as an instrument");

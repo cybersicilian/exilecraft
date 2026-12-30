@@ -46,7 +46,7 @@
           "text": "knead clay on a board to drive the air out, and it never bursts in the kiln",
           "level": 5,
           "needs": "three clay balls on a board",
-          "how": "Alt + Use · Wedge the clay into a kiln-ready blank."
+          "how": "Alt + Use · Knead a flowerpot blank. Join two wedged blanks to fire immediately."
         },
         {
           "id": "slip",
@@ -54,7 +54,7 @@
           "text": "join two unfired pots with slip into one shape",
           "level": 10,
           "needs": "an unfired flowerpot in each hand",
-          "how": "Alt + Use · Join both with slip."
+          "how": "Alt + Use · Join with slip. Let the seam dry for 30 seconds unless both pots were wedged."
         },
         {
           "id": "one_pull",
@@ -86,15 +86,15 @@
           "text": "read a pottery sherd to learn where the rest of its pot lies buried",
           "level": 65,
           "needs": "a pottery sherd",
-          "how": "Alt + Use · Read its excavation site and look for undisturbed sediment nearby."
+          "how": "Alt + Use · Find the rest of the pot. Brush the spot with this sherd in your other hand."
         },
         {
           "id": "terracotta_guard",
           "name": "Terracotta Guard",
           "text": "a life-size figure you fire stands watch and draws a raid's first blow",
           "level": 90,
-          "needs": "two fired terracotta blocks on solid ground",
-          "how": "Alt + Use · Stand a clay figure on guard. It draws the raiders’ first blow."
+          "needs": "two clay blocks on a board or a fired figure",
+          "how": "Alt + Use · Shape a guard, fire it in a kiln and stand it on solid ground to draw the first raid blow."
         }
       ]
     }

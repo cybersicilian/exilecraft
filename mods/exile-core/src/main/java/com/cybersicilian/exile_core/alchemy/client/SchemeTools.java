@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.alchemy.CauldronView;
 import com.cybersicilian.exile_core.alchemy.HandTable;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -98,7 +99,10 @@ final class SchemeTools {
         out.add(new Slot(new ItemStack(s.flask ? AlchemyRegistry.FLASK_BODY.get() : Items.GLASS_BOTTLE),
                 s.flask ? "flask" : "vial", s.ready,
                 st -> st.is(Items.GLASS_BOTTLE) || st.is(AlchemyRegistry.FLASK_BODY.get())));
-        out.add(new Slot(new ItemStack(Items.PAPER), "paper", s.ready, st -> st.is(Items.PAPER)));
+        ItemStack sheet = player.getMainHandItem();
+        if (!RoleMaterials.blankSheet(sheet)) sheet = player.getOffhandItem();
+        out.add(new Slot(RoleMaterials.blankSheet(sheet) ? sheet.copyWithCount(1) : new ItemStack(RoleMaterials.PARCHMENT.get()),
+                "paper", s.ready, RoleMaterials::blankSheet));
         return out;
     }
 

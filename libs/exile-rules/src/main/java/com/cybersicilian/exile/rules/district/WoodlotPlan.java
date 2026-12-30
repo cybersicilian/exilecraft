@@ -14,7 +14,23 @@ import java.util.Set;
  * tree. Giant trees wait for a woodcutter of trade level {@link #GIANT_LEVEL}. Nearest first.
  */
 public final class WoodlotPlan {
-    /** Fewest logs a grown tree has: a sapling's first trunk is shorter. */
+    /** One planting to finish after a cut, even if the seed drops after the cutter goes home. */
+    public record Plant(long stump, String species, boolean living) {
+        public static final int LIMIT = 128;
+        public boolean valid() { return !species.isBlank() && species.length() <= 255; }
+    }
+
+    /** Only logs already inspected on a grown tree may be resumed after its crown is gone. */
+    public record Cut(long stump, String species, List<Long> logs) {
+        public static final int MAX_LOGS = 256;
+        public Cut {
+            logs = List.copyOf(logs);
+        }
+        public boolean valid() {
+            return !species.isBlank() && species.length() <= 255 && !logs.isEmpty() && logs.size() <= MAX_LOGS;
+        }
+    }
+
     public static final int MIN_LOGS = 4;
     /** One seed tree stands for every this many trees of a species. */
     public static final int SEED_EVERY = 8;
@@ -32,6 +48,11 @@ public final class WoodlotPlan {
 
     /** The trees to fell now, nearest to (fromX, fromZ) first, for a woodcutter of trade level {@code level}. */
     public static List<Tree> fell(List<Tree> trees, int level, int fromX, int fromZ) {
+        return fell(trees, level, fromX, fromZ, Set.of());
+    }
+
+    /** Keep seed trees first. With a specific bill, leave other species alone. */
+    public static List<Tree> fell(List<Tree> trees, int level, int fromX, int fromZ, Set<String> requested) {
         Map<String, List<Tree>> bySpecies = new HashMap<>();
         for (Tree t : trees) bySpecies.computeIfAbsent(t.species(), k -> new ArrayList<>()).add(t);
         Set<Tree> seeds = new HashSet<>();
@@ -42,7 +63,7 @@ public final class WoodlotPlan {
         List<Tree> out = new ArrayList<>();
         for (Tree t : trees) {
             if (!t.grown() || seeds.contains(t) || (t.giant() && level < GIANT_LEVEL)) continue;
-            out.add(t);
+            if (requested.isEmpty() || requested.contains(t.species())) out.add(t);
         }
         out.sort(Comparator.comparingLong(t -> sq(t.x() - fromX) + sq(t.z() - fromZ)));
         return out;

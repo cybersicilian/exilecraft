@@ -1,0 +1,28 @@
+{
+  "windows": {"tabs": ["work", "input", "textile", "drive", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:power_loom"],
+  "signatures": ["heddles"],
+  "material": "brass",
+  "face": "combined",
+  "clock": "auto",
+  "period": 1250,
+  "speed": 1,
+  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "pull_cord", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "*"],
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "fabric", "box": [30, 63, 100, 35], "motion": "extend", "oy": 1, "y": -5},
+    {"art": "eyelet", "box": [28, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [37, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [46, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [55, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [64, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [73, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [82, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [91, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [100, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [109, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [118, 15, 8, 61], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "shuttle", "box": [52, 47, 56, 17], "motion": "slide", "x": 28, "y": 0},
+    {"art": "rake", "box": [23, 77, 115, 23], "motion": "lift", "y": -16}
+  ]
+}

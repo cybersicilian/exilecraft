@@ -5,6 +5,11 @@ import com.cybersicilian.exile.rules.crime.Charter;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
+import com.cybersicilian.exile_core.skills.DocumentWork;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.world.item.component.WrittenBookContent;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.Optional;
@@ -67,6 +72,51 @@ public final class ForgeryGameTest {
         } finally {
             MockPlayers.leave(p);
         }
+    }
+
+    @GameTest(template = "empty")
+    public static void inkHasToBeOnTheSheetOrInTheOtherHand(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        var town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), "Tracings");
+        ServerPlayer p = MockPlayers.join(h, "tracing");
+        try {
+            Law.addHeat(level, town.settlement.id, Characters.id(p), 5, Optional.empty());
+            var desk = h.absolutePos(AT.east());
+            h.setBlock(AT.east(), Blocks.LECTERN);
+            var original = new ItemStack(Items.WRITTEN_BOOK);
+            original.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("Log"),
+                    "Rook", 0, java.util.List.of(), true));
+            var sheet = new ItemStack(RoleMaterials.PARCHMENT.get());
+            p.setItemInHand(InteractionHand.MAIN_HAND, sheet);
+            p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            h.assertTrue(Forgery.forge(p, desk).isEmpty() && !sheet.isEmpty(), "blank parchment still needs ink");
+            var traced = DocumentWork.tracing(sheet, original);
+            p.setItemInHand(InteractionHand.MAIN_HAND, traced);
+            h.assertTrue(Forgery.forge(p, desk).isPresent() && traced.isEmpty() && original.getCount() == 1,
+                    "one tracing supplies the sheet and ink, never the author");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void oldInkIsVisibleAndHelpsAtAnInspection(GameTestHelper h) {
+        var town = java.util.UUID.randomUUID();
+        var aged = new com.cybersicilian.exile.rules.crime.ForgeryRules.Marks(false, true, false, false);
+        var plain = Forgery.paper(town, "Brink", 19, 0, false);
+        var old = Forgery.paper(town, "Brink", 19, 0, aged);
+        h.assertTrue(Forgery.chance(old, 2) > Forgery.chance(plain, 2) && faded(old) && !faded(plain)
+                && faded(Forgery.writ(19, 0, aged)), "both sorts of aged documents show their advantage");
+        h.succeed();
+    }
+
+    private static boolean faded(ItemStack paper) {
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        paper.getItem().appendHoverText(paper, net.minecraft.world.item.Item.TooltipContext.EMPTY, lines,
+                net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+        return lines.stream().anyMatch(c -> c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                && t.getKey().equals("item.exile_commons.forged_paper.aged"));
     }
 
     /**

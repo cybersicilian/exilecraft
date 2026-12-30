@@ -63,7 +63,7 @@
       "subsystems": {
         "observatory": {"name": "The Meridian Observatory and the Aether outposts", "pillar": "explore", "act": 5,
           "role": "Reworks the three dungeons and adds outposts (Act 5) and the Meridian Observatory (Acts 6-7), whose Keepers guard trial-spawner wings opened with the Hours and the Meridian Key.",
-          "leaf": "a place: its chests pay out Aether materials and coins",
+          "leaf": "a place: its chests pay out Aether materials and gem beads",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "it generates in the Aether"},
             {"from": "aether:dungeons", "via": "drop", "what": "the observatory maps in silver and gold dungeon chests"}

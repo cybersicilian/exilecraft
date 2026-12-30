@@ -43,10 +43,26 @@ final class TownTalk {
 
     /** Opens the box with a greeting: what holds it (a witness's accusation), else the specialist's own line, else a townsperson's. */
     static void greet(ServerPlayer player, TownspersonEntity e) {
+        if (e.heldFrom(player)) return;
         Optional<TownTopics.Held> held = TownTopics.held(player, e);
         if (held.isPresent()) {
             say(player, e, held.get().line());
             return;
+        }
+        var rumour=e.talkTown(player.serverLevel()).flatMap(t->com.cybersicilian.exile_commons.law.CrimePerks.rumour(
+                player.serverLevel(),t.settlement.id,com.cybersicilian.exile_core.character.Characters.id(player)));
+        if (rumour.isPresent() && !e.isGuard()) {
+            say(player,e,Component.translatableWithFallback("exile_commons.law.fear_name",
+                    "%s? People here know that name. Nobody’s saying a word.",rumour.get()));
+            return;
+        }
+        if (!e.isGuard()) {
+            var tale=e.talkTown(player.serverLevel()).flatMap(t->com.cybersicilian.exile_commons.law.LawPerks.tale(
+                    player.serverLevel(),t.settlement.id,com.cybersicilian.exile_core.character.Characters.id(player)));
+            if (tale.isPresent()) {
+                say(player,e,tale.get());
+                return;
+            }
         }
         Optional<Component> scripted = TownChatter.scriptGreeting(player.serverLevel(), e, player);
         if (scripted.isPresent()) {
@@ -122,7 +138,10 @@ final class TownTalk {
         if (e.residentId().filter(id -> !Commissions.by(id).isEmpty()).isPresent()) {
             options.add(new Talk.Option(COMMISSIONS, Component.translatable("exile_commons.talk.commissions")));
         }
-        TownErrands.option(player, e).ifPresent(options::add);   // everyday errands (#2279, #2514)
+        TownErrands.option(player, e).ifPresent(option -> {
+            if (ResidentAccounts.priority(player, e)) options.add(0, option);
+            else options.add(option);
+        });   // everyday errands (#2279, #2514)
         TownTongues.option(player, e).ifPresent(options::add);   // bilingual interpreter for the town's tongue (#2277)
         Lettings.option(player, e).ifPresent(options::add);
         RoomOffers.option(player, e).ifPresent(options::add);   // a free bedroom you stand in (docs/houses.md § Whose room)
@@ -135,6 +154,7 @@ final class TownTalk {
     }
 
     static void choose(ServerPlayer player, TownspersonEntity e, String option) {
+        if (e.heldFrom(player)) return;
         if (option.equals(Talk.CLOSE)) {
             e.listenTo(null);
             return;

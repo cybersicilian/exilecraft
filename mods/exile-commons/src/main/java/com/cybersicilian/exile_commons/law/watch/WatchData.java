@@ -14,6 +14,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.LongTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /**
@@ -44,7 +45,7 @@ public final class WatchData extends SavedData {
         public UUID keeper;
         @org.jetbrains.annotations.Nullable public UUID court;
         long servedTicks;
-        /** Doing Time's Cellmate has told this sentence's rumour; not saved (a restart may bring one more). */
+        /** Doing Time's Cellmate has told this sentence's rumour, including after a restart. */
         boolean cellmateTold;
         /** The day a Tunnel last took a wall block, or -1. */
         long tunnelDay = -1;
@@ -78,6 +79,12 @@ public final class WatchData extends SavedData {
 
         public int secondsLeft() { return WatchRules.secondsLeft(seconds, servedTicks); }
 
+        /** Recheck the active body, including while a previously opened dialogue is on screen. */
+        public boolean holds(ServerPlayer player) {
+            return player.isAlive() && dimension.equals(player.level().dimension().location().toString())
+                    && holds(player.blockPosition());
+        }
+
         /** Whether {@code pos} is in the cell, its walls and doorway included. */
         public boolean holds(BlockPos pos) {
             return pos.getX() >= min.getX() - 1 && pos.getX() <= max.getX() + 1 && pos.getY() >= min.getY() - 1
@@ -104,6 +111,7 @@ public final class WatchData extends SavedData {
             t.putInt("seconds", seconds);
             t.putInt("heat", heat);
             t.putLong("served", servedTicks);
+            if (cellmateTold) t.putBoolean("cellmateTold", true);
             t.putLong("tunnel", tunnelDay);
             t.putUUID("keeper", keeper);
             if (court != null) t.putUUID("court", court);
@@ -116,6 +124,7 @@ public final class WatchData extends SavedData {
             Sentence s = new Sentence(t.getUUID("town"), t.getString("dim"), BlockPos.of(t.getLong("inside")),
                     BlockPos.of(t.getLong("min")), BlockPos.of(t.getLong("max")), doors, t.getInt("seconds"), t.getInt("heat"));
             s.servedTicks = t.getLong("served");
+            s.cellmateTold = t.getBoolean("cellmateTold");
             s.tunnelDay = t.getLong("tunnel");
             if (t.hasUUID("keeper")) s.keeper = t.getUUID("keeper");
             if (t.hasUUID("court")) s.court = t.getUUID("court");
@@ -170,6 +179,11 @@ public final class WatchData extends SavedData {
     }
 
     /** Whether {@code guard} looks away from {@code character} today: bribed often enough, lately enough. */
+    boolean paidThisWeek(UUID guard, UUID character, long today) {
+        Bribes b = bribes.get(key(guard, character));
+        return b != null && today >= b.lastDay && today - b.lastDay < WatchRules.PAYROLL_DAYS;
+    }
+
     boolean onPayroll(UUID guard, UUID character, long today) {
         Bribes b = bribes.get(key(guard, character));
         return b != null && WatchRules.onPayroll(b.count, b.lastDay, today);

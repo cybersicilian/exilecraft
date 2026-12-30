@@ -13,7 +13,7 @@
     {
       "stat": "hoarding.coin_sell_hoard",
       "at99": 0.2,
-      "text": "coin when you sell from a hoard",
+      "text": "beads when you sell from a hoard",
       "kind": "custom"
     }
   ],
@@ -28,7 +28,7 @@
     },
     {
       "level": 70,
-      "text": "Treasure Bed: a heap of coin or gold blocks counts as a bed"
+      "text": "Treasure Bed: a heap of beads or gold blocks counts as a bed"
     },
     {
       "level": 99,
@@ -45,8 +45,8 @@
           "name": "Sit on It",
           "text": "sit on your hoard and you know how many of each thing it holds",
           "level": 5,
-          "needs": "a store",
-          "how": "Alt + Use · Count your hoard."
+          "needs": "a store within two blocks",
+          "how": "Alt + Use · Sit on the store and count each kind of item. Crouch to get up."
         },
         {
           "id": "squirrel_away",
@@ -54,31 +54,31 @@
           "text": "bury a small cache that only you can dig up",
           "level": 10,
           "needs": "soil",
-          "how": "Alt + Use · Bury a stack. Return empty-handed to dig it up."
+          "how": "Alt + Use · Bury one stack. Return empty-handed to that patch of soil to dig it up."
         },
         {
           "id": "just_in_case",
           "name": "Just in Case",
           "text": "once a day, pull one item you've stockpiled at home out of your bag, wherever you are",
           "level": 15,
-          "needs": "",
-          "how": "Once a day, pull one item you've stockpiled at home out of your bag."
+          "needs": "an item at home or an empty hand",
+          "how": "Alt + Use · Set aside one item at home. Retrieve it anywhere once a day."
         },
         {
           "id": "bulk_lot",
           "name": "Bulk Lot",
           "text": "a pile of a thousand of one thing sells to a merchant as one lot",
           "level": 25,
-          "needs": "",
-          "how": "Sell a pile of a thousand of one thing to a merchant as one lot."
+          "needs": "a resident, matching goods and town storage",
+          "how": "Hold a plain sample, face a town buyer and use Alt + Use. Check the count and bead payment before selling."
         },
         {
           "id": "guard_dog",
           "name": "Guard Dog",
           "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
           "level": 40,
-          "needs": "a tamed animal",
-          "how": "Leave a tamed animal sitting by a container in your home; when someone takes from it, it gets up and bites them."
+          "needs": "an empty hand and a sitting guard pet beside a bed at home",
+          "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within eight blocks."
         },
         {
           "id": "jealous",
@@ -86,15 +86,15 @@
           "text": "you know when anyone takes from your hoard, and who",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: when anyone takes from a container in your home, you are told who and what."
+          "how": "When a visitor closes storage, see what they took. Your home saves the latest 16 reports while you sleep."
         },
         {
           "id": "hoard_glare",
           "name": "Hoard Glare",
           "text": "hostiles that see your hoard go for it, so it works as bait",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: hostiles that see your hoard go for it."
+          "needs": "a chest with 16 loose gem beads",
+          "how": "Alt + Use · Draw up to six nearby monsters to the chest for ten seconds."
         }
       ]
     }

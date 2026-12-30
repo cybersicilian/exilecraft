@@ -19,7 +19,10 @@ abstract class ItemStackWearMixin {
     @ModifyVariable(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private int exile$spare(int amount, @Local(argsOnly = true) @Nullable LivingEntity user) {
+        if (com.cybersicilian.exile_core.skills.OddmentPerks.spend((ItemStack)(Object)this,amount)) return 0;
         if(com.cybersicilian.exile_core.skills.FeatTools.protect(user,(ItemStack)(Object)this))return 0;
-        return user == null ? amount : PassiveWork.wear(user, (ItemStack) (Object) this, amount);
+        if (user == null) return amount;
+        var stack = (ItemStack) (Object) this;
+        return com.cybersicilian.exile_core.skills.FeatTools.heldWear(user, stack, PassiveWork.wear(user, stack, amount));
     }
 }

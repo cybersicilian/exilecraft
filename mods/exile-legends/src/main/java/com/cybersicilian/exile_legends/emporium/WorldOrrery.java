@@ -2,13 +2,15 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_commons.world.SettlementData;
-import com.cybersicilian.exile_core.ledger.LedgerPlaces;
+import com.cybersicilian.exile_commons.world.FreightView;
+import com.cybersicilian.exile_commons.world.TownBook;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_legends.realm.OrreryRealms;
 import com.cybersicilian.exile_wilderness.world.places.Places;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
@@ -22,11 +24,11 @@ import net.minecraft.world.level.Level;
 /** A coarse, nameless geographic plate and private overlays. Never asks the chunk manager to generate terrain. */
 final class WorldOrrery {
     private WorldOrrery() {}
-    static final int WIDTH=64, HEIGHT=32;
+    static final int WIDTH=64, HEIGHT=32, REFRESH=200;
     private static final WeakHashMap<MinecraftServer,CompletableFuture<byte[]>> PLATES=new WeakHashMap<>();
     private static final WeakHashMap<ServerPlayer,View> VIEWS=new WeakHashMap<>();
     private static final WeakHashMap<ServerPlayer,Integer> FOCUS=new WeakHashMap<>();
-    private record View(long until,CompoundTag tag) {}
+    private record View(UUID character,long until,CompoundTag tag) {}
 
     static BlockPos spot(double pole,int u,int v) {
         double angle=2*Math.PI*(u+.5)/WIDTH;
@@ -37,7 +39,11 @@ final class WorldOrrery {
         var world=p.server.overworld();
         long tick=world.getGameTime();
         View cached=VIEWS.get(p);
-        if (cached!=null && tick<cached.until) return cached.tag;
+        UUID character=Characters.id(p);
+        if (cached!=null && !cached.character.equals(character)) {
+            VIEWS.remove(p);
+            FOCUS.remove(p);
+        } else if (cached!=null && tick<cached.until) return cached.tag;
         CompoundTag result=new CompoundTag();
         var geography=Places.of(world);
         var frame=LocalSky.frame(world);
@@ -59,23 +65,15 @@ final class WorldOrrery {
         long dark=0;
         for (int i=0;i<WIDTH;i++) if (LocalSky.isNightAt(world,spot(pole,i,HEIGHT/2))) dark|=1L<<i;
         result.putLong("night",dark);
-        Map<String,BlockPos> known=new HashMap<>();
-        for (String key:new String[]{LedgerPlaces.KEY,LedgerPlaces.LAND}) {
-            var places=p.getPersistentData().getCompound(key);
-            for (String id:places.getAllKeys()) {
-                var entry=places.getCompound(id);
-                if (entry.contains("dim") && !entry.getString("dim").equals("minecraft:overworld")) continue;
-                if (entry.contains("x") && entry.contains("z")) known.put(entry.getString("name"),
-                        new BlockPos(entry.getInt("x"),64,entry.getInt("z")));
-            }
-        }
+        var data=SettlementData.get(p.server);
+        var charted=TownBook.charted(p);
+        var ports=new HashSet<UUID>();
         ListTag towns=new ListTag();
-        for (var town:SettlementData.get(p.server).towns()) {
+        for (var town:data.towns()) {
             if (towns.size()>=48) break;
+            if (!town.dimension.equals(Level.OVERWORLD.location().toString()) || !charted.test(town)) continue;
+            ports.add(town.settlement.id);
             var at=town.center;
-            BlockPos mark=known.get(town.settlement.name);
-            if (!town.dimension.equals(Level.OVERWORLD.location().toString()) || mark==null ||
-                    !mark.closerThan(new BlockPos(at.getX(),64,at.getZ()),128)) continue;
             var pin=pin(frame,at.getX(),at.getZ());
             pin.putString("name",town.settlement.name);
             pin.putBoolean("lit",LocalSky.isNightAt(world,at));
@@ -83,16 +81,21 @@ final class WorldOrrery {
             towns.add(pin);
         }
         result.put("towns",towns);
+        if (ports.size()>=2) {
+            long now=world.getDayTime();
+            var ships=OrreryShipping.sample(frame,ports,data.links(),FreightView.current(data,now),now,tick);
+            if (!ships.isEmpty()) result.put("ships",ships);
+        }
         ListTag storms=new ListTag();
         if (Sky.local(world)) for (var weather:Sky.source(world).storms(world,BlockPos.ZERO,pole)) {
             if (storms.size()==12) break;
             storms.add(pin(frame,weather.x(),weather.z()));
         }
         result.put("storms",storms);
-        VIEWS.put(p,new View(tick+(plate.isDone()?200:20),result));
+        VIEWS.put(p,new View(character,tick+(plate.isDone()?REFRESH:20),result));
         return result;
     }
-    private static CompoundTag pin(Geo.Frame frame,double x,double z) {
+    static CompoundTag pin(Geo.Frame frame,double x,double z) {
         var pos=Geo.at(frame,x,64,z);
         CompoundTag pin=new CompoundTag();
         pin.putDouble("longitude",pos.longitude());

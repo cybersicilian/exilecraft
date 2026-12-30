@@ -24,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
@@ -76,14 +77,17 @@ final class PerkAction {
     static void register() {
         FieldMedicine.init();
         FieldMovement.init();
+        MiningPerks.registerCuts();
         FieldAnimals.init();
         FieldLab.init();
+        SmithingFieldWork.init();
         FieldCraft.init();
         FieldWays.init();
         FieldShots.init();
         FieldMarks.init();
         FieldObjects.init();
         FieldSociety.init();
+        GiftPerks.register();
         FieldOrders.init();
         FieldSongs.init();
         FieldAftermath.init();
@@ -91,11 +95,28 @@ final class PerkAction {
         FeatKit.init();
     }
 
+    private static UUID vehicleOf(ServerPlayer p) {
+        return p.getVehicle() == null ? null : p.getVehicle().getUUID();
+    }
+
     // A menu is a short-lived offer, never authority to run an action on another target.
-    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world, UUID target, BlockPos block, ItemStack main, ItemStack off, Set<String> ids) {
+    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
+            UUID owner, UUID target, UUID vehicle, Hitchhiking.Target ride, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
+            boolean crouched, ItemStack selected, Map<String,ItemStack> hats) {
         boolean valid(PerkAction c,String id) {
-            return world.equals(c.l.dimension()) && expires>=c.now && ids.contains(id) && Objects.equals(target,c.target==null?null:c.target.getUUID())
-                    && Objects.equals(block,c.block?c.b:null) && ItemStack.matches(main,c.h) && ItemStack.matches(off,c.o);
+            if (!world.equals(c.l.dimension()) || expires < c.now || !ids.contains(id)
+                    || !owner.equals(Characters.id(c.p)) || !ItemStack.matches(main,c.h) || !ItemStack.matches(off,c.o))
+                return false;
+            // On moving water the block under the cursor changes every few ticks. The vessel and
+            // any named swimmer are the actual targets. RescueLine rechecks the swimmer on selection.
+            if (id.startsWith("hitchhiking.")) {
+                c.ride = ride;
+                return Objects.equals(vehicle,vehicleOf(c.p)) && Hitchhiking.valid(c.p,id,ride);
+            }
+            if (id.startsWith("helm.")) return Objects.equals(vehicle,vehicleOf(c.p));
+            return Objects.equals(target,c.target==null?null:Characters.idOf(c.target))
+                    && (!id.equals("feat.trusted_hand") || crouched || ItemStack.matches(selected,c.selected()))
+                    && (fluid==null || Objects.equals(fluid,c.pool())) && Objects.equals(block,c.block?c.b:null);
         }
     }
     static final Map<ServerPlayer,Offer> offers=new WeakHashMap<>();
@@ -112,8 +133,26 @@ final class PerkAction {
         return result;
     }
 
+    // Saved grant IDs may predate the current name. Resolve them in the server catalog.
+    static String displayName(String key) {
+        if (key.startsWith("feat."))
+            return SkillTable.feat(key.substring(5)).map(f -> f.name()).orElse("Feat");
+        return SkillTable.node(key).map(n -> n.name()).orElseGet(() -> {
+            String id = key.substring(key.indexOf('.') + 1);
+            return java.util.Arrays.stream(id.split("_")).filter(s -> !s.isBlank())
+                    .map(s -> Character.toUpperCase(s.charAt(0)) + s.substring(1))
+                    .collect(java.util.stream.Collectors.joining(" "));
+        });
+    }
+
     static void use(ServerPlayer p, String id) {
         if (!p.isAlive() || p.isSpectator() || ContainerHide.seated(p) || p.isSleeping() || !p.mayBuild()) return;
+        if (id.equals("wall_kick")) {
+            if (!p.onGround() && !p.isPassenger() && !p.isInWaterOrBubble() && !p.isInLava()
+                    && !p.isFallFlying() && !p.getAbilities().flying && p.isShiftKeyDown()
+                    && has(p, MovePerks.AGILITY_WALL_KICK)) MovePerks.tryAgilityWallKick(p);
+            return;
+        }
         if (id.equals("kip_up") || id.equals("air_dash")) {
             FieldMovement.jumpPressed(p, id.equals("kip_up"));
             return;
@@ -129,22 +168,68 @@ final class PerkAction {
             for (String key : candidates(ExileSkills.progress(p).perks(), verbs)) {
                 Action a = actions.get(key);
                 if (has(p,key) && a.matches.test(c) && ids.add(key))
-                    rows.add(key+"\n"+a.needs+"\n"+a.how);
+                    rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+a.how);
             }
+            var hats = HatTricks.options(c,rows,ids);
+            RescueLine.options(c,rows,ids);
+            HoardStock.options(c,rows,ids);
+            GiftHorse.options(c,rows,ids);
+            SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
             else {
-                offers.put(p,new Offer(c.now+1200,c.l.dimension(),c.target==null?null:c.target.getUUID(),c.block?c.b:null,c.h.copy(),c.o.copy(),ids));
+                offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
+                        c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
+                        c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
                 ToClient.send(p,new Choices(rows));
             }
             return;
         }
         Offer offer=offers.remove(p);
         if(offer==null || !offer.valid(c,id)) { Cue.no(p); return; }
+        // Closing the picker can release the crouch key. Preserve a request to revoke.
+        c.crouched = offer.crouched();
+        if (id.startsWith(HatTricks.MORE)) {
+            var ids = new HashSet<String>();
+            var rows = new ArrayList<String>();
+            var hats = HatTricks.options(c,rows,ids,Integer.parseInt(id.substring(HatTricks.MORE.length())));
+            if (hats.isEmpty()) { Cue.no(p); return; }
+            offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
+                    c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
+                    c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
+            ToClient.send(p,new Choices(rows));
+            return;
+        }
+        if (offer.hats().containsKey(id)) {
+            if (!HatTricks.recall(c,id,offer.hats().get(id))) Cue.no(p);
+            else p.swing(InteractionHand.MAIN_HAND,true);
+            return;
+        }
+        if (id.startsWith(RescueLine.PREFIX)) {
+            if (!RescueLine.pick(c.p,id)) Cue.no(p);
+            else p.swing(InteractionHand.MAIN_HAND,true);
+            return;
+        }
+        if (id.startsWith(HoardStock.LOT)) {
+            if (!HoardStock.sell(c,id)) Cue.no(p);
+            else p.swing(InteractionHand.MAIN_HAND,true);
+            return;
+        }
+        if (id.equals(GiftHorse.ACCEPT)) {
+            if (!GiftHorse.accept(c.p,c.mob)) Cue.no(p);
+            return;
+        }
+        if(id.startsWith("feast.")) {
+            if(!SharedTable.pick(p,id,c.now))Cue.no(p);
+            return;
+        }
         Action a = actions.get(id);
         if (a == null || !has(p,id) || !a.matches.test(c) || !a.run.test(c)) Cue.no(p);
         else p.swing(InteractionHand.MAIN_HAND,true);
     }
 
+    boolean crouched;
+    private ItemStack selected() { return target instanceof ServerPlayer q ? q.getMainHandItem() : ItemStack.EMPTY; }
+    Hitchhiking.Target ride;
     final ServerPlayer p;
     final ServerLevel l;
     final ItemStack h, o;
@@ -159,7 +244,7 @@ final class PerkAction {
     final CompoundTag data;
 
     PerkAction(ServerPlayer player) {
-        p=player; l=p.serverLevel(); h=p.getMainHandItem(); o=p.getOffhandItem();
+        p=player; crouched=p.isShiftKeyDown(); l=p.serverLevel(); h=p.getMainHandItem(); o=p.getOffhandItem();
         now=l.getGameTime(); data=state(p);
         Vec3 start=p.getEyePosition();
         BlockHitResult hit=(BlockHitResult)p.pick(Math.min(5,p.blockInteractionRange()),1,false);
@@ -173,6 +258,21 @@ final class PerkAction {
         block=target==null && hit.getType()==HitResult.Type.BLOCK;
         b=block?hit.getBlockPos():p.blockPosition();
         face=hit.getDirection(); s=l.getBlockState(b);
+    }
+    /** Bind an exposed liquid to the offer when a matching action asks for a fluid target. */
+    private BlockPos fluid;
+    BlockPos pool() {
+        if (fluid!=null) return fluid;
+        if (target!=null) return null;
+        var eye = p.getEyePosition();
+        var hit = l.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(Math.min(p.blockInteractionRange(),5))),
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, p));
+        if (hit.getType() != HitResult.Type.BLOCK || !l.hasChunkAt(hit.getBlockPos())) return null;
+        var at = hit.getBlockPos();
+        var state = l.getBlockState(at);
+        var liquid = state.getFluidState();
+        if (!state.hasBlockEntity() && !liquid.isEmpty() && state.is(liquid.createLegacyBlock().getBlock())) fluid = at;
+        return fluid;
     }
     boolean edit() { return block && allowed(p,b) && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(l,b,p); }
     static boolean allowed(ServerPlayer p,BlockPos pos) {

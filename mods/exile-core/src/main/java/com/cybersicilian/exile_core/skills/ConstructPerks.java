@@ -14,9 +14,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
@@ -27,7 +24,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Summoning's perks on your minions ({@code #exile_core:minions} you own: the warband and the constructs, #2421). The
@@ -45,21 +41,17 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class ConstructPerks {
     public static final String FORMATION = "summoning.formation", REWIND = "summoning.rewind", SPOTTER = "summoning.spotter";
     static final double REACH = 32, SPOT = 16;
-    static final int HOLD = 4, SPOT_EVERY = 20, PINNED = 30;
+    static final int HOLD = 4;
 
     private ConstructPerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ConstructPerks::onMark);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, ConstructPerks::onBreak);
-        NeoForge.EVENT_BUS.addListener(ConstructPerks::onTick);
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(ConstructPerks::spotted);
     }
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
-
-    private static boolean mine(Entity e, ServerPlayer p) {
-        return e.getType().is(SkillActs.MINIONS) && e instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID());
-    }
 
     /** Formation. */
     private static void onMark(PlayerInteractEvent.RightClickBlock e) {
@@ -67,8 +59,10 @@ public final class ConstructPerks {
                 || CombatEvents.classOf(p.getMainHandItem()) != Skill.SUMMONING || !has(p, FORMATION)) return;
         BlockPos spot = e.getPos().relative(e.getFace() == null ? net.minecraft.core.Direction.UP : e.getFace());
         int sent = 0;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(REACH), m -> m.isAlive() && mine(m, p))) {
-            if (!Golems.command(m, "GUARD", spot)) {
+        for (var m : FieldOrders.units(p)) {
+            PerkAction.state(m).remove("heel");
+            if (Servants.servantOf(m, p)) Servants.formation(m, spot);
+            else if (!Golems.command(m, "GUARD", spot)) {
                 if (!(m instanceof PathfinderMob walker)) continue;
                 walker.restrictTo(spot, HOLD);
                 walker.getNavigation().moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 1.1);
@@ -87,7 +81,7 @@ public final class ConstructPerks {
         LivingEntity golem = e.getEntity();
         if (e.isCanceled() || !golem.getType().is(SkillActs.MINIONS) || !Golems.isGolem(golem) || !(golem instanceof OwnableEntity o)
                 || o.getOwnerUUID() == null || !(golem.level() instanceof ServerLevel level)) return;
-        if (!(level.getPlayerByUUID(o.getOwnerUUID()) instanceof ServerPlayer p) || p.distanceToSqr(golem) > REACH * REACH || !has(p, REWIND)) return;
+        if (!(level.getPlayerByUUID(o.getOwnerUUID()) instanceof ServerPlayer p) || !has(p, REWIND)) return;
         float was = golem.getHealth();
         golem.setHealth(1);   // the holder keeps the health it is packed with
         double x = golem.getX(), y = golem.getY(0.5), z = golem.getZ();
@@ -99,17 +93,31 @@ public final class ConstructPerks {
         e.setCanceled(true);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, x, y, z, 20, 0.4, 0.5, 0.4, 0.05);
         level.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.8F, 0.6F);
-        if (!p.getInventory().add(holder)) p.drop(holder, false);
-    }
-
-    /** Spotter: once a second, each holder's constructs pin what they see. */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % SPOT_EVERY != 0 || !has(p, SPOTTER)) return;
-        for (Mob golem : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(REACH), m -> m.isAlive() && mine(m, p) && Golems.isGolem(m))) {
-            for (Mob foe : golem.level().getEntitiesOfClass(Mob.class, golem.getBoundingBox().inflate(SPOT),
-                    f -> f.isAlive() && f instanceof Enemy && golem.hasLineOfSight(f))) {
-                foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, PINNED, 0, false, false), p);
+        if (p.getMainHandItem().isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, holder);
+        else if (p.getOffhandItem().isEmpty()) p.setItemInHand(InteractionHand.OFF_HAND, holder);
+        else {
+            int empty = p.getInventory().getFreeSlot();
+            if (empty >= 0) {
+                p.getInventory().setItem(empty, p.getMainHandItem());
+                p.setItemInHand(InteractionHand.MAIN_HAND, holder);
+            } else {
+                // Never evict a held item. Reserve overflow for its owner.
+                var drop = p.drop(holder, false);
+                if (drop != null) drop.setTarget(p.getUUID());
             }
         }
+    }
+
+    /** Only the controller sees a scout's contacts. */
+    static java.util.Collection<Mob> spotted(ServerPlayer p) {
+        if (!has(p,SPOTTER)) return java.util.List.of();
+        var targets = new java.util.HashSet<Mob>();
+        for (var scout : PerkAction.near(p,Mob.class,REACH)) {
+            if (!FieldOrders.mine(scout,p)) continue;
+            for (var foe : PerkAction.near(scout,Mob.class,SPOT))
+                if (foe instanceof Enemy && !foe.isAlliedTo(p) && !FieldOrders.mine(foe,p) && scout.hasLineOfSight(foe))
+                    targets.add(foe);
+        }
+        return targets;
     }
 }

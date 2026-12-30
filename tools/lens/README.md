@@ -20,6 +20,37 @@ tools/lens/boss-trailer.sh cut    # cut again from the last shoot
 - `cut.py boss-trailer.json` edits the takes into `pack-run/films/boss-trailer.mp4`: frames back at their game times, three times faster, with title cards, phase labels and each boss's music.
   Beside it, `boss-trailer-review.mp4` (720p, about 60 MB) and `boss-trailer-phone.mp4` (540p, under 30 MB).
 
+## Private Game Effects
+
+The optional effects clock runs only on a development client started with
+`-Dexile.lens.effects=/absolute/path/to/new-session`. Without the flag the usual tour,
+frame list and encoder continue unchanged. Keep Lens out of release and server jars.
+
+For each private client, create a new directory containing `instance.txt` with the real game
+directory and `alsoft.conf` with a Wave backend writing a fresh absolute path ending in
+`playback.wav` there. Select stereo, 48000 Hz, signed 16-bit PCM. Set `XDG_CONFIG_HOME`
+to this directory and `ALSOFT_DRIVERS=wave` for this client process only. Point
+`ALSOFT_CONF` to the same file. A mod can replace this last variable during startup.
+Mute Music and Records in private options before launch. Keep Master and Blocks audible.
+Do not record the desktop, microphone or a soundtrack. No audio driver or system volume
+changes are needed. A session has exactly one claimant and can contain several takes.
+
+Join the approved test world, confirm the log shows `Exile Lens: Wave mixer advancing`,
+then use `/lens record test_01`, `/lens mark Hold` and `/lens record stop` or the normal
+`@record` and `@mark` steps. Use a fresh take name for every attempt. The manual commands
+require no camera tour. A failed take remains in place.
+
+Preserve the raw movie, log, frame times, marks and corresponding `.clock.tsv` in
+`recordings/`. Each clock row carries monotonic nanoseconds, observed WAV bytes or a
+sentinel, event kind and detail. BEGIN carries the take name, nominal fps and PCM offset.
+FRAME numbers match the one-column frame list starting at zero. MIX is an independent
+tick anchor. MARK corresponds to the named mark. FX is a game sound callback with the
+sound ID, category, volume and pitch. Use its timestamp even when it was drained later.
+END closes the observed interval. Only DONE with matching written and captured counts
+confirms successful encoding. Reject FAIL, REJECT, stalled devices, missing anchors,
+clock drift, unwanted audio and silence. Match effects to the original PCM and confirmed
+machine responses by ear and in the picture before sharing a clip.
+
 ## Gotchas
 
 - Exile Lens's world data places structures with Exile Wilderness's `globe_spread`, so a mod set without Exile Wilderness won't load the world.

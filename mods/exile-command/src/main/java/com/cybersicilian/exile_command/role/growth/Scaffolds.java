@@ -60,7 +60,8 @@ final class Scaffolds {
                 BlockState now = level.getBlockState(p);
                 if (now.is(pole.getBlock())) continue;
                 if (!now.isAir()) break; // a wall, a roof or someone's block: the pole stops under it
-                level.setBlock(p, pole, Block.UPDATE_CLIENTS);
+                if (!level.isUnobstructed(pole, p, net.minecraft.world.phys.shapes.CollisionContext.empty())
+                        || !level.setBlock(p, pole, Block.UPDATE_CLIENTS)) break;
                 work.scaffold.add(p.asLong());
                 raised = true;
             }

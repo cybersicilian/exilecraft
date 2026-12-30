@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_core.crime;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import com.cybersicilian.exile_core.pickpocket.Pickpocket;
-import com.cybersicilian.exile_core.shop.ShopValues;
+import com.cybersicilian.exile_core.skills.PrizeRoll;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.SkillPassives;
 import java.util.ArrayDeque;
@@ -74,7 +77,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  *       (none if a Master Thief already lifted it).</li>
  *   <li>Perks: Quick Hands halves the search; Keys and Notes, a fallen captain carries a map to a hostile camp; Ammo
  *       Belt, found ammunition tops up the quiver or pouch slots holding it; Share the Spoils, each groupmate within 8
- *       blocks gets a roll of their own; Vulture, the first body after a fight gives the best of three rolls.</li>
+ *       blocks gets a roll of their own; Vulture, the first body after a fight gives the most valuable eligible roll.</li>
  * </ul>
  * Bodies are kept in one short list, pruned on each fall and search; a hold is the client repeating its use every
  * four ticks, so nothing ticks.
@@ -86,8 +89,8 @@ public final class Looting {
     public static final int TURN_OUT = 20, STRIP = 45, BATTLEFIELD = 70, BOSS_POCKETS = 99;
     public static final ResourceKey<LootTable> CAPTAINS_MAP = ResourceKey.create(Registries.LOOT_TABLE,
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "gameplay/looting/captains_map"));
-    static final long BODY_TICKS = 600, BATTLEFIELD_TICKS = 6000, FIGHT_GAP = 1200, LET_GO = 12;
-    static final int SEARCH_TICKS = 30, MAX_BODIES = 64, VULTURE_ROLLS = 3;
+    static final long BODY_TICKS = 600, BATTLEFIELD_TICKS = 6000, FIGHT_GAP = 120, LET_GO = 12;
+    static final int SEARCH_TICKS = 30, MAX_BODIES = 64;
     static final double SEARCH_REACH = 2.5, BATTLEFIELD_REACH = 32, SHARE_REACH = 8;
     private static final EquipmentSlot[] STRIP_ORDER = {EquipmentSlot.MAINHAND, EquipmentSlot.CHEST, EquipmentSlot.LEGS,
             EquipmentSlot.HEAD, EquipmentSlot.FEET, EquipmentSlot.OFFHAND};
@@ -101,7 +104,7 @@ public final class Looting {
         final DamageSource source;
         final @Nullable UUID killer;
         final @Nullable String team;
-        final boolean raid, captain, boss;
+        final boolean raid, captain, boss, booted;
         /** Players within {@link #BATTLEFIELD_REACH} when a raider fell. */
         final Set<UUID> near;
         /** What its pockets held when it fell (Turn Out Their Pockets; a boss's one pocket). */
@@ -117,7 +120,8 @@ public final class Looting {
             this.tick = level.getGameTime();
             this.dead = dead;
             this.source = source;
-            this.killer = killer == null ? null : killer.getUUID();
+            this.killer = killer == null ? null : Characters.id(killer);
+            this.booted = !dead.getItemBySlot(EquipmentSlot.FEET).isEmpty();
             Team t = killer == null ? null : killer.getTeam();
             this.team = t == null ? null : t.getName();
             this.raid = raid;
@@ -134,10 +138,58 @@ public final class Looting {
 
     private static final Deque<Body> BODIES = new ArrayDeque<>();
     private static final Map<UUID, Hold> HOLDS = new HashMap<>();
-    private static final Map<UUID, Long> LAST_SEARCH = new HashMap<>();
+    /** A combat burst belongs to the character. Searches never create or refresh it. */
+    static final class Fight {
+        long first, last;
+        boolean used;
+
+        Fight(long now) { first=last=now; }
+
+        void hit(long now) {
+            if (now<last || now-last>FIGHT_GAP) {
+                first=now;
+                used=false;
+            }
+            last=now;
+        }
+
+        boolean claim(long fell) {
+            if (used || fell<first || fell>last) return false;
+            used=true;
+            return true;
+        }
+    }
+
+    private static final Map<UUID,Fight> FIGHTS=new HashMap<>();
+
+    @SubscribeEvent
+    public void onHit(LivingDamageEvent.Post event) {
+        if (event.getNewDamage()<=0 || event.getEntity().level().isClientSide()) return;
+        var attacker=event.getSource().getEntity();
+        var target=event.getEntity();
+        if (attacker instanceof ServerPlayer p && (target instanceof Enemy || raider(target))) fighting(p);
+        if (target instanceof ServerPlayer p && attacker instanceof LivingEntity other
+                && (other instanceof Enemy || raider(other))) fighting(p);
+    }
+
+    private static void fighting(ServerPlayer p) {
+        if (!NicheActs.real(p) || !ExileSkills.has(p,VULTURE)) return;
+        long now=p.level().getGameTime();
+        FIGHTS.computeIfAbsent(Characters.id(p),id->new Fight(now)).hit(now);
+    }
     private static volatile Predicate<Entity> raider = e -> false;
 
     public Looting() {}
+
+    private static volatile Predicate<Entity> leader=e->false;
+    private static volatile java.util.function.BiFunction<ServerLevel,BlockPos,java.util.Optional<BlockPos>> camp=
+            (level,pos)->java.util.Optional.empty();
+
+    public static void provideCaptains(Predicate<Entity> leaders,
+            java.util.function.BiFunction<ServerLevel,BlockPos,java.util.Optional<BlockPos>> camps) {
+        leader=leaders;
+        camp=camps;
+    }
 
     public static void provideRaiders(Predicate<Entity> raiders) { raider = raiders; }
 
@@ -147,10 +199,10 @@ public final class Looting {
         return e instanceof Raider r && r.getCurrentRaid() != null || raider.test(e);
     }
 
-    /** A patrol's or raid's captain, or a named foe (Legends' raid leaders). */
+    /** A patrol's or raid's captain, or a registered raid leader. */
     static boolean captain(LivingEntity e) {
         return e instanceof PatrollingMonster pm && pm.isPatrolLeader() || e instanceof Raider r && r.isCaptain()
-                || e instanceof Enemy && e.hasCustomName();
+                || leader.test(e);
     }
 
     // ---- falling -----------------------------------------------------------------------------------------------
@@ -161,7 +213,7 @@ public final class Looting {
         if (e.isCanceled() || !(dead.level() instanceof ServerLevel level)) return;
         ServerPlayer killer = NicheActs.real(e.getSource().getEntity()) ? (ServerPlayer) e.getSource().getEntity() : null;
         boolean boss = dead.getType().is(Tags.EntityTypes.BOSSES);
-        if (!boss && !dead.getType().is(CrimeActs.SEARCHABLE)) return;
+        if (!boss && !dead.getType().is(CrimeActs.SEARCHABLE) && !captain(dead)) return;
         if (killer == null && (boss || !raider(dead))) return;
         fell(level, dead, e.getSource(), killer);
     }
@@ -173,9 +225,15 @@ public final class Looting {
         if (BODIES.size() >= MAX_BODIES) BODIES.pollFirst();
         boolean raid = raider(dead);
         Set<UUID> near = !raid ? Set.of() : level.getEntitiesOfClass(ServerPlayer.class,
-                dead.getBoundingBox().inflate(BATTLEFIELD_REACH)).stream().map(Entity::getUUID).collect(Collectors.toSet());
+                dead.getBoundingBox().inflate(BATTLEFIELD_REACH)).stream().map(Characters::id).collect(Collectors.toSet());
         List<ItemStack> carried = killer == null ? List.of() : Pickpocket.turnOut(level, dead, killer);
-        BODIES.addLast(new Body(level, dead, source, killer, raid, near, carried));
+        var body=new Body(level, dead, source, killer, raid, near, carried);
+        BODIES.addLast(body);
+        if (killer!=null && (dead instanceof Enemy || raid)) fighting(killer);
+        for (UUID id:near) {
+            var fight=FIGHTS.get(id);
+            if (fight!=null && body.tick-fight.last<=FIGHT_GAP) fight.hit(body.tick);
+        }
     }
 
     /** Last, once its drops are settled: whatever weapon and worn pieces stayed on it are there to strip. */
@@ -199,6 +257,7 @@ public final class Looting {
     }
 
     private static void prune(long now) {
+        FIGHTS.values().removeIf(f -> now-f.last>BATTLEFIELD_TICKS);
         BODIES.removeIf(b -> now - b.tick > (b.raid ? BATTLEFIELD_TICKS : BODY_TICKS));
     }
 
@@ -270,14 +329,14 @@ public final class Looting {
         int lv = level(p);
         boolean battlefield = b.raid && lv >= BATTLEFIELD;
         if (now - b.tick > (battlefield ? BATTLEFIELD_TICKS : BODY_TICKS)) return false;
-        if (!ourSide(p, b) && !(battlefield && b.near.contains(p.getUUID()))) return false;
+        if (!ourSide(p, b) && !(battlefield && b.near.contains(Characters.id(p)))) return false;
         if (b.boss) return lv >= BOSS_POCKETS && !b.searched;
         return !b.searched || lv >= STRIP && !b.gear.isEmpty();
     }
 
     private static boolean ourSide(Player p, Body b) {
         Team mine = p.getTeam();
-        return p.getUUID().equals(b.killer) || b.team != null && mine != null && b.team.equals(mine.getName());
+        return Characters.is(p,b.killer) || b.team != null && mine != null && b.team.equals(mine.getName());
     }
 
     private static void finish(ServerPlayer p, ServerLevel level, Body b, BlockPos at) {
@@ -287,28 +346,24 @@ public final class Looting {
             level.playSound(null, at, SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.PLAYERS, 0.8F, 0.9F);
             return;
         }
-        long now = level.getGameTime();
         List<ItemStack> found = new ArrayList<>();
         if (b.boss) {
             found.addAll(b.carried);
         } else {
-            Long last = LAST_SEARCH.get(p.getUUID());
-            boolean firstAfterFight = last == null || now - last >= FIGHT_GAP;
+            var fight=FIGHTS.get(Characters.id(p));
+            boolean firstAfterFight = fight!=null && fight.claim(b.tick);
             found.addAll(firstAfterFight && ExileSkills.has(p, VULTURE) ? best(level, b, p) : roll(level, b, p));
             if (SkillPassives.chance(p, POCKET_ROLLS)) found.addAll(roll(level, b, p));
             if (level(p) >= TURN_OUT) found.addAll(b.carried);
-            if (ExileSkills.has(p, "looting.boot_check")) {
-                var gear = new ArrayList<>(b.gear);
-                for (var piece : b.gear) if (piece.is(net.minecraft.tags.ItemTags.FOOT_ARMOR)) {
-                    gear.remove(piece);
-                    found.add(piece);
-                    break;
-                }
-                b.gear = gear;
+            // A hidden roll in the lining. The boots themselves still follow drop and stripping rules.
+            if (b.booted && ExileSkills.has(p,"looting.boot_check")) {
+                var lining=roll(level,b,p).stream().filter(s->s.isStackable() && s.getMaxStackSize()>1)
+                        .findFirst().map(s->s.copyWithCount(1)).orElseGet(()->new ItemStack(net.minecraft.world.item.Items.STRING));
+                found.add(lining);
+                com.cybersicilian.exile_core.cue.Cue.showLoad(p,at,List.of(lining));
             }
-            if (b.captain && ExileSkills.has(p, KEYS_AND_NOTES)) found.add(captainsMap(level, b.at));
         }
-        LAST_SEARCH.put(p.getUUID(), now);
+        if (b.captain && ExileSkills.has(p, KEYS_AND_NOTES)) found.add(captainsMap(level, b.at));
         b.searched = true;
         if (b.boss || level(p) < STRIP || b.gear.isEmpty()) BODIES.remove(b);
         give(p, found, ExileSkills.has(p, AMMO_BELT));
@@ -319,15 +374,19 @@ public final class Looting {
 
     /** Share the Spoils: a roll of its pockets for each groupmate within reach, each to its own player. */
     private static void shareOut(ServerPlayer p, ServerLevel level, Body b) {
-        if (p.getTeam() == null) return;
         for (ServerPlayer mate : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(SHARE_REACH),
-                m -> m != p && m.isAlliedTo(p))) {
+                m -> m!=p && m.isAlive() && !m.isSpectator() && m.distanceToSqr(p)<=SHARE_REACH*SHARE_REACH
+                        && (p.getTeam()!=null && m.isAlliedTo(p) || Fellows.sameParty(p,m)))) {
             give(mate, roll(level, b, mate), ExileSkills.has(mate, AMMO_BELT));
         }
     }
 
     /** One roll of the body's pockets table (Pickpocketing's for its kind, else its own drops). */
     static List<ItemStack> roll(ServerLevel level, Body b, ServerPlayer by) {
+        return roll(level,b,by,false);
+    }
+
+    private static List<ItemStack> roll(ServerLevel level,Body b,ServerPlayer by,boolean prize) {
         var tables = level.getServer().reloadableRegistries();
         LootTable table = tables.getLootTable(Pickpocket.pocketTable(b.dead));
         if (table == LootTable.EMPTY) table = tables.getLootTable(b.dead.getLootTable());
@@ -340,31 +399,32 @@ public final class Looting {
                 .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, by)
                 .withLuck(by.getLuck())
                 .create(LootContextParamSets.ENTITY);
-        List<ItemStack> out = new ArrayList<>(table.getRandomItems(params));
+        var target=table;
+        List<ItemStack> out = new ArrayList<>();
+        if (prize) {
+            var context=new net.minecraft.world.level.storage.loot.LootContext.Builder(params).create(java.util.Optional.empty());
+            PrizeRoll.draw(by,context,()->{ target.getRandomItems(context,out::add); return null; });
+        } else out.addAll(target.getRandomItems(params));
         out.removeIf(ItemStack::isEmpty);
         return out;
     }
 
-    /** Vulture: the best of {@value #VULTURE_ROLLS} rolls, by worth at market, then by count. */
     static List<ItemStack> best(ServerLevel level, Body b, ServerPlayer by) {
-        List<ItemStack> best = List.of();
-        long bestWorth = -1;
-        int bestCount = -1;
-        for (int i = 0; i < VULTURE_ROLLS; i++) {
-            List<ItemStack> r = roll(level, b, by);
-            long worth = r.stream().mapToLong(s -> ShopValues.appraise(by, s)).sum();
-            int count = r.stream().mapToInt(ItemStack::getCount).sum();
-            if (worth > bestWorth || worth == bestWorth && count > bestCount) {
-                best = r;
-                bestWorth = worth;
-                bestCount = count;
-            }
-        }
-        return best;
+        return roll(level,b,by,true);
     }
 
-    /** Keys and Notes: a map to the nearest hostile camp (an empty map when none is near). */
+    /** Prefer a real built camp. For worlds without one, use the pack’s hostile structure tag. */
     static ItemStack captainsMap(ServerLevel level, Vec3 at) {
+        var lair=camp.apply(level,BlockPos.containing(at));
+        if (lair.isPresent()) {
+            var target=lair.get();
+            var map=net.minecraft.world.item.MapItem.create(level,target.getX(),target.getZ(),(byte)2,true,true);
+            net.minecraft.world.level.saveddata.maps.MapItemSavedData.addTargetDecoration(map,target,
+                    "captain",net.minecraft.world.level.saveddata.maps.MapDecorationTypes.TARGET_X);
+            map.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+                    net.minecraft.network.chat.Component.translatable("filled_map.exile_core.captains_map"));
+            return map;
+        }
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, at)
                 .create(LootContextParamSets.CHEST);
         List<ItemStack> map = level.getServer().reloadableRegistries().getLootTable(CAPTAINS_MAP).getRandomItems(params);
@@ -386,13 +446,12 @@ public final class Looting {
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         HOLDS.remove(e.getEntity().getUUID());
-        LAST_SEARCH.remove(e.getEntity().getUUID());
     }
 
     @SubscribeEvent
     public void onStopped(ServerStoppedEvent e) {
         BODIES.clear();
         HOLDS.clear();
-        LAST_SEARCH.clear();
+        FIGHTS.clear();
     }
 }

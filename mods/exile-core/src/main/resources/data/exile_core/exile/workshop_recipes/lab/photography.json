@@ -37,7 +37,10 @@
     "seconds": 30,
     "calories": 15,
     "first_xp": 30,
-    "xp": 4
+    "xp": 4,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   },
   "exile_core:lab/high_sensitivity_black_and_white_film": {
     "result": {
@@ -76,7 +79,10 @@
     "seconds": 30,
     "calories": 15,
     "first_xp": 30,
-    "xp": 5
+    "xp": 5,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   },
   "exile_core:lab/color_film": {
     "result": {
@@ -115,7 +121,10 @@
     "seconds": 30,
     "calories": 15,
     "first_xp": 30,
-    "xp": 5
+    "xp": 5,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   },
   "exile_core:lab/high_sensitivity_color_film": {
     "result": {
@@ -154,7 +163,10 @@
     "seconds": 30,
     "calories": 15,
     "first_xp": 30,
-    "xp": 6
+    "xp": 6,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   },
   "exile_core:lab/hypo": {
     "result": {
@@ -177,6 +189,9 @@
     "seconds": 30,
     "calories": 10,
     "first_xp": 30,
-    "xp": 4
+    "xp": 4,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   }
 }

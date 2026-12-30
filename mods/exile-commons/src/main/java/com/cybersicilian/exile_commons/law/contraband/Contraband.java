@@ -115,7 +115,7 @@ public final class Contraband {
         ServerLevel level = p.serverLevel();
         Charter charter = Law.charter(level, town.settlement.id);
         if (!charter.counts(CrimeKind.SMUGGLING) || Smuggling.roadOwned(p, town.settlement.id)) return new Result(List.of(), 0);   // Smuggler's Road (#2720)
-        if (searcher != null && com.cybersicilian.exile_commons.law.CrimePerks.wavedThrough(p, town)) {   // Bribery 70: a paid guard waves the group through
+        if (searcher != null && com.cybersicilian.exile_commons.law.CrimePerks.wavedThrough(p, town, searcher)) {   // Bribery 70: a paid guard waves the group through
             Cue.say(searcher, Component.translatable("exile_commons.contraband.waved"));
             return new Result(List.of(), 0);
         }

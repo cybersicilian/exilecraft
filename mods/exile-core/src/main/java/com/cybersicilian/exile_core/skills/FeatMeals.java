@@ -32,7 +32,6 @@ public final class FeatMeals {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatMeals::finish);
         NeoForge.EVENT_BUS.addListener(WaterReserve::sip);
-        NeoForge.EVENT_BUS.addListener(FeatMeals::before);
         NeoForge.EVENT_BUS.addListener(FeatMeals::effect);
         NeoForge.EVENT_BUS.addListener(FeatMeals::hurt);
         ServerPerkTicks.add(e -> WaterReserve.tick((ServerPlayer) e.getEntity()));
@@ -126,15 +125,22 @@ public final class FeatMeals {
         Cue.read(c.p, warnings);
         return true;
     }
-    static void before(LivingEntityUseItemEvent.Tick e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getDuration() <= 2 && e.getDuration() > 0
-                && feat(p, "spit_take") && active(p, "spit") && e.getItem().has(DataComponents.FOOD)) {
-            state(p).remove("spit");
-            var item = e.getItem().split(1);
-            p.stopUsingItem();
-            p.drop(item, false);
-        }
+    /** Intercept at the point of consumption, including one-tick foods. The held stack never leaves the hand. */
+    public static boolean swallow(ServerPlayer p) {
+        if (!feat(p, "spit_take") || !active(p, "spit")) return false;
+        var food=p.getUseItem();
+        if (!food.has(DataComponents.FOOD) || food!=p.getItemInHand(p.getUsedItemHand())) return false;
+        state(p).remove("spit");
+        p.stopUsingItem();
+        p.removeEffect(MobEffects.POISON);
+        p.removeEffect(MobEffects.HUNGER);
+        var at=p.getEyePosition().add(p.getLookAngle().scale(.35));
+        p.serverLevel().sendParticles(new net.minecraft.core.particles.ItemParticleOption(
+                net.minecraft.core.particles.ParticleTypes.ITEM,food.copyWithCount(1)), at.x,at.y,at.z,6,.1,.05,.1,.04);
+        sound(p, SoundEvents.LLAMA_SPIT, 1);
+        return true;
     }
+
     static void finish(LivingEntityUseItemEvent.Finish e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         var item=e.getItem();
@@ -144,8 +150,10 @@ public final class FeatMeals {
             p.clearFire();
             BodyTemperature.coolFor(p, 300);
         }
-        if (feat(p, "clean_bowl") && is(e.getResultStack(), "bowl|bone|.*scraps"))
-            e.setResultStack(ItemStack.EMPTY);
+        if (feat(p, "clean_bowl") && is(e.getResultStack(), "bowl|bone|.*scraps")) {
+            Stamina.refill(p);
+            if (p.isShiftKeyDown()) e.setResultStack(ItemStack.EMPTY);
+        }
         if (!item.has(DataComponents.FOOD))
             return;
         if (feat(p, "guest_right") && !p.level().canSeeSky(p.blockPosition()))

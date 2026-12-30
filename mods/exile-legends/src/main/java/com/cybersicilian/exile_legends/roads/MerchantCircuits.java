@@ -144,8 +144,12 @@ final class MerchantCircuits {
         double now = RoadsManager.now(server);
         towns.setDirty();
         if (!t.isStay()) {
+            long beforeSale = m.purse;
             Sold sold = sell(m, s, t.cargo);
             payToll(towns, m, t, sold);
+            CaravanWork.delivery(server, t, escorts, t.cargo.keySet().stream()
+                    .filter(id -> t.cargo.get(id) > sold.left().getOrDefault(id, 0)).toList());
+            CaravanWork.settle(server, t, m, escorts, Math.max(0, m.purse - beforeSale));
             arrived(server, m, t, escorts, s);
             WordHooks.handOver(server, s, m.id, m.words);
             m.reached(here.id(), here.name(), now + MerchantRules.STAY_DAYS);

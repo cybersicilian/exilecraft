@@ -93,8 +93,8 @@
           "name": "Scream",
           "text": "a shriek that calls guards, golems and allies to you",
           "level": 40,
-          "needs": "",
-          "how": "Let out a shriek that calls guards, golems and allies to you."
+          "needs": "once a minute",
+          "how": "Alt + Use · Call nearby guards, golems and allies to your position."
         },
         {
           "id": "not_the_fastest",

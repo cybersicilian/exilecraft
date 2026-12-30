@@ -13,7 +13,7 @@
     {
       "stat": "bribery.coin_bribe_needs",
       "at99": 0.3,
-      "text": "less coin a bribe needs",
+      "text": "lower bribe cost",
       "kind": "custom"
     },
     {
@@ -49,49 +49,49 @@
         {
           "id": "size_up",
           "name": "Size Up",
-          "text": "watch a mark's hands and learn what they want: coin, drink or a favour",
+          "text": "read a witness’s bribe odds, how many people saw the crime and how close you are to a favour",
           "level": 5,
           "needs": "a townsperson",
-          "how": "Alt + Use · Read what they will accept."
+          "how": "Alt + Use · Check their report, witness count and trust before asking. Read the Room reveals the price at Bribery 20."
         },
         {
           "id": "leave_a_tip",
           "name": "Leave a Tip",
-          "text": "a coin left on the counter gets you the day's news with your order",
+          "text": "a gem bead left on the counter gets you the day's news with your order",
           "level": 10,
-          "needs": "a townsperson and one copper",
-          "how": "Alt + Use · Pay for today’s news."
+          "needs": "a townsperson and one garnet bead",
+          "how": "Alt + Use · After a purchase, tip the seller one garnet bead at the counter for today’s news."
         },
         {
           "id": "no_hard_feelings",
           "name": "No Hard Feelings",
-          "text": "a refused bribe doesn't make things worse",
+          "text": "a refused bribe adds no heat",
           "level": 15,
-          "needs": "coins",
-          "how": "Offer a bribe; if it is refused, things don't get worse."
+          "needs": "a bribe in gem beads or credit",
+          "how": "Offer a bribe to a witness or guard. A refusal still uses your attempt, but adds no heat."
         },
         {
           "id": "iou",
           "name": "IOU",
-          "text": "bribe on credit; pay within a week or the mark doubles",
+          "text": "offer one bribe on credit and settle within a week or take twice the heat",
           "level": 25,
-          "needs": "",
-          "how": "Offer a bribe on credit and pay within a week or the mark doubles."
+          "needs": "no outstanding IOU",
+          "how": "When short of beads, offer a bribe with no other IOU outstanding. Repay any resident of that town within seven days."
         },
         {
           "id": "hush_money",
           "name": "Hush Money",
-          "text": "one bribe quiets every witness to the same crime",
+          "text": "a successful bribe quiets all witnesses to the same incidents",
           "level": 40,
-          "needs": "coins",
-          "how": "Bribe a witness to a crime and every witness to it goes quiet."
+          "needs": "a witness and enough gem beads or credit",
+          "how": "Bribe a witness. Other witnesses drop their reports of those incidents and keep any unrelated reports."
         },
         {
           "id": "wave_through",
           "name": "Wave Through",
           "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
           "level": 65,
-          "needs": "coins",
+          "needs": "beads",
           "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
         },
         {
@@ -100,7 +100,7 @@
           "text": "a guard captain you own sends the patrols elsewhere when you ask",
           "level": 90,
           "needs": "a guard captain you own",
-          "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
+          "how": "Ask the senior guard on your payroll to send patrols away. You can ask once a day."
         }
       ]
     }

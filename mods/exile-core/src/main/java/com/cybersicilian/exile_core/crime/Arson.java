@@ -75,7 +75,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class Arson {
     public static final String STRIKE_ANYWHERE = "arson.strike_anywhere", BACKDRAFT = "arson.backdraft",
             BURN_IT_DOWN = "arson.burn_it_down", FIRE_DAMAGE = "arson.fire_damage", NOT_ME = "arson.not_me";
-    private static final Map<UUID, Long> LAST_REPORT_TICK = new java.util.HashMap<>();
     public static final int SLOW_BURN = 20, SMOKE_THEM_OUT = 70, PYROMANIAC = 99;
     static final int SMOULDER_TICKS = 600, SITE_TICKS = 6000, HEAL_EVERY = 40, MAX_SITES = 8, ARSON_GAP = 200;
     static final double WITNESS_RADIUS = 16, SMOKE_REACH = 8, CAMP_REACH = 32, HEAL_REACH = 4, BACKDRAFT_REACH = 3;
@@ -113,8 +112,15 @@ public final class Arson {
             level.setBlock(pos.relative(face), BaseFireBlock.getState(level, pos.relative(face)), 11);
             level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.2F);
             setAlight(p, level, pos);
+            FireSpread.start(p, level, pos, pos.relative(face));
         } else {
-            setAlight(p, level, pos);
+            // Vanilla places the flame after RightClickBlock and can still be cancelled.
+            level.getServer().tell(new net.minecraft.server.TickTask(level.getServer().getTickCount() + 1, () -> {
+                if (p.isRemoved() || p.level() != level || !level.hasChunkAt(pos.relative(face))
+                        || !(level.getBlockState(pos.relative(face)).getBlock() instanceof BaseFireBlock)) return;
+                setAlight(p, level, pos);
+                FireSpread.start(p, level, pos, pos.relative(face));
+            }));
             return;
         }
         e.setCanceled(true);
@@ -153,16 +159,7 @@ public final class Arson {
         if (!arsonAt(p, level, pos)) return false;
         boolean camp = CrimeActs.inCamp(level, pos);
         Optional<UUID> owner = camp ? Optional.empty() : ExileServices.crimes().ownerOf(level, pos);
-        long now = level.getGameTime();
-        Long last = LAST_REPORT_TICK.get(p.getUUID());
-        boolean suppressSpread = ExileSkills.has(p, NOT_ME) && last != null && now - last < SMOULDER_TICKS;
-        if (!suppressSpread) {
-            owner.ifPresent(o -> {
-                LAST_REPORT_TICK.put(p.getUUID(), now);
-                ExileServices.crimes().report(level, pos, Crime.of(CrimeKind.ARSON, Characters.id(p), o, 0),
-                        ExileServices.sight().witnesses(level, p, WITNESS_RADIUS).stream().map(LivingEntity::getUUID).toList());
-            });
-        }
+        owner.ifPresent(o -> report(p, level, pos, o));
         if (NicheActs.rationed(p, "arson", ARSON_GAP)) {
             NicheActs.credit(p, CrimeActs.ARSON, BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()), 0);
             if (camp && ExileSkills.has(p, BURN_IT_DOWN)) burnItDown(level, pos);
@@ -207,7 +204,10 @@ public final class Arson {
         if (!kindling(level, pos, face)) return;
         level.setBlock(pos.relative(face), BaseFireBlock.getState(level, pos.relative(face)), 11);
         ServerPlayer p = Characters.awake(level.getServer(), by);
-        if (p != null && p.level() == level) setAlight(p, level, pos);
+        if (p != null && p.level() == level) {
+            setAlight(p, level, pos);
+            FireSpread.start(p, level, pos, pos.relative(face));
+        }
     }
 
     // ---- what a fire does ----------------------------------------------------------------------------------------
@@ -247,33 +247,68 @@ public final class Arson {
         }
         int r = 16;
         for (BlockPos b : BlockPos.betweenClosed(fire.offset(-r, -6, -r), fire.offset(r, 10, r))) {
-            if (level.getBlockState(b).getBlock() instanceof AbstractBannerBlock) level.destroyBlock(b, true);
+            if (level.hasChunkAt(b) && level.getBlockState(b).getBlock() instanceof AbstractBannerBlock
+                    && CrimeActs.inCamp(level,b) && NicheActs.homeOwnerAt(level,b).isEmpty())
+                level.destroyBlock(b, true);
         }
     }
 
-    /** Backdraft: a door opened on fire behind it throws flame at the creatures before it. */
-    @SubscribeEvent
-    public void onDoor(PlayerInteractEvent.RightClickBlock e) {
-        if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level) || !NicheActs.real(e.getEntity())) return;
-        BlockState door = level.getBlockState(e.getPos());
-        if (!(door.getBlock() instanceof DoorBlock) || door.getValue(DoorBlock.OPEN) || !ExileSkills.has((ServerPlayer) e.getEntity(), BACKDRAFT)) return;
-        backdraft((ServerPlayer) e.getEntity(), level, e.getPos());
+    static void report(ServerPlayer p, ServerLevel level, BlockPos pos, UUID owner) {
+        ExileServices.crimes().report(level, pos, Crime.of(CrimeKind.ARSON, Characters.id(p), owner, 0),
+                ExileServices.sight().witnesses(level, p, WITNESS_RADIUS).stream().map(LivingEntity::getUUID).toList());
     }
 
-    /** True when there was fire behind the door to throw. */
-    public static boolean backdraft(ServerPlayer p, ServerLevel level, BlockPos door) {
+    /** Wait for the door to actually open. A locked or cancelled use cannot trigger a draft. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onDoor(PlayerInteractEvent.RightClickBlock e) {
+        if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer p)
+                || !NicheActs.real(p) || e.getHand() != InteractionHand.MAIN_HAND) return;
+        BlockState state = level.getBlockState(e.getPos());
+        if (!(state.getBlock() instanceof DoorBlock) || state.getValue(DoorBlock.OPEN) || !ExileSkills.has(p, BACKDRAFT)) return;
+        BlockPos base = state.getValue(DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+                ? e.getPos().below() : e.getPos();
+        var facing = state.getValue(DoorBlock.FACING);
+        var normal = Vec3.atLowerCornerOf(facing.getNormal());
+        Direction front = p.position().subtract(base.getCenter()).dot(normal) >= 0 ? facing : facing.getOpposite();
+        level.getServer().tell(new net.minecraft.server.TickTask(level.getServer().getTickCount() + 1, () -> {
+            if (!level.hasChunkAt(base)) return;
+            var opened = level.getBlockState(base);
+            if (opened.is(state.getBlock()) && opened.getValue(DoorBlock.OPEN)) backdraft(level, base, front);
+        }));
+    }
+
+    private static boolean clear(ServerLevel level, Vec3 from, Vec3 to) {
+        return level.clip(new net.minecraft.world.level.ClipContext(from, to,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
+                net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
+    static boolean backdraft(ServerLevel level, BlockPos door, Direction front) {
+        Vec3 center = Vec3.atBottomCenterOf(door).add(0, 1, 0);
+        Vec3 axis = Vec3.atLowerCornerOf(front.getNormal());
         int r = (int) BACKDRAFT_REACH;
         boolean burning = false;
         for (BlockPos b : BlockPos.betweenClosed(door.offset(-r, -1, -r), door.offset(r, 2, r))) {
-            if (level.getBlockState(b).getBlock() instanceof BaseFireBlock) { burning = true; break; }
+            Vec3 offset = b.getCenter().subtract(center);
+            if (offset.dot(axis) >= 0 || offset.lengthSqr() > r*r || !level.hasChunkAt(b)
+                    || !(level.getBlockState(b).getBlock() instanceof BaseFireBlock)) continue;
+            if (clear(level, center, b.getCenter())) { burning = true; break; }
         }
         if (!burning) return false;
-        for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(door).inflate(BACKDRAFT_REACH),
+        for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(door).inflate(r),
                 v -> !(v instanceof Player) && v.isAlive())) {
+            Vec3 to = v.getBoundingBox().getCenter();
+            Vec3 delta = to.subtract(center);
+            if (delta.lengthSqr() > r*r || delta.dot(axis) <= 0 || !clear(level, center, to)) continue;
             v.igniteForSeconds(5);
             v.hurt(level.damageSources().inFire(), 4.0F);
         }
-        Cue.burst(level, Vec3.atCenterOf(door), SoundEvents.FIRECHARGE_USE, 1.0F, 0.7F, ParticleTypes.FLAME, 30);
+        level.playSound(null, door, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1, .7f);
+        for (int i = 1; i <= r * 3; i++) {
+            var at = center.add(axis.scale(i / 3.0));
+            if (!clear(level, center, at)) break;
+            level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 4, .15, .3, .15, .03);
+        }
         return true;
     }
 

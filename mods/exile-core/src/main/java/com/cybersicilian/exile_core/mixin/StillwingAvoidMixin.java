@@ -17,9 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AvoidEntityGoal.class)
 abstract class StillwingAvoidMixin {
     @Shadow protected LivingEntity toAvoid;
+    @Shadow @org.spongepowered.asm.mixin.Final protected net.minecraft.world.entity.PathfinderMob mob;
 
     @Inject(method = "canUse", at = @At("RETURN"), cancellable = true)
     private void exile$stillwing(CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ() && toAvoid instanceof Player p && WildVerbs.unseen(p)) cir.setReturnValue(false);
+        if (cir.getReturnValueZ() && toAvoid instanceof Player p && (WildVerbs.unseen(p)
+                || com.cybersicilian.exile_core.skills.CompanionPerks.trusts(mob,p))) cir.setReturnValue(false);
     }
 }

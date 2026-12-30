@@ -40,7 +40,9 @@ final class WorkshopOrders {
             ready.add(new Candidate(batch, rooms, hands, stock / goal, (int) Math.ceil(goal - stock), rotation));
         }
         if (ready.isEmpty()) return List.of();
-        long first = Math.floorMod(s.day + s.id.getLeastSignificantBits(), ready.size());
+        // Settlement.step advances the day before work runs. A preview still sees the previous day.
+        long shift = forecast == null ? s.day : s.day + 1;
+        long first = Math.floorMod(shift + s.id.getLeastSignificantBits(), ready.size());
         ready.sort(Comparator.comparingDouble(Candidate::fill)
                 .thenComparingLong(c -> Math.floorMod(c.rotation() - first, ready.size())));
         var budget = new HashMap<>(staff);
@@ -79,7 +81,8 @@ final class WorkshopOrders {
             // MAKE multiplies by the available workforce. Normalise this allocation to a per-worker rate.
             var u = new RoomCatalog.Unlock(b.trade(), "make", RoomCatalog.Does.MAKE, b.trade(),
                     b.product(), (double) count / request.hands, cost);
-            planned.add(new RoomVerbs.Open(b.room(), request.rooms, u));
+            int offset = staff.get(b.trade()) - budget.get(b.trade()) - used;
+            planned.add(new RoomVerbs.Open(b.room(), request.rooms, u, offset, used));
         }
         return planned;
     }

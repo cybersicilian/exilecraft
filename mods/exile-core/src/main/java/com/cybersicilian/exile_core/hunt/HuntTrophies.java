@@ -179,10 +179,15 @@ public final class HuntTrophies {
         HuntTally tally = player.getData(KILLS);
         String species = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
         int kills = tally.add(species);
-        if (!HuntTally.earnsTrophy(kills) && !com.cybersicilian.exile_core.skills.HuntingPerks.mounts(player, kills)) {
+        boolean champion = com.cybersicilian.exile_core.skills.HuntingPerks.isLegendaryQuarry(victim);
+        if (champion) {
+            com.cybersicilian.exile_core.data.ExileXp.awardFirst(player, com.cybersicilian.exile.rules.Skill.HUNTING,
+                    12.0, "legendary:" + species);
+        }
+        if (!champion && !HuntTally.earnsTrophy(kills) && !com.cybersicilian.exile_core.skills.HuntingPerks.mounts(player, victim)) {
             return null;
         }
-        ItemEntity drop = victim.spawnAtLocation(trophyFor(victim, kills));
+        ItemEntity drop = victim.spawnAtLocation(trophyFor(victim, champion ? Math.max(kills,50) : kills));
         if (drop != null) {
             drop.setTarget(player.getUUID());
             drop.setExtendedLifetime();

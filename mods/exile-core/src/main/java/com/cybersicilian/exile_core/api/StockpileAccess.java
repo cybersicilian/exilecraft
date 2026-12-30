@@ -43,6 +43,11 @@ public interface StockpileAccess {
         return stack;
     }
 
+    /** May a district worker use this particular on-site box? Both halves must be public and loaded. */
+    default boolean publicHost(Level level, BlockPos pos) {
+        return false;
+    }
+
     /** Fixed public items in an inclusive box, with variants counted by item id.
      * Empty Optional means the provider cannot isolate these stores. Never infer a loss in that case. */
     default Optional<Map<ResourceLocation, Long>> fixedContents(Level level, BlockPos min, BlockPos max) {
@@ -85,6 +90,11 @@ public interface StockpileAccess {
     /** Removable plain goods in fixed public stores, by exact item. Does not mix variants or enumerate packs. */
     default Map<net.minecraft.world.item.Item, Integer> fixedAvailable(Level level, BlockPos center, int radius) {
         return Map.of();
+    }
+
+    /** Find a loaded public source a worker can walk to before takeFixedNear. No private areas, packs or links. */
+    default Optional<BlockPos> locateFixedNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter) {
+        return Optional.empty();
     }
 
     /** Match putFixedNear. A provider that cannot exclude remote or private stores supplies nothing. */

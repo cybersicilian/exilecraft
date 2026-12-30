@@ -830,7 +830,7 @@
       "required": false,
       "icon": "minecraft:chest_minecart",
       "title": "Nether Supply Post",
-      "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+      "description": "Crouch and mark a single-item store in the Nether twice with parchment or paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
       "criteria": [
         {
           "kind": "hint",
@@ -838,6 +838,10 @@
           "match": "nether_depot",
           "say": "Restore a supply in the Nether"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_scorch": {
@@ -995,7 +999,7 @@
       "icon": "minecraft:crimson_fungus",
       "title": "Supply a Nether Outpost",
       "frame": "task",
-      "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+      "description": "Crouch and mark a single-item store in the Nether twice with parchment or paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1003,7 +1007,13 @@
           "say": "Choose one: Nether Supply Post / Wood t…"
         }
       ],
-      "parent": "route_nether"
+      "parent": "route_nether",
+      "recipe_items": [
+        "minecraft:crimson_planks",
+        "minecraft:warped_planks",
+        "exile_core:parchment",
+        "minecraft:paper"
+      ]
     },
     "route_blaze": {
       "pillar": "power",

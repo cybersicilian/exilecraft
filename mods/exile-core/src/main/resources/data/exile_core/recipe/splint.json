@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     },
     {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     },
     {
       "item": "minecraft:string"

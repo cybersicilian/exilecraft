@@ -67,7 +67,9 @@ cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`
   reads only that one.
 - The per-kind slots mods give the player are taken off by data that `tools/accessories/gen_slots.py` writes into
   `datapacks/exile-progression/data/<mod>/curios/entities/`. Mobs keep theirs (Artifacts' zombies still wear
-  artifacts). Re-run it when a mod is added: `python3 tools/accessories/gen_slots.py` (`--check` in CI).
+  artifacts). Run `python3 tools/accessories/gen_slots.py --mods DIR --check` against a full set of
+  hash-matched server pins before regenerating. A trimmed release omits some development providers.
+  Check its retained overrides separately. Extra jars passed with `--jar` need independent verification.
 - Some mods give an accessory's stats only in the slot it was made for (Iron's rings only in `ring`). In the pool it
   also gets what it would give in its own kind of slot (`compat/CuriosPool`), so nothing is lost by the move.
 - Using Create's goggles puts them in a free pool slot. When an effect checks a particular armour slot,

@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.shop.ShopPrice;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.power.ResonanceCoil;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
@@ -53,15 +56,71 @@ final class ArcanePages {
         }
         // A charged impression preserves the original. With no ink the writer binds the card itself.
         if (ink.isEmpty() && !ExileSkills.has(p, SCROLLS)) return false;
+        ItemStack scroll = inscribe(p, card);
+        (ink.isEmpty() ? card : ink).consume(1, p);
+        paper.consume(1, p);
+        give(p, scroll);
+        return true;
+    }
+
+    private static ItemStack inscribe(ServerPlayer p, ItemStack card) {
         ItemStack scroll = makeScroll();
         CustomData.update(DataComponents.CUSTOM_DATA, scroll, t -> {
             t.put(PAGE, card.copyWithCount(1).save(p.registryAccess()));
             t.putUUID(AUTHOR, Characters.id(p));
         });
-        (ink.isEmpty() ? card : ink).consume(1, p);
-        paper.consume(1, p);
-        give(p, scroll);
+        return scroll;
+    }
+
+    /** Copy the writing alone. A scroll is a paid impression of a spell, never a clone of the source stack. */
+    static boolean copy(ServerPlayer p, ItemStack base, ItemStack blank) {
+        if ((!blank.is(Items.PAPER) && !blank.is(Items.BOOK)) || blank.has(DataComponents.CUSTOM_DATA)
+                || ShopPrice.marked(base) || ShopPrice.marked(blank)) return false;
+        ItemStack out;
+        if (base.is(Items.WRITTEN_BOOK)) {
+            var book = base.get(DataComponents.WRITTEN_BOOK_CONTENT);
+            if (book == null) return false;
+            out = new ItemStack(Items.WRITTEN_BOOK);
+            out.set(DataComponents.WRITTEN_BOOK_CONTENT, book);
+        } else if (isScroll(base)) {
+            ItemStack card = payload(p, base);
+            if (!Tomes.takes(card) || tag(card).contains(PAGE)) return false;
+            ItemStack ink = ItemStack.EMPTY;
+            for (ItemStack stack : p.getInventory().items) {
+                if (isInk(stack) && !ShopPrice.marked(stack) && !tag(stack).getBoolean(CHARGED_INK_KEY)) {
+                    ink = stack;
+                    break;
+                }
+            }
+            if (ink.isEmpty()) return false;
+            out = inscribe(p, card);
+            ink.consume(1, p);
+        } else return false;
+        blank.consume(1, p);
+        give(p, out);
         return true;
+    }
+
+    private static final String CHARGE = "hand_charge";
+
+    static boolean canTune(PerkAction c) {
+        if (!c.h.isEmpty() || !c.edit()) return false;
+        if (c.data.getInt(CHARGE) <= 0) return c.s.is(ResonanceCoil.BLOCK.get());
+        var store = c.l.getCapability(Capabilities.EnergyStorage.BLOCK, c.b, c.face);
+        return store != null && store.canReceive();
+    }
+
+    /** The coil is output-only. Retain the fraction an input cannot accept. */
+    static boolean tune(PerkAction c) {
+        var store = c.l.getCapability(Capabilities.EnergyStorage.BLOCK, c.b, c.face);
+        if (store == null) return false;
+        int held = c.data.getInt(CHARGE);
+        int moved = held <= 0 ? store.extractEnergy(COST, false) : store.receiveEnergy(held, false);
+        if (moved <= 0) return false;
+        int left = held <= 0 ? moved : held - moved;
+        c.data.putInt(CHARGE, left);
+        ExileXp.awardFirst(c.p, Skill.ARCANA, 3.0, "hand_tune:" + c.b.asLong());
+        return c.say((held <= 0 ? "Drew " : "Delivered ") + moved + " FE · " + left + " FE in hand");
     }
 
     static boolean erase(ServerPlayer p, ItemStack scroll) {

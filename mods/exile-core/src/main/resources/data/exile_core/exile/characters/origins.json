@@ -9,11 +9,11 @@
         "pickpocketing",
         "rummaging"
       ],
-      "keepsake_text": "two heels of bread",
+      "keepsake_text": "three ash flatbreads",
       "keepsake": [
         {
-          "id": "minecraft:bread",
-          "count": 2
+          "id": "exile_core:ash_flatbread",
+          "count": 3
         }
       ]
     },
@@ -41,10 +41,10 @@
         "hosting",
         "tax_evasion"
       ],
-      "keepsake_text": "four gold nuggets",
+      "keepsake_text": "four garnet beads",
       "keepsake": [
         {
-          "id": "minecraft:gold_nugget",
+          "id": "exile_commons:garnet_bead",
           "count": 4
         }
       ]
@@ -52,7 +52,7 @@
     {
       "id": "busker",
       "name": "Busker",
-      "text": "You played for coppers in squares and taverns.",
+      "text": "You played for garnet beads in squares and taverns.",
       "head_start": [
         "musicianship",
         "carousing"
@@ -153,10 +153,10 @@
         "middle_management",
         "tidying"
       ],
-      "keepsake_text": "a sheaf of paper",
+      "keepsake_text": "eight sheets of parchment",
       "keepsake": [
         {
-          "id": "minecraft:paper",
+          "id": "exile_core:parchment",
           "count": 8
         }
       ]
@@ -185,10 +185,10 @@
         "gossip",
         "gift_giving"
       ],
-      "keepsake_text": "a flower from home",
+      "keepsake_text": "a mystical red flower from home",
       "keepsake": [
         {
-          "id": "minecraft:poppy",
+          "id": "botania:red_mystical_flower",
           "count": 1
         }
       ]
@@ -201,11 +201,15 @@
         "sprinting",
         "hitchhiking"
       ],
-      "keepsake_text": "three letters",
+      "keepsake_text": "three sheets of parchment and a length of cordage",
       "keepsake": [
         {
-          "id": "minecraft:paper",
+          "id": "exile_core:parchment",
           "count": 3
+        },
+        {
+          "id": "exile_tinkers:cordage",
+          "count": 1
         }
       ]
     },
@@ -233,10 +237,10 @@
         "petting",
         "rustling"
       ],
-      "keepsake_text": "three apples",
+      "keepsake_text": "three portions of horse fodder",
       "keepsake": [
         {
-          "id": "minecraft:apple",
+          "id": "farm_and_charm:horse_fodder",
           "count": 3
         }
       ]

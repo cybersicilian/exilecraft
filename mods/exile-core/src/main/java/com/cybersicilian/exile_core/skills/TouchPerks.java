@@ -55,7 +55,8 @@ public final class TouchPerks {
 
     /** Share a Breath above water, Pass the Air below it. */
     private static boolean breathe(ServerPlayer p, Player ally) {
-        if (ally.getAirSupply() >= ally.getMaxAirSupply()) return false;
+        if (ally.getAirSupply() >= ally.getMaxAirSupply() || ally == p
+                || !SentinelPerks.ally(p,ally) && !p.isAlliedTo(ally)) return false;
         if (!ally.isEyeInFluid(FluidTags.WATER)) {
             // Choking on smoke, dust or thin air (body/AreaExposure drains it): a breath of yours clears their lungs.
             if (!ExileSkills.has(p, SHARE_A_BREATH)) return false;
@@ -73,10 +74,8 @@ public final class TouchPerks {
 
     /** Suck It Out: the ally's poison, as long as it had left, is yours now. */
     private static boolean suckOut(ServerPlayer p, Player ally) {
-        MobEffectInstance poison = ally.getEffect(MobEffects.POISON);
-        if (poison == null || !ExileSkills.has(p, SUCK_IT_OUT)) return false;
-        ally.removeEffect(MobEffects.POISON);
-        p.addEffect(new MobEffectInstance(MobEffects.POISON, poison.getDuration(), poison.getAmplifier()));
+        if (!ExileSkills.has(p, SUCK_IT_OUT) || !SentinelPerks.ally(p, ally) && !p.isAlliedTo(ally)
+                || !QuirkPerks.transfer(ally, p, QuirkPerks.poison(ally))) return false;
         p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6F, 0.6F);
         return true;
     }

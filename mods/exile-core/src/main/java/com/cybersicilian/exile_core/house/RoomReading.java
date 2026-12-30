@@ -45,9 +45,17 @@ public record RoomReading(double quality, double aesthetics, double size, double
 
     /** The same room as {@code s} scores it under the Realtor's assessment {@code a}, or with none. */
     RoomReading judged(RoomScore s, Assessment a, boolean changed) {
-        return new RoomReading(s.quality(), s.aesthetics(), size, light, finish, litter, looks, a == null ? "" : a.verdict().grade().id(),
+        List<Part> counted = parts;
+        if (s.parts().size() > parts.size()) {
+            for (var p : s.parts()) if (p.category().equals("tapestry")) {
+                counted = new ArrayList<>(parts);
+                counted.add(new Part(p.category(), 1, s.share(p,p.value()), 0, p.best().spec().id()));
+                break;
+            }
+        }
+        return new RoomReading(s.quality(), s.aesthetics(), size, s.light(), finish, litter, s.looks(), a == null ? "" : a.verdict().grade().id(),
                 a == null ? "" : a.verdict().praise().id(), a == null ? "" : a.verdict().fault().id(), changed, floor, lamps,
-                parts, pieces, pieceY, kinds, doors, doorY, windows, windowY);
+                List.copyOf(counted), pieces, pieceY, kinds, doors, doorY, windows, windowY);
     }
 
     static RoomReading of(Level level, RoomScan.Room room, RoomScore s, int originX, int originZ) {

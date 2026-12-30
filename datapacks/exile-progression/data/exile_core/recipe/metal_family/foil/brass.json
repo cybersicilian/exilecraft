@@ -1,0 +1,16 @@
+{
+  "type": "exile_core:tool_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "exile_core:tools/soft_mallets"
+    }
+  ],
+  "result": {
+    "id": "exile_core:brass_foil",
+    "count": 2
+  }
+}

@@ -29,20 +29,33 @@ public final class BandolierThrow {
 
     public static void register() {
         KnifeBandolier.provideThrow(BandolierThrow::throwKnife);
+        KnifeBandolier.provideAimedThrow(BandolierThrow::launch);
     }
 
     static boolean throwKnife(ServerPlayer p, ItemStack knife) {
+        return launch(p, knife, null);
+    }
+
+    private static boolean launch(ServerPlayer p, ItemStack knife, net.minecraft.world.entity.Mob target) {
         if (!(knife.getItem() instanceof IModifiable) || !ToolStack.isInitialized(knife)) return false;
         ToolStack tool = ToolStack.from(knife);
         if (tool.isBroken()) return false;
-        float charge = GeneralInteractionModifierHook.getToolCharge(tool, FLICK);
+        float charge = GeneralInteractionModifierHook.getToolCharge(tool, target == null ? FLICK : 40);
         float velocity = ConditionalStatModifierHook.getModifiedStat(tool, p, ToolStats.VELOCITY);
         ThrownTool thrown = new ThrownTool(p.level(), p, knife, charge, velocity,
                 ConditionalStatModifierHook.getModifiedStat(tool, p, ToolStats.WATER_INERTIA));
-        thrown.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, charge * velocity * 2, ModifierUtil.getInaccuracy(tool, p));
+        if (target == null) {
+            thrown.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, charge * velocity * 2, ModifierUtil.getInaccuracy(tool, p));
+        } else {
+            var delta = target.getBoundingBox().getCenter().subtract(thrown.position());
+            float speed = charge * velocity * 2;
+            if (speed <= 0) return false;
+            double ticks = delta.length() / speed;
+            thrown.shoot(delta.x, delta.y + .025*ticks*ticks, delta.z, speed, ModifierUtil.getInaccuracy(tool, p));
+        }
         if (p.getAbilities().instabuild) thrown.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
         thrown.onRelease(p, PersistentDataCapability.getOrWarn(p));
-        p.level().addFreshEntity(thrown);
+        if (!p.level().addFreshEntity(thrown)) return false;
         p.level().playSound(null, thrown.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1, 1);
         return true;
     }

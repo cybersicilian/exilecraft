@@ -243,6 +243,26 @@ public final class GearRackBlock extends StorageBoxBlock {
         return n;
     }
 
+    /** Knock one displayed bottle off a permitted shelf at the actual point of impact. */
+    public boolean dislodge(net.minecraft.server.level.ServerPlayer player, BlockHitResult hit) {
+        var level = player.serverLevel();
+        var pos = hit.getBlockPos();
+        if ((kind != Kind.BREWS && kind != Kind.SET_DOWN) || !level.mayInteract(player,pos)
+                || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,player)
+                || !(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity rack)) return false;
+        int slot = aimed(level.getBlockState(pos),pos,hit.getLocation(),kind);
+        var taken = rack.removeItem(slot,1);
+        if (taken.isEmpty()) return false;
+        var at = hit.getLocation().add(net.minecraft.world.phys.Vec3.atLowerCornerOf(hit.getDirection().getNormal()).scale(.2));
+        var drop = new net.minecraft.world.entity.item.ItemEntity(level,at.x,at.y,at.z,taken);
+        if (!level.addFreshEntity(drop)) {
+            player.getInventory().placeItemBackInInventory(taken);
+        }
+        rack.jog();
+        if (kind == Kind.SET_DOWN && rack.isEmpty()) level.removeBlock(pos,false);
+        return true;
+    }
+
     /** Ticks within which a second take of the same shelf place takes the rest (use repeats every 4 while held). */
     static final int RUN_TICKS = 10;
     /** Each player's last shelf take (server thread only); weak, so a player gone takes the entry with them. */

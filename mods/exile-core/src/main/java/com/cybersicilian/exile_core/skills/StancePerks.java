@@ -17,7 +17,7 @@ import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -65,8 +65,8 @@ public final class StancePerks {
     static final int TUCK_LIMP = 100;
     /** Flare Out: the pitch (degrees, negative is up) that counts as pulling the nose up. */
     static final float FLARE_PITCH = -15f;
-    /** Off the Blocks: how soon after standing the sprint must start, and how long the burst lasts. */
-    static final int BLOCKS_GAP = 6, BLOCKS_BURST = 30;
+    /** Off the Blocks: how soon after standing the sprint must start, for first-stride credit. */
+    static final int BLOCKS_GAP = 1;
     static final ResourceLocation GROUND_TIED = Tether.id("ground_tied");
 
     private StancePerks() {}
@@ -92,6 +92,11 @@ public final class StancePerks {
 
     static void flare(ServerPlayer p, LivingFallEvent e) {
         e.setDamageMultiplier(0f);
+        p.stopFallFlying();
+        p.setSprinting(false);
+        var forward=p.getKnownMovement().multiply(1,0,1);
+        p.setDeltaMovement(forward.horizontalDistance()>.215 ? forward.normalize().scale(.215) : forward);
+        p.hurtMarked=true;
         Cue.motes(p.serverLevel(), p.position(), ParticleTypes.CLOUD, 6, 0.4);
         if (NicheActs.rationed(p, "flare_out", Landing.GAP))
             ExileXp.awardFirst(p, Skill.named("gliding"), 4.0, "flare_out");
@@ -131,7 +136,7 @@ public final class StancePerks {
 
     /** Ground Tie: a crouched dismount pins the mount where it stands ({@link Tether}); the next rider frees it. */
     private static void onMount(EntityMountEvent e) {
-        if (!(e.getEntityBeingMounted() instanceof AbstractHorse horse) || horse.level().isClientSide()) return;
+        if (!(e.getEntityBeingMounted() instanceof Animal horse) || horse.level().isClientSide()) return;
         if (e.isMounting()) {
             Tether.free(horse, GROUND_TIED);
             return;
@@ -154,7 +159,6 @@ public final class StancePerks {
         }
         // Off the Blocks: a sprint begun as you stand is at full pace from the first stride.
         if (Stance.sprintStartedNow(p) && Stance.stoodWithin(p, BLOCKS_GAP) && ExileSkills.has(p, OFF_THE_BLOCKS)) {
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, BLOCKS_BURST, 1, false, false, true));
             ExileXp.awardFirst(p, Skill.named("sprinting"), 3.0, "off_the_blocks");
         }
         if (!p.isSprinting() || p.tickCount % 2 != 0) return;
@@ -165,14 +169,16 @@ public final class StancePerks {
     }
 
     /** Kick Over: a pot, a standing lantern or a standing sign in your path goes over and breaks. */
-    private static void kickOver(ServerPlayer p, ServerLevel level, BlockPos pos) {
+    static boolean kickable(BlockState state) {
+        return state.getBlock() instanceof FlowerPotBlock || state.getBlock() instanceof LanternBlock
+                || state.is(BlockTags.SIGNS);
+    }
+
+    static boolean kickOver(ServerPlayer p, ServerLevel level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
-        boolean pot = s.getBlock() instanceof FlowerPotBlock;
-        boolean lantern = s.getBlock() instanceof LanternBlock && !s.getValue(LanternBlock.HANGING);
-        if (!pot && !lantern && !s.is(BlockTags.STANDING_SIGNS)) return;
-        if (!level.mayInteract(p, pos)) return;
-        level.destroyBlock(pos, true, p);
+        if (!kickable(s) || !BuilderPlans.mayEdit(p,pos) || !p.gameMode.destroyBlock(pos)) return false;
         ExileXp.awardFirst(p, Skill.named("vandalism"), 3.0, "kick_over:" + pos.asLong());
+        return true;
     }
 
     /** Slam the Door: the open wooden door you just ran through shuts with a bang. */

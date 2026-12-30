@@ -4,6 +4,10 @@ import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Optional;
+import com.cybersicilian.exile_core.food.DishIngredients;
+import com.cybersicilian.exile_core.food.FoodStacks;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -26,5 +30,17 @@ abstract class CraftingMenuStationMixin {
                                                                             @Local(argsOnly = true) Level level,
                                                                             @Local(argsOnly = true) CraftingContainer grid) {
         return StationAssignments.INSTANCE.forOwnGrid(found, level, grid.asCraftInput());
+    }
+
+    /** Record the actual grid on the result, before a shift-click moves it and the event sees only a copy. */
+    @ModifyArg(method = "slotChangedCraftingGrid", index = 1, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/inventory/ResultContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V"))
+    private static ItemStack exile$dish(ItemStack result, @Local(argsOnly = true) CraftingContainer grid) {
+        var food = FoodStacks.food(result);
+        if (food == null || !food.tier().isDish()) return result;
+        var input = new java.util.ArrayList<ItemStack>();
+        for (int i=0;i<grid.getContainerSize();i++) input.add(grid.getItem(i));
+        DishIngredients.record(result,input);
+        return result;
     }
 }

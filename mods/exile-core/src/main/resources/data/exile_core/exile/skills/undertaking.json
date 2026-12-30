@@ -45,8 +45,8 @@
           "name": "Lay Out",
           "text": "close a fallen friend's eyes and their things stay with the body until they return",
           "level": 5,
-          "needs": "empty hand near a fallen party member",
-          "how": "Alt + Use · Keep their drops together for their return."
+          "needs": "an empty hand and a party member’s grave",
+          "how": "Alt + Use · Close their eyes and reserve their belongings for their return."
         },
         {
           "id": "flowers",
@@ -61,8 +61,8 @@
           "name": "Headstone",
           "text": "carve a message on a friend's grave",
           "level": 15,
-          "needs": "a headstone and a chisel",
-          "how": "Carve a message on a friend's grave."
+          "needs": "named paper and a party member’s grave",
+          "how": "Alt + Use · Carve the paper’s name on the grave."
         },
         {
           "id": "grave_robber",
@@ -70,31 +70,31 @@
           "text": "an old grave in a structure gives up its goods",
           "level": 25,
           "needs": "",
-          "how": "Open an old grave in a structure to get its goods."
+          "how": "Open a crypt chest with space in your pack. The first haul moves into your bag."
         },
         {
           "id": "ghost_whisper",
           "name": "Ghost Whisper",
           "text": "hear the last thing that hit the dead friend, and which way it went",
           "level": 40,
-          "needs": "",
-          "how": "Visit a dead friend's grave to hear the last thing that hit them, and which way it went."
+          "needs": "a party member’s grave",
+          "how": "Alt + Use · Listen for the cause of death and the last direction of the attacker."
         },
         {
           "id": "wake",
           "name": "Wake",
           "text": "a wake for a fallen friend at your home, with drink, gives everyone there a short buff",
           "level": 65,
-          "needs": "drink",
-          "how": "Hold a wake for a fallen friend at your home, with drink, for a short buff for everyone there."
+          "needs": "a drink and another guest at home",
+          "how": "Alt + Use · Share a toast at home after a party member dies."
         },
         {
           "id": "rest_in_peace",
           "name": "Rest in Peace",
           "text": "a friend whose grave you tended respawns with their table effects intact",
           "level": 90,
-          "needs": "a tended grave",
-          "how": "Works by itself: a friend whose grave you tended respawns with their table effects intact."
+          "needs": "a party member’s grave before they respawn",
+          "how": "Alt + Use · Tend the grave to preserve the full time left on their meal effects."
         }
       ]
     }

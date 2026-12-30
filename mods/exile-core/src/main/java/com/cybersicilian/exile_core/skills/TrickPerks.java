@@ -8,7 +8,6 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -18,7 +17,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -36,7 +34,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -61,14 +58,16 @@ public final class TrickPerks {
     static final double FLEE = 48;
     static final float BRIM_HARM = 2F, TIP_HARM = 4F;
     private static final String BRIM_TAG = "exile_brim";
-    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PACK_CRATES =
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PACK_CRATES =
             BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "pack_wood_crates")),
             FRUIT_CRATES = BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "fruit_wood_crates"));
 
     private record Lead(ServerPlayer by, long until) {}
     private static final Map<Animal, Lead> LED_BY = new WeakHashMap<>();
     /** Finale: each player's rocket times in the last minute. */
-    private static final Map<UUID, Deque<Long>> SHOWS = new ConcurrentHashMap<>();
+    private record Show(UUID character, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> level,
+                        BlockPos origin, Deque<Long> times) {}
+    private static final Map<ServerPlayer, Show> SHOWS = new java.util.WeakHashMap<>();
 
     private TrickPerks() {}
 
@@ -76,17 +75,27 @@ public final class TrickPerks {
         NeoForge.EVENT_BUS.addListener(TrickPerks::onTouch);
         NeoForge.EVENT_BUS.addListener(TrickPerks::onServerTick);
         NeoForge.EVENT_BUS.addListener(TrickPerks::onUseItem);
-        NeoForge.EVENT_BUS.addListener(TrickPerks::onImpact);
-        NeoForge.EVENT_BUS.addListener(TrickPerks::onJoin);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, TrickPerks::onImpact);
+
         NeoForge.EVENT_BUS.addListener(TrickPerks::onUseBlock);
     }
 
     private static void onTouch(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
-                || !e.getItemStack().isEmpty() || !(e.getTarget() instanceof Animal a) || !NicheActs.real(p) || !ExileSkills.has(p, GENTLE)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
+                || !p.isShiftKeyDown() || !e.getItemStack().isEmpty() || !(e.getTarget() instanceof Animal a)
+                || !NicheActs.real(p) || !ExileSkills.has(p,GENTLE) || !StockHandling.free(p,a)) return;
         Lead was = LED_BY.get(a);
-        if (was != null && was.by() == p) LED_BY.remove(a);
-        else LED_BY.put(a, new Lead(p, p.level().getGameTime() + LED));
+        if (was != null && was.by() != p) return;
+        if (was == null) {
+            LED_BY.values().removeIf(old -> old.by() == p);
+            LED_BY.put(a,new Lead(p,p.level().getGameTime()+LED));
+        }
+        else {
+            LED_BY.remove(a);
+            a.getNavigation().stop();
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
 
     private static void onServerTick(ServerTickEvent.Post e) {
@@ -100,23 +109,31 @@ public final class TrickPerks {
                 continue;
             }
             double d = a.distanceToSqr(by);
-            if (d > 24 * 24) a.teleportTo(by.getX(), by.getY(), by.getZ());
+            if (d > 24 * 24 || !StockHandling.free(by,a) || !ExileSkills.has(by,GENTLE)) it.remove();
             else if (d > 9) a.getNavigation().moveTo(by, 1.2);
         }
     }
 
     private static void onUseItem(PlayerInteractEvent.RightClickItem e) {
         ItemStack hat = e.getItemStack();
-        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || p.getEquipmentSlotForItem(hat) != EquipmentSlot.HEAD
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !OddJobsWaveFourPerks.isHat(hat)
                 || hat.isEmpty() || !NicheActs.real(p) || !ExileSkills.has(p, BRIM)) return;
         Snowball thrown = new Snowball(p.level(), p);
         thrown.setItem(hat.copyWithCount(1));
+        thrown.getPersistentData().putUUID(BRIM_TAG,com.cybersicilian.exile_core.character.Characters.id(p));
         thrown.addTag(BRIM_TAG);
         thrown.shootFromRotation(p, p.getXRot(), p.getYRot(), 0F, 1.3F, 0.5F);
-        p.level().addFreshEntity(thrown);
+        if (!p.level().addFreshEntity(thrown)) return;
         hat.shrink(1);
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    static ServerPlayer thrower(Snowball s) {
+        if (!(s.getOwner() instanceof ServerPlayer p) || !p.isAlive() || p.level() != s.level()) return null;
+        var tag = s.getPersistentData();
+        if (!tag.hasUUID(BRIM_TAG) || !com.cybersicilian.exile_core.character.Characters.is(p,tag.getUUID(BRIM_TAG))) return null;
+        return p;
     }
 
     /** The brim strikes, then flies home: the hat lands at its thrower's feet. */
@@ -127,32 +144,39 @@ public final class TrickPerks {
             struck.hurt(s.damageSources().thrown(s, s.getOwner()), BRIM_HARM);
         }
         ItemStack hat = s.getItem().copy();
-        LivingEntity home = s.getOwner() instanceof LivingEntity o && o.isAlive() && o.level() == s.level() ? o : null;
+        ServerPlayer home = thrower(s);
         Vec3 at = home != null ? home.position() : s.position();
         ItemEntity back = new ItemEntity(s.level(), at.x, at.y + 0.5, at.z, hat);
+        if (home != null) back.setTarget(home.getUUID());
         back.setNoPickUpDelay();
-        s.level().addFreshEntity(back);
+        if (!s.level().addFreshEntity(back) && home != null) home.getInventory().placeItemBackInInventory(hat);
     }
 
-    /** Finale: counts each rocket a player sets off. */
-    private static void onJoin(EntityJoinLevelEvent e) {
-        if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof FireworkRocketEntity rocket)
-                || !(rocket.getOwner() instanceof ServerPlayer p) || p.isFallFlying() || !LocalSky.isNightAt(p.level(), p.blockPosition()) || !NicheActs.real(p)
-                || !ExileSkills.has(p, FINALE)) return;
+    /** Count a single local show for this character, excluding boosts, bolts and unloaded rockets. */
+    static boolean finale(ServerPlayer p, FireworkRocketEntity rocket) {
+        if (!LocalSky.isNightAt(p.level(), rocket.blockPosition()) || !ExileSkills.has(p, FINALE)) return false;
         long now = p.level().getGameTime();
-        Deque<Long> show = SHOWS.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+        var who = com.cybersicilian.exile_core.character.Characters.id(p);
+        var last = SHOWS.get(p);
+        if (last == null || !who.equals(last.character) || last.level != p.level().dimension()
+                || !last.origin.closerThan(p.blockPosition(), FLEE)) {
+            last = new Show(who,p.level().dimension(),p.blockPosition(),new ArrayDeque<>());
+            SHOWS.put(p,last);
+        }
+        var show = last.times;
         show.addLast(now);
         while (!show.isEmpty() && now - show.peekFirst() > SHOW) show.removeFirst();
-        if (show.size() < ROCKETS) return;
+        if (show.size() < ROCKETS) return false;
         show.clear();
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(FLEE),
                 m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES))) {
             m.setTarget(null);
             if (m instanceof PathfinderMob runner) {
-                Vec3 away = DefaultRandomPos.getPosAway(runner, 24, 7, p.position());
+                Vec3 away = DefaultRandomPos.getPosAway(runner, 24, 7, rocket.position());
                 if (away != null) m.getNavigation().moveTo(away.x, away.y, away.z, 1.4);
             }
         }
+        return true;
     }
 
     private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {

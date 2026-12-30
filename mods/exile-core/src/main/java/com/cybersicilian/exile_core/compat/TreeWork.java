@@ -49,12 +49,111 @@ public final class TreeWork {
     private static final MethodHandle IS_STRIPPED = ByName.method(BRANCH, "isStrippedBranch", false, boolean.class);
     private static final MethodHandle STRIP = ByName.method(BRANCH, "stripBranch", false, void.class, BlockState.class,
             LevelAccessor.class, BlockPos.class, int.class);
+    private static final MethodHandle ROOT = ByName.method(DT + "tree.TreeHelper", "findRootNode", true,
+            BlockPos.class, Level.class, BlockPos.class);
+
+    public static BlockPos root(Level level, BlockPos branch) {
+        try {
+            return ROOT == null ? null : (BlockPos) ROOT.invoke(level, branch);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private static final MethodHandle SPECIES_AT = ByName.method(DT + "tree.TreeHelper", "getExactSpecies", true, SPECIES,
             Level.class, BlockPos.class);
     private static final MethodHandle FAMILY_OF = ByName.method(SPECIES, "getFamily", false, FAMILY);
     private static final MethodHandle SEED_SPECIES = ByName.method(DT + "item.Seed", "getSpecies", false, SPECIES);
     private static final MethodHandle SET_SPECIES = ByName.method(SOIL, "setSpecies", false, void.class, Level.class,
             BlockPos.class, SPECIES);
+
+    private static final MethodHandle PLANT = ByName.method(SPECIES, "plantSapling", false,
+            boolean.class, LevelAccessor.class, BlockPos.class, boolean.class);
+    private static final MethodHandle CAP = ByName.method(SPECIES, "getMaxBranchRadius", false, int.class);
+    private static final MethodHandle SAPLING = ByName.method(DT + "block.sapling.DynamicSaplingBlock",
+            "getSpecies", false, SPECIES);
+    private static final MethodHandle LOG = ByName.method(FAMILY, "getPrimitiveLog", false, java.util.Optional.class);
+
+    private static final MethodHandle BRANCH_LOG = ByName.method(BRANCH, "getPrimitiveLog", false, java.util.Optional.class);
+    private static final MethodHandle CUT = ByName.method(DT + "tree.TreeHelper", "destroyTree", true, void.class,
+            Level.class, BlockPos.class, Player.class, java.util.function.BiConsumer.class);
+
+    /** The actual timber product of this branch family, including add-on species. */
+    public static Block timber(BlockState state) {
+        if (CUT == null || BRANCH_LOG == null || radius(state) == 0) return null;
+        try { return (Block) ((java.util.Optional<?>) BRANCH_LOG.invoke((Object) state.getBlock())).orElse(null); }
+        catch (Throwable ignored) { return null; }
+    }
+
+    /** Native machine harvest. The tree owns volume, loot and leaf cleanup. The caller receives each drop once. */
+    public static boolean harvest(ServerLevel level, BlockPos trunk,
+                                  java.util.function.BiConsumer<BlockPos, ItemStack> receive) {
+        var state = level.getBlockState(trunk);
+        if (timber(state) == null || !trunk.below().equals(root(level, trunk))) return false;
+        try {
+            CUT.invoke((Level) level, trunk, (Player) null, receive);
+        } catch (Throwable error) {
+            // A provider may have already changed the world. Never try a second, generic break.
+            com.mojang.logging.LogUtils.getLogger().warn("Dynamic tree harvest failed at {}", trunk, error);
+        }
+        return !level.getBlockState(trunk).is(state.getBlock());
+    }
+
+    public static Block log(Block sapling) {
+        if (SAPLING == null || !SAPLING.type().parameterType(0).isInstance(sapling)) return null;
+        try {
+            var family = FAMILY_OF.invoke(SAPLING.invoke(sapling));
+            return (Block) ((java.util.Optional<?>) LOG.invoke(family)).orElse(null);
+        } catch (Throwable ignored) { return null; }
+    }
+
+    /** Identify the timber of a genuine provider seed, including an add-on species. */
+    public static Block seedLog(ItemStack seed) {
+        if (SEED_SPECIES == null || seed.isEmpty() || !SEED_SPECIES.type().parameterType(0).isInstance(seed.getItem())) return null;
+        try {
+            Object species = seedSpecies(seed);
+            if (species == null) return null;
+            return (Block) ((java.util.Optional<?>) LOG.invoke(FAMILY_OF.invoke(species))).orElse(null);
+        } catch (Throwable ignored) { return null; }
+    }
+
+    public static boolean plant(ServerLevel level, BlockPos at, ItemStack seed) {
+        Object species = seedSpecies(seed);
+        if (species == null || PLANT == null) return false;
+        try { return (boolean) PLANT.invoke(species, level, at, false); }
+        catch (Throwable ignored) { return false; }
+    }
+
+    /** Let a rooted stump put out a single thin shoot without changing its species or soil. */
+    public static boolean shoot(ServerLevel level, BlockPos stump) {
+        BlockPos root = stump.below();
+        var stem = level.getBlockState(stump);
+        if (radius(stem) <= 1 || !level.isEmptyBlock(stump.above()) || stopped(level,root)
+                || speciesAt(level,root) == null || SET_RADIUS == null) return false;
+        try {
+            int radius = (int) SET_RADIUS.invoke(stem.getBlock(),level,stump.above(),1,Direction.DOWN);
+            return radius == 1;
+        } catch (Throwable ignored) { return false; }
+    }
+
+    /** Only families that support thick trunks may claim neighbouring shell cells. */
+    public static int limit(ServerLevel level, BlockPos base) {
+        Object species = speciesAt(level, base.below());
+        try { return species == null ? 0 : (int) CAP.invoke(species); }
+        catch (Throwable ignored) { return 0; }
+    }
+
+    public static boolean thicken(ServerLevel level, BlockPos base, int target) {
+        if (stopped(level, base.below())) return false;
+        int cap = Math.min(target, limit(level, base));
+        var block = level.getBlockState(base);
+        int from = radius(block);
+        if (from == 0 || from >= cap || radius(level.getBlockState(base.above())) == 0) return false;
+        try {
+            int actual = (int) SET_RADIUS.invoke(block.getBlock(), level, base, cap, Direction.DOWN);
+            return actual > from;
+        } catch (Throwable ignored) { return false; }
+    }
 
     private TreeWork() {}
 
@@ -70,7 +169,7 @@ public final class TreeWork {
         try {
             return switch (action) {
                 case "tree_shrink" -> shrink(level, root);
-                case "tree_species" -> species(level, root, by == null ? ItemStack.EMPTY : by.getOffhandItem());
+                case "tree_species" -> graft(level, root, by == null ? ItemStack.EMPTY : by.getOffhandItem());
                 case "tree_stop" -> Stopped.of(level).roots.add(root.asLong()) && mark(Stopped.of(level));
                 case "tree_strip" -> strip(level, root);
                 default -> false;
@@ -140,6 +239,16 @@ public final class TreeWork {
             any |= level.getBlockState(p).getBlock() != s.getBlock();
         }
         return any;
+    }
+
+    /** Apply an actual seed to compatible rootstock, shared by tonics and the Orchardist. */
+    public static boolean graft(ServerLevel level, BlockPos root, ItemStack seed) {
+        if (!ready()) return false;
+        try { return species(level, root, seed); }
+        catch (Throwable t) {
+            ExileCore.LOGGER.warn("Cannot graft a living tree at {}: {}", root, t.toString());
+            return false;
+        }
     }
 
     private static boolean species(ServerLevel level, BlockPos root, ItemStack seed) throws Throwable {

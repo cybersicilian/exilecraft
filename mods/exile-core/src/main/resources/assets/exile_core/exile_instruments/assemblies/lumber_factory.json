@@ -1,0 +1,18 @@
+{
+  "windows": {"tabs": ["work", "input", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:lumber_factory"],
+  "signatures": ["blade"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 1250,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "belting", "box": [5, 80, 150, 21]},
+    {"art": "roller", "box": [8, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [111, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "saw", "box": [45, 15, 70, 70], "motion": "turn", "angle": 360},
+    {"art": "reed", "box": [74, 22, 10, 79], "motion": "slide", "x": 20, "y": 0, "rotation": 90}
+  ]
+}

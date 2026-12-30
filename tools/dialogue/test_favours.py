@@ -52,6 +52,14 @@ class TestFavours(unittest.TestCase):
         for part in ("track", "goal"):
             self.assertEqual(used, {k.split(".")[1] for k in self.lines if k.startswith(part + ".")})
 
+    def test_favour_amounts_do_not_repeat_the_currency(self):
+        for key in ("terms", "pay", "thanks"):
+            with self.subTest(key=key):
+                self.assertRegex(self.lines[key], r"%(?:1\$)?s")
+                self.assertNotRegex(self.lines[key], r"(?i)\b(?:coppers?|coins?|garnets?|beads?)\b")
+        self.assertIn("%6$s", self.lines["thanks"])
+        self.assertIn("beads", self.lines["wage"].lower())
+
     def test_menus_and_format_arguments(self):
         for filename in ("FavourTalk", "FavourLore", "FavourTrail"):
             source = (TALK / (filename + ".java")).read_text()

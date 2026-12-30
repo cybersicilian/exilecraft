@@ -81,6 +81,7 @@ final class CreateCompat {
                 });
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(MachineWrenchGameTest.class);
+            e.register(com.cybersicilian.exile_core.compat.create.FreightGameTest.class);
             e.register(CreateBoostGameTest.class);
             e.register(VentCapGameTest.class);
             e.register(ElectricHeaterGameTest.class);

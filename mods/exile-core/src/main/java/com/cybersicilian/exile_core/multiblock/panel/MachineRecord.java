@@ -19,13 +19,19 @@ public final class MachineRecord {
 
     /** Counts {@code made} in the current minute. The caller saves the host ({@link PanelHost#changed()}). */
     public static void add(PanelHost machine, int made) {
+        observe(machine, made);
+        if (made > 0) com.cybersicilian.exile_core.multiblock.form.Fittings.produced(machine);
+    }
+
+    /** A completed event with independent game effects. Count it without activating production
+     * contacts, completion chimes or the machine's motion source. The caller still saves the host. */
+    public static void observe(PanelHost machine, int made) {
         CompoundTag data = machine.data();
         long minute = minute(machine);
         int[] counts = rolled(data, minute);
         counts[MINUTES - 1] += made;
         data.putIntArray(TAG, counts);
         data.putLong(MINUTE, minute);
-        if (made > 0) com.cybersicilian.exile_core.multiblock.form.Fittings.produced(machine);
     }
 
     /** The counts, oldest first, the last the current minute. */

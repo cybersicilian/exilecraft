@@ -36,15 +36,17 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             FIELD_OF_FIRE = "siegecraft.field_of_fire", SALT_SENSE = "alchemy.salt_sense",
             CORE_SAMPLES = "exploration.core_samples";
     /** Every perk a client needs to know it holds. */
-    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
+    static final List<String> CLIENT_PERKS = List.of(OddJobsWaveNinePerks.JUNK_SENSE, ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
+            HelmPerks.ICE_RUN, HelmPerks.STEADY_DECK,
             NavigationPerks.STAR_BEARING, NavigationPerks.WAYMARK, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
-            Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING,
+            Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING, NoticePerks.EMBER_EYES, WeatherAndSensePerks.COUNT_THE_SECONDS,
             com.cybersicilian.exile_core.body.TreatmentItem.SPLINT_SELF,
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
-            "agility.skid_stop", "agility.handrail", "agility.kip_up", "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "skating.snowplough", "swimming.tread_water",
-            TradePerks.SHARP_EYE, HuntingPerks.TROPHY_SCORE, SmithingMakePerks.REMELT,
+            "channeling.palm", "channeling.storm_within", "sentinel.shield_up", "sentinel.iron_grip",
+            StancePerks.OFF_THE_BLOCKS, "agility.skid_stop", "agility.handrail", "agility.kip_up", GritPerks.LEAN, HandVerbPerks.SAVOUR, MovePerks.AGILITY_WALL_KICK, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "photography.spirit_photography", "skating.snowplough",
+            FarmPerks.MUTATION_SENSE, TradePerks.SHARP_EYE, TradePerks.BARTER, HuntingPerks.TROPHY_SCORE, SmithingMakePerks.REMELT,
             com.cybersicilian.exile_core.food.EatingPerks.SNIFF);
 
     public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));
@@ -62,6 +64,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     public static boolean clientHas(String perk) { return client.contains(perk); }
 
     public static void init(IEventBus modBus) {
+        DarkVoyage.init(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(TYPE, CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> client = Set.copyOf(msg.perks()))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
@@ -70,12 +73,23 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer sp) send(sp, true);
         });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) send(sp, true);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
     }
 
-    private static void send(ServerPlayer sp, boolean always) {
+    static void send(ServerPlayer sp, boolean always) {
         List<String> held = new ArrayList<>();
         for (String perk : CLIENT_PERKS) if (ExileSkills.has(sp, perk)) held.add(perk);
+        if (HelmPerks.braking(sp)) held.add(HelmPerks.BRAKE + sp.getVehicle().getUUID());
+        if (Stance.sliding(sp)) held.add("sprinting.slide");
+        if (GlidePerks.strafing(sp)) held.add(GlidePerks.STRAFE);
+        if (WaterPerks.canTread(sp)) held.add("swimming.tread_water");
+        if (OffMap.bushwhack(sp)) held.add(OddJobsWaveSevenPerks.BUSHWHACK);
+        if (StillnessPerks.steady(sp)) held.add(StillnessPerks.STEADY);
+        if (GritPerks.fullStride(sp)) held.add(GritPerks.GRIT_TEETH);
+        if (Naps.dreaming(sp)) held.add("napping.dream_walk");
         if (FeatSenses.clearStorm(sp)) held.add(FeatSenses.CLEAR_STORM);
         if (!always && held.equals(SENT.get(sp.getUUID()))) return;
         if (ToClient.send(sp, new FightSync(List.copyOf(held)))) SENT.put(sp.getUUID(), held);

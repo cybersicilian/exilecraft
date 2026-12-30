@@ -177,6 +177,7 @@ public final class QueenFight {
         f.charge = null;
         Outcome o = ParryWindow.judge(p, q.position(), now);
         if (o == Outcome.PARRY) {
+            com.cybersicilian.exile_core.skills.WarriorPerks.parried(p);
             f.staggerUntil = now + (c.tilt ? TILT_STAGGER : LUNGE_STAGGER);
             f.taken = c.tilt ? TILT_TAKEN : LUNGE_TAKEN;
             QueenCharge.thrownOff(level, q, c.dir);

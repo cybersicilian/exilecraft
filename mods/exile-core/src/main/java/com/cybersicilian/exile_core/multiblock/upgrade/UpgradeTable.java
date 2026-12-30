@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.upgrade;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile.rules.multiblock.upgrade.Upgrade;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
@@ -58,6 +60,28 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     private final Map<Block, Optional<Upgrade>> upgradeCache = new ConcurrentHashMap<>();
     private final Map<Block, Optional<Core>> coreCache = new ConcurrentHashMap<>();
     private final Map<Integer, Optional<Block>> coreForCache = new ConcurrentHashMap<>();
+
+    private final Map<Integer, Map<String, Block>> examples = new ConcurrentHashMap<>();
+
+    /** One placeable, grade-legal example per kind, from loaded tags and the final winning definitions. */
+    public Map<String, Block> examples(int grade) {
+        return examples.computeIfAbsent(grade, limit -> {
+            var candidates = new java.util.TreeMap<ResourceLocation,Block>();
+            for (var entry : upgrades) {
+                if (entry.value().act() > limit) continue;
+                for (var b : entry.blocks().blocks()) candidates.put(BuiltInRegistries.BLOCK.getKey(b), b);
+                for (var tag : entry.blocks().tags()) for (var block : BuiltInRegistries.BLOCK.getTagOrEmpty(tag))
+                    candidates.put(BuiltInRegistries.BLOCK.getKey(block.value()), block.value());
+            }
+            var result = new java.util.HashMap<String, Block>();
+            for (var block : candidates.values()) {
+                if (block.asItem() == Items.AIR) continue;
+                upgrade(block.defaultBlockState()).filter(u -> u.act() <= limit)
+                        .ifPresent(u -> result.putIfAbsent(u.kind(), block));
+            }
+            return Map.copyOf(result);
+        });
+    }
 
     private UpgradeTable() { super(new Gson(), "exile/machine_upgrades"); }
 
@@ -154,6 +178,7 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
         upgradeCache.clear();
         coreCache.clear();
         coreForCache.clear();
+        examples.clear();
         ExileCore.LOGGER.info("Exile Core: {} machine upgrade entries, {} item upgrades, {} core entries", ups.size(), its.size(), cs.size());
     }
 

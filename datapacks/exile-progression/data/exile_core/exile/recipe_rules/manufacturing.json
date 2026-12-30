@@ -1,9 +1,21 @@
 {
-  "_comment": "Do not generate hand and powered copies of optional routes whose only input was retired. Reeds, wool or a working cart upgrade remain available.",
+  "_comment": "Retired cotton, furnaces, cannon hulls and Vinery wood cannot supply optional production or salvage. Keep ordinary cherry, straw canvas, reeds, wool and cart conversions. The cellar cabinet has a separate recovery recipe.",
   "remove": [
     "createaddition:compat/immersiveengineering/fabric_sail",
+    "everycomp:fd/vinery/cutting/dark_cherry_log",
+    "everycomp:fd/vinery/cutting/dark_cherry_wood",
+    "everycomp:fd/vinery/salvaging/dark_cherry_chest_boat",
+    "everycomp:fd/vinery/salvaging/dark_cherry_furniture",
+    "everycomp:wrench/cog/vinery/dark_cherry_cog_swap",
+    "everycomp:wrench/handle/vinery/dark_cherry_handle_swap",
     "quark:building/crafting/furnaces/blackstone_minecarft_tweaked",
+    "quark:building/crafting/furnaces/blackstone_minecart",
     "quark:building/crafting/furnaces/deepslate_minecarft_tweaked",
-    "rusticdelight:paper_from_cotton_boll"
+    "quark:building/crafting/furnaces/deepslate_minecart",
+    "rusticdelight:canvas_from_cotton_boll",
+    "rusticdelight:paper_from_cotton_boll",
+    "rusticdelight:string_from_cotton_boll",
+    "supplementaries:integration/cannon_boat_oak_salvaging_fd",
+    "supplementaries:integration/cannon_raft_bamboo_salvaging_fd"
   ]
 }

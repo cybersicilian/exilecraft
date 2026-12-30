@@ -56,7 +56,7 @@ public class RollEventsServer {
                   var attempt = new PlayerRollEvent.Attempt(serverPlayer, event.getSource());
                   if (NeoForge.EVENT_BUS.post(attempt).isCanceled()) return;
                   event.setCanceled(true);
-                  NeoForge.EVENT_BUS.post(new PlayerRollEvent.Evaded(serverPlayer, event.getSource()));
+                  NeoForge.EVENT_BUS.post(new PlayerRollEvent.Evaded(serverPlayer, event.getSource(), event.getAmount()));
                } else {
                   IFRAMES_UNTIL.remove(player.getUUID());
                }

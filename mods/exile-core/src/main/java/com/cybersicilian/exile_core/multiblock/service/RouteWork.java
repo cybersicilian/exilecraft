@@ -190,9 +190,10 @@ final class RouteWork {
             return;
         }
         var extra = r.extra();
-        var stock = p.getInventory().items.stream().filter(s -> plain(s, extra)).toList();
-        if (!plain(held, r.feed()) || held.getCount() < r.feed().count()
-                || stock.stream().mapToInt(ItemStack::getCount).sum() < extra.count()) {
+        var inventory = p.getInventory().items;
+        var feedPayment = payment(r.feed(), held, inventory);
+        var extraPayment = payment(extra, null, inventory);
+        if (feedPayment.isEmpty() || extraPayment.isEmpty()) {
             hint(p, "Need unmodified stock · " + stack(r.feed()) + " + " + stack(extra));
             return;
         }
@@ -203,19 +204,45 @@ final class RouteWork {
             return;
         }
         if (!p.isCreative()) {
-            held.shrink(r.feed().count());
-            int remaining = extra.count();
-            for (var s : stock) {
-                int used = Math.min(remaining, s.getCount());
-                s.shrink(used);
-                remaining -= used;
-                if (remaining == 0) break;
-            }
+            feedPayment.forEach(Debit::take);
+            extraPayment.forEach(Debit::take);
             p.getInventory().setChanged();
         }
         entry.putLong("ready", now + r.ticks());
         Cue.mark(p, core);
         hint(p, "✓ " + r.name() + " · " + (r.ticks() / 20.0) + "s");
+    }
+
+    record Debit(ItemStack stack, int units) {
+        void take() { stack.shrink(units); }
+    }
+
+    /** Price the full order before delivery. Hold the first stack of feed and carry any overflow. */
+    static List<Debit> payment(Stock cost, @Nullable ItemStack held, List<ItemStack> inventory) {
+        int remaining = cost.count();
+        var bill = new ArrayList<Debit>();
+        if (held != null) {
+            int first = Math.min(remaining, held.getMaxStackSize());
+            if (!plain(held, cost) || held.getCount() < first) return List.of();
+            bill.add(new Debit(held, first));
+            remaining -= first;
+        }
+        for (var stack : inventory) {
+            if (remaining == 0) break;
+            if (stack == held || !plain(stack, cost)) continue;
+            int used = Math.min(remaining, stack.getCount());
+            bill.add(new Debit(stack, used));
+            remaining -= used;
+        }
+        return remaining == 0 ? bill : List.of();
+    }
+
+    static List<ItemStack> products(Stock product) {
+        var result = new ArrayList<ItemStack>();
+        int limit = product.item().getDefaultInstance().getMaxStackSize();
+        for (int left = product.count(); left > 0; left -= limit)
+            result.add(new ItemStack(product.item(), Math.min(left, limit)));
+        return result;
     }
 
     private static boolean plain(ItemStack stack, Stock s) {
@@ -230,10 +257,11 @@ final class RouteWork {
         boolean changed = false;
         switch (r.kind()) {
             case PRODUCT -> {
-                var made = new ItemStack(r.product().item(), r.product().count());
-                Cue.made(p.serverLevel(), core, made.copy(), p);
-                p.getInventory().add(made);
-                if (!made.isEmpty()) p.drop(made, false);
+                for (var made : products(r.product())) {
+                    Cue.made(p.serverLevel(), core, made.copy(), p);
+                    p.getInventory().add(made);
+                    if (!made.isEmpty()) p.drop(made, false);
+                }
                 return true;
             }
             case AURA -> {

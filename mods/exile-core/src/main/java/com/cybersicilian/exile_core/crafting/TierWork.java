@@ -40,7 +40,7 @@ final class TierWork {
         if (player.getAbilities().instabuild) return false;
         return standing(be).map(s -> {
             StationTier needs = s.ladder().tier(rank);
-            int level = ExileXp.of(player).level(needs.skill());
+            int level = com.cybersicilian.exile_core.skills.Teaching.level(player,needs.skill());
             return s.ladder().reach(rank, s.usable(player), level, ReachRules.Config.DEFAULTS).botches(roll);
         }).orElse(false);
     }
@@ -65,6 +65,7 @@ final class TierWork {
     static void cookDish(ServerPlayer player, CraftingStumpBlockEntity be, ItemStack out, java.util.List<ItemStack> consumed) {
         int cap = StationTiers.gradeCap(be.getLevel(), be.getBlockPos(), be.station(), player, ExileFood.CFG.maxGrade());
         int grade = Math.min(Cooking.withFlavor(Cooking.rollGrade(player), consumed), cap);
+        com.cybersicilian.exile_core.food.DishIngredients.record(out,consumed);
         Cooking.dishCooked(player, out, be.getLevel(), null, grade, Cooking.baseLevel(player));
     }
 

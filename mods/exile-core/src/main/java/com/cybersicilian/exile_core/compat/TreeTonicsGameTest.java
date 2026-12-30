@@ -131,6 +131,9 @@ public final class TreeTonicsGameTest {
         oak(h, 3);
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), POURER);
         ItemStack seed = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(ExileCompat.DYNAMIC_TREES, "apple_oak_seed")));
+        h.assertTrue(com.cybersicilian.exile_core.skills.FarmPerks.isFruitScion(seed), "Apple oak is a real fruiting graft");
+        var birch = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(ExileCompat.DYNAMIC_TREES, "birch_seed")));
+        h.assertFalse(TreeWork.graft(h.getLevel(), h.absolutePos(ROOT), birch), "An oak must reject another family");
         Object apple = TreeWork.seedSpecies(seed);
         h.assertTrue(apple != null, "Dynamic Trees has the apple oak seed");
         h.assertTrue(splash(h, "tree_species", p) == 0, "with nothing in the off hand nothing changes");

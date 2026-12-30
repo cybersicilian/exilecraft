@@ -33,7 +33,14 @@ final class WorldSight implements Sight {
     @Override
     public double noticed(LivingEntity observer, LivingEntity target) {
         if (observer == target) return 1;
-        if (observer.level() != target.level() || !target.isAlive() || Stealth.vanished(target)) return 0;
+        if (target instanceof net.minecraft.server.level.ServerPlayer p
+                && com.cybersicilian.exile_core.skills.VampireSight.unseen(observer, p)) return 0;
+        if (observer.level() != target.level() || !target.isAlive()) return 0;
+        if (target instanceof net.minecraft.world.entity.player.Player player
+                && com.cybersicilian.exile_core.skills.Disguises.recognizes(observer, player)
+                && observer.distanceToSqr(target) <= 64) return 1;
+        if (Stealth.vanished(target) || target instanceof net.minecraft.world.entity.player.Player player
+                && com.cybersicilian.exile_core.skills.ShadowSense.unmarked(observer, player)) return 0;
         Vec3 eyes = observer.getEyePosition();
         double distance = eyes.distanceTo(target.getEyePosition());
         if (distance > REACH) return 0;

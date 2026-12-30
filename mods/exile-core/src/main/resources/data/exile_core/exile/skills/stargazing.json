@@ -70,7 +70,7 @@
           "text": "wish on a falling star and your next catch, harvest or chest gives its best",
           "level": 25,
           "needs": "a spyglass",
-          "how": "Wish on a falling star and your next catch, harvest or chest gives its best."
+          "how": "Watch the clear night sky through a spyglass for two seconds. Your next catch, ripe crop or treasure chest draws the most valuable eligible loot. Bank up to three wishes."
         },
         {
           "id": "meteor_watch",
@@ -78,7 +78,7 @@
           "text": "a night of watching can bring one more falling star",
           "level": 40,
           "needs": "a spyglass",
-          "how": "Watch the night sky for a night and one more falling star may come."
+          "how": "Watch a clear night sky through a spyglass for ten seconds. Another falling star grants a wish once per night."
         },
         {
           "id": "lunar_calendar",
@@ -94,7 +94,7 @@
           "text": "two players stargazing together each get a wish",
           "level": 90,
           "needs": "a spyglass and a friend",
-          "how": "Stargaze together with another player and each of you gets a wish."
+          "how": "Both look up through spyglasses for two seconds on a clear night within twelve blocks of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
         }
       ]
     }

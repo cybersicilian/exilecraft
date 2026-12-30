@@ -1,7 +1,7 @@
 {
-  "_comment": "Clean Gut (Fishing 70, Netter, #819): what every fish also gives, one of each. Bone meal stands for fish meal (a fertiliser and feed); fish oil is Let's Do: Wilder Nature's.",
+  "_comment": "Clean Gut (Fishing 70, Netter, #819): what every fish also gives, one of each. Fish meal can fertilise plants or be cast as chum; fish oil is Let's Do: Wilder Nature's.",
   "values": [
-    "minecraft:bone_meal",
+    "exile_core:fish_meal",
     { "id": "wildernature:fish_oil", "required": false }
   ]
 }

@@ -71,7 +71,7 @@
           "text": "offer several goods together as one lot, for one price and one haggle",
           "level": 10,
           "needs": "market goods in both hands",
-          "how": "Alt + Use · Sell both stacks as one lot."
+          "how": "Alt + Use · Negotiate one price for both stacks together."
         },
         {
           "id": "sharp_eye",
@@ -84,10 +84,10 @@
         {
           "id": "barter",
           "name": "Barter",
-          "text": "trade goods for goods without coin",
+          "text": "trade goods for goods without beads",
           "level": 25,
           "needs": "goods",
-          "how": "Trade goods for goods without coin."
+          "how": "Put goods on the counter and buy with their value. An all-goods offer can cover up to 15% more."
         },
         {
           "id": "hard_bargain",
@@ -95,23 +95,23 @@
           "text": "a second haggle per deal",
           "level": 40,
           "needs": "",
-          "how": "Haggle a second time in the same deal."
+          "how": "Right-click a settled offer to haggle once more. Scroll with Ctrl to change your ask."
         },
         {
           "id": "fence",
           "name": "Fence",
-          "text": "sell broken and salvaged goods",
+          "text": "sell worn, broken or salvaged gear for gem beads",
           "level": 65,
           "needs": "broken or salvaged goods",
-          "how": "Sell broken and salvaged goods to a merchant."
+          "how": "Take worn or salvaged gear to a merchant. You keep the better offer if you know Master Trader."
         },
         {
           "id": "master_trader",
           "name": "Master Trader",
-          "text": "any merchant buys any kind of goods",
+          "text": "sell unmarked goods outside a merchant’s usual trade",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: any merchant buys any kind of goods."
+          "how": "Offer unmarked goods to a merchant. Currency, filled containers and stolen goods still follow the counter’s rules."
         }
       ]
     },
@@ -133,7 +133,7 @@
           "text": "buy a drink for a whole tavern, and everyone in it warms to you for the day",
           "level": 10,
           "needs": "a tavern",
-          "how": "Alt + Use · Buy drinks for everyone nearby."
+          "how": "Alt + Use · Buy a round for the room. Guests warm to you until dawn."
         },
         {
           "id": "warm_greeting",
@@ -146,10 +146,10 @@
         {
           "id": "persuade",
           "name": "Persuade",
-          "text": "talk a refusal of service into a yes, once a day",
+          "text": "win over one resident each day for better standing and a day of service",
           "level": 25,
-          "needs": "",
-          "how": "Once a day, talk a refusal of service into a yes."
+          "needs": "a townsperson",
+          "how": "Alt + Use · Choose a resident to win over for the day."
         },
         {
           "id": "patron",
@@ -165,15 +165,15 @@
           "text": "settle disputes between townsfolk for standing",
           "level": 65,
           "needs": "",
-          "how": "Settle a dispute between townsfolk for standing."
+          "how": "Crouch and touch one of two feuding townsfolk with an empty hand while both are together."
         },
         {
           "id": "beloved",
           "name": "Beloved",
-          "text": "no townsperson ever refuses you service",
+          "text": "townsfolk serve you despite bad standing, grime or sickness",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: no townsperson ever refuses you service."
+          "how": "You can trade despite a personal refusal. Shops still need staff, stock and open hours."
         }
       ]
     },
@@ -187,7 +187,7 @@
           "text": "lay your goods out on a table and townsfolk buy from it while you stand by",
           "level": 5,
           "needs": "a table and market goods",
-          "how": "Alt + Use · Sell from this stack while you stay beside the table."
+          "how": "Alt + Use · Lay out your stack. Stay by the table to sell to passersby."
         },
         {
           "id": "tally_stick",
@@ -195,15 +195,15 @@
           "text": "split a tally stick with a merchant to buy now and pay when you next come",
           "level": 10,
           "needs": "a stick and a merchant",
-          "how": "Alt + Use · Buy the first available coin offer on credit."
+          "how": "Alt + Use · Split the stick for goods on credit. Pay on your next visit."
         },
         {
           "id": "ledger_keeping",
           "name": "Ledger Keeping",
-          "text": "the Ledger tracks prices you've seen",
+          "text": "remember the last and best prices you saw for buying and selling each good",
           "level": 15,
-          "needs": "",
-          "how": "Works by itself: the Ledger tracks prices you've seen."
+          "needs": "any market good",
+          "how": "Alt + Use · Hold a good to compare its recorded buy and sell prices per item."
         },
         {
           "id": "caravans",
@@ -211,15 +211,15 @@
           "text": "send a pack carrier on a route between your towns",
           "level": 25,
           "needs": "a pack carrier",
-          "how": "Send a pack carrier on a route between your towns."
+          "how": "In your town, crouch and use a lead or chest on your own untethered pack animal with a chest. It walks toward another of your towns while the route is loaded."
         },
         {
           "id": "investor",
           "name": "Investor",
-          "text": "put coin into a shop for a share of its sales",
+          "text": "put beads into a shop for a share of its sales",
           "level": 40,
-          "needs": "coins",
-          "how": "Put coin into a shop for a share of its sales."
+          "needs": "a gem bead",
+          "how": "Crouch and give a shopkeeper a bead for a 1% share of sales. Return empty-handed and crouch to collect."
         },
         {
           "id": "guild_ties",
@@ -227,15 +227,15 @@
           "text": "one more merchant moves into each town you lead",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: one more merchant moves into each town you lead."
+          "how": "Leave a bedroom free in each town you lead for a new merchant."
         },
         {
           "id": "guild_founder",
           "name": "Guild Founder",
           "text": "found a guild that gives one town a specialty good of its own",
           "level": 90,
-          "needs": "",
-          "how": "Found a guild that gives one town a specialty good of its own."
+          "needs": "a banner and a market good",
+          "how": "Crouch and use a banner on a town bell or lectern with a sample of the specialty in your other hand."
         }
       ]
     }

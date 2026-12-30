@@ -68,11 +68,20 @@ public abstract class PlayerRollEvent extends PlayerEvent {
     /** Damage that the roll's invulnerability cancelled. */
     public static final class Evaded extends PlayerRollEvent {
         private final DamageSource source;
+        private final float amount;
 
         public Evaded(ServerPlayer player, DamageSource source) {
+            this(player,source,0);
+        }
+
+        public Evaded(ServerPlayer player, DamageSource source, float amount) {
             super(player);
             this.source = source;
+            this.amount = amount;
         }
+
+        /** The incoming hit before mitigation. A notification without a measured hit carries no damage. */
+        public float amount() { return amount; }
 
         public DamageSource source() { return source; }
     }

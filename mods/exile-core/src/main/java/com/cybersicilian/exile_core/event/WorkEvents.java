@@ -55,6 +55,7 @@ public final class WorkEvents {
     }
 
     private static void broke(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state) {
+        com.cybersicilian.exile_core.character.FlawEvents.broke(player, state, pos);
         SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(state);
         if (a != null && PlacedBlocks.takeBack(level, pos, state)) {
             ExileXp.of(player).calories().drain(a.calories()); // set down by a player: the work, not the XP (#81)

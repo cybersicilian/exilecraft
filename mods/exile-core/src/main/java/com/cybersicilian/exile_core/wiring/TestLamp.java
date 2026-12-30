@@ -86,6 +86,8 @@ public final class TestLamp {
         while (!todo.isEmpty() && seen.size() <= WireGrid.MAX_TILES) {
             BlockPos at = todo.poll();
             if (!(level.getBlockEntity(at) instanceof WireBundleBlockEntity be)) continue;
+            BlockPos remote = Substations.peer(level, be, c);
+            if (remote != null && seen.add(remote)) todo.add(remote);
             WireLook look = be.look();
             boolean feeds = false;
             for (Direction d : Direction.values()) {

@@ -62,6 +62,23 @@ public abstract class CrankedBlockEntity extends BlockEntity implements Moves, S
     /** How far the piece in work is done, 0 to 1. */
     protected abstract double done();
 
+    /** A reservation lasts only until the next turn or change of feed. */
+    private static final String RESERVED = "exile_workpiece";
+
+    public final boolean inProgress() {
+        return done() > 0 && done() < 1 && this instanceof Workable.Station station
+                && station.next() instanceof Step.Stroke stroke && stroke.needsNoTool();
+    }
+
+    public final void reserve(java.util.UUID job) {
+        getPersistentData().putUUID(RESERVED, job);
+        setChanged();
+    }
+
+    public final boolean reserved(java.util.UUID job) {
+        return getPersistentData().hasUUID(RESERVED) && job.equals(getPersistentData().getUUID(RESERVED));
+    }
+
     /** One stroke counted: the crank goes round and the work stands where {@link #done} says. */
     protected final void turned() {
         parts.pulse(this, CRANK);
@@ -69,7 +86,7 @@ public abstract class CrankedBlockEntity extends BlockEntity implements Moves, S
     }
 
     /** The piece in work changed with no stroke: it is finished, or another one's turn has come. */
-    protected final void worked() { parts.set(this, CUT, (float) done()); }
+    protected final void worked() { getPersistentData().remove(RESERVED); parts.set(this, CUT, (float) done()); }
 
     @Override
     public void onLoad() {
@@ -80,6 +97,7 @@ public abstract class CrankedBlockEntity extends BlockEntity implements Moves, S
     /** Something went in or came out: every client near sees it. */
     protected final void contents() {
         if (level == null || level.isClientSide()) return;
+        getPersistentData().remove(RESERVED);
         parts.set(this, TRAY, full());
         BlockState state = level.getBlockState(worldPosition);
         if (state.is(getBlockState().getBlock())) level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);

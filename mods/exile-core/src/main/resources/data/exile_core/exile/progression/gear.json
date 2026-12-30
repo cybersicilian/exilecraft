@@ -4189,8 +4189,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:fired_guard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:fodder_net",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:froe",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5287,6 +5297,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:silvered_pane",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sintering_furnace",
       "act": 9,
       "change": "keep"
@@ -5758,6 +5773,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:unfired_guard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:unfired_ingot_mould",
       "act": 0,
       "change": "keep"
@@ -5947,6 +5967,11 @@
     {
       "id": "exile_core:windswept_crate",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wood_tar",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -7002,7 +7027,7 @@
       "id": "exile_tinkers:focus_crystal",
       "act": 1,
       "change": "keep",
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "exile_tinkers:forest_troll_leather_boots",
@@ -8520,7 +8545,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 10,
-      "station": "tconstruct:tinkers_anvil"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "exile_tinkers:starfall_sling",
@@ -8783,19 +8808,19 @@
       "change": "keep",
       "skill": "arcana",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "exile_tinkers:wand_binding",
       "act": 1,
       "change": "keep",
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:carving"
     },
     {
       "id": "exile_tinkers:wand_shaft",
       "act": 1,
       "change": "keep",
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:carving"
     },
     {
       "id": "exile_tinkers:warhammer",

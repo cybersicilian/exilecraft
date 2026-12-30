@@ -19,6 +19,17 @@ class CouncilLayoutTest {
         }
     }
 
+    @Test void compactLayoutKeepsVisibleDecisionsAndDetailsClearOfButtons() {
+        for (int w : new int[]{320, 360, 480, 800, 1067}) for (int h : new int[]{180, 200, 240, 320, 660})
+            for (int rows : new int[]{1, 3, 8, 14, 36}) for (int text : new int[]{10, 80, 120, 240, 400}) {
+                var full = CouncilLayout.fit(w, h);
+                var fit = full.compact(rows, text);
+                assertTrue(fit.y() >= 0 && fit.y() + fit.height() <= h && fit.x() >= 0 && fit.x() + fit.width() <= w);
+                assertTrue(fit.rows() >= Math.min(rows, full.rows()));
+                assertTrue(fit.detailLines(false, 10) > 0 && fit.body() + fit.rows() * fit.rowHeight() <= fit.footer());
+            }
+    }
+
     @Test void everyRowCanBeReachedInBothDirections() {
         for (int count : new int[]{1, 7, 95, 96, 97, 701}) for (int rows : new int[]{5, 6, 10, 15}) {
             int top = 0;

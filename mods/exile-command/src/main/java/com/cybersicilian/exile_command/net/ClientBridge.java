@@ -9,7 +9,7 @@ final class ClientBridge {
     }
 
     static void open(CommandNetwork.OpenView msg) {
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.open(msg.post(), msg.range(), msg.land());
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.open(msg.post(), msg.range(), msg.land(), msg.planning());
     }
 
     static void units(CommandNetwork.Units msg) {
@@ -44,8 +44,16 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TradeBridge.received(msg);
     }
 
+    static void skills(SkillNetwork.Book msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.JobsTab.received(msg);
+    }
+
     static void jobs(JobNetwork.Book msg) {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.JobsTab.received(msg);
+    }
+
+    static void camp(CampNetwork.Book msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.CampTab.received(msg);
     }
 
     static void works(BuildNetwork.Works msg) {

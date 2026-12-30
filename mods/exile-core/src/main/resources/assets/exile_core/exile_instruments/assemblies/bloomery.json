@@ -1,0 +1,20 @@
+{
+  "windows": {"tabs": ["work", "stock", "heat", "burn", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:bloomery_3", "exile_core:bloomery_4", "exile_core:bloomery_5", "exile_core:bloomery_6", "exile_core:bloomery_7", "exile_core:bloomery_8"],
+  "signatures": ["bellows"],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2000,
+  "speed": 1,
+  "firebox": true,
+  "layers": [
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "bellows", "box": [10, 55, 69, 46], "motion": "extend", "y": -17, "oy": 1},
+    {"art": "wire", "box": [72, 63, 31, 15]},
+    {"art": "valve", "box": [103, 47, 44, 51]}
+  ]
+}

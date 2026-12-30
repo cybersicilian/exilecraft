@@ -27,7 +27,7 @@ public final class Cooking {
     private Cooking() {}
 
     /** The cook's Cooking level: it sets both the kitchen ring and the quality. Nothing boosts it. */
-    public static int baseLevel(ServerPlayer cook) { return ExileXp.of(cook).level(Skill.COOKING); }
+    public static int baseLevel(ServerPlayer cook) { return com.cybersicilian.exile_core.skills.Teaching.level(cook,Skill.COOKING); }
 
     /**
      * Rolls a grade for this cook; the flat grades come from the Cooking skill file's {@code cooking.quality} (#744).
@@ -95,6 +95,7 @@ public final class Cooking {
         FoodStacks.stampCooked(output, level, grade, cookLevel);
         CookingPerks.remedy(cook, output);   // Remedy Cook (#2421)
         Food food = FoodStacks.food(output);
+        if (level==cook.serverLevel()) TableSpread.extra(cook,output,food);
         FoodTier tier = food == null ? FoodTier.RAW : food.tier();
         FoodTable.Entry row = FoodTable.INSTANCE.entry(output.getItem());
         double xp = Cuisine.cookingXp(baseXp != null ? baseXp : row == null ? null : row.xp(), tier, ExileFood.CFG);

@@ -88,7 +88,8 @@ public final class FormedBody {
 
     public boolean moving(FormedMasterBlockEntity master, long now) {
         var data = master.data();
-        if (data.getBoolean(HandProcess.MARKER)) return data.getLong("stroke_ready") > now;
+        if (data.getBoolean(HandProcess.MARKER))
+            return state == MachinePanel.Kind.WORKING && data.getLong("stroke_ready") > now;
         return state == MachinePanel.Kind.WORKING || state == MachinePanel.Kind.IDLE && data.getLong("work_motion_until") > now;
     }
 
@@ -131,12 +132,17 @@ public final class FormedBody {
         return true;
     }
 
+    /** Settings can change mid-stroke. Refresh the pose before sending the change, without an upgrade search. */
+    public boolean refreshState(FormedMasterBlockEntity master) {
+        return MachinePanels.source(master).map(s -> s.state(master)).map(s -> set(s.kind(), mark(s))).orElse(false);
+    }
+
     /**
      * Reads the state from the machine's panel source, and with {@code upgrades} the upgrades that count; true when
      * anything a client draws changed. Server side.
      */
     boolean read(FormedMasterBlockEntity master, boolean upgrades) {
-        boolean changed = MachinePanels.source(master).map(s -> s.state(master)).map(s -> set(s.kind(), mark(s))).orElse(false);
+        boolean changed = refreshState(master);
         changed |= geometry(master);
         if (!upgrades) return changed;
         BlockPos c = master.controllerPos();

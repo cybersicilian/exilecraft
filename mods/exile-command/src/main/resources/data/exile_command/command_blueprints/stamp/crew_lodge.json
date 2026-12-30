@@ -1,0 +1,502 @@
+{
+  "style": "stamp",
+  "district": "residential",
+  "icon": "minecraft:white_bed",
+  "max_count": 0,
+  "trades": [],
+  "tags": [
+    "room:bunkroom",
+    "room:bedroom",
+    "local_timber"
+  ],
+  "variants": [
+    {
+      "variant": "oak",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_oak",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "spruce",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_spruce",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "birch",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_birch",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "jungle",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_jungle",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "acacia",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_acacia",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "dark_oak",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_dark_oak",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "mangrove",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_mangrove",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "cherry",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/crew_lodge_cherry",
+          "size": [
+            7,
+            5,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 4,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                2,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

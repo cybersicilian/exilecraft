@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.ask.Errand;
+import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Talk;
@@ -55,11 +56,25 @@ final class CarryTalk implements TownTopics.Provider {
                     icon.isEmpty() ? List.of() : List.of(icon));
         }
         ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(q.item())), q.units());
-        Component label = q.units() == q.due()
-                ? words("finish", "Store %1$s · collect %2$s copper", q.units(), q.pay())
-                : words("part", "Store %1$s · %2$s left · %3$s copper at end", q.units(), q.due() - q.units(), q.pay());
+        Component label = offerLine(q);
         if (list) label = words("from", "%1$s · %2$s", promise.name(), label);
         return OFFERS.issue(player, speaker, new Store(promise, q), label, List.of(stack));
+    }
+
+    static Component offerLine(CarryTransfer.Quote quote) {
+        String amount = Coins.format(quote.pay());
+        int left = quote.due() - quote.units();
+        return left == 0
+                ? words("finish", "Store %1$s · collect %2$s", quote.units(), amount)
+                : words("part", "Store %1$s · %2$s left · %3$s at end", quote.units(), left, amount);
+    }
+
+    static Component receiptLine(CarryTransfer.Quote quote, int stored) {
+        String amount = Coins.format(quote.pay());
+        int left = quote.due() - stored;
+        return left == 0
+                ? words("paid", "Stored %1$s. Paid %2$s.", stored, amount)
+                : words("unpaid", "Stored %1$s. Bring %2$s more for %3$s. Nothing paid yet.", stored, left, amount);
     }
 
     @Override
@@ -98,14 +113,9 @@ final class CarryTalk implements TownTopics.Provider {
         var receipt = CarryTransfer.handIn(player, speaker, store.promise(), store.quote());
         if (receipt.stored() <= 0) return Optional.of(receipt.result().words());
         TownErrands.received();
-        int left = receipt.quote().due() - receipt.stored();
-        Component line = left == 0
-                ? words("paid", "Stored %1$s. Paid %2$s copper.", receipt.stored(), receipt.quote().pay())
-                : words("unpaid", "Stored %1$s. Bring %2$s more for %3$s copper. Nothing paid yet.",
-                        receipt.stored(), left, receipt.quote().pay());
         // The carrier can count their own goods even when they don't speak the receiver's language.
         // The selected offer was consumed. Keep this private receipt open instead of starting another dialogue.
-        Cue.read(player, List.of(line));
+        Cue.read(player, List.of(receiptLine(receipt.quote(), receipt.stored())));
         return Optional.empty();
     }
 

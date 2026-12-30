@@ -158,6 +158,8 @@ final class MachinePanelCodec {
             if (port.face() != null) b.writeEnum(port.face());
         }
         fields[13] = take(b);
+        writeSignals(b,p.signals());
+        fields[PanelBands.SIGNALS] = take(b);
         return new PanelBands(fields);
     }
 
@@ -207,7 +209,7 @@ final class MachinePanelCodec {
         for (int i = 0; i < count; i++) ports.add(new MachinePanel.Port(b.readEnum(MachinePanel.Link.class),
                 b.readBlockPos(), b.readUtf(), b.readEnum(MachinePanel.Access.class), b.readBoolean() ? b.readEnum(Direction.class) : null));
         return new MachinePanel(at, name, era, state, gauges, new MachinePanel.Flow(in, progress, out), recipe, settings,
-                upgrades, crew, worked, record, jobs, List.copyOf(ports), opens);
+                upgrades, crew, worked, record, jobs, List.copyOf(ports), readSignals(b), opens);
     }
 
     private static void buffer(RegistryFriendlyByteBuf o, MachinePanel.Buffer f) {
@@ -264,9 +266,53 @@ final class MachinePanelCodec {
         stack(b, q.icon());
         text(b, q.figure());
         text(b, q.name());
+        b.writeUtf(q.channel(),64);
+        b.writeVarInt(q.amount());
     }
 
     private static MachinePanel.Quantity readQuantity(RegistryFriendlyByteBuf b) {
-        return new MachinePanel.Quantity(readStack(b), readText(b), readText(b));
+        return new MachinePanel.Quantity(readStack(b), readText(b), readText(b), b.readUtf(64), b.readVarInt());
+    }
+
+    static byte[] signals(RegistryAccess access, PanelSignals snapshot) {
+        var b = buffer(access);
+        try {
+            writeSignals(b,snapshot);
+            return take(b);
+        } finally {
+            b.release();
+        }
+    }
+
+    private static void writeSignals(RegistryFriendlyByteBuf b, PanelSignals signals) {
+        b.writeVarInt(signals.points().size());
+        for (var p:signals.points()) {
+            b.writeUtf(p.key(),64);
+            b.writeDouble(p.value()).writeDouble(p.capacity()).writeDouble(p.threshold());
+            b.writeUtf(p.unit(),128);
+            b.writeUtf(p.label(),192);
+        }
+        b.writeVarInt(signals.changes().size());
+        for (var entry:signals.changes()) {
+            b.writeVarLong(entry.tick());
+            b.writeVarLong(entry.dayTime());
+            b.writeEnum(entry.kind());
+            text(b,entry.reason());
+        }
+        ResourceFrame.write(b,signals.contents());
+    }
+
+    private static PanelSignals readSignals(RegistryFriendlyByteBuf b) {
+        int n=b.readVarInt();
+        if (n<0 || n>PanelSignals.MAX_POINTS) throw new IllegalArgumentException("machine observations "+n);
+        var points=new ArrayList<PanelSignals.Point>(n);
+        for (int i=0;i<n;i++) points.add(new PanelSignals.Point(b.readUtf(64),b.readDouble(),b.readDouble(),
+                b.readDouble(),b.readUtf(128),b.readUtf(192)));
+        int entries=b.readVarInt();
+        if (entries<0 || entries>PanelSignals.MAX_CHANGES) throw new IllegalArgumentException("machine log "+entries);
+        var log=new ArrayList<PanelSignals.Change>(entries);
+        for (int i=0;i<entries;i++) log.add(new PanelSignals.Change(b.readVarLong(),b.readVarLong(),
+                b.readEnum(MachinePanel.Kind.class),readText(b)));
+        return new PanelSignals(points,log,ResourceFrame.read(b));
     }
 }

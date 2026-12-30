@@ -215,6 +215,7 @@ public final class Houses {
         }
         if (lodging) s = s.lodging();
         HouseData.House h = data.claim(Characters.id(player));
+        if (!same) h.seats.clear();
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
         h.lodging = lodging;
@@ -405,6 +406,13 @@ public final class Houses {
         return h == null || !h.found() ? -1 : (int) h.rooms.stream().filter(HouseData.Room::unseen).count();
     }
 
+    /** The actual home dimension. Resolving it never requests a chunk. */
+    public static ServerLevel homeLevel(ServerPlayer owner) {
+        var home = HouseData.get(owner.server).of(Characters.id(owner));
+        var id = home == null || home.dimension == null ? null : ResourceLocation.tryParse(home.dimension);
+        return id == null ? null : owner.server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
+    }
+
     /** Whether the player's home is in the dimension they stand in. */
     public static boolean homeHere(ServerPlayer owner) {
         HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
@@ -431,7 +439,7 @@ public final class Houses {
         var data = HouseData.get(level.getServer());
         var owners = new ArrayList<ServerPlayer>();
         for (var house : data.candidates(level.dimension().location().toString(), at)) {
-            if (house.rooms.stream().noneMatch(room -> room.holds(at))) continue;
+            if (!house.contains(level.dimension().location().toString(), at)) continue;
             ServerPlayer owner = Characters.awake(level.getServer(), house.owner);
             if (owner != null && owner.level() == level && homeHere(owner)) owners.add(owner);
         }
@@ -441,7 +449,7 @@ public final class Houses {
     /** Whether this block is inside a room of the player's own home, in the dimension they stand in. */
     public static boolean inHome(ServerPlayer owner, BlockPos at) {
         HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
-        return h != null && homeHere(owner) && h.rooms.stream().anyMatch(r -> r.holds(at));
+        return h != null && h.contains(owner.level().dimension().location().toString(), at);
     }
 
     /** The room of their own home the player stands in, if a Realtor has yet to see it as it is now. */

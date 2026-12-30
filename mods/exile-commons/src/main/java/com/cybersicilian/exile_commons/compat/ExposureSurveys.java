@@ -45,6 +45,7 @@ public final class ExposureSurveys {
     }
 
     public static void init() {
+        ExposurePrints.init();
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::stamp);
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::firstPhoto);
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::subjects);

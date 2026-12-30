@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "input", "beam", "craft", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:cloning_vat"],
+  "signatures": ["incubator"],
+  "material": "ceramic",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3400,
+  "speed": 1,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "valve", "box": [6, 27, 33, 38]},
+    {"art": "valve", "box": [121, 27, 33, 38]},
+    {"art": "globe", "box": [41, 13, 78, 86]},
+    {"art": "gem", "box": [70, 32, 19, 33], "motion": "slide", "x": 0, "y": 8},
+    {"art": "halo", "box": [47, 28, 63, 57], "motion": "pulse"},
+    {"art": "coil", "box": [14, 25, 22, 56]},
+    {"art": "coil", "box": [124, 25, 22, 56]}
+  ]
+}

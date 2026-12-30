@@ -1,17 +1,23 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
     " C ",
-    "CFC",
+    "CBC",
     " C "
   ],
   "key": {
     "C": {
       "tag": "c:cobblestones"
     },
-    "F": {
-      "item": "minecraft:flint"
+    "B": {
+      "item": "tconstruct:seared_brick"
     }
   },
   "result": {

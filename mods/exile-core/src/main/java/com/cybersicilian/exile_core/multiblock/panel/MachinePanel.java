@@ -36,12 +36,19 @@ import net.minecraft.world.item.Items;
  * @param jobs    the Jobs band (#2669, docs/process-command-centers.md): a process hub's jobs as rows of stage chips,
  *                stopped first; empty for a machine that runs no jobs, and the band is not drawn
  * @param ports   places to connect transport or instruments, in world coordinates for this actual build
+ * @param signals server readings and observed transitions for the instrument banks
  * @param opens   true when this opens the panel; false for a refresh of one already open
  */
 public record MachinePanel(BlockPos at, Component name, Era era, State state, List<Gauge> gauges, Flow flow,
                            Recipe recipe, List<Setting> settings, Upgrades upgrades,
                            List<CrewAccess.Hand> crew, boolean worked, List<Integer> record, List<Job> jobs,
-                           List<Port> ports, boolean opens) {
+                           List<Port> ports, PanelSignals signals, boolean opens) {
+
+    public MachinePanel(BlockPos at, Component name, Era era, State state, List<Gauge> gauges, Flow flow, Recipe recipe,
+                        List<Setting> settings, Upgrades upgrades, List<CrewAccess.Hand> crew, boolean worked,
+                        List<Integer> record, List<Job> jobs, List<Port> ports, boolean opens) {
+        this(at,name,era,state,gauges,flow,recipe,settings,upgrades,crew,worked,record,jobs,ports,PanelSignals.EMPTY,opens);
+    }
 
     /** The four looks of docs/multiblock-look-and-panels.md § The four eras, by the act a machine belongs to. */
     public enum Era {
@@ -102,7 +109,7 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
 
     /** A buffer in the Flow band: what it holds, how full it is (0 to 1, drawn in {@code tint}), locked to its item. */
     public record Buffer(ItemStack stack, float fill, int tint, boolean locked, Component hover, int actions, String quantity) {
-        public static final int TAKE = 1, PUT = 2, LOCK = 4, ORDER = 8;
+        public static final int TAKE = 1, PUT = 2, LOCK = 4, ORDER = 8, STROKE = 16;
         public Buffer(ItemStack stack, float fill, int tint, boolean locked, Component hover) {
             this(stack, fill, tint, locked, hover, 0);
         }
@@ -125,9 +132,13 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
     }
 
     /** A displayed quantity need not be an inventory stack (power, gas, time on a treatment). */
-    public record Quantity(ItemStack icon, Component figure, Component name) {
+    public record Quantity(ItemStack icon, Component figure, Component name, String channel, int amount) {
+        public Quantity(ItemStack icon, Component figure, Component name) { this(icon,figure,name,"",0); }
+        public Quantity {
+            if (amount<0 || channel.length()>64) throw new IllegalArgumentException("Invalid requirement");
+        }
         public static Quantity items(ItemStack stack) {
-            return new Quantity(stack.copyWithCount(1), Component.literal("×" + stack.getCount()), stack.getHoverName());
+            return new Quantity(stack.copyWithCount(1), Component.literal("×" + stack.getCount()), stack.getHoverName(), "items", stack.getCount());
         }
     }
 
@@ -180,6 +191,28 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
     /** An actual connection, or a socket for a fitting. The wire carries no arbitrary block or command. */
     public record Port(Link link, BlockPos at, String part, Access access, @Nullable Direction face) {
         public Port(Link link, BlockPos at) { this(link, at, "", Access.DIRECT, null); }
+
+        /** An alternate hatch shares a native channel. Never borrow a reading from a
+         * different part, direction or ambiguous store. Only the hatch location changes. */
+        public boolean sharedHatch() {
+            return access==Access.FITTED && face!=null && !part.isBlank() && switch (link) {
+                case ITEM_IN, ITEM_OUT, POWER_IN, POWER_OUT, FLUID_IN -> true;
+                default -> false;
+            };
+        }
+
+        public int resourceIndex(List<Port> ports) {
+            int own=ports.indexOf(this);
+            if (own<0 || !sharedHatch()) return own;
+            int source=-1;
+            for (int i=0;i<ports.size();i++) {
+                var p=ports.get(i);
+                if (p.access()!=Access.DIRECT || p.link()!=link || !part.equals(p.part())) continue;
+                if (source>=0) return -1;
+                source=i;
+            }
+            return source;
+        }
     }
 
     /** Direct states describe an endpoint, never a guess about an adjacent cable's inventory. */

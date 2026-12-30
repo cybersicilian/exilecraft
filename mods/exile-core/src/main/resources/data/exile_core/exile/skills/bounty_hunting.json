@@ -19,7 +19,7 @@
     {
       "stat": "bounty_hunting.bounty_coin",
       "at99": 0.3,
-      "text": "bounty coin",
+      "text": "bounty beads",
       "kind": "custom"
     }
   ],
@@ -76,7 +76,7 @@
           "text": "smithed cuffs hold a bound foe; it can't slip away",
           "level": 25,
           "needs": "smithed cuffs",
-          "how": "Use a chain on a named foe: cuffed, it can never slip away from the fight."
+          "how": "Sneak and use a chain on an anvil with an iron ingot in your off hand. Put the cuffs on a leader you have bound. Return within six blocks to take up a broken lead."
         },
         {
           "id": "stakeout",

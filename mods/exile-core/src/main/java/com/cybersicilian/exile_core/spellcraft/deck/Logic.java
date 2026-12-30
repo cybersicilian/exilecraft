@@ -96,7 +96,9 @@ final class Logic {
     }
 
     static List<Projectile> repeat(DeckRuntime.Cast c, Shot.Repeat r, Origin from, float strength) {
+        int fired = c.cards().fired(), fizzles = c.cards().fizzles();
         List<Projectile> out = DeckRuntime.walk(c, r.shot(), from, strength);
+        if (c.cards().fired() == fired || c.cards().fizzles() != fizzles) return out;
         Entity mark = from.hit().filter(h -> h instanceof EntityHitResult).map(h -> ((EntityHitResult) h).getEntity())
                 .orElse(null);
         RUNNING.add(new Running(c, r, from, mark, strength));
@@ -119,11 +121,13 @@ final class Logic {
                 RUNNING.remove(r);
                 continue;
             }
-            int fizzled = DeckRuntime.fizzles();
+            int fired = r.cast.cards().fired(), fizzles = r.cast.cards().fizzles();
             DeckRuntime.walk(r.cast, r.repeat.shot(), at, r.strength);
             decided(p);
             r.ticks = Follows.BEAT;
-            if (--r.left <= 0 || DeckRuntime.fizzles() != fizzled) RUNNING.remove(r);
+            if (--r.left <= 0 || r.cast.cards().fired() == fired || r.cast.cards().fizzles() != fizzles) {
+                RUNNING.remove(r);
+            }
         }
     }
 

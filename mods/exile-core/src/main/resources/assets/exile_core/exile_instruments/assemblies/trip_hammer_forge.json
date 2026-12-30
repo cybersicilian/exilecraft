@@ -1,0 +1,20 @@
+{
+  "windows": {"tabs": ["work", "process_heat", "drive", "tools", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:trip_hammer_forge"],
+  "signatures": ["hammer"],
+  "material": "era",
+  "face": "combined",
+  "clock": "interval",
+  "period": 1280,
+  "speed": 1,
+  "source": "gauge.3",
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "anvil", "box": [63, 69, 76, 31]},
+    {"art": "wheel", "box": [8, 28, 63, 63], "motion": "turn", "angle": 360},
+    {"art": "rod", "box": [32, 47, 94, 16], "motion": "strike", "angle": -22, "hinge": [40, 55]},
+    {"art": "platen", "box": [91, 43, 47, 30], "motion": "strike", "angle": -22, "hinge": [40, 55]},
+    {"art": "bolt", "box": [34, 49, 12, 12]},
+    {"art": "spark", "box": [108, 62, 17, 16], "motion": "impact"}
+  ]
+}

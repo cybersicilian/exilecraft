@@ -61,22 +61,67 @@ public final class MachinePlates {
     public static final float DIAL_SHIFT = -0.093f, DIAL_SCALE = 0.76f, BORDER = 0.03f;
 
     /** A plate as the client reads it: the control cell (offset from the controller), its face in world axes. */
-    public record Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount, Lever lever) {
+    public record Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount, Lever lever, Glance glance) {
+        public Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount, Lever lever) {
+            this(control, face, era, gauges, mount, lever, Glance.EMPTY);
+        }
+
         public Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount) {
             this(control, face, era, gauges, mount, Lever.NONE);
         }
 
         /** A slate on a small worktop has no space for a separately pickable switch. */
         Plate withLever(MachineHost host) {
-            if (!mount.equals(Mount.FULL) || !host.settings().contains(MachineSettings.RUN)) return this;
-            var mode = MachineSettings.get(host, MachineSettings.RUN) == 0 ? Lever.RUN : Lever.HOLD;
-            return new Plate(control, face, era, gauges, mount, mode);
+            var settings = host.settings();
+            var mode = !mount.equals(Mount.FULL) || !settings.contains(MachineSettings.RUN) ? Lever.NONE
+                    : MachineSettings.get(host, MachineSettings.RUN) == 0 ? Lever.RUN : Lever.HOLD;
+            var faceState = Glance.read(host, settings);
+            return new Plate(control, face, era, gauges, mount, mode, faceState);
         }
 
         public boolean hitsLever(Direction side, net.minecraft.world.phys.Vec3 fromCentre) {
             if (side != face || lever == Lever.NONE || !mount.equals(Mount.FULL)) return false;
             double x = across(fromCentre);
             return x >= Lever.LEFT && x <= Lever.RIGHT && Math.abs(fromCentre.y) <= Lever.HALF_HEIGHT;
+        }
+
+        /** Fractions measured from the top left of the mounted face. Account for parallax on a raised control
+         * and for a recessed slate on a worktop. Aim and render use the same yaw, rise, inset and scale. */
+        public record Aim(double u, double v) {
+            public boolean inside() { return u >= 0 && u < 1 && v >= 0 && v < 1; }
+        }
+        public Optional<Aim> aim(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 ray, double depth) {
+            double dot = ray.x * face.getStepX() + ray.z * face.getStepZ();
+            if (dot >= -1e-5 || !(mount.scale() > 0)) return Optional.empty();
+            double distance = eye.x * face.getStepX() + eye.z * face.getStepZ();
+            double t = (.502 - mount.inset() + depth * mount.scale() - distance) / dot;
+            if (!Double.isFinite(t) || t < 0) return Optional.empty();
+            var point = eye.add(ray.scale(t));
+            var result = new Aim(.5 + across(point) / (2 * HALF_W * mount.scale()),
+                    .5 - (point.y - mount.rise()) / (2 * HALF_H * mount.scale()));
+            return result.inside() ? Optional.of(result) : Optional.empty();
+        }
+
+        /** Conservative envelope for resource-pack mounting depths, in local blocks. The block and
+         * exposed face must still have been hit. No client coordinates or cosmetic pack are trusted. */
+        public boolean aimedAtCabinet(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 ray) {
+            // A ray can enter by either side of the shallow box and leave before reaching the wall.
+            double forward = -(ray.x * face.getStepX() + ray.z * face.getStepZ());
+            if (forward <= 1e-5 || !(mount.scale() > 0)) return false;
+            double z = eye.x * face.getStepX() + eye.z * face.getStepZ() - (.502 - mount.inset());
+            double start = Math.max(0, (z - .16 * mount.scale()) / forward), end = z / forward;
+            if (!(end >= start)) return false;
+            double x = across(eye), dx = across(ray), w = HALF_W * mount.scale();
+            if (Math.abs(dx) < 1e-8) {
+                if (Math.abs(x) > w) return false;
+            } else {
+                start = Math.max(start, -x / dx - w / Math.abs(dx));
+                end = Math.min(end, -x / dx + w / Math.abs(dx));
+            }
+            double y = eye.y - mount.rise(), h = HALF_H * mount.scale();
+            if (Math.abs(ray.y) < 1e-8) return Math.abs(y) <= h && start <= end;
+            return Math.max(start, -y / ray.y - h / Math.abs(ray.y))
+                    <= Math.min(end, -y / ray.y + h / Math.abs(ray.y));
         }
 
         /** A full plate, centred on the face (a formed machine's control part, IE's kept machines). */
@@ -101,7 +146,7 @@ public final class MachinePlates {
         }
 
         /** The same plate showing other readings (the kitchen's clock between full reads). */
-        public Plate withGauges(List<MachinePanel.Gauge> now) { return new Plate(control, face, era, List.copyOf(now), mount, lever); }
+        public Plate withGauges(List<MachinePanel.Gauge> now) { return new Plate(control, face, era, List.copyOf(now), mount, lever, glance); }
 
         /**
          * Whether a point, as an offset from the plate cell's centre, lies on the plate's face area (a click's hit, which
@@ -119,6 +164,7 @@ public final class MachinePlates {
             t.putLong("control", control.asLong());
             t.putInt("face", face.get3DDataValue());
             t.putString("era", era.name());
+            glance.write(t);
             if (lever != Lever.NONE) t.putBoolean("run", lever == Lever.RUN);
             ListTag list = new ListTag();
             for (MachinePanel.Gauge g : gauges) list.add(g.save());
@@ -145,8 +191,16 @@ public final class MachinePlates {
             }
             Mount mount = t.contains("scale") ? new Mount(t.getFloat("scale"), t.getFloat("rise"), t.getFloat("inset")) : Mount.FULL;
             return new Plate(BlockPos.of(t.getLong("control")), face.getAxis().isHorizontal() ? face : Direction.SOUTH, era, List.copyOf(gauges), mount,
-                    !t.contains("run", Tag.TAG_BYTE) ? Lever.NONE : t.getBoolean("run") ? Lever.RUN : Lever.HOLD);
+                    !t.contains("run", Tag.TAG_BYTE) ? Lever.NONE : t.getBoolean("run") ? Lever.RUN : Lever.HOLD, Glance.load(t));
         }
+    }
+
+    /** Resolve the synchronized face without generating chunks, including small and inset host plates. */
+    public static Optional<Plate> at(net.minecraft.world.level.Level level, BlockPos origin) {
+        if (!level.isLoaded(origin)) return Optional.empty();
+        if (level.getBlockEntity(origin) instanceof com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity master)
+            return of(master.data());
+        return BlockPlates.plateAt(level, origin);
     }
 
     private MachinePlates() {}
@@ -190,5 +244,50 @@ public final class MachinePlates {
     static MachinePanel.Era era(FormedMachine machine) {
         return MachinePanel.Era.ofAct(MultiblockTable.INSTANCE.get(machine.definition()).map(MultiblockDefinition::upgrades)
                 .orElse(MultiblockDefinition.UpgradeSpec.DEFAULT).act());
+    }
+
+    /** A thumbnail sent in the existing, change-only block update. Never serialize a panel or stacks
+     * into the plate. A face with no reported process is stationary, even with its run lever up. */
+    public record Glance(MachinePanel.Kind state, int stroke, int load, int selector, String title) {
+        public Glance(MachinePanel.Kind state, int stroke, int load, int selector) {
+            this(state,stroke,load,selector,"");
+        }
+        static final Glance EMPTY = new Glance(MachinePanel.Kind.IDLE, 0, 0, -1);
+
+        private static boolean stock(List<MachinePanel.Buffer> bins) {
+            for (var b : bins) if (!b.stack().isEmpty() || b.fill() > 0) return true;
+            return false;
+        }
+
+        static Glance read(MachineHost host, List<MachineSettings.Def> settings) {
+            var def = settings.stream().filter(d -> d.id().equals("redstone") || d.id().equals("direction")).findFirst();
+            int selected = def.map(d -> MachineSettings.get(host, d)).orElse(-1);
+            var flow = host.flow();
+            int stock = (stock(flow.in()) ? 1 : 0) | (stock(flow.out()) ? 2 : 0);
+            int stroke = Math.clamp(Math.round(flow.progress() * 255), 0, 255);
+            var state = host instanceof FormedHost h && h.machine() instanceof
+                    com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity m
+                    ? m.body().state() : host.state().kind();
+            // An ordinary block can represent different assemblies. Send the public translation key
+            // of a static title only. Never copy a player's naming arguments or their observations.
+            String title="";
+            if (!(host instanceof FormedHost)
+                    && host.name().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents text
+                    && text.getArgs().length==0 && text.getKey().length()<=160) title=text.getKey();
+            return new Glance(state, stroke, stock, selected, title);
+        }
+
+        void write(CompoundTag tag) {
+            if (!title.isEmpty()) tag.putString("plate_title",title);
+            if (!equals(EMPTY))
+                tag.putInt("glance", state.ordinal() | (stroke << 3) | (load << 11) | ((selector + 1) << 13));
+        }
+        static Glance load(CompoundTag tag) {
+            if (!tag.contains("glance", Tag.TAG_INT)) return EMPTY;
+            int bits = tag.getInt("glance");
+            int n = bits & 7;
+            if (n >= MachinePanel.Kind.values().length) return EMPTY;
+            return new Glance(MachinePanel.Kind.values()[n], (bits >>> 3) & 255, (bits >>> 11) & 3, (bits >>> 13) - 1, tag.getString("plate_title"));
+        }
     }
 }

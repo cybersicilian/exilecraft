@@ -14,6 +14,9 @@ from collections import defaultdict
 from typing import Any, Callable
 
 import wiki_symbols
+import recipe_chain
+from recipe_parts import IngredientControls, choices, signature
+from wiki_stations import Stations
 
 Page = dict[str, Any]
 
@@ -27,7 +30,7 @@ ONE = {"item": "Item", "block": "Block", "mob": "Mob", "boss": "Boss", "biome": 
        "chest": "Loot chest", "guide": "Guide", "set": "Set", "structure": "Structure", "mechanic": "Mechanic"}
 BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", "ingredient", "food", "species", "skill", "perk", "feat",
           "background", "station", "vehicle", "room", "set", "structure", "mechanic", "chest", "mod"]
-RESERVED = {"index", "all", "search", "random", "404"}
+RESERVED = {"recipe-chain", "index", "all", "search", "random", "404"}
 
 
 def esc(s: Any) -> str:
@@ -52,12 +55,12 @@ def tag_name(tag: str) -> str:
     return (" ".join(p[1:]) + " " + p[0] if len(p) > 1 else p[0]).replace("_", " ")
 
 
-def order_key(p: Page) -> str:
-    return p["t"].casefold().removeprefix("the ")
+def order_key(p: Page) -> tuple[str, str]:
+    return p["t"].casefold().removeprefix("the "), p["s"]
 
 
 def initial(p: Page) -> str:
-    letter = order_key(p)[:1]
+    letter = order_key(p)[0][:1]
     return letter.upper() if "a" <= letter <= "z" else "other"
 
 
@@ -88,6 +91,8 @@ class Site:
         for p in self.pages:
             self.count[p["k"]] += 1
         self.chart_slug = next((g["s"] for g in w["guides"] if g.get("gen") == "elements"), None)  # the Chemist's Chart
+        self.ingredients = IngredientControls(self)
+        self.stations = Stations(self)
         self.extra = extra or {}  # slug -> [(heading, html)] sections added by the site builder (the matrix)
 
     # ------------------------------------------------ links and slots
@@ -111,7 +116,7 @@ class Site:
 
     def fix_links(self, h: str) -> str:
         """Prebuilt HTML from build.py links as href='#slug' and leaves <span class='il' data-i=...> placeholders."""
-        h = wiki_symbols.resolve(h or "", self.icon)
+        h = self.ingredients.prose(wiki_symbols.resolve(h or "", self.icon))
 
         def a(m: re.Match) -> str:
             s = m.group(2)
@@ -155,81 +160,66 @@ class Site:
         return f" data-cyc='{esc(json.dumps(pairs, ensure_ascii=False, separators=(',', ':')))}'"
 
     def tag_link(self, tag: str, n: Any = None, opts: list[str] | None = None) -> str:
-        mem = opts or self.w["tags"].get(tag) or []
-        first = self.info(mem[0]) if mem else None
-        if tag:
-            label = f'<span title="Any item tagged {esc(tag)}">Any {esc(tag_name(tag))}</span>'
-        elif first:
-            label = self.link(first["s"], first["t"]) if first["s"] in self.by_slug else esc(first["t"])
-        else:
-            label = ""
-        cnt = f' <span class="c">×{esc(n)}</span>' if n not in (None, "", 1, "1") else ""
-        return f'<span class="il"{self.cycle(mem)}>{self.slot(first and first["sp"], first["t"] if first else tag, "item")}{label}{cnt}</span>'
+        mem = opts if opts is not None else self.w.get("tags", {}).get(tag, [])
+        return self.ingredients.controls({"tag": tag, "o": mem, "n": n or 1})
 
     def slot_for(self, s: dict) -> str:
-        if s.get("fl"):
-            name = self.w["fluids"].get(s["fl"], s["fl"])
-            amt = f' <span class="c">{esc(s["n"])} mB</span>' if s.get("n") else ""
-            return f'<span class="il">{self.slot(None, name, "potion")}<span>{esc(name)}</span>{amt}</span>'
-        if s.get("tag"):
-            return self.tag_link(s["tag"], s.get("n"), s.get("o"))
-        if len(s.get("o") or []) > 1:
-            return self.tag_link("", s.get("n"), s["o"])
-        return self.item_link(s["o"][0], s.get("n")) if s.get("o") else "?"
+        return self.ingredients.controls(s) if choices(s) else self.ingredients.item(s)
 
     def station_link(self, name: str) -> str:
-        name = name.strip("\x05\x06")  # older snapshots stored unresolved item tokens
-        if re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", name):
-            info = self.info(name)
-            return self.link(info["s"], info["t"]) if info["s"] in self.by_slug else esc(info["t"])
-        if "_" in name:
-            name = name.replace("_", " ").title()
-        p = self.by_title.get(str(name).lower()) or self.by_title.get(re.sub(r"^(Oritech|Create|Core) ", "", str(name)).lower())
-        return self.link(p["s"], name) if p else esc(name)
+        return self.stations.link(name)
 
-    def ui_slot(self, s: dict | None, big: bool = False) -> str:
-        cls = "big" if big else ""
+    def ui_slot(self, s: dict | None, big: bool = False, pos: int | None = None) -> str:
         if not s:
-            return f'<span class="slot {cls}"></span>'
-        if s.get("fl"):
-            n = self.w["fluids"].get(s["fl"], s["fl"])
-            return f'<span class="slot {cls}" title="{esc(n)}{(" · " + esc(s["n"]) + " mB") if s.get("n") else ""}">{self.glyph(n, "potion")}</span>'
-        mem = s.get("o") or []
-        inf = self.info(mem[0]) if mem else {"t": s.get("tag") or "?", "k": "item", "sp": None, "s": None}
-        label = f"Any {tag_name(s['tag'])}" if s.get("tag") else inf["t"]
-        inner = self.slot(inf["sp"], inf["t"], inf["k"], s.get("n"), cls)
-        if inf["s"] in self.by_slug and len(mem) == 1:
-            return f'<a class="gs" href="{self.href(inf["s"])}" title="{esc(label)}">{inner}</a>'
-        return f'<span class="gs il" title="{esc(label)}"{self.cycle(mem)}>{inner}</span>'
+            return '<span class="slot"></span>'
+        return self.ingredients.item(s, grid=True, big=big, pos=pos)
 
     # ------------------------------------------------ pieces
     def craft_ui(self, r: dict) -> str:
         outs = "".join(self.ui_slot(o, True) for o in r["out"])
         arrow = '<span class="arrow" aria-hidden="true"></span>'
+        result = f'<div class="recipe-yield">{arrow}<div class="couts">{outs}</div></div>'
         if r.get("g"):
             g = r["g"]
             h, w = len(g), max(len(row) for row in g)
             table = re.search("crafting grid", r.get("st") or "", re.I)
             w2, h2 = (max(3, w), max(3, h)) if table else (w, h)
-            cells = "".join(self.ui_slot(g[y][x] if y < h and x < len(g[y]) else None) for y in range(h2) for x in range(w2))
-            return f'<div class="cui"><div class="cgrid" style="grid-template-columns:repeat({w2}, 36px)">{cells}</div>{arrow}<div class="couts">{outs}</div></div>'
-        ins = "".join(self.ui_slot(s) for s in r["in"])
-        shapeless = '<div class="sub">Shapeless: any arrangement</div>' if "crafting_shapeless" in (r.get("ty") or "") else ""
-        return f'<div class="cui"><div class="cins">{ins}</div>{arrow}<div class="couts">{outs}</div></div>{shapeless}'
+            positions = {signature(s): i for i, s in enumerate(r["in"]) if choices(s)}
 
-    def recipe_table(self, ids: list[int] | None, title: str, anchors: dict[int, str] | None = None) -> str:
+            def square(x, y):
+                cell = g[y][x] if y < h and x < len(g[y]) else None
+                pos = positions.get(signature(cell)) if cell and choices(cell) else None
+                return self.ui_slot(cell, pos=pos)
+
+            cells = "".join(square(x, y) for y in range(h2) for x in range(w2))
+            return f'<div class="cui"><div class="cgrid" style="grid-template-columns:repeat({w2}, minmax(0, 36px))">{cells}</div>{result}</div>'
+        ins = "".join(self.ui_slot(s, pos=i) for i, s in enumerate(r["in"]))
+        shapeless = '<div class="sub">Shapeless · Any Arrangement</div>' if "crafting_shapeless" in (r.get("ty") or "") else ""
+        return f'<div class="cui"><div class="cins">{ins}</div>{result}</div>{shapeless}'
+
+    def chain_link(self, recipe: dict, owner: str = "") -> str:
+        if not recipe.get("id"):
+            return ""
+        outputs = recipe_chain.results(recipe)
+        target = next((key for key in outputs if recipe_chain.for_article(self, key, owner)), None)
+        name = self.ingredients.index.title(target or outputs[0]) if outputs else ""
+        return recipe_chain.link(recipe, target if len(outputs) > 1 else None, name)
+
+    def recipe_table(self, ids: list[int] | None, title: str, anchors: dict[int, str] | None = None,
+                     owner: str = "") -> str:
         if not ids:
             return ""
         rows = []
         for i in ids:
             anchor = f' id="{anchors[i]}"' if anchors else ""
             r = self.w["recipes"][i]
-            outs = "<br>".join(self.slot_for(o) for o in r["out"])
-            names = "".join(self.slot_for(s) for s in r["in"])
+            outs = "".join(self.slot_for(o) for o in r["out"])
+            chain = self.chain_link(r, owner)
+            names = self.ingredients.parts(r["in"])
             t = r.get("time")
             time = f'<div class="sub">{esc(t)}{"" if str(t).endswith("s") else " ticks"}</div>' if t else ""
-            rows.append(f'<tr{anchor}><td>{outs}</td><td>{self.craft_ui(r)}<details class="rg"><summary>Ingredients</summary><div class="ings">{names}</div></details></td>'
-                        f'<td class="st">{self.station_link(r.get("st") or "")}{time}</td></tr>')
+            rows.append(f'<tr{anchor}><td><div class="result-set"><div>{outs}</div>{chain}</div></td><td>{self.craft_ui(r)}<details class="rg"><summary>Ingredients</summary>{names}</details></td>'
+                        f'<td class="st">{self.stations.link(r, illustrated=True)}{time}</td></tr>')
         heading = f"<h2>{esc(title)}</h2>" if title else ""
         return (f'{heading}<div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table></div>')
@@ -276,7 +266,7 @@ class Site:
         led = p.get("led") or {}
         if led.get("gate"):
             label = "Where to Look" if p["k"] == "structure" and not self.w["meta"].get("reference") else "Gate"
-            row(label, esc(led["gate"]))
+            row(label, self.ingredients.prose(esc(led["gate"])))
         if p.get("min"):
             row("Mineral", esc(p["min"]))
         if p.get("fm"):
@@ -329,7 +319,7 @@ class Site:
                 if k == "skill" and (sp := self.by_title.get(led[k].lower())):
                     v = self.link(sp["s"], sp["t"])
                 row(label, v)
-        rid = f'<div class="id">{esc(p["id"])}</div>' if p.get("id") else ""
+        rid = f'<div class="id">{self.ingredients.prose(esc(p["id"]))}</div>' if p.get("id") else ""
         return f'<aside class="ib"><div class="ib-h">{esc(p["t"])}</div><div class="ib-img">{img}</div><table>{"".join(rows)}</table>{rid}</aside>'
 
     def sub(self, p: Page) -> str:

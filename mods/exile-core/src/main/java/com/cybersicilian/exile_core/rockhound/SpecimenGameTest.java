@@ -104,11 +104,15 @@ public final class SpecimenGameTest {
         ServerPlayer player = MockPlayers.join(helper, "heartstone");
         Specimens.forceRoll(true);
         try {
+            helper.assertValueEqual(heart.heart(), GemFinds.touching(helper.getLevel(), at, heart),
+                    "Streak Test finds the qualifying faces before the first hit");
             long without = dig(helper, player, at).stream().filter(s -> GemStacks.gem(s).map(heart.gem()::equals).orElse(false)).count();
             ExileXp.of(player).progress().restorePerk(GemFinds.HEARTSTONE);
             long with = dig(helper, player, at).stream().filter(s -> GemStacks.gem(s).map(heart.gem()::equals).orElse(false)).count();
             if (with != without + 1) { helper.fail("Heartstone gave " + (with - without) + " more " + heart.gem() + ", not one"); return; }
             helper.setBlock(rel.relative(faces[0]), Blocks.STONE);
+            helper.assertValueEqual(heart.heart()-1, GemFinds.touching(helper.getLevel(), at, heart),
+                    "Streak Test loses the exposed face before the next hit");
             if (heart.heart() > 0 && dig(helper, player, at).stream().filter(s -> GemStacks.gem(s).map(heart.gem()::equals).orElse(false)).count()
                     != without) { helper.fail("a block touching too little ore counted as the heart"); return; }
             helper.succeed();

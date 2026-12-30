@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.garbage.GarbageRegistry;
 import com.cybersicilian.exile_core.garbage.HeapBlock;
 import java.util.Map;
 import java.util.UUID;
@@ -96,7 +97,11 @@ public final class SocialFieldPerks {
         if (p.tickCount % MEND_EVERY == 0 && ExileSkills.has(p, ARCANE_MENDING) && NicheActs.real(p)) {
             for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
                 ItemStack s = p.getInventory().getItem(i);
-                if (s.isDamaged() && s.isEnchanted()) s.setDamageValue(s.getDamageValue() - 1);
+                if (!s.isDamaged() || !s.isEnchanted()
+                        || com.cybersicilian.exile_core.gear.BrokenGear.isBroken(s)
+                        || !com.cybersicilian.exile_core.gear.BrokenGear.managed(s)) continue;
+                int restored = s == p.getOffhandItem() ? Math.max(1, s.getMaxDamage() / 100) : 1;
+                s.setDamageValue(Math.max(0, s.getDamageValue() - restored));
             }
         }
     }
@@ -116,6 +121,11 @@ public final class SocialFieldPerks {
 
     /** Litter Pick: a heap underfoot goes into the pack, when it fits. */
     private static void litter(ServerPlayer p) {
+        // Use ordinary pickup so reserved drops, pickup delays and a full bag are respected.
+        for (var drop:p.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                p.getBoundingBox().inflate(.65,.15,.65), d -> d.isAlive() && !d.hasPickUpDelay()
+                        && d.getItem().is(GarbageRegistry.GARBAGE_ITEMS) && p.hasLineOfSight(d)))
+            drop.playerTouch(p);
         BlockPos at = p.blockPosition();
         BlockState s = p.level().getBlockState(at);
         if (!(s.getBlock() instanceof HeapBlock)) {
@@ -123,9 +133,12 @@ public final class SocialFieldPerks {
             s = p.level().getBlockState(at);
             if (!(s.getBlock() instanceof HeapBlock)) return;
         }
+        if (!PerkAction.allowed(p,at) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(),at,p)
+                || !s.is(GarbageRegistry.GARBAGE_TAG)) return;
         ItemStack heap = new ItemStack(s.getBlock().asItem());
-        if (heap.isEmpty() || !p.getInventory().add(heap)) return;
-        p.level().removeBlock(at, false);
+        if (heap.isEmpty() || p.getInventory().getFreeSlot()<0 && p.getInventory().getSlotWithRemainingSpace(heap)<0
+                || !p.level().removeBlock(at,false)) return;
+        if (!p.getInventory().add(heap)) p.drop(heap,false);
         p.level().playSound(null, at, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 0.8F);
     }
 }

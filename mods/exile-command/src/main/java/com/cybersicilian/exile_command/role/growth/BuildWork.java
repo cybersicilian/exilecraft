@@ -238,9 +238,16 @@ final class BuildWork {
     static Map<Item, Integer> owing(ServerLevel level, TownBuilds.Work work, Map<Item, Integer> unplanned) {
         Map<Item, Integer> out = new HashMap<>(unplanned);
         PlanBook plans = PlanBook.get(level);
+        Map<Item, Integer> onTheWay = new HashMap<>();
         for (long p : work.outstanding) {
-            plans.at(BlockPos.of(p)).map(GapBook.Gap::cost).filter(c -> c != Items.AIR).ifPresent(c -> out.merge(c, 1, Integer::sum));
+            var gap = plans.at(BlockPos.of(p)).orElse(null);
+            if (gap == null || gap.cost() == Items.AIR) continue;
+            out.merge(gap.cost(), 1, Integer::sum);
+            if (!plans.active(gap) || !ConstructionSupply.issued(work, gap)) continue;
+            int carried = com.cybersicilian.exile_command.role.work.Mender.inTransit(level, gap);
+            if (carried > 0) onTheWay.merge(gap.cost(), carried, Integer::sum);
         }
+        onTheWay.forEach((item, n) -> out.computeIfPresent(item, (i, due) -> due > n ? due - n : null));
         return out;
     }
 

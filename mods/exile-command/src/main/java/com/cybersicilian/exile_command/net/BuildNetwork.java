@@ -35,8 +35,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 public final class BuildNetwork {
     private BuildNetwork() {}
 
-    public static final int MAX_ROWS = 12, MAX_NEEDS = 128;
-    public enum Feedback { NONE, CHANGED, STALE, DENIED }
+    public static final int MAX_ROWS = 12, MAX_NEEDS = 128, MAX_BATCHES = 32, MAX_PARTS = 9;
+    public enum Feedback { NONE, CHANGED, STALE, DENIED, SURVEY, ERASED, SUPPLIED }
     public enum Phase { PLANNED, GROUND, CLEAR, STRUCTURE, FITTING, LAST, UNLOADED, UNAVAILABLE }
 
     /** The position is for the camera. Only the current post's town and an exact site and stage may give orders. */
@@ -61,6 +61,17 @@ public final class BuildNetwork {
                 ByteBufCodecs.VAR_INT, Need::need, ByteBufCodecs.VAR_INT, Need::have, ByteBufCodecs.BOOL, Need::makes, Need::new);
     }
 
+    /** An example batch is advice. Its changing ingredient stock must never become part of a signed gift. */
+    public record Batch(String product, int gives, List<Need> parts) {
+        public Batch {
+            parts = List.copyOf(parts);
+            if (gives <= 0 || parts.isEmpty() || parts.size() > MAX_PARTS)
+                throw new IllegalArgumentException("Bad batch size");
+        }
+        static final StreamCodec<ByteBuf, Batch> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Batch::product,
+                ByteBufCodecs.VAR_INT, Batch::gives, Need.CODEC.apply(ByteBufCodecs.list(MAX_PARTS)), Batch::parts, Batch::new);
+    }
+
     /**
      * One work: its blueprint id, the kind it was commissioned as ("" for a stamp or the town's own growth), how far
      * along it is (percent of its steps), and its bill, most lacking first.
@@ -75,12 +86,15 @@ public final class BuildNetwork {
      * Server to client: the town's works. {@code note} is how an outline order went ({@code Commissions.Reply} id, ""
      * for none) with the kind and the trade it was chosen for; {@code town} is false when the post stands in no town.
      */
-    public record Works(boolean town, String note, String kind, String trade, int craftsfolk, int builders, int helpers, boolean mayPlan,
-                        UUID townId, int first, int total, Feedback feedback, List<Row> rows) implements CustomPacketPayload {
-        public static final Works NONE = new Works(false, "", "", "", 0, 0, 0, false, new UUID(0, 0), 0, 0, Feedback.NONE, List.of());
+    public record Works(boolean town, String note, String kind, String trade, int craftsfolk, int builders, int helpers,
+                        int crew, boolean crewCrafts, boolean mayPlan,
+                        UUID townId, int first, int total, int completed, Feedback feedback, List<Row> rows, List<Batch> batches) implements CustomPacketPayload {
+        public static final Works NONE = new Works(false, "", "", "", 0, 0, 0, 0, false, false, new UUID(0, 0), 0, 0, 0, Feedback.NONE, List.of(), List.of());
         public Works {
             rows = List.copyOf(rows);
-            if (first < 0 || total < first || rows.size() > MAX_ROWS || rows.size() > total - first)
+            batches = List.copyOf(batches);
+            if (batches.size() > MAX_BATCHES) throw new IllegalArgumentException("Too many batches");
+            if (completed < 0 || first < 0 || total < first || rows.size() > MAX_ROWS || rows.size() > total - first)
                 throw new IllegalArgumentException("Bad construction page");
         }
 
@@ -93,17 +107,23 @@ public final class BuildNetwork {
             ByteBufCodecs.VAR_INT.encode(buf, w.craftsfolk);
             ByteBufCodecs.VAR_INT.encode(buf, w.builders);
             ByteBufCodecs.VAR_INT.encode(buf, w.helpers);
+            ByteBufCodecs.VAR_INT.encode(buf, w.crew);
+            buf.writeBoolean(w.crewCrafts);
             buf.writeBoolean(w.mayPlan);
             buf.writeLong(w.townId.getMostSignificantBits()).writeLong(w.townId.getLeastSignificantBits());
             ByteBufCodecs.VAR_INT.encode(buf, w.first);
             ByteBufCodecs.VAR_INT.encode(buf, w.total);
+            ByteBufCodecs.VAR_INT.encode(buf, w.completed);
             buf.writeByte(w.feedback.ordinal());
             Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).encode(buf, w.rows);
+            Batch.CODEC.apply(ByteBufCodecs.list(MAX_BATCHES)).encode(buf, w.batches);
         }, b -> new Works(b.readBoolean(), ByteBufCodecs.stringUtf8(32).decode(b), ByteBufCodecs.stringUtf8(32).decode(b),
                 ByteBufCodecs.stringUtf8(64).decode(b), ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b),
-                ByteBufCodecs.VAR_INT.decode(b), b.readBoolean(), new UUID(b.readLong(), b.readLong()), ByteBufCodecs.VAR_INT.decode(b),
-                ByteBufCodecs.VAR_INT.decode(b), Feedback.values()[b.readUnsignedByte()],
-                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(b)));
+                ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b), b.readBoolean(), b.readBoolean(),
+                new UUID(b.readLong(), b.readLong()), ByteBufCodecs.VAR_INT.decode(b),
+                ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b), Feedback.values()[b.readUnsignedByte()],
+                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(b),
+                Batch.CODEC.apply(ByteBufCodecs.list(MAX_BATCHES)).decode(b)));
         @Override public Type<Works> type() { return TYPE; }
     }
 
@@ -148,7 +168,28 @@ public final class BuildNetwork {
         public Type<Outline> type() { return TYPE; }
     }
 
+    /** A reviewed delivery from the player's own inventory. The server recomputes the complete quote. */
+    public record Delivery(Order order, Need line, int inventory, int quantity) implements CustomPacketPayload {
+        public static final Type<Delivery> TYPE = new Type<>(ExileCommand.id("build_delivery"));
+        public static final StreamCodec<ByteBuf, Delivery> CODEC = StreamCodec.composite(Order.CODEC, Delivery::order,
+                Need.CODEC, Delivery::line, ByteBufCodecs.VAR_INT, Delivery::inventory, ByteBufCodecs.VAR_INT,
+                Delivery::quantity, Delivery::new);
+        @Override public Type<Delivery> type() { return TYPE; }
+    }
+
     static void register(PayloadRegistrar r) {
+        r.playToServer(Delivery.TYPE, Delivery.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer p)) return;
+            var session = Sessions.civic(p);
+            if (session == null || !PostRules.commons() || msg.order().first() < 0) return;
+            var town = Stamps.townAt(p.serverLevel(), session.post());
+            var result = Feedback.DENIED;
+            if (town.isPresent() && CommonsBuilding.mayPlan(p, session, town.get())) {
+                result = com.cybersicilian.exile_command.role.growth.MaterialDelivery.commit(p, town.get(), msg)
+                        ? Feedback.SUPPLIED : Feedback.STALE;
+            }
+            reply(p, session, town, "", "", "", msg.order().first(), result, msg.order().site());
+        }));
         r.playToServer(Order.TYPE, Order.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer p) control(p, msg);
         }));
@@ -158,8 +199,8 @@ public final class BuildNetwork {
                 }));
     }
 
-    private static void control(ServerPlayer p, Order msg) {
-        Sessions.Session session = Sessions.get(p);
+    static void control(ServerPlayer p, Order msg) {
+        Sessions.Session session = Sessions.civic(p);
         if (session == null || !PostRules.commons() || msg.first() < 0) return;
         var town = Stamps.townAt(p.serverLevel(), session.post());
         Feedback result = Feedback.NONE;
@@ -167,9 +208,13 @@ public final class BuildNetwork {
             if (town.isEmpty() || !town.get().id().equals(msg.townId())) return;
         } else if (!msg.site().isEmpty()) {
             if (town.isEmpty() || !CommonsBuilding.mayPlan(p, session, town.get())) result = Feedback.DENIED;
-            else result = WorksBook.change(p.serverLevel(), town.get(), msg) ? Feedback.CHANGED : Feedback.STALE;
+            else {
+                var level = p.serverLevel();
+                var look = PostRules.lookout(level, p, session.post(), session.range());
+                result = WorksBook.apply(level, town.get(), msg, pos -> look.reachesBlock(level, pos));
+            }
         }
-        reply(p, session, town, "", "", "", msg.first(), result, msg.site());
+        reply(p, session, town, "", "", "", msg.first(), result, result == Feedback.ERASED ? "" : msg.site());
     }
 
     private static void reply(ServerPlayer p, Sessions.Session session, Optional<CommonsTowns.View> town, String note,
@@ -179,7 +224,7 @@ public final class BuildNetwork {
     }
 
     private static void outline(ServerPlayer p, Outline msg) {
-        Sessions.Session s = Sessions.get(p);
+        Sessions.Session s = Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension() || !PostRules.commons()) return;
         ServerLevel level = p.serverLevel();
         Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
@@ -209,7 +254,7 @@ public final class BuildNetwork {
     public static void tell(Commissions.Outcome out) {
         var server = ServerLifecycleHooks.getCurrentServer();
         ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(out.player());
-        Sessions.Session s = p == null ? null : Sessions.get(p);
+        Sessions.Session s = p == null ? null : Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
         reply(p, s, Stamps.townAt(level, s.post()), out.reply().id(), out.kind(), out.trade(), 0, Feedback.NONE, "");

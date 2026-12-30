@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting.client;
 
+import com.cybersicilian.exile_core.crafting.CairnMotion;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.crafting.StarAura;
 import com.cybersicilian.exile_core.crafting.HeartbloodCircle;
@@ -25,7 +26,10 @@ final class CairnLights {
         if (master==null) return;
         var cast = HeartbloodCircle.casting(master,now);
         var light = StarAura.display(master,cast);
-        if (light==null && cast.sign==null) return;
+        long left=master.data().getLong("tempest_until")-now;
+        boolean strike=left>0 && left<=CairnMotion.FLASH_TICKS
+                && !Minecraft.getInstance().options.hideLightningFlash().get();
+        if (light==null && cast.sign==null && !strike) return;
         double t = (Math.floorMod(now,240)+partial)/20.;
         if (light!=null && level.canSeeSky(be.getBlockPos().above())) {
             pose.pushPose();
@@ -50,6 +54,14 @@ final class CairnLights {
         var v = buffers.getBuffer(RenderType.lightning());
         pose.pushPose();
         pose.translate(.5,1,.5);
+        if (strike) {
+            CairnMotion.strike(CairnMotion.FLASH_TICKS-left+partial,
+                    new Sparks(v,pose.last().pose(),right,up,0x91B5FF));
+            if (light==null && cast.sign==null) {
+                pose.popPose();
+                return;
+            }
+        }
         int tint=cast.sign!=null ? cast.sign.color : light.main().color;
         int arc=0x7f7f7f+((tint & 0xfefefe)>>1);
         StarMotion.crackle(t,cast.sign==null,new Sparks(v,pose.last().pose(),right,up,arc));
@@ -78,6 +90,14 @@ final class CairnLights {
         pose.popPose();
     }
 
+    /** Called with the pose centred on the liquid, in world axes. */
+    static void pour(PoseStack pose, MultiBufferSource buffers, float phase) {
+        var rotation=Minecraft.getInstance().gameRenderer.getMainCamera().rotation();
+        var sparks = new Sparks(buffers.getBuffer(RenderType.lightning()),pose.last().pose(),
+                new Vector3f(1,0,0).rotate(rotation),new Vector3f(0,1,0).rotate(rotation),0xFF153C);
+        CairnMotion.drops(phase,sparks);
+    }
+
     private static void beam(PoseStack pose, MultiBufferSource buffers, float partial, long now, int color, float radius) {
         BeaconRenderer.renderBeaconBeam(pose,buffers,BeaconRenderer.BEAM_LOCATION,partial,1,
                 now,1,BeaconRenderer.MAX_RENDER_Y,color,radius,2*radius);
@@ -88,6 +108,8 @@ final class CairnLights {
             implements StarMotion.Lights {
         public void at(double x, double y, double z, double halfSize) {
             if (halfSize<.002) return;
+            // A soft shoulder around each core keeps the seal luminous without a shader pack.
+            square((float)x,(float)y,(float)z,(float)halfSize*3.25f,9);
             square((float)x,(float)y,(float)z,(float)halfSize*1.9f,32);
             square((float)x,(float)y,(float)z,(float)halfSize,210);
         }

@@ -22,6 +22,8 @@ import json
 import os
 import zipfile
 
+from resource_entries import entry_id, merge_entries
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MOD = os.path.join(ROOT, "mods/exile-tinkers")
@@ -37,6 +39,7 @@ TAG_DIR = os.path.join(RES, "data", NS, "tags/item")
 JAVA = os.path.join(MOD, "src/main/java/com/cybersicilian/exile_tinkers/artefact/ArtefactTable.java")
 TINKERS_FORMS = {"sword", "dagger", "hand_axe", "broad_axe", "cleaver", "scythe", "sledge_hammer", "longbow",
                  "crossbow"}
+FORM_PREFIX = f"#{NS}:artefacts/"
 SKIP_TAGS = ("exile_commons:commodities/", f"{NS}:artefacts")   # never a trade good; never our own tags
 TAG_ROOTS = [*sorted(glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))),
              *sorted(glob.glob(os.path.join(ROOT, "datapacks/*/data")))]
@@ -124,34 +127,37 @@ def _tag_files():
                 yield f"{parts[1]}:{'/'.join(parts[4:])[:-5]}", json.loads(JAR.read(name)).get("values", [])
 
 
-def form_tags(forms):
+def item_tags():
+    """Share one pass over the pack's item tags between form inheritance and prefab matching."""
+    tags = {}
+    for tag, values in _tag_files():
+        tags.setdefault(tag, set()).update(entry_id(v) for v in values)
+    return tags
+
+
+def form_tags(forms, tags=None):
     """{tag id: sorted forms}: the item tags whose own files list a form's item."""
     items = {form_item(f): f for f in forms}
     out = {}
-    for tag, values in _tag_files():
+    for tag, values in (item_tags() if tags is None else tags).items():
         if tag.startswith(SKIP_TAGS):
             continue
-        for v in values:
-            vid = v if isinstance(v, str) else v.get("id", "")
-            if vid in items:
-                out.setdefault(tag, set()).add(items[vid])
-    return {t: sorted(fs) for t, fs in sorted(out.items())}
+        inherited = sorted(items[vid] for vid in values if vid in items)
+        # A tag losing its last form still needs its obsolete refs removed. Only a complete
+        # input (including Neo Tinkers) can prove a form absent.
+        if inherited or (JAR is not None and any(v.startswith(FORM_PREFIX) for v in values)
+                         and os.path.isfile(tag_path(tag))):
+            out[tag] = inherited
+    return dict(sorted(out.items()))
 
 
 def ref(form):
-    return {"id": f"#{NS}:artefacts/{form}", "required": False}
-
-
-def _is_ours(v):
-    vid = v if isinstance(v, str) else v.get("id", "")
-    return vid.startswith(f"#{NS}:artefacts/")
+    return {"id": FORM_PREFIX + form, "required": False}
 
 
 def merged_tag(path, forms):
-    """A shared tag file with our refs replaced by `forms`' refs; its other entries kept in place."""
-    tag = _read(path) or {"values": []}
-    tag["values"] = [v for v in tag.get("values", []) if not _is_ours(v)] + [ref(f) for f in forms]
-    return dump(tag)
+    """Reconcile just the optional form references. Other projects also contribute to these tags."""
+    return merge_entries(path, "values", FORM_PREFIX, [ref(f) for f in forms])
 
 
 def tag_path(tag):
@@ -198,7 +204,7 @@ def sprite_model(aid):
     return {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/artefact/{aid}"}}
 
 
-def files(es, born=None):
+def files(es, born=None, tags=None):
     """Every file this writes, as {path: text}, and errors for forms it can't copy. `born` is {id: (modifier, ...)}."""
     out, errs = {}, []
     born = born or {}
@@ -224,7 +230,7 @@ def files(es, born=None):
             {"values": [f"{NS}:{e['id']}" for e in es if e["form"] == form]   # take every tag the form's Artefacts do
                        + [{"id": f"#{NS}:spoils/{form}", "required": False}]})
     out[os.path.join(TAG_DIR, "artefacts.json")] = dump({"values": [f"#{NS}:artefacts/{f}" for f in forms]})
-    for tag, fs in form_tags(forms).items():
+    for tag, fs in form_tags(forms, tags).items():
         out[tag_path(tag)] = merged_tag(tag_path(tag), fs)
     out[JAVA] = java(es)
     return out, errs

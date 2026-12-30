@@ -1,6 +1,6 @@
 {
   "values": [
-    "minecraft:paper",
+    "#exile_core:writing_surfaces",
     { "id": "exile_wilderness:atlas", "required": false }
   ]
 }

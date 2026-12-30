@@ -64,7 +64,7 @@
           "text": "see a horse's speed, jump and temper before taming it",
           "level": 15,
           "needs": "a horse",
-          "how": "Look at a horse to see its speed, jump and temper before taming it."
+          "how": "Crouch and use an empty hand on a horse to see its speed, jump strength and temper."
         },
         {
           "id": "string",
@@ -72,7 +72,7 @@
           "text": "lead three mounts in a line",
           "level": 25,
           "needs": "three mounts and leads",
-          "how": "Lead three mounts in a line."
+          "how": "Crouch and use leads on your first tame horse. Each link takes one lead and the next horse must be within six blocks."
         },
         {
           "id": "gallop",
@@ -96,7 +96,7 @@
           "text": "your mount is downed instead of killed while you ride it, and limps home",
           "level": 90,
           "needs": "a mount",
-          "how": "Works by itself: your mount is downed instead of killed while you ride it, and limps home."
+          "how": "Once a day per mount, a lethal blow throws you. Your mount limps towards your bed or its home ground."
         }
       ]
     }

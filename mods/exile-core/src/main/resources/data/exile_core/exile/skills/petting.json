@@ -71,7 +71,7 @@
           "text": "a pet you pet often learns sit, fetch or heel",
           "level": 25,
           "needs": "a pet",
-          "how": "Pet a pet often and it learns sit, fetch or heel."
+          "how": "Crouch and pet your own animal with an empty hand. Every three pats teaches a new command, up to sit, heel and fetch."
         },
         {
           "id": "pack_leader",
@@ -95,7 +95,7 @@
           "text": "hear one line of what an animal is thinking; sometimes useful, usually about food",
           "level": 90,
           "needs": "an animal",
-          "how": "Interact with an animal to hear a line of what it thinks."
+          "how": "Use an empty hand on an animal while standing to hear a thought."
         }
       ]
     }

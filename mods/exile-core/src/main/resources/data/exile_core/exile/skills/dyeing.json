@@ -44,58 +44,58 @@
         {
           "id": "swatch",
           "name": "Swatch",
-          "text": "dab dye on a scrap to see the colour before you commit",
+          "text": "preview a dye blend and test it against the local terrain before spending dye",
           "level": 5,
-          "needs": "dye and off-hand paper",
-          "how": "Alt + Use · Preview a swatch without spending dye."
+          "needs": "a dye and off-hand paper or dyeable gear",
+          "how": "Alt + Use · Preview the dye on paper or its blend with the gear’s colour. Check whether the shade suits local camouflage."
         },
         {
           "id": "tie_dye",
           "name": "Tie-Dye",
-          "text": "knot cloth before you dip it for a pattern nobody else has",
+          "text": "blend dyes on your gear to make a repeatable camouflage shade",
           "level": 10,
-          "needs": "leather armour and off-hand dye",
-          "how": "Alt + Use · Knot and dye a unique shade."
+          "needs": "dyeable gear and off-hand dye",
+          "how": "Alt + Use · Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts."
         },
         {
           "id": "wash_out",
           "name": "Wash Out",
-          "text": "wash anything dyed back to its base colour in a cauldron",
+          "text": "wash a coloured block or bed stack back to its base colour",
           "level": 15,
-          "needs": "a cauldron",
-          "how": "Use a dyed block or bed on a water cauldron: the stack washes back to its base colour for one level of water."
+          "needs": "coloured wool, carpet, beds, concrete, glass, terracotta or candles and a water cauldron",
+          "how": "Stand upright and use the stack on a water cauldron. One water level washes the whole stack, preserving its name and markings."
         },
         {
           "id": "dip",
           "name": "Dip",
           "text": "dye a whole stack at once",
           "level": 25,
-          "needs": "a water cauldron and dye",
-          "how": "Hold a stack to dye and a dye in your off hand, and sneak-use a water cauldron: the whole stack takes the colour, one dye for every eight."
+          "needs": "a dyeable stack, dye and a water cauldron",
+          "how": "Crouch and use the stack on a water cauldron with dye off hand. Spend one level of water and one dye per eight items, rounded up."
         },
         {
           "id": "banner_mark",
           "name": "Banner Mark",
-          "text": "a banner you design flies as your group's mark, and allies see it on their maps",
+          "text": "share a rally point on the maps your group carries",
           "level": 40,
-          "needs": "a banner",
-          "how": "Design a banner; it flies as your group's mark and allies see it on their maps."
+          "needs": "a banner and maps covering its position",
+          "how": "Place a banner or crouch-use it again. Its colour and name appear on carried maps covering the spot, including those of online party and household members."
         },
         {
           "id": "camouflage",
           "name": "Camouflage",
-          "text": "cloth dyed to a biome's colours hides you a little there",
+          "text": "local colours hide you from distant enemies",
           "level": 65,
-          "needs": "cloth dyed to the biome",
-          "how": "Wear cloth dyed to a biome's colours to be hidden a little there."
+          "needs": "armour dyed to suit the terrain",
+          "how": "Wear two pieces that match the terrain, or crouch in one. Ordinary foes beyond ten blocks cannot pick you as a new target. Try pale blues in the cold, earth tones in heat and greens in between."
         },
         {
           "id": "colourfast",
           "name": "Colourfast",
-          "text": "gear you dye keeps its colour through every repair and reforge",
+          "text": "switch between two dyed faces of a garment as the terrain changes",
           "level": 90,
-          "needs": "dyed gear",
-          "how": "Works by itself: gear you dye keeps its colour through every repair and reforge."
+          "needs": "gear dyed twice with Tie Dye and an empty off hand",
+          "how": "Alt + Use · Turn the garment inside out to switch between the last two shades without spending dye. The active shade survives repairs."
         }
       ]
     }

@@ -177,7 +177,8 @@ public final class BodyTemperature {
         BlockPos at = p.blockPosition();
         long now = level.getGameTime();
         boolean fire = fireNear(level, at);
-        if (p.isInWaterRainOrBubble() && (p.isInWaterOrBubble() || !com.cybersicilian.exile_core.skills.FieldCraft.waxed(p))) s.wet = WET_STEPS;
+        if (p.isInWaterRainOrBubble() && (p.isInWaterOrBubble() || !com.cybersicilian.exile_core.skills.FieldCraft.waxed(p)
+                && !com.cybersicilian.exile_core.skills.CampSkills.drained(p))) s.wet = WET_STEPS;
         else if (s.wet > 0) s.wet = Math.max(0, s.wet - com.cybersicilian.exile_core.homecraft.Homecraft.drying(level, at, fire));
         double air = RoomClimates.nearby(level, at, level.canSeeSky(at)).tempC();
         if (air < com.cybersicilian.exile.rules.RoomClimate.GROUND_C && snowShelter(p, at))
@@ -197,7 +198,8 @@ public final class BodyTemperature {
         VanityItems vanity = p.getData(Vanity.ITEMS.get());
         for (VanityItems.Place place : VanityItems.Place.values()) {
             Item worn = vanity.get(place).getItem();
-            if (worn instanceof ClothesItem || worn instanceof CloakItem) n++;
+            if ((worn instanceof ClothesItem || worn instanceof CloakItem)
+                    && com.cybersicilian.exile_core.skills.TextileWork.fits(p,vanity.get(place))) n++;
         }
         for (ToIntFunction<ServerPlayer> source : LAYER_SOURCES) n += source.applyAsInt(p);
         return n;

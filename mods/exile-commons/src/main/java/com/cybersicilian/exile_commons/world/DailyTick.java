@@ -79,6 +79,7 @@ public final class DailyTick {
                 // the town's prices follow its ring (Q6, 2026-12-16); not saved, so it is set again each second
                 town.settlement.market.setRingFactor(com.cybersicilian.exile_commons.economy.RingPrices.factor(
                         com.cybersicilian.exile_core.api.ExileServices.ring(l, town.center)));
+                if (server.getTickCount() % 100 == 0 && CampSettlement.welcome(l, town)) data.setDirty();
                 spawnPending(l, data, town);
                 if (server.getTickCount() % TownRooms.EVERY_TICKS == 0) {
                     TownRooms.refresh(l, town);
@@ -97,20 +98,20 @@ public final class DailyTick {
             data.setLastDay(day);
             return;
         }
-        long days = Math.min(MAX_CATCH_UP_DAYS, day - data.lastDay());
-        if (days <= 0) {
+        if (day <= data.lastDay()) {
             if (day == data.lastDay() && CountingHouse.dawn(server, data, day)) {
                 EconomyExport.refresh(server, data, day);
             }
             return;
         }
-        for (long i = 0; i < days; i++) {
-            runDay(server, data, data.lastDay() + i + 1);
-        }
-        data.setLastDay(day);
+        DawnSchedule.advance(data.lastDay(),day,MAX_CATCH_UP_DAYS,EconomyLink::financeBusy,closing -> {
+            runDay(server,data,closing);
+            data.setLastDay(closing);
+        });
     }
 
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
+        Map<UUID,Map<String,Double>> crops = new java.util.HashMap<>();
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> {
@@ -121,9 +122,15 @@ public final class DailyTick {
             });
             com.cybersicilian.exile_commons.economy.Tier was = town.settlement.tier;
             var materials = town.shelves.beforeWork(town.settlement.market.stockView(), goods.workshops()::uses);
+            town.settlement.rebuilding.freeRepair = TownRooms.builder(server,town,
+                    com.cybersicilian.exile_core.skills.ConstructionCraftPerks.BREACH_MENDER);
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
-                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
+                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)),
+                    () -> world.isPresent() && SiegeStores.feed(world.get(),town));
             town.shelves.afterWork(materials, town.settlement.market.stockView());
+            if (!Settlement.SIMULATED.test(town.settlement)) {
+                crops.put(town.settlement.id, report.produced());
+            }
             world.ifPresent(l -> {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));
@@ -152,10 +159,10 @@ public final class DailyTick {
             TownHaggle.dawn(town);   // offences whose days are up are forgiven (#2280)
             ensureTownClaim(server, data, town, day);
         }
-        data.stepLinks(server);
+        data.stepLinks(server,day);
         RoadWorks.tend(server, data);
         upkeep(server, data);
-        CountingHouse.dawn(server, data, day);
+        CountingHouse.dawn(server, data, day, crops, TownLinks.lastHaul());
         economyDay(server, data, day);
         com.cybersicilian.exile_commons.economy.PriceBook.post(server, data);   // the market boards' prices for today (#2123)
         data.setDirty();
@@ -221,6 +228,12 @@ public final class DailyTick {
             if (person.post != null && !level.hasChunkAt(at)) continue;
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
+            if (town.settlement.crew.arrivals().contains(person.id)) {
+                // Do not spawn a new resident inside the Charter or a roof over it.
+                BlockPos landing = CampInvitations.landing(level, town.center);
+                if (landing == null) continue;
+                at = landing;
+            }
             entity.setVillage(town.village);
             if (person.specialist != null) {
                 ResourceLocation id = ResourceLocation.tryParse(person.specialist);
@@ -238,6 +251,7 @@ public final class DailyTick {
             entity.setUUID(person.id);
             entity.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
             if (level.addFreshEntity(entity)) {
+                if (person.bed != null) entity.setBed(BlockPos.of(person.bed));
                 person.spawnPending = false;
                 data.setDirty();
             }
@@ -245,7 +259,7 @@ public final class DailyTick {
     }
 
     /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins), and grow up. */
-    private static void dress(ServerLevel level, SettlementData.Town town) {
+    static void dress(ServerLevel level, SettlementData.Town town) {
         for (Townsperson person : town.settlement.people) {
             if (person.isSpecialist()) continue;
             if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
@@ -272,7 +286,9 @@ public final class DailyTick {
             if (other != null && from.settlement.features.contains("train_station")
                     && data.town(other).map(t -> t.settlement.features.contains("train_station")).orElse(false)) rail.add(other);
         }
-        Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
+        Migration.destination(place(from), places, rail, Migration.ties, p -> CountingHouse.local()
+                ? from.finance.recruitment.preference(id, p.id(), level.getDayTime() / 24_000L) : 0)
+                .flatMap(p -> data.town(p.id()))
                 .ifPresent(to -> {
                     from.settlement.person(id).ifPresent(p -> {
                         TownTongues.ensurePerson(level, from, p);
@@ -299,6 +315,7 @@ public final class DailyTick {
             Optional<Townsperson> removed = town.settlement.remove(entity.getUUID());
             if (removed.isPresent()) {
                 Townsperson person = removed.get();
+                town.settlement.counterClosed.accept(person);
                 if (person.specialist != null) town.specialistReturnDay.put(person.specialist, town.settlement.day + 3);
                 if (town.contains(level, entity.blockPosition())) town.settlement.mourn();   // a death in town (#2937)
                 data.setDirty();

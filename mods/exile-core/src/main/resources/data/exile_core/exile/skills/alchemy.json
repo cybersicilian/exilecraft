@@ -87,16 +87,16 @@
           "name": "Steady Paddle",
           "text": "stirring moves the marker in finer steps",
           "level": 15,
-          "needs": "a cauldron",
-          "how": "Stir at the cauldron; the marker moves in finer steps."
+          "needs": "a paddle and a cauldron",
+          "how": "Use the paddle on a cauldron to approach a node in smaller steps."
         },
         {
           "id": "counter_stir",
           "name": "Counter-stir",
           "text": "stir an ingredient's path backwards",
           "level": 25,
-          "needs": "a cauldron",
-          "how": "Stir an ingredient's path backwards at the cauldron."
+          "needs": "a paddle and a cauldron",
+          "how": "Crouch and use the paddle to reverse the path of the ingredient in the pot."
         },
         {
           "id": "salt_sense",
@@ -147,10 +147,10 @@
         {
           "id": "mother_liquor",
           "name": "Mother Liquor",
-          "text": "keep a brew's dregs to start the next batch of the same brew",
+          "text": "save dregs from a hand-steered brew to replace its first ingredient on the next batch",
           "level": 15,
-          "needs": "a cauldron",
-          "how": "Keep a brew's dregs at the cauldron to start the next batch of the same brew."
+          "needs": "a glass bottle and a finished brew",
+          "how": "Before bottling, crouch and use a glass bottle on a hand-steered brew. Use the dregs on a fresh, heated pot with the same base. Supply the remaining ingredients and salts."
         },
         {
           "id": "compound_lore",
@@ -163,26 +163,26 @@
         {
           "id": "cask_ageing",
           "name": "Cask Ageing",
-          "text": "age a draught in a cask; it gains a minor side effect you choose",
+          "text": "age a draught or flask for longer effects and a choice of warmth, steadiness or briskness",
           "level": 40,
-          "needs": "a cask and a draught",
-          "how": "Age a draught in a cask to add a minor side effect you choose."
+          "needs": "a draught or flask and a wooden barrel",
+          "how": "Use the brew on a wooden barrel, cask or keg. Use it again to cycle the extra effect. Only the first ageing extends the duration."
         },
         {
           "id": "essences",
           "name": "Essences",
           "text": "distil one ingredient into an essence that moves the marker without side drift",
           "level": 65,
-          "needs": "an ingredient and a still",
-          "how": "Distil one ingredient into an essence for the cauldron."
+          "needs": "a glass bottle and a non-food brewing ingredient",
+          "how": "In your pack, right-click a non-food ingredient with a glass bottle. Use the essence in a cauldron for a straight path."
         },
         {
           "id": "grand_alchemist",
           "name": "Grand Alchemist",
-          "text": "drink two flask effects at once",
+          "text": "crouch to drink from both flasks in a single action",
           "level": 90,
-          "needs": "two flasks",
-          "how": "Drink two flask effects at once."
+          "needs": "two charged flasks",
+          "how": "Hold a charged flask in each hand. Stay crouched as you finish drinking to spend one charge from each. Stand to drink just one."
         }
       ]
     },
@@ -244,7 +244,7 @@
           "text": "one more finishing slot",
           "level": 90,
           "needs": "an alchemy bench",
-          "how": "Works by itself: the alchemy bench gives you one more finishing slot."
+          "how": "Use the alchemy bench to add a fourth finish to a brew with three compatible finishes."
         }
       ]
     }

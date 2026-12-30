@@ -148,14 +148,32 @@ public final class CharacterVerbs {
         WrittenFeatVerbs.init();   // feats written for the pool, brought into play (#3461)
         CreatureFeatVerbs.init();  // pool feats of creatures and finding: Purr, Pig Caller, Bleat, Bee Beard, Mason's Ear, ... (#3461)
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer p) BackgroundPick.grantBoon(p);
+            if (e.getEntity() instanceof ServerPlayer p) {
+                BackgroundPick.grantBoon(p);
+                FlawEvents.restore(p);
+            }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
-            STOOD.remove(e.getEntity().getUUID());
-            STILL.remove(e.getEntity().getUUID());
-            SCENTING.remove(e.getEntity().getUUID());
+            if (e.getEntity() instanceof ServerPlayer p) clearTransient(p);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) FlawEvents.restore(p);
         });
         StrikeVerbs.init(modBus);
+    }
+
+    /** Local observations belong to the outgoing body, not the account that will wake next. */
+    static void clearTransient(ServerPlayer p) {
+        UUID account = p.getUUID();
+        STOOD.remove(account);
+        STILL.remove(account);
+        SCENTING.remove(account);
+        OddVerbs.forget(account);
+        PeopleVerbs.forget(account);
+        CreatureFeatVerbs.forget(account);
+        WrittenFeatVerbs.forget(account);
+        FlawVerbs.forget(p);
+        FlawEvents.forget(p);
     }
 
     static void tick(ServerPlayer p) {
@@ -176,7 +194,8 @@ public final class CharacterVerbs {
         if (has(p, BLOOD_FIRE) && p.tickCount % 40 == 0) bloodFire(p);
         if (has(p, TURNING_BLOOD)) turn(p);
         if (has(p, KNITTING) && p.tickCount % KNIT_TICKS == 0 && p.isAlive() && fed(p)) BodyVerbs.pulse(p, false);
-        ExileXp.of(p).calories().setBurn(has(p, EATS_FOR_TWO) ? BURNS : 1);
+        ExileXp.of(p).calories().setBurn((has(p, EATS_FOR_TWO) ? BURNS : 1)
+                * com.cybersicilian.exile_core.skills.Overachiever.appetite(p));
         outline(p);
         PeopleVerbs.tick(p);
         BoonVerbs.tick(p);

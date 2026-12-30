@@ -225,6 +225,16 @@ public final class Progress {
         return offer();
     }
 
+    /** A legacy is its own one-card draft. Neither spend an earned pick nor overwrite an open offer. */
+    public boolean inherit(Perks.Node node) {
+        if (!node.capstone() || node.isRoot() || !offer.isEmpty() || perks.contains(node.id())) return false;
+        String key = new Draft.Card(Draft.Kind.PERK,node.id()).key();
+        draftCredit++;
+        offer.add(key);
+        seen.add(key);
+        return true;
+    }
+
     /** Keeps {@link Draft#PICKS} cards of the offer on the table: a perk or feat is taken. */
     public Draft.ChooseResult choose(List<String> keys) {
         if (draftsPending() <= 0) return Draft.ChooseResult.NOTHING_PENDING;

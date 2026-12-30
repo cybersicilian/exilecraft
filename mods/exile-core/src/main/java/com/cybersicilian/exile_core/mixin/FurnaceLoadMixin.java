@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.Toxins;
 import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.FurnaceFlavor;
+import com.cybersicilian.exile_core.food.DishIngredients;
+import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.GrownWhere;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -39,11 +41,12 @@ abstract class FurnaceLoadMixin {
     private static int exile$outBefore;
     @Unique
     private static boolean exile$inFlavoured;
+    @Unique private static net.minecraft.world.item.Item exile$ingredient;
 
     @WrapOperation(method = {"canBurn", "burn"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
     private static boolean exile$sameButLoad(ItemStack a, ItemStack b, Operation<Boolean> same) {
-        return same.call(GrownWhere.unloaded(a), GrownWhere.unloaded(b));   // both loads (#2797, #2811)
+        return same.call(DishIngredients.withoutRecipe(GrownWhere.unloaded(a)), DishIngredients.withoutRecipe(GrownWhere.unloaded(b)));   // both loads (#2797, #2811)
     }
 
     @Inject(method = "burn", at = @At("HEAD"))
@@ -52,6 +55,7 @@ abstract class FurnaceLoadMixin {
         exile$inLoad = LandContamination.load(inv.get(0));
         exile$inTaint = GrownWhere.load(inv.get(0));
         exile$outBefore = inv.get(2).getCount();
+        exile$ingredient = inv.get(0).getItem();
         exile$inFlavoured = Cooking.flavoured(inv.get(0));
     }
 
@@ -63,6 +67,9 @@ abstract class FurnaceLoadMixin {
         int made = out.getCount() - exile$outBefore;
         LandContamination.carryBatch(out, exile$inLoad, made);
         GrownWhere.carryBatch(out, exile$inTaint, made);   // one input item's toxin load, pooled (#2811)
+        var food = FoodStacks.food(out);
+        if (made>0 && food!=null && food.tier().isDish())
+            DishIngredients.pool(out,DishIngredients.collect(java.util.List.of(new ItemStack(exile$ingredient))));
         FurnaceFlavor.smelted(furnace, exile$inFlavoured, made, exile$outBefore == 0);   // its flavor, tallied (#3032)
     }
 }

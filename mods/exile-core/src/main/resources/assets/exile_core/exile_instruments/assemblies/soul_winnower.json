@@ -1,0 +1,20 @@
+{
+  "windows": {"tabs": ["work", "input", "craft", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:soul_winnower"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "sediment", "box": [28, 89, 104, 10], "when": "output"},
+    {"art": "sieve", "box": [23, 35, 112, 42], "motion": "shake", "x": 4, "angle": 4, "pin": [0.93, 0.69]},
+    {"art": "fan", "box": [55, 4, 49, 49], "motion": "turn", "angle": 360},
+    {"art": "fleck", "box": [43, 66, 74, 27], "motion": "fall"}
+  ]
+}

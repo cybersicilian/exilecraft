@@ -12,10 +12,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.StringUtil;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * The roster's Districts tab (docs/plans/districts.md § 4, #2463): one row per district with its tint, name, kind,
@@ -26,7 +24,6 @@ import org.lwjgl.glfw.GLFW;
 final class DistrictTable {
     private static final int ROW = 11, HEADER = 12;
     private static final int TEXT = 0xFFE8E8E8, DIM = 0xFFA0A0A0, LACK = 0xFFFFB070, HEAD = 0xFFFFD27F, HEAD_BG = 0xD0202830;
-    private static final int NAME_MAX = 32;
 
     private enum Column {
         NAME("name", 96), KIND("kind", 56), SIZE("size", 34), PEG("peg", 50), HANDS("hands", 36), TOOL("tool", 46), YIELD("yield", 38),
@@ -44,9 +41,7 @@ final class DistrictTable {
     static final int WIDTH = width();
 
     private int scroll;
-    /** The district being renamed (-1 for none) and the name typed so far. */
-    private int renaming = -1;
-    private final StringBuilder draft = new StringBuilder();
+    private final ZoneLabel editor = new ZoneLabel();
 
     private static int pegX() {
         return Column.NAME.width + Column.KIND.width + Column.SIZE.width;
@@ -84,9 +79,9 @@ final class DistrictTable {
     private void row(GuiGraphics g, Font font, DistrictTray.Shown d, int x, int y, int mouseX, int mouseY) {
         DistrictStatus.Status s = d.view().status();
         int cx = x;
-        g.fill(cx, y + 2, cx + 6, y + 8, 0xFF000000 | d.kind().rgb);
-        String name = d.view().id() == renaming ? draft + "_" : d.view().name();
-        g.drawString(font, font.plainSubstrByWidth(name, Column.NAME.width - 14), cx + 9, y + 2, d.view().id() == renaming ? HEAD : TEXT);
+        ZoneLayer.seal(g, d.mark(), cx + 3, y + 5);
+        String name = editor.name(d);
+        g.drawString(font, font.plainSubstrByWidth(name, Column.NAME.width - 14), cx + 9, y + 2, editor.editing(d) ? HEAD : TEXT);
         cx += Column.NAME.width;
         g.drawString(font, font.plainSubstrByWidth(Component.translatable(DistrictTray.kindKey(d.kind())).getString(), Column.KIND.width - 4), cx, y + 2, DIM);
         cx += Column.KIND.width;
@@ -138,7 +133,7 @@ final class DistrictTable {
     }
 
     /** Steps a row's peg through its kind's options: forward on a left click, back on a right. */
-    private static void stepPeg(DistrictTray.Shown d, int step) {
+    static void stepPeg(DistrictTray.Shown d, int step) {
         List<String> options = DistrictPegs.options(d.kind());
         if (options.size() < 2 || Minecraft.getInstance().getConnection() == null) return;
         int at = Math.max(0, options.indexOf(d.view().peg()));
@@ -146,7 +141,7 @@ final class DistrictTable {
     }
 
     /** "No axe, dry: 12 cells", worded from the lack keys. */
-    private static String lacks(DistrictStatus.Status s) {
+    static String lacks(DistrictStatus.Status s) {
         List<String> words = new ArrayList<>();
         for (String l : s.lacks()) {
             int colon = l.indexOf(':');
@@ -164,10 +159,7 @@ final class DistrictTable {
         if (index < 0 || index >= book.size() || index >= scroll + rows) return false;
         DistrictTray.Shown d = book.get(index);
         if (mx < x + Column.NAME.width) {
-            if (renaming != -1) finish(true);
-            renaming = d.view().id();
-            draft.setLength(0);
-            draft.append(d.view().name());
+            editor.start(d);
         } else if (mx >= x + pegX() && mx < x + pegX() + Column.PEG.width) {
             stepPeg(d, button == 1 ? -1 : 1);
         } else {
@@ -176,38 +168,9 @@ final class DistrictTable {
         return true;
     }
 
-    boolean typing() {
-        return renaming != -1;
-    }
-
-    boolean key(int key) {
-        if (renaming == -1) return false;
-        switch (key) {
-            case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> finish(true);
-            case GLFW.GLFW_KEY_ESCAPE -> finish(false);
-            case GLFW.GLFW_KEY_BACKSPACE -> {
-                if (!draft.isEmpty()) draft.setLength(draft.length() - 1);
-            }
-            default -> {
-            }
-        }
-        return true;
-    }
-
-    boolean typed(char c) {
-        if (renaming == -1) return false;
-        if (StringUtil.isAllowedChatCharacter(c) && draft.length() < NAME_MAX) draft.append(c);
-        return true;
-    }
-
-    private void finish(boolean keep) {
-        String name = draft.toString().strip();
-        if (keep && !name.isEmpty() && Minecraft.getInstance().getConnection() != null) {
-            PacketDistributor.sendToServer(new DistrictNetwork.Rename(renaming, name));
-        }
-        renaming = -1;
-        draft.setLength(0);
-    }
+    boolean typing() { return editor.typing(); }
+    boolean key(int key) { return editor.key(key); }
+    boolean typed(char c) { return editor.typed(c); }
 
     void scroll(double amount) {
         scroll = Math.max(0, scroll - (int) Math.signum(amount));

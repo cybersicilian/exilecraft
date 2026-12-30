@@ -19,7 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools", "advancements"))
 from ledger_rows import merge  # noqa: E402
-from artefact_items import form_definition  # noqa: E402
+from artefact_items import form_definition, item_tags  # noqa: E402
+from check_duplicate_recipes import Tags, ingredient, match_multiset, overlaps  # noqa: E402
+from resource_entries import merge_entries  # noqa: E402
 
 RES = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources")
 PLANS = os.path.join(RES, "data/exile_tinkers/exile_tinkers/prefab_plans")
@@ -58,9 +60,32 @@ def item(ns, e):
     return f"{ns}:{e['id']}"
 
 
+def choices(slot):
+    """Each fitting slot takes one item. A list is a choice within that slot."""
+    return slot if isinstance(slot, list) else [slot]
+
+
+def fitting(slot):
+    options = [{"item": i} for i in choices(slot)]
+    return options if isinstance(slot, list) else options[0]
+
+
+def fitting_text(src, e):
+    names = src.get("fitting_names", {})
+
+    def label(ident):
+        return names.get(ident, ident.split(":", 1)[-1].replace("_", " "))
+
+    slots = src["fittings"][e["id"]]
+    labels = [" or ".join(map(label, choices(slot))) for slot in slots]
+    if len(labels) > 1 and len(choices(slots[-1])) > 1:
+        return ", ".join(labels[:-1]) + " and either " + labels[-1]
+    return ", ".join(labels)
+
+
 def plan(src, e):
     return {"output": item(src["namespace"], e), "act": e["act"], "skill": SKILL.get(e["archetype"], "smithing"),
-            "parts": parts(e["form"]), "fittings": [{"item": i} for i in src["fittings"][e["id"]]]}
+            "parts": parts(e["form"]), "fittings": [fitting(slot) for slot in src["fittings"][e["id"]]]}
 
 
 def tier(act):
@@ -100,11 +125,8 @@ def dump(obj):
 
 
 def glm_text(names):
-    """The shared modifier list: every entry not ours kept in order, ours (`<ns>:artefacts/...`) after them."""
-    with open(GLM) as f:
-        glm = json.load(f)
-    keep = [e for e in glm.get("entries", []) if not e.startswith("exile_tinkers:artefacts/")]
-    return dump({"replace": glm.get("replace", False), "entries": keep + list(names)})
+    """Keep the Artefact rolls in place among the other global loot modifiers."""
+    return merge_entries(GLM, "entries", "exile_tinkers:artefacts/", names, ordered=True)
 
 
 def files(src, es):
@@ -138,11 +160,15 @@ def owned_stray(written):
 
 def gate(src, e, price):
     if e["source"] == "craft":
-        laid = ", ".join(i.split(":", 1)[1].replace("_", " ") for i in src["fittings"][e["id"]])
-        return f"Artefact, once per server: {e['form'].replace('_', ' ')} parts with {laid} on the assembly bench"
+        laid = fitting_text(src, e)
+        gate = f"Artefact, once per server: {e['form'].replace('_', ' ')} parts with {laid}"
+        # Give the choice the whole gate column. The station has its own column in the Ledger.
+        if any(isinstance(slot, list) for slot in src["fittings"][e["id"]]):
+            return gate
+        return gate + " on the assembly bench"
     if e["source"] == "find":
         return f"Artefact, once per server: found from {e['where']}"
-    return f"Artefact, once per server: Rhev's Emporium, {price} copper"
+    return f"Artefact, once per server: Rhev's Emporium, {price} garnet beads"
 
 
 def ledger_rows(src, es, price):
@@ -164,7 +190,40 @@ def ledger_text(src, es, price):
     return raw, text, counts
 
 
-def validate(src, es):
+def check_fittings(aid, slots, act, known):
+    """Every option must exist, and each slot needs at least one option by the plan's act."""
+    errors = []
+    if not isinstance(slots, list) or not 1 <= len(slots) <= 4:
+        return [f"{aid}: give it 1 to 4 fittings"]
+    for slot in slots:
+        ids = choices(slot)
+        if not ids or not all(isinstance(i, str) and i for i in ids) or len(ids) != len(set(ids)):
+            errors.append(f"{aid}: invalid or duplicate fitting choices {slot}")
+            continue
+        available = False
+        for ident in ids:
+            row = known.look("item", ident)
+            if row is None:
+                errors.append(f"{aid}: fitting {ident} is no id the ledger or our mods know")
+            elif row.change in GONE:
+                errors.append(f"{aid}: fitting {ident} is {row.change} in the ledger ({row.where})")
+            elif row.act is None or row.act <= act:
+                available = True
+        if not available:
+            errors.append(f"{aid}: no available fitting for {slot} by Act {act}")
+    return errors
+
+
+def remember_plan(seen, tags, name, spec):
+    """Index matching part multisets. One shared choice in every fitting can shadow another bench plan."""
+    group = seen.setdefault(tuple(sorted(spec["parts"])), [])
+    slots = [ingredient(v, tags) or frozenset() for v in spec.get("fittings", [])]
+    conflict = next((other for other, existing in group if match_multiset(existing, slots, overlaps)), None)
+    group.append((name, slots))
+    return conflict
+
+
+def validate(src, es, tags=None):
     from ids import Ids
     errs = []
     known = Ids.load()
@@ -172,31 +231,20 @@ def validate(src, es):
     crafted = {e["id"]: e for e in es if e["source"] == "craft"}
     for aid in sorted(set(fit) - set(crafted)):
         errs.append(f"fittings for {aid}, which isn't a crafted Artefact")
+    resolved = Tags(item_tags() if tags is None else tags)
     seen = {}
-    for name in sorted(os.listdir(PLANS)):   # the other prefabs: an Artefact's plan must not match one of theirs
+    for name in sorted(os.listdir(PLANS)):
         if name.endswith(".json") and name[:-5] not in crafted:
             with open(os.path.join(PLANS, name)) as f:
-                other = json.load(f)
-            laid = [x.get("item", "#" + x.get("tag", "")) if isinstance(x, dict) else json.dumps(x, sort_keys=True)
-                    for x in other.get("fittings", [])]
-            seen[(tuple(sorted(other["parts"])), tuple(sorted(laid)))] = name[:-5]
+                remember_plan(seen, resolved, name[:-5], json.load(f))
     for aid, e in crafted.items():
-        laid = fit.get(aid)
-        if not laid or not 1 <= len(laid) <= 4:
-            errs.append(f"{aid}: give it 1 to 4 fittings")
+        invalid = check_fittings(aid, fit.get(aid), e["act"], known)
+        if invalid:
+            errs.extend(invalid)
             continue
-        for i in laid:
-            row = known.look("item", i)
-            if row is None:
-                errs.append(f"{aid}: fitting {i} is no id the ledger or our mods know")
-            elif row.change in GONE:
-                errs.append(f"{aid}: fitting {i} is {row.change} in the ledger ({row.where})")
-            elif row.act is not None and row.act > e["act"]:
-                errs.append(f"{aid}: fitting {i} is Act {row.act}, after the Artefact's Act {e['act']}")
-        key = (tuple(sorted(parts(e["form"]))), tuple(sorted(laid)))
-        if key in seen:
-            errs.append(f"{aid}: same parts and fittings as {seen[key]}")
-        seen[key] = aid
+        conflict = remember_plan(seen, resolved, aid, plan(src, e))
+        if conflict:
+            errs.append(f"{aid}: same parts and overlapping fittings as {conflict}")
     for a in src["acts"]:
         if not a.get("tables"):
             errs.append(f"act {a['act']}: no loot tables for its finds")

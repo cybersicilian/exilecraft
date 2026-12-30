@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * so each watched bolt looks one tick ahead before it moves: when its flight would meet a block this tick, the wall is
  * met here, first.
  */
-final class SpellBolts {
+public final class SpellBolts {
     static final TagKey<EntityType<?>> SPELLS = tag("projectiles/spells"), FIRE = tag("projectiles/spells/fire"),
             FROST = tag("projectiles/spells/frost"), WATER = tag("projectiles/spells/water");
     static final String BOUNCED = "exile_bank_shot";
@@ -93,15 +93,26 @@ final class SpellBolts {
         level.playSound(null, hit.getBlockPos(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0F, 1.4F);
     }
 
+    public static void directImpact(ServerPlayer player, Projectile pr, BlockHitResult hit) {
+        if (WATCHED.remove(pr) && ExileSkills.has(player,ChannelingPerks.SPILLOVER))
+            spill(player.serverLevel(),player,pr,hit);
+    }
+
+    private static boolean permitted(ServerLevel level, ServerPlayer p, BlockPos pos) {
+        return p.mayBuild() && level.hasChunkAt(pos) && level.mayInteract(p,pos)
+                && level.getWorldBorder().isWithinBounds(pos)
+                && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p);
+    }
+
     /** Spillover: the bolt's element lands where it strikes. */
     private static void spill(ServerLevel level, ServerPlayer p, Projectile pr, BlockHitResult hit) {
         Direction face = hit.getDirection();
         BlockPos out = hit.getBlockPos().relative(face);
-        if (!level.mayInteract(p, out)) return;
+        if (!permitted(level,p,out)) return;
         if (pr.getType().is(FIRE)) {
             if (BaseFireBlock.canBePlacedAt(level, out, face)) level.setBlockAndUpdate(out, BaseFireBlock.getState(level, out));
         } else if (pr.getType().is(FROST)) {
-            glaze(level, out);
+            glaze(level, p, out);
         } else if (pr.getType().is(WATER)) {
             if (level.getBlockState(out).canBeReplaced() && level.getFluidState(out).isEmpty() && !level.dimensionType().ultraWarm()) {
                 level.setBlockAndUpdate(out, Blocks.WATER.defaultBlockState());
@@ -110,8 +121,9 @@ final class SpellBolts {
     }
 
     /** Frost: still water near the strike glazes over (frosted ice, which thaws as a frost walker's does), fire goes out, snow settles. */
-    private static void glaze(ServerLevel level, BlockPos out) {
+    private static void glaze(ServerLevel level, ServerPlayer p, BlockPos out) {
         for (BlockPos pos : BlockPos.betweenClosed(out.offset(-GLAZE, -GLAZE, -GLAZE), out.offset(GLAZE, GLAZE, GLAZE))) {
+            if (!permitted(level,p,pos)) continue;
             if (level.getBlockState(pos).is(Blocks.WATER) && level.getFluidState(pos).isSourceOfType(Fluids.WATER)) {
                 level.setBlockAndUpdate(pos, Blocks.FROSTED_ICE.defaultBlockState());
                 level.scheduleTick(pos.immutable(), Blocks.FROSTED_ICE, Mth.nextInt(level.getRandom(), 60, 120));

@@ -11,6 +11,7 @@ public final class PotteryClient {
     public static void init(IEventBus modBus) {
         ClayAim.init();
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerEntityRenderer(PotteryRegistry.GUARD.get(), GuardRenderer::new);
             e.registerBlockEntityRenderer(PotteryRegistry.CLAY_FORMING_BE.get(), ctx -> new ClayFormingRenderer());
             e.registerBlockEntityRenderer(PotteryRegistry.PIT_KILN_BE.get(), ctx -> new PotteryRenderers.Kiln());
             e.registerBlockEntityRenderer(PotteryRegistry.CRUCIBLE_BE.get(), ctx -> new PotteryRenderers.Crucible());

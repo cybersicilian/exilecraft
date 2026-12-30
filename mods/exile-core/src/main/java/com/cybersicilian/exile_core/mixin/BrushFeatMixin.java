@@ -13,6 +13,10 @@ public abstract class BrushFeatMixin {
             CallbackInfo ci) {
         if (!((Object) this instanceof Player p))
             return;
+        if (com.cybersicilian.exile_core.skills.OffMap.freeStride(p,state)) {
+            ci.cancel();
+            return;
+        }
         if (state.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW) && Characters.has(p, "snowshoe")) {
             ci.cancel();
             return;

@@ -33,6 +33,12 @@ public final class FeatCalls {
         NeoForge.EVENT_BUS.addListener(FeatCalls::hear);
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         act("smoke_breath", "Blow a smoke ring.", c -> true, c -> {
+            if (!ready(c.p, "smokeScreen", 600)) return false;
+            for (Mob mob : near(c.p, Mob.class, 6))
+                if (mob.getTarget() == c.p && mob.hasLineOfSight(c.p)) {
+                    fx(mob, MobEffects.MOVEMENT_SLOWDOWN, 100);
+                    mob.setTarget(null);
+                }
             pin(c.p, "ringSmoke", BlockPos.containing(c.p.getEyePosition().add(c.p.getLookAngle().scale(2))));
             return c.buff("smokeRing", 1200);
         });
@@ -61,27 +67,17 @@ public final class FeatCalls {
             return true;
         });
         act("bell_voice", "Ring nearby bells.", c -> true, c -> {
-            boolean rang = false;
-            for (BlockPos b : BlockSense.near(c.l, c.p.blockPosition(), 10,
-                    s -> s.getBlock() instanceof BellBlock || name(s).contains("wind_chime")
-                            || name(s).contains("windchime"), 32)) {
-                if (!allowed(c.p, b)) continue;
-                if (c.l.getBlockState(b).getBlock() instanceof BellBlock bell)
-                    rang |= bell.attemptToRing(c.p, c.l, b, c.p.getDirection());
-                else {
-                    c.l.playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1, 1);
-                    c.l.gameEvent(c.p, net.minecraft.world.level.gameevent.GameEvent.BLOCK_ACTIVATE, b);
-                    rang = true;
-                }
-            }
-            return rang;
+            sound(c.p, SoundEvents.RAVAGER_ROAR, 1.4f);
+            return ring(c.p);
         });
         act("glass_voice", "Crack a pane or an empty bottle.",
                 c -> c.h.is(Items.GLASS_BOTTLE) || c.edit() && c.at(".*glass_pane"), c -> {
+                    if (!ready(c.p, "shatter", 300)) return false;
                     if (c.h.is(Items.GLASS_BOTTLE))
                         c.h.shrink(1);
-                    else if (!c.p.gameMode.destroyBlock(c.b))
-                        return false;
+                    else if (!c.p.gameMode.destroyBlock(c.b)) return false;
+                    for (Mob m : near(c.p, Mob.class, 8))
+                        if (m.getTarget() == c.p && m.hasLineOfSight(c.p)) fx(m, MobEffects.WEAKNESS, 160);
                     sound(c.p, SoundEvents.GLASS_BREAK, 1.5f);
                     return true;
                 });
@@ -120,6 +116,31 @@ public final class FeatCalls {
             return c.buff("brave", 1200);
         });
     }
+    /** The pack's animated Nautilus chime uses its registered sound in animateTick.
+     * Decorative chimes without a sound borrow its voice, or a resonant vanilla chime. */
+    static boolean ring(ServerPlayer p) {
+        if (!feat(p, "bell_voice")) return false;
+        var level = p.serverLevel();
+        boolean rang = false;
+        for (BlockPos b : BlockSense.near(level, p.blockPosition(), 10, s -> s.getBlock() instanceof BellBlock
+                || name(s).contains("wind_chime") || name(s).contains("windchime"), 32)) {
+            if (!allowed(p, b)) continue;
+            if (level.getBlockState(b).getBlock() instanceof BellBlock bell) {
+                rang |= bell.attemptToRing(p, level, b, p.getDirection());
+            } else {
+                var sounds = BuiltInRegistries.SOUND_EVENT;
+                var id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(b).getBlock());
+                var tone = sounds.getOptional(id).or(() -> sounds.getOptional(
+                        net.minecraft.resources.ResourceLocation.parse("dustydecorations:nautilus_wind_chime")))
+                        .orElse(SoundEvents.AMETHYST_BLOCK_CHIME);
+                level.playSound(null, b, tone, SoundSource.BLOCKS, .5f, .5f + level.random.nextFloat());
+                level.gameEvent(p, net.minecraft.world.level.gameevent.GameEvent.BLOCK_ACTIVATE, b);
+                rang = true;
+            }
+        }
+        return rang;
+    }
+
     static void hear(PlayLevelSoundEvent.AtEntity e) {
         if (!(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof Animal a) || e.getSound() == null)
             return;

@@ -1,5 +1,13 @@
 # Spellcraft: sentences, cards and wands
 
+## Current Play and Verification
+
+Start with [Spellbuilding](../../tools/wiki/player/guide-spellbuilding.md), [Glyph Recipes](../../tools/wiki/player/guide-glyph-recipes.md) and [Wands, Staves and Decks](../../tools/wiki/player/guide-wand-decks.md). The rendered player wiki adds the ingredient lists, cutting patterns and focus table. [Spellbuilding Checks](spellbuilding-checks.md) maps the live path to its rules, adapters, tests and combined-pack acceptance steps.
+
+The sections below preserve the design history. Some ideas, including sanctums and surges, remain proposals.
+
+## Design Brief
+
 Ian, 2026-11-29: "I want magic to have a spellcrafting vibe to it. Skyrim, Terraria, and DnD are all source material
 for magic." On the first pass: "OK, I want to go *deep* on spells though." Then: "ooh, and bring Noita into the
 system." And on 2026-12-05: "PSI and chromaticraft are further inspirations for the magic system." Psi's spells
@@ -505,13 +513,12 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   hold a tier I glyph one time in four. The town Scribe sells eight a day of the scrolls, glyphs and deck cards its town's act has opened (#549:
   `exile_commons` `profession_wares/scribe.json`, `world/ProfessionWares`; the town's act is the furthest-along player near it).
 - **Circles** (#552): `CircleGate` asks Channeling for casting and Arcana for writing, one circle over allowed
-  (overreach, surges not yet), further refused with a line on the action bar. Iron's spellbook and imbued casts are
+  (overreach, surges not yet), further refused with a cue. Iron's spellbook and imbued casts are
   checked at Iron's pre-cast (scrolls are exempt: anyone can read one); Ars sentences at Ars' cast event; inscribing an
   Iron's spell and copying a sentence at the scribe's table check Arcana. A named spell's circle comes from its Iron's
   rarity at its level (`IronsCards.circle`), a sentence's from its glyph tiers and inflections (`ArsCards.circle`).
 - **The deck runtime** (#552, `spellcraft/deck/`): `DeckRuntime.play` reads the cards on a vessel, lets the rules'
-  `Deck` draw one cast, refuses it when its circle is beyond Channeling, spends found cards' charges, and walks the
-  shot. Cards come through `CardSource` adapters: Ars written parchment is a sentence card (`compat/ars/ArsCards`,
+  `Deck` draw one cast, refuses it when its circle is beyond Channeling, and walks the shot. `CastCards` spends a found scroll's charge only after its first successful play in a draw. A failed carrier cannot start a follow-up (#3843). Cards come through `CardSource` adapters: Ars written parchment is a sentence card (`compat/ars/ArsCards`,
   no charges), an Iron's scroll a named card (`compat/irons/IronsCards`: found, with charges, unless its holder has learned the spell), and Core's
   `exile_core:deck_card` carries the deck card's kind. Twin and Triple go off together; Fan spreads 30 degrees; Divide
   goes off three times at a third of the damage (the damage adapters read `DeckRuntime.strength`); Echo copies.
@@ -520,17 +527,13 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks.  A
   card whose mod casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there for the
   cast and put back after (`deck/StandIn`, #2398), so a cone or a burst set off by a Trigger goes off where it hit. The vessels are Exile
-  Tinkers' **wand** and **staff** (`vessel/Vessels`, #736): a focus crystal, a wand shaft and a wand binding from the
-  Part Builder, whose materials carry three stat types (`vessel/VesselStats`) written by
-  `mods/exile-tinkers/tools/vessel_stats.py`. A shaft takes any handle material (cast delay from its melee speed,
-  spread from its mining speed), a binding any binding material (recharge and burn by tier: tier 1 recharges in
-  1.75 s at full Resonance, tier 4 in 1 s at 70%), and a crystal is Starglass (Act 1: three cards, lightning and
-  evocation) or Shardglass (Act 2: four cards, ice, nature and holy), made from `c:gems/starglass` and
-  `c:gems/shardglass`, which hold glass and tinted glass until the real gems land (#1528). A staff holds twice the
+  Tinkers' **wand** and **staff** (`vessel/Vessels`, #736): a knapped focus crystal, a carved wand shaft and a trimmed string binding,
+  fitted on a crafting stump. The three material stats (`vessel/VesselStats`) come from
+  `mods/exile-tinkers/tools/vessel_stats.py`. A shaft controls cast delay and spread. A binding controls recharge
+  and Resonance cost. A focus controls capacity, draw and schools. Untuned Starglass holds three cards and accepts
+  Lightning and Evocation. Untuned Shardglass holds four and accepts Ice, Nature and Holy. A staff holds twice the
   cards and casts half again as slowly. Shots fly off true by the shaft's spread; burn scales each card's cost (Ars
-  through its cost event, Iron's by refunding the difference after the cast). Cards are laid on a Tinkers vessel in
-  the inventory only within four blocks of an Arcana bench. `exile_core:test_wand` (six slots, draw one, 8-tick
-  delay, 20-tick recharge) stays for the GameTests: no recipe, no creative tab, hidden. Deck cards have no survival source
-  yet (#737). GameTests: `aCircleFiveCastIsRefusedAtChannelingOne`, `aTwinWandCastsBothCards`,
+  through its cost event, Iron's by refunding the difference after the cast). Lay cards directly on the Arcana Bench or in the inventory within four blocks of it. `exile_core:test_wand` (six slots, draw one, 8-tick
+  delay, 20-tick recharge) stays for the GameTests: no recipe, no creative tab, hidden. Find deck cards at a town Scribe, in libraries and in boss loot (#737). GameTests: `aCircleFiveCastIsRefusedAtChannelingOne`, `aTwinWandCastsBothCards`,
   `aTimerCardGoesOffABeatLater`, `aHalfBurnHalvesACardsResonance` (Iron's), Exile Tinkers'
   `aWandCastsWithItsPartsStats`, and with `-PwithMagic` `arsCirclesAndATwinWand`.

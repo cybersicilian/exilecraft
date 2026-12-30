@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 17:25 MST, by codex-mcp-client: #3709 model-key replay deferred 811,675 keys. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 15:42 MST, by codex-mcp-client: Spellbuilding #3844 now identifies all 16 filters in the player reference and shows which step Amplify changes. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,87 +64,69 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · Fourteen recipe families and Joinery share fitted recipes and finite shop stock. Run `python3 -B tools/progression/check_manufacturing.py` with local pins. The combined settlement, Ledger and assembly checks stay with #3798.
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Pressure Checks.** The .9 test rider could never board and its diver read stale eye fluid. Verify empty-hand boarding, hull damage and repair, wet and dry eyes, two pressure bands and breath loss on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Keep the monument trial separate.
+
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
+
+**2026-12-30 · Spellbuilding [#3843](https://github.com/cybersicilian/exilecraft/issues/3843) and [#3844](https://github.com/cybersicilian/exilecraft/issues/3844).** Local main `19caf6806` and `0373c0f968` cover deck payments, glyph routes, Spell Order and ten Ledger chapters. The [glyph reference](http://exo/office/o-7438f5c78eb2) in `6281674c09` separates 16 filters from the other 77 effects. [Player guide](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). The focused server passed 66 tests. The client covered 118 glyphs, 329 augment pairs, 50 captures and a separate title boot without Ars. Keep Core with exile-rules, Tinkers, Progression and the seven indexed Ars configs together for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Paired .10 acceptance is open.
+
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
+
+**2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
+
+**2026-12-30 · Machine Frames [#3845](https://github.com/cybersicilian/exilecraft/issues/3845).** [Four opt-in patterns, signals, checks and replay](docs/multiblocks/machine-interfaces.md). Focused Java compile, 21 factory tests and two simulation tests passed. The 1,944-tick trace uses component stores. Full candidate, GameTests, gameplay, Oritech and CelesTech saves, and simulation versus live traces remain open. Respect #3838 and #3751 priorities.
+
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Only Extended Wrenches and Diamond & Factory lost stock. Keep both until migration. Trial 86, 87 and 133 together privately via #3838. Check 46 on the HUD. Keep 102, 184, 185 and 186 out of existing-world cuts pending terrain and saved sites. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
+
+Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a40026) in the combined .10 check. Count graves and credits after a rescue. Verify costs with Neo Vitae 1.1.54. Leave rescue defaults unchanged. Evidence under Codex/2026-12-27/goal-in-exilecraft-go-through-every/work/trial111/intake115.json.
+
+**2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. Tempest now uses positional cues, rising chalice levels, a compact cast display and a cosmetic fork. Verify all six leaves, offhand costs, bottle and pipe transfers, linked timing, cancellation and flash suppression in play.
+
+**2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Stage five packs with the updated supervisor. #3838 P01 owes 20 live checks and nine captures. Use disposable Annal H3838-Ports for committed crossings, never Commons W3838-01.
+
+**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Day Hires and Dated Shifts](docs/finance/implementation-3820.md#day-hires-and-dated-shifts). Payroll checks both hiring directions. Saved expiry, 56 station decisions, bond, freight and retry passed in source checks. Hosted transfers off. Paired play and migration pending #3838.
+
+**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [frame caches](docs/state-memory.md#frame-caches-and-note-instruments) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
+
+**2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
+
+**2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. Required Three Scales With Finance on N10-3838-P01 / W3838-01. See night10/PLAN.md and Checks rows 127–147. One private build authorized after all six confirm integration. Include verifyLocalAnnal for the matching local adapter. Check night10/build_readiness.py and the queue before the sole request. Retry seed 35173 before production. 4581324f05 guards #71. Pair dacd8f05b9 and ead0fcb4f finance. Hosted writes off. Pair 85a280282 and 0bddbb3ee for city visits. Retest 6004a40026 sigils, fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Retest 3b54819cd willow and paper after packaging. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through aa2f3be04. #3751 h-719bde and h-1e6357 own .9 trials. Control-b 136/150, fixture 23/29. Client 96 local pass, 42 partial. Reopen stock first. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
+
+**2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
+
+**2026-12-29 · [Nightly .9](https://github.com/cybersicilian/exilecraft/tree/modpack-v0.1.0-alpha.20261227.9) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Client `bc98cbc57710` and server `2fb1fccfc65f` live. Seattle runs a new world with separate simulation and map history. Automatic updates remain paused. Tag parent 357e5c966f includes the 12 foundry corrections from 357acffa4. Build inputs and notes live under `pack/release-inputs/20261227.9` on the tag. Signed launcher 1.1.7 build 108 is live and was used for both Standard and Compact. Offline launches checked startup and 173 active labels each. The disposable server passed 27 crafting and tag checks, 12 foundry reads and 213 loaded routes. Multiplayer and visual checks remain under #3798. [Bathhouse tutorial #3836](https://github.com/cybersicilian/exilecraft/issues/3836) lacks an item link.
+
+**2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `1b4c6c6f0c` includes district joins and sight previews, supply trips `ee3d498662`, yard, tools, staffing, skills and Council. Command 15. P01 source checks pass. The single private game remains with #3838. Retry seed 35173 first. Keep the direct setup distinct from actual Charter controls and distant pickup. W3838-01 uses local Commons with #3820. Preserve original saves and captures. The route and checks are in the linked guide.
+
+**2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. The current economy audit and 37 manufacturing tests pass; all 426 provider pins verified, but the full replay needs Core's generated NeoForge development classpath. Run it in the populated combined-build checkout; settlement and Ledger checks remain with #3798. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. The saw replay covers 137 stairs. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
+**2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · Dusk controls and Tinkers wells. Ports use live machine storage. Panel v3 needs matching sides. Checked 90 layouts in four rotations offline. Paired play remains with #3798.
+**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. Configured tabs on 78 assemblies, raised housings, real port contents and opt-in [Lens](tools/lens/README.md) timing. Reconciled #3845 frame routes and relay interlocks. Guarded native drawer clicks against hidden controls. Offline checks cover 65 tests, 180 variants, 216 wall projections and 6,128 rotated port views. The earlier private furnace film is silent. Verify both Jade targets, crouch cues, remote demand with local zero, both plate distances, permissions, automation and 45 devices with sound on M3838-Devices in the paired P01 test.
 
-**2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. Check both sides in #3798. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
+[December 29 materials, item tooltips, Emporium, Rhev, map menus and cargo checks](docs/handoff/items-and-maps-2026-12-29.md)
 
-**2026-12-29 · [Item Tooltips #3831](https://github.com/cybersicilian/exilecraft/issues/3831)** · Dusk item cards place rarity gems and one Alt key below the wrapped name. Focused Java 21 checks and an offline scale-3 preview passed. Client check pending.
+**2026-12-30 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Pages b49e33ff3 verified four guides and nine item links. [Gameplay ledger](http://exo/office/o-ccf1884fa338) L–M tracks private .9 trials. Ten Standard omissions recorded 190 scenes. Bare Diamond Factory removal broke two recipes. Same-client reload and local return passed. #42 still needs another speaker and visible dialogue. Server control 136/150, 13 of 63 groups had failing methods. See ~/Documents/Codex/2026-12-29/alr/work/trials/client-evidence.json and trial111. Keep .10 corrections separate.
 
-**2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · See docs/emporium.md for the waiver, The Fine Print and Meatboy’s lab. Nine new eyes, wings and tails coexist with living limbs, cybernetics and shared jars. Focused compilation and 58 tests passed. Illustrated charts checked offscreen at three sizes. Post-cut paired gameplay pending.
+**2026-12-30 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs and 60 entries per page. [Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) and [Processes #3839](https://github.com/cybersicilian/exilecraft/issues/3839) live. [Grid Tags #3841](https://github.com/cybersicilian/exilecraft/issues/3841) live at `71dad888d2`. Select a marked slot for the full list. Station names and graph icons link separately. [Checks](tools/wiki/README.md#recipe-chains).
 
-**2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `08a9e11ba8` fixes the reveal and adds the death burst. “Purveyor of Odds and Untimely Ends” fits the card. Scoped javac, 24 tests and an isolated 1080p game recording passed. The attacker was a stand-in.
-
-**2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
-
-**2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including whole-lot routes and cart capacity. 20 focused tests and offline tab checks passed. Earlier market GameTests passed. Combined client pending.
-
-**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
+**2026-12-29 · Metal Sprites #3838** · Local `c7a7a1dfbc` adds 16 `mod_look` icons. Check Andesite Alloy in the next pack and published wiki.
 
 **2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-29 · #1821 #3461 #3749** [Audit](tools/skills/mechanics_review.tsv) · h-2d6f65 · 950 open at 0c8a107db. See feats.json for later isolated work. [Controls](docs/progression/DESIGN-CALLS.md#perk-controls-and-verification-2026-12-28-3461) · hand_work and perk_verbs pending.
+**2026-12-30 · #1821 #3838** · 9 reviews open. Compare 693596cd9. Pair-test #3838 P01 including guard pets, theft, bulk lots, rosters, payroll, handholds, charged blows and clay banks.
 
-**2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. [Both cast iron finishes](docs/progression/manufacturing.md#choosing-a-finish-with-shared-stock) use the same stock. The audit checks overlapping tags and regular recipes on the powered grid. Both pack replays passed. Verify in #3798.
+**2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
 
-**2026-12-29 · [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817)** · [Player site](https://mc.iancaltabiano.com/wiki) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/field-guide.html) live. 20 sections, 411 walkthroughs. Edit `tools/wiki/field/`. Source `82b6f93f96`. Public search, 52 HTTP checks and 10 browser views passed.
-
-**2026-12-29 · #3755** · [Field Guide](http://exo/office/o-75df57919f73) covers 92 builds. [Siegecraft](http://exo/office/o-2704646251d3) adds two offline trials. A098 lists 20 repeats and 116 open BC27 checks.
-
-**2026-12-29 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Funded plant, instalments, trading desks and resident banks](docs/finance/implementation-3820.md). 48 Java groups, 51 Python checks and responsive Worker passed. Post-cut. Verify paired controls, proof, #3829 receipts and migration with the release owner.
-
-**2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Titles appear above spines. Fully covered faces eject their books, including native slots. Offline checks passed. Java and play checks pending.
-
-**2026-12-29 · House of Boul #3823** · Eleven assignments 6428b5b3a. City #3834 needs the .10 data pack in pack/tools/nightly-10/house-of-boul. Play pending.
-
-**2026-12-29 · [Construction and Joinery #3819](https://github.com/cybersicilian/exilecraft/issues/3819)** · Fitted hand recipes and powered wood profiles at recipe load. Offline replay only.
-
-**2026-12-29 · Corner Posts #3816** · Aim at any finished corner for a slate with footprint and live height (↕). Check all four with a low roof in #3798.
-
-**2026-12-29 · [Open Progression #3818](https://github.com/cybersicilian/exilecraft/issues/3818)** · Acts 0–10 check working solutions. Survival pending (#3809, #3811).
-
-**2026-12-29 · [Minecraft Website Sign-In](server/README.md#minecraft-website-sign-in) · [#3814](https://github.com/cybersicilian/exilecraft/issues/3814)** · Pause → Website opens the Almanac signed in. `/website` keeps manual confirmation. Java 21, simulated button, HTTPS Worker and Chrome passed. Disabled pending #3798 paired activation.
-
-**2026-12-29 · [Economy Explorer](server/README.md#trade-routes-and-caravans) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · World Almanac wagons show route arrows and fractional trade units for [#3737](https://github.com/cybersicilian/exilecraft/issues/3737). The menu distinguishes whole items. Rust tests cover 8.5 units through delivery with one whole-bead payment. Local browser and Worker checks passed. Pair Worker, exporter (world_economy.py + world_traffic.py), Commons and Live Map. Check gem prices, visible routes, cart motion, cargo and arrival after dawn.
-
-**2026-12-29 · Stockpiles #3816** · Sneak + Use releases rope. X/Z cues and private tally tiers. Pair Core v2 for #3798.
-
-**2026-12-29 · [#3815](https://github.com/cybersicilian/exilecraft/issues/3815)** · Tile Blending defaults on for 18 natural surfaces in Core. Offline checks passed. Verify in #3798.
-
-**2026-12-29 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · Existing .9 implementation reserves J/H, migrates twelve old shortcuts and supports directional sprinting. The recorded .8 replay covered 512 bindings; current 566-binding plan and Python checks pass. Default Options and Balm remain pinned. Fresh and carried controls, sprint directions, jumps and stop conditions await the next authorized game session.
-
-**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair company_marks v2. Test .9 Core and Commons shops, parties, Ledger, holding, workers and loot.
-
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory), [equipment scans](docs/mod-costs.md#equipment-scans), [Sky Weave](docs/cave-effects.md#sky-weave-depth) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
-
-**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
-
-**2026-12-29 · #3709** · [Model keys](docs/state-memory.md#who-reads-the-model-keys), state text, Mixin, face and listener trials off.
-
-[Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
-
-[Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
-
-**2026-12-29 · [Nightly .9 source cut](https://github.com/cybersicilian/exilecraft/issues/3798)** · 34 contributions. Recheck night9/check.py, check_reviews.py and stitch.py HEAD at cut. Use combined-3798.json overlay order, rebuild both sides with the server fixes, verify gameplay. Ledger regenerated against 470 indexed inputs.
-
-**2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
-
-**2026-12-29 · #3798** · Terrain `5e8f4760fd`, 28 mob skins `9a958d8fa8`. 25 tests passed. Check foliage, ores, reefs, traps and boss phase lighting in .9.
-
-**2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). The Q3 core guide follows the Steel Rod recipe, yielding two rods per ingot. Check formation, ammunition, permissions, output and progression in paired play.
+[December 29 current state and paired-play checks](docs/handoff/current-state-checks-2026-12-29.md)
 
 [Earlier Checks for Amenities, Diary, Skills, Nightly .9 and Worldgen](docs/handoff/field-checks-2026-12-29.md)
 
 [Earlier checks for rendering, plants, gear, trade, party, Atlas and the changelog](docs/handoff/earlier-checks-2026-12-29-am.md)
-
-**2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect since-8.json, receipts and passes.json before cutoff. Reconcile local dials, machine costs and routes, late roads and food UI, branch fixes and both #3755 checks. Ported Starheath codec from .8, no .9 build or deployment.
 
 [December 28 checks, Nightly .8, Seattle and pending client checks](docs/handoff/earlier-checks-2026-12-29-perks.md)
 
@@ -154,11 +136,17 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
-- Blocked, M, #3827 — Run AssemblyGameTest and ManufacturingGameTest, buy a casement, fulfil an order and recheck shelves after dawn in #3798.
+- Agents, L, #3845 — Extend the four Machine Frame profiles and compare real transfers to the retained simulation cases through the serial test owner.
+- Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
+- Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
+- Blocked, M, #3833 — Verify the first deposit, four paid and staffed sites, two Woodlot seams and reload. Run the separate 78-block pickup and off-duty recall on the matched candidate.
+- Blocked, M, #3828 — Follow a paid ingot, hire, Council release, freight, Toolsmith shift, sale and reconnect on W3838-01 with #3820.
+
+- Blocked, M, #3827 — Check assembly, manufacturing, delivery and favours in .10.
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
-- Blocked, M, #3821 — Verify controllers, slots and automation in #3798.
+- Agents, M, #3821 — Verify frame relays, wall interactions, controls, transfers, privacy and original game effects in the paired #3838 device run.
 
 - Blocked, S, #3831 — Check ranked, wrapped and nested tooltips in the next authorized client build.
 
@@ -173,14 +161,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3824 — Check spine labels, covered faces, 64 and 18 slots, old saves, hoppers, restart and drops.
 
-- Agents, L, #3834 — Finish city art and active shop boundary, verify .10 paired play.
+- Agents, L, #3834 — Verify both saves, rooms, freight, sky and shop returns on the #3838 pair.
 - Human, M, #3823 — Check arch, eleven assignments, shared sky, cameos and private function in play.
 
 - Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
 
 - Human, M, #3818 — Check improvised routes in Survival.
 
-- Human, S, #3814 — Pair Core, Worker and host credential at #3798. Check one-click launch, two players, switching and sign-out.
+- Human, S, #3814 — On the published #3798 pair check one-click launch, two players, switching and sign-out.
 
 - Human, S, #3816 — Two-player rope and tally checks.
 - Human, S, #3815 — Check terrain seams and chunk rebuilds on both .9 profiles.
@@ -212,13 +200,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
-- Human, S, #3799 — Verify bearings, party privacy, ping expiry and pin accuracy in .9.
+- Human, S, #3799 — Check bearings, privacy, expiry and doubled margins after .9.
 
 - Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
 
 - Human, S, #3802 — Check cordage and partial grids up to 6×6.
 
-- Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
+- Agents, L, #3798 — Complete the paired gameplay, visual and performance checks on Nightly .9.
 
 - Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
 
@@ -260,7 +248,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Human, S, #3757 — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
 
 - Blocked, L, #3750 — h-d65612 to verify explicit Mac clearance, finish the source review, then build, test and deploy the paired Nightly. Compare two isolated visits per profile.
-- Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
+- Agents, L, #3751 — Verify the combined private cuts, fatal hits and sigil payments. Check saved sites and migration on fixtures before retiring providers.
 - Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Human, S, #3737 — Verify live map and shared photos at #3798.
@@ -281,18 +269,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, M, #3716 — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
 
-- Agents, L, #1821 — Trace open perk and feat descriptions with `tools/skills/check_mechanics.py --open`. Run gameplay trials under #3749.
-
 [Earlier trials from #3715 through #3705](docs/handoff/field-checks-2026-12-29.md#earlier-trials)
 
 - Owners, M, #3704 — Reconcile each recovered file with its owner and latest main before applying it.
 
-- Agents, M, #3580 — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
-- Agents, M, #3091 — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
-- Human, M, #3337 — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
-- Agents, M, #3641 — Test tall and wide visitors, both rotations, a blocked door, decoys and a quick return before a hint.
-- Agents, M, #3341 — Check field notes, species, region edges and salt attraction on expiry.
-- Agents, S, #3699 — Teach plain use for posts and verify against whittling.
+[Earlier play checks](docs/handoff/earlier-play-and-delivery-2026-12-29.md#play-checks) · #3580, #3091, #3337, #3641, #3341, #3699.
 
 ## Set up/run/test/deploy
 
@@ -311,13 +292,19 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) — [Making, Buying and Manufacturing](docs/progression/manufacturing.md) covers the hand, powered, market and recovery checks. Verify loaded variants and local and linked stock through a real restock in #3798.
+- [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) — [Coverage](https://github.com/cybersicilian/exilecraft/issues/3846), [ports and simulation](https://github.com/cybersicilian/exilecraft/issues/3847), [controls](https://github.com/cybersicilian/exilecraft/issues/3848), [acceptance](https://github.com/cybersicilian/exilecraft/issues/3849).
+- [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
+- [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Verify the hot pool, basins and board instructions on both profiles.
+- [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Check empty founding, districts, worker priorities, drafts, paid construction, permissions, rooms, reload and away growth. See [Three Scales of Play](docs/plans/three-scales.md).
+- [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify a real Export Post delivery, local trade, paid shift, Council ruling and return to the player. See [Three Scales of Play](docs/plans/three-scales.md).
+
+- [#3827](https://github.com/cybersicilian/exilecraft/issues/3827#issuecomment-8209638227) — Verify .10 pack and [settlements across dawn and reload](docs/progression/manufacturing.md#combined-settlement-verification).
 
 - [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
 
-- [#3832](https://github.com/cybersicilian/exilecraft/issues/3832) — Repair the three malformed HarvestCraft Tofabbit recipes and swapped campfire input under #3751. The stock scan excluded those invalid JSON files.
+- [#3832](https://github.com/cybersicilian/exilecraft/issues/3832) — Check Tofabbit and Tofacon at all three cooking stations after reload.
 
-- [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Check [fittings](docs/multiblock-fittings.md#connecting-a-machine), physical controls, multiplayer and slot overlays on the paired build.
+- [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Check [transport](docs/multiblock-look-and-panels.md#tuning-a-connection), sound, redstone, Tinkers and two operators.
 
 - [#3831](https://github.com/cybersicilian/exilecraft/issues/3831) — Verify [item tooltips](docs/feedback.md#the-look-of-a-screen-dusk) at GUI scale 3 and narrow widths, including Alt links, gear comparison and custom mod components.
 
@@ -344,7 +331,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3834](https://github.com/cybersicilian/exilecraft/issues/3834) — [.10 City](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834).
 - [#3823](https://github.com/cybersicilian/exilecraft/issues/3823) — [House of Boul checks](docs/progression/DESIGN-CALLS.md#house-of-boul-3823).
 
-- [#3819](https://github.com/cybersicilian/exilecraft/issues/3819) — Run ConstructionRecipesTest and ConstructionGameTest, then check the Ledger, stump, Create, Chipped and Every Compat in Survival. [Patterns](docs/act0-first-hour.md#construction-and-joinery).
+- [#3819](https://github.com/cybersicilian/exilecraft/issues/3819) — Run handAndPoweredProfiles and check the stump, saw filters, Chipped and Every Compat in Survival. Compare oak and date wood on all five Macaw stair styles. [Patterns](docs/act0-first-hour.md#construction-and-joinery).
 
 - [#3818](https://github.com/cybersicilian/exilecraft/issues/3818) — Check saves, shared credit, cost and Crown firing.
 
@@ -389,7 +376,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Compare the rack slip, ghost, placement and world Ledger on partial stumps and benches through 6×6. Verify hand autofill on 2×2 and 3×3.
 
-- [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) — Combined Nightly .9 scope, optimization, visuals and paired acceptance.
+- [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) — Complete Nightly .9 multiplayer, artwork and performance acceptance on the published pair.
 
 - [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Next combined build: run ShelterGameTest and WhittleGameTest, then check placement, sleep and recovery in Survival. See [first shelter](docs/act0-first-hour.md#first-shelter).
 
@@ -439,7 +426,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill, Sintering Furnace and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Activate [Live Player Positions](server/README.md#live-player-positions) with #3798. Check profiles, skin, movement before save, dimension travel, logout, expiry, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts, private marks and a road detour with the new walking survey. Check [location screenshots](docs/location-screenshots.md#verification) with Jev on and off, then review the remaining public pins.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Test [Live Player Positions](server/README.md#live-player-positions) on Nightly .9. Check profiles, skin, movement before save, dimension travel, logout, expiry, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts, private marks and a road detour with the new walking survey. Check [location screenshots](docs/location-screenshots.md#verification) with Jev on and off, then review the remaining public pins.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -465,18 +452,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 [Production, writer, altar, compass, crucible and .3 play checks](docs/handoff/earlier-play-checks-2026-12-29.md) · #3716, #3715, #3712, #3713, #3711, #3710, #3708.
 
-- [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
-
-- [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Player checks](docs/dialogue/neighbours.md) cover the Caretaker, trade memory, speech, visitor permissions, confirmed orders and saved stock levels. Run FavourGameTest.chalkAndCopper and [check parent credit](docs/dialogue/favours.md) on the next requested build.
-
-- [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) · [VPS acceptance](server/README.md) — Confirm signed-in play, recovery from backup and real idle update, failed trial and manual rollback on a disposable world. Keep production separate.
-
-- [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) · Use the isolated operator profile in the 2026-12-27 exil Codex workspace (work/private-cloud, XDG_CONFIG_HOME and owner.json). Preserve its keys outside Git. The owner replaced account gating with copyable launcher access. See [operator guide](launcher/delivery/README.md) for rotation, suspension and rebuilding. Publish with the current checkout or paired operator ZIP from i-want-an-exilecraft-server-please. Older deployments drop the server route. Share only Exilecraft-Player.zip.
-
-- [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) · Keep refs/composite/kept/77e0e338f… (46 tracked) and 91d7a6153… (47 untracked in its third parent). Verified against 93 starting digests after concurrent merges. No blanket restore.
-- [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) · On the next requested build, verify coupling splits, wool pairs, equipment slots and one shared deed. Check 5 delivered, 3 lost, 2 remaining. Repeat on a legacy save with ten earlier sacks, six outside view. Expect 12 after reload and two counts. Write-off and refill wait for all census chunks.
-- [#3506](https://github.com/cybersicilian/exilecraft/issues/3506), [#3497](https://github.com/cybersicilian/exilecraft/issues/3497), [#3505](https://github.com/cybersicilian/exilecraft/issues/3505), [#3574](https://github.com/cybersicilian/exilecraft/issues/3574) · [Art, trees, tides and habitats](docs/handoff/current-state-archive.md) still need play checks.
-- [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) · Verify the launcher on macOS, Linux and Windows. Keep the [receiver](launcher/receiver/README.md) offline until deployment is requested.
+[Earlier play, hosting and launcher checks](docs/handoff/earlier-play-and-delivery-2026-12-29.md#open-work) · #3700, #3702, #3707, #3706, #3704, #3705, #3506, #3497, #3505, #3574, #3703. Keep the receiver offline until requested. Preserve operator keys outside Git and follow the delivery checks before release.
 
 [Play checks for deliveries, wake, delves, bosses and equipment](docs/handoff/older-play-checks-2026-12-29.md) · #3580, #3091, #3341, #3641, #3300, #3297, #3450, #2391, #3337, #3699, #3700, #3595, #3596, #3597, #3600, #3594.
 
@@ -506,21 +482,15 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- 2026-12-29 · #3830 — Keep the Wooden Peg as the dowel. Credit the finished part regardless of production method so a machine can replace a hand step without stalling the Ledger.
+- #3821 · Both cabinet views use the same task bindings. A grip belongs to one fitted panel. Read local redstone separately from relay demand. A fitted route shares the native reading and transfer limits. Keep inventory transfers in the opened panel. Suppress the legacy lever under an active desk.
 
-- #3821 · Draw ports from the synced frame. Manual and automated jobs share the same stores and costs.
-
-- **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data. Keep donor IDs server-side and gate payment on an exact jar match. Extra organs leave native anatomy intact.
-
-- 2026-12-29 · Emporium prices belong to a character and visit. Review uses the same script as the tag. Always issue a plain receipt after settlement. Meatboy can excise flaws but never restore forfeited boons. The House shares Rhev’s existing species.
-
-- #3813 · Keep seeds until successful creation. Filter fixed grants before the limit and explain optional conflicts. Keep existing holdings and Silver Tongue with Notorious. Reading supports defer first lessons without altering text or spending credit.
+- [December 29 decisions](docs/handoff/decisions-2026-12-29-pm.md).
 
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
 
-[Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
+[00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 17:25 MST** · codex-mcp-client · `h-86cc48` — #3709 model-key replay deferred 811,675 keys. **Next:** Check first traversal and frames after #3750.
@@ -530,6 +500,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
 - **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 15:42 MST** · codex-mcp-client · `h-bc9a39` — Spellbuilding #3844 now identifies all 16 filters in the player reference and shows which step Amplify changes. **Next:** Keep #3838 paired .10 acceptance with the release owner.
+- **2026-12-30 15:26 MST** · codex-mcp-client · `h-be85d5` — Verified the formerly missing lantern provider against its pin; current economy audit and manufacturing unit tests pass. **Next:** Run pinned replay in populated combined-build checkout, then complete loaded registry, Ledger and real settlement scenarios under #3798; keep #3827 open.
+- **2026-12-30 15:12 MST** · codex-mcp-client · `h-b86548` — Spellbuilding #3843 and #3844 landed on local main. **Next:** Keep both commits, Core including exile-rules, Tinkers, Progression and the seven indexed configs together. **Issues:** opened #3843, #3844; closed #3843, #3844.
+- **2026-12-30 14:37 MST** · codex-mcp-client · `h-719bde` — #3751 Nightly .9 wiki guides and item links deployed and checked on Pages. **Next:** #3751 and #3838 track migration, matched-worker #186, real terrain and legacy loot, independent chat sender, visible dialogue, and outstanding field checks.
+- **2026-12-30 14:15 MST** · codex-mcp-client · `h-92ff0a` — Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. **Next:** Use the #3838 combined build for the guide’s fresh and migrated gameplay checks.
 <!-- /composite:deltas -->
 
 ## Updating this document

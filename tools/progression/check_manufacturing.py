@@ -16,8 +16,10 @@ from manufacturing.conflicts import collisions
 from manufacturing.conservation import examine
 from manufacturing.generated import add_generated
 from manufacturing.inventory import Inventory
+from manufacturing.pack_materials import audit as pack_materials, write_grids
 from manufacturing.providers import index, read_index
 from manufacturing.sources import market_sources, supplement
+from manufacturing.stock import joinery_routes, stock_routes, work_finishes
 
 
 def report(label, issues):
@@ -52,6 +54,16 @@ def review(inv, economy, prior, routes=None):
         ("Tool Station and early hand production", access),
     ]:
         count += report(name, checker(inv))
+    problems, totals = pack_materials(inv)
+    print("Pack materials", ", ".join(f"{n:,} {name}" for name, n in sorted(totals.items())))
+    count += report("Pack material sources and act gates", problems)
+    count += report("Unified workshop stock", stock_routes(inv))
+    problems, finishes = work_finishes(inv)
+    print("Finishes", ", ".join(f"{n:,} {name}" for name, n in sorted(finishes.items())))
+    count += report("Wood profiles, upholstery and insulation", problems)
+    problems, profiles = joinery_routes(inv)
+    print("Joinery profiles", ", ".join(f"{n} {name}" for name, n in sorted(profiles.items())))
+    count += report("Hand and powered joinery", problems)
     problems, stats = examine(inv, economy)
     print(", ".join(f"{n:,} {name}" for name, n in stats.items()))
     count += report("Recovery and conversions", problems)
@@ -66,7 +78,16 @@ def main(argv=None):
     parser.add_argument("--cache", type=Path, help="Optional dedicated cache of verified external provider indexes.")
     parser.add_argument("--generated", type=Path, help="Also replay an explicit dynamic-data-pack-cache capture.")
     parser.add_argument("--routes", type=Path, help="Write matching output, station, materials and final JSON to CSV.")
+    parser.add_argument("--pack-materials", type=Path, help="Write every enabled Exile grid, its act and material choices to CSV.")
+    parser.add_argument("--mixed", action="store_true", help="Check joint material flows with SciPy and exact arithmetic.")
     args = parser.parse_args(argv)
+    if args.pack_materials:
+        if args.economy_only:
+            parser.error("--pack-materials requires a pack replay")
+        if args.routes and args.routes.resolve() == args.pack_materials.resolve():
+            parser.error("--routes and --pack-materials need separate files")
+    if args.mixed and args.economy_only:
+        parser.error("--mixed requires a pack replay")
     economy = Economy.read()
     print(f"{len(economy.goods)} goods, {len(economy.orders)} lines, {len(economy.jobs)} trades", flush=True)
     issues, stats = market_sources(economy)
@@ -84,7 +105,13 @@ def main(argv=None):
         if captured:
             print(f"{len(captured & pack.recipes.keys()):,} capture IDs survive, "
                   f"{len(captured & inv.changed):,} fitted in place.")
-        return int(bool(count + review(inv, economy, prior, args.routes)))
+        if args.pack_materials:
+            write_grids(inv, args.pack_materials)
+        count += review(inv, economy, prior, args.routes)
+        if args.mixed:
+            from manufacturing.mixed import check
+            count += check(inv)
+        return int(bool(count))
 
 
 if __name__ == "__main__":

@@ -37,8 +37,12 @@ def stock_species(stock: str) -> str:
     return STOCK_SPECIES.get(stock, f"{CORE}:{stock}")
 
 
-def stock_seed(stock: str) -> str:
-    return stock_species(stock) + "_seed"
+def stock_seed(stock: str, stocks: dict) -> str:
+    """Use the stock’s harvestable seed. Wild-only rubber drops jungle seed even though a rubber seed ID exists."""
+    seed = stocks.get(stock, {}).get("seed_drop", stock_species(stock) + "_seed")
+    if not isinstance(seed, str) or not seed:
+        raise ValueError(f"{stock} drops no seed for grafting")
+    return seed
 
 
 def leaves_block(stem: str) -> str:
@@ -62,7 +66,7 @@ TREE_EXTRA = {"tapering": 0.4, "signal_energy": 10.0, "up_probability": 1, "lowe
 
 
 # ---- Dynamic Trees declaration (dt_woods/pamhc2trees.json) ---------------------------------------------------------
-def dt_woods(names: dict) -> dict:
+def dt_woods(names: dict, stocks: dict) -> dict:
     leaves, species, fruits, files = {}, {}, {}, {}
     for stem in sorted(GRAFTED):
         stock, season, _, climate = TREE_KEEP[stem]
@@ -70,7 +74,7 @@ def dt_woods(names: dict) -> dict:
         leaves[stem] = {"primitive": leaves_block(stem), "model": f"{WILD}:block/{stem}_leaves", "mod": WILD}
         species[stem] = {"family": STOCK[stock], "mod": TREES, "leaves": stem, "sapling": f"{TREES}:{stem}_sapling",
                          "name": name + " Tree", "seed_name": name + " Graft", "fruit": stem, "season": season,
-                         "seed_drop": stock_seed(stock), "extra": {**TREE_EXTRA, "preferred_climate": climate}}
+                         "seed_drop": stock_seed(stock, stocks), "extra": {**TREE_EXTRA, "preferred_climate": climate}}
         fruits[stem] = {"item": fruit_item(stem), "mod": TREES}
     cactus, files = dragonfruit()
     species.update(cactus["species"])
@@ -136,12 +140,12 @@ def wild_placement() -> dict:
 
 
 # ---- grafting -----------------------------------------------------------------------------------------------------
-def grafts() -> dict:
+def grafts(stocks: dict) -> dict:
     """Recipe id -> recipe: scion leaves + the stock's seed + straw -> the species' seed (Fruits Delight's shape)."""
     return {graft_id(stem): {
         "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": TREES}],
         "type": "minecraft:crafting_shapeless", "category": "misc",
-        "ingredients": [{"item": leaves_block(stem)}, {"item": stock_seed(TREE_KEEP[stem][0])},
+        "ingredients": [{"item": leaves_block(stem)}, {"item": stock_seed(TREE_KEEP[stem][0], stocks)},
                         {"item": "farmersdelight:straw"}],
         "result": {"id": f"{CORE}:{stem}_seed", "count": 1}} for stem in sorted(GRAFTED)}
 
@@ -246,8 +250,12 @@ def problems(woods: dict, all_woods: dict, wild_java: str, gen_woods: dict, reci
         if not s or s.get("leaves") != stem or stem not in woods["leaves"]:
             out.append(f"{stem}: no leaves of its own")
             continue
-        if s.get("seed_drop") != stock_seed(stock):
-            out.append(f"{stem}: drops {s.get('seed_drop')}, not its stock's seed {stock_seed(stock)}")
+        seed = stock_seed(stock, sp_all)
+        if s.get("seed_drop") != seed:
+            out.append(f"{stem}: drops {s.get('seed_drop')}, expected its stock’s seed {seed}")
+        recipe = recipes.get(graft_id(stem))
+        if recipe and {"item": seed} not in recipe.get("ingredients", []):
+            out.append(f"{stem}: graft does not use {seed}")
         if f'"{stem}_leaves"' not in wild_java:
             out.append(f"{stem}: {leaves_block(stem)} is not registered in OrchardBlocks.java")
         if graft_id(stem) not in recipes:

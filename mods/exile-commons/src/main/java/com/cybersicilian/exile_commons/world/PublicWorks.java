@@ -18,6 +18,7 @@ final class PublicWorks {
     record Gap(Need need,String good,double units) {}
 
     static void close(SettlementData data,long day) {
+        if(!CountingHouse.local()) return;
         List<TownTrade.Shipment> manifest=new ArrayList<>(TownLinks.lastHaul());
         List<SettlementData.Town> towns=new ArrayList<>();
         data.towns().forEach(towns::add);
@@ -28,7 +29,7 @@ final class PublicWorks {
                     s.population()==0 || Settlement.SHUT.test(s)) continue;
             var links=TownLinks.linksOf(data,s.id);
             links.sort(Comparator.comparingInt((Transport.Link l)->l.length).thenComparing(l->l.a).thenComparing(l->l.b));
-            outer: for(Gap gap:gaps(s,links)) {
+            outer: for(Gap gap:gaps(s,links,town.finance,DailyTick.goods)) {
                 var purchase=town.finance.draft();
                 int bought=purchase.projects.procure(purchase,gap.need,gap.good,gap.units);
                 if(bought>0) {
@@ -54,12 +55,13 @@ final class PublicWorks {
         TownLinks.lastHaul=List.copyOf(manifest);
     }
 
-    private static List<Gap> gaps(Settlement s,List<Transport.Link> links) {
+    static List<Gap> gaps(Settlement s,List<Transport.Link> links,Exchange book,CommodityRegistry goods) {
         List<Gap> needs=new ArrayList<>();
-        double food=DailyTick.goods.all().stream().filter(c->c.food()).mapToDouble(c->s.market.stock(c.id())).sum();
-        if(food<s.population()) {
+        double food=goods.all().stream().filter(c->c.food()).mapToDouble(c->s.market.stock(c.id())).sum();
+        boolean quarantine=Projects.quarantine(book);
+        if(food<s.population()*(quarantine?2.0:1.0)) {
             for(String good:List.of("grain","produce","meals","fish","meat"))
-                needs.add(new Gap(Need.FOOD,good,s.population()*2.0-food));
+                needs.add(new Gap(quarantine?Need.QUARANTINE:Need.FOOD,good,s.population()*2.0-food));
         }
         if(s.rebuilding.progress().length==0 && s.people.stream().anyMatch(p->"builder".equals(p.profession)))
             s.rebuilding.next().ifPresent(kind->new TreeMap<>(Rebuilding.COST.get(kind)).forEach((good,amount)->{
@@ -72,9 +74,11 @@ final class PublicWorks {
                 double shortage=ceil(blocks*per)-s.market.stock(good);
                 if(shortage>0) needs.add(new Gap(Need.ROAD,good,shortage));
             });
-        var tools=DailyTick.goods.get("tools");
-        if(tools.isPresent() && s.target(tools.get())>0 && s.market.stock("tools")<1)
-            needs.add(new Gap(Need.TOOLS,"tools",1));
+        var tools=goods.get("tools");
+        boolean grant=Projects.outfitting(book);
+        double floor=grant?min(4,1+ceil(s.population()/3.0)):1;
+        if(tools.isPresent() && (grant || s.target(tools.get())>0) && s.market.stock("tools")<floor)
+            needs.add(new Gap(grant?Need.OUTFIT:Need.TOOLS,"tools",floor-s.market.stock("tools")));
         return needs;
     }
 

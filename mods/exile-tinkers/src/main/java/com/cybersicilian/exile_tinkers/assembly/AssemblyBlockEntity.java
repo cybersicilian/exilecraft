@@ -195,11 +195,22 @@ public class AssemblyBlockEntity extends BlockEntity {
         // A new piece was made by this hand (the vanilla call): Legends signs a skilled maker's work (#3049). A trim or
         // a salvage works on a piece that already was, so it isn't made again.
         if (chosen.act().isEmpty() && chosen.ordered().stream().noneMatch(p -> p.is(tool.getItem()))) {
+            if (chosen.skill() == com.cybersicilian.exile.rules.Skill.GUNSMITHING)
+                com.cybersicilian.exile_core.skills.AlongsidePerks.safetyCatch(player,tool);
             tool.onCraftedBy(server, player, tool.getCount());
+        }
+        boolean collected=false;
+        if (chosen.act().filter(id -> id.getNamespace().equals("exile_tinkers") && id.getPath().equals("salvage")).isPresent()) {
+            var recovered=new ArrayList<ItemStack>();
+            recovered.add(tool);
+            recovered.addAll(byproducts);
+            collected=com.cybersicilian.exile_core.skills.PartsBook.bench(player,chosen.ordered().getFirst(),recovered,
+                    part -> slimeknights.tconstruct.library.tools.part.IMaterialItem.getMaterialFromStack(part).getId().toString());
         }
         parts.clear();
         Cue.done(server, worldPosition);
         server.removeBlock(worldPosition, false);
+        if (collected) return;
         Block.popResource(server, worldPosition, tool);
         for (ItemStack more : byproducts) Block.popResource(server, worldPosition, more.copy());
     }

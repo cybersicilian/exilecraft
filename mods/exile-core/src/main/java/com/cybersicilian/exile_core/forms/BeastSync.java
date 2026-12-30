@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.forms;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.skills.VampireSight;
 import com.cybersicilian.exile_core.net.ToClient;
 import io.netty.buffer.ByteBuf;
 import java.util.Map;
@@ -81,16 +82,22 @@ public final class BeastSync {
     /** Client: whether this entity was last heard to show a vampire's pallor. */
     public static boolean pale(int entity) { return (HEARD.getOrDefault(entity, 0) & PALE) != 0; }
 
+    public static int sight(int id) { return HEARD.getOrDefault(id, 0); }
+
     /** Client: forgets everything heard (leaving a server). */
     public static void forget() { HEARD.clear(); }
 
     /** What this player's body shows now, as {@link Look#shows} bits. */
     static int shows(ServerPlayer p) {   // a bridged werewolf is drawn by Werewolves itself, so BeastLook stands down (#3056)
-        return (!Forms.bridged(Werewolf.FORM) && Werewolf.beast(p) ? BEAST : 0) | (Forms.has(p, Vampire.FORM) ? PALE : 0);
+        return (!Forms.bridged(Werewolf.FORM) && Werewolf.beast(p) ? BEAST : 0) | (Forms.has(p, Vampire.FORM) ? PALE | VampireSight.look(p) : 0);
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % EVERY != 0) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        if (p.tickCount % EVERY == 0 || (SENT.getOrDefault(p.getUUID(), 0) & PALE) != 0) refresh(p);
+    }
+
+    public static void refresh(ServerPlayer p) {
         int now = shows(p);
         if (now == SENT.getOrDefault(p.getUUID(), 0)) return;
         if (now != 0) SENT.put(p.getUUID(), now);

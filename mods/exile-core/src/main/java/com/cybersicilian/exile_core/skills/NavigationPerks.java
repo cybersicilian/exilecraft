@@ -116,7 +116,8 @@ public final class NavigationPerks {
     private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
                 || !compass(e.getItemStack()) || p.level().getBlockState(e.getPos()).is(Blocks.LODESTONE)
-                || !NicheActs.real(p) || !ExileSkills.has(p, WAYMARK)) return;
+                || !NicheActs.real(p) || !ExileSkills.has(p, WAYMARK)
+                || e.getItemStack().is(Items.COMPASS) && MiningVeins.surveying(p, e.getPos())) return;
         CompoundTag d = p.getPersistentData();
         String world = p.level().dimension().location().toString();
         boolean same = d.contains(MARK) && d.getLong(MARK) == e.getPos().asLong() && world.equals(d.getString(MARK_IN));
@@ -154,7 +155,8 @@ public final class NavigationPerks {
                 ? Optional.ofNullable(com.cybersicilian.exile_core.house.Houses.bed(p, p.level().dimension())) : Optional.empty();
         Optional<BlockPos> lead = d.contains(LEAD) && world.equals(d.getString(LEAD_IN))
                 && p.level().getGameTime() < d.getLong(LEAD_UNTIL) ? Optional.of(BlockPos.of(d.getLong(LEAD))) : Optional.empty();
-        return new Marks(mark, bed, lead, lent(p));
+        // A token is a live bearing, not a persistent waypoint. The previous lead returns when the token goes away.
+        return new Marks(mark, bed, GiftPerks.bearing(p).or(() -> lead), lent(p));
     }
 
     /** The best Navigation level among party members within 32 blocks who hold Lead the Way, if above this player's. */

@@ -1,0 +1,17 @@
+{
+  "windows": {"tabs": ["work", "fluids", "craft", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:heartblood_circle"],
+  "signatures": [],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3800,
+  "speed": 1,
+  "layers": [
+    {"art": "wheel", "box": [35, 9, 91, 91], "motion": "turn", "angle": 360},
+    {"art": "halo", "box": [46, 17, 68, 70], "motion": "pulse"},
+    {"art": "gem", "box": [66, 29, 29, 47], "motion": "pulse"},
+    {"art": "wick", "box": [13, 58, 21, 42]},
+    {"art": "wick", "box": [125, 58, 21, 42]}
+  ]
+}

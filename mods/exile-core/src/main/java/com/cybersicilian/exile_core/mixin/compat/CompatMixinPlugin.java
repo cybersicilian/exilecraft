@@ -205,7 +205,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
         if (mixinClassName.startsWith(GOETY)) return loaded("goety");
         if (mixinClassName.startsWith(JUMP_OVER_FENCES)) return loaded("jumpoverfences");
-        if (mixinClassName.startsWith(VITAE)) return loaded("neovitae");
+        if (mixinClassName.startsWith(VITAE)) return loaded("neovitae", "1.1.54");
         if (mixinClassName.startsWith(BOTANIA)) return loaded("botania");
         if (mixinClassName.startsWith(WEATHERING)) return loaded("immersive_weathering");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.tconstruct.MaterialModelsMixin"))

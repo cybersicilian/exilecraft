@@ -51,58 +51,58 @@
         {
           "id": "blow_the_whistle",
           "name": "Blow the Whistle",
-          "text": "blow a whistle and allies turn to look where you look",
+          "text": "mark a spot on the compass of nearby party members",
           "level": 5,
-          "needs": "whistle or horn",
-          "how": "Alt + Use · Point out your line of sight."
+          "needs": "a whistle or horn and a party member",
+          "how": "Alt + Use · Aim at a spot up to 48 blocks away. Party members within 32 blocks see it for fifteen seconds."
         },
         {
           "id": "spar",
           "name": "Spar",
-          "text": "spar with an ally using wooden weapons, and neither of you is hurt",
+          "text": "practise harmless melee hits with a party member using wooden weapons",
           "level": 10,
-          "needs": "wooden weapons",
-          "how": "Both hold a wooden weapon and bow to each other."
+          "needs": "a party member and two wooden weapons",
+          "how": "Both equip a wooden sword or axe and strike one another. A marker and a knock confirm contact."
         },
         {
           "id": "told_you_so",
           "name": "Told You So",
-          "text": "when a foe you called out hits an ally, you both gain adrenaline",
+          "text": "call a foe and rally the first ally it hurts, restoring stamina to you both",
           "level": 15,
-          "needs": "an ally",
-          "how": "Call out a foe; when it hits an ally, you both gain adrenaline."
+          "needs": "a visible enemy and your party",
+          "how": "Alt + Use · Call out a foe. If it hurts a nearby ally in the next ten seconds, you both recover stamina."
         },
         {
           "id": "hype",
           "name": "Hype",
-          "text": "cheer and allies within 8 blocks gain adrenaline",
+          "text": "cheer your party into a six-second sprint and build adrenaline",
           "level": 25,
-          "needs": "allies nearby",
-          "how": "Cheer; allies within 8 blocks gain adrenaline."
+          "needs": "an empty hand and nearby allies",
+          "how": "Alt + Use · Cheer to speed up party members within eight blocks and build adrenaline when enabled. Wait thirty seconds between cheers."
         },
         {
           "id": "scouting_report",
           "name": "Scouting Report",
-          "text": "watch a foe for three seconds and everyone sees its weak limb",
+          "text": "share a foe’s health, armour and weakest breakable part with your party",
           "level": 40,
-          "needs": "a foe",
-          "how": "Watch a foe for three seconds; everyone sees its weak limb."
+          "needs": "a visible foe",
+          "how": "Stay focused on a visible foe within 24 blocks for three seconds. Party members within sixteen see the report."
         },
         {
           "id": "read_the_play",
           "name": "Read the Play",
-          "text": "you and your allies see where a foe is about to strike",
+          "text": "warn your party who a foe is about to strike",
           "level": 65,
-          "needs": "allies and a foe",
-          "how": "Works by itself: you and your allies see where a foe is about to strike."
+          "needs": "a foe in sight",
+          "how": "Watch an enemy wind up a strike at you or a party member within sixteen blocks. The warning marks the threatened player."
         },
         {
           "id": "championship_season",
           "name": "Championship Season",
-          "text": "while you coach, allies within 16 blocks never lose a charge or combo to a hit",
+          "text": "protect nearby allies from stagger and interrupted actions",
           "level": 90,
-          "needs": "allies nearby",
-          "how": "Works by itself: while you coach, allies within 16 blocks never lose a charge or combo to a hit."
+          "needs": "a visible enemy and nearby party members",
+          "how": "Keep a visible enemy in your sights for a second. While watching, party members within sixteen blocks resist stagger and keep drawing, eating or charging."
         }
       ]
     }

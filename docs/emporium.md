@@ -21,6 +21,24 @@ data in `data/exile_legends/exile/emporium/` and `exile/scenes/rhev_boul_intro.j
 6. **The door stays his until everyone has left.** Then it's an ordinary door for good. If nobody goes in, it closes
    after a day.
 
+## Rhev’s Entrance in the Exchange
+
+Use the Exchange register on the city ring and walk between the eight stalls. At the far end, the bell under
+the clock goes to Rhev’s counter. The register to its right opens the warehouse. The warehouse stays accessible
+when the shop shutters are down.
+
+A shopper who opened an ordinary Overworld visit can reach it here before the first shopper goes in.
+Once someone is inside, another eligible visitor can join. The bell checks the current visit, the shopper’s
+act and ban, and whether the Overworld door is open if its chunk is loaded. It leaves the first crossing of a
+reserved visit to the wandering door. Stock, intro, release, lab, grafts and closing time use the existing shop.
+
+Open the shop door to leave. If you rang the bell, you return to the Exchange. Use City Ring, then the
+balcony arch to go home. Anyone who walked in through an Overworld door returns there.
+
+For paired acceptance, check one shopper from each entrance, a failed transfer, a seasonal ban, a disconnect
+through closure and an interrupted private visit. Compare the visit seed, stock, individual return positions,
+contract and original arch trip before and after reopening. Check the bell stays closed after the last exit.
+
 ## Reading the Fine Print
 
 The release contains 112 numbered articles. Turn leaves with the arrows, wheel or Page Up and Page Down.

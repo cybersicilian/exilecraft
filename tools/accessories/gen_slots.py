@@ -18,15 +18,17 @@ Exile Core's validator lets every accessory into it.
     python3 tools/accessories/gen_slots.py [--mods DIR] [--jar JAR ...] [--check]
 
 --mods defaults to pack-run/server/mods (what pack/tools/boot-test.sh installs); only the jars this checkout's manifest
-pins (pack/mods/*.pw.toml) are read, so another branch's installed mods don't leak in. --check exits 1 if a file
-would change.
+pins (pack/mods/*.pw.toml) are read and hash-verified; missing or mismatched server jars fail before writing.
+--check exits 1 if a file would change. Extra --jar inputs are not manifest-verified.
 """
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
+import tomllib
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -79,14 +81,39 @@ def plan(jars):
     return out
 
 
-def pinned():
-    """Jar file names the packwiz manifest pins."""
-    names = set()
-    for toml in glob.glob(os.path.join(ROOT, "pack", "mods", "*.pw.toml")):
-        m = re.search(r'^filename\s*=\s*"([^"]+)"', open(toml, encoding="utf-8").read(), re.M)
-        if m:
-            names.add(m.group(1))
-    return names
+def pinned(mods, manifest_dir):
+    """Return the complete, hash-verified server jar set; reject partial or stale installs."""
+    jars, errors = [], []
+    for manifest in sorted(glob.glob(os.path.join(manifest_dir, "*.pw.toml"))):
+        with open(manifest, "rb") as source:
+            spec = tomllib.load(source)
+        if spec.get("side", "both") == "client":
+            continue
+        name = spec.get("filename")
+        download = spec.get("download", {})
+        algorithm, expected = download.get("hash-format"), download.get("hash")
+        if not name or not algorithm or not expected:
+            errors.append(f"{manifest}: missing filename or download hash")
+            continue
+        path = os.path.join(mods, name)
+        if not os.path.isfile(path):
+            errors.append(f"missing {name}")
+            continue
+        try:
+            with open(path, "rb") as source:
+                actual = hashlib.file_digest(source, algorithm).hexdigest()
+        except ValueError:
+            errors.append(f"{name}: unsupported hash {algorithm}")
+            continue
+        if actual.lower() != expected.lower():
+            errors.append(f"hash mismatch {name}")
+            continue
+        jars.append(path)
+    if errors:
+        raise ValueError("incomplete or mismatched server mods:\n" + "\n".join(errors))
+    if not jars:
+        raise ValueError(f"no server pins in {manifest_dir}")
+    return jars
 
 
 def main(argv):
@@ -95,10 +122,10 @@ def main(argv):
     ap.add_argument("--jar", action="append", default=[], help="an extra jar (a mod not installed yet)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
-    pins = pinned()
-    jars = sorted(j for j in glob.glob(os.path.join(a.mods, "*.jar")) if os.path.basename(j) in pins) + a.jar
-    if not jars:
-        sys.exit(f"no jars in {a.mods}; run pack/tools/boot-test.sh first or pass --mods")
+    try:
+        jars = pinned(a.mods, os.path.join(ROOT, "pack", "mods")) + a.jar
+    except ValueError as error:
+        sys.exit(str(error))
     stale = []
     for rel, body in sorted(plan(jars).items()):
         path = os.path.join(PACK, rel)

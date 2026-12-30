@@ -122,6 +122,8 @@ public final class CritterNet {
         }
         ItemStack full = bag(net, critter);
         if (full.isEmpty()) return false;
+        if (player instanceof ServerPlayer p)
+            com.cybersicilian.exile_core.skills.CollectionBook.capture(p,full,critter.blockPosition());
         player.setItemInHand(InteractionHand.MAIN_HAND, full);
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 1f);
         Beats.beat(player, WorkBeat.NET, "field");   // the body's beat (#2884)
@@ -141,6 +143,7 @@ public final class CritterNet {
         if (!critter.save(saved)) return ItemStack.EMPTY;
         ItemStack full = new ItemStack(NETTED_CRITTER.get());
         full.set(NETTED.get(), new NettedCritterItem.Netted(CustomData.of(saved), critter.getName(), net.copyWithCount(1)));
+        com.cybersicilian.exile_core.skills.Diorama.habitat(critter,full);
         critter.discard();
         return full;
     }

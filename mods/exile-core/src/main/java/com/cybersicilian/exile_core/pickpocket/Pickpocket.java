@@ -168,14 +168,18 @@ public final class Pickpocket {
         int level = level(p);
         List<ItemStack> items = Pockets.view(p.serverLevel(), v, mark, p);
         int full = 0;
-        if (!PickpocketRules.seesContents(level) && !ExileSkills.has(p, "pickpocketing.window_shop")) {
+        if (!PickpocketRules.seesContents(level)) {
+            boolean shapes=ExileSkills.has(p,"pickpocketing.window_shop");
             for (int i = 0; i < items.size(); i++) {
-                if (!items.get(i).isEmpty()) full |= 1 << i;
+                if (!items.get(i).isEmpty()) {
+                    full |= 1 << i;
+                    if (shapes) full=PocketShape.of(items.get(i)).put(full,i);
+                }
                 items.set(i, ItemStack.EMPTY);
             }
         }
         ToClient.send(p, new PocketNet.View(v.getId(), v.getName(), items, full, Pockets.hands(mark),
-                PickpocketRules.canPlant(level), liftTicks(level, ExileSkills.has(p, BUMP))));
+                PickpocketRules.canPlant(level), liftTicks(level, touching(p, v))));
     }
 
     /** The client's lift, plant or leave. */
@@ -187,8 +191,17 @@ public final class Pickpocket {
         LivingEntity v = victim(p, s);
         if (v == null || !valid(p, v, s.mark(), a.slot(), a.hotbar())) { close(p, s); return; }
         if (!inReach(p, v, s.mark(), true)) return; // slipped out of position: settle back in first
-        long ends = p.serverLevel().getGameTime() + liftTicks(level(p), ExileSkills.has(p, BUMP));
+        boolean bump = a.hotbar() < 0 && touching(p, v);
+        if (bump) com.cybersicilian.exile_core.cue.Cue.say(p,
+                net.minecraft.network.chat.Component.translatableWithFallback("exile_core.pickpocket.bump", "Excuse me!"));
+        long ends = p.serverLevel().getGameTime() + liftTicks(level(p), bump);
         SESSIONS.put(p.getUUID(), s.lifting(a.hotbar() >= 0 ? -1 : a.slot(), a.hotbar(), ends));
+    }
+
+    private static boolean touching(ServerPlayer p, LivingEntity v) {
+        // Vanilla collision separates bodies before the interaction packet arrives.
+        return p.getBoundingBox().inflate(.125).intersects(v.getBoundingBox())
+                && p.hasLineOfSight(v) && ExileSkills.has(p, BUMP);
     }
 
     private static boolean valid(ServerPlayer p, LivingEntity v, Mark mark, int slot, int hotbar) {
@@ -221,7 +234,7 @@ public final class Pickpocket {
     static boolean inReach(ServerPlayer p, LivingEntity v, Mark mark, boolean staying) {
         if(v instanceof ServerPlayer owner && com.cybersicilian.exile_core.character.Characters.has(owner,"deep_pockets"))return false;
         if (!p.isShiftKeyDown() || p.isSpectator() || p.distanceToSqr(v) > REACH * REACH) return false;
-        if (!needsBehind(mark, ExileSkills.has(p, BUMP))) return true;
+        if (!needsBehind(mark, touching(p, v))) return true;
         double dx = p.getX() - v.getX(), dz = p.getZ() - v.getZ();
         return staying ? stillBehind(v.yBodyRot, dx, dz) : behind(v.yBodyRot, dx, dz);
     }
@@ -266,6 +279,8 @@ public final class Pickpocket {
     private static void finish(ServerPlayer p, LivingEntity v, Session s) {
         ServerLevel level = p.serverLevel();
         boolean plant = s.hotbar() >= 0;
+        // The selected hotbar item may have changed during the lift.
+        if (!valid(p, v, s.mark(), s.slot(), s.hotbar())) { close(p, s); return; }
         ItemStack aimed = plant ? p.getInventory().getItem(s.hotbar()) : Pockets.view(level, v, s.mark(), p).get(s.slot());
         Caught caught = Caught.judge(level, p, v, level(p));
         if (!caught.byMark()) {
@@ -284,7 +299,8 @@ public final class Pickpocket {
     private static void lift(ServerLevel level, ServerPlayer p, LivingEntity v, Session s) {
         ItemStack got = Pockets.take(level, v, s.mark(), s.slot());
         if (got.isEmpty()) return; // an empty pocket: nothing to show for it, nothing learned
-        if (!ExileSkills.has(p, CLEAN_HANDS)) LiftedMark.mark(got, Characters.idOf(v), (v instanceof Player vp ? Characters.name(vp) : v.getName().getString()));
+        if (ExileSkills.has(p, CLEAN_HANDS)) got.remove(LiftedMark.TYPE.get());
+        else LiftedMark.mark(got, Characters.idOf(v), (v instanceof Player vp ? Characters.name(vp) : v.getName().getString()));
         if (ExileSkills.has(p, "pickpocketing.cutpurse") && BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath().endsWith("knife")) {
             v.spawnAtLocation(got);
         } else if (!p.getInventory().add(got)) p.drop(got, false);
@@ -298,8 +314,11 @@ public final class Pickpocket {
         if (one.is(BOMBS)) {
             PrimedTnt bomb = new PrimedTnt(level, v.getX(), v.getY(), v.getZ(), p);
             bomb.setFuse(FUSE);
-            level.addFreshEntity(bomb);
-            bomb.startRiding(v, true);
+            if (!level.addFreshEntity(bomb) || !bomb.startRiding(v, true)) {
+                bomb.discard();
+                held.grow(1);
+                return;
+            }
         } else if (!Pockets.put(level, v, one)) {
             held.grow(1);
             return;

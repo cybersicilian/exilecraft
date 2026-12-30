@@ -1,0 +1,202 @@
+package com.cybersicilian.exile_core.ui.client.machine;
+
+import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
+import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.*;
+import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.*;
+import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
+import static java.lang.Math.*;
+
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+
+/** Prepare lettering and the 20 ink samples once per snapshot. Exact amounts are never read back off a needle. */
+final class PanelMeters {
+    record Faceplate(Component name, Component unit, String figure, String[] legends, boolean energy, double cost) {}
+    private final List<Faceplate> scales = new ArrayList<>();
+    private final List<Integer> history;
+    private final int peak;
+    private final long total;
+    private final Component output, sum, high;
+
+    PanelMeters(MachinePanel p) {
+        history=p.record();
+        peak=history.stream().mapToInt(Integer::intValue).max().orElse(0);
+        total=history.stream().mapToLong(Integer::longValue).sum();
+        output=tr("hardware.history",history.size());
+        sum=tr("hardware.total",number(total)); high=tr("hardware.peak",number(peak));
+        for(var gauge:p.gauges()) {
+            long cap=capacity(gauge.figure());
+            double requirement=0;
+            if (cap>0 && p.recipe().batch()!=null) for(var q:p.recipe().batch().costs()) {
+                if (q.icon().isEmpty() || !q.icon().is(gauge.icon())) continue;
+                var raw=q.figure().getString().split(" ",2)[0];
+                if (numeric(raw)) requirement=InstrumentResponse.bounded(Long.parseLong(raw)/(double)cap);
+            }
+            scales.add(faceplate(gauge,requirement));
+        }
+    }
+
+    static Faceplate faceplate(MachinePanel.Gauge gauge,double requirement) {
+        var name=switch(gauge.label()) {
+            case "exile_core.machine.reading.power" -> tr("hardware.power");
+            case "exile_core.machine.reading.argon" -> tr("hardware.argon");
+            default -> Component.translatable(gauge.label());
+        };
+        var unit=gauge.unit().isEmpty()?Component.empty():Component.translatable(gauge.unit());
+        String figure=quantity(gauge.figure());
+        if (!unit.getString().isBlank() && !figure.endsWith(unit.getString())) figure+=" "+unit.getString();
+        long cap=capacity(gauge.figure());
+        String[] labels=new String[5];
+        for(int i=0;i<=4;i++) labels[i]=cap>=4 && cap%4==0 ? number((cap/4)*i) : (25*i)+"%";
+        return new Faceplate(name,unit,figure,labels,gauge.unit().endsWith(".fe"),requirement);
+    }
+
+    private static boolean numeric(String s) {
+        return !s.isEmpty() && s.length()<19 && s.chars().allMatch(c -> c>='0' && c<='9');
+    }
+    private static long capacity(String s) {
+        int split=s.indexOf('/');
+        if (split<0) return 0;
+        String suffix=s.substring(split+1).trim();
+        return numeric(suffix)?Long.parseLong(suffix):0;
+    }
+
+    Faceplate plate(int i) { return scales.get(i); }
+    int count() { return scales.size(); }
+    Component chartName() { return output; }
+    Component sample(int i) {
+        return i==history.size()-1 ? tr("hardware.recent",number(history.get(i)))
+                : tr("hardware.sample",history.size()-i-1,number(history.get(i)));
+    }
+    Component summary() { return sum.copy().append(" · ").append(high); }
+
+    void dial(InstrumentCanvas ink,InstrumentMotion motion,Part part,int index,Area area,boolean pocket) {
+        draw(ink,plate(index),part.travel(),motion.value(part),area,pocket);
+    }
+
+    /** Shared by the working face and the public readings. Only the operator knows batch requirements. */
+    static void mounted(InstrumentCanvas ink,Area box,Faceplate scale,Travel travel,double amount) {
+        ink.recess(box);
+        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
+        int w=Math.min(box.w()-14,box.h()-14);
+        var face=new Area(box.x()+(box.w()-w)/2,box.y()+(box.h()-w)/2,w,w);
+        draw(ink,scale,travel,amount,face,true);
+        if (ink instanceof WorldInk world) world.pane(face.x()+10,face.y()+11,face.w()-20,face.h()-24,world.depth()+.77);
+    }
+
+    /** Three textured pieces per remote reading. Omit lettering, illuminated divisions and glass. */
+    static void distant(WorldInk ink,Area box,Travel travel,double amount) {
+        ink.plane(2);
+        ink.push(box.x(),box.y(),box.w()/106.,box.h()/106.);
+        ink.die(DIAL,0,0,106,106);
+        hand(ink,travel,amount,false);
+        ink.pop();
+    }
+
+    private static void draw(InstrumentCanvas ink,Faceplate scale,Travel travel,double amount,Area area,boolean pocket) {
+        double scaleX=area.w()/106.,scaleY=area.h()/110.;
+        ink.push(area.x(),area.y(),scaleX,scaleY);
+        ink.die(DIAL,0,0,106,106);
+        int glowing=scale.energy()?0xffdb8126:0xff27bcb0;
+        if (!(ink instanceof WorldInk world) || world.close) ink.managed(() -> {
+            for(int i=0;i<40;i++) {
+                double d=(i+.5)/40;
+                int c=d<scale.cost() ? 0xffc53617 : d<=amount ? glowing : 0;
+                if (c==0) continue;
+                double theta=travel.initial()+travel.reach()*d;
+                ink.pivot(53,52.3,theta);
+                ink.tile(94.8,50.55,2.8,3.54,c);
+                ink.tile(95.3,50.8,.48,2.85,0x58fffcca);
+                ink.pop();
+            }
+        });
+        if (scale.cost()>=.03) {
+            ink.pivot(53,52.3,travel.initial()+travel.reach()*scale.cost()+90);
+            ink.die(SCALE_TICK,50,12.8);
+            ink.pop();
+        }
+        String[] labels=scale.legends();
+        if (!pocket) {
+            ink.text(labels[0],24.5,70.5,17,7.4,CREAM);
+            ink.text(labels[1],29,41.7,27,6.7,CREAM);
+            ink.text(labels[2],53,20.6,39,7.3,CREAM);
+            ink.text(labels[3],77,41.7,27,6.7,CREAM);
+            ink.text(labels[4],82.5,70.5,25,6.9,CREAM);
+            ink.text(scale.name(),53,scale.unit().getString().isBlank()?71:66.5,42,8.6,CREAM);
+            ink.text(scale.unit(),53,76,29,7.35,CREAM);
+        } else {
+            // Use a graduation at the halfway point. The only number on this small
+            // face is the live value in the window below the needle.
+            ink.pivot(53,52.3,travel.initial()+travel.reach()*.5);
+            ink.tile(89.5,51.4,6.5,1.8,0xffffebbe);
+            ink.pop();
+            ink.text(scale.name(),53,74,60,12.2,CREAM);
+        }
+        hand(ink,travel,amount,amount<scale.cost());
+        ink.die(SCALE,6.4,92.4,93.2,pocket?18:16);
+        ink.text(scale.figure(),53,pocket?101.2:100,78.7,pocket?11:8,CREAM);
+        ink.pop();
+    }
+
+    private static void hand(InstrumentCanvas ink,Travel travel,double amount,boolean shortfall) {
+        double position=travel.initial()+travel.reach()*amount;
+        ink.pivot(53,52.3,position-180);
+        if (shortfall) ink.shade(POINTER,8,49.3,50,7,0xff634f,1);
+        else ink.die(POINTER,8,49.3);
+        ink.pop();
+        ink.die(HUB,46,45.3);
+    }
+
+    void chart(CabinetInk ink,InstrumentMotion motion,Area a) {
+        ink.push(a.x(),a.y(),a.w()/186.,a.h()/68.);
+        ink.die(PAPER,1.8,0,182.4,68);
+        ink.text(output,92.5,7.8,135,8.4,CREAM);
+        ink.text(sum,51,58.65,68,7.6,CREAM);
+        ink.text(high,132,58.65,63,7.6,CREAM);
+        double offset=motion.paperOffset();
+        double top=13.6,bottom=51.4,left=21,right=171;
+        long stride=1;
+        while (peak>8*stride) stride*=2;
+        int steps=(int)clamp(ceilDiv((long)peak,stride),4L,8L);
+        long max=stride*steps;
+        for(int i=0;i<=steps;i++) {
+            double y=bottom-(bottom-top)*i/steps;
+            ink.text(number(max*i/steps),14.8,y,10.6,steps==4?5.45:4.5,CREAM);
+        }
+        if (!history.isEmpty()) {
+            double dx=(right-left)/history.size();
+            ink.g.drawManaged(() -> {
+                double lastY=bottom-(bottom-top)*min(1,motion.previousCount()/(double)max);
+                if (offset>0) trace(ink,left,lastY,left+offset*dx,lastY);
+                for(int i=0;i<history.size();i++) {
+                    double start=left+(i+offset)*dx;
+                    double y=bottom-(bottom-top)*(history.get(i)/(double)max);
+                    if (i>0 || offset>0) trace(ink,start,lastY,start,y);
+                    trace(ink,start,y,min(right,start+dx+.17),y);
+                    lastY=y;
+                }
+            });
+            double tip=bottom-(bottom-top)*InstrumentResponse.bounded(motion.value(motion.layout.get("record")))*peak/max;
+            ink.die(PEN,right-.5,tip-3.3,11,6.6);
+            ink.die(HALO,right-5,bottom-(bottom-top)*history.getLast()/max-5,10,10);
+        }
+        ink.die(DRUM,-.6,.15,11.4,67.24);
+        ink.die(DRUM,175.3,.15,11.4,67.24);
+        ink.pop();
+    }
+
+    private static void trace(CabinetInk ink,double x,double y,double a,double b) {
+        if(abs(a-x)+abs(b-y)<.01) return;
+        double u=min(x,a),v=min(y,b),w=abs(a-x),h=abs(b-y);
+        ink.tile(u-1.52,v-1.52,w+3.04,h+3.04,0x1ff77100);
+        ink.tile(u-.84,v-.84,w+1.68,h+1.68,0x54ff7500);
+        ink.tile(u-.39,v-.39,w+.78,h+.78,0xffffa52b);
+        ink.tile(u-.165,v-.24,w+.33,h+.48,0xffffec91);
+    }
+
+    void dial(CabinetInk ink,InstrumentMotion motion,Part part,int index,Area area,boolean pocket) {
+        dial((InstrumentCanvas)ink,motion,part,index,area,pocket);
+    }
+}

@@ -34,6 +34,13 @@ public final class GliderGusts {
     private GliderGusts() {}
 
     public static void init(IEventBus game) {
+        com.cybersicilian.exile_core.skills.GlidePerks.gliders(p -> Movement.get(p).state().paragliding());
+        com.cybersicilian.exile_core.skills.GlidePerks.updrafts(p -> {
+            var wind = tictim.paraglider.wind.Wind.of(p.level());
+            if (wind == null) return pos -> 0;
+            wind.placeAround(p);
+            return pos -> tictim.paraglider.wind.Wind.getWindAbove(p.level(), new net.minecraft.world.phys.AABB(pos));
+        });
         game.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % EVERY == 0) gust(p);
         });

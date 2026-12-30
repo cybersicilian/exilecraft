@@ -59,8 +59,8 @@
           "name": "Change the Subject",
           "text": "asked where you were, you talk about the weather and the guard forgets the question",
           "level": 10,
-          "needs": "a guard",
-          "how": "Alt + Use · Distract a questioning guard with the weather."
+          "needs": "a guard questioning you",
+          "how": "Alt + Use · Talk about the weather to end this stop. Your heat stays."
         },
         {
           "id": "wasn_t_me",
@@ -76,7 +76,7 @@
           "text": "a townsperson you spin a story to spreads it, and the guards go looking in the wrong place",
           "level": 25,
           "needs": "a townsperson who doesn't dislike you",
-          "how": "In a town where you have heat, tell a townsperson a story: the watch looks the wrong way for two minutes. Once a day in each town."
+          "how": "When you have heat, tell a resident a story. The watch searches the false trail for two minutes. Once per day in each town."
         },
         {
           "id": "lost_my_way",
@@ -84,7 +84,7 @@
           "text": "a guard who finds you trespassing walks you out instead of in",
           "level": 40,
           "needs": "",
-          "how": "Works by itself: a guard who sees you trespass tells you the way out and makes no report."
+          "how": "Cross a door you picked. Follow the guard back out before the escort ends."
         },
         {
           "id": "seeds_of_doubt",

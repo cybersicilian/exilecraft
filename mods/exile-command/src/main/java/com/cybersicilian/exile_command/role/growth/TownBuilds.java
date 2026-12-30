@@ -162,9 +162,30 @@ public final class TownBuilds extends SavedData {
             return result;
         }
 
+        /** A draft holds its footprint. It contributes no workplace, claim on stores or active building slot. */
+        boolean draft(Site site) {
+            Work w = works.get(site.id);
+            return w != null && w.policy.mode() == BuildQueue.Mode.DRAFT;
+        }
+
+        int activeWorks() {
+            return (int) works.values().stream().filter(w -> !w.policy.paused()).count();
+        }
+
+        /** Never remove an order that has actually started. Keep nextId monotonic across cancellations and reloads. */
+        boolean eraseDraft(Work w, int stage, long revision) {
+            Site s = sites.get(w.site);
+            if (s == null || s.complete || s.stage != 0 || stage != 0 || w.stage != 0 || !w.policy.erasable(revision)
+                    || w.cursor != 0 || w.grounded || w.skipped != 0 || w.due != 0 || !w.scaffold.isEmpty()
+                    || !w.issued.isEmpty() || !w.outstanding.isEmpty() || works.get(w.site) != w) return false;
+            works.remove(w.site);
+            sites.remove(w.site);
+            return true;
+        }
+
         public List<VillageGrowth.Building> buildings() {
             List<VillageGrowth.Building> out = new ArrayList<>();
-            for (Site s : sites.values()) out.add(s.growth());
+            for (Site s : sites.values()) if (!draft(s)) out.add(s.growth());
             return out;
         }
 
@@ -413,7 +434,7 @@ public final class TownBuilds extends SavedData {
         work.cursor = w.getInt("cursor");
         var resume = BuildQueue.Mode.saved(w.getString("resume"));
         work.policy = new BuildQueue.Policy(BuildQueue.Mode.saved(w.getString("priority")),
-                resume == BuildQueue.Mode.PAUSED ? BuildQueue.Mode.NORMAL : resume, w.getLong("revision"));
+                resume.held() ? BuildQueue.Mode.NORMAL : resume, w.getLong("revision"));
         work.due = w.getInt("due");
         work.skipped = w.getInt("skipped");
         // A work saved before ground work (#2519) that had begun its steps stands on its ground already.

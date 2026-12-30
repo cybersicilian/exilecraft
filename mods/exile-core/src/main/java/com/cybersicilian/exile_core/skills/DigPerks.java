@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.compat.UltimineKey;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -12,35 +14,26 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/**
- * Digging's perks (#2421, #1821):
- * <ul>
- *   <li><b>Backfill</b>: the last 64 blocks you dug with a shovel are remembered; hit the floor of one of those holes
- *       with a shovel and every remembered hole within 4 blocks that still stands open fills back as it was.</li>
- *   <li><b>Sinkhole</b>: crouch three times within a second and a half, and the two shovel-soft blocks (dirt, sand,
- *       gravel and the like) under the foe you look at, within 12 blocks, give way; once every five seconds.</li>
- *   <li><b>Steady Brush</b>: a brush never breaks a find — breaking a suspicious block while holding a brush
- *       delivers its buried item intact, and the brush never snaps mid-brush.</li>
- * </ul>
- */
+/** Digging (#2421, #1821). Remember completed digs, never speculative break attempts. */
 public final class DigPerks {
     public static final String BACKFILL = "digging.backfill", SINKHOLE = "digging.sinkhole",
             STEADY_BRUSH = "digging.steady_brush";
@@ -57,58 +50,88 @@ public final class DigPerks {
     private DigPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(DigPerks::onBreak);
+        NeoForge.EVENT_BUS.addListener(DigPerks::onDrops);
         NeoForge.EVENT_BUS.addListener(DigPerks::onHit);
         NeoForge.EVENT_BUS.addListener(DigPerks::onTick);
-        NeoForge.EVENT_BUS.addListener(DigPerks::onBrushTick);
+        NeoForge.EVENT_BUS.addListener(DigPerks::onLeave);
     }
 
-    /** Steady Brush: keep a brush from snapping on its last point of wear while brushing. */
-    private static void onBrushTick(LivingEntityUseItemEvent.Tick e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getItem().getItem() instanceof BrushItem)
-                || !ExileSkills.has(p, STEADY_BRUSH) || !NicheActs.real(p)) return;
-        ItemStack brush = e.getItem();
-        if (brush.isDamageableItem() && brush.getDamageValue() >= brush.getMaxDamage() - 1) {
-            brush.setDamageValue(Math.max(0, brush.getMaxDamage() - 2));
-        }
+    private static void onLeave(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        UUID id = Characters.id(p);
+        STAMPED.remove(id);
+        CROUCHED.remove(id);
+        DUG.remove(id);
     }
 
-    private static void onBreak(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p)) return;
-        if (e.getLevel() instanceof ServerLevel sl && sl.getBlockEntity(e.getPos()) instanceof BrushableBlockEntity brushable
-                && (p.getMainHandItem().getItem() instanceof BrushItem || p.getOffhandItem().getItem() instanceof BrushItem)
-                && ExileSkills.has(p, STEADY_BRUSH) && NicheActs.real(p)) {
-            brushable.unpackLootTable(p);
-            ItemStack find = brushable.getItem().copy();
-            if (!find.isEmpty()) {
-                Block.popResource(sl, e.getPos(), find);
-                sl.playSound(null, e.getPos(), SoundEvents.BRUSH_SAND_COMPLETED, SoundSource.BLOCKS, 1.0F, 1.0F);
-            }
+    private static void onDrops(BlockDropsEvent e) {
+        if (!(e.getBreaker() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (e.getBlockEntity() instanceof BrushableBlockEntity site
+                && (e.getTool().getItem() instanceof BrushItem || p.getOffhandItem().getItem() instanceof BrushItem)
+                && ExileSkills.has(p, STEADY_BRUSH)) {
+            // Join the normal drops so cancellation still applies. A spent site has nothing to rescue.
+            site.unpackLootTable(p);
+            ItemStack find = site.getItem();
+            if (find.isEmpty() || e.getDrops().stream().anyMatch(i -> ItemStack.isSameItemSameComponents(i.getItem(),find))) return;
+            var v = e.getPos().getCenter();
+            var item = new ItemEntity(e.getLevel(), v.x, v.y, v.z, find.copy());
+            item.setDefaultPickUpDelay();
+            e.getDrops().add(item);
+            e.getLevel().playSound(null, e.getPos(), SoundEvents.BRUSH_SAND_COMPLETED, SoundSource.BLOCKS, 1, 1);
             return;
         }
-        if (!(p.getMainHandItem().getItem() instanceof ShovelItem)
-                || !e.getState().is(BlockTags.MINEABLE_WITH_SHOVEL) || !ExileSkills.has(p, BACKFILL)) return;
-        Deque<Dug> dug = DUG.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
-        dug.addFirst(new Dug(p.level().dimension(), e.getPos().immutable(), e.getState()));
-        while (dug.size() > REMEMBER) dug.removeLast();
+        if (!e.getTool().canPerformAction(ItemAbilities.SHOVEL_DIG) || !loose(e.getState())) return;
+        BlockPos pos = e.getPos().immutable();
+        if (ExileSkills.has(p, BACKFILL)) {
+            Deque<Dug> dug = DUG.computeIfAbsent(Characters.id(p), k -> new ArrayDeque<>());
+            dug.removeIf(d -> d.where() == p.level().dimension() && pos.equals(d.pos()));
+            dug.addFirst(new Dug(p.level().dimension(), pos, e.getState()));
+            while (dug.size() > REMEMBER) dug.removeLast();
+        }
+        if (p.isSprinting() && !MiningPerks.cuttingSingle() && !UltimineKey.held(p)
+                && pos.getY() == p.getBlockY() && pos.distManhattan(p.blockPosition()) == 1
+                && ExileSkills.has(p, KnockaboutPerks.MOLE) && canDig(p,pos.above())) {
+            MiningPerks.cutSingle(p,pos.above());
+        }
     }
 
-    /** Backfill: a shovel's hit on the floor of a hole you dug. */
+    static boolean loose(BlockState s) {
+        return s.is(Blocks.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.COARSE_DIRT)
+                || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND) || s.is(Blocks.GRAVEL);
+    }
+
+    private static boolean canDig(ServerPlayer p, BlockPos b) {
+        if (!p.getMainHandItem().canPerformAction(ItemAbilities.SHOVEL_DIG) || !BuilderPlans.mayEdit(p,b)) return false;
+        BlockState s = p.level().getBlockState(b);
+        return loose(s) && p.hasCorrectToolForDrops(s);
+    }
+
+    /** Fill from the bottom up. Grass needs plain dirt. Leave occupied and unpaid holes available for another swing. */
     private static void onHit(PlayerInteractEvent.LeftClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START
-                || !(p.getMainHandItem().getItem() instanceof ShovelItem) || !ExileSkills.has(p, BACKFILL) || !NicheActs.real(p)) return;
-        Deque<Dug> dug = DUG.get(p.getUUID());
+                || !p.isShiftKeyDown() || e.getFace() != net.minecraft.core.Direction.UP
+                || !p.getMainHandItem().canPerformAction(ItemAbilities.SHOVEL_DIG)
+                || !ExileSkills.has(p, BACKFILL) || !NicheActs.real(p)) return;
+        Deque<Dug> dug = DUG.get(Characters.id(p));
         if (dug == null) return;
-        Level level = p.level();
+        ServerLevel level = p.serverLevel();
         BlockPos hole = e.getPos().above();
-        if (dug.stream().noneMatch(d -> d.where() == level.dimension() && d.pos().equals(hole))) return;
+        if (!level.isEmptyBlock(hole) || dug.stream().noneMatch(d -> d.where() == level.dimension() && d.pos().equals(hole))) return;
         int filled = 0;
-        for (var it = dug.iterator(); it.hasNext(); ) {
-            Dug d = it.next();
-            if (d.where() != level.dimension() || !d.pos().closerThan(hole, FILL_REACH)) continue;
-            it.remove();
-            if (!level.getBlockState(d.pos()).canBeReplaced() || !level.mayInteract(p, d.pos())) continue;
-            level.setBlockAndUpdate(d.pos(), d.was());
+        for (Dug d : dug.stream().filter(d -> d.where() == level.dimension() && d.pos().closerThan(hole,FILL_REACH))
+                .sorted(java.util.Comparator.comparingInt(a -> a.pos().getY())).toList()) {
+            BlockPos pos = d.pos();
+            if (!BuilderPlans.mayEdit(p,pos) || !level.isEmptyBlock(pos)) continue;
+            BlockState fill = d.was().is(Blocks.GRASS_BLOCK) ? Blocks.DIRT.defaultBlockState() : d.was().getBlock().defaultBlockState();
+            if (!level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
+                    || !level.isUnobstructed(fill,pos,CollisionContext.empty())
+                    || !level.getEntitiesOfClass(LivingEntity.class,new AABB(pos)).isEmpty()) continue;
+            ItemStack wanted = new ItemStack(fill.getBlock());
+            ItemStack supply = p.getInventory().items.stream().filter(i -> ItemStack.isSameItemSameComponents(i,wanted))
+                    .findFirst().orElse(ItemStack.EMPTY);
+            if (supply.isEmpty() || !level.setBlockAndUpdate(pos,fill)) continue;
+            supply.shrink(1);
+            dug.remove(d);
             filled++;
         }
         if (filled > 0) {
@@ -119,46 +142,38 @@ public final class DigPerks {
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        boolean crouched = p.isShiftKeyDown(), was = Boolean.TRUE.equals(CROUCHED.put(p.getUUID(), crouched));
-        if (!crouched || was || !p.onGround() || !ExileSkills.has(p, SINKHOLE)) return;
+        UUID id = Characters.id(p);
+        boolean crouched = p.isShiftKeyDown(), was = Boolean.TRUE.equals(CROUCHED.put(id, crouched));
+        if (!crouched || was || !p.onGround() || !p.getMainHandItem().canPerformAction(ItemAbilities.SHOVEL_DIG)
+                || !ExileSkills.has(p, SINKHOLE)) return;
         long now = p.level().getGameTime();
-        Deque<Long> stamps = STAMPED.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+        Deque<Long> stamps = STAMPED.computeIfAbsent(id, k -> new ArrayDeque<>());
         stamps.addLast(now);
-        while (!stamps.isEmpty() && now - stamps.peekFirst() > STAMP_WINDOW) stamps.removeFirst();
+        while (!stamps.isEmpty() && (now < stamps.peekFirst() || now - stamps.peekFirst() > STAMP_WINDOW)) stamps.removeFirst();
         if (stamps.size() < STAMPS) return;
         stamps.clear();
-        Mob foe = sighted(p);
-        if (foe != null && NicheActs.real(p) && NicheActs.rationed(p, "sinkhole", SINK_EVERY)) sink(p, foe);
-    }
-
-    /** The hostile under the crosshair within reach, nearest first. */
-    private static Mob sighted(ServerPlayer p) {
-        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        Mob best = null;
-        double bestDist = Double.MAX_VALUE;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SINK_REACH),
-                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES) && p.hasLineOfSight(m))) {
-            Vec3 to = m.getBoundingBox().getCenter().subtract(eye);
-            double dist = to.length();
-            if (dist <= SINK_REACH && look.dot(to.normalize()) > 0.96 && dist < bestDist) {
-                best = m;
-                bestDist = dist;
-            }
-        }
-        return best;
+        Vec3 eye = p.getEyePosition(), end = p.pick(SINK_REACH, 1, false).getLocation();
+        var hit = ProjectileUtil.getEntityHitResult(p,eye,end,new AABB(eye,end).inflate(1),
+                t -> t.isPickable() && !t.isSpectator(),eye.distanceToSqr(end));
+        if (hit != null && hit.getEntity() instanceof Mob foe && NicheActs.real(p)
+                && foe.onGround() && !foe.isPassenger() && foe.getBbWidth() < 1 && MishapPerks.foe(p,foe)) sink(p,foe);
     }
 
     private static void sink(ServerPlayer p, Mob foe) {
         ServerLevel level = p.serverLevel();
-        BlockPos under = foe.blockPosition().below();
-        boolean gave = false;
-        for (int dy = 0; dy < 2; dy++) {
-            BlockPos at = under.below(dy);
-            BlockState s = level.getBlockState(at);
-            if (!s.is(BlockTags.MINEABLE_WITH_SHOVEL) || level.getBlockEntity(at) != null || !level.mayInteract(p, at)) break;
-            level.destroyBlock(at, true, p);
-            gave = true;
-        }
-        if (gave) level.playSound(null, under, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.2F, 0.6F);
+        BlockPos under = foe.blockPosition().below(), floor = under.below(2);
+        if (!canDig(p,under) || !canDig(p,under.below())
+                || !level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)) return;
+        ItemStack tool = p.getMainHandItem();
+        if (tool.isDamageableItem() && tool.getMaxDamage() - tool.getDamageValue() < 2) return;
+        Vec3 centre = Vec3.atBottomCenterOf(under.above());
+        if (!level.noCollision(foe,foe.getBoundingBox().move(centre.subtract(foe.position())))
+                || !NicheActs.rationed(p, "sinkhole", SINK_EVERY)) return;
+        MiningPerks.cutSingle(p,under.below());
+        if (!level.isEmptyBlock(under.below()) || !canDig(p,under)) return;
+        MiningPerks.cutSingle(p,under);
+        if (!level.isEmptyBlock(under) || !foe.isAlive()) return;
+        foe.teleportTo(centre.x,centre.y,centre.z);
+        level.playSound(null, under, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.2F, 0.6F);
     }
 }

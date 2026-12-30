@@ -1,5 +1,14 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.bestiary.GemStacks;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
+import com.cybersicilian.exile_core.fishing.NightLines;
+import com.cybersicilian.exile_core.food.husbandry.abattoir.Abattoir;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.storage.StockpileRegistry;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -18,10 +27,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
@@ -38,6 +43,8 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.Tags;
 
 /** A single action, sampled on demand. No passive chunk loading or searches over the entire roster. */
 final class FlawFacts {
@@ -92,7 +99,12 @@ final class FlawFacts {
     }
 
     private static boolean farm(Entity e) {
-        return e instanceof Sheep || e instanceof Cow || e instanceof Pig || e instanceof Chicken;
+        return e.getType().is(Abattoir.LIVESTOCK);
+    }
+
+    private static boolean shears(ItemStack stack) {
+        return !stack.isEmpty() && (stack.is(Tags.Items.TOOLS_SHEAR)
+                || stack.canPerformAction(ItemAbilities.SHEARS_DIG));
     }
 
     private static String path(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath(); }
@@ -111,7 +123,8 @@ final class FlawFacts {
     }
 
     private static boolean plant(BlockState s) {
-        return s.is(BlockTags.FLOWERS) || s.getBlock() instanceof CropBlock
+        return s.is(BlockTags.FLOWERS) || s.is(com.cybersicilian.exile_core.event.HarvestEvents.ON_USE)
+                || s.is(BlockTags.CROPS) || s.getBlock() instanceof CropBlock
                 || has(path(s), "grass", "fern", "bush", "mushroom", "sapling", "sugar_cane", "vine", "cocoa")
                 && !s.is(Blocks.GRASS_BLOCK);
     }
@@ -126,7 +139,7 @@ final class FlawFacts {
         var p = player;
         var level = p.level();
         return switch (key) {
-            case "after_hit", "after_break", "after_place", "after_eat", "hurt_recent" -> !StrikeVerbs.ready(p, key);
+            case "after_jump", "after_hit", "after_break", "after_place", "after_eat", "hurt_recent" -> !StrikeVerbs.ready(p, key);
             case "reread" -> reread;
             case "sprint" -> p.isSprinting();
             case "sneak" -> p.isShiftKeyDown();
@@ -141,19 +154,21 @@ final class FlawFacts {
             case "submerged" -> p.isEyeInFluid(FluidTags.WATER);
             case "burning" -> p.isOnFire();
             case "cold" -> level.getBiome(feet).value().coldEnoughToSnow(feet);
-            case "storm" -> level.isThundering();
+            case "storm" -> Sky.thunderingNear(level, feet);
+            case "riding" -> test("mount") || test("boat") || test("cart");
+            case "savings" -> Purse.balance(p) >= Purse.Kind.TOPAZ.value;
             case "covered" -> !test("open");
             case "open" -> level.canSeeSky(feet.above());
             case "low" -> level.getBlockState(feet.above(2)).isSolidRender(level, feet.above(2));
             case "underground" -> feet.getY() < 48;
             case "deep" -> feet.getY() < 0;
             case "high" -> feet.getY() > 100;
-            case "day" -> level.isDay();
-            case "night" -> !level.isDay();
-            case "dawn" -> level.getDayTime() % 24000 < 2000;
-            case "noon" -> Math.abs(level.getDayTime() % 24000 - 6000) < 1500;
-            case "dusk" -> Math.abs(level.getDayTime() % 24000 - 12000) < 1200;
-            case "midnight" -> Math.abs(level.getDayTime() % 24000 - 18000) < 1500;
+            case "day" -> LocalSky.dayAt(level, feet);
+            case "night" -> LocalSky.nightAt(p.serverLevel(), feet);
+            case "dawn" -> LocalSky.tickOfDayAt(level, feet) < 2000;
+            case "noon" -> Math.abs(LocalSky.tickOfDayAt(level, feet) - 6000) < 1500;
+            case "dusk" -> Math.abs(LocalSky.tickOfDayAt(level, feet) - 12000) < 1200;
+            case "midnight" -> Math.abs(LocalSky.tickOfDayAt(level, feet) - 18000) < 1500;
             case "bright" -> level.getMaxLocalRawBrightness(feet.above()) >= 12;
             case "dark" -> level.getMaxLocalRawBrightness(feet.above()) <= 6;
             case "helm" -> wearing(EquipmentSlot.HEAD);
@@ -164,6 +179,9 @@ final class FlawFacts {
             case "shield" -> shield();
             case "off" -> !p.getOffhandItem().isEmpty();
             case "fist" -> hand.isEmpty();
+            case "improvised" -> hand.getItem() instanceof net.minecraft.world.item.BlockItem;
+            case "sick" -> p.hasEffect(net.minecraft.world.effect.MobEffects.POISON);
+            case "edge_near" -> FlawVerbs.atDrop(p);
             case "lit" -> light(hand) || light(p.getOffhandItem());
             case "worn" -> hand.isDamageableItem() && hand.getDamageValue() * 2 > hand.getMaxDamage();
             case "axe" -> hand.is(ItemTags.AXES);
@@ -171,8 +189,8 @@ final class FlawFacts {
             case "hoe" -> hand.is(ItemTags.HOES);
             case "pick" -> hand.is(ItemTags.PICKAXES);
             case "sword" -> hand.is(ItemTags.SWORDS);
-            case "shears_hand" -> hand.is(Items.SHEARS);
-            case "rod_hand" -> hand.is(Items.FISHING_ROD) || p.getOffhandItem().is(Items.FISHING_ROD);
+            case "shears_hand" -> shears(hand);
+            case "rod_hand" -> NightLines.isRod(hand) || NightLines.isRod(p.getOffhandItem());
             case "packed" -> p.getInventory().items.stream().filter(s -> !s.isEmpty()).limit(18).count() >= 18;
             case "food" -> carries(s -> s.has(DataComponents.FOOD));
             case "bowl" -> carries(s -> s.is(Items.BOWL));
@@ -181,29 +199,30 @@ final class FlawFacts {
                     || s.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER));
             case "bed" -> carries(s -> s.is(ItemTags.BEDS) || path(s).contains("bedroll"));
             case "wool" -> carries(s -> s.is(ItemTags.WOOL));
-            case "rope" -> carries(s -> s.is(Items.STRING) || s.is(Items.LEAD));
-            case "clock" -> carries(s -> s.is(Items.CLOCK));
-            case "compass" -> carries(s -> s.is(Items.COMPASS));
-            case "map" -> carries(s -> s.is(Items.MAP) || s.is(Items.FILLED_MAP));
-            case "paper" -> carries(s -> s.is(Items.PAPER));
-            case "reference" -> carries(s -> s.is(Items.BOOK));
-            case "feather" -> carries(s -> s.is(Items.FEATHER));
+            case "rope" -> carries(s -> s.is(StockpileRegistry.CORDAGE) || s.is(Items.LEAD));
+            case "clock" -> Survey.carries(p, Instrument.WATCH);
+            case "compass" -> Survey.carries(p, Instrument.COMPASS) || Survey.carriesTag(p, ItemTags.COMPASSES);
+            case "map" -> Survey.carriesTag(p, Survey.MAPS);
+            case "paper" -> carries(RoleMaterials::writingSurface);
+            case "reference" -> carries(s -> s.is(ItemTags.BOOKSHELF_BOOKS) || s.is(ItemTags.LECTERN_BOOKS));
+            case "feather" -> carries(s -> s.is(Tags.Items.FEATHERS));
             case "flint" -> carries(s -> s.is(Items.FLINT) || s.is(Items.FLINT_AND_STEEL));
-            case "rod" -> carries(s -> s.is(Items.FISHING_ROD));
+            case "rod" -> carries(NightLines::isRod);
             case "glass" -> carries(s -> s.is(Items.SPYGLASS));
             case "brush" -> carries(s -> s.is(Items.BRUSH));
-            case "shears" -> carries(s -> s.is(Items.SHEARS));
+            case "shears" -> carries(FlawFacts::shears);
             case "hoe_kit" -> carries(s -> s.is(ItemTags.HOES));
-            case "stick" -> carries(s -> s.is(Items.STICK));
+            case "stick" -> carries(s -> s.is(Tags.Items.RODS_WOODEN));
             case "torch_kit" -> carries(s -> path(s).endsWith("torch"));
             case "arrows" -> carries(s -> s.is(ItemTags.ARROWS));
-            case "bread" -> carries(s -> path(s).endsWith("bread"));
+            case "bread" -> carries(s -> s.is(Tags.Items.FOODS_BREAD) || path(s).endsWith("bread"));
             case "flower" -> carries(s -> s.is(ItemTags.FLOWERS));
             case "sapling" -> carries(s -> s.is(ItemTags.SAPLINGS));
-            case "wheat" -> carries(s -> s.is(Items.WHEAT));
-            case "seeds" -> carries(s -> path(s).contains("seeds"));
+            case "track" -> test("cart") || test("rail") || test("rail_near");
+            case "wheat" -> carries(s -> s.is(ItemTags.COW_FOOD));
+            case "seeds" -> carries(s -> s.is(Tags.Items.SEEDS) || path(s).contains("seeds"));
             case "gold_kit" -> carries(s -> path(s).startsWith("gold") || path(s).equals("raw_gold"));
-            case "gem" -> carries(s -> s.is(Items.DIAMOND) || s.is(Items.EMERALD) || s.is(Items.AMETHYST_SHARD));
+            case "gem" -> carries(s -> s.is(Tags.Items.GEMS) || GemStacks.gem(s).isPresent() || Purse.value(s) > 0);
             case "low_health" -> p.getHealth() < p.getMaxHealth() / 2;
             case "wounded_target" -> other instanceof LivingEntity e && e.getHealth() < e.getMaxHealth() / 2;
             case "heavy" -> damage >= 6;
@@ -223,7 +242,7 @@ final class FlawFacts {
             case "skeleton" -> other instanceof AbstractSkeleton;
             case "zombie" -> other instanceof Zombie;
             case "beast" -> other instanceof Animal;
-            case "pet" -> other == null ? nearby(e -> e instanceof TamableAnimal) : other instanceof TamableAnimal;
+            case "pet" -> other == null ? test("pet_near") : other instanceof TamableAnimal;
             case "livestock" -> other == null ? nearby(FlawFacts::farm) : farm(other);
             case "beast_near" -> nearby(e -> e instanceof Animal);
             case "pet_near" -> nearby(e -> e instanceof TamableAnimal);
@@ -234,14 +253,22 @@ final class FlawFacts {
                     && e.isAlive() && p.distanceToSqr(e) <= 64);
             case "crowded" -> level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(6),
                     mob -> mob.isAlive() && mob.distanceToSqr(p) <= 36).size() >= 2;
-            case "fish" -> has(path(meal), "cod", "salmon", "fish", "trout");
-            case "meat" -> has(path(meal), "meat", "beef", "pork", "rabbit", "mutton", "chicken", "venison", "steak");
-            case "sweet" -> has(path(meal), "honey", "pie", "cookie", "cake", "chocolate", "sugar");
-            case "fruit_food" -> has(path(meal), "apple", "berry", "berries", "melon", "fruit", "grape", "peach");
-            case "cooked" -> path(meal).startsWith("cooked_") && (test("meat") || test("fish"))
+            case "fish" -> meal.is(ItemTags.FISHES) || meal.is(Tags.Items.FOODS_RAW_FISH)
+                    || meal.is(Tags.Items.FOODS_COOKED_FISH) || has(path(meal), "cod", "salmon", "fish", "trout");
+            case "fungus" -> meal.is(Tags.Items.MUSHROOMS) || has(path(meal), "mushroom", "fungus", "truffle");
+            case "meat" -> meal.is(ItemTags.MEAT) || meal.is(Tags.Items.FOODS_RAW_MEAT)
+                    || meal.is(Tags.Items.FOODS_COOKED_MEAT)
+                    || has(path(meal), "meat", "beef", "pork", "rabbit", "mutton", "chicken", "venison", "steak");
+            case "sweet" -> meal.is(Tags.Items.FOODS_CANDY) || meal.is(Tags.Items.FOODS_PIE)
+                    || meal.is(Tags.Items.FOODS_COOKIE) || has(path(meal), "honey", "pie", "cookie", "cake", "chocolate", "sugar");
+            case "fruit_food" -> meal.is(Tags.Items.FOODS_FRUIT) || meal.is(Tags.Items.FOODS_BERRY)
+                    || has(path(meal), "apple", "berry", "berries", "melon", "fruit", "grape", "peach");
+            case "cooked" -> meal.is(Tags.Items.FOODS_COOKED_MEAT) || meal.is(Tags.Items.FOODS_COOKED_FISH)
+                    || path(meal).startsWith("cooked_") && (test("meat") || test("fish"))
                     || meal.is(Items.BAKED_POTATO) || path(meal).contains("stew");
             case "hearth" -> near(FlawFacts::furnace);
             case "flowers" -> near(s -> s.is(BlockTags.FLOWERS));
+            case "worktable" -> near(s -> has(path(s), "workbench", "crafting_table"));
             case "window" -> near(s -> path(s).contains("glass"));
             case "bars" -> near(s -> s.is(Blocks.IRON_BARS) || s.is(Blocks.CHAIN));
             case "door" -> near(s -> s.is(BlockTags.DOORS));

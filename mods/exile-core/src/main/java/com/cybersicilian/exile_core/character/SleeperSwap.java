@@ -59,6 +59,7 @@ final class SleeperSwap {
     static Optional<String> refusal(ServerPlayer p) {
         if (p.isDeadOrDying()) return Optional.of("dead");
         if (p.isSleeping()) return Optional.of("sleeping");
+        if (BoonVerbs.pendingStand(p)) return Optional.of("last_stand");
         if (recent(p, p.getLastHurtByMobTimestamp()) || recent(p, p.getLastHurtMobTimestamp())) return Optional.of("combat");
         if (!p.onGround() && !p.isInWater() && !p.isPassenger() && !p.getAbilities().flying) return Optional.of("falling");
         return Optional.empty();
@@ -159,6 +160,8 @@ final class SleeperSwap {
      * data, attribute bases at their defaults, full health and food.
      */
     static void clear(ServerPlayer p) {
+        CharacterVerbs.clearTransient(p);
+        com.cybersicilian.exile_core.net.PrivateGlow.leaveBody(p);
         p.getInventory().clearContent();
         p.getEnderChestInventory().clearContent();
         p.removeAllEffects();

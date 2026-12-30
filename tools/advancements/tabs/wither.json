@@ -883,7 +883,7 @@
       "required": false,
       "icon": "exile_core:oak_chest",
       "title": "Clean Delivery",
-      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
       "criteria": [
         {
           "kind": "hint",
@@ -891,6 +891,10 @@
           "match": "clean_delivery",
           "say": "Deliver into a clean room"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_heart": {
@@ -1028,7 +1032,7 @@
       "icon": "createdieselgenerators:engine_piston",
       "title": "Supply the Works",
       "frame": "task",
-      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1036,7 +1040,13 @@
           "say": "Choose one: Clean Delivery / Combustion"
         }
       ],
-      "parent": "route_oil"
+      "parent": "route_oil",
+      "recipe_items": [
+        "createdieselgenerators:diesel_engine",
+        "createdieselgenerators:large_diesel_engine",
+        "exile_core:parchment",
+        "minecraft:paper"
+      ]
     },
     "route_laser": {
       "pillar": "power",

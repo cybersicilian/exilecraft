@@ -114,6 +114,16 @@ public final class CrimePerksGameTest {
         });
     }
 
+    @GameTest(template="empty",batch="perk_verbs")
+    public static void anOrdinaryNameIsNotACommand(GameTestHelper h) {
+        var foe=still(h,EntityType.PILLAGER,1,1);
+        foe.setCustomName(Component.literal("Captain"));
+        h.assertTrue(!Looting.captain(foe),"a renamed enemy is not a captain");
+        foe.setPatrolLeader(true);
+        h.assertTrue(Looting.captain(foe),"an actual patrol leader counts");
+        h.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void turnOutTheirPocketsTakesWhatTheyCarried(GameTestHelper h) {
         ServerPlayer p = player(h, "cp_turn", "looting", Looting.TURN_OUT);
@@ -324,7 +334,8 @@ public final class CrimePerksGameTest {
             h.getLevel().setBlockAndUpdate(door.east().below(), Blocks.OAK_PLANKS.defaultBlockState());
             h.getLevel().setBlockAndUpdate(door.east(), Blocks.FIRE.defaultBlockState());
             Zombie z = still(h, EntityType.ZOMBIE, 1, 2);
-            boolean thrown = Arson.backdraft(p, h.getLevel(), door);
+            boolean reversed = Arson.backdraft(h.getLevel(), door, net.minecraft.core.Direction.EAST);
+            boolean thrown = !reversed && Arson.backdraft(h.getLevel(), door, net.minecraft.core.Direction.WEST);
             boolean burning = z.isOnFire();
             h.getLevel().setBlockAndUpdate(door.east(), Blocks.AIR.defaultBlockState());
             h.getLevel().setBlockAndUpdate(door.east().below(), Blocks.AIR.defaultBlockState());

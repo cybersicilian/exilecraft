@@ -15,7 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
+import com.cybersicilian.exile_core.skills.CollectionBook;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -170,12 +170,12 @@ public final class WorkPerks {
     // ---- Collector ----------------------------------------------------------------------------------------------
 
     /** The same drop may be a first discovery for just one of two onlookers. */
-    private static List<ItemEntity> newFinds(ServerPlayer p) {
+    public static List<ItemEntity> newFinds(ServerPlayer p) {
         if (!SuperPerks.has(p, "collector.eye_for_it")) return List.of();
         double range = SuperPerks.COMPANY;
         return p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(range),
                 drop -> drop.isAlive() && !drop.getItem().isEmpty() && p.distanceToSqr(drop) <= range * range
-                        && p.getStats().getValue(Stats.ITEM_PICKED_UP.get(drop.getItem().getItem())) == 0);
+                        && !CollectionBook.found(p, drop.getItem()));
     }
 
     /** Clear the Shelves: a chest's or barrel's contents go to whoever breaks it, as far as they can carry them. */

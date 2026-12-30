@@ -90,7 +90,7 @@ public final class WildHarvest extends LootModifier {
     }
 
     /** A seasonal plant that never grows: in a season tag, not year-round, and without random ticks (crops and bushes tick). */
-    static boolean seasonalPatch(BlockState state) {
+    public static boolean seasonalPatch(BlockState state) {
         return !state.isRandomlyTicking() && !state.is(YEAR_ROUND)
                 && (state.is(SPRING) || state.is(SUMMER) || state.is(AUTUMN) || state.is(WINTER));
     }

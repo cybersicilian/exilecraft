@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -210,6 +211,24 @@ public final class Law {
                 .sorted(Comparator.comparingLong(Pending::dueGameTime)).toList();
     }
 
+    /** How many people hold copies of those same incidents, including the witness asked. */
+    public static long witnessesTo(ServerLevel level, UUID witness, UUID offender) {
+        return LawData.get(level.getServer()).copies(witness, offender).stream().map(Pending::witness).distinct().count();
+    }
+
+    /** Let only the undelivered reports for this hold-up lapse. */
+    public static int loseTrail(ServerLevel level, UUID offender, Set<UUID> reports) {
+        return LawData.get(level.getServer()).drop(p -> offender.equals(p.offender()) && reports.contains(p.id()));
+    }
+
+    /** Hush Money. A different theft of identical goods still has a different report id. */
+    public static int hush(ServerLevel level, UUID witness, UUID offender) {
+        LawData data = LawData.get(level.getServer());
+        var ids = new java.util.HashSet<UUID>();
+        for (Pending p : data.copies(witness, offender)) ids.add(p.id());
+        return data.drop(p -> ids.contains(p.id()));
+    }
+
     /** {@code witness} won't carry their reports against {@code offender} (bribed, scared, talked round). Returns how many were dropped. */
     public static int silence(ServerLevel level, UUID witness, UUID offender, LawEnds.Silence how) {
         return LawData.get(level.getServer()).drop(p -> p.witness().equals(witness) && p.offender().equals(offender));
@@ -251,9 +270,15 @@ public final class Law {
         return Optional.ofNullable(stack.get(LiftedMark.TYPE.get())).map(LiftedMark::owner);
     }
 
+    /** Unseen room theft with a live discovery deadline, offered by the original taker. */
+    public static boolean undiscovered(ServerPlayer p, ItemStack stack) {
+        return stolen(stack) && Burglar.fresh(p, stack);
+    }
+
     /** Removes the owner's mark (a fence's work, or goods handed back are no longer stolen). Changes and returns {@code stack}. */
     public static ItemStack launder(ItemStack stack) {
         stack.remove(LiftedMark.TYPE.get());
+        Burglar.clearMark(stack);
         return stack;
     }
 

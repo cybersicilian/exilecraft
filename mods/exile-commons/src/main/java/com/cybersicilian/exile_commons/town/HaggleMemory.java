@@ -17,8 +17,31 @@ public final class HaggleMemory {
     public long fixedUntil = -1;
     public int fixedAsk;
 
+    /** Customer accounts share the keeper and character identities of the trading history. */
+    public boolean helped;
+    public long invited = -1, roundDay = -1;
+    public int warmth, shares;
+    public long hundredths;
+    /** A merged fractional entitlement is due at the next funded receipt. */
+    public long unfunded;
+
+    public long funded() {
+        if (hundredths < 0 || unfunded < 0 || unfunded > hundredths / 100)
+            throw new IllegalArgumentException("Unbalanced shop earnings");
+        return hundredths / 100 - unfunded;
+    }
+    public long release() {
+        long paid = funded();
+        hundredths -= paid * 100;
+        return paid;
+    }
+
+    public boolean hasAccount() {
+        return helped || warmth != 0 || shares != 0 || hundredths != 0;
+    }
+
     /** Nothing left worth saving. */
     public boolean blank(long day) {
-        return spokeDay < day && counteredDay < day && sourBy == 0 && fixedUntil <= day;
+        return !hasAccount() && spokeDay < day && counteredDay < day && sourBy == 0 && fixedUntil <= day;
     }
 }

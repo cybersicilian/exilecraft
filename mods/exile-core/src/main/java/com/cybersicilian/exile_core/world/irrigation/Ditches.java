@@ -122,9 +122,11 @@ public final class Ditches {
 
     /** Wets the farmland within {@link #REACH} of a wet ditch, at its level and one below. */
     static void moisten(ServerLevel level, BlockPos ditch) {
+        BlockState channel = level.getBlockState(ditch);
         for (BlockPos p : BlockPos.betweenClosed(ditch.offset(-REACH, -1, -REACH), ditch.offset(REACH, 0, REACH))) {
             BlockState s = level.getBlockState(p);
-            if (s.getBlock() instanceof FarmBlock && s.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE)
+            if (s.getBlock() instanceof FarmBlock && ClayLining.reaches(channel, ditch, p)
+                    && s.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE)
                 level.setBlock(p, s.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
         }
     }
@@ -139,7 +141,8 @@ public final class Ditches {
         double bestD = Double.MAX_VALUE;
         for (BlockPos p : BlockPos.betweenClosed(farmland.offset(-REACH, 0, -REACH), farmland.offset(REACH, 1, REACH))) {
             BlockState s = level.getBlockState(p);
-            if (!(s.getBlock() instanceof DitchBlock) || !s.getValue(DitchBlock.WET)) continue;
+            if (!(s.getBlock() instanceof DitchBlock) || !s.getValue(DitchBlock.WET)
+                    || !ClayLining.reaches(s, p, farmland)) continue;
             double d = p.distSqr(farmland);
             if (d < bestD) { bestD = d; best = p.immutable(); }
         }

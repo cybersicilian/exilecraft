@@ -21,7 +21,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Pot Luck: smashed pots in structures can drop coin or a key"
+      "text": "Pot Luck: smashed pots in structures can drop beads or a key"
     },
     {
       "level": 45,
@@ -46,8 +46,8 @@
           "name": "Kick Over",
           "text": "kick over a flower pot, a sign or a lantern",
           "level": 5,
-          "needs": "",
-          "how": "Sprint into it."
+          "needs": "a pot, sign or lantern",
+          "how": "Alt + Use · Kick over the block in front of you."
         },
         {
           "id": "egg_the_door",
@@ -55,7 +55,7 @@
           "text": "an egg thrown at a door leaves a mark its owner must clean",
           "level": 10,
           "needs": "an egg",
-          "how": "Throw an egg at a door."
+          "how": "Throw an egg at a claimed door. Its owner can crouch-use an empty hand on the stain to clean it."
         },
         {
           "id": "brick_through_the_window",
@@ -78,8 +78,8 @@
           "name": "Tag",
           "text": "paint a mark on any wall that only your group sees, as a waypoint",
           "level": 40,
-          "needs": "paint",
-          "how": "Paint a mark on any wall that only your group sees, as a waypoint."
+          "needs": "dye and a party",
+          "how": "Crouch-use dye on a wall to set a waypoint only your party can see."
         },
         {
           "id": "demolition_derby",

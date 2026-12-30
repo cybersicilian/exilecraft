@@ -12,14 +12,15 @@ import net.minecraft.world.phys.Vec3;
  */
 record StandIn(Vec3 pos, float xRot, float yRot, float headRot, Vec3 stood) {
 
-    /** Moves {@code p} so its eyes are at {@code at}'s point, looking along its heading; returns how to put it back. */
-    static StandIn at(ServerPlayer p, Origin at) {
+    /** Both sources use the player's look for Fan and spread. Only a remote cast may need a move. */
+    static StandIn forCast(ServerPlayer p, Origin at, CardSource source) {
         Vec3 d = at.dir();
-        Vec3 stood = at.pos().subtract(0, p.getEyeHeight(), 0);
+        if (at.atCaster() ? d.distanceToSqr(p.getLookAngle()) < 1.0E-10 : source.placesItself()) return null;
+        Vec3 stood = at.atCaster() ? null : at.pos().subtract(0, p.getEyeHeight(), 0);
         StandIn back = new StandIn(p.position(), p.getXRot(), p.getYRot(), p.getYHeadRot(), stood);
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance()));
-        p.setPos(stood);
+        if (stood != null) p.setPos(stood);
         p.setYRot(yaw);
         p.setXRot(pitch);
         p.setYHeadRot(yaw);
@@ -31,6 +32,6 @@ record StandIn(Vec3 pos, float xRot, float yRot, float headRot, Vec3 stood) {
         p.setXRot(xRot);
         p.setYRot(yRot);
         p.setYHeadRot(headRot);
-        if (p.position().distanceToSqr(stood) < 1.0E-4) p.setPos(pos);
+        if (stood != null && p.position().distanceToSqr(stood) < 1.0E-4) p.setPos(pos);
     }
 }

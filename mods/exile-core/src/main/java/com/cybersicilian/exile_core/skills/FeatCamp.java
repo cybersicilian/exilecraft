@@ -23,21 +23,46 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.stamina.Stamina;
 import static com.cybersicilian.exile_core.skills.FeatKit.*;
 import com.cybersicilian.exile_core.body.ExileBody;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.minecraft.world.level.block.state.BlockState;
 
 public final class FeatCamp {
+    private static boolean fabric(BlockState state) {
+        if (state.is(BlockTags.WOOL) || state.is(BlockTags.BEDS)) return true;
+        var id = name(state);
+        return id.contains("tent") || id.contains("shelter") || id.contains("canvas") || id.contains("tarp");
+    }
+
+    /** A peg holds connected fabric. Do not claim unrelated buildings or load chunks during a storm. */
+    public static boolean pegged(ServerLevel level, BlockPos at, BlockState state) {
+        if (!fabric(state)) return false;
+        var marks = FieldMarks.get(level).sites;
+        if (marks.isEmpty()) return false;
+        var pending = new ArrayDeque<BlockPos>();
+        var visited = new HashSet<BlockPos>();
+        visited.add(at.immutable());
+        pending.add(at);
+        while (!pending.isEmpty()) {
+            var pos = pending.remove();
+            var mark = marks.get(pos.asLong());
+            if (mark != null && mark.getString("kind").equals("tent")
+                    && mark.getString("block").equals(name(level.getBlockState(pos)))) return true;
+            for (var side : Direction.values()) {
+                var next = pos.relative(side);
+                if (at.distManhattan(next) <= 12 && visited.add(next) && level.hasChunkAt(next)
+                        && fabric(level.getBlockState(next))) pending.add(next);
+            }
+        }
+        return false;
+    }
+
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FeatCamp::hurt);
         NeoForge.EVENT_BUS.addListener(FeatCamp::shield);
-        NeoForge.EVENT_BUS.addListener((ExplosionEvent.Detonate e) -> {
-            if (e.getLevel() instanceof ServerLevel l)
-                e.getAffectedBlocks().removeIf(b -> FieldMarks.markedAt(l, b, "tent"));
-        });
         Stamina.freeCosts(p -> active(p, "storyNight") && night(p));
         act("tent_peg", "Peg down a shelter with a stick.",
                 c
-                -> c.edit() && c.h.is(Items.STICK) && c.at(".*(tent|shelter|wool|bed|canvas|tarp).*"),
+                -> c.edit() && c.h.is(Items.STICK) && fabric(c.s),
                 c -> FieldMarks.place(c, "tent", 1, Long.MAX_VALUE - c.now));
         act("fire_circle", "Lay four cobblestones around a fire.",
                 c
@@ -67,13 +92,13 @@ public final class FeatCamp {
         act("human_ladder", "Let a crouching friend stand on your shoulders.", c -> lift(c), c -> carry(c, "climb"));
         act("trusted_hand",
                 "Offer pack access to a party member. Repeat to take their selected item or crouch to revoke.",
-                c -> c.ally(), c -> trust(c, "trusted_hand"));
+                c -> sharing(c,"trusted_hand"), c -> trust(c, "trusted_hand"));
         act("common_purse", "Offer to share purses with a party member. Crouch to revoke.",
-                c -> c.ally(), c -> trust(c, "common_purse"));
-        act("blood_oath", "Swear a mutual oath with a party member.", c -> c.ally(), c -> trust(c, "blood_oath"));
+                c -> sharing(c,"common_purse"), c -> trust(c, "common_purse"));
+        act("blood_oath", "Swear a mutual oath with a party member.", c -> sharing(c,"blood_oath"), c -> trust(c, "blood_oath"));
         act("twin_speech", "Choose a sign partner. Use again to send a sign.",
-                c -> c.ally() || partner(c.p, "twin_speech") != null, c -> {
-                    if (c.ally() && (c.p.isShiftKeyDown() || !linked(c.p, (ServerPlayer) c.target, "twin_speech")))
+                c -> sharing(c,"twin_speech") || !c.crouched && partner(c.p, "twin_speech") != null, c -> {
+                    if (c.crouched || c.ally() && !linked(c.p, (ServerPlayer) c.target, "twin_speech"))
                         return trust(c, "twin_speech");
                     var q = partner(c.p, "twin_speech");
                     if (q == null)
@@ -124,7 +149,8 @@ public final class FeatCamp {
                 && state(p).getUUID("share:" + id).equals(Characters.id(q));
     }
     static boolean linked(ServerPlayer p, ServerPlayer q, String id) {
-        return p != q && wants(p, q, id) && wants(q, p, id) && Fellows.sameParty(p, q);
+        return p != q && p.isAlive() && q.isAlive() && wants(p,q,id) && wants(q,p,id)
+                && !state(p).getBoolean("pending:"+id) && !state(q).getBoolean("pending:"+id) && Fellows.sameParty(p,q);
     }
     static ServerPlayer partner(ServerPlayer p, String id) {
         if (!feat(p, id) || !state(p).hasUUID("share:" + id))
@@ -132,24 +158,44 @@ public final class FeatCamp {
         var q = Characters.awake(p.server, state(p).getUUID("share:" + id));
         return q instanceof ServerPlayer s && linked(p, s, id) ? s : null;
     }
+    /** Crouching can always revoke an existing offer, including when the partner is asleep or far away. */
+    private static boolean sharing(PerkAction c, String id) {
+        String key = "share:"+id;
+        if (c.crouched) return c.data.hasUUID(key) && (c.target==null
+                || c.target instanceof ServerPlayer q && c.data.getUUID(key).equals(Characters.id(q)));
+        return c.ally() && c.target instanceof ServerPlayer q && q.isAlive() && feat(q,id);
+    }
+
     static boolean trust(PerkAction c, String id) {
-        var q = (ServerPlayer) c.target;
-        String key = "share:" + id;
-        if (c.p.isShiftKeyDown()) {
+        if (!sharing(c,id)) return false;
+        String key = "share:"+id, pending = "pending:"+id;
+        if (c.crouched) {
+            ServerPlayer prior = Characters.awake(c.p.server,c.data.getUUID(key));
             c.data.remove(key);
+            c.data.remove(pending);
+            if (prior!=null && state(prior).hasUUID(key) && state(prior).getUUID(key).equals(Characters.id(c.p))) {
+                state(prior).remove(key);
+                state(prior).remove(pending);
+                tell(prior,c.p,label(c.p)+" · Unlinked");
+            }
             return c.say("Unlinked");
         }
-        if (!feat(q, id) || q.isSpectator())
-            return false;
-        if (id.equals("trusted_hand") && linked(c.p, q, id)) {
+        var q = (ServerPlayer)c.target;
+        if (linked(c.p,q,id)) {
+            if (!id.equals("trusted_hand")) return c.say("Linked · "+label(q));
             ItemStack stack = q.getMainHandItem();
-            if (stack.isEmpty() || q.isUsingItem() || q.isCreative() || q.isSpectator())
-                return false;
-            tell(q, c.p, label(c.p) + " ← " + label(stack));
-            give(c.p, stack.split(1));
+            if (stack.isEmpty() || q.isUsingItem() || q.isCreative()) return false;
+            tell(q,c.p,label(c.p)+" ← "+label(stack));
+            give(c.p,stack.split(1));
             return true;
         }
-        c.data.putUUID(key, Characters.id(q));
+        // An old reciprocal link remains valid. An old half-link is never consent to a new offer.
+        boolean accepting = wants(q,c.p,id) && state(q).getBoolean(pending);
+        c.data.putUUID(key,Characters.id(q));
+        if (accepting) {
+            c.data.remove(pending);
+            state(q).remove(pending);
+        } else c.data.putBoolean(pending,true);
         boolean together = linked(c.p, q, id);
         String msg = (together ? "Linked · " : "Offer · ") + id.replace('_', ' ');
         tell(q, c.p, label(c.p) + " · " + msg);
@@ -157,7 +203,7 @@ public final class FeatCamp {
     }
     public static ServerPlayer payer(ServerPlayer p) {
         ServerPlayer q = partner(p, "common_purse");
-        return q != null && q.level() == p.level() && q.distanceTo(p) <= 16 && !q.isSpectator() && !q.isCreative()
+        return q != null && q.level() == p.level() && q.distanceToSqr(p) <= 256 && !q.isCreative()
                 ? q
                 : null;
     }
@@ -206,8 +252,11 @@ public final class FeatCamp {
                 q.stopRiding();
                 return;
             }
-            if (mode.equals("walk"))
+            if (mode.equals("walk") && feat(p, "pack_mule")) {
                 p.setSprinting(false);
+                if (p.tickCount % 20 == 0 && q.getHealth() < q.getMaxHealth() / 2)
+                    q.heal(Math.min(1, q.getMaxHealth() / 2 - q.getHealth()));
+            }
             if (mode.equals("run") && feat(p, "fireman_s_lift") && p.tickCount % 20 == 0)
                 Stamina.restore(p, 8);
             if (mode.equals("swim") && p.isInWater())
@@ -218,6 +267,8 @@ public final class FeatCamp {
         if (p.tickCount % 20 != 0)
             return;
         var d = state(p);
+        if (!(p.getFirstPassenger() instanceof ServerPlayer))
+            d.remove("lift");
         if (active(p, "storyNight")) {
             if (night(p))
                 Stamina.refill(p);
@@ -233,7 +284,10 @@ public final class FeatCamp {
         if (s.is(Items.STICK) && Characters.id(p).toString().equals(read(s, "to")) && ready(p, "read", 100))
             tellSelf(p, read(s, "message"));
         if (feat(p, "homecoming") && close(p, home(p), 12)) {
-            if (d.contains("lastHome") && day(p) - d.getLong("lastHome") >= 7) {
+            if (d.contains("lastHome") && day(p) - d.getLong("lastHome") >= 1) {
+                com.cybersicilian.exile_core.body.BodyTemperature.dry(p);
+                com.cybersicilian.exile_core.body.BodyTemperature.warmFor(p, 1200);
+                Stamina.refill(p);
                 BlockPos b = find(p, 10,
                         x
                         -> x.getBlock() instanceof CampfireBlock && !x.getValue(CampfireBlock.LIT)

@@ -30,12 +30,15 @@ class Occupancy(unittest.TestCase):
     def test_markers(self):
         marker = dict(headerBytes=12, views=True, directViews=1200, unopenedViews=503,
                       traits=True, traitRuns=100)
-        for version, header, delta in (("21.0.11+1", 12, 40), ("25", 12, 40), ("25.0.5.1", 8, 32)):
+        for version, header, delta in (("21.0.11+1", 12, 32), ("25", 12, 32), ("25.0.5.1", 8, 32)):
             self.trace.events["runtime"] = [(0, version, "true")]
             row = self.scan(**(marker | dict(headerBytes=header)))
             self.assertEqual(row["traitEstimateFloorBytes"], delta*4097-48*100)
             self.assertEqual(row["unopenedViewBytes"], 16*503)
             self.assertEqual(row["slotEstimateBytes"], 8*4097-24*1602)
+            plain = self.scan(headerBytes=header, views=False, directViews=0, unopenedViews=0,
+                              traits=True, traitRuns=100)
+            self.assertEqual(plain["traitEstimateFloorBytes"], (32 if header == 8 else 40)*4097-48*100)
         disabled = self.scan(headerBytes=8, views=False, directViews=0, unopenedViews=0)
         self.assertIsNone(disabled["unopenedViewBytes"])
         self.assertEqual(self.scan(**(marker | dict(unopenedViews=0)))["unopenedViewBytes"], 0)

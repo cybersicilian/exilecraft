@@ -60,7 +60,7 @@
         {
           "id": "hold_breath",
           "name": "Hold Breath",
-          "text": "hold steady while fully drawn",
+          "text": "hold a full draw to remove aim sway",
           "level": 15,
           "needs": "a bow or crossbow",
           "how": "Draw fully and hold; your aim steadies."
@@ -68,7 +68,7 @@
         {
           "id": "weak_spot",
           "name": "Weak Spot",
-          "text": "headshots crit",
+          "text": "shoot the head for a critical hit",
           "level": 25,
           "needs": "a bow or crossbow",
           "how": "Shoot a foe in the head for a critical hit."
@@ -84,7 +84,7 @@
         {
           "id": "piercing",
           "name": "Piercing",
-          "text": "arrows pierce one",
+          "text": "line up two foes to hit both with one arrow",
           "level": 65,
           "needs": "a bow",
           "how": "Works by itself: your arrows pass through one foe."
@@ -92,10 +92,10 @@
         {
           "id": "deadeye",
           "name": "Deadeye",
-          "text": "time slows while fully drawn",
+          "text": "hold a full draw to slow the enemies you can see in front of you",
           "level": 90,
           "needs": "a bow",
-          "how": "Draw fully and time slows."
+          "how": "Keep your bow drawn to slow visible foes within 24 blocks. Bosses resist."
         }
       ]
     },
@@ -133,7 +133,7 @@
           "text": "loose at two marked targets at once",
           "level": 25,
           "needs": "a bow",
-          "how": "Mark two targets, then loose one arrow at both."
+          "how": "Face two targets marked by your group within 32 blocks and release at full draw."
         },
         {
           "id": "rain",
@@ -146,10 +146,10 @@
         {
           "id": "barrage",
           "name": "Barrage",
-          "text": "hold to fire repeatedly",
+          "text": "switch between aimed single arrows and sustained fire",
           "level": 65,
           "needs": "a bow",
-          "how": "Hold the use button to loose arrows over and over."
+          "how": "Alt + Use · Toggle repeating shots. Hold a full draw to fire every half second."
         },
         {
           "id": "stormfront",
@@ -184,7 +184,7 @@
         {
           "id": "snare_arrows",
           "name": "Snare Arrows",
-          "text": "slow on hit",
+          "text": "arrows slow what they hit for two seconds",
           "level": 15,
           "needs": "a bow",
           "how": "Works by itself: arrows slow what they hit."
@@ -192,26 +192,26 @@
         {
           "id": "tripwire",
           "name": "Tripwire",
-          "text": "craft tripwire traps",
+          "text": "arm a tripwire hook with string to hurt and snare nearby hostiles once",
           "level": 25,
-          "needs": "string and a hook",
-          "how": "Craft tripwire traps."
+          "needs": "string and a tripwire hook",
+          "how": "Crouch and use string on a tripwire hook. Stay within 32 blocks for the ambush."
         },
         {
           "id": "smoke_arrows",
           "name": "Smoke Arrows",
           "text": "a cloud that blocks sight",
           "level": 40,
-          "needs": "a bow and a smoke arrow",
-          "how": "Shoot a smoke arrow to leave a cloud that blocks sight."
+          "needs": "a bow and an arrow",
+          "how": "Crouch as you shoot to leave a cloud that blocks sight."
         },
         {
           "id": "net_arrows",
           "name": "Net Arrows",
           "text": "ground flyers",
           "level": 65,
-          "needs": "a bow and a net arrow",
-          "how": "Shoot a net arrow to bring a flyer down."
+          "needs": "a bow and an airborne target",
+          "how": "Hit a flying creature to bring it down. Bosses resist the net."
         },
         {
           "id": "hunter_s_mark",
@@ -219,7 +219,7 @@
           "text": "everyone in your group sees a marked target through walls",
           "level": 90,
           "needs": "a bow",
-          "how": "Mark a target; your group sees it through walls."
+          "how": "Hit with a fully drawn arrow so your group sees the target through walls for ten seconds."
         }
       ]
     }

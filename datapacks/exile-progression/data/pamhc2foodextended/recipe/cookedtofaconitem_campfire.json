@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "pamhc2foodextended:rawtofaconitem"
+  },
+  "result": {
+    "id": "pamhc2foodextended:cookedtofaconitem"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

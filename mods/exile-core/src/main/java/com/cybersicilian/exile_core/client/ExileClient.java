@@ -58,6 +58,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.dusk.CardInk.init();   // link translated terms before tinting their text
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
         com.cybersicilian.exile_core.skills.client.PreciseCards.init();   // figures on cards read at your Precision
+        com.cybersicilian.exile_core.skills.client.EmberEyes.init();
         com.cybersicilian.exile_core.skills.client.RuleOfThumb.init();   // sneak-look distances, Precision (#2141)
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);

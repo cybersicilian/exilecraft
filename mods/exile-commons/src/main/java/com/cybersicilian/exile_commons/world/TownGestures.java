@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_core.body.BodyInit;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Made;
 import com.cybersicilian.exile_core.cue.Why;
@@ -41,9 +42,9 @@ final class TownGestures {
         if (!player.isShiftKeyDown() || player.isSpectator() || person.isBound() || person.isSleeping()
                 || !person.isAlive() || !player.canInteractWithEntity(person, 0) || !player.hasLineOfSight(person)) return false;
         ItemStack hand = player.getMainHandItem();
-        if (hand.is(Items.PAPER) && !person.isBaby() && !person.occupied() && person.getTarget() == null
+        if (RoleMaterials.writingSurface(hand) && !person.isBaby() && !person.occupied() && person.getTarget() == null
                 && !person.isMigrating() && TownTopics.held(player, person).isEmpty()) {
-            CountingHouse.open(player);
+            CountingHouse.open(player,person.getUUID());
             return true;
         }
         boolean aid = hand.is(BodyInit.BANDAGE.get());

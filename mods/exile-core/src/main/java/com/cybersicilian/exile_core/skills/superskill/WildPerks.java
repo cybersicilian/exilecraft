@@ -61,7 +61,7 @@ public final class WildPerks {
     private static void riseUp(ServerPlayer p, LivingEntity foe) {
         if (foe == p || !SuperPerks.has(p, "naturalist.rise_up") || !NicheActs.rationed(p, "rise_up", RISE_EVERY)) return;
         for (Animal beast : p.serverLevel().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(SuperPerks.COMPANY))) {
-            if (!(beast instanceof NeutralMob) || beast == foe || !beast.isAlive() || beast.isBaby() || beast.isAlliedTo(foe)
+            if (beast.distanceToSqr(p) > SuperPerks.COMPANY * SuperPerks.COMPANY || !(beast instanceof NeutralMob) || beast == foe || !beast.isAlive() || beast.isBaby() || beast.isAlliedTo(foe)
                     || beast instanceof TamableAnimal t && (t.isOrderedToSit() || t.isOwnedBy(foe))) continue;
             beast.setTarget(foe);
         }
@@ -78,7 +78,8 @@ public final class WildPerks {
     static boolean travels(ServerPlayer p) {
         if (moving(p) && SuperPerks.has(p, "wayfarer.safe_passage")) return true;
         for (Player other : p.level().players()) {
-            if (moving(other) && other.closerThan(p, SuperPerks.COMPANY) && SuperPerks.has(other, "wayfarer.fellow_travellers")) return true;
+            if (other != p && moving(other) && other.distanceToSqr(p) <= SuperPerks.COMPANY * SuperPerks.COMPANY
+                    && SuperPerks.has(other, "wayfarer.fellow_travellers") && SuperPerks.has(other, "wayfarer.safe_passage")) return true;
         }
         return false;
     }
@@ -118,8 +119,8 @@ public final class WildPerks {
     private static boolean low(LivingEntity e) { return e.getHealth() < e.getMaxHealth() * QUARTER; }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onHurt(LivingIncomingDamageEvent e) {
-        if (e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+    public void onHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getNewDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || !NicheActs.real(p)) return;
         if (e.getSource().getEntity() instanceof LivingEntity foe) riseUp(p, foe);
         if (p.isShiftKeyDown() && low(p) && SuperPerks.has(p, "survivor.left_for_dead")
                 && NicheActs.rationed(p, "left_for_dead", DEAD_EVERY)) Truce.call(p, SuperPerks.COMPANY);

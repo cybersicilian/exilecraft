@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /**
  * Terraria's logic gates (#3408, wiring S3 of #2498): AND, OR, NAND, NOR, XOR, XNOR. A gate reads the
@@ -23,6 +24,16 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
  */
 public final class LogicGateBlock extends Block {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    // Zero is a single gate. A second gate combines the lowest two inputs before the original gate.
+    private static final IntegerProperty INPUT_GATE = IntegerProperty.create("input_gate", 0, GateLogic.values().length);
+
+    public static boolean pack(Level level, BlockPos pos, BlockState state, GateLogic input) {
+        if (state.getValue(INPUT_GATE) != 0 ||
+                !level.setBlockAndUpdate(pos, state.setValue(INPUT_GATE, input.ordinal() + 1))) return false;
+        evaluate(level, pos);
+        return true;
+    }
+
     /** The tallest stack a gate reads. */
     static final int MAX_LAMPS = 8;
 
@@ -35,14 +46,14 @@ public final class LogicGateBlock extends Block {
     public LogicGateBlock(BlockBehaviour.Properties props, GateLogic logic) {
         super(props);
         this.logic = logic;
-        registerDefaultState(stateDefinition.any().setValue(POWERED, false));
+        registerDefaultState(stateDefinition.any().setValue(POWERED, false).setValue(INPUT_GATE, 0));
     }
 
     @Override
     protected MapCodec<? extends Block> codec() { return CODEC; }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(POWERED); }
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(POWERED, INPUT_GATE); }
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
@@ -61,7 +72,7 @@ public final class LogicGateBlock extends Block {
         if (level.isClientSide) return;
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof LogicGateBlock gate)) return;
-        int on = 0, lamps = 0;
+        int on = 0, lamps = 0, first = 0;
         boolean faulty = false;
         BlockPos p = pos.above();
         for (int i = 0; i < MAX_LAMPS; i++, p = p.above()) {
@@ -72,9 +83,13 @@ public final class LogicGateBlock extends Block {
                 continue;
             }
             lamps++;
-            if (s.getValue(GateLampBlock.LIT)) on++;
+            if (s.getValue(GateLampBlock.LIT)) {
+                on++;
+                if (lamps <= 2) first++;
+            }
         }
-        boolean out = faulty ? lamps > 0 && level.random.nextInt(lamps) < on : gate.logic.out(on, lamps);
+        boolean out = faulty ? lamps > 0 && level.random.nextInt(lamps) < on :
+                gate.logic.cascade(state.getValue(INPUT_GATE), first, on, lamps);
         if (out != state.getValue(POWERED)) level.setBlock(pos, state.setValue(POWERED, out), Block.UPDATE_ALL);
     }
 

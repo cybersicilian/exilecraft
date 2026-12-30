@@ -80,6 +80,8 @@ public final class HistoryPerksGameTest {
             History.look(train(plain, at, 1), true);
             History.look(train(sense, at, 1, "ground_sense"), true);
             if (annals(plain).glimpsed(off.id())) return "the ground told of an event past its reach";
+            History.look(train(plain,at,1,"ground_sense"),false);
+            if (!annals(plain).glimpsed(off.id())) return "learning Ground Sense in place failed to extend the search";
             return annals(sense).glimpsed(off.id()) ? null : "Ground Sense didn't reach twice as far";
         });
     }
@@ -166,6 +168,49 @@ public final class HistoryPerksGameTest {
             }
             if (!annals(p).knows(e.id())) return "the tale wasn't learned";
             return lines.stream().anyMatch(l -> l.contains("Talesend")) ? null : "no tale of Talesend: " + lines;
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void aDatedRecordIsNotABuildingDate(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(1,2,1));
+        var dim = level.dimension().location().toString();
+        long past = ExileServices.chronicle().events(level.getServer()).stream()
+                .filter(e -> e.within(dim,at.getX(),at.getZ(),24)).mapToLong(Event::dated).min().orElse(0) - 1;
+        var inland = ChronicleData.recordOn(level.getServer(),past,"town_founded",dim,
+                at.offset(24,0,0),Map.of("town","Realbrook"),List.of(),false);
+        var beyond = ChronicleData.recordOn(level.getServer(),past-1,"town_founded",dim,
+                at.offset(25,0,0),Map.of("town","Farbrook"),List.of(),false);
+        var p = join(h,"stone_reader");
+        check(h,List.of(p),() -> {
+            train(p,at,1,"date_it");
+            var result = com.cybersicilian.exile_core.history.SiteHistory.inspect(p,at).orElse("");
+            return result.startsWith("Oldest local record") && result.contains("Realbrook")
+                    && annals(p).knows(inland.id()) && !annals(p).knows(beyond.id()) ? null : "misdated masonry " + result;
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void onlyASuccessfulTaleUsesTheDay(GameTestHelper helper) {
+        var at = helper.absolutePos(new BlockPos(1,2,1));
+        var other = at.offset(0,0,4096);
+        old(helper,at,"Firstmill",true);
+        old(helper,other,"Secondmill",true);
+        var p = join(helper,"oral_a");
+        var q = join(helper,"oral_b");
+        check(helper,List.of(p,q),() -> {
+            train(p,at.offset(2000,0,0),1,"oral_history");
+            train(q,at.offset(2001,0,0),1,"oral_history");
+            if (History.oralHistory(p,at.offset(29999,0,0),0).isPresent()) return "an empty place had a tale";
+            if (History.oralHistory(p,at,0).isEmpty()) return "an empty answer spent the allowance";
+            var saved = annals(p).serializeNBT(p.registryAccess());
+            var copy = new Annals();
+            copy.deserializeNBT(p.registryAccess(),saved);
+            p.setData(History.ANNALS,copy);
+            if (History.oralHistory(p,other,0).isPresent()) return "switching towns or reloading reset the day";
+            if (History.oralHistory(q,other,0).isEmpty()) return "another listener lost their own tale";
+            return null;
         });
     }
 

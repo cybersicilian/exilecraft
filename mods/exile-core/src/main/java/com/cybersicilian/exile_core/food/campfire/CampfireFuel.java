@@ -24,6 +24,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@code CampfireRainMixin}); the fuel left stays laid for the next light.
  */
 public interface CampfireFuel {
+    boolean exile$vented();
+
+    void exile$setVented(boolean value);
+
     int exile$fuel();
 
     void exile$setFuel(int fuel);

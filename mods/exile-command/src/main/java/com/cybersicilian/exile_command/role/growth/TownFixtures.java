@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile.rules.district.DistrictKind;
+import com.cybersicilian.exile.rules.district.YardPlan;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
+import com.cybersicilian.exile_command.compat.CommonsRoles.Home;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import java.util.ArrayList;
@@ -12,6 +15,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -35,15 +39,27 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * away is not put back. Their footprints are reserved by {@link Sites#cut}. They avoid working ground ({@link #WORKED}: a field, a
  * pit, a woodlot, a pasture, a road): a yard roped over a pit's cells put its posts on blocks the miners then left.
  */
-final class TownFixtures {
+public final class TownFixtures {
     /** The yard's ground, each way, and its stack height. */
-    static final int YARD_SIDE = 4, YARD_HEIGHT = 2;
+    public static final int YARD_SIDE = 4, YARD_HEIGHT = 2;
+
+    /** Interior cells of the town's own roped yards. Recheck that the rope is still there before using one. */
+    public static List<BlockPos> yardCenters(ServerLevel level, java.util.UUID town) {
+        var t = TownBuilds.get(level).existing(town).orElse(null);
+        if (t == null) return List.of();
+        var result = new ArrayList<BlockPos>();
+        if (t.yard != null) result.add(t.yard.offset(YARD_SIDE / 2, 0, YARD_SIDE / 2));
+        for (var corner : t.yards) result.add(corner.offset(YARD_SIDE / 2, 0, YARD_SIDE / 2));
+        return result;
+    }
     /** The notice board's length and height at its full size, and the square of ground kept for it. */
     static final int BOARD_SIDE = 3;
     /** How near and how far from the hall each is looked for. */
     static final int BOARD_NEAR = 3, BOARD_FAR = 9, YARD_NEAR = 8, YARD_FAR = 28;
     /** Yards roped beyond the first as the stores fill, before a storehouse must take the rest (#3340). */
     static final int MORE_YARDS = 2;
+    /** Four loads of quarry spoil can fill four yards before the first street has its stone. */
+    public static final int YARD_LIMIT = 5;
     static final ResourceLocation BOARD = ResourceLocation.fromNamespaceAndPath("exile_legends", "notice_board");
     /** The districts whose painted ground is worked as it lies, so nothing of the town's is stood on it. */
     static final java.util.Set<DistrictKind> WORKED = java.util.EnumSet.of(DistrictKind.FIELD, DistrictKind.MINE,
@@ -72,7 +88,16 @@ final class TownFixtures {
                 }
             }
         }
-        if (t.yard == null) {
+        boolean planned = layPlannedYard(level, t, town, ground);
+        boolean crowded = !planned && t.yard != null && t.yards.size() < YARD_LIMIT - 1
+                && CommonsBuilding.directed(level, town.id()) && CommonsBuilding.active(level, town.id()) && needsSpace(level, town.id());
+        // A long stockpile marking may serve several adjacent bays. Use it before spare unzoned ground.
+        if (crowded) planned = layPlannedYard(level, t, town, ground, true);
+        changed |= planned;
+        // Never bypass a pioneer's marked site by dropping the first rope on unmarked land.
+        boolean marked = town.districts().largest(DistrictKind.STOCKPILE).isPresent()
+                && CommonsBuilding.directed(level, town.id());
+        if (t.yard == null && !marked) {
             int across = YARD_SIDE + 2; // the posts stand outside the ground
             Optional<BlockPos> at = spot(level, t, town, ground, across, 2, YARD_NEAR, YARD_FAR);
             if (at.isPresent() && CoreStores.ropeYard(level, at.get(), YARD_SIDE, YARD_HEIGHT)) {
@@ -80,7 +105,7 @@ final class TownFixtures {
                 changed = true;
             }
         }
-        if (t.yard != null && t.yards.size() < MORE_YARDS && CommonsTowns.storesFull(town.id())) {
+        if (!planned && t.yard != null && (crowded || t.yards.size() < MORE_YARDS && CommonsTowns.storesFull(town.id()))) {
             // Its keepers had goods and no room for them: they rope another yard, farther out (#3340).
             Optional<BlockPos> at = spot(level, t, town, ground, YARD_SIDE + 2, 2, YARD_NEAR, YARD_FAR + 12);
             if (at.isPresent() && CoreStores.ropeYard(level, at.get(), YARD_SIDE, YARD_HEIGHT)) {
@@ -89,6 +114,60 @@ final class TownFixtures {
             }
         }
         return HallSigns.lay(level, t, town, ground) || changed;
+    }
+
+    /** A new district can claim a yard, without moving stores or replacing a broken rope. */
+    static boolean layPlannedYard(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground) {
+        return layPlannedYard(level, t, town, ground, false);
+    }
+
+    /** Simulate one more mining trip. A missing rope or unloaded yard is not evidence of a full one. */
+    static boolean needsSpace(ServerLevel level, java.util.UUID town) {
+        var centers = yardCenters(level, town);
+        if (centers.isEmpty()) return false;
+        for (var center : centers) {
+            if (!level.hasChunkAt(center) || !CoreStores.publicPile(level, center)) return false;
+            var load = new ItemStack(Items.COBBLESTONE, 32);
+            if (CoreStores.deposit(level, center, YARD_SIDE / 2, load, true).isEmpty()) return false;
+        }
+        return true;
+    }
+
+    private static boolean layPlannedYard(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town,
+                                           TownPlan.Ground ground, boolean overflow) {
+        boolean pioneer = CommonsBuilding.pioneering(level, town.id());
+        Home home = new Home(town.id(), town.hall());
+        Optional<BlockPos> choice = plot(level, t, town, overflow, (x, z) -> {
+            // The fixture pass must not overwrite a last harvestable plant while a worker is walking.
+            if (pioneer) return YardSite.survey(level, home, ground, x, z, 0)
+                    .filter(site -> site.work().isEmpty()).map(YardSite::corner);
+            return flat(level, ground, x, z, YARD_SIDE + 2, 2)
+                    .filter(y -> Math.abs(y - town.hall().getY()) <= TownGrowth.STORES - 2)
+                    .map(y -> new BlockPos(x, y, z));
+        });
+        if (choice.isEmpty() || !CoreStores.ropeYard(level, choice.get(), YARD_SIDE, YARD_HEIGHT)) return false;
+        if (t.yard == null) t.yard = choice.get();
+        else t.yards.add(choice.get());
+        return true;
+    }
+
+    /** Survey work and the actual rope share every reservation and road check. */
+    static <T> Optional<T> plot(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, boolean overflow,
+                                java.util.function.BiFunction<Integer, Integer, Optional<T>> assess) {
+        if (t.yards.size() >= YARD_LIMIT - 1 || town.districts().largest(DistrictKind.STOCKPILE).isEmpty()
+                || !CommonsBuilding.directed(level, town.id()) || !CommonsBuilding.active(level, town.id())) return Optional.empty();
+        int side = YARD_SIDE + 2;
+        var hall = town.hall();
+        var used = yardCenters(level, town.id()).stream().map(p -> new YardPlan.Point(p.getX(), p.getZ())).toList();
+        List<Sites.Rect> reserved = new ArrayList<>(taken(t));
+        for (var site : t.sites.values()) Sites.rect(site).ifPresent(reserved::add);
+        return YardPlan.choose(town.districts(), overflow ? List.of() : used, new YardPlan.Point(hall.getX(), hall.getZ()),
+                side, 48, (x, z) -> {
+                    if (!town.contains(x, z) || !town.contains(x + side - 1, z + side - 1)) return Optional.empty();
+                    Sites.Rect rect = new Sites.Rect(x, z, x + side, z + side);
+                    if (reserved.stream().anyMatch(r -> r.overlaps(rect, 1))) return Optional.empty();
+                    return assess.apply(x, z);
+                });
     }
 
     /** The board's notes turned to the hall, so folk coming out of it read them (a board without a facing as it is). */
@@ -144,13 +223,24 @@ final class TownFixtures {
                     if (!town.contains(x, z) || !town.contains(x + across - 1, z + across - 1)) continue;
                     Sites.Rect here = new Sites.Rect(x, z, x + across, z + across);
                     if (taken.stream().anyMatch(o -> o.overlaps(here, 1))) continue;
-                    if (worked(town, x, z, across)) continue;
+                    if (worked(town, x, z, across) || across == YARD_SIDE + 2 && civicLot(town, x, z, across)) continue;
                     Optional<Integer> y = flat(level, ground, x, z, across, high);
                     if (y.isPresent()) return Optional.of(new BlockPos(x, y.get(), z));
                 }
             }
         }
         return Optional.empty();
+    }
+
+    /** Spare storage may never preempt a marked housing, shop or workplace site. */
+    private static boolean civicLot(CommonsTowns.View town, int x0, int z0, int across) {
+        for (var d : town.districts().all()) {
+            if (d.kind != DistrictKind.RESIDENTIAL && d.kind != DistrictKind.COMMERCIAL && d.kind != DistrictKind.WORKSHOP) continue;
+            for (int x = x0; x < x0 + across; x++)
+                for (int z = z0; z < z0 + across; z++)
+                    if (d.cells.contains(x, z)) return true;
+        }
+        return false;
     }
 
     /** Whether any column of the square is ground one of the town's {@link #WORKED} districts covers. */

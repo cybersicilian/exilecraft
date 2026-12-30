@@ -67,6 +67,8 @@ public final class LivestockGenetics {
     private LivestockGenetics() {}
 
     static void init() {
+        com.cybersicilian.exile_core.skills.StockHandling.installLines(mob ->
+                stored(mob).flatMap(Genome::line).orElseGet(() -> mob.getType().getDescription().getString()));
         NeoForge.EVENT_BUS.addListener(LivestockGenetics::onJoin);
         NeoForge.EVENT_BUS.addListener(LivestockGenetics::onBaby);
         NeoForge.EVENT_BUS.addListener(LivestockGenetics::onDrops);
@@ -140,6 +142,7 @@ public final class LivestockGenetics {
         Map<String, AllelePair> genes = new HashMap<>(genome.genes());
         for (int i = 0; i < times; i++) {
             Gene g = set.genes().get(level.random.nextInt(set.genes().size()));
+            if (genome.locked().filter(g.id()::equals).isPresent()) continue;
             String allele = g.alleles().get(level.random.nextInt(g.alleles().size())).id();
             AllelePair p = set.pair(genome, g);
             genes.put(g.id(), level.random.nextBoolean() ? AllelePair.of(allele, p.second()) : AllelePair.of(p.first(), allele));
@@ -191,6 +194,7 @@ public final class LivestockGenetics {
         twin.setBaby(true);
         twin.moveTo(a.getX(), a.getY(), a.getZ(), 0.0F, 0.0F);
         bred(level, a, b, twin, extra, e.getCausedByPlayer());   // its own draw from the same parents, recorded before it joins
+        com.cybersicilian.exile_core.skills.StockHandling.inherit(twin,a,b,e.getCausedByPlayer());
         level.addFreshEntityWithPassengers(twin);
     }
 

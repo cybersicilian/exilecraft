@@ -1,0 +1,24 @@
+{
+  "windows": {"tabs": ["work", "input", "output", "power", "fluids", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "signatures": [],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3500,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "sprocket", "box": [33, 31, 55, 55], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [82, 45, 44, 44], "motion": "turn", "angle": -360},
+    {"art": "hub", "box": [55, 53, 12, 12]},
+    {"art": "roller", "box": [15, 76, 26, 26], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [41, 76, 26, 26], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [67, 76, 26, 26], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [93, 76, 26, 26], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [119, 76, 26, 26], "motion": "turn", "angle": 360}
+  ]
+}

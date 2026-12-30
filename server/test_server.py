@@ -85,6 +85,62 @@ class Fixture:
 
 
 class Packaging(Fixture, unittest.TestCase):
+    def add_city(self):
+        source = Path(__file__).resolve().parents[1] / "datapacks/house-of-boul"
+        prefix = "overrides/moonlight-global-datapacks/house-of-boul/"
+        for path in source.rglob("*"):
+            if path.is_file():
+                self.contents[prefix + path.relative_to(source).as_posix()] = path.read_bytes()
+        return prefix
+
+    def test_house_discovery_and_managed_upgrade(self):
+        marker = Path("world/datapacks/house-of-boul/data/exile_legends/house/city.json")
+        legacy = self.store.game(self.candidate())
+        self.assertFalse((legacy / marker).exists())
+        saved = Path("world/data/exile_legends_house_of_boul.dat")
+        (legacy / saved).parent.mkdir()
+        (legacy / saved).write_bytes(b"existing visits, files and return positions")
+        extra = Path("world/datapacks/local/pack.mcmeta")
+        (legacy / extra).parent.mkdir()
+        (legacy / extra).write_bytes(b"local")
+        self.add_city()
+        fresh = self.store.game(self.candidate(b"new"))
+        self.assertEqual(json.loads((fresh / marker).read_bytes()), {})
+        migrate(legacy, fresh)
+        self.assertEqual((fresh / saved).read_bytes(), (legacy / saved).read_bytes())
+        self.assertEqual((fresh / extra).read_bytes(), b"local")
+        self.assertFalse((legacy / marker).exists())
+        (fresh / marker).write_bytes(b"stale")
+        reopened = self.store.game(self.candidate(b"next"))
+        migrate(fresh, reopened)
+        self.assertEqual(json.loads((reopened / marker).read_bytes()), {})
+        self.assertEqual((fresh / marker).read_bytes(), b"stale")
+        for name in list(self.contents):
+            if name.startswith("overrides/moonlight-global-datapacks/house-of-boul/"):
+                del self.contents[name]
+        older = self.store.game(self.candidate(b"older"))
+        migrate(reopened, older)
+        self.assertFalse((older / marker).exists())
+        self.assertEqual((older / extra).read_bytes(), b"local")
+        self.assertEqual((older / saved).read_bytes(), (legacy / saved).read_bytes())
+
+    def test_reject_partial_city_and_unknown_packs(self):
+        prefix = self.add_city()
+        for name, value in (("pack.mcmeta", None), ("pack.mcmeta", b'{"pack":{"pack_format":47}}'),
+                            ("data/exile_legends/house/city.json", None),
+                            ("data/exile_legends/house/city.json", b"null")):
+            with self.subTest(name=name, value=value), self.assertRaisesRegex(ValueError, "House"):
+                original = self.contents.pop(prefix + name)
+                try:
+                    if value is not None:
+                        self.contents[prefix + name] = value
+                    self.candidate()
+                finally:
+                    self.contents[prefix + name] = original
+        self.contents["overrides/moonlight-global-datapacks/unknown/pack.mcmeta"] = b"{}"
+        with self.assertRaisesRegex(ValueError, "Unknown data pack layout"):
+            self.candidate()
+
     def test_chunky_backpressure(self):
         self.assertEqual([arg for arg in JVM if arg.startswith("-Dchunky.maxWorkingCount=")],
                          ["-Dchunky.maxWorkingCount=1"])

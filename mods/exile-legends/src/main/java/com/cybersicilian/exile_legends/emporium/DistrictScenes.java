@@ -20,7 +20,7 @@ final class DistrictScenes {
             post=CuredWood.LOG.get(), lamp=HouseFitting.LAMP.block(), trim=FrontierRegistries.FORGE_TILES.get(),
             dark=FrontierRegistries.POLISHED_FORGE_STONE.get(), green=block("exile_core:verdigris_alloy_block",trim),
             red=block("exile_wilderness:redwood_planks",wood), steel=block("exile_core:starsteel_block",dark);
-    private static Block block(String name,Block fallback) {
+    static Block block(String name,Block fallback) {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(name)).orElse(fallback);
     }
     DistrictScenes(HouseCast r) { this.r=r; t=r.time; }
@@ -67,9 +67,8 @@ final class DistrictScenes {
             if (dist<42) frontage(ward);
             if (dist<15) {
                 interior(ward);
-                r.board(ward.name,0,2.4,1.94,5.4);
                 if (ward==Ward.MILL) r.board("Unexpected Visitors",0,6,2.1,4.5);
-                if (ward==Ward.MARKET) r.board("Rhev Boul",4,2.85,4.08,1.52);
+                if (ward==Ward.MARKET) r.board("Warehouse",4,2.85,4.08,1.52);
             }
             r.pose.popPose();
         }

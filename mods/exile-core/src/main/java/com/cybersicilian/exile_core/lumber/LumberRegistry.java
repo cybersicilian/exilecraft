@@ -36,6 +36,11 @@ public final class LumberRegistry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion();
     }
 
+    public static final DeferredItem<net.minecraft.world.item.Item> FROE =
+            ITEMS.registerSimpleItem("froe", new net.minecraft.world.item.Item.Properties().durability(192));
+    public static final DeferredItem<net.minecraft.world.item.Item> WOOD_TAR =
+            ITEMS.registerSimpleItem("wood_tar", new net.minecraft.world.item.Item.Properties());
+
     public static final DeferredBlock<SawhorseBlock> SAWHORSE = BLOCKS.registerBlock("sawhorse", SawhorseBlock::new, wood());
     public static final DeferredItem<BlockItem> SAWHORSE_ITEM = ITEMS.registerSimpleBlockItem(SAWHORSE);
     public static final DeferredBlock<CrankSawmillBlock> CRANK_SAWMILL =

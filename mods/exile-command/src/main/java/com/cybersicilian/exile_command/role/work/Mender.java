@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.work.StationPace;
+import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.compat.CoreRepairs;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.DamageLedger;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * Puts back what mobs, explosions and fire took out of the town ({@link DamageLedger}), then raises what commanders
@@ -32,8 +35,9 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * (MineTorio's robots, #1911) is left to it, while a gap a mender takes holds the other crews off ({@link CoreRepairs}),
  * so a broken block is mended once. Menders share the work the same way: a gap one has taken the rest leave, and a block
  * brought to a gap that was filled meanwhile goes back to the stores. One trip brings an armful of a
- * block when more gaps near it take the same one: it fills them in turn before it walks back. The stores count each
- * block until it is set, so a mender that is unloaded or killed on the way takes none of them with it. Burnt's char left in a gap is cleared and the block
+ * block when more gaps near it take the same one: it fills them in turn before it walks back. The whole bundle
+ * leaves the store at pickup. Each successful placement spends one piece and updates the saved load.
+ * Burnt's char left in a gap is cleared and the block
  * set back once the fire is out (#3068). Nothing is set without its block from the stores.
  */
 public final class Mender extends Work {
@@ -68,22 +72,30 @@ public final class Mender extends Work {
     /** The store it is walking to for the block; null once it has the block in hand, or needs none. */
     private BlockPos store;
     private ItemStack carried = ItemStack.EMPTY;
-    private boolean construction;
+    private boolean construction, fixed;
     private boolean lacking;
-    /** The store its armful came from, and how many more blocks of it this trip is good for. */
+    /** The store its armful came from. Unspent pieces return here on interruption. */
     private BlockPos source;
-    private int armful;
     /** Gaps it has filled or taken down since it was made, so the give-up watch counts from the last one. */
-    private int finished;
+    private int finished, placing;
 
-    private final boolean volunteer;
+    private final boolean volunteer, crew;
     private java.util.UUID home;
 
     public Mender(PathfinderMob mob) { this(mob, false); }
 
     public Mender(PathfinderMob mob, boolean volunteer) {
+        this(mob, volunteer, false);
+    }
+
+    Mender(PathfinderMob mob, boolean volunteer, boolean crew) {
         super(mob);
         this.volunteer = volunteer;
+        this.crew = crew;
+    }
+
+    private boolean onRoster(ServerLevel level, GapBook.Gap gap) {
+        return crew ? BuilderDispatch.belongs(level, home, gap) : BuilderDispatch.first(level, home, gap);
     }
 
     @Override
@@ -100,10 +112,9 @@ public final class Mender extends Work {
     private boolean find(ServerLevel level, GapBook from) {
         int searches = 0;
         var search = BuilderDispatch.seek(level, from, mob, RANGE);
-        if (volunteer) {
-            if (search.home().isEmpty()) return false;
-            home = search.home().get().town();
-        }
+        home = search.home().map(com.cybersicilian.exile_command.compat.CommonsRoles.Home::town).orElse(null);
+        if (volunteer && home == null) return false;
+        fixed = home != null && com.cybersicilian.exile_command.compat.CommonsBuilding.active(level, home);
         for (GapBook.Gap d : search.gaps()) {
             if (!workable(level, from, d)) continue;
             if (from instanceof PlanBook && ConstructionSupply.available(level, d)) {
@@ -118,7 +129,7 @@ public final class Mender extends Work {
                     continue;
                 }
                 if (++searches > SEARCHES) continue;
-                var at = search.locate(level, d);
+                var at = search.locate(level, d, fixed);
                 if (at.isEmpty()) {
                     lackedAt.put(d.cost(), level.getGameTime());
                     lacking = true;
@@ -132,17 +143,16 @@ public final class Mender extends Work {
         return false;
     }
 
+    private void updateLoad() {
+        hold(carried.isEmpty() ? ItemStack.EMPTY : carried.copyWithCount(1));
+        receipt(java.util.List.of(carried), false, home);
+    }
+
     /** The nearest gap of the same book that takes another {@code item} of its armful; false when there is none. */
     private boolean next(ServerLevel level, Item item) {
-        if (item == Items.AIR || carried.isEmpty() && armful <= 0) return false;
+        if (item == Items.AIR || carried.isEmpty()) return false;
         for (GapBook.Gap d : BuilderDispatch.seek(level, book, mob, RANGE).gaps()) {
             if (d.cost() != item || !workable(level, book, d)) continue;
-            if (carried.isEmpty()) {
-                if (source == null || !level.isLoaded(source)) return false;
-                armful--;
-                carried = CoreStores.take(level, source, 1, s -> s.is(item), 1);
-                if (carried.isEmpty()) return false;   // the store ran out meanwhile: look again
-            }
             take(level, book, d);
             return true;
         }
@@ -151,11 +161,17 @@ public final class Mender extends Work {
 
     /** How many of {@code cost} one trip brings: one for each gap near it that takes one, up to {@link #ARMFUL}. */
     private int armful(ServerLevel level, Item cost) {
-        int n = 0;
+        // Old barrels can contain blocks that the current storage rules will not accept back.
+        // Take just the claimed piece there. A yard can lend a bundle, net of other hands already on the road.
+        if (CoreStores.bulk(new ItemStack(cost)) && !CoreStores.publicPile(level, store)) return 1;
+        int due = 0;
         for (GapBook.Gap d : book.within(job.pos(), RANGE)) {
-            if (d.cost() == cost && !takenByAnother(level, d.pos()) && ++n >= ARMFUL) break;
+            if (d.cost() != cost || !level.isLoaded(d.pos())) continue;
+            if (book instanceof PlanBook plans && !plans.active(d) || volunteer && !onRoster(level, d)) continue;
+            if (takenByAnother(level, d.pos())) due -= Math.max(0, inTransit(level, d) - 1);
+            else if (d == job || clearToBuild(level, book, d)) due++;
         }
-        return Math.max(1, Math.min(n, cost.getDefaultMaxStackSize()));
+        return Math.max(1, Math.min(due, Math.min(ARMFUL, cost.getDefaultMaxStackSize())));
     }
 
     /** Takes {@code d} as its job, and holds the other menders and crews off it. */
@@ -168,7 +184,8 @@ public final class Mender extends Work {
 
     /** Whether {@code d} is there to do and free for it now; one already done, or never to be, is struck off. */
     private boolean workable(ServerLevel level, GapBook from, GapBook.Gap d) {
-        if (volunteer && !BuilderDispatch.first(level, home, d)) return false;
+        if (!level.isLoaded(d.pos()) || from instanceof PlanBook plans && !plans.active(d)) return false;
+        if (volunteer && !onRoster(level, d)) return false;
         if (takenByAnother(level, d.pos())) return false;
         BlockState now = level.getBlockState(d.pos());
         boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
@@ -192,7 +209,18 @@ public final class Mender extends Work {
             if (level.getGameTime() - gaveUp < GAVE_UP_FOR) return false;
             gaveUpAt.remove(d.pos().asLong());
         }
-        return true;
+        return clearToBuild(level, from, d);
+    }
+
+    /** Check both when choosing and on arrival. Include the builder, porters and anyone crossing the lot. */
+    private static boolean clearToBuild(ServerLevel level, GapBook from, GapBook.Gap gap) {
+        if (gap.state().isAir()) return true;
+        BlockState state = gap.mended();
+        if (!level.isUnobstructed(state, gap.pos(), CollisionContext.empty())) return false;
+        if (!state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                || state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER) return true;
+        return from.at(gap.pos().above()).filter(top -> top.state().is(state.getBlock()))
+                .map(top -> level.isUnobstructed(top.state(), top.pos(), CollisionContext.empty())).orElse(true);
     }
 
     /** Whether another mender is at work on the gap at {@code pos}. */
@@ -213,9 +241,19 @@ public final class Mender extends Work {
         return worker != null && worker.job == gap && worker.mob.level() == level && worker.mob.isAlive();
     }
 
+    /** Only the real load of the worker on this exact active gap covers the bill. */
+    public static int inTransit(ServerLevel level, GapBook.Gap gap) {
+        var held = TAKEN.get(net.minecraft.core.GlobalPos.of(level.dimension(), gap.pos()));
+        Mender worker = held == null ? null : held.get();
+        if (worker == null || worker.job != gap || worker.mob.level() != level || !worker.mob.isAlive()
+                || worker.mob.isRemoved() || !worker.carried.is(gap.cost())) return 0;
+        return worker.carried.getCount();
+    }
+
     /** The job is over, done or not: its gap is anybody's again. */
     private void drop() {
         construction = false;
+        placing = 0;
         if (job != null) TAKEN.remove(net.minecraft.core.GlobalPos.of(mob.level().dimension(), job.pos()), self);
         job = null;
     }
@@ -258,14 +296,16 @@ public final class Mender extends Work {
         ServerLevel level = (ServerLevel) mob.level();
         // A hold, replacement, or an unloaded destination sends the carried piece back through stop().
         if (!level.isLoaded(job.pos()) || book instanceof PlanBook plans && !plans.active(job)
-                || volunteer && !BuilderDispatch.first(level, home, job)) return false;
+                || volunteer && !onRoster(level, job)) return false;
         if (store != null) {
             if (!level.isLoaded(store)) return false;
             if (!walk(store, 2.5)) return !outOfReach();
             Item cost = job.cost();
-            ItemStack got = CoreStores.take(level, store, 1, s -> s.is(cost), 1);
+            int pieces = armful(level, cost);
+            ItemStack got = fixed
+                    ? CoreStores.takePublic(level, store, 1, s -> s.is(cost) && s.getComponentsPatch().isEmpty(), pieces, false)
+                    : CoreStores.take(level, store, 1, s -> s.is(cost), pieces);
             source = store;
-            armful = armful(level, cost) - 1;
             store = null;
             if (got.isEmpty()) { // someone took it first: look again
                 CoreRepairs.release(level, job.pos());
@@ -274,7 +314,7 @@ public final class Mender extends Work {
                 return false;
             }
             carried = got;
-            hold(got.copyWithCount(1));
+            updateLoad();
             return true;
         }
         if (!atGap()) return !outOfReach();
@@ -284,6 +324,20 @@ public final class Mender extends Work {
             drop();
             return false;
         }
+        if (!clearToBuild(level, book, job)) {
+            var cost = job.cost();
+            gaveUp(); // leave this gap alone until the path clears
+            drop();
+            return next(level, cost);
+        }
+        // Hold the claim through the stroke. Recheck the site, supplies and order before spending.
+        if (home != null && resident() && job.cost() != Items.AIR) {
+            if (placing == 0) {
+                placing = StationPace.strokeTicks(12, CommonsRoles.level(level, mob, "construction"));
+                mob.swing(InteractionHand.MAIN_HAND);
+            }
+            if (--placing > 0) return true;
+        }
         boolean set = construction ? ConstructionSupply.build(level, job, () -> place(level, job)) : place(level, job);
         if (construction && !set) {
             // A robot, another builder, or a replaced plan won the race. Leave a live plan available to be retried.
@@ -292,11 +346,19 @@ public final class Mender extends Work {
             return false;
         }
         BlockState s = job.state();
-        if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
-            book.at(job.pos().above()).ifPresent(o -> place(level, o));
+        if (set && s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
+            book.at(job.pos().above()).filter(o -> o.state().is(s.getBlock()) && o.cost() == Items.AIR)
+                    .filter(o -> !(book instanceof PlanBook plans) || plans.active(o)).ifPresent(o -> place(level, o));
         }
         Item item = job.cost();
-        if (set) carried = ItemStack.EMPTY;   // else it was filled meanwhile, and the block is still in hand
+        if (set && home != null && item != Items.AIR && resident()) {
+            CommonsRoles.train(level, mob, "construction", 2);
+        }
+        if (set && !carried.isEmpty()) {
+            carried.shrink(1);
+            updateLoad();
+        }
         finished++;
         CoreRepairs.release(level, job.pos());
         drop();
@@ -321,7 +383,8 @@ public final class Mender extends Work {
         boolean open = now.canBeReplaced() || DamageLedger.burnt(now) && !DamageLedger.stillBurning(now); // char is cleared away (#3068)
         if (open) {
             BlockState set = joined(level, d.pos(), d.mended());
-            if (!level.setBlock(d.pos(), set, 3)) return false; // leave the plan on a failed write
+            if (!level.isUnobstructed(set, d.pos(), CollisionContext.empty())
+                    || !level.setBlock(d.pos(), set, 3)) return false; // leave the plan on a failed write
             SoundType sound = set.getSoundType(level, d.pos(), mob);
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);
@@ -349,11 +412,16 @@ public final class Mender extends Work {
     private void takeDown(ServerLevel level, GapBook.Gap d) {
         BlockState now = level.getBlockState(d.pos());
         if (PlanBook.clearable(level, d.pos(), now)) {
-            for (ItemStack drop : net.minecraft.world.level.block.Block.getDrops(now, level, d.pos(), null, mob, ItemStack.EMPTY)) {
+            var drops = net.minecraft.world.level.block.Block.getDrops(now, level, d.pos(), null, mob, ItemStack.EMPTY);
+            if (!level.destroyBlock(d.pos(), false, mob)) return;
+            for (ItemStack drop : drops) {
+                if (fixed) {
+                    WorkLoad.putDown(mob, drop, home);
+                    continue;
+                }
                 ItemStack rest = CoreStores.put(level, d.pos(), STORES, drop);
                 if (!rest.isEmpty()) net.minecraft.world.level.block.Block.popResource(level, d.pos(), rest);
             }
-            level.destroyBlock(d.pos(), false, mob);
             mob.swing(InteractionHand.MAIN_HAND);
         }
         book.clear(d.pos());
@@ -372,11 +440,13 @@ public final class Mender extends Work {
         if (!carried.isEmpty()) {
             // Back to the store it came from; past that, wherever near has room.
             ItemStack rest = source == null || !mob.level().hasChunkAt(source)
-                    ? carried : CoreStores.put(mob.level(), source, 0, carried);
-            if (!rest.isEmpty()) rest = CoreStores.put(mob.level(), mob.blockPosition(), STORES, rest);
-            if (!rest.isEmpty()) mob.spawnAtLocation(rest);
+                    ? carried : fixed ? CoreStores.deposit(mob.level(), source, 1, carried, false)
+                    : CoreStores.put(mob.level(), source, 0, carried);
+            if (!fixed && !rest.isEmpty()) rest = CoreStores.put(mob.level(), mob.blockPosition(), STORES, rest);
+            WorkLoad.putDown(mob, rest, home);
         }
         carried = ItemStack.EMPTY;
+        source = null;
         store = null;
         if (job != null) CoreRepairs.release((ServerLevel) mob.level(), job.pos());
         drop();

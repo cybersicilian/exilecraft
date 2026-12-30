@@ -1,0 +1,102 @@
+package com.cybersicilian.exile_core.multiblock.form;
+
+import com.cybersicilian.exile_core.multiblock.panel.FormedHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import static com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
+
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class FrameSocketGameTest {
+    @GameTest(template="empty", batch="exile_machine_frame")
+    public static void sharedHatches(GameTestHelper h) {
+        var f=FormGameTest.build(h,ResourceLocation.parse("exile_core:machine_shop"),FormGameTest.hammer());
+        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        var c=f.controller();
+        h.setBlock(c.offset(-2,0,1),frame);
+        h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())!=FormService.Outcome.FORMED,"mixed patterns formed");
+        for (int x:new int[]{-1,1,2}) h.setBlock(c.offset(x,0,1),frame);
+        h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())==FormService.Outcome.FORMED,"frame failed to form");
+        var m=(FormedMasterBlockEntity)h.getBlockEntity(c);
+        var level=h.getLevel();
+        var front=Direction.SOUTH;
+        var a=h.absolutePos(c.offset(-2,0,1));
+        var b=h.absolutePos(c.offset(-1,0,1));
+        h.assertTrue(!FrameSocket.fit(m,a,Direction.NORTH,Role.INPUT),"inward port");
+        h.assertTrue(!FrameSocket.fit(m,h.absolutePos(c.south()),front,Role.PANEL),"dedicated cell replaced");
+        h.assertTrue(!FrameSocket.fit(m,a,front,Role.GENERATOR),"unsupported role");
+        h.assertTrue(FrameSocket.fit(m,a,front,Role.RECEIVER) && FrameSocket.fit(m,b,front,Role.RECEIVER),"receivers");
+        var ports=new FormedHost(m).ports();
+        var hatches=ports.stream().filter(MachinePanel.Port::sharedHatch).toList();
+        h.assertTrue(hatches.size()==2 && hatches.stream().allMatch(p->p.face()==front && p.link()==MachinePanel.Link.POWER_IN)
+                && hatches.stream().map(MachinePanel.Port::at).collect(java.util.stream.Collectors.toSet())
+                        .equals(java.util.Set.of(a,b)),"power hatch locations");
+        int source=hatches.getFirst().resourceIndex(ports);
+        h.assertTrue(source>=0 && hatches.getLast().resourceIndex(ports)==source
+                && ports.get(source).access()==MachinePanel.Access.DIRECT,"hatches duplicated the native store");
+        var cap=Capabilities.EnergyStorage.BLOCK;
+        var first=level.getCapability(cap,a,front);
+        var second=level.getCapability(cap,b,front);
+        h.assertTrue(first!=null && second!=null && level.getCapability(cap,a,Direction.NORTH)==null,"wrong face");
+        h.assertTrue(first.receiveEnergy(5000,true)==1200 && first.getEnergyStored()==0,"quote spent charge");
+        h.assertTrue(first.receiveEnergy(5000,false)==1200 && first.receiveEnergy(5000,false)==1200,"native limit");
+        h.assertTrue(level.getCapability(cap,a,front).receiveEnergy(5000,false)==100,"lookup reset allowance");
+        h.assertTrue(second.getEnergyStored()==2500 && second.receiveEnergy(100,false)==100,"second lane");
+        h.assertTrue(FrameSocket.fit(m,a,front,Role.PANEL) && first.receiveEnergy(1,false)==0,"stale receiver");
+        h.assertTrue(FrameTelemetry.connections(m).stream().map(MachinePanel.Port::at).toList()
+                .equals(java.util.List.of(b)),"removed receiver still locatable");
+        h.assertTrue(FrameSocket.fit(m,a,front,Role.RECEIVER) && first.receiveEnergy(1,false)==0,"refit reset allowance");
+        h.assertTrue(FrameSocket.fit(m,a,front,Role.FRAME) && level.getCapability(cap,a,front)==null,"strip");
+        h.assertTrue(second.getEnergyStored()==2600,"stock changed during retrofit");
+        h.assertTrue(FrameSocket.fit(m,a,front,Role.METER) && FrameSocket.fit(m,b,front,Role.RELAY),"instrument fit");
+        var red=com.cybersicilian.exile.rules.wiring.WireColour.RED;
+        for (var rel:java.util.List.of(c.offset(-2,0,2),c.offset(-1,0,2))) {
+            h.setBlock(rel,com.cybersicilian.exile_core.wiring.Wiring.SIGNAL_BUNDLE.get());
+            ((com.cybersicilian.exile_core.wiring.WireBundleBlockEntity)h.getBlockEntity(rel)).add(red);
+        }
+        for (var p:java.util.List.of(a.south(),b.south()))
+            ((com.cybersicilian.exile_core.wiring.WireBundleBlockEntity)level.getBlockEntity(p)).relink();
+        var reading=com.cybersicilian.exile_core.wiring.ChargeCircuit.read(level,b,front);
+        h.assertTrue(reading.sources()==1 && reading.joules()==260000 && reading.demand(false,20,80),"meter to relay");
+        var relay=level.getBlockState(b);
+        var socket=(FrameSocket)relay.getBlock();
+        socket.tick(relay,level,b,level.random);
+        h.assertTrue(m.signalCells().stream().allMatch(p->level.getBestNeighborSignal(p)==0),"relay emitted local power");
+        MachineSettings.set(m,MachineSettings.REDSTONE,1);
+        h.assertTrue(FrameTelemetry.demand(level,b) && MachineSettings.powered(m) && MachineSettings.running(m),"remote demand ignored");
+        MachineSettings.set(m,MachineSettings.RUN,1);
+        h.assertTrue(!MachineSettings.running(m),"relay bypassed Hold");
+        MachineSettings.set(m,MachineSettings.RUN,0);
+        MachineSettings.set(m,MachineSettings.REDSTONE,2);
+        h.assertTrue(!MachineSettings.running(m),"inverse signal admitted a remote request");
+        h.setBlock(c.offset(-2,0,2),net.minecraft.world.level.block.Blocks.AIR);
+        h.setBlock(c.offset(-1,0,2),net.minecraft.world.level.block.Blocks.AIR);
+        socket.tick(relay,level,b,level.random);
+        h.assertTrue(!MachineSettings.powered(m) && MachineSettings.running(m),"disconnected relay still requesting work");
+        h.assertTrue(FrameSocket.fit(m,a,front,Role.PANEL) && FrameSocket.fit(m,b,front,Role.PANEL),"wall fit");
+        var wall=PanelWall.tiles(m);
+        h.assertTrue(wall.size()==2 && wall.stream().filter(PanelWall.Tile::operator).count()==1,"wall must have one operator");
+        var active=wall.stream().filter(PanelWall.Tile::operator).findFirst().orElseThrow();
+        var at=m.controllerPos().offset(active.offset());
+        var part=(FormedPartBlockEntity)level.getBlockEntity(at);
+        long revision=part.fitRevision();
+        h.assertTrue(FrameSocket.fit(m,at,front,Role.FRAME),"operator removal");
+        var next=PanelWall.tiles(m);
+        h.assertTrue(next.size()==1 && next.getFirst().operator() && !next.getFirst().equals(active),"wall did not reflow");
+        h.assertTrue(FrameSocket.fit(m,at,front,Role.PANEL) && part.fitRevision()!=revision
+                && PanelWall.tiles(m).equals(wall),"refit reused old grip or changed layout");
+        FormGameTest.clear(h,f);
+        h.assertTrue(second.receiveEnergy(1,false)==0,"unformed machine accepted charge");
+        h.succeed();
+    }
+}

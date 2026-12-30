@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -36,8 +35,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -59,7 +56,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Odd-jobs and ladder perks done with a hand and what is in it (#3461). Each answers through the world ({@link Cue}),
  * never on-screen text:
  * <ul>
- *   <li><b>Bite the Coin</b> ({@code bartering.bite_the_coin}): crouch and use a gold thing; real gold shows a nugget,
+ *   <li><b>Test the Gold</b> ({@code bartering.bite_the_coin}): crouch and use a gold thing; real gold shows a nugget,
  *       gilt is refused.</li>
  *   <li><b>Test Pit</b> ({@code digging.test_pit}): crouch and use a shovel on the ground: the layers beneath show in
  *       turn, and no hole is dug.</li>
@@ -80,7 +77,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       it stands.</li>
  *   <li><b>Compost</b> ({@code waste_management.compost}): bury scraps in worn or coarse ground and it turns to soil.</li>
  *   <li><b>Tie It Off</b> ({@code antivenom.tie_it_off}): use cord on yourself while poisoned and the poison waits
- *       (the arm is weak while tied); use cord again to untie.</li>
+ *       (the arm is weak while tied). Crouch-use an empty hand to release it.</li>
  *   <li><b>Savour</b> ({@code eating.savour}): eat crouched and each ingredient of the dish shows in turn.</li>
  *   <li><b>Flour Dust</b> ({@code trapfinding.flour_dust}): throw flour ahead and every tripwire and plate there is
  *       marked.</li>
@@ -104,8 +101,8 @@ public final class HandVerbPerks {
     /** Tie It Off: where the waiting poison is kept on the player. */
     static final String TIED = "exile_tied_poison";
     /** Reaches, in blocks: how deep a test pit reads, how far a door is listened through, how far a level runs, how far
-     *  a plumb line drops and how far thrown flour shows a trap. */
-    static final int PIT_DEPTH = 12, LISTEN_REACH = 8, LEVEL_RUN = 16, PLUMB_DROP = 128, FLOUR_REACH = 10;
+     *  a plumb line drops. */
+    static final int PIT_DEPTH = 12, LISTEN_REACH = 8, LEVEL_RUN = 16, PLUMB_DROP = 128;
     /** What Singe burns off: things stuck to the skin. */
     static final List<Holder<MobEffect>> STUCK_ON = List.of(
             MobEffects.MOVEMENT_SLOWDOWN, MobEffects.POISON, MobEffects.WEAVING, MobEffects.INFESTED, MobEffects.OOZING);
@@ -132,6 +129,7 @@ public final class HandVerbPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onItemUse);
+        NeoForge.EVENT_BUS.addListener(HandVerbPerks::savour);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onEaten);
     }
 
@@ -157,6 +155,16 @@ public final class HandVerbPerks {
                 && (p.startsWith("golden_") || p.startsWith("gold_") || p.equals("raw_gold"));
     }
 
+    /** Only deliberately offered, plain worn gold equipment. A named heirloom or a full container stays put. */
+    static boolean scrapGold(ItemStack item) {
+        if (item.getCount()!=1 || !item.isDamaged() || item.isEnchanted() || !realGold(item)
+                || item.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME)
+                || item.has(net.minecraft.core.component.DataComponents.CONTAINER)
+                || item.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) return false;
+        return item.getItem() instanceof net.minecraft.world.item.TieredItem
+                || item.getItem() instanceof net.minecraft.world.item.ArmorItem;
+    }
+
     private static void ok(PlayerInteractEvent e) {
         if (e instanceof PlayerInteractEvent.RightClickBlock b) {
             b.setCanceled(true);
@@ -179,7 +187,8 @@ public final class HandVerbPerks {
             else Cue.no(p);
             ExileXp.awardFirst(p, Skill.named("bartering"), 2.0, "bite:" + path(held));
             ok(e);
-        } else if (held.is(CORDAGE) && ExileSkills.has(p, TIE_IT_OFF) && tieOff(p, held)) {
+        } else if ((held.is(CORDAGE) || held.isEmpty() && p.isSecondaryUseActive() && p.getPersistentData().contains(TIED))
+                && (p.getPersistentData().contains(TIED) || ExileSkills.has(p,TIE_IT_OFF)) && tieOff(p,held)) {
             ok(e);
         } else if (p.isSecondaryUseActive() && held.is(Items.STRING) && weight(p.getOffhandItem())
                 && ExileSkills.has(p, FieldcraftPerks.SOUNDING_LINE) && FieldcraftPerks.sound(p, "fishing")) {
@@ -194,7 +203,7 @@ public final class HandVerbPerks {
     }
 
     /** Tie It Off: the poison lifted and kept while the cord is tied (the arm weak), and given back when untied. */
-    private static boolean tieOff(ServerPlayer p, ItemStack cord) {
+    static boolean tieOff(ServerPlayer p, ItemStack cord) {
         CompoundTag data = p.getPersistentData();
         if (data.contains(TIED)) {
             CompoundTag t = data.getCompound(TIED);
@@ -202,16 +211,20 @@ public final class HandVerbPerks {
             MobEffectInstance tied = p.getEffect(MobEffects.WEAKNESS);
             if (tied != null && tied.isInfiniteDuration()) p.removeEffect(MobEffects.WEAKNESS);   // only the tie's own
             p.addEffect(new MobEffectInstance(MobEffects.POISON, t.getInt("duration"), t.getInt("amplifier")));
-            ItemStack back = new ItemStack(cord.getItem());
-            if (!p.getInventory().add(back)) p.drop(back, false);
+            // Old saves only recorded the poison. Never create a copy of the item used to untie it.
+            ItemStack back = t.contains("cord") ? ItemStack.parseOptional(p.registryAccess(),t.getCompound("cord"))
+                    : t.getBoolean("creative") ? ItemStack.EMPTY : new ItemStack(Items.STRING);
+            if (!back.isEmpty()) PerkAction.give(p,back);
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 0.6f, 1.2f);
             return true;
         }
         MobEffectInstance poison = p.getEffect(MobEffects.POISON);
-        if (poison == null) return false;
+        if (poison == null || cord.isEmpty() || p.hasEffect(MobEffects.WEAKNESS)) return false;
         CompoundTag t = new CompoundTag();
         t.putInt("duration", poison.getDuration());
         t.putInt("amplifier", poison.getAmplifier());
+        if (p.getAbilities().instabuild) t.putBoolean("creative",true);
+        else t.put("cord",cord.copyWithCount(1).save(p.registryAccess()));
         data.put(TIED, t);
         p.removeEffect(MobEffects.POISON);
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, MobEffectInstance.INFINITE_DURATION, 0, false, false, true));
@@ -243,20 +256,10 @@ public final class HandVerbPerks {
         ExileXp.awardFirst(p, Skill.named("precision"), 3.0, "plumb_bob");
     }
 
-    /** Flour Dust: one flour thrown ahead; every tripwire, plate and known trap in front is marked. */
+    /** The connected room includes wires behind the player and around corners. */
     private static void flourDust(ServerPlayer p, ServerLevel level, ItemStack flour) {
-        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        BlockPos c = p.blockPosition();
-        int marked = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(c.offset(-FLOUR_REACH, -3, -FLOUR_REACH), c.offset(FLOUR_REACH, 3, FLOUR_REACH))) {
-            if (marked >= 16) break;
-            BlockState s = level.getBlockState(pos);
-            if (!(s.is(Blocks.TRIPWIRE) || s.is(Blocks.TRIPWIRE_HOOK) || s.is(BlockTags.PRESSURE_PLATES) || s.is(NicheActs.TRAPS))) continue;
-            Vec3 to = Vec3.atCenterOf(pos).subtract(eye);
-            if (to.lengthSqr() > FLOUR_REACH * FLOUR_REACH || to.normalize().dot(look) < 0.3) continue;
-            Cue.mark(p, pos.immutable());
-            marked++;
-        }
+        Vec3 eye=p.getEyePosition(), look=p.getLookAngle();
+        int marked=TrapSurvey.dust(p);
         if (!p.getAbilities().instabuild) flour.shrink(1);
         Vec3 out = eye.add(look.scale(2));
         level.sendParticles(ParticleTypes.WHITE_ASH, out.x, out.y, out.z, 40, 1.5, 0.6, 1.5, 0.02);
@@ -293,10 +296,10 @@ public final class HandVerbPerks {
             done = true;
         } else if (chisel(held) && DRESSED.containsKey(state.getBlock()) && ExileSkills.has(p, DRESS_STONE)) {
             done = dress(p, level, pos, state, held);
-        } else if (ComposterBlock.COMPOSTABLES.containsKey(held.getItem()) && ExileSkills.has(p, COMPOST)
+        } else if ((ComposterBlock.COMPOSTABLES.containsKey(held.getItem()) || held.is(com.cybersicilian.exile_core.food.ExileFood.ROT.get()))
+                && ExileSkills.has(p, COMPOST)
                 && (state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT) || state.is(Blocks.DIRT_PATH))) {
-            compost(p, level, pos, held);
-            done = true;
+            done = compost(p, level, pos, held);
         }
         if (done) ok(e);
     }
@@ -311,8 +314,8 @@ public final class HandVerbPerks {
 
     /** The crouched empty hand: Blow on It, Snuff, Listen at the Door, Shake It, whichever fits the block. */
     private static boolean crouchedHand(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
-        if (CampfireBlock.canLight(state) && ExileSkills.has(p, BLOW_ON_IT)) {
-            level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
+        if (CampfireBlock.canLight(state) && ExileSkills.has(p, BLOW_ON_IT) && BuilderPlans.mayEdit(p,pos)
+                && level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE)) {
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 1.6f);
             level.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.01);
             ExileXp.awardFirst(p, Skill.named("emberskin"), 3.0, "blow_on_it");
@@ -388,7 +391,8 @@ public final class HandVerbPerks {
     /** Singe: a hand passed through fire burns off what clings, for a small burn. Only when something clings. */
     private static boolean singe(ServerPlayer p, ServerLevel level, BlockPos pos, Direction face) {
         BlockPos fire = face == null ? pos : pos.relative(face);
-        if (!level.getBlockState(fire).is(BlockTags.FIRE) && !level.getBlockState(pos.above()).is(BlockTags.FIRE)) return false;
+        if (!level.getBlockState(pos).is(BlockTags.FIRE) && !level.getBlockState(fire).is(BlockTags.FIRE)
+                && !level.getBlockState(pos.above()).is(BlockTags.FIRE)) return false;
         if (!ExileSkills.has(p, SINGE) || STUCK_ON.stream().noneMatch(p::hasEffect)) return false;
         STUCK_ON.forEach(p::removeEffect);
         p.hurt(level.damageSources().inFire(), 1.0f);
@@ -448,47 +452,31 @@ public final class HandVerbPerks {
         return true;
     }
 
-    /** Compost: one scrap buried; as often as a composter would take it, the ground turns to plain soil. */
-    private static void compost(ServerPlayer p, ServerLevel level, BlockPos pos, ItemStack scrap) {
-        float chance = ComposterBlock.COMPOSTABLES.getFloat(scrap.getItem());
+    /** Do not spend the scrap unless the worn ground became soil. */
+    private static boolean compost(ServerPlayer p, ServerLevel level, BlockPos pos, ItemStack scrap) {
+        if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)
+                || !level.setBlock(pos, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL)) return false;
         if (!p.getAbilities().instabuild) scrap.shrink(1);
-        level.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
-        if (level.random.nextFloat() < chance) {
-            level.setBlock(pos, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.COMPOSTER_FILL_SUCCESS, SoundSource.BLOCKS, 0.7f, 1.0f);
-            ExileXp.awardFirst(p, Skill.named("waste_management"), 3.0, "compost");
-        } else {
-            level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7f, 1.0f);
-        }
+        level.sendParticles(ParticleTypes.COMPOSTER, pos.getX()+.5, pos.getY()+1., pos.getZ()+.5, 6,.3,.1,.3,.01);
+        level.playSound(null,pos,SoundEvents.COMPOSTER_FILL_SUCCESS,SoundSource.BLOCKS,.7f,1f);
+        ExileXp.awardFirst(p,Skill.named("waste_management"),3.0,"compost");
+        return true;
     }
 
     // ---- Eating ----------------------------------------------------------------------------------------------
 
-    /** Savour: a dish eaten crouched shows what it was made from, from the first recipe that makes it. */
+    private static void savour(LivingEntityUseItemEvent.Start e) {
+        if (!e.getEntity().isShiftKeyDown() || !e.getItem().has(net.minecraft.core.component.DataComponents.FOOD)) return;
+        if (e.getEntity() instanceof ServerPlayer p ? NicheActs.real(p) && ExileSkills.has(p,SAVOUR)
+                : e.getEntity() instanceof net.minecraft.world.entity.player.Player
+                && e.getEntity().level().isClientSide() && FightSync.clientHas(SAVOUR)) e.setDuration(e.getDuration()*2);
+    }
+
     private static void onEaten(LivingEntityUseItemEvent.Finish e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isShiftKeyDown()) return;
         ItemStack dish = e.getItem();
         if (!dish.has(net.minecraft.core.component.DataComponents.FOOD) || !ExileSkills.has(p, SAVOUR)) return;
-        Optional<List<ItemStack>> found = ingredientsOf(p.serverLevel(), dish);
-        if (found.isEmpty() || found.get().isEmpty()) return;
-        Cue.show(p, Cue.hands(p), found.get().toArray(ItemStack[]::new));
+        if (!com.cybersicilian.exile_core.food.DishIngredients.taste(p,dish)) return;
         ExileXp.awardFirst(p, Skill.named("eating"), 2.0, "savour:" + path(dish));
-    }
-
-    static Optional<List<ItemStack>> ingredientsOf(ServerLevel level, ItemStack dish) {
-        for (RecipeHolder<?> h : level.getRecipeManager().getRecipes()) {
-            if (h.value().isSpecial() || !ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), dish)) continue;
-            List<ItemStack> out = new ArrayList<>();
-            List<Item> seen = new ArrayList<>();
-            for (Ingredient in : h.value().getIngredients()) {
-                ItemStack[] options = in.getItems();
-                if (options.length == 0 || seen.contains(options[0].getItem())) continue;
-                seen.add(options[0].getItem());
-                out.add(options[0].copyWithCount(1));
-                if (out.size() >= 8) break;
-            }
-            return Optional.of(out);
-        }
-        return Optional.empty();
     }
 }

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.body.ExileBody;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.EventPriority;
@@ -23,7 +24,7 @@ public final class RescuePolicy {
     static final GameRules.Key<GameRules.BooleanValue> SINGLE = GameRules.register("exileSingleRescue",
             GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
 
-    public enum Source { LIVES, BEAST, NOT_TODAY, DRACONIC }
+    public enum Source { LIVES, BEAST, NOT_TODAY, DRACONIC, LAST_STAND }
 
     private RescuePolicy() {}
 
@@ -50,7 +51,9 @@ public final class RescuePolicy {
 
     /** Check before decrementing lives, updating day stamps or drawing charge. */
     public static boolean available(LivingDeathEvent event, ServerPlayer player) {
-        return !event.isCanceled() && (!single(player) || window(player).available(player.level().getGameTime()));
+        // A failed Last Stand ends with a forced death. It must not spend a second rescue.
+        return !event.isCanceled() && !event.getSource().is(DamageTypes.GENERIC_KILL)
+                && (!single(player) || window(player).available(player.level().getGameTime()));
     }
 
     /** Only the listener that actually pays calls this. Keep vital parts alive as well as vanilla hearts. */
@@ -59,7 +62,7 @@ public final class RescuePolicy {
         if (single(player)) {
             window(player).spent(player.level().getGameTime(), SleeperSwap.COMBAT_TICKS);
             player.displayClientMessage(Component.translatable("exile_core.rescue." + source.name().toLowerCase(java.util.Locale.ROOT)), true);
-        } else if (source != Source.LIVES) {
+        } else if (source == Source.BEAST || source == Source.DRACONIC) {
             player.setHealth(health);
             return;
         }

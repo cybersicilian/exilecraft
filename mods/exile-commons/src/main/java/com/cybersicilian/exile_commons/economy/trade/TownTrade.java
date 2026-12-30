@@ -99,6 +99,9 @@ public final class TownTrade {
         Law FREE = (seller, buyer) -> Terms.FREE;
 
         Terms terms(Stall seller, Stall buyer);
+
+        /** Local authority to charter a development bank. Unknown territory grants none. */
+        default boolean crownSeat(UUID town) { return false; }
     }
 
     /** The law the daily step trades under: free until a realm's law is set ({@link #setLaw}). */
@@ -109,7 +112,10 @@ public final class TownTrade {
      * the tab rather than paid in coin, and the toll.
      */
     public record Shipment(UUID from, UUID to, String commodity, int units, double received, long paid, long owed,
-                           long toll) {
+                           long toll,boolean sea,boolean wrecked) {
+        public Shipment(UUID from,UUID to,String good,int units,double received,long paid,long owed,long toll) {
+            this(from,to,good,units,received,paid,owed,toll,false,false);
+        }
     }
 
     private TownTrade() {

@@ -41,6 +41,8 @@ public final class ExileBody {
     public static BodyData data(Player player) { return player.getData(BodyInit.BODY); }
 
     /** Whether part health exists (First Aid New is loaded). */
+    public static boolean cool(ServerPlayer player) { return backend.cool(player); }
+
     public static boolean present() { return backend.present(); }
 
     /** The character system tells the body how much health every limb gains (Heart Containers and gear: {@code Vitals}). */
@@ -278,6 +280,20 @@ public final class ExileBody {
 
     /** True while {@link #restore} heals, so what refuses other heals lets this one by. Server thread only. */
     public static boolean knitting() { return knitting; }
+
+    /** Mend only the requested injury, without spilling a surplus to another part. */
+    public static float knit(ServerPlayer player, BodyPart part, float amount) {
+        if (amount<=0 || unmendable(player)) return 0;
+        boolean previous = knitting;
+        try {
+            knitting = true;
+            float done = backend.heal(player,part,amount);
+            if (done>0) data(player).previous = null;
+            return done;
+        } finally {
+            knitting = previous;
+        }
+    }
 
     /** Closes wounds by the body's own nature: the most hurt parts first (or the hearts). Returns the health restored. */
     public static double knit(ServerPlayer player, float amount) {

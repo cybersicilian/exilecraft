@@ -333,7 +333,7 @@
         {"show": [{"id": "celestech:structure_loader", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Space-age machines · Pack a machine in the Structure Loader and place it with a Structure Assembler.", "item": "celestech:structure_assembler"},
         {"show": [{"id": "exile_core:listening_shelf", "at": [7, 1, 1]}], "focus": [7, 1, 1], "say": "Listening Shelf", "item": "minecraft:iron_ingot"},
         {"show": [{"id": "exile_core:arrow_turret", "at": [9, 1, 1]}], "focus": [9, 1, 1], "say": "Arrow Turret", "item": "tconstruct:arrow"},
-        {"show": [{"id": "exile_core:coin_turret", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Coin Turret", "item": "minecraft:gold_nugget"},
+        {"show": [{"id": "exile_core:coin_turret", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Bead Turret", "item": "minecraft:gold_nugget"},
         {"show": [{"id": "create:elevator_pulley", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Hub Lift"},
         {"show": [{"id": "hbm:waste_drum", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Waste Drum", "item": "hbm:nuclear_waste"},
         {"show": [{"id": "hbm:pile_channel", "at": [7, 1, 3]}], "focus": [7, 1, 3], "say": "Graphite Pile", "item": "hbm:pile_control_rod"},
@@ -822,7 +822,7 @@
       "family": "skills", "title": "Plundering", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "exile_core:oak_chest", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [3, 1, 2]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Earn Plundering XP for taking goods from the stores of hostile factions and towns at war with yours."},
-        {"focus": [2, 1, 2], "say": "At level 20: Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it."}
+        {"focus": [2, 1, 2], "say": "At level 20: Weigh the Hoard: rap a camp's store and a dial over it shows its worth in beads before you open it."}
       ]
     },
     "skill_pottery": {
@@ -1173,7 +1173,7 @@
       "family": "skills", "title": "Vandalism", "components": ["minecraft:decorated_pot"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:decorated_pot", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [3, 1, 2]}], "item": "tconstruct:hand_axe", "focus": [2, 1, 2], "say": "Earn Vandalism XP for smashing pots, barrels, windows and furniture in structures you didn't build."},
-        {"focus": [2, 1, 2], "say": "At level 20: Pot Luck: smashed pots in structures can drop coin or a key."}
+        {"focus": [2, 1, 2], "say": "At level 20: Pot Luck: smashed pots in structures can drop beads or a key."}
       ]
     },
     "skill_warding": {

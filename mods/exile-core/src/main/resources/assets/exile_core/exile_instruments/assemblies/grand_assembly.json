@@ -1,0 +1,26 @@
+{
+  "windows": {"tabs": ["work", "craft", "stock", "tools", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:grand_assembly"],
+  "signatures": ["press"],
+  "material": "brass",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2000,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "anvil", "box": [34, 66, 92, 30]},
+    {"art": "axle", "box": [75, 7, 10, 38], "motion": "extend", "y": 32, "oy": 0},
+    {"art": "platen", "box": [38, 24, 84, 22], "motion": "lift", "y": 32},
+    {"art": "spark", "box": [84, 64, 10, 10], "motion": "pulse", "speed": 3, "offset": 0.0},
+    {"art": "roller", "box": [15, 82, 22, 22], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [37, 82, 22, 22], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [59, 82, 22, 22], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [81, 82, 22, 22], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [103, 82, 22, 22], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [125, 82, 22, 22], "motion": "turn", "angle": -360}
+  ]
+}

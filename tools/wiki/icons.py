@@ -2,7 +2,7 @@
 
 The same five sprite kinds the old canvas code drew in the browser, with the same geometry:
 
-    {"i": tex}            a flat item (first frame of an animated strip)
+    {"i": tex}            a flat item (first frame, optional integer RGB "tint")
     {"l": [tex, ...]}     a layered flat item, every layer at the first layer's size
     {"b": [top, side, right]}  an isometric cube from three textures
     {"q": key}            a 3D model: textured quads from models.py, drawn back to front
@@ -270,7 +270,16 @@ def render(spec: dict, textures: dict[str, bytes], quads: dict[str, list], cache
         return textures.get(PORTRAIT + spec["p"])
     if "i" in spec:
         im = img(spec["i"])
-        return encode(_first_frame(im)) if im else None
+        if not im:
+            return None
+        w, h, pixels = _first_frame(im)
+        if "tint" in spec:
+            # Keep the cached greyscale layer intact for every other material.
+            pixels = pixels.copy()
+            for channel, shift in enumerate((16, 8, 0)):
+                factor = (spec["tint"] >> shift) & 255
+                pixels[channel::4] = bytes((v * factor + 127) // 255 for v in pixels[channel::4])
+        return encode((w, h, pixels))
     if "b" in spec:
         t, s, r = (img(x) for x in (list(spec["b"]) + [None, None])[:3])
         if not t and not s:

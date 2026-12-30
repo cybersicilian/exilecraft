@@ -58,7 +58,8 @@ public class SnareBlock extends Block {
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (level.isClientSide || !catches(entity)) return;
         LivingEntity caught = (LivingEntity) entity;
-        caught.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HOLD, 6, false, false));
+        com.cybersicilian.exile_core.skills.KnackPerks.caught(caught,
+                new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,HOLD,6,false,false),null);
         level.playSound(null, pos, SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.BLOCKS, 1F, 0.8F);
         level.removeBlock(pos, false);
     }

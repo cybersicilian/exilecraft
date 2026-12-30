@@ -109,7 +109,7 @@ public final class ToolCorrosion {
 
     /** The wear a use of {@code amount} costs {@code tool} in {@code holder}'s hands (the mixin's hook). */
     public static int wear(IToolStackView tool, int amount, @Nullable LivingEntity holder, @Nullable ItemStack stack) {
-        if (amount <= 0 || holder == null || holder.level().isClientSide || !holder.isInWaterOrRain()) return amount;
+        if (amount <= 0 || holder == null || holder.level().isClientSide || !com.cybersicilian.exile_core.skills.FeatKit.wetGear(holder)) return amount;
         Corrosion.Kind kind = kind(tool);
         if (kind != Corrosion.Kind.RUSTS) return amount;
         return Corrosion.wear(kind, true, oiled(stack, holder.level().getGameTime()), amount);

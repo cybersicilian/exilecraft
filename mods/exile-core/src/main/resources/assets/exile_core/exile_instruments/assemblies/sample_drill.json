@@ -1,0 +1,25 @@
+{
+  "windows": {"tabs": ["work", "power", "site", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "hosts": ["block/immersiveengineering:sample_drill"],
+  "signatures": [],
+  "material": "iron",
+  "face": "combined",
+  "clock": "reading",
+  "period": 2000,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "vial", "box": [19, 48, 18, 42]},
+    {"art": "vial", "box": [122, 48, 18, 42]},
+    {"art": "axle", "box": [73, 17, 14, 44], "motion": "extend", "y": 13, "oy": 0},
+    {"art": "auger", "box": [67, 43, 26, 48], "motion": "lift", "y": 13},
+    {"art": "winding", "box": [55, 21, 50, 22], "motion": "lift", "y": 13},
+    {"art": "roller", "box": [33, 12, 31, 31], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [96, 12, 31, 31], "motion": "turn", "angle": -360},
+    {"art": "fleck", "box": [62, 81, 42, 21], "motion": "fall"}
+  ]
+}

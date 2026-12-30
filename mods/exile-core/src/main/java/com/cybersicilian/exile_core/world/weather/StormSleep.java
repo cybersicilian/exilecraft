@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
  * check darkens the sky only for its own world-wide thunder, which the engine leaves off, so the bed asks
  * {@link Sky#thunderingAt} instead (#510). Monsters nearby still keep you awake.
  */
-final class StormSleep {
+public final class StormSleep {
     private StormSleep() {}
 
     static void init(IEventBus game) {
@@ -41,7 +41,7 @@ final class StormSleep {
     }
 
     /** Vanilla's own check: a monster within 8 blocks across and 5 up or down of the bed keeps a survival player up. */
-    private static boolean monstersNear(ServerPlayer player, BlockPos bed) {
+    public static boolean monstersNear(ServerPlayer player, BlockPos bed) {
         if (player.isCreative()) return false;
         Vec3 v = Vec3.atBottomCenterOf(bed);
         AABB box = new AABB(v.x - 8, v.y - 5, v.z - 8, v.x + 8, v.y + 5, v.z + 8);

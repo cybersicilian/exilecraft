@@ -144,7 +144,8 @@
       "minecraft:observer"
     ],
     "B": [
-      "minecraft:iron_bars"
+      "minecraft:iron_bars",
+      "create:metal_girder"
     ],
     "C": [
       "exile_core:musket_turret"
@@ -155,6 +156,7 @@
     ],
     "F": [
       "minecraft:stone_bricks",
+      "tconstruct:seared_bricks",
       "minecraft:deepslate_bricks",
       "minecraft:bricks",
       "minecraft:polished_andesite",
@@ -163,6 +165,7 @@
     ],
     "I": [
       "minecraft:iron_block",
+      "create:industrial_iron_block",
       "minecraft:waxed_cut_copper",
       "minecraft:waxed_exposed_cut_copper",
       "minecraft:waxed_weathered_cut_copper",
@@ -185,6 +188,9 @@
     ],
     "O": [
       "minecraft:glass",
+      "botania:managlass",
+      "exile_wilderness:crystal_glass",
+      "ae2:quartz_glass",
       "minecraft:tinted_glass"
     ],
     "T": [
@@ -208,6 +214,7 @@
     ],
     "f": [
       "minecraft:stone_bricks",
+      "alloyed:steel_block",
       "minecraft:obsidian"
     ],
     "m": [
@@ -218,6 +225,7 @@
     ],
     "s": [
       "minecraft:spruce_planks",
+      "create:redstone_link",
       "minecraft:target"
     ]
   },
@@ -234,11 +242,19 @@
       "upgrades": {
         "O": {
           "effect": "lens",
-          "block": "minecraft:tinted_glass"
+          "block": "botania:managlass",
+          "also": [
+            "exile_wilderness:crystal_glass",
+            "ae2:quartz_glass",
+            "minecraft:tinted_glass"
+          ]
         },
         "f": {
           "effect": "foundation",
-          "block": "minecraft:obsidian"
+          "block": "alloyed:steel_block",
+          "also": [
+            "minecraft:obsidian"
+          ]
         },
         "c": {
           "effect": "cooling",
@@ -246,7 +262,10 @@
         },
         "s": {
           "effect": "link",
-          "block": "minecraft:target"
+          "block": "create:redstone_link",
+          "also": [
+            "minecraft:target"
+          ]
         },
         "b": {
           "effect": "barrel",

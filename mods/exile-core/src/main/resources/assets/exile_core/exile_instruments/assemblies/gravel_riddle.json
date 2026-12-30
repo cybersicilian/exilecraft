@@ -1,0 +1,21 @@
+{
+  "windows": {"upper": ["meter.load", "gauge.0"], "lower": ["control.redstone", "control.feed", "meter.outlet"], "auxiliary": ["control.eject", "control.feed_rate", "meter.cycle"], "tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "housing": {"hearth":{"depth":1.35, "lip":14, "hinges":true}},
+  "machines": ["exile_core:gravel_riddle"],
+  "signatures": ["sieve"],
+  "material": "timber",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "sieve",
+  "reach": 4,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "sediment", "box": [28, 89, 104, 10], "when": "output"},
+    {"art": "sieve", "box": [18, 23, 124, 48], "motion": "shake", "x": 4, "angle": 4, "pin": [0.937, 0.73]},
+    {"art": "stone", "box": [30, 30, 100, 25], "motion": "shake", "x": 4, "angle": 4, "when": "loaded", "bounce": 1.8},
+    {"art": "fleck", "box": [35, 67, 90, 28], "motion": "fall"}
+  ]
+}

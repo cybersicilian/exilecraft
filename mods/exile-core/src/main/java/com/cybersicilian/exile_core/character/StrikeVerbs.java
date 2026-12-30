@@ -13,9 +13,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.skills.Stance;
 import com.cybersicilian.exile_core.skills.SkillEffects;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -42,7 +39,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -59,8 +55,8 @@ final class StrikeVerbs {
     /** Drunk magic: a twentieth of the bar for each heart of harm drunk. */
     static final double DRUNK_SHARE = 0.025;
 
-    /** When each player's verb is ready again, in game time. */
-    private static final Map<UUID, Map<String, Long>> READY = new HashMap<>();
+    /** Game-time deadlines travel in the same body snapshot as the traits that earned them. */
+    private static final String READY = "exile_core:trait_deadlines";
 
     /** A breath or a blink asked for from the client, which alone knows of a use at nothing. */
     record Breathe() implements CustomPacketPayload {
@@ -82,16 +78,24 @@ final class StrikeVerbs {
                 })));
     }
 
+    static long until(Player p, String verb) {
+        var saved = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        return saved.contains(READY) ? saved.getCompound(READY).getLong(verb) : 0;
+    }
+
     static boolean ready(Player p, String verb) {
-        return READY.getOrDefault(p.getUUID(), Map.of()).getOrDefault(verb, Long.MIN_VALUE) <= p.level().getGameTime();
+        return until(p,verb) <= p.level().getGameTime();
     }
 
     static void spend(Player p, String verb, int ticks) {
-        READY.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(verb, p.level().getGameTime() + ticks);
+        var saved = BoonVerbs.kept(p);
+        if (!saved.contains(READY)) saved.put(READY,new net.minecraft.nbt.CompoundTag());
+        saved.getCompound(READY).putLong(verb,p.level().getGameTime()+ticks);
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { READY.remove(e.getEntity().getUUID()); }
+    static void extend(Player p, String verb, int ticks) {
+        if (until(p,verb) < p.level().getGameTime()+ticks) spend(p,verb,ticks);
+    }
 
     /** A timed duck catches one projectile on the shell. Ordinary hits still use the passive damage scale. */
     @SubscribeEvent(priority = EventPriority.HIGH)

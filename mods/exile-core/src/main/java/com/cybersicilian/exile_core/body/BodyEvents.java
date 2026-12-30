@@ -128,7 +128,8 @@ public final class BodyEvents {
             ExileBody.feel(player, false);   // over it: the body figure clears; the Ledger's Body page names what it was
         }
         BodyHealth view = body != null ? body : BodyHealth.full(0, ExileBody.cfg());
-        d.penalties = BodyPenalties.of(view, d.sicknesses, ExileBody.cfg());
+        d.penalties = BodyPenalties.of(view, d.sicknesses, ExileBody.cfg(),
+                com.cybersicilian.exile_core.skills.GritPerks.relief(player,view));
         apply(player, d.penalties);
         sync(player, d, body);
     }

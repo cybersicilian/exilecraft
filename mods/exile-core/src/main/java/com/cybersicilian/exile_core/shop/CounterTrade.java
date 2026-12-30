@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.purse.Purse;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Optional;
+import com.cybersicilian.exile_core.skills.TradePerks;
 import java.util.WeakHashMap;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -322,11 +323,12 @@ public final class CounterTrade {
      * The barter half of buying (Ian, 2026-11-29: buy and sell in one deal, coins fill the gap): before a buy, the
      * counter is sold and its credit goes to the purse, which then pays. Goods the offer itself asks for (the book
      * for an enchanted book) go back to the inventory first so they pay as goods. Nothing is sold when the counter
-     * and the purse together still can't cover the buy. False means don't buy.
+     * and the purse together still can't cover the buy. Returns the conditional concession in copper, or -1 to refuse the deal.
      */
-    static boolean barter(ServerPlayer p, MerchantMenu m, MerchantOffer offer) {
+    static long barter(ServerPlayer p, MerchantMenu m, MerchantOffer offer) {
         Container counter = ShopCounter.of(m);
-        if (counter.isEmpty() || ShopPrice.buysFromPlayer(offer)) return true;
+        if (offer.isOutOfStock()) return -1;
+        if (counter.isEmpty() || ShopPrice.buysFromPlayer(offer)) return 0;
         for (int i = 0; i < counter.getContainerSize(); i++) {
             ItemStack s = counter.getItem(i);
             for (ShopPrice.Good g : ShopPrice.goods(offer)) {
@@ -334,15 +336,17 @@ public final class CounterTrade {
             }
         }
         long credit = 0;
+        boolean goodsOnly = true;
         for (int i = 0; i < counter.getContainerSize(); i++) {
+            if (Purse.value(counter.getItem(i)) > 0) goodsOnly = false;
             credit += ShopValues.quote(p, m, counter.getItem(i)).map(ShopValues.Quote::copper).orElse(0L);
         }
-        long boosted = com.cybersicilian.exile_core.skills.TradePerks.barterCredit(p, credit);
-        if (!ShopPrice.affordable(offer, p.getInventory(), Purse.balance(p) + boosted)) return false;
+        long price = ShopPrice.coins(offer);
+        long boosted = credit + (goodsOnly ? TradePerks.cover(price, credit, TradePerks.barterCredit(p, credit)) : 0);
+        if (!ShopPrice.affordable(offer, p.getInventory(), Purse.balance(p) + boosted)) return -1;
         long sold = dealt(p, m, () -> sellCounter(p, m));
-        long bonus = com.cybersicilian.exile_core.skills.TradePerks.barterCredit(p, sold) - sold;
-        if (bonus > 0) Purse.add(p, bonus);
-        return true;
+        long bonus = goodsOnly ? TradePerks.cover(price, sold, TradePerks.barterCredit(p, sold)) : 0;
+        return bonus;
     }
 
     /** After a counter change: the coin sound when something sold, offer uses, slots and quotes to the client. */
@@ -382,7 +386,16 @@ public final class CounterTrade {
         }
         Quotes current = new Quotes(m.containerId, copper, kind);
         Quotes update = current.since(SENT.get(m));
-        if (update.changed != 0 && ToClient.send(p, update)) SENT.put(m, current);
+        if (!SENT.containsKey(m)) com.cybersicilian.exile_core.skills.MarketBook.offers(p,m);
+        if (update.changed != 0 && ToClient.send(p, update)) {
+            if (com.cybersicilian.exile_core.skills.MarketBook.keeps(p)) {
+                for (int i=0; i<QUOTED && FIRST_QUOTED+i<m.slots.size(); i++)
+                    // A counter may only bid for part of a stack. Use a single or the actual sale quantity.
+                    if (copper[i]>0 && (kind[i]==MARKET || kind[i]==BUYS) && m.getSlot(FIRST_QUOTED+i).getItem().getCount()==1)
+                        com.cybersicilian.exile_core.skills.MarketBook.record(p,m.getSlot(FIRST_QUOTED+i).getItem(),copper[i],false);
+            }
+            SENT.put(m,current);
+        }
         Haggling.sendTerms(p, m);   // whether prices here can be talked down (#2280)
     }
 

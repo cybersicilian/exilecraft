@@ -31,68 +31,72 @@ Piece = tuple[str, str, str, list[str], dict[str, str], str, str, str]
 PIECES: dict[str, Piece] = {
     "hearth_pebble": ("Hearth Pebble", "It holds what it sat by: worn near a fire it warms you for 5 minutes after, worn in snow it cools you",
                       "Don't Starve's Thermal Stone",
-                      [" C ", "CFC", " C "], {"C": "#c:cobblestones", "F": "minecraft:flint"},
-                      "Cobblestone packed round a flint", "smithing", "body temperature"),
+                      [" C ", "CBC", " C "], {"C": "#c:cobblestones", "B": "tconstruct:seared_brick"},
+                      "Cobblestone packed around a Seared Brick", "smithing", "body temperature"),
     "pitchers_mitt": ("Pitcher's Mitt", "What you throw leaves your hand a quarter faster: flatter, and half again as far",
                       "Spelunky's Pitcher's Mitt",
-                      ["LL ", "LLS"], {"L": "#c:leathers", "S": "#c:strings"},
-                      "Four leathers laced with string", "tailoring", "Throwing"),
+                      ["LL ", "LRS", " L "], {"L": "#c:leathers", "R": "#c:resins", "S": "#c:strings"},
+                      "Four pieces of leather laced with cordage and rubbed with Pine Resin or Tree Resin", "tailoring", "Throwing"),
     "hobnail_stompers": ("Hobnail Stompers", "Land on a creature and it takes your fall. You bounce off unharmed",
                          "Mario; Spelunky's Spike Shoes",
-                         ["L L", "N N"], {"L": "#c:leathers", "N": "#c:nuggets/iron"},
-                         "Leather soles shod with iron nuggets", "tailoring", "fall damage"),
+                         ["L L", "S S", "N N"], {"L": "#c:leathers", "S": "#c:springs/electrum", "N": "#c:nuggets/iron"},
+                         "Leather soles with electrum springs above iron studs", "tailoring", "fall damage"),
     "dancers_charm": ("Dancer's Charm", "The emptier your bag, the faster you swing: up to a quarter faster with nothing in it",
                       "Elden Ring's Blue Dancer Charm",
-                      ["S", "F", "C"], {"S": "#c:strings", "F": "#c:feathers", "C": "#c:ingots/copper"},
-                      "A feather and a copper weight on a string", "tailoring", "the bag"),
+                      ["W", "F", "C"], {"W": "#c:wires/silver", "F": "#c:feathers", "C": "#c:plates/copper"},
+                      "A feather and a copper plate on silver wire", "tailoring", "the bag"),
     "trackers_nosegay": ("Tracker's Nosegay", "Creatures near you leave a trail only you can see: green for beasts, red for foes",
                          "Majora's Mask of Scents",
-                         ["FSF", " B "], {"F": "#minecraft:small_flowers", "S": "#c:strings", "B": "minecraft:bone"},
-                         "Flowers tied to a bone", "tailoring", "hunting"),
+                         ["FSF", " C "],
+                         {"F": "#minecraft:small_flowers", "S": "exile_wilderness:starheath_flower", "C": "#c:strings"},
+                         "A night-picked Starheath Flower tied between two small flowers", "tailoring", "hunting"),
     "fallclimbers_fins": ("Fallclimber's Fins", "Hold jump in falling water to swim up it",
                           "Breath of the Wild's Zora Armor",
-                          ["K K", "LSL"], {"K": "minecraft:dried_kelp", "L": "#c:leathers", "S": "#c:slime_balls"},
-                          "Dried kelp fins on leather, sealed with slime", "tailoring", "waterfalls, streams, the Welkin's falls"),
+                          ["K K", "LFL"], {"K": "minecraft:dried_kelp", "L": "#c:leathers", "F": "#exile_core:fin_materials"},
+                          "Dried kelp and leather fitted with a Fin or Water Essence", "tailoring", "waterfalls, streams, the Welkin's falls"),
     "flank_bracer": ("Flank Bracer", "Blows from the front harm a quarter less. Blows from behind harm a quarter more",
                      "Hades' Myrmidon Bracer",
-                     ["BLB"], {"B": "#c:ingots/bronze", "L": "#c:leathers"},
-                     "Two bronze plates on a leather strap", "smithing", "none"),
+                     ["BLB"], {"B": "#c:ingots/bronze", "L": "exile_core:dry_leather"},
+                     "Two bronze ingots on a Dry Leather strap", "smithing", "none"),
     "menders_cap": ("Mender's Cap", "Stand still for 2 seconds and you, your party and your animals within 4 blocks mend half a heart a second",
                     "Risk of Rain 2's Bustling Fungus",
-                    ["MWM", "W W"], {"M": "#c:mushrooms", "W": "#minecraft:wool"},
-                    "A wool cap grown over with mushrooms", "tailoring", "the body, parties"),
+                    ["MSM", "WWW", "W W"], {"M": "#c:mushrooms", "S": "botania:infestation_spores", "W": "#minecraft:wool"},
+                    "Mushrooms seeded with Infestation Spores on a wool cap", "tailoring", "the body, parties"),
     "listeners_earring": ("Listener's Earring", "Speech and writing in a tongue you know less than half of read half clear",
                           "Majora's Mask of Truth",
-                          ["N", "A"], {"N": "#c:nuggets/gold", "A": "minecraft:amethyst_shard"},
-                          "An amethyst drop on a gold ring", "smithing", "tongues"),
+                          ["G", "A", "R"], {"G": "#c:wires/gold", "A": "#c:gems/amethyst", "R": "#c:dusts/resonium"},
+                          "Gold wire above an amethyst, with Resonium Dust beneath", "smithing", "tongues"),
     "coil_spring_greaves": ("Coil-Spring Greaves", "Hold sneak on the ground to coil, let go to leap: up to 6 blocks after a second and a half. The leap's own fall doesn't harm you",
                             "Castlevania's Gravity Boots",
-                            ["S S", "C C", "L L"], {"S": "#c:ingots/steel", "C": "minecraft:chain", "L": "#c:leathers"},
-                            "Steel shins on chain springs, strapped with leather", "engineering", "stamina"),
+                            ["S S", "C C", "L L"], {"S": "#c:ingots/steel", "C": "#c:springs/steel", "L": "#c:leathers"},
+                            "Steel shins on steel springs, strapped with leather", "engineering", "stamina"),
     "spinneret_belt": ("Spinneret Belt", "Sneak while falling to spin a web floor under you. It frays after 20 seconds",
                        "Deep Rock Galactic's Platform Gun",
-                       ["SES", "LLL"], {"S": "#c:strings", "E": "minecraft:spider_eye", "L": "#c:leathers"},
-                       "A leather belt with a spider's eye and string", "tailoring", "stamina"),
+                       ["SES", "PRP", "LLL"],
+                       {"S": "#c:strings", "E": "minecraft:spider_eye", "P": "createaddition:spool", "R": "#c:springs/steel", "L": "#c:leathers"},
+                       "Cordage and a spider eye above two spools and a steel spring on a leather belt", "tailoring", "stamina"),
     "blast_boots": ("Blast Boots", "Blasts you set off throw you but don't harm you",
                     "Team Fortress 2's Gunboats",
-                    ["L L", "SGS"], {"L": "#c:leathers", "S": "#c:ingots/steel", "G": "#c:gunpowders"},
-                    "Leather boots plated in steel, proofed with gunpowder", "engineering", "explosives, the Powder Harness"),
+                    ["L L", "PGP"], {"L": "#c:leathers", "P": "#c:plates/cobalt", "G": "#c:gunpowders"},
+                    "Leather boots lined with cobalt plates and proofed with gunpowder", "engineering", "explosives, the Powder Harness"),
     "aegis_phylactery": ("Aegis Phylactery", "A blow takes your mana before your health: 3 mana for each point of harm",
                          "Path of Exile's Mind over Matter",
                          ["CAC", " L "], {"C": "#c:ingots/cobalt", "A": "minecraft:amethyst_shard", "L": "#c:gems/lapis"},
                          "Amethyst in a cobalt case, over lapis", "smithing", "the mana bar"),
     "bloodletters_cuff": ("Bloodletter's Cuff", "When your mana is nearly gone, the cuff takes a heart and gives a quarter of the bar back",
                           "Path of Exile's Blood Magic",
-                          ["S S", "SFS"], {"S": "#c:ingots/steel", "F": "minecraft:fermented_spider_eye"},
-                          "A steel cuff set with a fermented spider eye", "smithing", "the mana bar"),
+                          ["S S", "SBS"], {"S": "#c:plates/steel", "B": "exile_core:congealed_blood"},
+                          "A steel plate cuff set with Congealed Blood from the Ara Vitae", "smithing", "the mana bar"),
     "stride_air_soles": ("Stride-Air Soles", "Walk off a ledge and you keep walking on air for a second and a half. Jump or sneak to drop",
                          "Ocarina of Time's Hover Boots",
-                         ["P P", "FLF"], {"P": "minecraft:phantom_membrane", "F": "#c:feathers", "L": "#c:leathers"},
-                         "Phantom membrane and feathers on leather soles", "tailoring", "none"),
+                         [" L L ", " C C ", "F R F", " E E "],
+                         {"L": "#c:leathers", "C": "exile_wilderness:cloudcloth", "F": "#c:feathers", "R": "botania:rune_of_air", "E": "#c:ingots/elementium"},
+                         "A Rune of Air between two Cloudcloth soles with leather straps, feathers and Elementium heels", "tailoring", "none"),
     "mourners_mask": ("Mourner's Mask", "A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead",
                       "Risk of Rain 2's Happiest Mask",
-                      ["BSB", "BTB"], {"B": "minecraft:bone", "S": "minecraft:soul_sand", "T": "#c:strings"},
-                      "A bone mask packed with soul sand, on string", "smithing", "Summoning"),
+                      [" BBB ", "B   B", "T D T", " BSB "],
+                      {"B": "#c:bones", "T": "#c:strings", "D": "deeperdarker:soul_dust", "S": "minecraft:soul_sand"},
+                      "A bone mask tied with cordage, with Soul Dust above soul sand", "smithing", "Summoning"),
 }
 
 LANG_MORE = {
@@ -122,8 +126,12 @@ def files() -> dict[Path, str]:
         texture = BLOCK_TEXTURE.get(still, f"minecraft:item/{still}") if still else f"exile_core:item/{pid}"
         out[g.RES / f"assets/exile_core/models/item/{pid}.json"] = json.dumps(
             {"parent": "minecraft:item/generated", "textures": {"layer0": texture}}, indent=2) + "\n"
-        out[g.RES / f"data/exile_core/recipe/trinket/{pid}.json"] = g.recipe(pid, piece[:6])
+        out.update(g.recipe_files("trinket", pid, piece[:6]))
         out[g.RES / f"data/exile_core/tags/item/trinket/{numbers[pid]['verb'].lower()}.json"] = g.tag([f"exile_core:{pid}"])
+    out[g.RES / "data/exile_core/tags/item/fin_materials.json"] = g.tag([
+        {"id": "aquamirae:fin", "required": False},
+        {"id": "ars_nouveau:water_essence", "required": False},
+    ])
     out[g.RES / "data/exile_core/tags/item/trinket/pieces.json"] = g.tag([f"exile_core:{pid}" for pid in PIECES])
     out[g.RES / "data/exile_core/tags/entity_type/trinket/never_rises.json"] = g.tag(NEVER_RISES)
     out[g.RES / "assets/exile_core/blockstates/spun_web.json"] = json.dumps(
@@ -151,8 +159,9 @@ def ledger_rows() -> list[list[str]]:
     for pid, piece in PIECES.items():
         act, verb = numbers[pid]["act"], numbers[pid]["verb"].lower()
         line = piece[1][0].lower() + piece[1][1:]
-        rows.append(["exile_core", f"exile_core:{pid}", piece[0], "item", act, f"{piece[5]}, at the workbench",
-                     "exile:workbench", piece[6], str(int(act) * 5), "keep", "none", "",
+        station = g.station(piece[:6])
+        rows.append(["exile_core", f"exile_core:{pid}", piece[0], "item", act,
+                     f"{piece[5]}, at the {g.grids.STATION_WORDS[station]}", station, piece[6], str(int(act) * 5), "keep", "none", "",
                      f"verb: {line}; worn in the accessory pool (trinket/Pieces, tag exile_core:trinket/{verb}, rules "
                      f"gadget/Trinkets, docs/accessories-catalogue.md, #3599); after {piece[2]}"])
     return rows
@@ -163,7 +172,7 @@ def table() -> str:
     out = ["| Piece | Act | Its verb | Made of | After | Leans on |", "|---|---|---|---|---|---|"]
     for pid in sorted(PIECES, key=lambda p: (int(numbers[p]["act"]), list(PIECES).index(p))):
         piece = PIECES[pid]
-        out.append(f"| {piece[0]} (`exile_core:{pid}`) | {numbers[pid]['act']} | {piece[1]} | {piece[5]} | {piece[2]} | {piece[7]} |")
+        out.append(f"| {piece[0]} (`exile_core:{pid}`) | {numbers[pid]['act']} | {piece[1]} | {g.cost(piece[:6])} | {piece[2]} | {piece[7]} |")
     return "\n".join(out) + "\n"
 
 
@@ -196,6 +205,7 @@ def main() -> None:
     if bad:
         sys.exit("\n".join(bad))
     want = files()
+    g.check_powered("trinket", want)
     want[g.LANG] = g.with_lang(g.LANG.read_text(), lang())
     want[g.LEDGER] = g.with_ledger(g.LEDGER.read_text(), ledger_rows())
     want[g.PROGRESSION] = g.with_progression(g.PROGRESSION.read_text(), ledger_rows())

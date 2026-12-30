@@ -45,24 +45,24 @@
           "name": "Hang to Dry",
           "text": "hang herbs and peppers from a beam and they dry by themselves",
           "level": 5,
-          "needs": "herbs or peppers and a wooden beam",
-          "how": "Alt + Use · Hang to dry. Collect after a day."
+          "needs": "herbs or peppers and a clear space beneath a log or beam",
+          "how": "Alt + Use · Hang one bunch. Return empty-handed after a day to take it down."
         },
         {
           "id": "pot_in_fat",
           "name": "Pot in Fat",
           "text": "seal cooked meat under fat in a crock",
           "level": 10,
-          "needs": "cooked meat and off-hand dripping or fat",
-          "how": "Alt + Use · Pack a portion under fat."
+          "needs": "cooked meat, off-hand fat and an empty crock",
+          "how": "Alt + Use · Pack one portion under fat in the crock."
         },
         {
           "id": "brine",
           "name": "Brine",
           "text": "a pail of salt water cures fish as they sit in it",
           "level": 15,
-          "needs": "a pail of salt water",
-          "how": "Put fish in a pail of salt water to cure them."
+          "needs": "a brine bucket, raw fish in the other hand and an empty cauldron",
+          "how": "Alt + Use · Soak one fish. Return empty-handed after three days for the cured fish."
         },
         {
           "id": "jerky",
@@ -77,8 +77,8 @@
           "name": "Waxed Rind",
           "text": "cheese and sausage you've waxed keep hung in any room",
           "level": 40,
-          "needs": "wax",
-          "how": "Wax cheese and sausage so they keep hung in any room."
+          "needs": "honeycomb and off-hand cheese or sausage",
+          "how": "Alt + Use · Wax one portion. Hang it on a larder hook to pause spoilage in any room."
         },
         {
           "id": "cut_away",
@@ -94,7 +94,7 @@
           "text": "a full larder you stocked feeds the town through a siege, and no townsfolk go hungry while it lasts",
           "level": 90,
           "needs": "a full larder",
-          "how": "Works by itself: a full larder you stocked feeds the town through a siege."
+          "how": "Stock all four hooks of a town larder yourself with ready portions. The first shortage during a realm siege uses the rack to feed everyone for that siege. Keep the larder loaded."
         }
       ]
     }

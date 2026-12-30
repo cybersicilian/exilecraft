@@ -15,6 +15,12 @@ def recipe(mod, path):
 
 
 class FactoryRoutes(unittest.TestCase):
+    def test_factory_recipes_require_their_provider(self):
+        for name in ("diamondrecipe", "freezeingotbaserecipe"):
+            with self.subTest(recipe=name):
+                conditions = recipe(FACTORY, name).get("neoforge:conditions")
+                self.assertEqual(conditions, [{"type": "neoforge:mod_loaded", "modid": FACTORY}])
+
     def test_nickel_blanks(self):
         blanks = recipe(FACTORY, "freezeingotbaserecipe")
         slots = [blanks["key"][c] for row in blanks["pattern"] for c in row if c != " "]

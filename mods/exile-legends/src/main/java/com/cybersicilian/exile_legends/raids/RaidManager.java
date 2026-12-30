@@ -55,6 +55,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import com.cybersicilian.exile_commons.world.NightWatch;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -86,8 +87,17 @@ public final class RaidManager {
 
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
-        if (server.getTickCount() % CHECK_TICKS != 13) return;
         RaidData data = RaidData.get(server);
+        var approach = data.approach;
+        if (approach != null) {
+            if (!approach.ready(server.overworld().getGameTime())) return;
+            data.approach = null;
+            data.setDirty();
+            SettlementData.get(server).town(approach.town()).ifPresent(town ->
+                    start(server, data, town, ChronicleData.day(server), BlockPos.of(approach.muster())));
+            return;
+        }
+        if (server.getTickCount() % CHECK_TICKS != 13) return;
         long day = ChronicleData.day(server);
         ServerLevel overworld = server.overworld();
         if (data.active != null) {
@@ -163,10 +173,17 @@ public final class RaidManager {
      * its own.
      */
     public static Optional<Component> start(MinecraftServer server, RaidData data, SettlementData.Town town, long day) {
-        if (data.active != null) return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
+        return start(server, data, town, day, null);
+    }
+
+    private static Optional<Component> start(MinecraftServer server, RaidData data, SettlementData.Town town,
+            long day, BlockPos announced) {
+        if (data.busy() || InvasionData.get(server).busy())
+            return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
         ServerLevel level = level(server, town.dimension);
         if (level == null) return Optional.of(Component.translatable("commands.exile_legends.raid.no_level"));
-        BlockPos drawn = muster(level, town.center);
+        BlockPos drawn = announced == null ? muster(level, town.center)
+                : level.isPositionEntityTicking(announced) ? surface(level, announced) : null;
         if (drawn == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
         Settlement s = town.settlement;
         ThreatPressure.TownThreat threat = threat(level, town);
@@ -175,8 +192,19 @@ public final class RaidManager {
         RaidLeader leader;
         boolean returning;
         Optional<RaidLeader> old = data.escapedFrom(s.id);
-        if (old.isPresent() && FactionHooks.spares(server, s.id, old.get().force)) // a friendly town is spared (#1239)
+        // Returning leaders skip ForceHabits.choose. Apply the same single Trophy roll here.
+        if (old.isPresent() && (FactionHooks.spares(server,s.id,old.get().force)
+                || announced == null && CampCrimes.wards(server,s.id,old.get().force) && !level.random.nextBoolean()))
             return Optional.of(Component.translatable("commands.exile_legends.raid.spared"));
+        double pressure = RaidDirector.pressure(threat, TownPace.PACE, TownPace.get(server).tension(s.id));
+        List<RaidRole> roles = RaidDirector.band(RaidDirector.bandSize(pressure), old.map(l -> l.trick).orElse(Trick.NONE));
+        BlockPos weak = announced == null ? BandMuster.weakSide(level, town.center, roles, MUSTER, RNG) : null;
+        BlockPos muster = weak != null ? weak : drawn;
+        if (announced == null && NightWatch.forewarn(level, town, muster)) {
+            data.approach = new RaidData.Approach(s.id, muster.asLong(), server.overworld().getGameTime() + NightWatch.WARNING);
+            data.setDirty();
+            return Optional.empty();
+        }
         if (old.isPresent()) {
             leader = old.get();
             returning = true;
@@ -195,10 +223,6 @@ public final class RaidManager {
             data.leaders.put(leader.id, leader);
         }
         Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(leader.force);
-        double pressure = RaidDirector.pressure(threat, TownPace.PACE, TownPace.get(server).tension(s.id));
-        List<RaidRole> roles = RaidDirector.band(RaidDirector.bandSize(pressure), leader.trick);
-        BlockPos weak = BandMuster.weakSide(level, town.center, roles, MUSTER, RNG); // the least-ready side (#1911)
-        BlockPos muster = weak != null ? weak : drawn;
         RaidData.Active raid = new RaidData.Active(UUID.randomUUID(), leader.id, s.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ());
         raid.startDay = day;
@@ -209,6 +233,7 @@ public final class RaidManager {
 
         Mob chief = spawnLeader(level, muster, leader, data, false, force, act);
         if (chief == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
+        com.cybersicilian.exile_core.skills.Naps.warning(level,town.center);
         // Over a heavily polluted town part of the band comes up out of the ground inside it (biters played for horror).
         int erupting = force.map(f -> f.erupting(roles.size(), threat.pollution(), act)).orElse(0);
         for (int i = 0; i < erupting; i++) erupt(server, level, raid, force.get(), act, leader.trick, goal, town.center, muster);
@@ -381,6 +406,8 @@ public final class RaidManager {
                 BlockPos at = chief != null ? chief.blockPosition() : center;
                 int[] lair = RaidDirector.lair(raid.centerX, raid.centerZ, RNG);
                 if (chief != null) {
+                    leader.seen(new RaidLeader.Sighting(level.dimension().location().toString(),
+                            at.getX(), at.getY(), at.getZ(), ChronicleData.day(level.getServer())), raid.town);
                     com.cybersicilian.exile_core.event.CrimeActs.escaped(chief, new BlockPos(lair[0], at.getY(), lair[1]));
                     vanish(level, chief);
                 }
@@ -467,6 +494,8 @@ public final class RaidManager {
     }
 
     /** Whether {@code e} marches in a raid band or leads one (Looting's Battlefield reaches its body, #1501). */
+    public static boolean isLeader(Entity e) { return e.getPersistentData().hasUUID(LEADER_TAG); }
+
     public static boolean inBand(Entity e) {
         return e.getPersistentData().hasUUID(RAID_TAG) || e.getPersistentData().hasUUID(LEADER_TAG);
     }
@@ -501,7 +530,7 @@ public final class RaidManager {
             if (data.active == null || !data.active.id.equals(tag.getUUID(RAID_TAG))) event.setCanceled(true);
         } else {
             RaidLeader l = data.leaders.get(tag.getUUID(LAIR_TAG + "_of"));
-            if (l == null || l.status != RaidLeader.Status.ESCAPED || !l.lairBuilt) event.setCanceled(true);
+            if (l == null || l.status != RaidLeader.Status.ESCAPED || !l.lairBuilt || l.deserted) event.setCanceled(true);
         }
     }
 

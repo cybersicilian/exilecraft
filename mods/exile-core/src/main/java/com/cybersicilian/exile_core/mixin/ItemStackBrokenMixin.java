@@ -23,8 +23,9 @@ abstract class ItemStackBrokenMixin {
 
     @Redirect(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;shrink(I)V"))
-    private void exile$keepBroken(ItemStack stack, int amount) {
-        if (BrokenGear.managed(stack)) BrokenGear.breakItem(stack);
+    private void exile$keepBroken(ItemStack stack, int amount, int wear, net.minecraft.server.level.ServerLevel level,
+            LivingEntity user, java.util.function.Consumer<net.minecraft.world.item.Item> onBreak) {
+        if (BrokenGear.managed(stack)) BrokenGear.breakItem(stack, user);
         else stack.shrink(amount);
     }
 

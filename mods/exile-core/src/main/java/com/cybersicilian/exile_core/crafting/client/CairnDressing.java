@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.crafting.client;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.CairnMotion;
 import com.cybersicilian.exile_core.crafting.HeartbloodCircle;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.StarAura;
@@ -87,19 +88,27 @@ final class CairnDressing implements FormedDressings.Dressing {
             pose.pushPose();
             pose.translate(d.getX()*.875,1+5./16,d.getZ()*.875);
             float beat = (float)Math.pow(Math.max(0,Math.cos(t*12+i*.48)),4);
-            var sac = models.getModel(PULSE);
-            if (sac!=models.getMissingModel()) drawPart(sac,pose,buffers,LightTexture.FULL_BRIGHT,.91f+.18f*beat);
-            if (!full) {
-                pose.translate(0,(4.25+2.35*fraction)/16,0);
+            var jewel = models.getModel(PULSE);
+            if (jewel!=models.getMissingModel()) drawPart(jewel,pose,buffers,LightTexture.FULL_BRIGHT,.91f+.18f*beat);
+            long remaining=full ? data.getLong("pour_until_"+i)-now : 0;
+            if (!full || remaining>0) {
+                float height=full ? CairnMotion.fill(remaining,partial,data.getFloat("pour_from_"+i)) : fraction;
+                // Surface is .22 px above its pivot. Keep it between the floor (10) and full line (13.82).
+                pose.translate(0,(4.78+3.82*height)/16,0);
                 var surface=models.getModel(SURFACE);
                 if (surface!=models.getMissingModel()) drawPart(surface,pose,buffers,LightTexture.FULL_BRIGHT,1);
+                if (full && remaining<=CairnMotion.POUR_TICKS) {
+                    pose.translate(0,.22/16,0);
+                    CairnLights.pour(pose,buffers,CairnMotion.fill(remaining,partial,0));
+                }
             }
             pose.popPose();
         }
         if (awake) {
             var ember = models.getModel(EMBER);
             for (int i=0;i<4;i++) {
-                if (!data.getBoolean("cup_"+i) || ember==models.getMissingModel()) continue;
+                if (!data.getBoolean("cup_"+i) || now<data.getLong("pour_until_"+i)
+                        || ember==models.getMissingModel()) continue;
                 var d = HeartbloodCircle.cupPos(be,i).subtract(be.controllerPos());
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotation((float)(phase*Math.PI*2)));

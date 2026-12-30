@@ -30,7 +30,11 @@ import net.minecraft.world.entity.player.Player;
  */
 public final class GuardWatch {
     /** What the guard is doing about its quarry. HOLD: a stop is open and the guard stands facing them. */
-    enum Mode { NONE, SHADOW, APPROACH, HOLD }
+    enum Mode { NONE, SHADOW, APPROACH, HOLD, ESCORT, SEARCH }
+    private net.minecraft.core.BlockPos destination;
+    private UUID subject;
+    private UUID distracted;
+    private long forgetUntil;
 
     /** Lines a guard says on starting to shadow someone ({@code exile_commons.watch.suspect.<n>}). */
     static final int SUSPECT_LINES = 3;
@@ -67,8 +71,98 @@ public final class GuardWatch {
                 e -> e instanceof ServerPlayer p && hunts(p));
     }
 
+    private UUID reported;
+    private long reportUntil;
+
+    /** A tip never diverts a guard from an arrest, an escort, paid service or a fight. */
+    public boolean available(ServerPlayer informant, UUID townId) {
+        if (mode != Mode.NONE || striking != null || !guard.isGuard() || !guard.isAlive() || guard.isSleeping()
+                || guard.getTarget() != null || guard.isPassenger() || !present(informant)
+                || !(guard.level() instanceof ServerLevel level)) return false;
+        var who = Characters.id(informant);
+        return !Challenge.underway(who) && !Jail.serving(level,who) && !Watch.hunted(townId,who,level.getGameTime())
+                && Law.standing(level,townId,who).band().ordinal() < Heat.Band.WANTED.ordinal();
+    }
+
+    public boolean intercept(net.minecraft.world.entity.Mob raider) {
+        if (!guard.canAttack(raider) || guard.isAlliedTo(raider) || guard.distanceToSqr(raider) > 32 * 32
+                || guard.home() == null || !raider.blockPosition().closerThan(guard.home(),TownspersonEntity.GUARD_RANGE)) return false;
+        var path = guard.getNavigation().createPath(raider,1);
+        if (path == null || !path.canReach()) return false;
+        guard.setTarget(raider);
+        if (guard.getTarget() != raider) return false;
+        reported = raider.getUUID();
+        reportUntil = guard.level().getGameTime() + 200;
+        guard.getNavigation().moveTo(path,0.8);
+        return true;
+    }
+
+    /** Only this target may draw the guard outside the usual twelve-block leash. */
+    public boolean intercepting() {
+        var target = guard.getTarget();
+        return reported != null && target != null && target.isAlive() && reported.equals(target.getUUID())
+                && guard.isGuard() && !guard.isSleeping() && guard.canAttack(target) && mode == Mode.NONE && guard.level().getGameTime() < reportUntil
+                && guard.home() != null && target.blockPosition().closerThan(guard.home(),TownspersonEntity.GUARD_RANGE);
+    }
+
+    public boolean escort(ServerPlayer visitor,net.minecraft.core.BlockPos door) {
+        if (!guard.isGuard() || !present(visitor) || guard.getTarget()!=null || mode==Mode.HOLD
+                || quarry!=null && quarry!=visitor || !visitor.level().hasChunkAt(door)) return false;
+        var state=visitor.level().getBlockState(door);
+        if (!state.is(net.minecraft.tags.BlockTags.DOORS)
+                || !state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) return false;
+        var facing=state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+        var side=com.cybersicilian.exile_core.lockpick.LockEvents.approach(visitor,door)
+                .orElseGet(()->door.getBottomCenter().subtract(visitor.position()));
+        if (side.x*facing.getStepX()+side.z*facing.getStepZ()<0) facing=facing.getOpposite();
+        var exit=door.relative(facing);
+        if (state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
+                ==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER) exit=exit.below();
+        if (!visitor.level().hasChunkAt(exit)) return false;
+        var route=guard.getNavigation().createPath(exit,1);
+        if (route==null || !route.canReach()) return false;
+        lead(visitor,exit,Mode.ESCORT,400);
+        Cue.mark(visitor,exit);
+        return true;
+    }
+
+    public void investigate(ServerPlayer suspect,net.minecraft.core.BlockPos place,long duration) {
+        if (!guard.isGuard() || !present(suspect) || mode==Mode.HOLD || guard.getTarget()!=null && guard.getTarget()!=suspect
+                || quarry!=null && quarry!=suspect) return;
+        if (striking==suspect) striking=null;
+        if (guard.getTarget()==suspect) guard.setTarget(null);
+        lead(suspect,place,Mode.SEARCH,duration);
+    }
+
+    private void lead(ServerPlayer p,net.minecraft.core.BlockPos place,Mode activity,long duration) {
+        end();
+        mode=activity;
+        subject=Characters.id(p);
+        quarry=p;
+        destination=place.immutable();
+        until=guard.level().getGameTime()+duration;
+    }
+
+    public void forgetQuestion(ServerPlayer p) {
+        if (quarry==p) end();
+        distracted=Characters.id(p);
+        forgetUntil=p.level().getGameTime()+200;
+    }
+
+    private boolean distracted(UUID who,long now) {
+        return now<forgetUntil && who.equals(distracted);
+    }
+
     /** The guard's AI step, every tick. */
     public void tick(ServerLevel level) {
+        if (reported != null && !intercepting()) {
+            var target = guard.getTarget();
+            if (target != null && reported.equals(target.getUUID()) && !guard.isWithinRestriction(target.blockPosition())) {
+                guard.setTarget(null);
+                guard.getNavigation().stop();
+            }
+            reported = null;
+        }
         if (!guard.isGuard() || guard.isSleeping()) {
             if (mode != Mode.NONE) end();
             return;
@@ -86,6 +180,12 @@ public final class GuardWatch {
             return;
         }
         forgive();
+        if (mode==Mode.ESCORT || mode==Mode.SEARCH) {
+            if (now>=until || !present(quarry) || !Characters.is(quarry,subject)
+                    || guard.getTarget()!=null || !level.hasChunkAt(destination)
+                    || mode==Mode.ESCORT && quarry.blockPosition().equals(destination)) end();
+            else return;
+        }
         if (mode == Mode.HOLD) {
             hold(t, now);
             return;
@@ -104,6 +204,7 @@ public final class GuardWatch {
         SettlementData.Town t = town(level);
         if (t == null) return false;
         UUID who = Characters.id(p), townId = t.settlement.id;
+        if (distracted(who,level.getGameTime())) return false;
         if (Challenge.heldBy(who, guard.getUUID())) {
             hold(p);
             Challenge.open(p, guard, t);
@@ -178,13 +279,14 @@ public final class GuardWatch {
                 && p.distanceToSqr(guard) <= sight)) {
             if (!t.contains(level, p.blockPosition())) continue;
             UUID who = Characters.id(p);
-            if (Challenge.underway(who) || Jail.serving(level, who) || Contraband.rumRun(p)) continue;   // Rum Run (#2645)
+            if (distracted(who,now) || Challenge.underway(who) || Jail.serving(level, who) || Contraband.rumRun(p)) continue;   // Rum Run (#2645)
             boolean hunted = Watch.hunted(townId, who, now);
             Standing s = Law.standing(level, townId, who);
             if (s.band() == Heat.Band.CLEAN && !hunted) continue;
             WatchRules.Response r = WatchRules.response(s.band(), hunted, Watch.looksAway(level, townId, guard.getUUID(), who));
             if (r.ordinal() <= bestResponse.ordinal()) continue;
-            if (!Watch.called(townId, who, now) && !ExileServices.sight().sees(guard, p)) continue;
+            if (!Watch.called(townId, who, now) && (com.cybersicilian.exile_core.skills.LieLowPerks.clinging(p)
+                    || !ExileServices.sight().sees(guard, p))) continue;
             best = p;
             bestResponse = r;
         }
@@ -312,6 +414,16 @@ public final class GuardWatch {
                         Challenge.open(q, guard, t);
                     } else if (repath) {
                         guard.getNavigation().moveTo(q, APPROACH_SPEED);
+                    }
+                }
+                case SEARCH, ESCORT -> {
+                    if (mode==Mode.ESCORT && d>5) {
+                        if (repath) guard.getNavigation().moveTo(q,SHADOW_SPEED);
+                    } else if (destination.distToCenterSqr(guard.position())>2.25) {
+                        if (repath) guard.getNavigation().moveTo(destination.getX()+.5,destination.getY(),destination.getZ()+.5,APPROACH_SPEED);
+                    } else {
+                        guard.getNavigation().stop();
+                        if (mode==Mode.SEARCH) guard.getLookControl().setLookAt(destination.getX()+.5,destination.getY(),destination.getZ()+.5);
                     }
                 }
                 case HOLD -> guard.getNavigation().stop();

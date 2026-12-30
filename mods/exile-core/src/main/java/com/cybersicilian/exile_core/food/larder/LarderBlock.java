@@ -74,7 +74,7 @@ public final class LarderBlock extends FacingEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
-        if (!(level.getBlockEntity(pos) instanceof LarderBlockEntity larder) || !larder.hang(held)) {
+        if (!(level.getBlockEntity(pos) instanceof LarderBlockEntity larder) || !larder.hang(held,player instanceof ServerPlayer server ? server : null)) {
             if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);   // every hook full: the knock
             return ItemInteractionResult.CONSUME;
         }

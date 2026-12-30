@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -20,6 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -57,8 +60,108 @@ public final class PerkVerbsGameTest {
                 new BlockHitResult(at.getCenter(), Direction.UP, at, false)));
     }
 
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void lightFingersRespectsBothLocks(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        ServerPlayer p = player(h, "quiet_chest", new BlockPos(2, 1, 3), "trapfinding", SensePerks.LIGHT_FINGERS);
+        MockPlayers.check(h, List.of(p), () -> {
+            var level = h.getLevel();
+            var left = Blocks.TRAPPED_CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH)
+                    .setValue(ChestBlock.TYPE, ChestType.LEFT);
+            BlockPos a = h.absolutePos(at), b = a.relative(ChestBlock.getConnectedDirection(left));
+            level.setBlock(a, left, 2);
+            level.setBlock(b, left.setValue(ChestBlock.TYPE, ChestType.RIGHT), 2);
+            var other = level.getBlockEntity(b);
+            if (other == null) return "missing second chest";
+            CompoundTag lock = new CompoundTag();
+            lock.putString("Lock", "test key");
+            other.loadCustomOnly(lock, level.registryAccess());
+            use(h, p, at, ItemStack.EMPTY, false);
+            if (p.containerMenu != p.inventoryMenu) return "Light Fingers bypassed the other lock";
+            other.loadCustomOnly(new CompoundTag(), level.registryAccess());
+            use(h, p, at, ItemStack.EMPTY, false);
+            if (!(p.containerMenu instanceof net.minecraft.world.inventory.ChestMenu menu)
+                    || menu.getRowCount() != 6) return "unlocked double chest did not open";
+            if (level.hasNeighborSignal(a.below()) || level.hasNeighborSignal(b.below())) return "chest signalled";
+            p.closeContainer();
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void stickPressesWithoutBreakingPlate(GameTestHelper h) {
+        var rel=new BlockPos(1,1,1);
+        var p=player(h,"pole_user",new BlockPos(3,1,3),"trapfinding",OddJobsWaveTenPerks.TEN_FOOT_POLE);
+        MockPlayers.check(h,List.of(p),() -> {
+            var at=h.absolutePos(rel);
+            var level=h.getLevel();
+            level.setBlockAndUpdate(at.below(),Blocks.STONE.defaultBlockState());
+            if (!TrapSurvey.safe(level,at)) return "clear floor not safe";
+            level.setBlockAndUpdate(at,Blocks.STONE_PRESSURE_PLATE.defaultBlockState());
+            if (TrapSurvey.safe(level,at)) return "trap marked safe";
+            use(h,p,rel,new ItemStack(Items.BONE),false);
+            if (level.hasNeighborSignal(at.below())) return "a bone triggered the pole perk";
+            use(h,p,rel,new ItemStack(Items.STICK),false);
+            if (!level.getBlockState(at).is(Blocks.STONE_PRESSURE_PLATE)
+                    || !level.hasNeighborSignal(at.below())) return "the plate was broken or did not power its support";
+            level.getBlockState(at).tick(level,at,level.random);
+            return level.hasNeighborSignal(at.below()) ? "empty plate stayed powered" : null;
+        });
+    }
+
     private static BlockState campfire(boolean lit) {
         return Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, lit);
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void aWalkerAvoidsContactWithoutCuringAnOldBurn(GameTestHelper h) {
+        var plain = player(h,"walk_plain",new BlockPos(1,1,3),"firemaking");
+        var walker = player(h,"walk_fire",new BlockPos(3,1,3),"firemaking",FirePerks.FIRE_WALK);
+        MockPlayers.check(h,List.of(plain,walker),() -> {
+            var level = h.getLevel();
+            var pos = h.absolutePos(new BlockPos(2,1,2));
+            var flame = Blocks.FIRE.defaultBlockState();
+            plain.setRemainingFireTicks(-1);
+            walker.setRemainingFireTicks(-1);
+            flame.entityInside(level,pos,plain);
+            flame.entityInside(level,pos,walker);
+            if (!plain.isOnFire() || walker.getRemainingFireTicks()!=-1) return "Fire contact did not distinguish the walker";
+            walker.setRemainingFireTicks(40);
+            flame.entityInside(level,pos,walker);
+            if (walker.getRemainingFireTicks()!=40) return "Fire Walk changed a pre-existing burn";
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void hotHandsRecoversOneRealServing(GameTestHelper h) {
+        var plain = player(h,"lift_plain",new BlockPos(1,1,3),"emberskin");
+        var cook = player(h,"lift_cook",new BlockPos(3,1,3),"emberskin",FirePerks.HOT_HANDS);
+        var at = new BlockPos(2,1,2);
+        MockPlayers.check(h,List.of(plain,cook),() -> {
+            h.setBlock(at,campfire(true));
+            var pos = h.absolutePos(at);
+            if (!(h.getLevel().getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity fire))
+                return "Missing hearth";
+            var meal = new ItemStack(Items.SALMON);
+            meal.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Catch"));
+            var expected = meal.copy();
+            var items = fire.getItems();
+            items.set(1,meal);
+            items.set(3,new ItemStack(Items.BEEF));
+            use(h,plain,at,ItemStack.EMPTY,false);
+            if (!plain.getMainHandItem().isEmpty() || !ItemStack.matches(expected,items.get(1))) return "Untrained lift";
+            use(h,cook,at,ItemStack.EMPTY,false);
+            if (!ItemStack.matches(expected,cook.getMainHandItem()) || !items.get(1).isEmpty()) return "Lost or duplicated dinner";
+            if (FirePerks.lift(cook,pos) || !items.get(3).is(Items.BEEF) || !CampfireBlock.isLitCampfire(h.getBlockState(at)))
+                return "Changed second slot, occupied hand or heat";
+            items.set(3,ItemStack.EMPTY);
+            cook.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            use(h,cook,at,ItemStack.EMPTY,false);
+            if (!cook.getMainHandItem().isEmpty() || cook.getInventory().countItem(Items.CHARCOAL)!=0)
+                return "An empty fire yielded free goods";
+            return null;
+        });
     }
 
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")

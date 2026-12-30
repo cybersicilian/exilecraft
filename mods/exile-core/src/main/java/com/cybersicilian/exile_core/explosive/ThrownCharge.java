@@ -51,9 +51,9 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
     /** Its last real motion, for which way a bore charge cuts. */
     private Vec3 heading = Vec3.ZERO;
     private int bumpCooldown;
-    /** A buried mine (Siegecraft's Mines): the fuse waits until a hostile comes within {@link #TRIP}. */
+    /** A buried mine waits for a hostile to step on its supporting block. */
     private boolean mine;
-    private static final double TRIP = 1.5;
+    private boolean tripped;
     private static final int TRIPPED_FUSE = 10;
 
     public ThrownCharge(EntityType<? extends ThrownCharge> type, Level level) {
@@ -111,10 +111,14 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         entityData.set(FUSE, Math.max(1, ticks));
     }
 
-    /** Laid on a block's top as a mine: still, and its fuse waits for a hostile. */
+    public boolean tripped() { return tripped; }
+
+    /** Keep the support and firing position separate from the concealed entity. */
     void bury(BlockPos on) {
         setPos(on.getX() + 0.5, on.getY() + 1.0, on.getZ() + 0.5);
         stick(Direction.UP);
+        setPos(getX(), on.getY() + 1 - getBbHeight() - .02, getZ());
+        setInvisible(true);
         mine = true;
     }
 
@@ -124,6 +128,7 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         face = null;
         anchor = null;
         mine = false;
+        setInvisible(false);
         entityData.set(STUCK, false);
         setNoGravity(false);
         setOwner(by);
@@ -156,13 +161,22 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
             else fly();
         }
         if (level().isClientSide) {
-            if (tickCount % 2 == 0) level().addParticle(ParticleTypes.SMOKE, getX(), getY() + getBbHeight(), getZ(), 0, 0.02, 0);
+            if (!isInvisible() && tickCount % 2 == 0) level().addParticle(ParticleTypes.SMOKE, getX(), getY() + getBbHeight(), getZ(), 0, 0.02, 0);
             return;
         }
         if (mine) {
-            if (tickCount % 5 != 0 || level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(TRIP),
-                    e -> e instanceof Enemy && e.isAlive()).isEmpty()) return;
+            if (anchor == null) {
+                mine = false;
+                setInvisible(false);
+                return;
+            }
+            var plate = new net.minecraft.world.phys.AABB(anchor.above());
+            if (level().getEntitiesOfClass(LivingEntity.class, plate,
+                    e -> e instanceof Enemy && e.isAlive() && e.onGround() && e.getOnPos().equals(anchor)).isEmpty()) return;
             mine = false;
+            tripped = true;
+            setInvisible(false);
+            setPos(getX(), anchor.getY() + 1, getZ());
             entityData.set(FUSE, TRIPPED_FUSE);
             knock(SoundEvents.TRIPWIRE_CLICK_ON);
         }
@@ -264,6 +278,7 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         if (!getItem().isEmpty()) tag.put("Item", getItem().save(registryAccess()));
         tag.putInt("Fuse", fuse());
         if (mine) tag.putBoolean("Mine", true);
+        if (tripped) tag.putBoolean("Tripped", true);
         if (face != null && anchor != null) {
             tag.putString("Face", face.getName());
             tag.put("Anchor", NbtUtils.writeBlockPos(anchor));
@@ -276,6 +291,8 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         if (tag.contains("Item")) ItemStack.parse(registryAccess(), tag.getCompound("Item")).ifPresent(s -> entityData.set(ITEM, s));
         entityData.set(FUSE, tag.getInt("Fuse"));
         mine = tag.getBoolean("Mine");
+        tripped = tag.getBoolean("Tripped");
+        if (mine) setInvisible(true);
         face = tag.contains("Face") ? Direction.byName(tag.getString("Face")) : null;
         anchor = NbtUtils.readBlockPos(tag, "Anchor").orElse(null);
         boolean stuck = face != null && anchor != null;

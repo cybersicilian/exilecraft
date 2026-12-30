@@ -59,8 +59,7 @@ final class Succession {
     private static void partition(Ctx x, Person d, Set<Integer> done, Set<HouseId> busy,
                                   Set<Integer> gone) {
         Index ix = x.ix;
-        List<Holding> held = ix.heldBy(d.id()).stream().sorted(Comparator.comparing(Holding::rank).reversed()
-                .thenComparing(Holding::id)).toList();
+        List<Holding> held = Heirs.titles(ix, d);
         List<Person> kids = Heirs.eligible(ix, ix.children(d.id()));
         held.forEach(h -> done.add(h.id().v()));
         if (kids.isEmpty()) {
@@ -75,7 +74,7 @@ final class Succession {
         succeed(x, primary, d, new Heirs.Pick(kids.get(0), true, false), true, busy);
         for (int i = 1; i < held.size(); i++) {
             Holding h = held.get(i);
-            Person heir = kids.size() == 1 ? kids.get(0) : kids.get(1 + (i - 1) % (kids.size() - 1));
+            Person heir = Heirs.partition(kids, i);
             boolean demesne = h.liege().map(ix::holding).flatMap(Holding::holder).map(p -> p.equals(d.id()))
                     .orElse(true);
             if (heir != kids.get(0) && demesne && h.rank().compareTo(primary.rank()) < 0) {

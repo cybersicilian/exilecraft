@@ -63,7 +63,7 @@ public final class OneDodge {
         if (v != Verdict.ALLOWED) {
             e.setCanceled(true);
             com.cybersicilian.exile_core.cue.Cue.no(p, com.cybersicilian.exile_core.cue.Why.UNSKILLED);   // legs too hurt, or Agility below the roll's level
-        } else if (Stamina.get(p) <= 0.0F) {
+        } else if (Stamina.get(p) <= 0.0F && !DodgePerks.freeRoll(p)) {
             e.setCanceled(true);
             Stamina.spend(p, Stamina.ROLL_COST);   // empty: changes nothing, shudders the bar
         }
@@ -71,7 +71,7 @@ public final class OneDodge {
 
     /** The roll's price in stamina, after every discount; it no longer costs food. */
     static void pay(PlayerRollEvent.Start e) {
-        float share = e.costShare();
+        float share = DodgePerks.spendFreeRoll(e.getEntity()) ? 0 : e.costShare();
         e.setExhaustion(0.0F);
         if (share > 0.0F) Stamina.spend(e.getEntity(), Stamina.ROLL_COST * share);
     }

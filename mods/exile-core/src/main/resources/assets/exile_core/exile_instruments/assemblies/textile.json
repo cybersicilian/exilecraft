@@ -1,0 +1,25 @@
+{
+  "windows": {"tabs": ["work", "textile", "input", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "hosts": ["title/exile_core.textile.panel.name"],
+  "signatures": [],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 4800,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "fabric", "box": [30, 63, 100, 35], "motion": "extend", "oy": 1, "y": -5},
+    {"art": "eyelet", "box": [28, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [41, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [54, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [67, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [80, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [93, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "eyelet", "box": [106, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.0},
+    {"art": "eyelet", "box": [119, 20, 8, 58], "motion": "slide", "x": 0, "y": 7, "offset": 0.5},
+    {"art": "rake", "box": [29, 69, 105, 25], "motion": "swing", "angle": 4},
+    {"art": "winding", "box": [51, 48, 59, 23], "motion": "slide", "x": 24}
+  ]
+}

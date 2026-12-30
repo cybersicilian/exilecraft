@@ -15,6 +15,9 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.LinkOption;
+import java.nio.file.NoSuchFileException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,6 +40,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -96,6 +100,17 @@ public final class EconomyLink {
         String token = "";
     }
 
+    private static final FinanceAccess.Session custody=new FinanceAccess.Session();
+
+    static FinanceAccess financeAccess() {
+        if(custody.hosted()) return FinanceAccess.HOSTED;
+        return custody.observe(SimSetup.target().isPresent(),SimSetup.annalEnabled(),SimSetup.annal().isPresent(),BUSY.get());
+    }
+
+    static void hostedSelected() {
+        custody.observe(true,false,false,false);
+    }
+
     static boolean financeBusy() {
         return SimSetup.annalEnabled() && BUSY.get();
     }
@@ -116,7 +131,9 @@ public final class EconomyLink {
             return;
         }
         long day = server.overworld().getDayTime() / 24_000L;
-        push(server, EconomyExport.snapshot(server, SettlementData.get(server), day));
+        var data=SettlementData.get(server);
+        if(SimSetup.annalEnabled()) day=DawnSchedule.reportDay(day,data.lastDay());
+        push(server, EconomyExport.snapshot(server, data, day));
     }
 
     /** With the link off, only whether it has been switched on since is read, off the server thread. */
@@ -134,8 +151,36 @@ public final class EconomyLink {
         });
     }
 
+    /** Bind this world before any player can sign or a town can close.
+     * An empty target after restart is not a transfer of ownership. */
+    @SubscribeEvent
+    static void onStarting(ServerStartingEvent e) {
+        var server=e.getServer();
+        custody.restore(SimSetup.savedSource(server),SettlementData.get(server).annalCheckpoint);
+        if(custody.hosted()) return;
+        // Before #2320 a separate economy identity could be the only mark
+        // of a hosted world. Never initialise or rewrite settings to check it.
+        var path=server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
+        if(legacyHosted(path)) hostedSelected();
+    }
+
+    static boolean legacyHosted(Path path) {
+        try(InputStream input=Files.newInputStream(path,LinkOption.NOFOLLOW_LINKS)) {
+            byte[] bytes=input.readNBytes(65537);
+            if(bytes.length>65536) return true;
+            var old=GSON.fromJson(new String(bytes,StandardCharsets.UTF_8),Settings.class);
+            return old==null || old.token!=null && !old.token.isBlank();
+        } catch(NoSuchFileException missing) {
+            return false;
+        } catch(IOException | RuntimeException uncertain) {
+            // No token, file contents or path in a log, even on parse errors.
+            return true;
+        }
+    }
+
     @SubscribeEvent
     static void onStopped(ServerStoppedEvent e) {
+        custody.stopped();
         if (SimSetup.annalEnabled()) BUSY.set(false);
         SpacetimeLink l = link;
         link = null;
@@ -154,7 +199,8 @@ public final class EconomyLink {
     /** One round (server thread): deltas and the snapshot go up, the towns' figures come back. */
     static void push(MinecraftServer server, JsonObject snapshot) {
         if (server instanceof GameTestServer || !BUSY.compareAndSet(false, true)) return;
-        long time = server.overworld().getDayTime();
+        long now=server.overworld().getDayTime();
+        long time=SimSetup.annalEnabled()?DawnSchedule.checkpointTime(now,snapshot.get("day").getAsLong()):now;
         snapshot.addProperty("time", time);
         SettlementData data = SettlementData.get(server);
         Map<UUID, EconomySync.Figures> captured = new HashMap<>();
@@ -163,13 +209,14 @@ public final class EconomyLink {
             localRound(server, data, snapshot, captured);
             return;
         }
+        SimSetup.Target at = SimSetup.target().orElse(null);
+        if (at != null) hostedSelected();
         String deltas = EconomySync.deltas(captured, BASE).toString();
         String name = server.getWorldData().getLevelName();
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
         OUT.execute(() -> {
             try {
                 Settings s = settings(file);
-                SimSetup.Target at = SimSetup.target().orElse(null);
                 if (!s.live || at == null || refused != null) {
                     idle = true;
                     server.execute(() -> standDown(server));
@@ -236,11 +283,20 @@ public final class EconomyLink {
                 long time = EconomySync.num(result.get("time")).longValue();
                 long next = EconomySync.num(result.get("checkpoint")).longValue();
                 double level = EconomySync.num(result.get("level")).doubleValue();
+                if (next <= previous || time < 0 || !figures.keySet().equals(captured.keySet())) {
+                    throw new IllegalStateException("Annal returned a stale checkpoint or a different town register");
+                }
+                var passages = FreightView.read(result.get("crossings"), time, captured.keySet());
+                var production = HarvestReceipts.production(result.get("production"), time, captured.keySet());
                 server.execute(() -> {
                     if (SimSetup.annal().orElse(null) != wire) return;
                     try {
+                        if (!currentRound(financeAccess(), data.annalCheckpoint, previous, next)) return;
                         take(server, data, new Read(figures, List.of(), level, Map.of(), time / 24000, Map.of(), List.of()), captured);
+                        production.forEach((id, made) -> data.town(id).ifPresent(t ->
+                                t.finance.harvests.receive(t.finance.day, time / 24_000 - 1, made)));
                         data.annalCheckpoint = next;
+                        FreightView.applied(data, passages);
                         ExileCommons.LOG.debug("Annal economy at {} ticks, {} towns, checkpoint {} -> {}",
                                 time, figures.size(), previous, next);
                     } finally {
@@ -253,6 +309,10 @@ public final class EconomyLink {
                 BUSY.set(false);
             }
         });
+    }
+
+    static boolean currentRound(FinanceAccess access, long saved, long previous, long next) {
+        return access == FinanceAccess.CHECKPOINT && saved == previous && next > previous;
     }
 
     @SuppressWarnings("unchecked")

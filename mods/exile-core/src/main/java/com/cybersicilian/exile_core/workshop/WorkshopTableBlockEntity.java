@@ -240,6 +240,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
                 * (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player.get(), id)) ? 0.5 : 1);
         if (smoke > 0) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke, AirMixes.INSTANCE.worked(taken));   // what it works, #977
         Batch b = new Batch(r.id(), d.id(), worldPosition, Characters.idOf(who.body()), (int) Math.ceil(seconds * 20));
+        b.reserveYield(r, player.orElse(null));
         if (target != null) target.begin(b, taken.isEmpty() ? r.result() : taken.get(0));
         else held = b;
         parts.pulse(this, RETORT);   // the retort hops: a batch is on (only the chemist's bench draws one)

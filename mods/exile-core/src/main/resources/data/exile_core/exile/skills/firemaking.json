@@ -52,10 +52,10 @@
         {
           "id": "read_the_smoke",
           "name": "Read the Smoke",
-          "text": "the way a fire's smoke leans tells you tomorrow's weather",
+          "text": "watch an outdoor campfire to read tomorrow’s weather once a day",
           "level": 10,
-          "needs": "a lit fire in the open",
-          "how": "Watch a fire's smoke."
+          "needs": "a lit campfire under open sky",
+          "how": "Watch the same lit campfire under open sky for three seconds. Look for sun, rain, snow or lightning."
         },
         {
           "id": "bank_the_fire",
@@ -68,10 +68,10 @@
         {
           "id": "fire_walk",
           "name": "Fire Walk",
-          "text": "cross fire and campfires without burning",
+          "text": "cross fire and lit campfires without catching fire or taking contact burns",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: you cross fire and campfires without burning.",
+          "how": "Walk across the flames. Existing burns and lava still hurt.",
           "effects": [
             {
               "kind": "harm",
@@ -91,7 +91,7 @@
           "text": "a fire you put out spreads no further, and its burnt blocks drop charcoal",
           "level": 40,
           "needs": "",
-          "how": "Put a fire out and it spreads no further, and its burnt blocks drop charcoal."
+          "how": "Break a flame or smother it with a shovel. Nearby flames go out and wood they consumed yields charcoal."
         },
         {
           "id": "ember_eyes",
@@ -99,15 +99,15 @@
           "text": "fires, furnaces and lava glow through walls within 16 blocks",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: fires, lit furnaces and campfires, and lava glint within 16 blocks, through walls."
+          "how": "Look for the glow of nearby fires, lit furnaces and lava through walls."
         },
         {
           "id": "tame_the_blaze",
           "name": "Tame the Blaze",
-          "text": "point at a spreading fire and it stops spreading",
+          "text": "stop a fire from spreading for a minute without dousing it",
           "level": 90,
-          "needs": "",
-          "how": "Point at a spreading fire and it stops spreading."
+          "needs": "an empty main hand",
+          "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within four blocks resists new fires for a minute."
         }
       ]
     }

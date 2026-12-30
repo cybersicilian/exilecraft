@@ -35,7 +35,7 @@ NAIL = "#c:nuggets/iron minecraft:iron_nugget"
 FAMILIES = {
     "metal": family("Metal Goods and Fabrication",
         "bucket|cauldron|hopper|bars|chains?|links?|handles?|rivets?|rods?|wires?|plates?|sheets?|"
-        "springs?|foils?|nails?|screws?|bolts?|pins?|nuggets?|ingots?|hull|chute|anvil|grate|trapdoor|clamp",
+        "springs?|foils?|nails?|screws?|bolts?|pins?|nuggets?|ingots?|hull|chute|anvil|grate|trapdoor|clamp|metal_bracket|ingot_mold",
         "ore ingots raw_copper copper raw_gold gold iron_rods copper_rods iron_sheet copper_sheet "
         "iron_wire copper_wire nails chain grilles buckets hoppers screws chutes brass brass_rods "
         "brass_sheet zinc_ore zinc brass_wire copper_springs iron_springs brass_springs copper_foil iron_foil brass_foil copper_gears iron_gears",
@@ -59,7 +59,7 @@ FAMILIES = {
     "textiles": family("Textiles and Furnishings",
         "cloth|fabric|wool|canvas|linen|curtain|upholstery|banners?|carpet|rug|painting|cushion|"
         "pillow|bed|bedroll|hammock|chair|armchair|sofa|couch|stool|bench|tapestry|blanket|seat|"
-        "sleeping_bag|awning|tablecloth",
+        "sleeping_bag|sleeping_bag_.*|awning|tablecloth",
         "straw cloth carpets banners paintings chairs", "minecraft:white_carpet", TWINE),
     "books": family("Books and Stationery",
         "paper|pulp|page|parchment|quill|ink|ink_sac|ink_bottle|inkwell|bindings?|books?|tome|"
@@ -76,7 +76,7 @@ FAMILIES = {
         "clay bricks pots bowls", "minecraft:flower_pot", "minecraft:clay_ball"),
     "signs": family("Signs and Displays",
         "sign|signpost|sign_post|notice_board|item_frame|display|display_board|display_case|display_link|"
-        "billboard|chalkboard|blackboard|hanging_board|hanging_sign|placard|label|placard|canvas_board",
+        "billboard|chalkboard|blackboard|hanging_board|hanging_sign|placard|label|way_sign_.*|canvas_board",
         "signs displays", "minecraft:oak_sign", PEG),
     "signals": family("Redstone Components",
         "lever|button|pressure_plate|redstone_.*|repeater|comparator|observer|daylight_detector|"
@@ -86,7 +86,7 @@ FAMILIES = {
         "redstone switches contacts binder signal_wire tubes redstone_contacts",
         "minecraft:redstone_torch", NAIL),
     "mechanics": family("Mechanical Components",
-        "shaft|cogwheel|cog|gear|gearbox|bearing|belt_connector|belt|mechanism|assembly|crank|"
+        "shaft|shaft_half|cogwheel|cog|gear|gearbox|bearing|belt_connector|belt|mechanism|assembly|crank|"
         "water_wheel|flywheel|windmill|clutch|gearshift|piston_extension_pole|funnel|"
         "mechanical_.*|deployer|andesite_alloy|.*_casing|machine_frame|precision_mechanism",
         "alloy kelp shafts cogs large_cogs casings create_parts bearings belts funnels drive_wheels",
@@ -103,7 +103,8 @@ FAMILIES = {
         "bone flutes drums vielles resonators handpans", "minecraft:note_block", FRAME, TWINE),
     "joinery": family("Construction and Joinery",
         "planks|boards?|chip_wood_block|wood_chip|chip_wood_slab|peg|hinge|frame|door|trapdoor|fence|"
-        "fence_gate|chest|barrel|shelf|shelves|"
+        "fence_gate|chest|barrel|shelf|shelves|wall|bricks|hedge|shingles|planks_path|wooden_bracket|stairs_left|stairs_right|"
+        "drawers?_[124]|chiseled_marlstone|chiseled_slate|chiseled_travertin|"
         "cabinet|drawers?|wardrobe|nightstand|crate|roof|banister|stairs?|slab|table|desk|counter|dresser|cupboard|railing|"
         "balustrade|post|beam|support|panel|trellis|pergola|shutter|staircase|bridge|gate|partition",
         "timber boards pegs frames hinges chests raw_hide straps withies panels", "minecraft:oak_door", HINGE),
@@ -134,6 +135,15 @@ def family_of(item):
         return "textiles"
     if ns == "aeronautics" and path.endswith("_envelope"):
         return "textiles"
+    # Mirror ConstructionRecipes.role before testing the common suffixes.
+    if ns == "neovitae" and path.startswith("dungeon_") and re.search(r"_(stairs|slab|wall|gate)_(c|d|st|v)$", path):
+        return "joinery"
+    if item == "nuclearscience:radiationshieldingtrapdoor":
+        return "metal"
+    if ns == "immersiveengineering" and path.startswith(("stairs_", "slab_")):
+        return "joinery"
+    if ns == "immersiveengineering" and path.startswith("wirecoil_"):
+        return "signals"
     if ns == "immersive_melodies":
         return "music"
     if ns == "create_high_seas":

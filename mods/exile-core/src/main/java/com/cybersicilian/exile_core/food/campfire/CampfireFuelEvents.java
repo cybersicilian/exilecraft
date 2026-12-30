@@ -28,6 +28,35 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * tags), so the client doesn't place the log; the server does the work.
  */
 public final class CampfireFuelEvents {
+    /** Record the lighter, never a bystander. Bow drills and vanilla ignition both signal the lit block. */
+    @SubscribeEvent
+    public void ignition(net.neoforged.neoforge.event.VanillaGameEvent event) {
+        if (!(event.getCause() instanceof ServerPlayer player)
+                || event.getVanillaEvent() != net.minecraft.world.level.gameevent.GameEvent.BLOCK_CHANGE
+                        && event.getVanillaEvent() != net.minecraft.world.level.gameevent.GameEvent.BLOCK_PLACE) return;
+        var level = player.serverLevel();
+        var pos = net.minecraft.core.BlockPos.containing(event.getEventPosition());
+        if (!level.hasChunkAt(pos)) return;
+        var state = level.getBlockState(pos);
+        if (Flues.lit(state)) {
+            if (state.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock && Flues.chimney(player)
+                    || com.cybersicilian.exile_core.skills.FeatKit.feat(player, "flue") && !level.canSeeSky(pos.above()))
+                Flues.set(level.getChunkAt(pos), pos, true);
+            return;
+        }
+        if (!(state.getBlock() instanceof CampfireBlock) || !state.getValue(CampfireBlock.LIT)
+                || !(level.getBlockEntity(pos) instanceof CampfireBlockEntity fire)) return;
+        var fuel = CampfireFuel.of(fire);
+        if (fuel.exile$burning()) return;
+        boolean vent = com.cybersicilian.exile_core.skills.BuiltWork.draws(level,pos)
+                || com.cybersicilian.exile_core.skills.FeatKit.feat(player, "flue")
+                && !level.canSeeSky(pos.above());
+        if (fuel.exile$vented() != vent) {
+            fuel.exile$setVented(vent);
+            CampfireFuel.sync(level, pos, state);
+        }
+    }
+
     @SubscribeEvent
     public void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
         Player player = e.getEntity();

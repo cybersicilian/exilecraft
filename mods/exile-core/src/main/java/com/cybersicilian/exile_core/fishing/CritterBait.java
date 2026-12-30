@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing;
 
+import com.cybersicilian.exile_core.crafting.rules.FittingEffects;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.critters.CritterNet;
 import com.cybersicilian.exile_core.critters.NettedCritterItem;
@@ -126,7 +127,9 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
 
     /** The factor {@code bait} puts on {@code fish}'s bite weight (Tide's {@code "bait_weight"} gate); 1 for no bait. */
     public static double draw(ItemStack bait, Item fish) {
-        return of(bait).map(b -> b.draw(fish.builtInRegistryHolder())).orElse(1.0);
+        double draw = of(bait).map(b -> b.draw(fish.builtInRegistryHolder())).orElse(1.0);
+        return draw > 1 && bait.is(Tackle.CLOUD_FLY.get())
+                ? FittingEffects.metal(bait, "foil").attraction(draw) : draw;
     }
 
     /** The factor {@code bait} puts on crates (Tide's {@code "bait_crate_weight"} gate); 1 for no bait. */

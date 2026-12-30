@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import com.cybersicilian.exile_core.skills.TradePerks;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -169,7 +170,7 @@ public final class TownShop {
         UUID who = Characters.id(player);
         for (Townsperson p : town.settlement.people) {
             Entity body = level.getEntity(p.id);
-            if (body == null || !body.isAlive() || !Regard.trades(p.relationship(who)) || closed(level, town, p)) continue;
+            if (body == null || !body.isAlive() || (!TradePerks.serves(player,p.id) && !Regard.trades(p.relationship(who))) || closed(level, town, p)) continue;
             if (body instanceof TownspersonEntity e) {
                 if (e.isBound() || e.isBaby() || e.isSleeping() || e.refusesTalk(level, player)
                         || e.getTradingPlayer() != null && e.getTradingPlayer() != player
@@ -196,7 +197,7 @@ public final class TownShop {
         Stall stall = Stall.empty(level.getGameTime());
         Settlement s = town.settlement;
         UUID who = customer == null ? null : Characters.id(customer);
-        if (who != null && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
+        if (who != null && !TradePerks.serves(customer,p.id) && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
         // Their mood, and their regard for this customer (Settlement.priceFactor), move their prices (#1801, #2508).
         double markup = markup(customer) * (who == null ? Mood.priceFactor(p.needs.mood()) : s.priceFactor(p, who));
         // Shakedown (Intimidation 45): whoever shook this keeper down today buys at a third off (law/CrimePerks).
@@ -224,8 +225,21 @@ public final class TownShop {
         ShopRoster.Kind kind = roster.get(p.id);
         if (kind != null) TownShops.stock(level, town, kind, stall, markup, exact);
         TownShops.extras(level, town, p, stall, ShopFronts.extras(town, p.id), markup, exact);   // a bigger shop carries more
-        if (stall.offers().isEmpty() && (p == keeper || hawks(s, p))) {
+        if (stall.offers().isEmpty() && (p == keeper || p.id.equals(town.guildMerchant) || hawks(s, p))) {
             basket(stall, s, p, markup, exact, p == keeper);
+        }
+        if (!town.specialty.isEmpty() && (p.id.equals(town.guildMerchant) || p == keeper)) {
+            String good = town.specialty;
+            if (stall.lots().values().stream().noneMatch(l -> l.side() == ShopLots.Side.SELLS && l.commodity().equals(good)))
+                offer(stall, s, good, ShopLots.Side.SELLS, markup, exact);
+            stall.lots().forEach((o,lot) -> {
+                if (lot.side() != ShopLots.Side.SELLS || !lot.commodity().equals(good)) return;
+                ItemStack item = o.getResult();
+                item.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+                        Component.literal(s.name + " · ").append(item.getHoverName().copy()));
+                net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                        item, tag -> tag.putUUID("exile_guild",s.id));
+            });
         }
         // Apply retail gates last. A basket, an import or an odd lot must not open a later technology.
         int act = ProfessionWares.townAct(level, town.center);
@@ -248,6 +262,18 @@ public final class TownShop {
         for (int i = 0; i < stall.offers().size(); i++) {
             MerchantOffer offer = stall.offers().get(i);
             ShopLots.Lot lot = stall.lots().get(offer);
+            if (lot != null && lot.side() == ShopLots.Side.SELLS && customer instanceof ServerPlayer buyer
+                    && com.cybersicilian.exile_core.skills.CaravanPerks.discounted(buyer, s.id, lot.commodity())) {
+                var priced = ShopLots.bestAsk(lot);
+                if (priced.copper() < lot.copper()) {
+                    var replacement = repriced(offer, priced.copper());
+                    stall.offers().set(i, replacement);
+                    stall.lots().remove(offer);
+                    stall.lots().put(replacement, priced);
+                    offer = replacement;
+                    lot = priced;
+                }
+            }
             if (lot == null || lot.uses() <= 1) continue;
             Commodity c = DailyTick.goods.require(lot.commodity());
             int uses = TradePrices.uses(s.market, c, s.target(c), lot);
@@ -355,7 +381,7 @@ public final class TownShop {
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null && (deals(s, job.product(), true) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
         if (ProfessionWares.of(p.profession).isPresent()) return true;   // a trade with its own stock (#549)
-        if (p == LocalMarket.keeper(s)) return true;   // the sell and barter counter stays even if the shelves are bare
+        if (person.equals(town.guildMerchant) || p == LocalMarket.keeper(s)) return true;   // the sell and barter counter stays even if the shelves are bare
         if (roster.apply(town).containsKey(person)) return true;   // one of the town's roster shops (#2281)
         if (hawks(s, p)) {   // no trade: they keep a basket while there is something in it or something to ask for
             Stall basket = Stall.empty(level.getGameTime());
@@ -380,7 +406,7 @@ public final class TownShop {
             if (e.getTradingPlayer() != null && e.getTradingPlayer() != player) {
                 return Optional.of(Component.translatable("exile_commons.talk.busy"));
             }
-            if (!Regard.trades(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID()))
+            if (!TradePerks.serves(player,e.getUUID()) && !Regard.trades(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID()))
                     .map(p -> p.relationship(Characters.id(player))).orElse(0))) {
                 return Optional.of(Component.translatable("exile_commons.talk.wont_trade"));
             }
@@ -395,7 +421,7 @@ public final class TownShop {
                     && !closed(level, home.get(), shopkeeper.get());
             if (e.getOffers().isEmpty() && !counter) {
                 e.setTradingPlayer(null);
-                // Why there is nothing: out of their goods, no coin to buy, no shop room of their own (2026-12-11);
+                // Why there is nothing: out of their goods, no beads to buy, no shop room of their own (2026-12-11);
                 // a roster shop's keeper says when they expect more (#2281).
                 return Optional.of(shopkeeper.map(p -> {
                     net.minecraft.network.chat.MutableComponent why = TownChatter.whyEmpty(home.get(), p, e.getRandom()).copy();
@@ -475,6 +501,7 @@ public final class TownShop {
      */
     public static Stall reopen(ServerLevel level, UUID person, @Nullable Stall held, Player customer) {
         Stall fresh = open(level, person, customer);
+        if (customer instanceof ServerPlayer sp) TownHaggle.callBack(fresh, sp, person);
         if (held == null) return fresh;
         held.offers().clear();
         held.offers().addAll(fresh.offers());
@@ -491,6 +518,7 @@ public final class TownShop {
 
     /** Townsfolk turn away a customer who is grimy and sick (Hygiene, #909). */
     public static boolean shunned(Player customer) {
+        if (TradePerks.beloved(customer)) return false;
         boolean sick = !ExileBody.data(customer).sicknesses().active().isEmpty();
         return Hygiene.refusesService(Grime.grimy(customer), sick);
     }

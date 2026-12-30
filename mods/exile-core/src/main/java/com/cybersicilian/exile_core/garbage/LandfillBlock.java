@@ -38,6 +38,12 @@ public final class LandfillBlock extends BaseEntityBlock implements Tell.Source 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new LandfillBlockEntity(pos, state); }
 
+    /** Bind an accessible legacy pit, or select a different pit owned by this character. */
+    public static java.util.function.BiConsumer<ServerPlayer,LandfillBlockEntity> select = (player,pit) -> {};
+
+    /** Report only garbage actually accepted by a pit. Automation, tailings and disposal bins do not earn haul credit. */
+    public static java.util.function.BiConsumer<ServerPlayer,Integer> hauled = (player,count) -> {};
+
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
@@ -48,7 +54,11 @@ public final class LandfillBlock extends BaseEntityBlock implements Tell.Source 
         ItemStack rest = landfill.insert(held, false);
         int taken = held.getCount() - rest.getCount();
         if (taken > 0) {
-            if (!player.getAbilities().instabuild) held.shrink(taken);
+            boolean garbage = held.is(GarbageRegistry.GARBAGE_ITEMS);
+            if (!player.getAbilities().instabuild) {
+                held.shrink(taken);
+                if (garbage && !landfill.unmakes() && player instanceof ServerPlayer sp) hauled.accept(sp,taken);
+            }
             com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.LANDFILL, null, taken);
             glance(player, pos, landfill, held);
         } else if (player instanceof ServerPlayer sp) {
@@ -60,7 +70,14 @@ public final class LandfillBlock extends BaseEntityBlock implements Tell.Source 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof LandfillBlockEntity l) glance(player, pos, l, ItemStack.EMPTY);
+        if (level.getBlockEntity(pos) instanceof LandfillBlockEntity l) {
+            if (player instanceof ServerPlayer sp && sp.isShiftKeyDown() && sp.getMainHandItem().isEmpty()
+                    && sp.getOffhandItem().isEmpty() && sp.mayBuild() && level.mayInteract(sp,pos)
+                    && sp.mayUseItemAt(pos,hit.getDirection(),ItemStack.EMPTY)
+                    && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(sp.serverLevel(),pos,sp))
+                select.accept(sp,l);
+            glance(player, pos, l, ItemStack.EMPTY);
+        }
         return InteractionResult.CONSUME;
     }
 

@@ -54,18 +54,18 @@
         {
           "id": "read_the_scat",
           "name": "Read the Scat",
-          "text": "droppings tell you what an animal ate and how long ago it passed",
+          "text": "read what game ate, when it passed and which way it went",
           "level": 5,
-          "needs": "animal tracks",
-          "how": "Alt + Use · Read nearby droppings."
+          "needs": "ground near a game trail",
+          "how": "Alt + Use · Search the ground for droppings and follow the freshest print."
         },
         {
           "id": "flushed_birds",
           "name": "Flushed Birds",
-          "text": "birds that take off near you fly away from the large animal that startled them",
+          "text": "a bird startled by moving game flies away from it and gives its position away",
           "level": 10,
           "needs": "",
-          "how": "Works by itself: watch which way the birds go."
+          "how": "Watch for birds rising near moving game. Look back along their flight to find the animal."
         },
         {
           "id": "spoor",
@@ -73,7 +73,7 @@
           "text": "game leaves tracks you can follow on any ground",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: game leaves tracks you can follow on any ground."
+          "how": "Look for the last eight prints of wild game within 32 blocks. Owned, branded and tethered stock leave no trail."
         },
         {
           "id": "blood_trail",
@@ -86,26 +86,26 @@
         {
           "id": "bedding_grounds",
           "name": "Bedding Grounds",
-          "text": "see where a species sleeps, and when",
+          "text": "locate the last place nearby game rested at night",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: you see where a species sleeps, and when."
+          "needs": "empty main hand",
+          "how": "Alt + Use · Scout for bedding grounds and read the local hour the animal rested."
         },
         {
           "id": "quarry_sign",
           "name": "Quarry Sign",
-          "text": "once you've found one print of a bestiary creature, its tracks show on your map",
+          "text": "put a wild animal’s trail on your map from a single print",
           "level": 65,
-          "needs": "a map",
-          "how": "Find a print of a bestiary creature and its tracks show on your map."
+          "needs": "filled map covering the track",
+          "how": "Alt + Use · Use the map on a print. Hold it to update the trail as the animal moves."
         },
         {
           "id": "legendary_game",
           "name": "Legendary Game",
-          "text": "each biome's legendary animal leaves signs you can follow",
+          "text": "choose a biome to hunt its strongest nearby game for a prize trophy",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: each biome's legendary animal leaves signs you can follow."
+          "needs": "empty main hand",
+          "how": "Alt + Use · Start a hunt once a day. Follow the lead to the toughest adult in this biome."
         }
       ]
     },
@@ -116,18 +116,18 @@
         {
           "id": "mud_up",
           "name": "Mud Up",
-          "text": "smear mud on yourself and game cannot smell you until you swim or it rains on you",
+          "text": "mud masks your scent from any direction for a day or until rain or a swim",
           "level": 5,
           "needs": "mud",
-          "how": "Alt + Use · Mask your scent until rain or a swim."
+          "how": "Alt + Use · Coat yourself in mud to mask your scent."
         },
         {
           "id": "bait_pile",
           "name": "Bait Pile",
-          "text": "leave food on the ground and game comes to it at dusk",
+          "text": "lure a chosen species at dusk with the food it eats",
           "level": 10,
           "needs": "food an animal eats",
-          "how": "Drop food on the ground to draw game."
+          "how": "Drop an animal’s feed on the ground around dusk. Try wheat for cattle or carrots for rabbits."
         },
         {
           "id": "wind_sense",
@@ -140,7 +140,7 @@
         {
           "id": "hide",
           "name": "Hide",
-          "text": "a placed blind hides you from game",
+          "text": "a three-sided leaf blind hides you from game while you crouch",
           "level": 25,
           "needs": "leaves for a blind",
           "how": "Crouch with leaves on three sides of your head, a blind you place or a thicket, and game can't see you."
@@ -156,10 +156,10 @@
         {
           "id": "clean_kill",
           "name": "Clean Kill",
-          "text": "a blow on an unhurt animal that isn't after you kills it at once",
+          "text": "a first blow fells full-health wild game that is not hunting you",
           "level": 65,
           "needs": "",
-          "how": "Hit an unhurt animal that isn't after you and it dies at once."
+          "how": "Strike healthy wild game before it targets you."
         },
         {
           "id": "apex",
@@ -186,10 +186,10 @@
         {
           "id": "sheds",
           "name": "Sheds",
-          "text": "where a herd has wintered you find the antlers it shed",
+          "text": "find shed antlers at winter bedding grounds without killing the herd",
           "level": 10,
           "needs": "",
-          "how": "Works by itself: look over ground where deer or elk stood through winter."
+          "how": "Search near winter resting places after deer, elk or moose move on."
         },
         {
           "id": "field_dressing",
@@ -202,26 +202,26 @@
         {
           "id": "mount",
           "name": "Mount",
-          "text": "dress any game animal for the drop its trophy needs at the carpentry bench",
+          "text": "dress adult game with a knife for a guaranteed trophy",
           "level": 25,
-          "needs": "a knife and a carpentry bench",
-          "how": "Dress any game animal for the drop its trophy needs at the carpentry bench."
+          "needs": "a hunting knife",
+          "how": "Keep a knife in your main hand as you kill wild adult game. Mount the trophy at home."
         },
         {
           "id": "trophy_score",
           "name": "Trophy Score",
-          "text": "the Ledger scores each trophy, and the mount shows it",
+          "text": "judge the score of a potential trophy before you strike",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: the Ledger scores each trophy, and the mount shows it."
+          "needs": "a living quarry or a mount",
+          "how": "Alt + Use · Appraise live quarry. Use an empty hand on a mount to compare scores."
         },
         {
           "id": "hunting_lodge",
           "name": "Hunting Lodge",
-          "text": "a room of mounted trophies is a room type for the home score",
+          "text": "choose a trophy in your hunting lodge to find more of its species",
           "level": 65,
-          "needs": "mounted trophies",
-          "how": "Mount trophies in a room to make it a hunting lodge for the home score."
+          "needs": "a mounted trophy in a hunting lodge",
+          "how": "Alt + Use · Scout from a mounted trophy in a lodge with three trophies and a weapon rack. Keep beds and stoves outside."
         },
         {
           "id": "bounty",

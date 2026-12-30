@@ -52,58 +52,58 @@
         {
           "id": "run_a_tab",
           "name": "Run a Tab",
-          "text": "drink now and pay at the end of the night",
+          "text": "take a tavern drink on credit and settle at night",
           "level": 5,
-          "needs": "a tavern and a bartender",
-          "how": "Alt + Use · Take a drink on credit. Settle at nightfall."
+          "needs": "a merchant in the same tavern",
+          "how": "Alt + Use · Ask for one drink on credit. A house mug costs two garnets when the merchant has no suitable offer. Your purse settles the tab at night."
         },
         {
           "id": "bar_song",
           "name": "Bar Song",
-          "text": "start a song and the tavern joins in",
+          "text": "lead a tavern chorus that heals patrons, you and nearby party members",
           "level": 10,
-          "needs": "an instrument at the bar",
-          "how": "Alt + Use · Start a tavern chorus."
+          "needs": "an instrument and a tavern audience",
+          "how": "Alt + Use · Play for at least one awake patron. Allies in the room within ten blocks join in and recover for five seconds. Wait a minute to play again."
         },
         {
           "id": "toast",
           "name": "Toast",
-          "text": "raise a mug and everyone drinking within 8 blocks gets your drink's effect too",
+          "text": "share the effects of your drink with people drinking alongside you",
           "level": 15,
-          "needs": "a drink",
-          "how": "Raise a mug and everyone drinking within 8 blocks gets your drink's effect too."
+          "needs": "a strong drink or tavern mug and another drinker",
+          "how": "Finish a strong drink or a tavern mug while another player within eight blocks is drinking one too."
         },
         {
           "id": "on_the_house",
           "name": "On the House",
-          "text": "each tavern pours you one free drink a day",
+          "text": "each tavern pours you a free mug once a day",
           "level": 25,
-          "needs": "a tavern",
-          "how": "Ask a tavern keeper for your free drink of the day."
+          "needs": "an empty hand and a tavern merchant",
+          "how": "Alt + Use · Ask for a free mug. Each tavern serves you once per local day."
         },
         {
           "id": "belch",
           "name": "Belch",
           "text": "clears your nausea and sends chickens running",
           "level": 40,
-          "needs": "",
-          "how": "Belch to clear your nausea and send chickens running."
+          "needs": "a drink",
+          "how": "Finish drinking to clear nausea and scare away nearby chickens."
         },
         {
           "id": "drinking_contest",
           "name": "Drinking Contest",
-          "text": "challenge a townsfolk: win their purse or a rumour; lose and wake up somewhere odd",
+          "text": "play a best-of-three drinking contest for garnets or local news",
           "level": 65,
-          "needs": "a drink",
-          "how": "Challenge a townsperson to a drinking contest for their purse or a rumour."
+          "needs": "a strong drink or tavern mug and an adult resident at a tavern",
+          "how": "Alt + Use · Offer a drink per round. Win two rounds for three garnets or news. Lose two and stagger."
         },
         {
           "id": "last_one_standing",
           "name": "Last One Standing",
-          "text": "the morning after, your hangover goes to whoever drank with you",
+          "text": "stay up after a shared round and recover at sunrise",
           "level": 90,
-          "needs": "",
-          "how": "Works by itself: the morning after, your hangover goes to whoever drank with you."
+          "needs": "a contest or a drinking companion at night",
+          "how": "At night finish a drinking contest or drink alongside another player. Stay awake until dawn to clear nausea, reset missed sleep and refill stamina."
         }
       ]
     }

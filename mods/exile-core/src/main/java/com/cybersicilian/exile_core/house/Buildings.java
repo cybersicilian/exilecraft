@@ -151,6 +151,22 @@ public final class Buildings {
         return b;
     }
 
+    /** The scanned building containing a player, for room-wide actions with an actual audience. */
+    public static Optional<Predicate<BlockPos>> interior(ServerPlayer player, String kind) {
+        return venue(player, kind).map(Venue::inside);
+    }
+
+    /** A stable footprint key within this dimension, paired with the same occupancy test used by room actions. */
+    public record Venue(long key, Predicate<BlockPos> inside) {}
+
+    public static Optional<Venue> venue(ServerPlayer player, String kind) {
+        var level = player.serverLevel();
+        var here = player.blockPosition();
+        if (level.canSeeSky(here)) return Optional.empty();
+        var house = house(player, level, new LoadedBlockGrid(level), here, level.getGameTime());
+        return house != null && house.kind.equals(kind) ? Optional.of(new Venue(house.key(), house::holds)) : Optional.empty();
+    }
+
     private static House house(ServerPlayer p, ServerLevel level, LoadedBlockGrid grid, BlockPos feet, long now) {
         List<House> kept = HOUSES.computeIfAbsent(level.dimension(), d -> new ArrayList<>());
         kept.removeIf(h -> !h.valid(level, now));

@@ -92,13 +92,15 @@
       "exile_command:alarm_bell"
     ],
     "B": [
-      "minecraft:iron_bars"
+      "minecraft:iron_bars",
+      "create:metal_girder"
     ],
     "C": [
       "exile_core:arrow_turret"
     ],
     "F": [
       "minecraft:stone_bricks",
+      "tconstruct:seared_bricks",
       "minecraft:deepslate_bricks",
       "minecraft:bricks",
       "minecraft:polished_andesite",
@@ -112,6 +114,9 @@
     ],
     "O": [
       "minecraft:glass",
+      "botania:managlass",
+      "exile_wilderness:crystal_glass",
+      "ae2:quartz_glass",
       "minecraft:tinted_glass"
     ],
     "P": [
@@ -131,6 +136,7 @@
     ],
     "f": [
       "minecraft:stone_bricks",
+      "alloyed:steel_block",
       "minecraft:obsidian"
     ],
     "m": [
@@ -141,6 +147,7 @@
     ],
     "s": [
       "minecraft:spruce_planks",
+      "create:redstone_link",
       "minecraft:target"
     ]
   },
@@ -157,15 +164,26 @@
       "upgrades": {
         "O": {
           "effect": "lens",
-          "block": "minecraft:tinted_glass"
+          "block": "botania:managlass",
+          "also": [
+            "exile_wilderness:crystal_glass",
+            "ae2:quartz_glass",
+            "minecraft:tinted_glass"
+          ]
         },
         "f": {
           "effect": "foundation",
-          "block": "minecraft:obsidian"
+          "block": "alloyed:steel_block",
+          "also": [
+            "minecraft:obsidian"
+          ]
         },
         "s": {
           "effect": "link",
-          "block": "minecraft:target"
+          "block": "create:redstone_link",
+          "also": [
+            "minecraft:target"
+          ]
         },
         "b": {
           "effect": "barrel",

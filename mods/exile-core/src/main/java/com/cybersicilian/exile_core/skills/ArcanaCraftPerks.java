@@ -21,10 +21,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -129,21 +127,6 @@ public final class ArcanaCraftPerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // 1. Hand Tuning: empty hand right-click on a Resonance machine nudges its charge up (crouch nudges down)
-        if (held.isEmpty() && state.is(ArcanaPerks.MACHINES) && ExileSkills.has(p, HAND_TUNING)) {
-            IEnergyStorage es = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, e.getFace());
-            if (es != null) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                if (p.isSecondaryUseActive()) es.extractEnergy(250, false);
-                else es.receiveEnergy(250, false);
-                Cue.burst(level, pos.getCenter().add(0, 0.4, 0), SoundEvents.AMETHYST_BLOCK_CHIME,
-                        0.6F, p.isSecondaryUseActive() ? 0.8F : 1.4F, ParticleTypes.END_ROD, 4);
-                ExileXp.awardFirst(p, Skill.ARCANA, 3.0, "hand_tune:" + pos.asLong());
-                return;
-            }
-        }
-
         if (!p.isSecondaryUseActive()) return;
 
         if (flawGrade(state) > 0 && CrystalGrowth.work(p, pos, held)) {
@@ -226,13 +209,8 @@ public final class ArcanaCraftPerks {
         ItemStack carried = e.getCarriedItem();
         if (base.isEmpty() || carried.isEmpty()) return;
 
-        // 1. Copyist: blank paper/book onto a written book or Arcane Scroll copies it cleanly
-        if ((base.is(Items.WRITTEN_BOOK) || isScroll(base)) && (carried.is(Items.PAPER) || carried.is(Items.BOOK))
-                && ExileSkills.has(p, COPYIST)) {
+        if (ExileSkills.has(p, COPYIST) && ArcanePages.copy(p, base, carried)) {
             e.setCanceled(true);
-            if (!p.getAbilities().instabuild) carried.shrink(1);
-            ItemStack copy = base.copyWithCount(1);
-            if (!p.getInventory().add(copy)) p.drop(copy, false);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.2F);
             ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "copyist");
             return;

@@ -10,5 +10,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 abstract class RoarShakeMixin {
     @ModifyVariable(method = "startShake(IFLnet/saksolm/monsterexpansion/client/ShakeEasing;)V", require = 0,
             at = @At("HEAD"), argsOnly = true)
-    private static float exile$nerve(float intensity) { return intensity * Bravery.ClientState.left(); }
+    private static float exile$nerve(float intensity) {
+        var p = net.minecraft.client.Minecraft.getInstance().player;
+        return p != null && com.cybersicilian.exile_core.character.Characters.has(p, "veteran_s_calm")
+                ? 0 : intensity * Bravery.ClientState.left();
+    }
 }

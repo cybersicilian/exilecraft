@@ -26,6 +26,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class BrushFindMixin extends BlockEntity {
     private BrushFindMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
+    /** A completed brush keeps the entire rolled stack and all its original components. */
+    @com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "dropContent",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;split(I)Lnet/minecraft/world/item/ItemStack;"))
+    private net.minecraft.world.item.ItemStack exile$intact(net.minecraft.world.item.ItemStack find, int count,
+            com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.world.item.ItemStack> split,
+            @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) Player player) {
+        if (player instanceof ServerPlayer p && com.cybersicilian.exile_core.skills.ExileSkills.has(p,
+                com.cybersicilian.exile_core.skills.GemcuttingPerks.FOSSIL_HUNTER)) count = find.getCount();
+        return split.call(find, count);
+    }
+
     @Inject(method = "brushingCompleted", at = @At("HEAD"), require = 0)
     private void exile$found(Player player, CallbackInfo ci) {
         if (level == null || level.isClientSide || !(player instanceof ServerPlayer worker) || worker.isCreative()) return;

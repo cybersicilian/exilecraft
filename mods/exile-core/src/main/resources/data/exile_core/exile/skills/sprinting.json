@@ -54,7 +54,7 @@
           "text": "go from a crouch straight to a full sprint",
           "level": 10,
           "needs": "",
-          "how": "Sprint out of a crouch."
+          "how": "Hold forward and sprint as you release crouch to take your first stride at full pace."
         },
         {
           "id": "corner",
@@ -94,7 +94,7 @@
           "text": "an ally you sprint past runs as fast as you for ten seconds",
           "level": 90,
           "needs": "an ally",
-          "how": "Sprint past an ally; they run as fast as you for ten seconds."
+          "how": "Sprint past an ally within two blocks to share your running speed for ten seconds."
         }
       ]
     }

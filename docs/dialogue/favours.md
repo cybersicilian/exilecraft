@@ -27,9 +27,9 @@ Choose **What needs doing?** and select a title to hear the terms before promisi
 
 For work at 4 renown, ask someone friendly or a resident you have personally helped. Routes to a parent need a distinct seat. A realm takes precedence over generated hubs. Roads alone, nearby towns and trading partners confer no allegiance. A route to a seat is bound to that destination. If the seat changes, give up the outdated route and ask again.
 
-## Claiming credit
+## Claiming Credit
 
-Return to the original giver in town and choose **Report back**. You earn personal regard for a completed work order. Take available copper from the giver and one local renown, or waive pay for two local renown. Only unpledged coin is available. A changed quote needs a fresh visit. Other residents gain the same number of regard points, and a distinct parent receives one renown and one point of regard per resident. Each title pays once per character per town.
+Return to the original giver in town and choose **Report back**. You earn personal regard for a completed work order. Take payment in gem beads and earn one local renown, or waive payment for two local renown. The giver can spend only the beads they haven’t pledged to other orders. A changed quote needs a fresh visit. Other residents gain the same number of regard points, and a distinct parent receives one renown and one point of regard per resident. Each title pays once per character per town.
 
 **What do people say about me?** shows your standing. Renown is a lasting record of favours. Individual regard affects trade, can drift, and contributes to the existing town average. A capital can offer you harder work because of what you did in its villages.
 

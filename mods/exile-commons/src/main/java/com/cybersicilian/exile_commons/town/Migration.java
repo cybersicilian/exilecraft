@@ -64,12 +64,19 @@ public final class Migration {
      * the towns that would take them; it never makes a worse town good enough.
      */
     public static Optional<Place> destination(Place from, Collection<Place> others, Set<UUID> railLinked, Ties ties) {
+        return destination(from, others, railLinked, ties, place -> 0);
+    }
+
+    /** A known offer can rank eligible destinations, but cannot waive the
+     * bedroom, range or better-life checks, or change diplomatic standing. */
+    public static Optional<Place> destination(Place from, Collection<Place> others, Set<UUID> railLinked, Ties ties,
+                                              java.util.function.ToDoubleFunction<Place> preference) {
         return others.stream()
                 .filter(p -> !p.id().equals(from.id()))
                 .filter(p -> p.freeBedrooms() > 0)
                 .filter(p -> p.mood() >= from.mood() + MOOD_MARGIN)
                 .filter(p -> distance(from, p) <= (railLinked.contains(p.id()) ? RAIL_RANGE : ROAD_RANGE))
-                .max(Comparator.comparingDouble(p -> p.mood() + STANDING_MOOD * ties.standing(from.id(), p.id())));
+                .max(Comparator.comparingDouble(p -> p.mood() + STANDING_MOOD * ties.standing(from.id(), p.id()) + preference.applyAsDouble(p)));
     }
 
     public static double distance(Place a, Place b) {

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static com.cybersicilian.exile_commons.finance.MarketDay.Resident;
@@ -49,7 +51,7 @@ final class Improvements {
     }
     static void prepare(Exchange b,Firm f,boolean local) {
         if(f.work!=null && f.work.end<=b.day) cancel(b,f);
-        if(!local || f.failed || f.work!=null || f.scale>=10 || !f.director.startsWith("n") ||
+        if(!local || f.failed || f.work!=null || f.scale>=10 || !CorporateControl.resident(b,f) ||
                 f.lastRun!=b.day-1 || b.perils.unrest(b.day) || f.missed!=0) return;
         String material=material(f.kind),input=InstitutionalOrders.input(f.kind),output=Founders.output(f.kind);
         long cost=b.quotes.getOrDefault(material,0L),raw=b.quotes.getOrDefault(input,0L),sale=b.quotes.getOrDefault(output,0L);
@@ -70,7 +72,7 @@ final class Improvements {
         crew.remove(worker);
         b.change(TOWN,good,-1);
         b.pay(order.account(),TOWN,price+1);
-        b.pay(order.account(),worker.id(),4);
+        b.payShift(order.account(),worker.id(),4);
         b.release(order.account(),f.key());
         f.inputs=addExact(f.inputs,price);
         f.fees=incrementExact(f.fees);
@@ -82,7 +84,7 @@ final class Improvements {
     }
     static String terms(Firm f) {
         var o=f.work;
-        return o==null?"":"Hold "+o.budget()+" beads for one "+material(f.kind)+" at most "+o.ceiling+
+        return o==null?"":"Hold "+amount(o.budget())+" for one "+material(f.kind)+" at most "+amount(o.ceiling)+
                 ", four for labour and one for a permit. Needs a free worker. Unspent funds return by day "+o.end+".";
     }
 }

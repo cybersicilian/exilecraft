@@ -45,8 +45,8 @@
           "name": "Hover",
           "text": "stand by a cook and they offer you a taste",
           "level": 5,
-          "needs": "a cook",
-          "how": "Alt + Use · Ask for a taste."
+          "needs": "an awake cook or baker",
+          "how": "Alt + Use · Ask the cook for a taste. A cook offers one each day."
         },
         {
           "id": "borrow_a_cup",
@@ -54,47 +54,47 @@
           "text": "knock on a door and ask for a cup of flour, sugar or milk",
           "level": 10,
           "needs": "a door with someone home",
-          "how": "Alt + Use · Ask a neighbour for sugar."
+          "how": "Alt + Use · Knock for sugar or hold a bucket offhand for milk."
         },
         {
           "id": "seconds",
           "name": "Seconds",
           "text": "eat twice from a friend's spread",
           "level": 15,
-          "needs": "a friend's dish",
-          "how": "Eat twice from a friend's spread."
+          "needs": "a party member’s spread",
+          "how": "Use an empty hand twice on a party member’s spread while at least two servings remain."
         },
         {
           "id": "doggy_bag",
           "name": "Doggy Bag",
-          "text": "take a portion of a friend's dish to go",
+          "text": "take your share of a party member’s spread with you in a bowl",
           "level": 25,
-          "needs": "a friend's dish",
-          "how": "Take a portion of a friend's dish to go."
+          "needs": "an empty bowl and a party member’s spread",
+          "how": "Use an empty bowl at a party member’s spread. Packing a serving counts as taking it."
         },
         {
           "id": "dine_and_dash",
           "name": "Dine and Dash",
           "text": "once a day, walk out on a tavern tab",
           "level": 40,
-          "needs": "a tavern tab",
-          "how": "Walk out on a tavern tab, once a day."
+          "needs": "a tavern merchant",
+          "how": "Alt + Use · Open a tab or use this merchant’s tab, then leave the tavern within one minute before it is settled."
         },
         {
           "id": "sob_story",
           "name": "Sob Story",
-          "text": "a townsfolk who likes you lends you coin you never repay",
+          "text": "once a day, a friendly resident gives you two garnet beads",
           "level": 65,
-          "needs": "a townsfolk who likes you",
-          "how": "Tell a townsfolk who likes you a sob story; they lend you coin you never repay."
+          "needs": "a friendly resident with two garnets",
+          "how": "Alt + Use · Ask for two garnet beads. Once a day, with no repayment."
         },
         {
           "id": "guilt_trip",
           "name": "Guilt Trip",
-          "text": "a friend who cooks while you're near makes one more portion, for you",
+          "text": "a nearby party cook sets aside an extra portion for you",
           "level": 90,
-          "needs": "a friend cooking nearby",
-          "how": "Works by itself: a friend who cooks while you're near makes one more portion, for you."
+          "needs": "an empty bowl and a party cook",
+          "how": "Hold an empty bowl in sight of a party cook within six blocks. When a dish is ready the nearest waiting guest gets a portion."
         }
       ]
     }

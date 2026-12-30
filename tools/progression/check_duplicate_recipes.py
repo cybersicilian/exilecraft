@@ -196,7 +196,8 @@ def ingredient(v, tags):
     if "tag" in v and t is None:
         return tags.items(v["tag"])
     if t == "neoforge:compound":
-        return ingredient(v.get("children"), tags)
+        # NeoForge's CompoundIngredient codec accepts both the current field and its old alias.
+        return ingredient(v.get("children", v.get("ingredients")), tags)
     if t == "neoforge:difference":
         return frozenset((ingredient(v.get("base"), tags) or set()) - (ingredient(v.get("subtracted"), tags) or set()))
     if t == "neoforge:intersection":

@@ -153,7 +153,7 @@ public final class SleeperRegister extends SavedData {
         return tag;
     }
 
-    private static SleeperRegister load(CompoundTag tag, HolderLookup.Provider registries) {
+    static SleeperRegister load(CompoundTag tag, HolderLookup.Provider registries) {
         SleeperRegister reg = new SleeperRegister();
         for (var id : tag.getList("protected_names", Tag.TAG_INT_ARRAY))
             if (((net.minecraft.nbt.IntArrayTag) id).size() == 4) reg.protectedNames.add(net.minecraft.nbt.NbtUtils.loadUUID(id));

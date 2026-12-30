@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
+import com.cybersicilian.exile_core.skills.Teaching;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.cybersicilian.exile_core.character.Characters;
@@ -82,6 +83,7 @@ public final class Vessels {
         if (cook == null) return;
         if (act != null) NicheActs.credit(cook, act, BuiltInRegistries.ITEM.getKey(result.getItem()), 0);
         Cooking.dishCooked(cook, result.copy(), level, null);
+        Teaching.finish(cook);
     }
 
     /**
@@ -92,13 +94,27 @@ public final class Vessels {
      * brewer online and awake never botches.
      */
     public static boolean botches(BlockEntity vessel, ResourceLocation recipe) {
-        if (!(vessel.getLevel() instanceof ServerLevel level)) return false;
+        return outcome(vessel,recipe) == Outcome.LOST;
+    }
+
+    public enum Outcome { MADE, LOST, SAVED }
+
+    /** Roll once at commitment, before any inputs or container remainders move. */
+    public static Outcome outcome(BlockEntity vessel, ResourceLocation recipe) {
+        if (!(vessel.getLevel() instanceof ServerLevel level)) return Outcome.MADE;
         ServerPlayer cook = brewer(vessel, level);
-        RecipeSkills.Rule rule = cook == null ? null : RecipeSkills.INSTANCE.rule(recipe);
-        if (rule == null || (rule.allows(cook) && !rule.reach(cook).botches(level.random.nextDouble()))) return false;
+        if (cook == null) return Outcome.MADE;
+        RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(recipe);
+        if (rule == null || (rule.allows(cook) && !rule.reach(cook).botches(level.random.nextDouble()))) {
+            Teaching.finish(cook);
+            return Outcome.MADE;
+        }
+        Teaching.failed(cook,rule.skill(),rule.level(),"level");
+        Teaching.finish(cook);
+        if (vessel.getBlockPos().closerToCenterThan(cook.position(),12) && Teaching.patient(cook)) return Outcome.SAVED;
         if (rule.xp() > 0) ExileXp.award(cook, rule.skill(), rule.xp());
         RecipeSkills.botched(cook, vessel.getBlockPos(), rule);
-        return true;
+        return Outcome.LOST;
     }
 
     /**

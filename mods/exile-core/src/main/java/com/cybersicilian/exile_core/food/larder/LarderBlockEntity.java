@@ -88,8 +88,24 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState, Machin
 
     /** Hangs one of {@code held} on the first free hook; false when the larder is full. */
     public boolean hang(ItemStack held) {
-        if (!rack.hang(held, today())) return false;
+        return hang(held,null);
+    }
+
+    boolean hang(ItemStack held, ServerPlayer player) {
+        var owner = player != null && com.cybersicilian.exile_core.skills.ExileSkills.has(player,"preserving.siege_stores")
+                ? com.cybersicilian.exile_core.character.Characters.id(player) : null;
+        if (!rack.hang(held, today(),owner)) return false;
         parts.pulse(this, RAIL);
+        changed();
+        return true;
+    }
+
+    public boolean issueRations() {
+        if (!(level instanceof ServerLevel)) return false;
+        advance();
+        if (!rack.stocked(today())) return false;
+        rack.release(level);
+        parts.pulse(this,RAIL);
         changed();
         return true;
     }

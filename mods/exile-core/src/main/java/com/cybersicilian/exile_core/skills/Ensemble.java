@@ -49,12 +49,13 @@ final class Ensemble {
         var d=state(p);
         long now=p.level().getGameTime();
         boolean continuing=active(p,"phrase");
-        if(!continuing || onBeat(now-d.getLong("downbeat")))inspire(p,4);
+        boolean timed = continuing && onBeat(now-d.getLong("downbeat"));
+        if(!continuing || timed)inspire(p,4);
         else if(active(p,"tuned"))d.remove("tuned");
         else {d.remove("secondVoice");d.putLong("downbeat",now);}
         if(!continuing){d.putLong("downbeat",now);d.remove("secondVoice");}
         String old=d.getString("voice");
-        if(continuing && !old.equals(song) && has(p,MEDLEY) && d.getInt("inspiration")>=2)d.putString("secondVoice",old);
+        if(timed && !old.equals(song) && has(p,MEDLEY) && d.getInt("inspiration")>=2)d.putString("secondVoice",old);
         d.putString("voice",song);
         start(p,"phrase",160);
         if(song.startsWith("seek") && has(p,SHATTER_NOTE))shatter(p,p.blockPosition());
@@ -71,11 +72,31 @@ final class Ensemble {
         d.putUUID("chorister",bard.getUUID());
         start(listener,"inChorus",140);
     }
+    static void countIn(ServerPlayer bard, ServerPlayer musician, String voice) {
+        var leader = state(bard);
+        var d = state(musician);
+        d.putLong("downbeat", leader.getLong("downbeat"));
+        d.putString("voice", voice);
+        d.remove("secondVoice");
+        start(musician,"phrase",160);
+        inspire(musician,4);
+        perform(musician,group(musician));
+    }
+
+    private static UUID conductor(ServerPlayer p) {
+        return active(p,"inChorus") && state(p).hasUUID("chorister") ? state(p).getUUID("chorister") : p.getUUID();
+    }
+
     private static List<ServerPlayer> group(ServerPlayer p){
         var members=new ArrayList<ServerPlayer>();members.add(p);
-        for(var a:near(p,ServerPlayer.class,16)){
-            if(active(a,"phrase") || active(a,"inChorus") && state(a).hasUUID("chorister")
-                    && state(a).getUUID("chorister").equals(p.getUUID()))members.add(a);
+        var conductor = conductor(p);
+        var leader = state(p);
+        for (var a : near(p,ServerPlayer.class,16)) {
+            boolean playing = active(a, "phrase");
+            if (conductor.equals(conductor(a)) && (playing || active(a,"inChorus"))) members.add(a);
+            else if (playing && onBeat(Math.abs(state(a).getLong("downbeat") - leader.getLong("downbeat")))
+                    && (state(a).getString("voice").equals(leader.getString("voice"))
+                        || com.cybersicilian.exile_core.company.Fellows.sameParty(p,a))) members.add(a);
         }
         return members;
     }
@@ -98,7 +119,7 @@ final class Ensemble {
         if(has(p,DUET) && group.stream().anyMatch(a->a!=p && active(a,"phrase")
                 && !state(a).getString("voice").equals(d.getString("voice"))))
             for(var a:group)fx(a,MobEffects.DAMAGE_RESISTANCE,30);
-        if(group.size()>=3 && has(p,GRAND_CHORUS)){
+        if(group.size()>=3 && group.stream().anyMatch(member -> has(member,GRAND_CHORUS))){
             for(var a:group)if(active(a,"phrase")){
                 HornPerks.sustain(a,state(a).getString("voice"),group);
                 if(state(a).contains("secondVoice"))HornPerks.sustain(a,state(a).getString("secondVoice"),group);
@@ -116,11 +137,14 @@ final class Ensemble {
     private static void townsong(ServerPlayer p){
         for(var m:near(p,Mob.class,16)){
             if(!town(m) || m instanceof Enemy || !ready(m,"townsong",1200))continue;
-            if(FieldSociety.host!=null)FieldSociety.host.favour(p,m,1);
+            if (FieldSociety.host != null) {
+                FieldSociety.host.favour(p,m,1);
+                FieldSociety.host.encourage(p,m);
+            }
             if(m instanceof Villager v){
                 v.getGossips().add(p.getUUID(),GossipType.MINOR_POSITIVE,2);
-                if(v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK))
-                    for(var offer:v.getOffers())if(offer.getUses()>0)offer.resetUses();
+                if (v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK) && v.shouldRestock())
+                    v.restock();
             }
             fx(m,MobEffects.MOVEMENT_SPEED,300);
         }

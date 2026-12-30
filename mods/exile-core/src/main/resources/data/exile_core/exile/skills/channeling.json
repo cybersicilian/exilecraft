@@ -88,7 +88,7 @@
           "text": "cast two spells together as one",
           "level": 65,
           "needs": "a wand or staff with two spells",
-          "how": "Cast two spells together as one."
+          "how": "Cast to draw at least two spells together when available."
         },
         {
           "id": "beam",
@@ -188,7 +188,7 @@
           "text": "tap to skip a wand's next card and hold it for a later cast",
           "level": 15,
           "needs": "a wand",
-          "how": "Tap to skip a wand's next card and hold it for a later cast."
+          "how": "Tap to save the next card for the end of this cycle. Hold to cast."
         },
         {
           "id": "next_card",

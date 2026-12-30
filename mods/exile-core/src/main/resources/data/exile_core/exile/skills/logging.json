@@ -57,7 +57,7 @@
           "text": "shout as a tree goes and animals, townsfolk and friends step out of its way",
           "level": 5,
           "needs": "an axe",
-          "how": "Works by itself: when a tree you fell topples, nearby animals, townsfolk and friends step clear."
+          "how": "When a tree topples, animals, townsfolk and party members can step clear. Crouch to hold your ground."
         },
         {
           "id": "limbing",
@@ -73,15 +73,15 @@
           "text": "cut a notch and the tree lands exactly on your mark",
           "level": 15,
           "needs": "an axe",
-          "how": "Chop a notch on the side of a log and the tree falls that way."
+          "how": "Crouch and use an axe on the side of the trunk, then chop the marked block. The tree falls toward the mark."
         },
         {
           "id": "crown_drop",
           "name": "Crown Drop",
-          "text": "drop a tree's crown first for leaves, fruit and nests",
+          "text": "prune a crown for leaf drops, sticks and a chance at nest contents before felling the tree",
           "level": 25,
-          "needs": "an axe",
-          "how": "Fell a tree from the top: its crown drops first with leaves, fruit and nests."
+          "needs": "an axe at the crown",
+          "how": "Alt + Use · Cut back a leafy branch before felling the trunk."
         },
         {
           "id": "domino",
@@ -89,7 +89,7 @@
           "text": "a falling tree fells the next one it hits",
           "level": 40,
           "needs": "an axe",
-          "how": "Works by itself: a tree you fell knocks down the next tree in its path, the way you face."
+          "how": "Fell a tree. Its falling trunk can knock down one tree it strikes."
         },
         {
           "id": "stump_puller",
@@ -97,7 +97,7 @@
           "text": "pull a stump whole, roots and all, for root wood",
           "level": 65,
           "needs": "a shovel or axe",
-          "how": "Break the top of a stump with a shovel or axe to pull it out whole with its rooty soil; the roots give wood."
+          "how": "Break the top of a rooted stump to lift the whole stump and gather roots."
         },
         {
           "id": "lumberlord",
@@ -116,18 +116,18 @@
         {
           "id": "sawdust",
           "name": "Sawdust",
-          "text": "sawing a log on the sawhorse also gives sawdust",
+          "text": "save sawdust from each hand-sawn log for fuel",
           "level": 5,
           "needs": "a saw",
-          "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
+          "how": "Finish a log on a sawhorse to collect two portions of sawdust with your planks."
         },
         {
           "id": "froe_work",
           "name": "Froe Work",
           "text": "split a log into shingles and fence rails with a froe, no saw needed",
           "level": 10,
-          "needs": "a froe",
-          "how": "Use a froe on a log to split it into shingles and rails."
+          "needs": "an iron ingot and a stick",
+          "how": "Crouch and use the ingot on a sawhorse with the stick in your other hand. Use the froe on a log for roofing and rails."
         },
         {
           "id": "quarter_sawing",
@@ -135,7 +135,7 @@
           "text": "choose the grain as you buck; quarter-sawn planks build a new furniture style",
           "level": 15,
           "needs": "a saw",
-          "how": "Pick the grain when you buck a log at the saw; quarter-sawn planks build a new furniture style."
+          "how": "Crouch for the final stroke on a sawhorse. Use the planks for honey-coloured quarter-sawn furniture."
         },
         {
           "id": "bark_stripper",
@@ -143,7 +143,7 @@
           "text": "bark for tannin and cork",
           "level": 25,
           "needs": "an axe",
-          "how": "Strip a log to collect its bark for tannin and cork."
+          "how": "Strip timber for bark to leach into tannin. Peel a mature cork oak for extra cork."
         },
         {
           "id": "fine_grain",
@@ -151,15 +151,15 @@
           "text": "hand-sawn planks count as finer furniture material",
           "level": 40,
           "needs": "a saw",
-          "how": "Works by itself: planks you saw by hand count as finer furniture material."
+          "how": "Saw planks by hand. Furniture made with them earns an extra point of room value."
         },
         {
           "id": "pitch_kiln",
           "name": "Pitch Kiln",
           "text": "turn resin and stumps into pitch and tar for boats and roofs",
           "level": 65,
-          "needs": "a kiln",
-          "how": "Put resin or stumps in a kiln to make pitch and tar."
+          "needs": "resin or roots",
+          "how": "Crouch and use resin for pitch or mangrove roots for tar on a lit kiln, hearth or furnace. Seal timber or crouch and mend a damaged boat."
         },
         {
           "id": "curved_timber",
@@ -167,7 +167,7 @@
           "text": "saw curved beams for hulls, arches and bridges",
           "level": 90,
           "needs": "a saw",
-          "how": "Saw a log at the saw to cut curved beams."
+          "how": "Crouch and saw a placed log. Fit the sealed curves in arches and bridges or crouch and use one to mend a boat."
         }
       ]
     },
@@ -181,7 +181,7 @@
           "text": "fell the weakest trees of a grove and the rest grow faster",
           "level": 5,
           "needs": "an axe",
-          "how": "Fell the weakest trees in a grove and the rest grow faster."
+          "how": "Compare the trunks in a grove. Cut a thinnest trunk at its rooted base to speed its neighbours’ growth."
         },
         {
           "id": "windbreak",
@@ -189,47 +189,47 @@
           "text": "a row of trees you plant shelters the crops and houses behind it from wind and storm",
           "level": 10,
           "needs": "saplings",
-          "how": "Plant a row of trees to shelter crops and houses behind it."
+          "how": "Plant a line of three trees upwind. Mature trees protect the space behind them for eight blocks."
         },
         {
           "id": "seed_pocket",
           "name": "Seed Pocket",
           "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
           "level": 15,
-          "needs": "",
-          "how": "Break leaves and now and then a seed of a tree from another climate falls out."
+          "needs": "leaves and podzol",
+          "how": "Gather seeds from leaves. Crouch and plant a seed on podzol for a nursery bed suited to its native climate."
         },
         {
           "id": "grove_sense",
           "name": "Grove Sense",
           "text": "shows when a felled grove regrows",
           "level": 25,
-          "needs": "",
-          "how": "Look at a felled grove to see when it regrows."
+          "needs": "an empty hand",
+          "how": "Crouch and use a sapling, stump or tree to count mature trees. You get another reading when the young trees mature."
         },
         {
           "id": "coppicing",
           "name": "Coppicing",
-          "text": "stumps you leave regrow a trunk",
+          "text": "grow another shoot from a rooted stump instead of pulling it for wood",
           "level": 40,
-          "needs": "",
-          "how": "Fell a tree and leave the stump: it regrows a trunk."
+          "needs": "an axe on a low stump",
+          "how": "Alt + Use · Cut back a bare rooted stump to start a new shoot."
         },
         {
           "id": "old_growth",
           "name": "Old Growth",
           "text": "protect a grove and it grows giant trees over the years",
           "level": 65,
-          "needs": "saplings",
-          "how": "Protect a grove and it grows giant trees over the years."
+          "needs": "honeycomb",
+          "how": "Crouch and use honeycomb in a grove of four trees including a giant species. Leave the trees standing for a year to thicken their trunks."
         },
         {
           "id": "living_timber",
           "name": "Living Timber",
           "text": "train a growing sapling into a beam, a bridge or a living wall",
           "level": 90,
-          "needs": "a sapling",
-          "how": "Train a growing sapling into a beam, bridge or living wall."
+          "needs": "a stick, string or vine",
+          "how": "Crouch and use a stick for a beam, string for a bridge or a vine for a wall. Face the direction of growth and leave the sapling in light."
         }
       ]
     }

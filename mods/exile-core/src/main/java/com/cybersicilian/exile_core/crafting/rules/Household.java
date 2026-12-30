@@ -8,6 +8,23 @@ import com.cybersicilian.exile_core.crafting.rules.WorkshopRecipes.Batch;
 final class Household {
     private Household() {}
 
+    /** The two Interiors chair sets use old dye tag names. Recolour a finished chair,
+     * retaining both the height and the construction cost of the original. */
+    private static boolean recolourChair(Batch b) {
+        if (!b.out.startsWith("interiors:") || !b.out.endsWith("_chair") || !b.shape(2, 2)) return false;
+        String kind = b.out.endsWith("_floor_chair") ? "floor_chair" : "chair";
+        if (b.count != 1 || !b.has("#interiors:" + kind + "s")
+                || b.out.length() <= "interiors:".length() + kind.length() + 1) return false;
+        String colour = b.out.substring("interiors:".length(), b.out.length() - kind.length() - 1);
+        for (int i = 0; i < 2; i++) {
+            if (!b.material(i).equals("#c:" + colour + "_dyes")) continue;
+            b.hand = b.source.deepCopy();
+            b.hand.getAsJsonArray("ingredients").set(i, ingredient("#c:dyes/" + colour));
+            return true;
+        }
+        return false;
+    }
+
     static boolean fit(Batch b) {
         String out = b.out, stock = b.material(0);
         if (b.stone) return false;
@@ -29,7 +46,7 @@ final class Household {
         if (out.endsWith("_carpet") && b.shape(1, 2)
                 && (stock.endsWith("_wool") || stock.endsWith(":linen") || stock.endsWith("_fur_block")))
             return b.pair("00/ C", "00");
-        if (!b.shaped) return false;
+        if (!b.shaped) return recolourChair(b);
         if (out.endsWith("_pane") && b.shape(1, 6)) return b.tool(CHISEL);
         if (out.equals("framedblocks:framed_pane")) return b.tool(CHISEL);
         if (out.equals("mcwwindows:window_base")) return b.pair("J0J/GFG/J0J", "000/010/000");

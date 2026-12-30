@@ -99,7 +99,18 @@ public final class Stores {
         if (act == null) return;
         OPENINGS.put(p.getUUID(), new Opening(o.dim(), o.pos(), o.tick(), carried(p)));
         if (act.equals(CrimeActs.PLUNDER) && ExileSkills.has(p, GRAB_AND_GO) && foeNear(p)) grab(p, e.getContainer());
-        if (act.equals(CrimeActs.GRAVE_ROB)) Graves.opened(p, level, o.pos());
+        if (act.equals(CrimeActs.GRAVE_ROB)) {
+            Graves.opened(p,level,o.pos());
+            // Only the menu that the crypt actually opened. Respect locks, per-slot pickup and bag capacity.
+            if (NicheActs.real(p) && !p.isSpectator() && ExileSkills.has(p,"undertaking.grave_robber") && e.getContainer() instanceof net.minecraft.world.inventory.ChestMenu chest
+                    && level.getBlockEntity(o.pos()) instanceof Container && !takenBy(level.getBlockEntity(o.pos()),p)) {
+                for (int i=0;i<chest.getRowCount()*9;i++) {
+                    Slot slot=chest.getSlot(i);
+                    if (slot.hasItem() && slot.mayPickup(p)) chest.quickMoveStack(p,i);
+                }
+                chest.broadcastChanges();
+            }
+        }
     }
 
     /** The menu closed: whatever the player carries now beyond what they came with was carried off. */
@@ -128,8 +139,8 @@ public final class Stores {
             else if (act.equals(CrimeActs.PLUNDER)) CrimeActs.plundered(p, pos);
         }
         if (!act.equals(CrimeActs.PLUNDER)) return;
-        if (ExileSkills.has(p, LOAD_UP)) loadUp(p, level, gained);
-        if (ExileSkills.has(p, DIVIDE)) divide(p, level, gained);
+        List<ItemStack> retained=ExileSkills.has(p,DIVIDE) ? divide(p,level,gained) : gained;
+        if (ExileSkills.has(p,LOAD_UP)) loadUp(p,level,retained);
     }
 
     /** True the first time this character takes from this container, and marks it so. */
@@ -223,7 +234,10 @@ public final class Stores {
 
     /** Load Up: the gained goods go into the nearest chest boat, chest minecart or pack animal's chest, what fits. */
     static void loadUp(ServerPlayer p, ServerLevel level, List<ItemStack> gained) {
-        List<SlotAccess> hold = level.getEntities(p, p.getBoundingBox().inflate(LOAD_REACH), Stores::holds).stream()
+        List<SlotAccess> hold = level.getEntities(p, p.getBoundingBox().inflate(LOAD_REACH),
+                        e -> holds(e) && e.isAlive() && p.distanceToSqr(e)<=LOAD_REACH*LOAD_REACH
+                                && p.hasLineOfSight(e) && (!(e instanceof AbstractChestedHorse h)
+                                || p.getUUID().equals(h.getOwnerUUID()))).stream()
                 .min(Comparator.comparingDouble(p::distanceToSqr)).map(Stores::slots).orElse(List.of());
         if (hold.isEmpty()) return;
         for (ItemStack g : gained) {
@@ -234,7 +248,9 @@ public final class Stores {
     }
 
     private static boolean holds(Entity e) {
-        return e instanceof ContainerEntity && e instanceof Container || e instanceof AbstractChestedHorse h && h.hasChest();
+        return e instanceof net.minecraft.world.entity.vehicle.ChestBoat
+                || e instanceof net.minecraft.world.entity.vehicle.MinecartChest
+                || e instanceof AbstractChestedHorse h && h.hasChest();
     }
 
     /** The storage slots of a chest boat or minecart, or a pack animal's chest. */
@@ -258,24 +274,29 @@ public final class Stores {
                 int room = like.getMaxStackSize() - in.getCount();
                 int k = Math.min(room, n);
                 if (k <= 0) continue;
-                s.set(in.isEmpty() ? like.copyWithCount(k) : in.copyWithCount(in.getCount() + k));
-                n -= k;
+                if (s.set(in.isEmpty() ? like.copyWithCount(k) : in.copyWithCount(in.getCount() + k))) n-=k;
             }
         }
         return n;
     }
 
     /** Divide the Spoils: each gained stack splits evenly with the groupmates near; the remainder stays. */
-    static void divide(ServerPlayer p, ServerLevel level, List<ItemStack> gained) {
-        if (p.getTeam() == null) return;
-        List<ServerPlayer> mates = level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(DIVIDE_REACH),
-                m -> m != p && m.isAlliedTo(p));
-        if (mates.isEmpty()) return;
-        for (ItemStack g : gained) {
-            int share = g.getCount() / (mates.size() + 1);
-            if (share <= 0) continue;
-            for (ServerPlayer m : mates) give(m, g, takeOut(p, g, share));
+    static List<ItemStack> divide(ServerPlayer p, ServerLevel level, List<ItemStack> gained) {
+        var mates=com.cybersicilian.exile_core.company.Fellows.partyNear(p,p.position(),DIVIDE_REACH)
+                .stream().filter(m -> m!=p && m.isAlive() && !m.isSpectator() && p.distanceToSqr(m)<=DIVIDE_REACH*DIVIDE_REACH).toList();
+        if (mates.isEmpty()) return gained;
+        var retained=new ArrayList<ItemStack>();
+        for (ItemStack g:gained) {
+            int share=g.getCount()/(mates.size()+1);
+            int paid=0;
+            for (ServerPlayer m:mates) {
+                int n=takeOut(p,g,share);
+                give(m,g,n);
+                paid+=n;
+            }
+            if (paid<g.getCount()) retained.add(g.copyWithCount(g.getCount()-paid));
         }
+        return retained;
     }
 
     private static void give(ServerPlayer p, ItemStack like, int n) {

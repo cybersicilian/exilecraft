@@ -49,6 +49,7 @@ public final class ReeveInit {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_legends.reeve.client.NoticeClient.init(modBus);
         modBus.addListener(ReeveInit::creativeTab);
         TownEvents.register(ReeveHooks.INSTANCE);
+        com.cybersicilian.exile_core.skills.TownGossip.register(new TownReports());
         TownEvents.register(Bounties.INSTANCE);   // rare-creature bounties (#1177)
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Bounties::onDeath);
         TownEvents.register(Posters.INSTANCE);   // wanted posters' retainers (#1501)
@@ -60,6 +61,8 @@ public final class ReeveInit {
                 (net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(GreatHunts.INSTANCE));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GreatHunts::onTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GreatHunts::onDeath);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.bus.api.EventPriority.LOWEST, true, GreatHunts::bondedKill);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(NoticePayloads.View.TYPE, NoticePayloads.View.CODEC, (m, ctx) -> ctx.enqueueWork(
                         () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.open(m)))

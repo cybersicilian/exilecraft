@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "input", "fluids", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:dissolving_plant"],
+  "signatures": ["agitator"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2850,
+  "speed": 1,
+  "controls": [{"ref": "run", "shape": "knife_switch", "material": "iron", "ms": 355, "resistance": 0.76}, {"ref": "redstone", "shape": "mode_bank", "material": "ceramic"}, "*"],
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "valve", "box": [6, 27, 33, 38]},
+    {"art": "valve", "box": [121, 27, 33, 38]},
+    {"art": "globe", "box": [41, 13, 78, 86]},
+    {"art": "fan", "box": [54, 38, 50, 50], "motion": "turn", "angle": -360},
+    {"art": "axle", "box": [76, 2, 8, 52]},
+    {"art": "sprocket", "box": [63, 6, 34, 34], "motion": "turn", "angle": 360}
+  ]
+}

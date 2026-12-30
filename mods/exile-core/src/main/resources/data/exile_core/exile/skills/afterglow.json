@@ -46,15 +46,15 @@
           "text": "hold still by a hot spot and the ticking tells you how strong it is",
           "level": 5,
           "needs": "",
-          "how": "Stand still near a hot spot."
+          "how": "Stop moving for two seconds to read the local radiation level. Compare the count before and after moving behind cover."
         },
         {
           "id": "trefoil",
           "name": "Trefoil",
           "text": "paint a trefoil on a wall and anyone who comes near it hears the ticking, counter or not",
           "level": 10,
-          "needs": "yellow dye",
-          "how": "Alt + Use · Paint a radiation warning."
+          "needs": "yellow dye and a radioactive spot",
+          "how": "Alt + Use · Mark a surface while exposed to radiation. Anyone within five blocks hears the warning, even without a counter. The mark lasts ten days."
         },
         {
           "id": "hear_it_tick",

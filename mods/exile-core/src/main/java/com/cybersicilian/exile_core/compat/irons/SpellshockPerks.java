@@ -2,11 +2,16 @@ package com.cybersicilian.exile_core.compat.irons;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.SpellContact;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
+import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.damage.SpellDamageSource;
+import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.network.chat.Component;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.network.SyncManaPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -14,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Perks on Iron's spells hitting or being cast near you (#2421). Loaded only with Iron's Spells, beside {@link ManaSkin}:
@@ -26,35 +30,36 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *       where it was cast.</li>
  * </ul>
  */
-public final class SpellshockPerks {
+public final class SpellshockPerks implements SpellContact.School {
     public static final String DEAD_AIR = "spellshock.dead_air", DRINK_IT_IN = "spellshock.drink_it_in", PRICKLE = "magic.prickle";
-    static final long DEAD_AIR_TICKS = 40;
-    static final float MANA_PER_HARM = 5, MOST_SHARE = 0.2F;
     static final double PRICKLE_RANGE = 16;
-    private static final String HIT_AT = "exile_spell_hit_at";
 
     private SpellshockPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, SpellshockPerks::onSpellHit);
+        SpellContact.register(new SpellshockPerks());
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,(SpellDamageEvent e) -> {
+            if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer p && SpellContact.sheltered(p)) e.setAmount(0);
+        });
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,(SpellPreCastEvent e) -> {
+            if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer caster) SpellContact.casting(caster);
+        });
         NeoForge.EVENT_BUS.addListener(SpellshockPerks::onCast);
     }
 
-    private static void onSpellHit(SpellDamageEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getAmount() <= 0 || !NicheActs.real(p)) return;
-        var data = p.getPersistentData();
-        long now = p.level().getGameTime();
-        if (data.contains(HIT_AT) && now - data.getLong(HIT_AT) < DEAD_AIR_TICKS && ExileSkills.has(p, DEAD_AIR)) {
-            e.setAmount(0);
-            return;
-        }
-        data.putLong(HIT_AT, now);
-        if (p.getHealth() <= e.getAmount() || !ExileSkills.has(p, DRINK_IT_IN)) return;
-        MagicData magic = MagicData.getPlayerMagicData(p);
-        double max = p.getAttributeValue(AttributeRegistry.MAX_MANA);
-        float back = (float) Math.min(e.getAmount() * MANA_PER_HARM, max * MOST_SHARE);
-        magic.setMana((float) Math.min(max, magic.getMana() + back));
-        PacketDistributor.sendToPlayer(p, new SyncManaPacket(magic));
+    public boolean hit(DamageSource source) { return source instanceof SpellDamageSource; }
+    public boolean projectile(Projectile shot) { return shot instanceof AbstractMagicProjectile; }
+    public boolean applying(Class<?> frame) {
+        return AbstractSpell.class.isAssignableFrom(frame) || AbstractMagicProjectile.class.isAssignableFrom(frame);
+    }
+    public Component name(ServerPlayer p,DamageSource source) {
+        var spell = ((SpellDamageSource)source).spell();
+        return spell == null ? null : spell.getDisplayName(p);
+    }
+    public void turn(Projectile shot,ServerPlayer p,LivingEntity caster) {
+        var magic = (AbstractMagicProjectile)shot;
+        magic.setCursorHoming(false);
+        if (magic.getHomingTarget()!=null) magic.setHomingTarget(caster);
     }
 
     private static void onCast(SpellOnCastEvent e) {

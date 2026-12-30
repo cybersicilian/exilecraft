@@ -15,6 +15,18 @@ class PlanTest {
             "torch", new Plan.Way("torch", List.of(new Plan.Part(List.of("coal", "charcoal"), 1), new Plan.Part(List.of("stick"), 1)), Map.of("torch", 4L)),
             "charcoal", new Plan.Way("charcoal", List.of(new Plan.Part(List.of("log"), 1)), Map.of("charcoal", 1L)));
 
+    @Test
+    void alternativesUseEachUnitOnceAndSkipSelfRecipes() {
+        var part = new Plan.Part(List.of("coal", "charcoal"), 2);
+        var batch = new Plan.Way("heat", List.of(part, part), Map.of("heat", 1L));
+        assertEquals(1L, Plan.shortfall("heat", batch, Map.of("coal", 1L, "charcoal", 2L)));
+        assertEquals(0L, Plan.shortfall("heat", batch, Map.of("charcoal", 4L)));
+        assertEquals(4L, Plan.shortfall("heat", batch, Map.of()));
+        assertEquals(Long.MAX_VALUE, Plan.shortfall("torch", batch, Map.of()));
+        var loop = new Plan.Way("heat", List.of(new Plan.Part(List.of("heat"), 1)), batch.out());
+        assertEquals(Long.MAX_VALUE, Plan.shortfall("heat", loop, Map.of("heat", 1L)));
+    }
+
     private static Plan.Result plan(String thing, long n, Map<String, Long> store) {
         return Plan.work(List.of(new Plan.Goal(thing, n)), WAYS::get, store);
     }

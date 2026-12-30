@@ -72,10 +72,10 @@
         {
           "id": "mend_in_passing",
           "name": "Mend in Passing",
-          "text": "finish a piece at a station and the tool in your hand mends a little",
+          "text": "finish a craft at a bench with a damaged tool in hand to mend it",
           "level": 5,
           "needs": "a tool in hand and a station",
-          "how": "Finish a piece at a station and the tool in your hand mends a little."
+          "how": "Hold the tool as you take the result from a crafting station. Hand crafting in your pack gives no repair."
         },
         {
           "id": "off_the_bench",
@@ -99,7 +99,7 @@
           "text": "a piece you make leaves a scrap another Artisan skill can use: rind for the dye vat, slag for the potter's glaze",
           "level": 25,
           "needs": "a station",
-          "how": "Craft food for Rind or a tool for Slag. Use the scraps as brown or gray dye."
+          "how": "Use Rind in a dye vat. Rub Slag onto terracotta and fire it in a built kiln for gray glaze."
         },
         {
           "id": "in_the_swing",
@@ -107,15 +107,15 @@
           "text": "train Artisan skills five times without walking off and you have Haste for a minute",
           "level": 40,
           "needs": "a station",
-          "how": "Make five things in a row at one bench without walking off; you get Haste for a minute."
+          "how": "Train Artisan skills five times within four blocks of where you began. Use the next minute of Haste to dig or dismantle."
         },
         {
           "id": "left_to_set",
           "name": "Left to Set",
           "text": "a piece you leave half-done at a station finishes itself while you're away",
           "level": 65,
-          "needs": "clay balls and a partly formed piece",
-          "how": "Alt + Use · Leave enough clay to finish the piece. Step away for ten seconds."
+          "needs": "clay for a partly formed piece or an empty hand at a partly turned crank",
+          "how": "Alt + Use · Leave enough material for the current piece and step away for ten seconds."
         },
         {
           "id": "full_workshop",

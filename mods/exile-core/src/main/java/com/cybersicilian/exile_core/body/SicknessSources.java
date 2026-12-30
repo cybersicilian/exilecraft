@@ -199,9 +199,24 @@ public final class SicknessSources {
 
     /** The {@code near} sources with a matching block entity in reach (each counts once a second, however many). */
     static List<Source> near(ServerPlayer player) {
+        return near(player, player.blockPosition());
+    }
+
+    /** Probe the same ambient sources as an unprotected traveller at the sampled spot. */
+    public static boolean badAir(ServerPlayer p, BlockPos head) {
+        var feet=BlockPos.containing(head.getX()+.5,head.getY()+.5-p.getEyeHeight(),head.getZ()+.5);
+        if (!p.level().getFluidState(head).isEmpty()) return true;
+        for (Source s:near(p,feet)) if (s.sickness()==Sickness.LUNG_SICKNESS) return true;
+        for (Source s:ExposureTable.INSTANCE.sources(Trigger.AREA)) {
+            if (s.sickness()!=Sickness.LUNG_SICKNESS && (s.where()==null || s.where().breath()<=0)) continue;
+            if (AreaExposure.bandsAt(p,s,feet,head,true)>0) return true;
+        }
+        return false;
+    }
+
+    private static List<Source> near(ServerPlayer player, BlockPos at) {
         List<Source> sources = ExposureTable.INSTANCE.sources(Trigger.NEAR);
         if (sources.isEmpty()) return sources;
-        BlockPos at = player.blockPosition();
         List<Source> found = new java.util.ArrayList<>();
         blockEntitiesNear(player.serverLevel(), at, ExposureTable.INSTANCE.maxRadius(), be -> {
             for (Source s : sources) {

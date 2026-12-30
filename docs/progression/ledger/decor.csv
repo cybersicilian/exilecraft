@@ -104,9 +104,9 @@ mcwfurnitures,mcwfurnitures:*warped_lower_bookshelf_drawer,,block,4,"Nether wood
 mcwfurnitures,mcwfurnitures:*_coffee_table,Macaw's coffee table,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
 mcwfurnitures,mcwfurnitures:*crimson_coffee_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
 mcwfurnitures,mcwfurnitures:*warped_coffee_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
-mcwfurnitures,mcwfurnitures:*_glass_table,Macaw's glass table,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
-mcwfurnitures,mcwfurnitures:*crimson_glass_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
-mcwfurnitures,mcwfurnitures:*warped_glass_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_glass_table,Macaw's glass table,block,1,"Glaze a matching coffee table or end table with a glass block and clay or pitch at the carpentry bench, Construction 5. Mechanical Crafters need no seal.",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_glass_table,,block,4,"Use a matching crimson table, glass and clay or pitch at the carpentry bench, Construction 22. Mechanical Crafters need no seal.",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_glass_table,,block,4,"Use a matching warped table, glass and clay or pitch at the carpentry bench, Construction 22. Mechanical Crafters need no seal.",exile:carpentry_bench,construction,22,gate,none,,
 mcwfurnitures,mcwfurnitures:*_kitchen_sink,Macaw's kitchen sink,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
 mcwfurnitures,mcwfurnitures:*crimson_kitchen_sink,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
 mcwfurnitures,mcwfurnitures:*warped_kitchen_sink,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
@@ -515,7 +515,7 @@ createframed,create:verdant_postbox,,block,1,"Not offered: a Dye Depot colour of
 createframed,create:verdant_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
 createframed,create:verdant_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
 createframed,create:verdant_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
-interiors,interiors:*,Create: Interiors,block,1,"Wool and a Create seat at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,"Chairs that work as Create seats on contraptions and trains: a verb Handcrafted's chairs lack; Coverage (#1403): chairs in 16 colours, not per wood; cushions merged into Handcrafted's for every colour"
+interiors,interiors:*,Create: Interiors,block,1,"At the carpentry bench, bind wool to a wooden seat or fit wood to a Create seat, Construction 5. Dye a finished chair to change its colour and keep its height.",exile:carpentry_bench,construction,5,keep,none,,"Chairs that work as Create seats on contraptions and trains: a verb Handcrafted's chairs lack; Coverage (#1403): chairs in 16 colours, not per wood; cushions merged into Handcrafted's for every colour"
 interiors,interiors:kelp_*,,block,1,Dried kelp and a Create seat,exile:carpentry_bench,construction,5,keep,none,,
 interiors,interiors:*_cushion,,item,0,Wool at the loom (an upholstery part),exile:loom,tailoring,1,keep,none,,
 interiors,interiors:seatwood_planks,,block,1,Crafting part,exile:carpentry_bench,construction,5,keep,none,,
@@ -2156,13 +2156,13 @@ mcwholidays,mcwholidays:purple_garland_wall_deco_2,Purple Garland Wall Deco 2,bl
 mcwholidays,mcwholidays:purple_ornament,Purple Ornament,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:purple_ornament_wall_deco_1,Purple Ornament Wall Deco 1,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:purple_ornament_wall_deco_2,Purple Ornament Wall Deco 2,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
-exile_legends,exile_legends:chronicle,The Chronicle,item,0,"A book and quill, leather and copper",,,,keep,none,,"The town's history book: deaths, raids, relief and storied items, read in hand (#175) (#682)"
-exile_legends,exile_legends:carving_chisel,Carving Chisel,item,1,Iron and a stick,,,,keep,none,,Carves a name into a memorial stone or plaque (#682)
+exile_legends,exile_legends:chronicle,The Chronicle,item,0,"Bind a book and quill with a hide and a copper ingot",,,,keep,none,,"The town's history book: deaths, raids, relief and storied items, read in hand (#175) (#682)"
+exile_legends,exile_legends:carving_chisel,Carving Chisel,item,1,"An iron rod over a wooden rod on the stump",,,,keep,none,,Carves a name into a memorial stone or plaque (#682)
 exile_legends,exile_legends:memorial_stone,Memorial Stone,block,0,Stone bricks,,,,keep,none,,A carved memorial; its text shows on use (renderer #175) (#682)
 exile_legends,exile_legends:memorial_plaque,Memorial Plaque,block,0,Smooth stone slabs,,,,keep,none,,The wall memorial (#682)
 exile_legends,exile_legends:display_case,Display Case,block,0,Glass panes and planks,,,,keep,none,,Shows a storied item; scores as a trophy in rooms (museum) (#682)
 exile_legends,exile_legends:census_board,Census Board,block,0,"Planks, a book and an ink sac",,,,keep,none,,The town's roll of its people (Legends folk) (#682)
-exile_legends,exile_legends:notice_board,Notice Board,block,0,"Planks, paper and sticks",,,,keep,none,,The reeve's asks and relief; goods are delivered on it (#682)
+exile_legends,exile_legends:notice_board,Notice Board,block,0,"Three planks over three sheets of parchment or paper and two sticks",,,,keep,none,,The reeve's asks and relief; goods are delivered on it (#682)
 exile_legends,exile_legends:coffin,Coffin,block,0,Planks,,,,keep,none,,Burial: the dead rest and their shade stays quiet (#682)
 exile_legends,exile_legends:headstone,Headstone,block,0,Stone bricks and cobblestone,,,,keep,none,,Marks a grave (GRAVE and TOMB rooms) (#682)
 exile_legends,exile_legends:rat_trap,Rat Trap,block,1,"Iron nuggets, string and wooden slabs",,,,keep,none,,Catches vermin at the stores (#177; the recipe is a placeholder) (#682)

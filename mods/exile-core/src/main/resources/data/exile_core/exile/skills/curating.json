@@ -28,7 +28,7 @@
     },
     {
       "level": 70,
-      "text": "Open Day: townsfolk visit your home to see the collection, and leave a coin"
+      "text": "Open Day: townsfolk visit your home to see the collection, and leave a gem bead"
     },
     {
       "level": 99,
@@ -45,16 +45,16 @@
           "name": "Label",
           "text": "write a card for a display, and visitors read where the piece came from",
           "level": 5,
-          "needs": "paper and a display",
-          "how": "Alt + Use · Label the piece with its origin."
+          "needs": "paper and a framed piece",
+          "how": "Alt + Use · Write the origin on a card. For an unknown find, name the paper with its origin first."
         },
         {
           "id": "dust",
           "name": "Dust",
-          "text": "wipe a display clean and its piece shows its true colours again",
+          "text": "clean an exhibit and spot duplicate subjects among nearby frames",
           "level": 10,
           "needs": "a cloth or brush",
-          "how": "Alt + Use · Dust the display."
+          "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks."
         },
         {
           "id": "pinned",
@@ -62,15 +62,15 @@
           "text": "a bug or butterfly set in a frame keeps forever",
           "level": 15,
           "needs": "a frame",
-          "how": "Set a bug or butterfly in a frame; it keeps forever."
+          "how": "Frame an insect to pin it. Crouch and use the frame with an empty hand to release your pin."
         },
         {
           "id": "diorama",
           "name": "Diorama",
-          "text": "a terrarium dressed with its critter's own blocks shows it moving and calling in its habitat",
+          "text": "recreate a critter’s habitat so its species counts in your home collection",
           "level": 25,
-          "needs": "a terrarium and its critter's blocks",
-          "how": "Dress a terrarium with the critter's own blocks to see it move and call."
+          "needs": "a framed critter jar and matching terrain",
+          "how": "Crouch and use the block from the catch site on a framed critter jar. Use leaves or flowers for a bottled butterfly. The resident moves and calls in its habitat."
         },
         {
           "id": "loan",
@@ -78,7 +78,7 @@
           "text": "lend a piece to a friend's collection and it counts for you both",
           "level": 40,
           "needs": "a piece in your collection",
-          "how": "Lend a piece to a friend's collection; it counts for you both."
+          "how": "Crouch and use the piece on a party member to lend it. They can do the same to return it."
         },
         {
           "id": "provenance",
@@ -86,7 +86,7 @@
           "text": "a piece remembers who found it, where and when",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: a piece remembers who found it, where and when."
+          "how": "Check the tooltip on your catches and specimens for the finder, location and day. Crouch when picking up ordinary goods to keep them separate as signed finds."
         },
         {
           "id": "museum",
@@ -94,7 +94,7 @@
           "text": "a room full of displays counts as a museum, a room type the judge names",
           "level": 90,
           "needs": "displays in a room",
-          "how": "Fill a room with displays and it counts as a museum."
+          "how": "Frame exhibits in one room. To register an existing display, crouch and use its frame with an empty hand."
         }
       ]
     }

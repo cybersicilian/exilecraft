@@ -723,7 +723,7 @@
       "required": false,
       "icon": "minecraft:white_wool",
       "title": "Without a Sound",
-      "description": "Crouch and use paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+      "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
       "criteria": [
         {
           "kind": "hint",
@@ -731,6 +731,10 @@
           "match": "quiet",
           "say": "Keep the marked shrieker silent"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_cinderite": {
@@ -991,7 +995,7 @@
       "icon": "minecraft:glass",
       "title": "Without a Sound",
       "frame": "task",
-      "description": "Crouch and use paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+      "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
       "criteria": [
         {
           "kind": "advancement",
@@ -999,7 +1003,11 @@
           "say": "Without a Sound"
         }
       ],
-      "parent": "route_echo"
+      "parent": "route_echo",
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
+      ]
     },
     "route_eldritch": {
       "pillar": "magic",

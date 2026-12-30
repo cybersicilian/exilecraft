@@ -1,0 +1,19 @@
+{
+  "windows": {"tabs": ["work", "process_heat", "tools", "input", "output", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "hosts": ["block/tconstruct:tinkers_anvil", "block/tconstruct:scorched_anvil"],
+  "signatures": [],
+  "material": "iron",
+  "face": "combined",
+  "clock": "reading",
+  "period": 2000,
+  "speed": 3,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "anvil", "box": [42, 68, 80, 35]},
+    {"art": "rod", "box": [20, 45, 81, 18], "motion": "strike", "angle": -26, "hinge": [28, 54]},
+    {"art": "platen", "box": [68, 43, 49, 30], "motion": "strike", "angle": -26, "hinge": [28, 54]},
+    {"art": "bolt", "box": [22, 48, 12, 12]},
+    {"art": "spark", "box": [88, 61, 14, 14], "motion": "impact"}
+  ]
+}

@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -76,6 +77,8 @@ public final class TailoringPerks {
         NeoForge.EVENT_BUS.addListener(TailoringPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(TailoringPerks::onStacked);
         NeoForge.EVENT_BUS.addListener(TailoringPerks::onDamaged);
+        NeoForge.EVENT_BUS.addListener(TextileWork::protect);
+        ServerPerkTicks.add(e -> TextileWork.stride((ServerPlayer)e.getEntity()));
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener(TailoringPerks::onTooltip);
         }
@@ -96,7 +99,7 @@ public final class TailoringPerks {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(SADDLER_KEY);
     }
 
-    /** Returns the Hidebound beast trait bound into {@code stack} ("swift", "feather", "ember", "shadow", or empty). */
+    /** Returns the Hidebound beast trait bound into {@code stack} ("swift", "hide", "ember", or empty). */
     public static String hideboundTrait(ItemStack stack) {
         if (stack.isEmpty()) return "";
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(HIDEBOUND_KEY);
@@ -107,8 +110,14 @@ public final class TailoringPerks {
         return NicheActs.real(p) && ExileSkills.has(p, TAPESTRY) ? 1 : 0;
     }
 
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> TENT_BLOCKS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                net.minecraft.resources.ResourceLocation.parse("camping:tents"));
+
     /** Tents ({@link #TENTS}): true when {@code pos} stands beneath a pitched wool/carpet tent canopy (2-4 blocks up). */
     public static boolean isUnderTent(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (!level.hasChunksAt(pos.offset(-1,0,-1),pos.offset(1,4,1))) return false;
+        if (level.getBlockState(pos).is(TENT_BLOCKS) || level.getBlockState(pos.below()).is(TENT_BLOCKS)) return true;
         int wool = 0;
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
@@ -152,12 +161,29 @@ public final class TailoringPerks {
         return null;
     }
 
+    /** Follow the facing along one run of cloth. State, permissions and locks belong to each square. */
+    private static boolean cover(ServerPlayer player, BlockPos start, BlockState first, Block target) {
+        int limit = first.is(BlockTags.WOOL) || first.is(BlockTags.WOOL_CARPETS) ? 4 : 1;
+        var level = player.serverLevel();
+        var along = player.getDirection();
+        for (int i = 0; i < limit; i++) {
+            var at = start.relative(along, i);
+            if (!PerkAction.allowed(player, at) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level, at, player))
+                return i > 0;
+            var state = level.getBlockState(at);
+            if (!state.is(first.getBlock()) || state.hasBlockEntity() ||
+                    !level.setBlock(at, target.withPropertiesOf(state), Block.UPDATE_ALL)) return i > 0;
+        }
+        return true;
+    }
+
     /** Upholstery (cloth on dyeable block) and Tanning Pits (raw hide + bark in water cauldron). */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         ItemStack held = p.getMainHandItem();
         BlockPos pos = e.getPos();
+        if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(),pos,p)) return;
         BlockState state = p.level().getBlockState(pos);
 
         // 1. Upholstery: sneak-use wool or carpet on a dyeable block to restyle it in place
@@ -165,10 +191,9 @@ public final class TailoringPerks {
             DyeColor colour = woolColour(held);
             if (colour != null) {
                 Optional<Block> restyled = DyePerks.recoloured(state.getBlock(), colour);
-                if (restyled.isPresent()) {
+                if (restyled.isPresent() && cover(p, pos, state, restyled.get())) {
                     e.setCanceled(true);
                     e.setCancellationResult(InteractionResult.SUCCESS);
-                    p.level().setBlock(pos, restyled.get().withPropertiesOf(state), Block.UPDATE_ALL);
                     if (!p.getAbilities().instabuild) held.shrink(1);
                     ExileXp.awardFirst(p, Skill.TAILORING, 4.0, "upholstery:" + BuiltInRegistries.BLOCK.getKey(restyled.get()));
                     p.level().playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);
@@ -190,26 +215,40 @@ public final class TailoringPerks {
                 ExileXp.awardFirst(p, Skill.TAILORING, 4.0, "patterns:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
                 return;
             }
-            if (held.is(Items.LEATHER) && held.getCount() >= 3 && p.getOffhandItem().is(Items.IRON_INGOT)
-                    && ExileSkills.has(p, SADDLER)) {
+            if (held.is(Items.LEATHER) && ExileSkills.has(p,SADDLER)) {
+                var fastener=p.getOffhandItem();
+                ItemStack gear;
+                int hides;
+                if (fastener.is(Items.IRON_INGOT)) {
+                    hides=3;
+                    gear=new ItemStack(Items.SADDLE);
+                } else if(fastener.is(Items.CHEST)) {
+                    hides=2;
+                    gear=PerkAction.named(Items.CHEST,"Pack Saddlebags");
+                } else if(fastener.is(Items.LEAD)) {
+                    hides=7;
+                    gear=PerkAction.named(Items.LEATHER_HORSE_ARMOR,"Riding Harness");
+                } else return;
+                if (held.getCount()<hides) return;
+                CustomData.update(DataComponents.CUSTOM_DATA,gear,t -> t.putBoolean(SADDLER_KEY,true));
+                if (!p.getAbilities().instabuild) {
+                    held.shrink(hides);
+                    fastener.shrink(1);
+                }
+                p.getInventory().placeItemBackInInventory(gear);
+                p.level().playSound(null,pos,SoundEvents.HORSE_SADDLE,SoundSource.BLOCKS,.8f,1);
+                Cue.done(p.serverLevel(),pos);
+                ExileXp.awardFirst(p,Skill.TAILORING,5,"saddler:"+PerkAction.name(gear));
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
-                if (!p.getAbilities().instabuild) {
-                    held.shrink(3);
-                    p.getOffhandItem().shrink(1);
-                }
-                ItemStack saddle = new ItemStack(Items.SADDLE);
-                CustomData.update(DataComponents.CUSTOM_DATA, saddle, tag -> tag.putBoolean(SADDLER_KEY, true));
-                if (!p.getInventory().add(saddle)) p.drop(saddle, false);
-                p.level().playSound(null, pos, SoundEvents.HORSE_SADDLE, SoundSource.BLOCKS, 0.8F, 1.0F);
-                Cue.done(p.serverLevel(), pos);
-                ExileXp.awardFirst(p, Skill.TAILORING, 5.0, "saddler:loom");
                 return;
             }
         }
 
         // 3. Tanning Pits: soak raw hide in a water cauldron with bark in off-hand -> Graded Leather
         if (ForagePerks.isRawHide(held) && ForagePerks.isTanBark(p.getOffhandItem()) && ExileSkills.has(p, TANNING_PITS)) {
+            var graded = TextileWork.tan(held,ExileSkills.level(p,Skill.TAILORING));
+            var source = BuiltInRegistries.ITEM.getKey(held.getItem());
             boolean water = false;
             if (state.is(Blocks.WATER_CAULDRON)) {
                 water = true;
@@ -226,16 +265,15 @@ public final class TailoringPerks {
                     held.shrink(1);
                     p.getOffhandItem().shrink(1);
                 }
-                ItemStack graded = makeGradedLeather(2);
                 if (!p.getInventory().add(graded)) p.drop(graded, false);
-                ExileXp.awardFirst(p, Skill.TAILORING, 5.0, "tanning_pit:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+                ExileXp.awardFirst(p, Skill.TAILORING, 5.0, "tanning_pit:" + source);
                 Cue.burst(p.serverLevel(), pos.getCenter().add(0, 0.5, 0), SoundEvents.GENERIC_SPLASH,
                         0.6F, 1.1F, ParticleTypes.SPLASH, 8);
             }
         }
     }
 
-    /** Inventory handwork for Resonant Weave (brew onto armour), Tooling (shears/knife), and Hidebound (beast drop onto tooled leather). */
+    /** Slot operations consume the carried material only after the target accepts it. */
     private static void onStacked(ItemStackedOnOtherEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
@@ -243,31 +281,14 @@ public final class TailoringPerks {
         ItemStack carried = e.getCarriedItem();
         if (target.isEmpty() || carried.isEmpty()) return;
 
-        // 1. Resonant Weave: brew vial onto armour -> weaves the brew into the garment
-        if (carried.getItem() instanceof BrewItem && target.getItem() instanceof ArmorItem
-                && target.getCount() == 1 && ExileSkills.has(p, RESONANT_WEAVE)) {
-            AlchemyComponents.Brew brew = BrewItem.brew(carried);
-            if (brew == null) return;
-            e.setCanceled(true);
-            if (target.has(AlchemyRegistry.BREW.get())) {
-                Cue.no(p, Why.DONE);
-                return;
-            }
-            target.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
-            e.getSlot().setChanged();
-            ExileXp.awardFirst(p, Skill.TAILORING, 6.0, "resonant_weave:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
-            p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.25F);
-            return;
-        }
+        if (ResonantWeave.stack(p,e,target,carried)) return;
 
-        // 2. Hidebound: beast trophy/drop onto tooled leather armour -> binds beast trait
         if (isTooled(target) && target.getCount() == 1 && hideboundTrait(target).isEmpty()
                 && ExileSkills.has(p, HIDEBOUND)) {
-            String trait = beastTraitOf(carried);
-            if (!trait.isEmpty()) {
+            if (carried.is(Items.LEATHER) && tanGrade(carried)>0 && target.getItem() instanceof ArmorItem
+                    && TextileWork.bind(p,target,carried)) {
+                String trait = hideboundTrait(target);
                 e.setCanceled(true);
-                CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putString(HIDEBOUND_KEY, trait));
                 if (!p.getAbilities().instabuild) carried.shrink(1);
                 e.getSlot().setChanged();
                 ExileXp.awardFirst(p, Skill.TAILORING, 5.0, "hidebound:" + trait);
@@ -286,6 +307,7 @@ public final class TailoringPerks {
                 return;
             }
             CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(TOOLED_KEY, true));
+            if (target.getItem() instanceof ArmorItem && ExileSkills.has(p,HIDEBOUND)) TextileWork.bind(p,target,target);
             if (carried.isDamageableItem() && !p.getAbilities().instabuild) {
                 carried.setDamageValue(carried.getDamageValue() + 1);
                 if (carried.getDamageValue() >= carried.getMaxDamage()) carried.shrink(1);
@@ -296,13 +318,7 @@ public final class TailoringPerks {
         }
     }
 
-    static String beastTraitOf(ItemStack drop) {
-        if (drop.is(Items.RABBIT_HIDE) || drop.is(Items.RABBIT_FOOT)) return "swift";
-        if (drop.is(Items.FEATHER)) return "feather";
-        if (drop.is(Items.BLAZE_POWDER) || drop.is(Items.MAGMA_CREAM)) return "ember";
-        if (drop.is(Items.INK_SAC) || drop.is(Items.PHANTOM_MEMBRANE)) return "shadow";
-        return "";
-    }
+    static String beastTraitOf(ItemStack drop) { return TextileWork.trait(drop); }
 
     /** Resonant Weave triggers woven brew on combat hit (10s cooldown); Tooling cushions leather armour wear. */
     private static void onDamaged(LivingDamageEvent.Post e) {
@@ -313,13 +329,11 @@ public final class TailoringPerks {
             if (isTooled(piece) && piece.isDamaged() && p.getRandom().nextFloat() < 0.25F) {
                 piece.setDamageValue(Math.max(0, piece.getDamageValue() - 1));
             }
-            AlchemyComponents.Brew woven = piece.get(AlchemyRegistry.BREW.get());
-            if (woven != null && NicheActs.rationed(p, "resonant_weave_" + slot.getName(), 200)) {
-                AlchemyEffects.apply(p, woven, true);
-                p.serverLevel().sendParticles(ParticleTypes.ENCHANT, p.getX(), p.getY() + 1.0, p.getZ(),
-                        6, 0.3, 0.4, 0.3, 0.02);
-            }
+            ResonantWeave.trigger(p,piece,slot.getName());
         }
+        var worn=p.getData(com.cybersicilian.exile_core.vanity.Vanity.ITEMS.get());
+        for(var slot:com.cybersicilian.exile_core.vanity.VanityItems.Place.values())
+            ResonantWeave.trigger(p,worn.get(slot),slot.name());
     }
 
     private static void onTooltip(ItemTooltipEvent e) {
@@ -327,6 +341,12 @@ public final class TailoringPerks {
         if (isTooled(stack)) {
             e.getToolTip().add(Component.translatable("exile_core.tailoring.tooled").withStyle(ChatFormatting.GOLD));
         }
+        if (PerkAction.marked(stack,"weave")) e.getToolTip().add(Component.literal("Resonium · "+PerkAction.read(stack,"weave")));
+        var cut=PerkAction.read(stack,"fitted");
+        if (!cut.isBlank() && cut.length()<36)
+            e.getToolTip().add(Component.literal("Cut for "+cut).withStyle(ChatFormatting.YELLOW));
+        if (PerkAction.marked(stack,"fleshed")) e.getToolTip().add(Component.literal("Fleshed Hide"));
+        if (!hideboundTrait(stack).isEmpty()) e.getToolTip().add(Component.literal("Hidebound · "+hideboundTrait(stack)));
         int grade = tanGrade(stack);
         if (grade > 0) {
             e.getToolTip().add(Component.translatable("exile_core.tailoring.tan_grade", grade).withStyle(ChatFormatting.YELLOW));

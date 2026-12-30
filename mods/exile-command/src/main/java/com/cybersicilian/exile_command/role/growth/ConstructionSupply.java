@@ -68,6 +68,35 @@ public final class ConstructionSupply {
         return n;
     }
 
+    /**
+     * A finished recipe can produce several doors or torches at once. The crew has already paid the inputs.
+     * Store the whole batch together, including the last recipe's spares. Player and board offers stay exact.
+     */
+    public static boolean finish(ServerLevel level, UUID town, BlockPos hall, BuildCrafts.Batch batch) {
+        if (!batch.fitting() || batch.gave() < 1 || !level.getServer().isSameThread() || !level.isLoaded(hall)) return false;
+        var book = TownBuilds.get(level);
+        var t = book.existing(town).orElse(null);
+        if (t == null || TownGrowth.funded(level, town, hall).getOrDefault(batch.item(), 0) < 1) return false;
+        int n = batch.gave();
+        if (t.supply.accept(batch.item(), n, n, true) != n) return false;
+        t.supply.accept(batch.item(), n, n, false);
+        book.setDirty();
+        return true;
+    }
+
+    /** A player's confirmed delivery must still fit in full. Same construction stock as public board receipts. */
+    static boolean receiveExact(ServerLevel level, UUID town, BlockPos hall, Item item, int amount) {
+        if (amount < 1 || !level.getServer().isSameThread() || !level.isLoaded(hall)) return false;
+        TownBuilds book = TownBuilds.get(level);
+        var t = book.existing(town).orElse(null);
+        if (t == null) return false;
+        int owed = TownGrowth.funded(level, town, hall).getOrDefault(item, 0);
+        if (t.supply.accept(item, amount, owed, true) != amount) return false;
+        t.supply.accept(item, amount, owed, false);
+        book.setDirty();
+        return true;
+    }
+
     /** Hold the one piece during setBlock callbacks. An unsuccessful placement returns it in place. */
     boolean spend(Item item, BooleanSupplier place) {
         if (count(item) <= 0) return false;

@@ -84,8 +84,10 @@ def check(pack):
             require(sum(pane in opts for opts in cells) == 2, f"{rid} glazing with {pane}")
 
     saw = pack.raw[CORE + "joinery/pegs"]
-    require(saw["type"] == "create:cutting" and saw["ingredients"] == [{"item": STICK}]
+    require(saw["type"] == "create:cutting" and saw["ingredients"] == [{"tag": "c:rods/wooden"}]
             and saw["results"] == [{"id": PEG, "count": 4}], "saw shortcut")
+    sticks = pack.cell(saw["ingredients"][0])
+    require({STICK, "aether:skyroot_stick", "immersiveengineering:stick_treated"} <= sticks, "saw stock")
     jig = pack.raw[CORE + "joinery/frames"]
     require(jig["type"] == "create:mechanical_crafting" and jig["result"] == {"id": FRAME, "count": 2},
             "frame batch")

@@ -10,7 +10,7 @@
   "exile_core.ledger.diary.hints": "Hints",
   "exile_core.ledger.diary.at": "%1$s · %2$s, %3$s, %4$s",
   "exile_core.ledger.diary.seen": "Last seen · %s",
-  "exile_core.ledger.diary.paid": "Finished ×%1$s · %2$s copper",
+  "exile_core.ledger.diary.paid": "Finished ×%1$s · %2$s garnet beads",
   "exile_core.ledger.diary.progress": "%1$s of %2$s",
   "exile_core.ledger.diary.days": "%s days left",
   "exile_core.ledger.diary.today_due": "Due today",

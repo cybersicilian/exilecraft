@@ -62,8 +62,8 @@ public final class VampirePerks {
     static final float WARD_COST = 4F;
     static final long DAY = 24000L;
     static final double GAZE = 8, GAZE_DOT = 0.985, TIDE = 3;
-    static final int STARE = 30, BLEED = 100, SEEN = 200;
-    private static final String FED_BY = "exile_fed_by", STRUCK = "exile_vampire_struck";
+    static final int STARE = 30, BLEED = 100;
+    private static final String FED_BY = "exile_fed_by";
     private static final ResourceLocation BLEEDING = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "bleeding");
 
     private VampirePerks() {}
@@ -111,7 +111,6 @@ public final class VampirePerks {
         }
         if (p.tickCount % 20 != 0) return;
         if (Vampire.shrouded(p) && Vampire.underSun(p)) {
-            if (p.isOnFire()) p.clearFire();
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 40, 0, true, false));
         }
         if (ExileSkills.has(p, BLOOD_SENSE)) senseBlood(p);
@@ -146,7 +145,7 @@ public final class VampirePerks {
     /** Hemorrhage, and the blow that shows a Lord of Night. */
     private static void onHit(LivingDamageEvent.Post e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p || !vampire(p)) return;
-        p.getPersistentData().putLong(STRUCK, p.level().getGameTime());
+        if (e.getNewDamage() > 0) VampireSight.struck(p);
         LivingEntity foe = e.getEntity();
         var data = foe.getPersistentData();
         if (!data.hasUUID(FED_BY) || !data.getUUID(FED_BY).equals(p.getUUID()) || !ExileSkills.has(p, HEMORRHAGE)) return;
@@ -155,23 +154,25 @@ public final class VampirePerks {
                 .orElseGet(() -> new MobEffectInstance(MobEffects.WITHER, BLEED, 0)), p);
     }
 
-    /** Lord of Night: a fresh mark at night doesn't take, unless the vampire has struck lately. */
     private static void onTarget(LivingChangeTargetEvent e) {
-        if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || e.getEntity().getType().is(Tags.EntityTypes.BOSSES)
-                || !LocalSky.isNightAt(p.level(), p.blockPosition()) || !vampire(p) || !ExileSkills.has(p, LORD_OF_NIGHT)) return;
-        var data = p.getPersistentData();
-        if (data.contains(STRUCK) && p.level().getGameTime() - data.getLong(STRUCK) < SEEN) return;
-        e.setCanceled(true);
+        if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && VampireSight.unseen(e.getEntity(), p))
+            e.setNewAboutToBeSetTarget(null);
     }
 
     /** Enthrall, Blood Bond, and Master of the House, after a feed. */
     private static void thrall(ServerPlayer p, LivingEntity target) {
         if (!(target instanceof Mob m) || !m.isAlive() || m.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)) return;
-        long now = p.level().getGameTime(), dawn = now + DAY - Math.floorMod(p.level().getDayTime(), DAY);
+        long wait = LocalSky.ticksToMorningAt(p.serverLevel(), p.blockPosition());
+        long dawn = p.level().getGameTime() + wait;
+        long solar = p.level().getDayTime() + wait;
         if (Servants.servantOf(m, p)) {
-            if (Servants.THRALL.equals(Servants.kind(m)) && ExileSkills.has(p, BLOOD_BOND)) Servants.extend(m, dawn + DAY);
+            if (Servants.THRALL.equals(Servants.kind(m)) && ExileSkills.has(p, BLOOD_BOND)) {
+                Servants.extend(m, dawn + DAY);
+                Servants.dawn(m, solar + DAY);
+            }
             postAtHome(p, m);
         } else if (!Servants.isServant(m) && ExileSkills.has(p, ENTHRALL) && Servants.bind(m, p, Servants.THRALL, dawn)) {
+            Servants.dawn(m, solar);
             p.serverLevel().sendParticles(ParticleTypes.HEART, m.getX(), m.getY(1.1), m.getZ(), 3, 0.3, 0.2, 0.3, 0);
             postAtHome(p, m);
         }
@@ -185,7 +186,7 @@ public final class VampirePerks {
                 || (bed.isPresent() && m.blockPosition().closerThan(bed.get(), HOME_GUARD_REACH));
         if (!atHome) return false;
         BlockPos post = m.blockPosition().immutable();
-        if (!Servants.guard(m, p, post)) return false;
+        if (!Servants.watch(m, post)) return false;
         p.serverLevel().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, m.getX(), m.getY(1.0), m.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
         return true;
     }

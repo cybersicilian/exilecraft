@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "sickness": "lung_sickness",
+      "trigger": "near",
+      "blocks": "#c:garbage",
+      "radius": 3,
+      "amount": 0.0015,
+      "protected_by": "#exile_core:respirators",
+      "protection": 0.9
+    }
+  ]
+}

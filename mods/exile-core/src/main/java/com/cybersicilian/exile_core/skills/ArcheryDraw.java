@@ -54,11 +54,13 @@ public final class ArcheryDraw {
             var look = p.getLookAngle();
             for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(DEADEYE_REACH),
                     m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES)
+                            && m.distanceToSqr(p) <= DEADEYE_REACH * DEADEYE_REACH && p.hasLineOfSight(m)
                             && m.position().subtract(p.position()).normalize().dot(look) > AHEAD)) {
                 m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CRAWL, 3, false, false), p);
             }
         }
-        if (elapsed > 0 && ExileSkills.has(p, BARRAGE) && RangedGear.canRepeat(held, p)) {
+        if (elapsed > 0 && ExileSkills.has(p, BARRAGE) && PerkAction.state(p).getBoolean("repeatBow")
+                && RangedGear.canRepeat(held, p)) {
             held.getItem().releaseUsing(held, p.level(), p, e.getDuration());
         }
     }

@@ -10,7 +10,7 @@
       "item": "minecraft:flint"
     },
     {
-      "item": "minecraft:brick"
+      "item": "tconstruct:seared_brick"
     }
   ],
   "result": {

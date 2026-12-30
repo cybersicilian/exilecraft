@@ -45,8 +45,8 @@
           "name": "Invitation",
           "text": "knock and a townsperson asks you in; once asked, their door opens to you at night",
           "level": 5,
-          "needs": "a resident",
-          "how": "Alt + Use · Ask for an invitation after dark."
+          "needs": "a resident’s door",
+          "how": "Alt + Use · Knock when the owner is home to be invited in at night."
         },
         {
           "id": "lull",
@@ -107,8 +107,8 @@
           "name": "Taste",
           "text": "a drop of blood tells you what a creature last ate and where it has been",
           "level": 5,
-          "needs": "a wounded animal",
-          "how": "Alt + Use · Taste its blood to learn its last meal and range."
+          "needs": "a wounded creature",
+          "how": "Alt + Use · Taste its blood to learn its last meal and recent whereabouts."
         },
         {
           "id": "clot",

@@ -272,6 +272,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
             if (ferry != null && !isTrading()) Ferry.steer(this, ferry);
             if (tickCount % 5 == 0 && !isTrading()) Ferry.tend(server, this);
         }
+        if (travelerId != null && CaravanWork.detour(this)) return;
         if (isPassenger()) return; // afloat: what follows is for walking
         if (actor != null && !walking) return; // someone cast stays where they were put
         // Stuck on a fence or a cliff: when no one stands close enough to see, step a little way down the road.

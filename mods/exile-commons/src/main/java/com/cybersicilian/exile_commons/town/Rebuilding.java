@@ -39,6 +39,8 @@ public final class Rebuilding {
     public final Deque<Long> plots = new ArrayDeque<>();
     /** Finished jobs awaiting their blocks. */
     public final List<Job> pending = new ArrayList<>();
+    /** Supplied from charter membership at dawn, never persisted across membership changes. */
+    public boolean freeRepair;
     private Kind current;
     private long site;
     private int daysLeft;
@@ -56,7 +58,7 @@ public final class Rebuilding {
         if (current == null) {
             Optional<Kind> kind = next();
             if (kind.isEmpty()) return false;
-            Map<String, Double> cost = COST.get(kind.get());
+            Map<String, Double> cost = freeRepair && kind.get()==Kind.REPAIR ? Map.of() : COST.get(kind.get());
             for (var e : cost.entrySet()) {
                 if (town.market.stock(e.getKey()) < e.getValue()) return false;
             }

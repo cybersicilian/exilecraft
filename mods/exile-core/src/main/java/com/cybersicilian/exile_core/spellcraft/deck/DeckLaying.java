@@ -1,12 +1,14 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.Casting;
+import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
-import java.util.ArrayList;
+import java.util.Optional;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -64,8 +66,9 @@ public final class DeckLaying {
         } else {
             int act = player instanceof net.minecraft.server.level.ServerPlayer sp
                     ? com.cybersicilian.exile_core.progress.Acts.of(sp) : Integer.MAX_VALUE;
-            if (!takes(vessel, stats, DeckRuntime.card(other).orElseThrow(), act)) {
-                no(player, Why.FULL);   // the vessel won't take this card
+            var refusal = refusal(cards, stats, DeckRuntime.card(other).orElseThrow(), act);
+            if (refusal.isPresent()) {
+                no(player, refusal.get());
                 return true;
             }
             cards.add(other.split(1));
@@ -77,14 +80,23 @@ public final class DeckLaying {
 
     /** Whether {@code vessel} takes {@code card} at the end of its deck ({@link Vessel#accepts}: capacity and school). */
     static boolean takes(ItemStack vessel, Vessel.Stats stats, Card card, int act) {
-        List<Card> laid = new ArrayList<>();
-        DeckRuntime.cards(vessel).forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
-        return Vessel.accepts(stats, laid, card, act, false).isEmpty();
+        return refusal(DeckRuntime.cards(vessel), stats, card, act).isEmpty();
+    }
+
+    /** Both editing gestures give the same cue and leave a refused card in hand. */
+    static Optional<Why> refusal(List<ItemStack> stacks, Vessel.Stats stats, Card card, int act) {
+        var laid = stacks.stream().map(DeckRuntime::card).flatMap(Optional::stream).toList();
+        return Vessel.accepts(stats, laid, card, act, false).map(reason -> switch (reason) {
+            case FULL -> Why.FULL;
+            case NOT_YET -> Why.UNSKILLED;
+            case WRONG_SCHOOL -> Why.WRONG_TOOL;
+        });
     }
 
     /** Lays {@code cards} on {@code vessel} in place of its deck and starts the deck from the top. */
     static void relay(ItemStack vessel, List<ItemStack> cards) {
         DeckRuntime.store(vessel, cards);
+        CastHandling.clear(vessel);
         vessel.set(DeckItems.STATE.get(), DeckItems.State.TOP);
     }
 
@@ -92,14 +104,43 @@ public final class DeckLaying {
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, why);
     }
 
-    /** The vessel's tooltip lines: slots used of its capacity, then its cards, the next one to play marked. */
+    /** Stored charges belong to the scroll. Knowing a spell exempts its holder without changing that count. */
+    public static Component cardName(ItemStack stack) {
+        Component name = stack.getHoverName();
+        return charges(stack).<Component>map(line -> name.copy().append(" · ").append(line)).orElse(name);
+    }
+
+    public static Optional<Component> charges(ItemStack stack) {
+        Casting.Charges charges = stack.get(DeckItems.CHARGES.get());
+        if (charges == null) {
+            if (!DeckRuntime.found(stack) || !(DeckRuntime.card(stack).orElse(null) instanceof Card.Payload spell)) {
+                return Optional.empty();
+            }
+            charges = Casting.foundCharges(spell.circle());
+        }
+        return Optional.of(Component.translatable("exile_core.spellcraft.stored_charges", charges.left(), charges.max())
+                .withStyle(charges.spent() ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+    }
+
+    /** Capacity, draw, allowed schools and the next card in this cycle's actual casting order. */
     public static void tooltip(ItemStack vessel, Vessel.Stats stats, List<Component> lines) {
-        List<ItemStack> cards = DeckRuntime.cards(vessel);
+        List<ItemStack> cards = CastHandling.preview(vessel, stats, DeckRuntime.cards(vessel));
         int next = vessel.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP).cursor();
-        lines.add(Component.translatable("item.exile_core.test_wand.slots", cards.size(), stats.crystal().capacity())
+        var crystal = stats.crystal();
+        lines.add(Component.translatable("item.exile_core.test_wand.slots", cards.size(), crystal.capacity())
+                .append(" · ").append(Component.translatable("exile_core.spellcraft.draw", crystal.draw()))
                 .withStyle(ChatFormatting.GRAY));
+        if (!crystal.schools().isEmpty()) {
+            var schools = Component.empty();
+            for (School school : School.values()) {
+                if (!crystal.schools().contains(school)) continue;
+                if (!schools.getSiblings().isEmpty()) schools.append(", ");
+                schools.append(Component.translatable("exile_core.spellcraft.school." + school.id()));
+            }
+            lines.add(schools.withStyle(ChatFormatting.AQUA));
+        }
         for (int i = 0; i < cards.size(); i++) {
-            Component name = cards.get(i).getHoverName();
+            Component name = cardName(cards.get(i));
             lines.add(Component.literal(i == next ? "▶ " : "  ").append(name)
                     .withStyle(i == next ? ChatFormatting.WHITE : ChatFormatting.DARK_GRAY));
         }

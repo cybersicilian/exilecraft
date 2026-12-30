@@ -21,6 +21,8 @@ pub struct Towns {
     pub world: World,
     ids: Vec<String>,
     moods: Vec<f64>,
+    #[serde(default)]
+    physical: BTreeMap<String, Vec<String>>,
 }
 
 fn kind(need: bool) -> Kind {
@@ -85,6 +87,10 @@ fn place(i: usize, t: &snap::Town, old: Option<&Place>) -> Place {
         })
         .collect();
     people.sort_by(|a, b| a.id.cmp(&b.id));
+    // Start measuring only at an actual dawn. A mid-day upgrade or a
+    // newly acquired town cannot stand in for a whole day of production.
+    let mut tally = old.map(|p| p.tally.clone()).unwrap_or_default();
+    tally.production.get_or_insert_default();
     Place {
         town,
         people,
@@ -92,7 +98,7 @@ fn place(i: usize, t: &snap::Town, old: Option<&Place>) -> Place {
         spent: old.map_or(t.spent, |p| p.spent),
         wages: old.map_or(t.wages, |p| p.wages),
         alms: old.map_or(t.alms, |p| p.alms),
-        tally: old.map(|p| p.tally.clone()).unwrap_or_default(),
+        tally,
     }
 }
 
@@ -104,16 +110,31 @@ pub fn step(prior: Option<Towns>, mut s: snap::Snapshot) -> Res<Towns> {
     let ids: Vec<_> = s.towns.iter().map(|t| t.id.clone()).collect();
     let moods = s.towns.iter().map(|t| t.mood).collect();
     let old = prior.as_ref();
+    let mut physical = BTreeMap::new();
+    for town in &mut s.towns {
+        if !town.real_work.is_empty() {
+            town.real_work.sort();
+            town.real_work.dedup();
+            physical.insert(town.id.clone(), town.real_work.clone());
+        }
+    }
     let places = s
         .towns
         .iter()
         .enumerate()
         .map(|(i, t)| {
-            place(
+            let mut p = place(
                 i,
                 t,
                 old.and_then(|o| o.ids.binary_search(&t.id).ok().map(|j| &o.world.places[j])),
-            )
+            );
+            if let Some(o) = old
+                && o.physical.get(&t.id) != physical.get(&t.id)
+                && let Some(receipts) = &mut p.tally.production
+            {
+                receipts.interrupt();
+            }
+            p
         })
         .collect();
     let goods = s
@@ -248,7 +269,7 @@ pub fn step(prior: Option<Towns>, mut s: snap::Snapshot) -> Res<Towns> {
             }
         }
     }
-    Ok(Towns { world, ids, moods })
+    Ok(Towns { world, ids, moods, physical })
 }
 
 impl Towns {
@@ -256,8 +277,12 @@ impl Towns {
         let mut towns = vec![];
         let mut markets = vec![];
         let mut people = vec![];
+        let mut production = vec![];
         for (id, p) in self.ids.iter().zip(&self.world.places) {
             towns.push(json!({"town":id,"treasury":p.town.treasury}));
+            if let Some((day, made)) = p.tally.production.as_ref().and_then(|p| p.latest(self.world.time)) {
+                production.push(json!({"town":id, "day":day, "made":made}));
+            }
             for (g, stock) in &p.town.stock {
                 markets.push(json!({"town":id,"good":g,"stock":stock,"met":p.tally.met.get(g)}));
             }
@@ -265,7 +290,15 @@ impl Towns {
                 people.push(json!({"town":id,"person":q.id,"purse":q.purse,"needs_met":q.needs_met,"wants_met":q.wants_met,"fed":q.fed}));
             }
         }
-        json!([{"checkpoint":seq,"time":self.world.time,"level":self.world.price_level,"towns":towns,"markets":markets,"people":people}])
+        // Observation only. Several cargo lots on the same trip make one moving mark.
+        let trips: std::collections::BTreeSet<_> = self.world.caravans.iter()
+            .filter(|c| c.cargo.is_finite() && c.cargo > 0. && c.left <= self.world.time && self.world.time < c.arrives)
+            .filter_map(|c| Some((self.ids.get(c.from as usize)?, self.ids.get(c.to as usize)?, c.left, c.arrives)))
+            .collect();
+        let crossings: Vec<_> = trips.into_iter().map(|(from, to, left, arrives)| {
+            json!({"from":from,"to":to,"left":left,"arrives":arrives})
+        }).collect();
+        json!([{"checkpoint":seq,"time":self.world.time,"level":self.world.price_level,"towns":towns,"markets":markets,"people":people,"production":production,"crossings":crossings}])
     }
 
     pub fn held(&self, r: &Value) -> Vec<Held> {
@@ -301,3 +334,11 @@ impl Towns {
             .collect()
     }
 }
+
+#[cfg(test)]
+#[path = "production_tests.rs"]
+mod production_tests;
+
+#[cfg(test)]
+#[path = "crossing_tests.rs"]
+mod crossing_tests;

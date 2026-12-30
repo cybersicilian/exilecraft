@@ -35,10 +35,10 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:nova_structures:remnant_traders` Remnant villagers' trades | mechanic | 0 | D&T remnants, from Wake |  | core-hook; Built (no code of its own: Commons' VillagerConversion turns every plain villager a template places into a townsperson who keeps its post and trades in coins; the zombie villagers are mobs with no trades unti… | Obtainable from Act 0; made of pack materials, no vanilla gear. |
+| `mechanic:nova_structures:remnant_traders` Remnant villagers' trades | mechanic | 0 | D&T remnants, from Wake |  | core-hook; Built (no code of its own: Commons' VillagerConversion turns every plain villager a template places into a townsperson who keeps its post and trades in gem beads; the zombie villagers are mobs with no trades … | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mechanic:structure_placed_blocks` Cut blocks and fixed gear placed by str… | mechanic | 0 | all four structure mods |  | core-hook; stations done: StructureRewrites swaps crafting tables, furnaces, blast furnaces and brewing stands in every piece (#1866, docs/structure-rewrites.md); enchanting tables and emerald blocks are kept (vanilla l… | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mechanic:nova_structures:load_functions` D&T tick functions (allay to vex, withe… | mechanic | 1 | #minecraft:load and its tick |  | none; merges with exile-world's load tag; both run | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mechanic:nova_structures:tavern_quest_trader` Tavern quest trader | mechanic | 1 | D&T taverns, from Wake |  | core-hook; verb: sells a structure map for a compass and coins. D&T's add_trade functions write 14 emeralds + a compass for a nova_structures:tavern_quest map; Exile Core's shop/MerchantCoins (#640) turns the emeralds i… | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mechanic:nova_structures:tavern_quest_trader` Tavern quest trader | mechanic | 1 | D&T taverns, from Wake |  | core-hook; verb: sells a structure map for a compass and 14 topaz beads. D&T's add_trade functions write 14 emeralds + a compass for a nova_structures:tavern_quest map; Exile Core's shop/MerchantCoins (#640) turns the e… | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 
 ### loot (61)
 

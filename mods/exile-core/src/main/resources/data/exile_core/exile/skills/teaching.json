@@ -46,7 +46,7 @@
           "text": "watch a friend work and see what they did wrong",
           "level": 5,
           "needs": "a friend at work",
-          "how": "Alt + Use · Check what your friend needs."
+          "how": "Alt + Use · Review a friend's latest failed recipe."
         },
         {
           "id": "chalkboard",
@@ -54,7 +54,7 @@
           "text": "write a lesson on a board and whoever reads it learns it",
           "level": 10,
           "needs": "named paper",
-          "how": "Alt + Use · Pin a lesson to a board."
+          "how": "Alt + Use · Name a skill on paper or use your last skill. Pin the lesson to a board."
         },
         {
           "id": "patience",
@@ -62,7 +62,7 @@
           "text": "a friend who fails near you keeps the ingredients",
           "level": 15,
           "needs": "a friend",
-          "how": "Works by itself: a friend who fails near you keeps the ingredients."
+          "how": "Stand near a party member to save ingredients when a recipe fails. Lift the stockpot lid to retry."
         },
         {
           "id": "pop_quiz",
@@ -70,7 +70,7 @@
           "text": "quiz a friend on a skill, and you each glimpse one of its perk cards",
           "level": 25,
           "needs": "a friend",
-          "how": "Quiz a friend on a skill and you each glimpse one of its perk cards."
+          "how": "Crouch and use paper on a party member. Name it for the skill or use the last skill you trained."
         },
         {
           "id": "hands_on",
@@ -78,15 +78,15 @@
           "text": "guide a friend's hand, and for one action your level sets the result instead of theirs",
           "level": 40,
           "needs": "a friend",
-          "how": "Guide a friend's hand and for one action your level sets the result."
+          "how": "Crouch and touch a party member with an empty hand. Stay close to guide their next craft."
         },
         {
           "id": "field_trip",
           "name": "Field Trip",
           "text": "lead friends to a place tied to a skill, a forge or a reef, and each learns what it's good for",
           "level": 65,
-          "needs": "friends",
-          "how": "Lead friends to a place tied to a skill and each learns what it's good for."
+          "needs": "friends by a forge, reef, field or enchanting table",
+          "how": "Alt + Use · Explain this place to your party."
         },
         {
           "id": "legacy",
@@ -94,7 +94,7 @@
           "text": "when you make a skill Legendary, your apprentice is dealt its capstone as a card",
           "level": 90,
           "needs": "an apprentice",
-          "how": "Make a skill Legendary and your apprentice is dealt its capstone as a card."
+          "how": "Crouch and use a book on a party member to take an apprentice. Make a skill Legendary while they are online to deal its capstone."
         }
       ]
     }

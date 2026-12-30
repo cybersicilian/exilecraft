@@ -31,7 +31,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
@@ -50,9 +49,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Allergies' Clear the Air</b>: each sneeze blows apart the lingering clouds within 5 blocks in front of you.</li>
  *   <li><b>Antivenom's Spit It Out</b>: poisoned, crouch and use an empty hand at nothing and you spit your poison at
  *       the creature you look at within 6 blocks: it takes the rest of your dose.</li>
- *   <li><b>Cursed's Mirror Curse</b>: a harmful effect a creature puts on you goes back on it as well.</li>
+ *   <li><b>Cursed's Mirror Curse</b>: a hostile cast rebounds before it can take hold.</li>
  *   <li><b>Getting Ambushed's I Knew It</b>: once a day, whatever hits you from where you couldn't see glows for
- *       thirty seconds, for everyone.</li>
+ *       thirty seconds, for you and your party.</li>
  * </ul>
  */
 public final class QuirkPerks {
@@ -73,8 +72,19 @@ public final class QuirkPerks {
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onDrink);
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onStrikeBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, QuirkPerks::onHurt);
+        NeoForge.EVENT_BUS.addListener(QuirkPerks::afterAmbush);
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onTarget);
-        NeoForge.EVENT_BUS.addListener(QuirkPerks::onEffect);
+        ServerPerkTicks.add(e -> {
+            var p = (ServerPlayer)e.getEntity();
+            int still = StillnessPerks.stillTicks(p);
+            if (still<MOSS_TICKS || still%20!=0 || !mossed(p)) return;
+            var level = p.serverLevel();
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
+                    net.minecraft.world.level.block.Blocks.MOSS_BLOCK.defaultBlockState()),p.getX(),p.getY(.55),p.getZ(),
+                    still==MOSS_TICKS ? 24 : 3,.26,.52,.26,.005);
+            for (var m : MovePerks.chasers(p))
+                if (!m.getType().is(Tags.EntityTypes.BOSSES)) MovePerks.lose(m);
+        });
     }
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
@@ -99,6 +109,12 @@ public final class QuirkPerks {
         return protectedNow && ExileSkills.has(p,HONEY);
     }
 
+    private static boolean exposed(ServerPlayer p, LivingEntity target, double range) {
+        return target!=p && target.isAlive() && !target.isSpectator() && !target.isInvulnerable()
+                && !target.getType().is(Tags.EntityTypes.BOSSES) && !SentinelPerks.ally(p,target) && !p.isAlliedTo(target)
+                && p.distanceToSqr(target)<=range*range && p.hasLineOfSight(target);
+    }
+
     /** After a sneeze (OddJobs.sneezed). */
     public static void sneezed(ServerPlayer p) {
         Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();
@@ -106,18 +122,28 @@ public final class QuirkPerks {
             for (net.minecraft.world.entity.AreaEffectCloud c : p.level().getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class,
                     p.getBoundingBox().inflate(CLEAR_REACH))) {
                 Vec3 to = c.position().subtract(p.position()).multiply(1, 0, 1);
-                if (to.lengthSqr() < 1e-4 || to.normalize().dot(look) > 0.5) c.discard();
+                if (to.lengthSqr()<=CLEAR_REACH*CLEAR_REACH && p.hasLineOfSight(c)
+                        && (to.lengthSqr()<1e-4 || to.normalize().dot(look)>.5)) c.discard();
             }
         }
         if (has(p, SNOT)) {
             for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(SNOT_REACH), e -> e != p)) {
                 Vec3 to = e.position().subtract(p.position()).multiply(1, 0, 1);
-                if (to.lengthSqr() > 0 && to.normalize().dot(look) > 0.7) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLIND, 0), p);
+                if (to.lengthSqr()>0 && to.normalize().dot(look)>.7 && exposed(p,e,SNOT_REACH)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,BLIND,0),p);
+                    if (e instanceof net.minecraft.world.entity.Mob mob) {
+                        mob.getNavigation().stop();
+                        mob.setTarget(null);
+                        CombatBalance.stagger(mob,BLIND,2,0);
+                    }
+                }
             }
         }
-        if (has(p, DOOM) && today(p, DOOM_DAY)) {
-            for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(DOOM_REACH),
-                    e -> e != p && e.distanceToSqr(p)<=DOOM_REACH*DOOM_REACH)) {
+        if (has(p, DOOM)) {
+            var targets=p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(DOOM_REACH),
+                    e -> exposed(p,e,DOOM_REACH));
+            if (targets.isEmpty() || !today(p,DOOM_DAY)) return;
+            for (LivingEntity e : targets) {
                 Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
                 if (away.lengthSqr() < 1e-4) away=look;
                 away = away.normalize();
@@ -141,13 +167,15 @@ public final class QuirkPerks {
                 || !p.level().getBlockState(e.getPos()).is(BlockTags.FLOWERS) || !has(p, POLLEN)
                 || !NicheActs.rationed(p, "pollen_cloud", POLLEN_EVERY)) return;
         BlockPos at = e.getPos();
+        if (!PerkAction.allowed(p,at)) return;
         AABB cloud = new AABB(at).inflate(POLLEN_REACH);
         if (p.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 30, 1.5, 0.6, 1.5, 0);
         for (LivingEntity w : p.level().getEntitiesOfClass(LivingEntity.class, cloud, LivingEntity::isAlive)) {
+            if (!p.hasLineOfSight(w) && w!=p || SentinelPerks.ally(p,w) || w!=p && p.isAlliedTo(w)) continue;
             if (w instanceof ServerPlayer other) {
                 if (!honeyed(other)) NicheTicks.sneeze(other);
             } else if (!w.getType().is(Tags.EntityTypes.BOSSES)) {
-                w.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BLIND, 2), p);
+                CombatBalance.stagger(w, BLIND, 2, 0);
             }
         }
     }
@@ -162,7 +190,27 @@ public final class QuirkPerks {
             return;
         }
         var seeds = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(ItemTags.VILLAGER_PLANTABLE_SEEDS);
-        seeds.flatMap(tag -> tag.getRandomElement(p.getRandom())).ifPresent(seed -> bird.spawnAtLocation(new ItemStack(seed)));
+        var data = PerkAction.state(p);
+        var known = data.getCompound("birdSeeds");
+        ItemStack picked = ItemStack.EMPTY;
+        int eligible = 0;
+        if (seeds.isPresent()) for (var seed : seeds.get()) {
+            var item = seed.value();
+            var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
+            if (known.contains(key) || data.getCompound("collection").contains(key)
+                    || p.getInventory().contains(new ItemStack(item))
+                    || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_PICKED_UP, item) > 0
+                    || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_CRAFTED, item) > 0
+                    || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_USED, item) > 0) continue;
+            if (p.getRandom().nextInt(++eligible) == 0) picked = new ItemStack(item);
+        }
+        if (picked.isEmpty()) {
+            bird.spawnAtLocation(Items.GOLD_NUGGET);
+            return;
+        }
+        known.putBoolean(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(picked.getItem()).toString(), true);
+        data.put("birdSeeds", known);
+        bird.spawnAtLocation(picked);
     }
 
     /** Sour Blood: called by the vampire's feed with the one fed upon. */
@@ -175,19 +223,39 @@ public final class QuirkPerks {
 
     // ---- Running Away, Getting Ambushed ----------------------------------------------------------------------------
 
+    static boolean scream(ServerPlayer p, LivingEntity threat) {
+        if (!NicheActs.rationed(p,"scream",SCREAM_EVERY)) return false;
+        p.level().playSound(null,p.blockPosition(),SoundEvents.GOAT_SCREAMING_AMBIENT,SoundSource.PLAYERS,2F,1.2F);
+        for (var ally:p.serverLevel().players()) {
+            if (ally!=p && ally.distanceToSqr(p)<=SCREAM_REACH*SCREAM_REACH
+                    && (SentinelPerks.ally(p,ally) || p.isAlliedTo(ally))) {
+                com.cybersicilian.exile_core.cue.Cue.mark(ally,p.blockPosition());
+                ally.displayClientMessage(net.minecraft.network.chat.Component.literal("⚠ ").append(p.getDisplayName())
+                        .append("  "+p.blockPosition().toShortString()),true);
+            }
+        }
+        for (Mob guard:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(SCREAM_REACH),
+                m -> m.isAlive() && m.getTarget()!=p && m.distanceToSqr(p)<=SCREAM_REACH*SCREAM_REACH
+                        && (m instanceof IronGolem || m instanceof TamableAnimal t && t.isOwnedBy(p) && !t.isOrderedToSit()
+                            || FieldSociety.host!=null && FieldSociety.host.guard(m)))) {
+            if (threat instanceof Mob foe && MishapPerks.foe(p,foe) && guard.canAttack(foe)) guard.setTarget(foe);
+            guard.getNavigation().moveTo(p,1.25);
+        }
+        return true;
+    }
+
     private static void onHurt(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p)
                 || !(e.getSource().getEntity() instanceof LivingEntity foe) || foe == p) return;
-        if (p.getHealth() < p.getMaxHealth() / 2 && p.isSprinting() && has(p, SCREAM) && NicheActs.rationed(p, "scream", SCREAM_EVERY)) {
-            p.level().playSound(null, p.blockPosition(), SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.PLAYERS, 1.5F, 1.2F);
-            for (Mob guard : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SCREAM_REACH),
-                    m -> m.isAlive() && (m instanceof IronGolem || m instanceof TamableAnimal t && t.isOwnedBy(p) && !t.isOrderedToSit()))) {
-                guard.setTarget(foe);
-            }
-        }
+        if (p.getHealth() < p.getMaxHealth()/2 && p.isSprinting() && has(p,SCREAM)) scream(p,foe);
+    }
+
+    private static void afterAmbush(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getNewDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer p)
+                || !(e.getSource().getEntity() instanceof LivingEntity foe) || foe == p || !foe.isAlive()) return;
         Vec3 to = foe.position().subtract(p.position());
         boolean unseen = to.lengthSqr() > 1e-4 && (p.getLookAngle().dot(to.normalize()) < 0 || !p.hasLineOfSight(foe));
-        if (unseen && has(p, KNEW_IT) && today(p, KNEW_DAY)) foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARKED, 0, false, false));
+        if (unseen && has(p, KNEW_IT) && today(p, KNEW_DAY)) AmbushSense.warn(p, foe, MARKED);
     }
 
     // ---- Standing Still --------------------------------------------------------------------------------------------
@@ -207,27 +275,49 @@ public final class QuirkPerks {
 
     // ---- Antivenom, Cursed -----------------------------------------------------------------------------------------
 
+    static MobEffectInstance poison(LivingEntity host) {
+        var ordinary = host.getEffect(MobEffects.POISON);
+        if (ordinary != null) return ordinary;
+        for (var effect : host.getActiveEffects()) {
+            if (effect.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) continue;
+            var key = effect.getEffect().unwrapKey().orElse(null);
+            if (key != null && key.location().getPath().matches("(?:.+_)?(?:poison|venom|poisoning)(?:_.+)?")) return effect;
+        }
+        return null;
+    }
+
+    static boolean transfer(LivingEntity source, LivingEntity recipient, MobEffectInstance dose) {
+        if (dose == null || recipient.hasEffect(dose.getEffect()) || !recipient.canBeAffected(dose)) return false;
+        var copy = new MobEffectInstance(dose);
+        if (!source.removeEffect(dose.getEffect())) return false;
+        if (recipient.addEffect(copy, source)) return true;
+        source.addEffect(new MobEffectInstance(dose));
+        return false;
+    }
+
     /** Spit It Out: StrikeVerbs relays a crouched, empty-handed use at nothing while poisoned here. */
     public static void spit(ServerPlayer p) {
-        MobEffectInstance dose = p.getEffect(MobEffects.POISON);
+        MobEffectInstance dose = poison(p);
         if (dose == null || !p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || !has(p, SPIT)) return;
         Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(SPIT_REACH));
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(p, eye, end, p.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1),
                 o -> o instanceof LivingEntity && o.isAlive() && o != p, SPIT_REACH * SPIT_REACH);
-        if (hit == null || !(hit.getEntity() instanceof LivingEntity foe)) return;
-        p.removeEffect(MobEffects.POISON);
-        foe.addEffect(new MobEffectInstance(MobEffects.POISON, dose.getDuration(), dose.getAmplifier()), p);
+        if (hit == null || !(hit.getEntity() instanceof LivingEntity foe) || !p.hasLineOfSight(foe)
+                || p.isAlliedTo(foe) || SentinelPerks.ally(p, foe)
+                || foe instanceof ServerPlayer other && !p.canHarmPlayer(other) || !transfer(p, foe, dose)) return;
         p.level().playSound(null, p.blockPosition(), SoundEvents.LLAMA_SPIT, SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
-    /** Mirror Curse. */
-    private static void onEffect(MobEffectEvent.Added e) {
-        if (mirroring || !(e.getEntity() instanceof ServerPlayer p) || !(e.getEffectSource() instanceof LivingEntity caster) || caster == p
-                || e.getEffectInstance().getEffect().value().getCategory() != MobEffectCategory.HARMFUL || !has(p, MIRROR)) return;
-        MobEffectInstance fx = e.getEffectInstance();
+    /** Redirect before vanilla installs or extends an effect. Avoid erasing a prior dose on the victim. */
+    public static boolean mirror(ServerPlayer p, MobEffectInstance fx, net.minecraft.world.entity.Entity source) {
+        if (mirroring || !(source instanceof LivingEntity caster) || caster == p
+                || fx.getEffect().value().getCategory() != MobEffectCategory.HARMFUL || !has(p,MIRROR)) return false;
+        if (p.isAlliedTo(caster) || SentinelPerks.ally(p,caster)
+                || caster instanceof ServerPlayer other && !p.canHarmPlayer(other)) return false;
         mirroring = true;
         try {
-            caster.addEffect(new MobEffectInstance(fx.getEffect(), fx.getDuration(), fx.getAmplifier()));
+            caster.addEffect(new MobEffectInstance(fx),p);
+            return true;
         } finally {
             mirroring = false;
         }

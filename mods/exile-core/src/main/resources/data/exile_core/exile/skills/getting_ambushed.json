@@ -54,18 +54,18 @@
         {
           "id": "one_eye_open",
           "name": "One Eye Open",
-          "text": "wake at the first footstep near your bed",
+          "text": "wake at a hostile’s or stranger’s footstep within eight blocks",
           "level": 10,
           "needs": "",
-          "how": "Sleep."
+          "how": "Sleep normally. Quiet steps and party members do not wake you. Heavy Sleeper still wins."
         },
         {
           "id": "check_corners",
           "name": "Check Corners",
-          "text": "peek round a corner and see what's behind it for a moment",
+          "text": "crouch beside a corner to glimpse hostiles around its open edge",
           "level": 15,
           "needs": "",
-          "how": "Peek round a corner to see what's behind it for a moment."
+          "how": "Face along the wall toward an open corner. Only you see the outline, out to ten blocks."
         },
         {
           "id": "back_to_the_wall",
@@ -78,10 +78,10 @@
         {
           "id": "counter_ambush",
           "name": "Counter-Ambush",
-          "text": "strike within a second of being ambushed and it's a critical",
+          "text": "your first melee strike within a second of a hit from behind is critical",
           "level": 40,
           "needs": "a weapon",
-          "how": "Strike within a second of being ambushed for a critical hit."
+          "how": "Turn and strike after taking damage from behind. A blocked blow gives no opening."
         },
         {
           "id": "jumpy",
@@ -94,10 +94,10 @@
         {
           "id": "i_knew_it",
           "name": "I Knew It",
-          "text": "once a day, whatever ambushed you is marked for every ally",
+          "text": "once a day, mark an unseen attacker for yourself and your party",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: once a day, whatever ambushed you is marked for every ally."
+          "how": "Take a hit from behind or out of sight. Your party in this world can see the attacker’s outline for thirty seconds."
         }
       ]
     }

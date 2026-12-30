@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *   <li>A servant that obeys goes for whatever its master strikes and whatever strikes its master.</li>
  *   <li>With nothing to fight it follows its master: it walks back past 6 blocks and is drawn to them past 24.</li>
  *   <li>Neither master nor servant harms the other; a servant drops nothing and no experience.</li>
- *   <li>At its time it crumbles; {@link #FOREVER} servants stay until they fall.</li>
+ *   <li>At expiry raised servants crumble and living thralls are released; {@link #FOREVER} servants stay until they fall.</li>
  *   <li>A guard ({@link #guard}: the Archlich's standing dead) never follows: it keeps to its post, goes for any hostile
  *       within 12 blocks of it, and walks back when the fight is done.</li>
  * </ul>
@@ -51,7 +51,7 @@ public final class Servants {
     static final double ORDERS = 32, HEEL = 6, DRAW = 24, WATCH = 12;
     static final int MOST = 8;
     private static final String OWNER = "exile_servant_of", UNTIL = "exile_servant_until", KIND = "exile_servant_kind",
-            POST = "exile_servant_post";
+            POST = "exile_servant_post", DAWN = "exile_thrall_dawn";
 
     private static final Set<Mob> ALL = Collections.newSetFromMap(new WeakHashMap<>());
     private static final List<BiConsumer<ServerPlayer, Mob>> ON_FALL = new ArrayList<>();
@@ -62,6 +62,10 @@ public final class Servants {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(Servants::onJoin);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.MobDespawnEvent e) -> {
+            if (ALL.contains(e.getEntity()) && THRALL.equals(kind(e.getEntity())))
+                e.setResult(net.neoforged.neoforge.event.entity.living.MobDespawnEvent.Result.DENY);
+        });
         NeoForge.EVENT_BUS.addListener(Servants::onServerTick);
         NeoForge.EVENT_BUS.addListener(Servants::onTarget);
         NeoForge.EVENT_BUS.addListener(Servants::onIncoming);
@@ -81,7 +85,7 @@ public final class Servants {
         d.putUUID(OWNER, owner.getUUID());
         d.putLong(UNTIL, until);
         d.putString(KIND, kind);
-        m.setPersistenceRequired();
+        if (!THRALL.equals(kind)) m.setPersistenceRequired();
         m.setTarget(null);
         ALL.add(m);
         return true;
@@ -94,9 +98,30 @@ public final class Servants {
         return true;
     }
 
-    /** A guard's post; empty for any other servant or creature. */
+    /** Posting a living thrall never makes it permanent. */
+    static boolean watch(Mob m, BlockPos post) {
+        if (!isServant(m) || !THRALL.equals(kind(m))) return false;
+        m.getPersistentData().putLong(POST, post.asLong());
+        return true;
+    }
+
+    private static final String FORMATION = "exile_formation_post";
+
+    static void formation(Mob m, BlockPos post) {
+        m.getPersistentData().putLong(FORMATION, post.asLong());
+        m.setTarget(null);
+        keep(m, post);
+    }
+
+    static void follow(Mob m) {
+        m.getPersistentData().remove(FORMATION);
+    }
+
+    /** Explicit formation overrides a servant's usual post without altering its lifespan or kind. */
     public static Optional<BlockPos> post(Entity e) {
-        return isServant(e) && GUARD.equals(kind(e)) && e.getPersistentData().contains(POST)
+        if (isServant(e) && e.getPersistentData().contains(FORMATION))
+            return Optional.of(BlockPos.of(e.getPersistentData().getLong(FORMATION)));
+        return isServant(e) && (GUARD.equals(kind(e)) || THRALL.equals(kind(e))) && e.getPersistentData().contains(POST)
                 ? Optional.of(BlockPos.of(e.getPersistentData().getLong(POST))) : Optional.empty();
     }
 
@@ -138,7 +163,7 @@ public final class Servants {
 
     /** Turns every obedient servant of {@code owner} within reach on {@code foe}. */
     public static void order(ServerPlayer owner, LivingEntity foe) {
-        if (foe == owner || servantOf(foe, owner) || !foe.isAlive()) return;
+        if (foe == owner || servantOf(foe, owner) || SentinelPerks.ally(owner, foe) || !foe.isAlive()) return;
         ordering = true;
         try {
             for (Mob m : ALL) {
@@ -168,12 +193,23 @@ public final class Servants {
                 ALL.remove(m);
                 continue;
             }
-            if (m.level().getGameTime() >= m.getPersistentData().getLong(UNTIL)) {
-                ALL.remove(m);
-                crumble(m);
+            CompoundTag data = m.getPersistentData();
+            boolean thrall = THRALL.equals(kind(m));
+            boolean expired = expired(thrall && data.contains(DAWN), m.level().getDayTime(), data.getLong(DAWN),
+                    m.level().getGameTime(), data.getLong(UNTIL));
+            if (expired) {
+                if (thrall) release(m);
+                else {
+                    ALL.remove(m);
+                    crumble(m);
+                }
                 continue;
             }
-            if (m.getTarget() != null && m.getTarget().isAlive()) continue;
+            if (m.getTarget() != null && m.getTarget().isAlive()) {
+                if (thrall && !m.getAttributes().hasAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE))
+                    assist(m, m.getTarget());
+                continue;
+            }
             Optional<BlockPos> post = post(m);
             if (post.isPresent()) {
                 keep(m, post.get());
@@ -187,8 +223,47 @@ public final class Servants {
         }
     }
 
+    /** A living thrall keeps its identity and possessions when daylight ends the bond. */
+    static void release(Mob m) {
+        ALL.remove(m);
+        CompoundTag d = m.getPersistentData();
+        d.remove(OWNER);
+        d.remove(UNTIL);
+        d.remove(KIND);
+        d.remove(POST);
+        d.remove(FORMATION);
+        d.remove(DAWN);
+        m.setTarget(null);
+        m.getNavigation().stop();
+    }
+
+    static boolean expired(boolean solar, long dayTime, long dawn, long gameTime, long until) {
+        return solar ? dayTime >= dawn : gameTime >= until;
+    }
+
+    static void dawn(Mob m, long dayTime) {
+        m.getPersistentData().putLong(DAWN, dayTime);
+    }
+
+    /** A passive creature has no attack goal. Give only commanded thralls a basic melee action. */
+    private static void assist(Mob m, LivingEntity foe) {
+        ServerPlayer owner = master(m);
+        if (owner == null || !obeys(m, owner) || SentinelPerks.ally(owner, foe) || servantOf(foe, owner)
+                || foe == owner || !m.canAttack(foe) || m.distanceToSqr(owner) > ORDERS * ORDERS) {
+            m.setTarget(null);
+            return;
+        }
+        if (!m.isWithinMeleeAttackRange(foe) || !m.hasLineOfSight(foe)) {
+            m.getNavigation().moveTo(foe, 1.25);
+            return;
+        }
+        m.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        foe.hurt(m.damageSources().mobAttack(m), 1F);
+    }
+
     /** A guard with nothing to fight: it takes the nearest hostile near its post, or walks back to it. */
     private static void keep(Mob m, BlockPos post) {
+        if (!m.level().hasChunkAt(post)) return;
         Mob foe = m.level().getEntitiesOfClass(Mob.class, new AABB(post).inflate(WATCH),
                 o -> o.isAlive() && o instanceof Enemy && !isServant(o)).stream()
                 .min(Comparator.comparingDouble(o -> o.distanceToSqr(m))).orElse(null);
@@ -216,7 +291,7 @@ public final class Servants {
 
     /** Orders: what the master strikes, and what strikes the master. */
     private static void onHit(LivingDamageEvent.Post e) {
-        if (ALL.isEmpty()) return;
+        if (ALL.isEmpty() || e.getNewDamage() <= 0) return;
         Entity by = e.getSource().getEntity();
         if (by instanceof ServerPlayer p && e.getEntity() != p) order(p, e.getEntity());
         if (e.getEntity() instanceof ServerPlayer p && by instanceof LivingEntity foe && foe != p && !servantOf(foe, p)) order(p, foe);
@@ -230,7 +305,7 @@ public final class Servants {
     }
 
     private static void onDrops(LivingDropsEvent e) {
-        if (isServant(e.getEntity())) e.setCanceled(true);
+        if (isServant(e.getEntity()) && !THRALL.equals(kind(e.getEntity()))) e.setCanceled(true);
     }
 
     private static void onXp(LivingExperienceDropEvent e) {

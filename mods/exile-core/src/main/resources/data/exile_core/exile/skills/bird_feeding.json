@@ -51,18 +51,18 @@
         {
           "id": "perch",
           "name": "Perch",
-          "text": "hold out an arm and a fed bird lands on it",
+          "text": "carry a fed bird on your arm for up to a minute",
           "level": 10,
-          "needs": "empty hand and a fed bird",
-          "how": "Alt + Use · Hold out your arm to a bird you have fed."
+          "needs": "empty hand and a free bird you fed",
+          "how": "Alt + Use · Pick up a bird you fed. Crouch on the ground to set it down."
         },
         {
           "id": "birdsong",
           "name": "Birdsong",
-          "text": "whistle a bird's call and it comes to you",
+          "text": "whistle to call nearby birds to you",
           "level": 15,
-          "needs": "",
-          "how": "Whistle a bird's call and it comes to you."
+          "needs": "an empty hand or wheat seeds",
+          "how": "Alt + Use · Whistle to bring free birds within 24 blocks to you."
         },
         {
           "id": "molt",
@@ -91,10 +91,10 @@
         {
           "id": "murmuration",
           "name": "Murmuration",
-          "text": "the flock blots out the sky and blinds the foes beneath it",
+          "text": "a fed flock blinds nearby monsters and breaks pursuit for five seconds",
           "level": 90,
-          "needs": "a fed flock",
-          "how": "Call a flock to blot out the sky and blind the foes beneath it."
+          "needs": "a feather and three birds in sight",
+          "how": "Crouch-use a feather near three free birds, including one you fed. A visible monster within six blocks of a bird and fourteen of you loses sight of players. Wait fifteen seconds to call again."
         }
       ]
     }

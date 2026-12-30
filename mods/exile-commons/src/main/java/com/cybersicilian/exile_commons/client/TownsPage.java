@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.finance.Exchange;
 import com.cybersicilian.exile_commons.law.talk.TalkLines;
 import com.cybersicilian.exile_core.ledger.client.LedgerCtx;
 import com.cybersicilian.exile_core.ledger.client.LedgerInk;
@@ -206,19 +207,21 @@ public final class TownsPage implements LedgerPages.Page {
             int ink = heading || line.style() == Style.WARNING ? RED_INK : INK;
             if (heading) c.g().hLine(x, x + w() - 1, y, PAPER_EDGE);
             else if (i % 2 == 0) c.g().fill(x, y, x + w(), y + STEP, 0x106A5438);
-            c.text(row.label(), x + 4, y + 3, line.style() == Style.NOTE ? MUTED : ink);
+            boolean branch = vault(line);
+            if (branch) DeskIcon.HOARD.paint(c.g(), x + 3, y, STEP - 1);
+            c.text(row.label(), x + 4 + (branch ? STEP + 1 : 0), y + 3, line.style() == Style.NOTE ? MUTED : ink);
             if (line.percent() >= 0) {
                 LedgerInk.bar(c.g(), x + w() - 104, y + 4, 66, 6, line.percent() / 100f, GREEN);
             }
             c.right(row.value(), x + w() - 4, y + 3, ink);
-            if (tab == Tab.TOWN && line.label().equals(VAULT)) {
+            if (branch) {
                 c.hot().add(x, y, w(), STEP, selected.here() ? () -> {
                     Minecraft mc = Minecraft.getInstance();
                     if (mc.player == null) return;
                     mc.setScreen(null);
                     mc.player.connection.sendCommand("finance desk");
                 } : null, List.of(VAULT, line.value(), Component.literal(selected.here()
-                        ? "Open Shares and Deeds" : "Visit this branch to trade.")));
+                        ? "Open Stocks, Options, Contracts and Portfolio" : "Visit this branch to trade.")));
             } else if (tab == Tab.TOWN && line.label().equals(tr("population"))) {
                 c.hot().add(x, y, w(), STEP, this::showRoll, List.of(tr("roll")));
             } else if (tab == Tab.TOWN && line.style() == Style.HEADING && line.label().equals(tr("roll"))) {
@@ -243,6 +246,10 @@ public final class TownsPage implements LedgerPages.Page {
         }
     }
 
+    private static boolean vault(Line line) {
+        return line.tab() == Tab.TOWN && line.label().equals(VAULT);
+    }
+
     /** Wrap notes before pagination so every instruction can be read without hovering. */
     private static java.util.stream.Stream<Ink> layout(Font font, Line line) {
         if (line.tab() == Tab.TOWN && line.style() == Style.NOTE) {
@@ -252,7 +259,9 @@ public final class TownsPage implements LedgerPages.Page {
         String raw = line.value().getString();
         String value = fit(font, raw, w() / 2).getString();
         int room = w() - 8 - (line.percent() >= 0 ? 110 : value.isEmpty() ? 0 : font.width(value) + 8);
-        return java.util.stream.Stream.of(new Ink(line, fit(font, line.label().getString(), room), value));
+        boolean branch = vault(line);
+        String title = branch ? Exchange.BANK : line.label().getString();
+        return java.util.stream.Stream.of(new Ink(line, fit(font, title, room - (branch ? STEP + 1 : 0)), value));
     }
 
     private static void link(LedgerCtx c, int x, int y, String key, Runnable action) {

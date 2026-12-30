@@ -49,7 +49,7 @@
           "text": "blow flour across a room and every tripwire shows",
           "level": 5,
           "needs": "flour",
-          "how": "Use flour while facing a room."
+          "how": "Use flour inside the room to reveal tripwires all around you."
         },
         {
           "id": "wedge",
@@ -65,7 +65,7 @@
           "text": "poke the floor ahead with a stick to set traps off from range",
           "level": 15,
           "needs": "a stick",
-          "how": "Poke the floor ahead with a stick to set traps off from range."
+          "how": "Use a stick on a pressure plate, tripwire or dispenser from a safe distance."
         },
         {
           "id": "stepping_stones",
@@ -73,7 +73,7 @@
           "text": "you know which blocks of a trapped floor are safe",
           "level": 25,
           "needs": "a trapped floor",
-          "how": "Works by itself: you know which blocks of a trapped floor are safe."
+          "how": "Watch for green sparks on clear steps when traps are nearby."
         },
         {
           "id": "light_fingers",
@@ -89,7 +89,7 @@
           "text": "break out of webs, nets and snares in one swing",
           "level": 65,
           "needs": "",
-          "how": "Break out of webs, nets and snares in one swing."
+          "how": "Strike a web or binding, or swing once after a snare catches you."
         },
         {
           "id": "dungeon_sense",

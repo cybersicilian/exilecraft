@@ -96,7 +96,7 @@
           "text": "every cannon you crew fires in one volley",
           "level": 90,
           "needs": "torch or flint and steel",
-          "how": "Sneak and use each mount empty-handed to crew it for two minutes. Repeat with a torch to fire your nearby battery."
+          "how": "Sneak and use each mount empty-handed to crew it for two minutes. Repeat with a torch to fire all loaded mounts you crew."
         }
       ]
     },
@@ -150,7 +150,7 @@
           "text": "disarm lit TNT and hissing creepers",
           "level": 65,
           "needs": "",
-          "how": "Use an empty hand on someone else's lit TNT or a hissing creeper to disarm it."
+          "how": "Use an empty hand on lit TNT or a hissing creeper to disarm it."
         },
         {
           "id": "undermine",
@@ -211,8 +211,8 @@
           "name": "Patch",
           "text": "repair a turret mid-raid with scrap of the metal its frame was built from",
           "level": 65,
-          "needs": "matching frame material",
-          "how": "During a raid, sneak and use the missing frame part on the turret to fit it."
+          "needs": "matching iron or copper nuggets, or the replacement part",
+          "how": "During a raid, sneak and use a nugget on the turret to brace a missing frame of that metal until the raid ends. Use the full part for a permanent repair."
         },
         {
           "id": "killzone",
@@ -220,7 +220,7 @@
           "text": "mark an area, and every turret and sentry you own fires only into it until the raid ends",
           "level": 90,
           "needs": "spyglass or banner",
-          "how": "During a raid, sneak and use the ground to focus nearby guns and sentries on that spot until the raid ends."
+          "how": "During a raid, sneak and use the ground to focus your turrets and sentries on that spot until the raid ends."
         }
       ]
     }

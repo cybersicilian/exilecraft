@@ -141,7 +141,11 @@
   },
   "exile_command:command_post": {
     "recipe": "exile_command:command_post",
-    "hint": "Fit an empty map between 2 sheets of paper. Complete the post with 5 planks. Choose high ground for the view."
+    "hint": "Fit an empty map between two sheets of parchment or paper. Complete the post with five planks. Give it an enclosed room in town."
+  },
+  "exile_commons:charter": {
+    "recipe": "exile_commons:charter",
+    "hint": "Place three sheets of parchment or paper above a book. Put another sheet on either side of the book and three planks below. Use the Charter on unclaimed land."
   },
   "exile_commons:cellar_counter": {
     "recipe": "exile_commons:cellar_counter",
@@ -153,7 +157,7 @@
   },
   "exile_commons:market_board": {
     "recipe": "exile_commons:market_board",
-    "hint": "Frame a garnet bead with 3 planks, 2 cobbled deepslate and 2 sticks. Carry paper to copy prices."
+    "hint": "Frame a garnet bead with 3 planks, 2 cobbled deepslate and 2 sticks. Carry parchment or paper to copy prices."
   },
   "exile_commons:market_stall": {
     "recipe": "exile_commons:market_stall",
@@ -201,7 +205,7 @@
   },
   "exile_core:barbed_coping": {
     "recipe": "exile_core:barbed_coping",
-    "hint": "Top 3 chiseled stone bricks with 3 iron nuggets for 3 sections of coping. Fit them to the lip of the wall."
+    "hint": "Set barbed wire between two iron rods above three stone bricks. Fit the three sections to the lip of the wall."
   },
   "exile_core:basket": {
     "recipe": "exile_core:basket",
@@ -213,7 +217,7 @@
   },
   "exile_core:bound_chest": {
     "recipe": "exile_core:bound_chest",
-    "hint": "Craft a chest from 4 planks and 4 iron ingots. Have its intended owner do the binding."
+    "hint": "Put a Steel Lock in the centre, an iron plate on each side and a plank in each corner. Have the intended owner bind the chest."
   },
   "exile_core:box_trap": {
     "recipe": "exile_core:box_trap",
@@ -245,7 +249,7 @@
   },
   "exile_core:coin_turret": {
     "recipe": "exile_commons:coin_turret",
-    "hint": "Set a Coin Cannon into 4 iron ingots and fit a one-second timer. Keep the ammunition nearby."
+    "hint": "Set a Bead Cannon into 4 iron ingots and fit a one-second timer. Keep the ammunition nearby."
   },
   "exile_core:cooks_table": {
     "recipe": "exile_core:cooks_table",
@@ -317,7 +321,7 @@
   },
   "exile_core:implant_mirror": {
     "recipe": "exile_core:implant_mirror",
-    "hint": "Frame a crystal glass pane and a silver ingot with 6 sticks. Mount the mirror where you can stand in front."
+    "hint": "Frame a crystal glass pane and silver foil with 6 sticks. Mount the mirror where you can stand in front."
   },
   "exile_core:landfill": {
     "recipe": "exile_core:landfill",
@@ -345,7 +349,7 @@
   },
   "exile_core:mortar_and_pestle": {
     "recipe": "exile_core:mortar_and_pestle",
-    "hint": "Put a bowl, a stone block and a stick together at a stump. Fire a clay bowl first if you have none."
+    "hint": "Put a bowl, a stone block and a wooden rod together at a stump. Fire a clay bowl first if you have none."
   },
   "exile_core:munitions_rack": {
     "recipe": "exile_core:munitions_rack",
@@ -370,6 +374,10 @@
   "exile_core:paddle": {
     "recipe": "exile_core:paddle",
     "hint": "Set a plank above 2 sticks in a column. Buy a paddle from a woodcutter or builder. Fit one to a boat or use it to stir a batch."
+  },
+  "exile_core:parchment": {
+    "recipe": "exile_core:roles/parchment",
+    "hint": "Combine a raw hide with slaked lime at the stump to make three sheets of parchment."
   },
   "exile_core:parts_pouch": {
     "recipe": "exile_core:parts_pouch",
@@ -425,7 +433,15 @@
   },
   "exile_core:spinning_wheel": {
     "recipe": "exile_core:spinning_wheel",
-    "hint": "Tie 2 sticks to a wooden slab and 2 planks with cordage. Bring fibre to spin."
+    "hint": "Fit a slab between wooden rods. Place cordage, a steel rod and an empty Spool underneath, then a plank under each end. Bring wool to spin."
+  },
+  "alloyed:steel_nugget": {
+    "recipe": "alloyed:crafting/steel_nugget_from_decompacting",
+    "hint": "Divide a steel ingot at the crafting grid for nine steel nuggets."
+  },
+  "exile_core:steel_lock": {
+    "recipe": "exile_core:lockpick/steel_lock",
+    "hint": "Bend a steel rod over a steel plate at the workbench. Set one steel nugget on each side of the plate."
   },
   "exile_core:stick_post": {
     "action": "place",
@@ -621,7 +637,7 @@
   },
   "exile_legends:carving_chisel": {
     "recipe": "exile_legends:carving_chisel",
-    "hint": "Fit an iron ingot to a stick on a stump. Carry the chisel to a carving surface."
+    "hint": "Fit an iron rod to a wooden rod on a stump. Carry the chisel to a carving surface."
   },
   "exile_legends:census_board": {
     "recipe": "exile_legends:census_board",
@@ -641,7 +657,7 @@
   },
   "exile_legends:magma_hearth": {
     "action": "site",
-    "hint": "Find the damper in the forge hall. Carry 40 copper for a day of heat while the overseers charge a fee."
+    "hint": "Find the damper in the forge hall. Carry 40 garnet beads for a day of heat while the overseers charge a fee."
   },
   "exile_legends:memorial_stone": {
     "recipe": "exile_legends:memorial_stone",
@@ -649,7 +665,7 @@
   },
   "exile_legends:notice_board": {
     "recipe": "exile_legends:notice_board",
-    "hint": "Mount 3 sheets of paper on 3 planks and 2 sticks at the stump."
+    "hint": "Mount three sheets of parchment or paper on three planks and two sticks at the stump."
   },
   "exile_legends:rat": {
     "action": "site",
@@ -685,7 +701,7 @@
   },
   "exile_tinkers:gunsmith_vise": {
     "recipe": "exile_tinkers:gunsmith_vise",
-    "hint": "Set an iron block between 2 iron ingots. Add an ingot above each end and a row of 3 smooth stone slabs below at the stump."
+    "hint": "At a stump, set an iron block between 2 iron rods. Put one iron plate over each rod and 3 smooth stone slabs below."
   },
   "exile_tinkers:lapidary_wheel": {
     "recipe": "exile_tinkers:lapidary_wheel",
@@ -814,6 +830,10 @@
   "farmersdelight:tomato": {
     "action": "gather",
     "hint": "Pick wild tomatoes. Sow tomato seeds on farmland for a repeat harvest."
+  },
+  "handcrafted:oak_desk": {
+    "recipe": "handcrafted:oak_desk",
+    "hint": "Set three oak slabs over a wooden chest between two oak planks. At the bench, add a fastener below the left leg. Crouch and use the top to open Council."
   },
   "hbm:depleted_uranium": {
     "recipe": "hbm:centrifuge/enrich_natural_uranium_hexafluoride",
@@ -1122,6 +1142,102 @@
   "vinery:wine_bottle": {
     "recipe": "vinery:wine_bottle",
     "hint": "Stack 2 glass bottles at the stump for 2 wine bottles. Save an empty one for the barrel."
+  },
+  "exile_core:silver_foil": {
+    "recipe": "exile_core:metal_family/foil/silver",
+    "hint": "Beat a silver sheet with a soft mallet for 2 foil, or use a Mechanical Press for 4. Use one foil behind a crystal pane in the Implant Mirror."
+  },
+  "exile_core:steel_spring": {
+    "recipe": "exile_core:metal_family/spring/steel",
+    "hint": "Set a wooden peg between 2 steel wires for a spring. Mechanical Crafters wind 2 springs from the same wires without the peg. Fit a pair to Coil-Spring Greaves."
+  },
+  "exile_core:copper_spring": {
+    "recipe": "exile_core:metal_family/spring/copper",
+    "hint": "Wind 2 copper wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:iron_spring": {
+    "recipe": "exile_core:metal_family/spring/iron",
+    "hint": "Wind 2 iron wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:brass_spring": {
+    "recipe": "exile_core:metal_family/spring/brass",
+    "hint": "Wind 2 brass wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:bronze_spring": {
+    "recipe": "exile_core:metal_family/spring/bronze",
+    "hint": "Wind 2 bronze wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:copper_foil": {
+    "recipe": "exile_core:metal_family/foil/copper",
+    "hint": "Beat a copper sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:tin_foil": {
+    "recipe": "exile_core:metal_family/foil/tin",
+    "hint": "Beat a tin sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:iron_foil": {
+    "recipe": "exile_core:metal_family/foil/iron",
+    "hint": "Beat a iron sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:brass_foil": {
+    "recipe": "exile_core:metal_family/foil/brass",
+    "hint": "Beat a brass sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:bronze_foil": {
+    "recipe": "exile_core:metal_family/foil/bronze",
+    "hint": "Beat a bronze sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:gold_foil": {
+    "recipe": "exile_core:metal_family/foil/gold",
+    "hint": "Beat a gold sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:steel_foil": {
+    "recipe": "exile_core:metal_family/foil/steel",
+    "hint": "Beat a steel sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:nickel_spring": {
+    "recipe": "exile_core:metal_family/spring/nickel",
+    "hint": "Wind 2 nickel wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:electrum_spring": {
+    "recipe": "exile_core:metal_family/spring/electrum",
+    "hint": "Wind 2 electrum wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:aluminum_spring": {
+    "recipe": "exile_core:metal_family/spring/aluminum",
+    "hint": "Wind 2 aluminum wires around a wooden peg for 1 spring. Mechanical Crafters make 2 without the peg."
+  },
+  "exile_core:zinc_foil": {
+    "recipe": "exile_core:metal_family/foil/zinc",
+    "hint": "Beat a zinc sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:lead_foil": {
+    "recipe": "exile_core:metal_family/foil/lead",
+    "hint": "Beat a lead sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:nickel_foil": {
+    "recipe": "exile_core:metal_family/foil/nickel",
+    "hint": "Beat a nickel sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:platinum_foil": {
+    "recipe": "exile_core:metal_family/foil/platinum",
+    "hint": "Beat a platinum sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:electrum_foil": {
+    "recipe": "exile_core:metal_family/foil/electrum",
+    "hint": "Beat a electrum sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:aluminum_foil": {
+    "recipe": "exile_core:metal_family/foil/aluminum",
+    "hint": "Beat a aluminum sheet with a soft mallet for 2 foil, or press it for 4."
+  },
+  "exile_core:nickel_wire": {
+    "recipe": "exile_core:metal_family/wire/nickel",
+    "hint": "Cut a nickel sheet with wire cutters for 1 wire, or roll it for 2."
+  },
+  "exile_core:platinum_wire": {
+    "recipe": "exile_core:metal_family/wire/platinum",
+    "hint": "Cut a platinum sheet with wire cutters for 1 wire, or roll it for 2."
   },
   "createhorsepower:horse_crank": {
     "recipe": "createhorsepower:horse_crank",

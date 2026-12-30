@@ -52,10 +52,10 @@
         {
           "id": "stand_your_ground",
           "name": "Stand Your Ground",
-          "text": "a creature that roars or rears at you cannot make you step back",
+          "text": "stand firm against knockback from a creature you face",
           "level": 5,
           "needs": "",
-          "how": "Face the creature."
+          "how": "Keep your feet on the ground and face a creature targeting you within eight blocks. A blow from behind still pushes you."
         },
         {
           "id": "stare_down",
@@ -71,7 +71,7 @@
           "text": "your first blow on an unhurt boss, or a foe with twice your health, draws it to you and staggers it",
           "level": 15,
           "needs": "a weapon",
-          "how": "Land your first blow on an unhurt foe with twice your health to draw it and stagger it."
+          "how": "Land the opening hit on an unhurt boss or a hostile with at least twice your maximum health to draw it and stagger it."
         },
         {
           "id": "step_in",

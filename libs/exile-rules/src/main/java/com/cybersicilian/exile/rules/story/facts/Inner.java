@@ -145,7 +145,7 @@ public final class Inner {
     /** What they do; read after the figure's name. */
     public enum Habit implements Phrased {
         PRAYS("prays at dawn"),
-        COUNTS_COIN("counts the coin twice"),
+        COUNTS_COIN("counts the beads twice"),
         GIVES_ALMS("gives at the gate"),
         WRITES_LETTERS("writes letters late into the night"),
         RIDES_THE_BOUNDS("rides the bounds of the lands each season"),

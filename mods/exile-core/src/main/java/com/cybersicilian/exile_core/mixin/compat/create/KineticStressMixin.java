@@ -31,6 +31,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = KineticBlockEntity.class, remap = false)
 abstract class KineticStressMixin implements FlickerSettle, DriveReadings {
+    @org.spongepowered.asm.mixin.Unique private long exile$crankUntil;
+
+    @Override
+    public boolean exile$crank() {
+        KineticBlockEntity self = (KineticBlockEntity) (Object) this;
+        if (self.getLevel() == null || self.getLevel().isClientSide || self.getSpeed() != 0 || self.isOverStressed()
+                || self.getGeneratedSpeed() != 0 || self.hasSource()) return false;
+        float impact = self.calculateStressApplied();
+        if (impact <= 0 || impact > 4) return false;
+        exile$crankUntil = self.getLevel().getGameTime() + 40;
+        self.onSpeedChanged(0);
+        return true;
+    }
+
+    @Inject(method = "getSpeed", at = @At("RETURN"), cancellable = true)
+    private void exile$turnByHand(CallbackInfoReturnable<Float> cir) {
+        if (exile$crankUntil == 0) return;
+        KineticBlockEntity self = (KineticBlockEntity) (Object) this;
+        if (cir.getReturnValueF() != 0 || overStressed || self.hasSource() || self.getLevel() == null
+                || self.getLevel().getGameTime() >= exile$crankUntil) {
+            exile$crankUntil = 0;
+            return;
+        }
+        cir.setReturnValue(16F);
+    }
+
     @Shadow protected float capacity;
     @Shadow protected float stress;
 

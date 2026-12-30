@@ -2068,7 +2068,7 @@
   },
   "exile_core:resonance_coil": {
     "recipe": "exile_core:resonance_coil",
-    "hint": "Fit 4 copper sheets, a fluid pipe, 2 charged Certus crystals and a copper casing around a magnetic coil."
+    "hint": "Fit 2 copper wires beside the fluid pipe and 2 copper sheets beside the casing. Set a magnetic coil between 2 charged Certus crystals."
   },
   "exile_core:resonium_dust": {
     "recipe": "create:milling/starglass_shard",
@@ -4134,6 +4134,10 @@
   "tfmg:raw_lead": {
     "action": "mine",
     "hint": "Mine lead ore. Hold back 2 raw pieces per batch of Lead Glass for roasting."
+  },
+  "tide:fishing_line": {
+    "recipe": "tide:fishing_line",
+    "hint": "Stack three lengths of cordage or string in a column. Tie the Fishing Line to a spruce fence with two more lengths of cordage for a Weir Tripline."
   },
   "twilightforest:oak_drying_rack": {
     "recipe": "twilightforest:wood/oak_drying_rack",

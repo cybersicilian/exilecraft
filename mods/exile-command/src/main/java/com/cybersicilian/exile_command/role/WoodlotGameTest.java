@@ -51,6 +51,7 @@ public final class WoodlotGameTest {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, Blocks.DIRT);
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(1, 1, 7)), b = h.absolutePos(new BlockPos(10, 1, 11));
         SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, "Stumpton");
+        RoleGameTest.workingHours(town);  // a daytime task, independent of the preceding batch's finishing hour
         town.districts.paint(DistrictKind.WOODLOT, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, c.getX(), c.getZ());
         h.setBlock(STORES, Blocks.BARREL);
         ((BarrelBlockEntity) h.getBlockEntity(STORES)).setItem(0, new ItemStack(Items.OAK_SAPLING, 2));

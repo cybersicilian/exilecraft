@@ -437,3 +437,51 @@ fn legacy_boards_require_a_unique_consistent_ring() {
     frame.towns[0].market.clear();
     assert_eq!(frame.ring_factor(&frame.towns[0]), None);
 }
+
+#[test]
+fn weighing_production_does_not_change_the_economy_or_count_ingredients() {
+    let mut p = place(town(0, 150, &[("grain", 25.)]), vec![
+        person("a", "farmer", 10), person("b", "cook", 3), person("c", "cook", 2),
+    ]);
+    p.town.makes.insert("grain".into(), 1.25);
+    p.room_verbs = serde_json::from_str(r#"{
+        "make": [{"trade":"cook","good":"meals","rooms":1,"amount":0.75,"from":{"grain":1.0}}]
+    }"#).unwrap();
+    let mut control = world(vec![p]);
+    let mut w = control.clone();
+    w.places[0].tally.production = Some(Production::default());
+    advance(&mut w, 4_500);
+    assert!(w.places[0].tally.production.as_ref().unwrap().latest(w.time).is_none());
+    let mut resumed: World = serde_json::from_slice(&serde_json::to_vec(&w).unwrap()).unwrap();
+    advance(&mut resumed, DAY_TICKS);
+    advance(&mut w, DAY_TICKS);
+    advance(&mut control, DAY_TICKS);
+    assert_eq!(serde_json::to_value(&resumed).unwrap(), serde_json::to_value(&w).unwrap());
+    let gross = w.places[0].tally.production.take().unwrap();
+    let (day, made) = gross.latest(DAY_TICKS).unwrap();
+    let place = &w.places[0];
+    assert_eq!(day, 0);
+    assert_eq!(made["grain"], 1.25 + place.people[0].made);
+    assert_eq!(made["meals"], 1.5 + place.people[1].made + place.people[2].made);
+    assert!(place.tally.output["grain"] < made["grain"]);
+    assert_eq!(serde_json::to_value(&w).unwrap(), serde_json::to_value(&control).unwrap());
+    assert!(gross.latest(2 * DAY_TICKS).is_none());
+}
+
+#[test]
+fn only_actual_staffed_work_can_report_zero() {
+    let mut w = world(vec![
+        place(town(0, 0, &[]), vec![Person { child: true, ..person("a", "farmer", 0) }]),
+        place(town(1, 0, &[]), vec![Person { mood: 0., ..person("b", "farmer", 0) }]),
+        place(town(2, 0, &[]), vec![person("c", "cook", 2)]),
+        place(town(3, 0, &[("grain", 15.)]), vec![]),
+    ]);
+    for p in &mut w.places {
+        p.tally.production = Some(Production::default());
+    }
+    advance(&mut w, DAY_TICKS * 3 + SLICE);
+    let read = |i: usize| w.places[i].tally.production.as_ref().unwrap().latest(w.time);
+    assert!(read(0).is_none() && read(3).is_none());
+    assert_eq!(read(1), Some((2, &BTreeMap::from([("grain".into(), 0.)]))));
+    assert_eq!(read(2), Some((2, &BTreeMap::from([("meals".into(), 0.)]))));
+}

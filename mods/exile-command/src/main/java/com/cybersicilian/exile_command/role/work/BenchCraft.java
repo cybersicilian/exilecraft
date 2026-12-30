@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.work.goal.WorkGoal;
+import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.Task;
 import com.cybersicilian.exile_command.role.growth.BuildCrafts;
+import com.cybersicilian.exile_command.role.growth.ConstructionSupply;
 import com.cybersicilian.exile_command.role.growth.Stamps;
 import com.cybersicilian.exile_command.role.growth.TownGrowth;
 import java.util.ArrayList;
@@ -40,12 +42,16 @@ public final class BenchCraft extends Work {
     private enum Step { FETCH, BENCH, STORE }
 
     @Nullable private WorkGoal goal;
+    @Nullable private java.util.UUID townId;
     @Nullable private BuildCrafts.Batch batch;
     @Nullable private BlockPos hall, bench;
     private Step step = Step.FETCH;
     private final List<ItemStack> carried = new ArrayList<>();
-    private int strokes, beat, finished;
-    private boolean atBench;
+    private final Map<Item, Integer> shopping = new java.util.LinkedHashMap<>();
+    @Nullable private BlockPos pickup;
+    private int strokes, beat, progress, beatTicks, approach;
+    private boolean atBench, fixed, submitted;
+    @Nullable private CrewDepot.Stop destination;
 
     BenchCraft(PathfinderMob mob) {
         super(mob);
@@ -71,11 +77,21 @@ public final class BenchCraft extends Work {
         Optional<BuildCrafts.Batch> next = BuildCrafts.claim(level, town.get(), mob.getUUID());
         if (next.isEmpty()) return false;
         batch = next.get();
+        shopping.clear();
+        shopping.putAll(batch.took());
+        pickup = null;
         hall = town.get().hall();
-        bench = CommonsRoles.tradeSkill(mob).flatMap(skill -> TradeStations.claim(level, mob, skill, hall)).orElse(null);
+        townId = town.get().id();
+        fixed = com.cybersicilian.exile_command.compat.CommonsBuilding.active(level, townId);
+        submitted = false;
+        destination = null;
+        bench = TradeStations.claim(level, mob, "construction", hall).orElse(null);
+        beatTicks = StationPace.strokeTicks(BEAT, CommonsRoles.level(level, mob, batch.skill()));
+        approach = 0;
         atBench = bench != null;
         step = Step.FETCH;
         strokes = (BASE + PER_BATCH * batch.batches()) * (atBench ? 1 : 2);
+        beatTicks = Math.max(beatTicks, Math.ceilDiv(batch.duration(), strokes));
         beat = 0;
         stuckAfter(goal.stuckTicks());
         return true;
@@ -87,32 +103,44 @@ public final class BenchCraft extends Work {
         if (batch == null || hall == null) return false;
         switch (step) {
             case FETCH -> {
-                Item first = batch.took().keySet().iterator().next();
-                BlockPos at = CoreStores.locate(level, hall, TownGrowth.STORES, s -> s.is(first)).orElse(hall);
-                if (!walk(at, REACH)) return !lost();
-                for (Map.Entry<Item, Integer> in : batch.took().entrySet()) {
-                    for (int left = in.getValue(); left > 0;) {
-                        ItemStack got = CoreStores.take(level, hall, TownGrowth.STORES, s -> s.is(in.getKey()), left);
-                        if (got.isEmpty()) return end(level);  // the stores changed: what was taken goes back
-                        carried.add(got);
-                        left -= got.getCount();
-                    }
-                }
-                hold(carried.get(0).copyWithCount(1));
-                step = Step.BENCH;
+                if (shopping.isEmpty()) return end(level);
+                Item first = shopping.keySet().iterator().next();
+                if (pickup == null) pickup = (fixed
+                        ? CoreStores.source(level, hall, TownGrowth.STORES, s -> plain(s, first))
+                        : CoreStores.locate(level, hall, TownGrowth.STORES, s -> plain(s, first))).orElse(null);
+                if (pickup == null || !level.isLoaded(pickup)) return end(level);
+                if (!walk(pickup, REACH)) return !lost();
+                // Fetch every ingredient at its own store. Partial batches remain real cargo on the next walk.
+                ItemStack got = fixed ? CoreStores.takePublic(level, pickup, 1, s -> plain(s, first), shopping.get(first), false)
+                        : CoreStores.take(level, pickup, 1, s -> plain(s, first), shopping.get(first));
+                if (got.isEmpty()) return end(level);
+                pickup = null;
+                shopping.computeIfPresent(first, (item, n) -> n <= got.getCount() ? null : n - got.getCount());
+                carried.add(got);
+                advanced(level);
+                hold(got.copyWithCount(1));
+                receipt(carried, false, townId);
+                if (shopping.isEmpty()) step = Step.BENCH;
             }
             case BENCH -> {
+                if (bench != null && approach == 0 && beat == 0 && !TradeStations.renew(level, bench, mob, "construction"))
+                    fallback();
                 BlockPos at = bench != null ? bench : hall;
                 if (!walk(at, REACH)) {
-                    if (!lost()) return true;
-                    if (bench == null) return end(level);
-                    TradeStations.release(bench, mob);         // can't reach the bench: work by the stores instead
-                    bench = null;
-                    strokes *= 2;
+                    if (bench == null) return !lost();
+                    if (!lost() && ++approach < TradeStations.HOLD) return true;
+                    if (TradeStations.holder(level, bench).filter(mob.getUUID()::equals).isPresent())
+                        TradeStations.refuse(level, bench, mob);
+                    fallback();
                     return true;
                 }
+                if (bench != null && approach > 0 && !TradeStations.renew(level, bench, mob, "construction")) {
+                    fallback();
+                    return true;
+                }
+                approach = 0;
                 mob.getLookControl().setLookAt(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5);
-                if (++beat < BEAT) return true;
+                if (++beat < beatTicks) return true;
                 beat = 0;
                 mob.swing(InteractionHand.MAIN_HAND);
                 ItemStack shown = carried.get(0);
@@ -120,34 +148,75 @@ public final class BenchCraft extends Work {
                         4, 0.15, 0.05, 0.15, 0.04);
                 level.playSound(null, at, shown.getItem() instanceof net.minecraft.world.item.BlockItem b
                         ? b.getBlock().defaultBlockState().getSoundType().getHitSound() : SoundEvents.WOOD_HIT, SoundSource.NEUTRAL, 0.6f, 1.0f);
-                CommonsRoles.tradeSkill(mob).ifPresent(skill -> CommonsRoles.train(level, mob, skill, StationHand.XP_PER_STROKE));
+                advanced(level);
                 if (--strokes > 0) return true;
-                carried.clear();                               // the stock is worked up: the goods are in hand now
-                for (int left = batch.gave(); left > 0;) {
+                // Credit a finished batch once. A missing bench or a cancelled attempt earns no extra XP.
+                CommonsRoles.train(level, mob, batch.skill(), BASE + PER_BATCH * batch.batches());
+                var knife = batch.whittle() ? carried.stream().filter(CampNeeds::blade).findFirst()
+                        .map(s -> CampNeeds.used(s, batch.batches())).orElse(ItemStack.EMPTY) : ItemStack.EMPTY;
+                carried.clear();
+                if (!batch.product().isEmpty()) carried.add(batch.product().copy());
+                else for (int left = batch.gave(); left > 0;) {
                     int n = Math.min(left, batch.item().getDefaultMaxStackSize());
                     carried.add(new ItemStack(batch.item(), n));
                     left -= n;
                 }
+                if (!batch.remainder().isEmpty()) carried.add(batch.remainder().copy());
+                if (!knife.isEmpty()) carried.add(knife);
                 hold(carried.get(0).copyWithCount(1));
+                receipt(carried, false, townId);
                 level.playSound(null, at, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.NEUTRAL, 0.6f, 1.0f);
                 step = Step.STORE;
             }
             case STORE -> {
-                if (!walk(hall, REACH + 1) && !lost()) return true;
-                finished++;
+                if (!submitted) {
+                    if (!level.isLoaded(hall) || !walk(hall, REACH + 1)) return !lost() && level.isLoaded(hall);
+                    if (fixed) {
+                        // Only a completed batch that made it home can stock the building ledger.
+                        if (ConstructionSupply.finish(level, townId, hall, batch)) {
+                            delivered(level, batch.gave());
+                            carried.clear();
+                        }
+                        hold(carried.isEmpty() ? ItemStack.EMPTY : carried.getFirst().copyWithCount(1));
+                        receipt(carried, false, townId);
+                        if (!carried.isEmpty()) destination = CrewDepot.route(level, new CommonsRoles.Home(townId, hall),
+                                carried.getFirst()).orElse(null);
+                    }
+                    submitted = true;
+                    advanced(level);
+                }
+                if (destination != null && destination.ready(level) && !walk(destination.at(), destination.reach())) return !lost();
+                progress++;
                 return end(level);
             }
         }
         return true;
     }
 
+    /** A batch cannot account for player customizations or a returned container. */
+    private boolean plain(ItemStack stack, Item item) {
+        if (batch != null && batch.whittle() && item == CampNeeds.item(CampNeeds.BLADE)) return CampNeeds.blade(stack);
+        return stack.is(item) && stack.getComponentsPatch().isEmpty() && !stack.hasCraftingRemainingItem();
+    }
+
     /** What is carried goes into the stores; what doesn't fit is set down where they stand, for the haulers. */
     private void unload(ServerLevel level) {
+        int accepted = 0;
         for (ItemStack s : carried) {
-            ItemStack rest = hall == null ? s : CoreStores.put(level, hall, TownGrowth.STORES, s);
-            if (!rest.isEmpty()) mob.spawnAtLocation(rest);
+            int before = s.getCount();
+            ItemStack rest = fixed ? destination != null && submitted && mob.distanceToSqr(destination.at().getCenter()) < 25
+                    ? destination.put(level, s, false) : s
+                    : hall == null ? s : CoreStores.put(level, hall, TownGrowth.STORES, s);
+            accepted += before - rest.getCount();
+            WorkLoad.putDown(mob, rest, townId);
         }
+        if (submitted) delivered(level, accepted);
         carried.clear();
+        if (fixed && townId != null) CrewSupply.changed(level, townId);
+        if (batch != null) {
+            hold(ItemStack.EMPTY);
+            receipt(carried, false, townId);
+        }
     }
 
     /** Ends the batch: what is carried goes to the stores and the claim is let go. Always false, for {@link #tick}. */
@@ -160,24 +229,41 @@ public final class BenchCraft extends Work {
         return false;
     }
 
+    private void fallback() {
+        if (bench != null) TradeStations.release(bench, mob);
+        bench = null;
+        strokes *= 2; // only the remaining work is slower at the hall
+        beat = 0;
+    }
+
+    private void advanced(ServerLevel level) {
+        // RoleGoal's watchdog measures inactivity. Training and output are still paid once per completed batch.
+        progress++;
+        BuildCrafts.progress(level, mob.getUUID());
+    }
+
     @Override
     public int finished() {
-        return finished;
+        return progress;
     }
 
     @Override
     public void stop() {
-        super.stop();
         if (!carried.isEmpty()) unload((ServerLevel) mob.level());   // stock or goods, whichever it was: nothing is lost
         if (bench != null) TradeStations.release(bench, mob);
         BuildCrafts.release(mob.getUUID());
         batch = null;
         bench = null;
         beat = 0;
+        super.stop();
     }
 
     @Override
     public Task task() {
-        return step == Step.BENCH ? Task.WORKING : Task.FETCHING;
+        return switch (step) {
+            case BENCH -> Task.WORKING;
+            case FETCH -> Task.FETCHING;
+            case STORE -> Task.HAULING;
+        };
     }
 }

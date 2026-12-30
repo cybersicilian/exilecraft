@@ -41,10 +41,24 @@ abstract class StoveMealMixin extends BlockEntity {
 
     private StoveMealMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
-    @Inject(method = "craft", at = @At("HEAD"), require = 0)
+    @Unique private boolean exile$lost;
+
+    @Inject(method = "craft", at = @At("HEAD"))
+    private void exile$reset(CallbackInfo ci, @Share("before") LocalRef<ItemStack> before) {
+        before.set(null);
+    }
+
+    @Inject(method = "craft", at = @At(value = "INVOKE_ASSIGN",
+            target = "Lnet/satisfy/farm_and_charm/core/block/entity/StoveBlockEntity;generateOutputItem(Lnet/satisfy/farm_and_charm/core/recipe/StoveRecipe;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;"),
+            cancellable = true)
     private void exile$outputBefore(CallbackInfo ci, @Share("before") LocalRef<ItemStack> before,
-                                    @Share("slots") LocalRef<ItemStack[]> slots) {
-        if (!((Object) this instanceof Container c)) return;
+                                    @Share("slots") LocalRef<ItemStack[]> slots,
+                                    @com.llamalad7.mixinextras.sugar.Local(ordinal=0) ItemStack dish) {
+        if (level == null || level.isClientSide() || !((Object) this instanceof Container c)) return;
+        var recipe = Vessels.machineRecipe(level, STOVE, dish);
+        var outcome = recipe == null ? Vessels.Outcome.MADE : Vessels.outcome(this,recipe);
+        exile$lost = outcome == Vessels.Outcome.LOST;
+        if (outcome == Vessels.Outcome.SAVED) { ci.cancel(); return; }
         before.set(c.getItem(0).copy());
         ItemStack[] all = new ItemStack[c.getContainerSize()];   // what the craft takes is read off the slots after it
         for (int i = 0; i < all.length; i++) all[i] = c.getItem(i).copy();
@@ -79,8 +93,7 @@ abstract class StoveMealMixin extends BlockEntity {
         ItemStack was = before.get();
         int made = out.getCount() - (ItemStack.isSameItem(out, was) ? was.getCount() : 0);
         if (made <= 0) return;
-        ResourceLocation recipe = Vessels.machineRecipe(level, STOVE, out);
-        if (recipe != null && Vessels.botches(this, recipe)) {
+        if (exile$lost) {
             out.shrink(made);
             return;
         }

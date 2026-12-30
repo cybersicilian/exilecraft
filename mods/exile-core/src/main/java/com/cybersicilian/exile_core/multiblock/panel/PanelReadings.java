@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -90,7 +94,8 @@ public final class PanelReadings {
     public static Quantity measure(Item icon, int count, String unit, String key) {
         var figure = Component.literal(Integer.toString(count));
         if (!unit.isEmpty()) figure.append(" ").append(Component.translatable("exile_core.machine.unit." + unit));
-        return new Quantity(new ItemStack(icon), figure, Component.translatable(KEY + key));
+        return new Quantity(new ItemStack(icon), figure, Component.translatable(KEY + key),
+                switch (unit) { case "mb" -> "tank"; case "fe" -> "charge"; default -> ""; },count);
     }
 
     /** The body already polls the footprint. Reading a preview must not rescan a large frame for each row. */
@@ -98,5 +103,43 @@ public final class PanelReadings {
         if (m instanceof FormedMasterBlockEntity master && master.body().upgrades() != null)
             return master.body().upgrades().stats();
         return MachinePanels.upgrades(m).stats();
+    }
+
+    /** The inlet itself checks candidates, including the currently fitted parts. Show
+     * compatible choices on the requirement only while a different fluid can be admitted.
+     * A tag is never used to determine the contents of a vessel or predict the yield. */
+    public static MachinePanel.Recipe inlet(MachinePanel.Recipe recipe,IFluidHandler tank,List<TagKey<Fluid>> groups) {
+        var batch=recipe.batch();
+        if (batch==null || tank.getTanks()!=1 || !tank.getFluidInTank(0).isEmpty()
+                || batch.costs().stream().noneMatch(q->q.channel().equals("tank"))) return recipe;
+        var accepted=new java.util.LinkedHashSet<Fluid>();
+        for (var key:groups) {
+            var pool=BuiltInRegistries.FLUID.getTag(key);
+            if (pool.isEmpty()) continue;
+            for (var holder:pool.get()) {
+                var fluid=holder.value();
+                if (fluid.defaultFluidState().isSource() && tank.isFluidValid(0,new FluidStack(fluid,1)))
+                    accepted.add(fluid);
+                if (accepted.size()>=8) break;
+            }
+            if (accepted.size()>=8) break;
+        }
+        if (accepted.isEmpty()) return recipe;
+        var list=Component.empty();
+        int n=0;
+        for (var fluid:accepted) {
+            if (n++>0) list.append(", ");
+            list.append(PanelResource.fluidName(new FluidStack(fluid,1)));
+        }
+        var note=Component.translatableWithFallback("exile_core.machine.dial.accepts","Accepts %s",list);
+        var costs=new ArrayList<Quantity>(batch.costs());
+        for (int i=0;i<costs.size();i++) {
+            var cost=costs.get(i);
+            if (!cost.channel().equals("tank")) continue;
+            var name=cost.name().copy().append(" · ").append(note);
+            costs.set(i,new Quantity(cost.icon(),cost.figure(),name,cost.channel(),cost.amount()));
+        }
+        return new MachinePanel.Recipe(recipe.queue(),recipe.locked(),recipe.selectable(),
+                new MachinePanel.Batch(List.copyOf(costs),batch.products(),batch.ticks(),batch.limit()));
     }
 }

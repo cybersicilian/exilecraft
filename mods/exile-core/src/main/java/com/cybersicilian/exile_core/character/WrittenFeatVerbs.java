@@ -50,7 +50,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -96,6 +95,8 @@ public final class WrittenFeatVerbs {
 
     private WrittenFeatVerbs() {}
 
+    static void forget(UUID id) { FEEL.remove(id); }
+
     public static void init() {
         CharacterVerbs.sight(WrittenFeatVerbs::moonHunters);
         CharacterVerbs.sight(WrittenFeatVerbs::deathWatch);
@@ -103,7 +104,6 @@ public final class WrittenFeatVerbs {
         NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onTick);
         NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onMount);
         NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onFall);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> FEEL.remove(e.getEntity().getUUID()));
     }
 
     private static boolean has(ServerPlayer p, String verb) { return Characters.has(p, verb); }
@@ -127,7 +127,10 @@ public final class WrittenFeatVerbs {
                 return;
             }
             if (exempt) Stamina.restore(p, Stamina.ROLL_COST);
-            else reserve.eat(f.calories());
+            else {
+                reserve.eat(f.calories());
+                com.cybersicilian.exile_core.skills.RestPerks.ate(p);
+            }
             FlawVerbs.rememberBite(p, held);
             Item item = held.getItem();
             if (!p.getAbilities().instabuild) held.shrink(1);

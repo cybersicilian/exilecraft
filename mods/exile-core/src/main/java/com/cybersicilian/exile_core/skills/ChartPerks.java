@@ -95,7 +95,7 @@ public final class ChartPerks {
     }
 
     /** Whether the map's area (128 pixels of {@code 2^scale} blocks round its centre) holds {@code pos}. */
-    static boolean covers(MapItemSavedData data, ServerLevel level, BlockPos pos) {
+    public static boolean covers(MapItemSavedData data, ServerLevel level, BlockPos pos) {
         int half = 64 << data.scale;
         return data.dimension == level.dimension() && Math.abs(pos.getX() - data.centerX) < half && Math.abs(pos.getZ() - data.centerZ) < half;
     }
@@ -136,10 +136,10 @@ public final class ChartPerks {
     private static void onMap(PlayerInteractEvent.RightClickItem e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack map = e.getItemStack();
-        if (!map.is(Items.FILLED_MAP) || p.getCooldowns().isOnCooldown(Items.FILLED_MAP) || !ExileSkills.has(p, CARTOGRAPHER_ROYAL)) return;
+        if (p.isSecondaryUseActive() || !map.is(Items.FILLED_MAP) || p.getCooldowns().isOnCooldown(Items.FILLED_MAP) || !ExileSkills.has(p, CARTOGRAPHER_ROYAL)) return;
         ServerLevel level = p.serverLevel();
         MapItemSavedData data = MapItem.getSavedData(map, level);
-        if (data == null || data.locked || data.dimension != level.dimension()) return;
+        if (data == null || data.locked || !covers(data, level, p.blockPosition())) return;
         if (!highPoint(level, p.blockPosition())) {
             Cue.no(p, Why.PLACE);
             return;
@@ -165,7 +165,8 @@ public final class ChartPerks {
         for (int i = 0; i < 8; i++) {
             double a = i * Math.PI / 4;
             int x = feet.getX() + (int) Math.round(Math.cos(a) * HIGH_RING), z = feet.getZ() + (int) Math.round(Math.sin(a) * HIGH_RING);
-            if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) > feet.getY()) return false;
+            if (!level.hasChunkAt(new BlockPos(x, feet.getY(), z))
+                    || level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) >= feet.getY()) return false;
         }
         return true;
     }

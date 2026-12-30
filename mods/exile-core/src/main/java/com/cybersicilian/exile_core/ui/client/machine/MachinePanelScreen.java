@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
+import static com.cybersicilian.exile_core.ui.client.machine.CabinetInput.cell;
+import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
+import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.*;
+import static com.cybersicilian.exile_core.ui.client.machine.MachinePage.*;
 import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.fit;
 import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 
@@ -8,68 +13,72 @@ import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.works.client.WorksBeam;
-import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
-import com.cybersicilian.exile_core.ui.client.dusk.DuskSlots;
+import com.cybersicilian.exile_core.ui.client.machine.CabinetInput.Hit;
 import com.cybersicilian.exile_core.ui.client.machine.MachineRows.Cell;
 import com.cybersicilian.exile_core.ui.client.machine.MachineRows.Row;
+import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.LongSupplier;
+import javax.annotation.Nullable;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** A live, non-pausing view. Status and hand stay pinned while complete rows scroll between them. */
+/** A non-pausing working instrument. One coordinate transform covers the dies, input and keyboard focus. */
 public final class MachinePanelScreen extends Screen {
     static final int ROW = 20;
-    private static final int HEAD = 43, TABS = 20, GUTTER = 15, MARGIN = 10, DIVIDE = 12;
-    private static final int SINGLE = 398, SPLIT_AT = 584, DOUBLE = 724;
-    private static final MachinePage WORK = MachinePage.WORK;
+    private static final int TABLE_X=111, TABLE_Y=35, WIDTH=397, VISIBLE=14, GUTTER=15;
     private static final String PANEL = "work/at_plate";
-    private record Hit(int x, int y, Cell cell) {
-        boolean over(double mx, double my) {
-            return mx >= x && mx < x + cell.width() && my >= y && my < y + 18;
-        }
-    }
-
-    /** Each page keeps its own position. The column headings on the Ports page stay in place. */
-    private record Pane(MachinePage page, int x, int width, List<Row> rows, int limit) {
-        int visible() { return Math.min(limit, rows.size()); }
-        int fixed() { return page == MachinePage.PORTS || page == MachinePage.JOBS ? 1 : 0; }
-        int last() { return rows.size() - visible(); }
-        int room() { return width - (last() > 0 ? GUTTER : 0); }
-    }
 
     private MachinePanel panel;
+    private final LongSupplier clock;
+    private final Consumer<MachinePanels.Act> send;
     private final List<Hit> hits = new ArrayList<>();
-    private final EnumMap<MachinePage, Integer> positions = new EnumMap<>(MachinePage.class);
-    private List<Cell> switches = List.of();
-    private List<MachinePage> pages = List.of(WORK);
-    private List<Pane> panes = List.of();
-    private MachinePage page = WORK;
+    private final HashMap<MachinePage,Integer> positions = new HashMap<>();
+    private final ProcessStrip.Selection selection=new ProcessStrip.Selection();
+    private List<MachinePage> pages=List.of(WORK);
+    private List<Row> rows=List.of();
+    private final HashMap<MachinePage,Integer> heights=new HashMap<>();
+    private MachinePage page=WORK;
     private PortTable.Sort sort = new PortTable.Sort(PortTable.Column.TYPE, false);
-    private boolean closed, stoppedOnly, hotbar, docked, beltChosen, beltOpen;
-    private int beltRows, maxBelt, anchorRows;
-    private MachinePage scrollPage = WORK;
-    private int left, top, wide, tall, body, focus = -1, peek;
-    private Component marker = Component.empty();
-    private MachineSketch sketch;
+    private boolean closed, stoppedOnly;
+    private int focus=-1, peek;
+    private Area hovered;
+    private long tooltipAt;
+    private static final int TOOLTIP_DELAY_MS=325;
+    private float scale=1, left, top;
+    private Component marker=Component.empty();
+    private CabinetInput input;
+    private InstrumentDeck deck;
+    private CabinetHeader head;
+    private ControlBank controls;
+    private MachineModel model;
+    private ProcessStrip process;
+    private StockDrawers drawers;
 
     MachinePanelScreen(MachinePanel panel) {
+        this(panel,Util::getMillis,a -> PacketDistributor.sendToServer(a));
+    }
+
+    MachinePanelScreen(MachinePanel panel,LongSupplier clock,Consumer<MachinePanels.Act> send) {
         super(panel.name());
-        this.panel = panel;
+        this.panel=panel;
+        this.clock=clock;
+        this.send=send;
     }
 
     public static void install() {
@@ -81,6 +90,7 @@ public final class MachinePanelScreen extends Screen {
             }
         };
         HostPlateRenderer.install();
+        PlateOperator.install();
     }
 
     static void show(MachinePanel p) {
@@ -88,7 +98,9 @@ public final class MachinePanelScreen extends Screen {
         if (mc.screen instanceof MachinePanelScreen open && open.panel.at().equals(p.at())) {
             open.refresh(p);
         } else if (p.opens()) {
-            mc.setScreen(new MachinePanelScreen(p));
+            var screen=new MachinePanelScreen(p);
+            screen.page=PlateOperator.selected(mc,p.at());
+            mc.setScreen(screen);
             Moves.moment(WorkBeat.PLATE.moment());
             Moves.play(WorkBeat.PLATE.moment());
             Moves.condition(PANEL, true);
@@ -97,425 +109,409 @@ public final class MachinePanelScreen extends Screen {
 
     @Override
     protected void init() {
-        sketch = MachineSketch.of(minecraft, panel);
-        anchorRows = 0;
+        var book=InstrumentAssets.current();
+        var rig=InstrumentAssets.resolve(book,minecraft,panel);
+        bind(new InstrumentMotion(book,rig,panel,clock.getAsLong(),InstrumentMotion::play),MachineModel.create(minecraft,panel));
+    }
+    void bind(InstrumentMotion motion,MachineModel model) {
+        input=new CabinetInput(motion,send);
+        deck=new InstrumentDeck(input,clock,panel);
+        this.model=model;
+        scale=Math.min((width-4)/(float)InstrumentBook.WIDTH,(height-4)/(float)InstrumentBook.HEIGHT);
+        scale=Math.max(.1f,scale);
+        left=(width-InstrumentBook.WIDTH*scale)/2;
+        top=(height-InstrumentBook.HEIGHT*scale)/2;
         arrange();
     }
+
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override
-    public void tick() {
-        if (peek > 0) peek--;
-        if (hotbar && availableRows() != maxBelt) arrange();
-        if (minecraft != null && minecraft.player != null
-                && !MachinePanels.inReach(minecraft.player, panel.at())) onClose();
+    @Override public void tick() {
+        if (peek>0) peek--;
+        if (input.motion.book!=InstrumentAssets.current()) init();
+        if (minecraft!=null && minecraft.player!=null && !MachinePanels.inReach(minecraft.player,panel.at())) onClose();
     }
 
-    @Override
-    public void removed() {
+    @Override public void removed() {
+        if (input!=null) input.cancel();
+        if (deck!=null) deck.leave();
         if (!closed) {
-            PacketDistributor.sendToServer(new MachinePanels.Act(panel.at(), MachinePanels.CLOSE, "", 0));
-            closed = true;
+            send.accept(new MachinePanels.Act(panel.at(),MachinePanels.CLOSE,"",0));
+            closed=true;
         }
-        Moves.condition(PANEL, false);
+        Moves.condition(PANEL,false);
     }
 
     void refresh(MachinePanel next) {
-        panel = next;
+        if (input==null) { panel=next; return; }
+        input.motion.accept(next,clock.getAsLong(),!page.controls());
+        input.sync(next);
+        deck.observe(next,page);
+        panel=next;
         arrange();
     }
 
-    private List<Row> rows(MachinePage tab, int room) {
-        var sheet = new MachineRows(font, room, panel);
-        return switch (tab) {
-            case WORK -> sheet.work(this::locate, () -> selectPage(MachinePage.PORTS), docked);
-            case PORTS -> new PortTable(font, room, panel.at(), this::locate).arrange(panel.ports(), sort, this::sort);
+    private boolean open(String setting) {
+        var value=InstrumentMotion.setting(panel,setting);
+        return value==null || value.chosen()==0;
+    }
+
+    private List<Row> rows(int width) {
+        var sheet=new MachineRows(font,width,panel,send);
+        return switch(page.kind) {
+            case WORK, METERS, CHECKS, TUNE, SERVICE -> List.of();
+            case PROCESS -> sheet.work(this::locate,()->selectPage(PORTS),false);
+            case PORTS -> new PortTable(font,width,panel.at(),this::locate,open("feed"),open("eject"))
+                    .arrange(panel.ports(),sort,this::sort);
             case SETUP -> sheet.setup(this::locate);
-            case JOBS -> sheet.orders(stoppedOnly, this::filter, this::locate);
+            case JOBS -> sheet.orders(stoppedOnly,this::filter,this::locate);
         };
-    }
-
-    private Pane layout(MachinePage tab, int x, int room, int capacity, @javax.annotation.Nullable List<Row> prepared) {
-        var rows = prepared == null ? rows(tab, room) : prepared;
-        if (rows.size() > capacity) rows = rows(tab, room - GUTTER);
-        var pane = new Pane(tab, x, room, rows, capacity);
-        positions.put(tab, Math.clamp(positions.getOrDefault(tab, 0), 0, pane.last()));
-        return pane;
-    }
-
-    private int availableRows() {
-        return InventoryLock.shownRows(minecraft == null ? null : minecraft.player);
-    }
-
-    private void toggleBelt() {
-        beltOpen = beltRows <= 1;
-        beltChosen = true;
-        focus = -1;
-        arrange();
     }
 
     private void arrange() {
         hits.clear();
-        pages = MachinePage.pages(panel);
-        docked = width >= SPLIT_AT && pages.size() > 1;
-        if (!pages.contains(page)) page = WORK;
-        if (docked && page == WORK) scrollPage = page = pages.get(1);
-        wide = Math.min(docked ? DOUBLE : SINGLE, width - 10);
-        left = (width - wide) / 2;
-        int x = left + MARGIN, room = wide - 2 * MARGIN;
-        switches = new MachineRows(font, room, panel).switches(Math.min(176, room / 2));
-        boolean hand = panel.flow().in().stream().anyMatch(b -> b.allows(MachinePanel.Buffer.PUT | MachinePanel.Buffer.ORDER));
-        hotbar = (page == WORK || docked) && hand;
-        int head = HEAD + (pages.size() > 1 ? TABS : 0);
-        int capacity = Math.max(2, (height - head - 15) / ROW);
-        int primary = docked ? (room - DIVIDE) / 2 : room;
-        maxBelt = availableRows();
-        int extra = Math.min(maxBelt, Math.max(0, capacity - 3));
-        // Prefer showing the full belt without displacing the process. The latch overrides this until closed.
-        var initial = hotbar ? rows(WORK, primary) : null;
-        if (!beltChosen && initial != null) beltOpen = initial.size() + 1 + extra <= capacity;
-        beltRows = hotbar ? 1 + (beltOpen ? extra : 0) : 0;
-        int workLimit = Math.max(1, capacity - beltRows);
-        int high;
-        if (docked) {
-            Pane work = layout(WORK, x, primary, workLimit, initial);
-            Pane detail = layout(page, x + primary + DIVIDE, room - primary - DIVIDE, capacity, null);
-            panes = List.of(work, detail);
-            high = Math.max(work.visible() + beltRows, detail.visible());
-        } else {
-            Pane single = layout(page, x, room, page == WORK ? workLimit : capacity, initial);
-            panes = List.of(single);
-            high = single.visible() + beltRows;
+        pages=MachinePage.pages(panel,deck);
+        if (!pages.contains(page) && page!=PROCESS) {
+            deck.leave();
+            input.cancel();
+            String id=page.name();
+            page=pages.stream().filter(t->t.name().equals(id)).findFirst().orElse(WORK);
+            focus=-1;
+            hovered=null;
         }
-        tall = head + ROW * high + 7;
-        // Measure other pages only on opening or resize. Live progress and a shorter tab must not move the selector.
-        if (anchorRows == 0) {
-            anchorRows = high;
-            for (var tab : pages) {
-                if (tab == page || docked && tab == WORK || anchorRows >= capacity) continue;
-                int count = tab == MachinePage.PORTS ? panel.ports().size() + 1 : rows(tab, primary).size();
-                if (tab == WORK && hand) count += 1 + extra;
-                anchorRows = Math.max(anchorRows, count);
-            }
-            if (hand && hotbar) anchorRows = Math.max(anchorRows, panes.getFirst().rows().size() + 1 + extra);
-        }
-        anchorRows = Math.min(capacity, Math.max(anchorRows, high));
-        top = Math.max(2, (height - head - ROW * anchorRows - 7) / 2);
-        body = top + head;
+        head=new CabinetHeader(panel,input.motion,page,pages,this::selectPage,this::locate,this::locateController,this::onClose);
+        controls=new ControlBank(panel,input,clock,this::locate,()->selectPage(PROCESS));
+        process=new ProcessStrip(panel,input,font,()->selectPage(PROCESS),selection);
+        drawers=new StockDrawers(panel,input,selection,this::locate,()->selectPage(pages.contains(SETUP)?SETUP:PROCESS));
+        rows=rows(WIDTH);
+        if (rows.size()>VISIBLE) rows=rows(WIDTH-GUTTER);
+        heights.merge(page,rows.size(),Math::max);
+        positions.put(page,Math.clamp(positions.getOrDefault(page,0),0,last()));
     }
 
+    private int visible() { return Math.min(VISIBLE,rows.size()); }
+    private int fixed() { return page==PORTS || page==JOBS?1:0; }
+    private int last() { return Math.max(0,rows.size()-VISIBLE); }
     private void selectPage(MachinePage tab) {
-        if (page == tab || !pages.contains(tab) || docked && tab == WORK) return;
-        page = tab;
-        scrollPage = tab;
-        focus = -1;
+        if (page==tab || !pages.contains(tab) && tab!=PROCESS) return;
+        input.cancel();
+        deck.leave();
+        page=tab;
+        hovered=null;
+        model.resetPin();
+        focus=-1;
         arrange();
     }
 
     private void sort(PortTable.Sort value) {
-        sort = value;
-        focus = -1;
-        positions.put(MachinePage.PORTS, 0);
+        sort=value; focus=-1;
+        positions.put(PORTS,0);
         arrange();
     }
 
     private void filter() {
-        stoppedOnly = !stoppedOnly;
-        focus = -1;
-        positions.put(MachinePage.JOBS, 0);
+        stoppedOnly=!stoppedOnly;
+        focus=-1;
+        positions.put(JOBS,0);
         arrange();
     }
 
-    private void locate(MachinePanel.Port port) {
-        locate(port.at(), PortTable.name(port));
+    private void locate(MachinePanel.Port port) { locate(port.at(),PortTable.name(port)); }
+    private void locateController() { locate(panel.at(),panel.name()); }
+    private void locate() {
+        var s=panel.state();
+        if (s.at()==null) { locateController(); return; }
+        send.accept(new MachinePanels.Act(panel.at(),MachinePanels.WHY,"",0));
+        locate(s.at(),s.why());
     }
-
-    private void locate(BlockPos pos, Component name) {
+    private void locate(BlockPos pos,Component name) {
         WorksBeam.showPart(pos);
-        marker = name.copy().append(" · " + pos.toShortString());
-        peek = 32;
+        marker=name.copy().append(" · ").append(pos.toShortString());
+        peek=32;
+        deck.leave();
         hits.clear();
+        input.cancel();
     }
 
-    @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
-        if (peek == 0) g.fill(0, 0, width, height, DuskArt.argb(Dusk.EDGE, 96));
+    @Override public void renderBackground(GuiGraphics g,int mx,int my,float pt) {
+        if (peek==0) g.fill(0,0,width,height,DuskArt.argb(Dusk.EDGE,104));
     }
 
-    @Override
-    public void render(GuiGraphics g, int mx, int my, float pt) {
-        super.render(g, mx, my, pt);
-        hits.clear();
-        if (peek > 0) {
-            int size = Math.min(wide, font.width(marker) + 30);
-            DuskArt.panel(g, (width - size) / 2, height - 34, size, 24, 243);
-            g.drawCenteredString(font, fit(font, marker, size - 22), width / 2, height - 26, DuskArt.opaque(Dusk.HEADING));
+    @Override public void render(GuiGraphics g,int mx,int my,float pt) {
+        super.render(g,mx,my,pt);
+        if (peek>0) {
+            int size=Math.min(width-4,font.width(marker)+30);
+            DuskArt.panel(g,(width-size)/2,height-34,size,24,243);
+            g.drawCenteredString(font,fit(font,marker,size-22),width/2,height-26,DuskArt.opaque(Dusk.HEADING));
             return;
         }
-        DuskArt.panel(g, left, top, wide, tall, 249);
-        header(g, mx, my);
-        if (pages.size() > 1) tabs(g, mx, my);
-        if (docked) {
-            int division = panes.get(1).x() - DIVIDE / 2;
-            g.fill(division, body - TABS, division + 1, top + tall - 7, DuskArt.opaque(Dusk.LINE));
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        Hit over;
+        try {
+            over=drawCabinet(g,mx,my,minecraft.player==null?null:minecraft.player.getInventory());
+        } finally {
+            RenderSystem.disableBlend();
         }
-        for (var pane : panes) drawPane(g, mx, my, pane);
-        if (hotbar && minecraft != null && minecraft.player != null) hotbar(g, mx, my, minecraft.player.getInventory());
-        if (focus >= hits.size()) focus = -1;
-        Hit over = focus < 0 ? under(mx, my) : hits.get(focus);
-        if (sketch != null) {
-            BlockPos pin = over != null && over.cell().target() != null ? over.cell().target() : panel.state().at();
-            sketch.draw(g, left + MARGIN, top + 7, pin);
-        }
-        if (over != null) {
-            var cell = over.cell();
-            if (cell.click() != null || cell.shift() != null || focus >= 0)
-                DuskArt.box(g, over.x() - 1, over.y() - 1, cell.width() + 2, 20, DuskArt.opaque(Dusk.GILT_HI));
-            int tx = focus < 0 ? mx : over.x() + cell.width() / 2, ty = focus < 0 ? my : over.y() + 9;
-            if (!cell.item().isEmpty() && minecraft != null) {
-                // Pass through NeoForge's item-aware route, including Tinkers' component and modifier details.
-                var stack = cell.item();
-                var text = new ArrayList<>(getTooltipFromItem(minecraft, stack));
-                int next = Math.min(1, text.size());
-                if (!cell.name().getString().equals(stack.getHoverName().getString())) text.add(next++, cell.name());
-                if (cell.hint() != null) text.add(next, cell.hint().copy().withColor(Dusk.GILT_HI));
-                g.renderTooltip(font, text, stack.getTooltipImage(), stack, tx, ty);
-                return;
-            }
-            List<FormattedCharSequence> lines = new ArrayList<>();
-            int wrap = Math.min(236, width - 32);
-            lines.addAll(font.split(cell.name(), wrap));
-            if (cell.hint() != null) lines.addAll(font.split(cell.hint().copy().withColor(Dusk.GILT_HI), wrap));
-            g.renderTooltip(font, lines, tx, ty);
-        }
+        if (showTip(over)) tooltip(g,mx,my,over);
     }
 
-    private void tabs(GuiGraphics g, int mx, int my) {
-        int y = top + HEAD;
-        if (docked) {
-            Pane work = panes.getFirst();
-            MachineKit.tab(g, font, work.x(), y, work.width(), WORK, panel, true, false);
+    boolean showTip(@Nullable Hit hit) {
+        if (hit==null || input.gripped() || deck.switches.gripped()) {
+            hovered=null;
+            return false;
         }
-        Pane p = panes.getLast();
-        int first = docked ? 1 : 0, n = pages.size() - first;
-        for (int i = 0; i < n; i++) {
-            MachinePage tab = pages.get(first + i);
-            int x = p.x() + i * p.width() / n;
-            int w = p.x() + (i + 1) * p.width() / n - x - (i == n - 1 ? 0 : 2);
-            var name = tab.label().copy();
-            if (tab == page) name.append(" · ").append(tr("tab.selected"));
-            draw(g, mx, my, x, y, new Cell(w, name, tab.description(panel), () -> selectPage(tab), null, null,
-                    (ink, tx, ty, lit) -> MachineKit.tab(ink, font, tx, ty, w, tab, panel, tab == page, lit)));
+        if (focus>=0) return true;
+        long now=clock.getAsLong();
+        if (!hit.area().equals(hovered)) {
+            hovered=hit.area();
+            // Inspect native stacks immediately. Keep an instrument visible during its operation.
+            tooltipAt=now+(hit.part()==null && !hit.cell().item().isEmpty()?0:TOOLTIP_DELAY_MS);
         }
+        return now>=tooltipAt;
     }
 
-    private void header(GuiGraphics g, int mx, int my) {
-        int x = left + MARGIN + (sketch == null ? 0 : MachineSketch.SPACE);
-        int y = top + 5, right = left + wide - MARGIN;
-        var state = panel.state();
-        int stop = right - 18;
-        for (var cell : switches) stop -= cell.width() + MachineRows.GAP;
-        int available = stop - x;
-        int indent = sketch == null ? 20 : 2;
-        var name = fit(font, panel.name(), available - indent - 2);
-        var title = new Cell(available, panel.name(), tr("state." + state.kind().id()), null, null, null, (ink, tx, ty, lit) -> {
-            if (sketch == null) MachineKit.stateMark(ink, tx + 8, ty + 9, state.kind());
-            ink.drawString(font, name, tx + indent, ty + 5, DuskArt.opaque(Dusk.GILT_HI), false);
-        });
-        draw(g, mx, my, x, y, title);
-        for (var cell : switches) {
-            draw(g, mx, my, stop, y, cell);
-            stop += cell.width() + MachineRows.GAP;
-        }
-        var close = new Cell(18, tr("action.close"), this::onClose, (ink, tx, ty, lit) ->
-                ink.drawCenteredString(font, "×", tx + 9, ty + 5, DuskArt.opaque(lit ? Dusk.GILT_HI : Dusk.MUTED)));
-        draw(g, mx, my, right - 18, y, close);
-        var text = tr("state." + state.kind().id()).copy();
-        if (!state.why().getString().isBlank()) text.append(" · ").append(state.why());
-        Runnable show = state.at() == null ? null : () -> {
-            PacketDistributor.sendToServer(new MachinePanels.Act(panel.at(), MachinePanels.WHY, "", 0));
-            WorksBeam.showPart(state.at());
-            marker = state.why();
-            peek = 32;
-            hits.clear();
-        };
-        int room = right - x;
-        var why = new Cell(room, text, show == null ? null : tr("action.show"), show, null, null, (ink, tx, ty, lit) -> {
-            ink.fill(tx, ty, tx + room, ty + 17, DuskArt.opaque(lit && show != null ? Dusk.BUTTON : Dusk.BUTTON_DARK));
-            if (sketch == null) ink.fill(tx, ty, tx + 2, ty + 17, DuskArt.opaque(MachineKit.colour(state.kind())));
-            else MachineKit.stateMark(ink, tx + 8, ty + 8, state.kind());
-            int start = sketch == null ? 6 : 20;
-            if (!state.wanted().isEmpty()) {
-                ink.renderItem(state.wanted(), tx + start - 1, ty + 1);
-                start += 18;
-            }
-            MachineKit.twoLines(ink, font, text, tx + start, ty, room - start - (show == null ? 3 : 18), DuskArt.opaque(Dusk.TEXT));
-            if (show != null) MachineKit.whyMark(ink, font, tx + room - 14, ty + 3, lit);
-        });
-        draw(g, mx, my, x, y + 19, why);
-    }
-
-    private void drawPane(GuiGraphics g, int mx, int my, Pane pane) {
-        int offset = positions.get(pane.page());
-        for (int i = 0; i < pane.visible(); i++) {
-            var row = pane.rows().get(i < pane.fixed() ? i : offset + i);
-            int y = body + i * ROW;
-            int x = pane.x();
-            if (row.label() != null) {
-                rule(g, x, y, pane.room(), row.label());
-                x += MachineRows.LABEL;
-            } else if (i > 0 && pane.page() != WORK) rule(g, x, y, pane.room(), null);
-            for (var cell : row.cells()) {
-                draw(g, mx, my, x, y + 1, cell);
-                x += cell.width() + row.gap();
+    @Nullable Hit drawCabinet(GuiGraphics g,double mx,double my,@Nullable Inventory bag) {
+        hits.clear();
+        long now=clock.getAsLong();
+        input.motion.advance(now);
+        deck.advance(now);
+        var ink=new CabinetInk(g,font);
+        ink.style(input.motion.style);
+        input.motion.notes.observe(panel);
+        ink.push(left,top,scale,scale);
+        double x=localX(mx),y=localY(my);
+        ink.ground();
+        head.draw(ink,hits);
+        if (page.deck()) {
+            deck.draw(ink,page,hits,model,this::locate,this::locateController,x,y,this::scroll);
+            if (page.inventory()) {
+                drawers.draw(ink,hits,minecraft,bag);
+                model.add(modelArea(),panel,hits,x,y,this::locate,this::locateController);
             }
         }
-        if (pane.last() > 0) scrollBar(g, mx, my, pane, offset);
+        else {
+            controls.draw(ink,page==WORK,hits);
+            if (page!=WORK) table(ink,x,y);
+            if (shortTable()) process.draw(ink,hits);
+            if (showPack()) drawers.draw(ink,hits,minecraft,bag);
+            model.add(modelArea(),panel,hits,x,y,this::locate,this::locateController);
+        }
+        if (focus>=hits.size()) focus=-1;
+        Hit over=focus<0?under(x,y):hits.get(focus);
+        if (!page.deck() || page.inventory()) model.draw(ink,modelArea(),input.motion,panel,over==null?null:over.cell().target());
+        if (over!=null && (over.actionable() || focus>=0)) ink.focus(over.area());
+        ink.pop();
+        return over;
     }
 
-    private void rule(GuiGraphics g, int x, int y, int room, Component label) {
-        if (label == null) g.fill(x, y, x + room, y + 1, DuskArt.opaque(Dusk.SLOT_EDGE));
-        if (label != null) g.drawString(font, fit(font, label, MachineRows.LABEL - 4), x, y + 6, DuskArt.opaque(Dusk.HEADING), false);
+    private boolean shortTable() { return !page.deck() && (page==WORK || heights.getOrDefault(page,0)<=5); }
+    private boolean showPack() { return page.inventory() || !page.deck() && (page==WORK || heights.getOrDefault(page,0)<=8); }
+
+    private boolean onModel(double x,double y) { return page.deck()?deck.onModel(x,y) || page.inventory() && modelArea().has(x,y):modelArea().has(x,y); }
+
+    private Area modelArea() {
+        return showPack()?input.motion.layout.get("ports").area():new Area(13,148,87,95);
     }
 
-    void hotbar(GuiGraphics g, int mx, int my, Inventory inventory) {
-        Pane work = panes.getFirst();
-        int foot = top + tall - 7 - ROW;
-        int left = work.x() + (work.width() - 9 * DuskSlots.PITCH) / 2;
-        int side = left - work.x() - 5;
-        MachineInstruments.rule(g, work.x(), foot - (beltRows - 1) * ROW, work.width());
-        if (maxBelt > 0)
-            draw(g, mx, my, work.x(), foot + 1, MachineBelt.latch(font, side, beltRows > 1, this::toggleBelt));
-        for (int row = beltRows - 1; row >= 0; row--) {
-            int start = row == 0 ? 0 : 36 - row * 9;
-            for (int col = 0; col < 9; col++) {
-                int y = foot - row * ROW + 1;
-                draw(g, mx, my, left + col * DuskSlots.PITCH, y, MachineBelt.tile(font, inventory, start + col, minecraft));
+    private void tooltip(GuiGraphics g,int mx,int my,Hit hit) {
+        var c=hit.cell();
+        int x=focus<0?mx:(int)(left+hit.area().cx()*scale);
+        int y=focus<0?my:(int)(top+hit.area().cy()*scale);
+        if (!c.item().isEmpty()) {
+            var stack=c.item();
+            var text=new ArrayList<>(getTooltipFromItem(minecraft,stack));
+            int index=Math.min(1,text.size());
+            if (!c.name().getString().equals(stack.getHoverName().getString())) text.add(index++,c.name());
+            if (c.hint()!=null) text.add(index,c.hint().copy().withColor(Dusk.GILT_HI));
+            g.renderTooltip(font,text,stack.getTooltipImage(),stack,x,y);
+            return;
+        }
+        List<FormattedCharSequence> lines=new ArrayList<>();
+        int wrap=Math.min(236,width-32);
+        lines.addAll(font.split(c.name(),wrap));
+        if (c.hint()!=null) lines.addAll(font.split(c.hint().copy().withColor(Dusk.GILT_HI),wrap));
+        g.renderTooltip(font,lines,x,y);
+    }
+
+    private void table(CabinetInk ink,double mx,double my) {
+        ink.frame(LEDGER,104,27,413,shortTable()?116:showPack()?174:292);
+        if (!shortTable()) tableActions(ink);
+        tableRows(ink,mx,my);
+    }
+
+    private void tableActions(CabinetInk ink) {
+        if (showPack()) {
+            var here=new Area(14,147,85,51);
+            ink.die(CASE,11,145,92,56);
+            controls.locator(ink,here,hits);
+            return;
+        }
+        var back=new Area(14,286,85,27);
+        ink.die(TAB,back);
+        ink.lettering(tr("hardware.return"),back.cx(),back.cy()-2,69,8.4,0x34190a,false);
+        hits.add(new Hit(back,cell(back,tr("hardware.return"),null,()->selectPage(WORK)),null,-1));
+        controls.locator(ink,new Area(14,246,85,37),hits);
+    }
+
+    private void tableRows(CabinetInk ink,double mx,double my) {
+        int offset=positions.get(page);
+        for(int i=0;i<visible();i++) {
+            var row=rows.get(i<fixed()?i:offset+i);
+            int x=TABLE_X,y=TABLE_Y+i*ROW;
+            if (i%2==1) ink.tile(x,y,WIDTH-(last()>0?GUTTER:0),ROW,0x161b1008);
+            if (i>0) ink.tile(x,y,WIDTH-(last()>0?GUTTER:0),.56,i==fixed()?0xffb7823e:0xff48301c);
+            if(row.label()!=null) {
+                CabinetType.column(ink.g,font,row.label(),x,y+1,MachineRows.LABEL-4,DuskArt.opaque(Dusk.HEADING));
+                x+=MachineRows.LABEL;
+            }
+            for (var c:row.cells()) {
+                drawCell(ink,mx,my,x,y+1,c);
+                x+=c.width()+row.gap();
             }
         }
-        var hand = inventory.getSelected();
-        var name = hand.isEmpty() ? tr("empty") : hand.getHoverName();
-        var label = fit(font, name, side);
-        var selected = new Cell(side, name, tr("bag.use"), null, null, null, (ink, x, y, lit) -> {
-            ink.drawString(font, fit(font, tr("bag.hand"), side), x, y, DuskArt.opaque(Dusk.HEADING), false);
-            ink.drawString(font, label, x, y + 10, DuskArt.opaque(Dusk.TEXT), false);
-        });
-        draw(g, mx, my, left + 9 * DuskSlots.PITCH + 5, foot + 1, selected);
-    }
-
-    private void scrollBar(GuiGraphics g, int mx, int my, Pane pane, int offset) {
-        int y = body, x = pane.x() + pane.width() - 13, track = pane.visible() * ROW - 40;
-        if (track > 0) {
-            int thumb = Math.max(4, track * pane.visible() / pane.rows().size());
-            int start = y + 20 + (track - thumb) * offset / pane.last();
-            g.fill(x + 5, y + 20, x + 8, y + 20 + track, DuskArt.opaque(Dusk.SLOT_EDGE));
-            g.fill(x + 5, start, x + 8, start + thumb, DuskArt.opaque(Dusk.GILT));
+        if (last()>0) {
+            int x=TABLE_X+WIDTH-13,track=visible()*ROW-40;
+            int size=Math.max(5,track*visible()/rows.size());
+            int y=TABLE_Y+20+(track-size)*offset/last();
+            ink.tile(x+5,TABLE_Y+20,3,track,0xff38271b);
+            ink.die(ARM,x+4,y,5,size);
+            if (offset>0) drawCell(ink,mx,my,x,TABLE_Y+1,arrow(-1));
+            if (offset<last()) drawCell(ink,mx,my,x,TABLE_Y+visible()*ROW-19,arrow(1));
         }
-        if (offset > 0) draw(g, mx, my, x, y + 1, arrow(pane, -1));
-        if (offset < pane.last()) draw(g, mx, my, x, y + pane.visible() * ROW - 19, arrow(pane, 1));
     }
 
-    private Cell arrow(Pane pane, int direction) {
-        return new Cell(13, tr(direction > 0 ? "action.down" : "action.up"), () -> scroll(pane, direction),
-                (g, x, y, lit) -> MachineKit.caret(g, x + 6, y + 9, direction > 0, DuskArt.opaque(lit ? Dusk.GILT_HI : Dusk.GILT)));
+    private Cell arrow(int direction) {
+        return new Cell(13,tr(direction>0?"action.down":"action.up"),()->scroll(direction),
+                (g,x,y,lit)->MachineKit.caret(g,x+6,y+9,direction>0,DuskArt.opaque(lit?Dusk.GILT_HI:Dusk.GILT)));
     }
 
-    private void draw(GuiGraphics g, int mx, int my, int x, int y, Cell cell) {
-        Hit hit = new Hit(x, y, cell);
-        cell.paint().draw(g, x, y, focus < 0 ? hit.over(mx, my) : focus == hits.size());
+    private void drawCell(CabinetInk ink,double mx,double my,int x,int y,Cell cell) {
+        var hit=new Hit(new Area(x,y,cell.width(),18),cell,null,-1);
+        cell.paint().draw(ink.g,x,y,focus<0?hit.over(mx,my):focus==hits.size());
         hits.add(hit);
     }
 
-    private Hit under(double mx, double my) {
-        for (Hit hit : hits) if (hit.over(mx, my)) return hit;
+    private Hit under(double x,double y) {
+        for (var hit:hits) if (hit.over(x,y)) return hit;
         return null;
     }
+    private double localX(double x) { return (x-left)/scale; }
+    private double localY(double y) { return (y-top)/scale; }
 
-    private boolean activate(Hit hit, boolean secondary) {
-        if (hit == null) return false;
-        Runnable action = hit.cell().action(secondary, hasShiftDown());
-        if (action == null) return false;
-        action.run();
-        if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
-        return true;
+    @Override public void mouseMoved(double x,double y) {
+        focus=-1;
+        if (model!=null && !onModel(localX(x),localY(y))) model.resetPin();
+    }
+    @Override public boolean mouseClicked(double mx,double my,int button) {
+        if (peek>0) { peek=0;return true; }
+        focus=-1;
+        hovered=null;
+        if (button==0 || button==1) {
+            double x=localX(mx),y=localY(my);
+            var hit=under(x,y);
+            if (page.controls() && deck.switches.press(hit,button,x,y)) return true;
+            if (hit!=null && hit.part()!=null)
+                return input.press(hit,panel,button,x,y,clock.getAsLong());
+            if (input.activate(hit,button==1,minecraft!=null && hasShiftDown(),clock.getAsLong())) return true;
+        }
+        return super.mouseClicked(mx,my,button);
     }
 
-    @Override public void mouseMoved(double x, double y) { focus = -1; }
-
-    @Override
-    public boolean mouseClicked(double mx, double my, int button) {
-        if (peek > 0) { peek = 0; return true; }
-        focus = -1;
-        return (button == 0 || button == 1) && activate(under(mx, my), button == 1) || super.mouseClicked(mx, my, button);
+    @Override public boolean mouseDragged(double mx,double my,int button,double dx,double dy) {
+        if (page.controls() && deck.switches.drag(button,localX(mx),localY(my),minecraft!=null && hasShiftDown())) return true;
+        return input.drag(button,localX(mx),localY(my)) || super.mouseDragged(mx,my,button,dx,dy);
     }
 
-    private boolean scroll(Pane pane, int delta) {
-        int from = positions.get(pane.page());
-        int to = Math.clamp(from + delta, 0, pane.last());
-        if (to == from) return false;
-        scrollPage = pane.page();
-        positions.put(pane.page(), to);
-        focus = -1;
+    @Override public boolean mouseReleased(double mx,double my,int button) {
+        if (page.controls() && deck.switches.release(button,localX(mx),localY(my),minecraft!=null && hasShiftDown())) return true;
+        return input.release(panel,button,localX(mx),localY(my),clock.getAsLong()) || super.mouseReleased(mx,my,button);
+    }
+
+    private boolean scroll(int delta) {
+        if (page.deck()) {
+            if (!deck.scroll(page,delta)) return false;
+            focus=-1;
+            hits.clear();
+            return true;
+        }
+        int from=positions.get(page),to=Math.clamp(from+delta,0,last());
+        if (to==from) return false;
+        positions.put(page,to);
+        focus=-1;
         hits.clear();
         return true;
     }
 
-    private Pane paneAt(double x) {
-        if (docked && x < panes.getLast().x() - DIVIDE / 2) return panes.getFirst();
-        return panes.getLast();
-    }
-
-    @Override
-    public boolean mouseScrolled(double x, double y, double dx, double dy) {
-        if (peek > 0) return true;
-        return dy != 0 && scroll(paneAt(x), dy < 0 ? 1 : -1) || super.mouseScrolled(x, y, dx, dy);
-    }
-
-    @Override
-    public boolean keyPressed(int key, int scan, int modifiers) {
-        if (peek > 0 && key != GLFW.GLFW_KEY_ESCAPE) { peek = 0; return true; }
-        if (minecraft != null && minecraft.options.keyInventory.matches(key, scan)) {
-            onClose();
+    @Override public boolean mouseScrolled(double mx,double my,double dx,double dy) {
+        if (peek>0) return true;
+        hovered=null;
+        if (dy==0) return super.mouseScrolled(mx,my,dx,dy);
+        int by=dy<0?1:-1;
+        double x=localX(mx),y=localY(my);
+        var hit=under(x,y);
+        if (hit!=null && hit.part()!=null && hit.part().kind()==InstrumentBook.Kind.SELECTOR) {
+            var s=InstrumentMotion.setting(panel,hit.part().key());
+            if (s!=null) input.choose(panel,hit.part(),s.chosen()+by,clock.getAsLong());
             return true;
         }
-        if (hotbar && minecraft != null)
-            for (int i = 0; i < 9; i++) if (minecraft.options.keyHotbarSlots[i].matches(key, scan)) {
-                MachineBelt.select(minecraft, i);
+        if (page.controls() && deck.switches.wheel(hit,-by,minecraft!=null && hasShiftDown())) return true;
+        if (onModel(x,y) && model.cycle(panel,by)) return true;
+        if (shortTable() && process.scroll(x,y,by) || showPack() && drawers.scroll(x,y,by)) {
+            hits.clear();
+            return true;
+        }
+        return scroll(by) || super.mouseScrolled(mx,my,dx,dy);
+    }
+
+    @Override public boolean keyPressed(int key,int scan,int modifiers) {
+        if (peek>0 && key!=GLFW.GLFW_KEY_ESCAPE) { peek=0;return true; }
+        if (minecraft!=null && minecraft.options.keyInventory.matches(key,scan)) { onClose();return true; }
+        if (showPack() && minecraft!=null)
+            for (int i=0;i<9;i++) if(minecraft.options.keyHotbarSlots[i].matches(key,scan)) {
+                MachineBelt.select(minecraft,i);
                 return true;
             }
-        if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_RIGHT) {
-            int first = docked ? 1 : 0, direction = key == GLFW.GLFW_KEY_LEFT ? -1 : 1;
-            int index = Math.floorMod(pages.indexOf(page) - first + direction, pages.size() - first);
-            selectPage(pages.get(first + index));
+        if (page.controls() && focus>=0 && focus<hits.size()
+                && deck.switches.key(hits.get(focus),key,(modifiers&GLFW.GLFW_MOD_SHIFT)!=0)) return true;
+        if(key==GLFW.GLFW_KEY_LEFT || key==GLFW.GLFW_KEY_RIGHT) {
+            int direction=key==GLFW.GLFW_KEY_LEFT?-1:1;
+            int index=Math.floorMod(Math.max(0,pages.indexOf(page))+direction,pages.size());
+            selectPage(pages.get(index));
             return true;
         }
-        Pane pane = focus >= 0 && focus < hits.size() ? paneAt(hits.get(focus).x())
-                : docked && scrollPage == WORK ? panes.getFirst() : panes.getLast();
-        int step = Math.max(1, pane.visible() - pane.fixed());
-        if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_UP) return scroll(pane, key == GLFW.GLFW_KEY_UP ? -1 : -step);
-        if (key == GLFW.GLFW_KEY_PAGE_DOWN || key == GLFW.GLFW_KEY_DOWN) return scroll(pane, key == GLFW.GLFW_KEY_DOWN ? 1 : step);
-        if (key == GLFW.GLFW_KEY_HOME || key == GLFW.GLFW_KEY_END) return scroll(pane, key == GLFW.GLFW_KEY_HOME ? -pane.last() : pane.last());
-        if (key == GLFW.GLFW_KEY_TAB && !hits.isEmpty()) {
-            boolean reverse = (modifiers & GLFW.GLFW_MOD_SHIFT) != 0;
-            focus = Math.floorMod(focus < 0 ? reverse ? -1 : 0 : focus + (reverse ? -1 : 1), hits.size());
+        int step=Math.max(1,visible()-fixed());
+        if (key==GLFW.GLFW_KEY_PAGE_UP || key==GLFW.GLFW_KEY_UP) return scroll(key==GLFW.GLFW_KEY_UP?-1:-step);
+        if (key==GLFW.GLFW_KEY_PAGE_DOWN || key==GLFW.GLFW_KEY_DOWN) return scroll(key==GLFW.GLFW_KEY_DOWN?1:step);
+        if (key==GLFW.GLFW_KEY_HOME || key==GLFW.GLFW_KEY_END) return scroll(key==GLFW.GLFW_KEY_HOME?-last():last());
+        if(key==GLFW.GLFW_KEY_TAB && !hits.isEmpty()) {
+            boolean reverse=(modifiers&GLFW.GLFW_MOD_SHIFT)!=0;
+            boolean inspect=(modifiers&GLFW.GLFW_MOD_CONTROL)!=0;
+            for(int i=0;i<hits.size();i++) {
+                focus=Math.floorMod(focus<0?reverse?-1:0:focus+(reverse?-1:1),hits.size());
+                if(inspect || hits.get(focus).actionable()) break;
+            }
             return true;
         }
-        if (focus >= 0 && focus < hits.size() && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER
-                || key == GLFW.GLFW_KEY_SPACE)) return activate(hits.get(focus), key == GLFW.GLFW_KEY_SPACE);
-        return super.keyPressed(key, scan, modifiers);
+        if (focus>=0 && focus<hits.size() && (key==GLFW.GLFW_KEY_ENTER || key==GLFW.GLFW_KEY_KP_ENTER
+                || key==GLFW.GLFW_KEY_SPACE)) {
+            var hit=hits.get(focus);
+            return input.activate(hit,key==GLFW.GLFW_KEY_SPACE && hit.cell().right()!=null,
+                    (modifiers&GLFW.GLFW_MOD_SHIFT)!=0,clock.getAsLong());
+        }
+        return super.keyPressed(key,scan,modifiers);
     }
 
-    @Override
-    protected void updateNarrationState(NarrationElementOutput out) {
-        out.add(NarratedElementType.TITLE, panel.name().copy().append(" · ").append(page.label()));
-        if (peek > 0) out.add(NarratedElementType.HINT, marker);
-        else if (focus >= 0 && focus < hits.size()) {
-            var cell = hits.get(focus).cell();
-            out.add(NarratedElementType.HINT, cell.name());
-            if (cell.hint() != null) out.add(NarratedElementType.USAGE, cell.hint());
+    @Override protected void updateNarrationState(NarrationElementOutput out) {
+        out.add(NarratedElementType.TITLE,panel.name().copy().append(" · ").append(page.label()));
+        if(peek>0) out.add(NarratedElementType.HINT,marker);
+        else if(focus>=0 && focus<hits.size()) {
+            var c=hits.get(focus).cell();
+            out.add(NarratedElementType.HINT,c.name());
+            if(c.hint()!=null) out.add(NarratedElementType.USAGE,c.hint());
         } else {
-            out.add(NarratedElementType.HINT, panel.state().why());
-            out.add(NarratedElementType.USAGE, tr("action.keys"));
+            out.add(NarratedElementType.HINT,panel.state().why());
+            out.add(NarratedElementType.USAGE,tr("action.keys"));
         }
     }
 }

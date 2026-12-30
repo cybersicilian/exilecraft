@@ -36,6 +36,45 @@ Each result owns a recipe grid. Long **Used In** lists link to the exact grid, i
 first page. Preserve each recipe ID when changing its presentation. The Field Guide uses the same page turns.
 Trial totals, backup and restore always cover every walkthrough, including the ones outside the visible slice.
 
+## Recipe Chains
+
+The branching icon opens a [Recipe Chain](https://cybersicilian.github.io/exilecraft/recipe-chain.html?recipe=exile_core:station/workbench)
+for that result and method. **Used In** links each result to its exact grid. Follow the station name to
+its article or its recipe list. To change a process in the graph, open the numbered dropdown beside
+the station. The number counts available recipes. An intermediate can also use stock. Changing its
+process updates every use of that item. The batch size and other choices stay in the URL.
+
+Hover or focus a **#** tag to preview members. Click or tap the tag or the marked square to search the
+full list. In **Used In**, filter by item, station or tag, including full IDs like #exile_core:tools/saws.
+**⇄** marks alternatives that aren't a single tag. A greyed entry belongs to the tag but
+fails another requirement. On an article, the name opens the member's page when available. The graph
+icon beside an accepted member pins it to that recipe. In the graph’s process list, choosing a member
+selects both the method and that ingredient. **‹ Processes** returns to the same search and position.
+A substitution affects the chosen slot. Matching slots carry choices across processes.
+
+The grid and the graph use the same ingredient predicates and recipe station resolver. The wiki
+runs the progression tool’s station assignments against the pack, including tags and grid dimensions.
+Keep named machine mappings in `wiki_stations.py`. Regenerate the source snapshot after assignment
+changes. `recipe_parts.py` writes a small, content-addressed list for each distinct ingredient choice.
+Only the graph loads the full recipe index. Keep `ingredients/` with downloaded pages.
+
+The complete data pass uses JDK 21 and the hash-checked Gson library to replay the progression tool’s
+manufacturing transformations. It reads built-in NeoForge tags, mod jars, then the pack. No game is run.
+A local art-only jar directory without the two inputs under `wiki/` skips that replay. Use the managed input
+directory when comparing quantities. `recipe_materials.py` reads station bills and tool definitions. Wooden
+Part Builder methods describe the default plank material. Dynamic material combinations, fuel, wear and power
+are outside these counts. An unknown producer, empty tag, chance yield or stock-dependent conversion is
+identified in the plan. Existing static recipe grids remain usable without the graph.
+
+`recipe_chain.py` writes the shared versioned book. Only the chain page loads it. Registry IDs distinguish
+items on the same article. The DOM-independent planner merges demand before whole-batch rounding, and the
+layered layout accepts node sizes from the view. The recipe tag list and accepted predicate are separate.
+Run `node --test tools/wiki/test_recipe_plan.cjs` in addition to the Python tests. To preserve older page
+numbers when lists shrink, keep their slugs under `EARLIER_PAGES`. The shared script checks the current
+recipe routes only if a saved fragment is absent.
+
+## Wiki Inputs
+
 A full `fetch_jars.py` run records the verified filenames in `wiki-jars.txt`. This keeps earlier versions in
 the shared cache out of the published recipes. For a manual selection, pass `--jars` a separate directory
 without that manifest. A Bedrock-only fetch leaves the existing selection alone.
@@ -77,7 +116,8 @@ Keep player trial notes out of the source data. The browser stores them locally 
 | `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
 | `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
 | `wiki.json` → `iconless` | Pages left without an icon on purpose, each with why (air, technical entities and projectiles, banners drawn from their patterns, Twilight Forest's unfinished plateau boss); they stay out of "Pages without a sprite", which should hold nothing else after a build with the jars (#311) |
-| `wiki.json` → `art_packs` (`tools/wiki/art/pixellab-art.zip`) | The art pipeline's finished PixelLab art (fg27-art `out/S5`, `out/S4/*/assets`, resource-pack layout). It replaces placeholder models and textures, the repo's own included. Refresh with `python3 tools/wiki/sync_art.py` on the Mac (reads `~/Documents/Projects/fg27-art/out`, writes the zip only when the art changed), then commit |
+| `wiki.json` → `game_item_art` | Items that follow in-game art. For matching IDs, Core’s always-on resource packs (last wins) take precedence over repository assets, jars and finally the art archive. Models and textures resolve separately. ChemLib ingots and nuggets use the element’s tint. |
+| `wiki.json` → `art_packs` (`tools/wiki/art/pixellab-art.zip`) | The art pipeline's finished PixelLab art (fg27-art `out/S5`, `out/S4/*/assets`, resource-pack layout). It replaces placeholder models and textures except for the selected game items above. Refresh with `python3 tools/wiki/sync_art.py` on the Mac (reads `~/Documents/Projects/fg27-art/out`, writes the zip only when the art changed), then commit |
 | Minecraft 1.21.1 client jar and the pack's mod jars (`fetch_jars.py` → `tools/wiki/.jars`, gitignored), and the jars they bundle (`META-INF/jarjar`) | Vanilla and third-party names, models and textures, so every item, block and mob shows its real sprite; fluid tags (`c:crude_oil` draws a member fluid); which mods are installed; ChemLib's `data/chemlib/elements.json` (atomic numbers, symbols, colours) for the Chemist's Chart |
 | `tools/wiki/portraits/<ns>/<entity>.png` | A picture of a mob or boss drawn by code (a render, an in-game shot): its icon, ahead of anything guessed. Dropping a file in is enough. The Foundry Keeper, Tolling Ring and Loose Bell come from the art pipeline's previews (fg27-art `out/05b/preview/*_three_quarter.png`, cut to 128 px on a clear background) |
 | `wiki.json` → `looks` | How a code-drawn entity looks in game when it has no model or portrait: `{like: <vanilla mob>, texture?}` draws a vanilla Bedrock model with a texture (Twilight Forest's boar is a pig with `wildboar.png`), `{item: id}` an item's sprite (projectiles, the Gale Orrery's clock), `{texture: key}` a flat texture, `{face: key}` a skin's face, `{entity: key}` an entity texture as mob pages draw one, `{as: id}` another page's icon (a backpack tier drawn as the backpack page). Also fixes ledger ids that name a vanilla thing loosely (`minecraft:scute`). Keep it in step with the mods' renderers |
@@ -116,7 +156,20 @@ Python 3.12+, no packages. `dist/` and `.cache/` are gitignored.
 
 The wiki's periodic table is the design's **Chemist's Chart** (`periodic-table.html`, drawn by `chart.py` as an SVG) as a star chart: the fallen star at the centre, acts as rings going outward (the act an element can first be isolated in), families as sectors (`elements.py` → `family`: life, earth and salts, working metals, precious and heavy, Starfall). It holds only the elements the pack uses: the ones the ledger names (`chemlib:<element>` and its forms, with the ledger's act) and the ones some item's makeup holds (drawn dashed when no ledger row isolates them yet, at the act of the first item that holds them), plus the six Starfall elements from the design doc (`design.md` → Chemistry and alchemy, `materials.md` → Fantasy elements). An element with no page links the material it comes from (`wiki.json` → `chart_sources`). `elements.py` also keeps the standard 18-column positions (`python3 tools/wiki/elements.py` self-checks both).
 
-**Makeups.** Every item has a makeup, the elements it is made of (design doc, Chemistry and alchemy). `makeup.py` (independent of the wiki; `python3 tools/wiki/makeup.py` self-checks it) solves them: raw materials from the word rules in `makeup.json` (ores are their minerals, wood is C H O, redstone is cinnabar with Fulgurium; a ChemLib element's name is a rule too), then everything made takes the elements of its main recipe's inputs, then breakdown recipes (crushing, recycling), the item's tags and weak shape rules fill what is left. It reads every recipe the pages show: the repository's and the mod jars'. Item pages show the makeup as element chips in the infobox; the chart's card lists what each element is in. The build writes `dist/makeup.json`, and `--makeup-out mods/exile-core/src/main/resources/assets/exile_core/makeup.json` writes the copy Exile Core's tooltips read (`chemistry/client/MakeupTooltips`), so the wiki and the game agree. Rebuild it with the jars present (`fetch_jars.py`) whenever recipes or `makeup.json` change; without the jars most mod items get no makeup. To fix an item's makeup, add or reorder a rule, or set it under `fixed`. The report ends with the item pages still without one, by mod ("none yet: ..."), and `--makeup-missing FILE` writes their ids; cover a family with a weak rule (it only fills what nothing else gave, so it never changes a solved makeup) and a one-off under `fixed` (#373).
+### Item Elements
+
+The player edition reads the same resources as `MakeupData.loadBuiltIn` in Exile Core.
+`assets/exile_core/makeup.json` supplies each item's elements, minerals and formulas.
+`data/exile_core/exile/makeup/compounds.json` adds elements from compound parts, largest first.
+Ties keep the file order. Each symbol appears once. The item page, chart examples and exported
+rows use that order. An item with no element data keeps its recipes and has no Elements row.
+
+Use `--reference` to review the solver's proposed rows. Use `--makeup-out` to regenerate
+the game data when working on chemistry. That command also updates the compound data.
+Fetch the pack jars before generating those files. The solver in `makeup.py` reads
+`tools/wiki/makeup.json`, the pack recipes, breakdowns and tags. A weak rule only fills
+a gap. Put an exception in `fixed`. Check the solver with `python3 tools/wiki/makeup.py`
+and compare generated rows with the game resources before accepting a data change.
 
 ## Publish
 

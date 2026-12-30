@@ -55,6 +55,12 @@ record HouseView(CompoundTag state) implements CustomPacketPayload {
             if (p.level().dimension()==HouseOfBoul.LEVEL && BoulCity.inside(p.blockPosition()) && BoulCity.visiting(p,data)) {
                 view.put("orrery",WorldOrrery.forPlayer(p));
                 view.putLong("arrival",BoulCity.arrival(p));
+                if (d!=null && !d.done() && !d.farm())
+                    view.putString("nextWard",BoulCity.ward(d.q).name());
+            } else if (p.level().dimension()==HouseOfBoul.LEVEL && BoulCity.visiting(p,data)) {
+                var room=WardRooms.at(p.blockPosition());
+                if (room!=null) WardRooms.view(p,data,room,view);
+                else if (BoulCity.inWarehouse(p.blockPosition())) view.putBoolean("stores",true);
             }
             if (d!=null && p.isAlive()) {
                 if (p.level().dimension()==HouseOfBoul.LEVEL && HouseAssignments.present(p,data)) {

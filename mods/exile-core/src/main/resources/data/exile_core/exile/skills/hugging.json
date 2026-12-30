@@ -93,8 +93,8 @@
           "name": "Don't Let Go",
           "text": "hold a friend's hand: if one of you falls, the other catches them",
           "level": 90,
-          "needs": "a friend's hand",
-          "how": "Hold a friend's hand; if one of you falls, the other catches them."
+          "needs": "a party member and two empty main hands",
+          "how": "Crouch and use an empty hand on each other within 10 seconds. Stay within four blocks. A friend on firm ground can catch one fall. Repeat the gesture or hold an item to release."
         }
       ]
     }

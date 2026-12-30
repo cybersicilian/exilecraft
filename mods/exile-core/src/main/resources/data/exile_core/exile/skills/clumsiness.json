@@ -53,58 +53,58 @@
         {
           "id": "oops",
           "name": "Oops",
-          "text": "drop what you hold and it lands on the nearest foe's foot",
+          "text": "drop an item at the feet of the nearest visible attacker to slow it",
           "level": 5,
-          "needs": "anything in hand",
-          "how": "Drop your held item beside a foe."
+          "needs": "an item to drop",
+          "how": "Drop an item while an attacker is within five blocks. It slows for two seconds. With Fumble, damageable gear flies where you aim instead."
         },
         {
           "id": "catch_yourself",
           "name": "Catch Yourself",
-          "text": "grab the nearest thing as you stumble and stay on your feet",
+          "text": "catch a short fall beside a solid handhold or a creature",
           "level": 10,
           "needs": "",
-          "how": "Stumble next to a wall, a fence or a table."
+          "how": "Land beside a wall, fence, table or visible creature after falling less than six blocks. A bare floor gives no purchase."
         },
         {
           "id": "trip",
           "name": "Trip",
-          "text": "stumble into a foe and you both fall over, it worse than you",
+          "text": "sprint into a foe to knock it back and slow it for longer than you",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: when you stumble into a foe, you both fall, it worse than you."
+          "how": "Sprint straight into a visible foe. It slows for two seconds, you for one. Wait five seconds before tripping again."
         },
         {
           "id": "fumble",
           "name": "Fumble",
-          "text": "a tool you fumble flies at whatever is in front of you",
+          "text": "throw dropped gear at a foe in your sights",
           "level": 25,
-          "needs": "a tool",
-          "how": "Works by itself: a tool you fumble flies at whatever is in front of you."
+          "needs": "damageable gear",
+          "how": "Drop damageable gear while aiming at a visible foe within ten blocks. It hits and knocks them back. Retrieve the gear afterward."
         },
         {
           "id": "stop_drop_and_roll",
           "name": "Stop, Drop and Roll",
-          "text": "roll on the ground and the fire on you goes out at once",
+          "text": "roll forward to extinguish yourself on dry ground",
           "level": 40,
-          "needs": "",
-          "how": "Roll on the ground and the fire on you goes out at once."
+          "needs": "burning on solid ground",
+          "how": "Alt + Use · Crouch facing clear ground and roll to put the fire out. Crawling also works."
         },
         {
           "id": "chain_of_events",
           "name": "Chain of Events",
-          "text": "a mishap of yours sets off your other traps and charges in a line",
+          "text": "a bad fall, fire or blast sends a line of foes reeling",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: a mishap of yours sets off your other traps and charges in a line."
+          "how": "Face a line of enemies as you take mishap damage. The shove travels ten blocks, stopping at gaps over four blocks. It can repeat after three seconds."
         },
         {
           "id": "disaster_magnet",
           "name": "Disaster Magnet",
-          "text": "foes near you share in every mishap you suffer",
+          "text": "foes within four blocks share the damage you take from accidents",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: foes near you share in every mishap you suffer."
+          "how": "Take damage from a fall, fire, lightning, blast or your own hit near visible foes. They suffer the same hit, subject to their defences."
         }
       ]
     }

@@ -19,7 +19,9 @@ import net.minecraft.world.item.trading.MerchantOffers;
  * pack's one-click shop window works on it. One customer at a time; the window closes when the body dies or the
  * customer walks away.
  */
-final class BodyMerchant implements Merchant {
+final class BodyMerchant implements Merchant, com.cybersicilian.exile_core.skills.StallTrial.Keeper {
+    @Override public Mob exile$keeper() { return body; }
+
     private static final double REACH = 8;
     private static final Map<UUID, BodyMerchant> OPEN = new java.util.concurrent.ConcurrentHashMap<>();
 

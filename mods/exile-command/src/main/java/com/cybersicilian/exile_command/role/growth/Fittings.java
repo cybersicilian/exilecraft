@@ -77,6 +77,7 @@ public final class Fittings {
     }
 
     private static Plan fitted(ServerLevel level, Blueprint bp, Blueprint.Variant v, Blueprint.Stage st, StageSteps.Steps base) {
+        if (bp.tags().contains("first_shelter")) base = StageSteps.shelter(base);
         if (st.n() != 0 || !CoreWork.loaded()) return new Plan(base, List.of(), List.of());
         Optional<BlockState> inCrate = CoreWork.crate(true), outCrate = CoreWork.crate(false);
         Optional<BlockPos> work = workSpot(st);

@@ -15,7 +15,7 @@
     "name": "Crystal fines",
     "steps": [["oritech:centrifuge_block"],["exile_core:quartz_splitter"]],
     "feed": {"item":"ae2:certus_quartz_crystal","count":12},
-    "extra": {"item":"minecraft:flint","count":2},
+    "extra": {"item":"ae2:sky_dust","count":2},
     "kind": "PRODUCT",
     "product": {"item":"ae2:certus_quartz_dust","count":12}
   },
@@ -25,7 +25,7 @@
     "name": "Processor salvage",
     "steps": [["ae2:controller"],["exile_core:relay_stripper"],["oritech:assembler_block"]],
     "feed": {"item":"oritech:processing_unit","count":4},
-    "extra": {"item":"minecraft:redstone","count":2},
+    "extra": {"item":"ae2:fluix_dust","count":2},
     "kind": "PRODUCT",
     "product": {"item":"create:electron_tube","count":3}
   },
@@ -34,8 +34,8 @@
     "ticks": 240,
     "name": "Insulation retrofit",
     "steps": [["oritech:refinery_block"],["exile_core:latex_works"],["oritech:cooler_block"]],
-    "feed": {"item":"minecraft:slime_ball","count":8},
-    "extra": {"item":"minecraft:leather","count":4},
+    "feed": {"item":"tfmg:rubber_sheet","count":4},
+    "extra": {"item":"oritech:polymer_resin","count":2},
     "kind": "REPAIR",
     "durability": 96
   },
@@ -44,7 +44,7 @@
     "ticks": 200,
     "name": "Factory reserve",
     "steps": [["createdieselgenerators:large_diesel_engine"],["oritech:powered_furnace_block"],["createaddition:modular_accumulator"]],
-    "feed": {"item":"minecraft:coal","count":6},
+    "feed": {"item":"tfmg:coal_coke","count":4},
     "extra": {"item":"exile_core:silver_wire","count":2},
     "kind": "CHARGE",
     "fe": 96000
@@ -77,7 +77,7 @@
     "name": "Cultured medicine",
     "steps": [["mysticalagriculture:infusion_altar","mysticalagriculture:infusion_pedestal"],["exile_core:catalytic_plant"],["exile_core:soul_condenser"]],
     "feed": {"item":"exile_core:resonium_dust","count":4},
-    "extra": {"item":"minecraft:ghast_tear","count":2},
+    "extra": {"item":"exile_core:agar","count":2},
     "kind": "AURA",
     "effect": "minecraft:regeneration",
     "seconds": 120,
@@ -89,7 +89,7 @@
     "name": "Ward stitching",
     "steps": [["botania:mana_pool"],["ars_nouveau:enchanting_apparatus"],["exile_core:power_loom"]],
     "feed": {"item":"botania:elementium_ingot","count":4},
-    "extra": {"item":"minecraft:string","count":6},
+    "extra": {"item":"botania:manaweave_cloth","count":2},
     "kind": "REPAIR",
     "durability": 160
   },
@@ -98,7 +98,7 @@
     "ticks": 240,
     "name": "Breach escort",
     "steps": [["neovitae:ara_vitae"],["ars_nouveau:ritual_brazier"],["exile_core:soul_condenser"]],
-    "feed": {"item":"minecraft:ender_pearl","count":4},
+    "feed": {"item":"botania:mana_pearl","count":2},
     "extra": {"item":"exile_core:resonium_dust","count":2},
     "kind": "AURA",
     "effect": "minecraft:resistance",
@@ -191,7 +191,7 @@
     "name": "Salvaged insulation",
     "steps": [["oritech:refinery_block"],["exile_core:latex_works"],["exile_core:relay_stripper"]],
     "feed": {"item":"oritech:machine_efficiency_addon","count":2},
-    "extra": {"item":"minecraft:slime_ball","count":2},
+    "extra": {"item":"oritech:raw_biopolymer","count":2},
     "kind": "REPAIR",
     "durability": 220
   },

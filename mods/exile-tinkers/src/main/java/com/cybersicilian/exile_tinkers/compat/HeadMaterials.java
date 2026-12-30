@@ -21,6 +21,17 @@ public final class HeadMaterials {
     private HeadMaterials() {
     }
 
+    /** Check each constituent, including a wooden grip on a metal tool. */
+    static boolean splinters(ItemStack stack) {
+        if (!(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) return false;
+        for (var part : ToolStack.from(stack).getMaterials().getList()) {
+            String name = part.getId().getPath();
+            if (name.equals("wood") || name.endsWith("wood") || name.equals("bamboo")
+                    || name.equals("bone") || name.endsWith("_bone")) return true;
+        }
+        return false;
+    }
+
     /** True when the stack is a built Tinkers tool and any of its head parts is a material in {@code tag}. */
     public static boolean anyHeadIn(ItemStack stack, TagKey<IMaterial> tag) {
         if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {

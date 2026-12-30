@@ -71,7 +71,14 @@ public final class MilkingParlourGameTest {
             IItemHandler rack = MilkingParlour.rack(master, level);
             h.assertTrue(rack != null, "the pail rack is a real barrel");
             h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, new ItemStack(Items.BUCKET, 2), false).isEmpty(), "pails go in the rack");
-            h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, new ItemStack(Items.SHEARS), false).isEmpty(), "shears go in the rack");
+            var panel = MilkingParlour.INSTANCE;
+            h.assertTrue(panel.instruments(master).stream().noneMatch(reading -> reading.key().equals("wear")), "no wear on an icon");
+            var shears = new ItemStack(Items.SHEARS);
+            shears.setDamageValue(shears.getMaxDamage() / 2);
+            int uses = shears.getMaxDamage() - shears.getDamageValue();
+            h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, shears, false).isEmpty(), "shears go in the rack");
+            h.assertTrue(panel.instruments(master).stream().anyMatch(reading -> reading.key().equals("wear") && reading.value() == uses),
+                    "the working pair supplies the dial");
 
             AABB box = MilkingParlour.stalls(master);
             Vec3 stall = new Vec3(box.getCenter().x, box.minY, box.getCenter().z);
@@ -85,6 +92,8 @@ public final class MilkingParlourGameTest {
             MilkingParlour.Round r = MilkingParlour.round(master, level, 1);
             h.assertTrue(r.milk() == 1, "the fed cow gives one pail; the hungry one none (got " + r.milk() + ")");
             h.assertTrue(r.wool() == 1, "the fed sheep is clipped");
+            h.assertTrue(panel.instruments(master).stream().anyMatch(reading -> reading.key().equals("wear") && reading.value() == uses - 1),
+                    "clipping one sheep costs one use");
             h.assertTrue(r.young() == 1, "the calf is put out");
             h.assertTrue(count(rack, Items.MILK_BUCKET) == 1 && count(rack, Items.BUCKET) == 1, "one pail came back full, one stays empty");
             h.assertTrue(countWool(rack) > 0, "the fleece is in the rack");

@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "input", "beam", "craft", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:daylight_breeder"],
+  "signatures": ["collectors"],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 1,
+  "controls": [{"ref": "run", "shape": "knife_switch", "material": "iron", "ms": 355, "resistance": 0.76}, {"ref": "redstone", "shape": "mode_bank", "material": "ceramic"}, "*"],
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "lens", "box": [43, 10, 73, 70], "motion": "swing", "angle": 43},
+    {"art": "reflector", "box": [35, 15, 90, 12], "motion": "swing", "angle": 11},
+    {"art": "spark", "box": [79, 56, 10, 10], "motion": "pulse", "speed": 3, "offset": 0.26},
+    {"art": "winding", "box": [55, 73, 49, 30]}
+  ]
+}

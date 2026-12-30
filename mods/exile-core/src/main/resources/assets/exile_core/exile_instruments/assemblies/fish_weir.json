@@ -1,0 +1,15 @@
+{
+  "windows": {"tabs": ["work", "output", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:fish_weir"],
+  "signatures": ["basket"],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3500,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "net", "box": [24, 39, 109, 55], "motion": "lift", "y": -23},
+    {"art": "wire", "box": [23, 22, 114, 13]}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "farmersdelight:cutting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vinery"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "vinery:dark_cherry_cabinet"
+    }
+  ],
+  "tool": [
+    {
+      "action": "axe_dig",
+      "type": "farmersdelight:item_ability"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "result": [
+    {
+      "chance": 0.75,
+      "item": {
+        "id": "minecraft:cherry_planks",
+        "count": 1
+      }
+    }
+  ]
+}

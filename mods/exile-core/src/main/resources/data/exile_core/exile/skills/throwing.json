@@ -48,7 +48,7 @@
           "text": "flick a pebble to press a button or knock a small thing off a shelf from afar",
           "level": 5,
           "needs": "flint or pebble",
-          "how": "Alt + Use · Flick at a button or frame."
+          "how": "Alt + Use · Flick at a button, displayed bottle or framed item."
         },
         {
           "id": "up_the_sleeve",
@@ -96,7 +96,7 @@
           "text": "a stealth-strike kill hides you and refills Stealth",
           "level": 90,
           "needs": "a thrown weapon",
-          "how": "Kill with a stealth strike (within half a second of it): you vanish for 3 s and Stealth refills."
+          "how": "Land a killing stealth strike to disappear for 3 seconds and refill Stealth."
         }
       ]
     },
@@ -158,7 +158,7 @@
           "text": "the throw strikes lightning, in storms or at Stormwire",
           "level": 90,
           "needs": "a throwing spear",
-          "how": "Throw a spear in a storm or near a stormwire to strike lightning."
+          "how": "Hit a foe with a spear under a stormy sky or in the Strikefields to call lightning."
         }
       ]
     },
@@ -220,7 +220,7 @@
           "text": "once a fight, every knife in your bandolier flies at the foes in front of you",
           "level": 90,
           "needs": "a bandolier of knives",
-          "how": "Once a fight, throw every knife from your bandolier at the foes in front of you."
+          "how": "Once a fight, crouch and use with an empty off hand to throw every bandolier knife at foes ahead."
         }
       ]
     }

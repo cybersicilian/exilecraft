@@ -58,7 +58,7 @@
           "text": "raid a larder at night without waking the house",
           "level": 10,
           "needs": "",
-          "how": "Crouch to open a larder at night."
+          "how": "Crouch to open a chest or barrel holding food quietly at night."
         },
         {
           "id": "coffee_run",

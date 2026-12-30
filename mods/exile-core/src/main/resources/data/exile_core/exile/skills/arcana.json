@@ -86,10 +86,10 @@
         {
           "id": "copyist",
           "name": "Copyist",
-          "text": "copy a page you own onto a blank",
+          "text": "copy a written book or make an ink impression of a spell scroll in the field",
           "level": 25,
-          "needs": "a written book or scroll and blank paper",
-          "how": "In your pack, right-click the book or scroll with paper to make a copy."
+          "needs": "blank paper or a book, plus ordinary ink for a spell",
+          "how": "In your pack, right-click a written book or spell scroll with blank paper or a book. A scroll also costs one uncharged ink."
         },
         {
           "id": "scrolls",
@@ -140,10 +140,10 @@
         {
           "id": "hand_tuning",
           "name": "Hand Tuning",
-          "text": "tap a Resonance machine with an empty hand to nudge its charge up or down a step",
+          "text": "carry a small charge by hand from a Resonance Coil to a machine without cables",
           "level": 15,
-          "needs": "an empty hand",
-          "how": "Right-click a Resonance machine with an empty hand to nudge its charge up; crouch to nudge it down."
+          "needs": "an empty hand and a powered Resonance Coil",
+          "how": "Alt + Use · Draw up to 250 FE from a coil. Use again on a machine input to deliver it. Any remainder stays in hand."
         },
         {
           "id": "grounding",

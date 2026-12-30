@@ -58,8 +58,37 @@ public final class ThrowPerks {
     private static final String TWIN = "exile_volley_twin", CALLED = "exile_thunderspear";
     /** Ricochet's own bounce, so it never bounces again. */
     private static boolean bouncing;
+    private static final ResourceLocation STORMWIRE = ResourceLocation.parse("exile_frontier:strikefields");
 
     private ThrowPerks() {}
+
+    private static final java.util.Map<ServerPlayer,Long> volleys = new java.util.WeakHashMap<>();
+    public static boolean stormReady(ServerPlayer p) { return !volleys.containsKey(p); }
+    public static void spendStorm(ServerPlayer p) { volleys.put(p,p.level().getGameTime()); }
+    static void maintainStorm(ServerPlayer p,long now) {
+        Long last = volleys.get(p);
+        if (last == null) return;
+        if (HornPerks.fighting(p)) volleys.put(p,now);
+        else if (now - last >= 100) volleys.remove(p);
+    }
+
+    // Tinkers sends knives, chakrams and spears as the same thrown_tool entity.
+    static boolean spear(Projectile shot) {
+        if (!shot.getType().is(SPEARS)) return false;
+        if (!(shot instanceof AbstractArrow arrow)) return true;
+        var item = arrow.getPickupItemStackOrigin();
+        return item.is(net.minecraft.world.item.Items.TRIDENT) || "polearm".equals(CombatEvents.meleeKind(item))
+                || PerkAction.is(item, ".*(spear|javelin|trident|lance|pike)");
+    }
+
+    static boolean blade(AbstractArrow shot) {
+        var item = shot.getPickupItemStackOrigin();
+        return item.is(com.cybersicilian.exile_core.combat.KnifeBandolier.KNIVES)
+                || item.is(CHAKRAMS) || PerkAction.is(item,".*(chakram|knife|throwing_axe|dagger)");
+    }
+
+    private static final TagKey<net.minecraft.world.item.Item> CHAKRAMS = TagKey.create(Registries.ITEM,
+            ResourceLocation.parse("exile_tinkers:artefacts/chakram"));
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ThrowPerks::onHit);
@@ -79,13 +108,14 @@ public final class ThrowPerks {
         ServerPlayer p = thrower(shot);
         if (p == null || e.getEntity() == p) return;
         LivingEntity foe = e.getEntity();
-        boolean spear = shot.getType().is(SPEARS);
+        boolean spear = spear(shot);
         if (shot.getY() < foe.getY() + foe.getBbHeight() * LOW && !foe.getType().is(Tags.EntityTypes.BOSSES)
                 && ExileSkills.has(p, HOBBLE)) {
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HOBBLED, 1), p);
         }
         if (spear && ExileSkills.has(p, RICOCHET)) bounce(p, shot, foe, e.getNewDamage() * BOUNCE_SHARE);
-        if (spear && foe.level() instanceof ServerLevel level && Sky.thunderingNear(level, foe.blockPosition()) && level.canSeeSky(foe.blockPosition())
+        if (spear && foe.level() instanceof ServerLevel level && (level.dimension().location().equals(STORMWIRE)
+                || Sky.thunderingNear(level, foe.blockPosition()) && level.canSeeSky(foe.blockPosition()))
                 && !shot.getPersistentData().getBoolean(CALLED) && ExileSkills.has(p, THUNDERSPEAR)) {
             shot.getPersistentData().putBoolean(CALLED, true);
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
@@ -126,7 +156,7 @@ public final class ThrowPerks {
             return;
         }
         ServerPlayer p = thrower(shot);
-        if (p == null || !shot.getType().is(SPEARS) || !p.isShiftKeyDown() || p.level() != level
+        if (p == null || !spear(shot) || !p.isShiftKeyDown() || p.level() != level
                 || !ExileSkills.has(p, TETHER)) return;
         Vec3 to = e.getRayTraceResult().getLocation().subtract(p.position());
         double far = to.length();
@@ -143,7 +173,7 @@ public final class ThrowPerks {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow shot) || !(e.getLevel() instanceof ServerLevel level)
                 || shot.getPersistentData().getBoolean(TWIN)) return;
         ServerPlayer p = thrower(shot);
-        if (p == null || !ExileSkills.has(p, VOLLEY)) return;
+        if (p == null || !spear(shot) || !ExileSkills.has(p, VOLLEY)) return;
         MinecraftServer server = level.getServer();
         server.tell(new TickTask(server.getTickCount() + 1, () -> twin(level, shot)));
     }

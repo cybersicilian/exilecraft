@@ -1,15 +1,22 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.company.CompanyGameTest;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.EatingPerks;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.implant.CyberneticsPerks;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -19,6 +26,82 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class OddJobsWaveGameTest {
     private OddJobsWaveGameTest() {}
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aCompanionPaysForOneFile(GameTestHelper h) {
+        var baker = MockPlayers.join(h,"cake_baker");
+        var prisoner = MockPlayers.join(h,"cake_prisoner");
+        var base = new BlockPos(2,1,2);
+        h.setBlock(base,Blocks.STONE);
+        var at = h.absolutePos(base.above());
+        MockPlayers.check(h,List.of(baker,prisoner),() -> {
+            var level = h.getLevel();
+            baker.moveTo(at.west().getCenter());
+            MockPlayers.trained(prisoner,at.east(),Skill.named("doing_time"),65,OddJobsWaveSixPerks.FILE_IN_A_CAKE);
+            baker.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_NUGGET,2));
+            var whole = Blocks.CAKE.defaultBlockState();
+            level.setBlockAndUpdate(at,whole);
+            if (OddJobsWaveSixPerks.bake(baker,at)) return "Cake accepted without a party";
+            CompanyGameTest.party(baker,prisoner);
+            ItemStack result = ItemStack.EMPTY;
+            try {
+                level.setBlockAndUpdate(at,whole.setValue(CakeBlock.BITES,1));
+                if (OddJobsWaveSixPerks.bake(baker,at) || baker.getMainHandItem().getCount()!=2)
+                    return "Partly eaten cake spent a nugget";
+                level.setBlockAndUpdate(at,whole);
+                if (!OddJobsWaveSixPerks.bake(baker,at) || !level.isEmptyBlock(at)
+                        || baker.getMainHandItem().getCount()!=1 || OddJobsWaveSixPerks.bake(baker,at))
+                    return "One cake and one nugget must make one file";
+                for (var stack : baker.getInventory().items) if (OddJobsWaveSixPerks.hasFileInCake(stack)) {
+                    if (!result.isEmpty() || stack.getCount()!=1) return "Duplicate file";
+                    result = stack;
+                }
+                if (!OddJobsWaveSixPerks.bakedFor(prisoner,result) || OddJobsWaveSixPerks.bakedFor(baker,result))
+                    return "Cake not restricted to a different party member";
+            } finally {
+                CompanyGameTest.part(baker,prisoner);
+            }
+            return OddJobsWaveSixPerks.bakedFor(prisoner,result) ? "Cake survived departure from the party" : null;
+        });
+    }
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void exhibitHistory(GameTestHelper h) {
+        checkExhibit();
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void saltLineGuardsOnlyTheOpening(GameTestHelper h) {
+        var pos=net.minecraft.core.BlockPos.ZERO;
+        var a=new net.minecraft.world.phys.Vec3(-1,0,.5);
+        var b=new net.minecraft.world.phys.Vec3(2,0,.5);
+        h.assertTrue(SaltThreshold.crosses(a,b,pos,true) && SaltThreshold.crosses(b,a,pos,true),
+                "a single sprint crosses the ward from either side");
+        h.assertFalse(SaltThreshold.crosses(a,b,pos,false) || SaltThreshold.crosses(a,b.subtract(2,0,0),pos,true),
+                "walking along it or stopping short is safe");
+        h.assertFalse(SaltThreshold.crosses(a.add(0,2,0),b.add(0,2,0),pos,true)
+                || SaltThreshold.crosses(a.add(0,0,1),b.add(0,0,1),pos,true), "no wall or upper-floor spillover");
+        h.succeed();
+    }
+
+    static void checkExhibit() {
+        var a = new java.util.UUID(1,1);
+        var b = new java.util.UUID(1,2);
+        var c = new java.util.UUID(1,3);
+        var data = new net.minecraft.nbt.CompoundTag();
+        data.putString("piece","amber");
+        var original = data.copy();
+        if (CollectionBook.transfer(data,a,"A",a) || !CollectionBook.transfer(data,a,"A",b))
+            throw new AssertionError("Invalid loan");
+        var borrowed = data.copy();
+        if (CollectionBook.transfer(data,b,"B",c) || !borrowed.equals(data)
+                || !CollectionBook.transfer(data,b,"B",a) || !original.equals(data))
+            throw new AssertionError("Only the original lender can receive the returned piece intact");
+        if (CuratedFrames.displayLight(0,0) != 0xf000f0 || CuratedFrames.displayLight(144000,0x600040) != 0x600040
+                || CuratedFrames.displayLight(36000,0) <= 0 || CuratedFrames.displayLight(36000,0) >= 0xf000f0)
+            throw new AssertionError("Full colour and accumulated dust");
+    }
 
     @GameTest(template = "empty")
     public static void smokeSlowsSpoilageWithoutRefreshingAMeal(GameTestHelper h) {
@@ -87,12 +170,16 @@ public final class OddJobsWaveGameTest {
                 "Ice Run should align boat velocity along facing vector");
 
         ItemStack rocket = new ItemStack(Items.FIREWORK_ROCKET);
-        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 2, "First Fuse Timing cycle should advance to 2");
-        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 3, "Second Fuse Timing cycle should advance to 3");
-        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 1, "Third Fuse Timing cycle should wrap back to 1");
+        var payload = rocket.get(net.minecraft.core.component.DataComponents.FIREWORKS);
+        h.assertTrue(FireworkPerks.setHeight(rocket, -90) == 64 && FireworkPerks.height(rocket.copy()) == 64, "Maximum height");
+        h.assertTrue(FireworkPerks.setHeight(rocket, 90) == 1 && FireworkPerks.height(rocket.copy()) == 1, "Minimum height");
+        h.assertTrue(payload == rocket.get(net.minecraft.core.component.DataComponents.FIREWORKS), "Do not change flight or stars");
         h.assertTrue(OddJobsWaveThreePerks.isSmashable(Blocks.OAK_FENCE.defaultBlockState()), "Fences should smash in Demolition Derby");
         h.assertTrue(OddJobsWaveThreePerks.DROP_BESTIARY.containsKey(Items.ROTTEN_FLESH), "Rotten flesh maps to Bestiary entry");
-        h.assertTrue(OddJobsWaveFourPerks.isTownJunk(new ItemStack(Items.ROTTEN_FLESH)), "Rotten flesh counts as town junk for Landlord");
+        h.assertTrue(FieldObjects.bin(new ItemStack(Items.ROTTEN_FLESH))==-1, "Rot belongs with compost");
+        h.assertTrue(FieldObjects.bin(new ItemStack(Items.IRON_NUGGET))==0, "Metal goes in the middle");
+        h.assertTrue(FieldObjects.bin(new ItemStack(Items.COAL))==1, "Fuel goes on the right");
+        h.assertTrue(FieldObjects.bin(new ItemStack(Items.COBBLESTONE))==2, "Leave other drops alone");
         h.assertTrue(OddJobsWaveFourPerks.isHat(new ItemStack(Items.LEATHER_HELMET)), "Leather helmet counts as a hat for Hats Off");
         h.assertFalse(OddJobsWaveFourPerks.isHat(new ItemStack(Items.STICK)), "Stick must not count as a hat");
         h.assertTrue(OddJobsWaveFivePerks.isIou(OddJobsWaveFivePerks.makeIou(14L)), "Bribery IOU note should carry marker");
@@ -110,9 +197,6 @@ public final class OddJobsWaveGameTest {
         ItemStack writ = new ItemStack(Items.PAPER);
         OddJobsWaveSevenPerks.forgePaper(writ, true, true);
         h.assertTrue(OddJobsWaveSevenPerks.isForged(writ), "Forged trade writ marker sticks");
-        ItemStack gift = new ItemStack(Items.BREAD);
-        OddJobsWaveSevenPerks.wrapGift(gift, "Maren", true, true);
-        h.assertTrue(OddJobsWaveSevenPerks.isGiftWrapped(gift), "Wrapped gift marker sticks");
         ItemStack pkg = new ItemStack(Items.PAPER);
         OddJobsWaveEightPerks.sealPackage(pkg, "Bram");
         h.assertTrue(OddJobsWaveEightPerks.isSealedPackage(pkg), "Logistics sealed package marker sticks");

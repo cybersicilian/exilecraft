@@ -470,7 +470,11 @@ structure's content stays where the ledger put it.
 **What pointed at a vanilla structure follows its rebuild** (#157, 2026-12-15). Switching a set off leaves every
 hook keyed on the old id pointing at nothing, so each moves with it: shipwreck maps lead to the Smuggler's Cache
 (`#minecraft:on_treasure_maps`), eyes of ender to the Sealed Gate (`#minecraft:eye_of_ender_located`), the Delver's
-charts and his captivity to the Hushed City (`#exile_frontier:delver_maps`, read by `ChartDeep` and `DelverCaptive`);
+charts and his captivity to the Hushed City (`#exile_frontier:delver_maps`, read by `ChartDeep` and `DelverCaptive`).
+Ars Additions and Goety include the Overgrown Reliquary in their jungle temple tags. Ars Additions also includes
+the Drowned Resonator in its monument tag. These optional targets in `datapacks/exile-world` preserve earlier map
+destinations (#3751).
+
 Tide's monument catches (Aquathorn, monument treasure, Battlegill) bite in the Drowned Resonator and the Wrecker at the
 Foundered Barge (overrides in Exile Wilderness `data/tide` and `data/fishofthieves`); the bestiary names the rebuild as
 a vanilla mob's home (`tools/progression/generators/vanilla/bestiary.json`); and a rebuild takes its original's
@@ -1433,7 +1437,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
   ring placement, so a spot the ground refused (too wet or steep) can be charted and found empty. Villages join the
   record when settlements are named (#131).
 - **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
-- **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
+- **The Atlas** (`world/atlas/`) holds maps. Bind a book, an empty map and a sheet of parchment.
   - It fills itself: nothing needs feeding to it (no paper, #2245). Filled maps carried loose go into it by themselves,
     except those in either hand and locked ones (kept for walls). Those show on a Bind strip in the open atlas's
     top-left corner: click one, or Bind all (`client/AtlasBinding`, `world/atlas/AtlasBind`, #2270).
@@ -1470,7 +1474,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
     your party in that dimension gets a 15-second pulse. Click a pulse on the rim to centre on it.
     No perk is needed. A new ping replaces yours after a two-second cooldown.
   - **Read the margin of error.** Hover a pin or ping to see its radius. Navigation gives a maximum error of
-    16 blocks to start, 8 at level 20, 4 at 45, 2 at 70 and an exact block at 99. Waymark still unlocks named
+    32 blocks to start, 16 at level 20, 8 at 45, 4 at 70 and an exact block at 99. Waymark still unlocks named
     pins at 25. An existing mark keeps its reading when shared or renamed. Party positions stay accurate.
   - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
     Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,

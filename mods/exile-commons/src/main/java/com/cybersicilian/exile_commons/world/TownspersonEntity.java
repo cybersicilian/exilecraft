@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.work.job.WorkRota.SupplyTrip;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.Characters;
@@ -35,6 +36,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import com.cybersicilian.exile_commons.town.Duties;
@@ -94,6 +96,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     private Chatting chatting;
     /** The watch's eye when they are a guard (law/watch); made in {@link #registerGoals}, which runs before field init. */
     private com.cybersicilian.exile_commons.law.watch.GuardWatch watch;
+    private com.cybersicilian.exile_commons.law.watch.GuardMarch march;
     @Nullable private Player customer;
     @Nullable private TownShop.Stall stall;
 
@@ -133,12 +136,17 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(0, new TownCall(this));
         showing = new Showing(this);
         goalSelector.addGoal(1, showing);
         watch = new com.cybersicilian.exile_commons.law.watch.GuardWatch(this);
         goalSelector.addGoal(1, watch.goal());
+        march = new com.cybersicilian.exile_commons.law.watch.GuardMarch(this);
+        goalSelector.addGoal(1,march);
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
             @Override public boolean canUse() { return fights() && super.canUse(); }
+            @Override public boolean canContinueToUse() { return watch.intercepting() || getTarget()!=null && getTarget().isAlive()
+                    && march.defending(getTarget().blockPosition()) || super.canContinueToUse(); }
         });
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.6, 0.75) {
             @Override public boolean canUse() { return !fights() && super.canUse(); }
@@ -147,7 +155,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             @Override public boolean canUse() { return fights() && super.canUse(); }
         });
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
-                e -> isGuard() && e instanceof Enemy && home != null && e.blockPosition().closerThan(home, GUARD_RANGE)));
+                e -> isGuard() && e instanceof Enemy && home != null
+                        && (e.blockPosition().closerThan(home, GUARD_RANGE) || march.defending(e.blockPosition()))));
         targetSelector.addGoal(2, watch.hunt());
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         goalSelector.addGoal(2, new MigrationGoal());
@@ -268,7 +277,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable public BlockPos bed() { return bed; }
 
     void setBed(@Nullable BlockPos pos) {
-        if (bed != null && !bed.equals(pos) && level() instanceof ServerLevel server) server.getPoiManager().release(bed);
+        if (bed != null && !bed.equals(pos) && level() instanceof ServerLevel server) {
+            // Breaking the bed removes its ticket first. Releasing a missing POI throws in a populated section.
+            var poi = server.getPoiManager();
+            if (poi.getType(bed).filter(type -> type.is(PoiTypes.HOME)).isPresent()) poi.release(bed);
+        }
         bed = pos == null ? null : pos.immutable();
         // Their town's record keeps the bed too, so their bedroom stays theirs while their body is unloaded.
         if (level() instanceof ServerLevel server) person(server).ifPresent(p -> p.bed = bed == null ? null : bed.asLong());
@@ -282,13 +295,62 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable private Player listener;
     private long listenUntil;
     private long nextGesture;
+    @Nullable private UUID looming;
+
+    public boolean freeToRespond(net.minecraft.server.level.ServerPlayer p, UUID town) {
+        return !march.active() && !isMigrating() && !showing.on() && listener == null && customer == null && !heldFrom(p) && !HiredHands.serving(p.server,getUUID()) && watch.available(p,town);
+    }
+    public boolean marchTo(net.minecraft.server.level.ServerPlayer p,UUID town,BlockPos camp) {
+        return freeToRespond(p,town) && march.startFor(camp);
+    }
+    public boolean intercept(net.minecraft.server.level.ServerPlayer p, UUID town, Mob raider) {
+        return freeToRespond(p,town) && watch.intercept(raider);
+    }
+
+    public boolean escort(net.minecraft.server.level.ServerPlayer p,BlockPos door) { return watch.escort(p,door); }
+    public void investigate(net.minecraft.server.level.ServerPlayer p,BlockPos at,long ticks) { watch.investigate(p,at,ticks); }
+    public void forgetQuestion(net.minecraft.server.level.ServerPlayer p) { watch.forgetQuestion(p); }
+
+    public boolean attend(net.minecraft.server.level.ServerPlayer p) {
+        if (customer!=null || !standingOver(p) || heldFrom(p)) return false;
+        looming=com.cybersicilian.exile_core.character.Characters.id(p);
+        var other=chatting().with();
+        chatting().end();
+        if (other!=null && other.chatting().with()==this) other.chatting().end();
+        listenTo(p);
+        getLookControl().setLookAt(p);
+        return true;
+    }
+
+    private boolean standingOver(net.minecraft.server.level.ServerPlayer p) {
+        return p.isAlive() && !p.isSpectator() && p.level()==level() && !p.isShiftKeyDown() && !p.isPassenger()
+                && !isSleeping() && (isPassenger() || getPose()==net.minecraft.world.entity.Pose.SITTING)
+                && distanceToSqr(p)<=9 && p.getEyeY()>=getEyeY() && p.hasLineOfSight(this)
+                && com.cybersicilian.exile_core.skills.ExileSkills.has(p,"intimidation.loom");
+    }
+
+    boolean heldFrom(@Nullable Player visitor) {
+        if (looming==null || !(level() instanceof ServerLevel server)) return false;
+        var owner=com.cybersicilian.exile_core.character.Characters.awake(server.getServer(),looming);
+        if (owner!=null && standingOver(owner)) return owner!=visitor;
+        looming=null;
+        return false;
+    }
 
     boolean occupied() {
-        return listener != null || customer != null || level().getGameTime() < nextGesture;
+        return listener != null || customer != null || level().getGameTime() < nextGesture || heldFrom(null);
     }
 
     void pauseGestures(int ticks) {
         nextGesture = level().getGameTime() + ticks;
+    }
+
+    /** A scheduled trip may legitimately cross the stray radius. Its own walking watchdog handles failure. */
+    private boolean onSupplyTrip() {
+        for (var goal : goalSelector.getAvailableGoals()) {
+            if (goal.getGoal() instanceof SupplyTrip trip && SupplyTrip.active(goal.isRunning(), trip)) return true;
+        }
+        return false;
     }
 
     boolean busyMoving() {
@@ -351,6 +413,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (player instanceof net.minecraft.server.level.ServerPlayer stopped && watch.interact(stopped)) {
             return InteractionResult.sidedSuccess(false);   // a guard stopping the wanted (law/watch)
         }
+        if (heldFrom(player)) return InteractionResult.FAIL;
         // A rescued resident lodging at the Wake Hall: their board of towns to move to (#2483).
         if (player instanceof net.minecraft.server.level.ServerPlayer lodgerHost
                 && com.cybersicilian.exile_commons.resident.Lodgings.interact(server, this, lodgerHost)) {
@@ -365,6 +428,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         }
         // Talking opens the box with their line and buttons (TownTalk), as Terraria's townsfolk talk.
         if (player instanceof net.minecraft.server.level.ServerPlayer sp && !isSleeping()) {
+            if (hand == InteractionHand.MAIN_HAND && TavernMeals.serve(sp,this))return InteractionResult.SUCCESS;
             if (hand == InteractionHand.MAIN_HAND && TownGestures.tryUse(sp, this)) return InteractionResult.SUCCESS;
             TownTalk.greet(sp, this);
             if (!isBaby()) TownGestures.hint(sp);
@@ -445,6 +509,21 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         }
     }
 
+    /** Add the fence’s limited supplies to this visit only. Ordinary ware settlement tracks purchases. */
+    public boolean showShelf(net.minecraft.server.level.ServerPlayer p,UUID townId) {
+        if (!(level() instanceof ServerLevel level) || customer!=p || stall==null || bound || refuses(level,p)
+                || !com.cybersicilian.exile_core.skills.ExileSkills.has(p,"fencing.hand_sign")) return false;
+        var town=town(level).orElse(null);
+        if (town==null || !town.settlement.id.equals(townId)
+                || com.cybersicilian.exile_commons.law.fence.Fences.fenceIn(level,townId).filter(getUUID()::equals).isEmpty()
+                || town.settlement.person(getUUID()).filter(person->!TownShop.closed(level,town,person)).isEmpty()) return false;
+        var ink=new ItemStack(net.minecraft.world.item.Items.INK_SAC);
+        var paper=new ItemStack(net.minecraft.world.item.Items.PAPER,3);
+        TownShop.sellWare(stall,town,ink,"fence/ink",2,8,TownShop.markup(p),false);
+        TownShop.sellWare(stall,town,paper,"fence/paper",2,6,TownShop.markup(p),false);
+        return true;
+    }
+
     @Nullable @Override public Player getTradingPlayer() { return customer; }
 
     /** The stall this visit trades from, or null with no customer (a haggled deal is written into it, #2280). */
@@ -478,6 +557,13 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
+        if (hurt && source.getEntity() instanceof TownspersonEntity attacker && attacker != this
+                && level() instanceof ServerLevel server) {
+            person(server).ifPresent(victim -> {
+                victim.feel(attacker.getUUID(), Relationship.Event.HARMED);
+                SettlementData.get(server.getServer()).setDirty();
+            });
+        }
         if (hurt && source.getEntity() instanceof Player player && level() instanceof ServerLevel server) {
             person(server).ifPresent(person -> {
                 person.feel(Characters.id(player), Relationship.Event.HARMED);
@@ -551,18 +637,21 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if (customer != null && (!customer.isAlive() || customer.isRemoved())) setTradingPlayer(null);
+        if (looming!=null && !heldFrom(null)) listener=null;
         if (listener != null && (!listener.isAlive() || level().getGameTime() > listenUntil)) listener = null;
         Player facing = customer != null ? customer : listener;
         if (facing != null) {
             getNavigation().stop(); // stand still for the customer, or whoever is talking to them
             getLookControl().setLookAt(facing);
-        } else if (!bound && !isMigrating() && level() instanceof ServerLevel server) day.tick(server);
-        if (!isMigrating() && !showing.on() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
-                && level().getNearestPlayer(this, 24.0) == null) {
+        } else if (!bound && !isMigrating() && !march.active() && level() instanceof ServerLevel server) day.tick(server);
+        if (!isMigrating() && !showing.on() && !march.active() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
+                && level().getNearestPlayer(this, 24.0) == null && !onSupplyTrip()) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
         if (level() instanceof ServerLevel server) watch.tick(server);
         if (tickCount % 200 == 37 && level() instanceof ServerLevel server) followLedger(server);
+        if (!bound && !isSleeping() && !isMigrating() && customer == null && tickCount % 200 == getId() % 200
+                && level() instanceof ServerLevel server) ResidentAccounts.invite(server, this);
     }
 
     /**
@@ -590,6 +679,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        march.save(tag);
         tag.putString("Resident", entityData.get(SPECIALIST));
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
@@ -604,6 +694,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        march.load(tag);
         entityData.set(SPECIALIST, tag.getString("Resident"));
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));

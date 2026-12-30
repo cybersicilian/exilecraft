@@ -46,6 +46,18 @@ public final class HouseGameTest {
             for (int i=0;i<w.signs.size();i++) h.assertFalse(house.isEmptyBlock(w.sign(i)),w.signs.get(i));
         }
         for (var scope:BoulCity.SCOPES) h.assertTrue(house.getBlockState(scope).is(HouseFitting.SCALES.block()),"Lens");
+        for (var w:BoulCity.Ward.values()) {
+            var room=WardRooms.plan(w);
+            WardRooms.build(house,room);
+            WardRooms.build(house,room);
+            h.assertTrue(HouseOfBoul.safe(house,room.entry)!=null && house.isEmptyBlock(room.entry)
+                    && house.isEmptyBlock(room.entry.above()),"Landing "+w.name);
+            h.assertTrue(house.getBlockState(room.exit).is(HouseFitting.DIRECTORY.block()),"Street exit "+w.name);
+            for (var local:room.blocks.keySet()) {
+                var id=BuiltInRegistries.BLOCK.getKey(house.getBlockState(room.base.offset(local)).getBlock());
+                h.assertTrue(id.getNamespace().startsWith("exile_"),"Ward material "+id);
+            }
+        }
         var docket = new Docket();
         for (int i=0;i<=Motions.CASES.size();i++) {
             docket.q = Math.min(i,10);

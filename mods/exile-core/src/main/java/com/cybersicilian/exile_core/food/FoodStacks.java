@@ -39,8 +39,9 @@ public final class FoodStacks {
     /** The food profile of a stack, or null when it is not food. */
     public static Food food(ItemStack stack) {
         if (stack.isEmpty()) return null;
-        Food f = FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
-        if (f != null && EatingPerks.isLeftover(stack)) f = f.remainder();
+        ItemStack source = Portions.original(stack);
+        Food f = FoodTable.INSTANCE.forStack(source, source.get(DataComponents.FOOD));
+        if (f != null && EatingPerks.isLeftover(stack)) f = Portions.profile(stack,f);
         if (f != null && stack.has(ExileFood.CURED.get())) return com.cybersicilian.exile.rules.Curing.cured(f);
         return f != null && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())
                 ? com.cybersicilian.exile.rules.Pickling.pickled(f) : f;
@@ -88,7 +89,7 @@ public final class FoodStacks {
     }
 
     private static Spoilage.Shelf baseShelf(ItemStack stack, Food f) {
-        if (com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
+        if (CookingPerks.packed(stack) || com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
         Spoilage.Shelf s = shelf(f);
         if (s.rots() && stack.has(ExileFood.CURED.get()))
             return com.cybersicilian.exile.rules.Curing.curedShelf(s, stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get()));

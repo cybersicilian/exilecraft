@@ -35,6 +35,10 @@ public final class FeatLuck {
     }
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatLuck::incoming);
+        NeoForge.EVENT_BUS.addListener(FeatLuck::hatChanged);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.item.ItemTossEvent e) -> {
+            if (marked(e.getEntity().getItem(), "hatOf")) e.getEntity().addTag("exile_manual_toss");
+        });
         NeoForge.EVENT_BUS.addListener(FeatLuck::open);
         NeoForge.EVENT_BUS.addListener(FeatLuck::bad);
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> {
@@ -43,17 +47,21 @@ public final class FeatLuck {
                 start(p, "drunk", 2400);
         });
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
-        act("marked_coin", "Mark and release one copper for its return in a week.",
-                c -> !c.data.contains("returnCoin"), c -> {
-                    if (Purse.free(c.p) || !Purse.pay(c.p, 1))
-                        return false;
-                    start(c.p, "returnCoin", 7 * 24000);
+        // Saved characters and outstanding Emporium bargains use the original grant IDs.
+        act("marked_coin", "Mend a worn tool with one garnet bead.",
+                c -> patchable(c.h) && !active(c.p, "garnetPatch"), c -> {
+                    if (!Purse.pay(c.p, 1)) return false;
+                    c.h.setDamageValue(Math.max(0, c.h.getDamageValue() - Math.max(1, c.h.getMaxDamage() / 8)));
+                    start(c.p, "garnetPatch", 24000);
+                    sound(c.p, SoundEvents.ANVIL_USE, 1.4f);
                     return true;
                 });
-        act("coin_flip", "Call heads, or crouch to call tails.",
-                c -> Purse.spendable(c.p) > 0 || Purse.value(c.h) > 0, c -> {
-                    sound(c.p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.4f);
-                    return c.say(c.p.isShiftKeyDown() ? "Tails" : "Heads");
+        act("coin_flip", "Break away at half health or less.",
+                c -> c.p.getHealth() <= c.p.getMaxHealth() / 2 && !active(c.p, "breakaway"), c -> {
+                    c.p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                    com.cybersicilian.exile_core.stamina.Stamina.refill(c.p);
+                    fx(c.p, MobEffects.MOVEMENT_SPEED, 120);
+                    return c.buff("breakaway", 1200);
                 });
         act("four_leaf", "Pick a clover or a tuft of grass.",
                 c -> c.edit() && c.at(".*clover.*|short_grass|tall_grass"), c -> {
@@ -79,6 +87,10 @@ public final class FeatLuck {
                 });
         act("gambler_s_eye", "Compare two nearby unlocked chests.",
                 c -> c.edit() && c.s.getBlock() instanceof ChestBlock, c -> compare(c));
+    }
+    static boolean patchable(ItemStack item) {
+        return item.has(net.minecraft.core.component.DataComponents.TOOL) && item.isDamaged()
+                && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(item);
     }
     public static int penny(ServerPlayer p) {
         return feat(p, "lucky_penny") && once(p, "lucky_penny", 1) ? 1 : 0;
@@ -209,9 +221,49 @@ public final class FeatLuck {
                 || com.cybersicilian.exile_core.house.RoomUses.sharesRoom(level, victim, door.relative(facing.get().getOpposite()));
     }
 
+    private record LostHat(ItemStack hat, int at) {}
+    private static final Map<ServerPlayer, LostHat> lost = new WeakHashMap<>();
+
+    private static void hatChanged(LivingEquipmentChangeEvent e) {
+        if (e.getSlot() != EquipmentSlot.HEAD || !(e.getEntity() instanceof ServerPlayer p)) return;
+        lost.remove(p);
+        if (!p.isAlive() || !feat(p, "charmed_hat")) return;
+        ItemStack worn = p.getItemBySlot(EquipmentSlot.HEAD);
+        String owner = Characters.id(p).toString();
+        if (!worn.isEmpty()) {
+            if (!owner.equals(read(worn, "hatOf"))) mark(worn, "hatOf", owner);
+        } else if (owner.equals(read(e.getFrom(), "hatOf"))) {
+            lost.put(p, new LostHat(e.getFrom().copy(), p.tickCount));
+        }
+    }
+
+    private static void returnHat(ServerPlayer p) {
+        LostHat loss = lost.get(p);
+        if (loss == null || p.tickCount == loss.at) return;
+        lost.remove(p);
+        if (!p.isAlive() || !p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() || p.tickCount - loss.at > 2
+                || !Characters.id(p).toString().equals(read(loss.hat, "hatOf")) || !feat(p, "charmed_hat")) return;
+        // Only consider the actual recent drop. Never mint a copy from the equipment snapshot.
+        for (ItemEntity drop : near(p, ItemEntity.class, 16)) {
+            if (drop.tickCount > 3 || drop.getTags().contains("exile_manual_toss") || !p.hasLineOfSight(drop)
+                    || drop.getOwner() != null && drop.getOwner() != p
+                    || !ItemStack.matches(drop.getItem(), loss.hat)) continue;
+            ItemStack hat = drop.getItem();
+            p.take(drop, hat.getCount());
+            drop.discard();
+            p.setItemSlot(EquipmentSlot.HEAD, hat);
+            return;
+        }
+    }
+
     static void tick(ServerPlayer p) {
-        if (p.getVehicle() instanceof Boat boat && (feat(p, "bailer")
-                || feat(p, "sailor_s_luck") && p.level().isRaining()) && boat.isInWater()) {
+        if (!lost.isEmpty()) returnHat(p);
+        if (feat(p, "sailor_s_luck") && p.isInWater() && p.level().isRaining()
+                && !p.isPassenger() && p.tickCount % 20 == 0) {
+            fx(p, MobEffects.DOLPHINS_GRACE, 60);
+            p.setAirSupply(p.getMaxAirSupply());
+        }
+        if (p.getVehicle() instanceof Boat boat && feat(p, "bailer") && boat.isInWater()) {
             var motion = boat.getDeltaMovement();
             double buoyancy = boat.isUnderWater() ? .25 : 0;
             if (motion.y < buoyancy)
@@ -219,20 +271,13 @@ public final class FeatLuck {
         }
         if (p.tickCount % 20 != 0)
             return;
+        // Settle any pre-.10 deposit exactly once. New repairs never issue refunds.
         if (state(p).contains("returnCoin") && !active(p, "returnCoin")) {
             state(p).remove("returnCoin");
             Purse.add(p, 1);
         }
         if (feat(p, "four_leaf") && p.getInventory().items.stream().anyMatch(i -> marked(i, "clover")))
             fx(p, MobEffects.LUCK, 40);
-        if (feat(p, "charmed_hat")) {
-            ItemStack hat = p.getItemBySlot(EquipmentSlot.HEAD);
-            if (!hat.isEmpty() && !Characters.id(p).toString().equals(read(hat, "hatOf")))
-                mark(hat, "hatOf", Characters.id(p).toString());
-            else if (hat.isEmpty())
-                for (var i : near(p, ItemEntity.class, 16))
-                    if (read(i.getItem(), "hatOf").equals(Characters.id(p).toString()) && p.hasLineOfSight(i))
-                        push(i, p.position().subtract(i.position()).normalize());
-        }
+
     }
 }

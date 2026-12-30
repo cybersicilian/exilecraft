@@ -15,9 +15,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
 import snownee.jade.api.EntityAccessor;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.Accessor;
+import snownee.jade.api.IBlockComponentProvider;
+import net.minecraft.world.level.block.Block;
+import com.cybersicilian.exile_core.storage.ShownThings;
+import com.cybersicilian.exile_core.house.HomeCollections;
+import com.cybersicilian.exile_core.skills.SecondGlance;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
@@ -51,6 +59,9 @@ public final class ObservationJade implements IWailaPlugin {
 
     @Override
     public void register(IWailaCommonRegistration registration) {
+        registration.registerBlockDataProvider(Glance.BLOCK, Block.class);
+        registration.registerEntityDataProvider(Glance.ENTITY, Entity.class);
+        registration.registerBlockDataProvider(OnDisplay.INSTANCE,Block.class);
         registration.registerEntityDataProvider(Appraise.INSTANCE, ItemFrame.class);
         registration.registerEntityDataProvider(Tell.INSTANCE, LivingEntity.class);
         registration.registerEntityDataProvider(WeakSpot.INSTANCE, LivingEntity.class);
@@ -58,29 +69,66 @@ public final class ObservationJade implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        registration.registerBlockComponent(OnDisplay.INSTANCE,Block.class);
         registration.registerEntityComponent(Appraise.INSTANCE, ItemFrame.class);
         registration.registerEntityComponent(Tell.INSTANCE, LivingEntity.class);
         registration.registerEntityComponent(WeakSpot.INSTANCE, LivingEntity.class);
         registration.addRayTraceCallback((hit, accessor, original) -> accessor != null ? accessor : ObservationClient.farther(registration));
     }
 
-    /** Appraiser: the framed item's market worth, in copper. */
+    static final class Glance<A extends Accessor<?>> implements StreamServerDataProvider<A,String> {
+        static final Glance<BlockAccessor> BLOCK = new Glance<>();
+        static final Glance<EntityAccessor> ENTITY = new Glance<>();
+        private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,"second_glance");
+
+        @Override public String streamData(A a) {
+            if (!(a.getPlayer() instanceof ServerPlayer p)) return null;
+            if (a instanceof BlockAccessor b) return SecondGlance.read(p,null,b.getPosition(),false);
+            return a instanceof EntityAccessor e ? SecondGlance.read(p,e.getEntity(),null,false) : null;
+        }
+        @Override public ResourceLocation getUid() { return ID; }
+        @Override public StreamCodec<RegistryFriendlyByteBuf,String> streamCodec() { return ByteBufCodecs.STRING_UTF8.cast(); }
+        void show(ITooltip tip, A accessor) {
+            decodeFromData(accessor).ifPresent(s -> tip.add(Component.literal("◇ " + s).withStyle(ChatFormatting.AQUA)));
+        }
+    }
+
+    private static void price(ITooltip tip, long copper) {
+        if (copper <= 0) return;
+        var helper = IElementHelper.get();
+        var coins = Purse.asCoins(copper);
+        if (!coins.isEmpty()) {
+            tip.add(helper.smallItem(coins.getFirst()));
+            tip.append(helper.spacer(2,0));
+            tip.append(helper.text(Component.literal(Purse.format(copper))));
+        } else tip.add(Component.literal(Purse.format(copper)));
+    }
+
+    enum OnDisplay implements IBlockComponentProvider, StreamServerDataProvider<BlockAccessor, Long> {
+        INSTANCE;
+        @Override public Long streamData(BlockAccessor a) {
+            if (!a.getBlockState().is(HomeCollections.DISPLAYS) || !(a.getPlayer() instanceof ServerPlayer p)
+                    || !ExileSkills.has(p, ObservationPerks.APPRAISER) || a.getBlockEntity() == null) return null;
+            long total = 0;
+            for (var stack : ShownThings.of(a.getBlockEntity()).items()) {
+                long value = ShopValues.appraise(p,stack);
+                if (value > 0) total += Math.min(value, Long.MAX_VALUE-total);
+            }
+            return total;
+        }
+        @Override public void appendTooltip(ITooltip tip, BlockAccessor a, IPluginConfig config) {
+            decodeFromData(a).ifPresent(value -> price(tip,value));
+        }
+        @Override public ResourceLocation getUid() { return APPRAISE; }
+        @Override public StreamCodec<RegistryFriendlyByteBuf,Long> streamCodec() { return ByteBufCodecs.VAR_LONG.cast(); }
+        @Override public int getDefaultPriority() { return TooltipPosition.BODY; }
+    }
+
     enum Appraise implements IEntityComponentProvider, StreamServerDataProvider<EntityAccessor, Long> {
         INSTANCE;
 
-        @Override
-        public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
-            decodeFromData(accessor).filter(c -> c > 0).ifPresent(copper -> {
-                IElementHelper h = IElementHelper.get();
-                List<ItemStack> coins = Purse.asCoins(copper);
-                if (!coins.isEmpty()) {
-                    tooltip.add(h.smallItem(coins.get(0)));
-                    tooltip.append(h.spacer(2, 0));
-                    tooltip.append(h.text(Component.literal(Purse.format(copper))));
-                } else {
-                    tooltip.add(h.text(Component.literal(Purse.format(copper))));
-                }
-            });
+        @Override public void appendTooltip(ITooltip tip, EntityAccessor a, IPluginConfig config) {
+            decodeFromData(a).ifPresent(value -> price(tip,value));
         }
 
         @Override

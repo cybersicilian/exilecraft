@@ -14,6 +14,8 @@ public final class CameraDirector {
     @Nullable
     public static KillCamClient.Pose pose(BlockGetter level, float partialTick) {
         KillCamClient.Pose scene = SceneClient.cameraPose(level, partialTick);
-        return scene != null ? scene : KillCamClient.pose(level, partialTick);
+        if (scene != null) return scene;
+        var kill = KillCamClient.pose(level, partialTick);
+        return kill != null ? kill : DreamView.pose(level);
     }
 }

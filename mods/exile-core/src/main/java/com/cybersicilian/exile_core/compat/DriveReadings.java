@@ -4,6 +4,8 @@ package com.cybersicilian.exile_core.compat;
  * Inspecting a drive must never rebuild the network or walk all its members.
  */
 public interface DriveReadings {
+    /** Drive one idle consumer locally. Never inject torque into its whole network. */
+    default boolean exile$crank() { return false; }
     float exile$stress();
     float exile$capacity();
     float exile$speed();

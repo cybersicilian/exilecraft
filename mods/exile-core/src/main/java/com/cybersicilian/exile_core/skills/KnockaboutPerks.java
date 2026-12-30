@@ -10,11 +10,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
@@ -33,10 +31,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li><b>Lich's Drain</b>: a spell (magic damage) that hurts a living foe mends you by a quarter of the harm. The
  *       undead give nothing back.</li>
- *   <li><b>Digging's Mole</b>: at a sprint, dirt and sand break four times as fast.</li>
+ *   <li><b>Digging's Mole</b>: sprint with a shovel to cut loose ground quickly and clear headroom (DigPerks).</li>
  *   <li><b>Cursed's Hexed Ground</b>: stand still two seconds and the block under you is hexed (one at a time); a foe
  *       that steps on it stumbles, slowed and weakened.</li>
- *   <li><b>Improvised Armour's Clang</b>: a small foe (under 1.2 blocks tall) that hits your junk armour is stunned by
+ *   <li><b>Improvised Armour's Clang</b>: a hit on junk armour stuns nearby small foes (under 1.2 blocks tall) with
  *       the noise for a second.</li>
  * </ul>
  */
@@ -48,7 +46,7 @@ public final class KnockaboutPerks {
     static final int HEX_STILL = 40, STUMBLE = 40, STUN = 20;
 
     /** A hexed block: its dimension and place. */
-    private record Hex(ResourceKey<Level> dim, BlockPos pos) {}
+    private record Hex(ResourceKey<Level> dim, BlockPos pos, net.minecraft.world.level.block.Block block) {}
 
     private static final Map<UUID, Hex> HEXES = new ConcurrentHashMap<>();
 
@@ -73,7 +71,8 @@ public final class KnockaboutPerks {
     /** Mole. The server decides the break. */
     private static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
         BlockState state = e.getState();
-        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isSprinting() || !(state.is(BlockTags.DIRT) || state.is(BlockTags.SAND))
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isSprinting() || !DigPerks.loose(state)
+                || !p.getMainHandItem().canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHOVEL_DIG)
                 || !ExileSkills.has(p, MOLE)) return;
         e.setNewSpeed(e.getNewSpeed() * MOLE_SPEED);
     }
@@ -86,15 +85,21 @@ public final class KnockaboutPerks {
             return;
         }
         if (StillnessPerks.stillTicks(p) >= HEX_STILL && p.onGround()) {
-            Hex laid = new Hex(p.level().dimension(), p.blockPosition().below());
+            var at=p.getOnPos();
+            Hex laid = new Hex(p.level().dimension(), at, p.level().getBlockState(at).getBlock());
             if (!laid.equals(HEXES.put(p.getUUID(), laid))) {
                 p.serverLevel().sendParticles(ParticleTypes.WITCH, p.getX(), p.getY() + 0.1, p.getZ(), 8, 0.3, 0.05, 0.3, 0);
             }
         }
         Hex hex = HEXES.get(p.getUUID());
         if (hex == null || hex.dim() != p.level().dimension() || !hex.pos().closerToCenterThan(p.position(), HEX_REACH)) return;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, new AABB(hex.pos().above()),
-                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES))) {
+        if (!p.level().hasChunkAt(hex.pos()) || !p.level().getBlockState(hex.pos()).is(hex.block())) {
+            HEXES.remove(p.getUUID());
+            return;
+        }
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, new AABB(hex.pos()).expandTowards(0,1,0),
+                m -> m instanceof Enemy && m.isAlive() && m.onGround() && m.getOnPos().equals(hex.pos())
+                        && !m.isAlliedTo(p) && !m.getType().is(Tags.EntityTypes.BOSSES))) {
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUMBLE, 3), p);
             m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STUMBLE, 0), p);
         }
@@ -102,16 +107,11 @@ public final class KnockaboutPerks {
 
     /** Clang. */
     private static void onTaken(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getDirectEntity() instanceof Mob foe)
-                || foe.getBbHeight() >= SMALL || foe.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)
-                || !NicheActs.wears(p, NicheActs.JUNK) || !ExileSkills.has(p, CLANG)) return;
-        stun(foe, p);
+        if (e.isCanceled() || e.getAmount()<=0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !ExileSkills.has(p, CLANG) || !NicheActs.wears(p, NicheActs.JUNK)) return;
+        for (Mob foe:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(4),
+                m -> m.getBbHeight()<SMALL && p.distanceToSqr(m)<=16 && MishapPerks.foe(p,m)))
+            Knockdown.topple(foe,STUN);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.4F, 1.6F);
-    }
-
-    private static void stun(Mob foe, LivingEntity by) {
-        foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUN, 9), by);
-        foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STUN, 2), by);
-        foe.getNavigation().stop();
     }
 }

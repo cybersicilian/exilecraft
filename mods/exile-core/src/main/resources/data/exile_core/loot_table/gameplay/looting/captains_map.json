@@ -14,7 +14,7 @@
               "decoration": "minecraft:red_x",
               "zoom": 2,
               "search_radius": 32,
-              "skip_existing_chunks": true
+              "skip_existing_chunks": false
             },
             {
               "function": "minecraft:set_name",

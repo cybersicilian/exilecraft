@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Perks for passing unnoticed (#2421): Rustling's Quiet Gate (a pen gate you open or shut makes no sound), Disguise's
- * In Character (crouch in a mob's head and you make its sound) and Running Away's Play Dead (lie still on the ground
+ * In Character (crouch in a mob’s head to call and locate its kind) and Running Away's Play Dead (lie still on the ground
  * and the animals and undead after you lose interest).
  */
 public final class StealthPerks {
@@ -50,6 +50,7 @@ public final class StealthPerks {
     private StealthPerks() {}
 
     public static void init() {
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(Disguises::answers);
         NeoForge.EVENT_BUS.addListener(StealthPerks::onUseBlock);
         NeoForge.EVENT_BUS.addListener(StealthPerks::onSound);
         ServerPerkTicks.add(StealthPerks::onTick);
@@ -76,7 +77,10 @@ public final class StealthPerks {
         } else {
             boolean crouching = p.isCrouching();
             Boolean before = CROUCHED.put(p, crouching);
-            if (crouching && Boolean.FALSE.equals(before) && NicheActs.real(p) && ExileSkills.has(p, IN_CHARACTER)) {
+            if (crouching && !Boolean.TRUE.equals(before) && NicheActs.real(p) && ExileSkills.has(p, IN_CHARACTER)
+                    && PerkAction.ready(p,"disguiseCall",120)) {
+                PerkAction.state(p).putString("echoHead",PerkAction.name(p.getItemBySlot(EquipmentSlot.HEAD)));
+                PerkAction.start(p,"disguiseEcho",60);
                 p.level().playSound(null, p.blockPosition(), voice, SoundSource.HOSTILE, 1.0F, 0.9F + 0.2F * p.getRandom().nextFloat());
             }
         }

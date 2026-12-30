@@ -154,8 +154,8 @@ public final class DelveQuests {
 
     private static void evidence(MinecraftServer server,ServerPlayer player,Quest q,boolean rest) {
         if(com.cybersicilian.exile_commons.world.SettlementData.get(server).witnessedDelve(
-                Characters.id(player),day(server),rest,q.hasPrize(),q.hasKin())) {
-            player.sendSystemMessage(Component.literal("Writ sealed · Return to the issuing market and use /finance file with your deed number."));
+                Characters.id(player),day(server),rest,q.hasPrize(),q.hasKin(),q.readings.canTestify(Characters.id(player)))) {
+            player.sendSystemMessage(Component.literal("Writ sealed · Return to the issuing market. Open Stocks → New Contract → File Expedition Proof."));
         }
     }
 

@@ -137,7 +137,7 @@
       "seed_name": "Candlenut Graft",
       "fruit": "candlenut",
       "season": "autumn",
-      "seed_drop": "exile_core:rubber_seed",
+      "seed_drop": "dynamictrees:jungle_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,

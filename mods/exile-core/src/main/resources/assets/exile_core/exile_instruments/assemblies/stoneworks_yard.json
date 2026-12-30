@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "input", "drive", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:stoneworks_yard"],
+  "signatures": [],
+  "material": "era",
+  "face": "combined",
+  "clock": "rpm",
+  "period": 1500,
+  "speed": 1,
+  "source": "gauge.2",
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "platen", "box": [25, 60, 110, 24]},
+    {"art": "belting", "box": [5, 80, 150, 21]},
+    {"art": "roller", "box": [8, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [111, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "blade", "box": [35, 38, 83, 21], "motion": "slide", "x": 14, "y": 3},
+    {"art": "wheel", "box": [17, 11, 38, 38], "motion": "turn", "angle": 360},
+    {"art": "fleck", "box": [54, 59, 58, 22], "motion": "fall"}
+  ]
+}

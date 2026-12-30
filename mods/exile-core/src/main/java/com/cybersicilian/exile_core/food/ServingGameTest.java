@@ -29,6 +29,33 @@ public final class ServingGameTest {
     private ServingGameTest() {}
 
     @GameTest(template = "empty")
+    public static void aSavedServingReturnsOneBowl(GameTestHelper h) {
+        ServerPlayer p = MockPlayers.join(h,"food_portion");
+        try {
+            ItemStack dish = new ItemStack(Items.MUSHROOM_STEW);
+            var input = java.util.List.of(new ItemStack(Items.RED_MUSHROOM),new ItemStack(Items.BROWN_MUSHROOM),
+                    new ItemStack(Items.BOWL));
+            var recipe = DishIngredients.collect(input);
+            h.assertTrue(recipe.size()==2,"count ingredients, not the vessel");
+            DishIngredients.record(dish,recipe);
+            h.assertTrue(ItemStack.isSameItemSameComponents(DishIngredients.withoutRecipe(dish),
+                    new ItemStack(Items.MUSHROOM_STEW)),"pot can accept another serving");
+            var whole = FoodStacks.food(dish);
+            ItemStack saved = Portions.save(p,dish);
+            h.assertTrue(dish.isEmpty() && saved.is(Items.BOWL) && EatingPerks.isLeftover(saved),"one edible bowl");
+            var rest = FoodStacks.food(saved);
+            h.assertTrue(whole.firstHalfCalories()+rest.calories()==whole.calories(),"conserve calories");
+            h.assertTrue(Portions.save(p,saved).isEmpty(),"no splitting a second time");
+            p.getFoodData().setFoodLevel(5);
+            ItemStack bowl = saved.finishUsingItem(h.getLevel(),p);
+            h.assertTrue(ItemStack.matches(bowl,new ItemStack(Items.BOWL)),"one empty bowl after finishing");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void eachBarPaysOnceAndDisappears(GameTestHelper h) {
         if (!ModList.get().isLoaded("create_confectionery")) {
             ExileCore.LOGGER.info("ServingGameTest: full bars skipped without Create Confectionery");

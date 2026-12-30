@@ -147,10 +147,19 @@ public final class SkillPassives {
     public void onTradeOpen(PlayerContainerEvent.Open e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getContainer() instanceof MerchantMenu)) return;
         double off = ExileSkills.bonus(p, "trade.prices") + TradePerks.haggleBonus(p);
-        if (off <= 0) return;
+        if (off <= 0 && !PerkAction.active(p, "discount")) return;
         for (Villager v : p.serverLevel().getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(TRADE_REACH),
                 v -> v.getTradingPlayer() == p)) {
-            for (MerchantOffer o : v.getOffers()) o.addToSpecialPriceDiff(-Mth.floor(o.getBaseCostA().getCount() * off));
+            boolean called = TradePerks.calledBack(p, v.getUUID());
+            for (MerchantOffer o : v.getOffers()) {
+                o.addToSpecialPriceDiff(-Mth.floor(o.getBaseCostA().getCount() * off));
+                if (called && !o.isOutOfStock() && o.getCostA().getCount() > 1
+                        && !com.cybersicilian.exile_core.shop.ShopPrice.buysFromPlayer(o)) {
+                    o.addToSpecialPriceDiff(-Math.max(1, o.getCostA().getCount() / 10));
+                    TradePerks.honoured(p);
+                    called = false;
+                }
+            }
         }
     }
 }

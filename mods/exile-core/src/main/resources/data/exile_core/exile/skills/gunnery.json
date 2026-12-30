@@ -48,7 +48,7 @@
           "text": "strike with an empty pistol and the blow shoves a foe back a step",
           "level": 5,
           "needs": "an empty pistol",
-          "how": "Hit a foe with a pistol that has no round loaded."
+          "how": "Strike with an empty sidearm to make space to reload."
         },
         {
           "id": "tap_and_rack",
@@ -61,18 +61,18 @@
         {
           "id": "snap_shot",
           "name": "Snap Shot",
-          "text": "fire the instant you draw a pistol from the hotbar",
+          "text": "switch to a loaded sidearm at a sprint to fire as you draw",
           "level": 15,
           "needs": "a pistol on the hotbar",
-          "how": "Draw a pistol from the hotbar and it fires at once."
+          "how": "Sprint and select the sidearm’s hotbar slot. Walk to draw without firing."
         },
         {
           "id": "fan_the_hammer",
           "name": "Fan the Hammer",
-          "text": "a revolver empties its cylinder in one wide burst",
+          "text": "crouch with a free hand to empty your revolver in a wide burst",
           "level": 25,
-          "needs": "a revolver",
-          "how": "Use the revolver; it empties its cylinder in one wide burst."
+          "needs": "a revolver and a free off hand",
+          "how": "Crouch and fire with an empty off hand. Stand to fire one shot."
         },
         {
           "id": "two_guns",
@@ -93,10 +93,10 @@
         {
           "id": "last_round",
           "name": "Last Round",
-          "text": "a sidearm kill loads one round back into it",
+          "text": "a sidearm kill reloads one round into the gun that fired it",
           "level": 90,
           "needs": "a sidearm",
-          "how": "Kill a foe with a sidearm and it loads one round back."
+          "how": "Keep the firing sidearm in your pack or either hand until the round lands."
         }
       ]
     },
@@ -107,34 +107,34 @@
         {
           "id": "sight_in",
           "name": "Sight In",
-          "text": "fire three rounds at one mark and the gun is sighted to that range: at that distance your round no longer drops",
+          "text": "hit one block three times from the same spot to set a long gun’s range. Crouch for the corrected shot",
           "level": 5,
           "needs": "a long gun",
-          "how": "Fire three rounds at the same block from where you stand."
+          "how": "Land three rounds on a mark 3 to 96 blocks away. Crouch for drop correction, or stand to shoot normally."
         },
         {
           "id": "sling",
           "name": "Sling",
-          "text": "a long gun on your back swings into your hands when you start to aim, and goes back when you stop",
+          "text": "draw a long gun straight from your pack while crouched, then sling it again as you stand",
           "level": 10,
-          "needs": "a gun on your hotbar",
-          "how": "Alt + Use · Draw the gun. Crouch and release to return it."
+          "needs": "an empty hand and a long gun outside the hotbar",
+          "how": "Alt + Use · Crouch to draw the first long gun in your pack. Stand to stow it."
         },
         {
           "id": "rest",
           "name": "Rest",
-          "text": "rest the barrel on a block for no sway and no recoil",
+          "text": "rest your barrel on a block to steady the sight and send your round straight",
           "level": 15,
           "needs": "a gun and a block to rest on",
-          "how": "Crouch against a block with a gun to rest the barrel for no sway and no recoil."
+          "how": "Crouch behind solid cover at chest height and aim across it. Recoil still kicks after the shot."
         },
         {
           "id": "windage",
-          "name": "Windage",
-          "text": "the sight shows how the wind will push your round",
+          "name": "Lead the Shot",
+          "text": "crouch to see where to aim ahead of a moving foe",
           "level": 25,
-          "needs": "a gun with a sight",
-          "how": "Works by itself: your sight shows how the wind will push the round."
+          "needs": "a loaded gun",
+          "how": "Sight a moving hostile with a loaded gun. The light shows its expected position when your shot arrives."
         },
         {
           "id": "crippling_shot",
@@ -150,7 +150,7 @@
           "text": "a round passes through wood, glass and leaves",
           "level": 65,
           "needs": "a gun",
-          "how": "Works by itself: your rounds pass through wood, glass and leaves."
+          "how": "Fire through wooden cover, glass or leaves with ordinary rounds. Launchers still detonate."
         },
         {
           "id": "one_shot",
@@ -158,7 +158,7 @@
           "text": "a rested, fully aimed shot kills an unaware foe below your level outright (never a boss)",
           "level": 90,
           "needs": "a gun",
-          "how": "Fully aim a rested shot at an unaware foe below your level to kill it outright."
+          "how": "Rest your gun on a block and stay still for one second. Fire before a lower-level foe acquires a target. Bosses resist."
         }
       ]
     },
@@ -169,18 +169,18 @@
         {
           "id": "dig_in",
           "name": "Dig In",
-          "text": "crouch two seconds with a heavy gun on soft ground and you scrape up a low bank of earth to fire over",
+          "text": "crouch with a heavy gun on dirt to build a low firing bank from one carried dirt block",
           "level": 5,
-          "needs": "a gun and dirt",
-          "how": "Crouch still on dirt for two seconds with a gun and dirt in your pack."
+          "needs": "a heavy gun and a dirt block",
+          "how": "Crouch for two seconds facing open ground. Leave room for a block in front of you."
         },
         {
           "id": "tracers",
           "name": "Tracers",
-          "text": "every fifth round you fire glows, and your group sees where your fire is going",
+          "text": "every fifth shot draws a bright line for nearby party members",
           "level": 10,
           "needs": "",
-          "how": "Every fifth shot glows."
+          "how": "Fire five rounds. Allies within 48 blocks see the last shot’s direction as far as the first obstruction."
         },
         {
           "id": "hip_brace",
@@ -193,26 +193,26 @@
         {
           "id": "spin_up",
           "name": "Spin-Up",
-          "text": "a gatling stays spun for a few seconds after you let go",
+          "text": "fire a gatling burst to knock incoming enemy arrows out of the air",
           "level": 25,
           "needs": "a gatling gun",
-          "how": "Works by itself: a gatling stays spun for a few seconds after you let go."
+          "how": "Fire three rounds less than a second apart. Each further shot screens your front until the gun idles for three seconds."
         },
         {
           "id": "suppress",
           "name": "Suppress",
-          "text": "foes under sustained fire won't advance toward you",
+          "text": "three hits in three seconds pin an ordinary foe for a second",
           "level": 40,
           "needs": "a gun",
-          "how": "Keep firing at foes; they won't advance toward you."
+          "how": "Keep hitting the same foe to stop its advance. Bosses resist."
         },
         {
           "id": "shell_shock",
           "name": "Shell Shock",
-          "text": "a launcher's blast deafens foes, and they lose track of you",
+          "text": "a launcher blast makes enemies stagger and lose track of you for two seconds",
           "level": 65,
           "needs": "a launcher",
-          "how": "Fire a launcher; the blast deafens foes and they lose track of you."
+          "how": "Blast pursuers with a launcher and use the pause to move. Bosses resist."
         },
         {
           "id": "backblast",

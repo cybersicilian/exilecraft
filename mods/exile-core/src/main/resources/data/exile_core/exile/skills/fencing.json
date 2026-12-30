@@ -59,8 +59,8 @@
           "name": "Hand Sign",
           "text": "flash the hand sign and a fence shows you the back shelf",
           "level": 10,
-          "needs": "a fence",
-          "how": "Alt + Use · Signal for the back shelf."
+          "needs": "a town’s resident fence",
+          "how": "Alt + Use · Ask for ink and paper from the back shelf or sell marked goods without washing them."
         },
         {
           "id": "know_a_guy",
@@ -89,10 +89,10 @@
         {
           "id": "back_room",
           "name": "Back Room",
-          "text": "a fence hides you in its back room; guards hunting you walk past",
+          "text": "hide by a fence to shake off the town watch for up to two minutes",
           "level": 65,
           "needs": "a fence",
-          "how": "Ask the town's fence to hide you; the watch stops hunting you while you stay near it, two minutes at most."
+          "how": "Ask the fence for cover. Stay within ten blocks. Moving away, changing bodies or leaving the world ends cover."
         },
         {
           "id": "made",

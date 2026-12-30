@@ -52,8 +52,8 @@
           "name": "Rendezvous",
           "text": "name a meeting place and it shows on every party member's map",
           "level": 10,
-          "needs": "",
-          "how": "Alt + Use · Mark a meeting place on party maps."
+          "needs": "a named item and a party",
+          "how": "Alt + Use · Use the name in your hand for a meeting place on party maps."
         },
         {
           "id": "warm_welcome",

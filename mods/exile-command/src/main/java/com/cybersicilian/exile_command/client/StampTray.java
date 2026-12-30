@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -43,10 +44,43 @@ public final class StampTray {
     boolean open;
     /** The template picked, by blueprint id; null while none is. */
     @Nullable private String picked;
+    private String timber = "";
+
+    private void pick(String id) {
+        picked = id;
+        timber = "";
+    }
+
+    private MaterialBar bar(StampNetwork.Row row) {
+        return new MaterialBar(row, timber, screen.width / 2, trayY() - 35);
+    }
+
+    private boolean rotateTimber(int by) {
+        var row = pickedRow();
+        if (row == null || row.options().size() < 2 || start != null) return false;
+        var material = row.material(timber);
+        var species = row.species();
+        int at = species.indexOf(material.species());
+        timber = row.choose(species.get(Math.floorMod(at + by, species.size())), material.masonry());
+        TownInk.announce(bar(row).tip(timber));
+        return true;
+    }
+
+    private boolean overTimber(double x, double y) {
+        var row = pickedRow();
+        return open && row != null && !row.options().isEmpty() && bar(row).hit(x, y) >= 0;
+    }
+
+    private String dragging = "";
+
     /** Quarter turns clockwise from the template's own facing (door north). */
     private int turns, first;
     private int age;
     private String requestedRoom = "";
+
+    void forPlan(String path) {
+        forRoom("exile_command:stamp/" + path);
+    }
     private boolean fromTown;
     @Nullable private StampNetwork.Book previous;
 
@@ -63,6 +97,9 @@ public final class StampTray {
         if (++age % 160 == 0) send("", BlockPos.ZERO);
         if (requestedRoom.isEmpty() || previous == book) return;
         int at = book.forRoom(requestedRoom);
+        if (requestedRoom.contains(":")) {
+            for (int i = 0; i < book.rows().size(); i++) if (requestedRoom.equals(book.rows().get(i).id())) at = i;
+        }
         if (at < 0) {
             screen.toast(text("no_room", SupplyTable.label(requestedRoom)));
             screen.townPage.afterPlan(false);
@@ -70,7 +107,7 @@ public final class StampTray {
         }
         requestedRoom = "";
         previous = null;
-        picked = book.rows().get(at).id();
+        pick(book.rows().get(at).id());
         first = at / capacity() * capacity();
         screen.toast(text("room_plan", name(picked)));
     }
@@ -158,6 +195,17 @@ public final class StampTray {
             screen.tool(key);
             return true;
         }
+        if (open && start == null && (key == GLFW.GLFW_KEY_M || key == GLFW.GLFW_KEY_HOME)) {
+            var row = pickedRow();
+            if (row != null && !row.options().isEmpty()) {
+                var t = row.material(timber);
+                timber = key == GLFW.GLFW_KEY_HOME ? "" : row.choose(t.species(), !t.masonry());
+                TownInk.announce(bar(row).tip(timber));
+                return true;
+            }
+        }
+        if (open && key == GLFW.GLFW_KEY_LEFT_BRACKET) return rotateTimber(-1);
+        if (open && key == GLFW.GLFW_KEY_RIGHT_BRACKET) return rotateTimber(1);
         if (key == GLFW.GLFW_KEY_C && open) {
             boolean enable = !capturing;
             drop();
@@ -185,6 +233,15 @@ public final class StampTray {
 
     /** A press on the tray picks a template; with one picked, a left click on the ground stamps it. */
     boolean click(double x, double y, int button) {
+        if (overTimber(x, y)) {
+            var row = pickedRow();
+            if (button == 0 && start == null && row != null) {
+                var palette = bar(row);
+                timber = palette.value(palette.hit(x, y));
+                TownInk.announce(palette.tip(timber));
+            }
+            return true;
+        }
         int cell = open ? cellAt(x, y) : NONE;
         if (button == 0 && !requestedRoom.isEmpty()) {
             if (cell == NONE) return true;
@@ -206,7 +263,7 @@ public final class StampTray {
                 capturing = outlining = false;
                 corner = start = null;
                 String id = book.rows().get(cell).id();
-                picked = id.equals(picked) ? null : id;
+                pick(id.equals(picked) ? null : id);
                 screen.input.armed = null;
                 screen.plans.drop();
                 screen.districts.drop();
@@ -221,6 +278,7 @@ public final class StampTray {
                 return true;
             }
         }
+        if (button == 0 && (picked != null || capturing || outlining) && !screen.overGround(x, y)) return true;
         if (capturing && button == 0) {
             BlockPos at = screen.input.groundAt(x, y);
             if (at == null) return true;
@@ -247,6 +305,8 @@ public final class StampTray {
         }
         if (picked == null || button != 0) return false;
         start = screen.input.groundAt(x, y);
+        var brush = pickedRow();
+        dragging = brush == null ? "" : brush.material(timber).wood();
         return true;
     }
 
@@ -255,13 +315,18 @@ public final class StampTray {
         if (button == 0 && start != null) {
             BlockPos a = start;
             start = null;
-            BlockPos b = screen.input.groundAt(x, y);
+            BlockPos b = screen.overGround(x, y) ? screen.input.groundAt(x, y) : null;
             var row = pickedRow();
-            if (row == null || b == null || contains(x, y) || screen.layers.contains(x, y)) return true;
+            if (row == null || b == null) {
+                var message = text("unchanged");
+                TownInk.announce(List.of(message));
+                screen.toast(message);
+                return true;
+            }
             var street = line(row, a, b);
             if (street.tooLong()) screen.toast(text("too_long", StreetPlan.LIMIT));
             else if (Minecraft.getInstance().getConnection() != null) {
-                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns));
+                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns, Screen.hasShiftDown(), dragging));
             }
             return true;
         }
@@ -278,6 +343,7 @@ public final class StampTray {
     }
 
     boolean contains(double x, double y) {
+        if (overTimber(x, y)) return true;
         return open && cellAt(x, y) != NONE;
     }
 
@@ -299,7 +365,7 @@ public final class StampTray {
         StampNetwork.Row row = pickedRow();
         if (row == null && picked != null) picked = null; // the template left the book
         if (row != null) {
-            if (!contains(mouseX, mouseY)) ghost(g, font, row, mouseX, mouseY);
+            if (screen.overGround(mouseX, mouseY)) ghost(g, font, row, mouseX, mouseY);
         }
         if (outlining) {
             if (corner != null && !contains(mouseX, mouseY)) outline(g, font, mouseX, mouseY);
@@ -310,6 +376,9 @@ public final class StampTray {
         if (WorksTab.raised()) screen.townPage.showWorks();
         Component news = WorksTab.takeNews();
         if (news != null) screen.toast(news);
+        if (open && row != null && !row.options().isEmpty())
+            new MaterialBar(row, start == null ? timber : dragging, screen.width / 2, trayY() - 35)
+                    .render(g, font, mouseX, mouseY);
         if (open) tray(g, font, mouseX, mouseY);
     }
 
@@ -337,36 +406,41 @@ public final class StampTray {
         BlockPos end = screen.input.groundAt(mouseX, mouseY);
         if (mc.level == null || end == null) return;
         var street = line(row, start == null ? end : start, end);
+        int hidden = 0;
         for (var lot : street.lots()) {
-            BlockPos at = new BlockPos(lot.x(), end.getY(), lot.z());
-            boolean clear = !street.tooLong() && mc.level.hasChunkAt(at);
-            footprint(g, at, street.width(), street.depth(), clear ? GHOST : BAD);
+            boolean loaded = mc.level.hasChunk(lot.x() >> 4, lot.z() >> 4);
+            int y = loaded ? mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lot.x(), lot.z()) : end.getY();
+            BlockPos at = new BlockPos(lot.x(), y, lot.z());
+            boolean seen = loaded && screen.seesGround(at);
+            if (!seen) hidden++;
+            footprint(g, at, street.width(), street.depth(), seen && !street.tooLong() ? GHOST : BAD);
         }
         int count = street.lots().size();
-        int missing = row.shortages().get(count - 1);
+        int missing = row.material(start == null ? timber : dragging).gaps().get(count - 1);
         Component line = street.tooLong() ? text("too_long", StreetPlan.LIMIT)
                 : start == null ? text("brush", name(row.id()))
                 : text(missing > 0 ? "need" : "ready", name(row.id()), count, missing);
-        int w = Math.min(screen.width - 12, font.width(line) + 8);
-        int y = trayY() - 16;
-        g.fill((screen.width - w) / 2, y, (screen.width + w) / 2, y + 13, WOOD);
-        g.drawCenteredString(font, font.plainSubstrByWidth(line.getString(), w - 6), screen.width / 2, y + 2,
-                street.tooLong() ? BAD : PICKED);
+        if (Screen.hasShiftDown() && !street.tooLong()) line = text("draft_row", name(row.id()), count, missing);
+        if (hidden > 0 && !street.tooLong()) line = text("hidden_lots", hidden, count);
+        TownInk.planningHint(g, font, screen.width, trayY() - 16, line, hidden > 0 || street.tooLong());
     }
 
     private void footprint(GuiGraphics g, BlockPos at, int fx, int fz, int line) {
-        Minecraft mc = Minecraft.getInstance();
         int x0 = at.getX() - fx / 2, z0 = at.getZ() - fz / 2;
-        double y = (mc.level.hasChunkAt(at) ? mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING,
-                at.getX(), at.getZ()) : at.getY()) + 0.05;
+        double y = at.getY() + 0.05;
         Vec3[] c = {new Vec3(x0, y, z0), new Vec3(x0 + fx, y, z0), new Vec3(x0 + fx, y, z0 + fz), new Vec3(x0, y, z0 + fz)};
         int w = screen.width, h = screen.height;
         for (int i = 0; i < 4; i++) {
-            // Sides north, east, south, west in order; the door side is the one the turns carry north to.
+            // North, east, south, west. Keep the door on the rotated front.
             int color = i == turns && line != BAD ? DOOR : line;
             Draw.path(g, w, h, c[i], c[(i + 1) % 4], color);
             Draw.path(g, w, h, c[i].add(0, 2, 0), c[(i + 1) % 4].add(0, 2, 0), line);
             Draw.path(g, w, h, c[i], c[i].add(0, 2, 0), line);
+        }
+        if (line == BAD) {
+            double[] p = TacticalView.project(Vec3.atBottomCenterOf(at), w, h);
+            if (p != null && p[0] >= 0 && p[0] < w && p[1] >= 0 && p[1] < h)
+                TownInk.cross(g, (int) p[0], (int) p[1]);
         }
     }
 
@@ -376,7 +450,7 @@ public final class StampTray {
 
     /** One row above the plan table's tray, so neither hides the other. */
     private int trayY() {
-        return screen.height - (CELL + PAD * 2) * 2 - 10;
+        return TableWindow.trayTop(screen.height, CELL, PAD);
     }
 
     private int capacity() {
@@ -419,10 +493,14 @@ public final class StampTray {
         for (int i = 0; i < slots(); i++) {
             StampNetwork.Row r = rows.get(first + i);
             int cx = x0 + PAD + (i + (paged() ? 1 : 0)) * CELL, cy = y0 + PAD;
-            g.fill(cx + 1, cy + 1, cx + CELL - 1, cy + CELL - 1, r.id().equals(picked) ? PICKED : r.lacking() > 0 ? SHORT : PARCHMENT);
+            g.fill(cx + 1, cy + 1, cx + CELL - 1, cy + CELL - 1, r.id().equals(picked) ? PICKED : r.material(timber).gaps().getFirst() > 0 ? SHORT : PARCHMENT);
             ItemStack stack = icon(r);
             g.renderItem(stack, cx + 2, cy + 2);
-            if (r.lacking() > 0) g.renderItemDecorations(font, stack, cx + 2, cy + 2, "-" + r.lacking());
+            if (r.material(timber).gaps().getFirst() > 0) {
+                g.fill(cx + 12, cy + 12, cx + 19, cy + 19, 0xFF541E19);
+                g.fill(cx + 13, cy + 15, cx + 18, cy + 16, 0xFFFFE7BB);
+            }
+            if (r.id().equals(picked)) g.renderOutline(cx, cy, CELL, CELL, PICKED);
         }
         int ox = x0 + PAD + (cells - 1) * CELL, oy = y0 + PAD;
         g.fill(ox + 1, oy + 1, ox + CELL - 1, oy + CELL - 1, outlining ? PICKED : PARCHMENT);
@@ -452,7 +530,7 @@ public final class StampTray {
             }
             tip.add(text("stamp_help"));
             tip.add(Component.translatable("screen.exile_command.stamp_size", r.width(), r.depth()));
-            tip.add(r.lacking() > 0 ? Component.translatable("screen.exile_command.stamp_lacking", r.lacking())
+            tip.add(r.material(timber).gaps().getFirst() > 0 ? Component.translatable("screen.exile_command.stamp_lacking", r.material(timber).gaps().getFirst())
                     : Component.translatable("screen.exile_command.stamp_paid"));
             g.renderComponentTooltip(font, tip, mouseX, mouseY);
         }

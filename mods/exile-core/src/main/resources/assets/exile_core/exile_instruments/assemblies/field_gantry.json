@@ -1,0 +1,17 @@
+{
+  "windows": {"tabs": ["work", "stock", "drive", "tools", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:field_gantry_13", "exile_core:field_gantry_5", "exile_core:field_gantry_9"],
+  "signatures": ["winch"],
+  "material": "era",
+  "face": "combined",
+  "clock": "rpm",
+  "period": 3700,
+  "speed": 0.2,
+  "source": "gauge.2",
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "winding", "box": [55, 2, 50, 35], "motion": "slide", "x": 19, "y": 0},
+    {"art": "reed", "box": [76, 26, 7, 43], "motion": "slide", "x": 19, "y": 0},
+    {"art": "runner", "box": [59, 66, 42, 32], "motion": "slide", "x": 19, "y": 0}
+  ]
+}

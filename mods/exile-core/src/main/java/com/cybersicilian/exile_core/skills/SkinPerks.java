@@ -24,15 +24,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -40,9 +37,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * What lands on your skin and head (#2421):
  * <ul>
- *   <li><b>Corrosion's Wash Off</b>: in water or rain, acid can't keep eating you: lingering acid harm (with no one
- *       behind it) is washed away, and any acid effect ends.</li>
- *   <li><b>Resilience's Hard Head</b>: a blow can't daze you: no nausea or blindness lands in the moment a blow does.</li>
+ *   <li><b>Corrosion's Wash Off</b>: in water or rain, acid damage stops and lingering acid effects end on contact.</li>
+ *   <li><b>Resilience's Hard Head</b>: a head blow cannot deflect your aim. See CombatBalance.</li>
  *   <li><b>Afterglow's Glow</b>: while you carry a radiation dose, you light the dark round you (a light that moves
  *       with you, and a faint green shimmer). Others light a player the same way through {@link #lightsWhile}
  *       (alchemy's lantern draught, #86).</li>
@@ -54,10 +50,8 @@ public final class SkinPerks {
     public static final String WASH_OFF = "corrosion.wash_off", ETCH = "corrosion.etch",
             HARD_HEAD = "resilience.hard_head", GLOW = "afterglow.glow",
             HEAR_IT_TICK = "afterglow.hear_it_tick";
-    static final int GLOW_LEVEL = 11, DARK = 8, READ_TICKS = 20, BLOW_WINDOW = 1;
+    static final int GLOW_LEVEL = 11, DARK = 8, READ_TICKS = 20;
 
-    /** Hard Head: the game time of each player's last blow. */
-    private static final Map<UUID, Long> STRUCK = new ConcurrentHashMap<>();
     /** Glow: where each player's light stands. */
     private record Lit(ResourceKey<Level> level, BlockPos at) {}
     private static final Map<UUID, Lit> LIGHTS = new ConcurrentHashMap<>();
@@ -79,9 +73,7 @@ public final class SkinPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, SkinPerks::onHarm);
-        NeoForge.EVENT_BUS.addListener(SkinPerks::onEffect);
         NeoForge.EVENT_BUS.addListener(SkinPerks::onTick);
-        NeoForge.EVENT_BUS.addListener(SkinPerks::onEtch);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) douse(p);
         });
@@ -97,20 +89,8 @@ public final class SkinPerks {
 
     private static void onHarm(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (e.getSource().getDirectEntity() instanceof LivingEntity) STRUCK.put(p.getUUID(), p.level().getGameTime());
-        if (e.getSource().getEntity() == null && Resistances.against(e.getSource()) == Resist.ACID && wet(p) && ExileSkills.has(p, WASH_OFF)) {
+        if (wet(p) && Resistances.against(e.getSource()) == Resist.ACID && ExileSkills.has(p, WASH_OFF)) {
             e.setCanceled(true);
-        }
-    }
-
-    /** Hard Head. */
-    private static void onEffect(MobEffectEvent.Applicable e) {
-        if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        Holder<MobEffect> fx = e.getEffectInstance().getEffect();
-        if (!fx.is(MobEffects.CONFUSION) && !fx.is(MobEffects.BLINDNESS)) return;
-        Long at = STRUCK.get(p.getUUID());
-        if (at != null && p.level().getGameTime() - at <= BLOW_WINDOW && ExileSkills.has(p, HARD_HEAD)) {
-            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }
 
@@ -122,12 +102,13 @@ public final class SkinPerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         hear(p);
+        if (p.isAlive() && wet(p) && !p.getActiveEffects().isEmpty() && NicheActs.real(p)
+                && ExileSkills.has(p, WASH_OFF)) washOff(p);
         if (p.tickCount % 10 != 0) return;
         if (!p.isAlive() || !NicheActs.real(p)) {
             douse(p);
             return;
         }
-        if (wet(p) && ExileSkills.has(p, WASH_OFF)) washOff(p);
         if ((ExileSkills.has(p, GLOW) && dosed(p)) || lit(p)) glow(p);
         else douse(p);
     }
@@ -151,7 +132,7 @@ public final class SkinPerks {
         Lit was = LIGHTS.get(p.getUUID());
         if (was != null && was.at().equals(head) && was.level() == level.dimension()) return;
         douse(p);
-        if (level.getRawBrightness(head, 0) >= DARK || !level.getBlockState(head).isAir()) return;
+        if (level.getMaxLocalRawBrightness(head) >= DARK || !level.getBlockState(head).isAir()) return;
         level.setBlock(head, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, GLOW_LEVEL), 3);
         LIGHTS.put(p.getUUID(), new Lit(level.dimension(), head));
         level.sendParticles(ParticleTypes.GLOW, p.getX(), p.getY(0.7), p.getZ(), 2, 0.3, 0.4, 0.3, 0);
@@ -162,7 +143,8 @@ public final class SkinPerks {
         Lit lit = LIGHTS.remove(p.getUUID());
         if (lit == null) return;
         ServerLevel level = p.server.getLevel(lit.level());
-        if (level != null && level.isLoaded(lit.at()) && level.getBlockState(lit.at()).is(Blocks.LIGHT)) {
+        if (level != null && level.isLoaded(lit.at()) && level.getBlockState(lit.at()).is(Blocks.LIGHT)
+                && level.getBlockState(lit.at()).getValue(LightBlock.LEVEL) == GLOW_LEVEL) {
             level.setBlock(lit.at(), Blocks.AIR.defaultBlockState(), 3);
         }
     }
@@ -182,26 +164,28 @@ public final class SkinPerks {
         }
     }
 
-    /** Etch: use a vial/bucket of acid on an iron door or trapdoor to etch the lock open. */
-    private static void onEtch(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
-                || !NicheActs.real(p) || !isAcid(e.getItemStack()) || !ExileSkills.has(p, ETCH)) return;
-        BlockPos pos = e.getPos();
-        var state = p.level().getBlockState(pos);
-        if (!state.is(Blocks.IRON_DOOR) && !state.is(Blocks.IRON_TRAPDOOR)) return;
-        if (!state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN)) return;
-        boolean next = !state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN);
-        p.level().setBlock(pos, state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN, next), 3);
-        if (!p.isCreative()) e.getItemStack().shrink(1);
+    /** Called only at the locked, non-player, unfrozen branch of LockEvents. */
+    public static boolean etch(ServerPlayer p, BlockPos pos) {
+        var held = p.getMainHandItem();
+        if (!NicheActs.real(p) || !ExileSkills.has(p, ETCH) || !PerkAction.allowed(p, pos) || !isAcid(held)) return false;
+        if (!p.isCreative()) {
+            var empty = held.getItem() instanceof net.minecraft.world.item.BucketItem
+                    ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BUCKET) : held.getCraftingRemainingItem();
+            held.shrink(1);
+            if (!empty.isEmpty()) PerkAction.give(p,empty);
+        }
         p.serverLevel().sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.25, 0.25, 0.25, 0.02);
         p.level().playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.4F);
-        e.setCanceled(true);
-        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        return true;
     }
 
     static boolean isAcid(net.minecraft.world.item.ItemStack stack) {
         if (stack.isEmpty()) return false;
-        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("acid") || path.equals("hydrogen_fluoride_bucket");
+        var fluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(stack);
+        if (fluid.isPresent()) return stack.getCount() == 1 && fluid.get().getAmount() == 1000
+                && com.cybersicilian.exile_core.chemistry.ChemistryFieldPerks.reaction(fluid.get().getFluid())
+                    == com.cybersicilian.exile_core.chemistry.ChemistryFieldPerks.Reaction.ACID
+                && (stack.getItem() instanceof net.minecraft.world.item.BucketItem || stack.hasCraftingRemainingItem());
+        return PerkAction.is(stack,"(?:.*_)?(?:acid|vitriol|hydrogen_fluoride)_(?:vial|bottle|bucket)");
     }
 }

@@ -31,7 +31,7 @@ public final class CheckService {
         String cmd="manage 5 "+form.instruction(new int[]{4});
         var draft=b.draft();
         draft.act(owner,0,b.revision,cmd);
-        assert TradingDesk.review(b,draft,owner,cmd,0,0).contains("Still due 8");
+        assert TradingDesk.review(b,draft,owner,cmd,0,0).contains("Still due "+DeskMoney.amount(8));
         try { draft.act(owner,0,b.revision,cmd); throw new AssertionError(); }
         catch(IllegalArgumentException expected) { assert due(draft,"f5")==8; }
         b=draft.draft();
@@ -66,10 +66,56 @@ public final class CheckService {
         assert !b.deals.containsKey(id) && b.get("f5","c2")==1 && b.census()==132;
         b.audit();
     }
+    private static void schedule(Kind k) {
+        String owner="p-borrower";
+        var b=open(owner,k);
+        int id=b.next-1;
+        // Replace setup loan with terms chosen through the same graphical form a director uses.
+        b.act(owner,0,b.revision,"manage 5 repay "+id);
+        var s=TradingDesk.view(b,owner,5,"Port",0,List.of());
+        var ticket=Products.write(s,k,"c2",false);
+        int index=ticket.fields().getFirst().choices().indexOf("c2");
+        String command="manage 5 "+ticket.instruction(new int[]{index,1,10,2,6,1});
+        var after=b.draft();
+        id=b.next;
+        after.act(owner,0,b.revision,command);
+        assert TradingDesk.review(b,after,owner,command,0,0).contains("next "+DeskMoney.amount(1)+" on day 3");
+        b=after.draft();
+        take(b,HOARD,b.deals.get(id));
+        long bank=b.cash(HOARD);
+        long start=b.census();
+        var failure=b.draft();
+        failure.pay("f5",TOWN,failure.cash("f5"));
+        failure.day++;
+        settle(failure);
+        assert failure.firms.get(5).failed && failure.get(HOARD,"c2")==1 && !failure.deals.containsKey(id);
+        assert failure.census()==start && failure.firm(1).fees==10;
+        // Skip two dates, replay the close, make a voluntary advance and transfer the deed.
+        b.day=5;
+        settle(b);
+        b=b.draft();
+        settle(b);
+        assert b.deals.get(id).prepaid()==5 && b.cash(HOARD)==bank+5;
+        b.act(owner,0,b.revision,"manage 5 instalment "+id+" 2");
+        command(b,HOARD,new String[]{"assign",""+id,"2"});
+        long newLender=b.cash("f2");
+        for(int day=6;day<=8;day++) {
+            b=b.draft();
+            b.day=day;
+            settle(b);
+            b.audit();
+            assert b.cash("f2")==newLender+(day==6?0:day==7?1:5);
+            assert b.census()==start;
+        }
+        assert b.get("f5","c2")==1 && !b.deals.containsKey(id);
+    }
     public static void main(String[] args) {
         service(Kind.MORTGAGE);
         service(Kind.LOAN);
         System.out.println("PASS principal payment, private ticket, stale signature, reduced default loss and inherited final release");
+        schedule(Kind.LOAN);
+        schedule(Kind.MORTGAGE);
+        System.out.println("PASS graphical schedule, accelerated default, restart, catch-up, prepayment, assignment and final release");
         npc();
         System.out.println("PASS resident borrower protects working capital then voluntarily services and closes after real income");
     }

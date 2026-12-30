@@ -115,7 +115,7 @@ public final class Defusing {
                 snuff(charge, p);
             } else {
                 puff(x);
-                x.spawnAtLocation(new ItemStack(Items.TNT));
+                x.spawnAtLocation(com.cybersicilian.exile_core.skills.ChargeMarks.snuffed());
                 x.discard();
                 ActXpTable.award(p, SNUFF, BuiltInRegistries.ENTITY_TYPE.getKey(x.getType()), 0);
             }

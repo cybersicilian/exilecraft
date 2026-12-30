@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:fletching_table"
+      "item": "exile_core:arrow_rack"
     },
     {
-      "item": "minecraft:arrow"
+      "tag": "minecraft:arrows"
     }
   ],
   "output": {

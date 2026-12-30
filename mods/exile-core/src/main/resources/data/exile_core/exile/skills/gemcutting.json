@@ -56,39 +56,39 @@
           "text": "look at a rough gem through a loupe and see its flaws before you cut",
           "level": 5,
           "needs": "rough gem and off-hand spyglass",
-          "how": "Alt + Use · Inspect cut and resonance."
+          "how": "Alt + Use · Inspect the stone’s flaws and purity before cutting."
         },
         {
           "id": "tumble",
           "name": "Tumble",
-          "text": "leave rough stones in running water overnight and they come out smooth pebbles fit for inlay",
+          "text": "tumble a pebble for a simple furniture inlay that counts as room decor",
           "level": 10,
-          "needs": "rough stone and flowing water",
-          "how": "Alt + Use · Set a stone tumbling. Return after a night."
+          "needs": "stone or cobblestone and a bank beside flowing water",
+          "how": "Alt + Use · Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor."
         },
         {
           "id": "cleave_rough",
           "name": "Cleave Rough",
           "text": "split a raw gem into two smaller ones",
           "level": 15,
-          "needs": "a raw gem and a lapidary wheel",
-          "how": "Split a raw gem into two smaller ones at the lapidary wheel."
+          "needs": "a rough gem and a pickaxe or knife",
+          "how": "Right-click a rough gem with a pickaxe or knife in your inventory. Each half drops one purity grade. Cracked gems cannot split."
         },
         {
           "id": "facet_choice",
           "name": "Facet Choice",
           "text": "choose which affix a cut favours",
           "level": 25,
-          "needs": "a gem and a lapidary wheel",
-          "how": "Choose which affix a cut favours at the lapidary wheel."
+          "needs": "a rough gem and a wheel, grindstone or stonecutter",
+          "how": "Crouch and use a rough gem at a lapidary wheel or grindstone to cycle its bonus. Cut it and set it to activate the bonus."
         },
         {
           "id": "recut",
           "name": "Recut",
           "text": "recut a socketed gem in place",
           "level": 40,
-          "needs": "a socketed gem and a lapidary wheel",
-          "how": "Recut a gem while it stays in its socket."
+          "needs": "socketed gear and a wheel, grindstone or stonecutter",
+          "how": "Crouch and use socketed gear at a grindstone or lapidary wheel to change the last gem’s bonus."
         },
         {
           "id": "matched_set",
@@ -96,15 +96,15 @@
           "text": "gems cut from one stone, worn together, each gain a second effect",
           "level": 65,
           "needs": "gems cut from one stone, worn together",
-          "how": "Works by itself: gems cut from one stone and worn together each gain a second effect."
+          "how": "Wear both halves of a split stone in sockets. Each gains an extra bonus."
         },
         {
           "id": "resonant_cut",
           "name": "Resonant Cut",
           "text": "a gem cut to a Resonance pitch also serves as a crystal's fused card",
           "level": 90,
-          "needs": "a gem and a lapidary wheel",
-          "how": "Cut a gem to a crystal's pitch; it can then serve as that crystal's fused card."
+          "needs": "a cut gem, a crystal chip and a growing crystal of that school",
+          "how": "Right-click one cut gem with a crystal chip. Use it on a growing crystal of the same school to fuse a shard spell."
         }
       ]
     },
@@ -115,18 +115,18 @@
         {
           "id": "pry",
           "name": "Pry",
-          "text": "lever a gem out of its setting with a knife; the setting breaks and the gem is kept",
+          "text": "break a gold setting to recover the gem for a new use",
           "level": 5,
-          "needs": "a set gem and off-hand knife",
-          "how": "Alt + Use · Break the setting to remove the gem."
+          "needs": "a gem in a gold setting and an off-hand knife",
+          "how": "Alt + Use · Use a knife to free the cut gem from its luck setting. The gold is lost."
         },
         {
           "id": "test_fit",
           "name": "Test Fit",
           "text": "hold a gem against an item to see what it would do there before you set it",
           "level": 10,
-          "needs": "gem and an off-hand tool",
-          "how": "Alt + Use · Preview a fit. Use an off-hand gold nugget to set it."
+          "needs": "a cut gem and off-hand gear",
+          "how": "Alt + Use · Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck."
         },
         {
           "id": "socketwright",
@@ -150,7 +150,7 @@
           "text": "a socketed gem is never lost on death",
           "level": 40,
           "needs": "a socketed gem",
-          "how": "Works by itself: a socketed gem is never lost when you die."
+          "how": "Your socketed gems return when you respawn. The dropped gear keeps its empty sockets."
         },
         {
           "id": "unmake",
@@ -165,8 +165,8 @@
           "name": "Inlay",
           "text": "set a gem into furniture: it counts as decor and sheds its effect on the room",
           "level": 90,
-          "needs": "a gem and furniture",
-          "how": "Set a gem into furniture; it counts as decor and sheds its effect on the room."
+          "needs": "a cut gem and furniture",
+          "how": "Crouch and use a cut gem on furniture to share its facet with everyone in the room. Break the furniture to retrieve it."
         }
       ]
     },
@@ -177,18 +177,18 @@
         {
           "id": "streak_test",
           "name": "Streak Test",
-          "text": "scratch a stone across unglazed pottery to tell which ore it holds",
+          "text": "test a vein before breaking it to find the best block to mine first",
           "level": 5,
-          "needs": "raw ore and unfired pottery",
-          "how": "Alt + Use · Make a streak test."
+          "needs": "a vein or gem-bearing rock and off-hand clay or unfired pottery",
+          "how": "Alt + Use · Look at exposed ore with clay or unfired pottery off hand. Compare touching faces with the Heartstone threshold. Other gem-bearing rock shows a possible find."
         },
         {
           "id": "pan_for_chips",
           "name": "Pan for Chips",
-          "text": "swirl gravel in a pan in running water and gem chips stay behind",
+          "text": "wash twelve gravel into an amethyst shard for rough citrine",
           "level": 10,
-          "needs": "gravel and off-hand bowl",
-          "how": "Alt + Use · Pan for chips at water."
+          "needs": "twelve gravel, an off-hand bowl and flowing water",
+          "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
         },
         {
           "id": "geode_sense",
@@ -196,7 +196,7 @@
           "text": "geodes show on your vein sense",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: geodes show on your vein sense."
+          "how": "Follow the pale glints toward budding geodes and geode nodules."
         },
         {
           "id": "crack_geode",
@@ -204,7 +204,7 @@
           "text": "open a geode with a hammer for its crystals whole",
           "level": 25,
           "needs": "a hammer and a geode",
-          "how": "Strike a geode with a hammer to open it for its crystals whole."
+          "how": "Break a geode nodule or wild amethyst growth with a forging or forming hammer to recover a whole crystal."
         },
         {
           "id": "fossil_hunter",
@@ -212,7 +212,7 @@
           "text": "dig sites show on your vein sense, and brushing never cracks a find",
           "level": 40,
           "needs": "a brush",
-          "how": "Works by itself: dig sites show on your vein sense, and brushing never cracks a find."
+          "how": "Follow golden glints to dig sites. Use a brush to recover the entire find intact."
         },
         {
           "id": "specimen_case",
@@ -220,15 +220,15 @@
           "text": "a cut stone in a display case counts for the museum and room value",
           "level": 65,
           "needs": "a display case and a cut stone",
-          "how": "Put a cut stone in a display case; it counts for the museum and room value."
+          "how": "Crouch and use a cut stone on a display case or pedestal. It counts as a museum trophy and adds to room value."
         },
         {
           "id": "heartstone",
           "name": "Heartstone",
-          "text": "find a vein's heart, one block that drops a crystal of that ore, cut as a gem",
+          "text": "mine the heart of an intact vein for an extra gem or rough stone",
           "level": 90,
-          "needs": "a pickaxe and a vein",
-          "how": "Find a vein's heart, one block that drops a crystal of that ore to cut as a gem."
+          "needs": "a pickaxe and an intact vein",
+          "how": "Mine well-connected ore first. Iron and copper need three matching neighbours, coal four, lapis three, diamond and emerald two. Streak Test shows the count."
         }
       ]
     }

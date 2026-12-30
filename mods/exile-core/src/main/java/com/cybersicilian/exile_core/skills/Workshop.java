@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.body.BodyTemperature;
+import com.cybersicilian.exile_core.work.CrankedBlockEntity;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.pottery.ClayFormingBlockEntity;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -24,7 +27,7 @@ import static com.cybersicilian.exile_core.skills.SuperAndFightWaveOnePerks.*;
 import static com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks.*;
 
 /** Commit the same workpiece at the forming station. Bids identify both buyer and finished stack. */
-final class Workshop {
+public final class Workshop {
     private Workshop(){}
     private record Bid(UUID buyer,ItemStack goods,long until,int price){}
     private static final Map<ServerPlayer,Bid> offers=new WeakHashMap<>();
@@ -39,9 +42,18 @@ final class Workshop {
                 sound(c.mob,SoundEvents.VILLAGER_YES,1);
                 return true;
             });
-        add(LEFT_TO_SET,"clay balls and a partly formed piece","Leave enough clay to finish the piece. Step away for ten seconds.",
-                c->station(c) && c.l.getBlockEntity(c.b) instanceof ClayFormingBlockEntity be && be.form().voxels()>0,
+        add(LEFT_TO_SET,"clay for a partly formed piece or an empty hand at a partly turned crank",
+                "Leave enough material for the current piece and step away for ten seconds.",
+                c->station(c) && c.l.getBlockEntity(c.b) instanceof ClayFormingBlockEntity be && be.form().voxels()>0
+                        || c.edit() && c.h.isEmpty() && c.l.getBlockEntity(c.b) instanceof CrankedBlockEntity crank && crank.inProgress(),
                 c->{
+                    if(c.l.getBlockEntity(c.b) instanceof CrankedBlockEntity crank) {
+                        if(!FieldMarks.place(c,"piece",0,200))return false;
+                        var job=UUID.randomUUID();
+                        crank.reserve(job);
+                        FieldMarks.get(c.l).sites.get(c.b.asLong()).putUUID("job",job);
+                        return true;
+                    }
                     if(!(c.l.getBlockEntity(c.b) instanceof ClayFormingBlockEntity be) || !be.pull(c.p,c.h,true))return false;
                     if(!FieldMarks.place(c,"piece",0,200))return false;
                     var site=FieldMarks.get(c.l).sites.get(c.b.asLong());
@@ -63,8 +75,9 @@ final class Workshop {
                 });
         add(KINTSUGI,"gold nugget and four pottery sherds","Mend the sherds with gold. Keep the four designs on the pot.",
                 c->c.h.is(Items.GOLD_NUGGET) && sherd(c.o),Workshop::mend);
-        add(SHERD_READER,"a pottery sherd","Read its excavation site and look for undisturbed sediment nearby.",
-                c->sherd(c.h),Workshop::readSherd);
+        add(SHERD_READER,"a pottery sherd","Find the rest of the pot. Brush the spot with this sherd in your other hand.",
+                c->sherd(c.h),BuriedPots::read);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BuriedPots::brush);
         ClayGuard.init();
     }
     private static boolean station(PerkAction c) {
@@ -83,6 +96,7 @@ final class Workshop {
                     .getType()==net.minecraft.world.phys.HitResult.Type.MISS)BodyTemperature.coolFor(p,60);
             return true;
         }
+        if(site.hasUUID("job"))return turn(l,b,site,now);
         if(!(l.getBlockEntity(b) instanceof ClayFormingBlockEntity be) || be.result()==null
                 || !site.getString("pattern").equals(be.result().toString())
                 || !Arrays.equals(site.getLongArray("layers"),be.form().layers()))return false;
@@ -96,21 +110,60 @@ final class Workshop {
         return false;
     }
 
-    static void crafted(ServerPlayer p,ItemStack out){
+    private record SelfTurning(ServerPlayer body, BlockPos pos) implements Worker {
+        public boolean unattended() { return true; }
+        public boolean spends() { return true; }
+        public boolean bulk() { return false; }
+        public int level(com.cybersicilian.exile.rules.Skill skill) { return 1; }
+        public void receive(ItemStack stack) { Block.popResource(body.serverLevel(),pos,stack); }
+        public void cue(java.util.function.Consumer<ServerPlayer> show) {}
+    }
+
+    private static boolean turn(ServerLevel l,BlockPos b,CompoundTag site,long now) {
+        var job=site.getUUID("job");
+        if(!(l.getBlockEntity(b) instanceof CrankedBlockEntity crank) || !crank.reserved(job)
+                || !(crank instanceof Workable.Station station) || !crank.inProgress())return false;
+        var p=Characters.awake(l.getServer(),site.getUUID("owner"));
+        if(p==null || p.level()!=l)return true;
+        if(!has(p,LEFT_TO_SET) || !allowed(p,b) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(l,b,p))return false;
+        if(p.blockPosition().closerThan(b,5)){
+            site.putLong("end",now+200);
+            return true;
+        }
+        if(now<site.getLong("end"))return true;
+        if(!station.stroke(new SelfTurning(p,b),ItemStack.EMPTY) || !crank.inProgress())return false;
+        crank.reserve(job);
+        site.putLong("end",now+station.strokeTicks());
+        FieldMarks.get(l).setDirty();
+        return true;
+    }
+
+    public static void crafted(ServerPlayer p,ItemStack out){
+        if (out.isEmpty() || !com.cybersicilian.exile_core.event.NicheActs.real(p)) return;
         if(has(p,OFF_THE_BENCH) && FieldObjects.packable(out) && ready(p,"bid",200)){
             for(var m:near(p,Mob.class,10)){
                 if(!town(m) || !m.hasLineOfSight(p) || m.getLookAngle().dot(p.getEyePosition().subtract(m.getEyePosition()).normalize())<.4)continue;
                 int price=isKintsugi(out)?6:out.isDamageableItem()?3:1;
                 offers.put(p,new Bid(m.getUUID(),out.copyWithCount(1),p.level().getGameTime()+400,price));
-                tell(p,m,price+" copper for "+label(out)+"?  Alt + Use");
+                tell(p,m,com.cybersicilian.exile_core.purse.BeadText.format(price)+" for "+label(out)+"?  Alt + Use");
                 break;
             }
         }
-        if(!has(p,OFFCUTS) || !ready(p,"offcut",60))return;
-        // Both are actual pigments, usable in the dye vat or to colour terracotta before glazing.
-        if(out.has(DataComponents.FOOD)) give(p,named(Items.BROWN_DYE,"Rind"));
-        else if(out.isDamageableItem())give(p,named(Items.GRAY_DYE,"Slag"));
+        if(!has(p,OFFCUTS) || out.getItem() instanceof DyeItem || marked(out,"offcut"))return;
+        ItemStack scrap;
+        if(out.has(DataComponents.FOOD) || out.getItem() instanceof PotionItem)
+            scrap=named(Items.BROWN_DYE,"Rind");
+        else if(out.isDamageableItem() || name(out).startsWith("cut_"))
+            scrap=named(Items.GRAY_DYE,"Slag");
+        else if(name(out).startsWith("unfired_") || out.is(Items.DECORATED_POT))
+            scrap=named(Items.RED_DYE,"Clay Ochre");
+        else if(out.is(net.minecraft.tags.ItemTags.WOOL_CARPETS) || out.is(net.minecraft.tags.ItemTags.BANNERS))
+            scrap=named(Items.STRING,"Loose Thread");
+        else return;
+        mark(scrap,"offcut","scrap");
+        give(p,scrap);
     }
+
     private static boolean bid(PerkAction c){
         var offer=offers.get(c.p);
         return offer!=null && c.now<offer.until && c.mob!=null && c.mob.isAlive() && c.mob.hasLineOfSight(c.p)
@@ -132,27 +185,5 @@ final class Workshop {
         sign(pot,"Gold-Mended Pot");
         crafted(c.p,pot);
         return c.make(pot);
-    }
-    private static boolean readSherd(PerkAction c){
-        var d=tag(c.h);
-        if(!d.contains("exile_dig") || !c.l.dimension().location().toString().equals(d.getString("exile_dig_world")))return false;
-        var site=BlockPos.of(d.getLong("exile_dig"));
-        if(c.l.hasChunkAt(site))for(var pos:BlockSense.near(c.l,site,12,s->s.getBlock() instanceof BrushableBlock,1)){
-            line(c.p,c.p.getEyePosition(),pos.getCenter());return c.say(pos.toShortString());
-        }
-        return c.say(site.toShortString());
-    }
-    static void excavated(net.minecraft.world.entity.item.ItemEntity drop){
-        if(!sherd(drop.getItem()) || !(drop.level() instanceof ServerLevel l) || tag(drop.getItem()).contains("exile_dig"))return;
-        for(var b:BlockPos.withinManhattan(drop.blockPosition(),1,1,1))
-            if(l.getBlockState(b).getBlock() instanceof BrushableBlock){
-                var site=b.immutable();
-                var stack=drop.getItem().copy();
-                CustomData.update(DataComponents.CUSTOM_DATA,stack,t->{
-                    t.putLong("exile_dig",site.asLong());
-                    t.putString("exile_dig_world",l.dimension().location().toString());
-                });
-                drop.setItem(stack);return;
-            }
     }
 }

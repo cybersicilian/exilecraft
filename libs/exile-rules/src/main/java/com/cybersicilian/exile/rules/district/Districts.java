@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.district;
 
 import com.cybersicilian.exile.rules.command.WallPlan;
+import com.cybersicilian.exile.rules.work.WorkPriority;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +40,39 @@ public final class Districts {
         int[] plan = new int[0];
         /** The kind's setting, as its row's peg sets it (#2466): a woodlot's sapling, a field's seed, a pit's depth; "" for the default. */
         String peg = "";
+        private WorkPriority priority = WorkPriority.NORMAL;
+
+        public WorkPriority priority() { return priority; }
+        public boolean paused() { return priority == WorkPriority.OFF; }
+
+        public boolean productive() {
+            return switch (kind) {
+                case WOODLOT, FIELD, MINE, ROAD, PASTURE, FISHERY, GARDEN, HUNTING_GROUND, STOCKPILE -> true;
+                default -> false;
+            };
+        }
+        private final List<WoodlotPlan.Plant> plantings = new ArrayList<>();
+
+        public List<WoodlotPlan.Plant> plantings() { return List.copyOf(plantings); }
+
+        public boolean renew(WoodlotPlan.Plant tree) {
+            if (kind != DistrictKind.WOODLOT || !tree.valid() || plantings.size() >= WoodlotPlan.Plant.LIMIT
+                    || plantings.stream().anyMatch(old -> old.stump() == tree.stump())) return false;
+            return plantings.add(tree);
+        }
+
+        public boolean planted(WoodlotPlan.Plant tree) { return plantings.remove(tree); }
+
+        private final List<WoodlotPlan.Cut> cuts = new ArrayList<>();
+
+        public List<WoodlotPlan.Cut> cuts() { return List.copyOf(cuts); }
+
+        /** Replace the remaining logs for one surveyed trunk. Empty means finished. */
+        public void cut(WoodlotPlan.Cut cut) {
+            if (kind != DistrictKind.WOODLOT) return;
+            cuts.removeIf(old -> old.stump() == cut.stump());
+            if (cut.valid() && cuts.size() < 32) cuts.add(cut);
+        }
 
         District(int id, DistrictKind kind, String name, Cells cells, int width) {
             this.id = id;
@@ -129,6 +163,8 @@ public final class Districts {
         for (int i = 1; i < same.size(); i++) {   // one painted box joins the districts it touches
             District other = same.get(i);
             other.cells.forEach(into.cells::add);
+            other.cuts.forEach(into::cut);
+            other.plantings.forEach(into::renew);
             list.remove(other);
         }
         for (int[] c : free) into.cells.add(c[0], c[1]);
@@ -174,6 +210,14 @@ public final class Districts {
         });
         list.removeIf(d -> d.cells.isEmpty());
         return n[0];
+    }
+
+    /** Change the next assignment, keeping the boundary, peg, and harvest history intact. */
+    public boolean priority(int id, WorkPriority expected, WorkPriority change) {
+        var d = get(id).orElse(null);
+        if (d == null || !d.productive() || change == null || change == expected || d.priority != expected) return false;
+        d.priority = change;
+        return true;
     }
 
     /** Renames a district; a blank name is refused. */
@@ -257,13 +301,15 @@ public final class Districts {
         return n < r.length ? r[n] : Integer.toString(n);
     }
 
-    private interface CellVisit {
+    @FunctionalInterface
+    public interface CellVisit {
         void at(int x, int z);
     }
 
-    private static void box(int x0, int z0, int x1, int z1, CellVisit visit) {
-        int ax = Math.min(x0, x1), bx = Math.min(Math.max(x0, x1), ax + MAX_SIDE - 1);
-        int az = Math.min(z0, z1), bz = Math.min(Math.max(z0, z1), az + MAX_SIDE - 1);
-        for (int x = ax; x <= bx; x++) for (int z = az; z <= bz; z++) visit.at(x, z);
+    /** The bounded footprint shared by paint, erase and their read-only previews. */
+    public static void box(int x0, int z0, int x1, int z1, CellVisit visit) {
+        long ax = Math.min(x0, x1), bx = Math.min(Math.max(x0, x1), ax + MAX_SIDE - 1);
+        long az = Math.min(z0, z1), bz = Math.min(Math.max(z0, z1), az + MAX_SIDE - 1);
+        for (long x = ax; x <= bx; x++) for (long z = az; z <= bz; z++) visit.at((int) x, (int) z);
     }
 }

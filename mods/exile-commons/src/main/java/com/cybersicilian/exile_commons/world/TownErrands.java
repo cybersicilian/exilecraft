@@ -433,7 +433,7 @@ public final class TownErrands {
             TownBook.mention(player, x.from());
         MutableComponent request = Component.translatable(formKey(a), a.remaining(), what, days, town, to);
         if (x.to() != null) request.append(" ").append(Component.translatableWithFallback(
-                "exile_commons.errand.shipment.pay", "On delivery: %s copper.", x.pay()));
+                "exile_commons.errand.shipment.pay", "On delivery: %s garnet beads.", x.pay()));
         return request;
     }
 

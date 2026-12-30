@@ -10,6 +10,7 @@ public final class PerkHooks {
     private PerkHooks() {}
 
     public static void init(net.neoforged.bus.api.IEventBus modBus) {
+        com.cybersicilian.exile_core.world.bloom.GardenView.init(modBus);
         PerkAction.init(modBus);
         PreservePerks.init();   // Preserving: Cut Away
         SongPerks.init();       // Musicianship: Perfect Pitch (Campfire Song is called from NicheMods)

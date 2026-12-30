@@ -116,6 +116,7 @@ public final class VillagerConversion {
         SettlementData.Town town = near.orElseGet(() -> outlier
                 ? data.nearest(level, p.pos(), Double.POSITIVE_INFINITY).orElse(null) : found(level, data, p.pos()));
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
+        person.skills.prepare(person.skillXp);
         person.profession = p.duty() != null ? p.duty()
                 : Workplaces.INSTANCE.fromVillager(p.profession()).orElse(null);
         if (outlier) {

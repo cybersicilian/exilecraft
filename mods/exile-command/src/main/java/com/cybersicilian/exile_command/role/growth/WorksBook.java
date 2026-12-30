@@ -15,6 +15,7 @@ import com.cybersicilian.exile_command.role.work.Mender;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -29,16 +30,34 @@ public final class WorksBook {
     static boolean change(UUID town, TownBuilds.Town builds, BuildNetwork.Order msg) {
         if (!town.equals(msg.townId()) || msg.change() < 0 || msg.change() >= BuildQueue.Change.values().length) return false;
         var w = builds.works.get(msg.site());
-        return w != null && w.change(msg.stage(), msg.revision(), BuildQueue.Change.values()[msg.change()]);
+        if (w == null) return false;
+        var action = BuildQueue.Change.values()[msg.change()];
+        if (action == BuildQueue.Change.ERASE_DRAFT) return builds.eraseDraft(w, msg.stage(), msg.revision());
+        return w.change(msg.stage(), msg.revision(), action);
     }
 
-    public static boolean change(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg) {
+    /** For local town work. Player orders must supply the current lookout through apply. */
+    static boolean change(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg) {
+        Feedback result = apply(level, town, msg, p -> true);
+        return result == Feedback.CHANGED || result == Feedback.ERASED;
+    }
+
+    public static Feedback apply(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg,
+                                 java.util.function.Predicate<BlockPos> visible) {
         TownBuilds book = TownBuilds.get(level);
         var t = book.existing(town.id()).orElse(null);
-        if (t == null || !change(town.id(), t, msg)) return false;
-        BuilderDispatch.refresh(PlanBook.get(level), t.works.get(msg.site()));
+        if (t == null || !town.id().equals(msg.townId())) return Feedback.STALE;
+        var w = t.works.get(msg.site());
+        if (w == null || w.stage != msg.stage() || w.policy.revision() != msg.revision()) return Feedback.STALE;
+        if (msg.change() == BuildQueue.Change.TOGGLE.ordinal() && w.policy.mode() == BuildQueue.Mode.DRAFT) {
+            var site = t.sites.get(w.site);
+            if (site == null || !Stamps.ready(level, town, site, visible)) return Feedback.SURVEY;
+        }
+        if (!change(town.id(), t, msg)) return Feedback.STALE;
         book.setDirty();
-        return true;
+        if (!t.works.containsKey(msg.site())) return Feedback.ERASED;
+        BuilderDispatch.refresh(PlanBook.get(level), w);
+        return Feedback.CHANGED;
     }
 
     /** Give loaded footprints to the local planner. No bill scans, chunk requests or other towns. */
@@ -68,16 +87,20 @@ public final class WorksBook {
 
     public static BuildNetwork.Works of(ServerLevel level, Optional<CommonsTowns.View> town, String note, String kind,
                                         String trade, boolean sign, int start, Feedback feedback, String focus) {
-        if (town.isEmpty()) return new BuildNetwork.Works(false, note, kind, trade, 0, 0, 0, false,
-                BuildNetwork.Works.NONE.townId(), 0, 0, feedback, List.of());
+        if (town.isEmpty()) return new BuildNetwork.Works(false, note, kind, trade, 0, 0, 0, 0, false, false,
+                BuildNetwork.Works.NONE.townId(), 0, 0, 0, feedback, List.of(), List.of());
         var view = town.get();
         int crafts = CommonsJobs.count(level, view.hall(), BuildCrafts.CRAFTSFOLK);
         int hands = CommonsBuilding.builders(level, view);
-        int helpers = CommonsBuilding.helpers(level, view.id()).size();
+        var shift = CommonsBuilding.shift(level, view.id());
         var t = TownBuilds.get(level).existing(view.id()).orElse(null);
-        if (t == null || t.works.isEmpty()) return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, helpers,
-                sign, view.id(), 0, 0, feedback, List.of());
-        var stock = new BuildQueue.Stock<>(TownGrowth.stores(level, t, view.hall()));
+        int completed = t == null ? 0 : (int) t.sites.values().stream().filter(site -> site.complete).count();
+        if (t == null || t.works.isEmpty()) return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, shift.extra(),
+                shift.hands(), shift.crafts(), sign, view.id(), 0, 0, completed, feedback, List.of(), List.of());
+        var physical = TownGrowth.physicalStores(level, t, view.hall());
+        var combined = new java.util.HashMap<>(physical);
+        t.supply.includeIn(combined);
+        var stock = new BuildQueue.Stock<>(combined);
         var kept = TownTemplates.get(level);
         var plans = PlanBook.get(level);
         List<BuildNetwork.Row> rows = new ArrayList<>();
@@ -104,7 +127,35 @@ public final class WorksBook {
             rows.add(new BuildNetwork.Row(site.blueprint.toString(), kept.kind(site.blueprint), done, detail,
                     List.copyOf(needs.subList(0, needs.size() - omitted))));
         }
-        return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, helpers, sign, view.id(), first, queue.size(), feedback, rows);
+        return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, shift.extra(), shift.hands(),
+                shift.crafts(), sign, view.id(), first, queue.size(), completed, feedback, rows, batches(level, rows, physical, CommonsBuilding.pioneering(level, view.id())));
+    }
+
+    /** Use the bench's actual input choice. The same item on several sites needs one example on this page. */
+    private static List<BuildNetwork.Batch> batches(ServerLevel level, List<BuildNetwork.Row> rows,
+                                                     Map<ResourceLocation, Long> physical, boolean settling) {
+        var camp = settling ? new CampWorkshop(physical) : null;
+        List<BuildNetwork.Batch> batches = new ArrayList<>();
+        var products = rows.stream().flatMap(row -> row.needs().stream())
+                .filter(Need::makes).map(Need::item).distinct().limit(BuildNetwork.MAX_BATCHES);
+        products.forEach(id -> {
+            var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+            var recipeFor = BuildCrafts.plain(level, item, physical);
+            (camp == null ? recipeFor : camp.route(id, recipeFor)).filter(r -> r.inputs().size() <= BuildNetwork.MAX_PARTS)
+                    .ifPresent(recipe -> {
+                        List<Need> inputs = new ArrayList<>();
+                        for (var in : recipe.inputs().entrySet()) {
+                            var key = ResourceLocation.parse(in.getKey());
+                            int have = (int) Math.min(in.getValue(), physical.getOrDefault(key, 0L));
+                            boolean makes = have < in.getValue() && (BuildCrafts.makeable(level, BuiltInRegistries.ITEM.get(key))
+                                    || camp != null && camp.route(in.getKey(), Optional.empty()).isPresent());
+                            inputs.add(new Need(in.getKey(), in.getValue(), have, makes));
+                        }
+                        inputs.sort(Comparator.comparingInt((Need n) -> n.have() - n.need()).thenComparing(Need::item));
+                        batches.add(new BuildNetwork.Batch(id, recipe.gives(), inputs));
+                    });
+        });
+        return List.copyOf(batches);
     }
 
     private static List<Need> bill(ServerLevel level, BuildQueue.Stock<ResourceLocation> stock, TownBuilds.Work work,

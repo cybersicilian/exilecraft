@@ -1,0 +1,22 @@
+{
+  "windows": {"tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:relay_stripper"],
+  "signatures": [],
+  "material": "brass",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "winder", "material": "brass", "return_ms": 195}, "*"],
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "wheel", "box": [36, 15, 64, 64], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [85, 44, 45, 45], "motion": "turn", "angle": -360, "pin": [0.78, 0.5]},
+    {"art": "belting", "box": [5, 80, 150, 21]}
+  ]
+}

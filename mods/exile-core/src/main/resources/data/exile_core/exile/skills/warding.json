@@ -50,18 +50,18 @@
         {
           "id": "laying_on",
           "name": "Laying On",
-          "text": "hold an ally still under your hands and they mend slowly, with no spell and no focus",
+          "text": "touch a hurt ally with empty hands and hold still together for three seconds to help them mend",
           "level": 5,
           "needs": "empty hands",
-          "how": "Hold use on an ally who is standing still."
+          "how": "Use an empty hand on a party member. Stay within three blocks, in sight and still for each pulse."
         },
         {
           "id": "bedside_watch",
           "name": "Bedside Watch",
-          "text": "sit by an ally who is resting and they heal as if in a better bed",
+          "text": "crouch by a sleeping ally to mend their worst injuries while they rest",
           "level": 10,
           "needs": "",
-          "how": "Crouch beside a sleeping party member."
+          "how": "Stay within four blocks and in sight of the sleeper. You can tend the whole group while they sleep."
         },
         {
           "id": "radiance",
@@ -82,26 +82,26 @@
         {
           "id": "triage",
           "name": "Triage",
-          "text": "see allies' limb health through walls",
+          "text": "injured party members glow through walls for you alone. Check their worst wounds and find who needs you first",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: you see allies' limb health through walls."
+          "needs": "an empty hand",
+          "how": "Alt + Use · Read nearby party injuries, worst first, and follow the bearing to the most urgent."
         },
         {
           "id": "lifeline",
           "name": "Lifeline",
-          "text": "link to one ally, and damage past half their health splits with you",
+          "text": "share half the damage below one linked ally’s half-health mark while within 32 blocks",
           "level": 65,
-          "needs": "",
-          "how": "Link to one ally; damage past half their health splits with you."
+          "needs": "an empty hand and a party member",
+          "how": "Alt + Use · Link one ally within reach. Repeat to break the link."
         },
         {
           "id": "rekindle",
           "name": "Rekindle",
-          "text": "raise a downed ally once a fight",
+          "text": "once a fight, save a dying ally within 16 blocks and restore a quarter of their health",
           "level": 90,
           "needs": "",
-          "how": "Raise a downed ally once a fight."
+          "how": "Stay near an ally in danger. Their first fatal hit calls you to raise them."
         }
       ]
     },
@@ -128,10 +128,10 @@
         {
           "id": "aegis_ward",
           "name": "Aegis Ward",
-          "text": "shield an ally's limb against its next hit",
+          "text": "once a fight, turn aside the next hit on a chosen ally",
           "level": 15,
-          "needs": "a ward spell",
-          "how": "Ward an ally's limb to take its next hit."
+          "needs": "an empty hand and a party member",
+          "how": "Alt + Use · Protect this ally from the next hit for one minute."
         },
         {
           "id": "threshold",
@@ -144,10 +144,10 @@
         {
           "id": "spell_ward",
           "name": "Spell Ward",
-          "text": "a ward on an ally takes the next spell that hits them",
+          "text": "once a fight, protect an ally from the next spell while ordinary blows pass through",
           "level": 40,
-          "needs": "a ward spell",
-          "how": "Ward an ally; it takes the next spell that hits them."
+          "needs": "an empty hand and a party member",
+          "how": "Alt + Use · Protect this ally from the next spell for one minute."
         },
         {
           "id": "warded_rest",
@@ -163,7 +163,7 @@
           "text": "once a fight, for ten seconds no ally within six blocks drops below one heart",
           "level": 90,
           "needs": "",
-          "how": "Once a fight, no ally within six blocks drops below one heart for ten seconds."
+          "how": "Stay within six blocks. A hit that would drop you or a nearby ally below one heart opens ten seconds of protection."
         }
       ]
     },
@@ -174,34 +174,34 @@
         {
           "id": "clean_the_wound",
           "name": "Clean the Wound",
-          "text": "wash a wound with clean water or spirits and it cannot fester",
+          "text": "wash a wound to protect it from infection for two minutes",
           "level": 5,
-          "needs": "water bottle or water bucket",
-          "how": "Alt + Use · Wash yourself or an ally."
+          "needs": "a water bottle, water bucket or spirits",
+          "how": "Alt + Use · Wash yourself or a party member with water or spirits."
         },
         {
           "id": "shoulder_carry",
           "name": "Shoulder Carry",
-          "text": "lift a downed ally onto your shoulders and carry them out",
+          "text": "carry an ally with a broken leg or a quarter health or less",
           "level": 10,
-          "needs": "a downed party member",
+          "needs": "an injured party member",
           "how": "Alt + Use · Lift your ally. They can dismount to get down."
         },
         {
           "id": "tourniquet",
           "name": "Tourniquet",
-          "text": "stop a limb's bleeding yourself",
+          "text": "stop your own bleeding without spending a bandage",
           "level": 15,
-          "needs": "bandage",
-          "how": "Use a bandage on a bleeding limb of your own."
+          "needs": "an empty hand",
+          "how": "Crouch and use an empty hand in the air to stop blood loss, once every ten seconds."
         },
         {
           "id": "splint_self",
           "name": "Splint Self",
-          "text": "splint your own broken limb",
+          "text": "fit a splint to your own injured limb in one second instead of two",
           "level": 25,
           "needs": "a splint",
-          "how": "Your own splint goes on in half the time."
+          "how": "Hold Use with a splint. A broken limb takes priority."
         },
         {
           "id": "second_breath",
@@ -214,18 +214,18 @@
         {
           "id": "field_surgeon",
           "name": "Field Surgeon",
-          "text": "treat allies' limbs",
+          "text": "a single bandage or splint treats two eligible wounds on someone else",
           "level": 65,
           "needs": "a bandage or splint",
-          "how": "Dress an ally's limb and a second limb of theirs is dressed too."
+          "how": "Use a dressing on another player. If a second injury takes that dressing, it is treated at no extra cost."
         },
         {
           "id": "last_stand",
           "name": "Last Stand",
-          "text": "at near-zero torso health, a few seconds of immunity, once a fight",
+          "text": "once a fight, falling to a tenth of your torso health gives you three seconds of immunity",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: at near-zero torso health you get a few seconds of immunity, once a fight."
+          "how": "Use the three seconds to dress your torso or escape. Recover above a tenth before another fight."
         }
       ]
     }

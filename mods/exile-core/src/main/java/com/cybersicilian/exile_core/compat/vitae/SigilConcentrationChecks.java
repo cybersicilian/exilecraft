@@ -8,6 +8,11 @@ import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.api.soul.SyphonResult;
 import com.breakinblocks.neovitae.common.item.IActivatable;
+import com.breakinblocks.neovitae.common.item.sigil.SigilItem;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import java.util.function.Consumer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import com.cybersicilian.exile.rules.spellcraft.Concentration.Kind;
 import com.cybersicilian.exile_core.spellcraft.Concentrating;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
@@ -23,7 +28,7 @@ import net.minecraft.world.item.ItemStack;
 public final class SigilConcentrationChecks {
     private SigilConcentrationChecks() {}
 
-    private static final String GROVE = "neovitae:sigil_green_grove", MAGNET = "neovitae:sigil_magnetism";
+    private static final String FROST = "neovitae:sigil_frost", SUPPRESSION = "neovitae:sigil_suppression";
 
     /**
      * #383: a sigil's syphon of 40 LP takes 40 R off a full bar and leaves the soul network alone; an empty bar leaves
@@ -48,22 +53,86 @@ public final class SigilConcentrationChecks {
         h.succeed();
     }
 
-    /** Green Grove on, then Magnetism on: Green Grove switches off, and Magnetism is what's held. */
+    /** A real binding is required. Neo Vitae refuses to bind to a fake player. */
+    public static void aShortSigilActivationPays(GameTestHelper h) {
+        ServerPlayer p = MockPlayers.join(h, "sigil_interval");
+        try {
+            SpellBody body = Spellcraft.body();
+            body.addMana(p, body.maxMana(p));
+            float full = body.mana(p);
+            expectTrue(full >= 100, "the player needs one Frost payment");
+            ItemStack stack = sigil(FROST);
+            SigilItem item = (SigilItem) stack.getItem();
+            p.getInventory().setItem(0, stack);
+            item.bind(p, stack);
+            expectTrue(item.getBinding(stack) != null, "bound to this player");
+            p.tickCount = 37;
+            on(stack, true);
+            item.serverTickActive(stack, p.level(), p, 0, true);
+            float remaining = body.mana(p);
+            expectTrue(on(stack) && Math.abs(full - remaining - 100) < 0.001, "paid before the first effect");
+            on(stack, false);
+            p.tickCount = 100;
+            on(stack, true);
+            item.serverTickActive(stack, p.level(), p, 0, true);
+            expectTrue(on(stack) && body.mana(p) == remaining, "the paid window survives a brief pause");
+            body.addMana(p, -body.maxMana(p));
+            p.tickCount = 137;
+            // Both sacrifice types bypass vanilla invulnerability. Refuse this player's incoming hit at its event.
+            boolean[] attempted = {false};
+            Consumer<LivingIncomingDamageEvent> reject = event -> {
+                if (event.getEntity() == p) {
+                    attempted[0] = true;
+                    event.setCanceled(true);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(reject);
+            try {
+                item.serverTickActive(stack, p.level(), p, 0, true);
+            } finally {
+                NeoForge.EVENT_BUS.unregister(reject);
+            }
+            expectTrue(attempted[0], "empty bar reached the blood fallback");
+            expectTrue(!on(stack), "a refused blood cost must switch off the sigil");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+    /** Frost on, then Suppression on: Frost switches off, and Suppression is what's held. */
     public static void aSecondSigilEndsTheFirst(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-sigils");
-        ItemStack grove = sigil(GROVE), magnet = sigil(MAGNET);
-        p.getInventory().setItem(0, grove);
-        p.getInventory().setItem(1, magnet);
+        ItemStack frost = sigil(FROST), suppression = sigil(SUPPRESSION);
+        SigilUpkeep.Window window = new SigilUpkeep.Window();
+        expectTrue(!window.covers(frost.getItem(), 37), "a short activation owes upkeep");
+        window.accept(frost.getItem(), 37, 100);
+        expectTrue(window.covers(frost.getItem(), 100), "no second bill at the old global boundary");
+        expectTrue(window.covers(frost.getItem(), 136), "last paid tick");
+        expectTrue(!window.covers(frost.getItem(), 137), "renewal due");
+        expectTrue(!window.covers(suppression.getItem(), 51), "switching cannot inherit a cheaper interval");
+        expectTrue(window.claim(51) && !window.claim(51) && window.claim(52), "one effect per tick");
+        p.getInventory().setItem(7, frost);
+        p.getInventory().setItem(1, suppression);
 
-        on(grove, true);
+        on(frost, true);
         SigilConcentration.look(p);
-        expectTrue(held(p, GROVE), "Green Grove is held once switched on");
+        expectTrue(held(p, FROST), "Frost is held once switched on");
 
-        on(magnet, true);
+        on(suppression, true);
         SigilConcentration.look(p);
-        expectTrue(!on(grove), "Green Grove switched off when Magnetism came on");
-        expectTrue(on(magnet), "Magnetism stays on");
-        expectTrue(held(p, MAGNET), "Magnetism is held now");
+        expectTrue(!on(frost), "Frost switched off when Suppression came on");
+        expectTrue(on(suppression), "Suppression stays on");
+        expectTrue(held(p, SUPPRESSION), "Suppression is held now");
+
+        ItemStack copy = sigil(SUPPRESSION);
+        p.getInventory().setItem(3, copy);
+        on(copy, true);
+        SigilConcentration.toggled(p, copy);
+        expectTrue(on(copy) && !on(suppression), "the newly toggled copy wins");
+        on(suppression, true);
+        SigilConcentration.look(p);
+        expectTrue(on(copy) != on(suppression), "only one restored copy remains active");
 
         p.getInventory().clearContent();
         SigilConcentration.look(p);

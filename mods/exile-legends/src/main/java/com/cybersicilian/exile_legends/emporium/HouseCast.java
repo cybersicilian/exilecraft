@@ -102,6 +102,17 @@ final class HouseCast {
             Vec3 centre=Vec3.atBottomCenterOf(BoulCity.CENTRE.above());
             r.pose.translate(centre.x,centre.y,centre.z);
             BoulSkyline.draw(r,view.getCompound("orrery"),camera.subtract(centre),view.getLong("arrival"));
+            WardDecor.street(r,view,camera.subtract(centre));
+        } else if (house && view.contains("ward")) {
+            var room=WardRooms.at(mc.player.blockPosition());
+            if (room!=null && room.ward.name().equals(view.getString("ward"))) {
+                var origin=Vec3.atBottomCenterOf(room.base.above());
+                r.pose.translate(origin.x,origin.y,origin.z);
+                new WardDecor(r,view).draw(room,camera.subtract(origin));
+            }
+        } else if (house && view.getBoolean("stores") && BoulCity.inWarehouse(mc.player.blockPosition())) {
+            var counter=BoulCity.COUNTER;
+            r.board("The Exchange",counter.getX()+.5,counter.getY()+1.45,counter.getZ()+.5,2.6);
         } else if (house && stage!=null && HouseStages.inside(stage,mc.player.blockPosition())) {
             var base=HouseStages.base(stage);
             r.pose.translate(base.getX()+.5,base.getY()+1,base.getZ()+.5);

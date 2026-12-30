@@ -14,7 +14,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -42,14 +41,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Odd-jobs Wave 8 (#1821): 33 perks finishing 9 entire niche trees to 100% live:
+ * Odd-jobs Wave 8 (#1821): shared markers and events. FreightPerks handles parcel and station actions.
  * <ul>
  *   <li><b>Hydrology (4)</b>: {@code cut_a_ditch}, {@code sluice}, {@code both_banks}, {@code oasis}</li>
  *   <li><b>Improvised Weapons (4)</b>: {@code broken_bottle}, {@code pan_block}, {@code table_flip}, {@code tavern_legend}</li>
  *   <li><b>Intimidation (3)</b>: {@code good_cop}, {@code leave_town}, {@code bogeyman}</li>
  *   <li><b>Logistics (5)</b>: {@code sealed}, {@code consolidate}, {@code milk_run}, {@code cross_dock}, {@code just_in_time}</li>
  *   <li><b>Masonry (3)</b>: {@code seam_read}, {@code mortar}, {@code living_rock}</li>
- *   <li><b>Middle Management (5)</b>: {@code pep_rally}, {@code team_building}, {@code casual_friday}, {@code restructuring}, {@code hostile_takeover}</li>
+ *   <li><b>Middle Management (2)</b>: {@code team_building}, {@code casual_friday}</li>
  *   <li><b>Musicianship (3)</b>: {@code serenade}, {@code encore}, {@code town_song}</li>
  *   <li><b>Napping (3)</b>: {@code sleep_talk}, {@code early_bird}, {@code dream_walk}</li>
  *   <li><b>Pest Control (3)</b>: {@code smoke_out}, {@code fumigate}, {@code squeaky_clean}</li>
@@ -81,11 +80,8 @@ public final class OddJobsWaveEightPerks {
             MORTAR = "masonry.mortar",
             LIVING_ROCK = "masonry.living_rock";
     // Middle Management
-    public static final String PEP_RALLY = "middle_management.pep_rally",
-            TEAM_BUILDING = "middle_management.team_building",
-            CASUAL_FRIDAY = "middle_management.casual_friday",
-            RESTRUCTURING = "middle_management.restructuring",
-            HOSTILE_TAKEOVER = "middle_management.hostile_takeover";
+    public static final String TEAM_BUILDING = "middle_management.team_building",
+            CASUAL_FRIDAY = "middle_management.casual_friday";
     // Musicianship
     public static final String SERENADE = "musicianship.serenade",
             ENCORE = "musicianship.encore",
@@ -104,8 +100,7 @@ public final class OddJobsWaveEightPerks {
             MORTARED_KEY = "exile_masonry_mortared",
             ANTHEM_KEY = "exile_musicianship_anthem";
 
-    private static final String DREAM_WALK_DAY = "exile_dream_walk_day",
-            CASUAL_WEEK = "exile_casual_friday_week";
+    private static final String CASUAL_WEEK = "exile_casual_friday_week";
 
     private OddJobsWaveEightPerks() {}
 
@@ -119,8 +114,7 @@ public final class OddJobsWaveEightPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onDamagePost);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onWakeUp);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onTick);
+        Naps.init();
     }
 
     /** Logistics Sealed: marks a package addressed to a specific recipient. */
@@ -188,19 +182,6 @@ public final class OddJobsWaveEightPerks {
             return;
         }
 
-        // Logistics: Consolidate, Milk Run, Cross-Dock, Just in Time on containers/depots
-        if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, CONSOLIDATE)) {
-                consolidate(box);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "consolidate:" + pos.asLong());
-            }
-            if (ExileSkills.has(p, MILK_RUN)) ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "milk_run");
-            if (ExileSkills.has(p, CROSS_DOCK)) ExileXp.awardFirst(p, Skill.named("logistics"), 5.0, "cross_dock");
-            if (ExileSkills.has(p, JUST_IN_TIME)) ExileXp.awardFirst(p, Skill.named("logistics"), 6.0, "just_in_time");
-            return;
-        }
-
         // Masonry: Seam Read, Mortar, Living Rock on stone blocks
         if (p.isSecondaryUseActive() && (state.is(BlockTags.BASE_STONE_OVERWORLD)
                 || state.is(BlockTags.STONE_BRICKS) || state.is(BlockTags.WALLS) || state.is(Blocks.COBBLESTONE))) {
@@ -224,13 +205,7 @@ public final class OddJobsWaveEightPerks {
         // Pest Control: Smoke Out (campfire drives out vermin) & Squeaky Clean (cleared house)
         if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE))) {
             if (ExileSkills.has(p, SMOKE_OUT) && state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
-                for (Silverfish pest : level.getEntitiesOfClass(Silverfish.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    var away = pest.position().subtract(pos.getCenter()).multiply(1, 0, 1).normalize();
-                    var out = pest.position().add(away.scale(10));
-                    pest.setTarget(null);
-                    pest.getNavigation().moveTo(out.x, out.y, out.z, 1.5);
-                    pest.setDeltaMovement(away.scale(.32).add(0, .12, 0));
-                }
+                if (!PestTrails.smoke(level,pos)) return;
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("pest_control"), 4.0, "smoke_out:" + pos.asLong());
             }
@@ -257,7 +232,7 @@ public final class OddJobsWaveEightPerks {
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
             // Bogeyman: the real behaviour lives with the law now (#1501).
 
-            // Middle Management: Team Building, Casual Friday, Restructuring, Hostile Takeover
+            // Middle Management: Team Building and Casual Friday. Talks and the Crew panel handle the other three.
             if (ExileSkills.has(p, TEAM_BUILDING)) {
                 v.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 0));
                 ExileXp.awardFirst(p, Skill.named("middle_management"), 4.0, "team_building");
@@ -270,14 +245,6 @@ public final class OddJobsWaveEightPerks {
                     ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "casual_friday:" + week);
                 }
             }
-            if (ExileSkills.has(p, RESTRUCTURING)) {
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "restructuring");
-            }
-            if (ExileSkills.has(p, HOSTILE_TAKEOVER)) {
-                v.getNavigation().moveTo(p, 1.05);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 7.0, "hostile_takeover");
-            }
         }
     }
 
@@ -286,29 +253,6 @@ public final class OddJobsWaveEightPerks {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
-
-        // Logistics: Sealed — crouch-use paper/bundle to seal for an addressee
-        if (p.isSecondaryUseActive() && (held.is(Items.BUNDLE) || held.is(Items.PAPER)) && ExileSkills.has(p, SEALED)) {
-            sealPackage(held, p.getScoreboardName());
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "sealed");
-            return;
-        }
-
-        // Middle Management: Pep Rally — crouch-use empty hand to lift nearby workers' mood
-        if (p.isSecondaryUseActive() && held.isEmpty() && ExileSkills.has(p, PEP_RALLY)) {
-            int rallied = 0;
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0));
-                v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
-                rallied++;
-            }
-            if (rallied > 0) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 4.0, "pep_rally:" + (level.getDayTime() / 24000L));
-            }
-            return;
-        }
 
         // Musicianship: Serenade, Encore, Town Song when playing an instrument
         if (isInstrument(held)) {
@@ -395,67 +339,5 @@ public final class OddJobsWaveEightPerks {
                 ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 6.0, "tavern_legend");
             }
         }
-    }
-
-    private static void onWakeUp(PlayerWakeUpEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-
-        // Napping: Sleep Talk — wake knowing a nearby townsfolk's want/rumour
-        if (ExileSkills.has(p, SLEEP_TALK)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
-            }
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("napping"), 4.0, "sleep_talk:" + (level.getDayTime() / 24000L));
-        }
-    }
-
-    private static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (p.tickCount % 20 != 0) return;
-        ServerLevel level = p.serverLevel();
-
-        // Napping: Early Bird (wakes you when hostiles approach bed) & Dream Walk (highlight entities 32 blocks while sleeping)
-        if (p.isSleeping()) {
-            if (ExileSkills.has(p, EARLY_BIRD) && !FeatKit.feat(p, "heavy_sleeper")) {
-                boolean threat = !level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive).isEmpty();
-                if (threat) {
-                    p.stopSleepInBed(true, true);
-                    p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0));
-                    Cue.done(level, p.blockPosition());
-                    ExileXp.awardFirst(p, Skill.named("napping"), 5.0, "early_bird");
-                }
-            }
-            if (ExileSkills.has(p, DREAM_WALK)) {
-                long day = level.getDayTime() / 24000L;
-                if (p.getPersistentData().getLong(DREAM_WALK_DAY) != day) {
-                    p.getPersistentData().putLong(DREAM_WALK_DAY, day);
-                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(32.0),
-                            m -> m != p && m.isAlive())) {
-                        e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false));
-                    }
-                    ExileXp.awardFirst(p, Skill.named("napping"), 7.0, "dream_walk:" + day);
-                }
-            }
-        }
-    }
-
-    private static void consolidate(Container box) {
-        int size = box.getContainerSize();
-        for (int i = 0; i < size; i++) {
-            ItemStack target = box.getItem(i);
-            if (target.isEmpty() || target.getCount() >= target.getMaxStackSize()) continue;
-            for (int j = i + 1; j < size; j++) {
-                ItemStack src = box.getItem(j);
-                if (src.isEmpty() || !ItemStack.isSameItemSameComponents(target, src)) continue;
-                int move = Math.min(src.getCount(), target.getMaxStackSize() - target.getCount());
-                target.grow(move);
-                src.shrink(move);
-                if (src.isEmpty()) box.setItem(j, ItemStack.EMPTY);
-                if (target.getCount() >= target.getMaxStackSize()) break;
-            }
-        }
-        box.setChanged();
     }
 }

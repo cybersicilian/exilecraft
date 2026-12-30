@@ -48,6 +48,26 @@ final class CropEvents {
                 return PinnedPackets.plantPinned(level, pos, young, seed);
             }
 
+            @Override public boolean identifySeed(net.minecraft.server.level.ServerPlayer p, ItemStack seed) {
+                ServerLevel level = p.serverLevel();
+                if (!(seed.getItem() instanceof net.minecraft.world.item.BlockItem item)) return false;
+                BlockState plant = item.getBlock().defaultBlockState();
+                var set = CropGenetics.set(level);
+                if (!CropGenetics.bred(level, plant) || set.isEmpty()) return false;
+                String species = CropGenetics.species(plant);
+                var known = CropGenetics.seedGenome(seed).filter(g -> g.species().equals(species));
+                Genome line = known.orElseGet(() -> CropGenetics.landrace(level, p.blockPosition(), species,
+                        set.get(), CropGenetics.random(level.random)));
+                var name = seed.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
+                if (name != null) line = line.named(name.getString());
+                if (known.isEmpty()) {
+                    ItemStack tested = CropGenetics.withGenome(seed.split(1), line);
+                    p.getInventory().placeItemBackInInventory(tested);
+                }
+                BreedersLoupe.tell(p, set.get(), line, plant.getBlock().getName());
+                return true;
+            }
+
             @Override public void planted(ServerLevel level, BlockPos pos, BlockState state, ItemStack seed) {
                 PinnedPackets.placed(level, pos);
                 CropGenetics.planted(level, pos, state, seed);

@@ -135,9 +135,10 @@ final class CouncilPolitics {
             String duty = g.liege().map(ix::holding).map(l -> "Owes " + share(g.titheRatePermille())
                     + " of income to " + names.holding(l) + ".").orElse("Independent title.");
             String who = g.holder().map(names::person).orElse("Vacant");
-            book.note(TITLES, names.holding(g), "Power ~" + ix.power(g), who + " · " + duty
-                    + " Legitimacy " + g.legitimacy() + ". Succession · " + words(company.law().name())
-                    + ". The house leader sets succession in the Company Ledger.");
+            book.note(TITLES, names.holding(g), "Power ~" + ix.power(g), "Holder  " + who + "    Legitimacy  " + g.legitimacy()
+                    + "\n" + duty + "\nDirect Vassals  " + ix.vassals(g).size() + "\n\n"
+                    + g.holder().map(ix::person).map(ruler -> SuccessionBrief.describe(ix, company, names, g, ruler))
+                            .orElse("Vacant title."));
             for (var v : ix.vassals(g)) court.vassal(g, v);
             if (court.petition(g)) demands = true;
         }

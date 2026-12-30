@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.storage.Carried;
 import com.mojang.serialization.Codec;
@@ -29,11 +30,11 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * A price slip (#2125, docs/economy.md § What the player sees): a sheet of paper a market's prices were copied onto
+ * A price slip (#2125, docs/economy.md § What the player sees): a sheet of parchment or paper recording a market’s prices
  * with a quill, keeping the town's name, the day and each good's price. Prices travel with players: the Ledger's Plan
  * page reads the slips they carry ({@code ledger/client/PriceNews}) to show where each good sold dearest and cheapest
- * and how old that news is. A slip is plain paper with the {@code exile_core:price_slip} component, so no new item;
- * the town's side (copying a market) is Commons' ({@code economy/PriceSlips}).
+ * and how old that news is. A slip keeps its sheet and adds the {@code exile_core:price_slip} component.
+ * Commons handles copying the prices at a market ({@code economy/PriceSlips}).
  *
  * @param town   the town's name as its people call it
  * @param day    the world day it was copied ({@link FoodStacks#today})
@@ -74,10 +75,16 @@ public record PriceSlip(String town, long day, List<Price> prices) {
 
     /** A sheet of paper with this slip written on it, named for its town. */
     public ItemStack write() {
-        ItemStack paper = new ItemStack(Items.PAPER);
-        paper.set(SLIP.get(), this);
-        paper.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.price_slip", town));
-        return paper;
+        return writeOn(new ItemStack(Items.PAPER));
+    }
+
+    /** The caller has withdrawn one sheet. Preserve the material and never overwrite a previous record. */
+    public ItemStack writeOn(ItemStack sheet) {
+        if (sheet.getCount() != 1 || !RoleMaterials.blankSheet(sheet))
+            throw new IllegalArgumentException("Expected one blank sheet");
+        sheet.set(SLIP.get(), this);
+        sheet.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.price_slip", town));
+        return sheet;
     }
 
     /** The slips {@code p} has with them, in their pack and the packs and boxes in it. */

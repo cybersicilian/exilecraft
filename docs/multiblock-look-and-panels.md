@@ -1,13 +1,14 @@
-# Multiblocks with a look of their own, and screens that work
+# Multiblock Appearance and Machine Controls
 
-**Status: decided by Ian's cards, 2026-12-06, to build:** look kit (all seven rules) [#2546](https://github.com/cybersicilian/exilecraft/issues/2546), [#2547](https://github.com/cybersicilian/exilecraft/issues/2547), [#2548](https://github.com/cybersicilian/exilecraft/issues/2548), [#2550](https://github.com/cybersicilian/exilecraft/issues/2550); machine panels, plate in the world plus a Dusk panel [#2552](https://github.com/cybersicilian/exilecraft/issues/2552); Works [#2553](https://github.com/cybersicilian/exilecraft/issues/2553); screen audit [#2554](https://github.com/cybersicilian/exilecraft/issues/2554); Ledger actions [#2555](https://github.com/cybersicilian/exilecraft/issues/2555); station and room panels [#2556](https://github.com/cybersicilian/exilecraft/issues/2556). Mockup:
-[media/gui/multiblock-look-mock.html](media/gui/multiblock-look-mock.html) (render:
-[multiblock-look-mock.jpg](media/gui/multiblock-look-mock.jpg)).
+The [machine controls](#part-2--machine-controls) share their readings with the control plate in the world.
+For the resource definitions and the offline texture press see [Machine Instruments](../tools/gui/machine/README.md).
+[Connecting a Machine](multiblock-fittings.md#connecting-a-machine) lists the receiving and delivery parts.
 
-Ian, 2026-12-06: "Multiblocks need to carry a stronger aesthetic as well, and I really would like more functional UIs
-in general."
+The earlier [look study](media/gui/multiblock-look-mock.html) and its
+[render](media/gui/multiblock-look-mock.jpg) cover the model kit. The control reference is the Gravel
+Riddle and Sintering Furnace cabinet in [#3821](https://github.com/cybersicilian/exilecraft/issues/3821).
 
-## Where it falls short today
+## Original Survey
 
 Measured in `mods/` on 2026-12-06:
 
@@ -181,59 +182,151 @@ glasshouse, its lantern louvres rocking. Curing chamber: a half-timbered smokeho
 
 ## Part 2 · Machine Controls
 
-Point at a dial to read its value and unit on the machine. Point at the handle to see the current setting
-and the one a click will choose. Use the plate with an empty main hand. The sliding handle switches between
-**Run** and **Hold** directly. The upper stop runs, subject to the signal rule. The lower stop holds. Use the
-rest of the plate for a closer look. Small plates keep the entire target for opening. The machine and the
-world keep running while the plate is open. Hand operations, such as pumping the bellows and tapping the
-taphole, still work at their parts.
+### Using a Cabinet in the World
 
-### Reading the Plate
+Walk up to the working face. You can see the state lamp, moving linkage and dials while passing.
+Aim at the face to see **Work**, **Dials**, **Checks** and **Tune** where the machine supports them.
+The lower strip names the part under your crosshair. A lit switch shows the last confirmed setting.
+A machine can have permission to run and still be waiting for fuel, a signal or a clear outlet.
 
-The lamp on a formed controller and the mark on its open plate carry the same symbol. The plate keeps the
-machine’s material, dial order and switch direction. Its small drawing shows the frame from the southeast.
-The diamond marks the controller. Point at a port, an upgrade or a job, or focus it with Tab, to mark its
-location on the drawing. A fault with a known position is marked even before selecting the part.
+- Use an empty main hand. Hold **Alt** to magnify the face or to operate it while holding material.
+  This lets you turn the Gravel Riddle with gravel in hand. Pointing away releases the close view.
+- Use a button once. Lift a guard before pressing **Reset**. For a moving control, hold Use, move
+  your aim and release over the face. A preview is a proposed setting. Wait for the latch or lamp.
+- With **Alt** held, use the wheel over a dial or slider. Control selects larger steps where supported.
+  Crouching leaves the face alone. Keep using ordinary tools and materials at the working parts.
+- Use **Open** or a free part of the face for the full cabinet, stock, upgrades, keyboard controls and
+  narration. This leaves the job running. A Tinkers station keeps its own slots and interactions.
+- A commissioned defense post shows the last frame survey, ammo or fuel check, orders, recovery
+  and a count of actions. Walk to a reported break to repair it. Orders belong to the Command Post.
+  An empty fuel history has no readiness lamp.
 
-The state mark and the reason stay above the selectors. When there is a location to show, select
-the reason to look at the affected block. Select again to return immediately. **Run** and the redstone
-setting stay within reach on every page that has them.
+### Reading With Skills
 
-| View | What to look for | Action |
+The shared mechanism and essential checks stay visible. Point at a device for the details your
+character understands. Observation can reveal another discipline's interpretation earlier.
+Engineering can explain reserve, losses and limits. Smithing can identify a treatment window. Alchemy
+can explain a stage or a measured stability value. Mining can describe the charge or yield.
+Logistics can identify the limiting supply, net throughput or estimated time left. A forecast is an
+estimate based on the observed rate. A stopped or unmeasured rate cannot support a depletion time.
+Players looking at the same machine can get different notes without changing its settings.
+
+### Reading the Open Cabinet
+
+The top rail carries the name, the state lamp and the reason. A triangle means working, two bars mean
+stopped, and an exclamation points to a fault. When the machine reports a known location, press the
+reason or **Locate** to see that part in the world. Press again to return early. Choose the name to
+find the controller.
+
+On **Work**, follow the job from intake to product. A dark sample shows the item the inlet expects.
+A solid stack shows real stock. The engraved strip lists the cost, yield, period and any parallel jobs.
+The pointer follows work or recovery. Select the recipe or rail for the full figures. When a well
+contains several stacks, scroll over it or select its numbered tab.
+
+- Pull or click **Run** or **Hold**. Turn the signal dial by clicking a label, using the wheel or dragging.
+  **Always** ignores redstone. **Signal** requires power. **Invert** requires an unpowered machine.
+  A dial marked **Automatic Transfers** controls transport at that station.
+- On a hand machine, hold the listed material in your main hand and turn **Crank** for one stroke.
+  The Gravel Riddle's rod rocks the screen during recovery. Automatic work drives the same mechanism.
+  For a continuous supply, fill the inlet. The inlet and the player's hand are separate sources.
+- The Sintering Furnace shows argon, energy and what one batch needs. The needle shows the level,
+  the register below gives the exact reading, and the warning names the shortfall. The window glows
+  while working. A cold window and a stopped pointer leave the recipe visible.
+- The strip chart records output in minute bins. Its pen follows the newest bin. Point at a column to
+  read its value. Total and peak cover the displayed interval. The chart uses each machine's own unit.
+- **Feed** and **Eject** open or close automatic item access. Lit lamps mean open. Only supported
+  controls have handles. A manual inlet or an enclosed process has a fixed label instead.
+- Point at the model to highlight a port. Scroll to cycle overlapping ports, right-click to rotate
+  and click to locate. Pointing at a table entry, well, job or fitted upgrade with a known position
+  marks that part. A fault takes priority over the default inlet when the pointer is elsewhere.
+
+| View | What It Shows | Direct Actions |
 | --- | --- | --- |
-| **Work** | Dials with exact figures, stock and capacity, work or recovery time, one job’s costs and yield, and output by minute | Load, reclaim, take finished goods, choose a supported recipe or operate a setting |
-| **Ports** | Resource, part, direction or fitting condition, and signed X, Y, Z offsets from the controller | Sort by a heading, or select a line to mark the block on the actual build |
-| **Jobs** | Products, stages, time and the cause of a stop | Filter to stopped orders or locate the current station |
-| **Setup** | Core grade, effective slots including extenders, effects and trade-offs, upgrades above grade, open sites and crew | Locate a fitted block, preview open sites, assign or release a worker |
+| **Work** | The mechanism, dials, stock, recovery, batch, output history and inventory | Operate the machine, load or reclaim stock and collect products |
+| **Process** | Additional supplies, stacks, queue and recipe choices | Select a recipe, order, load, collect or lock where supported |
+| **Dials** | Pressure, heat, tank, flow, speed, load, net power, charge, output, cycle, signal and history | Inspect the scale, exact quantity, threshold or chart interval |
+| **Checks** | Supply, outlet, ports, stage, reserve, interlocks, direction, wear and the fault tape | Page through flags and events, turn the model or locate a connection |
+| **Tune** | The switches, wheels, limit stops and hand drive available here | Click, drag or step a setting, work a stroke or restore transport limits |
+| **Ports** | Resource, part, connection, valve and signed offsets in world axes | Sort the table or select a row to mark the block |
+| **Jobs** | Products, stages, time and the reason for a stop | Filter to stopped orders or locate the current station |
+| **Setup** | Settings, grade, effective slots, trade-offs, upgrades above grade, open sites and crew | Change a setting, preview sites, find a fitting or assign a worker |
 
-Only available views appear. Wide windows keep **Work** alongside the selected detail view. Each view keeps
-its own scroll position. Left and right switch pages. Up, down, Page Up, Page Down, Home and End scroll.
-Tab and Shift+Tab move focus. Enter activates a control and Space uses its secondary action.
+Only applicable tabs appear. Simple machines open **Process** through the rail without adding a tab.
+Short tables retain the stock strip and pack. Long tables gain room for rows. **Run** and the signal
+selector stay at the left. Each tab remembers its scroll position. Left and right change tabs.
+Up, down, Page Up, Page Down, Home and End scroll. Tab and Shift+Tab move between actions.
+Hold Ctrl while tabbing to include readings. Enter activates a control. Space uses its secondary
+action where available.
 
-Choose an item on the belt or use its hotbar key. Select an unlocked inventory slot to swap with the hand.
-The **Inventory** latch (**Pack** on small screens) folds or unfolds the pack rows. Select an empty input to load it. On a filled
-input, a click takes a stack if the machine permits it and a right-click adds the held stack. Shift-click
-locks or unlocks a buffer when the machine supports that action. A faint item is a recipe guide. A filled
-well shows the actual stack, including its components, charge, durability, rarity and item card.
+Select a hotbar item or use its number key. Select an unlocked pack slot to swap with your hand.
+Select an empty input to load. On a filled input, click to take a stack or right-click to add material
+where available. Shift-click locks or unlocks a supported buffer. Item cards retain components, charge,
+durability, rarity and modifier details. Faint upgrade examples come from the kinds and grade the
+machine accepts. Select an empty socket to show fitting sites. Select a fitted block to find it.
+Scroll over the sockets or choose the grade plate to see additional banks of four.
+
+### Reading the Instruments
+
+**Dials** follows the machine. Flow and balance show *net* change in stored mB or FE per elapsed
+server tick. A dash while sampling means the first interval is still open. Simultaneous delivery
+and consumption can cancel out. The pressure face names **Pollution Pressure** when measuring
+the local air. The load face reports stock or the first usable inlet. Output counts recorded
+products within the same window as the history pen. A hand cycle measures stroke recovery.
+
+**Checks** compares a single batch with available supplies. An outlet lamp distinguishes a
+closed gate from a full chute. Reserve compares stored energy with the recipe requirement.
+Interlocks report the checks the machine exposes. Wear measures remaining durability on an
+observed tool or the machine’s own wear reading. The tape records the opening state and changes
+observed while the panel is open, keeping the latest twelve entries in game time. Select a long
+list to advance three entries. Right-click to go back.
+
+### Tuning a Connection
+
+Use **Tune** to adjust a specific connection. Hover or focus a knob for its channel and step.
+Drag a handle or roll the wheel to change one step. Shift takes a larger step. On **Fine Tune**
+the outer rim is coarse. Select the upper or lower half of an individual digit to increase or
+decrease its place. On a focused knob, Up and Down change the setting. Home and End go to
+its limits. A light touch shows pressure. The latch follows the next accepted state, including
+changes from a second operator. A hand drive uses the main-hand payment and the same obstruction
+checks as a stroke in the world.
+
+| Control | Effect on Direct Automation |
+| --- | --- |
+| Feed and Eject | Open or close item intake and collection independently |
+| Feed Rate | Limit incoming items per server tick across all callers |
+| Thumbwheels | Limit items removed per pull |
+| Limits | Set the stock percentage that restarts intake and the percentage that stops it |
+| Valve and Throttle | Limit incoming mB and FE per tick |
+| Fine Tune | Bound a single tank or battery by percentage |
+| Mixture | Set the item, fluid and power intake ceilings from left to right |
+| Reset | Lift the cover and press again to remove custom limits. Machine mode and inventory stay intact |
+
+Rates start uncapped. Zero closes that direction. Lowering the upper stop also lowers the
+restart point if needed. Equal stops give a single ceiling. Each handler checks its shared allowance
+at transfer time. A simulation spends nothing. Manual inventory operations, in-world recipes and
+ports belonging to other machines keep their own rules.
 
 ### Drawing and Integration
 
-**Dusk** supplies the common warm ground, gilt hairline, cream type and 18-pixel wells. The same four
-materials in `Dusk` supply both the world face and the open plate. `DialFace` draws the same gauge in
-the world, on a screen and in a Ponder lesson. `MachineSketch` projects the original blocks already synced
-for unforming. It keeps the rotated offsets, so it needs no client recipe table or world scan.
-Use `DuskSlots` for a slot in a
-custom view. A native screen can opt into the same wells with `DuskSlots.register`. The adapter in
-`exile-tinkers` waits for Mantle to position and cull slots and preserves the centers of empty pattern
-slots. It leaves item transfer, tool selection and modifier details to their owners. Recipe samples use
-the same `GhostIcons.drawSample` veil as native item hints.
+**Dusk** supplies the warm ground, edge, gilt and shared inventory treatment. The cabinet scales with
+the window. The game supplies the font, item models and item decorations. Use `DuskSlots` for a
+custom view. Native screens opt in with `DuskSlots.register`. The adapter in `exile-tinkers` waits for
+Mantle to position and cull slots, preserves empty pattern centers and leaves transfer and selection
+to the native menu. Recipe hints use `GhostIcons.drawSample`.
 
-`MachinePanelSource` or `MachineHost` supplies readings and declares the actions each buffer supports. A
-declared capability and an action are separate contracts. The server checks the current host, player,
-reach and live buffer permissions before acting. The paired panel channel uses protocol 3. A full open
-establishes the baseline for ordered band updates. Crew availability belongs to one viewer. The Ledger
-uses the same product list as the plate. See [Fittings and Inspection](multiblock-fittings.md) for the
-connection contract and [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) for paired checks.
+`InstrumentBook` validates the resource definitions. `InstrumentDrive` follows readings and
+`InstrumentPose` shares the part transform with its mechanical joints. `CabinetInput` provides
+one set of targets for pointing, dragging, scrolling, keyboard use and narration. Initial pressure
+gives immediate travel. Lamps, selector clicks, latching, seating and startup follow observed changes.
+An unanswered request never counts as work. `MachineModel` draws the formed model with its
+world rotation, or uses the station block or a projection of the synced footprint when needed.
+
+`MachinePanelSource` or `MachineHost` supplies readings and declares available actions. The server
+checks the open controller, player, reach, interaction permission and buffer rules before acting.
+A full open establishes the baseline for ordered panel v4 updates, including the instrument band. A hand machine advertises its
+stroke on the input buffer. Accepted upgrade kinds carry an optional item example in the hover
+component. Crew availability belongs to one viewer. The Ledger uses the same product list as the plate.
+Use matching Core, Frontier and Tinkers versions for the [paired checks](https://github.com/cybersicilian/exilecraft/issues/3821).
 
 ### Station Hosts
 
@@ -374,19 +467,18 @@ on a Ledger page opens what makes it through one seam, `LedgerRecipes.making(sta
 | Ledger: Meals | what a meal gives | none needed: it is a record | holds |
 | Ledger: town page | workers | not built | filed: [#753](https://github.com/cybersicilian/exilecraft/issues/753) |
 
-## What this changes in earlier rules
+## Control Plate and Open Cabinet
 
-- docs/multiblocks.md § Rules held: "no screen" becomes "parts for the hand verbs, the control part for the panel".
-- docs/feedback.md: a machine panel is a Dusk screen (or its skeuomorphic skin, below), not paper.
-- Ian, 2026-11-30, already asked for "skeuomorphic interactive menus" for machine settings. The open choice is
-  how much of the panel is drawn as the machine's own brass plate and how much as a flat Dusk screen.
+The working parts still accept direct use. The plate gives nearby players a shared reading.
+Opening it brings the instruments, stock, connections and controls together on the machine's own
+Dusk cabinet. Shared instrument definitions apply to the formed machines, stations and rooms.
 
-## Ian's picks (cards, 2026-12-06)
+## Original Design Choices (2026-12-06)
 
 1. **Look kit:** all of it: own art in four eras, a silhouette and a moving part, state on the body, forming as an event
    with upgrades bolted on.
 2. **Panel skin:** the machine's plate stands on it in the world for a glance (seen by everyone near), and using it
-   opens the full panel as a flat Dusk screen.
+   opens the full panel. The current cabinet follows [Machine Controls](#part-2--machine-controls).
 3. **Works:** yes.
 4. **Functional, in general:** all four: machine panels, an audit of every screen, Ledger actions, and panels for
    unformed stations and workshop rooms too.

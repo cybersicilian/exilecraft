@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "ore", "fuel", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "hosts": ["block/immersiveengineering:blast_furnace", "block/immersiveengineering:advanced_blast_furnace"],
+  "signatures": [],
+  "material": "iron",
+  "face": "combined",
+  "clock": "reading",
+  "period": 2000,
+  "speed": 3,
+  "firebox": true,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "bellows", "box": [39, 76, 68, 34], "motion": "extend", "y": -14, "oy": 1}
+  ]
+}

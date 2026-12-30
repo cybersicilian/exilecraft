@@ -23,8 +23,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -40,13 +38,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Mining's hand perks: Stone Stairs (crouch-dig a step down), Clean Break (stone comes out cut), Tap Test (knock on
@@ -62,9 +57,6 @@ public final class MiningPerks {
     static final String HELMET_LAMP_KEY = "exile_helmet_lamp";
     /** How deep a knock carries into the rock. */
     static final int TAP_DEPTH = 6, TAP_EVERY = 10;
-    /** What Clean Break turns rubble into, where the name alone doesn't say (see {@link #cut}). */
-    static final Map<Item, Item> CUT = Map.of(Items.COBBLESTONE, Items.STONE_BRICKS, Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_BRICKS);
-
     private static final Map<Player, Long> LAST_TAP = new WeakHashMap<>();
     /** Set while Stone Stairs cuts its extra blocks, so they don't cut more. */
     private static boolean cutting;
@@ -72,11 +64,10 @@ public final class MiningPerks {
     private MiningPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(MiningPerks::onBreak);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onDrops);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onKnock);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onLampHook);
-        NeoForge.EVENT_BUS.addListener(MiningPerks::onLampTick);
+        SkinPerks.lightsWhile(p -> hasLamp(p.getItemBySlot(EquipmentSlot.HEAD)));
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener(MiningPerks::onTooltip);
         }
@@ -92,12 +83,13 @@ public final class MiningPerks {
         return !helmet.isEmpty() && helmet.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(HELMET_LAMP_KEY);
     }
 
-    /** Assayer ore grade label ("Rich", "Standard", or "Lean") from item makeup richness. */
+    /** Show the actual dominant compound and its approximate share, without inferring smelting yield. */
     public static String oreGrade(ItemStack stack) {
         Makeup m = MakeupData.of(stack);
-        if (m.elements().size() >= 3 || m.parts().size() >= 2) return "Rich";
-        if (!m.elements().isEmpty()) return "Standard";
-        return "Lean";
+        if (m.parts().isEmpty()) return m.elements().isEmpty() ? "?" : m.elements().getFirst();
+        var main = m.parts().getFirst();
+        long total = m.parts().stream().mapToLong(Makeup.Part::parts).sum();
+        return main.compound().name() + " " + Math.round(100.0 * main.parts() / total) + "%";
     }
 
     /** Lamp Hook: right-click a lantern, torch, or Davy lamp onto a helmet in inventory to fit a headlamp. */
@@ -107,13 +99,28 @@ public final class MiningPerks {
         ItemStack helmet = e.getStackedOnItem();
         ItemStack lamp = e.getCarriedItem();
         if (!(helmet.getItem() instanceof ArmorItem a) || a.getType() != ArmorItem.Type.HELMET
-                || helmet.getCount() != 1 || !isLamp(lamp)) return;
+                || helmet.getCount() != 1) return;
+        if (lamp.is(Items.SHEARS) && hasLamp(helmet)) {
+            var saved = PerkAction.tag(helmet);
+            // Older hooks only recorded a boolean. Their fitted light can still be recovered as a torch.
+            ItemStack fitted = saved.contains(HELMET_LAMP_KEY, net.minecraft.nbt.Tag.TAG_COMPOUND)
+                    ? ItemStack.parseOptional(p.registryAccess(), saved.getCompound(HELMET_LAMP_KEY))
+                    : new ItemStack(Items.TORCH);
+            if (!isLamp(fitted)) return;
+            e.setCanceled(true);
+            CustomData.update(DataComponents.CUSTOM_DATA, helmet, tag -> tag.remove(HELMET_LAMP_KEY));
+            e.getSlot().setChanged();
+            p.getInventory().placeItemBackInInventory(fitted.copyWithCount(1));
+            return;
+        }
+        if (!isLamp(lamp)) return;
         e.setCanceled(true);
         if (hasLamp(helmet)) {
             Cue.no(p, Why.DONE);
             return;
         }
-        CustomData.update(DataComponents.CUSTOM_DATA, helmet, tag -> tag.putBoolean(HELMET_LAMP_KEY, true));
+        CustomData.update(DataComponents.CUSTOM_DATA, helmet, tag ->
+                tag.put(HELMET_LAMP_KEY, lamp.copyWithCount(1).save(p.registryAccess())));
         if (!p.getAbilities().instabuild) lamp.shrink(1);
         e.getSlot().setChanged();
         ExileXp.awardFirst(p, Skill.MINING, 4.0, "lamp_hook:" + BuiltInRegistries.ITEM.getKey(helmet.getItem()));
@@ -125,17 +132,7 @@ public final class MiningPerks {
                 || stack.is(Items.TORCH) || stack.is(Items.SOUL_TORCH) || stack.is(DeepMine.DAVY_LAMP.get()));
     }
 
-    /** Lamp Hook: wearing a lamp-fitted helmet in dark rock keeps gentle headlamp night vision active. */
-    private static void onLampTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !p.isAlive() || !NicheActs.real(p)) return;
-        ItemStack helmet = p.getItemBySlot(EquipmentSlot.HEAD);
-        if (!hasLamp(helmet)) return;
-        if (p.level().getMaxLocalRawBrightness(p.blockPosition()) < 8) {
-            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
-        }
-    }
-
-    /** Client tooltips for Assayer (ore grade) and Lamp Hook (fitted helmet lamp). */
+    /** Assayer and fitted lights in inventory. */
     private static void onTooltip(ItemTooltipEvent e) {
         ItemStack stack = e.getItemStack();
         if (stack.isEmpty()) return;
@@ -153,24 +150,53 @@ public final class MiningPerks {
     private static boolean stone(BlockState s) { return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.STONES); }
 
     /** Stone Stairs: crouch-mining the stone ahead at your feet also cuts the block above it and the one below, a step down. */
-    private static void onBreak(BlockEvent.BreakEvent e) {
-        if (cutting || !(e.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer || !p.isCrouching()) return;
-        BlockPos pos = e.getPos();
-        if (pos.getY() != p.getBlockY() || !stone(e.getState()) || !p.hasCorrectToolForDrops(e.getState()) || !ExileSkills.has(p, STONE_STAIRS)) return;
+    static void cutSingle(ServerPlayer p,BlockPos b) {
+        boolean previous = cutting;
         cutting = true;
-        try {
-            for (BlockPos other : new BlockPos[] {pos.above(), pos.below()}) {
-                BlockState s = p.serverLevel().getBlockState(other);
-                if (stone(s) && p.hasCorrectToolForDrops(s)) p.gameMode.destroyBlock(other);
-            }
-        } finally {
-            cutting = false;
+        try { p.gameMode.destroyBlock(b); } finally { cutting = previous; }
+    }
+
+    static boolean cuttingSingle() { return cutting; }
+
+    /** Only step down through the next face, over a solid landing with headroom. */
+    static java.util.List<BlockPos> additionalCuts(ServerPlayer p, BlockPos pos, BlockState state) {
+        if (!p.isCrouching() || pos.getY() != p.getBlockY() || !stone(state)
+                || pos.distManhattan(p.blockPosition()) != 1 || !p.hasCorrectToolForDrops(state)
+                || !ExileSkills.has(p, STONE_STAIRS) || FieldMarks.scored(p, pos)) return java.util.List.of();
+        var level = p.serverLevel();
+        BlockPos floor = pos.below(2);
+        if (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)) return java.util.List.of();
+        var cuts = new java.util.ArrayList<BlockPos>(2);
+        for (BlockPos other : new BlockPos[]{pos.above(), pos.below()}) {
+            var s = level.getBlockState(other);
+            if (s.isAir()) continue;
+            if (!stone(s) || s.hasBlockEntity() || !s.getFluidState().isEmpty()
+                    || !p.hasCorrectToolForDrops(s) || s.getDestroySpeed(level, other) < 0) return java.util.List.of();
+            cuts.add(other);
         }
+        return cuts;
+    }
+
+    static void registerCuts() {
+        PerkAction.add("mining.clean_break", "a pickaxe", "Switch between rubble and cut bricks when mining stone.",
+                c -> c.h.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.PICKAXE_DIG),
+                c -> switchCut(c, CLEAN_BREAK));
+        PerkAction.add("mining.tunneler", "a mining tool", "Switch between single cuts and a two-block passage through soft stone.",
+                c -> c.h.isDamageableItem() && (c.h.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.PICKAXE_DIG)
+                        || c.h.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHOVEL_DIG)),
+                c -> switchCut(c, SettlePerks.TUNNELER));
+    }
+
+    private static boolean switchCut(PerkAction c, String key) {
+        boolean paused = !c.data.getBoolean(key + ".paused");
+        c.data.putBoolean(key + ".paused", paused);
+        return c.say(PerkAction.displayName(key) + (paused ? " ×" : " ✓"));
     }
 
     /** Clean Break: rubble from stone you mine comes out as cut stone. */
     private static void onDrops(BlockDropsEvent e) {
-        if (!(e.getBreaker() instanceof ServerPlayer p) || !NicheActs.real(p) || !stone(e.getState()) || !ExileSkills.has(p, CLEAN_BREAK)) return;
+        if (!(e.getBreaker() instanceof ServerPlayer p) || !NicheActs.real(p) || !stone(e.getState()) || !ExileSkills.has(p, CLEAN_BREAK)
+                || PerkAction.state(p).getBoolean(CLEAN_BREAK + ".paused")) return;
         for (ItemEntity drop : e.getDrops()) {
             Item cut = cut(drop.getItem().getItem());
             if (cut != null) drop.setItem(new ItemStack(cut, drop.getItem().getCount()));
@@ -182,8 +208,9 @@ public final class MiningPerks {
      * pack is covered ("cobbled_deepslate" and "x_cobblestone" or "x_cobble" become "x_bricks"). Null when none exists.
      */
     static Item cut(Item rubble) {
-        Item known = CUT.get(rubble);
-        if (known != null) return known;
+        // Registry objects are needed only for a drop, never for registering the action rows.
+        if (rubble == Items.COBBLESTONE) return Items.STONE_BRICKS;
+        if (rubble == Items.BLACKSTONE) return Items.POLISHED_BLACKSTONE_BRICKS;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(rubble);
         String path = id.getPath(), rock = path.startsWith("cobbled_") ? path.substring(8)
                 : path.endsWith("_cobblestone") ? path.substring(0, path.length() - 12)
@@ -205,7 +232,7 @@ public final class MiningPerks {
         // Tap Test reads natural rock for ore and caves; Hollow Knock reads built stone (anything that rings like stone
         // on a note block) for the rooms and passages behind it, never for ore.
         boolean tap = stone(knocked) && ExileSkills.has(p, TAP_TEST);
-        boolean hollow = !tap && !stone(knocked) && knocked.instrument() == NoteBlockInstrument.BASEDRUM
+        boolean hollow = (stone(knocked) || knocked.instrument() == NoteBlockInstrument.BASEDRUM)
                 && ExileSkills.has(p, HOLLOW_KNOCK);
         if (!tap && !hollow) return;
         long now = level.getGameTime();
@@ -216,10 +243,12 @@ public final class MiningPerks {
         SoundEvent sound = SoundEvents.STONE_HIT;
         float pitch = 0.6F;
         for (int d = 1; d <= TAP_DEPTH; d++) {
-            BlockState s = level.getBlockState(pos.relative(in, d));
+            var at = pos.relative(in,d);
+            if (!level.hasChunkAt(at)) break;
+            BlockState s = level.getBlockState(at);
             float near = 2.0F - 1.2F * (d - 1) / (TAP_DEPTH - 1);
             if (tap && s.is(Tags.Blocks.ORES)) { sound = SoundEvents.NOTE_BLOCK_BELL.value(); pitch = near; break; }
-            if (s.isAir()) { sound = SoundEvents.NOTE_BLOCK_BASEDRUM.value(); pitch = near * 0.6F; break; }
+            if (s.isAir() && (!hollow || level.isEmptyBlock(at.above()) || level.isEmptyBlock(at.below()))) { sound = SoundEvents.NOTE_BLOCK_BASEDRUM.value(); pitch = near * 0.6F; break; }
         }
         level.playSound(null, pos, sound, SoundSource.PLAYERS, 0.9F, pitch);
     }

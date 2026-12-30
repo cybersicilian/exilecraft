@@ -427,7 +427,7 @@
       {"at": [-2, 0, 2], "block": "exile_legends:toll_post[facing=right]"}
     ],
     "items": ["minecraft:wheat 20"],
-    "commands": ["exile coins add 1000 garnet", "exile demo_state toll_post"],
+    "commands": ["exile beads add 1000 garnet", "exile demo_state toll_post"],
     "note": "stand by the post and use it to pay; with its boom laid, walking into it takes the toll and lifts it"
   },
   "exile_core:first_log": {
@@ -696,6 +696,14 @@
     "items": ["exile_core:mortar_and_pestle", "minecraft:sugar 8", "minecraft:campfire", "exile_core:cauldron", "minecraft:water_bucket", "exile_core:paddle"],
     "note": "Hold the mortar in your main hand and sugar in the other. Aim into open air. Use four times for 100%. Add one sugar to a water cauldron over a lit campfire and stir."
   },
+  "exile_command:city_planning": {
+    "items": ["exile_command:command_post", "exile_commons:charter"],
+    "note": "Use an existing town or place the Charter on unclaimed land. Place the Command Post inside an enclosed room. Open Build with N and release with Shift to leave a draft. Check Works without placing the order."
+  },
+  "exile_commons:settlement_charter": {
+    "items": ["exile_commons:charter"],
+    "note": "On unclaimed ground away from other towns, place the Charter yourself. Use it to inspect the boundary, then open Residents."
+  },
   "exile_command:alarm_bell": {
     "blocks": [
       {"at": [0, 0, 1], "block": "minecraft:stone_bricks"},
@@ -727,6 +735,10 @@
     ],
     "items": ["tconstruct:flint_and_brick", "exile_core:bow_drill", "minecraft:fire_charge 4"],
     "note": "light the dead torch again with the flint and brick, bow drill or a fire charge"
+  },
+  "exile_legends:council_table": {
+    "items": ["handcrafted:oak_desk"],
+    "note": "Place the Oak Desk, then crouch and use its top with an empty hand. Review Council without signing an order. Use the side for maps."
   },
   "exile_legends:census_board": {
     "blocks": [
@@ -1049,8 +1061,8 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:workbench"}
     ],
-    "items": ["minecraft:paper 2", "minecraft:string"],
-    "note": "Craft a bandage from two sheets of paper and a string. Hold Use while injured."
+    "items": ["minecraft:paper 2", "exile_tinkers:cordage"],
+    "note": "Tie two sheets of paper with cordage for two bandages. Canvas or parchment also works. Hold Use while injured."
   },
   "exile_core:discovery_olla": {
     "blocks": [
@@ -1318,9 +1330,9 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_commons:market_board"}
     ],
-    "items": ["minecraft:writable_book", "minecraft:paper 4"],
+    "items": ["minecraft:writable_book", "exile_core:parchment 2", "minecraft:paper 2"],
     "commands": ["commons found Demo Town"],
-    "note": "Check the board for shortages. Copy the prices with a Book and Quill and spare paper."
+    "note": "Check the board for shortages. Copy prices with a Book and Quill and a blank sheet of parchment or paper."
   },
   "exile_core:waste_drum": {
     "blocks": [

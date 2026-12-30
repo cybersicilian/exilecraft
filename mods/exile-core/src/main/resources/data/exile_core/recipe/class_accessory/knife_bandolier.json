@@ -4,14 +4,14 @@
   "pattern": [
     "  L",
     " L ",
-    "LN "
+    "LB "
   ],
   "key": {
     "L": {
       "tag": "c:leathers"
     },
-    "N": {
-      "tag": "c:nuggets/iron"
+    "B": {
+      "tag": "c:plates/electrum"
     }
   },
   "result": {

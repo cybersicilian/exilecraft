@@ -20,6 +20,13 @@ record CouncilLayout(int x, int y, int width, int height) {
     int detailWidth(boolean review) { return right() - detailX(review); }
     int detailLines(boolean review, int line) { return Math.max(1, (footer() - detailY(review) - 27) / line); }
 
+    CouncilLayout compact(int entries, int detailHeight) {
+        int rows = Math.clamp(entries, 1, rows());
+        int needed = 47 + 25 + Math.max(rows * rowHeight() + 4, detailHeight + 27);
+        int h = Math.min(height, Math.max(168, needed));
+        return new CouncilLayout(x, y + (height - h) / 2, width, h);
+    }
+
     static int reveal(int top, int focus, int capacity, int count) {
         return Math.clamp(Math.clamp(top, focus - capacity + 1, focus), 0, Math.max(0, count - capacity));
     }

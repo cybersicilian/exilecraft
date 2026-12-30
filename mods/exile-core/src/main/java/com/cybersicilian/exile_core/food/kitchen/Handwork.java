@@ -153,6 +153,7 @@ public final class Handwork extends SimpleJsonResourceReloadListener {
         if (FoodStacks.food(made) != null) {
             int cap = StationTiers.gradeCap(level, pos, station.station(), player, ExileFood.CFG.maxGrade());   // the kitchen's tier (#2129)
             int grade = Math.min(Cooking.withFlavor(Cooking.rollGrade(player), java.util.List.of(on.copyWithCount(1))), cap);   // a savoury crop (#1014)
+            com.cybersicilian.exile_core.food.DishIngredients.record(made,java.util.List.of(on));
             Cooking.dishCooked(player, made, level, r.xp(), grade, Cooking.baseLevel(player));
         }
         else ExileXp.award(player, Skill.COOKING, r.xp());

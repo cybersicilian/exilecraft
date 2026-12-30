@@ -2,8 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "LSL",
-    "GSG"
+    "LCL",
+    "S S",
+    "G G"
   ],
   "key": {
     "L": {
@@ -14,6 +15,9 @@
     },
     "G": {
       "tag": "c:gunpowders"
+    },
+    "C": {
+      "tag": "c:ingots/cinderslime"
     }
   },
   "result": {

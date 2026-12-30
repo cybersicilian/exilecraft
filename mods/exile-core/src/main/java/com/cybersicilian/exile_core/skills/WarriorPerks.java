@@ -71,6 +71,10 @@ public final class WarriorPerks {
     private WarriorPerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(CombatBalance::shot);
+        NeoForge.EVENT_BUS.addListener(CombatBalance::tick);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, WarriorPerks::execute);
+        com.cybersicilian.exile_core.stamina.Stamina.freeSwings(WarriorPerks::spendOpening);
         NeoForge.EVENT_BUS.addListener(WarriorPerks::onSwing);
         NeoForge.EVENT_BUS.addListener(WarriorPerks::onHit);
         NeoForge.EVENT_BUS.addListener(WarriorPerks::onKill);
@@ -100,15 +104,10 @@ public final class WarriorPerks {
                 || p == hit || !NicheActs.real(p) || p.isAlliedTo(hit)) return;
         String kind = kind(p);
         float amount = e.getAmount();
-        Long open = OPENING.remove(p);
-        if (open != null && open >= p.level().getGameTime() && has(p, RIPOSTE)) amount *= 2;
         if (POLEARM.equals(kind)) amount = polearm(p, hit, amount);
         if (SHARP.equals(kind) && has(p, BLEED)) BLEEDING.put(hit, new Bleed(BLEED_TICKS, p.getUUID()));
         if (BLUNT.equals(kind)) blunt(p, hit);
         if (CHARGED.remove(p) == hit) stagger(hit, STAGGER);
-        if (has(p, EXECUTION) && staggered(hit) && hit.getHealth() - amount <= hit.getMaxHealth() * EXECUTE_BELOW) {
-            amount = Math.max(amount, hit.getHealth() + hit.getAbsorptionAmount() + 1);
-        }
         e.setAmount(amount);
         if ((SHARP.equals(kind) || BLUNT.equals(kind)) && has(p, CLEAVE)) cleave(p, hit, amount * CLEAVE_SHARE);
     }
@@ -132,16 +131,18 @@ public final class WarriorPerks {
 
     /** Knock Loose, Ring the Helm and Shatter. */
     private static void blunt(ServerPlayer p, LivingEntity hit) {
-        if (hit instanceof Mob mob && has(p, KNOCK_LOOSE) && p.getRandom().nextFloat() < KNOCK_LOOSE_CHANCE) {
-            ItemStack held = mob.getMainHandItem();
-            if (!held.isEmpty()) {
-                mob.spawnAtLocation(held.copy());
-                mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        if (has(p, KNOCK_LOOSE) && (!(hit instanceof Player victim) || !victim.isCreative() && p.canHarmPlayer(victim))
+                && (!hit.getMainHandItem().isEmpty() || !hit.getOffhandItem().isEmpty())
+                && p.getRandom().nextFloat() < KNOCK_LOOSE_CHANCE) {
+            EquipmentSlot slot = hit.getMainHandItem().isEmpty() ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
+            ItemStack held = hit.getItemBySlot(slot);
+            if (hit.spawnAtLocation(held.copy()) != null) {
+                if (hit.getUseItem() == held) hit.stopUsingItem();
+                hit.setItemSlot(slot, ItemStack.EMPTY);
             }
         }
         if (!hit.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && has(p, RING_THE_HELM)) {
-            hit.addEffect(new MobEffectInstance(MobEffects.CONFUSION, DAZE, 0, false, true));
-            hit.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DAZE, 0, false, true));
+            CombatBalance.headBlow(hit, DAZE);
             hit.level().playSound(null, hit.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.4F, 1.6F);
         }
         if (hit.isBlocking() && has(p, SHATTER)) {
@@ -160,7 +161,7 @@ public final class WarriorPerks {
     /** Hurts the foes near {@code hit} with the player's blow: only the nearest one when {@code nearestOnly}. */
     private static void echo(ServerPlayer p, LivingEntity hit, double reach, float amount, boolean nearestOnly) {
         var near = hit.level().getEntitiesOfClass(LivingEntity.class, hit.getBoundingBox().inflate(reach),
-                o -> o != hit && o != p && o.isAlive() && !p.isAlliedTo(o) && (o instanceof Enemy || o instanceof Mob m && m.getTarget() == p));
+                o -> o != hit && o != p && o.distanceToSqr(hit) <= reach * reach && o.isAlive() && !p.isAlliedTo(o) && (o instanceof Enemy || o instanceof Mob m && m.getTarget() == p));
         near.sort((a, b) -> Double.compare(a.distanceToSqr(hit), b.distanceToSqr(hit)));
         echoing = true;
         try {
@@ -180,14 +181,18 @@ public final class WarriorPerks {
     }
 
     private static void stagger(LivingEntity hit, int ticks) {
-        hit.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 3, false, true));
-        hit.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 0, false, true));
+        CombatBalance.stagger(hit, ticks, 3, 1);
     }
 
-    /** A foe slowed to a crawl: staggered by Heavy Hand, Change of Hands or anything else that stops it short. */
-    private static boolean staggered(LivingEntity hit) {
-        MobEffectInstance slow = hit.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        return slow != null && slow.getAmplifier() >= 2;
+    /** Check the threshold before subtracting this blow. Apply lethal damage after armour and absorption. */
+    private static void execute(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event) {
+        var target = event.getEntity();
+        var source = event.getSource();
+        if (event.getNewDamage() > 0 && target.getHealth() <= target.getMaxHealth() * EXECUTE_BELOW
+                && source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() instanceof ServerPlayer p
+                && source.getEntity() == p && !p.isAlliedTo(target) && CombatBalance.staggered(target) && has(p, EXECUTION)) {
+            event.setNewDamage(Math.max(event.getNewDamage(), target.getHealth() + target.getAbsorptionAmount()));
+        }
     }
 
     /** Flourish: a kill with a blade makes the foes near you falter. */
@@ -199,11 +204,21 @@ public final class WarriorPerks {
         }
     }
 
-    /** Riposte: blocking a blow with a shield opens a free strike, double damage within two seconds. */
+    /** Only a timely parry opens a stamina-free swing. The stamina meter charges once per swing. */
     private static void onBlock(LivingShieldBlockEvent e) {
-        if (e.getBlocked() && e.getEntity() instanceof Player p && e.getDamageSource().getDirectEntity() instanceof LivingEntity && has(p, RIPOSTE)) {
-            OPENING.put(p, p.level().getGameTime() + RIPOSTE_WINDOW);
-        }
+        if (e.getBlocked() && e.getEntity() instanceof ServerPlayer p
+                && e.getDamageSource().getDirectEntity() instanceof LivingEntity attacker
+                && com.cybersicilian.exile_core.combat.ParryWindow.judge(p, attacker)
+                == com.cybersicilian.exile.rules.combat.ParryWindow.Outcome.PARRY) parried(p);
+    }
+
+    public static void parried(ServerPlayer p) {
+        if (has(p, RIPOSTE)) OPENING.put(p, p.level().getGameTime() + RIPOSTE_WINDOW);
+    }
+
+    private static boolean spendOpening(ServerPlayer p) {
+        Long until = OPENING.remove(p);
+        return until != null && p.level().getGameTime() <= until && has(p, RIPOSTE);
     }
 
     /** Whet (crouch and right-click stone with a blade) and Pole Vault (sprint and right-click the ground with a spear). */
@@ -233,18 +248,25 @@ public final class WarriorPerks {
     }
 
     /** Bleed: a cut foe loses a little health each second for four seconds, and drips. */
+    static boolean bleeding(LivingEntity target) { return BLEEDING.containsKey(target); }
+    static void staunch(LivingEntity target) { BLEEDING.remove(target); }
+
+    static boolean bleedPulse(int left) {
+        return left >= 0 && left < BLEED_TICKS && left % BLEED_EVERY == 0;
+    }
+
     private static void onServerTick(ServerTickEvent.Post e) {
         if (BLEEDING.isEmpty()) return;
         for (Iterator<Map.Entry<LivingEntity, Bleed>> it = BLEEDING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<LivingEntity, Bleed> b = it.next();
             LivingEntity hit = b.getKey();
             int left = b.getValue().left() - 1;
-            if (!hit.isAlive() || left <= 0) {
+            if (!hit.isAlive() || left < 0) {
                 it.remove();
                 continue;
             }
             b.setValue(new Bleed(left, b.getValue().by()));
-            if (left % BLEED_EVERY == 0 && hit.level() instanceof ServerLevel level) {
+            if (bleedPulse(left) && hit.level() instanceof ServerLevel level) {
                 hit.hurt(level.damageSources().generic(), BLEED_DAMAGE);
                 level.sendParticles(new DustParticleOptions(new Vector3f(0.55F, 0.02F, 0.02F), 1.0F),
                         hit.getX(), hit.getY(0.5), hit.getZ(), 6, 0.2, 0.3, 0.2, 0);

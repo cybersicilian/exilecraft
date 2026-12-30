@@ -3,16 +3,44 @@ package com.cybersicilian.exile_core.defense;
 import com.cybersicilian.exile.rules.multiblock.BlockInfo;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
+import com.cybersicilian.exile_core.multiblock.service.BatchFuel;
 import com.google.gson.JsonParser;
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
 /** Offline regression probe. Runs on the core and game classpath without opening a world. */
 public class FortProbe {
     private static void require(boolean ok,Object detail) {
         if (!ok) throw new AssertionError(detail);
+    }
+
+    private static void supply(FortPlan plan) {
+        var rate=plan.fuel();
+        if (rate==null) return;
+        require(rate.prepared()!=null && !rate.prepared().getNamespace().equals("minecraft"),plan.job());
+        var reserve=new BatchFuel.Reserve();
+        require(!reserve.spend(rate,()->null),"empty barrel");
+        require(!reserve.spend(rate,()->ResourceLocation.parse("minecraft:dirt")),"foreign fuel");
+        require(reserve.spend(rate,rate::single) && reserve.left()==0,"single fuel");
+        require(reserve.spend(rate,rate::prepared) && reserve.left()==rate.uses()-1,"first pulse");
+        var saved=new CompoundTag();
+        reserve.save(saved);
+        var restored=new BatchFuel.Reserve();
+        restored.load(saved);
+        for (int n=1;n<rate.uses();n++)
+            require(restored.spend(rate,()->{ throw new AssertionError("charged twice"); }),"saved pulse");
+        require(!restored.spend(rate,()->null) && restored.left()==0,"overspent");
+        restored.load(saved);
+        var legacy=new BatchFuel(rate.single(),null,1);
+        require(!restored.spend(legacy,()->null),"retired fuel carried over");
+        saved.putInt("batch_left",rate.uses());
+        restored.load(saved);
+        require(!restored.spend(rate,()->null),"invalid balance");
+        restored.load(new CompoundTag());
+        require(restored.spend(legacy,legacy::single) && restored.left()==0,"old save");
     }
 
     public static void main(String[] files) throws Exception {
@@ -25,6 +53,7 @@ public class FortProbe {
             var data=JsonParser.parseString(Files.readString(path)).getAsJsonObject();
             var def=MultiblockDefinition.parse(id,data);
             var plan=FortPlan.parse(def);
+            supply(plan);
             require(jobs.add(plan.job()) && motions.add(plan.motion()),id);
             var pattern=def.pattern();
             var ledger=BlockPlan.of(pattern,Optional.empty(),s -> List.of(),s -> true,s -> 0);

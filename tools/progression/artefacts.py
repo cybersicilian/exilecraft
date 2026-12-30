@@ -15,6 +15,7 @@ import argparse
 import collections
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -124,21 +125,21 @@ def doc(src, es):
              "A found Artefact drops from its act's places: each boss kill (or, at Act 0, one shipwreck treasure "
              "chest in four) rolls one of the act's four finds, and one that already exists yields nothing "
              "(agent default).", "",
-             f"Bought ones sell at Rhev's Emporium for {price(src, 0)} copper at Act 0, x{src['price']['growth']} an "
-             "act (agent default).", ""]
+             f"At Rhev’s Emporium, an Act 0 artefact costs {price(src, 0)} garnet beads. Each act multiplies the base "
+             f"price by {src['price']['growth']}. Prices round to the nearest 50 garnet beads.", ""]
     for act in sorted(by):
         lines += [f"## Act {act}", "", "| Archetype | Artefact | Form | Verb | Born | Source |", "|---|---|---|---|---|---|"]
         for e in by[act]:
-            where = e["where"] + (f", {price(src, act)} copper" if e["source"] == "buy" else "")
+            where = e["where"] + (f", {price(src, act)} garnet beads" if e["source"] == "buy" else "")
             if e["source"] == "craft":
-                where += " with " + ", ".join(i.split(":", 1)[1].replace("_", " ") for i in src["fittings"][e["id"]])
+                where += " with " + sources.fitting_text(src, e)
             lines.append(f"| {e['archetype']} | **{e['name']}** (`{e['id']}`) | {e['form'].replace('_', ' ')} | "
                          f"{e['verb']} | {trait(e)} | {e['source']}: {where} |")
         lines.append("")
     return "\n".join(lines)
 
 
-def validate(src, es):
+def validate(src, es, tags=None):
     errs = []
     forms = src["forms"]
     count = collections.Counter((e["act"], e["archetype"]) for e in es)
@@ -157,22 +158,26 @@ def validate(src, es):
             errs.append(f"{e['id']}: id must be lower_snake")
         if len(e["verb"]) > 110:
             errs.append(f"{e['id']}: verb over 110 characters")
-    return errs + validate_born(src, es) + sources.validate(src, es) + items.files(es, born(src))[1]
+    if tags is None:
+        tags = items.item_tags()
+    return errs + validate_born(src, es) + sources.validate(src, es, tags) + items.files(es, born(src), tags)[1]
 
 
 def validate_born(src, es):
     """Every Artefact of Acts 0 to BORN_BY has a born trait; each is its own modifier, registered in Java."""
     errs, traits = [], born(src)
     ids = {e["id"] for e in es}
-    java = ""
+    # The comments for Hush and Undertow also name the older, conflicting material IDs.
+    registered = collections.Counter()
     if os.path.isdir(VERB_JAVA):
         for name in sorted(os.listdir(VERB_JAVA)):
             if name.endswith(".java"):
                 with open(os.path.join(VERB_JAVA, name)) as f:
-                    java += f.read()
+                    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", f.read(), flags=re.DOTALL)
+                registered.update(re.findall(r'\bArtefactVerbs\.(?:marker|verb)\s*\(\s*"([a-z0-9_]+)"', code))
     errs += [f"{e['id']}: no born trait (act {e['act']})" for e in es if e["act"] <= BORN_BY and e["id"] not in traits]
     errs += [f"born: {k} isn't an Artefact" for k in traits if k not in ids]
-    mods = collections.Counter(t[0] for t in traits.values())
+    mods = collections.Counter(t[0] for t in traits.values() if t and isinstance(t[0], str))
     errs += [f"born: modifier {m} used {n} times" for m, n in mods.items() if n > 1]
     for k, t in traits.items():
         if len(t) != 4 or not all(isinstance(x, str) and x for x in t):
@@ -182,17 +187,17 @@ def validate_born(src, es):
             errs.append(f"born: {k}: modifier {t[0]} must be lower_snake")
         if len(t[3]) > TIP:
             errs.append(f"born: {k}: description over {TIP} characters (#1807)")
-        if f'"{t[0]}"' not in java:
-            errs.append(f"born: {k}: modifier {t[0]} isn't registered in artefact/verb")
+        if registered[t[0]] != 1:
+            errs.append(f"born: {k}: expected one registration of {t[0]} in artefact/verb, found {registered[t[0]]}")
     return errs
 
 
-def emitted(src, es):
+def emitted(src, es, tags=None):
     """Every file --emit writes, as {path: text}."""
     files = {os.path.join(spec_dir(src), e["id"] + ".json"): json.dumps(spec(src, e), indent=2) + "\n" for e in es}
     files[DOC] = doc(src, es)
     files.update(sources.files(src, es))
-    made, _ = items.files(es, born(src))
+    made, _ = items.files(es, born(src), tags)
     files.update(made)
     return files
 
@@ -206,6 +211,14 @@ def merged_lang(src, es):
     return lang
 
 
+def matches(path, text):
+    """Shared data that already agrees should survive an emission byte for byte."""
+    if not os.path.isfile(path):
+        return False
+    with open(path) as f:
+        return f.read() == text
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--emit", action="store_true")
@@ -213,15 +226,22 @@ def main():
     args = ap.parse_args()
     src = load()
     es = entries(src)
-    errs = validate(src, es)
-    files = emitted(src, es)
-    if args.emit and not errs:
+    tags = items.item_tags()
+    errs = validate(src, es, tags)
+    if errs:
+        for error in errs:
+            print("  " + error)
+        return 1
+    files = emitted(src, es, tags)
+    if args.emit:
         os.makedirs(spec_dir(src), exist_ok=True)
         keep = {os.path.basename(p) for p in files}
         for old in os.listdir(spec_dir(src)):
             if old.endswith(".json") and old not in keep:
                 os.remove(os.path.join(spec_dir(src), old))
         for path, text in files.items():
+            if matches(path, text):
+                continue
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as f:
                 f.write(text)
@@ -241,7 +261,7 @@ def main():
                 f.write("\n")
     if args.check:
         for path, text in files.items():
-            if not os.path.exists(path) or open(path).read() != text:
+            if not matches(path, text):
                 errs.append(f"{os.path.relpath(path, ROOT)} is stale: run --emit")
         errs += [f"{os.path.relpath(p, ROOT)} is no longer written: run --emit"
                  for p in sources.owned_stray(files) + items.owned_stray(files)]

@@ -1,3 +1,5 @@
+import {seal} from "./desk_art.mjs";
+import {bead,split,money,gems,counterTabs,deskStyle} from "./desk_view.mjs";
 import {marketLocations} from "./map_trade.mjs";
 import {validFinance,financePanel,financeStyle,filingFilters,filingClient} from "./finance.mjs";
 import {validRoutes,routePanel,routeClient,routeStyle} from "./trade_routes.mjs";
@@ -33,34 +35,6 @@ export function validEconomy({economy:e,atlas,sites},{row,list,integer}){
 
 const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
 const title=id=>id.split("_").filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join(" ");
-
-// Original Commons font glyphs, checked byte-for-byte by test_world.py.
-const gems={
-  diamond:"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGOcfu08AyWAiSLdDAwMLLgkuqpq/iPzy9paGIkyoAuqceviJXCxg48fwMXRDWJEDgOQIpBGGQ4ehocfPzMwszPCDUBSg2IIC7oLYJpjWqpRxD89eATSiOEFRpgLYLZH1lYxiCgoMigoKzKYKKuA5c7cvcNwZu8+uCHIrmDBFjAwzfayCnCxB3fvgw0gGIgwxTAAsh3Ef/MAIYbTgIOPH6DYAjMIpBmb7VhjoQzqR2wA3f8YLoABWGiDnA8DsADF6wIGpISEHmUwV+FNSNgMQnIV1qSM0wBiAcW5EQAjU38VqmLBwQAAAABJRU5ErkJggg==",
-  sapphire:"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8ElEQVR4nGMsmHKNgRLARJFuBgYGFlwSy6d2/EfmR2ZXMBJlwHKoxjkLJsLF9p5+DhdHN4gJXTNI4+1LcxkUlFEcANIIxuguY0F3gb0RD8PDj58Z/AKmoIh/e3sHbABOLyyH2q7v2M7AI67IoGJsy6CtKg6Wu3r7JcOds2A1cFfAvMKCLWAkZGTAmp1NJeFiL54ogl2B0wXI4MWTJ3A2yHYQ/8vL+wzYAAsyBxTaMFteIBkE0ozNdhBgRE6JUL+B/YoNwOSQo5IFl0KY82EAFqB4XcCAlJDQowzmKvSEhGEAukFIrsKalHEaQCygODcCANI8eGFmU2bIAAAAAElFTkSuQmCC",
-  topaz:"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8ElEQVR4nGN8szeNgRLARJFuBgYGFlwSrQ3L/yPzqxsiGYkyoBWqsX3JXLjYlzt74OLoBjEihwFIEUjjL6lAhocfPzOoft0DNwBJDYohLOgugGk+lqfOcAxJ/MbjHyCNuL3QCrV9YbwUg4oCL4OjoxKDkJI+WO7dvYsMDPvvwWwHq4W5ggVbwMgqioI186i4wMVU7r8GuwKnC5DB4/uvGRgYLsJtB/HvPPjMgA2wIHNAgYVsy+P7kMADacZmO9ZYqIb4EatimBzeWAABWGiDAw8KYAGK1wUMSAkJPcpgrsKbkLAZBAO4kjJOA4gFFOdGAB9Mf6qVTKgaAAAAAElFTkSuQmCC",
-  garnet:"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA80lEQVR4nGM8EpXBQAlgokg3AwMDCy6J5q2b/yPza719GYkyoBmqcV5nK1zs/qETcHF0g5jQNYM0rn7zgOFdiB+KwbXevmCM7jIWdBfwJkczPPz4mWGSjiWK+KPvX8AG4PRCM9T2YlkdBnluPgY7OXkGRRUliBfu3GM49OghSA3cFTCvsGALGHlhQbBmRTsLuNjDt+/BrsDpAmQAUszAcA9uO4j/8OsnBmyABZkDCm1kWx6+PQuhv37CajsIMCKnRKjfwH7FBmByyFHJgkshzPkwAAtQvC5gQEpI6FEGcxV6QsIwAN0gJFdhTco4DSAWUJwbAZ7BeGxyPCdjAAAAAElFTkSuQmCC",
-};
-export const beadPaths=Object.keys(gems).map(g=>"/economy/"+g+".png");
-export function beadImage(path){
-  return Uint8Array.from(atob(gems[path.slice(9,-4)]),c=>c.charCodeAt(0));
-}
-function bead(gem){
-  return `<img class="bead" src="/economy/${gem}.png" alt=" ${gem}" title="${gem}" width="16" height="16">`;
-}
-// Coins.split / BeadText.format. Sort on the original total, largest denomination first for display.
-function split(total){
-  const parts=[];
-  for(let index=3;index>=0&&total>0;index--){
-    const count=index===0?total:total%100;
-    if(count)parts.unshift([index,count]);
-    total=Math.floor(total/100);
-  }
-  return parts;
-}
-function money(total){
-  return split(total).map(([i,count])=>`<span>${fmt(count)}${bead(Object.keys(gems)[i])}</span>`).join(" ");
-}
 
 // Same thresholds as MarketBoard.mark and ShortWord.BELOW.
 function supply(stock,target){
@@ -99,7 +73,7 @@ function listing({index,x,z,layer,layerId,good,market,stock,target,prices,price,
   const movement=change===null?"No previous price":change===0?"Unchanged":(change>0?"Up ":"Down ")+fmt(Math.abs(change))+" garnet beads";
   const fill=target?Math.min(100,stock/target*70):0;
   return `<tr data-index="${index}" data-x="${x}" data-z="${z}" data-layer="${layer}" data-layer-id="${layerId}" data-good="${good}" data-market="${market}" data-price="${price}" data-stock="${stock}" data-state="${state}">
-    <td><button class="good" title="Compare ${title(good)} across markets">${title(good)}</button><small>${market}</small></td>
+    <td><button class="good" title="Compare ${title(good)} across markets">${seal(good)}${title(good)}</button><small>${market}</small></td>
     <td class="price" title="${fmt(price)} garnet beads">${money(price)}<small title="${movement}" aria-label="${movement}">${delta}</small></td>
     <td><span class="signal">${state==="Short"?"▽":state==="Surplus"?"△":"◇"} ${state}</span>
       <small>${fmt(stock)} / ${fmt(target)}</small>
@@ -122,16 +96,17 @@ function board(s){
   const heading=(key,name)=>`<th scope="col" ${key==="good"?'aria-sort="ascending"':""}><button data-sort="${key}">${name}</button></th>`;
   return banner+`<section class="chart" aria-labelledby="ledger">
     <div class="heading"><h2 id="ledger"><button id="prices" aria-pressed="true">${icon("Chronicle")}Market Prices</button>
-      <button id="connections" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></svg>Trade Routes</button><button id="capital" aria-pressed="false">Finance</button></h2>
-      <span class="key">100${bead("garnet")} = 1${bead("topaz")} · 100${bead("topaz")} = 1${bead("sapphire")} · 100${bead("sapphire")} = 1${bead("diamond")}</span><span id="count" role="status">${fmt(rows.length)} listings</span></div>
+      <button id="connections" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></svg>Trade Routes</button><button id="capital" aria-pressed="false">${seal("PORTFOLIO")}Finance</button></h2>
+      <span id="count" role="status">${fmt(rows.length)} listings</span></div>
     <p class="caption" id="hint">Prices per unit. Arrows show the change since yesterday. Shop prices can vary.</p>
+    ${counterTabs()}
     <form id="filters">
       <label class="search">${icon("Search")}<input name="q" type="search" placeholder="Find a good or market" aria-label="Search goods and markets"></label>
       <select name="market" aria-label="Market"><option value="">All Markets</option>${[...markets.keys()].sort().map(m=>`<option data-previous="${markets.get(m)}">${m}</option>`).join("")}</select>
       <select name="good" aria-label="Good"><option value="">All Goods</option>${goods.map(g=>`<option value="${g}">${title(g)}</option>`).join("")}</select>
       <select name="state" aria-label="Supply"><option value="">All Supply</option><option value="Short">▽ Short</option><option value="Even">◇ Even</option><option value="Surplus">△ Surplus</option></select>
       <select hidden name="travel" aria-label="Route status"><option value="">All Routes</option><option value="open">In Range</option><option value="closed">Out of Range</option></select>
-      ${filingFilters()}
+      ${filingFilters(e.finance)}
       <button type="reset">Clear</button>
     </form>
     <div id="range" hidden role="status"></div>
@@ -153,7 +128,7 @@ function board(s){
 
 export function economy(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Economy Explorer · Exilecraft</title>${faviconLinks()}<style>${style}${css}${routeStyle}${financeStyle}</style>
+  <title>Economy Explorer · Exilecraft</title>${faviconLinks()}<style>${style}${css}${routeStyle}${financeStyle}${deskStyle}</style>
   <body>${navigation("economy")}<main><a href="/economy/observatory">⌁ Economic Observatory</a>${board(s)}
   <footer><a href="/world#atlas">↖ World Map</a><span id="notice" role="status"></span><a href="/economy" id="refresh">Refresh ↻</a></footer>
   </main><script defer src="/economy/explorer.js"></script></body></html>`;
@@ -194,7 +169,10 @@ export const explorer=`(function(){
     desc=params.get("dir")==="desc";
     function amount(el,value){
       const beads=q("dialog template").content.querySelectorAll("img");
-      for(const [index,count] of split(Number(value))){
+      const parts=split(Math.abs(Number(value)));
+      if(!parts.length)parts.push([3,0]);
+      if(Number(value)<0)el.append("−");
+      for(const [index,count] of parts){
         const part=document.createElement("span");
         part.append(count.toLocaleString("en-US"),beads[index].cloneNode());
         el.append(part," ");
@@ -211,21 +189,32 @@ export const explorer=`(function(){
     q("#prices").onclick=()=>{finance=routes=false;filter()};
     q("#connections").onclick=()=>{finance=false;routes=true;filter()};
     q("#capital").onclick=()=>{finance=true;routes=false;filter()};
+    const tabs=q("#counterTabs");
+    tabs.onclick=event=>{
+      const choice=event.target.closest("button[data-counter]");
+      if(!choice)return;
+      form.elements.book.value=choice.dataset.counter;
+      filter();
+      q("#filings").scrollTop=0;
+    };
     function filter(){
       q("#prices").setAttribute("aria-pressed",String(!routes&&!finance));
       q("#connections").setAttribute("aria-pressed",String(routes));
       q("#quotes").hidden=q("#supply").hidden=form.elements.state.hidden=routes||finance;
       q("#capital").setAttribute("aria-pressed",String(finance));
-      q("#filings").hidden=!finance;
+      q("#filings").hidden=tabs.hidden=!finance;
+      for(const tab of tabs.querySelectorAll("button"))
+        tab.setAttribute("aria-pressed",String(tab.dataset.counter===form.elements.book.value));
       form.elements.good.hidden=finance;
       form.elements.book.hidden=!finance;
-      form.elements.q.placeholder=finance?"Find an issuer, market or deed":"Find a good or market";
+      form.elements.expiry.hidden=form.elements.deal.hidden=!finance||form.elements.book.value!=="Options";
+      form.elements.q.placeholder=finance?"Issuer, market or deed":"Find a good or market";
       form.elements.q.setAttribute("aria-label",form.elements.q.placeholder);
       q("#routes").hidden=form.elements.travel.hidden=!routes;
       q("#hint").textContent=routes?"Select a market on the diagram or expand a route to compare goods. The largest price gap appears first on each link.":"Prices per unit. Arrows show the change since yesterday. Shop prices can vary.";
       if(finance){
         q("#range").hidden=true;
-        q("#hint").textContent="Select a charter for ownership, contracts and trade history. Earnings include losses. Offered terms can expire unfilled.";
+        q("#hint").textContent="";
       }else trade.range();
       const url=new URL(location.href);
       url.search="";
@@ -237,10 +226,10 @@ export const explorer=`(function(){
       if(routes){trade.draw();return}
       const term=form.elements.q.value.toLowerCase().trim();
       let count=0;
-      if(finance){filterFilings(form,term);return}
+      if(finance){filterFilings(form,term,amount);return}
       for(const row of rows){
         row.hidden=!(row.dataset.good.replaceAll("_"," ")+" "+row.dataset.market).toLowerCase().includes(term)||
-          fields.some(f=>f.name!=="q"&&f.name!=="travel"&&f.name!=="book"&&f.value&&row.dataset[f.name]!==f.value);
+          fields.some(f=>["good","market","state"].includes(f.name)&&f.value&&row.dataset[f.name]!==f.value);
         if(!row.hidden)count++;
       }
       q("#count").textContent=count.toLocaleString("en-US")+(count===1?" listing":" listings");
@@ -312,6 +301,7 @@ export const explorer=`(function(){
       if(offset&&q(pane))q(pane).scrollTop=offset;
       if(focus.dataset.sort)q('[data-sort="'+focus.dataset.sort+'"]')?.focus({preventScroll:true});
       else if(["refresh","prices","connections","capital"].includes(focus.id))q("#"+focus.id)?.focus({preventScroll:true});
+      else if(focus.hasAttribute("data-counter"))q('[data-counter="'+focus.dataset.counter+'"]')?.focus({preventScroll:true});
       else if(focus.closest(".scroll"))q(pane)?.focus({preventScroll:true});
     }catch{q("#notice").textContent="Refresh failed. Showing the last report."}
     finally{busy=false}
@@ -323,11 +313,11 @@ export const explorer=`(function(){
 
 const css=`
 main,nav{max-width:1120px}
+#hint:empty{display:none}
 #ledger button{gap:7px;padding:4px 6px;font-size:17px;min-height:41px}
 #ledger [aria-pressed=true]{color:var(--fg);box-shadow:inset 0 -2px var(--gold)}
 #ledger svg{width:18px}
 .heading{flex-wrap:wrap}
-@media(max-width:840px){.key{order:3;width:100%;margin:4px 0}}
 @media(max-width:560px){
  #ledger{gap:5px}
  #ledger button{font-size:14px;padding-inline:2px;gap:4px}
@@ -358,9 +348,8 @@ td button{color:var(--sky);text-align:left;padding:0;min-height:28px;overflow-wr
 td button:hover{text-decoration:underline}
 td small{font-size:13px}
 .bead{image-rendering:pixelated;vertical-align:middle}
-.key{font-weight:500;font-size:13px;word-spacing:2px;color:var(--dim);margin-right:12px}
 .price span{display:inline-block;white-space:nowrap}
-.price .bead,.key .bead{margin-left:2px;vertical-align:-2px}
+.price .bead{margin-left:2px;vertical-align:-2px}
 .price small .bead{width:13px;height:13px}
 .price{color:var(--gold);font-weight:650;font-size:17px}
 .signal{font-size:13px}
@@ -394,14 +383,13 @@ dd img{vertical-align:middle}
  .heading{padding:12px 10px 0}
  .caption{padding-inline:10px}
  .heading{flex-wrap:wrap}
- .key{order:3;width:100%;margin:4px 0;font-size:12px;word-spacing:0}
  table{table-layout:fixed}
  th:last-child,td:last-child{display:none}
  td:first-child .trend{width:86px;min-height:30px;margin:0}
  th:nth-child(2){width:26%}
  th:nth-child(3),td:nth-child(3){padding-left:5px}
  .price{overflow-wrap:normal}
- .price span{white-space:normal;overflow-wrap:anywhere}
+ .price>.beadSum{white-space:normal;overflow-wrap:anywhere}
  .price .bead{width:14px;height:14px}
  th:first-child{width:40%}
  th button,td small{font-size:12px}

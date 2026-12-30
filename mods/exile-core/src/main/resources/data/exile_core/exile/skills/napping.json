@@ -46,15 +46,15 @@
           "text": "doze sitting up against a wall",
           "level": 5,
           "needs": "a wall",
-          "how": "Alt + Use · Rest against the wall."
+          "how": "Alt + Use · Sit against the wall for ten seconds to rest. Dismount to wake early."
         },
         {
           "id": "hammock",
           "name": "Hammock",
           "text": "sling a hammock between two trees to sleep in",
           "level": 10,
-          "needs": "two strings",
-          "how": "Alt + Use · Rest between trees."
+          "needs": "two strings and two trees",
+          "how": "Alt + Use · Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down."
         },
         {
           "id": "catnap",
@@ -62,7 +62,7 @@
           "text": "a daytime lie-down in any bed heals limbs",
           "level": 15,
           "needs": "a bed",
-          "how": "Lie down in any bed in the daytime to heal limbs."
+          "how": "Lie in a bed for three seconds during the day to heal your limbs. Rest five minutes before another Catnap."
         },
         {
           "id": "sleep_talk",
@@ -70,7 +70,7 @@
           "text": "wake knowing what a townsfolk under the same roof dreamed: a want or a rumour",
           "level": 25,
           "needs": "a bed under the same roof as townsfolk",
-          "how": "Sleep and wake knowing what a townsperson under the same roof dreamed."
+          "how": "Wake in the same room as a resident to learn what they want or a piece of local news."
         },
         {
           "id": "well_rested",
@@ -94,7 +94,7 @@
           "text": "once a night, look out from your bed as a ghost and see 32 blocks around it",
           "level": 90,
           "needs": "a bed",
-          "how": "Once a night, lie in bed and look out as a ghost 32 blocks around it."
+          "how": "Once a night, hold Alt while in bed and move the pointer to look around. Move it up to see farther, up to 32 blocks."
         }
       ]
     }

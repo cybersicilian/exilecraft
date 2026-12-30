@@ -18,6 +18,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+import com.cybersicilian.exile_core.skills.TradePerks;
 
 /**
  * The counter strip of the shop window: a header ("Counter", the credit its goods are worth, Give, Sell and Return) over
@@ -70,6 +71,16 @@ final class CounterView {
             if (menu.slots.get(slot).hasItem()) c += q.copperAt(slot);
         }
         return c;
+    }
+
+    long barterBudget(long price) {
+        long credit = credit();
+        if (credit == 0 || !com.cybersicilian.exile_core.skills.FightSync.clientHas(TradePerks.BARTER)) return credit;
+        for (int i = 0; i < ShopCounter.SIZE; i++) {
+            if (com.cybersicilian.exile_core.purse.Purse.value(menu.getSlot(ShopCounter.FIRST + i).getItem()) > 0) return credit;
+        }
+        long offered = TradePerks.inKind(credit);
+        return price == 0 ? offered : credit + TradePerks.cover(price, credit, offered);
     }
 
     /** A quoted slot's background: gold for a market good, green for goods sold here, red for stolen goods and junk. */

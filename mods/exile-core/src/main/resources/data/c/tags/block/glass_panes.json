@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exile_core:silvered_pane",
     "exile_core:sapphire_glass_pane"
   ]
 }

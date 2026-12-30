@@ -1,0 +1,7 @@
+{
+  "values": [
+    "minecraft:map",
+    "minecraft:filled_map",
+    { "id": "exile_wilderness:atlas", "required": false }
+  ]
+}

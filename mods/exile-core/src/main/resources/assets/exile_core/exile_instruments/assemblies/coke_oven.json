@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "input", "creosote", "output", "yard", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "hosts": ["block/immersiveengineering:coke_oven"],
+  "signatures": [],
+  "material": "iron",
+  "face": "combined",
+  "clock": "reading",
+  "period": 2000,
+  "speed": 2,
+  "firebox": true,
+  "layers": [
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "tray", "box": [18, 78, 124, 30]},
+    {"art": "gate", "box": [15, 9, 24, 67], "motion": "lift", "y": 14},
+    {"art": "vial", "box": [120, 23, 26, 68]}
+  ]
+}

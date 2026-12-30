@@ -16,6 +16,7 @@ import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.PaceTable;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.cybersicilian.exile_core.skills.RestPerks;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -28,7 +29,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -94,7 +94,7 @@ public final class FoodEvents {
                 .filter(id -> !Characters.account(player.server, id).equals(player.getUUID()))
                 .map(id -> Characters.awake(player.server, id)).orElse(null);
         // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
-        Tastes.Taste taste = CookingPerks.seasoned(eaten)
+        Tastes.Taste taste = CookingPerks.suits(eaten, player)
                 ? Tastes.Taste.RELISH
                 : Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
         var meal = com.cybersicilian.exile_core.skills.FeatMeals.share(player, food.calories(),
@@ -122,7 +122,7 @@ public final class FoodEvents {
             }
         }
 
-        FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
+        FoodTable.Entry row = FoodTable.INSTANCE.entry(Portions.original(eaten).getItem());
         SignatureDish signature = eaten.get(ExileFood.SIGNATURE.get());
         List<Cuisine.TableEffect> effects = new ArrayList<>(2);
         if (signature != null) {   // the cook's own choice replaces the row's (Signature Dish, Master Chef: #1822)
@@ -139,7 +139,7 @@ public final class FoodEvents {
             // eaten in a dining room the effect lasts half as long again (house/RoomUses, 2026-12-09)
             state.addTableEffect(com.cybersicilian.exile_core.house.RoomUses.dine(player, scaled, now));
         }
-        CookingPerks.shareFeast(player, applied, now);
+        com.cybersicilian.exile_core.skills.SharedTable.eat(player,food,applied,now);
         com.cybersicilian.exile_core.alchemy.AlchemyPerks.onEatInfused(player, eaten);
         if (!applied.isEmpty() && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page
@@ -158,8 +158,7 @@ public final class FoodEvents {
 
     /** Baseline only. Work spends its own costs on top of this. */
     public static double burnPerSecond(ServerPlayer player, boolean exerting) {
-        return PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0))
-                * com.cybersicilian.exile_core.skills.Overachiever.appetite(player);
+        return PaceTable.current().burn(REST_PER_SECOND * (exerting && !RestPerks.onWater(player) ? EXERTION : 1.0));
     }
 
     @SubscribeEvent
@@ -189,7 +188,7 @@ public final class FoodEvents {
         }
 
         setModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SLOW_ID,
-                -Cuisine.slowdown(data.calories().fraction(), ExileFood.CFG), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                RestPerks.steady(player) ? 0 : -Cuisine.slowdown(data.calories().fraction(), ExileFood.CFG), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         setModifier(player.getAttribute(Attributes.MAX_HEALTH), HEARTS_ID,
                 state.varietyHearts() * 2.0, AttributeModifier.Operation.ADD_VALUE);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
@@ -354,6 +353,7 @@ public final class FoodEvents {
             ItemStack s = grid.getItem(i);
             if (!s.isEmpty()) in.add(s.copyWithCount(1));
         }
+        com.cybersicilian.exile_core.food.DishIngredients.record(out,in);
         Cooking.dishCooked(player, out, player.level(), null, Cooking.withFlavor(Cooking.rollGrade(player), in),
                 Cooking.baseLevel(player));
     }

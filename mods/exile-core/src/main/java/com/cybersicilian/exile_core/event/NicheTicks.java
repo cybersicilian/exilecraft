@@ -59,6 +59,9 @@ public final class NicheTicks {
 
     /** One player's running totals between payouts. */
     static final class Tally {
+        final UUID character;
+        Tally(UUID character) { this.character = character; }
+
         Vec3 pos;
         ResourceKey<Level> dim;
         float yRot, xRot;
@@ -88,7 +91,9 @@ public final class NicheTicks {
 
     /** One second of a player's life. Public so GameTests can step it. */
     public static void second(ServerPlayer p) {
-        Tally t = TALLIES.computeIfAbsent(p.getUUID(), k -> new Tally());
+        UUID character = com.cybersicilian.exile_core.character.Characters.id(p);
+        Tally t = TALLIES.compute(p.getUUID(),(k,last) ->
+                last != null && last.character.equals(character) ? last : new Tally(character));
         Vec3 now = p.position();
         boolean fresh = t.pos == null || t.dim != p.level().dimension();
         double moved = fresh ? 0 : now.distanceTo(t.pos);
@@ -104,11 +109,12 @@ public final class NicheTicks {
         if (vehicle != null) {
             Entity driver = vehicle.getControllingPassenger();
             boolean machine = !(vehicle instanceof Boat || vehicle instanceof LivingEntity);
-            if (driver == p || machine && driver == null) {
+            if (driver == p || machine && driver == null)
                 t.add(p, vehicle instanceof Boat ? HELM : vehicle instanceof LivingEntity ? RIDE : DRIVE, moved, METRES);
-            } else {
-                t.add(p, HITCHHIKE, moved, METRES);
-            }
+            // An unpiloted minecart or rail carriage still trains machinery as well as passenger travel.
+            if (driver != p && (!machine || driver != null
+                    || com.cybersicilian.exile_core.skills.Hitchhiking.publicTransport(vehicle)))
+                t.add(p,HITCHHIKE,moved,METRES);
         } else if (p.isFallFlying()) {
             t.add(p, GLIDE, moved, METRES);
         } else if (p.isSwimming() || p.isUnderWater()) {

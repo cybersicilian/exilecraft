@@ -43,18 +43,18 @@
         {
           "id": "tie_it_off",
           "name": "Tie It Off",
-          "text": "tie cord above a bite and the poison waits until you untie it",
+          "text": "pause poison at the cost of a weakened arm",
           "level": 5,
-          "needs": "cord",
-          "how": "Use cord on yourself while poisoned; use it again to untie."
+          "needs": "one cord and active poison",
+          "how": "Alt + Use · Tie with cord to pause poison. Untie with empty hands to recover the cord and resume the poison. You cannot bind a weakened arm."
         },
         {
           "id": "know_the_bite",
           "name": "Know the Bite",
-          "text": "look at a bite and tell which creature gave it",
+          "text": "identify a recent venomous attacker and reveal it nearby",
           "level": 10,
-          "needs": "a recent wound",
-          "how": "Alt + Use · Inspect yourself or a party member."
+          "needs": "a recent bite on you or a party member",
+          "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks."
         },
         {
           "id": "strong_stomach",
@@ -77,8 +77,8 @@
           "name": "Milking",
           "text": "a venomous beast you kill gives its venom",
           "level": 40,
-          "needs": "a bottle",
-          "how": "Kill a venomous beast to get its venom."
+          "needs": "a venomous creature",
+          "how": "Defeat a venomous creature such as a spider or pufferfish and collect its poison vial."
         },
         {
           "id": "suck_it_out",

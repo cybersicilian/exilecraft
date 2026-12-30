@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile.rules.economy.Appetites;
 import com.cybersicilian.exile_commons.economy.trade.ShopRoster;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.ChainReadout;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.RoomVerbs;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -125,6 +126,24 @@ class ManufacturingTest {
         assertTrue(missing.isEmpty(), missing.toString());
     }
 
+    @Test void aPartlyUsedPieceLeavesRoomForAWholeInputDelivery() {
+        for (var batch : goods.workshops().batches()) {
+            batch.perUnit().forEach((id, amount) -> {
+                Commodity input = goods.require(id);
+                if (!input.localOrder()) return;
+                var market = new Market(100_000);
+                market.setStock(id, 0.25);
+                int pieces = (int) Math.ceil(amount * batch.units() - 1e-9);
+                var delivery = market.sellToTown(input, pieces, 0, 1, true);
+                assertEquals(pieces, delivery.units(), batch.product() + " needs " + id);
+                assertEquals(pieces + 0.25, market.stock(id), 1e-6);
+                assertTrue(delivery.coins() > 0);
+                assertEquals(100_000 - delivery.coins(), market.treasury());
+                assertTrue(market.stock(id) <= input.orderSize());
+            });
+        }
+    }
+
     @Test void everyTradeCanFillEachOrderWithPaidInputsAndSellFromRealStock() {
         for (var b : goods.workshops().batches()) {
             Commodity c = goods.require(b.product());
@@ -233,6 +252,21 @@ class ManufacturingTest {
         }
     }
 
+    @Test void heldOffersAndSplitPaymentsCannotMultiplyAWorkshopShelf() throws IOException {
+        var optional = resource("exile/economy/workshops_fittings");
+        optional.getAsJsonObject("commodities").entrySet().forEach(e ->
+                goods.add(EconomyRows.commodity(e.getKey(), e.getValue().getAsJsonObject())));
+        int stale = 0;
+        int partial = 0;
+        for (var commodity : goods.all()) {
+            var sequence = new MarketSequence(commodity);
+            sequence.check();
+            stale += sequence.staleOffers();
+            partial += sequence.partFilled();
+        }
+        assertTrue(stale > 0 && partial > 0, "Expected held quotes and limited stock to matter");
+    }
+
     @Test void equippedAndBasicLinesSpendTheSameMetalForDifferentYields() {
         for (boolean mill : List.of(false, true)) {
             var s = town(Tier.VILLAGE, "smith");
@@ -281,7 +315,11 @@ class ManufacturingTest {
         var bought = new HashSet<String>();
         var refilled = new TreeSet<String>();
         for (int day = 1; day <= 84; day++) {
+            var forecast = ChainReadout.of(s, goods, jobs);
             var made = s.step(goods, jobs, UUID::randomUUID).produced();
+            for (var line : forecast) {
+                assertEquals(line.made(), made.getOrDefault(line.good(), 0.0), 1e-6, day + " " + line.good());
+            }
             for (String good : List.of("boards", "pegs", "cordage", "frames", "hinges", "iron_sheet", "panes")) {
                 if (made.getOrDefault(good, 0.0) > 0) {
                     seen.add(good);

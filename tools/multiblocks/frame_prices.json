@@ -1,5 +1,5 @@
 {
-  "2":  {"rating": 10, "pattern": ["ABA", " C "], "tune": "minecraft:copper_ingot"},
+  "2":  {"rating": 10, "pattern": ["ABA", " C "], "tune": "create:copper_sheet"},
   "3":  {"rating": 15, "pattern": [" A ", "BCB", " A "], "tune": "alloyed:bronze_ingot"},
   "4":  {"rating": 22, "pattern": [" A ", "BCB", "AAA"], "tune": "exile_core:bronze_wire"},
   "5":  {"rating": 30, "pattern": ["ABA", " C ", "ABA"], "tune": "alloyed:steel_ingot"},

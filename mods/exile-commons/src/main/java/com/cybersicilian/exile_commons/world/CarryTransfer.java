@@ -305,6 +305,8 @@ final class CarryTransfer {
             List<String> earned = terms.onDone();
             book.done(me, new Errand(a.withDone(a.amount()), p.from(), p.to(), pay, regard, p.penalty(),
                     0, 0, null, earned, p.onFailed()));
+            TownHaggle.memory(receiver, me, town.settlement.day).helped = true;
+            town.settlement.person(p.from()).ifPresent(giver -> TownHaggle.memory(giver, me, town.settlement.day).helped = true);
             receiver.purse -= pay;
             receiver.relationships.put(me, Regard.move(receiver.relationship(me), regard, 0, 0));
             Purse.add(player, pay);

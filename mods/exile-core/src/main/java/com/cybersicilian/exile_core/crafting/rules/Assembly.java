@@ -22,6 +22,12 @@ final class Assembly {
     static boolean fit(Batch b, Predicate<String> present) {
         if (b.stone) return false;
         String out = b.out;
+        // The retired hemp is not an insulator. Hand wrap each coil and bind the batch,
+        // or share a roll of canvas across each pair on a powered winding line.
+        if (b.shaped && b.quantities(5, 4) && b.count == 4 && b.material(0).equals("#c:fabric_hemp")
+                && out.startsWith("immersiveengineering:wirecoil_") && out.equals(b.material(1) + "_ins")
+                && present.test("farmersdelight:canvas"))
+            return b.with("farmersdelight:canvas").pair("X1X/1X1/X1X", "1X1/1X1");
         // Quark and Woodworks both install ladders and shelves for some of the same woods.
         // Turn the Quark assembly on both grids. Keep every rung and book.
         if (out.startsWith("everycomp:q/") && b.shaped && b.material(1).endsWith("_planks")
@@ -62,8 +68,7 @@ final class Assembly {
                     "minecraft:copper_ingot");
             b.machine = DecorativeJoinery.fasten(b.source, 1, "minecraft:lever");
             if (b.hand == null || b.machine == null) return false;
-            b.machine.addProperty("type", "create:mechanical_crafting");
-            b.machine.addProperty("accept_mirrored", false);
+            mechanical(b.machine);
             return true;
         }
         // Powered shears align the slats. By hand, string them between paired rails.

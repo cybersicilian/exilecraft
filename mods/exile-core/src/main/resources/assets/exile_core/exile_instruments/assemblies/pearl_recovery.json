@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:pearl_recovery"],
+  "signatures": ["paddle"],
+  "material": "brass",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 1,
+  "linkage": "rod",
+  "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "plunger", "material": "iron", "return_ms": 295}, "*"],
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "sediment", "box": [28, 89, 104, 10], "when": "output"},
+    {"art": "wheel", "box": [47, 11, 65, 65], "motion": "turn", "angle": 360, "pin": [0.78, 0.55]},
+    {"art": "fleck", "box": [57, 60, 55, 32], "motion": "fall"},
+    {"art": "gem", "box": [71, 60, 17, 25], "motion": "slide", "x": 0, "y": 8}
+  ]
+}

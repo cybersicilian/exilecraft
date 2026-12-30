@@ -56,7 +56,7 @@
           "text": "clap, and each of your constructs answers: for a moment you see where every one stands, through walls",
           "level": 5,
           "needs": "both hands empty",
-          "how": "Alt + Use · Clap to locate your nearby constructs."
+          "how": "Alt + Use · Clap to locate your constructs."
         },
         {
           "id": "heel",
@@ -95,8 +95,8 @@
           "name": "Swap",
           "text": "trade places with one of your constructs",
           "level": 65,
-          "needs": "a construct",
-          "how": "Trade places with one of your constructs."
+          "needs": "an empty hand and your construct",
+          "how": "Crouch and use an empty hand on your construct. Both of you need room at the other end."
         },
         {
           "id": "orchestra",
@@ -147,10 +147,10 @@
         {
           "id": "spotter",
           "name": "Spotter",
-          "text": "foes your constructs see glow through walls",
+          "text": "nearby constructs show you the hostiles they can see, even through walls",
           "level": 40,
           "needs": "your constructs",
-          "how": "Works by itself: foes your constructs can see glow through walls."
+          "how": "Send a scout round a corner. Stay within 32 blocks to see the foes it spots within 16."
         },
         {
           "id": "salvage",
@@ -195,8 +195,8 @@
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
           "level": 15,
-          "needs": "empty hand on a spell sentry",
-          "how": "Alt + Use · Pack up the sentry with its spell deck."
+          "needs": "empty hand on a turret or spell sentry",
+          "how": "Alt + Use · Pack up the sentry with its settings or deck."
         },
         {
           "id": "tripline",
@@ -225,7 +225,7 @@
         {
           "id": "standing_guard",
           "name": "Standing Guard",
-          "text": "your sentries stay out when you leave and hold the spot until you return",
+          "text": "a sentry keeps watch without you as long as its post stays loaded",
           "level": 90,
           "needs": "a spell sentry with a deck",
           "how": "Leave the post and your sentry watches for enemies while the area stays loaded."

@@ -158,6 +158,14 @@ public final class FishingRules {
         return t >= NIGHT_LINE_FROM && t < NIGHT_LINE_UNTIL;
     }
 
+    /** One turn per set line. A jump past dawn (sleep or unloaded chunk) can settle the latest night only. */
+    public static long dueNight(long now, long setAt, long last) {
+        long night = Math.floorDiv(now - NIGHT_LINE_FROM, 24000L);
+        long dawn = night * 24000L + NIGHT_LINE_FROM;
+        if (night < 0 || last >= night || now - dawn >= 8000L) return -1;
+        return setAt <= dawn || nightLineHour(now) && setAt <= now ? night : -1;
+    }
+
     /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
     public static Water forMedium(String path) {
         return switch (path) {

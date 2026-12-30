@@ -93,6 +93,11 @@ public final class SkillActsWaveTwoGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void ridingTheSameCartTrainsHitchhiking(GameTestHelper helper) {
+        gains(helper,"sk_passenger",Skill.require("hitchhiking"),1,p -> drive(helper,p));
+    }
+
+    @GameTest(template = "empty")
     public static void drivingAMachineTrainsEngineering(GameTestHelper helper) {
         gains(helper, "sk_engineer", Skill.ENGINEERING, 1, p -> drive(helper, p));
     }

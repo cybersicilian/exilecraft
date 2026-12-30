@@ -9,7 +9,7 @@
       "item": "minecraft:stone"
     },
     {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     }
   ],
   "result": {

@@ -29,6 +29,11 @@ final class DelveReadings {
 
     int lines(UUID who) { return seen.getOrDefault(who, 0) & PERSONAL; }
 
+    /** Shared lore cannot testify on another officer's behalf. */
+    boolean canTestify(UUID who) {
+        return (lines(who) & SHARED) == SHARED;
+    }
+
     /** Only the public room accounts are shared; kinship and other personal readings stay private. */
     int sharedLines() {
         int shared = 0;

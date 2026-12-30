@@ -1,13 +1,11 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.ToDoubleFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +25,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Strafe</b>: what you shoot or throw while gliding flies true ({@code combat/RangedAim} asks).</li>
  *   <li><b>Dive Bomb</b>: in a dive steeper than 45 degrees, an item you drop lands on the block you look at, up to
  *       96 blocks away.</li>
- *   <li><b>Slipstream</b>: gliding within 6 blocks behind a party member, your wings take no wear.</li>
+ *   <li><b>Slipstream</b>: gliding within 6 blocks behind a party member, no flight wear or stamina cost.</li>
  * </ul>
  */
 public final class GlidePerks {
@@ -35,13 +33,18 @@ public final class GlidePerks {
             SLIPSTREAM = "gliding.slipstream";
     static final int ROLL = 20, ROLL_EVERY = 60;
     static final double DIVE_PITCH = 45, DIVE_REACH = 96, SLIP_REACH = 6;
-    /** Slipstream: the wear each glider's chest piece had last tick. */
-    private static final Map<UUID, Integer> WEAR = new ConcurrentHashMap<>();
+    private static java.util.function.Predicate<ServerPlayer> canopy = p -> false;
 
-    /** Barrel Roll: game time each roll lasts until; whether the glider was crouched last tick. */
-    private static final Map<UUID, Long> ROLLING = new ConcurrentHashMap<>();
-    private static final Map<UUID, Boolean> CROUCHED = new ConcurrentHashMap<>();
+    public static void gliders(java.util.function.Predicate<ServerPlayer> provider) { canopy = provider; }
+    public static boolean gliding(ServerPlayer p) { return p.isFallFlying() || canopy.test(p); }
 
+    // The optional canopy provider samples its wind field once per use. No dependency on it in skills.
+    private static Function<ServerPlayer, ToDoubleFunction<BlockPos>> updrafts = p -> pos -> 0;
+    public static void updrafts(Function<ServerPlayer, ToDoubleFunction<BlockPos>> provider) { updrafts = provider; }
+    static ToDoubleFunction<BlockPos> updrafts(ServerPlayer p) { return updrafts.apply(p); }
+
+    private static final java.util.Set<ServerPlayer> CROUCHED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    private static final java.util.Set<ServerPlayer> AIMING = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     private GlidePerks() {}
 
     public static void init() {
@@ -51,39 +54,42 @@ public final class GlidePerks {
     }
 
     /** Whether this shooter's shot should fly true (Strafe). */
-    public static boolean strafing(ServerPlayer p) { return p.isFallFlying() && ExileSkills.has(p, STRAFE); }
+    public static boolean strafing(ServerPlayer p) { return ExileSkills.has(p, STRAFE) && gliding(p); }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        slipstream(p);
-        boolean crouched = p.isShiftKeyDown(), was = Boolean.TRUE.equals(CROUCHED.put(p.getUUID(), crouched));
-        if (!crouched || was || !p.isFallFlying() || !NicheActs.real(p) || !ExileSkills.has(p, BARREL_ROLL)
-                || !NicheActs.rationed(p, "barrel_roll", ROLL_EVERY)) return;
-        ROLLING.put(p.getUUID(), p.level().getGameTime() + ROLL);
+        if (strafing(p) ? AIMING.add(p) : AIMING.remove(p)) FightSync.send(p,false);
+        if (!p.isShiftKeyDown()) {
+            CROUCHED.remove(p);
+            return;
+        }
+        if (!CROUCHED.add(p) || !gliding(p) || !NicheActs.real(p) || !ExileSkills.has(p, BARREL_ROLL)
+                || !PerkAction.ready(p, "barrel_roll", ROLL_EVERY)) return;
+        PerkAction.start(p, "rolling", ROLL);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.4F, 1.6F);
+    }
+
+    static boolean rolling(ServerPlayer p) {
+        return PerkAction.active(p, "rolling") && ExileSkills.has(p, BARREL_ROLL) && gliding(p);
     }
 
     private static void onImpact(ProjectileImpactEvent e) {
         if (e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof ServerPlayer p
-                && p.level().getGameTime() < ROLLING.getOrDefault(p.getUUID(), 0L)) e.setCanceled(true);
+                && rolling(p)) e.setCanceled(true);
     }
 
-    /** Slipstream: wear the wings took this tick is undone while a party member glides just ahead. */
-    private static void slipstream(ServerPlayer p) {
-        ItemStack wings = p.getItemBySlot(EquipmentSlot.CHEST);
-        if (!p.isFallFlying() || !wings.isDamageableItem()) {
-            WEAR.remove(p.getUUID());
-            return;
+    /** Waive flight costs only. Switching chestplates or taking damage in flight must never repair gear. */
+    public static boolean drafting(ServerPlayer p) {
+        if (!ExileSkills.has(p,SLIPSTREAM) || !gliding(p) || !NicheActs.real(p)) return false;
+        Vec3 direction = p.getKnownMovement();
+        if (direction.lengthSqr()<1.e-6) direction = p.getLookAngle();
+        for (var leader:p.serverLevel().players()) {
+            if (leader==p || !leader.isAlive() || p.distanceToSqr(leader)>SLIP_REACH*SLIP_REACH
+                    || !gliding(leader) || !SentinelPerks.ally(p,leader)) continue;
+            Vec3 offset=leader.position().subtract(p.position());
+            if (offset.dot(direction)>0 && offset.dot(leader.getKnownMovement())>=0 && p.hasLineOfSight(leader)) return true;
         }
-        Integer was = WEAR.put(p.getUUID(), wings.getDamageValue());
-        if (was == null || wings.getDamageValue() <= was || !ExileSkills.has(p, SLIPSTREAM) || !NicheActs.real(p)) return;
-        Vec3 ahead = p.getDeltaMovement().normalize();
-        boolean drafting = !p.serverLevel().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(SLIP_REACH),
-                o -> o != p && o.isFallFlying() && SentinelPerks.ally(p, o) && o.position().subtract(p.position()).dot(ahead) > 0).isEmpty();
-        if (drafting) {
-            wings.setDamageValue(was);
-            WEAR.put(p.getUUID(), was);
-        }
+        return false;
     }
 
     /** Dive Bomb: a drop in a steep dive goes straight to the block under the crosshair. */

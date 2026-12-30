@@ -91,8 +91,6 @@ public final class Hearing {
     /** What they know, what an earring in their ear makes out, or what an interpreter beside them does. */
     public static double withHelp(ServerPlayer p, Tongue t) {
         double best = known(p, t);
-        for (var book : p.getHandSlots()) if (t.id().equals(book.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
-                net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getString("exile_phrases"))) best = Math.max(best, .15);
         if (best < 1 && Pieces.wears(p, Trinkets.Verb.LISTEN)) best = Trinkets.listen(best);   // the Listener's Earring
         if (best >= 1) return best;
         for (ServerPlayer o : p.serverLevel().players()) {

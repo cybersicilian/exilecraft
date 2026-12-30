@@ -127,6 +127,10 @@ public final class PollutionService implements PollutionAccess {
                 var upgrades = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats(be);
                 if (row != null || upgrades.count() > 0) {
                     double a = p.perStep(table.emitted(row, upgrades.draw()));
+                    if (a > 0 && be instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity fire
+                            && com.cybersicilian.exile_core.food.campfire.CampfireFuel.of(fire).exile$vented()) a = 0;
+                    if (a > 0 && com.cybersicilian.exile_core.food.campfire.Flues.vented(level, be.getBlockPos())
+                            && (!(be instanceof Burner b) || !level.canSeeSky(b.exhaust(be.getBlockPos())))) a = 0;
                     long outlet = c.getKey();
                     if (a > 0 && be instanceof Burner burner) {
                         long candidate = net.minecraft.world.level.ChunkPos.asLong(burner.exhaust(be.getBlockPos()));

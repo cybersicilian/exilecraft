@@ -54,10 +54,10 @@
         {
           "id": "dibble",
           "name": "Dibble",
-          "text": "crouch as you plant and the seed goes into every tilled block in the row ahead of you",
+          "text": "crouch to sow up to nine connected plots in a row",
           "level": 5,
           "needs": "seeds",
-          "how": "Crouch and plant on tilled soil."
+          "how": "Plant while crouched with seeds in your main hand. The row stops at a gap, an obstacle or your last seed."
         },
         {
           "id": "mulch",
@@ -70,42 +70,42 @@
         {
           "id": "companion_planting",
           "name": "Companion Planting",
-          "text": "neighbouring crop pairs keep pests off each other",
+          "text": "alternate crops or edge a row with flowers to prevent trampling and encourage growth",
           "level": 15,
           "needs": "crop seeds",
-          "how": "Plant crops beside their pairs to keep pests off."
+          "how": "Grow a different crop or flower beside each plant. The paired beds resist trampling while you are within thirty-two blocks."
         },
         {
           "id": "cover_crops",
           "name": "Cover Crops",
-          "text": "sow clover or beans that put nitrogen back as they grow",
+          "text": "rotate legumes into a field to restore more nitrogen as they grow",
           "level": 25,
           "needs": "clover or bean seeds",
-          "how": "Plant clover or beans in a field and they put nitrogen back as they grow."
+          "how": "Tend clover or beans within thirty-two blocks. Check the soil after a growth stage."
         },
         {
           "id": "seed_saving",
           "name": "Seed Saving",
-          "text": "harvest a ripe crop by hand and one of its seeds is an exact copy of the best plant in its row",
+          "text": "break a ripe crop bare-handed to copy the highest-yield plant in its row onto one seed",
           "level": 40,
           "needs": "a row of ripe crops",
-          "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
+          "how": "Stand upright and break the crop with an empty hand. Use a tool for an ordinary cross. The search follows the longer row up to eight blocks each way."
         },
         {
           "id": "hot_compost",
           "name": "Hot Compost",
-          "text": "a compost heap that heats a greenhouse",
+          "text": "a half-full composter can heat a greenhouse without stove fuel",
           "level": 65,
-          "needs": "a compost heap",
-          "how": "Build a compost heap beside a greenhouse to heat it."
+          "needs": "a composter and a greenhouse",
+          "how": "Keep a composter at least half full within three blocks of the greenhouse beds. Check the temperature while you are in this world."
         },
         {
           "id": "terracing",
           "name": "Terracing",
-          "text": "cut hillside terraces that hold water and grow paddy crops anywhere",
+          "text": "stepped hillside beds stay watered while you work nearby",
           "level": 90,
           "needs": "a hoe",
-          "how": "Cut terraces on a hillside to hold water and grow paddy crops."
+          "how": "Till a lower row beside raised earth, stone or another field. Work within ten blocks to keep the lower bed moist."
         }
       ]
     },
@@ -124,34 +124,34 @@
         {
           "id": "sprout_test",
           "name": "Sprout Test",
-          "text": "wet a seed on cloth and watch it sprout to read its traits before you plant the rest",
+          "text": "test one seed before you plant and keep its identified line",
           "level": 10,
-          "needs": "a seed and off-hand cloth by water",
-          "how": "Alt + Use · Read the sprouting crop and its traits."
+          "needs": "a plantable seed and off-hand cloth, wool or paper",
+          "how": "Alt + Use · Read a seed by water. An untested seed separates from the stack with the traits you see."
         },
         {
           "id": "backcross",
           "name": "Backcross",
-          "text": "return a hybrid to a parent line in one generation",
+          "text": "crouch at harvest to return a hybrid to a true-bred pollen donor’s line",
           "level": 15,
           "needs": "a hybrid crop beside its true-bred parent line",
-          "how": "Harvest a hybrid grown beside its true-bred parent line and its seed comes back as that line."
+          "how": "Choose one true-bred neighbour or brush its pollen onto the hybrid. Crouch to harvest. A gene locked on the hybrid stays with the seed."
         },
         {
           "id": "hand_pollination",
           "name": "Hand Pollination",
-          "text": "choose which flowers pollinate each other",
+          "text": "choose a single pollen donor for another growing crop",
           "level": 25,
           "needs": "",
-          "how": "Crouch and touch a flowering crop bare-handed, then another of its kind: the first becomes the second's only pollen father."
+          "how": "Crouch with an empty hand and touch two unripe crops of one species within a minute. The first becomes the only donor for the second."
         },
         {
           "id": "mutation_sense",
           "name": "Mutation Sense",
-          "text": "the Ledger shows one more mutation condition",
+          "text": "see possible crosses and their conditions while carrying just one parent",
           "level": 40,
           "needs": "",
-          "how": "Open the Ledger to see one more mutation condition."
+          "how": "Open Breeding in the Ledger with a seed of one parent. Check which other crop and conditions you need before planting."
         },
         {
           "id": "seed_vault",
@@ -164,10 +164,10 @@
         {
           "id": "geneweaver",
           "name": "Geneweaver",
-          "text": "lock one gene so crosses can never lose it, in crops and animals",
+          "text": "lock one trait on a crop or farm animal so its young inherit that exact pair",
           "level": 90,
-          "needs": "a crop or animal",
-          "how": "Lock one gene on a crop or animal so crosses keep it."
+          "needs": "a breeder’s loupe",
+          "how": "Crouch and use the loupe to cycle through traits, then once more to unlock. If both parents have locks, the mother’s takes priority."
         }
       ]
     },
@@ -178,31 +178,31 @@
         {
           "id": "winter_pruning",
           "name": "Winter Pruning",
-          "text": "cut back a fruit tree while it sleeps in winter and it sets more fruit when its season comes",
+          "text": "prune a fruit tree in winter to set up to two extra buds in its fruiting season",
           "level": 5,
           "needs": "shears in winter",
-          "how": "Alt + Use · Prune dormant fruiting leaves."
+          "how": "Alt + Use · Prune a living fruit tree with an empty off hand. Return when its fruit is in season."
         },
         {
           "id": "picking_ladder",
           "name": "Picking Ladder",
-          "text": "from a ladder set against a trunk you pick the whole crown without climbing into it",
+          "text": "pick ripe fruit from a ladder and bring hanging fruit straight to your feet",
           "level": 10,
           "needs": "a ladder",
-          "how": "Alt + Use · Reach the ripe crown from a ladder."
+          "how": "Alt + Use · Aim into the crown from a ladder. Gather ripe fruit within reach and leave the rest to grow."
         },
         {
           "id": "tree_sense",
           "name": "Tree Sense",
-          "text": "see how near a fruit tree's fruit is to ripe",
+          "text": "locate the fruit closest to ripe and read its progress",
           "level": 15,
           "needs": "",
-          "how": "Touch a fruit tree's trunk bare-handed to see how near its fruit is to ripe."
+          "how": "Touch a living trunk with an empty hand. Follow the mark to the fruit shown on the dial."
         },
         {
           "id": "shake_the_tree",
           "name": "Shake the Tree",
-          "text": "strike a fruiting trunk and every ripe fruit in its crown drops",
+          "text": "strike a living trunk to drop ripe fruit around its crown",
           "level": 25,
           "needs": "",
           "how": "Hit the trunk of a fruiting tree and all its ripe fruit drops."
@@ -210,26 +210,26 @@
         {
           "id": "smudge_pots",
           "name": "Smudge Pots",
-          "text": "a lit pot keeps the fruit trees around it setting fruit out of season",
+          "text": "shelter crops from the seasons with heat and spend charcoal to ripen a hanging fruit",
           "level": 40,
-          "needs": "a lit smudge pot",
-          "how": "Light a pot near fruit trees to keep them setting fruit out of season."
+          "needs": "charcoal near a lit campfire or heated cauldron",
+          "how": "Alt + Use · Ripen a hanging fruit before the season turns."
         },
         {
           "id": "topworking",
           "name": "Topworking",
-          "text": "graft a scion onto a grown tree of the same wood and its crown turns to that fruit",
+          "text": "graft another fruit onto a grown tree of the same wood without growing a new trunk",
           "level": 65,
-          "needs": "a scion",
-          "how": "Right-click a grown tree with a scion of the same wood to graft its crown."
+          "needs": "shears and an off-hand fruit tree graft",
+          "how": "Alt + Use · Change a living trunk to another fruit of the same wood."
         },
         {
           "id": "twin_graft",
           "name": "Twin Graft",
-          "text": "topwork half a crown, so one tree bears two fruits, each in its own season",
+          "text": "grow a second fruit in its own season on one side of a fruit tree of the same wood",
           "level": 90,
-          "needs": "a scion",
-          "how": "Graft a scion onto half a crown so one tree bears two fruits."
+          "needs": "shears and a second off-hand fruit tree graft",
+          "how": "Alt + Use · Add a second fruit to this tree on the side you touch."
         }
       ]
     }

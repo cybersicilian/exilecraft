@@ -153,7 +153,8 @@ public class PitKilnBlock extends BaseEntityBlock {
         double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.8;
         double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.8;
         float share = Waits.share(kiln, kiln.progress(), kiln.burnLeft(), true, level.getGameTime());
-        Waits.smoke(level, x, pos.getY() + 0.9, z, share, random);
+        if (!com.cybersicilian.exile_core.food.campfire.Flues.vented(level, pos))
+            Waits.smoke(level, x, pos.getY() + 0.9, z, share, random);
         if (random.nextFloat() < 0.5f - 0.35f * share) level.addParticle(ParticleTypes.FLAME, x, pos.getY() + 0.8, z, 0, 0.01, 0);
     }
 }

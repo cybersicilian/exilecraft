@@ -69,6 +69,12 @@ final class Dish {
     final double hot;
     @Nullable final UUID cook;
     final boolean forTake;
+    ListTag ingredients = new ListTag();
+
+    Dish withIngredients(ListTag ids) {
+        ingredients = ids;
+        return this;
+    }
     /** True when this job loads and reads a real Farmer's Delight cooking pot (#3132). */
     final boolean fdPot;
     /** Ingredients carried out to an FD pot (until loaded), or drained remainders carried back on finish. */
@@ -335,6 +341,7 @@ final class Dish {
 
     CompoundTag save(HolderLookup.Provider provider) {
         CompoundTag t = new CompoundTag();
+        if (!ingredients.isEmpty()) t.put("ingredients",ingredients.copy());
         t.putString("recipe", recipe.toString());
         t.putLong("station", station.asLong());
         t.putString("kind", route.getLast().kind());
@@ -401,6 +408,6 @@ final class Dish {
                 ? ItemStack.parseOptional(provider, t.getCompound("potOut")) : ItemStack.EMPTY;
         return new Dish(id, route, job, t.getInt("grade"), t.getInt("cookLevel"),
                 new Toxins.Load(t.getInt("hg"), t.getInt("as")), t.getDouble("load"), t.hasUUID("who") ? t.getUUID("who") : null,
-                t.getBoolean("forTake"), fd, carried, container, potOut, fd && t.getBoolean("potLoaded"));
+                t.getBoolean("forTake"), fd, carried, container, potOut, fd && t.getBoolean("potLoaded")).withIngredients(t.getList("ingredients",8));
     }
 }

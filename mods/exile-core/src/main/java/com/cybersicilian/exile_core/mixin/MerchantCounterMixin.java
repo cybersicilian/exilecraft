@@ -23,7 +23,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * window gives the counter back.
  */
 @Mixin(MerchantMenu.class)
-abstract class MerchantCounterMixin extends AbstractContainerMenu implements ShopCounter {
+abstract class MerchantCounterMixin extends AbstractContainerMenu implements ShopCounter,
+        com.cybersicilian.exile_core.skills.StallTrial.Counter {
+    @org.spongepowered.asm.mixin.Shadow @org.spongepowered.asm.mixin.Final private Merchant trader;
+    @Override public Merchant exile$trader() { return trader; }
+
     @Unique private SimpleContainer exile$counter;
 
     protected MerchantCounterMixin(MenuType<?> type, int id) {

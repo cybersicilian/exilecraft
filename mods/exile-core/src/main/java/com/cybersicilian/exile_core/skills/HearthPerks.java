@@ -1,11 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,8 +37,8 @@ public final class HearthPerks {
     public static final String BANK_THE_FIRE = "firemaking.bank_the_fire", SLAB_SPLIT = "masonry.slab_split";
     static final long BANKED_FOR = 24000;
 
-    /** Bank the Fire: banked campfires and when each was banked. */
-    private static final Map<GlobalPos, Long> BANKED = new ConcurrentHashMap<>();
+    /** Keep the expiry on this particular hearth, so it follows neither a replacement block nor a different world. */
+    private static final String BANKED = "exile_core:bank_until";
 
     private HearthPerks() {}
 
@@ -56,17 +53,18 @@ public final class HearthPerks {
         Level level = p.level();
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof CampfireBlock) || !state.hasProperty(CampfireBlock.LIT)) return;
-        GlobalPos at = GlobalPos.of(level.dimension(), pos.immutable());
+        if (!(state.getBlock() instanceof CampfireBlock) || !state.hasProperty(CampfireBlock.LIT)
+                || !BuilderPlans.mayEdit(p,pos) || !(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity fire)) return;
+        var fuel = fire.getPersistentData();
         long now = level.getGameTime();
         ItemStack held = p.getMainHandItem();
         if (state.getValue(CampfireBlock.LIT) && held.getItem() instanceof ShovelItem) {
-            BANKED.put(at, now);   // the shovel puts it out as usual; it is banked
-            BANKED.values().removeIf(t -> now - t > BANKED_FOR);
+            fuel.putLong(BANKED,now+BANKED_FOR);
+            fire.setChanged();
         } else if (!state.getValue(CampfireBlock.LIT) && held.isEmpty() && !state.getValue(CampfireBlock.WATERLOGGED)) {
-            Long banked = BANKED.remove(at);
-            if (banked == null || now - banked > BANKED_FOR) return;
-            level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), 11);
+            if (fuel.getLong(BANKED)<=now || !level.setBlock(pos,state.setValue(CampfireBlock.LIT,true),11)) return;
+            fuel.remove(BANKED);
+            fire.setChanged();
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6F, 1.4F);
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);

@@ -63,56 +63,56 @@
           "name": "Unpick",
           "text": "pick old cloth apart at the seams and wind it back into thread",
           "level": 5,
-          "needs": "shears",
-          "how": "Crouch and use shears on cloth or a cloth garment in your other hand."
+          "needs": "shears and a carpet or garment",
+          "how": "Crouch and use shears with the cloth in your other hand to recover thread."
         },
         {
           "id": "darn",
           "name": "Darn",
           "text": "mend a torn garment with needle and thread wherever you stand, with no bench",
           "level": 10,
-          "needs": "damaged garment and off-hand string",
-          "how": "Alt + Use · Darn a tear."
+          "needs": "a bone and shears, then a damaged garment and string",
+          "how": "Alt + Use · Shape a bone needle with off-hand shears. Keep it in your pack and darn with off-hand string."
         },
         {
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
           "level": 15,
-          "needs": "a loom",
-          "how": "Weave patterned cloth; it counts as a new decor style."
+          "needs": "wool or carpet, dye and a loom",
+          "how": "Crouch and use the cloth at a loom with dye in your other hand. Hang it in an item frame."
         },
         {
           "id": "upholstery",
           "name": "Upholstery",
-          "text": "restyle furniture without rebuilding it",
+          "text": "recolour a run of wool or carpet with one piece of coloured cloth",
           "level": 25,
-          "needs": "furniture and cloth",
-          "how": "Use cloth on furniture to restyle it without rebuilding."
+          "needs": "coloured wool or carpet and a block of another colour",
+          "how": "Face along the row and crouch-use wool or carpet on the first block. Cover up to four matching blocks or recolour one other dyeable block."
         },
         {
           "id": "tapestry",
           "name": "Tapestry",
           "text": "decor counts as one more variety category",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: your decor counts as one more variety category."
+          "needs": "decor in a room",
+          "how": "The best decorative piece counts in one extra category when the room is assessed."
         },
         {
           "id": "dye_vats",
           "name": "Dye Vats",
           "text": "dye blocks and cloth in place, in the world",
           "level": 65,
-          "needs": "dye",
-          "how": "Hold a dye and sneak-use a wool, glass, terracotta or other dyeable block: it takes the colour where it stands."
+          "needs": "a dye and a dyeable block such as glass or terracotta",
+          "how": "Crouch and use a dye to recolour one block in place. Beds, banners and storage blocks keep their contents and colour."
         },
         {
           "id": "resonant_weave",
           "name": "Resonant Weave",
           "text": "cloth woven with Resonium thread holds a rune or a coating",
           "level": 90,
-          "needs": "a loom and thread",
-          "how": "Weave cloth with the special thread to hold a rune or a coating."
+          "needs": "Resonium dust, string and cloth gear",
+          "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew."
         }
       ]
     },
@@ -126,55 +126,55 @@
           "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning",
           "level": 5,
           "needs": "fresh hide on a log",
-          "how": "Alt + Use · Scrape a hide into preserved leather."
+          "how": "Alt + Use · Scrape the hide clean to keep until tanning."
         },
         {
           "id": "cut_thong",
           "name": "Cut Thong",
-          "text": "cut a scrap of leather round and round into one cord as long as a lead",
+          "text": "cut a lead from one piece of leather",
           "level": 10,
-          "needs": "a knife and a leather scrap",
-          "how": "Hold a knife and use it on a leather scrap in your other hand."
+          "needs": "a knife and one leather",
+          "how": "Use a knife with leather in your other hand. The lead costs one leather and one point of knife wear."
         },
         {
           "id": "tanning_pits",
           "name": "Tanning Pits",
-          "text": "tan hides with bark tannin into leather grades",
+          "text": "tan hides for stronger gear, with a bigger gain from scraped hides",
           "level": 15,
-          "needs": "a tanning pit, hides and bark",
-          "how": "Soak hides with bark in a tanning pit to make leather grades."
+          "needs": "a hide, tanning bark and a water cauldron",
+          "how": "Use a hide on a water cauldron with bark off hand. Scraping raises grade I to II, or III at level 65. The first tanned hide sewn into gear adds 10% durability per grade."
         },
         {
           "id": "tooling",
           "name": "Tooling",
-          "text": "stamp leather with patterns that count as decor",
+          "text": "tool leather for room decor and help worn leather armour last longer",
           "level": 25,
-          "needs": "leather and a stamp",
-          "how": "Stamp leather with patterns; they count as decor."
+          "needs": "leather and shears or a knife",
+          "how": "Right-click leather gear or leather with shears or a knife. Hang it in a frame for decor or wear the tooled armour for a one-in-four chance to recover a point of wear after a hit."
         },
         {
           "id": "quivers",
           "name": "Quivers",
-          "text": "one more ammo slot of each kind (arrows, rockets, bullets), up to three",
+          "text": "carry one extra stack of bow ammo and one extra stack of gun ammo",
           "level": 40,
-          "needs": "an ammo slot (always worn)",
-          "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
+          "needs": "",
+          "how": "Arrows and crossbow rockets share a row. Bullets, gun rockets and cells use the other. Quivers and Pouches together open three slots in each row."
         },
         {
           "id": "saddler",
           "name": "Saddler",
           "text": "saddles, packs and harness for mounts and pack animals",
           "level": 65,
-          "needs": "leather and a workbench",
-          "how": "Craft saddles, packs and harness for mounts and pack animals."
+          "needs": "leather and a loom",
+          "how": "Crouch at the loom. Pair three hides with iron for a saddle, two with a chest for a pack or seven with a lead for a harness. Lead a pack animal and crouch-use the harnessed horse empty-handed."
         },
         {
           "id": "hidebound",
           "name": "Hidebound",
           "text": "leather tooled from a studied beast's hide carries one of that beast's traits",
           "level": 90,
-          "needs": "leather and a studied beast's hide",
-          "how": "Tool leather from a studied beast's hide; it carries one of that beast's traits."
+          "needs": "tooled leather armour and tanned leather",
+          "how": "Study the beast first. Tool armour made from its tanned hide or right-click tooled armour with its leather."
         }
       ]
     },
@@ -195,8 +195,8 @@
           "name": "Take It In",
           "text": "refit a garment cut for another body so that it sits right on yours",
           "level": 10,
-          "needs": "a garment",
-          "how": "Alt + Use · Refit and mend the garment once for your body."
+          "needs": "a garment cut for another body",
+          "how": "Alt + Use · Refit the garment to restore its warmth on your body."
         },
         {
           "id": "bedroll",
@@ -211,19 +211,19 @@
           "name": "Tents",
           "text": "a pitched tent counts as a small room for the home multiplier",
           "level": 25,
-          "needs": "a tent",
-          "how": "Pitch a tent; it counts as a small room for the home multiplier."
+          "needs": "a tent or a wool canopy",
+          "how": "Stand inside a pitched tent or under a wool canopy to gain the home bonus of a small bedroom."
         },
         {
           "id": "pouches",
           "name": "Pouches",
-          "text": "Gain nine personal slots up to the three-row limit and one more ammo slot of each kind.",
+          "text": "gain nine personal slots up to the three-row limit and another slot in each ammo row",
           "level": 40,
           "grants": {
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "The extra row stays with you when you take off your backpack. Packrat and Pouches together fill all three personal rows."
+          "how": "Pouches expands your pack by one row if there is room. Each ammo row gains a slot even with a full pack."
         },
         {
           "id": "glider",
@@ -236,13 +236,13 @@
         {
           "id": "expedition_kit",
           "name": "Expedition Kit",
-          "text": "Open your third personal row for nine more slots.",
+          "text": "open a third personal row for nine more slots",
           "level": 90,
           "grants": {
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "This row stays open without a backpack. Packrat and Pouches already give you all three rows."
+          "how": "Pouches opens the second row. Expedition Kit opens the third. A borrowed pack does not count toward the limit."
         }
       ]
     }

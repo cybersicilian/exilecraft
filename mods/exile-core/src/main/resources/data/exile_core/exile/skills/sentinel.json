@@ -55,7 +55,7 @@
           "text": "block beside an ally who blocks and neither of you can be struck from the side",
           "level": 10,
           "needs": "a shield",
-          "how": "Block beside a party member who also blocks: blows from the side can't reach you."
+          "how": "Block beside a blocking party member to protect both of you from side attacks."
         },
         {
           "id": "shield_up",
@@ -95,7 +95,7 @@
           "text": "one block a minute negates any hit",
           "level": 90,
           "needs": "a shield",
-          "how": "Hold your shield raised: once a minute, one hit of any kind does nothing."
+          "how": "Keep your shield raised. Once a minute it catches a hit that would get past your guard."
         }
       ]
     },
@@ -109,7 +109,7 @@
           "text": "arrows that hit your plate at a slant glance off",
           "level": 5,
           "needs": "heavy armour, a full iron suit or better",
-          "how": "Works by itself: half the arrows that strike you from the side glance off."
+          "how": "An arrow that grazes your plate bounces away."
         },
         {
           "id": "dead_weight",
@@ -125,7 +125,7 @@
           "text": "heavy armour doesn't stop you sprinting",
           "level": 15,
           "needs": "heavy armour, a full iron suit or better",
-          "how": "Works by itself: you sprint in heavy armour as freely as without it."
+          "how": "Sprint without the movement penalties from your plate."
         },
         {
           "id": "anchor",
@@ -140,8 +140,8 @@
           "name": "Field Maintenance",
           "text": "tighten straps to restore broken armour once a fight",
           "level": 40,
-          "needs": "worn armour on you",
-          "how": "Crouch and right-click a block with an empty hand to mend a quarter of your armour's wear, once a minute."
+          "needs": "broken armour on you",
+          "how": "During a fight, crouch and right-click a block with an empty hand to tighten broken armour to a quarter durability. Use once per fight."
         },
         {
           "id": "iron_grip",
@@ -171,7 +171,7 @@
           "text": "a foe creeping up behind an ally within 8 blocks shows to you through walls",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: a foe stalking a party member's back within eight blocks glows."
+          "how": "Only you see the outline of a foe stalking an ally within eight blocks."
         },
         {
           "id": "drag_to_safety",
@@ -219,7 +219,7 @@
           "text": "once a fight, for ten seconds no foe can get past your reach",
           "level": 90,
           "needs": "",
-          "how": "For ten seconds, no foe gets past your reach."
+          "how": "Raise your shield while standing near foes. Hold them outside your reach for ten seconds, once per fight."
         }
       ]
     }

@@ -27,6 +27,8 @@ final class LayerBar {
             BUILD = 7, DISTRICTS = 8, WALLS = 9, WORKS = 10, GUARDS = 11, POSTS = 12,
             SAFETY = 13, PEOPLE = 14, MOOD = 15, TIER = 16, NONE = -1;
     private static final int TOGGLES = 11, FIGURES = 6;
+    private static final int CAMP = 17;
+    private static final int[] CIVIC = {CAMP, DISTRICTS, BUILD, WORKS, PAGE, TOWN, TERRITORY};
 
     private final TacticalScreen screen;
 
@@ -43,6 +45,7 @@ final class LayerBar {
     }
 
     private int width() {
+        if (screen.planning) return PAD * 2 + CIVIC.length * CELL;
         return PAD * 2 + TOGGLES * CELL + FIGURES * figureWidth();
     }
 
@@ -51,6 +54,7 @@ final class LayerBar {
         int x0 = 6 + PAD;
         if (y < y0() + 2 || y >= y0() + 2 + CELL || x < x0) return NONE;
         int dx = (int) (x - x0);
+        if (screen.planning) return dx < CIVIC.length * CELL ? CIVIC[dx / CELL] : NONE;
         if (dx < TOGGLES * CELL) return dx / CELL;
         int f = (dx - TOGGLES * CELL) / figureWidth();
         return f < FIGURES ? GUARDS + f : NONE;
@@ -63,6 +67,7 @@ final class LayerBar {
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
         switch (cellAt(x, y)) {
+            case CAMP -> screen.townPage.camp();
             case TERRITORY -> TerritoryLayer.toggle();
             case WEAK -> DefenceLayer.toggle();
             case WATCH -> WatchTool.toggle();
@@ -91,14 +96,20 @@ final class LayerBar {
                 new ItemStack(Items.OAK_DOOR), new ItemStack(Items.WHEAT), new ItemStack(Items.STONE_BRICK_WALL),
                 new ItemStack(Items.SCAFFOLDING)};
         int hovered = cellAt(mouseX, mouseY);
-        for (int i = 0; i < TOGGLES; i++) {
+        for (int i = 0; i < (screen.planning ? CIVIC.length : TOGGLES); i++) {
             int cx = x + PAD + i * CELL;
-            if (lit[i]) g.fill(cx - 1, y + 1, cx + 17, y + 19, LIT);
-            else if (hovered == i) g.fill(cx - 1, y + 1, cx + 17, y + 19, HOVER);
-            g.renderItem(icons[i], cx, y + 2);
-            if (lit[i]) g.fill(cx, y + H - 3, cx + 16, y + H - 1, SHORT);
+            int which = screen.planning ? CIVIC[i] : i;
+            boolean on = which == CAMP ? screen.townPage.watchingCamp() : lit[which];
+            if (on) g.fill(cx - 1, y + 1, cx + 17, y + 19, LIT);
+            else if (hovered == which) g.fill(cx - 1, y + 1, cx + 17, y + 19, HOVER);
+            g.renderItem(which == CAMP ? new ItemStack(Items.CAMPFIRE) : icons[which], cx, y + 2);
+            if (on) g.fill(cx, y + H - 3, cx + 16, y + H - 1, SHORT);
         }
         DefenceView v = UnitBook.defence();
+        if (screen.planning) {
+            tooltip(g, font, v, hovered, mouseX, mouseY);
+            return;
+        }
         DefenceView.Ward w = v.ward();
         int fx = x + PAD + TOGGLES * CELL;
         figure(g, font, new ItemStack(Items.IRON_HELMET), w.guards() + "/" + w.wanted(), fx, y, w.guards() < w.wanted() ? SHORT : TEXT);
@@ -131,6 +142,7 @@ final class LayerBar {
         List<Component> tip = new ArrayList<>();
         DefenceView.Ward w = v.ward();
         switch (cell) {
+            case CAMP -> tip.add(CampTab.text("roster"));
             case TERRITORY -> tip.add(Component.translatable("layers.exile_command.territory"));
             case WEAK -> tip.add(Component.translatable("layers.exile_command.weak_points"));
             case WATCH -> tip.add(Component.translatable("layers.exile_command.watch"));

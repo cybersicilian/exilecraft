@@ -142,8 +142,16 @@ times the same `strength` as Core's own implants, by the part its zone sits in (
 torso; arms and hands both arms, averaged; legs both legs; skeleton and skin the whole body). Once a second Core asks
 CelesTech to rewrite its modifiers when a part's health has moved. The learning implant raises skill XP
 (`ExileXp.boost`, its `xp` percent at the head's strength, paid per award from body energy) instead of vanilla XP.
-CelesTech's implants count for Cybernetics' credit (`Implants.count`) and Signal Boost (`Implants.inHead`). Effects
-that are code in CelesTech (climbing, magnetic hands, camouflage and the like) keep CelesTech's own on/off rule.
+CelesTech's implants count for Cybernetics training. **Field Recharge** moves whole FE from a held charge cell
+to the Energy Core at a workbench. A full core takes nothing. **Tap to Wake** suspends the loadout without removing
+it. While it sleeps, the passive energy tick skips implants, the active effects check fails and energy spending is
+blocked. A pending charge for use before sleep can still settle. **Phantom Feel** estimates time to empty at the last
+second's draw. **Hardened** restores full strength to powered modifiers for ten seconds following an electrical hit.
+
+**Signal Boost** uses powered Intuition to outline enemies within eight blocks, including behind cover. **Uplink**
+shares visible threats in front of the scout within sixteen blocks and any Signal Boost contacts with charged party
+members within sixteen blocks. Both use the same private outlines as the character senses. **Interface** lets a
+player with a charged core crouch and use an empty hand to reach an unlocked terminal up to eight blocks away.
 
 **Oritech augments (Act 7).** Oritech's augments are not items: they are `oritech:augment_data` recipes
 (`data/oritech/recipe/augment/*.json`, e.g. `speedboost`: `minecraft:generic.movement_speed` +0.25 operation 1;

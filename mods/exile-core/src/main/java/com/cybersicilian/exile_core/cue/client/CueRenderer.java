@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.cue.client;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
@@ -12,11 +15,14 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -54,9 +60,23 @@ public final class CueRenderer {
         NeoForge.EVENT_BUS.addListener(CueRenderer::render);
     }
 
+    /** Resolve once per reading, including a part away from the controller and an offset host face. */
+    static boolean hasCabinet(Minecraft mc, BlockPos pos) {
+        if (mc == null || mc.level == null || !mc.level.isLoaded(pos)) return false;
+        var level = mc.level;
+        if (FormedParts.isFormed(level.getBlockState(pos)))
+            return FormedParts.loadedMaster(level, pos).flatMap(m -> MachinePlates.of(m.data())).isPresent();
+        if (MachinePlates.at(level, pos).isPresent()) return true;
+        return mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
+                && hit.getBlockPos().equals(pos)
+                && BlockPlates.owner(level, pos, hit.getDirection(), hit.getLocation()).isPresent();
+    }
+
     static void show(Cue.Show s) {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis();
+        // Keep refusals and item requests. A duplicate glance would also hide the next-step mark.
+        if (s.kind() == Cue.GLANCE && s.reason() == null && hasCabinet(mc, BlockPos.containing(s.at()))) return;
         switch (s.kind()) {
             case 0, 1, 4 -> {   // no, want, mark: dust where you tried
                 if (mc.level != null) {
@@ -162,7 +182,7 @@ public final class CueRenderer {
         dial(pose, buffers, mc, s.tint(), s.items(), age, shown);
     }
 
-    /** The dial for any reading: a click glance, a tell at rest (TellRenderer), a machine's plate (MachinePlate). */
+    /** A click glance or resting tell for a block without mounted instruments. */
     public static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, int tint, List<ItemStack> items, long age, float shown) {
         // the needle settles on its value over a third of a second, like a gauge (Live.needle)
         VertexConsumer v = buffers.getBuffer(RenderType.debugQuads());

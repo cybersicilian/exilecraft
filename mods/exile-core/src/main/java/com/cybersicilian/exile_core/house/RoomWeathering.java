@@ -130,7 +130,7 @@ public final class RoomWeathering {
             material = Material.GRAVEL;
             target = Blocks.CLAY;
         } else if (timber(s)) {
-            if (Paint.sealed(Paints.get(level, at))) return false;
+            if (Paint.sealed(Paints.get(level, at)) || com.cybersicilian.exile_core.skills.LoggingPerks.shelteredByWindbreak(level, at)) return false;
             material = s.is(ROTTEN) ? Material.ROT : Material.TIMBER;
             target = material == Material.ROT ? Blocks.AIR : rotten(s);
         } else if (s.is(BALES)) {

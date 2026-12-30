@@ -95,10 +95,10 @@
         {
           "id": "beaten_path",
           "name": "Beaten Path",
-          "text": "cross a field or a wood and the way you took shows for those who follow you",
+          "text": "leave a visible trail behind you that your party can follow even after you move out of sight",
           "level": 10,
           "needs": "",
-          "how": "Walk across open country."
+          "how": "Walk ahead. Party members near your tracks can follow them for up to three minutes."
         },
         {
           "id": "hit_the_ground_running",
@@ -135,10 +135,10 @@
         {
           "id": "fellow_travellers",
           "name": "Fellow Travellers",
-          "text": "Safe Passage covers everyone within 16 blocks of you, on foot or not",
+          "text": "share Safe Passage with players within 16 blocks while you ride, sail or glide",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: a traveller with Safe Passage within 16 blocks of you covers you too."
+          "how": "Keep travellers close to you. Distant foes overlook even those on foot."
         }
       ]
     }

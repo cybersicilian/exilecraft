@@ -19,17 +19,25 @@ import com.hollingsworth.arsnouveau.api.spell.Spell;
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import com.hollingsworth.arsnouveau.api.spell.SpellResolver;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
+import com.hollingsworth.arsnouveau.api.util.SpellUtil;
 import com.hollingsworth.arsnouveau.common.capability.ANPlayerDataCap;
 import com.hollingsworth.arsnouveau.common.items.SpellParchment;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
+import com.hollingsworth.arsnouveau.common.spell.augment.AugmentSensitive;
 import com.hollingsworth.arsnouveau.common.spell.method.MethodProjectile;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -117,12 +125,15 @@ public final class ArsCards implements CardSource {
         Optional<Spell> written = sentence(card);
         if (written.isEmpty()) return false;
         Spell spell = empowered(written.get(), DeckRuntime.empowered());
+        // A deck can alternate between Ars and other sources several times in one tick.
+        ArsSpellcraft.mirror(caster);
         int outer = free;
         free = Math.max(0, spell.getCost() - written.get().getCost());
         try {
             SpellResolver r = new SpellResolver(new SpellContext(caster.serverLevel(), spell, caster,
                     new PlayerCaster(caster), card));
-            if (origin.atCaster() || spell.getCastMethod() instanceof MethodProjectile) {
+            if (origin.atCaster()) return castFromHand(caster, card, spell, r);
+            if (spell.getCastMethod() instanceof MethodProjectile) {
                 return r.onCast(card, caster.serverLevel());
             }
             if (!r.canCast(caster) || r.postEvent().isCanceled()) return false;
@@ -131,7 +142,21 @@ public final class ArsCards implements CardSource {
             return true;
         } finally {
             free = outer;
+            ArsSpellcraft.mirror(caster);
         }
+    }
+
+    /** Match Ars' book dispatch. Touch has no in-air cast, even when the player faces a target. */
+    private static boolean castFromHand(ServerPlayer caster, ItemStack card, Spell spell, SpellResolver resolver) {
+        boolean sensitive = spell.getBuffsAtIndex(0, caster, AugmentSensitive.INSTANCE) > 0;
+        HitResult hit = SpellUtil.rayTrace(caster, caster.blockInteractionRange() + 0.5, 1, sensitive);
+        if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity) {
+            return resolver.onCastOnEntity(card, entity.getEntity(), InteractionHand.MAIN_HAND);
+        }
+        if (hit instanceof BlockHitResult block && (hit.getType() == HitResult.Type.BLOCK || sensitive)) {
+            return resolver.onCastOnBlock(new UseOnContext(caster, InteractionHand.MAIN_HAND, block));
+        }
+        return resolver.onCast(card, caster.serverLevel());
     }
 
     /**

@@ -27,6 +27,7 @@ def get(url: str) -> bytes:
 
 def fetch(name: str, url: str, algo: str | None, want: str | None) -> str:
     out = DEST / name
+    out.parent.mkdir(exist_ok=True, parents=True)
     if out.is_file() and (not want or hashlib.new(algo, out.read_bytes()).hexdigest() == want):
         return "cached"
     try:
@@ -44,6 +45,8 @@ def jobs():
     ver = json.loads(get(next(v["url"] for v in man["versions"] if v["id"] == MC)))
     c = ver["downloads"]["client"]
     yield f"minecraft-{MC}-client.jar", c["url"], "sha1", c["sha1"]
+    from recipe_inputs import dependencies
+    yield from dependencies()
     for f in sorted((ROOT / "pack" / "mods").glob("*.pw.toml")):
         t = tomllib.loads(f.read_text())
         d = t.get("download", {})
@@ -77,12 +80,14 @@ def main():
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda j: (j[0], fetch(*j)), js))
     if "--bedrock" not in sys.argv:
-        names = [n for n, r in res if r in ("ok", "cached") and n.endswith((".jar", ".zip"))]
+        names = [n for n, r in res if r in ("ok", "cached") and "/" not in n and n.endswith((".jar", ".zip"))]
         (DEST / JAR_LIST).write_text("\n".join(names) + "\n", encoding="utf-8")
     bad = [(n, r) for n, r in res if r not in ("ok", "cached")]
     print(f"{len(js) - len(bad)}/{len(js)} jars in {DEST}")
     for n, r in bad:
         print(f"  {n}: {r}")
+    if any(n.startswith("wiki/") for n, _ in bad):
+        raise SystemExit("Cannot verify the wiki recipe inputs")
 
 
 if __name__ == "__main__":

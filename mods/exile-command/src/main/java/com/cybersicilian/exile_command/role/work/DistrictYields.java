@@ -61,12 +61,21 @@ public final class DistrictYields extends SavedData {
     /** A hand finished a job on {@code d}: its units and goods count toward today. */
     static void record(ServerLevel level, BlockPos hall, Districts.District d, DistrictJob job, java.util.UUID worker) {
         DistrictYields book = get(level);
-        book.workers.computeIfAbsent(key(hall, d), k -> new java.util.HashSet<>()).add(worker);
+        visited(level, hall, d, worker);
         book.lastWorked.put(key(hall, d), level.getDayTime() / 24000L);
         book.setDirty();
         if (job.units == 0 || !RENEWS.containsKey(d.kind)) return;
         book.tally(hall, d).record(job.units, job.made);
+        if ((d.kind == DistrictKind.FIELD || d.kind == DistrictKind.GARDEN) && !job.made.isEmpty()
+                && ModList.get().isLoaded("exile_commons")) {
+            CommonsDistricts.gathered(level, hall, job.made);
+        }
         book.setDirty();
+    }
+
+    /** A temporary crew is visible today but cannot establish a permanent, offscreen rate of production. */
+    static void visited(ServerLevel level, BlockPos hall, Districts.District d, java.util.UUID worker) {
+        get(level).workers.computeIfAbsent(key(hall, d), k -> new java.util.HashSet<>()).add(worker);
     }
 
     /** How many hands worked {@code d} today, and the units worked there (the roster's Districts tab, #2463). */

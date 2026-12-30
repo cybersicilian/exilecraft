@@ -43,6 +43,7 @@ public final class LocalLots {
             book.send(firm.key(),TOWN,good,n);
             book.pay(TOWN,firm.key(),total);
             Contracts.income(book,firm.key(),total);
+            book.ground.sold(book,firm,total);
         }
         return n;
     }

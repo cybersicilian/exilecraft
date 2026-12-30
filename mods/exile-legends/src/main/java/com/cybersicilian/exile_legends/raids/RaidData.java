@@ -56,6 +56,11 @@ public final class RaidData extends SavedData {
     public final Map<UUID, UUID> leaderEntities = new HashMap<>();
     @Nullable
     public Active active;
+    record Approach(UUID town, long muster, long due) {
+        boolean ready(long now) { return now >= due; }
+    }
+    @Nullable Approach approach;
+    public boolean busy() { return active != null || approach != null; }
     public long lastRollDay = -1;
 
     public static RaidData get(MinecraftServer server) {
@@ -65,6 +70,19 @@ public final class RaidData extends SavedData {
 
     public Optional<RaidLeader> escapedFrom(UUID town) {
         return leaders.values().stream().filter(l -> l.town.equals(town) && l.status == RaidLeader.Status.ESCAPED).findFirst();
+    }
+
+    private static CompoundTag write(RaidLeader.Sighting s) {
+        var tag = new CompoundTag();
+        tag.putString("dimension", s.dimension());
+        tag.putInt("x", s.x()); tag.putInt("y", s.y()); tag.putInt("z", s.z());
+        tag.putLong("day", s.day());
+        return tag;
+    }
+
+    private static RaidLeader.Sighting readSighting(CompoundTag tag) {
+        return new RaidLeader.Sighting(tag.getString("dimension"), tag.getInt("x"), tag.getInt("y"),
+                tag.getInt("z"), tag.getLong("day"));
     }
 
     @Override
@@ -82,8 +100,17 @@ public final class RaidData extends SavedData {
             c.putString("force", l.force);
             c.putBoolean("hasLair", l.hasLair);
             c.putBoolean("lairBuilt", l.lairBuilt);
+            c.putBoolean("deserted",l.deserted);
             c.putInt("lairX", l.lairX);
             c.putInt("lairZ", l.lairZ);
+            if (l.lastSeen != null) c.put("seen", write(l.lastSeen));
+            var reports = new ListTag();
+            l.reports.forEach((town, at) -> {
+                var sighting = write(at);
+                sighting.putUUID("town", town);
+                reports.add(sighting);
+            });
+            c.put("reports", reports);
             CompoundTag losses = new CompoundTag();
             l.losses.forEach((k, v) -> losses.putInt(k.name(), v));
             c.put("losses", losses);
@@ -93,6 +120,11 @@ public final class RaidData extends SavedData {
         }
         tag.put("leaders", list);
         tag.putLong("lastRollDay", lastRollDay);
+        if (approach != null) {
+            tag.putUUID("warned", approach.town());
+            tag.putLong("muster", approach.muster());
+            tag.putLong("due", approach.due());
+        }
         if (active != null) {
             CompoundTag a = new CompoundTag();
             a.putUUID("id", active.id);
@@ -133,8 +165,14 @@ public final class RaidData extends SavedData {
             l.force = c.getString("force");
             l.hasLair = c.getBoolean("hasLair");
             l.lairBuilt = c.getBoolean("lairBuilt");
+            l.deserted=c.getBoolean("deserted");
             l.lairX = c.getInt("lairX");
             l.lairZ = c.getInt("lairZ");
+            if (c.contains("seen")) l.lastSeen = readSighting(c.getCompound("seen"));
+            for (Tag record : c.getList("reports", Tag.TAG_COMPOUND)) {
+                var sighting = (CompoundTag) record;
+                if (sighting.hasUUID("town")) l.reports.put(sighting.getUUID("town"), readSighting(sighting));
+            }
             CompoundTag losses = c.getCompound("losses");
             for (String k : losses.getAllKeys()) {
                 try {
@@ -147,6 +185,8 @@ public final class RaidData extends SavedData {
             d.leaders.put(l.id, l);
         }
         d.lastRollDay = tag.contains("lastRollDay") ? tag.getLong("lastRollDay") : -1;
+        if (tag.hasUUID("warned") && tag.contains("muster") && tag.contains("due") && !tag.contains("active"))
+            d.approach = new Approach(tag.getUUID("warned"), tag.getLong("muster"), tag.getLong("due"));
         if (tag.contains("active")) {
             CompoundTag a = tag.getCompound("active");
             int[] c = a.getIntArray("center");

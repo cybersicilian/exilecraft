@@ -44,6 +44,16 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     private String model = "";
     private Map<BlockPos, BlockState> originals = new LinkedHashMap<>();
     private long materialRevision;
+    private java.util.List<BlockPos> sockets = java.util.List.of();
+
+    /** Only rescan the paid materials when forming or receiving a changed material palette. */
+    private void materialsChanged() {
+        materialRevision++;
+        sockets = originals.entrySet().stream().filter(e -> e.getValue().getBlock() instanceof MachineFrame)
+                .map(Map.Entry::getKey).toList();
+    }
+
+    public java.util.List<BlockPos> frameOffsets() { return sockets; }
 
     /** Changes when the construction changes. A working-state packet alone preserves the cached skin. */
     public long materialRevision() { return materialRevision; }
@@ -66,9 +76,9 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         this.definition = definition;
         this.rotation = rotation;
         this.model = model;
-        materialRevision++;
         this.originals.clear();
         this.originals.putAll(originals);
+        materialsChanged();
         this.ownData = ownData;
         invalidate();
         body.formed(this, level == null ? 0 : level.getGameTime());   // the client plays the forming from here (#2547)
@@ -116,6 +126,10 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         return signalCells;
     }
 
+    private final PortGovernor governor = new PortGovernor(this);
+
+    public PortGovernor governor() { return governor; }
+
     @Override
     public Level level() { return level; }
 
@@ -157,6 +171,11 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     /** Parts can be queried before the master is installed, and datapacks can replace an existing process. */
     void reconnect(@Nullable FormedBehaviour behaviour) {
         connected = behaviour;
+        invalidateFaces();
+    }
+
+    /** Wake networks which cache availability when an operator changes an item valve. */
+    public void invalidateFaces() {
         if (level == null || level.isClientSide()) return;
         for (var offset : originals.keySet()) {
             var at = worldPosition.offset(offset);
@@ -258,7 +277,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
                 for (long at : c.getLongArray("offsets")) originals.put(BlockPos.of(at), state);
             } else originals.put(BlockPos.of(c.getLong("at")), state);
         }
-        if (previousTurn != rotation || !previous.equals(originals)) materialRevision++;
+        if (previousTurn != rotation || !previous.equals(originals)) materialsChanged();
         ownData = FormedParts.optional(tag, "own");
         data = tag.getCompound("data");
         body.load(tag.getCompound("body"));

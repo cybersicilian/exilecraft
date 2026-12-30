@@ -2,8 +2,12 @@ package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -30,7 +34,20 @@ public final class RoleMaterials {
     /** Kelp boiled and set: the coast's gelling agent. */
     public static final DeferredItem<Item> AGAR = ITEMS.registerSimpleItem("agar");
 
+    private static final TagKey<Item> WRITING = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "writing_surfaces"));
+
     private RoleMaterials() {}
+
+    /** Match the recipe role for notes, gestures and readings. Core alone also supplies both plain sheets. */
+    public static boolean writingSurface(ItemStack stack) {
+        return !stack.isEmpty() && stack.is(WRITING);
+    }
+
+    /** A slip, named map, receipt or other annotated sheet must never be spent as stationery. */
+    public static boolean blankSheet(ItemStack stack) {
+        return writingSurface(stack) && stack.getComponentsPatch().isEmpty() && !stack.hasCraftingRemainingItem();
+    }
 
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);

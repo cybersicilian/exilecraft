@@ -80,7 +80,9 @@ public final class Graves {
 
     /** A grave robbed for the first time by {@code p}: one time in three, less the bonus, its dead wake. */
     static void robbed(ServerPlayer p, ServerLevel level, BlockPos pos) {
-        double chance = WAKE_CHANCE * (1 - Mth.clamp(ExileSkills.bonus(p, WAKE), 0, 1));
+        // Quiet robbing reduces hostile wakes. It cannot suppress the separate one-in-three ally roll.
+        boolean help = LocalSky.isNightAt(level,pos) && ExileSkills.has(p,RESTLESS_HELP);
+        double chance = help ? WAKE_CHANCE : WAKE_CHANCE * (1 - Mth.clamp(ExileSkills.bonus(p, WAKE), 0, 1));
         if (p.getRandom().nextDouble() < chance) wake(p, level, pos);
     }
 

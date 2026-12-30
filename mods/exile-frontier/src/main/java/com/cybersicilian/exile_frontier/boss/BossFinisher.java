@@ -307,7 +307,7 @@ public final class BossFinisher {
         Clips clips = spec.clips();
         if (clips.seize() != null && ticks == Math.max(1, tell - clips.seizeImpact())) cue(level, SEIZE);
         if (ticks < tell) return;
-        if (inRing(p, ringAt)) {
+        if (inRing(p, ringAt) && !com.cybersicilian.exile_core.skills.SentinelGuard.anchored(p)) {
             seize(level, p);
         } else { // stepped out: the grip closes on nothing
             victim = null;

@@ -30,11 +30,16 @@ class BuildNetworkTest {
         var bill = IntStream.range(0, BuildNetwork.MAX_NEEDS).mapToObj(i ->
                 new BuildNetwork.Need("item" + i, 5, 3, i % 2 == 0)).toList();
         var row = new BuildNetwork.Row("exile_command:stamp/house", "", 66, site, bill);
-        var book = new BuildNetwork.Works(true, "", "", "", 2, 4, 1, true, UUID.randomUUID(),
-                24, 25, BuildNetwork.Feedback.CHANGED, List.of(row));
+        var book = new BuildNetwork.Works(true, "", "", "", 2, 4, 1, 3, true, true, UUID.randomUUID(),
+                24, 25, 4, BuildNetwork.Feedback.CHANGED, List.of(row), List.of(
+                        new BuildNetwork.Batch("minecraft:birch_door", 3, List.of(
+                                new BuildNetwork.Need("minecraft:birch_planks", 6, 2, true)))));
         check(BuildNetwork.Works.CODEC, book);
         check(BuildNetwork.Works.CODEC, BuildNetwork.Works.NONE);
         check(BuildNetwork.Order.CODEC, BuildNetwork.Order.read(book, 12));
+        var pledge = new BuildNetwork.Delivery(new BuildNetwork.Order(book.townId(), site.key(), site.stage(),
+                site.revision(), -1, book.first()), bill.getFirst(), 3, 2);
+        check(BuildNetwork.Delivery.CODEC, pledge);
         check(BuildNetwork.Order.CODEC, BuildNetwork.Order.edit(book, site, BuildQueue.Change.TOGGLE));
     }
 
@@ -49,6 +54,16 @@ class BuildNetworkTest {
         assertEquals(2, plans.forRoom("joinery"));
         assertEquals(-1, plans.forRoom("smithy"));
         assertEquals(-1, StampNetwork.Book.NONE.forRoom("study"));
+    }
+
+    @Test void draftPlacementAndErasureAreExplicitAndPreserveBothEndpoints() {
+        var from = new BlockPos(14, 63, 49);
+        var to = new BlockPos(42, 63, 49);
+        assertFalse(new StampNetwork.Order("cottage", from, 2).draft());
+        assertFalse(new StampNetwork.Order("cottage", from, to, 2).draft());
+        check(StampNetwork.Order.CODEC, new StampNetwork.Order("cottage", from, to, 2, true));
+        check(BuildNetwork.Order.CODEC, new BuildNetwork.Order(UUID.randomUUID(), "s22", 0, 0,
+                BuildQueue.Change.ERASE_DRAFT.ordinal(), 0));
     }
 
     @Test void everyLotGetsItsOwnShortageAndBothEndpointsReachTheSurveyor() {

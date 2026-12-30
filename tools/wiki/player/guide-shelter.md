@@ -19,10 +19,10 @@ Only your best room of each kind counts in full. Try a dining room next. Give it
 
 ## Buy Parts for a Timber House
 
-Bring a shopping list to a [[guide-towns|settlement]]. For one oak door and one casement, collect **six planks, three rope hinges, two frames, three pegs, a rawhide strip, two glass panes and a copper ingot**.
+Bring a shopping list to a [[guide-towns|settlement]]. For one oak door and one casement, collect **six planks, three rope hinges, two frames, three pegs, a rawhide strip, two glass panes and a copper ingot**. At base prices, the parts cost **98 garnet beads** in all. Local prices and lot sizes vary.
 
 - A woodcutter sells planks. Check a builder for frames and a fletcher for pegs and hinges. Tailors prepare rawhide strips.
-- Ask a glassblower for panes and a smith for copper. A developed village may already have a finished casement.
+- Ask a glassblower for panes and a smith for the copper ingot. Compare the village builder’s price with the cost of the parts. At base prices, a finished casement costs 70 garnet beads and its parts cost 51 garnet beads.
 - For the door, fill the left column with a hinge, frame and hinge. Fill the middle column with oak. Put a peg, an oak plank and rawhide down the right.
 - For the casement, put a frame between two panes. Set a peg, plank and hinge above them and a peg, plank and copper ingot below.
 

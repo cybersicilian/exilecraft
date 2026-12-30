@@ -76,6 +76,75 @@ public final class AssemblyGameTest {
         h.succeed();
     }
 
+    private static void checkStock(GameTestHelper h, String id, String included, String excluded) {
+        var manager = h.getLevel().getRecipeManager();
+        var inputs = manager.byKey(ResourceLocation.parse(id)).orElseThrow().value().getIngredients();
+        h.assertTrue(takes(inputs, included), id + " lost " + included);
+        h.assertTrue(!takes(inputs, excluded), id + " accepts " + excluded);
+    }
+
+    private static void checkFinishes(GameTestHelper h) {
+        var mods = ModList.get();
+        if (mods.isLoaded("mcwpaths") && mods.isLoaded("everycomp") && mods.isLoaded("iceandfire")) {
+            String path = "everycomp:mcp/iceandfire/dreadwood_planks_path";
+            String board = "iceandfire:dreadwood_planks", saw = "exile_tinkers:saw";
+            craft(h, 2, path, 6, board, FittedRecipes.PEG, saw, "");
+            craft(h, 2, path, 0, board, saw);
+            craft(h, 2, "minecraft:stick", 4, board, saw);
+        }
+        if (mods.isLoaded("interiors")) {
+            craft(h, 2, "interiors:red_chair", 1, "interiors:white_chair", "minecraft:red_dye");
+            craft(h, 2, "interiors:red_floor_chair", 1, "interiors:white_floor_chair", "minecraft:red_dye");
+        }
+        if (mods.isLoaded("immersiveengineering") && mods.isLoaded("farmersdelight")) {
+            String cloth = "farmersdelight:canvas";
+            for (var metal : List.of("copper", "electrum")) {
+                String bare = "immersiveengineering:wirecoil_" + metal;
+                craft(h, 3, bare + "_ins", 4, cloth, bare, cloth, bare, cloth, bare, cloth, bare, cloth);
+                craft(h, 2, bare, 1, bare + "_ins", "immersiveengineering:wirecutter");
+            }
+        }
+        if (!mods.isLoaded("mcwfurnitures")) return;
+        String glass = "minecraft:glass", seal = "minecraft:clay_ball";
+        craft(h, 2, "mcwfurnitures:oak_glass_table", 1, glass, seal, "mcwfurnitures:oak_coffee_table", "");
+        if (mods.isLoaded("everycomp") && mods.isLoaded("alexscaves")) {
+            String base = "everycomp:mcfur/alexscaves/pewen_";
+            craft(h, 2, base + "glass_table", 1, glass, seal, base + "coffee_table", "");
+            craft(h, 2, base + "glass_table", 0, glass, seal, "mcwfurnitures:oak_end_table", "");
+        }
+    }
+
+    private static void checkRecovery(GameTestHelper h) {
+        var mods = ModList.get();
+        checkStock(h, "create:crushing/crimsite_recycling", "create:cut_crimsite", "create:cut_crimsite_stairs");
+        checkStock(h, "create:milling/diorite_recycling", "create:cut_diorite", "create:cut_diorite_wall");
+        if (mods.isLoaded("garnished")) {
+            checkStock(h, "garnished:crushing/materials_from_abyssal_stone",
+                    "garnished:abyssal_stone", "garnished:abyssal_stone_slab");
+            checkStock(h, "garnished:crushing/solemn_dust",
+                    "garnished:ritualistic_stone", "garnished:ritualistic_stone_stairs");
+        }
+        if (mods.isLoaded("delightfulcreators") && mods.isLoaded("farmersdelight")) {
+            var manager = h.getLevel().getRecipeManager();
+            for (var path : List.of("deploying/cabbage_rolls", "sequenced_assembly/mushroom_rice")) {
+                var id = ResourceLocation.parse("delightfulcreators:" + path);
+                h.assertTrue(manager.byKey(id).isPresent(), "Missing recipe after item codec " + id);
+            }
+        }
+        if (mods.isLoaded("tconstruct")) {
+            checkStock(h, "tconstruct:smeltery/melting/clay/terracotta", "minecraft:bricks", "minecraft:brick_stairs");
+            checkStock(h, "exile_core:recycling/clay_stairs", "minecraft:brick_stairs", "minecraft:brick_wall");
+            checkStock(h, "exile_core:recycling/copper_stairs", "minecraft:oxidized_cut_copper_stairs",
+                    "minecraft:oxidized_cut_copper");
+        }
+        if (mods.isLoaded("createdieselgenerators") && mods.isLoaded("framedblocks")) {
+            checkStock(h, "createdieselgenerators:crushing/wood_chip_hanging_signs",
+                    "minecraft:oak_hanging_sign", "framedblocks:framed_hanging_sign");
+            checkStock(h, "exile_core:recycling/board_hanging_signs",
+                    "framedblocks:framed_hanging_sign", "minecraft:oak_hanging_sign");
+        }
+    }
+
     @GameTest(template = "empty")
     public static void fullPackHasDrivenLinesAndNoLooseTimberShortcuts(GameTestHelper h) {
         var mods = ModList.get();
@@ -91,6 +160,8 @@ public final class AssemblyGameTest {
             h.assertTrue(type != null && type.getNamespace().equals("create"), "Wrong machine for " + key);
             h.assertTrue(!row.getResultItem(level.registryAccess()).isEmpty(), "No result for " + key);
         }
+        checkRecovery(h);
+        checkFinishes(h);
         var needHand = new HashSet<>(PRODUCTS);
         var needDrive = new HashSet<>(PRODUCTS);
         int boats = 0, signs = 0, compat = 0, machines = 0;

@@ -75,7 +75,10 @@ public final class CouncilScreen extends Screen {
     private void build() {
         setFocused(null);
         clearWidgets();
-        var l = layout;
+        var full = CouncilLayout.fit(width, height);
+        int depth = book.lines().stream().mapToInt(row -> font.split(Component.literal(
+                row.title() + " · " + row.figure() + "\n" + row.detail()), full.detailWidth(false) - 12).size()).max().orElse(1);
+        var l = layout = full.compact(book.lines().size(), depth * step());
         top = CouncilLayout.reveal(top, focus, l.rows(), book.lines().size());
         String heading = line().title() + " · " + line().figure();
         String body = heading + "\n" + line().detail();
@@ -85,13 +88,13 @@ public final class CouncilScreen extends Screen {
         button(l.right() - 17, l.y() + 5, 17, 16, "×", reviewing ? "Cancel Review" : "Close", false, this::onClose);
         if (book.token() == 0) return;
         if (!reviewing) {
-            button(l.right() - 37, l.y() + 5, 17, 16, "↻", "Refresh", false,
+            button(l.right() - 37, l.y() + 5, 17, 16, "R", "Refresh (R)", false,
                     () -> send(Request.REFRESH, book.tab(), absolute()));
             for (int i = 0; i < TABS.length; i++) {
                 int index = i;
                 int start = l.left() + l.inner() * i / TABS.length;
                 int end = l.left() + l.inner() * (i + 1) / TABS.length;
-                button(start, l.y() + 24, end - start - 1, 18, TABS[i], TABS[i], i == book.tab(), () -> tab(index));
+                button(start, l.y() + 24, end - start - 1, 18, TABS[i], TABS[i] + " (" + (i + 1) + ")", i == book.tab(), () -> tab(index));
             }
             for (int i = top; i < Math.min(book.lines().size(), top + l.rows()); i++) {
                 var row = book.lines().get(i);
@@ -125,7 +128,7 @@ public final class CouncilScreen extends Screen {
 
     private Press button(int x, int y, int w, int h, String label, String name, boolean selected, Runnable action) {
         Press b = new Press(x, y, w, h, label, name, selected, action);
-        if (label.length() == 1 || font.width(label) > w - 7) b.setTooltip(Tooltip.create(Component.literal(name)));
+        if (name.endsWith(")") || label.length() == 1 || font.width(label) > w - 7) b.setTooltip(Tooltip.create(Component.literal(name)));
         return addRenderableWidget(b);
     }
 
@@ -149,8 +152,9 @@ public final class CouncilScreen extends Screen {
             int ink = opaque(!active ? Dusk.MUTED : selected || lit ? Dusk.GILT_HI : Dusk.TEXT);
             int bg = opaque(lit || selected ? Dusk.BUTTON_LIT : row == null ? Dusk.BUTTON : Dusk.BUTTON_DARK);
             g.fill(x, y, x + w, y + h, bg);
-            if (lit || row == null) DuskArt.box(g, x, y, w, h, opaque(lit ? Dusk.GILT_HI : selected ? Dusk.GILT : Dusk.LINE));
-            if (selected) g.fill(x + 1, y + 1, x + 3, y + h - 1, opaque(Dusk.GILT_HI));
+            if (lit || selected || row == null && !active) DuskArt.box(g, x, y, w, h, opaque(lit ? Dusk.GILT_HI : selected ? Dusk.GILT : Dusk.LINE));
+            if (selected && row == null) g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, opaque(Dusk.GILT_HI));
+            if (selected && row != null) g.fill(x + 1, y + 1, x + 3, y + h - 1, opaque(Dusk.GILT_HI));
             if (row == null) {
                 g.drawCenteredString(font, fit(label, w - 6), x + w / 2, cy - 4, ink);
             } else {
@@ -169,7 +173,15 @@ public final class CouncilScreen extends Screen {
         DuskArt.panel(g, l.x(), l.y(), l.width(), l.height(), 252);
         String heading = pending > 0 ? "Waiting for the Council…" : reviewing ? "Review · " + line().verb()
                 : flash > 0 ? notice : book.banner();
-        g.drawString(font, fit(heading, l.inner() - 44), l.left() + 2, l.y() + 9, opaque(Dusk.GILT_HI));
+        int crest = l.left() + 7, crown = l.y() + 6;
+        int gold = opaque(Dusk.GILT_HI);
+        for (int i = 0; i < 13; i++) {
+            int r = Math.min(5, 12 - i);
+            g.fill(crest - r, crown + i, crest + r + 1, crown + i + 1, gold);
+            if (r > 1 && i > 0) g.fill(crest - r + 1, crown + i, crest + r, crown + i + 1, 0xFF723041);
+        }
+        DuskArt.diamond(g, crest, crown + 5, 2, gold);
+        g.drawString(font, fit(heading, l.inner() - 58), l.left() + 17, l.y() + 9, opaque(Dusk.GILT_HI));
         if (!reviewing) {
             g.drawCenteredString(font, (absolute() + 1) + " / " + book.count(),
                     (l.left() + l.split()) / 2, l.footer() + 5, opaque(Dusk.TEXT));
@@ -243,6 +255,8 @@ public final class CouncilScreen extends Screen {
             return super.keyPressed(key, scan, mods);
         }
         switch (key) {
+            case GLFW.GLFW_KEY_1, GLFW.GLFW_KEY_2, GLFW.GLFW_KEY_3, GLFW.GLFW_KEY_4, GLFW.GLFW_KEY_5 ->
+                    tab(key - GLFW.GLFW_KEY_1);
             case GLFW.GLFW_KEY_UP -> move(-1);
             case GLFW.GLFW_KEY_DOWN -> move(1);
             case GLFW.GLFW_KEY_HOME -> choose(0);

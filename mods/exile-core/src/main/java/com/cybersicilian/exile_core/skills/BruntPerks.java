@@ -11,7 +11,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -33,23 +32,25 @@ public final class BruntPerks {
     public static final String STILL_STANDING = "resilience.still_standing", PASS_IT_ON = "rotproof.pass_it_on",
             RELAY = "sprinting.relay", RIDE_DOWN = "riding.ride_down";
     static final float LOW = 0.25F, TRAMPLE = 4F;
-    static final double THROW_RANGE = 3, RELAY_RANGE = 2, SMALL = 1.2, GALLOP = 0.35;
-    static final int STAND_EVERY = 1200, RELAY_TICKS = 200, RELAY_EVERY = 100;
+    static final double THROW_RANGE = 3, SMALL = 1.2, GALLOP = 0.35;
 
     private BruntPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BruntPerks::onTaken);
         NeoForge.EVENT_BUS.addListener(BruntPerks::onHit);
         ServerPerkTicks.add(BruntPerks::onTick);
     }
 
-    /** Still Standing: read as the hit comes in, after armour and resistances have cut it. */
-    private static void onTaken(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+    /** Still Standing: read after the hit lands, after armour and resistances have cut it. */
+    static boolean crossed(float previous, float current, float line) {
+        return previous >= line && current < line && current > 0;
+    }
+
+    static void taken(ServerPlayer p, net.minecraft.world.damagesource.DamageSource source, float previous, float current) {
         float line = p.getMaxHealth() * LOW;
-        if (p.getHealth() < line || p.getHealth() - e.getAmount() >= line || !ExileSkills.has(p, STILL_STANDING)
-                || !NicheActs.rationed(p, "still_standing", STAND_EVERY)) return;
+        if (!crossed(previous, current, line) || !ExileSkills.has(p, STILL_STANDING)
+                || !(source.getEntity() instanceof LivingEntity || HornPerks.fighting(p))
+                || !FightUses.spend(p, STILL_STANDING)) return;
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(THROW_RANGE), m -> m instanceof Enemy && m.isAlive())) {
             m.knockback(1.5, p.getX() - m.getX(), p.getZ() - m.getZ());
         }
@@ -59,26 +60,18 @@ public final class BruntPerks {
 
     /** Pass It On. */
     private static void onHit(LivingDamageEvent.Post e) {
-        if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
+        if (e.getNewDamage() <= 0 || !(e.getSource().getEntity() instanceof ServerPlayer p)
+                || e.getEntity() == p || p.isAlliedTo(e.getEntity()) || !NicheActs.real(p)) return;
         MobEffectInstance wither = p.getEffect(MobEffects.WITHER);
         if (wither == null || !ExileSkills.has(p, PASS_IT_ON)) return;
         LivingEntity foe = e.getEntity();
-        p.removeEffect(MobEffects.WITHER);
-        if (!foe.getType().is(Tags.EntityTypes.BOSSES)) {
-            foe.addEffect(new MobEffectInstance(MobEffects.WITHER, wither.getDuration(), wither.getAmplifier()), p);
-        }
+        if (foe.isAlive() && !foe.getType().is(Tags.EntityTypes.BOSSES)
+                && foe.addEffect(new MobEffectInstance(wither), p)) p.removeEffect(MobEffects.WITHER);
     }
 
-    /** Relay and Ride Down: twice a second. */
+    /** Ride Down: twice a second. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0 || !NicheActs.real(p)) return;
-        if (p.isSprinting() && ExileSkills.has(p, RELAY)) {
-            for (Player ally : p.level().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(RELAY_RANGE), a -> a != p && a.isAlive())) {
-                if (ally instanceof ServerPlayer sp && NicheActs.rationed(sp, "relay", RELAY_EVERY)) {
-                    sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, RELAY_TICKS, 1), p);
-                }
-            }
-        }
         if (p.getVehicle() instanceof AbstractHorse mount && mount.getDeltaMovement().horizontalDistance() >= GALLOP
                 && ExileSkills.has(p, RIDE_DOWN)) {
             for (Mob m : p.level().getEntitiesOfClass(Mob.class, mount.getBoundingBox().inflate(0.4),

@@ -129,6 +129,7 @@ final class CaravanRoads {
      */
     static void dress(ServerLevel level, TravelerEntity e, Traveler t) {
         e.setCustomName(Component.translatable("entity.exile_legends.carter.named", t.fromName));
+        if (t.cargoUnits()>0) PackTrain.accompany(level,e);
         Vehicles.accustom(e);
         Vec3 behind = e.position().subtract(e.getLookAngle().multiply(2.5, 0, 2.5));
         for (VehicleKind kind : List.of(VehicleKind.SUPPLY_CART, VehicleKind.HAND_CART)) {
@@ -143,6 +144,7 @@ final class CaravanRoads {
 
     /** Takes a carter's cart off the road with them. */
     static void dropCart(Entity carter, UUID traveler) {
+        if (carter instanceof TravelerEntity lead) PackTrain.crew(lead).forEach(Entity::discard);
         String mine = CART + "." + traveler;
         carter.level().getEntities(carter, carter.getBoundingBox().inflate(8), x -> x.getTags().contains(mine))
                 .forEach(Entity::discard);

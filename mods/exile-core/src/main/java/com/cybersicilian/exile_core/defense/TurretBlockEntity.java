@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.HolderLookup;
@@ -45,7 +46,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * <p>What it keeps is its card's {@link Settings} (#1924), set from a Command Post: whom it shoots first, whether it
  * stands down, and whether the town's haulers keep its crate fed. They travel on the item, so a turret moved keeps them.
  */
-public final class TurretBlockEntity extends BlockEntity implements Moves, KeepsState {
+public final class TurretBlockEntity extends BlockEntity implements Moves, KeepsState, MachineHost.Hosted {
     public static final int YAW = 0, PITCH = 1, KICK = 2, LOADED = 3, ROUNDS = 4, READY = 5, LEVER = 6;
 
     /**
@@ -71,6 +72,10 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
 
     private final Fortification fort = new Fortification();
     public Fortification fort() { return fort; }
+
+    @Override public Optional<MachineHost> machineHost() {
+        return trap==null ? fort.panel(this) : Optional.empty();
+    }
 
     @Override public void setRemoved() {
         if (level instanceof ServerLevel server) ListeningDrums.forget(server,worldPosition);
@@ -211,6 +216,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         last = now;
         Vec3 muzzle = launcher.muzzle(level, pos);
         int rounds = rounds(level, pos, launcher);
+        if (fort.commissioned()) fort.readings.load(muzzle!=null,launcher.drawsRounds()?rounds:-1);
         parts.set(this, READY, muzzle == null ? 0 : 1);
         parts.set(this, LOADED, rounds > 0 ? 1 : 0);
         parts.set(this, ROUNDS, rounds / (float) FULL);
@@ -236,7 +242,10 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         if (launcher.drawsRounds() && round.isEmpty()) return;
         if (launcher.fire(level, pos, muzzle, target, aim, round)) {
             parts.pulse(this, KICK);
-            if (fort.online()) fort.fired(now);
+            if (fort.online()) {
+                fort.fired(now);
+                fort.shot(this,now);
+            }
             ItemStack kept = launcher.afterShot(round);   // a charge cell goes back, a shot lighter (#3237)
             if (!kept.isEmpty()) giveBack(level, pos, kept);
         } else if (!round.isEmpty()) giveBack(level, pos, round);

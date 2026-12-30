@@ -6,7 +6,6 @@ import com.cybersicilian.exile_core.remodel.client.RemodelAnimatable;
 import com.cybersicilian.exile_core.remodel.client.RemodelRenderer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -31,7 +30,6 @@ public final class BeastLook {
         modBus.addListener((EntityRenderersEvent.AddLayers e) ->
                 renderer = new RemodelRenderer<>(e.getContext(), new RemodelAnimatable(EntityType.PLAYER, BEAST)));
         NeoForge.EVENT_BUS.addListener(BeastLook::onRender);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> BeastSync.forget());
     }
 
     private static void onRender(RenderPlayerEvent.Pre e) {

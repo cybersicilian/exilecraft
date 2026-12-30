@@ -14,6 +14,9 @@ from zipfile import ZipFile
 
 NAMES = {"Exilecraft", "Exilecraft • Private Alpha"}
 PACKS = {"exile-ores", "exile-progression", "exile-tags", "exile-world"}
+# Four core packs are mandatory even for legacy exports. The House first ships separately in .10.
+CITY_PACK = "house-of-boul"
+MANAGED_PACKS = PACKS | {CITY_PACK}
 MC, NEO = "1.21.1", "21.1.267"
 INSTALLER = "25bbe66e82205abeccdfd23bdac61e6a8e9ff1333885f3c9f31d392a5ec97e60"
 ARGS = f"libraries/net/neoforged/neoforge/{NEO}/unix_args.txt"
@@ -159,6 +162,20 @@ def plan(archive):
     for name in PACKS:
         if f"moonlight-global-datapacks/{name}/pack.mcmeta" not in outputs:
             raise ValueError("Missing data pack " + name)
+    prefix = "moonlight-global-datapacks/"
+    folders = {path.removeprefix(prefix).split("/")[0] for path in outputs if path.startswith(prefix)}
+    if folders - MANAGED_PACKS:
+        raise ValueError("Unknown data pack layout")
+    if CITY_PACK in folders:
+        def city_json(name):
+            entry = outputs.get(prefix + CITY_PACK + "/" + name)
+            if entry is None or isinstance(entry, dict) or not 0 < entry.file_size <= 65536:
+                raise ValueError("Missing or invalid House data pack file " + name)
+            return json.loads(archive.read(entry))
+        meta = city_json("pack.mcmeta")
+        pack = meta.get("pack") if isinstance(meta, dict) else None
+        if not isinstance(pack, dict) or pack.get("pack_format") != 48 or city_json("data/exile_legends/house/city.json") != {}:
+            raise ValueError("Invalid House data pack")
     return outputs
 
 
@@ -183,8 +200,6 @@ def unpack(pointer, target, reuse=None, token=None):
                         transfer(stream, path, entry.file_size)
     # Match pack/tools/boot-test.sh and the private server ZIP on a dedicated host.
     packs = target / "moonlight-global-datapacks"
-    if {p.name for p in packs.iterdir()} != PACKS:
-        raise ValueError("Unknown data pack layout")
     (target / "world").mkdir()
     packs.rename(target / "world/datapacks")
     defaults = {name: digest(target / name) for name in outputs if name.split("/")[0] in CONFIG}

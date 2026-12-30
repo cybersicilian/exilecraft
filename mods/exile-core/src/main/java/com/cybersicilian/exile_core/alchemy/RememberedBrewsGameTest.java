@@ -6,14 +6,17 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyMemory;
 import com.cybersicilian.exile.rules.alchemy.AlchemyRecipeCard;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -148,6 +151,14 @@ public final class RememberedBrewsGameTest {
         p.getInventory().add(new ItemStack(Items.PAPER));
         h.assertTrue(RememberedBrews.act(p, RememberedBrews.Act.CARD, key), "a card is written");
         h.assertTrue(p.getInventory().countItem(Items.PAPER) == 0, "the paper is used");
+        var note = new ItemStack(Items.PAPER);
+        note.set(DataComponents.CUSTOM_NAME, Component.literal("Return address"));
+        p.getInventory().add(note);
+        h.assertFalse(RememberedBrews.act(p, RememberedBrews.Act.CARD, key), "a written sheet is not blank");
+        p.getInventory().add(new ItemStack(RoleMaterials.PARCHMENT.get(), 2));
+        h.assertTrue(RememberedBrews.act(p, RememberedBrews.Act.CARD, key), "write on parchment");
+        h.assertTrue(p.getInventory().countItem(RoleMaterials.PARCHMENT.get()) == 1
+                && p.getInventory().countItem(Items.PAPER) == 1, "use exactly one blank sheet and keep the note");
         ItemStack card = p.getInventory().items.stream().filter(s -> s.is(AlchemyRegistry.RECIPE_CARD.get())).findFirst().orElse(ItemStack.EMPTY);
         h.assertTrue(!card.isEmpty() && RecipeCardItem.read(card.get(AlchemyRegistry.CARD.get())).equals(f.card()),
                 "the card holds the remembered recipe");

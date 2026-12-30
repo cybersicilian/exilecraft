@@ -1,0 +1,24 @@
+{
+  "windows": {"tabs": ["work", "output", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:abattoir"],
+  "signatures": ["trolley"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2000,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "runner", "box": [59, 15, 42, 31], "motion": "slide", "x": 28, "y": 0},
+    {"art": "tooth", "box": [72, 40, 16, 32], "motion": "slide", "x": 28, "y": 0},
+    {"art": "belting", "box": [5, 80, 150, 21]},
+    {"art": "roller", "box": [15, 75, 26, 26], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [41, 75, 26, 26], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [67, 75, 26, 26], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [93, 75, 26, 26], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [119, 75, 26, 26], "motion": "turn", "angle": 360}
+  ]
+}

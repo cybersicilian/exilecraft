@@ -20,12 +20,9 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -43,13 +40,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       air: every animal near that eats that feed comes to you.</li>
  *   <li><b>Knee Halter</b> ({@code husbandry.knee_halter}): cord on an animal ties it where it stands ({@link Tether});
  *       crouch with an empty hand on it to untie and have the cord back.</li>
- *   <li><b>Check the Teeth</b> ({@code husbandry.check_the_teeth}): crouch and use an empty hand on a calm animal: a dial
+ *   <li><b>Check the Teeth</b> ({@code husbandry.check_the_teeth}): inspect a calm animal with the action picker for a dial
  *       for how far grown a young one is, or how ready a grown one is to breed again.</li>
- *   <li><b>Laying On</b> ({@code warding.laying_on}): hold use with an empty hand on an ally standing still and they
+ *   <li><b>Laying On</b> ({@code warding.laying_on}): touch an ally with empty hands and stay still together while they
  *       mend slowly.</li>
  *   <li><b>Ring Test</b> ({@code enchanting.ring_test}): crouch and use an item on an enchanting table: it rings with
  *       the count of enchantments it can still hold.</li>
- *   <li><b>Unpick</b> ({@code tailoring.unpick}): crouch and use shears with wool, a carpet or a cloth garment in the
+ *   <li><b>Unpick</b> ({@code tailoring.unpick}): crouch and use shears with a carpet or a cloth garment in the
  *       other hand to pick it back into thread.</li>
  *   <li><b>Cut Thong</b> ({@code tailoring.cut_thong}): use a knife with leather in the other hand to cut it round into
  *       a lead.</li>
@@ -69,13 +66,14 @@ public final class HandlerPerks {
     static final double FEED_REACH = 32;
     static final int GROWING = 24_000, BREED_REST = 6_000, MEND = 60;
     /** Thread from one piece: wool, a carpet, a garment. */
-    static final int WOOL_THREAD = 4, CARPET_THREAD = 2, GARMENT_THREAD = 3;
+    static final int CARPET_THREAD = 2, GARMENT_THREAD = 3;
 
     private HandlerPerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(HandlerPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(HandlerPerks::onEntityUse);
+        ServerPerkTicks.add(e -> tend((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, HandlerPerks::onBlockUse);
     }
 
@@ -110,7 +108,7 @@ public final class HandlerPerks {
     private static boolean feedBucket(ServerPlayer p, ItemStack feed) {
         int come = 0;
         for (Animal a : p.serverLevel().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(FEED_REACH),
-                m -> m.isAlive() && m.isFood(feed) && !m.isLeashed())) {
+                m -> StockHandling.free(p,m) && m.isFood(feed))) {
             a.getNavigation().moveTo(p, 1.2);
             come++;
         }
@@ -120,10 +118,10 @@ public final class HandlerPerks {
         return true;
     }
 
-    /** Unpick: wool, a carpet or a cloth garment in the other hand back into thread; the shears wear. */
+    /** Unpick: a carpet or a cloth garment in the other hand back into thread; the shears wear. */
     private static boolean unpick(ServerPlayer p, ItemStack shears, ItemStack cloth) {
-        int thread = cloth.is(ItemTags.WOOL) ? WOOL_THREAD : cloth.is(ItemTags.WOOL_CARPETS) ? CARPET_THREAD
-                : cloth.is(CLOTHES) ? GARMENT_THREAD : 0;
+        int thread = cloth.is(ItemTags.WOOL_CARPETS) ? CARPET_THREAD
+                : TextileWork.clothing(cloth) ? GARMENT_THREAD : 0;
         if (thread == 0) return false;
         cloth.shrink(1);
         shears.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
@@ -139,21 +137,18 @@ public final class HandlerPerks {
         ItemStack held = p.getMainHandItem();
         boolean done = false;
         if (target instanceof Animal a && !a.isVehicle()) {
-            if (held.is(HandVerbPerks.CORDAGE) && ExileSkills.has(p, KNEE_HALTER) && Tether.pin(a, HALTER)) {
+            if (held.is(HandVerbPerks.CORDAGE) && ExileSkills.has(p, KNEE_HALTER) && StockHandling.free(p,a) && Tether.pin(a, HALTER)) {
                 a.getPersistentData().putString(HALTER_CORD, BuiltInRegistries.ITEM.getKey(held.getItem()).toString());
                 if (!p.getAbilities().instabuild) held.shrink(1);
                 p.serverLevel().playSound(null, a.blockPosition(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.NEUTRAL, 0.7f, 1.0f);
                 ExileXp.awardFirst(p, Skill.named("husbandry"), 3.0, "knee_halter");
                 done = true;
-            } else if (held.isEmpty() && p.isSecondaryUseActive() && Tether.free(a, HALTER)) {
+            } else if (held.isEmpty() && p.isSecondaryUseActive() && StockHandling.mayHandle(p,a) && Tether.free(a, HALTER)) {
                 String cord = a.getPersistentData().getString(HALTER_CORD);
                 a.getPersistentData().remove(HALTER_CORD);
                 Item back = cord.isEmpty() ? Items.STRING : BuiltInRegistries.ITEM.get(ResourceLocation.parse(cord));
                 give(p, new ItemStack(back == Items.AIR ? Items.STRING : back));
                 p.serverLevel().playSound(null, a.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.NEUTRAL, 0.7f, 1.0f);
-                done = true;
-            } else if (held.isEmpty() && p.isSecondaryUseActive() && !(a instanceof AbstractHorse) && ExileSkills.has(p, CHECK_THE_TEETH)) {
-                checkTeeth(p, a);
                 done = true;
             }
         } else if (target instanceof ServerPlayer ally && held.isEmpty() && ExileSkills.has(p, LAYING_ON)) {
@@ -166,25 +161,55 @@ public final class HandlerPerks {
     }
 
     /** Check the Teeth: a growth dial for the young, a readiness dial for the grown. */
-    private static void checkTeeth(ServerPlayer p, Animal a) {
+    static void checkTeeth(ServerPlayer p, Animal a) {
         int age = a.getAge();
         double share = age < 0 ? 1.0 + age / (double) GROWING : age == 0 ? 1.0 : 1.0 - age / (double) BREED_REST;
         Cue.glance(p, a.getEyePosition(), a.isBaby() ? Cue.Gauge.PROGRESS : Cue.Gauge.LIFE, Math.max(0, Math.min(1, share)));
+        String timing = age == 0 ? "Adult · no breeding cooldown"
+                : (age < 0 ? "Adult in " : "Breeding rest · ") + (Math.abs(age)+19)/20 + " s";
+        Cue.overheard(p,a,net.minecraft.network.chat.Component.literal(timing));
         ExileXp.awardFirst(p, Skill.named("husbandry"), 2.0, "check_the_teeth:" + BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()));
     }
 
-    /** Laying On: an ally standing still under your hands mends; held use keeps it going. */
+    private record Care(java.util.UUID ally, long until) {}
+    private static final java.util.Map<ServerPlayer,Care> patients = new java.util.WeakHashMap<>();
+
+    /** One touch starts three pulses. Moving apart or drawing gear ends the treatment. */
+    private static boolean mayTend(ServerPlayer p, ServerPlayer ally) {
+        return p.isAlive() && ally.isAlive() && !ally.isSpectator() && SentinelPerks.ally(p, ally)
+                && p.getMainHandItem().isEmpty() && p.getOffhandItem().isEmpty()
+                && p.distanceToSqr(ally) <= 9 && p.hasLineOfSight(ally)
+                && p.position().distanceToSqr(p.xo,p.yo,p.zo) <= .001
+                && ally.position().distanceToSqr(ally.xo,ally.yo,ally.zo) <= .001;
+    }
+
     private static boolean layOn(ServerPlayer p, ServerPlayer ally) {
-        if (ally.getDeltaMovement().horizontalDistanceSqr() > 1.0E-3 || ally.getHealth() >= ally.getMaxHealth()) return false;
-        MobEffectInstance now = ally.getEffect(MobEffects.REGENERATION);
-        if (now == null || now.getDuration() < MEND / 3) {
-            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, MEND, 0, false, true, true), p);
-        }
-        ExileXp.awardFirst(p, Skill.named("warding"), 3.0, "laying_on");
+        if (!mayTend(p,ally) || patients.containsKey(p)
+                || com.cybersicilian.exile_core.body.ExileBody.ailing(ally).missing() <= 0) return false;
+        patients.put(p,new Care(ally.getUUID(), p.level().getGameTime() + MEND));
         return true;
     }
 
-    /** Ring Test: an offhand item at the Arcana bench shows how many enchantments it can still take. */
+    private static void tend(ServerPlayer p) {
+        Care care = patients.get(p);
+        if (care == null) return;
+        long left = care.until() - p.level().getGameTime();
+        if (left < 0 || !(p.level().getPlayerByUUID(care.ally()) instanceof ServerPlayer ally)
+                || !ExileSkills.has(p,LAYING_ON) || !mayTend(p,ally)) {
+            patients.remove(p);
+            return;
+        }
+        if (left >= MEND || left % 20 != 0) return;
+        if (left == 0) patients.remove(p);
+        if (com.cybersicilian.exile_core.body.ExileBody.knit(ally, .5f) <= 0) {
+            patients.remove(p);
+            return;
+        }
+        p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, ally.getX(), ally.getY(.7), ally.getZ(), 1, .1,.1,.1,0);
+        SoothePerks.healed(p,ally);
+        ExileXp.awardFirst(p, Skill.named("warding"), 3.0, "laying_on");
+    }
+
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !p.isSecondaryUseActive()) return;
@@ -192,7 +217,8 @@ public final class HandlerPerks {
         ItemStack held = p.getOffhandItem();
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
-        if (held.isEmpty() || !EnchantingPerks.arcanaBench(level.getBlockState(pos)) || !ExileSkills.has(p, RING_TEST)) return;
+        if (held.isEmpty() || !EnchantingPerks.arcanaBench(level.getBlockState(pos)) || !ExileSkills.has(p, RING_TEST)
+                || !BuilderPlans.mayEdit(p, pos)) return;
         EnchantingPerks.recordCatalogue(p, held);
         int room = room(level, held);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 1.2f);
@@ -207,7 +233,8 @@ public final class HandlerPerks {
     static int room(ServerLevel level, ItemStack stack) {
         Set<Holder<Enchantment>> has = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).keySet();
         return (int) level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements()
-                .filter(h -> !has.contains(h) && h.value().canEnchant(stack) && EnchantmentHelper.isEnchantmentCompatible(has, h))
+                .filter(h -> !h.is(net.minecraft.tags.EnchantmentTags.CURSE) && !has.contains(h)
+                        && h.value().canEnchant(stack) && EnchantmentHelper.isEnchantmentCompatible(has, h))
                 .count();
     }
 }

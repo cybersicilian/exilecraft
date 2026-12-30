@@ -37,7 +37,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 /**
  * Station workers' employment and pay (docs/station-work.md, #690). Exile Command hires and releases them when a
  * commander assigns them a station from a post, and asks for payday before each stretch of work. The wage
- * ({@link com.cybersicilian.exile_commons.town.Settlement#wage}) is taken once a day from coins in the station's in
+ * ({@link com.cybersicilian.exile_commons.town.Settlement#wage}) is taken once a day from beads in the station's in
  * crates, making change, and goes into the town's treasury. A day it isn't there they don't work, a ghost garnet bead
  * bobs over the in crate, and after {@link Wages#QUIT_AFTER} such days in a row they quit and say so.
  */
@@ -66,14 +66,43 @@ public final class Payroll {
         NOT_ON_BOOKS
     }
 
-    /** Hires {@code person} to work the station at {@code station}; false when no town has them on its books. */
+    /** A station move keeps its existing account. An active day contract owns
+     * the worker through its final tick. A fresh hire cannot resell a paid shift. */
+    record Availability(boolean station, boolean stationPaid, boolean shiftPaid, DayHire.Contract contract, long now) {
+        boolean serving() {
+            return contract != null && !contract.over(now);
+        }
+
+        boolean stationOpen() {
+            return !serving() && (station || stationPaid || !shiftPaid);
+        }
+
+        boolean dayOpen(UUID employer) {
+            return !station && DayHire.free(contract, employer, now) && (serving() || !stationPaid && !shiftPaid);
+        }
+    }
+
+    private static Availability availability(ServerLevel level, Entity person, @Nullable Booked b) {
+        var server = level.getServer();
+        long day = today(server.overworld());
+        return new Availability(b != null && b.person.employed(),
+                b != null && b.person.stationPaidThrough >= today(level),
+                b != null && b.town.finance.paidShift(b.person.id, day),
+                HiredHands.get(server).contracts.get(person.getUUID()), HiredHands.now(server));
+    }
+
+    /** For Command previews. Unbooked hands retain their existing unpaid path. */
+    public static boolean canWork(ServerLevel level, Entity person) {
+        return availability(level, person, booked(level, person).orElse(null)).stationOpen();
+    }
+
+    /** Recheck before replacing a station, including orders sent after a stale preview. */
     public static boolean hire(ServerLevel level, Entity person, BlockPos station, UUID employer) {
-        Optional<Booked> b = booked(level, person);
-        b.ifPresent(x -> {
-            x.town.settlement.hire(x.person, station.asLong(), level.dimension().location().toString(), employer, today(level));
-            x.data.setDirty();
-        });
-        return b.isPresent();
+        var b = booked(level, person).orElse(null);
+        if (b == null || !availability(level, person, b).stationOpen()) return false;
+        b.town.settlement.hire(b.person, station.asLong(), level.dimension().location().toString(), employer, today(level));
+        b.data.setDirty();
+        return true;
     }
 
     public static void release(ServerLevel level, Entity person) {
@@ -90,6 +119,16 @@ public final class Payroll {
                 .map(e -> BlockPos.of(e.station));
     }
 
+    /** Only the awake employer of this station can extend the hand's own shift. Payroll still applies. */
+    public static boolean nightShift(ServerLevel level, Entity person) {
+        var job = booked(level,person).map(x -> x.person.employment).orElse(null);
+        if (job == null || !job.dimension.equals(level.dimension().location().toString())) return false;
+        var boss = Characters.awake(level.getServer(),job.employer);
+        return boss != null && boss.level() == level && boss.isAlive() && !boss.isSpectator()
+                && !boss.isSleeping() && !com.cybersicilian.exile_core.skills.FeatRest.virtual(boss)
+                && ExileSkills.has(boss,"insomnia.up_all_night");
+    }
+
     /** Today's payday for a hired person: pays the wage from the station's in crates if it is due and there. */
     public static Pay payday(ServerLevel level, Entity person) {
         Optional<Booked> found = booked(level, person);
@@ -97,6 +136,9 @@ public final class Payroll {
         Booked b = found.get();
         Employment job = b.person.employment;
         if (job == null) return Pay.NOT_EMPLOYED;
+        // Older saves could contain both jobs. Pause the station without
+        // taking beads, granting training or counting a missed payday.
+        if (HiredHands.serving(level.getServer(), person.getUUID())) return Pay.UNPAID;
         long day = today(level);
         BlockPos station = BlockPos.of(job.station);
         boolean due = !job.account.paidOn(day);
@@ -267,7 +309,9 @@ public final class Payroll {
 
     /** The day wage {@code hand} asks of {@code player}; empty for someone who can't be hired (a child, a station hand). */
     public static Optional<DayWage> dayWage(ServerPlayer player, TownspersonEntity hand) {
-        return booked(player.serverLevel(), hand).filter(b -> hireable(b, hand)).map(b -> {
+        ServerLevel level = player.serverLevel();
+        return booked(level, hand).filter(b -> hireable(b, hand) &&
+                availability(level, hand, b).dayOpen(Characters.id(player))).map(b -> {
             boolean guard = hand.isGuard();
             long wage = DayHire.wage(b.town.settlement.wage(b.person, DailyTick.professions, DailyTick.goods),
                     b.town.settlement.market.level(), guard);
@@ -299,11 +343,12 @@ public final class Payroll {
         Optional<DayWage> w = dayWage(player, hand);
         if (b.isEmpty() || w.isEmpty()) return Optional.of("not_for_hire");
         Booked x = b.get();
+        if (x.person.purse > Long.MAX_VALUE - w.get().wage()) return Optional.of("not_for_hire");
         // A member's town covers the rest from its treasury, as far as the treasury goes; the player pays what it can't.
         long townPays = Math.min(w.get().wage() - w.get().playerPays(), Math.max(0, x.town.settlement.market.treasury()));
         if (!Purse.pay(player, w.get().wage() - townPays)) return Optional.of("short");
         x.town.settlement.market.addTreasury(-townPays);
-        x.person.purse += w.get().wage();   // the wage is the hand's own coin (docs/economy.md § Purses)
+        x.person.purse += w.get().wage();   // The hand keeps the full wage (docs/economy.md § Purses).
         boolean extending = current != null && !current.over(now);
         hands.contracts.put(hand.getUUID(), extending ? current.extended() : DayHire.hire(me, now));
         hands.setDirty();

@@ -39,7 +39,7 @@ PREFER = {"bed": "minecraft:red_bed", "table": "handcrafted:oak_table", "seat": 
           "shelf": "handcrafted:oak_shelf", "counter": "handcrafted:oak_counter", "lamp": "minecraft:lantern",
           "tool_rack": "create:brown_toolbox", "wardrobe": "furniture:oak_wardrobe", "rug": "farmersdelight:canvas_rug",
           "food_storage": "farmersdelight:oak_cabinet", "plant": "minecraft:flower_pot", "picture": "minecraft:painting",
-          "bath": "decocraft:bathtub_aqua", "stove": "farmersdelight:stove", "sink": "minecraft:water_cauldron",
+          "stove": "farmersdelight:stove", "sink": "minecraft:water_cauldron",
           "meeting_table": "minecraft:bell", "trophy": "exile_core:specimen_case", "basin": "exile_core:brew_shelf"}
 # A work fragment's block: the room scan matches the fragment inside a block id.
 WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:ingot_mould",
@@ -119,6 +119,11 @@ def category_block(cat: str, fm: dict[str, list[str]]) -> str | None:
 
 def group_blocks(g: dict, fm: dict[str, list[str]]) -> tuple[list[tuple[str, int]], dict] | None:
     """The blocks one need shows (block, count), and any change to the shell (windows, bars, door, size)."""
+    # Both profiles use the hot pool route. The old bath furniture is absent.
+    if g.get("need") == "hot_bath":
+        return [("minecraft:magma_block", g["materials"]["magma_block"])], {}
+    if g.get("need") == "basins_2":
+        return [("exile_core:plumbed_basin", g["furniture"]["sink"])], {}
     for cat, n in g.get("furniture", {}).items():
         b = category_block(cat, fm)
         if b:
@@ -209,6 +214,10 @@ def scene(rid: str, needs: list[tuple[str, list[tuple[str, int]], dict]], unlock
                 elif len(cells) == 2:
                     show += [{"id": block + "[part=head,facing=north]", "at": [cells[0][0], 1, cells[0][1]]},
                              {"id": block + "[part=foot,facing=north]", "at": [cells[1][0], 1, cells[1][1]]}]
+                elif need == "hot_bath":
+                    x, z = cells[0]
+                    sets.append({"id": block, "at": [x, 0, z]})
+                    show.append({"id": "minecraft:water", "at": [x, 1, z]})
                 elif need in SUPPORT:
                     x, z = cells[0]
                     show += [{"id": block, "at": [x, 2, z]}, {"id": SUPPORT[need], "at": [x, 1, z]}]

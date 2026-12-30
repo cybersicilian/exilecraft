@@ -247,7 +247,7 @@ final class FavourTalk {
         }
         add(Action.ACCEPT, t.job, 0, t.seat, 0, text("accept"));
         add(Action.BOARD, null, t.page, null, 0, text("jobs"));
-        return text(t.job.key() + ".offer").append(" ").append(text("terms", t.job.copper, credit(t.seat)));
+        return text(t.job.key() + ".offer").append(" ").append(text("terms", Purse.format(t.job.copper), credit(t.seat)));
     }
 
     private long pay(Promise a) {
@@ -263,7 +263,7 @@ final class FavourTalk {
             UUID seat = parentId();
             if (a.seat() != null && !a.seat().equals(seat)) return changedRoad();
             long coins = pay(a);
-            if (coins > 0) add(Action.PAY, a.job(), 0, seat, coins, text("pay", coins));
+            if (coins > 0) add(Action.PAY, a.job(), 0, seat, coins, text("pay", Purse.format(coins)));
             add(Action.DONATE, a.job(), 0, seat, 0, text("donate"));
             add(Action.MENU, text("menu"));
             return text(a.job().key() + ".end").append(" ").append(credit(seat));
@@ -306,8 +306,8 @@ final class FavourTalk {
         int points = book.finished(town, a.job()).local();
         spread(ctx.found().town(), points);
         if (t.seat != null) towns.town(t.seat).ifPresent(s -> spread(s, 1));
-        return menuButtons(text("thanks", t.pay, ctx.person().relationship(who), points, name(ctx.found().town()),
-                book.renown(town)).append(" ").append(credit(t.seat)));
+        return menuButtons(text("thanks", Purse.format(t.pay), ctx.person().relationship(who), points,
+                name(ctx.found().town()), book.renown(town), credit(t.seat)));
     }
 
     private void spread(Town home, int points) {

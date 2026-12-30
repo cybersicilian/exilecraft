@@ -53,7 +53,7 @@
           "name": "Straighten",
           "text": "nudge a crooked frame, painting or sign square",
           "level": 10,
-          "needs": "a frame or sign",
+          "needs": "a crooked frame, painting or sign",
           "how": "Alt + Use · Square it up."
         },
         {
@@ -77,8 +77,8 @@
           "name": "Matching Set",
           "text": "chests of a kind standing together sort as one",
           "level": 40,
-          "needs": "chests of a kind standing together",
-          "how": "Place chests of a kind together and they sort as one."
+          "needs": "touching chests of one kind",
+          "how": "Alt + Use · Sort the whole row together."
         },
         {
           "id": "found_it",
@@ -93,8 +93,8 @@
           "name": "Assigned Seating",
           "text": "name a chest for one item, and that item never goes anywhere else in your home",
           "level": 90,
-          "needs": "a chest",
-          "how": "Name a chest for one item and that item goes nowhere else in your home."
+          "needs": "an item and a chest at home",
+          "how": "Alt + Use · Send this kind of item here at home. Repeat to release it."
         }
       ]
     }

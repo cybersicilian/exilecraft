@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FrameTelemetry;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -41,6 +43,8 @@ final class MachinePorts {
             });
         }
         if (!profile.instrument().isEmpty()) add(ports, m, profile.instrument(), Link.DIAL);
+        // Stable native indices keep resource samples and the transfer governor independent of refits.
+        if (m instanceof FormedMasterBlockEntity master) ports.addAll(FrameTelemetry.connections(master));
         return List.copyOf(ports);
     }
 
@@ -85,5 +89,22 @@ final class MachinePorts {
     private static Port direct(FormedMachine m, Link link, String part, BlockPos at) {
         var access = m.level() != null && m.level().isLoaded(at) ? Access.DIRECT : Access.UNLOADED;
         return new Port(link, at, part, access, null);
+    }
+
+    /** Only item paths we own. Kept stations and general storage keep their own access rules. */
+    static List<MachineSettings.Def> withValves(FormedMachine m, List<MachineSettings.Def> settings) {
+        var links = Fittings.of(m).ports();
+        boolean feed = links.stream().anyMatch(p -> p.link() == Link.ITEM_IN);
+        boolean eject = links.stream().anyMatch(p -> p.link() == Link.ITEM_OUT);
+        if (FormBehaviours.of(m.definition()).orElse(null) instanceof StockMachine processor) {
+            var ports = processor.ports(m);
+            feed |= !ports.inlet().isEmpty();
+            eject |= !ports.outlet().isEmpty();
+        }
+        if (!feed && !eject) return settings;
+        var result = new ArrayList<>(settings);
+        if (feed) result.add(MachineSettings.FEED);
+        if (eject) result.add(MachineSettings.EJECT);
+        return List.copyOf(result);
     }
 }

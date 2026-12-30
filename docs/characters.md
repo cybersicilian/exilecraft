@@ -22,7 +22,7 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 | Every attachment (Exile skills, background, feats, body ailments, the Ledger, Curios) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
 | Advancements (each sleeper's own file) | Scoreboard teams: a lock's team pass is the owner's account's team, but never for the account's other sleepers |
 | Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
-| Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
+| Town standing: every townsperson's feelings, bead accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
 | Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
 | Skill credit for what a character built, set or took (#1676): machines' builds and first runs, CC programs' authors, Create trains' builders, cook's tables, rod holders, workshop batches, cooking vessels, fish trap nets, the overclocked machine, a store's first take. A sleeper earns nothing until it wakes | |
 
@@ -272,9 +272,9 @@ traits!)". So:
 - **Racial traits are icons.** A species' verb and price (`species/<id>/verb`, `/price`) stand at the end of its row in
   the Species list and as icon rows under its name on the sheet; hovering one writes it out under the figure.
 - **The Traits page is one table** (`client/TraitTable`): a row per trait group, its boons left of the rule and its
-  flaws right of it, each as its icon; the name and what it does wait on hover. Above it the **trait points as coins**
-  (gold free, hollow spent on a boon, red past the budget) and each column's slots taken (Boons 1/2). The class grants appear on the sheet. Optional choices fade when both slots are occupied.
-- **The sheet's Traits block** shows the same coins, then every boon and flaw the sleeper will have: the background's
+  flaws right of it, each as its icon; the name and what it does wait on hover. Above it the **trait points as gems**
+  (filled when free, hollow when spent, crossed when over budget) and each column's slots taken (Boons 1/2). The class grants appear on the sheet. Optional choices fade when both slots are occupied.
+- **The sheet's Traits block** shows the same gems, then every boon and flaw the sleeper will have: the background's
   (marked), those taken (click to drop), and a dotted slot for each still free (click to turn to the Traits page).
 
 The groups are `exile/characters/trait_groups.json` (Body, Senses, Moving, Combat, Stealth, Beasts, Daily life), shared by
@@ -543,23 +543,23 @@ belongs to one background. The sheet calls these **classes** (above).
 | Adventurers | Cartographer | Exploration and agility | a sketching kit, a compass and eight torches | Wayfinder | Vertigo |
 | Adventurers | Drifter | Tailoring and trade | a sleeping bag and a cloak | Hardy Traveller | Rootless |
 | Adventurers | Fisher | Fishing and throwing | a fishing rod and cordage | Weatherwise | Claustrophobic |
-| Adventurers | Stockman | Husbandry and hunting | two leads, wheat and bones | Loyal Beasts | Heavy-footed |
+| Adventurers | Stockman | Husbandry and hunting | two leads, wheat, alfalfa and bones | Loyal Beasts | Heavy-footed |
 | Adventurers | Potholer | Spelunking and mining | a flint pick, torches and cordage | Sure-Footed | Weak lungs |
 | Adventurers | Relic hunter | Salvage and exploration | a brush and a spyglass | Diver | Notorious |
 | Adventurers | Skin-changer | Disguise and hunting | a husk's head and raw hides | Beast Friend | Notorious |
 | Adventurers | Unremembered | drawn: two at random | another background's, at random | two random one-point boons | Butterfingers |
-| Adventurers | Caravan guard | Caravaneering and navigation | a compass, a lead and bread | Road-hardened | Rootless |
+| Adventurers | Caravan guard | Caravaneering and navigation | a compass, a lead and four ash flatbreads | Road-hardened | Rootless |
 | Tradesfolk | Smith's apprentice | Smithing and mining | raw copper, charcoal and a pick-head mould | Flint Fingers | Burn-scarred |
 | Tradesfolk | Field engineer | Engineering and construction | a wrench, two cogwheels and andesite alloy | Packrat | Nearsighted |
-| Tradesfolk | Homesteader | Farming and cooking | a flint kama, wheat seeds and bone meal | Thick Skin | Picky eater |
+| Tradesfolk | Homesteader | Farming and cooking | a flint kama, wheat and cabbage seeds, and bone meal | Thick Skin | Picky eater |
 | Tradesfolk | Jeweller | Gemcutting and enchanting | a carving chisel and three amethysts | Magpie | Glass bones |
 | Tradesfolk | Beekeeper | Gardening and allergies | four glass bottles and a campfire | Stingproof | Jumpy |
 | Rogues | Burglar | Burglary and sneaking | three lockpicks and a flint dagger | Cat's Feet | Notorious |
 | Rogues | Smuggler | Smuggling and helm | a boat and cordage | Wader | Claustrophobic |
-| Rogues | Con artist | Lying and forgery | a book and quill and a sheaf of paper | Silver Tongue | Squeamish |
+| Rogues | Con artist | Lying and forgery | a book and quill and eight sheets of parchment | Silver Tongue | Squeamish |
 | Rogues | Highwayman | Highway robbery and riding | a flint sword and a lead | Quick Draw | Heavy-footed |
 | Oddballs | Stuntman | Falling and jumping | a water bucket and two hay bales | Hard-headed | Glass bones |
-| Oddballs | Gourmand | Eating and licking | a cake, two loaves and two apples | Always Room | Picky eater |
+| Oddballs | Gourmand | Eating and licking | a cake, three ash flatbreads and two apples | Always Room | Picky eater |
 | Oddballs | Layabout | Napping and standing still | a sleeping bag and herb tea | Idle Mending | Nearsighted |
 | Oddballs | Ratcatcher | Pest control and trapfinding | a flint dagger and torches | Terrier | Sickly |
 | Oddballs | Gravecheat | Recovery and resilience | bandages and candles | Shallow Grave | Thin-blooded |
@@ -575,21 +575,21 @@ Characters made before the page have none.
 
 | Background | Who you were | Head start | Keepsake |
 |---|---|---|---|
-| Urchin | You grew up on the streets. | Pickpocketing and rummaging | two heels of bread |
+| Urchin | You grew up on the streets. | Pickpocketing and rummaging | three ash flatbreads |
 | Convict | You served time, and broke out of some of it. | Doing time and intimidation | a prison bowl |
-| Gentry | You were born to land and a title. | Hosting and tax evasion | four gold nuggets |
-| Busker | You played for coppers in squares and taverns. | Musicianship and carousing | a flute |
+| Gentry | You were born to land and a title. | Hosting and tax evasion | four garnet beads |
+| Busker | You played for garnet beads in squares and taverns. | Musicianship and carousing | a flute |
 | Temple novice | You kept a temple's books and buried its dead. | Reading and undertaking | two candles |
 | Archivist | You kept a library's records. | History and linguistics | a book |
 | Veteran | You fought a long campaign and led others in it. | Commanding and coaching | two bandages |
 | Deserter | You ran from a war and have been lost since. | Running away and getting lost | a cloak |
 | Hill-born | You grew up in the high country, where winters are long. | Bushcraft and shivering | two raw hides |
-| Guild clerk | You kept a guild's books, hands and stores in order. | Middle management and tidying | a sheaf of paper |
+| Guild clerk | You kept a guild's books, hands and stores in order. | Middle management and tidying | eight sheets of parchment |
 | Haunted | Something followed you out of the dark once. | Insomnia and getting ambushed | four torches |
-| Local hero | You saved your village once, and it still talks about it. | Gossip and gift giving | a flower from home |
-| Courier | You carried letters between towns, on foot or on any cart going your way. | Sprinting and hitchhiking | three letters |
+| Local hero | You saved your village once, and it still talks about it. | Gossip and gift giving | a mystical red flower from home |
+| Courier | You carried letters between towns, on foot or on any cart going your way. | Sprinting and hitchhiking | three sheets of parchment and a length of cordage |
 | Deckhand | You worked the decks of river barges. | Swimming and deep breaths | cordage |
-| Stablehand | You looked after other people's horses. | Petting and rustling | three apples |
+| Stablehand | You looked after other people's horses. | Petting and rustling | three portions of horse fodder |
 
 Kit items are `{id, count, materials?, components?}`: `materials` names the Tinkers materials a tool is made of
 (prefabs of flint, Act 0), `components` is any data component, as a scroll's spell. An item whose mod is missing is
@@ -671,8 +671,21 @@ plain directions, speech, signs and menus are unaffected. The reminder names the
 Travel checks movement once per second. Nearby blocks are within two blocks horizontally and from one
 below to two above. Nearby creatures are within six blocks. Dim means light 6 or less and bright means
 12 or more. Dawn starts the day and lasts 2,000 ticks. Noon and midnight extend 1,500 ticks to either
-side and dusk extends 1,200. A mark reveals you, while an alarm draws idle monsters with a clear view.
-A roll of stamina is the same cost as a dodge. The action bar names the flaw when it triggers.
+side and dusk extends 1,200. Use the sun over the player for all four windows. A mark reveals you
+and doubles detection range. An alarm costs one dodge roll of stamina even on an empty road.
+It draws idle monsters with a clear view within 16 blocks. The action bar names the flaw.
+
+Block reach and attack speed penalties cut the affected attribute by one third. A misstep reduces
+jump strength by 20%. These effects last six seconds. Repeating one refreshes its timer at the same
+strength. Slow Reload puts the fired bow or crossbow type on cooldown for three seconds, even on a miss.
+
+Strain costs a roll and halves stamina recovery for six seconds, 30 seconds after food or drink,
+or a minute after sleep. It shares the half-speed floor with Thin-blooded. The longest remaining
+timer wins. Extra food costs use the body's calorie burn rate. A character without bodily needs
+takes strain instead. Formici cannot draw flaws that impose Slowness or Mining Fatigue.
+Earlier grants of those effects cost strain. Ankhari skip meal and drink flaws. A completed
+night away from a bed still counts as sleep. A permission check
+on a crop does not count as a harvest or placement.
 
 Add a situational flaw with its ID as its only verb and a `trigger` in `characters/flaws.json`.
 `on` selects the server action, `when` uses dialogue gate syntax (space for AND, | for OR,

@@ -1,11 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "equipment",
-  "pattern": [
-    "FNF",
-    "FPF"
-  ],
   "key": {
+    "D": {
+      "tag": "c:dusts/pixie"
+    },
     "F": {
       "tag": "c:feathers"
     },
@@ -14,10 +13,19 @@
     },
     "P": {
       "item": "minecraft:prismarine_shard"
+    },
+    "W": {
+      "tag": "c:rods/dreamwood"
     }
   },
+  "pattern": [
+    "FF FF",
+    " PNP ",
+    "  W  ",
+    "  D  "
+  ],
   "result": {
-    "id": "exile_core:petrel_wings",
-    "count": 1
+    "count": 1,
+    "id": "exile_core:petrel_wings"
   }
 }

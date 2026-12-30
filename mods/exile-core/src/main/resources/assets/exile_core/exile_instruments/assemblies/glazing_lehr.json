@@ -1,0 +1,24 @@
+{
+  "windows": {"tabs": ["work", "input", "heat", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:glazing_lehr"],
+  "signatures": [],
+  "material": "brass",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 3,
+  "firebox": true,
+  "linkage": "rod",
+  "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "plunger", "material": "iron", "return_ms": 295}, "*"],
+  "layers": [
+    {"art": "belting", "box": [5, 80, 150, 21]},
+    {"art": "roller", "box": [8, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [111, 65, 40, 40], "motion": "turn", "angle": 360, "pin": [0.78, 0.53]},
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "fan", "box": [88, 9, 58, 58], "motion": "turn", "angle": 360}
+  ]
+}

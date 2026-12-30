@@ -8,17 +8,26 @@ import static java.lang.Math.*;
 /** The borrowing branch alone owns the deed. A lender's register is a claim,
  * never a second balance. A closed route strands actual collections in custody. */
 public final class Correspondents {
-    record Circular(int serial,Kind kind,long amount,long interest,long end,boolean inGoodStanding) {}
+    record Circular(int serial,Kind kind,long amount,long interest,long end,boolean inGoodStanding,boolean bridge) {}
     private record Advance(int lender,int serial,Kind kind,long principal,long promised,long end,long returned,boolean impaired) {}
     public record Pair(Exchange source,Exchange destination,long principal,long recovered) {}
     private Map<String,Advance> advances=new TreeMap<>();
     private Map<Integer,Long> mandates=new TreeMap<>();
     private long sent=-1;
+    // A branch can have one uncollected advance. Only report what its
+    // teller has actually received. No address, route or remote ledger state.
+    record Exposure(long principal,long promised,long collected,long due,boolean impaired) {}
+    Exposure report(int id) {
+        for(var loan:advances.values()) if(loan.lender==id)
+            return new Exposure(loan.principal,loan.promised,loan.returned,loan.end,loan.impaired);
+        return null;
+    }
     void restore() { advances=new TreeMap<>(advances); mandates=new TreeMap<>(mandates); }
     void audit(Exchange b) {
         require(advances.size()<=64 && mandates.size()<=64,"Branch register full");
+        Set<Integer> lenders=new HashSet<>();
         for(var loan:advances.values())
-            require(b.firms.containsKey(loan.lender) && loan.serial>0 && loan.principal>0 && loan.promised>loan.principal
+            require(lenders.add(loan.lender) && b.firms.containsKey(loan.lender) && loan.serial>0 && loan.principal>0 && loan.promised>loan.principal
                     && loan.returned>=0 && loan.returned<=loan.promised,"Invalid correspondent claim");
     }
     boolean owed(int id) { return advances.values().stream().anyMatch(a->a.lender==id); }
@@ -35,7 +44,7 @@ public final class Correspondents {
         List<String> lines=new ArrayList<>();
         if(mandates.containsKey(id)) lines.add("Branch credit limit "+mandates.get(id)+" · one loan");
         for(var a:advances.values()) if(a.lender==id) lines.add("Branch "+a.kind+" · day "+a.end+
-            " · "+a.returned+" of "+a.promised+" received");
+            " · "+a.principal+" sent · "+a.returned+" of "+a.promised+" received"+(a.impaired?" · in recovery":""));
         return lines;
     }
     /** Observations travel with the same letter as ore quotes. No world lookup
@@ -44,14 +53,16 @@ public final class Correspondents {
         var rows=new ArrayList<Circular>();
         for(var d:b.deals.values()) {
             if(d.live() || d.end()<=b.day || d.kind()!=Kind.BOND && d.kind()!=Kind.SOVEREIGN) continue;
+            var requesting=Refinancing.issuer(b,d);
             boolean good;
-            if(d.kind()==Kind.SOVEREIGN) good=b.projects.barredUntil<=b.day && !b.perils.unrest(b.day);
+            if(requesting!=null) good=Refinancing.current(b,requesting);
+            else if(d.kind()==Kind.SOVEREIGN) good=b.projects.barredUntil<=b.day && !b.perils.unrest(b.day);
             else {
                 var issuer=b.firms.get(Integer.parseInt(d.writer().substring(1)));
                 good=issuer!=null && !issuer.failed && issuer.missed==0 && issuer.lastRun>=0 &&
                     issuer.earnings()+b.cash(issuer.key())>=due(b,issuer.key())+d.face()+d.fee();
             }
-            rows.add(new Circular(d.id(),d.kind(),d.face(),d.fee(),d.end(),good));
+            rows.add(new Circular(d.id(),d.kind(),d.face(),d.fee(),d.end(),good,requesting!=null));
             if(rows.size()>=4) break;
         }
         return rows;
@@ -60,7 +71,7 @@ public final class Correspondents {
     private static String account(UUID source,int id) { return "r"+source+"/"+id; }
 
     /** Pure preview on two saved snapshots. The server thread replaces both
-     * references together. A second pass has no transferable coins or open deed. */
+     * references together. A second pass has no transferable beads or open deed. */
     public static Pair clear(UUID source,Exchange from,UUID destination,Exchange to,boolean open) {
         if(!open || source.equals(destination) || from==to || from.day!=to.day || from.day<0) return null;
         boolean outstanding=from.branches.advances.keySet().stream().anyMatch(k->k.startsWith(destination+"/"));
@@ -80,17 +91,23 @@ public final class Correspondents {
     }
     private long lend(Exchange a,Exchange b,UUID source,UUID destination) {
         if(sent>=a.day || advances.size()>=64 || a.perils.unrest(a.day)) return 0;
-        for(var bank:a.firms.values()) {
-            if(bank.failed || bank.missed>0 || !isBank(a,bank.key()) || owed(bank.id)) continue;
-            boolean automatic=bank.id==1 || bank.director.startsWith("n");
-            long limit=min(Banking.liquid(a,bank)/2,automatic?10:mandates.getOrDefault(bank.id,0L));
+        for(var bank:Banking.lenders(a)) {
+            if(bank.missed>0 || owed(bank.id)) continue;
+            boolean automatic=bank.id==1 || CorporateControl.resident(a,bank);
+            long limit=min(Banking.headroom(a,bank)/2,automatic?10:mandates.getOrDefault(bank.id,0L));
             if(limit==0) continue;
             for(var quote:a.dispatches.offers(destination.toString(),a.day,bank.id==1)) {
+                if(!Associations.mandate(bank.association,quote.kind)) continue;
                 if(!quote.inGoodStanding || quote.amount>limit || quote.interest>quote.amount/2 ||
                     quote.end<=a.day+1 || quote.end>a.day+14 || quote.amount<2) continue;
                 var d=b.deals.get(quote.serial);
                 if(d==null || d.live() || d.kind()!=quote.kind || d.end()!=quote.end ||
                     d.face()!=quote.amount || d.fee()!=quote.interest) continue;
+                // The lender acts on the delivered circular. The accepting
+                // counter checks that the exact offer is still open for draw.
+                if(quote.bridge && !Refinancing.willing(a,bank)) continue;
+                var requesting=Refinancing.issuer(b,d);
+                if(quote.bridge!=(requesting!=null) || requesting!=null && !Refinancing.current(b,requesting)) continue;
                 var proxy=account(source,d.id());
                 require(b.cash(proxy)==0,"Unsettled remittance");
                 a.change(bank.key(),CASH,-d.face());

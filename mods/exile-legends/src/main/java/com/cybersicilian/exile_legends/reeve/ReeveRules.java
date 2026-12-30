@@ -112,10 +112,21 @@ public final class ReeveRules {
     /** As {@link #post(Settlement, CommodityRegistry, List, long, Supplier)}, only for goods that can be {@code brought}. */
     public static List<Ask> post(Settlement s, CommodityRegistry goods, List<Ask> open, long day, Supplier<String> ids,
                                  Predicate<String> brought) {
+        return draft(s, goods, open, day, ids, brought, MAX_ASKS - open.size());
+    }
+
+    /** The reeve has room for one extra request after a story, even with a full ordinary board. */
+    static Optional<Ask> extra(Settlement s, CommodityRegistry goods, List<Ask> open, long day, Supplier<String> ids,
+                               Predicate<String> brought) {
+        if (open.stream().filter(a -> !a.isRelief()).count() > MAX_ASKS) return Optional.empty();
+        return draft(s, goods, open, day, ids, brought, 1).stream().findFirst();
+    }
+
+    private static List<Ask> draft(Settlement s, CommodityRegistry goods, List<Ask> open, long day, Supplier<String> ids,
+                                   Predicate<String> brought, int room) {
         List<Ask> made = new ArrayList<>();
-        if (!hasReeve(s)) return made;
+        if (!hasReeve(s) || room <= 0) return made;
         Set<String> asked = open.stream().map(a -> a.commodity).collect(Collectors.toCollection(java.util.HashSet::new));
-        int room = MAX_ASKS - open.size();
         // The season's good first: laid in ahead of the month that needs it, even before the town runs short.
         Optional<Commodity> season = seasonal(s).filter(brought).flatMap(goods::get);
         if (room > 0 && season.isPresent()) {

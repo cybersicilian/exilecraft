@@ -16,7 +16,7 @@ class PartyMapTest {
 
     @Test void navigationBoundsTheActualErrorOnBothSidesOfZero() {
         int[] levels = {0, 19, 20, 25, 44, 45, 69, 70, 98, 99};
-        int[] bounds = {16, 16, 8, 8, 8, 4, 4, 2, 2, 0};
+        int[] bounds = {32, 32, 16, 16, 16, 8, 8, 4, 4, 0};
         for (int i = 0; i < levels.length; i++) {
             for (int x = -32; x <= 32; x++) for (int z = -32; z <= 32; z++) {
                 var pin = new AtlasPin(DIM, x, z, "Home");
@@ -27,10 +27,26 @@ class PartyMapTest {
                 if (levels[i] == 99) assertEquals(pin, at);
             }
         }
-        // -127 is the centre of its 11-block cell. A nearby reading should snap back to it.
+        // At Waymark the 23-block cell from -138 through -116 has its centre at -127.
         assertEquals(-127, CAMP.x());
-        assertEquals(CAMP, new AtlasPin(DIM, -126, 192, "Camp").estimate(25));
+        assertEquals(CAMP, new AtlasPin(DIM, -116, 192, "Camp").estimate(25));
+        assertNotEquals(CAMP, new AtlasPin(DIM, -115, 192, "Camp").estimate(25));
         assertEquals(-126, new AtlasPin(DIM, -126, 192, "Camp").estimate(99).x());
+    }
+
+    @Test void newAndLegacyRadiiSurviveStorageAndTransmission() {
+        var pins = List.of(new AtlasPin(DIM, -40, 7, "New").estimate(0),
+                new AtlasPin(DIM, 0, 12, "Old", 2), new AtlasPin(DIM, -8, 20, "Shared", 8));
+        var json = AtlasPin.CODEC.encodeStart(JsonOps.INSTANCE, pins).getOrThrow();
+        assertEquals(pins, AtlasPin.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow());
+        var buf = Unpooled.buffer();
+        try {
+            AtlasPin.STREAM.encode(buf, pins);
+            assertEquals(pins, AtlasPin.STREAM.decode(buf));
+            assertFalse(buf.isReadable());
+        } finally {
+            buf.release();
+        }
     }
 
     @Test void renamingAndSharingPreserveTheReadingAndOldBooksStillLoad() {

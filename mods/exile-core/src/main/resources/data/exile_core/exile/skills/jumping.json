@@ -46,7 +46,7 @@
           "text": "pull your knees up and clear a fence without touching it",
           "level": 5,
           "needs": "",
-          "how": "Hold crouch at the top of a jump."
+          "how": "Face an adjacent fence. Jump while crouched with space above you and on the far side."
         },
         {
           "id": "puddle_jump",

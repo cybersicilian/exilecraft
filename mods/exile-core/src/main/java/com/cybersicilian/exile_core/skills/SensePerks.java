@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.CompoundContainer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -23,7 +24,6 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -70,13 +70,11 @@ public final class SensePerks {
             glint(p, BlockSense.near(p.serverLevel(), p.blockPosition(), SENSE,
                     s -> s.is(Blocks.CLAY) || s.is(Blocks.SUSPICIOUS_SAND) || s.is(Blocks.SUSPICIOUS_GRAVEL), MOST), ParticleTypes.WAX_ON);
         }
-        if (t == 40 && ExileSkills.has(p, GEODE_SENSE)) {
-            glint(p, BlockSense.near(p.serverLevel(), p.blockPosition(), SENSE, SensePerks::budding, MOST), ParticleTypes.END_ROD);
-        }
+        if (t == 40) Rockhounding.sense(p, SENSE, MOST);
         if (p.tickCount % NOSE_EVERY == 10 && ExileSkills.has(p, NOSE_FOR_IT)) nose(p);
     }
 
-    private static boolean budding(BlockState s) {
+    static boolean budding(BlockState s) {
         return s.is(Blocks.BUDDING_AMETHYST) || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().startsWith("budding_");
     }
 
@@ -130,21 +128,24 @@ public final class SensePerks {
         BlockState state = e.getLevel().getBlockState(e.getPos());
         if (!state.is(Blocks.TRAPPED_CHEST) || !(state.getBlock() instanceof ChestBlock chest) || !ExileSkills.has(p, LIGHT_FINGERS)
                 || !NicheActs.real(p)) return;
-        if (e.getLevel().getBlockEntity(e.getPos()) instanceof BaseContainerBlockEntity be && !be.canOpen(p)) return;
-        unpack(p, e.getPos());
-        if (state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) unpack(p, e.getPos().relative(ChestBlock.getConnectedDirection(state)));
         Container box = ChestBlock.getContainer(chest, state, e.getLevel(), e.getPos(), false);
-        if (box == null) return;
+        if (box == null || !(e.getLevel().getBlockEntity(e.getPos()) instanceof RandomizableContainerBlockEntity first)
+                || !first.canOpen(p)) return;
+        // Check both locks before rolling either half's loot.
+        if (state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            BlockPos other = e.getPos().relative(ChestBlock.getConnectedDirection(state));
+            if (!(box instanceof CompoundContainer pair) || !pair.contains(first)
+                    || !(e.getLevel().getBlockEntity(other) instanceof RandomizableContainerBlockEntity second)
+                    || !pair.contains(second) || !second.canOpen(p)) return;
+            second.unpackLootTable(p);
+        }
+        first.unpackLootTable(p);
         Container quiet = new Quiet(box);
         int rows = box.getContainerSize() / 9;
         p.openMenu(new SimpleMenuProvider((id, inv, who) -> rows >= 6 ? ChestMenu.sixRows(id, inv, quiet) : ChestMenu.threeRows(id, inv, quiet),
                 state.getBlock().getName()));
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-    }
-
-    private static void unpack(ServerPlayer p, BlockPos at) {
-        if (p.level().getBlockEntity(at) instanceof RandomizableContainerBlockEntity box) box.unpackLootTable(p);
     }
 
     /** A container seen through without being opened: every call but opening and closing goes to the real one. */

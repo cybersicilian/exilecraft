@@ -545,7 +545,7 @@
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
         {"focus": [1, 1, 1], "say": "a drying rack", "show": [{"id": "twilightforest:oak_drying_rack", "at": [1, 1, 1]}], "item": "twilightforest:oak_drying_rack"},
         {"focus": [2, 1, 1], "say": "a hide sack or a soaking cauldron", "show": [{"id": "exile_core:hide_sack", "at": [2, 1, 1]}], "item": "exile_core:hide_sack"},
-        {"focus": [3, 1, 3], "say": "Tannery. Tailor: Tan Hides. Hunter: Tan Hides."}
+        {"focus": [3, 1, 3], "say": "Tannery. Tailor: Cut Straps. Hunter: Tan Hides."}
       ]
     },
     "room_dye_works": {
@@ -566,11 +566,11 @@
       ]
     },
     "room_bathhouse": {
-      "family": "rooms", "requires": "exile_commons", "title": "Bathhouse", "components": ["decocraft:bathtub_aqua"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Bathhouse", "components": ["minecraft:magma_block", "exile_core:plumbed_basin"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "two baths, or a hot pool (magma under the water)", "show": [{"id": "decocraft:bathtub_aqua", "at": [1, 1, 1]}, {"id": "decocraft:bathtub_aqua", "at": [2, 1, 1]}], "item": "decocraft:bathtub_aqua"},
-        {"focus": [3, 1, 1], "say": "two washbasins or two baths", "show": [{"id": "decocraft:bathtub_aqua", "at": [3, 1, 1]}, {"id": "decocraft:bathtub_aqua", "at": [4, 1, 1]}], "item": "decocraft:bathtub_aqua"},
+        {"focus": [1, 0, 1], "say": "two baths, or a hot pool (magma under the water)", "show": [{"id": "minecraft:water", "at": [1, 1, 1]}, {"id": "minecraft:water", "at": [2, 1, 1]}], "set": [{"id": "minecraft:magma_block", "at": [1, 0, 1]}, {"id": "minecraft:magma_block", "at": [2, 0, 1]}], "item": "minecraft:magma_block"},
+        {"focus": [3, 1, 1], "say": "two washbasins or two baths", "show": [{"id": "exile_core:plumbed_basin", "at": [3, 1, 1]}, {"id": "exile_core:plumbed_basin", "at": [4, 1, 1]}], "item": "exile_core:plumbed_basin"},
         {"focus": [3, 1, 3], "say": "Bathhouse. Town: Take The Baths."}
       ]
     },

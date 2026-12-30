@@ -94,7 +94,7 @@ final class Leverage {
 
     private static Component patrols(Ask a) {
         if (!CrimePerks.canSendPatrols(a.player(), a.entity())) return Ask.line(TalkLines.ANYTHING);
-        CrimePerks.sendPatrols(a.player(), a.townId());
+        CrimePerks.sendPatrols(a.player(), a.town());
         return Ask.line(TalkLines.PATROLS_DONE);
     }
 
@@ -130,7 +130,10 @@ final class Leverage {
             SOFTENED.remove(a.entity().getUUID());
             return Optional.empty();
         }
-        return s.offender().equals(a.me()) ? Optional.empty() : Optional.of(s);
+        ServerPlayer threatener = a.level().getServer().getPlayerList().getPlayer(s.threatener());
+        if (threatener == null || !Characters.is(threatener,s.offender()) || s.offender().equals(a.me())
+                || !com.cybersicilian.exile_core.company.Fellows.sameParty(a.player(),threatener)) return Optional.empty();
+        return Optional.of(s);
     }
 
     /** Twice the talker's own chance of a lie believed about this case. */

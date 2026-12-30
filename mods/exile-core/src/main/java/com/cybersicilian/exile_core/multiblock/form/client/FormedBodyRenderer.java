@@ -86,6 +86,7 @@ public final class FormedBodyRenderer {
     }
 
     private static float strokePhase(FormedMasterBlockEntity be, Level level, float partial) {
+        if (be.body().state()!=MachinePanel.Kind.WORKING) return 1f;
         int period = Math.max(1, be.data().getInt("stroke_period"));
         long left = be.data().getLong("stroke_ready") - level.getGameTime();
         return Mth.clamp(1f - (left - partial) / period, 0f, 1f);
@@ -97,6 +98,12 @@ public final class FormedBodyRenderer {
      */
     static void signature(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
                           MultiBufferSource buffers, int light) {
+        signature(be,blocks,partial,pose,buffers,light,Float.NaN);
+    }
+
+    /** The panel supplies its interpolated cycle, including a latched stop. The world uses the native timers. */
+    static void signature(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
+                          MultiBufferSource buffers, int light, float phaseOverride) {
         FormLook.Signature s = be.body().look().signature().orElse(null);
         Level level = be.getLevel();
         if (s == null || level == null) return;
@@ -105,7 +112,7 @@ public final class FormedBodyRenderer {
         float angle = 0f;
         if (be.data().getBoolean("hand_process")) {
             // A real stroke starts immediately. Accelerate, coast, settle exactly at the rest pose, even on a long-lived world.
-            float t = strokePhase(be, level, partial);
+            float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
             if (t > 0 && t < 1) {
                 float phase = t * t * (3 - 2 * t);
                 var track = be.body().stroke();
@@ -118,6 +125,13 @@ public final class FormedBodyRenderer {
                     case SLIDE -> s.swing() * (0.5f - 0.5f * Mth.cos(phase * Mth.TWO_PI));
                 };
             }
+        } else if (!Float.isNaN(phaseOverride)) {
+            angle = switch (s.motion()) {
+                case SPIN -> 360f * phaseOverride;
+                case LIFT -> s.swing() * Mth.sin(phaseOverride * Mth.PI);
+                case ROCK -> s.swing() * Mth.sin(phaseOverride * Mth.TWO_PI);
+                case SLIDE -> s.swing() * (.5f - .5f * Mth.cos(phaseOverride * Mth.TWO_PI));
+            };
         } else if (be.body().moving(be, level.getGameTime())) {
             int cycle = s.cycle().isEmpty() ? 0 : be.data().getInt(s.cycle());
             long beat = s.beat().isEmpty() ? 0 : be.data().getLong(s.beat());
@@ -161,10 +175,18 @@ public final class FormedBodyRenderer {
      * model is drawn in. A level is drawn up from its base, a slide moved along its axis, a lit one full bright.
      */
     static void dressings(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        Level level=be.getLevel();
+        if (level!=null) dressings(be,blocks,partial,pose,buffers,light,Float.NaN,be.body().moving(be,level.getGameTime()));
+    }
+
+    static void dressings(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
+                          MultiBufferSource buffers, int light, float phaseOverride, boolean moving) {
         Level level = be.getLevel();
         if (level == null || be.body().look().dress().isEmpty()) return;
         long now = level.getGameTime();
         for (FormLook.Dress d : be.body().look().dress()) {
+            if (!moving && (d.when().contains("until:stroke_ready")
+                    || !Float.isNaN(phaseOverride) && d.when().contains("working"))) continue;
             if (!d.shows(be.body().state(), be.data(), now)) continue;
             float fill = d.fill(be.data());
             if (fill <= 0f) continue;
@@ -174,7 +196,7 @@ public final class FormedBodyRenderer {
             float by;
             if (d.slide().equals("$turn") && be.body().look().signature().isPresent()) {
                 var pin = be.body().look().signature().orElseThrow();
-                float t = strokePhase(be, level, partial);
+                float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
                 float degrees = t > 0 && t < 1 ? d.step() * be.body().stroke().sample(t) : 0;
                 pose.translate(pin.px()/16f, pin.py()/16f, pin.pz()/16f);
                 pose.mulPose(switch (d.axis()) {
@@ -189,10 +211,10 @@ public final class FormedBodyRenderer {
                 var signature = be.body().look().signature().orElse(null);
                 int cycle = signature == null || signature.cycle().isEmpty() ? 0 : be.data().getInt(signature.cycle());
                 int period = cycle > 0 ? cycle : FormLook.DEFAULT_CYCLE;
-                float phase = ((now % period) + partial) / period;
-                by = be.body().moving(be, now) ? d.step() * (.5f - .5f * Mth.cos(phase * Mth.TWO_PI)) / 16f : 0;
+                float phase = Float.isNaN(phaseOverride) ? ((now % period) + partial) / period : phaseOverride;
+                by = !Float.isNaN(phaseOverride) || be.body().moving(be, now) ? d.step() * (.5f - .5f * Mth.cos(phase * Mth.TWO_PI)) / 16f : 0;
             } else if (d.slide().equals("$stroke") || d.slide().equals("$pulse")) {
-                float t = strokePhase(be, level, partial);
+                float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
                 float amount = 0;
                 if (t > 0 && t < 1) {
                     float rise = Mth.sin(t * Mth.PI);

@@ -3,6 +3,10 @@ package com.cybersicilian.exile_command.compat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.core.BlockPos;
+import java.util.UUID;
+import com.cybersicilian.exile_core.skills.OrderDrills;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
@@ -19,6 +23,16 @@ public final class CoreSkills {
 
     public static boolean present() {
         return ModList.get().isLoaded("exile_core");
+    }
+
+    /** Local rest and banner instructions are optional. Old orders without a giver stay untouched. */
+    public static boolean resting(Mob unit, UUID by) {
+        return by != null && present() && OrderDrills.resting(unit, by);
+    }
+
+    public static BlockPos post(Mob unit, UUID by,
+            BlockPos fallback) {
+        return by != null && present() ? OrderDrills.post(unit, by, fallback) : fallback;
     }
 
     /** The player's Commanding level. */

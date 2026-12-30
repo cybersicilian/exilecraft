@@ -47,7 +47,9 @@ public final class Overachiever {
     static final long SHOW_EVERY = 1_200;
     static final double SPARED = 0.15, APPETITE = 0.9, STUDY = 0.1;
     /** When each player last trained a skill at 99, and last showed it off. */
-    private static final Map<UUID, Long> AT_MAX = new ConcurrentHashMap<>(), SHOWN = new ConcurrentHashMap<>();
+    private static final Map<ServerPlayer, Training> AT_MAX = new java.util.WeakHashMap<>();
+    private record Training(UUID character, long at, net.minecraft.world.item.ItemStack tool) {}
+    private static final Map<UUID, Long> SHOWN = new ConcurrentHashMap<>();
     private static final List<Consumer<ServerPlayer>> WATCHERS = new CopyOnWriteArrayList<>();
 
     private Overachiever() {}
@@ -60,14 +62,34 @@ public final class Overachiever {
     public static void onShowingOff(Consumer<ServerPlayer> watcher) { WATCHERS.add(watcher); }
 
     private static boolean trainingAtMax(ServerPlayer p) {
-        Long at = AT_MAX.get(p.getUUID());
-        return at != null && p.level().getGameTime() - at <= TRAINING && NicheActs.real(p);
+        Training t = AT_MAX.get(p);
+        if (t == null) return false;
+        long elapsed = p.level().getGameTime() - t.at;
+        return elapsed >= 0 && elapsed <= TRAINING && NicheActs.real(p)
+                && t.character.equals(com.cybersicilian.exile_core.character.Characters.id(p));
     }
 
-    /** Muscle Memory: the extra share of each point of wear a tool is spared. */
-    public static double spareWear(ServerPlayer p) { return trainingAtMax(p) && ExileSkills.has(p, MUSCLE_MEMORY) ? SPARED : 0; }
+    /** Wear only the held tool that did the work, never armour, another tool or another character's gear. */
+    public static double spareWear(ServerPlayer p, net.minecraft.world.item.ItemStack stack) {
+        return trainingAtMax(p) && AT_MAX.get(p).tool == stack && ExileSkills.has(p, MUSCLE_MEMORY) ? SPARED : 0;
+    }
 
-    /** No Days Off: the share of the usual calorie burn the player pays. */
+    public static void made(ServerPlayer player, net.minecraft.world.item.ItemStack result, Skill skill) {
+        if (skill == null || result.isEmpty() || !ExileSkills.has(player,"overachiever.gold_star")
+                || ExileSkills.level(player,skill) < XpCurve.MAX_LEVEL) return;
+        PerkAction.mark(result,"master",skill.id());
+        PerkAction.mark(result,"maker",com.cybersicilian.exile_core.character.Characters.id(player).toString());
+    }
+
+    private static java.util.function.Predicate<ServerPlayer> teachers = p -> false;
+    public static void teaching(java.util.function.Predicate<ServerPlayer> provider) { teachers = provider; }
+    static boolean handUp(ServerPlayer p) {
+        if (!teachers.test(p)) return false;
+        p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
+        return true;
+    }
+
+    /** No Days Off: the share of calorie burn and blood thirst paid during training. */
     public static double appetite(ServerPlayer p) { return trainingAtMax(p) && ExileSkills.has(p, NO_DAYS_OFF) ? APPETITE : 1; }
 
     /**
@@ -88,7 +110,9 @@ public final class Overachiever {
         if (skill == SKILL || skill.isSuper()) return;
         if (given > 0 && ExileSkills.level(p, skill) >= XpCurve.MAX_LEVEL) {
             long now = p.level().getGameTime();
-            AT_MAX.put(p.getUUID(), now);
+            var hand = p.isUsingItem() ? p.getUseItem() : p.getMainHandItem();
+            AT_MAX.put(p, new Training(com.cybersicilian.exile_core.character.Characters.id(p), now,
+                    hand.isDamageableItem() ? hand : net.minecraft.world.item.ItemStack.EMPTY));
             showOff(p, now);
         }
         boolean wasTop = ExileSkills.level(p, SKILL) >= VALEDICTORIAN;
@@ -123,7 +147,12 @@ public final class Overachiever {
     public static boolean makeLegendary(ServerPlayer p, Skill s) {
         int back = ExileSkills.level(p, SKILL) >= TEACHERS_PET ? TEACHERS_PET_RESET : SkillRules.LEGENDARY_RESET_LEVEL;
         boolean encore = ExileSkills.has(p, ENCORE);
-        return SkillTable.constellation(s).map(con -> ExileSkills.progress(p).makeLegendary(s, con, back, encore)).orElse(false);
+        var tree = SkillTable.constellation(s);
+        if (tree.isEmpty()) return false;
+        boolean legacy = ExileSkills.has(p,OddJobsWaveTenPerks.LEGACY);
+        if (!ExileSkills.progress(p).makeLegendary(s, tree.get(), back, encore)) return false;
+        if (legacy) Teaching.legacy(p,tree.get());
+        return true;
     }
 
     /** Valedictorian: a gold mark after the name on the tab list, last of the decorations. */

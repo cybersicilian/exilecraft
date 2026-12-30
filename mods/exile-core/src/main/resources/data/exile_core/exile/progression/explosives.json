@@ -87,6 +87,13 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:slow_match",
+      "act": 1,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 5
+    },
+    {
       "id": "exile_core:smoke_bomb",
       "act": 1,
       "change": "keep",

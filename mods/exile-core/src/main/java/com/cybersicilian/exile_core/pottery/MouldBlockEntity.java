@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A clay mould on the ground: empty, filling, full of cooling metal, or holding a cold casting. The casting (a Tinkers
- * part, or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould.
+ * part, or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould unless the pour used a wax lining.
  *
  * <p>A pour is not instant (Ian, 2026-12-07: "Molds should also show their fill progress like tinkers casts"): the
  * metal runs in over {@link #fillTicks}, about a tick per 6 mB, rising in the cavity from its deepest part, and the
@@ -44,6 +44,9 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
 
     @Nullable private ResourceLocation fluid;
     private ItemStack cast = ItemStack.EMPTY;
+    /** Record the actual metal paid at pour time. Never infer credit from the latest recipe on reload. */
+    private int pouredAmount;
+    private boolean waxed;
     private int coolLeft;
     private int coolTotal;
     /** Game time of the pour, and how long the metal takes to run in. */
@@ -141,6 +144,11 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         if (left > 0) crucible.set(PotteryRegistry.MOLTEN.get(), new Molten(m.fluid(), left));
         else crucible.remove(PotteryRegistry.MOLTEN.get());
         fluid = m.fluid();
+        pouredAmount = spent;
+        var wax = player.getOffhandItem();
+        waxed = wax.is(Items.HONEYCOMB) && ExileSkills.has(player,
+                com.cybersicilian.exile_core.skills.SmithingMakePerks.LOST_WAX);
+        if (waxed) wax.consume(1, player);
         cast = result;
         coolTotal = Math.max(1, c.coolTicks());
         coolLeft = coolTotal;
@@ -166,7 +174,37 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         else Cue.glance(player, worldPosition, Cue.Gauge.HEAT, heat(), cast);
     }
 
-    /** An empty hand on a cold casting breaks the mould open and hands over the casting. */
+    /** Exchange a cold, unopened casting for its original melt. A partial refund would destroy the remainder. */
+    public boolean reclaim(ItemStack receiver) {
+        if (empty() || hot() || filling() || broken || fluid == null || pouredAmount <= 0 || level == null
+                || level.isClientSide() || !(receiver.getItem() instanceof CrucibleItem) || receiver.getCount() != 1)
+            return false;
+        var old = receiver.get(PotteryRegistry.MOLTEN.get());
+        if (old != null && !old.fluid().equals(fluid)) return false;
+        int held = old == null ? 0 : old.amount();
+        if (held < 0 || pouredAmount > CrucibleBlockEntity.CAPACITY - held) return false;
+        receiver.set(PotteryRegistry.MOLTEN.get(), new Molten(fluid, held + pouredAmount));
+        release();
+        return true;
+    }
+
+    private void release() {
+        cast = ItemStack.EMPTY;
+        fluid = null;
+        pouredAmount = fillTicks = coolLeft = coolTotal = 0;
+        if (waxed) {
+            waxed = false;
+            changed();
+        } else {
+            broken = true;
+            if (level != null) {
+                level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_SHATTER, SoundSource.BLOCKS, 0.8f, 1.1f);
+                level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+    }
+
+    /** An empty hand frees the cold casting and spends its lining or the mould itself. */
     public void open(ServerPlayer player) {
         if (empty()) {
             // nothing poured yet: a ghost of a crucible asks for metal (or a plain knock if nothing casts here)
@@ -182,14 +220,9 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
             return;
         }
         ItemStack out = cast;
-        cast = ItemStack.EMPTY;
-        broken = true;
+        release();
         com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, out);
         if (!player.getInventory().add(out)) player.drop(out, false);
-        if (level != null) {
-            level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_SHATTER, SoundSource.BLOCKS, 0.8f, 1.1f);
-            level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-        }
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MouldBlockEntity m) {
@@ -213,6 +246,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         super.saveAdditional(tag, registries);
         if (fluid != null) tag.putString("fluid", fluid.toString());
         if (!cast.isEmpty()) tag.put("cast", cast.save(registries));
+        tag.putInt("poured_amount", pouredAmount);
+        tag.putBoolean("waxed", waxed);
         tag.putInt("cool_left", coolLeft);
         tag.putInt("cool_total", coolTotal);
         tag.putLong("poured_at", pouredAt);
@@ -224,6 +259,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         super.loadAdditional(tag, registries);
         fluid = tag.contains("fluid") ? ResourceLocation.tryParse(tag.getString("fluid")) : null;
         cast = tag.contains("cast") ? ItemStack.parseOptional(registries, tag.getCompound("cast")) : ItemStack.EMPTY;
+        pouredAmount = tag.getInt("poured_amount");
+        waxed = tag.getBoolean("waxed");
         coolLeft = tag.getInt("cool_left");
         coolTotal = tag.getInt("cool_total");
         pouredAt = tag.getLong("poured_at");

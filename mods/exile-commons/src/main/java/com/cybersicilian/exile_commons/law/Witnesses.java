@@ -81,6 +81,8 @@ final class Witnesses {
         }
         LawData law = LawData.get(server);
         long now = Law.now(level);
+        if (offender!=null && com.cybersicilian.exile_core.skills.ExileSkills.has(offender,CrimePerks.BOGEYMAN)
+                && CrimePerks.rumour(level,town.settlement.id,crime.offender()).isPresent()) return;
         UUID report = UUID.randomUUID();
         Entity first = null;   // the card on talking a witness round stands by the first one
         List<Townsperson> telling = new ArrayList<>();
@@ -96,7 +98,7 @@ final class Witnesses {
                 stranger = true;
                 continue;
             }
-            if (!LawPerks.lostMyWay(crime, w, level.getEntity(w.id), offender)) telling.add(w);
+            if (!LawPerks.lostMyWay(crime, w, level.getEntity(w.id), offender, pos)) telling.add(w);
         }
         if (telling.isEmpty() && stranger) {
             // Everyone who saw it names a stranger: the victim's grudge is against nobody they can name, as unseen.

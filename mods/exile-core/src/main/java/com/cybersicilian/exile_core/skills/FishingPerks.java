@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile_core.ExileCore;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -37,7 +36,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * {@link Fishing}:
  * <ul>
  *   <li>Clean Gut ({@code fishing.clean_gut}): every fish also gives one of each item in
- *       {@code #exile_core:fishing/gut_yield} (fish meal as bone meal, fish oil).</li>
+ *       {@code #exile_core:fishing/gut_yield} (fish meal, fish oil).</li>
  *   <li>Sea Legs ({@code fishing.sea_legs}): without it, a line cast from a boat under way snaps.</li>
  *   <li>Salvage Hook ({@code fishing.salvage_hook}): a catch also brings up every dropped item lying in the water
  *       within {@value #SALVAGE_REACH} blocks of the hook, anyone's, the angler's own included (#1062).</li>
@@ -76,10 +75,12 @@ public final class FishingPerks {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         for (ItemStack stack : event.getDrops()) {
             FishingRules.Catch kind = Fishing.kindOf(stack);
-            if (kind == FishingRules.Catch.FISH && ExileSkills.has(player, CLEAN_GUT)) give(player, gutYield());
+            if (kind == FishingRules.Catch.FISH && ExileSkills.has(player, CLEAN_GUT)) {
+                for (int n=stack.getCount();n>0;n--) give(player, gutYield());
+            }
             if (kind == FishingRules.Catch.CRATE && ExileSkills.has(player, WRECK_DIVER)) give(player, wreckHaul(player));
         }
-        if (ExileSkills.has(player, SALVAGE_HOOK)) give(player, salvage(event.getHookEntity()));
+        if (ExileSkills.has(player, SALVAGE_HOOK)) salvage(player,event.getHookEntity());
     }
 
     /** One of each item in {@code #exile_core:fishing/gut_yield}. */
@@ -98,15 +99,13 @@ public final class FishingPerks {
         return level.getServer().reloadableRegistries().getLootTable(WRECK_HAUL).getRandomItems(params);
     }
 
-    /** Takes up every dropped item lying in water within {@link #SALVAGE_REACH} blocks of {@code hook}. */
-    public static List<ItemStack> salvage(Entity hook) {
-        List<ItemStack> out = new ArrayList<>();
+    /** Use the normal pickup path, including reserved loot, pickup delay and inventory limits. */
+    static void salvage(ServerPlayer player, Entity hook) {
         for (ItemEntity lost : hook.level().getEntitiesOfClass(ItemEntity.class, hook.getBoundingBox().inflate(SALVAGE_REACH),
-                e -> e.isAlive() && e.level().getFluidState(e.blockPosition()).is(FluidTags.WATER))) {
-            out.add(lost.getItem().copy());
-            lost.discard();
+                e -> e.isAlive() && e.distanceToSqr(hook) <= SALVAGE_REACH * SALVAGE_REACH
+                        && e.level().getFluidState(e.blockPosition()).is(FluidTags.WATER))) {
+            if (PerkAction.allowed(player,lost.blockPosition())) lost.playerTouch(player);
         }
-        return out;
     }
 
     private static void give(ServerPlayer player, List<ItemStack> stacks) {

@@ -59,8 +59,8 @@
           "name": "Dislodge",
           "text": "thump a jammed chute or funnel and it runs free",
           "level": 10,
-          "needs": "a chute or funnel",
-          "how": "Alt + Use · Shake one trapped item into the outlet."
+          "needs": "a jammed Create chute or funnel and a fist or blunt weapon",
+          "how": "Alt + Use · Thump to release a stalled load or knock a parcel clear of a funnel mouth. A left click also works."
         },
         {
           "id": "rattle_test",

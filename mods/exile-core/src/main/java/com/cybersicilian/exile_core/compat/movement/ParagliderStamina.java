@@ -88,7 +88,8 @@ public final class ParagliderStamina implements StaminaPlugin {
             if (!(amount > 0.0) || !takeBase || !mine()) return 0.0;
             if (!ignoreDepletion && isDepleted()) return 0.0;
             double taken = Math.min(amount, stamina());
-            if (!simulate && player instanceof ServerPlayer) SharedWheel.spend(player, amount);
+            if (!simulate && player instanceof ServerPlayer sp
+                    && !com.cybersicilian.exile_core.skills.GlidePerks.drafting(sp)) SharedWheel.spend(player, amount);
             return taken;
         }
 

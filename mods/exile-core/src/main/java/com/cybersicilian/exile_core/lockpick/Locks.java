@@ -59,8 +59,9 @@ public final class Locks {
     public static final Supplier<AttachmentType<Map<Long, LockRecord>>> LOCKS = TYPES.register("locks",
             () -> AttachmentType.<Map<Long, LockRecord>>builder(() -> new HashMap<>()).serialize(CODEC, m -> !m.isEmpty()).build());
 
-    /** Picked locks open to their picker for a while: player, then position, then the game time it lapses. */
-    private static final Map<UUID, Map<Long, Long>> PASSES = new ConcurrentHashMap<>();
+    /** A different character, dimension or replacement lock needs its own pass. */
+    private record Pass(UUID character, net.minecraft.resources.ResourceKey<Level> world, long pos, LockRecord lock) {}
+    private static final Map<UUID, Map<Pass, Long>> PASSES = new ConcurrentHashMap<>();
 
     private Locks() {}
 
@@ -175,34 +176,33 @@ public final class Locks {
         if (player.isCreative() || player.isSpectator()) return false;
         if (!LockRules.shut(lock.nightly(), level.getDayTime())) return false;
         if (keyHolder(level, lock, player)) return false;
-        return !hasPass(level, player, pos);
+        if (com.cybersicilian.exile_core.skills.FieldSociety.invited(player, pos, lock)) return false;
+        return passUntil(level, player, pos, lock) == 0;
     }
 
     /** Lets {@code player} through the lock at {@code pos} until game time {@code until} (they picked it). */
     public static void grantPass(ServerLevel level, ServerPlayer player, BlockPos pos, long until) {
-        PASSES.computeIfAbsent(player.getUUID(), u -> new ConcurrentHashMap<>()).put(key(level, pos).asLong(), until);
+        at(level,pos).ifPresent(lock -> PASSES.computeIfAbsent(player.getUUID(), u -> new ConcurrentHashMap<>())
+                .put(new Pass(Characters.id(player),level.dimension(),key(level,pos).asLong(),lock),until));
     }
 
-    /** The game time {@code player}'s pass through the lock at {@code pos} lapses, or 0 when they hold none. */
     public static long passUntil(ServerLevel level, ServerPlayer player, BlockPos pos) {
-        Map<Long, Long> mine = PASSES.get(player.getUUID());
-        if (mine == null) return 0;
-        BlockPos k = key(level, pos);
-        Long until = mine.get(k.asLong());
-        BlockPos other = until == null ? otherChestHalf(level, k) : null;
-        if (other != null) until = mine.get(other.asLong());
-        return until == null || until < level.getGameTime() ? 0 : until;
+        return at(level,pos).map(lock -> passUntil(level,player,pos,lock)).orElse(0L);
     }
 
-    private static boolean hasPass(ServerLevel level, ServerPlayer player, BlockPos pos) {
-        Map<Long, Long> mine = PASSES.get(player.getUUID());
-        if (mine == null) return false;
-        long now = level.getGameTime();
-        mine.values().removeIf(until -> until < now);
-        BlockPos k = key(level, pos);
-        if (mine.containsKey(k.asLong())) return true;
-        BlockPos other = otherChestHalf(level, k);
-        return other != null && mine.containsKey(other.asLong());
+    private static long passUntil(ServerLevel level, ServerPlayer player, BlockPos pos, LockRecord lock) {
+        var mine = PASSES.get(player.getUUID());
+        if (mine == null) return 0;
+        mine.values().removeIf(until -> until < level.getGameTime());
+        BlockPos k = key(level,pos);
+        UUID who = Characters.id(player);
+        Long until = mine.get(new Pass(who,level.dimension(),k.asLong(),lock));
+        BlockPos other = otherChestHalf(level,k);
+        if (other != null) {
+            var paired = mine.get(new Pass(who,level.dimension(),other.asLong(),lock));
+            if (paired != null && (until == null || paired > until)) until = paired;
+        }
+        return until == null ? 0 : until;
     }
 
     static void forget(UUID player) {

@@ -282,7 +282,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         }
         burnTotal = SkillGains.faster(firingTicks(pieces),
                 ExileSkills.bonus(who.asPlayer().orElse(null), "pottery.kiln_speed"));
+        if (!ClaySeams.light(level, worldPosition, pieces, who)) return false;
         burnLeft = burnTotal;
+        com.cybersicilian.exile_core.food.campfire.Flues.firing(level, worldPosition, who.asPlayer().orElse(null));
         setLit(true);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         say(who, "exile_core.pottery.kiln.lit");

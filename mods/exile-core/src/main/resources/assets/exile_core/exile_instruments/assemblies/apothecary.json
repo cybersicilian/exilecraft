@@ -1,0 +1,23 @@
+{
+  "windows": {"tabs": ["work", "input", "craft", "fluids", "heat", "output", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "studies": [{"devices": ["cycle", "cycle_stage", "work"], "read": ["alchemy 13", "observation 38"], "detail": "reaction"}],
+  "machines": [],
+  "hosts": ["title/exile_core.apothecary.panel.name"],
+  "signatures": [],
+  "material": "brass",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2300,
+  "speed": 1,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "coil", "box": [17, 11, 32, 75]},
+    {"art": "vial", "box": [59, 12, 41, 86]},
+    {"art": "reagent", "box": [70, 49, 20, 33], "when": "loaded"},
+    {"art": "vial", "box": [112, 35, 28, 56]},
+    {"art": "reagent", "box": [119, 59, 13, 21], "when": "loaded"},
+    {"art": "valve", "box": [12, 49, 38, 41], "motion": "swing", "angle": 32},
+    {"art": "fleck", "box": [70, 21, 18, 49], "motion": "fall"}
+  ]
+}

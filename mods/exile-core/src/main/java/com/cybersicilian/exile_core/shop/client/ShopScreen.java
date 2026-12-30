@@ -162,7 +162,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     /** Whether the offer at {@code offer} can be haggled over right now. */
     boolean haggles(int offer) {
         return offer >= 0 && offer < menu.getOffers().size() && !menu.getOffers().get(offer).isOutOfStock()
-                && Haggling.ClientState.terms(menu.containerId).at(offer) == Haggling.OPEN;
+                && Haggling.negotiable(Haggling.ClientState.terms(menu.containerId).at(offer));
     }
 
     /** Top of the counter strip, under the grid. */
@@ -301,7 +301,9 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     /** Spendable on a tile: the purse plus what the counter's goods fetch. */
     long budget() {
-        return Purse.ClientState.copper() + counter.credit();
+        long purse = Purse.ClientState.copper();
+        long loose = ShopPrice.spendable(minecraft.player.getInventory(), 0);
+        return Math.max(purse + counter.credit(), counter.barterBudget(0) - loose);
     }
 
     boolean overCounterLabel(double mx, double my) {
@@ -383,7 +385,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     /** The item's own tooltip, then the price in coin icons, what you have, stock, XP and the click hints. */
     private List<Either<FormattedText, TooltipComponent>> tooltip(MerchantOffer o) {
         Inventory inv = minecraft.player.getInventory();
-        long purse = Purse.ClientState.copper(), credit = counter.credit();
+        long purse = Purse.ClientState.copper(), credit = counter.barterBudget(ShopPrice.coins(o));
         boolean buys = ShopPrice.buysFromPlayer(o);
         ItemStack shown = ShopPrice.shown(o);
         List<Either<FormattedText, TooltipComponent>> out = new ArrayList<>();
@@ -421,18 +423,24 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         }
         lines.add(Component.translatable(buys ? "exile_core.shop.sell_hint" : "exile_core.shop.buy_hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
+        if (sample(o)) lines.add(Component.translatable("exile_core.shop.sample_hint").withStyle(ChatFormatting.GOLD));
         haggleLines(o, lines);
         lines.forEach(c -> out.add(Either.left(c)));
         return out;
     }
 
     /** The haggle on an offer's card: what was agreed, what they last said to an ask, and how to ask. */
+    private boolean sample(MerchantOffer offer) {
+        return minecraft.player != null && com.cybersicilian.exile_core.skills.FeatKit.feat(minecraft.player, "free_sample")
+                && !offer.isOutOfStock() && !ShopPrice.buysFromPlayer(offer)
+                && com.cybersicilian.exile_core.skills.StallTrial.supports(offer.getResult());
+    }
+
     private void haggleLines(MerchantOffer o, List<Component> lines) {
         int index = menu.getOffers().indexOf(o);
-        int agreed = Haggling.ClientState.terms(menu.containerId).at(index);
+        int agreed = Haggling.discount(Haggling.ClientState.terms(menu.containerId).at(index));
         if (agreed > 0) {
             lines.add(Component.translatable("exile_core.shop.haggle.agreed", agreed).withStyle(ChatFormatting.GREEN));
-            return;
         }
         if (!haggles(index)) return;
         Haggling.Answered a = Haggling.ClientState.answered(menu.containerId);
@@ -480,6 +488,13 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             }
         }
         int t = tileAt(mx, my);
+        if (t >= 0 && button == 0 && hasAltDown() && menu.getCarried().isEmpty()
+                && com.cybersicilian.exile_core.skills.FeatKit.feat(minecraft.player, "free_sample")) {
+            // An unsupported or sold-out sample must never fall through to a purchase.
+            if (t < menu.getOffers().size() && sample(menu.getOffers().get(t)))
+                PacketDistributor.sendToServer(new Shop.Sample(menu.containerId, t));
+            return true;
+        }
         if (t >= 0 && button == 1 && menu.getCarried().isEmpty() && haggles(t)) {
             PacketDistributor.sendToServer(new Haggling.Ask(t, ask));   // right-click: ask for less (#2280)
             return true;

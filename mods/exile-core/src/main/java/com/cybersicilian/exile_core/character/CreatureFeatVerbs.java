@@ -69,7 +69,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Honey Hand</b>: an empty hand on a full hive takes its comb, and the bees let you.</li>
  *   <li><b>Silk Hand</b>: a cobweb broken with a bare hand comes away whole.</li>
  *   <li><b>Nest Finder</b>, <b>Egg Finder</b>: a nest in the trees, or a laid egg on the ground, near you is marked.</li>
- *   <li><b>Finder's Eye</b>: dropped coins and keys near you glint, for you alone.</li>
+ *   <li><b>Finder's Eye</b>: dropped gem beads and keys near you glint, for you alone.</li>
  *   <li><b>Mason's Ear</b>: crouch and knock (punch) a block bare-handed: what lies behind it, air, water or lava,
  *       shows; solid rock gives a dull refusal.</li>
  *   <li><b>Coal Finger</b>: use a stone with another in the off hand: the nearest coal within reach is marked.</li>
@@ -100,6 +100,8 @@ public final class CreatureFeatVerbs {
 
     private CreatureFeatVerbs() {}
 
+    static void forget(UUID id) { SEEN.remove(id); }
+
     public static void init() {
         CharacterVerbs.sight(CreatureFeatVerbs::scout);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onSpeed);
@@ -109,7 +111,6 @@ public final class CreatureFeatVerbs {
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onItemUse);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onKnock);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onBreak);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SEEN.remove(e.getEntity().getUUID()));
     }
 
     private static boolean has(ServerPlayer p, String verb) { return Characters.has(p, verb); }
@@ -187,7 +188,7 @@ public final class CreatureFeatVerbs {
         }
     }
 
-    /** Finder's Eye: a glint over each dropped coin or key near the player, sent to them alone. */
+    /** Finder's Eye: a glint over each dropped gem bead or key near the player, sent to them alone. */
     private static void glint(ServerPlayer p, ServerLevel level) {
         ItemEntity nearest = null;
         for (ItemEntity it : level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(GLINT_REACH),
@@ -200,7 +201,7 @@ public final class CreatureFeatVerbs {
 
     static boolean coinOrKey(ItemStack s) {
         String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        return Purse.value(s) > 0 || path.contains("coin") || path.equals("key") || path.endsWith("_key") || path.contains("_key_");
+        return Purse.value(s) > 0 || path.equals("key") || path.endsWith("_key") || path.contains("_key_");
     }
 
     /** Nest Finder: the nearest nest in reach (a bee nest, or any block named a nest) is marked, once a while. */

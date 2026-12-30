@@ -1,0 +1,20 @@
+{
+  "windows": {"tabs": ["work", "stock", "yard", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:storehouse_controller"],
+  "signatures": [],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2700,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "runner", "box": [53, 33, 48, 40], "motion": "slide", "x": 31, "y": 0},
+    {"art": "belting", "box": [5, 80, 150, 21]},
+    {"art": "roller", "box": [15, 67, 26, 26], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [41, 67, 26, 26], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [67, 67, 26, 26], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [93, 67, 26, 26], "motion": "turn", "angle": -360},
+    {"art": "roller", "box": [119, 67, 26, 26], "motion": "turn", "angle": 360}
+  ]
+}

@@ -64,8 +64,8 @@ public final class JobNetwork {
     }
 
     /** Server to client: the post's town's job sheets and how many of its people have no trade (-1: the post stands in no town). */
-    public record Book(UUID town, int jobless, List<Row> rows, boolean mayEdit, boolean changed) implements CustomPacketPayload {
-        public static final Book NONE = new Book(new UUID(0, 0), -1, List.of(), false, false);
+    public record Book(UUID town, int jobless, List<Row> rows, boolean mayEdit, boolean changed, int pinVersion) implements CustomPacketPayload {
+        public static final Book NONE = new Book(new UUID(0, 0), -1, List.of(), false, false, 0);
         public static final Type<Book> TYPE = new Type<>(ExileCommand.id("job_book"));
         public static final StreamCodec<ByteBuf, Book> CODEC = StreamCodec.of((buf, b) -> {
             UUIDUtil.STREAM_CODEC.encode(buf, b.town);
@@ -73,8 +73,10 @@ public final class JobNetwork {
             Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).encode(buf, b.rows);
             buf.writeBoolean(b.mayEdit);
             buf.writeBoolean(b.changed);
+            ByteBufCodecs.VAR_INT.encode(buf, b.pinVersion);
         }, buf -> new Book(UUIDUtil.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf) - 1,
-                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(buf), buf.readBoolean(), buf.readBoolean()));
+                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(buf), buf.readBoolean(), buf.readBoolean(),
+                ByteBufCodecs.VAR_INT.decode(buf)));
 
         @Override
         public Type<Book> type() { return TYPE; }
@@ -116,7 +118,7 @@ public final class JobNetwork {
                 case POSTS -> !jobs.closed(id) && before == jobs.posts(id) && value >= 0 && value <= JobBook.MAX_POSTS;
                 case CLOSE -> before == (jobs.closed(id) ? 1 : 0) && value == 1 - before;
                 case TASK -> before == (jobs.off(id) ? 1 : 0) && value == 1 - before;
-                case PIN -> !units.isEmpty();
+                case PIN -> !units.isEmpty() && before == jobs.pinVersion();
                 case ASK -> false;
             };
         }
@@ -138,8 +140,8 @@ public final class JobNetwork {
         return CommonsJobs.book(level, post).orElse(Book.NONE);
     }
 
-    private static void order(ServerPlayer p, Order msg) {
-        Sessions.Session s = Sessions.get(p);
+    static void order(ServerPlayer p, Order msg) {
+        Sessions.Session s = Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
         boolean allowed = ModList.get().isLoaded("exile_commons")
@@ -147,6 +149,6 @@ public final class JobNetwork {
         boolean changed = msg.act() != Act.ASK && (!allowed || !CommonsJobs.apply(level, s.post(), msg));
         if (changed) Cue.no(p, allowed ? Why.CHOOSE : Why.OWNED);
         var latest = book(level, s.post());
-        PacketDistributor.sendToPlayer(p, new Book(latest.town(), latest.jobless(), latest.rows(), allowed, changed));
+        PacketDistributor.sendToPlayer(p, new Book(latest.town(), latest.jobless(), latest.rows(), allowed, changed, latest.pinVersion()));
     }
 }

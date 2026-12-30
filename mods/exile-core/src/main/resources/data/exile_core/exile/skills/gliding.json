@@ -55,10 +55,10 @@
         {
           "id": "wind_sock",
           "name": "Wind Sock",
-          "text": "toss a pinch of dust and see the updrafts near you",
+          "text": "scatter dust to find nearby columns that can lift your paraglider",
           "level": 5,
-          "needs": "dust or sand",
-          "how": "Alt + Use · Scatter dust to reveal rising air."
+          "needs": "dust, redstone or sand",
+          "how": "Alt + Use · Show up to four updrafts at your height. Still air costs nothing."
         },
         {
           "id": "flare_out",
@@ -73,8 +73,8 @@
           "name": "Barrel Roll",
           "text": "roll mid-glide to dodge projectiles",
           "level": 15,
-          "needs": "wings",
-          "how": "Roll mid-glide to dodge projectiles."
+          "needs": "wings or a paraglider",
+          "how": "Tap crouch while gliding to dodge incoming projectiles for one second. Roll again after three seconds."
         },
         {
           "id": "strafe",
@@ -98,7 +98,7 @@
           "text": "glide behind an ally and spend nothing",
           "level": 65,
           "needs": "wings",
-          "how": "Glide just behind a party member and your wings take no wear."
+          "how": "Glide within six blocks behind a party member to save stamina and wing durability."
         },
         {
           "id": "flying_v",
@@ -106,7 +106,7 @@
           "text": "allies gliding behind you match your speed",
           "level": 90,
           "needs": "wings",
-          "how": "Works by itself: allies gliding behind you match your speed."
+          "how": "Lead a party in flight. Gliders within eight blocks behind you match your speed."
         }
       ]
     }

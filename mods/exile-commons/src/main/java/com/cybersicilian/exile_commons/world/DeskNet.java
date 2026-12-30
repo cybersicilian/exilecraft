@@ -24,7 +24,7 @@ public final class DeskNet {
         static final Type<Reply> TYPE=new Type<>(ExileCommons.id("finance_statement"));
         static final StreamCodec<ByteBuf,Reply> CODEC=StreamCodec.composite(
             ByteBufCodecs.stringUtf8(36),Reply::window,ByteBufCodecs.BOOL,Reply::open,
-            ByteBufCodecs.stringUtf8(230000),Reply::statement,ByteBufCodecs.stringUtf8(2048),Reply::message,
+            ByteBufCodecs.stringUtf8(TradingDesk.WIRE_LIMIT),Reply::statement,ByteBufCodecs.stringUtf8(2048),Reply::message,
             ByteBufCodecs.stringUtf8(36),Reply::receipt,Reply::new);
         public Type<Reply> type() { return TYPE; }
     }
@@ -32,13 +32,40 @@ public final class DeskNet {
         final String token=UUID.randomUUID().toString();
         final UUID character,town;
         long revision;
-        int account,deadline;
+        int account,deadline,receiving;
+        UUID invitation,house,speaker;
+        ShopOffer purchase;
+        void stop() { receiving=0; invitation=null; purchase=null; }
+        void offerNumber() {
+            int offset=java.util.concurrent.ThreadLocalRandom.current().nextInt(999);
+            for(int n=0;n<999;n++) {
+                int candidate=1+(offset+n)%999;
+                if(windows.values().stream().anyMatch(w->w.town.equals(town) && w.receiving==candidate)) continue;
+                receiving=candidate;
+                invitation=UUID.randomUUID();
+                return;
+            }
+            throw new IllegalArgumentException("All visiting desks are occupied");
+        }
         Window(UUID character,UUID town) { this.character=character; this.town=town; }
         boolean valid(UUID id,UUID branch,int tick) {
             return character.equals(id) && town.equals(branch) && deadline>=tick;
         }
     }
     private static final Map<ServerPlayer,Window> windows=new WeakHashMap<>();
+    /** An address allows a single unsolicited offer, never a withdrawal or a signature. */
+    static Window destination(ServerPlayer payer,Window source,int number) {
+        for(var player:payer.server.getPlayerList().getPlayers()) {
+            Window other=windows.get(player);
+            if(other==null || other.receiving!=number || other.invitation==null || player==payer ||
+                player.serverLevel()!=payer.serverLevel() || player.isSpectator() || !player.isAlive() ||
+                !source.town.equals(other.town) || !com.cybersicilian.exile_core.character.Characters.created(player) ||
+                !other.valid(com.cybersicilian.exile_core.character.Characters.id(player),source.town,payer.server.getTickCount())) continue;
+            if(SettlementData.get(player.server).townAt(player.serverLevel(),player.blockPosition())
+                    .filter(t->t.settlement.id.equals(source.town)).isPresent()) return other;
+        }
+        throw new IllegalArgumentException("Ask the buyer to open Receive Offer at this branch");
+    }
     static boolean send(ServerPlayer p,Window w,Exchange b,TradingDesk.Statement view,String message,String nonce) {
         boolean first=windows.get(p)!=w;
         if(!ToClient.send(p,new Reply(w.token,first,view.encode(),message,nonce))) return false;

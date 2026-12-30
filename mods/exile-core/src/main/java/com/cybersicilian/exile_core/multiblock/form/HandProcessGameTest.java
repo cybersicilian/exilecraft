@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.FormedHost;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
@@ -76,10 +78,22 @@ public final class HandProcessGameTest {
                         }
                     }
                     boolean riddle = id.getPath().equals("gravel_riddle");
+                    var panel = new FormedHost(master);
+                    h.assertTrue(panel.settings().contains(MachineSettings.FEED)
+                            && panel.settings().contains(MachineSettings.EJECT) == (job.result() instanceof HandProcess.Product),
+                            id + " incorrect automation switches");
                     automate(h, job, master);
                     if (riddle) h.assertFalse(credit.isDone(), "forming, refusing or automating awarded work credit");
                     int before = job.result() instanceof HandProcess.Product p ? player.getInventory().countItem(p.item()) : 0;
-                    FormGameTest.useOn(level, stroke, player, pay);
+                    if (riddle) {
+                        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(at.above()));
+                        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pay);
+                        MachineSettings.set(master, MachineSettings.RUN, 1);
+                        h.assertFalse(panel.act(player, MachinePanels.CRANK, MachinePanels.IN, 0), "cranked on hold");
+                        MachineSettings.set(master, MachineSettings.RUN, 0);
+                        h.assertTrue(panel.act(player, MachinePanels.CRANK, MachinePanels.IN, 0), "crank refused payment");
+                        h.assertFalse(panel.act(player, MachinePanels.CRANK, MachinePanels.IN, 0), "cranked during recovery");
+                    } else FormGameTest.useOn(level, stroke, player, pay);
                     h.assertTrue(pay.getCount() == job.cost(), id + " incorrect charge");
                     if (riddle) h.assertTrue(credit.isDone(), "real work failed to award the action");
                     FormGameTest.useOn(level, stroke, player, pay);

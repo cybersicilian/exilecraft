@@ -59,6 +59,17 @@ public final class ArmsPerks {
     /** Suppress: for each foe, the time of its first recent hit and how many since. */
     private static final Map<LivingEntity, long[]> UNDER_FIRE = new WeakHashMap<>();
 
+    private record Shock(UUID shooter,long until) {}
+    private static final Map<Mob,Shock> SHAKEN = new WeakHashMap<>();
+
+    private static void regain(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent event) {
+        if (!(event.getEntity() instanceof Mob mob) || event.getNewAboutToBeSetTarget() == null) return;
+        var shock = SHAKEN.get(mob);
+        if (shock == null) return;
+        if (mob.level().getGameTime() >= shock.until()) SHAKEN.remove(mob);
+        else if (shock.shooter().equals(event.getNewAboutToBeSetTarget().getUUID())) event.setCanceled(true);
+    }
+
     private ArmsPerks() {}
 
     public static void init() {
@@ -67,12 +78,15 @@ public final class ArmsPerks {
         NeoForge.EVENT_BUS.addListener(ArmsPerks::onDrops);
         NeoForge.EVENT_BUS.addListener(ArmsPerks::onImpact);
         NeoForge.EVENT_BUS.addListener(ArmsPerks::onBlast);
+        NeoForge.EVENT_BUS.addListener(ArmsPerks::regain);
     }
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
 
-    private static boolean mine(Entity e, ServerPlayer p) {
-        return e.getType().is(SkillActs.MINIONS) && e instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID());
+    private static boolean room(Entity e, Vec3 to) {
+        var box = e.getBoundingBox().move(to.subtract(e.position()));
+        return !e.isPassenger() && !e.isVehicle() && e.level().getWorldBorder().isWithinBounds(box)
+                && !e.level().getBlockCollisions(e,box).iterator().hasNext();
     }
 
     /** The gunner behind a round, or null. */
@@ -86,8 +100,8 @@ public final class ArmsPerks {
         LivingEntity foe = e.getEntity();
         if (e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && foe != p
                 && CombatEvents.classOf(p.getMainHandItem()) == Skill.SUMMONING && has(p, BATON)) {
-            for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(BATON_REACH), m -> m.isAlive() && mine(m, p) && m != foe)) {
-                m.setTarget(foe);
+            if (e.getNewDamage() > 0 && !(foe instanceof Mob pet && FieldOrders.mine(pet,p)) && !SentinelPerks.ally(p,foe)) {
+                for (Mob m : FieldOrders.units(p)) if (m != foe && m.canAttack(foe)) m.setTarget(foe);
             }
         }
         ServerPlayer gunner = gunner(e.getSource().getDirectEntity());
@@ -95,7 +109,8 @@ public final class ArmsPerks {
                 && e.getSource().getDirectEntity() != shooter && CombatEvents.skillFor(e.getSource(), shooter) == Skill.GUNNERY) {
             gunner = shooter;   // NTGL rounds are plain entities, not projectiles
         }
-        if (gunner == null || foe.getType().is(Tags.EntityTypes.BOSSES) || !has(gunner, SUPPRESS)) return;
+        if (gunner == null || e.getNewDamage() <= 0 || foe == gunner || foe.isAlliedTo(gunner) || SentinelPerks.ally(gunner,foe)
+                || foe.getType().is(Tags.EntityTypes.BOSSES) || !has(gunner, SUPPRESS)) return;
         long now = foe.level().getGameTime();
         long[] fire = UNDER_FIRE.get(foe);
         if (fire == null || now - fire[0] > SUPPRESS_WINDOW) fire = new long[] {now, 0};
@@ -110,7 +125,8 @@ public final class ArmsPerks {
     /** Swap. */
     private static void onUseEntity(PlayerInteractEvent.EntityInteract e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
-                || !e.getItemStack().isEmpty() || !mine(e.getTarget(), p) || !has(p, SWAP)) return;
+                || !e.getItemStack().isEmpty() || !(e.getTarget() instanceof Mob unit) || !FieldOrders.mine(unit,p)
+                || !unit.isAlive() || !has(p, SWAP) || !room(unit,p.position()) || !room(p,unit.position())) return;
         Entity minion = e.getTarget();
         Vec3 mine = p.position(), theirs = minion.position();
         p.teleportTo(theirs.x, theirs.y, theirs.z);
@@ -123,14 +139,13 @@ public final class ArmsPerks {
     /** Salvage. */
     private static void onDrops(LivingDropsEvent e) {
         Entity killer = e.getSource().getEntity();
-        if (killer == null || !killer.getType().is(SkillActs.MINIONS) || !(killer instanceof OwnableEntity o) || o.getOwnerUUID() == null
-                || !(e.getEntity().level() instanceof ServerLevel level)) return;
-        UUID owner = o.getOwnerUUID();
-        if (!(level.getPlayerByUUID(owner) instanceof ServerPlayer p) || p.distanceToSqr(killer) > BATON_REACH * BATON_REACH || !has(p, SALVAGE)) return;
-        for (ItemEntity drop : e.getDrops()) {
-            drop.setPos(p.getX(), p.getY(), p.getZ());
-            drop.setDeltaMovement(Vec3.ZERO);
-        }
+        if (!(killer instanceof Mob unit) || !(e.getEntity().level() instanceof ServerLevel level)) return;
+        UUID owner = Servants.ownerOf(unit);
+        if (owner == null && unit instanceof OwnableEntity o) owner = o.getOwnerUUID();
+        if (owner == null || !(level.getPlayerByUUID(owner) instanceof ServerPlayer p)
+                || !FieldOrders.mine(unit,p) || !has(p, SALVAGE)) return;
+        for (var drop : e.getDrops()) drop.getPersistentData().putUUID("exile_salvage", unit.getUUID());
+        PerkAction.start(unit,"salvage",600);
     }
 
     /** Through and Through: a round's hit on wood, glass or leaves doesn't stop it. */
@@ -139,31 +154,51 @@ public final class ArmsPerks {
         ServerPlayer p = gunner(e.getProjectile());
         if (p == null) return;
         BlockState s = e.getProjectile().level().getBlockState(hit.getBlockPos());
+        if (through(p,s)) e.setCanceled(true);
+    }
+
+    public static boolean through(ServerPlayer p, BlockState s) {
         boolean soft = s.is(BlockTags.PLANKS) || s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || s.is(Tags.Blocks.GLASS_BLOCKS)
                 || s.is(Tags.Blocks.GLASS_PANES) || s.is(BlockTags.WOODEN_DOORS) || s.is(BlockTags.WOODEN_TRAPDOORS) || s.is(BlockTags.WOODEN_FENCES);
-        if (soft && has(p, THROUGH)) e.setCanceled(true);
+        return soft && has(p, THROUGH);
     }
 
     /** Shell Shock and Counter Battery. */
     private static void onBlast(ExplosionEvent.Detonate e) {
         Entity source = e.getExplosion().getDirectSourceEntity();
-        if (!(source instanceof Projectile shot)) return;
-        ServerPlayer gunner = gunner(shot);
+        ServerPlayer gunner = gunner(source);
+        if (gunner == null && source != null && source.getPersistentData().hasUUID("exile_launcher_owner")
+                && source.level().getPlayerByUUID(source.getPersistentData().getUUID("exile_launcher_owner")) instanceof ServerPlayer shooter)
+            gunner = shooter;
         if (gunner != null && has(gunner, SHELL_SHOCK)) {
             for (Entity hit : e.getAffectedEntities()) {
-                if (!(hit instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES)) continue;
-                if (m.getTarget() == gunner) m.setTarget(null);
+                if (!(hit instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES) || m.isAlliedTo(gunner)
+                        || SentinelPerks.ally(gunner,m) || !(m instanceof net.minecraft.world.entity.monster.Enemy) && m.getTarget()!=gunner) continue;
+                if (m.getTarget() == gunner) {
+                    m.setTarget(null);
+                    m.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+                    m.getNavigation().stop();
+                }
+                SHAKEN.put(m,new Shock(gunner.getUUID(),m.level().getGameTime()+SHOCKED));
                 m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHOCKED, 2), gunner);
                 m.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SHOCKED, 0), gunner);
             }
         }
-        if (!(shot.getOwner() instanceof Mob firer)) return;
-        Vec3 at = e.getExplosion().center();
-        for (ServerPlayer p : e.getLevel().getEntitiesOfClass(ServerPlayer.class, new net.minecraft.world.phys.AABB(at, at).inflate(COUNTER_REACH))) {
-            if (has(p, COUNTER)) {
-                firer.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARKED, 0, false, false));
-                return;
-            }
+        if (source instanceof Projectile shot && e.getLevel() instanceof ServerLevel level) counter(level, shot, e.getExplosion().center());
+    }
+
+    static void counter(ServerLevel level, Projectile shot, Vec3 impact) {
+        var info = shot.getPersistentData().getCompound("exile_actions");
+        if (info.getBoolean("counter_called")) return;
+        if (!info.contains("exile_muzzle") && !(shot.getOwner() instanceof net.minecraft.world.entity.monster.Enemy)) return;
+        info.putBoolean("counter_called", true);
+        Entity firer = info.hasUUID("exile_shooter") ? level.getEntity(info.getUUID("exile_shooter")) : shot.getOwner();
+        var from = info.contains("exile_muzzle") ? net.minecraft.core.BlockPos.of(info.getLong("exile_muzzle"))
+                : shot.getOwner().blockPosition();
+        for (var p : level.players()) {
+            if (p.distanceToSqr(impact) > COUNTER_REACH * COUNTER_REACH || p == firer
+                    || firer != null && (p.isAlliedTo(firer) || SentinelPerks.ally(p, firer)) || !has(p, COUNTER)) continue;
+            FeatKit.guide(p, from);
         }
     }
 }

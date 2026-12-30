@@ -64,10 +64,14 @@ public final class ChargeItem extends Item implements ProjectileItem {
         Player player = ctx.getPlayer();
         if (ctx.getLevel().isClientSide || player == null || !player.isShiftKeyDown() || ctx.getClickedFace() != Direction.UP
                 || !Defusing.has(player, Defusing.MINES)) return InteractionResult.PASS;
-        player.getCooldowns().addCooldown(this, COOLDOWN);
+        var pos = ctx.getClickedPos();
+        if (!ctx.getLevel().mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, ctx.getItemInHand())
+                || !ctx.getLevel().getBlockState(pos).isFaceSturdy(ctx.getLevel(), pos, Direction.UP))
+            return InteractionResult.FAIL;
         ThrownCharge mine = new ThrownCharge(ctx.getLevel(), player, ctx.getItemInHand());
         mine.bury(ctx.getClickedPos());
-        ctx.getLevel().addFreshEntity(mine);
+        if (!ctx.getLevel().addFreshEntity(mine)) return InteractionResult.FAIL;
+        player.getCooldowns().addCooldown(this, COOLDOWN);
         ctx.getLevel().playSound(null, ctx.getClickedPos(), SoundEvents.ROOTED_DIRT_PLACE, SoundSource.PLAYERS, 1.0F, 0.8F);
         ctx.getItemInHand().consume(1, player);
         return InteractionResult.CONSUME;

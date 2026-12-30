@@ -85,6 +85,29 @@ public final class MachineRuns {
         if (be != null) ran(be, recipe);
     }
 
+    /** An optional part maker gets the finishing crafter and its awake owner, never a client preview. */
+    @FunctionalInterface
+    public interface PartMaker {
+        @Nullable ItemStack make(ServerLevel level, BlockPos pos, UUID owner, net.minecraft.world.item.crafting.CraftingInput input);
+    }
+
+    private static volatile PartMaker partMaker;
+
+    public static void partMaker(PartMaker maker) { partMaker = maker; }
+
+    @Nullable
+    public static ItemStack precisionPart(net.minecraft.world.item.crafting.CraftingInput input) {
+        var maker = partMaker;
+        BlockEntity be = TICKING.get();
+        if (maker == null || be == null || !(be.getLevel() instanceof ServerLevel level)) return null;
+        UUID id = owner(level, be);
+        if (id == null) return null;
+        var player = Characters.awake(level.getServer(), id);
+        if (player == null || !com.cybersicilian.exile_core.skills.ExileSkills.has(player,
+                com.cybersicilian.exile_core.skills.EngineeringWavePerks.TOLERANCES)) return null;
+        return maker.make(level, be.getBlockPos(), id, input);
+    }
+
     /** A crafter-style machine matched {@code holder} on this thread: credited to the machine ticking now, if any. */
     public static void rolled(RecipeHolder<?> holder) {
         BlockEntity be = TICKING.get();

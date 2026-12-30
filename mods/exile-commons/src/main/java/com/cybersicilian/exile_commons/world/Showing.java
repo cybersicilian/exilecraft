@@ -35,6 +35,8 @@ public final class Showing extends Goal {
     static final int LASTS_TICKS = 10 * 60 * 20, LOOK_TICKS = 60;
     private static final double CATCH_UP = 16;
 
+    @Nullable private UUID tenantTour;
+
     private final TownspersonEntity realtor;
     @Nullable private UUID client;
     private long fee, until;
@@ -51,6 +53,7 @@ public final class Showing extends Goal {
 
     /** Sets off with the player to see {@code rooms} rooms, for {@code fee} copper each. */
     public void begin(ServerPlayer player, int rooms, long fee) {
+        tenantTour = null;
         client = player.getUUID();
         this.rooms = rooms;
         this.fee = fee;
@@ -59,7 +62,16 @@ public final class Showing extends Goal {
         seeing = null;
     }
 
-    public void end() { client = null; }
+    /** Share the following goal without a realtor's fee, appraisal, teleport or access to their private rooms. */
+    void tour(ServerPlayer player) {
+        begin(player, 1, 0);
+        tenantTour = Characters.id(player);
+        nextLook = 0;
+    }
+
+    boolean touring(ServerPlayer player) { return with(player) && Characters.id(player).equals(tenantTour); }
+
+    public void end() { client = null; tenantTour = null; }
 
     public boolean on() { return client != null; }
 
@@ -89,14 +101,22 @@ public final class Showing extends Goal {
             return;
         }
         double away = realtor.distanceTo(p);
+        if (tenantTour != null && (!touring(p) || away > CATCH_UP || !Tenancies.mayTour(p, realtor))) {
+            end();
+            return;
+        }
         if (away > CATCH_UP) catchUp(p);
-        else if (away > 3 && --turn <= 0) {
+        else if (away > (tenantTour == null ? 3 : 1.6) && --turn <= 0) {
             turn = 10;
             realtor.getNavigation().moveTo(p, 0.75);
-        } else if (away <= 3) realtor.getNavigation().stop();
+        } else if (away <= (tenantTour == null ? 3 : 1.6)) realtor.getNavigation().stop();
         realtor.getLookControl().setLookAt(p);
         if (away <= 8 && --nextLook <= 0) {
             nextLook = 20;
+            if (tenantTour != null) {
+                if (away <= 4 && Tenancies.judge(p, realtor)) end();
+                return;
+            }
             Houses.viewing(p).filter(v -> inside(v.bounds()) && !seen.contains(v.room().start())).ifPresent(v -> start(p, v));
         }
     }

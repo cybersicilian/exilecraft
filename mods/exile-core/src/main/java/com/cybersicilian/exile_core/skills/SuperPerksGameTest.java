@@ -18,7 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
+import com.cybersicilian.exile_core.skills.superskill.WorkPerks;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -145,7 +145,7 @@ public final class SuperPerksGameTest {
             p.hurt(p.damageSources().mobAttack(z), 0.5F);
             if (z.getTarget() == null) return "lost them standing";
             p.setShiftKeyDown(true);
-            p.setHealth(3);
+            p.setHealth(p.getMaxHealth() / 4 + 0.25F);
             p.invulnerableTime = 0;
             p.hurt(p.damageSources().mobAttack(z), 0.5F);
             if (z.getTarget() != null) return "sneaking at the last, still seen";
@@ -263,10 +263,14 @@ public final class SuperPerksGameTest {
     @GameTest(template = "empty")
     public static void anEyeForTheNew(GameTestHelper helper) {
         with(helper, "su_eye", "collector.eye_for_it", (p, data) -> {
-            p.awardStat(Stats.ITEM_PICKED_UP.get(Items.STICK), 1);
+            stand(helper, p, 2, 2);
+            CollectionBook.recordFind(p, new ItemStack(Items.STICK));
             ItemEntity known = drop(helper, Items.STICK), fresh = drop(helper, Items.DIAMOND);
-            if (known.hasGlowingTag()) return "a thing they've had glows";
-            return fresh.hasGlowingTag() ? null : "a thing they've never had doesn't glow";
+            var lit = WorkPerks.newFinds(p);
+            if (lit.contains(known) || !lit.contains(fresh)) return "wrong discoveries";
+            if (fresh.hasGlowingTag()) return "private find glows for everyone";
+            CollectionBook.recordFind(p, fresh.getItem());
+            return WorkPerks.newFinds(p).contains(fresh) ? "a trade failed to retire the glow" : null;
         });
     }
 

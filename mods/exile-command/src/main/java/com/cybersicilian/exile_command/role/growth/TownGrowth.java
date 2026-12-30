@@ -72,10 +72,11 @@ public final class TownGrowth {
                 if (TownFixtures.lay(level, t, town, ground)) book.setDirty();
                 if (scaffold(level, t, ground)) book.setDirty();
             }
-            if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
+            boolean directed = com.cybersicilian.exile_command.compat.CommonsBuilding.directed(level, town.id());
+            if (!directed && now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
             // A cavern town's cut rooms (#2784): the room being cut goes forward, and while beds are short another is begun.
             if (CavernRooms.work(level, t)) book.setDirty();
-            if (now % GROW_EVERY == 0 && CavernRooms.grow(level, t, town)) book.setDirty();
+            if (!directed && now % GROW_EVERY == 0 && CavernRooms.grow(level, t, town)) book.setDirty();
         }
         // With Annal deciding, the dimension's towns go to its building pack once a minute (#3353).
         AnnalGrowth.round(level, book, now);
@@ -162,9 +163,13 @@ public final class TownGrowth {
 
     /** A town of {@link #BATHS_FROM} buildings or more with no bathhouse among them. */
     static boolean wantsBaths(TownBuilds.Town t) {
-        if (t.sites.size() < BATHS_FROM) return false;
-        for (TownBuilds.Site s : t.sites.values()) if (Blueprint.BATHHOUSES.contains(s.blueprint.getPath())) return false;
-        return true;
+        int built = 0;
+        for (TownBuilds.Site s : t.sites.values()) {
+            if (t.draft(s)) continue;
+            if (Blueprint.BATHHOUSES.contains(s.blueprint.getPath())) return false;
+            built++;
+        }
+        return built >= BATHS_FROM;
     }
 
     /** One growth choice for a town; true when it started something or its memory changed. */
@@ -185,7 +190,7 @@ public final class TownGrowth {
         Once<Map<Item, Integer>> claims = new Once<>(() -> claims(level, t));
         VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock.get(), afterClaims ? claims.get() : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
-        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.works.size(),
+        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.activeWorks(),
                 needs(level, t, town), purse, now, rng);
         if (c.isEmpty()) return true; // idle time and the pending project are remembered
         launch(level, book, t, town, c.get(), now);
@@ -241,14 +246,18 @@ public final class TownGrowth {
     }
 
     static Map<ResourceLocation, Long> physicalStores(ServerLevel level, TownBuilds.Town t, BlockPos hall) {
-        Map<ResourceLocation, Long> out = new HashMap<>(CoreStores.contents(level, hall, STORES));
+        boolean fixed = ModList.get().isLoaded("exile_commons")
+                && com.cybersicilian.exile_command.compat.CommonsBuilding.crewing(level, hall);
+        Map<ResourceLocation, Long> out = new HashMap<>(fixed ? CoreStores.publicStock(level, hall, STORES)
+                : CoreStores.contents(level, hall, STORES));
         java.util.Set<Long> seen = new java.util.HashSet<>();
         for (SitePoints.At p : SitePoints.of(t, SitePoints.STORES)) {
             BlockPos q = p.pos();
             boolean nearHall = Math.abs(q.getX() - hall.getX()) <= STORES && Math.abs(q.getY() - hall.getY()) <= STORES
                     && Math.abs(q.getZ() - hall.getZ()) <= STORES;
             if (nearHall || !seen.add(q.asLong()) || !level.isLoaded(q)) continue;
-            CoreStores.contentsAt(level, q).forEach((item, n) -> out.merge(item, n, Long::sum));
+            (fixed ? CoreStores.publicStock(level, q, 0) : CoreStores.contentsAt(level, q))
+                    .forEach((item, n) -> out.merge(item, n, Long::sum));
         }
         return out;
     }
@@ -324,7 +333,7 @@ public final class TownGrowth {
             if (have < n) out.merge(item, (int) (n - have), Integer::sum);
         });
         VillageGrowth.Pending p = t.get().growth.pending;
-        if (p != null) {
+        if (p != null && !com.cybersicilian.exile_command.compat.CommonsBuilding.directed(level, town)) {
             VillageGrowth.Stage s = new VillageGrowth.Stage(p.blueprint(), p.variant(), p.stage(), 0, 0, java.util.Set.of(),
                     java.util.Set.of(), java.util.Set.of(), java.util.Set.of(), java.util.Set.of());
             lacking(level, s, stock, claims).forEach((item, n) -> out.merge(item, n, Integer::sum));

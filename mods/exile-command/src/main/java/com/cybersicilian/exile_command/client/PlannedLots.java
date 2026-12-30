@@ -44,8 +44,8 @@ final class PlannedLots {
             if (at == null) continue;
             int x = (int) Math.round(at[0]), y = (int) Math.round(at[1]);
             if (x < 0 || y < 0 || x >= screen.width || y >= screen.height) continue;
-            int ink = pin.mode() == Mode.PAUSED ? 0xFFD1C8B4 : pin.mode() == Mode.FIRST ? 0xFFFFD27F : 0xFF91DFE1;
-            var symbol = switch (pin.mode()) { case PAUSED -> "Ⅱ"; case FIRST -> "↑"; case NORMAL -> "◇"; };
+            int ink = pin.mode().held() ? 0xFFD1C8B4 : pin.mode() == Mode.FIRST ? 0xFFFFD27F : 0xFF91DFE1;
+            var symbol = switch (pin.mode()) { case DRAFT -> "□"; case PAUSED -> "⏸"; case FIRST -> "↑"; case NORMAL -> "◇"; };
             Vec3 corner = Vec3.atLowerCornerOf(pin.origin()).add(0, 1.12, 0);
             Vec3 east = corner.add(pin.width(), 0, 0);
             Vec3 south = corner.add(0, 0, pin.depth());

@@ -86,4 +86,22 @@ class PitPlanTest {
             assertTrue(dugFirst, "a ramp cell is dug before its unit goes in: " + s);
         }
     }
+
+    @Test void aSmallCrewReachesStoneBeforeStrippingTheWholeSurface() {
+        var order = PitPlan.faces(-8, -6, 8, 6, 6);
+        assertTrue(order.subList(0, 70).stream().anyMatch(s -> s.layer() >= 2));
+        assertEquals(order, PitPlan.faces(8, 6, -8, -6, 6));
+        var visited = new HashSet<Long>();
+        for (var step : order) {
+            assertFalse(step.ramp());
+            assertTrue(PitPlan.ring(-8, -6, 8, 6, step.x(), step.z()) > step.layer());
+            if (step.layer() > 0) assertTrue(visited.contains(key(step.x(), step.layer() - 1, step.z())));
+            assertTrue(visited.add(key(step.x(), step.layer(), step.z())));
+        }
+        var expected = new HashSet<Long>();
+        for (var step : PitPlan.plan(-8, -6, 8, 6, 6))
+            if (!step.ramp() && PitPlan.ring(-8, -6, 8, 6, step.x(), step.z()) > step.layer())
+                expected.add(key(step.x(), step.layer(), step.z()));
+        assertEquals(expected, visited);
+    }
 }

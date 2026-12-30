@@ -1,0 +1,22 @@
+{
+  "windows": {"tabs": ["work", "process_heat", "input", "burn", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:soul_condenser"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "valve", "box": [6, 27, 33, 38]},
+    {"art": "valve", "box": [121, 27, 33, 38]},
+    {"art": "globe", "box": [41, 13, 78, 86]},
+    {"art": "fan", "box": [52, 16, 57, 57], "motion": "turn", "angle": 360, "pin": [0.74, 0.5]},
+    {"art": "gem", "box": [69, 61, 19, 24], "motion": "slide", "x": 0, "y": 6},
+    {"art": "halo", "box": [52, 31, 53, 57], "motion": "pulse"}
+  ]
+}

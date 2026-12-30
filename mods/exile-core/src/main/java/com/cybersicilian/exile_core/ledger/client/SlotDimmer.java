@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile.rules.recipes.Query;
+import com.cybersicilian.exile_core.skills.FightSync;
+import com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks;
+import net.minecraft.world.entity.player.Inventory;
 import com.cybersicilian.exile_core.recipes.Catalogue;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -62,12 +65,20 @@ final class SlotDimmer {
 
     private static void draw(ContainerScreenEvent.Render.Foreground e) {
         Query q = query();
-        if (q.empty()) return;
+        boolean junk=FightSync.clientHas(OddJobsWaveNinePerks.JUNK_SENSE);
+        if (q.empty() && !junk) return;
         GuiGraphics g = e.getGuiGraphics();
         g.pose().pushPose();
         g.pose().translate(0, 0, Z);
         for (Slot slot : e.getContainerScreen().getMenu().slots) {
-            if (slot.isActive() && !finds(q, slot.getItem())) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, DIM);
+            if (!slot.isActive()) continue;
+            var stack=slot.getItem();
+            if (junk && !(slot.container instanceof Inventory) && !stack.isEmpty()
+                    && OddJobsWaveNinePerks.isRummageJunk(stack)) {
+                g.fill(slot.x,slot.y,slot.x+16,slot.y+16,0x9C707070);
+                g.fill(slot.x+1,slot.y+1,slot.x+6,slot.y+3,0xFFE0E0E0);
+            }
+            if (!q.empty() && !finds(q,stack)) g.fill(slot.x,slot.y,slot.x+16,slot.y+16,DIM);
         }
         g.pose().popPose();
     }

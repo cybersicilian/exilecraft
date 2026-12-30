@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
-import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.fit;
 import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
@@ -32,10 +31,17 @@ final class PortTable {
 
     private final Font font;
     private final int width, type, part, mode, axes;
+    private final boolean feed, eject;
     private final BlockPos origin;
     private final Consumer<Port> locate;
 
     PortTable(Font font, int width, BlockPos origin, Consumer<Port> locate) {
+        this(font,width,origin,locate,true,true);
+    }
+
+    PortTable(Font font, int width, BlockPos origin, Consumer<Port> locate, boolean feed, boolean eject) {
+        this.feed=feed;
+        this.eject=eject;
         this.font = font;
         this.width = width;
         this.origin = origin;
@@ -46,8 +52,15 @@ final class PortTable {
         part = width - type - mode - axes - 14;
     }
 
-    private static String mode(Port p) {
-        if (p.access() != Access.DIRECT && p.access() != Access.PAIRED)
+    private String currentMode(Port port) {
+        if ((port.access() == Access.DIRECT || port.access() == Access.FITTED)
+                && (!feed && port.link() == MachinePanel.Link.ITEM_IN
+                || !eject && (port.link() == MachinePanel.Link.ITEM_OUT || port.link() == MachinePanel.Link.CHUTE))) return "closed";
+        return mode(port);
+    }
+
+    static String mode(Port p) {
+        if (p.access() != Access.DIRECT && p.access() != Access.PAIRED && !p.sharedHatch())
             return p.access().name().toLowerCase(Locale.ROOT);
         return switch (p.link()) {
             case ITEM_IN, FLUID_IN, POWER_IN, FUEL, WATER, BEAM -> "in";
@@ -59,7 +72,7 @@ final class PortTable {
         };
     }
 
-    private static Component type(Port p) {
+    static Component type(Port p) {
         return switch (p.link()) {
             case ITEM_IN, ITEM_OUT, ITEMS -> tr("port.items.name");
             case FLUID_IN, FLUID_OUT, FLUID -> tr("port.fluid.name");
@@ -82,6 +95,7 @@ final class PortTable {
     static Component name(Port p) {
         var result = part(p).copy().append(" · ").append(type(p)).append(" · ").append(tr("mode." + mode(p)));
         if (p.face() != null) result.append(" · ").append(tr("face." + p.face().getSerializedName()));
+        if (p.sharedHatch()) result.append(" · ").append(tr("mode.fitted"));
         if (p.access() == Access.PAIRED) result.append(" · ").append(tr("mode.paired"));
         return result;
     }
@@ -102,7 +116,7 @@ final class PortTable {
         Comparator<Port> order = switch (sort.column()) {
             case TYPE -> Comparator.comparing(Port::link);
             case PART -> Comparator.comparing(p -> part(p).getString(), String.CASE_INSENSITIVE_ORDER);
-            case MODE -> Comparator.comparing(PortTable::mode);
+            case MODE -> Comparator.comparing(this::currentMode);
             case POSITION -> Comparator.comparingInt(p -> p.at().distManhattan(origin));
         };
         sorted.sort(sort.descending() ? order.reversed() : order);
@@ -113,7 +127,7 @@ final class PortTable {
     private Cell header(Column column, int w, Sort sort, Consumer<Sort> choose) {
         var name = tr("port.column." + column.name().toLowerCase(Locale.ROOT));
         boolean active = column == sort.column();
-        var title = fit(font, name, w - (active ? 14 : 4));
+        int available=w-(active?14:4);
         return new Cell(w, name, column == Column.POSITION ? tr("port.offset", origin.toShortString()) : tr("port.sort"),
                 () -> choose.accept(sort.by(column)), null, null, (g, x, y, lit) -> {
                     int colour = DuskArt.opaque(lit || active ? Dusk.GILT_HI : Dusk.HEADING);
@@ -123,26 +137,27 @@ final class PortTable {
                             String axis = "XYZ".substring(i, i + 1);
                             g.drawString(font, axis, edge - (2 - i) * (axes / 3) - font.width(axis), y + 5, colour, false);
                         }
-                    } else g.drawString(font, title, x + 2, y + 5, colour, false);
+                    } else CabinetType.column(g,font,name,x+2,y,available,colour);
                     if (active) MachineKit.caret(g, x + w - 8, y + 9, sort.descending(), colour);
                 });
     }
 
     private Cell entry(Port p) {
         var icon = new ItemStack(MachineKit.icon(p.link()));
-        var resource = fit(font, type(p), type - 21);
-        var partName = fit(font, part(p), part - 4);
-        var label = fit(font, tr("mode." + mode(p)), mode - 4);
+        var resource = type(p);
+        var partName = part(p);
+        var label = tr("mode." + currentMode(p));
         var d = p.at().subtract(origin);
         boolean fault = p.access() == Access.OBSTRUCTED || p.access() == Access.UNLOADED || p.access() == Access.UNPAIRED;
-        return new Cell(width, name(p), help(p), () -> locate.accept(p), null, null, (g, x, y, lit) -> {
+        var caption = currentMode(p).equals("closed") ? name(p).copy().append(" · ").append(tr("mode.closed")) : name(p);
+        return new Cell(width, caption, help(p), () -> locate.accept(p), null, null, (g, x, y, lit) -> {
             if (lit) g.fill(x, y, x + width, y + 18, DuskArt.opaque(Dusk.BUTTON_LIT));
             int cream = DuskArt.opaque(Dusk.TEXT);
             g.renderItem(icon, x, y + 1);
-            g.drawString(font, resource, x + 18, y + 5, cream, false);
-            g.drawString(font, partName, x + type + 2, y + 5, cream, false);
-            g.drawString(font, label, x + type + part + 2, y + 5,
-                    DuskArt.opaque(fault ? Dusk.CALORIES : p.access() == Access.FITTED ? Dusk.STAMINA : Dusk.GILT_HI), false);
+            CabinetType.column(g,font,resource,x+18,y,type-21,cream);
+            CabinetType.column(g,font,partName,x+type+2,y,part-4,cream);
+            CabinetType.column(g,font,label,x+type+part+2,y,mode-4,
+                    DuskArt.opaque(fault ? Dusk.CALORIES : p.access() == Access.FITTED ? Dusk.STAMINA : Dusk.GILT_HI));
             int end = x + width - 14;
             coordinate(g, end - 2 * (axes / 3), y, d.getX());
             coordinate(g, end - axes / 3, y, d.getY());
@@ -153,6 +168,8 @@ final class PortTable {
 
     private void coordinate(GuiGraphics g, int edge, int y, int n) {
         String s = n > 0 ? "+" + n : Integer.toString(n);
-        g.drawString(font, s, edge - font.width(s), y + 5, DuskArt.opaque(n == 0 ? Dusk.MUTED : Dusk.TEXT), false);
+        int span=axes/3-2;
+        CabinetType.inline(g,font,Component.literal(s),edge-span,y+5,span,
+                DuskArt.opaque(n==0?Dusk.MUTED:Dusk.TEXT),true);
     }
 }

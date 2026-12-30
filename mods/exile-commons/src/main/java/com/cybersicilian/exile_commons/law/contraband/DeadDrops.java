@@ -1,12 +1,11 @@
 package com.cybersicilian.exile_commons.law.contraband;
 
-import com.cybersicilian.exile.rules.crime.ContrabandRules;
-import com.cybersicilian.exile_commons.law.fence.FenceSale;
 import com.cybersicilian.exile_commons.law.fence.Fences;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_commons.world.CoveMarket;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
@@ -41,16 +40,14 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * Dead Drop and Smuggler's Cove (#2720; docs/crime/contraband.md). A barrel a Dead Drop smuggler places in a town
- * with a fence is their drop; with Smuggler's Cove, so is one placed under cover in their own home, town or no town.
- * At the turn of each day, while the smuggler is about, the fence's runner empties a drop of banned goods and leaves
- * coins in their place: the town fence's price ({@link Smuggling#fencePrice}), or for a cove, the premium on any good
- * banned anywhere. The goods leave with the runner; the sale trains Smuggling. A drop broken is forgotten.
+ * with a fence is their drop. A cove instead quotes held contraband immediately. It never sells stored items.
+ * A town runner exchanges banned goods for beads at dawn. Broken drops retire.
  */
 public final class DeadDrops extends SavedData {
     public static final String DEAD_DROP = "smuggling.dead_drop", COVE = "smuggling.smuggler_s_cove";
     private static final String NAME = "exile_commons_dead_drops";
 
-    /** One drop: where, whose (the player's UUID), and the town whose fence buys (null for a cove). */
+    /** A town drop belongs to the character who placed it. Old unmarked barrels stay intact. */
     record Drop(ResourceKey<Level> dimension, BlockPos pos, UUID owner, @Nullable UUID town) {}
 
     private final List<Drop> drops = new ArrayList<>();
@@ -65,21 +62,28 @@ public final class DeadDrops extends SavedData {
 
     /** Called once from {@code LawInit}. */
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(DeadDrops::placed);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,DeadDrops::placed);
+        NeoForge.EVENT_BUS.addListener(CoveMarket::use);
         NeoForge.EVENT_BUS.addListener(DeadDrops::broken);
         NeoForge.EVENT_BUS.addListener(DeadDrops::tick);
     }
 
     private static void placed(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)
-                || !e.getPlacedBlock().is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) || !ExileSkills.has(p, DEAD_DROP)) return;
+                || !e.getPlacedBlock().is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) ) return;
         BlockPos pos = e.getPos();
-        Optional<UUID> town = SettlementData.get(level.getServer()).townAt(level, pos)
-                .map(t -> t.settlement.id).filter(id -> Fences.fenceIn(level, id).isPresent());
-        boolean cove = town.isEmpty() && ExileSkills.has(p, COVE) && Houses.inHome(p, pos) && !level.canSeeSky(pos.above());
-        if (town.isEmpty() && !cove) return;
-        DeadDrops data = get(level.getServer());
-        data.drops.add(new Drop(level.dimension(), pos.immutable(), p.getUUID(), town.orElse(null)));
+        var data=get(level.getServer());
+        if (data.drops.removeIf(d -> d.dimension().equals(level.dimension()) && d.pos().equals(pos))) data.setDirty();
+        if (CoveMarket.place(p,pos) || !ExileSkills.has(p,DEAD_DROP)) return;
+        var town=SettlementData.get(level.getServer()).townAt(level,pos)
+                .map(t -> t.settlement.id).filter(id -> Fences.fenceIn(level,id).isPresent());
+        if (town.isEmpty()) return;
+        var box=level.getBlockEntity(pos);
+        if (box==null) return;
+        var id=Characters.id(p);
+        box.getPersistentData().putUUID("exile_drop_owner",id);
+        box.setChanged();
+        data.drops.add(new Drop(level.dimension(),pos.immutable(),id,town.get()));
         data.setDirty();
         // marked: a soft knock and a wisp of smoke over it
         level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.4F, 0.7F);
@@ -108,17 +112,21 @@ public final class DeadDrops extends SavedData {
     /** The runner's visit: pays for the banned goods in the drop; true when the drop is gone and should be forgotten. */
     private static boolean collect(MinecraftServer server, Drop d) {
         ServerLevel level = server.getLevel(d.dimension());
-        ServerPlayer owner = server.getPlayerList().getPlayer(d.owner());
+        if (d.town()==null) return true; // legacy private storage
+        ServerPlayer owner = Characters.awake(server,d.owner());
         if (level == null || owner == null || !level.isLoaded(d.pos())) return false;   // waits for them and the place
         BlockEntity be = level.getBlockEntity(d.pos());
         if (!(be instanceof Container box) || !level.getBlockState(d.pos()).is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN)) return true;
-        Optional<SettlementData.Town> town = d.town() == null ? Optional.empty() : SettlementData.get(server).town(d.town());
+        var mark=be.getPersistentData();
+        if (!mark.hasUUID("exile_drop_owner") || !mark.getUUID("exile_drop_owner").equals(d.owner())) return true;
+        if (!ExileSkills.has(owner,DEAD_DROP) || owner.level()!=level || Fences.fenceIn(level,d.town()).isEmpty()) return false;
+        var town=SettlementData.get(server).townAt(level,d.pos()).filter(t -> t.settlement.id.equals(d.town()));
+        if (town.isEmpty()) return false;
         long paid = 0;
         for (int i = 0; i < box.getContainerSize(); i++) {
             ItemStack s = box.getItem(i);
-            long price = town.map(t -> Smuggling.fencePrice(owner, t, s))
-                    .orElseGet(() -> Contraband.grade(s).isPresent() ? ContrabandRules.fencePays(FenceSale.honest(owner, s), false) : 0L);
-            if (price <= 0) continue;
+            long price=Smuggling.fencePrice(owner,town.get(),s);
+            if (price <= 0 || price > Long.MAX_VALUE-paid) continue;
             paid += price;
             box.setItem(i, ItemStack.EMPTY);
         }

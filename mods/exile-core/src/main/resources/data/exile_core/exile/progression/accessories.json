@@ -293,7 +293,7 @@
       "change": "keep",
       "skill": "tailoring",
       "level": 45,
-      "station": "exile:workbench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "exile_core:barbed_grapnel",
@@ -476,7 +476,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:petrel_wings",
@@ -484,7 +484,7 @@
       "change": "keep",
       "skill": "tailoring",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:pitchers_mitt",
@@ -508,7 +508,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:samara_wings",
@@ -548,7 +548,7 @@
       "change": "keep",
       "skill": "tailoring",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:tackle_belt",

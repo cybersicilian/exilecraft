@@ -90,4 +90,21 @@ class CommissionTest {
         assertEquals(3, made.get(0).batches());
         assertEquals(12, made.get(0).gave());
     }
+
+    @Test void aLightCanStartWithLogsAndOnlySpendsWhatAHeldBatchCanCarry() {
+        var recipes = Map.of("torch", new Recipe(Map.of("stick", 1, "coal", 1), 4),
+                "stick", new Recipe(Map.of("boards", 2), 4),
+                "boards", new Recipe(Map.of("birch", 1), 4),
+                "coal", new Recipe(Map.of("coal_block", 1), 9),
+                "coal_block", new Recipe(Map.of("coal", 9), 1));
+        var supply = Map.of("birch", 3L, "coal", 1L);
+        var orders = Commission.supplies(Map.of("torch", 4), k -> supply.getOrDefault(k, 0L),
+                k -> java.util.Optional.ofNullable(recipes.get(k)));
+        assertEquals(Map.of("torch", 4, "stick", 1, "boards", 2), orders);
+        assertEquals(List.of(new Made("boards", 1, Map.of("birch", 1), 4)), Commission.craft(orders, recipes, supply, 8));
+        assertEquals(Map.of("torch", 4), Commission.supplies(Map.of("torch", 4), k -> 20,
+                k -> java.util.Optional.ofNullable(recipes.get(k))));
+        assertEquals(Map.of("coal", 1), Commission.supplies(Map.of("coal", 1), k -> 0,
+                k -> java.util.Optional.ofNullable(recipes.get(k))));
+    }
 }

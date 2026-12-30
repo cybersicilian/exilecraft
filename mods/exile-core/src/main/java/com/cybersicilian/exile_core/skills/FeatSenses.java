@@ -119,8 +119,11 @@ final class FeatSenses {
             line(p, eye, hit.getLocation());
             p.playNotifySound(SoundEvents.STONE_HIT, SoundSource.BLOCKS, .35f, (float) (1.9 - length / 20));
         }
-        if (call)
+        if (call) {
             tellSelf(p, "↔ " + total / 3 + " m");
+            for (Mob m : near(p, Mob.class, 24))
+                if (m instanceof net.minecraft.world.entity.monster.Enemy && p.hasLineOfSight(m)) glance(p, m);
+        }
         return true;
     }
     static final String CLEAR_STORM = "weather.clear_storm";
@@ -171,6 +174,18 @@ final class FeatSenses {
                     && l.getBiome(b).value().coldEnoughToSnow(b) && ready(p, "coldNose", 2400))
                 Cue.show(p, b, new ItemStack(Items.SNOWBALL));
         }
+        if (feat(p, "cold_nose") && p.isShiftKeyDown() && l.getBiome(b).value().coldEnoughToSnow(b)
+                && ready(p, "winterShelter", 100)) {
+            BlockPos shelter = find(p, 12, FeatKit::hearth);
+            if (shelter != null) guide(p, shelter);
+        }
+        if (feat(p, "flue") && !l.canSeeSky(b) && p.tickCount % 40 == 0 && BodyTemperature.fireNear(l, b))
+            for (ServerPlayer q : near(p, ServerPlayer.class, 6)) {
+                if (!com.cybersicilian.exile_core.company.Fellows.sameParty(p, q) || !p.hasLineOfSight(q)) continue;
+                q.removeEffect(MobEffects.BLINDNESS);
+                q.removeEffect(MobEffects.DARKNESS);
+                q.setAirSupply(q.getMaxAirSupply());
+            }
         if (feat(p, "wide_eyed"))
             for (var m : near(p, Mob.class, 12)) {
                 var v = m.position().subtract(p.position()).normalize();

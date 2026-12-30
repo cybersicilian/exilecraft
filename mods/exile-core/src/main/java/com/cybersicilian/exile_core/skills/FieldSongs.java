@@ -44,13 +44,8 @@ public final class FieldSongs {
         NeoForge.EVENT_BUS.addListener(FieldSongs::note);
         NeoForge.EVENT_BUS.addListener(FieldSongs::use);
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
-        add("carousing.bar_song", "an instrument at the bar", "Start a tavern chorus.",
-                c -> instrument(c) && FieldSociety.tavern(c), c -> {
-            for(Mob m:near(c.p,Mob.class,10)) if(town(m)) {
-                m.getLookControl().setLookAt(c.p); sound(m,SoundEvents.VILLAGER_CELEBRATE,1); fx(m,MobEffects.REGENERATION,100);
-            }
-            return play(c);
-        });
+        add("carousing.bar_song", "an instrument and a tavern audience", "Play for at least one awake patron. Allies in the room within ten blocks join in and recover for five seconds. Wait a minute to play again.",
+                c -> instrument(c) && !active(c.p, "barSong") && TavernPerks.venue(c) != null, TavernPerks::chorus);
         add("musicianship.hum_a_few_bars", "paper after hearing a song", "Write down the last tune you heard.",
                 c -> c.h.is(Items.PAPER) && c.data.contains("tune"), c -> c.make(named(Items.PAPER,"♫ "+c.data.getString("tune"))));
         add("musicianship.busk", "a hat on solid ground", "Set out your hat. Play nearby for tips, then retrieve it.",
@@ -66,14 +61,12 @@ public final class FieldSongs {
             c.data.putUUID("audience",c.mob.getUUID()); c.data.putString("request",song);
             return c.say("Play “"+song+"” for me.");
         });
-        add("performance.count_in", "an instrument", "Count four beats to bring nearby players in together.",
+        add("performance.count_in", "an instrument", "Keep holding the instrument for four beats. Musicians within ten blocks crouch to join.",
                 c -> instrument(c), c -> {
-            int n=active(c.p,"counting")?c.data.getInt("count")+1:1;
-            c.data.putInt("count",n%4); start(c.p,"counting",100); sound(c.p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
-            if(n<4) return c.say(Integer.toString(n));
-            for(ServerPlayer q:near(c.p,ServerPlayer.class,10))
-                if(q.isShiftKeyDown() && OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) join(c.p,q);
-            return play(c);
+            if (counts.containsKey(c.p)) return false;
+            counts.put(c.p,new Count(c.h,c.now));
+            sound(c.p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
+            return true;
         });
         add("performance.hum_along", "an instrument near a crouching ally", "Lead a chorus. Nearby allies can hum along.",
                 c -> instrument(c), c -> play(c));
@@ -91,8 +84,9 @@ public final class FieldSongs {
         d.putString("tune",tune.substring(Math.max(0,tune.length()-96))); start(p,"music",80);
     }
     static void use(PlayerInteractEvent.RightClickItem e) {
-        if(e.getEntity() instanceof ServerPlayer p && FightWaveTwoPerks.isInstrument(e.getItemStack())
-                && !p.getCooldowns().isOnCooldown(e.getItemStack().getItem())) heard(p,null);
+        if(e.getEntity() instanceof ServerPlayer p && (FightWaveTwoPerks.isInstrument(e.getItemStack()) || OddJobsWaveEightPerks.isInstrument(e.getItemStack())
+                || e.getItemStack().getItem() instanceof net.minecraft.world.item.InstrumentItem)
+                && !p.getCooldowns().isOnCooldown(e.getItemStack().getItem())) heard(p,null,e.getItemStack());
     }
     static boolean play(PerkAction c) {
         sound(c.p,SoundEvents.NOTE_BLOCK_HARP.value(),1);
@@ -123,8 +117,12 @@ public final class FieldSongs {
         return horn==null?label(stack):horn.unwrapKey().map(k->k.location().getPath().replace('_',' ')).orElse(label(stack));
     }
     public static void heard(ServerPlayer p,ResourceLocation melody) {
+        heard(p, melody, p.getMainHandItem());
+    }
+    private static void heard(ServerPlayer p,ResourceLocation melody,ItemStack instrument) {
+        CompanyPerks.pipe(p);
         var d=state(p);
-        String song=melody==null?title(p.getMainHandItem()):melody.getPath().replace('_',' ');
+        String song=melody==null?title(instrument):melody.getPath().replace('_',' ');
         if(melody!=null) d.putString("lastSong",song);
         if(!ready(p,"beat",4) && melody==null) return;
         Ensemble.startSong(p,song);
@@ -149,7 +147,31 @@ public final class FieldSongs {
         if(has(p,"performance.tune_up") || has(p,"performance.count_in") || has(p,"performance.hum_along")
                 || has(p,"carousing.bar_song") || has(p,"musicianship.busk")) join(p);
     }
+    private record Count(ItemStack instrument,long start) {}
+    private static final Map<ServerPlayer,Count> counts = new WeakHashMap<>();
+
+    private static void countIn(ServerPlayer p,Count count) {
+        long elapsed = p.level().getGameTime() - count.start;
+        if (!p.isAlive() || !has(p,"performance.count_in") || p.getMainHandItem()!=count.instrument
+                || elapsed < 0 || elapsed > 30) {
+            counts.remove(p);
+            return;
+        }
+        if (elapsed == 0 || elapsed % 10 != 0) return;
+        sound(p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
+        if (elapsed != 30) return;
+        counts.remove(p);
+        if (!play(new PerkAction(p))) return;
+        for (ServerPlayer q : near(p,ServerPlayer.class,10)) {
+            if (!q.isShiftKeyDown() || !OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) continue;
+            join(p,q);
+            Ensemble.countIn(p,q,title(q.getMainHandItem()));
+        }
+    }
+
     static void tick(ServerPlayer p) {
+        var count = counts.get(p);
+        if (count != null) countIn(p,count);
         Ensemble.tick(p);
     }
     static boolean twilight(PerkAction c) {
@@ -161,7 +183,10 @@ public final class FieldSongs {
         long hour=(6+LocalSky.solarTickOfDayAt(c.l,c.b)/1000)%24;
         sound(c.p,SoundEvents.BELL_BLOCK,1);
         for(LivingEntity e:near(c.p,LivingEntity.class,24)) {
-            if(wake && e.isSleeping() && !(e instanceof ServerPlayer sleeper && FeatKit.feat(sleeper,"heavy_sleeper"))) e.stopSleeping();
+            if (wake && e.isSleeping() && !(e instanceof ServerPlayer sleeper && FeatKit.feat(sleeper,"heavy_sleeper"))) {
+                if (e instanceof ServerPlayer sleeper) sleeper.stopSleepInBed(true, true);
+                else e.stopSleeping();
+            }
             if(e instanceof ServerPlayer q) tell(q,c.p,hour+":00");
             if(!wake && e instanceof Mob m && town(m)) fx(m,MobEffects.REGENERATION,200);
         }

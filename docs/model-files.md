@@ -86,6 +86,129 @@ indexing cost was 192 ms of thread CPU time. A membership check plus a successfu
 132 ns before and 776 ns after indexing in the warm loop. This deliberately omits opening and parsing.
 ModernFix caches parsed models. Check actual reload and frame timing before judging this tradeoff.
 
+## Single Lookup Model Files
+
+The .9 Lens log shows the ModernFix loader, CompactModelPathsMixin,
+ModelIndexMixin and ResourceAccess on the control route. In ModernFix
+5.28.0, the outer map checks the key set and uses a loading cache. On a
+cache miss, loadSingleBlockModel calls get on the private file map.
+That map checks membership and then searches the same namespace and
+filename a second time to build a resource.
+
+The private patch looks up the row once. It also uses the current row to
+enumerate entries in order. The first version added about 2.43 MiB of
+temporary allocation for a complete entry scan and 3.65 MiB for a values
+scan under C1. The revision assembles each complete path in a byte buffer
+local to one iterator. The result string copies those validated ASCII
+bytes. This avoids a temporary string for every packed name. The same
+iterator handles blockstate filenames. The stored index is unchanged.
+
+The replay pins the .9 ModernFix archive and 14 archives for Chipped,
+Macaw and Exile Core. In the .9 Lens control cache, Every Compat added
+123,836 paths to the archives' 35,548. The frozen listing and first trial
+read the same 60,258,100 bytes across 159,384 files. Both trials checked
+each ordered key, selected pack and supplier against the frozen map.
+The extended test also covers long paths, interleaved iterators, overlay
+precedence, collisions, original resource identity, metadata, deletions,
+reloads and immutable entries. The prefix option ran separately in the
+functional tests. Neither the directory replay nor the synthetic supplier
+mix establishes which providers are present at runtime.
+
+These are median thread CPU milliseconds and allocated MiB for one batch
+on Java 21. Each JVM ran four warmup pairs and seven alternating measured
+pairs. Lookups used 65,536 shuffled IDs. Scans walked the whole listing.
+The left number uses the current implementation and the right uses the
+revised patch.
+
+| Operation | C1 ms | Tiered ms | Tiered MiB |
+|---|---:|---:|---:|
+| Hit | 54.41 → 41.05 | 46.33 → 44.51 | 2.72 → 2.72 |
+| Miss | 15.27 → 14.95 | 12.02 → 13.00 | 0 → 0 |
+| One miss in eight | 51.05 → 41.59 | 46.51 → 41.07 | 2.38 → 2.38 |
+| Membership | 39.45 → 40.26 | 34.35 → 35.97 | 0 → 0 |
+| Entries | 191.17 → 126.21 | 96.98 → 48.65 | 37.49 → 28.44 |
+| Values | 189.95 → 114.89 | 92.97 → 41.56 | 33.84 → 26.01 |
+| Keys | 130.02 → 122.91 | 60.77 → 58.03 | 27.23 → 15.74 |
+
+With every fourth supplier replaced by a custom opener, tiered entry scans
+fell from 108.24 to 45.94 ms and allocated 6.18 MiB less. Key scans saved
+8.62 MiB but took about the same time. Membership took 6.2% longer.
+The mixed lookups and entry scans were faster in all seven pairs in both
+JVMs for both supplier mixes. The tests exercise one process per compiler
+configuration for the revision. Small timing differences need replication.
+
+Keep the patch private. The scan savings are temporary allocations for
+alternative operations. They cannot be added to one another or subtracted
+from process memory. Before adopting it, measure actual map reads, cache
+misses and resource providers during join and reload. Compare first draw,
+frame times and physical memory on the same route under #3750. Replay
+inputs, raw windows and the patch are in the #3709 files9 evidence archive.
+
+## Ghostly Pickaxe Model Scan
+
+Alex's Mobs Continued 2.3.0 scans every model key for the text
+`alexsmobs:ghostly_pickaxe` in ModifyBakingResult. ModernFix 5.28.0
+attributed 937 ms to the mod in the .9 Lens control. The entire event
+took 12.82 seconds. The log cannot isolate the cost of formatting keys.
+
+The private `ghostKey` patch replaces the adjacent toString and contains
+calls in ClientProxy.onBakingCompleted. The search can match across the
+colon, within a component or inside a variant. The hash separator cannot
+be part of a match. A different search term, a null ID or a nonstandard
+ID class takes the original path. The same handler still requests the
+keys and wraps matching models in the original order. No new index or
+draw hook is required. The patch is off by default and requires NeoForge
+21.1.267. Standard also requires the shared trial switch.
+
+The replay checked 435 pinned roots and 384 nested archives. It paired
+319,198 variants from complete file grids with 573,706 from the .9
+Every Compat cache, then appended 66,007 distinct item paths as inventory
+keys. All 958,911 keys were distinct. This is a file workload. It does
+not reconstruct registry order, pack selection or runtime residency.
+
+Java 21 used Mixin on the installed handler. The isolated method kept
+the loop, branches, key formatting in the control, map calls and wrapper
+construction. The fixture supplied the event, models and wrapper types.
+It checked the identity and order of every model read and replacement.
+The registry fixtures covered 64 switch and version combinations and the
+rewriter declined 11 changed method or class layouts.
+
+All arms wrapped only `alexsmobs:ghostly_pickaxe#inventory` in this
+catalog. Separate tests compared 1,696 searches over 212 unusual keys.
+All three handlers wrapped the same 107 matching keys in order. None of
+the eight logged mixins on ResourceLocation and ModelResourceLocation
+named toString, getPath or getNamespace in its class bytes. The fixture
+uses the developer versions of those two classes with variant strings
+shared by value. Check the actual transformed classes before promotion.
+
+### Memory During the Scan
+
+Each compiler mode used one Java 21 G1 process with one active processor.
+The two processes reversed index order. Each index ran three warmup pairs
+and seven alternating measured pairs. CPU is median caller time for one
+scan. Live heap is growth from before index creation after three forced
+collections at each endpoint. It includes keys and initialization costs.
+
+| Compiler | Index | Live Heap MiB | Original ms | Patched ms | Allocation Avoided MiB |
+|---|---|---:|---:|---:|---:|
+| C1 | ModernFix | 62.92 | 400.25 | 293.36 | 190.15 |
+| C1 | Grouped | 46.29 | 151.90 | 64.71 | 190.15 |
+| Tiered | ModernFix | 62.92 | 287.25 | 196.76 | 190.15 |
+| Tiered | Grouped | 46.20 | 76.93 | 37.84 | 190.15 |
+
+All 28 pairs took less CPU with the patch. Individual times drifted on
+the busy Mac. Allocation fell by 199,390,936 bytes per scan with either
+index. These strings are temporary. The separate 16.63–16.72 MiB live
+difference comes from the existing [grouped index](state-memory.md#model-keys-during-baking)
+while the keys are reachable. It overlaps prior estimates for `bakeKeys`.
+Neither result establishes a physical memory or FPS change.
+
+Keep `work/ghost9/ghost.patch` private. After #3750 clearance compare
+the same client with each switch alone and both together. Check runtime
+key counts, pickaxe rendering in hand and inventory, overrides, reload,
+GC pauses, frame times, rejoin and total process memory. The offline
+inputs, Java fixtures and raw timings are in `work/ghost9/evidence.zip`.
+
 ## Remaining 11.13 MiB of paths
 
 The blockstate and Punchy rows account for 5.66 MiB of the old path arrays.

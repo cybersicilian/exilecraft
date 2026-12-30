@@ -122,6 +122,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         if (busy()) return false;
         b.carry(Courier.ticks(b.table(), worldPosition));   // the hub's courier walks it over (#2669)
         batch = b;
+        getPersistentData().remove("exile_banked");
         working = look.copyWithCount(1);
         changed();
         return true;
@@ -185,6 +186,41 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         return out;
     }
 
+    private static final String COLD = "retort_cold";
+
+    public boolean seedCrystal() {
+        if (batch == null || batch.carrying() || batch.progress() < .5 || batch.job().stopped() != null
+                || batch.recipe() == null || !batch.recipe().needs().contains("tub")
+                || getPersistentData().getBoolean("exile_seed")) return false;
+        getPersistentData().putBoolean("exile_seed", true);
+        working = new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD);
+        changed();
+        return true;
+    }
+
+    public boolean hotRetort() {
+        if (batch == null || batch.carrying() || !(level instanceof ServerLevel sl)) return false;
+        var recipe = batch.recipe();
+        return recipe != null && recipe.needs().contains("retort") && recipe.needs().contains("heat")
+                && sl.isLoaded(batch.table()) && sl.getBlockEntity(batch.table()) instanceof WorkshopTableBlockEntity t
+                && t.scan().has(WorkshopScanner.HEAT);
+    }
+
+    private boolean readyForHeat(ServerLevel level) {
+        boolean cold = COLD.equals(batch.job().stopped());
+        if (getPersistentData().getBoolean("exile_banked")) {
+            if (cold && batch.hold(null)) changed();
+            return true;
+        }
+        if ((cold || batch.ticksLeft() > 1) && (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return !cold;
+        var recipe = batch.recipe();
+        if (recipe == null || !recipe.needs().contains("retort") || !recipe.needs().contains("heat")) return true;
+        if (batch.job().stopped() != null && !cold) return false;
+        boolean hot = hotRetort();
+        if (batch.hold(hot ? null : COLD)) changed();
+        return hot;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, ApplianceBlockEntity be) {
         if (be.batch == null || !(level instanceof ServerLevel sl)) return;
         if (be.batch.carrying()) {   // the hub's courier is on its way with it (#2669)
@@ -196,6 +232,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
             }
             return;
         }
+        if (!be.readyForHeat(sl)) return;
         if (be.electric()) {
             boolean powered = Electrolysis.powered(be.stored);
             if (be.batch.hold(powered ? null : POWER)) be.changed();   // the Jobs band shows it stopped, and why
@@ -205,7 +242,6 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         if (be.batch.ticksLeft() % 20 == 0) {
             sl.sendParticles(be.look().working(), pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
         }
-        if (be.getPersistentData().getBoolean("exile_banked")) be.batch.stroke(.04);
         if (!be.batch.tick()) {
             if (be.batch.ticksLeft() % 20 == 0) {
                 be.showWork();

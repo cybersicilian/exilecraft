@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.house.ChestSeats;
+import com.cybersicilian.exile_core.ledger.LedgerNotes;
+import com.cybersicilian.exile_core.storage.LoadedStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,17 +28,26 @@ public final class TidyPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(TidyPerks::onPickup);
+        LedgerNotes.source(HomeChests::stock);
     }
 
     private static void onPickup(ItemEntityPickupEvent.Pre e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !Houses.inHome(p, p.blockPosition())
-                || !ExileSkills.has(p, DUST_OFF)) return;
+                || e.canPickup() == TriState.FALSE) return;
+        boolean dust = ExileSkills.has(p, DUST_OFF);
         ItemEntity item = e.getItemEntity();
         ItemStack stack = item.getItem();
-        if (stack.isEmpty()) return;
+        if (stack.isEmpty() || item.hasPickUpDelay() || item.getTarget() != null && !p.getUUID().equals(item.getTarget())) return;
+        var seat = ExileSkills.has(p, OddJobsWaveTenPerks.ASSIGNED_SEATING) ? ChestSeats.destination(p, stack) : null;
+        if (seat == null && !dust) return;
         BlockPos at = p.blockPosition();
-        for (BlockPos q : BlockPos.betweenClosed(at.offset(-REACH, -REACH / 2, -REACH), at.offset(REACH, REACH / 2, REACH))) {
-            if (!(p.level().getBlockEntity(q) instanceof Container box) || !holds(box, stack) || !Houses.inHome(p, q)) continue;
+        var places = seat != null ? java.util.List.of(seat) : LoadedStorage.positions(p.serverLevel(),
+                at.offset(-REACH, -REACH / 2, -REACH), at.offset(REACH, REACH / 2, REACH));
+        for (BlockPos q : places) {
+            if (!HomeChests.accessible(p, q, true)) continue;
+            var be = p.level().getBlockEntity(q);
+            if (!(be instanceof Container box) || ChestSeats.isChest(be) && HomeChests.chest(p, q, true) == null
+                    || seat == null && !holds(box, stack)) continue;
             ItemStack left = HopperBlockEntity.addItem(null, box, stack.copy(), null);
             if (left.getCount() == stack.getCount()) continue;
             p.serverLevel().sendParticles(ParticleTypes.CLOUD, q.getX() + 0.5, q.getY() + 1.1, q.getZ() + 0.5, 3, 0.2, 0.1, 0.2, 0);

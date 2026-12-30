@@ -10,8 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -61,7 +59,24 @@ public final class MovePerks {
 
     private MovePerks() {}
 
+    private static final java.util.Map<Mob,Dust> DUSTED = new java.util.WeakHashMap<>();
+    private record Dust(java.util.UUID player,long until) {}
+
+    static void lose(Mob mob) {
+        mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+        mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        mob.setTarget(null);
+        mob.getNavigation().stop();
+    }
+
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) -> {
+            if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
+            var dust = DUSTED.get(m);
+            if (dust == null) return;
+            if (p.level().getGameTime()>=dust.until()) DUSTED.remove(m);
+            else if (dust.player().equals(p.getUUID())) e.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MovePerks::onFall);   // before Soft Target takes the fall
         ServerPerkTicks.add(MovePerks::onTick);
         NeoForge.EVENT_BUS.addListener(MovePerks::onToss);
@@ -74,17 +89,19 @@ public final class MovePerks {
     }
 
     private static void onFall(LivingFallEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getDistance() < DROP || !NicheActs.real(p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getDistance() < .5F || !NicheActs.real(p)) return;
         List<LivingEntity> under = p.level().getEntitiesOfClass(LivingEntity.class,
                 p.getBoundingBox().expandTowards(0, -0.6, 0), le -> le != p && le.isAlive());
         if (under.isEmpty()) return;
-        LivingEntity foe = under.get(0);
-        if (ExileSkills.has(p, POUNCE) && !foe.getType().is(Tags.EntityTypes.BOSSES)) {
-            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 4));
-            foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50, 1));
-            p.serverLevel().sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(1), foe.getZ(), 10, 0.3, 0.2, 0.3, 0.1);
+        if (ExileSkills.has(p, POUNCE)) {
+            for (LivingEntity foe:under) {
+                if (!(foe instanceof Mob mob) || !MishapPerks.foe(p,mob) || mob.getY()>p.getY()+.2) continue;
+                Knockdown.topple(mob,50);
+                p.serverLevel().sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(1), foe.getZ(), 10, 0.3, 0.2, 0.3, 0.1);
+                break;
+            }
         }
-        if (ExileSkills.has(p, BOUNCE)) {
+        if (e.getDistance()>=DROP && ExileSkills.has(p, BOUNCE)) {
             p.setDeltaMovement(p.getDeltaMovement().x, 0.7, p.getDeltaMovement().z);
             p.hurtMarked = true;
             p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_JUMP, SoundSource.PLAYERS, 0.7F, 1.3F);
@@ -100,7 +117,10 @@ public final class MovePerks {
         if (now.sprinting() && !was.sprinting() && ExileSkills.has(p, DUST)) {
             Vec3 facing = p.getLookAngle().multiply(1, 0, 1);
             for (Mob m : chasers(p)) {
-                if (m.position().subtract(p.position()).dot(facing) < 0 && !m.getType().is(Tags.EntityTypes.BOSSES)) m.setTarget(null);
+                if (m.position().subtract(p.position()).dot(facing)<0 && !m.getType().is(Tags.EntityTypes.BOSSES)) {
+                    DUSTED.put(m,new Dust(p.getUUID(),p.level().getGameTime()+20));
+                    lose(m);
+                }
             }
             p.serverLevel().sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + 0.2, p.getZ(), 6, 0.4, 0.1, 0.4, 0.01);
         }
@@ -113,14 +133,13 @@ public final class MovePerks {
         if (now.sprinting() && ExileSkills.has(p, GHOST_STEP)) ghostStep(p);
         if (now.sprinting() && p.onGround() && ExileSkills.has(p, CORNER)) corner(p, was.yaw(), now.yaw());
         if (ExileSkills.has(p, ROPE_CLIMB) && tryRopeClimb(p)) return;
+        if (!p.isInWater() && p.horizontalCollision && p.isCrouching() && ExileSkills.has(p, MOUNTAINEER) && tryMountaineer(p)) return;
         if (!p.onGround() && !p.isInWater()) {
             if (ExileSkills.has(p, AIR_TURN)) corner(p, was.yaw(), now.yaw());
             if (ExileSkills.has(p, CHIMNEY) && tryChimney(p)) return;
             if (ExileSkills.has(p, SHIMMY) && tryShimmy(p)) return;
-            if (ExileSkills.has(p, MOUNTAINEER) && tryMountaineer(p)) return;
             if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
             if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
-            if (ExileSkills.has(p, AGILITY_WALL_KICK) && tryAgilityWallKick(p)) return;
             if (ExileSkills.has(p, WALL_KICK)) tryWallKickUp(p);
         } else if (p.getPersistentData().contains(KICKED_UP)) {
             p.getPersistentData().remove(KICKED_UP);   // back on the ground (or in water): the next jump may kick again
@@ -172,16 +191,34 @@ public final class MovePerks {
     /** Mountaineer: moving into natural stone while sneaking climbs natural cliff faces. */
     static boolean tryMountaineer(ServerPlayer p) {
         if (!p.horizontalCollision || !p.isCrouching()) return false;
-        net.minecraft.core.BlockPos face = p.blockPosition().relative(p.getDirection());
-        net.minecraft.world.level.block.state.BlockState s = p.level().getBlockState(face);
-        if (!s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
-                && !s.is(net.minecraft.tags.BlockTags.TERRACOTTA)
-                && !s.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER)
-                && !s.is(net.minecraft.world.level.block.Blocks.RED_SANDSTONE)
-                && !s.is(net.minecraft.world.level.block.Blocks.END_STONE)
-                && !s.is(net.minecraft.world.level.block.Blocks.DRIPSTONE_BLOCK)
-                && !s.is(net.minecraft.world.level.block.Blocks.CALCITE)
-                && !s.is(net.minecraft.world.level.block.Blocks.SANDSTONE)) return false;
+        var contact = p.getBoundingBox().inflate(.025, -.02, .025);
+        boolean rock = false;
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(
+                net.minecraft.core.BlockPos.containing(contact.minX, contact.minY, contact.minZ),
+                net.minecraft.core.BlockPos.containing(contact.maxX, contact.maxY, contact.maxZ))) {
+            if (!p.level().isLoaded(pos)) continue;
+            var state = p.level().getBlockState(pos);
+            if (!(state.is(Tags.Blocks.STONES) || state.is(Tags.Blocks.ORES)
+                    || state.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                    || state.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER)
+                    || state.is(net.minecraft.tags.BlockTags.TERRACOTTA)
+                    || state.is(net.minecraft.world.level.block.Blocks.RED_SANDSTONE)
+                    || state.is(net.minecraft.world.level.block.Blocks.END_STONE)
+                    || state.is(net.minecraft.world.level.block.Blocks.DRIPSTONE_BLOCK)
+                    || state.is(net.minecraft.world.level.block.Blocks.CALCITE)
+                    || state.is(net.minecraft.world.level.block.Blocks.OBSIDIAN)
+                    || state.is(net.minecraft.world.level.block.Blocks.BASALT)
+                    || state.is(net.minecraft.world.level.block.Blocks.SMOOTH_BASALT)
+                    || state.is(net.minecraft.world.level.block.Blocks.SANDSTONE))) continue;
+            var shape = state.getCollisionShape(p.level(), pos);
+            if (!shape.isEmpty() && net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(
+                    shape.move(pos.getX(), pos.getY(), pos.getZ()), net.minecraft.world.phys.shapes.Shapes.create(contact),
+                    net.minecraft.world.phys.shapes.BooleanOp.AND)) {
+                rock = true;
+                break;
+            }
+        }
+        if (!rock) return false;
         p.setDeltaMovement(p.getDeltaMovement().x * 0.5, 0.22, p.getDeltaMovement().z * 0.5);
         p.resetFallDistance();
         p.hurtMarked = true;
@@ -204,7 +241,7 @@ public final class MovePerks {
         for (var foe : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(.12),
                 le -> le instanceof Enemy && le.isAlive() && p.hasLineOfSight(le))) {
             Vec3 away = foe.position().subtract(p.position()).normalize();
-            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
+            CombatBalance.stagger(foe, 40, 2, 0);
             foe.knockback(.9, -away.x, -away.z);
             PerkAction.state(p).remove("wallImpact");
             break;
@@ -276,14 +313,24 @@ public final class MovePerks {
 
     private static boolean holdLedge(ServerPlayer p) {
         var b = FeatKit.pin(p, "caughtEdge");
+        var face = p.getDirection();
+        var next = p.blockPosition().relative(face);
+        boolean shimmy = b != null && ExileSkills.has(p, SHIMMY);
+        if (shimmy && !b.equals(next) && b.getY() == next.getY() && b.distManhattan(next) == 1
+                && next.subtract(b).get(face.getAxis()) == 0 && !p.level().getBlockState(next.above()).blocksMotion()) {
+            b = next;
+            FeatKit.pin(p, "caughtEdge", next);
+        }
         if (b == null || p.isShiftKeyDown() || p.onGround() || !p.horizontalCollision
-                || !b.equals(p.blockPosition().relative(p.getDirection()))
+                || !b.equals(next)
                 || !p.level().getBlockState(b).blocksMotion() || !ExileSkills.has(p, LEDGE_CATCH)) {
             PerkAction.state(p).remove("caught");
             return false;
         }
         p.resetFallDistance();
-        PerkAction.push(p, Vec3.ZERO);
+        Vec3 v = p.getDeltaMovement();
+        Vec3 lateral = face.getAxis() == net.minecraft.core.Direction.Axis.X ? new Vec3(0,0,v.z) : new Vec3(v.x,0,0);
+        PerkAction.push(p, shimmy ? lateral : Vec3.ZERO);
         return true;
     }
 
@@ -331,7 +378,7 @@ public final class MovePerks {
     static boolean tryWallKick(ServerPlayer p) {
         if (!p.horizontalCollision || !p.isCrouching()) return false;
         long now = p.level().getGameTime();
-        if (now - p.getPersistentData().getLong(KICK_AT) < 10) return false;
+        if (p.getPersistentData().contains(KICK_AT) && now - p.getPersistentData().getLong(KICK_AT) < 10) return false;
         net.minecraft.core.Direction facing = p.getDirection();
         net.minecraft.core.BlockPos wall = p.blockPosition().relative(facing);
         if (!p.level().getBlockState(wall).blocksMotion() || !p.level().getBlockState(wall.above()).blocksMotion()) return false;

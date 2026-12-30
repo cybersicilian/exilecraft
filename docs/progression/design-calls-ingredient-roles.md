@@ -35,6 +35,20 @@ hide the eight recipes that matter.
 blood magic, forage), not by numbers. A material that exists only to be another road (hide glue, congealed blood) has
 that road as its signature (material-roles.md, "Shared roles, on purpose").
 
+## Workshop Materials
+
+Check matching workshop IDs and compare independent machines by output. An envelope made by a deployer takes a different number of rods than one made by hand. Both accept the same wood.
+See [Pack Materials and Progression](pack-materials.md) for the effective recipe check.
+
+| Role | Fits | Keep Separate |
+| --- | --- | --- |
+| `#c:rods/wooden` | Signposts, rails, roofs, furniture, frames and instrument parts | Stick storage and fuel |
+| `#c:leathers` | Bellows, gloves, pouches, book covers, instrument skins and frames | Drying and bonded leather production |
+| `#exile_core:writing_surfaces` | Labels, plans, charts, seed catalogues and storehouse records | Wrappers, compressed paper and insulation |
+
+Waxwing Pinions, Honey Bombs and Beenades take comb wax. `#exile_core:comb_wax` accepts pressed Beeswax and the Thrummother’s Amberwax.
+Ordinary candle recipes still use their own wax rules.
+
 ## Binders and gelling agents (built, #1631)
 
 | Role | Recipes (live) | Members |

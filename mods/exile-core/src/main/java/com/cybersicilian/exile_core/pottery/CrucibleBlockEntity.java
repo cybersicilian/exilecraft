@@ -19,6 +19,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
@@ -42,6 +43,16 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
 
     @Nullable private ResourceLocation fluid;
     private int amount;
+    private boolean dross;
+
+    public boolean dross() { return dross && amount > 0; }
+
+    public boolean skim() {
+        if (!dross() || !(level instanceof ServerLevel sl) || !CrucibleBlock.heated(sl, worldPosition)) return false;
+        dross = false;
+        changed();
+        return true;
+    }
     private ItemStack charge = ItemStack.EMPTY;
     private int progress;
     // A remote client has no server recipe table. Only the current piece's duration travels with the pot.
@@ -175,6 +186,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         c.progress = 0;
         c.fluid = m.fluid();
         c.amount += m.amount();
+        c.dross = true;
         c.charge.shrink(1);
         if (c.charge.isEmpty()) {
             c.charge = ItemStack.EMPTY;
@@ -217,6 +229,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         if (fluid != null && amount > 0) {
             tag.putString("fluid", fluid.toString());
             tag.putInt("amount", amount);
+            tag.putBoolean("dross", dross);
         }
         if (!charge.isEmpty()) tag.put("charge", charge.save(registries));
         tag.putInt("progress", progress);
@@ -228,6 +241,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         super.loadAdditional(tag, registries);
         fluid = tag.contains("fluid") ? ResourceLocation.tryParse(tag.getString("fluid")) : null;
         amount = tag.getInt("amount");
+        dross = tag.getBoolean("dross");
         charge = tag.contains("charge") ? ItemStack.parseOptional(registries, tag.getCompound("charge")) : ItemStack.EMPTY;
         progress = tag.getInt("progress");
         quick = tag.getBoolean("quick");

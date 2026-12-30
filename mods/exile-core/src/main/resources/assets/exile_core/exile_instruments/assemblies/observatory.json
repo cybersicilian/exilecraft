@@ -1,0 +1,19 @@
+{
+  "windows": {"tabs": ["work", "site", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:observatory"],
+  "signatures": ["telescope"],
+  "material": "era",
+  "face": "combined",
+  "clock": "auto",
+  "period": 6900,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "piston", "box": [29, 23, 100, 43], "motion": "swing", "angle": 18, "rotation": -14},
+    {"art": "lens", "box": [89, 12, 48, 52], "motion": "swing", "angle": 18},
+    {"art": "sprocket", "box": [47, 53, 54, 54], "motion": "turn", "angle": 360}
+  ]
+}

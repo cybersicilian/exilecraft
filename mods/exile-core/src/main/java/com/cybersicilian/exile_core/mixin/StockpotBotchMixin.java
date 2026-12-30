@@ -37,13 +37,40 @@ abstract class StockpotBotchMixin extends BlockEntity {
     @Shadow private ResourceLocation recipeId;
     @Shadow private NonNullList<ItemStack> inputs;
     @Shadow private ItemStack result;
+    @Shadow public abstract boolean hasLid();
+    @org.spongepowered.asm.mixin.Unique private boolean exile$retry;
+
+    @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
+    private void exile$liftLid(Level world, CallbackInfo ci) {
+        if (!exile$retry) return;
+        if (hasLid()) ci.cancel();
+        else exile$retry = false;
+    }
+
+    // The caller advances to cooking after setRecipe, then clears all inputs at the end of its timer.
+    @Inject(method = "tick", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lcom/github/ysbbbbbb/kaleidoscopecookery/blockentity/kitchen/StockpotBlockEntity;setRecipe(Lnet/minecraft/world/level/Level;)V"),
+            cancellable = true)
+    private void exile$save(Level world, CallbackInfo ci) {
+        if (exile$retry) ci.cancel();
+    }
 
     private StockpotBotchMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
     @Inject(method = "setRecipe", at = @At("RETURN"), require = 0)
     private void exile$botch(Level level, CallbackInfo ci) {
         if (level.isClientSide()) return;
-        if (recipeId != null && Vessels.botches(this, recipeId)) applySuspiciousRecipe();
+        if (recipeId != null) {
+            var outcome = Vessels.outcome(this,recipeId);
+            if (outcome == Vessels.Outcome.SAVED) {
+                exile$retry = true;
+                recipeId = null;
+                result = ItemStack.EMPTY;
+                setChanged();
+                return;
+            }
+            if (outcome == Vessels.Outcome.LOST) applySuspiciousRecipe();
+        }
         // the servings carry what went in, botched or not: both loads shared over them (#2811)
         GrownWhere.carryBatch(result, GrownWhere.total(inputs), result.getCount());
         LandContamination.carryBatch(result, LandContamination.total(inputs), result.getCount());

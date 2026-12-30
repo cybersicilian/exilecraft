@@ -11,7 +11,7 @@
       "tag": "c:feathers"
     },
     "H": {
-      "item": "minecraft:honeycomb"
+      "tag": "exile_core:comb_wax"
     },
     "S": {
       "tag": "c:rods/wooden"

@@ -46,14 +46,33 @@ public final class ObservationPerks {
      * its blow, drawing a bow or the like at them, or a creeper swelling.
      */
     public static boolean tell(ServerPlayer p, Entity e) {
-        if (!(e instanceof Mob m) || m.getTarget() != p || !m.isAlive() || !ExileSkills.has(p, TELLS)) return false;
-        return m.isWithinMeleeAttackRange(p) || m.isUsingItem() && m.isAggressive()
-                || m instanceof Creeper c && c.getSwellDir() > 0;
+        return ExileSkills.has(p, TELLS) && windingUp(p, e);
+    }
+
+    static boolean windingUp(ServerPlayer p, Entity e) {
+        if (!(e instanceof Mob m) || m.getTarget() != p || !m.isAlive()) return false;
+        if (m instanceof Creeper c) return c.getSwellDir() > 0;
+        if (!m.hasLineOfSight(p)) return false;
+        if (m.isUsingItem() && m.isAggressive()) {
+            var action = m.getUseItem().getUseAnimation();
+            return action == net.minecraft.world.item.UseAnim.BOW || action == net.minecraft.world.item.UseAnim.CROSSBOW
+                    || action == net.minecraft.world.item.UseAnim.SPEAR;
+        }
+        if (!m.isWithinMeleeAttackRange(p)) return false;
+        for (var g : m.goalSelector.getAvailableGoals()) {
+            if (g.isRunning() && g.getGoal() instanceof com.cybersicilian.exile_core.mixin.MeleeTimer timer)
+                return timer.exile$cooldown() <= 6;
+        }
+        return !m.swinging;
     }
 
     /** Weak Spot: the id of {@code e}'s part that breaks first, when {@code p} holds the perk. */
     public static Optional<String> weakSpot(ServerPlayer p, Entity e) {
-        return ExileSkills.has(p, WEAK_SPOT) ? weakSpots.apply(e) : Optional.empty();
+        return ExileSkills.has(p, WEAK_SPOT) ? part(e) : Optional.empty();
+    }
+
+    static Optional<String> part(Entity e) {
+        return weakSpots.apply(e);
     }
 
     /** Installs the reading of which part breaks first (Exile Frontier, at startup). */

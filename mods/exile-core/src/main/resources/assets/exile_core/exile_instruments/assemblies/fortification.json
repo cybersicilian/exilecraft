@@ -1,0 +1,40 @@
+{
+  "windows": {"tabs": ["work", "patrol", "input", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": [],
+  "hosts": [
+    "title/exile_core.machine.post.anti_air_battery",
+    "title/exile_core.machine.post.arcane_shield_generator",
+    "title/exile_core.machine.post.archers_nest",
+    "title/exile_core.machine.post.artillery_battery",
+    "title/exile_core.machine.post.ballista_tower",
+    "title/exile_core.machine.post.frost_spire",
+    "title/exile_core.machine.post.gatehouse",
+    "title/exile_core.machine.post.grave_bell",
+    "title/exile_core.machine.post.musket_emplacement",
+    "title/exile_core.machine.post.seismic_listening_station",
+    "title/exile_core.machine.post.storm_coil",
+    "title/exile_core.machine.post.strategic_defense_array",
+    "title/exile_core.machine.post.watchtower"
+  ],
+  "material": "era",
+  "face": "combined",
+  "clock": "reading",
+  "source": "progress",
+  "period": 1000,
+  "controls": [],
+  "instruments": [
+    {"ref": "load", "title": "exile_core.machine.post.load"},
+    "cycle",
+    {"ref": "output", "title": "exile_core.machine.post.actions"},
+    "history", "interlocks", "fault_log"
+  ],
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "axle", "box": [75, 26, 10, 74]},
+    {"art": "sprocket", "box": [26, 56, 42, 42], "motion": "turn", "angle": 180},
+    {"art": "sprocket", "box": [91, 56, 42, 42], "motion": "turn", "angle": -180},
+    {"art": "lens", "box": [51, 6, 58, 58]},
+    {"art": "pointer", "box": [52, 33, 31, 5], "motion": "swing", "angle": 38, "hinge": [80, 35.5]},
+    {"art": "hub", "box": [73, 28, 14, 14]}
+  ]
+}

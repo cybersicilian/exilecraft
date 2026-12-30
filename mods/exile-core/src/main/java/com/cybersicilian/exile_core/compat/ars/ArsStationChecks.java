@@ -64,6 +64,11 @@ public final class ArsStationChecks {
         if (!apparatus.attemptCraft(reagent, p)) throw new GameTestAssertException("The apparatus refused " + reagent);
     }
 
+    static ScribesTile scribesTable(GameTestHelper helper) {
+        if (helper.getBlockEntity(AT) instanceof ScribesTile table) return table;
+        throw new GameTestAssertException("No scribe's table");
+    }
+
     public static void placeScribes(GameTestHelper helper) {
         helper.setBlock(AT, block("scribes_table").defaultBlockState().setValue(ScribesBlock.PART, ThreePartBlock.HEAD));
     }
@@ -73,7 +78,7 @@ public final class ArsStationChecks {
      * {@code exp} to 0: the pack has no vanilla XP), so the table takes its experience and the set goes through.
      */
     public static void scribe(GameTestHelper helper, ServerPlayer p) {
-        if (!(helper.getBlockEntity(AT) instanceof ScribesTile table)) throw new GameTestAssertException("No scribe's table");
+        ScribesTile table = scribesTable(helper);
         RecipeHolder<GlyphRecipe> glyph = helper.getLevel().getRecipeManager().getAllRecipesFor(RecipeRegistry.GLYPH_TYPE.get()).getFirst();
         GlyphRecipe free = new GlyphRecipe(glyph.value().output, glyph.value().inputs, 0);
         // The glyph's price is paid in Resonance (#2499), whose bar is Iron's mana; the magic run has no Iron's, so the

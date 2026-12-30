@@ -48,12 +48,12 @@ public final class HungerPerks {
         if (s.isEmpty()) return false;
         if (s.is(BodyInit.BANDAGE) || s.is(ItemTags.WOOL) || s.is(ItemTags.WOOL_CARPETS)) return true;
         String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        return path.contains("cloth") || path.contains("linen") || path.contains("rag");
+        return path.matches("(?:.*_)?(?:cloth|cloths|linen|rag|rags|bandage)(?:_cloth)?");
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || p.tickCount % CHECK_EVERY != 0) return;
-        if (!PerkAction.active(p, "belt") && ExileSkills.has(p, GRUMBLING) && ExileXp.of(p).calories().fraction() < HUNGRY) {
+        if (ExileSkills.has(p, GRUMBLING) && !RestPerks.steady(p) && !RestPerks.onWater(p) && ExileXp.of(p).calories().fraction() < HUNGRY) {
             handout(p, "grumbling", new ItemStack(Items.BREAD));
         }
         if (ExileSkills.has(p, PITY) && NightPerks.cold(p)) {
@@ -65,8 +65,9 @@ public final class HungerPerks {
     private static void handout(ServerPlayer p, String key, ItemStack gift) {
         if (!NicheActs.real(p)) return;
         boolean folk = !p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(TOWNSFOLK_REACH),
-                m -> m.isAlive() && m.getType().is(Pickpocket.TOWNSFOLK)).isEmpty();
-        if (!folk || !NicheActs.rationed(p, key, DAY)) return;
+                m -> m.isAlive() && !m.isSleeping() && m.distanceToSqr(p)<=TOWNSFOLK_REACH*TOWNSFOLK_REACH
+                        && m.getType().is(Pickpocket.TOWNSFOLK) && m.hasLineOfSight(p)).isEmpty();
+        if (!folk || !PerkAction.ready(p,"handout_"+key,DAY)) return;
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.6f, 0.5f);
         if (!p.getInventory().add(gift)) p.drop(gift, false);
     }

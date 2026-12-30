@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -34,7 +35,7 @@ public final class RoomOffersGameTest {
     private RoomOffersGameTest() {}
 
     /** A 5x5 room, 3 high, walled in stone with a door on its south side and a lantern; returns its bed's head. */
-    private static BlockPos room(ServerLevel level, BlockPos corner) {
+    static BlockPos room(ServerLevel level, BlockPos corner) {
         for (BlockPos p : BlockPos.betweenClosed(corner, corner.offset(6, 4, 6))) {
             boolean inside = p.getX() > corner.getX() && p.getX() < corner.getX() + 6 && p.getZ() > corner.getZ()
                     && p.getZ() < corner.getZ() + 6 && p.getY() > corner.getY() && p.getY() < corner.getY() + 4;
@@ -51,14 +52,14 @@ public final class RoomOffersGameTest {
         return bed;
     }
 
-    private static void standIn(ServerPlayer player, ServerLevel level, BlockPos corner) {
+    static void standIn(ServerPlayer player, ServerLevel level, BlockPos corner) {
         player.teleportTo(level, corner.getX() + 3.5, corner.getY() + 1, corner.getZ() + 3.5, 0, 0);
     }
 
     /** A town founded at {@code at} with one grown townsperson of it standing there. */
-    private record Folk(SettlementData.Town town, Townsperson person, TownspersonEntity body) {}
+    record Folk(SettlementData.Town town, Townsperson person, TownspersonEntity body) {}
 
-    private static Folk folk(GameTestHelper helper, BlockPos at, String name) {
+    static Folk folk(GameTestHelper helper, BlockPos at, String name) {
         ServerLevel level = helper.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, at, name);
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
@@ -69,6 +70,28 @@ public final class RoomOffersGameTest {
         body.setNoAi(true);
         level.addFreshEntity(body);
         return new Folk(town, person, body);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aLostBedCanBeClearedAfterItsTicketDisappears(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var poi = level.getPoiManager();
+        BlockPos corner = helper.absolutePos(new BlockPos(0, 50, 0));
+        BlockPos bed = room(level, corner);
+        var f = folk(helper, corner.offset(3, 1, 3), "Lost Bed Test");
+        helper.runAfterDelay(2, () -> {
+            var claim = poi.take(t -> t.is(PoiTypes.HOME), (t, p) -> p.equals(bed), bed, 1);
+            helper.assertTrue(claim.isPresent(), "missing test bed");
+            f.body().setBed(bed);
+            level.removeBlock(bed, false);
+            helper.runAfterDelay(2, () -> {
+                helper.assertTrue(poi.getType(bed).isEmpty(), "old ticket still exists");
+                f.body().discard();
+                helper.assertTrue(f.person().bed == null && f.body().bed() == null, "lost bed still claimed");
+                SettlementData.get(level.getServer()).forget(f.town().settlement.id);
+                helper.succeed();
+            });
+        });
     }
 
     private static boolean says(Component line, String key) {

@@ -31,15 +31,24 @@ public record BodyPenalties(
             new BodyPenalties(0, 1, 1, 1, 1, 1, 1, true, true, false, false, false);
 
     public static BodyPenalties of(BodyHealth body, Set<Sickness> sick, BodyConfig cfg) {
-        return of(body, sick, cfg, Set.of());
+        return of(body, sick, cfg, Set.of(), Relief.NONE);
     }
 
     /** Field care halves only this illness's losses. Other causes of nausea and injuries still count. */
     public static BodyPenalties of(BodyHealth body, Sicknesses sick, BodyConfig cfg) {
-        return of(body, sick.current(), cfg, sick.eased());
+        return of(body, sick, cfg, Relief.NONE);
     }
 
-    private static BodyPenalties of(BodyHealth body, Set<Sickness> sick, BodyConfig cfg, Set<Sickness> care) {
+    /** Support offsets only wound penalties. Illness, broken limbs and other conditions remain independent. */
+    public record Relief(boolean walking, boolean working, boolean grip) {
+        public static final Relief NONE = new Relief(false,false,false);
+    }
+
+    public static BodyPenalties of(BodyHealth body, Sicknesses sick, BodyConfig cfg, Relief relief) {
+        return of(body,sick.current(),cfg,sick.eased(),relief);
+    }
+
+    private static BodyPenalties of(BodyHealth body, Set<Sickness> sick, BodyConfig cfg, Set<Sickness> care, Relief relief) {
         double head = body.injury(BodyPart.HEAD);
         double torso = body.injury(BodyPart.TORSO);
         double arms = (body.injury(BodyPart.LEFT_ARM) + body.injury(BodyPart.RIGHT_ARM)) / 2;
@@ -48,7 +57,7 @@ public record BodyPenalties(
 
         double stamina = 1 - cfg.torsoStaminaMax() * torso;
         double healing = 1 - cfg.torsoHealingMax() * torso;
-        double speed = 1 - cfg.legSpeedMax() * legs;
+        double speed = relief.walking() ? 1 : 1 - cfg.legSpeedMax() * legs;
         boolean nausea = false;
         for (Sickness s : sick) {
             boolean eased = care.contains(s);
@@ -66,11 +75,11 @@ public record BodyPenalties(
                 stamina,
                 healing,
                 1 - cfg.armSwingMax() * arms,
-                1 - cfg.armWorkMax() * arms,
+                relief.working() ? 1 : 1 - cfg.armWorkMax() * arms,
                 speed,
                 worstLeg < cfg.parkourInjuryLimit(),
                 !legBroken,
-                armBroken,
+                armBroken && !relief.grip(),
                 nausea,
                 body.dead());
     }

@@ -63,6 +63,13 @@ public final class NtglGunsmithing {
         return NtglComponents.getWeaponTag(gun).getCompound(GUN).getCompound(GENERAL).getBoolean(SILENCED);
     }
 
+    /** Bench recalculation replaces General and sometimes the whole override. Retain a paid baffle. */
+    public static void keepBaffle(CompoundTag old, CompoundTag next, CompoundTag general) {
+        if (!old.getCompound(GENERAL).getBoolean(SILENCED)) return;
+        general.putBoolean(SILENCED, true);
+        if (old.contains(SOUNDS)) next.put(SOUNDS, old.getCompound(SOUNDS).copy());
+    }
+
     /** Suppressor: wool right-clicked onto a gun baffles its muzzle. */
     private static void onStacked(ItemStackedOnOtherEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY || !NicheActs.real(p)
@@ -99,14 +106,19 @@ public final class NtglGunsmithing {
         gun.set(NtglComponents.WEAPON_COMPONENT.get(), tag);
     }
 
-    /** Percussion Lock: a wet flintlock's pull may fail, unless its shooter fires on caps. */
+    /** The empty lock test and the actual pull must agree, including cover, a slow match and priming. */
+    public static boolean wetRisk(LivingEntity shooter, ItemStack gun) {
+        if (!FLINTLOCK.equals(BuiltInRegistries.ITEM.getKey(gun.getItem()))
+                || !com.cybersicilian.exile_core.skills.FeatKit.wetGear(shooter)) return false;
+        if (shooter instanceof ServerPlayer p && NicheActs.real(p) && ExileSkills.has(p, PERCUSSION_LOCK)) return false;
+        if (shooter.getOffhandItem().is(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get())) return false;
+        return !com.cybersicilian.exile_core.skills.FieldShots.primed(gun);
+    }
+
     private static void onPull(GunFireEvent.Pre e) {
         LivingEntity shooter = e.getEntity();
-        if (e.isClient() || e.isCanceled() || !(shooter.level() instanceof ServerLevel level) || !shooter.isInWaterOrRain()
-                || !FLINTLOCK.equals(BuiltInRegistries.ITEM.getKey(e.getStack().getItem()))) return;
-        if (shooter instanceof ServerPlayer p && NicheActs.real(p) && ExileSkills.has(p, PERCUSSION_LOCK)) return;
-        if (com.cybersicilian.exile_core.skills.FieldShots.primed(e.getStack())) return;
-        if (shooter instanceof ServerPlayer p && com.cybersicilian.exile_core.skills.FeatKit.feat(p,"oilskin")) return;
+        if (e.isClient() || e.isCanceled() || !(shooter.level() instanceof ServerLevel level)
+                || !wetRisk(shooter,e.getStack())) return;
         if (shooter.getRandom().nextDouble() >= WET_MISFIRE) return;
         com.cybersicilian.exile_core.skills.FieldShots.jam(e.getStack());
         e.setCanceled(true);

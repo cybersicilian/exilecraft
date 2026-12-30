@@ -36,6 +36,7 @@ public final class MultiblockTable extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad multiblock file {}: {}", id, ex.getMessage());
             }
         });
+        com.cybersicilian.exile_core.multiblock.form.FramePlans.reload(rm, out);
         definitions = Collections.unmodifiableMap(out);
         ExileCore.LOGGER.info("Exile Core: {} multiblock definitions", out.size());
     }

@@ -26,7 +26,7 @@
       "required": false,
       "icon": "exile_core:oak_chest",
       "title": "A Chest for Odds and Ends",
-      "description": "Place a chest for mixed supplies. On a 3×3 workbench grid, leave the centre empty. Put a copper ingot at the top middle and seven matching planks around it. Below Construction level 5 the craft can fail.",
+      "description": "Place a chest for mixed supplies. On the workbench put a rope hinge in the centre and a copper ingot above it. Fill the other seven slots with matching planks. Below Construction level 5 the craft can fail.",
       "criteria": [
         {
           "kind": "hint",
@@ -1811,7 +1811,7 @@
       "frame": "task",
       "icon": "exile_commons:market_board",
       "title": "Show the Prices",
-      "description": "Make a market board with planks, paper and a sign. Put it beside a market stall where buyers can compare offers.",
+      "description": "Put a Garnet Bead between two cobbled deepslate blocks, with three planks above and two sticks at the bottom corners. Place the Market Board beside a stall to compare offers.",
       "criteria": [
         {
           "kind": "hint",
@@ -1929,7 +1929,7 @@
       "frame": "task",
       "icon": "exile_core:cauldron",
       "title": "The Iron Pot",
-      "description": "Forge a cauldron from seven iron ingots. Set it above a campfire and shape a glass flask body on the stump.",
+      "description": "At the Forge, bend seven iron plates into a U and fit an iron rod across the top. Set the cauldron above a campfire. Shape six clear glass blocks into two flask bodies at a stump.",
       "criteria": [
         {
           "kind": "hint",
@@ -2363,7 +2363,7 @@
       "required": false,
       "icon": "minecraft:water_bucket",
       "title": "Water Where It’s Needed",
-      "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+      "description": "Crouch and use parchment or paper on the top of a dry block in the open. Bring flowing water over it. Or mark damp, planted farmland the same way.",
       "criteria": [
         {
           "kind": "hint",
@@ -2371,6 +2371,10 @@
           "match": "water",
           "say": "Bring water to a mark or irrigate a crop"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_coke": {
@@ -2598,7 +2602,7 @@
       "icon": "create:fluid_tank",
       "title": "Water Where It’s Needed",
       "frame": "task",
-      "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+      "description": "Crouch and use parchment or paper on the top of a dry block in the open. Bring flowing water over it. Or mark damp, planted farmland the same way.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2609,6 +2613,10 @@
       "parent": "route_cast_iron",
       "after": [
         "route_press"
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_fan": {

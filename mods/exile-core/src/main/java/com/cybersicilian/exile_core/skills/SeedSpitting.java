@@ -49,7 +49,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Peashooter</b>: sneak-use a reed (bamboo or sugar cane) and the spit goes twice as far.</li>
  *   <li><b>Seed Bomb</b>: a seed landing on bare dirt sprouts grass round it and a flower or two.</li>
  *   <li><b>Sticky Pit</b>: a seed that hits a foe slows it for three seconds.</li>
- *   <li><b>Seedstorm</b>: once a day, a spit with a foe in front of you is a storm of twelve seeds.</li>
+ *   <li><b>Seedstorm</b>: once a day, a spit with a foe in front of you is a volley at every visible foe in the cone.</li>
  * </ul>
  */
 public final class SeedSpitting {
@@ -57,8 +57,8 @@ public final class SeedSpitting {
             SEED_BOMB = "seed_spitting.seed_bomb", STICKY_PIT = "seed_spitting.sticky_pit", SEEDSTORM = "seed_spitting.seedstorm";
     static final String TAG = "exile_spat_seed", BOUNCED = "exile_spat_bounced", STERILE = "exile_spat_sterile", SKILL = "seed_spitting";
     static final int SPIT_AT = 20, PLANTED_AT = 45, SNIPER_AT = 70, MACHINE_GUN_AT = 99;
-    static final int IN_MOUTH = 1200, MELON_SEEDS = 4, WAIT = 10, STICKY = 60, STORM_SEEDS = 12;
-    static final float SPEED = 1.0F, HARM = 1.0F, SNIPER_HARM = 5.0F, STORM_SPREAD = 14.0F, INACCURACY = 1.0F;
+    static final int IN_MOUTH = 1200, MELON_SEEDS = 4, WAIT = 10, STICKY = 60;
+    static final float SPEED = 1.0F, HARM = 1.0F, SNIPER_HARM = 5.0F, INACCURACY = 1.0F;
     static final double STORM_REACH = 16, STORM_CONE = 0.7;   // cosine of the half-angle: about 45 degrees
     private static final String MOUTH = "exile_spit_mouth", MOUTH_ITEM = "exile_spit_item", MOUTH_UNTIL = "exile_spit_until",
             MELON = "exile_spit_melon", SPAT_AT = "exile_spit_last";
@@ -86,7 +86,7 @@ public final class SeedSpitting {
         ItemStack ate = e.getItem();
         boolean melon = ate.is(Items.MELON_SLICE);
         if (!melon && !ate.is(FRUIT) && !ate.is(BERRIES)) return;
-        CompoundTag d = p.getPersistentData();
+        CompoundTag d = PerkAction.state(p);
         d.putInt(MOUTH, melon ? MELON_SEEDS : 1);
         d.putString(MOUTH_ITEM, BuiltInRegistries.ITEM.getKey(ate.getItem()).toString());
         d.putLong(MOUTH_UNTIL, p.level().getGameTime() + IN_MOUTH);
@@ -114,7 +114,7 @@ public final class SeedSpitting {
 
     /** Spits one seed (or, once a day with Seedstorm, a storm); false when there is nothing to spit. */
     static boolean shoot(ServerPlayer p, float reach) {
-        CompoundTag d = p.getPersistentData();
+        CompoundTag d = PerkAction.state(p);
         long now = p.level().getGameTime();
         int seeds = d.getInt(MOUTH), lvl = level(p);
         if (seeds <= 0 || now > d.getLong(MOUTH_UNTIL) || lvl < SPIT_AT) return false;
@@ -123,8 +123,7 @@ public final class SeedSpitting {
         d.putLong(SPAT_AT, now);
         ItemStack shown = seedOf(d.getString(MOUTH_ITEM));
         float speed = SPEED * reach * (float) (1 + ExileSkills.bonus(p, "seed_spitting.spit_range"));
-        if (ExileSkills.has(p, SEEDSTORM) && foeAhead(p) && NicheActs.oncePerDay(p, "seedstorm")) {
-            for (int i = 0; i < STORM_SEEDS; i++) launch(p, shown, speed, STORM_SPREAD);
+        if (ExileSkills.has(p, SEEDSTORM) && storm(p,shown)) {
             d.putInt(MOUTH, 0);
         } else {
             launch(p, shown, speed, INACCURACY);
@@ -143,11 +142,41 @@ public final class SeedSpitting {
         p.level().addFreshEntity(seed);
     }
 
-    private static boolean foeAhead(ServerPlayer p) {
+    static boolean ahead(double distanceSquared, double alignment) {
+        return distanceSquared <= STORM_REACH*STORM_REACH && alignment > STORM_CONE;
+    }
+
+    private static boolean storm(ServerPlayer p, ItemStack shown) {
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        List<LivingEntity> near = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(STORM_REACH),
-                m -> m instanceof Enemy && m.isAlive() && m.position().subtract(eye).normalize().dot(look) > STORM_CONE);
-        return !near.isEmpty();
+        var d = PerkAction.state(p);
+        long day = com.cybersicilian.exile_core.sky.LocalSky.localDayAt(p.serverLevel(),p.blockPosition());
+        if (d.contains("seedstormDay") && d.getLong("seedstormDay") >= day) return false;
+        var foes = p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(STORM_REACH), m -> {
+            if (!(m instanceof Enemy) || !m.isAlive() || p.isAlliedTo(m)) return false;
+            Vec3 ray=m.getEyePosition().subtract(eye);
+            return ahead(ray.lengthSqr(),ray.normalize().dot(look)) && p.hasLineOfSight(m);
+        });
+        if (foes.isEmpty()) return false;
+        d.putLong("seedstormDay",day);
+        // Resolve at the instant of the spit so a closer foe cannot absorb a second foe's pellet.
+        var particle = new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM,
+                shown.isEmpty() ? new ItemStack(Items.BEETROOT_SEEDS) : shown.copyWithCount(1));
+        for (var foe : foes) {
+            var pellet = new Snowball(p.level(),p);
+            pellet.addTag(TAG);
+            var delta=foe.getEyePosition().subtract(eye);
+            pellet.setDeltaMovement(delta.normalize());
+            p.serverLevel().sendParticles(particle,eye.x,eye.y,eye.z,0,delta.x,delta.y,delta.z,.12);
+            pellet.setPos(foe.getEyePosition());
+            pelt(p,pellet,foe);
+        }
+        return true;
+    }
+
+    private static void pelt(ServerPlayer p, Snowball seed, LivingEntity struck) {
+        if (struck.hurt(seed.damageSources().thrown(seed,p),p!=null && level(p)>=SNIPER_AT ? SNIPER_HARM : HARM)
+                && p!=null && ExileSkills.has(p,STICKY_PIT))
+            struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STICKY, 1), p);
     }
 
     /** The seed a fruit shows in flight and plants: melon seeds, the berry itself, a "_seed(s)" item of its mod, or none. */
@@ -173,12 +202,10 @@ public final class SeedSpitting {
             if (!(hit.getEntity() instanceof LivingEntity struck) || struck == p) return;
             e.setCanceled(true);
             s.discard();
-            struck.hurt(s.damageSources().thrown(s, p), p != null && level(p) >= SNIPER_AT ? SNIPER_HARM : HARM);
-            if (p != null && ExileSkills.has(p, STICKY_PIT)) {
-                struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STICKY, 1), p);
-            }
+            pelt(p,s,struck);
         } else if (e.getRayTraceResult() instanceof BlockHitResult hit && p != null) {
-            if (!s.getTags().contains(BOUNCED) && ExileSkills.has(p, TRICK_SHOT)) {
+            if (!(hit.getDirection()==Direction.UP && bare(p.serverLevel(),hit.getBlockPos()) && ExileSkills.has(p,SEED_BOMB))
+                    && !s.getTags().contains(BOUNCED) && ExileSkills.has(p, TRICK_SHOT)) {
                 e.setCanceled(true);
                 bounce(s, hit);
                 return;
@@ -214,7 +241,7 @@ public final class SeedSpitting {
             if (plant.canSurvive(level, above) && level.setBlockAndUpdate(above, plant))
                 ExileServices.cropTraits().planted(level, above, plant, seed);
         } else if (bare(level, ground) && ExileSkills.has(p, SEED_BOMB)) {
-            sprout(level, ground);
+            sprout(p, level, ground);
         }
     }
 
@@ -224,24 +251,17 @@ public final class SeedSpitting {
     }
 
     /** Seed Bomb: bare dirt in a 3x3 round the seed greens, and one or two of the new grass blocks flower. */
-    static void sprout(ServerLevel level, BlockPos centre) {
-        var flowers = BuiltInRegistries.BLOCK.getTag(BlockTags.SMALL_FLOWERS);
-        int flowered = 0, want = 1 + level.random.nextInt(2);
-        for (BlockPos at : BlockPos.betweenClosed(centre.offset(-1, 0, -1), centre.offset(1, 0, 1))) {
-            if (!bare(level, at)) continue;
-            level.setBlockAndUpdate(at, Blocks.GRASS_BLOCK.defaultBlockState());
-            if (flowered < want && flowers.isPresent() && level.random.nextInt(3) == 0) {
-                var pick = flowers.get().getRandomElement(level.random);
-                if (pick.isPresent()) {
-                    Block flower = pick.get().value();
-                    BlockState bloom = flower.defaultBlockState();
-                    if (bloom.canSurvive(level, at.above())) {
-                        level.setBlockAndUpdate(at.above(), bloom);
-                        flowered++;
-                    }
-                }
+    static void sprout(ServerPlayer p, ServerLevel level, BlockPos centre) {
+        int grown = 0;
+        for (BlockPos at : BlockPos.withinManhattan(centre,1,0,1)) {
+            if (!PerkAction.allowed(p,at) || !PerkAction.allowed(p,at.above()) || !bare(level,at)
+                    || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,at,p)
+                    || !level.setBlockAndUpdate(at,Blocks.GRASS_BLOCK.defaultBlockState())) continue;
+            if (grown++ == 0 || level.random.nextInt(3)==0) {
+                var bloom = (level.random.nextBoolean() ? Blocks.POPPY : Blocks.DANDELION).defaultBlockState();
+                if (bloom.canSurvive(level,at.above())) level.setBlockAndUpdate(at.above(),bloom);
             }
         }
-        level.levelEvent(net.minecraft.world.level.block.LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, centre.above(), 0);
+        if (grown>0) level.levelEvent(net.minecraft.world.level.block.LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH,centre.above(),0);
     }
 }

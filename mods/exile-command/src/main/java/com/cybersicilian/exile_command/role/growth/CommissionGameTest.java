@@ -58,6 +58,9 @@ public final class CommissionGameTest {
         Optional<Commission.Recipe> planks = BuildCrafts.plain(h.getLevel(), Items.SPRUCE_PLANKS, stock);
         h.assertTrue(planks.isPresent() && planks.get().gives() == 4 && planks.get().inputs().getOrDefault("minecraft:spruce_log", 0) == 1,
                 "spruce planks should come from the log in stock: " + planks);
+        var sticks = BuildCrafts.plain(h.getLevel(), Items.STICK, stock);
+        h.assertTrue(sticks.isPresent() && sticks.get().inputs().equals(Map.of("minecraft:spruce_planks", 2)),
+                "a missing saw must not hide the hand recipe " + sticks);
         h.assertFalse(BuildCrafts.makeable(h.getLevel(), Items.SPRUCE_LOG), "a log is brought, not made");
         h.succeed();
     }

@@ -47,9 +47,13 @@ final class Venues {
             return new TradingDesk.Level(o.price(),qty,o.venue(),divisor(b.firms.get(o.venue())));
         }).toList();
     }
+    static long fee(Exchange b,Order resting,String seller,boolean primary,long units) {
+        Firm desk=b.firm(resting.venue());
+        return primary || seller.equals(desk.key())?0:multiplyExact(units,resting.price()/divisor(desk));
+    }
     static long settle(Exchange b,Order resting,String seller,String escrow,boolean primary,long units) {
         Firm desk=b.firm(resting.venue());
-        long fee=primary || seller.equals(desk.key())?0:multiplyExact(units,resting.price()/divisor(desk));
+        long fee=fee(b,resting,seller,primary,units);
         long net=subtractExact(multiplyExact(units,resting.price()),fee);
         b.pay(escrow,seller,net);
         if(fee>0) {

@@ -3,13 +3,16 @@ package com.cybersicilian.exile_command.compat;
 import com.cybersicilian.exile_command.order.Orders;
 import com.cybersicilian.exile_command.order.Sight;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.api.CrewAccess;
+import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -35,6 +38,8 @@ public final class CoreCrews implements CrewAccess.Source {
     private CoreCrews() {}
 
     public static void register() {
+        com.cybersicilian.exile_core.skills.OrderDrills.register(
+                (m, p) -> com.cybersicilian.exile_command.skill.Commanding.giver(m) == p);
         CrewAccess.register(new CoreCrews());
     }
 
@@ -46,12 +51,22 @@ public final class CoreCrews implements CrewAccess.Source {
                 AABB.ofSize(at, CREW_RANGE * 2, CREW_RANGE * 2, CREW_RANGE * 2), m -> m.isAlive() && Roles.unit(m)));
         near.sort(Comparator.comparingDouble(m -> m.distanceToSqr(at)));
         List<CrewAccess.Hand> on = new ArrayList<>(), free = new ArrayList<>();
+        List<CrewAccess.Hand> moves = new ArrayList<>();
         for (PathfinderMob m : near) {
             Optional<BlockPos> works = Roles.station(m);
             if (works.filter(station::equals).isPresent()) on.add(hand(level, m, station, true));
-            else if (free.size() < MAX_FREE && free(viewer, m, at, works)) free.add(hand(level, m, station, false));
+            else if ((works.isEmpty() ? free.size() : moves.size()) < MAX_FREE
+                    && available(viewer, m, station, works)) {
+                var option = hand(level, m, station, false);
+                if (works.isEmpty()) free.add(option);
+                else moves.add(new CrewAccess.Hand(option.id(), Component.translatable(
+                        "exile_commons.management.move", option.name()), option.skill(), false));
+            }
         }
-        on.addAll(free);
+        // Keep at least one visible transfer when the new-hire list is full.
+        int seats = Math.min(free.size(), moves.isEmpty() ? MAX_FREE : MAX_FREE - 1);
+        on.addAll(free.subList(0, seats));
+        on.addAll(moves.subList(0, Math.min(MAX_FREE - seats, moves.size())));
         return on;
     }
 
@@ -59,8 +74,11 @@ public final class CoreCrews implements CrewAccess.Source {
     public boolean assign(ServerPlayer viewer, BlockPos station, UUID who) {
         ServerLevel level = viewer.serverLevel();
         if (!(level.getEntity(who) instanceof PathfinderMob m)) return false;
-        if (!free(viewer, m, Vec3.atCenterOf(station), Roles.station(m))) return false;
-        return Orders.workStation(level, viewer, List.of(m), station) > 0;
+        var works = Roles.station(m);
+        if (!available(viewer, m, station, works)) return false;
+        if (Orders.workStation(level, viewer, List.of(m), station) == 0) return false;
+        if (works.isPresent()) ExileXp.awardFirst(viewer, Skill.named("middle_management"), 5, "restructuring");
+        return true;
     }
 
     @Override
@@ -73,9 +91,10 @@ public final class CoreCrews implements CrewAccess.Source {
         return true;
     }
 
-    /** A townsperson the viewer may order, near the cell, with no station or district of their own yet. */
-    private static boolean free(ServerPlayer viewer, PathfinderMob m, Vec3 at, Optional<BlockPos> works) {
-        return works.isEmpty() && m.distanceToSqr(at) <= FREE_RANGE * FREE_RANGE && Sight.commandable(m, viewer) && Orders.canWork(m);
+    /** Recheck both on display and at assignment. A transfer is labelled separately from a new hire. */
+    private static boolean available(ServerPlayer viewer, PathfinderMob m, BlockPos station, Optional<BlockPos> works) {
+        return m.distanceToSqr(station.getCenter()) <= FREE_RANGE * FREE_RANGE && Sight.commandable(m, viewer)
+                && Orders.canWork(m) && (works.isEmpty() || CrewTransfers.allowed(viewer, m, works.get(), station));
     }
 
     /** Their level in the station's skill, else their trade's, else 1 (as Commons' books keep them). */

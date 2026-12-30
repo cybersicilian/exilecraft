@@ -37,7 +37,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.inventory.ClickAction;
+import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
+import com.cybersicilian.exile_core.workshop.DryingRacks;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -48,7 +50,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -64,8 +65,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Wild Seed</b> ({@link #WILD_SEED}): in Exile Genomics' {@code CropPerks}, where seeds carry genes.</li>
  *   <li><b>Wild Cutting</b> ({@code foraging.wild_cutting}): use shears on a wild flower, fern, sapling, berry bush,
  *       or reed to take a cutting without destroying the plant (once per 6,000 ticks per spot).</li>
- *   <li><b>Bark Tan</b> ({@code foraging.bark_tan}): stripping wild logs drops Tan Bark; right-click bark onto raw
- *       hide or pelt in inventory to tan it into Leather without alum.</li>
+ *   <li><b>Bark Tan</b> ({@code foraging.bark_tan}): strip bark, then use a hide with bark in the off hand
+ *       to hang it on a drying rack without alum.</li>
  *   <li><b>Wild Fibre</b> ({@code foraging.wild_fibre}): use 2 wild reeds, ferns, vines, or tall grass on a Loom to
  *       spin them into cordage (String).</li>
  *   <li><b>Rare Find</b> ({@code foraging.rare_find}): once per day per biome, highlights the rarest wild herb or
@@ -85,8 +86,7 @@ public final class ForagePerks {
             FORAGE_PATCH_KEY = "exile_forage_patches", GLOW_JAR_KEY = "exile_glow_jar",
             EXHIBITS_KEY = "exile_museum_exhibits";
     static final long CUTTING_COOLDOWN = 6000L, LURE_DURATION = 1200L;
-    private static final Map<Long, Long> CUT_TIMES = new HashMap<>();
-    private static final Map<Long, Long> LURE_UNTIL = new HashMap<>();
+    private static final Map<ServerLevel, Map<BlockPos, Long>> CUT_TIMES = new java.util.WeakHashMap<>();
 
     private ForagePerks() {}
 
@@ -95,24 +95,15 @@ public final class ForagePerks {
         NeoForge.EVENT_BUS.addListener(ForagePerks::onEat);
         NeoForge.EVENT_BUS.addListener(ForagePerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(ForagePerks::onStripBark);
-        NeoForge.EVENT_BUS.addListener(ForagePerks::onBarkTan);
-        NeoForge.EVENT_BUS.addListener(ForagePerks::onRareFindTick);
+        ServerPerkTicks.add(event -> {
+            if (event.getEntity().tickCount % 40 == 0) HarvestMap.refresh((ServerPlayer) event.getEntity());
+            onRareFindTick(event);
+        });
     }
 
     /** Tinder: whether rain leaves this player's bow drill alone. */
     public static boolean tinder(ServerPlayer p) {
         return NicheActs.real(p) && ExileSkills.has(p, TINDER);
-    }
-
-    /** Season Sense: wild plants currently thriving for this season quarter and biome temperature. */
-    public static java.util.List<String> inSeasonPlants(ServerLevel level, BlockPos at) {
-        int quarter = (int) ((level.getDayTime() / 24000L / 7L) & 3L);
-        return switch (quarter) {
-            case 0 -> java.util.List.of("oxeye_daisy", "dandelion", "fern", "sweet_berries");
-            case 1 -> java.util.List.of("cornflower", "lily_of_the_valley", "blue_orchid", "sweet_berries");
-            case 2 -> java.util.List.of("red_mushroom", "brown_mushroom", "sweet_berries", "fern");
-            default -> java.util.List.of("brown_mushroom", "spruce_sapling", "glow_lichen");
-        };
     }
 
     /** Forage Patch: how many wild forage patches {@code p} has charted on their map. */
@@ -122,7 +113,8 @@ public final class ForagePerks {
 
     /** Glowkeeper: builds a bottled Glow Jar that lights a room with captured firefly/glow critters. */
     public static ItemStack makeGlowJar() {
-        ItemStack jar = new ItemStack(Items.LANTERN);
+        ItemStack jar = new ItemStack(BuiltInRegistries.ITEM.getOptional(
+                ResourceLocation.parse("twilightforest:firefly_jar")).orElse(Items.LANTERN));
         jar.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.glow_jar"));
         CustomData.update(DataComponents.CUSTOM_DATA, jar, tag -> tag.putBoolean(GLOW_JAR_KEY, true));
         return jar;
@@ -154,7 +146,7 @@ public final class ForagePerks {
         return path.contains("tree_bark") || path.endsWith("_bark");
     }
 
-    /** Wild Cutting, Wild Fibre, Forage Patch, Season Sense, Critter Lure, Terrarium, Glowkeeper, and Collector. */
+    /** Wild Cutting, Wild Fibre, Forage Patch, Critter Lure, Terrarium, Glowkeeper, and Collector. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
@@ -162,6 +154,51 @@ public final class ForagePerks {
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
+
+        if (state.is(DryingRacks.RACKS) && isRawHide(held) && isTanBark(p.getOffhandItem())
+                && ExileSkills.has(p, BARK_TAN)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (!PerkAction.allowed(p, pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level, pos, p)) return;
+            var rack = DryingRacks.read(level, pos);
+            var prepared = new ItemStack(CampfireRegistry.BARKED_HIDE.get());
+            if (rack == null || rack.wet() || !rack.empty() || DryingRacks.recipeFor(level, prepared).isEmpty()
+                    || !rack.slot().insertItem(0, prepared, false).isEmpty()) {
+                Cue.no(p);
+                return;
+            }
+            var hide = BuiltInRegistries.ITEM.getKey(held.getItem());
+            if (!p.getAbilities().instabuild) {
+                held.shrink(1);
+                p.getOffhandItem().shrink(1);
+            }
+            Cue.done(level, pos);
+            ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "bark_tan:" + hide);
+            return;
+        }
+
+        if (p.isSecondaryUseActive() && held.isEmpty() && state.is(KeptCreatures.HOLDERS)
+                && ExileSkills.has(p, GLOWKEEPER) && JarLight.link(p, pos)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            Cue.done(level, pos);
+            ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "glowkeeper");
+            return;
+        }
+        if (p.isSecondaryUseActive() && held.is(Items.GLASS_BOTTLE)
+                && BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(ResourceLocation.parse("twilightforest:firefly"))
+                && ExileSkills.has(p, GLOWKEEPER) && PerkAction.allowed(p, pos)) {
+            Item jar = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("twilightforest:firefly_jar")).orElse(null);
+            if (jar == null || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, p)).isCanceled()
+                    || !level.removeBlock(pos, false)) return;
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            PerkAction.give(p, makeGlowJar());
+            Cue.done(level, pos);
+            ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "glowkeeper");
+            return;
+        }
 
         // Study a real display. Placing, retrieving and releasing creatures remain native interactions.
         if (held.isEmpty() && p.getOffhandItem().isEmpty() && p.isSecondaryUseActive() && ExileSkills.has(p, TERRARIUM)) {
@@ -203,38 +240,21 @@ public final class ForagePerks {
             }
         }
 
-        // 0b. Season Sense: crouch with empty hand on a wild plant to sense seasonal abundance and quicken in-season growth
-        if (held.isEmpty() && p.isSecondaryUseActive() && isCuttablePlant(state) && ExileSkills.has(p, SEASON_SENSE)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            String blockPath = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-            boolean thriving = inSeasonPlants(level, pos).stream().anyMatch(blockPath::contains);
-            if (thriving && state.isRandomlyTicking()) state.randomTick(level, pos, level.random);
-            Cue.burst(level, pos.getCenter().add(0, 0.25, 0), SoundEvents.AMETHYST_BLOCK_CHIME,
-                    0.5F, thriving ? 1.4F : 0.85F, thriving ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.COMPOSTER, 5);
-            return;
-        }
-
         if (held.isEmpty()) return;
 
         // 0c. Forage Patch: right-click a wild plant with a map to mark its patch and regrowth status
         if ((held.is(Items.MAP) || held.is(Items.FILLED_MAP)) && isCuttablePlant(state) && ExileSkills.has(p, FORAGE_PATCH)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            String patchKey = pos.getX() + "," + pos.getY() + "," + pos.getZ();
-            CompoundTag patches = p.getPersistentData().getCompound(FORAGE_PATCH_KEY);
-            long prev = patches.getLong(patchKey);
-            long now = level.getGameTime();
-            patches.putLong(patchKey, now);
-            p.getPersistentData().put(FORAGE_PATCH_KEY, patches);
-            if (prev > 0 && now - prev >= CUTTING_COOLDOWN) {
-                ItemStack bonus = state.getBlock().getCloneItemStack(level, pos, state);
-                if (!bonus.isEmpty() && !p.getInventory().add(bonus)) p.drop(bonus, false);
-                Cue.done(level, pos);
-            } else {
-                Cue.mark(p, pos);
-                Cue.burst(level, pos.getCenter(), SoundEvents.BOOK_PAGE_TURN, 0.7F, 1.15F, ParticleTypes.HAPPY_VILLAGER, 4);
+            if (!HarvestMap.mark(p, pos, held, state)) {
+                Cue.no(p);
+                return;
             }
+            String patchKey = level.dimension().location() + "/" + pos.asLong();
+            CompoundTag patches = p.getPersistentData().getCompound(FORAGE_PATCH_KEY);
+            patches.putLong(patchKey, level.getGameTime());
+            p.getPersistentData().put(FORAGE_PATCH_KEY, patches);
+            Cue.mark(p, pos);
             ExileXp.awardFirst(p, Skill.FORAGING, 3.0, "forage_patch:" + patchKey);
             return;
         }
@@ -244,29 +264,19 @@ public final class ForagePerks {
                 && ExileSkills.has(p, CRITTER_LURE)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!level.isNight()) {
+            if (!LocalSky.nightAt(level, pos)) {
                 Cue.no(p, pos, Why.TIME);
                 return;
             }
             long now = level.getGameTime();
-            LURE_UNTIL.put(pos.asLong(), now + LURE_DURATION);
-            if (LURE_UNTIL.size() > 128) LURE_UNTIL.values().removeIf(t -> t <= now);
+            if (!FieldSites.mark(p, pos, "baitJar")) return;
+            var site = FieldMarks.get(level).sites.get(pos.asLong());
+            site.putLong("end", now + LURE_DURATION);
+            Cue.show(p, pos, held.copyWithCount(1));
             if (!p.getAbilities().instabuild) held.shrink(1);
             drawCritters(p, level, pos);
             Cue.burst(level, pos.getCenter().add(0, 0.3, 0), SoundEvents.HONEY_DRINK, 0.7F, 1.2F, ParticleTypes.GLOW, 8);
             ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "critter_lure:" + (now / 24000L));
-            return;
-        }
-
-        // 0f. Glowkeeper: sneak-use a glass bottle/jar on glow lichen, glow berries, or glowing vines to bottle a Glow Jar
-        if (p.isSecondaryUseActive() && isEmptyJar(held) && isGlowSource(state) && ExileSkills.has(p, GLOWKEEPER)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            ItemStack jar = makeGlowJar();
-            if (!p.getInventory().add(jar)) p.drop(jar, false);
-            Cue.burst(level, pos.getCenter(), SoundEvents.BOTTLE_FILL, 0.7F, 1.3F, ParticleTypes.GLOW, 8);
-            ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "glowkeeper:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
             return;
         }
 
@@ -275,17 +285,18 @@ public final class ForagePerks {
                 && isCuttablePlant(state) && ExileSkills.has(p, WILD_CUTTING)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            long key = pos.asLong();
+            if (!PerkAction.allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)) return;
             long now = level.getGameTime();
-            Long last = CUT_TIMES.get(key);
+            var times = CUT_TIMES.computeIfAbsent(level, ignored -> new HashMap<>());
+            Long last = times.get(pos);
             if (last != null && now - last < CUTTING_COOLDOWN) {
                 Cue.no(p, pos, Why.TIME);
                 return;
             }
             ItemStack cutting = state.getBlock().getCloneItemStack(level, pos, state);
             if (cutting.isEmpty()) return;
-            CUT_TIMES.put(key, now);
-            if (CUT_TIMES.size() > 512) CUT_TIMES.values().removeIf(t -> now - t >= CUTTING_COOLDOWN);
+            times.put(pos.immutable(), now);
+            if (times.size() > 512) times.values().removeIf(t -> now - t >= CUTTING_COOLDOWN);
             if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
             if (!p.getInventory().add(cutting)) p.drop(cutting, false);
             ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "cutting:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
@@ -309,58 +320,38 @@ public final class ForagePerks {
         }
     }
 
+    static boolean bait(ServerLevel level, BlockPos pos, CompoundTag site) {
+        if (level.getGameTime() >= site.getLong("end") || !LocalSky.nightAt(level, pos)
+                || !PerkAction.name(level.getBlockState(pos)).equals(site.getString("block"))) return false;
+        if (level.getGameTime() % 40 == 0) {
+            var owner = com.cybersicilian.exile_core.character.Characters.awake(level.getServer(), site.getUUID("owner"));
+            if (owner != null && owner.level() == level) drawCritters(owner, level, pos);
+        }
+        return true;
+    }
+
     private static void drawCritters(ServerPlayer p, ServerLevel level, BlockPos lurePos) {
         net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(lurePos).inflate(16.0);
         for (net.minecraft.world.entity.Mob mob : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box,
-                m -> com.cybersicilian.exile_core.critters.CritterNet.catchable(p, m))) {
+                m -> com.cybersicilian.exile_core.critters.CritterNet.catchable(p, m)
+                        && level.getBiome(m.blockPosition()).equals(level.getBiome(lurePos)))) {
             mob.getNavigation().moveTo(lurePos.getX() + 0.5, lurePos.getY() + 0.5, lurePos.getZ() + 0.5, 1.1);
         }
     }
 
     static boolean isBaitJar(ItemStack stack) {
-        if (stack.is(Items.HONEY_BOTTLE) || stack.is(Items.GLASS_BOTTLE)) return true;
+        if (stack.is(Items.HONEY_BOTTLE)) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("bait") || path.contains("jar");
-    }
-
-    static boolean isEmptyJar(ItemStack stack) {
-        if (stack.is(Items.GLASS_BOTTLE)) return true;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.endsWith("_jar") || path.equals("jar");
-    }
-
-    static boolean isGlowSource(BlockState state) {
-        if (state.is(Blocks.GLOW_LICHEN) || state.is(Blocks.CAVE_VINES) || state.is(Blocks.CAVE_VINES_PLANT)) return true;
-        String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return path.contains("firefly") || path.contains("glow");
+        return path.contains("bait") && (path.contains("bottle") || path.contains("jar"));
     }
 
     /** Bark Tan: stripping any log yields a bundle of Tan Bark for alum-free hide tanning. */
     private static void onStripBark(BlockEvent.BlockToolModificationEvent e) {
-        if (e.isCanceled() || e.getItemAbility() != ItemAbilities.AXE_STRIP
+        if (e.isSimulated() || e.isCanceled() || !e.getState().is(BlockTags.LOGS) || e.getItemAbility() != ItemAbilities.AXE_STRIP
                 || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !ExileSkills.has(p, BARK_TAN)) return;
         Block.popResource(p.serverLevel(), e.getPos(), makeTanBark());
         ExileXp.awardFirst(p, Skill.FORAGING, 3.0, "bark_strip:" + BuiltInRegistries.BLOCK.getKey(e.getState().getBlock()));
-    }
-
-    /** Bark Tan: right-click stripped bark onto raw hide or pelt in inventory to tan it into Leather without alum. */
-    private static void onBarkTan(ItemStackedOnOtherEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
-                || !NicheActs.real(p) || !e.getSlot().allowModification(p) || !ExileSkills.has(p, BARK_TAN)) return;
-        ItemStack hide = e.getStackedOnItem();
-        ItemStack bark = e.getCarriedItem();
-        if (!isTanBark(bark) || !isRawHide(hide)) return;
-        e.setCanceled(true);
-        if (!p.getAbilities().instabuild) {
-            bark.shrink(1);
-            hide.shrink(1);
-        }
-        ItemStack leather = new ItemStack(Items.LEATHER);
-        if (!p.getInventory().add(leather)) p.drop(leather, false);
-        e.getSlot().setChanged();
-        ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "bark_tan:" + BuiltInRegistries.ITEM.getKey(hide.getItem()));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 0.8F, 1.1F);
     }
 
     /** Rare Find: once per day per biome, highlights the rarest wild herb or flower within 16 blocks. */
@@ -370,27 +361,37 @@ public final class ForagePerks {
         ServerLevel level = p.serverLevel();
         BlockPos at = p.blockPosition();
         String biome = level.getBiome(at).unwrapKey().map(k -> k.location().toString()).orElse("unknown");
-        String dayKey = (level.getDayTime() / 24000L) + ":" + biome;
-        CompoundTag seen = p.getPersistentData().getCompound(RARE_FIND_KEY);
-        if (seen.getBoolean(dayKey)) return;
+        long today = LocalSky.localDayAt(level, at);
+        CompoundTag seen = PerkAction.state(p).getCompound(RARE_FIND_KEY);
+        if (seen.contains(biome) && seen.getLong(biome) == today) return;
         BlockPos best = findRarestHerb(level, at);
         if (best == null) return;
-        seen.putBoolean(dayKey, true);
-        p.getPersistentData().put(RARE_FIND_KEY, seen);
+        seen.putLong(biome, today);
+        PerkAction.state(p).put(RARE_FIND_KEY, seen);
         Cue.mark(p, best);
         Cue.burst(level, best.getCenter().add(0, 0.3, 0), SoundEvents.AMETHYST_BLOCK_CHIME, 0.6F, 1.4F,
                 ParticleTypes.END_ROD, 6);
     }
 
     static BlockPos findRarestHerb(ServerLevel level, BlockPos center) {
+        var biome = level.getBiome(center);
+        Map<Block, Integer> counts = new HashMap<>();
+        Map<Block, BlockPos> nearest = new java.util.LinkedHashMap<>();
+        for (var pos : BlockSense.near(level, center, 16, state -> herbRarity(state) > 0, Integer.MAX_VALUE)) {
+            if (!level.getBiome(pos).equals(biome)) continue;
+            Block block = level.getBlockState(pos).getBlock();
+            counts.merge(block, 1, Integer::sum);
+            nearest.putIfAbsent(block, pos);
+        }
         BlockPos best = null;
-        int bestScore = 0;
-        for (BlockPos q : BlockPos.betweenClosed(center.offset(-16, -4, -16), center.offset(16, 4, 16))) {
-            BlockState s = level.getBlockState(q);
-            int score = herbRarity(s);
-            if (score > bestScore) {
-                bestScore = score;
-                best = q.immutable();
+        int fewest = Integer.MAX_VALUE, score = 0;
+        for (var entry : nearest.entrySet()) {
+            int count = counts.get(entry.getKey());
+            int rank = herbRarity(level.getBlockState(entry.getValue()));
+            if (count < fewest || count == fewest && rank > score) {
+                fewest = count;
+                score = rank;
+                best = entry.getValue();
             }
         }
         return best;
@@ -398,8 +399,7 @@ public final class ForagePerks {
 
     static int herbRarity(BlockState s) {
         if (s.isAir()) return 0;
-        ItemStack icon = new ItemStack(s.getBlock());
-        if (!icon.isEmpty() && icon.is(HERBS)) return 3;
+        if (s.getBlock().asItem().builtInRegistryHolder().is(HERBS)) return 3;
         if (s.is(Blocks.LILY_OF_THE_VALLEY) || s.is(Blocks.BLUE_ORCHID) || s.is(Blocks.ALLIUM)
                 || s.is(Blocks.RED_MUSHROOM) || s.is(Blocks.BROWN_MUSHROOM) || s.is(Blocks.SWEET_BERRY_BUSH)) return 2;
         if (s.is(BlockTags.FLOWERS)) return 1;
@@ -433,6 +433,16 @@ public final class ForagePerks {
     private static void onUse(PlayerInteractEvent.RightClickItem e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !NicheActs.real(p)) return;
         ItemStack herb = e.getItemStack();
+        if (herb.is(CampfireRegistry.BOW_DRILL.get()) && tinder(p)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (!PerkAction.ready(p, "findTinder", 200)) return;
+            if (!p.getAbilities().instabuild)
+                herb.hurtAndBreak(1, p, net.minecraft.world.entity.LivingEntity.getSlotForHand(e.getHand()));
+            PerkAction.give(p, new ItemStack(Items.DEAD_BUSH));
+            Cue.done(p.serverLevel(), p.blockPosition());
+            return;
+        }
         if (!herb.is(HERBS) || !ExileSkills.has(p, POULTICE)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);

@@ -70,6 +70,7 @@ public final class ChemistryPerks {
     private ChemistryPerks() {}
 
     public static void init() {
+        FlameColour.init();
         NeoForge.EVENT_BUS.addListener(ChemistryPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(ChemistryPerks::onCrafted);
         NeoForge.EVENT_BUS.addListener(ChemistryPerks::onSmelted);
@@ -116,6 +117,12 @@ public final class ChemistryPerks {
         for (ElementChartData.Entry entry : ElementChartData.entries().values()) {
             if (entry != primary && entry.burns(stack)) extras.add(entry);
         }
+        var names = new java.util.LinkedHashSet<String>();
+        names.add(primary.symbol());
+        names.addAll(makeup.elements());
+        for (var compound : makeup.compounds()) names.add(compound.name());
+        for (var entry : extras) names.add(entry.symbol());
+        if (names.size() > 1) p.displayClientMessage(Component.literal(String.join(" · ", names)), true);
         if (extras.isEmpty()) return 0;
         Progress progress = ChemistsChart.progress(p);
         double x = hearth.getX() + 0.5, y = hearth.getY() + 0.95, z = hearth.getZ() + 0.5;
@@ -151,6 +158,11 @@ public final class ChemistryPerks {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             Optional<ElementChart.Flame> shown = ElementChartData.chart().flame(ChemistsChart.progress(p), entry.symbol());
+            Component label = shown.isPresent() && shown.get().named()
+                    ? Component.translatableWithFallback("exile_core.chemistry.flame." +
+                            entry.symbol().toLowerCase(java.util.Locale.ROOT), entry.symbol())
+                    : Component.translatable("exile_core.ledger.chart.glimpsed_name");
+            p.displayClientMessage(label, true);
             double x = pos.getX() + 0.5, y = pos.getY() + 1.05, z = pos.getZ() + 0.5;
             p.serverLevel().sendParticles(entry.flame(), x, y, z, 12, 0.15, 0.06, 0.15, 0.01);
             p.serverLevel().playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.55f, 1.4f);
@@ -163,43 +175,65 @@ public final class ChemistryPerks {
         }
 
         // 2. Flash Test: burn a pinch of powder in a flame to read its grade
-        if (isPowder(held) && isFlameSource(state, p) && ExileSkills.has(p, FLASH_TEST)) {
+        if (p.isShiftKeyDown() && isPowder(held) && isFlameSource(state, p) && ExileSkills.has(p, FLASH_TEST)) {
             if (state.is(ChemistsChart.HEARTH) && !ChemistsChart.lit(e.getLevel(), pos)) {
                 Cue.no(p, pos, Why.HEAT);
                 return;
             }
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            int grade = powderGrade(held);
-            if (!p.getAbilities().instabuild && held.getCount() > 1) {
-                held.shrink(1);
-            }
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putInt(FLASH_GRADE_KEY, grade));
+            var itemId = BuiltInRegistries.ITEM.getKey(held.getItem());
+            Integer powder = held.get(com.cybersicilian.exile_core.explosive.BlackPowder.GRADE.get());
+            int grade = powder == null ? powderGrade(held) : powder;
+            double share = grade / (powder == null ? 3.0 : 100.0);
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            if (!held.isEmpty()) CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putInt(FLASH_GRADE_KEY, grade));
+            p.displayClientMessage(Component.translatable("exile_core.chemistry.flash_grade", grade), true);
+            int brightness = (int) Math.ceil(share * 3);
             double x = pos.getX() + 0.5, y = pos.getY() + 0.85, z = pos.getZ() + 0.5;
-            p.serverLevel().sendParticles(ParticleTypes.FLAME, x, y, z, 8 + grade * 4, 0.12, 0.18, 0.12, 0.04);
-            p.serverLevel().sendParticles(ParticleTypes.FIREWORK, x, y + 0.2, z, 4 * grade, 0.1, 0.15, 0.1, 0.05);
-            p.serverLevel().playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.55f, 1.1f + grade * 0.25f);
-            Cue.glance(p, pos, Cue.Gauge.HEAT, grade / 3.0);
-            ExileXp.awardFirst(p, Skill.named("chemistry"), 4.0, "flash:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+            p.serverLevel().sendParticles(ParticleTypes.FLAME, x, y, z, 8 + brightness * 4, 0.12, 0.18, 0.12, 0.04);
+            p.serverLevel().sendParticles(ParticleTypes.FIREWORK, x, y + 0.2, z, 4 * brightness, 0.1, 0.15, 0.1, 0.05);
+            p.serverLevel().playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.55f, 1.1f + brightness * 0.25f);
+            Cue.glance(p, pos, Cue.Gauge.HEAT, share);
+            ExileXp.awardFirst(p, Skill.named("chemistry"), 4.0, "flash:" + itemId);
         }
     }
 
     /** Assay Grade: hand-crafted refined metals gain +1 purity grade. */
     private static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        stampAssay(p, e.getCrafting());
+        var inventory = e.getInventory();
+        int prior = 0, lowest = 3;
+        boolean refining = false;
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            var input = inventory.getItem(i);
+            if (input.isEmpty()) continue;
+            if (isMetalProduct(input)) {
+                prior = Math.max(prior, assayGrade(input));
+                lowest = Math.min(lowest, assayGrade(input));
+            } else refining = true;
+        }
+        // Repacking refined metal into nuggets and back must not manufacture purity.
+        if (!refining) {
+            if (prior > 0 && lowest > 0 && isMetalProduct(e.getCrafting())) setAssay(e.getCrafting(), lowest);
+            return;
+        }
+        stampAssay(p, e.getCrafting(), prior);
     }
 
     /** Assay Grade: hand-smelted refined metals gain +1 purity grade. */
     private static void onSmelted(PlayerEvent.ItemSmeltedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        stampAssay(p, e.getSmelting());
+        stampAssay(p, e.getSmelting(), 0);
     }
 
-    static void stampAssay(ServerPlayer p, ItemStack out) {
+    private static void setAssay(ItemStack out, int grade) {
+        CustomData.update(DataComponents.CUSTOM_DATA, out, tag -> tag.putInt(ASSAY_GRADE_KEY, Math.min(3, grade)));
+    }
+
+    public static void stampAssay(ServerPlayer p, ItemStack out, int prior) {
         if (out.isEmpty() || !isMetalProduct(out) || !ExileSkills.has(p, ASSAY_GRADE)) return;
-        int next = Math.min(3, assayGrade(out) + 1);
-        CustomData.update(DataComponents.CUSTOM_DATA, out, tag -> tag.putInt(ASSAY_GRADE_KEY, next));
+        setAssay(out, Math.max(assayGrade(out), prior) + 1);
         ExileXp.awardFirst(p, Skill.named("chemistry"), 3.0, "assay:" + BuiltInRegistries.ITEM.getKey(out.getItem()));
     }
 
@@ -211,6 +245,7 @@ public final class ChemistryPerks {
 
     static boolean isFlameSource(BlockState state, ServerPlayer p) {
         Block b = state.getBlock();
+        if (state.is(net.minecraft.tags.BlockTags.FIRE)) return true;
         if (b == Blocks.TORCH || b == Blocks.WALL_TORCH || b == Blocks.SOUL_TORCH || b == Blocks.SOUL_WALL_TORCH) return true;
         if ((b == Blocks.CAMPFIRE || b == Blocks.SOUL_CAMPFIRE)
                 && (!state.hasProperty(CampfireBlock.LIT) || state.getValue(CampfireBlock.LIT))) return true;
@@ -226,7 +261,12 @@ public final class ChemistryPerks {
     }
 
     static boolean isMetalProduct(ItemStack stack) {
-        return stack.is(INGOTS) || stack.is(DUSTS) || stack.is(NUGGETS);
+        if (stack.is(INGOTS) || stack.is(NUGGETS)) return true;
+        if (!stack.is(DUSTS)) return false;
+        return stack.getTags().map(TagKey::location)
+                .filter(id -> id.getNamespace().equals("c") && id.getPath().startsWith("dusts/"))
+                .map(id -> TagKey.create(Registries.ITEM, id.withPath("ingots/" + id.getPath().substring(6))))
+                .anyMatch(tag -> BuiltInRegistries.ITEM.getTag(tag).filter(set -> set.size() > 0).isPresent());
     }
 
     private static ElementChartData.Entry resolveMineral(ItemStack stack) {
@@ -246,7 +286,7 @@ public final class ChemistryPerks {
             e.getToolTip().add(Component.translatable("exile_core.chemistry.assay_grade", assay).withStyle(ChatFormatting.AQUA));
         }
         int flash = flashGrade(stack);
-        if (flash > 0) {
+        if (flash > 0 || stack.has(DataComponents.CUSTOM_DATA) && stack.get(DataComponents.CUSTOM_DATA).copyTag().contains(FLASH_GRADE_KEY)) {
             e.getToolTip().add(Component.translatable("exile_core.chemistry.flash_grade", flash).withStyle(ChatFormatting.GOLD));
         }
     }

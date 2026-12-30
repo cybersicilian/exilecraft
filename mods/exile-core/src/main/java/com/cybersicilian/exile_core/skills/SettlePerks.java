@@ -143,7 +143,8 @@ public final class SettlePerks {
     public void onHit(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof Animal a) || !(e.getSource().getEntity() instanceof ServerPlayer p)) return;
         if (a instanceof TamableAnimal t && t.isTame()) return;
-        if (a.getLastHurtByMob() != null || a.getTarget() == p || !ExileSkills.has(p, CLEAN_KILL)) return;
+        if (e.getAmount() <= 0 || a.getHealth() < a.getMaxHealth() || !QuarrySigns.game(a)
+                || a.getTarget() == p || !ExileSkills.has(p, CLEAN_KILL)) return;
         e.setAmount(a.getHealth() + a.getAbsorptionAmount() + 1);
     }
 

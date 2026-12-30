@@ -1,0 +1,22 @@
+{
+  "windows": {"tabs": ["work", "input", "craft", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:vacuum_freezer"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "valve", "box": [6, 27, 33, 38]},
+    {"art": "valve", "box": [121, 27, 33, 38]},
+    {"art": "globe", "box": [41, 13, 78, 86]},
+    {"art": "fan", "box": [45, 19, 68, 68], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [101, 43, 46, 46], "motion": "turn", "angle": -360, "pin": [0.71, 0.5]},
+    {"art": "arc", "box": [43, 49, 72, 13], "motion": "heat"}
+  ]
+}

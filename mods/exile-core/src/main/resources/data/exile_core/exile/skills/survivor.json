@@ -99,10 +99,10 @@
         {
           "id": "make_do",
           "name": "Make Do",
-          "text": "use a stick, a bone or a stone in place of a missing tool, once",
+          "text": "spend a stick, bone or flint for one missing tool stroke at a work station",
           "level": 5,
           "needs": "a stick, bone or flint",
-          "how": "Alt + Use · Spend it to make one tool stroke."
+          "how": "Alt + Use · Use one piece for an axe, shovel, pick or shears stroke at a station."
         },
         {
           "id": "sleep_rough",
@@ -147,10 +147,10 @@
         {
           "id": "left_for_dead",
           "name": "Left for Dead",
-          "text": "hurt under a quarter health while you sneak, and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
+          "text": "crouch when a blow leaves you below a quarter health and nearby hostiles lose you for five seconds, once a minute",
           "level": 90,
           "needs": "",
-          "how": "Crouch when hurt under a quarter health; hostiles within 16 blocks lose you for 5 seconds, once a minute."
+          "how": "Take a hit while crouching. Foes within 16 blocks lose you until you strike or five seconds pass."
         }
       ]
     }

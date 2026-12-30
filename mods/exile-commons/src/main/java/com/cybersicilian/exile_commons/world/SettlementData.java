@@ -42,6 +42,8 @@ public final class SettlementData extends SavedData {
         public final String dimension;
         public final BlockPos center;
         final StoreCount shelves = new StoreCount();
+        final FinanceNotices notices = new FinanceNotices();
+        final CounterEscrow counterEscrow = new CounterEscrow();
         com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
@@ -60,6 +62,8 @@ public final class SettlementData extends SavedData {
         public boolean capital;
         /** The character who set the town's charter down, or null (towns raised by the world, or older saves; #2309). */
         @javax.annotation.Nullable public UUID charteredBy;
+        @javax.annotation.Nullable public UUID guildMerchant;
+        public String specialty = "";
         /**
          * Whether {@code player}'s character counts as one of the town's own (#2516): the character who chartered it, or
          * a member of their house (docs/companies.md), so a house shares the town its charter holder raised. A town
@@ -112,7 +116,11 @@ public final class SettlementData extends SavedData {
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
-            settlement.retailReceipt=(keeper,copper)->CountingHouse.retail(this,keeper,copper);
+            settlement.counterClosed=counterEscrow::lostKeeper;
+            settlement.retailReceipt=(keeper,copper)-> {
+                CountingHouse.retail(this,keeper,copper);
+                settlement.person(keeper).ifPresent(person -> ResidentAccounts.dividend(settlement, person, copper));
+            };
             this.dimension = dimension;
             this.center = center;
         }
@@ -196,9 +204,8 @@ public final class SettlementData extends SavedData {
         long money = 0;
         double demand = 0;
         for (Town t : towns.values()) {
-            money = Math.addExact(money, t.finance.census());
+            money = Math.addExact(money, CounterEscrow.custody(t));
             money = Math.addExact(money, t.settlement.market.treasury());
-            for (long v : t.accounts.values()) money = Math.addExact(money, v);
             for (var p : t.settlement.people) money = Math.addExact(money, p.purse); // townsfolk's own coin
             demand += t.settlement.population()
                     * com.cybersicilian.exile_commons.economy.PriceLevel.dailySpend(goods, t.settlement.tier) * holdDays;
@@ -229,12 +236,43 @@ public final class SettlementData extends SavedData {
         return markerShops.get(level.getServer().getTickCount(), town, t -> TownShops.keepers(level, t));
     }
 
+    /** The reeve calls these only for a new card and the matching marked quarry.
+     * Like delve testimony, a witnessed fact carries no settlement permission. */
+    public static com.cybersicilian.exile_commons.finance.Expeditions.HuntCard huntCard(Town t,UUID actor,long day,int act) {
+        if(!t.finance.writs.carries("p"+actor) || !EconomyLink.financeAccess().localEvidence()) return null;
+        return t.finance.writs.card(t.finance,"p"+actor,day,act);
+    }
+    public int attachHunt(UUID townId,UUID actor,long day,int act) {
+        if(!EconomyLink.financeAccess().localEvidence()) return 0;
+        Town t=towns.get(townId);
+        String officer="p"+actor;
+        if(t==null || !t.finance.writs.carries(officer)) return 0;
+        var draft=t.finance.draft();
+        int id=draft.writs.attachHunt(draft,officer,day,act);
+        if(id!=0) {
+            t.finance=draft;
+            setDirty();
+        }
+        return id;
+    }
+    public boolean witnessedHunt(UUID townId,UUID actor,int serial,long taken,long day,boolean lastBlow) {
+        if(!EconomyLink.financeAccess().localEvidence()) return false;
+        Town t=towns.get(townId);
+        if(t==null || !t.finance.writs.carries("p"+actor)) return false;
+        var draft=t.finance.draft();
+        if(!draft.writs.hunted(draft,"p"+actor,serial,taken,day,lastBlow)) return false;
+        t.finance=draft;
+        setDirty();
+        return true;
+    }
+
     /** A result is carried by the character. No public news until they return. */
-    public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin) {
+    public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin,boolean testimony) {
+        if(!EconomyLink.financeAccess().localEvidence()) return false;
         String officer="p"+actor;
         for(Town town:towns.values()) if(town.finance.writs.carries(officer)) {
             var draft=town.finance.draft();
-            if(!draft.writs.witness(draft,officer,day,rest,prize,kin)) return false;
+            if(!draft.writs.witness(draft,officer,day,rest,prize,kin,testimony)) return false;
             town.finance=draft;
             setDirty();
             return true;
@@ -245,25 +283,46 @@ public final class SettlementData extends SavedData {
     /** Only local facts cross the module boundary. Settlement of stores cover
      * remains in custody until the next authoritative treasury close. */
     public void incident(Town town, com.cybersicilian.exile_commons.finance.Perils.Cause cause, long day, long lost) {
-        var draft=town.finance.draft();
-        if(com.cybersicilian.exile_commons.finance.Perils.record(draft,cause,day,lost)) {
-            town.finance=draft;
+        var access=EconomyLink.financeAccess();
+        if(town.notices.loss(access,cause,day,lost)) {
             setDirty();
+            if(access.writable()) flushFinance();
         }
     }
 
-    /** A death notice is authoritative. A resident missing after a migration is not dead. */
+    /** Only a death notice proves death. Migration never distributes an estate. */
     public void settleInvestor(UUID deceased, UUID heir, boolean player) {
-        String from="n"+deceased, to=heir==null?"treasury":(player?"p":"n")+heir;
-        var staged=new HashMap<Town,com.cybersicilian.exile_commons.finance.Exchange>();
-        for(Town town:towns.values()) if(town.finance.hasEstate(from)) {
-            var draft=town.finance.draft();
-            draft.inherit(from,to);
-            if(draft.census()!=town.finance.census()) throw new IllegalStateException("Unbalanced estate");
-            staged.put(town,draft);
+        var access=EconomyLink.financeAccess();
+        if(!access.localEvidence()) return;
+        boolean any=false;
+        for(Town town:towns.values()) any|=town.notices.death(access,town.finance,deceased,heir,player);
+        if(any) {
+            setDirty();
+            if(access.writable()) flushFinance();
         }
-        staged.forEach((t,b)->t.finance=b);
-        if(!staged.isEmpty()) setDirty();
+    }
+
+    boolean flushFinance() {
+        var access=EconomyLink.financeAccess();
+        if(!access.writable()) return false;
+        var staged=new HashMap<Town,com.cybersicilian.exile_commons.finance.Exchange>();
+        var credits=new HashMap<Town,Map<UUID,Long>>();
+        for(Town town:towns.values()) {
+            if(town.notices.pending()) staged.put(town,town.notices.stage(access,town.finance));
+            if(town.counterEscrow.pending()) credits.put(town,town.counterEscrow.credits(access,town));
+        }
+        if(staged.isEmpty() && credits.isEmpty()) return false;
+        EconomyLink.financeAccess().requireSettlement();
+        credits.forEach((town,paid)->{
+            town.accounts.putAll(paid);
+            town.counterEscrow.delivered();
+        });
+        staged.forEach((t,b)->{
+            t.finance=b;
+            t.notices.delivered();
+        });
+        setDirty();
+        return true;
     }
 
     private void rosterChanged() {
@@ -424,7 +483,11 @@ public final class SettlementData extends SavedData {
 
     /** The daily link step (open, plan, build) with explicit server context. */
     void stepLinks(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server) {
-        TownLinks.step(server, this, links);
+        stepLinks(server,-1);
+    }
+
+    void stepLinks(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server,long day) {
+        TownLinks.step(server, this, links,day);
         setDirty();
     }
 
@@ -578,6 +641,8 @@ public final class SettlementData extends SavedData {
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
         if (!t.shops.isEmpty()) tag.put("shops", ShopFronts.save(t.shops));
         if (t.returning != null) tag.put("shipmentReturn", t.returning.save());
+        if (t.guildMerchant != null) tag.putUUID("guildMerchant", t.guildMerchant);
+        if (!t.specialty.isEmpty()) tag.putString("specialty", t.specialty);
         if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
@@ -600,6 +665,8 @@ public final class SettlementData extends SavedData {
         CompoundTag accounts = new CompoundTag();
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
+        t.counterEscrow.write(tag);
+        if (t.notices.pending()) tag.putByteArray("financeNotices", t.notices.save());
         tag.putByteArray("finance", t.finance.save().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag returns = new CompoundTag();
         t.specialistReturnDay.forEach(returns::putLong);
@@ -639,6 +706,7 @@ public final class SettlementData extends SavedData {
             s.keeps.forEach(keeps::putInt);
             tag.put("keeps", keeps);
         }
+        if (s.crew.revision() != 0) tag.put("crew", com.cybersicilian.exile_commons.town.TownJobs.saveCrew(s.crew));
         if (!s.jobs.isEmpty()) tag.put("jobs", com.cybersicilian.exile_commons.town.TownJobs.save(s.jobs)); // the keeper's job book
         if (s.homeTongue != null && !s.homeTongue.isEmpty()) tag.putString("homeTongue", s.homeTongue);
         Map<String, Integer> shortDays = com.cybersicilian.exile_commons.economy.TownWants.shortDays(s);
@@ -709,8 +777,12 @@ public final class SettlementData extends SavedData {
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
         ShopFronts.load(ShopFronts.read(tag), t.shops);
         if (tag.contains("shipmentReturn")) t.returning = CarryTransfer.Returning.load(tag.getCompound("shipmentReturn"));
+        if (tag.hasUUID("guildMerchant")) t.guildMerchant = tag.getUUID("guildMerchant");
+        t.specialty = tag.getString("specialty");
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
+        t.counterEscrow.read(tag);
+        if (tag.contains("financeNotices")) t.notices.restore(tag.getByteArray("financeNotices"));
         if (tag.contains("finance")) t.finance = com.cybersicilian.exile_commons.finance.Exchange.load(
                 new String(tag.getByteArray("finance"), java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag accounts = tag.getCompound("accounts");
@@ -726,7 +798,10 @@ public final class SettlementData extends SavedData {
         for (Tag w : tag.getList("workSites", Tag.TAG_STRING)) s.workSites.add(w.getAsString());
         for (Tag b : tag.getList("biomes", Tag.TAG_STRING)) s.biomes.add(b.getAsString());
         for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
-            s.people.add(loadPerson((CompoundTag) raw));
+            Townsperson person = loadPerson((CompoundTag) raw);
+            // Add missing background slots on old saves. Never rewrite recorded levels, even at zero XP.
+            if (!person.isChild(s.day)) person.skills.prepare(person.skillXp);
+            s.people.add(person);
         }
         for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
             CompoundTag tt = (CompoundTag) raw;
@@ -737,6 +812,7 @@ public final class SettlementData extends SavedData {
         CompoundTag keeps = tag.getCompound("keeps");
         for (String good : keeps.getAllKeys()) s.setKeep(good, keeps.getInt(good));
         com.cybersicilian.exile_commons.town.TownJobs.load(tag.getCompound("jobs"), s.jobs);
+        com.cybersicilian.exile_commons.town.TownJobs.loadCrew(tag.getCompound("crew"), s.crew);
         for (Tag f : tag.getList("folk", Tag.TAG_COMPOUND)) {
             CompoundTag ft = (CompoundTag) f;
             s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));
@@ -779,6 +855,16 @@ public final class SettlementData extends SavedData {
         pt.putDouble("community", p.needs.community);
         pt.putDouble("modifier", p.needs.modifier);
         CompoundTag xp = new CompoundTag();
+        var routine = p.routine.save();
+        if (routine.day() != Long.MIN_VALUE) {
+            pt.putLong("routineDay", routine.day());
+            pt.putInt("effort", routine.effort());
+            pt.putBoolean("rested", routine.rested());
+            pt.putBoolean("visited", routine.visited());
+            if (routine.friend() != null) pt.putUUID("friend", routine.friend());
+            if (!routine.lesson().isEmpty()) pt.putString("lesson", routine.lesson());
+        }
+        if (p.workPlan.bits() != 0) pt.putInt("workPlan", p.workPlan.bits());
         p.skillXp.forEach(xp::putLong);
         pt.put("xp", xp);
         CompoundTag rel = new CompoundTag();
@@ -786,7 +872,7 @@ public final class SettlementData extends SavedData {
         pt.put("rel", rel);
         CompoundTag haggles = new CompoundTag();   // an offence still sour, a fixed-price people's memory (#2280)
         p.haggles.forEach((k, m) -> {
-            if (m.sourBy == 0 && m.fixedUntil < 0 && m.spokeDay < 0 && m.counteredDay < 0) return;
+            if (!m.hasAccount() && m.sourBy == 0 && m.fixedUntil < 0 && m.spokeDay < 0 && m.counteredDay < 0) return;
             CompoundTag h = new CompoundTag();
             h.putLong("spoke", m.spokeDay);
             h.putLong("countered", m.counteredDay);
@@ -794,6 +880,15 @@ public final class SettlementData extends SavedData {
             h.putLong("sourUntil", m.sourUntil);
             h.putLong("fixedUntil", m.fixedUntil);
             h.putInt("fixedAsk", m.fixedAsk);
+            if (m.hasAccount()) {
+                h.putBoolean("helped", m.helped);
+                h.putLong("invited", m.invited);
+                h.putLong("roundDay", m.roundDay);
+                h.putInt("warmth", m.warmth);
+                h.putInt("shares", m.shares);
+                h.putLong("hundredths", m.hundredths);
+                if (m.unfunded > 0) h.putLong("unfunded", m.unfunded);
+            }
             haggles.put(k.toString(), h);
         });
         if (!haggles.isEmpty()) pt.put("haggles", haggles);
@@ -826,6 +921,10 @@ public final class SettlementData extends SavedData {
         p.needs.community = pt.getDouble("community");
         p.needs.modifier = pt.getDouble("modifier"); // other mods' mood offsets, so a load doesn't zero them until dawn
         CompoundTag xp = pt.getCompound("xp");
+        if (pt.contains("routineDay")) p.routine.load(new com.cybersicilian.exile_commons.town.WorkerDay.State(
+                pt.getLong("routineDay"), pt.getInt("effort"), pt.getBoolean("rested"), pt.getBoolean("visited"),
+                pt.hasUUID("friend") ? pt.getUUID("friend") : null, pt.getString("lesson")));
+        p.workPlan = new com.cybersicilian.exile.rules.work.job.WorkPlan(pt.getInt("workPlan"));
         for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
         CompoundTag rel = pt.getCompound("rel");
         for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
@@ -839,6 +938,16 @@ public final class SettlementData extends SavedData {
             m.sourUntil = h.getLong("sourUntil");
             m.fixedUntil = h.getLong("fixedUntil");
             m.fixedAsk = h.getInt("fixedAsk");
+            if (h.contains("roundDay")) {
+                m.helped = h.getBoolean("helped");
+                m.invited = h.getLong("invited");
+                m.roundDay = h.getLong("roundDay");
+                m.warmth = h.getInt("warmth");
+                m.shares = h.getInt("shares");
+                m.hundredths = h.getLong("hundredths");
+                m.unfunded = h.getLong("unfunded");
+                m.funded();
+            }
             p.haggles.put(UUID.fromString(k), m);
         }
         if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));

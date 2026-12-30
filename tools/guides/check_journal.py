@@ -25,6 +25,21 @@ def check():
         assert not re.search(r'\b(setScreen|openBookGUI|openGuide|openMenu|openGui|OPEN_GUIDE)\b', path.read_text()), path
     assert 'OPEN_GUIDE' not in (LEDGER / 'Ledger.java').read_text()
     lang = json.loads((CORE / 'resources/assets/exile_core/lang/en_us.json').read_text())
+    # A gap hides all later chapters from the reader, including guides without a Wake Hall item.
+    written = set(re.findall(r'written\("([a-z_]+)"', index))
+    assert 'spellbuilding' in written
+    chapters = 0
+    for name in written:
+        prefix = 'exile_core.guide.' + name + '.'
+        pages = {key.removesuffix('.title') for key in lang if key.startswith(prefix)
+                 and key.removesuffix('.title')[len(prefix):].isdigit()}
+        assert pages and pages == {prefix + str(i) for i in range(1, len(pages) + 1)}, name
+        for page in pages:
+            assert lang[page + '.title'].strip() and lang[page].strip(), page
+            for target in re.findall(r'\$\(l:([^)]+)\)', lang[page]):
+                assert target in pages, (page, target)
+        chapters += len(pages)
+    print(f'{chapters} chapters in {len(written)} written guides have titles, text and valid links')
     # The four sets of process, frame, room and skill lessons use their storyboard ids, not item ids.
     assets = CORE / 'resources/assets/exile_core/ponder'
     keys = set()

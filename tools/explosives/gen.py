@@ -20,47 +20,49 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "mods/exile-core/src/main/resources"
 DATA, ASSETS = RES / "data", RES / "assets"
 
-GUNPOWDER, BRICK = {"tag": "c:gunpowders"}, {"item": "minecraft:brick"}
+GUNPOWDER = {"tag": "c:gunpowders"}
+SHELL = {"item": "tconstruct:seared_brick"}
+SHEET = {"tag": "exile_core:writing_surfaces"}
 WATER = {"type": "neoforge:components", "items": "minecraft:potion",
          "components": {"minecraft:potion_contents": {"potion": "minecraft:water"}}}
 
 # id: (name, fuse ticks, size, speed, ingredients or None (found, not made), count, does)
 CHARGES: dict[str, tuple] = {
-    "clay_grenade": ("Clay Grenade", 60, 2.5, 1.0, [GUNPOWDER, {"item": "minecraft:flint"}, BRICK], 2,
+    "clay_grenade": ("Clay Grenade", 60, 2.5, 1.0, [GUNPOWDER, {"item": "minecraft:flint"}, SHELL], 2,
                      "Thrown. Goes off after {fuse} s: hurts and knocks back what is near; breaks no blocks."),
-    "powder_bomb": ("Powder Bomb", 60, 3.0, 0.8, [GUNPOWDER, GUNPOWDER, BRICK, {"tag": "c:strings"}], 1,
+    "powder_bomb": ("Powder Bomb", 60, 3.0, 0.8, [GUNPOWDER, GUNPOWDER, SHELL, {"tag": "c:strings"}], 1,
                     "Thrown. Goes off after {fuse} s: breaks soft rock, as hard as stone, and drops every block it breaks. "
                     "Use it on a grown rabbit to strap it on."),
     "dynamite": ("Dynamite", 100, 4.5, 0.75, [{"item": "chemlib:nitric_acid"}, {"item": "naturalist:fat"},
-                                              {"item": "minecraft:clay_ball"}, {"item": "minecraft:paper"}], 2,
+                                              {"item": "minecraft:clay_ball"}, SHEET], 2,
                  "Thrown. Goes off after {fuse} s: a big blast that breaks hard rock and ore too, as hard as deepslate; "
                  "some blocks shatter to nothing."),
     "bore_charge": ("Bore Charge", 60, 12, 0.8, [GUNPOWDER, GUNPOWDER, {"tag": "c:plates/iron"}, {"tag": "c:plates/iron"},
                                                  {"item": "minecraft:clay_ball"}], 2,
                     "Thrown. After {fuse} s cuts a tunnel two high and {size} long into the face it sticks to, or on the "
                     "way it flew; a shaft when it points up or down."),
-    "fill_bomb": ("Fill Bomb", 60, 2.5, 0.8, [GUNPOWDER, BRICK] + [{"item": "minecraft:dirt"}] * 4, 1,
+    "fill_bomb": ("Fill Bomb", 60, 2.5, 0.8, [GUNPOWDER, SHELL] + [{"item": "minecraft:dirt"}] * 4, 1,
                   "Thrown. After {fuse} s fills every open cell within {size} blocks with dirt, except where a head is."),
-    "wet_bomb": ("Wet Bomb", 40, 4, 0.9, [GUNPOWDER, BRICK, WATER], 1,
+    "wet_bomb": ("Wet Bomb", 40, 4, 0.9, [GUNPOWDER, SHELL, WATER], 1,
                  "Thrown. After {fuse} s splashes water {size} blocks round: puts out fire and burning things, turns lava "
                  "to obsidian or cobblestone, wets farmland."),
-    "honey_bomb": ("Honey Bomb", 40, 4, 0.9, [GUNPOWDER, BRICK, {"item": "minecraft:honey_bottle"}], 1,
+    "honey_bomb": ("Honey Bomb", 40, 4, 0.9, [GUNPOWDER, {"tag": "exile_core:comb_wax"}, {"item": "minecraft:honey_bottle"}], 1,
                    "Thrown. After {fuse} s splashes honey {size} blocks round: hostiles are slowed for 6 s, everyone else "
                    "heals for 5 s."),
-    "magma_bomb": ("Magma Bomb", 40, 1.5, 0.9, [GUNPOWDER, BRICK, {"item": "minecraft:magma_cream"},
+    "magma_bomb": ("Magma Bomb", 40, 1.5, 0.9, [GUNPOWDER, {"item": "tfmg:fireproof_brick"}, {"item": "minecraft:magma_cream"},
                                                 {"item": "minecraft:magma_cream"}], 1,
                    "Thrown. After {fuse} s sets everything near alight for 8 s and splashes lava that cools to stone "
                    "in 10 s."),
-    "dry_bomb": ("Dry Bomb", 60, 4, 0.8, [GUNPOWDER, BRICK, {"item": "chemlib:calcium_oxide_dust"},
+    "dry_bomb": ("Dry Bomb", 60, 4, 0.8, [GUNPOWDER, SHELL, {"item": "chemlib:calcium_oxide_dust"},
                                           {"item": "chemlib:calcium_oxide_dust"}], 1,
                  "Thrown. After {fuse} s its quicklime drinks every liquid within {size} blocks."),
-    "beenade": ("Beenade", 40, 4, 0.9, [GUNPOWDER, {"item": "minecraft:glass_bottle"}, {"item": "minecraft:honeycomb"},
-                                        {"item": "minecraft:honeycomb"}], 1,
+    "beenade": ("Beenade", 40, 4, 0.9, [GUNPOWDER, {"item": "minecraft:glass_bottle"}, {"tag": "exile_core:comb_wax"},
+                                        {"tag": "exile_core:comb_wax"}], 1,
                 "Thrown. After {fuse} s lets out {size} angry bees that go for the nearest hostiles; they leave after 20 s."),
     "smoke_bomb": ("Smoke Bomb", 30, 4, 1.0, [{"tag": "c:dusts/saltpeter"}, {"item": "minecraft:sugar"},
-                                              {"item": "minecraft:paper"}], 2,
+                                              SHEET], 2,
                    "Thrown. After {fuse} s fills {size} blocks round with smoke for 10 s; nothing sees through it."),
-    "confetti_popper": ("Confetti Popper", 30, 0, 1.0, [GUNPOWDER, {"item": "minecraft:paper"}, {"tag": "c:dyes"},
+    "confetti_popper": ("Confetti Popper", 30, 0, 1.0, [GUNPOWDER, SHEET, {"tag": "c:dyes"},
                                                         {"tag": "c:dyes"}], 4,
                         "Thrown. Pops after {fuse} s with a bang and a burst of colour. Harmless."),
     "bomb_fish": ("Bomb Fish", 60, 3.0, 0.8, None, 1,

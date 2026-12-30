@@ -161,6 +161,16 @@ public final class HomeScore {
         return houseScore(mine);
     }
 
+    /** The same survey object identifies a hall already in this home. Never count it twice.
+     * A shared hall cannot lower a score by displacing a more useful room at the room limit. */
+    public static double withHall(List<HouseRoom> rooms, int bedroom, HouseRoom hall) {
+        double own=ownValue(rooms,bedroom);
+        if(hall.bed() || rooms.stream().anyMatch(room->room==hall))return own;
+        var shared=new java.util.ArrayList<>(rooms);
+        shared.add(hall);
+        return Math.max(own,ownValue(shared,bedroom));
+    }
+
     /** A room offered is turned down when it is worth less than this share of the one its sleeper has (#3249). */
     public static final double WORSE_ROOM = 0.9;
 

@@ -116,7 +116,8 @@ public final class BlockPlates {
     }
 
     /** The plate of the host at {@code at}: its block entity's, else its cell's. */
-    private static Optional<MachinePlates.Plate> plateAt(Level level, BlockPos at) {
+    static Optional<MachinePlates.Plate> plateAt(Level level, BlockPos at) {
+        if (!level.isLoaded(at)) return Optional.empty();
         BlockEntity be = level.getBlockEntity(at);
         if (be != null) return of(be);
         return level.isLoaded(at) ? CellHost.plate(level.getChunkAt(at), at) : Optional.empty();

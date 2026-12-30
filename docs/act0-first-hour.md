@@ -61,7 +61,8 @@ a lever between two copper ingots beside two columns of its metal. Each recipe m
 
 ### Construction and Joinery
 
-Whittle one stick into four pegs. Use two for the stairs and two for a length of fence.
+Saw a stick into two wooden pegs, or whittle it into four with a knife. The pegs serve as dowels.
+Use two for the stairs and two for a batch of fence sections.
 Lay these patterns on a 3×3 stump. A dash marks an empty space. Match the wood within a batch.
 
 | Row | Stairs ×4 | Fence ×4 | Fence Gate ×1 | Trapdoor ×1 |
@@ -72,6 +73,10 @@ Lay these patterns on a 3×3 stump. A dash marks an empty space. Match the wood 
 
 Use a hand saw with two matching planks for four slabs. With power, filter the Mechanical Saw for
 stairs or slabs. Each plank makes one stair or two slabs. The saw cuts the profile without loose fittings.
+
+For Macaw’s Compact and Loft stairs, feed stripped logs to the saw. The other three
+[log stair styles](progression/manufacturing.md#log-stairs-and-composite-fences) mix stripped and
+bark-covered logs. Keep both kinds on the Mechanical Crafter and leave out the frame and pegs.
 
 Cut slabs at the side of the Mason Table, or use a chisel on a block. For four stone stairs, put a chisel
 with two blocks and two matching slabs. For six wall sections use four blocks, two matching slabs and the

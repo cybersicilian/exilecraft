@@ -24,6 +24,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class CampfireFuelMixin implements CampfireFuel {
     @Unique private int exile$fuel;
     @Unique private boolean exile$burning;
+    @Unique private boolean exile$vented;
+
+    @Override public boolean exile$vented() { return exile$vented; }
+    @Override public void exile$setVented(boolean value) { exile$vented = value; }
     @Unique private long exile$dousedAt;
 
     @Override public int exile$fuel() { return exile$fuel; }
@@ -37,6 +41,7 @@ abstract class CampfireFuelMixin implements CampfireFuel {
     private void exile$save(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
         tag.putInt("exile_fuel", exile$fuel);
         tag.putBoolean("exile_burning", exile$burning);
+        tag.putBoolean("exile_vented", exile$vented);
         tag.putLong("exile_doused_at", exile$dousedAt);
     }
 
@@ -44,6 +49,7 @@ abstract class CampfireFuelMixin implements CampfireFuel {
     private void exile$load(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
         exile$fuel = Math.max(0, tag.getInt("exile_fuel"));
         exile$burning = tag.getBoolean("exile_burning");
+        exile$vented = tag.getBoolean("exile_vented");
         exile$dousedAt = tag.getLong("exile_doused_at");
     }
 
@@ -53,6 +59,7 @@ abstract class CampfireFuelMixin implements CampfireFuel {
         if (tag != null) {
             tag.putInt("exile_fuel", exile$fuel);
             tag.putBoolean("exile_burning", exile$burning);
+            tag.putBoolean("exile_vented", exile$vented);
             tag.putLong("exile_doused_at", exile$dousedAt);
         }
     }
@@ -69,6 +76,11 @@ abstract class CampfireFuelMixin implements CampfireFuel {
         if (f.exile$burning()) {
             f.exile$setBurning(false);
             campfire.setChanged();
+        }
+        if (f.exile$vented() && level instanceof net.minecraft.server.level.ServerLevel server
+                && !com.cybersicilian.exile_core.skills.BuiltWork.draws(server,pos)) {
+            f.exile$setVented(false);
+            if (!level.isClientSide()) CampfireFuel.sync(level, pos, state);
         }
         if (!level.isClientSide()) CampfireFuel.coldTick(level, pos, state, campfire);
     }

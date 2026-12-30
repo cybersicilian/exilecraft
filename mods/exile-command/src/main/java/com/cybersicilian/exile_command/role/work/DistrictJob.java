@@ -11,6 +11,7 @@ import net.minecraft.world.entity.PathfinderMob;
 abstract class DistrictJob {
     /** The work done, in the district's own units (a tree, a cell, a block, a head), for its yield tally (D10). */
     long units;
+    @javax.annotation.Nullable Harvest harvest;
     /** The goods that work gave, by item id. */
     final java.util.Map<String, Long> made = new java.util.HashMap<>();
 
@@ -21,6 +22,12 @@ abstract class DistrictJob {
 
     /** What a stroke did: worked with more to do, worked and finished, found nothing left, or must walk on first. */
     enum Stroke { MORE, LAST, NONE, WALK }
+
+    /** The job may clear soft material by hand before using the tool, for example soil above a stone face. */
+    boolean wearsTool() { return true; }
+
+    /** Forage with a cutting edge, even when this round came from a mine or a woodlot. */
+    boolean cutsFibre() { return false; }
 
     /** Where the hand stands for the next stroke. */
     abstract BlockPos at();

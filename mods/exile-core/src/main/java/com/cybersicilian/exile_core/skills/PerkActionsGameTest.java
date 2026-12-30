@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import java.util.List;
+import com.cybersicilian.exile_core.shop.Haggling;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -26,7 +27,166 @@ public final class PerkActionsGameTest {
         h.succeed();
     }
 
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void combatThresholds(GameTestHelper h) {
+        checkGuard();
+        checkTrade();
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void forestry(GameTestHelper h) {
+        checkForestry();
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void training(GameTestHelper h) {
+        checkTraining();
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void secondGlance(GameTestHelper h) {
+        checkGlance();
+        h.succeed();
+    }
+
+    static void checkGlance() {
+        for (int gap=-1;gap<=601;gap++) {
+            if (SecondGlance.repeat(gap,true) != (gap>=0 && gap<=600)) throw new AssertionError(gap);
+            if (SecondGlance.repeat(gap,false) != (gap>=20 && gap<=600)) throw new AssertionError(gap);
+        }
+    }
+
+    static void checkTraining() {
+        for (int age = -2; age <= 20; age++) {
+            if (MountCare.secondTap(100,100-age) != (age >= 1 && age <= 7)) throw new AssertionError(age);
+            int expected = age < 3 ? 0 : age < 6 ? 1 : age < 9 ? 2 : 3;
+            if (PetLessons.learned(age) != expected) throw new AssertionError(age);
+        }
+        if (MountCare.secondTap(0,-1)) throw new AssertionError("First press");
+    }
+
+    static void checkForestry() {
+        for (int mask = 0; mask < 512; mask++) {
+            int n = 0, low = 5, high = -5;
+            for (int j = -4; j <= 4; j++) if ((mask & (1 << (j+4))) != 0) {
+                n++;
+                low = Math.min(low,j);
+                high = Math.max(high,j);
+            }
+            if (GroveCare.line(mask) != (n >= 3 && low < 0 && high > 0)) throw new AssertionError(mask);
+        }
+        for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            for (String shape : List.of("beam", "bridge", "wall")) {
+                var points = new java.util.HashSet<BlockPos>();
+                int n = shape.equals("beam") ? 4 : 12;
+                for (int i=0; i<n; i++) points.add(GroveCare.segment(BlockPos.ZERO,d,shape,i));
+                if (points.size() != n || !points.contains(BlockPos.ZERO)) throw new AssertionError(shape);
+                var end = switch (shape) {
+                    case "bridge" -> BlockPos.ZERO.relative(d,5).relative(d.getClockWise());
+                    case "wall" -> BlockPos.ZERO.relative(d,3).above(2);
+                    default -> BlockPos.ZERO.relative(d,3);
+                };
+                if (!points.contains(end)) throw new AssertionError(end);
+            }
+        }
+    }
+
+    static void checkTrade() {
+        for (int percent = 1; percent <= 100; percent++) {
+            for (boolean second : new boolean[]{false, true}) {
+                int term = Haggling.settled(percent, second);
+                if (Haggling.negotiable(term) != second || Haggling.discount(term) != percent)
+                    throw new AssertionError("Negotiation state " + term);
+            }
+        }
+        if (!Haggling.negotiable(Haggling.OPEN) || Haggling.negotiable(Haggling.SHUT))
+            throw new AssertionError("Initial terms");
+        for (int price = 1; price <= 130; price++) {
+            long subsidy = TradePerks.cover(price, 100, TradePerks.inKind(100));
+            if (subsidy != (price > 100 && price <= 115 ? price - 100 : 0))
+                throw new AssertionError("Barter " + price);
+        }
+    }
+
+    static void checkGuard() {
+        int pulses = 0;
+        for (int remaining = 80; remaining >= -1; remaining--) {
+            if (WarriorPerks.bleedPulse(remaining)) pulses++;
+        }
+        if (pulses != 4) throw new AssertionError("Bleed needs four pulses, including the final second");
+        for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) {
+            var velocity = new net.minecraft.world.phys.Vec3(x, 0, z);
+            var actual = SentinelPerks.ricochet(velocity, new net.minecraft.world.phys.Vec3(0, 0, 1));
+            if (x * x > 3 * z * z) {
+                if (Math.abs(actual.x - .8 * x) > 1e-6 || Math.abs(actual.z + .8 * z) > 1e-6)
+                    throw new AssertionError("Glancing angle " + velocity);
+            } else if (actual != velocity) throw new AssertionError("Square hit " + velocity);
+        }
+        if (!WarriorMoves.drop(3, null, 40) || WarriorMoves.drop(2.99f, null, 40)
+                || WarriorMoves.drop(1, 40d, 40) || !WarriorMoves.drop(1, 40.5, 40))
+            throw new AssertionError("Drop Strike needs a ledge, wall or full fall");
+        if (BruntPerks.crossed(6, 5, 5) || !BruntPerks.crossed(5, 4, 5)
+                || BruntPerks.crossed(3, 2, 5) || BruntPerks.crossed(6, 0, 5))
+            throw new AssertionError("Still Standing needs a living downward crossing");
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void nightTenBoonReplacements(GameTestHelper h) {
+        var p = com.cybersicilian.exile_core.character.CreatureFeatVerbsGameTest.player(
+                h, "carver", new BlockPos(3, 1, 1), "marked_coin", "coin_flip", "pocket_sense");
+        MockPlayers.check(h, List.of(p), () -> {
+            var tool = new ItemStack(Items.IRON_PICKAXE);
+            tool.setDamageValue(80);
+            p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+            var patch = PerkAction.actions.get("feat.marked_coin");
+            var c = new PerkAction(p);
+            if (!patch.matches().test(c) || patch.run().test(c) || tool.getDamageValue() != 80)
+                return "A failed repair spent durability or the cooldown";
+            com.cybersicilian.exile_core.purse.Purse.add(p, 2);
+            if (!patch.matches().test(c) || !patch.run().test(c) || tool.getDamageValue() != 80 - tool.getMaxDamage() / 8
+                    || com.cybersicilian.exile_core.purse.Purse.balance(p) != 1 || patch.matches().test(c))
+                return "Repair amount, one-bead payment or cooldown";
+            var escape = PerkAction.actions.get("feat.coin_flip");
+            p.setHealth(p.getMaxHealth());
+            if (escape.matches().test(c)) return "Breakaway offered at full health";
+            p.setHealth(p.getMaxHealth() / 2);
+            if (!escape.matches().test(c) || !escape.run().test(c) || escape.matches().test(c)
+                    || !p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)) return "Breakaway threshold";
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIRT, 62));
+            p.getInventory().setItem(9, new ItemStack(Items.STONE, 5));
+            p.getInventory().setItem(10, new ItemStack(Items.DIRT, 6));
+            var top = PerkAction.actions.get("feat.pocket_sense");
+            var stack = new PerkAction(p);
+            if (!top.matches().test(stack) || !top.run().test(stack) || stack.h.getCount() != 64
+                    || p.getInventory().getItem(9).getCount() != 5 || p.getInventory().getItem(10).getCount() != 4
+                    || top.matches().test(stack)) return "Top-up changed the wrong stack or lost items";
+            return null;
+        });
+    }
+
     static void checkRoutes() {
+        int load = 0;
+        for (int tick = 0; tick < 199; tick++) {
+            if (FeatAnimals.nextHoofLoad(load, false) != load) throw new AssertionError("Standing mount");
+            load = FeatAnimals.nextHoofLoad(load, true);
+        }
+        if (load != 199 || FeatAnimals.nextHoofLoad(load, true) != 200) throw new AssertionError("Hoof warning");
+        for (int sign : new int[]{1, -1}) {
+            var trail = new com.cybersicilian.exile.rules.ClosedTrail(16, .4, .9, 2.5, 3);
+            for (int[] point : new int[][]{{0,0},{2,0},{4,0},{4,2},{2,2},{0,2}})
+                if (trail.visit(sign * point[0], point[1]) != null) throw new AssertionError("Open trail");
+            var loop = trail.visit(.1, .1);
+            if (loop == null || !loop.contains(sign * 2, 1) || loop.contains(sign * 5, 1)
+                    || loop.contains(sign * 2, 3) || trail.visit(.1,.1) != null)
+                throw new AssertionError("Skating perimeter");
+            trail.visit(2, 0);
+            trail.visit(2, 2);
+            trail.visit(7, 2);
+            if (trail.visit(0, 0) != null) throw new AssertionError("Teleport");
+        }
         for (var shape : net.minecraft.world.level.block.state.properties.RailShape.values()) {
             int ends = 0, raised = 0;
             for (var side : net.minecraft.core.Direction.values()) {
@@ -130,7 +290,7 @@ public final class PerkActionsGameTest {
                 if((offer!=null&&offer.ids().contains(id))!=(p==trained))return "Wrong owner offered a feat";
                 PerkAction.use(p,id);
                 if(p.getMainHandItem().getCount()!=(p==plain?2:1))return "Lantern cost";
-                if(FeatLuck.penny(p)!=(p==plain?0:1)||FeatLuck.penny(p)!=0)return "Penny once per day";
+                if(FeatLuck.penny(p)!=(p==plain?0:1)||FeatLuck.penny(p)!=0)return "One bonus garnet bead per day";
                 FeatLuck.tried(p,"pick",false);
                 FeatLuck.tried(p,"pick",false);
                 if(FeatLuck.third(p,"pick")!=(p==trained)||FeatLuck.third(p,"dice"))return "Wrong streak";
@@ -169,6 +329,12 @@ public final class PerkActionsGameTest {
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
     public static void everyActionHasAGuide(GameTestHelper h) {
+        if (!PerkAction.displayName("feat.coin_flip").equals("Breakaway")
+                || !PerkAction.displayName("feat.marked_coin").equals("Garnet Patch")
+                || !PerkAction.displayName("feat.wet_blanket").equals("Fire Blanket")) {
+            h.fail("The action picker exposed a legacy grant name");
+            return;
+        }
         if(PerkAction.actions.isEmpty()) { h.fail("Empty action registry"); return; }
         for(var entry:PerkAction.actions.entrySet()) {
             if(entry.getKey().startsWith("feat.")) {

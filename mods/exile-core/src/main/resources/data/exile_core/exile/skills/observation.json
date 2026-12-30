@@ -45,7 +45,7 @@
           "text": "look twice at a thing and the panel says what is odd about it",
           "level": 5,
           "needs": "",
-          "how": "Alt + Use · Inspect the same creature twice."
+          "how": "Alt + Use · Inspect a block or creature twice."
         },
         {
           "id": "count_heads",
@@ -82,10 +82,10 @@
         {
           "id": "appraiser",
           "name": "Appraiser",
-          "text": "the panel shows what an item on display or in a frame would fetch in coin",
+          "text": "the panel shows what an item on display or in a frame would fetch in beads",
           "level": 65,
           "needs": "",
-          "how": "Look at an item in a frame: the panel shows what it would fetch in coin."
+          "how": "Look at a display or item frame to see the market value of its contents."
         },
         {
           "id": "long_look",

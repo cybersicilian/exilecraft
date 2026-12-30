@@ -1,0 +1,43 @@
+{
+  "role": "#c:rods/wooden",
+  "stands_for": [
+    "minecraft:stick"
+  ],
+  "recipes": [
+    "*_basket",
+    "*_bench",
+    "*_blinds",
+    "*_cabinet",
+    "*_casing",
+    "*_chair",
+    "*_desk",
+    "*_envelope",
+    "*_fence",
+    "*_fence_gate",
+    "*_railing",
+    "*_roof",
+    "*_shutter",
+    "*_sign",
+    "*_stool",
+    "*_support",
+    "*_table",
+    "*_trapdoor",
+    "*banner",
+    "*fondue_pot",
+    "*framed_lever",
+    "*immersive_melodies*",
+    "*ladder",
+    "*oar_of_boat",
+    "*painting_from_canvas",
+    "*pet_bowl",
+    "*shelf",
+    "*window_base",
+    "aeronautics:deploying/deploying_envelope_*",
+    "exile_core:bellows",
+    "exile_core:implant_mirror",
+    "exile_core:joinery/frames",
+    "exile_core:paddle",
+    "exile_core:rod_holder",
+    "exile_core:shelter/wooden_frame"
+  ]
+}

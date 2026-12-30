@@ -96,6 +96,43 @@ public final class LawGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void losingARoadTrailLeavesAnIdenticalTheft(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Scene s = town(h,"Road Trail Test",Charter.Temper.FAIR);
+        UUID thief = UUID.randomUUID(), witness = s.bystander().id;
+        Crime theft = Crime.of(CrimeKind.THEFT,thief,s.victim().id,300);
+        Witnesses.report(level,h.absolutePos(AT),theft,List.of(witness));
+        UUID earlier = Law.pendingAgainst(level,thief).getFirst().id();
+        Witnesses.report(level,h.absolutePos(AT),theft,List.of(witness));
+        var road = Law.pendingAgainst(level,thief).stream().map(Law.Pending::id)
+                .filter(id -> !id.equals(earlier)).collect(java.util.stream.Collectors.toSet());
+        h.assertTrue(road.size() == 1 && Law.loseTrail(level,UUID.randomUUID(),road) == 0
+                && Law.loseTrail(level,thief,road) == 1 && Law.loseTrail(level,thief,road) == 0
+                && Law.pendingAgainst(level,thief).size() == 1
+                && Law.pendingAgainst(level,thief).getFirst().id().equals(earlier),
+                "only the new incident against this character lapses");
+        Law.loseTrail(level,thief,java.util.Set.of(earlier));
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void hushOnlyPaysForTheSameIncident(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Scene s = town(h, "Hush Test", Charter.Temper.FAIR);
+        UUID thief = UUID.randomUUID(), first = s.bystander().id, second = s.victim().id;
+        Crime theft = Crime.of(CrimeKind.THEFT, thief, second, 300);
+        Witnesses.report(level, h.absolutePos(AT), theft, List.of(first, second));
+        Witnesses.report(level, h.absolutePos(AT), theft, List.of(second));
+        if (Law.witnessesTo(level, first, thief) != 2 || Law.hush(level, first, thief) != 2
+                || Law.pendingAgainst(level, thief).size() != 1 || Law.pending(level, second, thief).size() != 1
+                || Law.hush(level, first, thief) != 0) {
+            h.fail("Only copies of the first incident should go quiet");
+            return;
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void twoChartersWeighOneCrimeApart(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         Scene strict = town(h, "Strict Test", Charter.Temper.STRICT), lax = town(h, "Lax Test", Charter.Temper.LAX);

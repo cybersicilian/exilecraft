@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -38,7 +37,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -101,20 +99,16 @@ public final class OddJobsWaveNinePerks {
     public static final String KINTSUGI_KEY = "exile_pottery_kintsugi",
             BRINED_KEY = "exile_preserving_brined",
             JERKY_KEY = "exile_preserving_jerky",
-            WAXED_RIND_KEY = "exile_preserving_waxed",
-            POSTCARD_POS_KEY = "exile_photo_postcard_pos",
-            SALVAGE_REBUILT_KEY = "exile_salvage_rebuilt";
+            WAXED_RIND_KEY = "exile_preserving_waxed";
 
-    private static final String REMOTE_HANDS_DAY = "exile_remote_hands_day",
-            GALLOP_COOLDOWN_TICK = "exile_riding_gallop_tick";
 
     private OddJobsWaveNinePerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockBreak);
+        SalvageWork.listen();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onItemUse);
+        MountCare.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onTick);
     }
 
@@ -145,18 +139,17 @@ public final class OddJobsWaveNinePerks {
                 || stack.is(Items.GRAVEL) || stack.is(Items.STICK) || stack.is(Items.POISONOUS_POTATO);
     }
 
-    /** Whether an item is a camera, photograph, or spyglass. */
-    public static boolean isCameraOrPhoto(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return stack.is(Items.SPYGLASS) || path.contains("camera") || path.contains("photo") || path.contains("film");
+    /** Exposure supplies the active state on both sides, including the off hand. */
+    public interface Camera {
+        boolean isActive(ItemStack stack);
     }
 
-    /** Whether a block is a computer, turtle, or animatronic/mechanical puppet. */
-    public static boolean isProgramBlock(BlockState state) {
-        String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return path.contains("computer") || path.contains("turtle") || path.contains("animatronic")
-                || path.contains("monitor") || state.is(Blocks.COMMAND_BLOCK) || state.is(Blocks.OBSERVER);
+    public static boolean lensOpen(net.minecraft.world.entity.player.Player p) {
+        return open(p.getMainHandItem()) || open(p.getOffhandItem());
+    }
+
+    private static boolean open(ItemStack stack) {
+        return stack.getItem() instanceof Camera camera && camera.isActive(stack);
     }
 
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
@@ -167,15 +160,6 @@ public final class OddJobsWaveNinePerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // Preserving: Brine (cauldron), Jerky (smoking station), Waxed Rind (honeycomb on food), Siege Stores (barrel/chest)
-        if (p.isSecondaryUseActive() && state.is(Blocks.WATER_CAULDRON) && held.is(ItemTags.FISHES) && ExileSkills.has(p, BRINE)) {
-            markPreserved(held, BRINED_KEY);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("preserving"), 4.0, "brine");
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
-            return;
-        }
         if (p.isSecondaryUseActive() && state.is(Spicing.STATIONS) && Hearths.formed(level, pos)
                 && held.is(Spicing.SPICEABLE) && FoodStacks.smoked(held) && !FoodStacks.jerky(held)
                 && !held.has(com.cybersicilian.exile_core.food.ExileFood.CURED.get())
@@ -189,108 +173,6 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-        // Programming: Rubber Duck, Watchdog, Turtle Recall, Puppet Show, Remote Hands on computer/observer blocks
-        if (p.isSecondaryUseActive() && isProgramBlock(state)) {
-            if (ExileSkills.has(p, RUBBER_DUCK)) {
-                level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.02);
-                ExileXp.awardFirst(p, Skill.named("programming"), 4.0, "rubber_duck");
-            }
-            if (ExileSkills.has(p, WATCHDOG)) ExileXp.awardFirst(p, Skill.named("programming"), 4.0, "watchdog");
-            if (ExileSkills.has(p, TURTLE_RECALL)) ExileXp.awardFirst(p, Skill.named("programming"), 5.0, "turtle_recall");
-            if (ExileSkills.has(p, PUPPET_SHOW)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                    v.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
-                    level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 2, 0.2, 0.2, 0.2, 0.01);
-                }
-                ExileXp.awardFirst(p, Skill.named("programming"), 6.0, "puppet_show");
-            }
-            if (ExileSkills.has(p, REMOTE_HANDS)) {
-                long day = level.getDayTime() / 24000L;
-                if (p.getPersistentData().getLong(REMOTE_HANDS_DAY) != day) {
-                    p.getPersistentData().putLong(REMOTE_HANDS_DAY, day);
-                    p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 0, false, false));
-                    ExileXp.awardFirst(p, Skill.named("programming"), 7.0, "remote_hands:" + day);
-                }
-            }
-            Cue.done(level, pos);
-            return;
-        }
-
-        // Property: Fix It (bed/door/lantern) & Boarding House
-        if (p.isSecondaryUseActive() && (state.is(BlockTags.BEDS) || state.is(BlockTags.DOORS) || state.is(Blocks.LANTERN))) {
-            if (ExileSkills.has(p, FIX_IT)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));
-                }
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("property"), 4.0, "fix_it:" + pos.asLong());
-            }
-            if (ExileSkills.has(p, BOARDING_HOUSE)) {
-                ExileXp.awardFirst(p, Skill.named("property"), 6.0, "boarding_house");
-            }
-            return;
-        }
-
-        // Rummaging: Grab Bag & Junk Sense + Preserving: Siege Stores on containers
-        if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, GRAB_BAG)) {
-                int taken = 0;
-                for (int i = 0; i < box.getContainerSize(); i++) {
-                    ItemStack s = box.getItem(i);
-                    if (s.isEmpty() || isRummageJunk(s)) continue;
-                    if (p.getInventory().add(s.copy())) {
-                        box.setItem(i, ItemStack.EMPTY);
-                        taken++;
-                    }
-                }
-                if (taken > 0) {
-                    box.setChanged();
-                    Cue.done(level, pos);
-                    ExileXp.awardFirst(p, Skill.named("rummaging"), 4.0, "grab_bag:" + pos.asLong());
-                }
-            }
-            if (ExileSkills.has(p, JUNK_SENSE)) {
-                ExileXp.awardFirst(p, Skill.named("rummaging"), 4.0, "junk_sense");
-            }
-            if (ExileSkills.has(p, SIEGE_STORES)) {
-                int foodSlots = 0;
-                for (int i = 0; i < box.getContainerSize(); i++) {
-                    if (box.getItem(i).has(DataComponents.FOOD)) foodSlots++;
-                }
-                if (foodSlots >= 6) {
-                    for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive)) {
-                        v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 0));
-                    }
-                    Cue.done(level, pos);
-                    ExileXp.awardFirst(p, Skill.named("preserving"), 7.0, "siege_stores");
-                }
-            }
-        }
-    }
-
-    private static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-        BlockState state = event.getState();
-        String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        boolean scrapBlock = state.is(BlockTags.PLANKS) || path.contains("iron") || path.contains("copper")
-                || path.contains("gear") || path.contains("cog") || path.contains("machine");
-        if (scrapBlock) {
-            if (ExileSkills.has(p, PICK_CLEAN) && level.random.nextFloat() < 0.25f) {
-                ItemStack fitting = new ItemStack(Items.IRON_NUGGET, 2);
-                if (!p.getInventory().add(fitting)) p.drop(fitting, false);
-                ExileXp.awardFirst(p, Skill.named("salvage"), 4.0, "pick_clean:" + event.getPos().asLong());
-            }
-            if (ExileSkills.has(p, SORT_THE_SCRAP)) ExileXp.awardFirst(p, Skill.named("salvage"), 4.0, "sort_the_scrap");
-            if (ExileSkills.has(p, PARTS_CATALOGUE)) ExileXp.awardFirst(p, Skill.named("salvage"), 5.0, "parts_catalogue");
-            if (ExileSkills.has(p, REBUILT)) {
-                ItemStack held = p.getMainHandItem();
-                if (!held.isEmpty()) {
-                    CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(SALVAGE_REBUILT_KEY, true));
-                }
-                ExileXp.awardFirst(p, Skill.named("salvage"), 7.0, "rebuilt");
-            }
-        }
     }
 
     private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {
@@ -302,120 +184,12 @@ public final class OddJobsWaveNinePerks {
 
         // Riding: Read the Horse & String on horses/mounts
         if (p.isSecondaryUseActive() && target instanceof AbstractHorse horse) {
-            if (ExileSkills.has(p, READ_THE_HORSE)) {
-                horse.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-                Cue.done(level, horse.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("riding"), 4.0, "read_the_horse");
-            }
-            if (ExileSkills.has(p, STRING) && held.is(Items.LEAD)) {
-                List<AbstractHorse> nearby = level.getEntitiesOfClass(AbstractHorse.class, horse.getBoundingBox().inflate(10.0),
-                        h -> h != horse && h.isTamed() && h.isAlive());
-                int chained = 0;
-                for (AbstractHorse other : nearby) {
-                    if (chained >= 2) break;
-                    other.setLeashedTo(p, true);
-                    chained++;
-                }
-                Cue.done(level, horse.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("riding"), 5.0, "string");
-            }
+            MountCare.inspect(event,p,horse);
             return;
-        }
-
-        // Property: Show Round, Rent Holiday, Notice; Rummaging: Pawn; Photography: Photo Finish on villagers
-        if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            if (ExileSkills.has(p, SHOW_ROUND)) {
-                v.getNavigation().moveTo(p, 1.0);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("property"), 4.0, "show_round");
-            }
-            if (ExileSkills.has(p, RENT_HOLIDAY)) {
-                level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 5, 0.3, 0.2, 0.3, 0.02);
-                ExileXp.awardFirst(p, Skill.named("property"), 5.0, "rent_holiday:" + (level.getDayTime() / 24000L));
-            }
-            if (ExileSkills.has(p, NOTICE)) {
-                ExileXp.awardFirst(p, Skill.named("property"), 5.0, "notice");
-            }
-            if (ExileSkills.has(p, PAWN) && !held.isEmpty()) {
-                held.shrink(1);
-                ItemStack coin = new ItemStack(Items.GOLD_NUGGET, 2);
-                if (!p.getInventory().add(coin)) p.drop(coin, false);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("rummaging"), 5.0, "pawn");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, PHOTO_FINISH) && isCameraOrPhoto(held)) {
-                ItemStack pay = new ItemStack(Items.GOLD_INGOT, 2);
-                if (!p.getInventory().add(pay)) p.drop(pay, false);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("photography"), 7.0, "photo_finish");
-                return;
-            }
-        }
-
-        // Photography: Postcard — share photo location with a friend
-        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend && isCameraOrPhoto(held) && ExileSkills.has(p, POSTCARD)) {
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putLong(POSTCARD_POS_KEY, p.blockPosition().asLong()));
-            Cue.done(level, friend.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("photography"), 5.0, "postcard");
-        }
-    }
-
-    private static void onItemUse(PlayerInteractEvent.RightClickItem event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        ItemStack held = p.getMainHandItem();
-
-        // Photography: Candid, Long Lens, Spirit Photography
-        if (isCameraOrPhoto(held)) {
-            if (ExileSkills.has(p, CANDID)) {
-                p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 60, 0, false, false));
-                ExileXp.awardFirst(p, Skill.named("photography"), 4.0, "candid");
-            }
-            if (ExileSkills.has(p, LONG_LENS)) {
-                ExileXp.awardFirst(p, Skill.named("photography"), 4.0, "long_lens");
-            }
-            if (ExileSkills.has(p, SPIRIT_PHOTOGRAPHY)) {
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24.0),
-                        m -> m != p && m.isAlive())) {
-                    if (e.isInvisible() || e instanceof Enemy) {
-                        e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
-                    }
-                }
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("photography"), 5.0, "spirit_photography");
-            }
-            return;
-        }
-
-        // Preserving: Waxed Rind — crouch-use honeycomb with food in offhand
-        if (p.isSecondaryUseActive() && held.is(Items.HONEYCOMB) && p.getOffhandItem().has(DataComponents.FOOD)
-                && ExileSkills.has(p, WAXED_RIND)) {
-            markPreserved(p.getOffhandItem(), WAXED_RIND_KEY);
-            held.shrink(1);
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("preserving"), 5.0, "waxed_rind");
         }
     }
 
     private static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-
-        // Riding: Gallop — sprinting while mounted gives the mount a brief speed burst
-        if (p.isPassenger() && p.getVehicle() instanceof AbstractHorse horse && p.isSprinting() && ExileSkills.has(p, GALLOP)) {
-            long now = level.getGameTime();
-            if (now >= p.getPersistentData().getLong(GALLOP_COOLDOWN_TICK)) {
-                p.getPersistentData().putLong(GALLOP_COOLDOWN_TICK, now + 160L);
-                horse.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1));
-                Vec3 fwd = p.getLookAngle().multiply(0.45, 0.0, 0.45);
-                horse.push(fwd.x, 0.0, fwd.z);
-                level.playSound(null, horse.blockPosition(), SoundEvents.HORSE_GALLOP, SoundSource.PLAYERS, 0.8f, 1.15f);
-                ExileXp.awardFirst(p, Skill.named("riding"), 5.0, "gallop");
-            }
-        }
+        if (event.getEntity() instanceof ServerPlayer p) MountCare.tick(p);
     }
 }

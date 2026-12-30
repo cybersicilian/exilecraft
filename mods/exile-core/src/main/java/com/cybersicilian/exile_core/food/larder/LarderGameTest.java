@@ -73,4 +73,43 @@ public final class LarderGameTest {
         }
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void onePreserverStocksFourHooks(GameTestHelper h) {
+        long day = FoodStacks.today(h.getLevel());
+        var owner = java.util.UUID.randomUUID();
+        var rack = larder(h);
+        for (int i=0;i<4;i++) rack.rack().hang(salted(),day,owner);
+        h.assertFalse(rack.issueRations(),"No uncured rations");
+        rack.rack().advance(day+3,() -> Spoilage.Storage.CELLAR);
+        var saved = rack.rack().save(h.getLevel().registryAccess());
+        rack.rack().load(saved,h.getLevel().registryAccess());
+        h.assertTrue(rack.issueRations(),"A full cured larder survives a reload");
+        h.assertFalse(rack.issueRations(),"No second draw");
+        for (int i=0;i<4;i++) rack.rack().hang(salted(),day,i==3 ? java.util.UUID.randomUUID() : owner);
+        rack.rack().advance(day+3,() -> Spoilage.Storage.CELLAR);
+        h.assertFalse(rack.issueRations(),"One player cannot give away a neighbour's cut");
+        h.assertTrue(rack.release().size()==4,"Refused draw keeps the whole rack");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void waxStopsOnlyHungAge(GameTestHelper h) {
+        var level = h.getLevel();
+        var cheese = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                net.minecraft.resources.ResourceLocation.parse("expandeddelight:cheese_wheel"));
+        ItemStack wheel = new ItemStack(cheese);
+        h.assertTrue(CuringRack.waxable(wheel),"The pack cheese wheel takes wax");
+        wheel.set(ExileFood.STAMP.get(),new com.cybersicilian.exile_core.food.FoodStamp(10,0,0,4,8,true));
+        com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks.markPreserved(wheel,
+                com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks.WAXED_RIND_KEY);
+        var rack = new CuringRack(4);
+        rack.hang(wheel,12);
+        rack.advance(32,() -> Spoilage.Storage.HOT);
+        rack.load(rack.save(level.registryAccess()),level.registryAccess());
+        var returned = rack.takeDown(level,null);
+        h.assertTrue(returned.get(ExileFood.STAMP.get()).batchDay()==30,"Keeps the two days already spent");
+        h.assertTrue(FoodStacks.stage(returned,45)==Spoilage.Stage.ROTTEN,"Ages again after removal");
+        h.succeed();
+    }
 }

@@ -56,58 +56,58 @@
         {
           "id": "mirror_check",
           "name": "Mirror Check",
-          "text": "look in a mirror or still water to see how well your disguise sits",
+          "text": "check how many nearby foes match your disguise and how many are hunting you",
           "level": 5,
-          "needs": "water or mirror",
-          "how": "Alt + Use · Check the current disguise."
+          "needs": "still water or a mirror",
+          "how": "Alt + Use · With a head worn, count calm matches, total matches and pursuers within 16 blocks. Otherwise check whether your face is covered."
         },
         {
           "id": "walk_the_walk",
           "name": "Walk the Walk",
-          "text": "move at the mob's own gait and its kind does not turn to look",
+          "text": "walk among creatures matching your head without drawing their attacks",
           "level": 10,
-          "needs": "",
-          "how": "Walk, never run, among the head's mobs."
+          "needs": "a mob head worn",
+          "how": "Walk on foot in a matching head. Sprinting, jumping or striking one gives you away."
         },
         {
           "id": "in_character",
           "name": "In Character",
-          "text": "crouch and the head makes its mob's sound",
+          "text": "imitate a mob and see its kind through walls for three seconds",
           "level": 15,
-          "needs": "a mob head worn",
-          "how": "Crouch while wearing a mob's head to make its sound."
+          "needs": "a zombie, skeleton, wither skeleton, creeper, piglin or dragon head worn",
+          "how": "Crouch to call. Matching mobs within 16 blocks light up for you. Wait six seconds before calling again."
         },
         {
           "id": "siren_call",
           "name": "Siren Call",
-          "text": "call the head's mobs to a spot you look at",
+          "text": "lure idle mobs matching your disguise to a spot you choose",
           "level": 25,
           "needs": "a mob head worn",
-          "how": "Look at a spot and call the head's mobs to it."
+          "how": "Alt + Use · Call matching idle mobs within 20 blocks to open ground in view."
         },
         {
           "id": "turncoat",
           "name": "Turncoat",
-          "text": "your first strike from disguise is blamed on the nearest mob, and they turn on each other",
+          "text": "strike a foe dressed as its kind to start a fight with another nearby enemy",
           "level": 40,
           "needs": "a mob head worn",
-          "how": "Strike from disguise; the blow is blamed on the nearest mob and they turn on each other."
+          "how": "In a matching head, land the first melee hit near a second hostile within ten blocks. The two turn on each other."
         },
         {
           "id": "costume_change",
           "name": "Costume Change",
-          "text": "swap heads mid-fight",
+          "text": "switch heads mid-fight to shake off pursuers matching the new head",
           "level": 65,
-          "needs": "two mob heads",
-          "how": "Swap heads mid-fight."
+          "needs": "a mob head worn and a different one in hand",
+          "how": "Use a different head in your hand. Matching pursuers within 16 blocks lose you for three seconds. Wait ten seconds between escapes."
         },
         {
           "id": "identity_crisis",
           "name": "Identity Crisis",
-          "text": "a mob that sees through you stands confused for five seconds",
+          "text": "a matching creature that sees through your disguise freezes for five seconds",
           "level": 90,
           "needs": "a mob head worn",
-          "how": "Works by itself: a mob that sees through your disguise stands confused for five seconds."
+          "how": "The first time a matching mob spots you in that head, it loses five seconds. Use the opening to escape."
         }
       ]
     }

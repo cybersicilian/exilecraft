@@ -43,58 +43,58 @@
         {
           "id": "mask_up",
           "name": "Mask Up",
-          "text": "tie a cloth over your face and what you do on the road is not laid to your name",
+          "text": "tie a cloth mask to keep road witnesses from naming you for a minute",
           "level": 5,
           "needs": "cloth",
-          "how": "Alt + Use · Mask your face on the road."
+          "how": "Alt + Use · Tie a mask for one minute. It conceals you on the road."
         },
         {
           "id": "stand_and_deliver",
           "name": "Stand and Deliver",
-          "text": "step into the road and call, and a lone traveller stops to hear you",
+          "text": "stop a lone traveller for five seconds while you stand in the road",
           "level": 10,
-          "needs": "a lone traveller",
-          "how": "Alt + Use · Halt them for a moment."
+          "needs": "a lone traveller on the road",
+          "how": "Alt + Use · Stop a lone traveller for five seconds."
         },
         {
           "id": "lie_in_wait",
           "name": "Lie in Wait",
-          "text": "crouched by a road, you hear caravans coming from 64 blocks",
+          "text": "crouch beside a town road to hear laden peddlers up to 64 blocks away",
           "level": 15,
           "needs": "",
-          "how": "Crouch beside a road to hear caravans coming from 64 blocks."
+          "how": "Crouch within eight blocks of a town road. Listen for cart chains from the direction of approaching cargo."
         },
         {
           "id": "spook_the_horses",
-          "name": "Spook the Horses",
+          "name": "Scatter the Load",
           "text": "a shot over a caravan scatters its pack animals and their loads",
           "level": 25,
-          "needs": "a bow or gun",
-          "how": "Land a shot within five blocks of a laden peddler and a quarter of the load spills on the road."
+          "needs": "a bow, crossbow or gun",
+          "how": "Shoot just over a caravan mule or hit the ground within five blocks of the peddler. A quarter of each good spills once per trip, up to one stack."
         },
         {
           "id": "toll_collector",
           "name": "Toll Collector",
-          "text": "put up your own toll sign on a road; caravans pay a little rather than risk it",
+          "text": "post a toll sign beside a town road and take a cut of the passing goods for a day",
           "level": 40,
           "needs": "a toll sign",
-          "how": "Crouch-use a sign by a road with a weapon drawn to make it your toll sign for a day; peddlers who pass leave a little of their goods. Use it empty-handed to collect."
+          "how": "Crouch and use a weapon on a roadside sign. While you are in that world and the sign is loaded, passing peddlers leave goods. Use an empty hand to collect."
         },
         {
           "id": "over_the_hedge",
           "name": "Over the Hedge",
-          "text": "a pursuing escort loses your trail once you leave the road",
+          "text": "shake off reports of a hold-up by getting more than 24 blocks off its route",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: a pursuing escort loses your trail once you leave the road."
+          "how": "Within a minute, get more than 24 blocks off the road you robbed before the witnesses report you."
         },
         {
           "id": "legend_of_the_road",
           "name": "Legend of the Road",
-          "text": "your mask gets a name in the rumours; that region's caravans hand over without a fight, but ride with twice the escort",
+          "text": "a masked hold-up breaks an escort’s nerve and doubles patrols on nearby roads for a week",
           "level": 90,
           "needs": "a mask",
-          "how": "Wear your mask; that region's caravans hand over without a fight but ride with twice the escort."
+          "how": "Cover your face to force a handover. For seven days, new caravans within 1,024 blocks travel with twice the escort, at least one."
         }
       ]
     }

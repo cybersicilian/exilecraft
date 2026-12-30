@@ -31,7 +31,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** The verbs and prices of peoples that are neither a body's nor a fight's alone ({@link CharacterVerbs} names the rest). */
@@ -188,8 +187,7 @@ final class PeopleVerbs {
         if (p instanceof ServerPlayer sp) Cue.no(sp, e.getEntityBeingMounted(), Why.TURNED);
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { LIT.remove(e.getEntity().getUUID()); }
+    static void forget(UUID id) { LIT.remove(id); }
 
     /** Where the look ends, ten blocks off at most, or as near it as the body fits. */
     static void blink(ServerPlayer p) {

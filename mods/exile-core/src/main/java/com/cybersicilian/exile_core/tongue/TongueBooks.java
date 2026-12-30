@@ -89,6 +89,15 @@ public final class TongueBooks {
     /** Opens a written book in a tongue as this player reads it; false when it is not one. */
     public static boolean read(ServerPlayer p, ItemStack book) {
         String tongue = tongue(book);
+        if (book.is(Items.BOOK) && !tongue.isEmpty() && tongue.equals(book.getOrDefault(
+                DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString("exile_phrases"))) {
+            var language = Tongues.get(tongue).orElse(null);
+            if (language == null) return false;
+            String phrase = language.word(p.isShiftKeyDown() ? "thanks" : "hello");
+            Words.say(p, Component.literal(phrase));
+            p.displayClientMessage(Component.literal(phrase), true);
+            return true;
+        }
         WrittenBookContent content = book.is(Items.WRITTEN_BOOK) ? book.get(DataComponents.WRITTEN_BOOK_CONTENT) : null;
         if (tongue.isEmpty() || content == null) return false;
         List<Component> lines = new ArrayList<>();

@@ -1,11 +1,15 @@
 package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.work.WorkerSkills;
 import com.cybersicilian.exile.rules.work.goal.Stuck;
+import com.cybersicilian.exile.rules.work.job.WorkRota.SupplyTrip;
+import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -18,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * One role's job, driven by {@code RoleGoal}: look for work about once a second, then tick it until it is done or
  * the unit is ordered, sheltered or given another role. Shared walking and lookup helpers live here.
  */
-public abstract class Work {
+public abstract class Work implements SupplyTrip {
     protected final PathfinderMob mob;
     /** What the town's alarm asks of the unit now (#1922), set by {@code RoleGoal} before each {@link #find}. */
     protected Alarm.Duty duty = Alarm.Duty.USUAL;
@@ -31,6 +35,7 @@ public abstract class Work {
     /** What the unit held before the work put something in its hand, given back when the work ends. */
     private ItemStack before = ItemStack.EMPTY;
     private boolean holding;
+    private boolean recorded, loaded;
     /** The stuck watch on the walk (#2508, after Millénaire's stuck delay and recovery). */
     private final Stuck stuck = new Stuck(com.cybersicilian.exile.rules.work.goal.WorkGoal.STUCK_TICKS);
     /** Set when the walk gave up on {@link #walkingTo}: the target is out of reach. */
@@ -56,6 +61,10 @@ public abstract class Work {
         stuck.reset();
         lost = false;
         mob.getNavigation().stop();
+        if (recorded) {
+            WorkLoad.clear(mob);
+            recorded = loaded = false;
+        }
         if (holding) mob.setItemSlot(EquipmentSlot.MAINHAND, before);
         before = ItemStack.EMPTY;
         holding = false;
@@ -71,6 +80,30 @@ public abstract class Work {
         holding = true;
         mob.setItemSlot(EquipmentSlot.MAINHAND, stack);
     }
+
+    /** Record actual goods separately from the single item displayed, and a borrowed tool at its live durability. */
+    protected final void receipt(List<ItemStack> cargo, boolean borrowed, @javax.annotation.Nullable java.util.UUID town) {
+        recorded = true;
+        loaded = cargo.stream().anyMatch(stack -> !stack.isEmpty());
+        WorkLoad.record(mob, holding ? before : null, cargo, borrowed, town);
+    }
+
+    protected final boolean resident() {
+        return net.neoforged.fml.ModList.get().isLoaded("exile_commons") && CommonsRoles.isTownsperson(mob);
+    }
+
+    /** Only accepted goods earn practice. Empty returns, refunds and dropped loads earn none. */
+    protected final void delivered(ServerLevel level, int count) {
+        if (count > 0 && resident()) CommonsRoles.train(level, mob, "agility", 3 + Math.min(8, count / 4));
+    }
+
+    private double walkSpeed() {
+        if (!loaded || !resident() || !(mob.level() instanceof ServerLevel level)) return 0.9;
+        return 0.9 * WorkerSkills.carryFactor(CommonsRoles.level(level, mob, "agility"));
+    }
+
+    /** The same live task decides both stray recovery and whether stuck movement may skip terrain. */
+    @Override public boolean onSupplyTrip() { return false; }
 
     public abstract Task task();
 
@@ -112,7 +145,12 @@ public abstract class Work {
             stuck.reset();
             return true;
         }
-        switch (stuck.travel(mob.level().getGameTime(), Math.sqrt(mob.distanceToSqr(c)))) {
+        boolean trip = onSupplyTrip();
+        long now = mob.level().getGameTime();
+        double distance = Math.sqrt(mob.distanceToSqr(c));
+        if (trip && FieldTrace.ENABLED && (!to.equals(walkingTo) || mob.tickCount % 100 == 0))
+            FieldTrace.walk(mob, to, loaded, false);
+        switch (trip ? stuck.onFoot(now, distance) : stuck.travel(now, distance)) {
             case GOING -> { }
             case REPATH -> searchAgain();
             case HOP -> {
@@ -120,7 +158,7 @@ public abstract class Work {
                 else if (!hop(to)) lost = true;
             }
             case GIVE_UP -> {
-                if (hops()) lost = true;
+                if (trip || hops()) lost = true;
                 else {      // roles without the watch keep re-pathing, as they always did
                     searchAgain();
                     stuck.reset();
@@ -128,6 +166,7 @@ public abstract class Work {
             }
         }
         if (lost) {
+            if (trip && FieldTrace.ENABLED) FieldTrace.walk(mob, to, loaded, true);
             mob.getNavigation().stop();
             walkingTo = to;
             return false;
@@ -137,7 +176,7 @@ public abstract class Work {
             // A leg that got somewhere is followed by the next at once; one that didn't waits longer each time.
             if (mob.position().distanceToSqr(searchedFrom) > 4) searches = 0;
             searchedFrom = mob.position();
-            mob.getNavigation().moveTo(c.x, c.y, c.z, 0.9);
+            mob.getNavigation().moveTo(c.x, c.y, c.z, walkSpeed());
             repath = searches == 0 ? 1 : Math.min(LONGEST_WAIT, 5 << Math.min(searches, 3));
             searches++;
         }

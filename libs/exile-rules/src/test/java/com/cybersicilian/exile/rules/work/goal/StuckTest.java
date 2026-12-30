@@ -9,6 +9,20 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class StuckTest {
+    @Test void aSupplyWalkRepathsThenRefusesWithoutSkippingTheWalk() {
+        var watch = new Stuck(20);
+        assertEquals(Stuck.Step.GOING, watch.onFoot(0, 73));
+        assertEquals(Stuck.Step.REPATH, watch.onFoot(20, 73));
+        assertEquals(Stuck.Step.GOING, watch.onFoot(39, 73));
+        assertEquals(Stuck.Step.GIVE_UP, watch.onFoot(40, 73));
+        watch.reset();
+        for (int t = 0; t <= 740; t++) assertEquals(Stuck.Step.GOING, watch.onFoot(42 + t, 74 - t / 10.0));
+        watch.reset();
+        assertEquals(Stuck.Step.GOING, watch.travel(900, 8));
+        assertEquals(Stuck.Step.REPATH, watch.travel(920, 8));
+        assertEquals(Stuck.Step.HOP, watch.travel(940, 8));
+    }
+
     @Test
     void progressKeepsTheWalkerGoing() {
         Stuck s = new Stuck(20);

@@ -101,6 +101,15 @@ public final class Hand extends Work {
         return tryGoals(level, g -> true);
     }
 
+    /** Let a natural hauler work their trade without accepting a manual role change or an unrelated leisure goal. */
+    public boolean findDistrict() {
+        current = null;
+        idle = Task.IDLE;
+        var trade = CommonsRoles.profession(mob);
+        return trade.isPresent() && tryGoals((ServerLevel) mob.level(),
+                g -> !g.leisure() && g.trades().contains(trade.get()) && g.districtKind().isPresent());
+    }
+
     /** The best goal for a district kind, ungated: a hired hand works the district they were put on. */
     private static Optional<WorkGoal> goalOf(DistrictKind kind) {
         return WorkGoals.all().stream().filter(g -> g.districtKind().equals(Optional.of(kind)) && !g.leisure())
@@ -121,7 +130,8 @@ public final class Hand extends Work {
         Predicate<WorkGoal> eligible = g -> which.test(g) && g.forTrade(trade) && !stopped(g, trade, off)
                 && g.districtKind().map(DistrictHand.CRAFTS::containsKey).orElse(true);
         long now = level.getGameTime();
-        for (WorkGoal g : GoalPick.order(WorkGoals.all(), eligible, situation(level))) {
+        var choices = GoalPick.order(WorkGoals.all(), eligible, situation(level));
+        for (WorkGoal g : CommonsRoles.plan(level, mob).goals(choices)) {
             if (g.leisure() && idle != Task.IDLE) return false;
             Work w = worker(g);
             active = w;
@@ -253,9 +263,16 @@ public final class Hand extends Work {
     }
 
     @Override
+    public int finished() {
+        return active == null ? 0 : active.finished();
+    }
+
+    @Override
     public void gaveUp() {
         active.gaveUp();
     }
+
+    @Override public boolean onSupplyTrip() { return active != null && active.onSupplyTrip(); }
 
     @Override
     public Task task() {

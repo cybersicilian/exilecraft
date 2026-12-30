@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "media": [
+    {"era":"hearth", "speed":0.87, "shimmer":0.7},
+    {"era":"mill", "travel":1.18},
+    {"era":"foundry", "shimmer":1.28},
+    {"era":"star", "opacity":0.87, "shimmer":1.14},
+    {"kind":"energy", "resource":"neoforge:energy", "tint":"ffbd45", "light":10, "phase":"electric"},
+    {"kind":"fluid", "tag":"c:argon", "phase":"vapour", "opacity":0.73},
+    {"kind":"fluid", "tag":"c:oil", "travel":0.48, "speed":0.56},
+    {"kind":"fluid", "tag":"c:molten_iron", "phase":"molten", "shimmer":1.31},
+    {"device":"valve", "bind":"tank"},
+    {"device":"throttle", "bind":"charge"},
+    {"device":"feed_rate", "bind":"load"}
+  ],
+  "windows": {
+    "sections": {
+      "input": {"title": "Input", "icon": ["..#..", "..#..", "#.#.#", ".###.", "..#.."], "parts": ["input", "meter.batch_supply", "meter.load", "control.feed", "control.feed_rate", "control.lock", "port.item_in"], "help": "Load ingredients, check quantities and set automatic intake.", "require": ["input", "meter.batch_supply", "meter.load", "port.item_in"], "inventory": true},
+      "ore": {"title": "Input", "icon": ["..#..", "..#..", "#.#.#", ".###.", "..#.."], "parts": ["input.0", "meter.load", "control.feed", "meter.batch_supply", "port.item_in"], "help": "Load the material in the first well. Fuel has its own tray.", "require": ["input.0"], "inventory": true},
+      "output": {"title": "Output", "icon": ["..#..", ".###.", "#.#.#", "..#..", "..#.."], "parts": ["output", "meter.outlet", "control.eject", "control.take_size", "control.take", "port.item_out", "port.chute", "meter.output", "meter.history"], "help": "Collect finished stock, inspect a blockage or adjust ejection.", "require": ["output", "meter.outlet", "port.item_out", "port.chute", "meter.output"], "inventory": true},
+      "stock": {"title": "Stock", "icon": ["#####", "#...#", "##.##", "#...#", "#####"], "parts": ["input", "output", "meter.load", "control.lock", "control.feed", "control.eject", "control.take", "port.items", "port.storage", "port.shelf"], "help": "Inspect storage, move available stacks and manage inlet locks.", "inventory": true},
+      "fuel": {"title": "Fuel", "icon": ["..#..", ".##..", ".###.", "#####", ".###."], "parts": ["input.1", "gauge.fuel", "meter.heat", "control.ignition", "port.fuel"], "help": "Insert fuel in the second well and check the remaining burn.", "require": ["input.1", "gauge.fuel", "port.fuel"], "inventory": true},
+      "burn": {"title": "Fuel", "icon": ["..#..", ".##..", ".###.", "#####", ".###."], "parts": ["port.fuel", "gauge.fuel", "meter.heat", "control.ignition", "control.vent"], "help": "Check the fuel connection and combustion controls.", "require": ["port.fuel", "gauge.fuel", "control.ignition"]},
+      "power": {"title": "Power", "icon": ["...##", "..##.", "#####", ".##..", "##..."], "parts": ["meter.charge", "meter.power_reserve", "meter.balance", "control.power", "control.throttle", "port.power_in", "port.power_out", "port.power", "control.halt"], "help": "Compare stored energy and demand. Locate a power connection.", "require": ["meter.charge", "meter.power_reserve", "meter.balance", "control.power", "control.throttle", "port.power_in", "port.power_out", "port.power"]},
+      "gas": {"title": "Gas", "icon": [".###.", ".#.#.", ".#.#.", "#...#", "#####"], "parts": ["meter.tank", "meter.flow", "control.valve", "control.fluid", "port.fluid_in", "port.fluid_out", "port.fluid"], "help": "Read the gas supply and flow at each connection."},
+      "fluids": {"title": "Fluids", "icon": ["..#..", ".###.", ".###.", "#####", ".###."], "parts": ["meter.tank", "meter.flow", "control.valve", "control.fluid", "port.fluid_in", "port.fluid_out", "port.fluid", "port.acid", "port.water"], "help": "Read each vessel and locate its supply or outlet."},
+      "water": {"title": "Water", "icon": ["..#..", ".###.", ".###.", "#####", ".###."], "parts": ["gauge.water", "meter.tank", "meter.flow", "control.valve", "port.water", "port.gutter", "port.fluid_out"], "help": "Check water stores, drainage and collection points."},
+      "drive": {"title": "Drive", "icon": [".#.#.", "#####", "##.##", "#####", ".#.#."], "parts": ["meter.speed", "meter.direction", "control.direction", "control.pace", "control.throttle", "port.shaft", "port.brake", "meter.wear"], "help": "Check rotation, operating speed and drive connections."},
+      "stroke": {"title": "Drive", "icon": ["..#..", ".###.", "####.", ".####", "..##."], "parts": ["control.drive", "meter.cycle", "meter.cycle_stage", "meter.interlocks", "control.pace", "control.direction"], "help": "Turn the mechanism and check the current stroke and interlocks.", "require": ["control.drive", "control.pace", "control.direction"]},
+      "heat": {"title": "Heat", "icon": [".#.#.", "#.#.#", ".#.#.", ".....", "#####"], "parts": ["meter.heat", "gauge.heat", "control.ignition", "control.vent", "port.exhaust", "meter.cycle"], "help": "Check the temperature, firing controls and exhaust.", "require": ["meter.heat", "gauge.heat", "control.ignition", "control.vent", "port.exhaust"]},
+      "process_heat": {"title": "Treatment", "icon": ["####.", "####.", "..#..", "..#..", "..#.."], "parts": ["input", "output", "meter.heat", "gauge.heat", "meter.cycle_stage", "control.press", "meter.wear", "control.drive", "port.patient"], "help": "Inspect the workpiece, treatment conditions and tool.", "inventory": true, "short": "Treat"},
+      "mix": {"title": "Mixture", "icon": [".###.", ".#.#.", ".#.#.", "#...#", "#####"], "parts": ["control.mixture", "control.valve", "control.fluid", "control.power", "meter.flow", "meter.balance", "meter.batch_supply"], "help": "Adjust delivery of the required resources.", "require": ["control.mixture", "control.fluid", "control.valve"], "short": "Mix"},
+      "wash": {"title": "Wash", "icon": ["#####", "..#..", "..###", "....#", "..#.."], "parts": ["port.fluid", "port.acid", "meter.tank", "meter.flow", "control.valve", "control.mixture", "meter.batch_supply"], "help": "Check the feed liquid, acid supply and wash rate."},
+      "auto": {"title": "Automation", "icon": ["###..", "#.#..", "..#..", "..#.#", "..###"], "parts": ["control.feed", "control.eject", "control.redstone", "meter.signal", "control.feed_rate", "control.take_size", "control.limits", "control.lock", "meter.interlocks", "control.halt"], "help": "Choose a redstone mode, set transfer limits and inspect interlocks.", "require": ["control.feed", "control.eject", "control.redstone", "control.feed_rate", "control.take_size", "control.limits", "control.lock"], "short": "Auto"},
+      "craft": {"title": "Batch", "icon": ["####.", "####.", "..#..", "..#..", "..#.."], "parts": ["control.plan", "control.form", "control.signature", "control.signature_second", "meter.batch_supply", "meter.cycle_stage", "meter.wear", "port.station"], "help": "Inspect the chosen batch, required work and fitted tools."},
+      "routing": {"title": "Network", "icon": [".###.", ".#.#.", "#####", "#.#.#", "#####"], "parts": ["meter.port_finder", "port.station", "port.storage", "port.chime", "port.dial", "meter.interlocks"], "help": "Find the operating points and see which connections are ready.", "require": ["meter.port_finder", "port.station", "port.storage", "port.chime", "port.dial"], "short": "Links"},
+      "beam": {"title": "Beam", "icon": ["#...#", "##..#", "#####", "#..##", "#...#"], "parts": ["port.beam", "port.laser", "port.tritium", "meter.charge", "meter.power_reserve", "meter.balance", "control.power"], "help": "Locate beams and inspect delivery and demand.", "require": ["port.beam", "port.laser", "port.tritium"]},
+      "reactor": {"title": "Reactor", "icon": ["#####", "#....", "#####", "....#", "#####"], "parts": ["gauge.heat", "meter.heat", "gauge.life", "meter.pressure", "meter.balance", "meter.interlocks", "control.ignition", "control.vent", "port.tritium"], "help": "Inspect reactor conditions and safety interlocks.", "require": ["gauge.heat", "meter.heat", "gauge.life", "meter.pressure", "control.ignition", "control.vent", "port.tritium"], "short": "Core"},
+      "site": {"title": "Station", "icon": [".###.", "#...#", "#.#.#", "#...#", ".###."], "parts": ["gauge", "meter.cycle_stage", "meter.interlocks", "port.station", "control.plan", "control.form", "meter.fault_log"], "help": "Inspect station readings, controls and recent faults."},
+      "textile": {"title": "Cloth", "icon": ["#...#", ".###.", ".#.#.", ".###.", "#...#"], "parts": ["control.cloth", "control.plan", "control.press", "meter.wear", "meter.cycle_stage", "meter.speed", "port.shaft"], "help": "Set the fabric and inspect loom speed, drive and tooling."},
+      "yard": {"title": "Yard", "icon": ["#####", "#...#", "##.##", "#...#", "#####"], "parts": ["control.yard", "control.cellar", "control.take", "control.plan", "meter.outlet", "meter.history", "port.storage"], "help": "Check delivery settings and recent throughput.", "require": ["control.yard", "control.cellar", "control.take", "port.storage"]},
+      "patrol": {"title": "Guard", "icon": ["#####", "#.#.#", "#...#", ".###.", "..#.."], "parts": ["gauge", "meter.interlocks", "control.redstone", "meter.signal", "meter.fault_log"], "help": "Inspect readiness, signals and any fault that prevents operation."},
+      "tools": {"title": "Tools", "icon": ["####.", "####.", "..#..", "..#..", "..#.."], "parts": ["meter.wear", "gauge.wear", "control.press", "control.form", "control.plan", "meter.cycle_stage", "meter.interlocks", "port.laser"], "help": "Inspect tool condition and the active operation.", "require": ["meter.wear", "gauge.wear", "control.press", "control.form", "control.plan", "port.laser"]},
+      "creosote": {"title": "Creosote", "icon": ["..#..", ".###.", ".###.", "#####", ".###."], "parts": ["gauge.1", "meter.tank", "meter.flow", "port.fluid_out"], "help": "Inspect the coke oven’s creosote tank.", "short": "Tank"},
+      "traction": {"title": "Motor", "icon": [".#.#.", "#####", "##.##", "#####", ".#.#."], "parts": ["gauge.fuel", "gauge.progress", "gauge.fill", "meter.speed", "meter.direction", "control.direction"], "help": "Check available drive and speed.", "short": "Drive"},
+      "crops": {"title": "Climate", "icon": ["....#", ".####", "#.#.#", ".###.", "#...."], "parts": ["meter.heat", "gauge.heat", "gauge.water", "control.vent", "port.gutter", "port.water", "meter.interlocks"], "help": "Check growing conditions, ventilation and water supply.", "short": "Air"}
+    },
+    "left": 118, "right": 128, "split": 120, "drive": 128,
+    "tabs": ["work","process","meters","checks","tune","ports","jobs","setup"],
+    "upper": ["gauge.0","control.feed","control.lock","control.plan","control.vent","control.pace","control.ignition"],
+    "lower": ["control.redstone","control.direction","control.eject","control.press","control.take","gauge.1"],
+    "auxiliary": ["control.eject","control.feed_rate","control.take_size"],
+    "end": ["gauge.1","meter.interlocks","meter.outlet"],
+    "plate": {"columns":0,"rows":3}, "screen": {"columns":0,"rows":3}
+  },
+  "housing": {
+    "all": {"depth": 1, "projection": 1.36, "lip": 12, "corner": 12},
+    "hearth": {"depth": 1.42, "corner": 8, "lip": 14, "roundness": 0.52},
+    "mill": {"depth": 1.25, "corner": 16, "roundness": 0.94},
+    "foundry": {"depth": 1.55, "projection": 1.50, "lip": 15, "corner": 10, "roundness": 0.72},
+    "star": {"depth": 1.16, "projection": 1.42, "lip": 13, "corner": 18, "roundness": 1, "hinges": false}
+  },
+  "workmanship": {
+    "hearth": {"material": "timber", "sheet": "exile_core:textures/instruments/hearth.png", "time": 1.14, "friction": 1.1, "scale": 0.97, "devices": {"run_hold": {"time": 1.26, "friction": 1.23, "travel": 0.94}, "knife_switch": {"material": "iron"}, "pressure": {"time": 1.21}, "crank": {"friction": 1.18}, "winder": {"material": "iron"}, "history": {"time": 1.28}}},
+    "mill": {"material": "brass", "sheet": "exile_core:textures/instruments/fittings.png", "time": 1, "friction": 0.94, "scale": 1, "devices": {"run_hold": {"friction": 1.05}, "history": {"time": 1.12}, "reverser": {"material": "iron"}, "pressure": {"time": 0.94}, "selector": {"time": 0.86}, "toggle": {"material": "ceramic"}}},
+    "foundry": {"material": "iron", "sheet": "exile_core:textures/instruments/foundry.png", "time": 1.15, "friction": 1.16, "scale": 0.97, "devices": {"knife_switch": {"time": 1.26, "friction": 1.35}, "stop": {"time": 0.81}, "throttle": {"time": 1.24}, "heat": {"time": 0.92}, "valve": {"material": "brass", "friction": 1.23}, "crank": {"friction": 1.32}}},
+    "star": {"material": "ceramic", "sheet": "exile_core:textures/instruments/star.png", "time": 0.79, "friction": 0.77, "scale": 0.96, "devices": {"pressure": {"time": 0.78}, "charge": {"time": 0.68}, "pull_cord": {"material": "brass"}, "fine_tune": {"time": 0.75}, "start": {"travel": 0.93}, "reset": {"friction": 1.26}, "history": {"time": 0.88}}}
+  },
+  "studies": [
+    {"devices": ["balance", "charge", "power_reserve"], "read": ["engineering 38", "observation 69"], "detail": "loss"},
+    {"devices": ["throttle", "fine_tune"], "read": ["engineering 24", "observation 65"], "detail": "ceiling"},
+    {"devices": ["balance", "charge"], "read": ["engineering 32", "observation 70"], "detail": "drain"},
+    {"devices": ["tank", "flow", "valve", "mixture"], "read": ["engineering 25", "observation 55"], "detail": "flow"},
+    {"devices": ["power_reserve", "charge", "balance", "start"], "read": ["engineering 12", "observation 30"], "detail": "reserve"},
+    {"devices": ["throttle", "valve", "mixture", "work"], "read": ["engineering 8", "observation 20"], "detail": "shortfall"},
+    {"devices": ["limits", "feed_rate", "slide_gate", "toggle"], "read": ["logistics 15", "observation 50"], "detail": "limits"},
+    {"devices": ["heat", "cycle_stage"], "read": ["smithing 23", "observation 60"], "detail": "treatment"},
+    {"devices": ["heat", "cycle_stage"], "read": ["smithing 36", "observation 80"], "detail": "quality"},
+    {"devices": ["heat"], "read": ["farming 15", "observation 45"], "detail": "operating_range", "eras": ["hearth", "mill"]},
+    {"devices": ["heat"], "read": ["smithing 12", "observation 35"], "detail": "operating_range"},
+    {"devices": ["cycle_stage", "tank", "flow", "heat"], "read": ["alchemy 26", "observation 55"], "detail": "stability"},
+    {"devices": ["batch_supply", "outlet"], "read": ["mining 23", "observation 60"], "detail": "products"},
+    {"devices": ["load"], "read": ["mining 10", "observation 30"], "detail": "composition"},
+    {"devices": ["cycle", "work"], "read": ["logistics 44", "observation 80"], "detail": "runtime"},
+    {"devices": ["batch_supply"], "read": ["logistics 10", "observation 25"], "detail": "batches"},
+    {"devices": ["interlocks", "fault_log", "port_finder", "signal", "outlet", "rocker", "key_switch", "toggle", "slide_gate"], "read": ["logistics 15", "observation 35"], "detail": "bottleneck"},
+    {"devices": ["load", "work", "limits", "thumbwheels", "feed_rate", "jog"], "read": ["logistics 17", "observation 42"], "detail": "supply"},
+    {"devices": ["history", "output", "direction", "speed", "mode_bank"], "read": ["logistics 12", "observation 35"], "detail": "throughput"},
+    {"devices": ["wear"], "read": ["smithing 9", "observation 25"], "detail": "service"},
+    {"devices": ["cycle", "cycle_stage", "crank", "winder", "plunger", "run_hold", "work"], "read": ["engineering 18", "observation 48"], "detail": "cycle"}
+  ],
+  "world": {
+    "detail": 5.5, "mechanisms": 10, "zoom": 0.44,
+    "hearth":  {"relief": 1.06, "polish": 0.19, "glass": 0.47, "glow": 0.52, "light": "ffc163"},
+    "mill":    {"relief": 1.15, "polish": 0.95, "glass": 0.94, "glow": 0.39, "light": "ffe4aa"},
+    "foundry": {"relief": 1.27, "polish": 0.46, "glass": 0.74, "glow": 0.75, "light": "ff872e", "heat": 0.82},
+    "star":    {"relief": 0.93, "polish": 0.74, "glass": 0.69, "glow": 0.63, "light": "87f4fa", "projection": 0.93}
+  },
+  "instruments": [
+    {"shape": "pressure", "bind": "pressure", "page": "meters", "threshold": 85, "segments": 24, "ms": 520, "event": "warning", "material": "brass"},
+    {"shape": "heat", "bind": "heat", "page": "meters", "accent": "ff421c", "ms": 640, "ease": "smooth", "event": "warning"},
+    {"shape": "tank", "bind": "tank", "page": "meters", "accent": "27dbc9", "ms": 460, "material": "brass", "event": "seat"},
+    {"shape": "flow", "bind": "flow", "page": "meters", "accent": "1cc9c4", "ms": 270, "speed": 1.4, "material": "brass", "decimals": 3},
+    {"shape": "speed", "bind": "speed", "page": "meters", "ms": 350, "segments": 20, "material": "brass"},
+    {"shape": "load", "bind": "load", "page": "meters", "ms": 470, "segments": 20, "material": "timber", "event": "seat"},
+    {"shape": "balance", "bind": "balance", "page": "meters", "ms": 360, "segments": 16, "decimals": 3},
+    {"shape": "charge", "bind": "charge", "page": "meters", "accent": "ffb021", "ms": 315, "material": "ceramic", "segments": 12},
+    {"shape": "output", "bind": "output", "page": "meters", "ms": 430, "ease": "smooth", "event": "cycle", "material": "brass"},
+    {"shape": "cycle", "bind": "cycle", "page": "meters", "ms": 185, "ease": "smooth", "event": "release", "material": "brass"},
+    {"shape": "signal", "bind": "signal", "page": "meters", "accent": "ff3413", "segments": 15, "ms": 155, "ease": "detent", "material": "ceramic"},
+    {"shape": "history", "bind": "record", "page": "meters", "ms": 470, "material": "timber", "event": "cycle"},
+    {"shape": "batch_supply", "bind": "supplies", "page": "checks", "event": "seat"},
+    {"shape": "outlet", "bind": "outlet", "page": "checks", "event": "warning"},
+    {"shape": "port_finder", "bind": "ports", "page": "checks", "material": "brass"},
+    {"shape": "cycle_stage", "bind": "stage", "page": "checks", "event": "start"},
+    {"shape": "power_reserve", "bind": "charge", "page": "checks", "event": "warning"},
+    {"shape": "interlocks", "bind": "gates", "page": "checks", "material": "ceramic"},
+    {"shape": "direction", "bind": "direction", "page": "checks", "event": "snap"},
+    {"shape": "wear", "bind": "wear", "page": "checks", "event": "seat", "segments": 8, "ms": 540},
+    {"shape": "fault_log", "bind": "log", "page": "checks", "ms": 520, "material": "timber", "event": "release"}
+  ],
+  "controls": [
+    {"id": "run", "shape": "run_hold", "bind": "setting.run", "ms": 240, "resistance": 0.63, "return_ms": 165},
+    {"id": "direction", "shape": "reverser", "bind": "setting.direction", "ms": 315, "material": "brass"},
+    {"id": "redstone", "shape": "selector", "bind": "setting.redstone", "material": "brass", "detents": [0, 0.5, 1], "ms": 185, "ease": "detent"},
+    {"id": "feed", "shape": "toggle", "bind": "setting.feed", "title": "exile_core.machine.switch.feed", "material": "ceramic", "ms": 150, "return_ms": 120},
+    {"id": "eject", "shape": "slide_gate", "bind": "setting.eject", "title": "exile_core.machine.switch.eject", "material": "timber", "ms": 310},
+    {"id": "drive", "shape": "crank", "bind": "action.stroke", "material": "brass", "ms": 240, "return_ms": 245},
+    {"id": "lock", "shape": "key_switch", "bind": "lock.in.0", "material": "brass", "ms": 245},
+    {"id": "ignition", "shape": "key_switch", "bind": "setting.ignition", "title": "exile_core.machine.switch.ignition", "material": "brass"},
+    {"id": "vent", "shape": "rocker", "bind": "setting.vent", "title": "exile_core.machine.switch.vent", "material": "ceramic"},
+    {"id": "pace", "shape": "rocker", "bind": "setting.pace", "title": "exile_core.machine.switch.pace", "material": "ceramic"},
+    {"id": "press", "shape": "rocker", "bind": "setting.press", "title": "exile_core.machine.switch.press", "material": "ceramic"},
+    {"id": "cloth", "shape": "mode_bank", "bind": "setting.cloth", "title": "exile_core.machine.switch.cloth", "material": "ceramic"},
+    {"id": "yard", "shape": "mode_bank", "bind": "setting.yard", "title": "exile_core.machine.switch.yard", "material": "ceramic"},
+    {"id": "plan", "shape": "jog", "bind": "setting.plan", "title": "exile_core.machine.switch.plan", "material": "brass"},
+    {"id": "form", "shape": "jog", "bind": "setting.form", "title": "exile_core.machine.switch.form", "material": "brass"},
+    {"id": "cellar", "shape": "mode_bank", "bind": "setting.cellar", "title": "exile_core.machine.switch.cellar", "material": "ceramic"},
+    {"id": "take", "shape": "toggle", "bind": "setting.take", "title": "exile_core.machine.switch.take", "material": "ceramic"},
+    {"id": "signature", "shape": "jog", "bind": "setting.signature", "title": "exile_core.machine.switch.signature", "material": "brass"},
+    {"id": "signature_second", "shape": "jog", "bind": "setting.signature_second", "title": "exile_core.machine.switch.signature_second", "material": "brass"},
+    {"id": "feed_rate", "shape": "feed_rate", "bind": "adjust.feed_rate", "material": "brass", "ms": 175, "step": 1, "coarse": 8},
+    {"id": "take_size", "shape": "thumbwheels", "bind": "adjust.take_size", "ms": 175, "ease": "smooth", "material": "brass"},
+    {"id": "limits", "shape": "limits", "bind": ["adjust.low", "adjust.high"], "ms": 230, "material": "brass"},
+    {"id": "valve", "shape": "valve", "bind": "adjust.valve", "material": "iron", "ms": 310, "step": 1, "coarse": 100},
+    {"id": "throttle", "shape": "throttle", "bind": "adjust.throttle", "material": "iron", "resistance": 0.76, "ease": "detent", "ms": 350, "step": 1, "coarse": 1024},
+    {"id": "power", "shape": "fine_tune", "bind": "adjust.power", "title": "exile_core.machine.switch.power", "material": "brass", "step": 1, "coarse": 10, "ms": 170},
+    {"id": "fluid", "shape": "fine_tune", "bind": "adjust.fluid", "title": "exile_core.machine.switch.fluid", "material": "brass", "step": 1, "coarse": 10, "ms": 170},
+    {"id": "mixture", "shape": "mixture", "bind": ["adjust.high", "adjust.fluid", "adjust.power"], "material": "ceramic", "ms": 190},
+    {"id": "restore", "shape": "reset", "bind": "action.reset", "guard_ms": 4500, "material": "iron", "return_ms": 155, "event": "snap", "ms": 230}
+  ],
+  "materials": {
+    "timber": {
+      "weight": 1.15,
+      "resistance": 0.57,
+      "damping": 0.67,
+      "sounds": {
+        "press": {"sound": "minecraft:block.wooden_trapdoor.open", "volume": 0.15, "pitch": 0.73, "rest_ms": 100},
+        "snap": {"sound": "minecraft:block.wooden_trapdoor.close", "volume": 0.41, "pitch": 0.86, "rest_ms": 85},
+        "click": {"sound": "minecraft:block.wooden_button.click_on", "volume": 0.32, "pitch": 0.87, "rest_ms": 45},
+        "release": {"sound": "minecraft:block.wooden_button.click_off", "volume": 0.19, "pitch": 0.91, "rest_ms": 100},
+        "start": {"sound": "minecraft:block.barrel.open", "volume": 0.16, "pitch": 1.2, "rest_ms": 400},
+        "cycle": {"sound": "minecraft:block.bamboo_wood.hit", "volume": 0.24, "pitch": 0.78, "rest_ms": 560},
+        "seat": {"sound": "minecraft:block.wood.place", "volume": 0.22, "pitch": 1.15, "rest_ms": 115},
+        "warning": {"sound": "minecraft:block.note_block.didgeridoo", "volume": 0.25, "pitch": 0.64, "rest_ms": 1500}
+      }
+    },
+    "brass": {
+      "weight": 0.82,
+      "resistance": 0.43,
+      "damping": 0.63,
+      "sounds": {
+        "press": {"sound": "minecraft:block.lever.click", "volume": 0.14, "pitch": 0.97, "rest_ms": 90},
+        "snap": {"sound": "minecraft:block.copper_trapdoor.close", "volume": 0.28, "pitch": 1.33, "rest_ms": 90},
+        "click": {"sound": "minecraft:block.stone_button.click_on", "volume": 0.32, "pitch": 1.31, "rest_ms": 42},
+        "release": {"sound": "minecraft:block.stone_button.click_off", "volume": 0.17, "pitch": 1.24, "rest_ms": 80},
+        "start": {"sound": "minecraft:block.chain.place", "volume": 0.15, "pitch": 1.25, "rest_ms": 450},
+        "cycle": {"sound": "minecraft:block.chain.hit", "volume": 0.19, "pitch": 1.35, "rest_ms": 490},
+        "seat": {"sound": "minecraft:block.copper.place", "volume": 0.28, "pitch": 1.27, "rest_ms": 100},
+        "warning": {"sound": "minecraft:block.note_block.bell", "volume": 0.22, "pitch": 0.68, "rest_ms": 1300}
+      }
+    },
+    "iron": {
+      "weight": 1.37,
+      "resistance": 0.68,
+      "damping": 0.81,
+      "sounds": {
+        "press": {"sound": "minecraft:block.iron_trapdoor.open", "volume": 0.2, "pitch": 0.69, "rest_ms": 120},
+        "snap": {"sound": "minecraft:block.iron_trapdoor.close", "volume": 0.46, "pitch": 0.72, "rest_ms": 126},
+        "click": {"sound": "minecraft:block.lever.click", "volume": 0.37, "pitch": 0.85, "rest_ms": 63},
+        "release": {"sound": "minecraft:block.stone_button.click_off", "volume": 0.24, "pitch": 0.65, "rest_ms": 85},
+        "start": {"sound": "minecraft:block.piston.extend", "volume": 0.18, "pitch": 0.56, "rest_ms": 550},
+        "cycle": {"sound": "minecraft:block.anvil.hit", "volume": 0.13, "pitch": 0.52, "rest_ms": 760},
+        "seat": {"sound": "minecraft:block.metal.place", "volume": 0.24, "pitch": 0.78, "rest_ms": 115},
+        "warning": {"sound": "minecraft:block.note_block.iron_xylophone", "volume": 0.31, "pitch": 0.57, "rest_ms": 1250}
+      }
+    },
+    "ceramic": {
+      "weight": 0.76,
+      "resistance": 0.34,
+      "damping": 0.9,
+      "sounds": {
+        "press": {"sound": "minecraft:block.amethyst_block.hit", "volume": 0.1, "pitch": 1.34, "rest_ms": 62},
+        "snap": {"sound": "minecraft:block.copper_bulb.turn_on", "volume": 0.29, "pitch": 1.44, "rest_ms": 90},
+        "click": {"sound": "minecraft:block.stone_button.click_on", "volume": 0.2, "pitch": 1.62, "rest_ms": 42},
+        "release": {"sound": "minecraft:block.copper_bulb.turn_off", "volume": 0.13, "pitch": 1.63, "rest_ms": 84},
+        "start": {"sound": "minecraft:block.beacon.activate", "volume": 0.11, "pitch": 1.6, "rest_ms": 850},
+        "cycle": {"sound": "minecraft:block.amethyst_block.chime", "volume": 0.12, "pitch": 0.8, "rest_ms": 1050},
+        "seat": {"sound": "minecraft:block.amethyst_block.place", "volume": 0.15, "pitch": 1.27, "rest_ms": 128},
+        "warning": {"sound": "minecraft:block.respawn_anchor.deplete", "volume": 0.14, "pitch": 1.79, "rest_ms": 1530}
+      }
+    }
+  },
+  "layouts": {
+    "standard": [
+      {"kind": "lamp", "bind": "state", "box": [177, 1, 26, 24]},
+      {"kind": "lever", "bind": "setting.run", "box": [15, 29, 83, 74], "ms": 210, "reach": 47, "ease": "detent", "detents": [0, 1]},
+      {"kind": "selector", "bind": "setting.redstone", "box": [15, 105, 83, 35], "ms": 158, "start": -48, "reach": 96, "detents": [0, 0.5, 1], "material": "brass"},
+      {"kind": "chart", "bind": "record", "box": [327, 30, 186, 68], "ms": 485, "ease": "smooth"},
+      {"kind": "toggle", "bind": "setting.feed", "box": [330, 102, 51, 37], "ms": 132, "reach": 13, "ease": "detent", "detents": [0, 1]},
+      {"kind": "toggle", "bind": "setting.eject", "box": [385, 102, 54, 37], "ms": 132, "reach": 13, "ease": "detent", "detents": [0, 1]},
+      {"kind": "button", "bind": "action.locate", "box": [445, 102, 68, 37], "ms": 116, "reach": 2.1, "ease": "spring"},
+      {"kind": "engine", "bind": "drive", "box": [104, 28, 218, 114]},
+      {"kind": "needle", "bind": "gauge.0", "box": [106, 29, 106, 110], "ms": 510, "reach": 232, "start": 154, "ease": "spring", "material": "brass"},
+      {"kind": "needle", "bind": "gauge.1", "box": [213, 29, 106, 110], "ms": 540, "reach": 232, "start": 154, "ease": "spring", "material": "brass"},
+      {"kind": "crank", "bind": "action.stroke", "box": [248, 29, 72, 111], "ms": 260, "reach": 360, "ease": "smooth"},
+      {"kind": "buffer", "bind": "flow.in", "box": [13, 147, 96, 42]},
+      {"kind": "buffer", "bind": "flow.out", "box": [419, 147, 96, 42]},
+      {"kind": "track", "bind": "progress", "box": [109, 146, 310, 39], "ms": 440, "ease": "linear"},
+      {"kind": "recipe", "bind": "recipe", "box": [112, 185, 304, 16]},
+      {"kind": "sockets", "bind": "upgrades", "box": [12, 207, 89, 109], "ms": 190},
+      {"kind": "inventory", "bind": "inventory", "box": [110, 208, 293, 107], "ms": 160},
+      {"kind": "model", "bind": "ports", "box": [411, 206, 104, 111]}
+    ],
+    "pulley": {
+      "base": "standard",
+      "replace": {
+        "setting.redstone": {"bind": "setting.direction", "detents": [0, 1], "start": -31, "reach": 62}
+      }
+    }
+  }
+}

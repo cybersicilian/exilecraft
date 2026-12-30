@@ -56,6 +56,21 @@ public final class PitPlan {
         return List.copyOf(out);
     }
 
+    /**
+     * Start a hand-dug quarry in a narrow working face and widen it as demand continues.
+     * These are the same cuts as a pit with no fitted ramps. The first band crosses the short axis
+     * from rim to rim, leaving a walkable step at each end of every deeper bench.
+     */
+    public static List<Step> faces(int x0, int z0, int x1, int z1, int depth) {
+        boolean acrossX = Math.abs(x1 - x0) <= Math.abs(z1 - z0);
+        return plan(x0, z0, x1, z1, depth).stream()
+                .filter(s -> !s.ramp() && ring(Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1),
+                        Math.max(z0, z1), s.x(), s.z()) > s.layer())
+                .sorted(java.util.Comparator.comparingLong(s -> Math.abs(acrossX
+                        ? 2L * s.z() - z0 - z1 : 2L * s.x() - x0 - x1) / 4))
+                .toList();
+    }
+
     /** For each ring 0 .. depth - 1, its ramp stretch, set in place of that ring's floor blocks (layer {@code r}). */
     static List<List<Step>> ramps(int ax, int az, int bx, int bz, int depth) {
         List<List<Step>> out = new ArrayList<>();

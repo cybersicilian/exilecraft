@@ -24,6 +24,7 @@ import argparse, io
 import base64
 import csv
 import datetime as dt
+from fnmatch import fnmatchcase
 import html
 import json
 import re
@@ -38,13 +39,17 @@ import models as M  # noqa: E402
 import elements as E  # noqa: E402
 import makeup as MK  # noqa: E402
 import jardata as JD  # noqa: E402
+import recipe_inputs as RI  # noqa: E402
+import recipe_materials as RM  # noqa: E402
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
+import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
+# world imports progression's build.py by name. Keep it ahead of the encyclopedia's build.py.
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'progression'))
 import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
 from acts import acts as declared_acts  # noqa: E402  (the Acts table: names and Ages)
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
-import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -290,6 +295,9 @@ class Wiki:
         self.by_id: dict[str, str] = {}        # game id -> key
         self.by_norm: dict[str, str] = {}      # normalized title -> key
         self.recipes: list[dict] = []
+        self.intermediates: list[dict] = []  # active recipes without a dedicated result article
+        self.tool_parts: dict[str, list[str]] = {}
+        self.jar_tag_data: list[tuple[str, dict]] = []
         self.tags: dict[str, set[str]] = defaultdict(set)   # "item:c:ingots/steel" -> ids
         self.tex: dict[str, Path | bytes] = {}            # texture id -> file
         self.lang: dict[str, str] = {}
@@ -305,7 +313,6 @@ class Wiki:
         self.jar_ns: set[str] = set()                     # namespaces with assets or data in a mod jar
         self.elements: list[dict] = []                    # chemical elements (ChemLib's data/chemlib/elements.json)
         self.jar_recipes: list[tuple[str, dict, str]] = []  # mod jars' recipes, under the repository's (read_recipes)
-        self.jar_tags: dict[str, set] = defaultdict(set)    # mod jars' item and block tags, likewise
         self.jar_loot: dict[tuple[str, str], dict] = {}     # mod jars' loot tables by (namespace, path)
         self.jar_mods: dict[str, str] = {}                  # mod id -> display name, from the jars' mods.toml
         self.jar_file_mods: dict[str, list[str]] = {}       # jar file name -> the mod ids it declares (first is its own)
@@ -433,6 +440,14 @@ def read_assets(roots):
         W.tex[f"{f.parent.name}:face/{f.stem}"] = f
 
 
+def game_item_art(ns: str, path: str) -> bool:
+    """Selected items use the archive only when their game art is missing."""
+    if not path.startswith("item/"):
+        return False
+    item = ns + ":" + path[5:]
+    return any(fnmatchcase(item, pattern) for pattern in CONF.get("game_item_art", {}).get("ids", ()))
+
+
 def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> None:
     """Assets from a mod or client jar: lang, item/block models, blockstates and textures, and the jars it
     bundles (META-INF/jarjar). Read after the repository's own assets, so the pack's art (which replaces
@@ -471,6 +486,11 @@ def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> No
             except (ValueError, AttributeError):
                 pass
             continue
+        if "/tinkering/tool_definitions/" in n and n.endswith(".json"):
+            parts = n.split("/")
+            if parts[0] == "data":
+                W.tool_parts[f"{parts[1]}:{parts[-1][:-5]}"] = RM.tool_parts(json.loads(z.read(n)))
+            continue
         rc = re.match(r"data/([a-z0-9_.-]+)/recipes?/(.+)\.json$", n)
         if rc:
             try:
@@ -480,23 +500,15 @@ def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> No
             if isinstance(j, dict):
                 W.jar_recipes.append((f"{rc.group(1)}:{rc.group(2)}", j, rc.group(1)))
             continue
-        t = re.match(r"data/([a-z0-9_.-]+)/tags/(items?|blocks?)/(.+)\.json$", n)
+        t = re.match(r"data/([a-z0-9_.-]+)/tags/(items?|blocks?|fluids?|worldgen/biome|functions?)/(.+)\.json$", n)
         if t:
             try:
-                vals = json.loads(z.read(n)).get("values", [])
+                data = json.loads(z.read(n))
             except ValueError:
-                vals = []
-            ids = (v if isinstance(v, str) else v.get("id") if isinstance(v, dict) and v.get("required") is not False else None for v in vals)
-            W.jar_tags[f"{t.group(2).rstrip('s')}:{t.group(1)}:{t.group(3)}"].update(i for i in ids if isinstance(i, str))
-            continue
-        t = re.match(r"data/([a-z0-9_.-]+)/tags/fluids?/(.+)\.json$", n)
-        if t:  # fluid tags (c:crude_oil) live in the mods that add the fluids
-            try:
-                vals = json.loads(z.read(n)).get("values", [])
-            except ValueError:
-                vals = []
-            ids = (v.get("id") if isinstance(v, dict) else v for v in vals)
-            W.tags[f"fluid:{t.group(1)}:{t.group(2)}"].update(i for i in ids if isinstance(i, str))
+                continue
+            if isinstance(data, dict):
+                # Resolve optional members only after every provider's models have loaded.
+                W.jar_tag_data.append((f"{t[2].rstrip('s')}:{t[1]}:{t[3]}", data))
             continue
         g = re.match(r"assets/([a-z0-9_.-]+)/(?:geo|geckolib/models)/(.+?)(?:\.geo)?\.json$", n)
         if g:
@@ -510,12 +522,13 @@ def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> No
         if not m:
             continue
         ns, kind, rel, ext = m.groups()
+        replace = override and not game_item_art(ns, rel)
         try:
             if kind == "textures" and ext == "png" and not re.match(r"(gui|font|painting|environment|misc|colormap|map|particle|trims|models/armor)/", rel):
-                if override or f"{ns}:{rel}" not in W.tex:
+                if replace or f"{ns}:{rel}" not in W.tex:
                     W.tex[f"{ns}:{rel}"] = z.read(n)
             elif kind == "models" and ext == "json" and re.match(r"(item|block)/", rel):
-                if override or f"{ns}:{rel}" not in W.models:
+                if replace or f"{ns}:{rel}" not in W.models:
                     W.models[f"{ns}:{rel}"] = json.loads(z.read(n))
             elif kind == "blockstates" and ext == "json":
                 W.blockstates.add(f"{ns}:{rel}")
@@ -549,8 +562,7 @@ def read_vanilla(path: str | None):
 
 
 def read_art_packs() -> int:
-    """The art pipeline's finished art (wiki.json -> art_packs: zips in resource-pack layout). It replaces
-    placeholder models and textures, the repository's own included, as the art PR will in game."""
+    """Apply archive fallbacks, then the game's always-on inventory packs in priority order."""
     n = 0
     for rel in CONF.get("art_packs", []):
         f = (HERE / rel).resolve()
@@ -559,6 +571,18 @@ def read_art_packs() -> int:
             n += 1
         else:
             WARN.append(f"art pack {rel} missing")
+    for rel in CONF.get("game_item_art", {}).get("packs", []):
+        assets = (HERE / rel / "assets").resolve()
+        if not assets.is_dir():
+            WARN.append(f"item pack {rel} missing")
+            continue
+        for kind, ext, dest in (("models", "json", W.models), ("textures", "png", W.tex)):
+            for f in assets.glob(f"*/{kind}/item/**/*.{ext}"):
+                ns, _, *parts = f.relative_to(assets).with_suffix("").parts
+                key = "/".join(parts)
+                if game_item_art(ns, key):
+                    dest[f"{ns}:{key}"] = (jload(f) or {}) if kind == "models" else f
+        n += 1
     return n
 
 
@@ -762,6 +786,21 @@ def sprite_for(rid: str):
             bee = "complicated_bees:item/bee"
             crown = im + "_crown"
             return {"l": [bee, crown]} if crown in W.tex else {"i": bee}
+        if m.get("loader") == "tconstruct:material" and tx.get("texture"):
+            tex = resolve_ref(tx, tx["texture"])
+            for suffix in ("_tconstruct_wood", "_tconstruct_iron", "_tconstruct_bone", ""):
+                if tex and tex + suffix in W.tex:
+                    return {"i": tex + suffix}
+        if m.get("parent") == "chemlib:item/builtin_entity" and ns == "chemlib":
+            element, _, shape = pth.rpartition("_")
+            form = "chemlib:item/" + shape
+            if shape in ("ingot", "nugget") and form in W.tex:
+                color = next((e.get("color") for e in W.elements if e.get("name") == element), None)
+                if isinstance(color, str) and re.fullmatch("[0-9a-fA-F]{6}", color):
+                    # ChemicalItem.getColor uses clampMinColorValue(rgb, 68), a bitwise OR per channel.
+                    return {"i": form, "tint": int(color, 16) | 0x444444}
+            if form in W.tex and im not in W.tex:
+                return {"i": form}
         if m.get("loader") == "tconstruct:tool" and m.get("parts"):
             parts = sorted(m["parts"], key=lambda p: p.get("index", 0))
             ls = [resolve_ref(tx, tx[p["name"]]) for p in sorted(m["parts"], key=lambda p: -p.get("index", 0)) if p.get("name") in tx]
@@ -853,6 +892,16 @@ def fluid_sprite(rid: str):
             sp = sprite_for(b)
             if sp:
                 return sp
+    if ns == "tconstruct":
+        # Dynamic bucket models reference fluid types. Their actual still
+        # textures live in the material group, not next to an item model.
+        for family in ("food", "slime", "molten/ore", "molten/alloy", "molten/stone",
+                       "molten/compat_ore", "molten/compat_alloy", "molten"):
+            t = f"{ns}:fluid/{family}/{name.removeprefix('molten_')}/still"
+            if t in W.tex:
+                return {"i": t}
+    if ns == "fruitsdelight" and (texture := f"{ns}:item/{name}") in W.tex:
+        return {"i": texture}
     for t in (f"{ns}:block/{name}_still", f"{ns}:block/fluid/{name}_still", f"{ns}:fluid/{name}_still", f"{ns}:block/fluids/{name}_still",
               f"{ns}:block/{name}/still", f"{ns}:fluid/{name}/still", f"{ns}:block/fluid/{name}/still"):
         if t in W.tex:
@@ -929,13 +978,21 @@ def block_sprite(bm: str, over: dict | None = None):
     return {"b": [top or side, side or top]}
 
 
+def optional_member(key: str):
+    # The item model registry cannot say which fluids are present. Milk is
+    # registered by the loader, and fluid textures often live under the bucket.
+    if key.startswith(("fluid:", "worldgen/biome:", "function:")):
+        return lambda value: ns_of(value) in loaded_mods()
+    return registered if W.jar_ns else None
+
+
 def read_tags(roots):
     for _, r in roots:
         d = r / "data"
         if not d.is_dir():
             continue
         for nsd in d.iterdir():
-            for reg in ("item", "block", "entity_type", "fluid", "items", "blocks"):
+            for reg in ("item", "block", "entity_type", "fluid", "items", "blocks", "worldgen/biome", "function"):
                 td = nsd / "tags" / reg
                 if not td.is_dir():
                     continue
@@ -943,29 +1000,22 @@ def read_tags(roots):
                 for f in td.rglob("*.json"):
                     j = jload(f) or {}
                     tag = f"{nsd.name}:{f.relative_to(td).with_suffix('').as_posix()}"
-                    for v in j.get("values", []):
-                        if isinstance(v, dict):
-                            # an optional entry holds a place for an item that may not exist (yet): skip it unless it does
-                            oid = full(str(v.get("id", "")))
-                            if v.get("required") is False and kind in ("item", "block") and not oid.startswith("#") and (W.jar_ns or ns_of(oid).startswith("exile")) and not registered(oid):
-                                continue
-                            v = v.get("id")
-                        if isinstance(v, str):
-                            W.tags[f"{kind}:{tag}"].add(v)
+                    key = f"{kind}:{tag}"
+                    RI.merge_tag(W.tags[key], j, optional_member(key))
 
 
 def tag_members(tag: str, kind="item", seen=None) -> list[str]:
     seen = seen or set()
-    if tag in seen:
+    if (kind, tag) in seen:
         return []
-    seen.add(tag)
+    seen.add((kind, tag))
     out = []
     for v in sorted(W.tags.get(f"{kind}:{tag}", ())):
         if v.startswith("#"):
-            out += tag_members(v[1:], kind, seen)
+            out += tag_members(full(v[1:]), kind, seen)
         else:
             out.append(full(v))
-    if not out and kind == "item":
+    if not out and kind == "item" and f"item:{tag}" not in W.tags:
         out = tag_members(tag, "block", seen)
     return list(dict.fromkeys(out))
 
@@ -973,6 +1023,7 @@ def tag_members(tag: str, kind="item", seen=None) -> list[str]:
 # ---------------------------------------------------------------- recipes
 
 STATION_NAMES = {
+    "tconstruct:tool_building": "Tinker Station", "tconstruct:part_builder": "Part Builder (Wood)",
     "minecraft:crafting_shaped": "Crafting grid", "minecraft:crafting_shapeless": "Crafting grid",
     "minecraft:smelting": "Furnace", "minecraft:blasting": "Blast furnace", "minecraft:smoking": "Smoker",
     "minecraft:campfire_cooking": "Campfire", "minecraft:stonecutting": "Stonecutter",
@@ -986,47 +1037,50 @@ def slot_from(ing) -> dict | None:
     if ing is None:
         return None
     if isinstance(ing, list):
-        opts, tags = [], []
-        for x in ing:
-            s = slot_from(x)
-            if s:
-                opts += s.get("o", [])
-                if s.get("tag"):
-                    tags.extend(s.get("tags", [s["tag"]]))
-        # Keep the primary tag for lookup and all named alternatives for labels.
-        slot = {"o": list(dict.fromkeys(opts))}
-        if tags:
-            slot["tag"] = tags[0]
-            if len(set(tags)) > 1:
-                slot["tags"] = list(dict.fromkeys(tags))
-        return slot if opts or tags else None
+        return RM.alternatives([slot for x in ing if (slot := slot_from(x))])
     if isinstance(ing, str):
         if ing.startswith("#"):
-            return {"tag": ing[1:], "o": tag_members(ing[1:])}
+            return {"tag": full(ing[1:]), "o": tag_members(full(ing[1:]))}
         return {"o": [full(ing)]}
     if not isinstance(ing, dict):
         return None
     n = ing.get("count") or ing.get("amount")
-    inner = ing.get("ingredient") or ing.get("basePredicate")
-    if inner and not ("item" in ing or "tag" in ing or "id" in ing):
+    kind = ing.get("type")
+    inner = ing.get("ingredient") or ing.get("basePredicate") or ing.get("match")
+    if kind in ("neoforge:compound", "neoforge:intersection"):
+        parts = [slot_from(x) for x in ing.get("children", [])]
+        s = RM.alternatives([s for s in parts if s], intersect=kind.endswith(":intersection"))
+    elif kind == "neoforge:difference":
+        s = slot_from(ing.get("base"))
+        omit = slot_from(ing.get("subtracted")) or {}
+        if s:
+            s["o"] = [o for o in s["o"] if o not in omit.get("o", ())]
+    elif "fluid" in ing or "fluid_tag" in ing or ("amount" in ing and (kind == "neoforge:tag" or "id" in ing)):
+        s = RM.fluid_slot(ing, tag_members)
+        if s and "id" in ing and "amount" in ing:
+            # The ledger also keys these liquids by ID. Keep their existing
+            # recipe articles and URLs while measuring them in millibuckets.
+            s["o"] = [full(ing["id"])]
+    elif inner and not ("item" in ing or "tag" in ing or "id" in ing):
         s = slot_from(inner)
     elif "tag" in ing:
-        s = {"tag": ing["tag"], "o": tag_members(ing["tag"])}
+        key = full(ing["tag"].lstrip("#"))
+        s = {"tag": key, "o": tag_members(key)}
     elif "item" in ing:
         s = slot_from(ing["item"]) if not isinstance(ing["item"], str) else {"o": [full(ing["item"])]}
     elif "items" in ing and isinstance(ing["items"], (list, str)):
         s = slot_from(ing["items"])
     elif "id" in ing and isinstance(ing["id"], str):
         s = {"o": [full(ing["id"])]}
-    elif "fluid" in ing:
-        s = {"fl": full(ing["fluid"]) if isinstance(ing["fluid"], str) else str(ing["fluid"])}
     elif "fluidName" in ing:
         s = {"fl": full(ing["fluidName"])}
     else:
         return None
     if s is None:
         return None
-    if n and n != 1:
+    if isinstance(ing.get("components"), dict) and (variant := RM.component_key(ing["components"])):
+        s["variant"] = variant
+    if isinstance(n, (int, float)) and n > 0 and (n != 1 or "fl" in s):
         s["n"] = n
     return s
 
@@ -1042,7 +1096,7 @@ def results_from(j: dict) -> list[dict]:
         for x in (v if isinstance(v, list) else [v]):
             s = slot_from(x)
             if s:
-                if isinstance(x, dict) and x.get("chance"):
+                if isinstance(x, dict) and "chance" in x:
                     s["ch"] = x["chance"]
                 out.append(s)
     return out
@@ -1078,31 +1132,39 @@ def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
             s = key.get(ch)
             if s:
                 s = dict(s)
-                s["n"] = c
+                s["n"] = c * s.get("n", 1)
                 ins.append(s)
     else:
         # also Ars' apparatus and imbuement (reagent + pedestal items), Goety's rituals (activation item) and AE2's
         # inscriber (ingredients as top/middle/bottom), so magic and ME parts get makeups from their recipes (#1071)
         for k in ("ingredients", "ingredient", "input", "inputs", "base", "addition", "template", "fluidInput", "fluidInputs",
-                  "itemInput", "reagent", "pedestalItems", "activation_item", "entradas"):
+                  "itemInput", "reagent", "pedestalItems", "activation_item", "entradas", "fluidos_entrada"):
             v = j.get(k)
             if v is None:
                 continue
             if k == "ingredients" and isinstance(v, dict) and not any(x in v for x in ("item", "tag", "fluid")):
+                if rtype == "ae2:inscriber":
+                    for position, ingredient in v.items():
+                        if part := slot_from(ingredient):
+                            if j.get("mode") == "inscribe" and position in ("top", "bottom"):
+                                part["tool"] = True
+                            ins.append(part)
+                    continue
                 v = list(v.values())
-            if k in ("ingredients", "inputs", "fluidInputs", "pedestalItems", "entradas") and isinstance(v, list):
+            if k in ("ingredients", "inputs", "fluidInputs", "pedestalItems", "entradas", "fluidos_entrada") and isinstance(v, list):
                 for x in v:
-                    s = slot_from(x)
+                    s = RM.fluid_slot(x, tag_members) if k in ("fluidos_entrada", "fluidInputs") and isinstance(x, dict) else slot_from(x)
                     if s:
+                        RM.apply_slot_roles(j, k, x, s)
                         ins.append(s)
             else:
                 s = slot_from(v)
                 if s:
+                    RM.apply_slot_roles(j, k, v, s)
                     ins.append(s)
-        # Tinkers casting: molten metal poured over a cast ({"fluid": {"name", "amount"}}); the cast is kept, not used up
-        fl = j.get("fluid")
-        if isinstance(fl, dict) and isinstance(fl.get("name") or fl.get("fluid"), str):
-            ins.append({"fl": full(fl.get("name") or fl.get("fluid")), **({"n": fl["amount"]} if fl.get("amount") else {})})
+        if rtype == "create:deploying" and j.get("keep_held_item") and len(ins) > 1:
+            ins[1]["tool"] = True
+        ins.extend(RM.extra_inputs(j, slot_from, tag_members))
         # Create's sequenced assembly: what each step adds goes in too (the transitional item is the base, not a part),
         # once per loop (#1071)
         trans = (j.get("transitional_item") or {}).get("id") or (j.get("transitional_item") or {}).get("item")
@@ -1111,13 +1173,16 @@ def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
                 sl = slot_from(x)
                 if not sl or (trans and sl.get("o") == [full(trans)]):
                     continue
-                if j.get("loops", 1) > 1:
+                if step.get("keep_held_item"):
+                    sl["tool"] = True
+                elif j.get("loops", 1) > 1:
                     sl["n"] = sl.get("n", 1) * j["loops"]
                 ins.append(sl)
         # merge repeats (four amethyst slots -> amethyst x4)
         merged: list[dict] = []
         for s in ins:
-            hit = next((m for m in merged if m.get("o") == s.get("o") and m.get("tag") == s.get("tag") and m.get("fl") == s.get("fl")), None)
+            hit = next((m for m in merged if all(m.get(k) == s.get(k)
+                        for k in ("o", "tag", "tags", "direct", "fl", "tool", "all", "variant"))), None)
             if hit and "fl" not in s:
                 hit["n"] = hit.get("n", 1) + s.get("n", 1)
             else:
@@ -1145,7 +1210,7 @@ def loads(j: dict) -> bool:
     return JD.conditions_pass(j, loaded_mods())
 
 
-def read_recipes(roots):
+def read_recipes(roots, gson: Path | None = None):
     """The mods' recipes (from their jars) under the repository's: a data pack file of the same id replaces one,
     and the empty files that remove a recipe have no type, so add_recipe skips them."""
     seen: dict[str, tuple[Path | dict, str]] = {rid: (j, ns) for rid, j, ns in W.jar_recipes}
@@ -1154,6 +1219,8 @@ def read_recipes(roots):
         if not d.is_dir():
             continue
         for nsd in d.iterdir():
+            for definition in (nsd / "tinkering/tool_definitions").glob("*.json"):
+                W.tool_parts[f"{nsd.name}:{definition.stem}"] = RM.tool_parts(jload(definition) or {})
             for rd in (nsd / "recipe", nsd / "recipes"):
                 if not rd.is_dir():
                     continue
@@ -1161,17 +1228,29 @@ def read_recipes(roots):
                     rid = f"{nsd.name}:{f.relative_to(rd).with_suffix('').as_posix()}"
                     seen[rid] = (f, nsd.name)  # later roots (neoforge) win over common
     rules = recipe_rules.load()
+    raw = {}
     for rid, (f, ns) in sorted(seen.items()):
-        j = f if isinstance(f, dict) else jload(f)
-        if isinstance(j, dict):
-            if not loads(j) or rules.removes(rid, j):
-                continue
-            if j.get("type") == "neoforge:conditional" and j.get("recipes"):
-                j = next((x.get("recipe", {}) for x in j["recipes"] if loads(x)), {})
-            try:
-                add_recipe(rid, j, ns)
-            except Exception as e:  # odd recipe shapes should not stop the build
-                WARN.append(f"recipe {rid}: {e!r}")
+        row = f if isinstance(f, dict) else jload(f)
+        if not isinstance(row, dict) or not row.get("type") or rules.removes_by_id(rid) or not loads(row):
+            continue
+        if row.get("type") == "neoforge:conditional" and row.get("recipes"):
+            row = next((x.get("recipe", {}) for x in row["recipes"] if loads(x)), {})
+        raw[rid] = row
+    if gson:
+        registered_ids = W.blockstates | {k.replace(":item/", ":") for k in W.models if ":item/" in k}
+        raw = RI.replay(raw, registered_ids, gson)
+    rules.drop(raw)
+    if gson:
+        # Same swaps and slot roles as the progression checker, after the fitted bills.
+        import ingredient_rewrite
+        from world import IN_KEYS, OUT_KEYS
+        ingredient_rewrite.Rewriter(registered_ids, tag_members, OUT_KEYS, IN_KEYS).all(raw)
+    RM.tool_bills(raw, W.tool_parts)
+    for rid, j in sorted(raw.items()):
+        try:
+            add_recipe(rid, j, ns_of(rid))
+        except Exception as e:  # odd recipe shapes should not stop the build
+            WARN.append(f"recipe {rid}: {e!r}")
 
 
 # ---------------------------------------------------------------- loot tables
@@ -1398,10 +1477,7 @@ def read_skills():
 
 def link_tag(tag: str) -> str:
     t = tag.lstrip("#")
-    mem = tag_members(t)
-    if mem:
-        return f"\u0005#{t}\u0006"
-    return f"<span class='tag'>#{esc(t)}</span>"
+    return f"\u0005#{t}\u0006"
 
 
 W.link_tag = link_tag  # type: ignore[attr-defined]
@@ -1816,6 +1892,15 @@ def mod_name(ns: str) -> str:
 LEDGER_MODS: dict[str, str] = {}
 
 
+def guide_ledger_rows(entries, family, wanted):
+    """Resolve direct guide links covered by a wildcard, preserving explicit rows and cuts."""
+    for entry in entries:
+        key = entry.get("id")
+        if key in wanted and entry.get("change") == "keep":
+            yield {"item": key, "_family": family,
+                   **{k: str(entry[k]) for k in ("act", "skill", "level", "station", "change") if k in entry}}
+
+
 def read_ledger():
     """The progression ledger: docs/progression/ledger/<family>.csv (schema in docs/progression/README.md).
 
@@ -1839,8 +1924,24 @@ def read_ledger():
     expanded: dict[str, list[str]] = defaultdict(list)
     pdir = LEDGER_ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/progression"
     if pdir.is_dir():
-        for f in pdir.glob("*.json"):
-            expanded[f.stem] = [e["id"] for e in (jload(f) or {}).get("entries", []) if e.get("id")]
+        wanted = {rid for guide in (HERE / "player").glob("*.md")
+                  for rid in re.findall(r"\[\[([a-z0-9_.-]+:[a-z0-9_./-]+)(?=\||\]\])", guide.read_text(encoding="utf-8"))}
+        wanted.difference_update((r.get("item") or "").strip() for r in rows)
+        for f in sorted(pdir.glob("*.json")):
+            entries = (jload(f) or {}).get("entries", [])
+            expanded[f.stem] = [e["id"] for e in entries if e.get("id")]
+            for row in guide_ledger_rows(entries, f.stem, wanted):
+                rows.append(row)
+                ns, item = row["item"].split(":")
+                lang = pdir.parents[3] / "resourcepacks/one_name/assets" / ns / "lang/en_us.json"
+                if lang.is_file():
+                    names = jload(lang) or {}
+                    for prefix in ("item", "block"):
+                        token = f"{prefix}.{ns}.{item}"
+                        if token in names:
+                            W.lang[token] = names[token]
+                            if row["item"] in W.by_id:
+                                W.item_page(row["item"])["t"] = names[token]
     # mod names from catch-all rows ("cataclysm:*", "Cataclysm (anything not listed below)")
     for r in rows:
         it, nm = (r.get("item") or "").strip(), (r.get("name") or "").strip()
@@ -2099,7 +2200,17 @@ def drop_removed():
     for k in list(W.by_norm):
         if W.by_norm[k] not in W.pages:
             del W.by_norm[k]
-    keep = [i for i, r in enumerate(W.recipes) if not all(o in gone for s in r["out"] for o in s.get("o", [])[:1])]
+    keep = []
+    unavailable = hidden | {row["id"] for row in REMOVED}
+    for i, r in enumerate(W.recipes):
+        outputs = [o for s in r["out"] for o in s.get("o", [])[:1]]
+        if any(o not in gone for o in outputs):
+            keep.append(i)
+        elif (not outputs or any(o not in unavailable and registered(o) for o in outputs)
+              or any(s.get("fl") and s["fl"] not in unavailable for s in r["out"])):
+            # The ledger also omits ordinary intermediates. Keep their real
+            # recipes for chains without creating thousands of new articles.
+            W.intermediates.append(r)
     remap = {old: new for new, old in enumerate(keep)}
     W.recipes = [W.recipes[i] for i in keep]
     for p in W.pages.values():  # recipe links were made before filtering: renumber them
@@ -2685,7 +2796,7 @@ def autolink(html_text: str, titles_re, self_key: str, linked: set, *, player: b
             # A ring of bells or a gift still present in a chest need not name an item.
             if player and " " not in m[0] and m[0].islower():
                 return m[0]
-            k = TITLE_MAP.get(m.group(0).lower())
+            k = title_target(m[0], self_key, player)
             if not k or k == self_key or k in linked:
                 return m.group(0)
             linked.add(k)
@@ -2694,19 +2805,34 @@ def autolink(html_text: str, titles_re, self_key: str, linked: set, *, player: b
     return "".join(parts)
 
 
-TITLE_MAP: dict[str, str] = {}
+TITLE_MAP: dict[str, list[str]] = {}
+
+
+def title_target(text: str, source: str, player: bool) -> str | None:
+    """Keep the established subject for mixed titles. Resolve namesake biomes in the source world."""
+    choices = TITLE_MAP.get(text.lower(), [])
+    if not choices:
+        return None
+    if not player or len(choices) == 1:
+        return choices[0]
+    places = [W.pages[k] for k in choices]
+    if any(p["k"] != "biome" or p.get("sub") for p in places):
+        return choices[0]  # e.g. the Naturalist skill and mod, or The End dimension and biome
+    mod = W.pages.get(source, {}).get("m")
+    return min(places, key=lambda p: (not mod or p.get("m") != mod, p.get("m") != "minecraft", p["slug"]))["key"]
 
 
 def build_title_re():
+    TITLE_MAP.clear()
     for k, p in W.pages.items():
         t = p["t"]
         if len(t) < 4 or p["k"] in ("perk", "feat") or t.lower() in ("none", "fire", "water", "stone", "wood", "oven"):
             continue
         if p["k"] in ("item", "block") and ns_of(p.get("id", "x:y")) == "minecraft" and not p.get("rc") and not p.get("food"):
             continue
-        TITLE_MAP.setdefault(t.lower(), k)
+        TITLE_MAP.setdefault(t.lower(), []).append(k)
         if t.lower().startswith("the "):
-            TITLE_MAP.setdefault(t.lower()[4:], k)
+            TITLE_MAP.setdefault(t.lower()[4:], []).append(k)
     alts = sorted(TITLE_MAP, key=len, reverse=True)
     if not alts:
         return re.compile(r"(?!x)x")
@@ -2809,9 +2935,13 @@ def export(reference: bool = False) -> dict:
             W.used_tex.update(sprite_texes(sp))
         title = W.pages[key]["t"] if own else W.name(rid)
         items[rid] = {"t": title if reference else player_title(title), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
-    for r in W.recipes:
+    links = RI.dependencies_of(W.recipes, W.intermediates)
+    used = W.recipes + links
+    from wiki_stations import assign_grids
+    assign_grids(used, [r / "data" for _, r in ALL_ROOTS], tag_members)
+    for r in used:
         for s in r["in"] + r["out"]:
-            for o in s.get("o", [])[:16]:
+            for o in s.get("o", []):
                 need(o)
     for p in W.pages.values():
         station = p.get("led", {}).get("station", "")
@@ -2830,38 +2960,58 @@ def export(reference: bool = False) -> dict:
         # The character guide is assembled after the icon cache, outside the class articles.
         from player_tables import backgrounds, species
         inline_icons.update(symbols.TOKEN.findall(species(None) + backgrounds(None)))
+    from recipe_parts import TAG
+    tags, references = {}, {}
     for rec in out_pages:
+        # Text references also occur in gates and biome IDs, outside item placeholders.
+        fields = [rec.get("id", ""), rec.get("led", {}).get("gate", "")]
+        fields.extend(b for _, b in rec.get("sec", []) + rec.get("ib", []))
+        fields.append(rec.get("d", ""))
+        for text in fields:
+            for tag in TAG.findall(text):
+                if tag in tags or tag in references:
+                    continue
+                kinds = ("worldgen/biome",) if rec["k"] == "biome" and text == rec.get("id") else (
+                    "item", "block", "worldgen/biome", "function")
+                kind = next((k for k in kinds if f"{k}:{tag}" in W.tags), kinds[0])
+                members = tag_members(tag, kind)
+                if kind in ("worldgen/biome", "function"):
+                    references[tag] = (kind.split("/")[-1], members)
+                else:
+                    tags[tag] = members
+                    for member in members:
+                        need(member)
         for blob in [rec.get("d", "")] + [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
             if "data-symbol=" in blob:
                 inline_icons.update(symbols.TOKEN.findall(blob))
             for m in re.finditer(r"data-i='([^']+)'", blob):
                 v = html.unescape(m.group(1))
-                if v.startswith("#"):
-                    for o in tag_members(v[1:])[:16]:
-                        need(o)
-                else:
+                if not v.startswith("#"):
                     need(v)
-    tags = {}
-    for r in W.recipes:
-        for s in r["in"]:
-            if s.get("tag"):
-                tags[s["tag"]] = s.get("o", [])[:16]
-    for rec in out_pages:
-        for blob in [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
-            for m in re.finditer(r"data-i='#([^']+)'", blob):
-                tags[m.group(1)] = tag_members(m.group(1))[:16]
-    # Fluids: plain names.
-    fluids = {}
-    for r in W.recipes:
+    for r in used:
+        for s in r["in"] + r["out"]:
+            for t in s.get("tags", [s["tag"]] if s.get("tag") else []):
+                if t not in tags:
+                    tags[t] = tag_members(t)
+                    for member in tags[t]:
+                        need(member)
+    # The chain shows the same bucket or texture as the other wiki views.
+    fluids, fluid_icons = {}, {}
+    for r in used:
         for s in r["in"] + r["out"]:
             if s.get("fl"):
-                fluids[s["fl"]] = W.name(s["fl"])
+                for fluid in s.get("fo") or [s["fl"]]:
+                    if fluid not in fluids:
+                        fluids[fluid] = W.name(fluid.lstrip("#"))
+                        if not fluid.startswith("#") and (sp := fluid_sprite(fluid)):
+                            fluid_icons[fluid] = sp
+                            W.used_tex.update(sprite_texes(sp))
     navs = build_navs()
     # Every other id a page holds (variants, material forms), for the game's look-up key: #id/<id> lands on its page.
     ids = {rid: W.pages[key]["slug"] for rid, key in W.by_id.items()
            if key in W.pages and rid not in items and W.pages[key].get("id") != rid}
     W.used_tex.update(inline_icons)
-    return {"inline_icons": sorted(inline_icons), "pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
+    return {"reference_tags": references, "fluid_icons": fluid_icons, "intermediates": links, "tools": tag_members("exile_core:tools"), "inline_icons": sorted(inline_icons), "pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
             "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,
             "mods": {k: v["name"] for k, v in MODS.items()}}
 
@@ -2874,13 +3024,13 @@ def build_navs() -> dict:
         for p in W.pages.values():
             if pred(p):
                 g[group(p)].append(p)
-        return [[k, [[x["slug"], x["t"]] for x in sorted(v, key=lambda x: (x.get("a") if x.get("a") is not None else 99, x["t"]))]]
+        return [[k, [[x["slug"], x["t"]] for x in sorted(v, key=lambda x: (x.get("a") if x.get("a") is not None else 99, x["t"], x["slug"]))]]
                 for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))]
     def act_label(p):
         return f"Act {p['a']}" if p.get("a") is not None else "Unplaced"
     def act_sort(groups):
         return sorted(groups, key=lambda g: (int(g[0].split()[1]) if g[0].startswith("Act ") else 99))
-    navs["bosses"] = {"t": "Bosses", "g": [["Ladder", [[p["slug"], p["t"]] for p in sorted((p for p in W.pages.values() if p["k"] == "boss"), key=lambda p: (p.get("order") or 50, p["t"]))]]]}
+    navs["bosses"] = {"t": "Bosses", "g": [["Ladder", [[p["slug"], p["t"]] for p in sorted((p for p in W.pages.values() if p["k"] == "boss"), key=lambda p: (p.get("order") or 50, p["t"], p["slug"]))]]]}
     navs["skills"] = {"t": "Skills", "g": by(lambda p: p["k"] == "skill", lambda p: p.get("sub", ""))}
     navs["potions"] = {"t": "Alchemy", "g": by(lambda p: p["k"] in ("potion", "ingredient"), lambda p: (p.get("sub") or "Brew") + ("s" if p["k"] == "potion" and not (p.get("sub") or "").endswith("s") else "") if p["k"] == "potion" else "Ingredients")}
     navs["npcs"] = {"t": "Town folk", "g": by(lambda p: p["k"] == "npc", lambda p: MODS.get(p.get("m", ""), {}).get("name", "Town folk"))}
@@ -2901,7 +3051,7 @@ def build_navs() -> dict:
             g = defaultdict(list)
             for p in mem:
                 g[TYPE_LABEL[p["k"]]].append([p["slug"], p["t"]])
-            navs["mod-" + ns] = {"t": m["name"], "g": [[k, sorted(v, key=lambda x: x[1])] for k, v in sorted(g.items())]}
+            navs["mod-" + ns] = {"t": m["name"], "g": [[k, sorted(v, key=lambda x: (x[1], x[0]))] for k, v in sorted(g.items())]}
     return navs
 
 
@@ -3102,10 +3252,28 @@ def element_table(pages: list[dict], doc: Doc, makeups: dict[str, list[str]]) ->
     return out
 
 
-# Each ore block's mineral and formula ("Hematite Fe₂O₃"), from makeup.json's minerals map: tooltips and ore pages.
-MINERALS: dict[str, str] = json.loads((HERE / "makeup.json").read_text(encoding="utf-8")).get("minerals", {})
-# Each chemical's formula ("KNO₃"), from makeup.json's formulas map: the tooltip line under its name, and its makeup.
-FORMULAS: dict[str, str] = json.loads((HERE / "makeup.json").read_text(encoding="utf-8")).get("formulas", {})
+@dataclass(frozen=True)
+class Chemistry:
+    by_item: dict[str, list[str]]
+    minerals: dict[str, str]
+    formulas: dict[str, str]
+
+
+def chemistry(pages: list[dict], *, authoring: bool) -> Chemistry:
+    """Published item facts come from the same two files as MakeupData.loadBuiltIn."""
+    from player_tables import CORE, read, resources
+    if authoring:
+        rules = read(HERE / "makeup.json")
+        items = item_makeups(pages)
+        formulas = rules.get("formulas", {})
+        items.update({i: formula_elements(f) for i, f in formulas.items() if i in items})
+        return Chemistry(items, rules.get("minerals", {}), formulas)
+
+    table = read(resources("exile_core") / "assets/exile_core/makeup.json")
+    parts = read(CORE / "makeup/compounds.json")
+    compounds = {key: c["elements"] for key, c in parts["compounds"].items()}
+    items = MK.merge_compounds(table["items"], compounds, parts["items"])
+    return Chemistry(items, table["minerals"], table["formulas"])
 
 
 def formula_elements(formula: str) -> list[str]:
@@ -3113,14 +3281,20 @@ def formula_elements(formula: str) -> list[str]:
     return list(dict.fromkeys(re.findall(r"[A-Z][a-z]?", formula)))
 
 
-def makeup_file(makeups: dict[str, list[str]], elements: list[dict]) -> dict:
-    """The makeup data Exile Core's tooltips read (assets/exile_core/makeup.json): items in the pack's namespaces."""
+def makeup_file(source: Chemistry, elements: list[dict], *, displayed: set[str]) -> dict:
+    """Include displayed IDs even when a built-in mod has no separate jar or index page."""
     keep = W.jar_ns | set(MODS) | {"minecraft"}
-    return {"_about": "Generated by tools/wiki/build.py --makeup-out from tools/wiki/makeup.json; do not edit.",
+
+    def included(item: str) -> bool:
+        return item in displayed or ns_of(item) in keep
+
+    about = ("Item elements from Exile Core's built-in element and compound tables." if displayed else
+             "Generated by tools/wiki/build.py --makeup-out from tools/wiki/makeup.json; do not edit.")
+    return {"_about": about,
             "elements": {e["y"]: {"name": e["n"], "color": e["col"], **({"act": e["a"]} if e.get("a") is not None else {})} for e in elements},
-            "items": {i: " ".join(m) for i, m in sorted(makeups.items()) if ns_of(i) in keep},
-            "minerals": {i: m for i, m in sorted(MINERALS.items()) if ns_of(i) in keep},
-            "formulas": {i: f for i, f in sorted(FORMULAS.items()) if ns_of(i) in keep}}
+            "items": {i: " ".join(m) for i, m in sorted(source.by_item.items()) if included(i)},
+            "minerals": {i: m for i, m in sorted(source.minerals.items()) if included(i)},
+            "formulas": {i: f for i, f in sorted(source.formulas.items()) if included(i)}}
 
 
 def main() -> int:
@@ -3144,13 +3318,18 @@ def main() -> int:
     if LEDGER_ROOT != ROOT and extra.is_dir():
         ALL_ROOTS.append(("exile-progression", extra))
     read_assets(ALL_ROOTS)
-    read_art_packs()
     read_portraits()
     read_vanilla(a.vanilla)
     read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
+    read_art_packs()
     check_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
-    for k, v in W.jar_tags.items():  # the mods' tags, then the repository's (which may replace them)
-        W.tags[k] |= v
+    inputs = RI.inputs(Path(a.jars or HERE / ".jars"))
+    if inputs:
+        for key, tag in RI.shared_tags(inputs[1]):
+            RI.merge_tag(W.tags[key], tag, optional_member(key))
+    for key, tag in W.jar_tag_data:
+        RI.merge_tag(W.tags[key], tag, optional_member(key))
+    W.jar_tag_data.clear()
     read_tags(ALL_ROOTS)
     design = (HERE / CONF["design_src"]).resolve()
     book = design.parent / "book.json"
@@ -3158,7 +3337,8 @@ def main() -> int:
     read_lang_entries()
     read_our_mods(a.reference)
     n_ledger = read_ledger()
-    read_recipes(ALL_ROOTS)
+    read_recipes(ALL_ROOTS, inputs[0] if inputs else None)
+    W.recipes.extend(RM.station_bills(slot_from))
     read_loot(ALL_ROOTS)
     read_skills()
     read_food()
@@ -3176,20 +3356,22 @@ def main() -> int:
     finalize(doc, bool(a.vanilla), a.reference)
     data = export(a.reference)
     data["guides"] = guides(doc, a.reference)
-    makeups = item_makeups(data["pages"])
-    makeups.update({i: formula_elements(f) for i, f in FORMULAS.items() if i in makeups})  # a formula is the makeup, exactly
+    authoring = a.reference or bool(a.makeup_out)
+    source = chemistry(data["pages"], authoring=authoring)
+    makeups = source.by_item
     data["elements"] = element_table(data["pages"], doc, makeups)
     for p in data["pages"]:
         if p.get("id") in makeups and is_thing(p):
             p["mk"] = " ".join(makeups[p["id"]])
-        if p.get("id") in FORMULAS and is_thing(p):
-            p["fm"] = FORMULAS[p["id"]]
+        if p.get("id") in source.formulas and is_thing(p):
+            p["fm"] = source.formulas[p["id"]]
         if p["k"] in ITEM_KINDS:  # an ore's mineral; a material page lists each of its ores' (Iron: hematite, magnetite)
-            ores = [(t, MINERALS[i]) for i, t, *_ in [(p.get("id"), p.get("t"))] + (p.get("var") or []) if i in MINERALS]
+            ores = [(t, source.minerals[i]) for i, t, *_ in [(p.get("id"), p.get("t"))] + (p.get("var") or []) if i in source.minerals]
             if ores:
                 one = {m for _, m in ores}
                 p["min"] = one.pop() if len(one) == 1 else "; ".join(dict.fromkeys(f"{t}: {m}" for t, m in ores))
-    mk_file = makeup_file(makeups, data["elements"])
+    displayed = set() if authoring else {p["id"] for p in data["pages"] if p.get("id") and is_thing(p)}
+    mk_file = makeup_file(source, data["elements"], displayed=displayed)
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla), "reference": bool(a.reference)}

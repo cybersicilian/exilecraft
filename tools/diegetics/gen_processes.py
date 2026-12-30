@@ -12,7 +12,7 @@ An entry, coordinates from the block two ahead of the player at their feet (x ri
                    {"at": [-1, -1, 0], "to": [1, -1, 2], "block": "minecraft:stone", "mode": "hollow"}],
       "entities": [{"at": [0, 0, 2], "type": "minecraft:villager", "nbt": "{NoAI:1b}"}],
       "items":    ["minecraft:charcoal 8", "exile_core:bellows"],
-      "commands": ["commons found Demo Town", "exile coins add 1000 garnet"],
+      "commands": ["commons found Demo Town", "exile beads add 1000 garnet"],
       "note":     "what to do first",
       "gap":      "what a datapack can't set up yet (the tester does it by hand); each gap is an open issue"
     }
@@ -90,7 +90,10 @@ def kit(hint_id, entry):
         for selector, yaw, words in HEADINGS:
             snbt = ",".join(f'{w}:"{c}"' for w, c in words.items())
             args = f" {{{snbt},rot:{yaw}}}" if uses_args else ""
-            head.append(f"execute if entity @s[y_rotation={selector}] rotated {yaw} 0 "
+            # Rotation selectors include both ends. Let the next heading own the shared diagonal.
+            stop = selector.split("..")[1]
+            head.append(f"execute if entity @s[y_rotation={selector}] unless entity @s[y_rotation={stop}] "
+                        f"rotated {yaw} 0 "
                         f"run function diegetics:process/setup/{k}{args}")
         files[os.path.join("setup", k + ".mcfunction")] = "\n".join(
             [f"# Builds {hint_id} before the player; called by process/{k} turned to their heading."] + build) + "\n"

@@ -51,6 +51,26 @@ public final class WireGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void substationsKeepStrandsAndFaultsSeparate(GameTestHelper h) {
+        h.setBlock(W.below(), Blocks.COPPER_BLOCK);
+        var a = tile(h, W, WireColour.RED);
+        var b = tile(h, E, WireColour.BLUE);
+        Substations.bind(a, b.getBlockPos(), true);
+        Substations.bind(b, a.getBlockPos(), false);
+        var level = h.getLevel();
+        h.assertTrue(WireGrid.walk(level, a.getBlockPos(), WireColour.RED).tiles().length == 1, "mixed colours");
+        b.setMode(WireColour.BLUE, Direction.UP, WireMode.OFF);
+        h.assertTrue(b.splice(WireColour.BLUE, WireColour.RED), "replacement refused");
+        h.assertTrue(b.mode(WireColour.RED, Direction.UP) == WireMode.OFF, "socket reset during live repair");
+        var network = WireGrid.walk(level, a.getBlockPos(), WireColour.RED);
+        h.assertTrue(network.tiles().length == 2, "remote tile missing");
+        h.setBlock(W.below(), Blocks.AIR);
+        h.assertTrue(network.stale(), "removed transformer kept a live link");
+        h.assertTrue(WireGrid.walk(level, b.getBlockPos(), WireColour.RED).tiles().length == 1, "backfeed");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void fourColoursShareATileAndNeverJoin(GameTestHelper h) {
         WireBundleBlockEntity m = tile(h, M, WireColour.values());
         WireBundleBlockEntity e = tile(h, E, WireColour.RED);
@@ -100,6 +120,28 @@ public final class WireGameTest {
                 h.assertValueEqual(SENT.get(c), sinks.get(c).getEnergyStored(), c + " sink");
                 h.assertValueEqual(0, sources.get(c).getEnergyStored(), c + " source");
             }
+        });
+    }
+
+    /** Two cables reaching the same last 37 FE of space must not withdraw 74 FE. */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void twoFacesOneStore(GameTestHelper h) {
+        var red = WireColour.RED;
+        var source = TestBatteries.put(h.absolutePos(W.west()), 1000, 500);
+        var target = TestBatteries.put(h.absolutePos(M.north()), 100, 63);
+        TestBatteries.put(h.absolutePos(E.north()), target);
+        for (var p : List.of(W.west(), M.north(), E.north())) h.setBlock(p, Blocks.LODESTONE);
+        var w = tile(h, W, red);
+        var m = tile(h, M, red);
+        var e = tile(h, E, red);
+        w.setMode(red, Direction.WEST, WireMode.EXTRACT);
+        m.setMode(red, Direction.NORTH, WireMode.INSERT);
+        e.setMode(red, Direction.NORTH, WireMode.INSERT);
+        for (var be : List.of(w, m, e)) be.relink();
+        h.runAfterDelay(5, () -> {
+            h.assertValueEqual(100, target.getEnergyStored(), "shared sink");
+            h.assertValueEqual(463, source.getEnergyStored(), "source overcharged");
+            h.succeed();
         });
     }
 

@@ -72,8 +72,10 @@ public final class Sync {
                 PacketDistributor.sendToPlayer(p, plans.computeIfAbsent(s, k -> new CommandNetwork.PlanSpots(
                         Planning.spots(level, k.post(), k.range()))));
                 PacketDistributor.sendToPlayer(p, districts.computeIfAbsent(s, k -> DistrictNetwork.list(level, k.post())));
-                PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
-                PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)).forCommander(level, p.getUUID()));
+                if (!s.planning()) {
+                    PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
+                    PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)).forCommander(level, p.getUUID()));
+                }
                 PacketDistributor.sendToPlayer(p, townViews.computeIfAbsent(s, k -> com.cybersicilian.exile_command.post.TownReadout.view(level, k, near)));
             }
         });

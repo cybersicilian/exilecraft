@@ -101,7 +101,22 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
 | Phase Penetrating, BEAST | Cut: shooting through walls is unfair; BEAST is a joke item | |
 | Eager Edge | Cut: dashing is ParCool's | |
 
-### How perks are built (#609)
+### Crafting Vise Fittings
+
+Make the vise on a stump. Stand two iron plates over two iron rods, with an iron block between
+the rods and three smooth stone slabs across the foot. A press makes the plates. File or roll the rods.
+Build the fittings at a workbench. The layouts fit a 3×3 grid.
+
+| Socket | Layout | Example |
+| --- | --- | --- |
+| Ammo | Cap above powder, side plates and foil underneath | Water Essence, bronze plates and copper foil give Aqua Round its underwater use. |
+| Damage | Bind the focus on both sides over a two-part stem | The Magnificent Howl stem ends in a Rune of Wrath. The Goat Horn sits between two lengths of gold wire. |
+| Function | A spring between two side pieces, the working part above and its seat below | Field Doctor holds a golden apple over two bandages and a steel spring, seated on a silver plate. |
+
+A fitting's rarest required part sets its earliest Act. For Vorpal, the Soul Brazier makes an echo
+shard in Act 5 from amethyst, a goat horn and grave dust. The ancient city route opens later.
+
+### How Perks Are Built (#609)
 
 - **One item per perk, data on the gun.** A perk is an Exile Tinkers item (`gunsmith/GunPerk`, `GunPerks`), not an
   Iron's `ModifierItem` or an NTGL attachment. Its id goes on the gun's custom data (`exile_tinkers_perks`). This means

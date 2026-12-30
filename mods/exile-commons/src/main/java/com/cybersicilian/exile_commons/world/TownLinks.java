@@ -98,6 +98,11 @@ public final class TownLinks {
     /** The daily step with explicit server context for announcing finished links. */
     static void step(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server,
             SettlementData data, Map<String, Transport.Link> links) {
+        step(server,data,links,-1);
+    }
+
+    static void step(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server,
+            SettlementData data,Map<String,Transport.Link> links,long day) {
         List<TownTrade.Shipment> hauled = new ArrayList<>();
         List<SettlementData.Town> towns = new ArrayList<>();
         data.towns().forEach(towns::add);
@@ -141,7 +146,12 @@ public final class TownLinks {
                 Transport.day(link, ends, builders(from), from.settlement.market);
                 if (link.built != was) TownCrier.linkBuilt(server, a, b, link.built);
                 // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
-                hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
+                if(link.sea && day>=0 && server!=null && CountingHouse.local()) {
+                    var level=DailyTick.level(server,a.dimension);
+                    boolean storm=level.isPresent() && level.get().getDayTime()/24000L==day && level.get().isThundering();
+                    hauled.addAll(com.cybersicilian.exile_commons.economy.trade.SeaPassage.haul(link,stall(a),stall(b),
+                        DailyTick.goods,TownTrade.law(),day,server.overworld().getSeed(),storm));
+                } else hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }
         }
         lastHaul = List.copyOf(hauled);

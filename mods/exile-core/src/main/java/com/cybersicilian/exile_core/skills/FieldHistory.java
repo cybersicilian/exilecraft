@@ -69,7 +69,7 @@ final class FieldHistory extends SavedData {
         Long when = rain.get(net.minecraft.world.level.ChunkPos.asLong(pos));
         return when == null ? "No recorded rainfall" : Math.max(0, now - when) / 1000 + " h";
     }
-    private static FieldHistory load(CompoundTag n, HolderLookup.Provider reg) {
+    static FieldHistory load(CompoundTag n, HolderLookup.Provider reg) {
         var h = new FieldHistory();
         for (var entry : n.getList("records", Tag.TAG_COMPOUND)) {
             var t = (CompoundTag) entry;
@@ -79,7 +79,8 @@ final class FieldHistory extends SavedData {
                 case "death" -> h.dead.addLast(new FeatLight.Death(BlockPos.of(key), time, name));
                 case "track" ->
                     h.tracks.addLast(new FeatTrails.Print(BlockPos.of(key), name, t.getString("meal"), time,
-                            t.getLong("hour"), t.getBoolean("web"), t.getLong("ate")));
+                            t.getLong("hour"), t.getBoolean("web"), t.getLong("ate"),
+                            t.getString("species"), t.getString("animal")));
                 case "ash" -> h.ashes.put(key, name);
                 case "rain" -> h.rain.put(key, time);
             }
@@ -104,6 +105,10 @@ final class FieldHistory extends SavedData {
             t.putString("meal", v.meal());
             t.putLong("ate", v.ate());
             t.putLong("hour", v.hour());
+            if (!v.animal().isEmpty()) {
+                t.putString("animal",v.animal());
+                t.putString("species",v.species());
+            }
             t.putBoolean("web", v.web());
         }
         ashes.forEach((pos, what) -> row(list, "ash", pos, 0, what));

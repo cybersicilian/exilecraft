@@ -51,10 +51,13 @@ public final class CommandNetwork {
     public static final StreamCodec<ByteBuf, Territory> TERRITORY = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, Territory::cx, ByteBufCodecs.VAR_INT, Territory::cz, ByteBufCodecs.VAR_INT, Territory::radius, Territory::new);
 
-    public record OpenView(BlockPos post, int range, Territory land) implements CustomPacketPayload {
+    public record OpenView(BlockPos post, int range, Territory land, boolean planning) implements CustomPacketPayload {
+        public OpenView(BlockPos post, int range, Territory land) { this(post, range, land, false); }
+
         public static final Type<OpenView> TYPE = new Type<>(ExileCommand.id("open_view"));
         public static final StreamCodec<ByteBuf, OpenView> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, OpenView::post, ByteBufCodecs.VAR_INT, OpenView::range, TERRITORY, OpenView::land, OpenView::new);
+                BlockPos.STREAM_CODEC, OpenView::post, ByteBufCodecs.VAR_INT, OpenView::range, TERRITORY, OpenView::land,
+                ByteBufCodecs.BOOL, OpenView::planning, OpenView::new);
 
         @Override
         public Type<OpenView> type() {
@@ -313,13 +316,17 @@ public final class CommandNetwork {
         }
     }
 
+    private static final String PROTOCOL = "15";
+
     public static void register(RegisterPayloadHandlersEvent event) {
-        DistrictNetwork.register(event.registrar("10"));   // the district tray (#2442)
-        TradeNetwork.register(event.registrar("10"));      // trade orders from the post (#1926)
-        JobNetwork.register(event.registrar("10"));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
-        StampNetwork.register(event.registrar("10"));      // buildings stamped from the post (#1925)
-        BuildNetwork.register(event.registrar("10"));      // buildings by outline, and the Works tab (docs/commissions.md)
-        event.registrar("10")
+        CampNetwork.register(event.registrar(PROTOCOL));
+        DistrictNetwork.register(event.registrar(PROTOCOL));   // the district tray (#2442)
+        TradeNetwork.register(event.registrar(PROTOCOL));      // trade orders from the post (#1926)
+        SkillNetwork.register(event.registrar(PROTOCOL));
+        JobNetwork.register(event.registrar(PROTOCOL));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
+        StampNetwork.register(event.registrar(PROTOCOL));      // buildings stamped from the post (#1925)
+        BuildNetwork.register(event.registrar(PROTOCOL));      // buildings by outline, and the Works tab (docs/commissions.md)
+        event.registrar(PROTOCOL)
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))

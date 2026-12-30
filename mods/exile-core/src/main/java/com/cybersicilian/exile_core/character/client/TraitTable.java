@@ -21,7 +21,7 @@ import net.minecraft.network.chat.Component;
  * trait points. Click an icon to take or drop it; its name and what it does are written under the figure on hover. A full column fades its untaken choices.
  */
 final class TraitTable {
-    private static final int CELL = Icon.SIZE + 2, PURSE = 14, HEAD = 14, RULE = 5, COIN = 8;
+    private static final int CELL = Icon.SIZE + 2, PURSE = 14, HEAD = 14, RULE = 5, GEM = 8;
 
     /** A trait's place in the table: its x on screen, its y from the table's top before scrolling. */
     private record Cell(boolean boon, String id, int x, int y) {}
@@ -181,32 +181,37 @@ final class TraitTable {
         return true;
     }
 
-    // ---- the trait points as coins ---------------------------------------------------------------------------------
+    // ---- the trait points as gems ---------------------------------------------------------------------------------
 
     /** How wide {@link #purse} draws. */
-    static int purseWidth(Font font, Draft d) { return coins(d) * COIN + 2 + font.width(purseText(d)); }
+    static int purseWidth(Font font, Draft d) { return gems(d) * GEM + 2 + font.width(purseText(d)); }
 
-    /**
-     * The trait points: a gold coin for each one free, a hollow one for each a boon took, a red one for each boon past
-     * them; then how many are left (or over).
-     */
+    /** The count remains readable when symbols or colours are hard to distinguish. */
     static void purse(GuiGraphics g, Font font, Draft d, int x, int y) {
-        int budget = d.budget(), spent = d.spent(), n = coins(d);
-        for (int i = 0; i < n; i++) coin(g, x + i * COIN, y, i >= budget ? RED_INK : i < spent ? PAPER_EDGE : GOLD, i < spent && i < budget);
-        g.drawString(font, purseText(d), x + n * COIN + 2, y, d.pointsLeft() < 0 ? RED_INK : INK, false);
+        int budget = d.budget(), spent = d.spent(), n = gems(d);
+        for (int i = 0; i < n; i++) gem(g, x + i * GEM, y, i < spent, i >= budget);
+        g.drawString(font, purseText(d), x + n * GEM + 2, y, d.pointsLeft() < 0 ? RED_INK : INK, false);
     }
 
-    private static int coins(Draft d) { return Math.max(d.budget(), d.spent()); }
+    private static int gems(Draft d) { return Math.max(d.budget(), d.spent()); }
 
     private static Component purseText(Draft d) {
         int left = d.pointsLeft();
         return Component.translatable(left < 0 ? "exile_core.creation.points_over" : "exile_core.creation.points_left", Math.abs(left));
     }
 
-    private static void coin(GuiGraphics g, int x, int y, int colour, boolean hollow) {
-        g.fill(x + 2, y, x + 5, y + 7, colour);
-        g.fill(x + 1, y + 1, x + 6, y + 6, colour);
-        g.fill(x, y + 2, x + 7, y + 5, colour);
-        if (hollow) g.fill(x + 2, y + 2, x + 5, y + 5, PAPER);
+    private static void gem(GuiGraphics g, int x, int y, boolean spent, boolean over) {
+        int ink = over ? RED_INK : spent ? PAPER_EDGE : GOLD;
+        for (int row = 0; row < 7; row++) {
+            int inset = Math.abs(3 - row);
+            g.fill(x + inset, y + row, x + 7 - inset, y + row + 1, ink);
+            if (spent && inset < 3) g.fill(x + inset + 1, y + row, x + 6 - inset, y + row + 1, PAPER);
+        }
+        if (over) {
+            for (int i = 1; i < 6; i++) {
+                g.fill(x + i, y + i, x + i + 1, y + i + 1, RED_INK);
+                g.fill(x + 6 - i, y + i, x + 7 - i, y + i + 1, RED_INK);
+            }
+        } else if (!spent) g.fill(x + 2, y + 2, x + 4, y + 3, PAPER);
     }
 }

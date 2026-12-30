@@ -46,15 +46,15 @@
           "text": "your skin prickles when a spell is being cast at you from out of sight",
           "level": 5,
           "needs": "",
-          "how": "Nothing; you feel it."
+          "how": "A private chime warns you when an unseen caster targets you."
         },
         {
           "id": "ground_out",
           "name": "Ground Out",
           "text": "touch the ground and a spell's lingering effect on you drains into it",
           "level": 10,
-          "needs": "",
-          "how": "Alt + Use · Ground one lingering spell while standing on solid earth."
+          "needs": "a lingering hostile spell and solid footing",
+          "how": "Alt + Use · Drain one spell effect through your feet. Ordinary ailments stay."
         },
         {
           "id": "hold_the_thought",
@@ -62,7 +62,7 @@
           "text": "a spell that hits you can't break yours",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: a spell that hits you can't break yours."
+          "how": "Keep casting through a spell hit or counterspell. A heavy physical blow can still interrupt you."
         },
         {
           "id": "read_it",
@@ -86,7 +86,7 @@
           "text": "a spell that just misses you turns on its caster",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: a spell that just misses you turns on its caster."
+          "how": "Let an enemy spell fly just past you. It turns toward the caster after it misses."
         },
         {
           "id": "dead_air",

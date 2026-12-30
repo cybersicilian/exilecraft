@@ -196,7 +196,7 @@ public final class TownShops {
             if (s.market.stock(c.id()) - TownWants.reserve(s, c) >= 1) pool.add(c.id());
         }
         pool.sort(Comparator.naturalOrder());
-        int funded=town.finance.shops.expanded(town.finance,kind.id())?1:0;
+        int funded=town.finance.shops.expanded(town.finance,kind.id()) && EconomyLink.financeAccess().publishable()?1:0;
         return ShopRoster.curios(pool, townSeed(level, town) * 31 + kind.ordinal(), s.day,
                 ShopRoster.curios(s.tier, town.capital)+funded);
     }

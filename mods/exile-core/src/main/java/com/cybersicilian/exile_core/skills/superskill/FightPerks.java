@@ -101,8 +101,7 @@ public final class FightPerks {
     }
 
     private static void stagger(LivingEntity hit) {
-        hit.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER, STAGGER_SLOW, false, false));
-        hit.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER, 0, false, false));
+        com.cybersicilian.exile_core.skills.CombatBalance.stagger(hit, STAGGER, STAGGER_SLOW, 1);
     }
 
     /** Unbind strips the first good effect that medicine could lift; Steal Blessing keeps it. */

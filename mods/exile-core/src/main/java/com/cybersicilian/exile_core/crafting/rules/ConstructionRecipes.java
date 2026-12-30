@@ -66,6 +66,10 @@ public final class ConstructionRecipes {
                     || out.startsWith("neovitae:dungeon_") || out.equals("supplementaries:gold_gate")));
     }
 
+    private static boolean log(String item) {
+        return item.endsWith("_log") || item.endsWith("_stem");
+    }
+
     private static boolean rods(String item) {
         return item.equals("minecraft:stick") || item.equals("#c:rods/wooden") || item.equals("#c:rods/wood");
     }
@@ -100,6 +104,8 @@ public final class ConstructionRecipes {
             routes.add(new Route<>(entry.getKey(), r, out, type));
         }
         Predicate<String> has = known::contains;
+        // In a reduced set without the screw supplier, rivet the metal panels with iron nuggets.
+        String metalFastener = present.test("satiscraftory:screws") ? SCREWS : "minecraft:iron_nugget";
         Set<String> made = new HashSet<>();
         Map<String, JsonObject> powered = new TreeMap<>();
         for (var route : routes) {
@@ -121,7 +127,7 @@ public final class ConstructionRecipes {
             JsonObject r = route.source;
             if (!(r.get("key") instanceof JsonObject ingredients) || ingredients.size() == 0
                     || !(r.get("pattern") instanceof JsonArray)) continue;
-            JsonObject changed = shape(r, route.out, ingredients, has, powered);
+            JsonObject changed = shape(r, route.out, ingredients, has, powered, metalFastener);
             if (changed == null) {
                 if (route.out.endsWith("_catwalk_stairs")) made.add(route.out);
                 continue;
@@ -148,18 +154,20 @@ public final class ConstructionRecipes {
                     && id(inputs.get(0)).endsWith("_post")) {
                 recipes.remove(route.key);
             } else if (create && route.type.equals("create:cutting") && powered.containsKey(out)) {
-                // Keep one saw recipe per product even for providers that ship several shortcuts.
+                // A single saw profile, or an assembly if cutting alone would skip a second material.
                 recipes.remove(route.key);
             } else if (made.contains(out) && route.type.equals("woodworks:sawmill")) {
                 recipes.remove(route.key);
             }
         }
-        if (create) powered.forEach((out, r) ->
-                recipes.put(key.apply("exile_core:joinery/saw/" + out.replace(':', '/')), r));
+        if (create) powered.forEach((out, r) -> {
+            String process = text(r.get("type")).equals("create:cutting") ? "saw" : "assembly";
+            recipes.put(key.apply("exile_core:joinery/" + process + "/" + out.replace(':', '/')), r);
+        });
     }
 
     private static JsonObject shape(JsonObject r, String out, JsonObject ingredients, Predicate<String> has,
-                                    Map<String, JsonObject> powered) {
+                                    Map<String, JsonObject> powered, String metalFastener) {
         JsonElement stock = ingredients.entrySet().iterator().next().getValue();
         if (stock instanceof JsonArray single && single.size() == 1) stock = single.get(0);
         String material = stock instanceof JsonArray alternatives && !alternatives.isEmpty()
@@ -180,7 +188,16 @@ public final class ConstructionRecipes {
         }
         if (out.endsWith("_bridge_stair")) return DecorativeJoinery.bridge(r);
         if (out.equals("tfmg:rebar_stairs")) return fitted(r, stock, 3, " P", "PP", "CC");
-        if (out.startsWith("mcwstairs:") && out.endsWith("_stairs")) return DecorativeJoinery.fit(r, out, ingredients);
+        if ((out.startsWith("mcwstairs:") || out.startsWith("everycomp:mws/")) && out.endsWith("_stairs")) {
+            // Macaw's Compact uses six stripped logs, even when Moonlight wraps the stock.
+            // A saw can profile one log. Mixed treads and risers need both kinds in the crafter.
+            JsonObject hand = DecorativeJoinery.fit(r, out, ingredients, metalFastener);
+            if (hand != null && ingredients.entrySet().stream().allMatch(e -> log(id(e.getValue())))) {
+                if (ingredients.size() == 1) powered.putIfAbsent(out, sawing(r, stock, 1));
+                if (ingredients.size() == 2) powered.putIfAbsent(out, mechanical(r.deepCopy()));
+            }
+            return hand;
+        }
         if (ingredients.size() == 1 && !material.isEmpty()) {
             boolean wood = timber(material);
             boolean stair = kind.endsWith("_stairs") && rows.matches("./../.../|.../.././");
@@ -234,7 +251,16 @@ public final class ConstructionRecipes {
                 if (out.endsWith("_railing")) return fitted(r, board, 4, "PP", "SS", "JJ");
             }
         }
-        return DecorativeJoinery.fit(r, out, ingredients);
+        JsonObject hand = DecorativeJoinery.fit(r, out, ingredients, metalFastener);
+        if (hand != null && out.endsWith("_fence") && SHAPED.equals(text(r.get("type")))
+                && hand.getAsJsonObject("key").entrySet().stream()
+                        .map(e -> id(e.getValue())).anyMatch(i -> i.equals(PEG) || i.equals(metalFastener))) {
+            // The jig seats the joints. Preserve every post, rail, wire and bar, and the fitted batch cap.
+            JsonObject grid = mechanical(r.deepCopy());
+            grid.add("result", hand.get("result").deepCopy());
+            powered.putIfAbsent(out, grid);
+        }
+        return hand;
     }
 
     /** Some providers only ship stonecutting. Cut the matching slab first, then dress a batch.

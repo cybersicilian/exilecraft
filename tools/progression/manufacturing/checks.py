@@ -176,6 +176,15 @@ def sample_routes(inv):
 
 def availability(inv):
     problems = []
+    # The generated grids and saw cuts are under our control. None may fall
+    # outside the family audit just because its provider names the variant first.
+    for item, routes in inv.after.items():
+        if family_of(item):
+            continue
+        for r in routes:
+            if r.stage in ("hand", "powered", "assembly", "bench") and r.id.startswith((
+                    "exile_core:workshop/", "exile_core:joinery/")):
+                problems.append(f"{r.id} has no manufacturing family for {item}")
     for item, ids in inv.before.items():
         if family_of(item) and alive(inv.pack, item) and not inv.after.get(item):
             problems.append(f"Lost all recipes for {item} from {', '.join(ids[:3])}")

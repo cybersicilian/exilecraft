@@ -45,8 +45,8 @@
           "name": "To Let",
           "text": "hang a sign on an empty house and newcomers come to see it",
           "level": 5,
-          "needs": "a sign",
-          "how": "Alt + Use · Offer a vacant home for inspection."
+          "needs": "a placed sign by the door or a chest at Property 45",
+          "how": "Alt + Use · Invite newcomers from inside. At a chest, mark it for one garnet bead per eligible tenant each week, or collect into the Ledger. Crouch to stop."
         },
         {
           "id": "inventory",
@@ -54,47 +54,47 @@
           "text": "walk a house before you let it and the Ledger lists every furnishing in it",
           "level": 10,
           "needs": "your house",
-          "how": "Alt + Use · List furnishings in the Ledger."
+          "how": "Alt + Use · Record the furnishings in every room in your Ledger."
         },
         {
           "id": "show_round",
           "name": "Show Round",
           "text": "walk a newcomer through a house and they know whether it suits them",
           "level": 15,
-          "needs": "a newcomer",
-          "how": "Walk a newcomer through a house to see whether it suits them."
+          "needs": "a prospective tenant",
+          "how": "Alt + Use · Walk together into your vacant bedroom to hear what they think. Choose again to end the tour."
         },
         {
           "id": "fix_it",
           "name": "Fix It",
           "text": "mend a tenant's broken bed, door or light and their mood lifts",
           "level": 25,
-          "needs": "a tenant's broken bed, door or light",
-          "how": "Mend a tenant's broken bed, door or light and their mood lifts."
+          "needs": "a tenant’s broken bed, door or light",
+          "how": "Replace the damaged fixture in its original place to lift the tenant’s mood. Damage you caused yourself earns no credit."
         },
         {
           "id": "rent_holiday",
           "name": "Rent Holiday",
           "text": "waive a week's rent and the tenant's liking jumps",
           "level": 40,
-          "needs": "a tenant",
-          "how": "Waive a week's rent and the tenant's liking jumps."
+          "needs": "your tenant with a marked rent chest",
+          "how": "Alt + Use · Forgive the next seven days of rent."
         },
         {
           "id": "notice",
           "name": "Notice",
           "text": "ask a tenant to leave without the town holding a grudge",
           "level": 65,
-          "needs": "a tenant",
-          "how": "Ask a tenant to leave without the town holding a grudge."
+          "needs": "your tenant",
+          "how": "Alt + Use · Move this tenant to a suitable vacant bedroom in another house in town."
         },
         {
           "id": "boarding_house",
           "name": "Boarding House",
           "text": "a big house you built takes four tenants as easily as one, and they become friends",
           "level": 90,
-          "needs": "a big house",
-          "how": "Works by itself: a big house you built takes four tenants and they become friends."
+          "needs": "four separate bedrooms you built",
+          "how": "Alt + Use · Welcome four local tenants and introduce them to one another."
         }
       ]
     }

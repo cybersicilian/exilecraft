@@ -42,6 +42,13 @@ public final class GunWear {
         return com.cybersicilian.exile.rules.gunsmithing.GunWear.shots(durability);
     }
 
+    /** A dry test reads the installed grade, without advancing the random sequence. */
+    static boolean rough(ItemStack gun) {
+        var build = gun.get(Gunsmith.GUN_BUILD.get());
+        return build != null && com.cybersicilian.exile.rules.gunsmithing.GunWear
+                .misfires(build.lock().grade(), 0, Integer.MAX_VALUE, 0);
+    }
+
     /** Whether this pull of a built gun fails; plays the click and smoke when it does. Server side only. */
     public static boolean misfires(LivingEntity shooter, ItemStack gun) {
         GunBuild build = gun.get(Gunsmith.GUN_BUILD.get());
@@ -49,6 +56,8 @@ public final class GunWear {
             return false;
         }
         int shots = gun.isDamageableItem() ? gun.getMaxDamage() : Integer.MAX_VALUE;
+        if (gun.getDamageValue() < shots && com.cybersicilian.exile_core.skills.GunsmithingPerks.checked(gun))
+            return false;
         if (!com.cybersicilian.exile.rules.gunsmithing.GunWear.misfires(build.lock().grade(), gun.getDamageValue(),
                 shots, shooter.getRandom().nextDouble())) {
             return false;

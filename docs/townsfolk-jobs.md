@@ -14,6 +14,33 @@ their own system: [townsfolk-roster.md](townsfolk-roster.md). "Town center" is r
 hunter takes game past a pair and leaves the pair. Not looked at in a client: the Jobs tab
 ([#3613](https://github.com/cybersicilian/exilecraft/issues/3613)).
 
+## Choosing a Worker
+
+In **Jobs**, select the number of workers on a trade or press **V** to compare its candidates. The trade’s
+skill comes first. Select a column or press **1** through **6** to sort everyone before paging. Use **[** and
+**]** for more skills and **,** and **.** for more residents. Arrow keys inspect the levels. Press **Enter** on
+a person to reserve or release that post. You can reserve a future workplace while its owner is helping build it.
+A hire or absence keeps priority. A town commitment rules out a second paid shift at the hiring hall.
+
+A worker starts with three strengths. A single mark means double practice and a pair means triple. Earned
+experience stays with the person through reassignment, birthdays and a change of town. A saved lesson takes
+precedence over a starting value. Practice comes from completed work. Walking toward a site or finding an empty
+barrel earns nothing. Agility affects speed under load. A work stroke uses the skill of the task in hand,
+gaining 2% in rate for each level after the first. Travel, waiting for materials and a full yard still take time.
+
+## From Camp to Permanent Work
+
+[Found a working street](plans/three-scales.md#from-a-charter-to-a-working-street) from a Charter. Before it has a
+Workshop, a new town can house up to four founding residents in temporary camp beds. The active crew draws from
+available adults during work hours. It rotates between hauling, construction, making goods, timber and stone.
+A painted district grants the crew a small reserve target. An active bill can ask for more. A draft cannot.
+
+Use **O → Jobs** to order permanent posts before the rooms exist. A survey can seat a Builder in a completed
+Builder’s Shed. A Field and a Farmhouse give a Farmer a place to work. A shift in the crew does not itself confer
+a profession. Specialists, hires, children and explicit unit orders keep their own routines. The first four
+residents can fill four requested posts while the crew is active. Camp shows the resulting gap in the automatic
+watch. Recall the crew to return to ordinary labor and guard assignment. Further arrivals need real housing.
+
 ## 1. A job is a sheet of tasks
 
 A trade is no longer one daily figure with a name. It is a short list of **tasks**, each a work goal in data

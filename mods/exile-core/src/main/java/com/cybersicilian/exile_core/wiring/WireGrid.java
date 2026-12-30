@@ -34,12 +34,13 @@ public final class WireGrid {
 
     /** One colour's walk from one tile: the ends that give energy out, good until a wire it touches changes. */
     static final class Net {
-        final List<End> inserts;
+        final List<End> inserts, sources;
         private final long[] tiles;
         private boolean stale;
 
-        private Net(List<End> inserts, long[] tiles) {
+        private Net(List<End> inserts, List<End> sources, long[] tiles) {
             this.inserts = inserts;
+            this.sources = sources;
             this.tiles = tiles;
         }
 
@@ -73,7 +74,7 @@ public final class WireGrid {
 
     /** Walks colour {@code c}'s network through {@code from} and keeps the walk until a tile on it changes. */
     static Net walk(Level level, BlockPos from, WireColour c) {
-        List<End> out = new ArrayList<>();
+        List<End> out = new ArrayList<>(), sources = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
         todo.add(from);
@@ -81,8 +82,11 @@ public final class WireGrid {
         while (!todo.isEmpty() && seen.size() <= MAX_TILES) {
             BlockPos p = todo.poll();
             if (!(level.getBlockEntity(p) instanceof WireBundleBlockEntity be)) continue;
+            BlockPos remote = Substations.peer(level, be, c);
+            if (remote != null && seen.add(remote)) todo.add(remote);
             WireLook look = be.look();
             for (Direction d : Direction.values()) {
+                if (be.isSignal() && look.toBlock(c, d) && be.mode(c, d).extracts()) sources.add(new End(p, d));
                 if (look.toBlock(c, d) && be.mode(c, d).inserts()) out.add(new End(p, d));
                 BlockPos n = p.relative(d);
                 if (look.toWire(c, d) && level.isLoaded(n) && seen.add(n)) todo.add(n);
@@ -91,7 +95,7 @@ public final class WireGrid {
         long[] tiles = new long[seen.size()];
         int i = 0;
         for (BlockPos p : seen) tiles[i++] = p.asLong();
-        Net net = new Net(List.copyOf(out), tiles);
+        Net net = new Net(List.copyOf(out), List.copyOf(sources), tiles);
         Long2ObjectOpenHashMap<List<Net>> members = MEMBERS.computeIfAbsent(level, l -> new Long2ObjectOpenHashMap<>());
         for (long t : tiles) {
             List<Net> on = members.get(t);

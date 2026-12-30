@@ -45,7 +45,11 @@ public final class FirstAidBackend implements BodyBackend {
     }
 
     @Override
-    public boolean present() { return true; }
+    public boolean cool(ServerPlayer player) {
+        return model(player) instanceof com.cybersicilian.exile_core.body.AcuteInjury injury && injury.exile$cool(player);
+    }
+
+    @Override public boolean present() { return true; }
 
     @Override
     public BodyHealth read(ServerPlayer player) {

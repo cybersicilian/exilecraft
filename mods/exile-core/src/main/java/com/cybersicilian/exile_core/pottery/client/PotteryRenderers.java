@@ -119,6 +119,15 @@ final class PotteryRenderers {
                 else Boxes.box(buffers.getBuffer(RenderType.cutout()), pose.last(), Boxes.sprite(Boxes.LAVA), 5 * P,
                         surface - 0.01f, 5 * P, 11 * P, surface, 11 * P, 0xFF000000 | dim(c), light, OverlayTexture.NO_OVERLAY,
                         1 << net.minecraft.core.Direction.UP.ordinal());
+                if (be.dross()) {
+                    int face = 1 << net.minecraft.core.Direction.UP.ordinal();
+                    var crust = buffers.getBuffer(RenderType.cutout());
+                    var sprite = Boxes.sprite(Boxes.LAVA);
+                    Boxes.box(crust, pose.last(), sprite, 5 * P, surface, 5 * P, 9 * P, surface + P / 8, 7 * P,
+                            0xFF534936, light, OverlayTexture.NO_OVERLAY, face);
+                    Boxes.box(crust, pose.last(), sprite, 8 * P, surface, 8 * P, 11 * P, surface + P / 8, 11 * P,
+                            0xFF625340, light, OverlayTexture.NO_OVERLAY, face);
+                }
             }
             ItemStack charge = be.charge();
             int shown = Math.min(PIECES.length, charge.getCount());

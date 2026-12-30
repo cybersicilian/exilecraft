@@ -50,6 +50,7 @@ public final class PressedParts {
     /** Hooks the press line into Exile Core's {@link PressWork}. */
     static void register() {
         PressWork.register(PressedParts::press);
+        com.cybersicilian.exile_core.compat.MachineRuns.partMaker(PressedParts::machinePart);
     }
 
     /** The pattern a hand forging of {@code part} in {@code metal} teaches: {@code exile_tinkers:forge/<part>/<metal>}. */
@@ -64,6 +65,40 @@ public final class PressedParts {
             return;
         }
         Patterns.learn(smith.getServer(), Characters.id(smith), pattern(part, metal));
+    }
+
+    /** One marked blank and exactly its remaining metal, one unit per occupied crafter.
+     * The normal press checks heat, learned pattern, treatment and profile before grading. */
+    @Nullable
+    static ItemStack machinePart(ServerLevel level, BlockPos at, UUID owner, net.minecraft.world.item.crafting.CraftingInput grid) {
+        ItemStack blank = ItemStack.EMPTY;
+        int units = 0;
+        for (ItemStack stack : grid.items()) {
+            if (stack.isEmpty()) continue;
+            if (stack.getCount() != 1 || stack.hasCraftingRemainingItem()) return null;
+            units++;
+            if (stack.has(Forge.WORK.get())) {
+                if (!blank.isEmpty() && (!stack.is(blank.getItem()) ||
+                        !stack.get(Forge.WORK.get()).equals(blank.get(Forge.WORK.get())))) return null;
+                blank = stack;
+            }
+        }
+        if (blank.isEmpty()) return null;
+        var part = ForgeTable.part(blank.get(Forge.WORK.get()).part()).orElse(null);
+        var metal = ForgeTable.metalFor(blank).orElse(null);
+        if (part == null || metal == null || units != part.ingots()) return null;
+        for (ItemStack stack : grid.items()) {
+            if (stack.isEmpty() || stack == blank) continue;
+            if (!stack.is(metal.tag()) || stack.has(Forge.FORGED.get())
+                    || !metal.coldWork() && Heat.of(stack, level.getGameTime()) < metal.workTemp()) return null;
+        }
+        var result = press(level, at, owner, blank.copyWithCount(units), false);
+        if (result == null || !result.pressed() || result.made().size() != 1) return null;
+        ItemStack made = result.made().getFirst();
+        Forged forged = made.get(Forge.FORGED.get());
+        if (forged == null) return null;
+        made.set(Forge.FORGED.get(), forged.withQuality(ForgeQuality.FINE));
+        return made;
     }
 
     /** {@link PressWork.Handler}: claims every stack with {@link Work} on it. */

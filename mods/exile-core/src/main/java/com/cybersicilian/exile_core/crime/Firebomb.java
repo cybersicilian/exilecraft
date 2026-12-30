@@ -84,7 +84,10 @@ public final class Firebomb extends ThrowableItemProjectile {
                 for (int dy : new int[] {0, -1, 1}) {
                     BlockPos cell = at.offset(dx, dy, dz);
                     if (!level.getBlockState(cell).isAir() || !BaseFireBlock.canBePlacedAt(level, cell, Direction.UP)) continue;
-                    if (com.cybersicilian.exile_core.explosive.Blasts.place(level, thrower, cell, BaseFireBlock.getState(level, cell))) set++;
+                    if (com.cybersicilian.exile_core.explosive.Blasts.place(level, thrower, cell, BaseFireBlock.getState(level, cell))) {
+                        if (thrower instanceof ServerPlayer player) FireSpread.start(player, level, struck, cell);
+                        set++;
+                    }
                     break;
                 }
             }

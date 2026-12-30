@@ -51,7 +51,7 @@
           "text": "dip paper in any liquid to see whether it is acid, lye or neither",
           "level": 5,
           "needs": "paper",
-          "how": "Use paper on a liquid in the world or in a tub."
+          "how": "Use plain paper on a liquid or the first filled tank. Red means acid, blue means lye and unchanged paper means neither."
         },
         {
           "id": "scratch_test",
@@ -59,7 +59,7 @@
           "text": "scratch stone or ore with a nugget to learn whether the pick in your pack can cut it",
           "level": 10,
           "needs": "a metal nugget",
-          "how": "Use a nugget on a block."
+          "how": "Use a nugget on stone or ore to see a working pick in your pack that can harvest it. A refusal means none qualifies."
         },
         {
           "id": "quick_leach",
@@ -80,18 +80,18 @@
         {
           "id": "streak_reader",
           "name": "Streak Reader",
-          "text": "a streak plate names a mineral without the acid test",
+          "text": "identify the main element of a mineral on a cold streak plate",
           "level": 40,
-          "needs": "a streak plate and a mineral",
-          "how": "Rub a mineral on a streak plate to learn its name without the acid test."
+          "needs": "a mineral and a smooth stone or quartz plate",
+          "how": "Use the mineral on smooth stone, smooth quartz, quartz block, white terracotta or calcite. Unknown starfall elements stay hidden until isolated."
         },
         {
           "id": "second_wash",
           "name": "Second Wash",
-          "text": "pour a leaching tub's spent ash into a second tub and leach it again for what the first pass left",
+          "text": "recover bone meal from spent leaching ash",
           "level": 65,
           "needs": "spent ash from a leaching tub",
-          "how": "Alt + Use · Wash in a second tub."
+          "how": "Alt + Use · Wash spent ash in a different leaching tub to recover bone meal."
         },
         {
           "id": "nose_for_it",
@@ -112,8 +112,8 @@
           "name": "Skim the Dross",
           "text": "draw a rod across a melt to take its slag off the top before you pour",
           "level": 5,
-          "needs": "a rod",
-          "how": "Alt + Use · Skim a working hearth for slag."
+          "needs": "a rod and a hot crucible",
+          "how": "Alt + Use · Skim the slag before pouring."
         },
         {
           "id": "seed_crystal",
@@ -129,15 +129,15 @@
           "text": "your cupel hearth batches give one more silver nugget",
           "level": 15,
           "needs": "a cupel hearth",
-          "how": "Cupel silver in the cupel hearth at the Chemist's bench; each batch gives one more nugget."
+          "how": "Start a silver or litharge batch at a cupel hearth. Both yield an extra silver nugget, including when silver is the byproduct."
         },
         {
           "id": "banked_fire",
           "name": "Banked Fire",
           "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone",
           "level": 25,
-          "needs": "ash or charcoal",
-          "how": "Alt + Use · Bank a running retort to finish the batch."
+          "needs": "ash",
+          "how": "Alt + Use · Bank a hot retort to finish its batch after the fire goes out."
         },
         {
           "id": "double_distil",
@@ -145,7 +145,7 @@
           "text": "the retort gives one more of its product",
           "level": 40,
           "needs": "a retort",
-          "how": "Works by itself: a batch you distil in the retort gives one more of its product."
+          "how": "Start a retort batch at the Chemist’s bench. You recover one extra unit of the main product, even for one-unit batches."
         },
         {
           "id": "reclaim_the_lead",
@@ -158,10 +158,10 @@
         {
           "id": "assay_grade",
           "name": "Assay Grade",
-          "text": "metals you refine by hand count as the next purity grade",
+          "text": "refine metal for repairs that restore an extra quarter of durability per purity grade",
           "level": 90,
-          "needs": "metals you refine by hand",
-          "how": "Works by itself: metals you refine by hand count as the next purity grade."
+          "needs": "a repair station, worn gear and matching assayed metal",
+          "how": "Smelt or refine metal by hand. Use a matching graded repair material off hand at a repair station. Save high grades for badly worn gear."
         }
       ]
     },
@@ -175,15 +175,15 @@
           "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint",
           "level": 5,
           "needs": "string and off-hand saltpetre",
-          "how": "Alt + Use · Make a slow match. Use the match to light a fire."
+          "how": "Alt + Use · Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock."
         },
         {
           "id": "coloured_flame",
           "name": "Coloured Flame",
-          "text": "throw a pinch of a metal salt on any fire and it burns in that metal's colour for a while",
+          "text": "light a minute-long signal fire that outlines approaching monsters",
           "level": 10,
-          "needs": "metal salt or metal nugget",
-          "how": "Alt + Use · Colour the fire for a minute."
+          "needs": "a metal salt or metal nugget and a lit fire",
+          "how": "Alt + Use · Colour a fire for a minute. It outlines monsters in the open within seven blocks."
         },
         {
           "id": "draught_hood",
@@ -199,15 +199,15 @@
           "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp",
           "level": 25,
           "needs": "gunpowder and off-hand sieve or mesh",
-          "how": "Alt + Use · Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it."
+          "how": "Alt + Use · Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp."
         },
         {
           "id": "true_ratio",
           "name": "True Ratio",
-          "text": "black powder you mix comes out one grade better",
+          "text": "protect incomplete batches from an accidental grind and improve the grade of finished powder",
           "level": 40,
-          "needs": "black powder",
-          "how": "Mix black powder; it comes out one grade better."
+          "needs": "a mortar with a batch in it",
+          "how": "Use the mortar with an empty off hand. Invalid mixes stay in the bowl unless you crouch to discard them. Valid batches gain ten grade points, up to 100."
         },
         {
           "id": "sand_bucket",
@@ -220,10 +220,10 @@
         {
           "id": "flash_test",
           "name": "Flash Test",
-          "text": "a pinch of powder in the flame tells its grade",
+          "text": "test a loaded mortar before grinding to predict its yield and final grade",
           "level": 90,
-          "needs": "a pinch of powder and a flame",
-          "how": "Burn a pinch of powder in a flame to read its grade."
+          "needs": "a mortar with a batch in it",
+          "how": "Alt + Use · Preview grade and yield without spending the batch. Crouch with loose dust at a flame to test a pinch."
         }
       ]
     }

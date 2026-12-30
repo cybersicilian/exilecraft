@@ -17,6 +17,18 @@ class FishingRulesTest {
     private static final Set<String> NO_PERKS = Set.of();
 
     @Test
+    void overnightHaulSurvivesSleepWithoutReplayingMissedNights() {
+        assertEquals(-1, FishingRules.dueNight(21999,14000,-1));
+        assertEquals(0, FishingRules.dueNight(22000,14000,-1));
+        assertEquals(0, FishingRules.dueNight(24000,14000,-1));
+        assertEquals(-1, FishingRules.dueNight(24000,24000,-1));
+        assertEquals(-1, FishingRules.dueNight(24001,14000,0));
+        assertEquals(-1, FishingRules.dueNight(30000,14000,-1));
+        assertEquals(2, FishingRules.dueNight(72000,1000,-1));
+        assertEquals(-1, FishingRules.dueNight(72001,1000,2));
+    }
+
+    @Test
     void riverFishBiteFromTheStart() {
         assertTrue(FishingRules.mayFish(Water.RIVER, 1, NO_PERKS::contains));
         assertFalse(FishingRules.mayFish(Water.SEA, 1, NO_PERKS::contains));

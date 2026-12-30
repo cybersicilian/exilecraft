@@ -125,6 +125,13 @@ public final class PotteryRegistry {
                     JEWEL_BAND_MOULD.get()).build(null));
 
     // --- items: unfired forms (what the clay forming table makes) ---
+    public static final DeferredItem<Item> UNFIRED_GUARD = unfired("unfired_guard");
+    public static final DeferredItem<Item> FIRED_GUARD = ITEMS.registerSimpleItem("fired_guard", new Item.Properties().stacksTo(1));
+    private static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> FIGURES =
+            DeferredRegister.create(Registries.ENTITY_TYPE,ExileCore.MODID);
+    public static final Supplier<net.minecraft.world.entity.EntityType<TerracottaGuard>> GUARD = FIGURES.register("terracotta_guard",
+            () -> net.minecraft.world.entity.EntityType.Builder.<TerracottaGuard>of(TerracottaGuard::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(.65f,1.95f).clientTrackingRange(8).build("terracotta_guard"));
     public static final DeferredItem<Item> UNFIRED_BOWL = unfired("unfired_bowl");
     public static final DeferredItem<Item> UNFIRED_COOKING_POT = unfired("unfired_cooking_pot");
     public static final DeferredItem<Item> UNFIRED_CROCK = unfired("unfired_crock");
@@ -172,6 +179,9 @@ public final class PotteryRegistry {
 
     /** The one call from ExileCore's constructor. */
     public static void init(IEventBus modBus) {
+        FIGURES.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(GUARD.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()));
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
@@ -199,6 +209,8 @@ public final class PotteryRegistry {
             for (DeferredItem<Item> i : List.of(UNFIRED_BOWL, UNFIRED_COOKING_POT, UNFIRED_CROCK, UNFIRED_STORAGE_JAR,
                     UNFIRED_CRUCIBLE, UNFIRED_CLAY_CAULDRON, UNFIRED_FLOWER_POT, UNFIRED_ROOF_SHINGLES, UNFIRED_PICK_HEAD_MOULD,
                     UNFIRED_AXE_HEAD_MOULD, UNFIRED_BLADE_MOULD, UNFIRED_INGOT_MOULD, ROOF_SHINGLES)) e.accept(i);
+            e.accept(UNFIRED_GUARD);
+            e.accept(FIRED_GUARD);
             e.accept(CHARCOAL_PILE_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             e.accept(CRUCIBLE_ITEM);

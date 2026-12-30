@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "input": "exile_core:unfired_guard",
+      "result": "exile_core:fired_guard",
+      "count": 1,
+      "ticks": 16000,
+      "energy": 1600
+    }
+  ]
+}

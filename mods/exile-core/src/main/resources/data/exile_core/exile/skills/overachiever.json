@@ -85,7 +85,7 @@
           "text": "hunger and thirst drop 10% slower while you train a skill at 99",
           "level": 65,
           "needs": "a skill at 99",
-          "how": "Works by itself: hunger and thirst drop 10% slower while you train a skill at 99."
+          "how": "Training at level 99 reduces calorie burn and vampire thirst by 10%."
         },
         {
           "id": "encore",

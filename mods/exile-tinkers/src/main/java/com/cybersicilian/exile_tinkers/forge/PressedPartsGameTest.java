@@ -55,7 +55,15 @@ public final class PressedPartsGameTest {
             helper.fail("a press whose owner never forged a steel pick head should refuse the blank, got " + unknown);
             return;
         }
+        var cells = java.util.stream.IntStream.range(0, head.ingots()).mapToObj(i -> blank.copyWithCount(1)).toList();
+        var grid = net.minecraft.world.item.crafting.CraftingInput.of(cells.size(), 1, cells);
+        helper.assertTrue(PressedParts.machinePart(level, at, owner, grid) == null, "unknown pattern in crafter");
         Patterns.learn(level.getServer(), owner, PressedParts.pattern(head, steel));
+        var fine = PressedParts.machinePart(level, at, owner, grid);
+        helper.assertTrue(fine != null && fine.is(head.result()) && fine.get(Forge.FORGED.get()).quality() == ForgeQuality.FINE,
+                "Tolerances did not make a Fine part");
+        var shortGrid = net.minecraft.world.item.crafting.CraftingInput.of(cells.size() - 1, 1, cells.subList(1, cells.size()));
+        helper.assertTrue(PressedParts.machinePart(level, at, owner, shortGrid) == null, "unfinished blank made a part");
         if (!steel.coldWork()) {
             PressWork.Outcome chilled = PressedParts.press(level, at, owner, cold, false);
             if (chilled == null || chilled.pressed()) {

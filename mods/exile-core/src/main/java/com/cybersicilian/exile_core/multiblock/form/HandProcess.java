@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelSignals;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -110,6 +111,27 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     @Override public ItemInteractionResult use(FormedMachine m, String part, Player player,
                                               InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || player.isSpectator()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        stroke(m, player, stack, hit.getBlockPos());
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override public MachinePanel.Flow flow(FormedMachine m) {
+        var flow = StockMachine.super.flow(m);
+        var bed = flow.in().getFirst();
+        return new MachinePanel.Flow(List.of(bed.with(bed.actions() | MachinePanel.Buffer.STROKE)), flow.progress(), flow.out());
+    }
+
+    @Override public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        if (!MachinePanels.CRANK.equals(action)) return StockMachine.super.act(m, player, action, arg, value);
+        var at = m.controllerPos();
+        if (!MachinePanels.IN.equals(arg) || value != 0 || player.isSpectator() || !player.isAlive()
+                || player.level() != m.level() || !MachinePanels.inReach(player, at) || !m.level().mayInteract(player, at))
+            return false;
+        return stroke(m, player, player.getMainHandItem(), at);
+    }
+
+    /** Panel crank and world stroke share payment, protection, obstruction and recovery. */
+    private boolean stroke(FormedMachine m, Player player, ItemStack stack, BlockPos at) {
         Why refusal;
         if (!MachineSettings.running(m)) refusal = Why.CHOOSE;
         else if (progress(m) < 1) refusal = Why.BUSY;
@@ -118,7 +140,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
             BlockPos blocked = obstruction(m);
             if (blocked != null) {
                 if (player instanceof ServerPlayer sp) Cue.no(sp, blocked, Why.PLACE);
-                return ItemInteractionResult.SUCCESS;
+                return false;
             }
             refusal = Dispatch.deliver(m, result, player);
         }
@@ -126,19 +148,20 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
             stack.consume(cost, player);
             finish(m);
             if (player instanceof ServerPlayer sp) {
-                if (result instanceof Product && Fittings.fitted(m, "deliver").isEmpty())
-                    Cue.made(sp.serverLevel(), hit.getBlockPos(), result.display(), sp);
+                if (result instanceof Product && Dispatch.chute(m).isEmpty())
+                    Cue.made(sp.serverLevel(), at, result.display(), sp);
                 if (result instanceof Treatment)
-                    Cue.stirred(sp.serverLevel(), Fittings.fitted(m, "patient").map(Fittings.Site::at).orElse(hit.getBlockPos()));
-                Cue.glance(sp, hit.getLocation(), Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
+                    Cue.stirred(sp.serverLevel(), Fittings.fitted(m, "patient").map(Fittings.Site::at).orElse(at));
+                // Keep the cue on its owning cell, including hits on the upper, south and east boundaries.
+                Cue.glance(sp, at, Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
                 ExileHints.fire(sp, WORKED, m.definition().toString());
                 if (!m.spec().group().isEmpty() && !m.spec().group().equals(m.definition().getPath()))
                     ExileHints.fire(sp, WORKED, m.definition().getNamespace() + ":" + m.spec().group());
             }
-            return ItemInteractionResult.SUCCESS;
+            return true;
         }
-        if (player instanceof ServerPlayer sp) Cue.no(sp, hit.getBlockPos(), refusal, payment());
-        return ItemInteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp) Cue.no(sp, at, refusal, payment());
+        return false;
     }
 
     @Override public void formed(FormedMachine m) { m.data().putBoolean(MARKER, true); }
@@ -168,7 +191,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
                 () -> stock(m), s -> save(m, s), s -> s.is(input), () -> new ItemStack(input).getMaxStackSize());
     }
 
-    /** Check a stroke channel only before paid work. Never load a missing chunk. */
+    /** Verify the same clearance for a stroke and a visible interlock. Never load a missing chunk. */
     @Nullable private BlockPos obstruction(FormedMachine m) {
         var cursor = new BlockPos.MutableBlockPos();
         for (var cell : m.layout().requiredAir()) {
@@ -185,6 +208,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         m.data().remove(BLOCKED);
         m.data().remove(BACKED_UP);
         MachineRecord.add(m, result instanceof Product p ? p.count() : 1);
+        if (m instanceof FormedMasterBlockEntity master) master.body().set(MachinePanel.Kind.WORKING,null);
         m.changed();
     }
 
@@ -199,9 +223,9 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         if (level.getGameTime() < m.data().getLong(READY)) return;
         FormedStock stock = stock(m);
         if (stock.count() < cost || !stock.kind().is(input) || !MachineSettings.running(m)) return;
-        var socket = Fittings.port(m, "deliver").orElse(null);
+        var socket = MachineSettings.ejects(m) ? Fittings.port(m, "deliver").orElse(null) : null;
         if (socket != null && !level.isLoaded(socket.at())) return;
-        var outlet = Fittings.fitted(m, "deliver").orElse(null);
+        var outlet = Dispatch.chute(m).orElse(null);
         var pad = Fittings.fitted(m, "patient").orElse(null);
         Player patient = null;
         if (result instanceof Treatment dose) {
@@ -274,10 +298,10 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
             return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "patient", result.label()))
                     .pointing(pad.at(), ItemStack.EMPTY);
         }
-        var socket = Fittings.port(m, "deliver").orElse(null);
+        var socket = MachineSettings.ejects(m) ? Fittings.port(m, "deliver").orElse(null) : null;
         if (socket != null && !m.level().isLoaded(socket.at()))
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "unloaded"));
-        var outlet = Fittings.fitted(m, "deliver").orElse(null);
+        var outlet = Dispatch.chute(m).orElse(null);
         if (outlet != null && m.data().getBoolean(BACKED_UP))
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "chute")).pointing(outlet.at(), ItemStack.EMPTY);
         if (outlet == null && !stock.fits(List.of(result.display())))
@@ -293,5 +317,11 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         var effect = new Quantity(new ItemStack(Items.POTION), dose.label(), dose.effect().value().getDisplayName());
         return new MachinePanel.Recipe(List.of(), false, false,
                 new MachinePanel.Batch(List.of(Quantity.items(payment())), List.of(effect), ticks, 1));
+    }
+
+    @Override public List<PanelSignals.Point> instruments(FormedMachine m) {
+        if (m.layout().requiredAir().isEmpty()) return List.of();
+        var free = obstruction(m)==null;
+        return List.of(new PanelSignals.Point("gate.clearance",free?1:0,1,1,"","exile_core.machine.dial.clearance"));
     }
 }

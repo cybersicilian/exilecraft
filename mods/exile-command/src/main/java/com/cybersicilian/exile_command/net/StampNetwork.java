@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.net;
 
 import com.cybersicilian.exile.rules.command.StreetPlan;
+import com.cybersicilian.exile.rules.command.MaterialBill;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsBuilding;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
@@ -41,19 +42,57 @@ public final class StampNetwork {
     /** The most templates sent to a view. */
     public static final int MAX_ROWS = 128;
 
+    public record Timber(String wood, List<Integer> gaps, int logs, int stone, int standing, int quarry) {
+        public Timber(String wood, List<Integer> gaps) { this(wood, gaps, 0, 0, 0, 0); }
+        public String species() { return MaterialBill.species(wood); }
+        public boolean masonry() { return wood.endsWith("_stone"); }
+
+        public Timber {
+            gaps = List.copyOf(gaps);
+            if (logs < 0 || stone < 0 || standing < 0 || quarry < 0)
+                throw new IllegalArgumentException("Invalid material estimate");
+            if (gaps.size() != StreetPlan.LIMIT) throw new IllegalArgumentException("Incomplete timber bill");
+        }
+
+        static final StreamCodec<ByteBuf, Timber> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(32), Timber::wood,
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(StreetPlan.LIMIT)), Timber::gaps,
+                ByteBufCodecs.VAR_INT, Timber::logs, ByteBufCodecs.VAR_INT, Timber::stone,
+                ByteBufCodecs.VAR_INT, Timber::standing, ByteBufCodecs.VAR_INT, Timber::quarry, Timber::new);
+    }
+
     /** Shortages by street length, after all open bills. Each index covers the whole line of lots. */
-    public record Row(String id, String icon, int width, int depth, List<Integer> shortages, List<String> rooms) {
+    public record Row(String id, String icon, int width, int depth, List<Integer> shortages, List<String> rooms, List<Timber> options) {
+        public Row(String id, String icon, int width, int depth, List<Integer> shortages, List<String> rooms) {
+            this(id, icon, width, depth, shortages, rooms, List.of());
+        }
         public Row {
+            options = List.copyOf(options);
+            if (options.size() > 16) throw new IllegalArgumentException("Too many timbers");
             shortages = List.copyOf(shortages);
             rooms = List.copyOf(rooms);
             if (shortages.size() != StreetPlan.LIMIT || width < 1 || depth < 1)
                 throw new IllegalArgumentException("Incomplete template");
         }
         public int lacking() { return shortages.getFirst(); }
-        static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Row::id,
+        /** Keep species buttons in place when a fresh survey changes the recommendation. */
+        public List<String> species() { return options.stream().map(Timber::species).distinct().sorted().toList(); }
+        public String choose(String species, boolean masonry) {
+            String id = species + (masonry ? "_stone" : "");
+            return options.stream().anyMatch(t -> t.wood().equals(id)) ? id : material(species).wood();
+        }
+        public Timber material(String preferred) {
+            if (options.isEmpty()) return new Timber("", shortages);
+            for (var option : options) if (option.wood().equals(preferred)) return option;
+            return options.getFirst();
+        }
+
+        private static final StreamCodec<ByteBuf, Row> BASE = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Row::id,
                 ByteBufCodecs.stringUtf8(128), Row::icon, ByteBufCodecs.VAR_INT, Row::width, ByteBufCodecs.VAR_INT, Row::depth,
                 ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(StreetPlan.LIMIT)), Row::shortages,
                 ByteBufCodecs.stringUtf8(48).apply(ByteBufCodecs.list(8)), Row::rooms, Row::new);
+        static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(BASE, r -> r,
+                Timber.CODEC.apply(ByteBufCodecs.list(16)), Row::options, (r, options) ->
+                        new Row(r.id, r.icon, r.width, r.depth, r.shortages, r.rooms, options));
     }
 
     /** Small outlines for the planning view. Detailed bills stay on demand. */
@@ -96,12 +135,14 @@ public final class StampNetwork {
     }
 
     /** Only endpoints are sent. The town recomputes the lots with the actual template and the current sight line. */
-    public record Order(String id, BlockPos at, BlockPos end, int turns) implements CustomPacketPayload {
+    public record Order(String id, BlockPos at, BlockPos end, int turns, boolean draft, String timber) implements CustomPacketPayload {
+        public Order(String id, BlockPos at, BlockPos end, int turns, boolean draft) { this(id, at, end, turns, draft, ""); }
+        public Order(String id, BlockPos at, BlockPos end, int turns) { this(id, at, end, turns, false); }
         public Order(String id, BlockPos at, int turns) { this(id, at, at, turns); }
         public static final Type<Order> TYPE = new Type<>(ExileCommand.id("stamp_order"));
         public static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Order::id,
                 BlockPos.STREAM_CODEC, Order::at, BlockPos.STREAM_CODEC, Order::end,
-                ByteBufCodecs.VAR_INT, Order::turns, Order::new);
+                ByteBufCodecs.VAR_INT, Order::turns, ByteBufCodecs.BOOL, Order::draft, ByteBufCodecs.stringUtf8(32), Order::timber, Order::new);
 
         @Override public Type<Order> type() { return TYPE; }
     }
@@ -133,19 +174,56 @@ public final class StampNetwork {
         if (town.isEmpty()) return Book.NONE;
         var stock = Stamps.Inventory.of(level, town.get());
         List<Row> rows = new ArrayList<>();
+        var local = localTimber(level, town.get());
+        local.replaceAll(stock::timber);
+        var mines = town.get().districts().all().stream().filter(d ->
+                d.kind == com.cybersicilian.exile.rules.district.DistrictKind.MINE && !d.paused()).toList();
+        int budget = 2048 / Math.max(1, mines.size());
+        int pit = stock.stone(mines.stream().mapToInt(d ->
+                com.cybersicilian.exile_command.role.work.Mining.stone(level, d, budget)).sum());
         for (Stamps.Template t : Stamps.catalogue(level, town.get())) {
             if (rows.size() >= MAX_ROWS) break;
-            var gaps = stock.shortages(level, t);
+            var options = new ArrayList<Timber>();
+            var scores = new java.util.HashMap<String, Long>();
+            if (t.blueprint().tags().contains("local_timber")) {
+                for (var choice : Stamps.choices(t, town.get().act())) {
+                    var lack = stock.shortages(level, choice);
+                    if (lack.isEmpty()) continue;
+                    String wood = choice.variant().name();
+                    var timber = Stamps.timberShortage(level, choice, stock);
+                    scores.put(wood, TimberFit.cost(lack.getFirst() - timber.blocks(), timber.logs(),
+                            local.getOrDefault(MaterialBill.species(wood), 0), timber.stone(), pit));
+                    options.add(new Timber(wood, lack, timber.logs(), timber.stone(),
+                            local.getOrDefault(MaterialBill.species(wood), 0), pit));
+                }
+                if (options.isEmpty()) continue;
+                options.sort(java.util.Comparator.comparingLong((Timber o) -> scores.get(o.wood()))
+                        .thenComparingInt(o -> -local.getOrDefault(MaterialBill.species(o.wood()), 0)));
+            }
+            var gaps = options.isEmpty() ? stock.shortages(level, t) : options.getFirst().gaps();
             if (!gaps.isEmpty()) rows.add(new Row(t.blueprint().id().toString(), t.blueprint().icon(),
                     t.first().size().getX(), t.first().size().getZ(), gaps,
                     t.blueprint().tags().stream().filter(k -> k.startsWith("room:") && k.length() <= 53)
-                            .map(k -> k.substring(5)).sorted().limit(8).toList()));
+                            .map(k -> k.substring(5)).sorted().limit(8).toList(), options));
         }
         return new Book(true, rows, town.get().id(), WorksBook.pins(level, town.get().id()), "", 0);
     }
 
-    private static void order(ServerPlayer p, Order msg) {
-        Sessions.Session s = Sessions.get(p);
+    /** Share the collection budget among the marked woodlots. Only the bill can spend real stock. */
+    private static java.util.Map<String, Integer> localTimber(ServerLevel level, CommonsTowns.View town) {
+        var counts = new java.util.HashMap<String, Integer>();
+        var lots = town.districts().all().stream().filter(d ->
+                d.kind == com.cybersicilian.exile.rules.district.DistrictKind.WOODLOT && !d.paused()).toList();
+        if (lots.isEmpty()) return counts;
+        int budget = Math.max(1, 1024 / lots.size());
+        for (var lot : lots)
+            com.cybersicilian.exile_command.role.work.Felling.timber(level, lot, budget)
+                    .forEach((id, units) -> counts.merge(id, units, Integer::sum));
+        return counts;
+    }
+
+    static void order(ServerPlayer p, Order msg) {
+        Sessions.Session s = Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
         if (!PostRules.commons()) return;
@@ -158,12 +236,12 @@ public final class StampNetwork {
         int count = sign ? stamp(p, s, msg, town.get()) : 0;
         if (count == 0) Cue.no(p, s.post(), Why.PLACE);
         var current = book(level, s.post());
-        PacketDistributor.sendToPlayer(p, current.reply(!sign ? "rank" : count == 0 ? "blocked" : "planned", count));
+        PacketDistributor.sendToPlayer(p, current.reply(!sign ? "rank" : count == 0 ? "blocked" : msg.draft() ? "drafted" : "planned", count));
     }
 
     /** Keeps a copy of the boxed building when the post can see both corners and the box is the town's. */
     private static void capture(ServerPlayer p, Capture msg) {
-        Sessions.Session s = Sessions.get(p);
+        Sessions.Session s = Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension() || !PostRules.commons()) return;
         ServerLevel level = p.serverLevel();
         Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
@@ -180,10 +258,11 @@ public final class StampNetwork {
         ServerLevel level = p.serverLevel();
         ResourceLocation id = ResourceLocation.tryParse(msg.id());
         if (id == null || !level.isLoaded(msg.at())) return 0;
-        var template = Stamps.template(level, town, id);
+        var template = Stamps.template(level, town, id, msg.timber());
+        if (template.isPresent() && template.get().blueprint().tags().contains("local_timber") && msg.timber().isEmpty()) return 0;
         if (template.isEmpty()) return 0;
         Lookout look = PostRules.lookout(level, p, s.post(), s.range());
         return Stamps.street(level, town, template.get(), msg.turns(), new StreetPlan.Lot(msg.at().getX(), msg.at().getZ()),
-                new StreetPlan.Lot(msg.end().getX(), msg.end().getZ()), pos -> look.reachesBlock(level, pos));
+                new StreetPlan.Lot(msg.end().getX(), msg.end().getZ()), pos -> look.reachesBlock(level, pos), msg.draft());
     }
 }

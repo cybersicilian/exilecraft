@@ -230,7 +230,6 @@ final class CairnWatch {
         Vec3 vessel=Vec3.atCenterOf(HeartbloodCircle.cupPos(m,cup)).add(0,.22,0);
         trace(level,donor.getEyePosition(),mouth,ParticleTypes.CRIMSON_SPORE);
         trace(level,mouth,vessel,ParticleTypes.CRIMSON_SPORE);
-        Cue.burst(level,vessel,SoundEvents.BOTTLE_FILL,.6f,.8f,ParticleTypes.CRIMSON_SPORE,12);
     }
 
     private static void enchant(ServerLevel level, Vec3 source, Mob target, Vec3 hit, Spell spell) {

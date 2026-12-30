@@ -59,6 +59,8 @@ public final class LevelBlockGrid implements BlockGrid {
                 || hatch(s, x, y, z)) return Kind.DOOR;
         if (!s.isAir() && RoomAirflow.window(s)) return Kind.WINDOW;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
+        if (s.getBlock() instanceof com.cybersicilian.exile_core.storage.StorageBoxBlock
+                && com.cybersicilian.exile_core.skills.BuiltWork.recessed(level,cursor))return Kind.WALL;
         if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
         // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of
@@ -117,6 +119,11 @@ public final class LevelBlockGrid implements BlockGrid {
     }
 
     @Override
+    public Iterable<com.cybersicilian.exile.rules.RoomScan.Placed> adornments() {
+        return com.cybersicilian.exile_core.skills.GemAdornments.in(level);
+    }
+
+    @Override
     public FurnitureSpec furniture(int x, int y, int z) {
         BlockState s = at(x, y, z);
         if (secondHalf(s)) return null;
@@ -128,7 +135,7 @@ public final class LevelBlockGrid implements BlockGrid {
             if (trophy != null) return trophy;
         }
         FurnitureSpec block = FurnitureTable.INSTANCE.forBlock(s);
-        return block != null ? block : hung(cursor);
+        return block != null ? com.cybersicilian.exile_core.lumber.Joinery.grade(level, cursor, block) : hung(cursor);
     }
 
     /** Hung decor in each scanned section, keyed by cell (#851); looked up once per section per scan. */
@@ -167,7 +174,14 @@ public final class LevelBlockGrid implements BlockGrid {
             }
         }
         if (e instanceof ItemFrame frame && !frame.getItem().isEmpty()) {
+            if (com.cybersicilian.exile_core.skills.TailoringPerks.isPatterned(frame.getItem()))
+                return new FurnitureSpec(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()).toString(), "patterned_cloth", 2, "any", 0);
+            if (com.cybersicilian.exile_core.skills.TailoringPerks.isTooled(frame.getItem()))
+                return new FurnitureSpec(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()).toString(), "tooled_leather", 2, "any", 0);
             FurnitureSpec held = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()));
+            var exhibit = com.cybersicilian.exile_core.skills.CuratedFrames.exhibit(frame);
+            if (exhibit != null && (held == null || !held.roomHint().equals("museum")))
+                return held == null ? exhibit : new FurnitureSpec(held.id(),exhibit.category(),held.value(),exhibit.roomHint(),held.act());
             if (held != null) return held;
         }
         return FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));

@@ -76,6 +76,36 @@ public final class StampGameTest {
         });
     }
 
+    @GameTest(template = "field", timeoutTicks = 16000, batch = "stamp_draft")
+    public static void draftStreetWaitsForOrdersAndRechecksTheGround(GameTestHelper h) {
+        var prepared = setup(h, List.of("storehouse", "storehouse"), true, true);
+        if (prepared.isEmpty()) return;
+        var s = prepared.get();
+        var level = h.getLevel();
+        var a = s.sites().get(0);
+        var b = s.sites().get(1);
+        var id = s.town().settlement.id;
+        var view = Stamps.townAt(level, s.town().center).orElseThrow();
+        TownGrowth.work(level, s.builds());
+        for (var lot : s.sites()) {
+            var work = s.builds().works.get(lot.id);
+            h.assertTrue(work != null && work.policy.mode() == BuildQueue.Mode.DRAFT && work.cursor == 0
+                    && !work.grounded && work.issued.isEmpty() && work.scaffold.isEmpty(), "a draft cannot issue a step");
+        }
+        var start = new BuildNetwork.Order(id, a.id, 0, 0, BuildQueue.Change.TOGGLE.ordinal(), 0);
+        var erase = new BuildNetwork.Order(id, b.id, 0, 0, BuildQueue.Change.ERASE_DRAFT.ordinal(), 0);
+        h.assertTrue(WorksBook.apply(level, view, start, p -> false) == BuildNetwork.Feedback.SURVEY,
+                "lost sight before commissioning");
+        h.assertTrue(WorksBook.apply(level, view, erase, p -> true) == BuildNetwork.Feedback.ERASED
+                && !s.builds().sites.containsKey(b.id), "erase only the second, untouched lot");
+        h.assertTrue(WorksBook.apply(level, view, start, p -> true) == BuildNetwork.Feedback.CHANGED,
+                "a fresh survey can commission the first lot");
+        h.succeedWhen(() -> {
+            if (!a.complete || s.builds().works.containsKey(a.id)) h.fail("the first lot should finish");
+            h.assertTrue(!s.builds().sites.containsKey(b.id), "the second lot must stay free");
+        });
+    }
+
     @GameTest(template = "field", timeoutTicks = 16000, batch = "stamp_street")
     public static void buildersRespectAStreetWithAHeldSite(GameTestHelper h) {
         var prepared = setup(h, List.of("storehouse", "storehouse"), true);
@@ -202,6 +232,10 @@ public final class StampGameTest {
     }
 
     private static Optional<Setup> setup(GameTestHelper h, List<String> names, boolean street) {
+        return setup(h, names, street, false);
+    }
+
+    private static Optional<Setup> setup(GameTestHelper h, List<String> names, boolean street, boolean draft) {
         ServerLevel level = h.getLevel();
         int east = 14 + names.size() * 8;
         // The buildings stand past the field template, whose chunks alone the runner keeps loaded and ticking: a lot
@@ -247,7 +281,7 @@ public final class StampGameTest {
                     h.assertTrue(Stamps.street(level, view.get(), tpl.get(), 0, start, end,
                             p -> p.getX() != end.x()) == 0 && t.sites.size() == size,
                             "the second lot is out of sight, so neither may be ordered");
-                    h.assertTrue(Stamps.street(level, view.get(), tpl.get(), 0, start, end, p -> true) == 2,
+                    h.assertTrue(Stamps.street(level, view.get(), tpl.get(), 0, start, end, p -> true, draft) == 2,
                             "one gesture should order two sites");
                     sites.addAll(t.sites.values().stream().skip(size).toList());
                 }

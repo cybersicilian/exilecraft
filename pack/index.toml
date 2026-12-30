@@ -617,6 +617,34 @@ file = "config/neovitae/materials.json"
 hash = "04a3285ea91da9d38310cbb71ef964a9d00d987f1c98935a42ff594f5f5436d1"
 
 [[files]]
+file = "config/not_enough_glyphs/glyph_contingency_blink.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
+file = "config/not_enough_glyphs/glyph_contingency_death.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
+file = "config/not_enough_glyphs/glyph_contingency_fall.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
+file = "config/not_enough_glyphs/glyph_contingency_fire.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
+file = "config/not_enough_glyphs/glyph_contingency_heal.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
+file = "config/not_enough_glyphs/glyph_contingency_health.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
+file = "config/not_enough_glyphs/glyph_contingency_time.toml"
+hash = "c35294a463846cd2e6d559396deef334a3dfb39120bc3e886bd3bcecff6e6536"
+
+[[files]]
 file = "config/numismatics-common.toml"
 hash = "d4687ef300cc1554dfddafc5f970fba38c3b6241332d118f633092d56d95387b"
 

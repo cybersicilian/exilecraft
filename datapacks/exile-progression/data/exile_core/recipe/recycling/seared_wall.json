@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tconstruct"}],
+  "ingredient": [
+    {"item": "tconstruct:seared_cobble_wall"},
+    {"item": "tconstruct:seared_bricks_wall"}
+  ],
+  "result": {"amount": 833, "fluid": "tconstruct:seared_stone"},
+  "temperature": 600,
+  "time": 107
+}

@@ -54,9 +54,18 @@ public final class Deck {
 
     /** Play one cast from the cursor. */
     public Cast cast() {
-        Reader r = new Reader(order());
+        return cast(-1,1);
+    }
+
+    /** Defer one slot in this cycle and optionally draw successive units into the same cast.
+     * A deferred card is reserved for a later cast even when several top-level units are drawn. */
+    public Cast cast(int deferred, int minimumDraw) {
+        Reader r = new Reader(deferred < 0 ? order() : ordered(cards,shuffle,seed,cycle,deferred));
         List<Shot> shots = new ArrayList<>();
-        for (int i = 0; i < draw && r.hasNext() && !r.wrapped; i++) r.unit().ifPresent(shots::add);
+        for (int i = 0; i < Math.max(draw, minimumDraw) && r.hasNext() && !r.wrapped; i++) {
+            if (deferred >= 0 && i > 0 && r.pos == cards.size()-1) break;
+            r.unit().ifPresent(shots::add);
+        }
         fused.ifPresent(f -> shots.add(new Shot.Leaf(f)));
         boolean recharge = r.pos >= cards.size() || r.wrapped || cards.isEmpty();
         Deck after = recharge ? new Deck(cards, draw, fused, shuffle, seed, 0, cycle + 1)
@@ -68,9 +77,15 @@ public final class Deck {
 
     /** The cards in the order this time round: as laid, or shuffled by the seed and the cycle. */
     List<Card> order() {
-        if (!shuffle) return cards;
-        List<Card> out = new ArrayList<>(cards);
-        Collections.shuffle(out, new Random(seed * 31 + cycle));
+        return ordered(cards,shuffle,seed,cycle,-1);
+    }
+
+    /** Same permutation for rule cards and their inventory preview. No mutation of the stored slots. */
+    public static <T> List<T> ordered(List<T> laid, boolean shuffle, long seed, int cycle, int deferred) {
+        if (!shuffle && deferred < 0) return laid;
+        List<T> out = new ArrayList<>(laid);
+        if (shuffle) Collections.shuffle(out, new Random(seed * 31 + cycle));
+        if (deferred >= 0 && deferred < out.size()-1) out.add(out.remove(deferred));
         return out;
     }
 

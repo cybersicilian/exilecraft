@@ -82,7 +82,7 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
 
     public boolean sealed() { return sealed; }
 
-    /** Only a storage jar takes a wax seal; a crock is already lidded. */
+    /** Storage jars take wax directly. Wax Seal also lets a cook seal a crock. */
     public boolean sealable() { return container == Spoilage.Container.STORAGE_JAR; }
 
     /** True when some stack inside is food that ages (carries a batch stamp): only then is a seal worth its wax. */
@@ -102,7 +102,7 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
         }
         sealed = seal;
         setChanged();
-        // The block shows the wax cap (#2911); a crock has no seal, but carries the property all the same.
+        // The block shows the wax cap (#2911); both storage forms carry the property.
         if (level != null && !level.isClientSide() && getBlockState().hasProperty(PotteryStorageBlock.SEALED))
             level.setBlock(worldPosition, getBlockState().setValue(PotteryStorageBlock.SEALED, seal), 3);
     }

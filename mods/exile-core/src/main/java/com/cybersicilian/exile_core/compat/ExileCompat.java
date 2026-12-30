@@ -59,6 +59,8 @@ public final class ExileCompat {
 
         ModList mods = ModList.get();
         if (mods.isLoaded(CREATE)) CreateCompat.init(modBus, game);
+        if (mods.isLoaded("computercraft"))
+            com.cybersicilian.exile_core.compat.computercraft.ProgramDesk.init(modBus, game);
         if (mods.isLoaded("light_bulb_addon_create_crafts_and__addions")) PylonArmFrame.init(game);   // the arm is IE's frame (#3370)
         if (mods.isLoaded(AE2)) Ae2Compat.init(game);
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);

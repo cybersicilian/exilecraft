@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "process_heat", "stroke", "input", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_core:descent_rig"],
+  "signatures": [],
+  "material": "iron",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "controls": ["run", "redstone", "feed", "eject", {"ref": "drive", "shape": "winder", "material": "brass", "return_ms": 195}, "*"],
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "sediment", "box": [28, 89, 104, 10], "when": "output"},
+    {"art": "sieve", "box": [23, 20, 114, 43], "motion": "shake", "x": 6, "angle": -3, "pin": [0.91, 0.69]},
+    {"art": "fleck", "box": [51, 61, 59, 30], "motion": "fall"},
+    {"art": "sprocket", "box": [95, 9, 31, 31], "motion": "turn", "angle": 360}
+  ]
+}

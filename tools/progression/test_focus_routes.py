@@ -1,6 +1,7 @@
 """Prove the pack's focus dependency graph and the separate glyph routes (#3751)."""
 import argparse
 import csv
+import hashlib
 import json
 import tomllib
 from collections import Counter, defaultdict
@@ -102,17 +103,42 @@ def check(pack):
         expect(key in bench and key not in pack.disabled and result(pack.recipes.get(key, {})) == key, "missing " + key)
 
     with (ROOT / "docs/progression/ledger/ars.csv").open(newline="") as file:
-        glyphs = {r["item"] for r in csv.DictReader(file) if r["mod"] == "not_enough_glyphs" and ":glyph_" in r["item"]}
+        ledger = list(csv.DictReader(file))
+    glyphs = {r["item"] for r in ledger if r["mod"] == "not_enough_glyphs" and ":glyph_" in r["item"]}
     expect(len(glyphs) == 44, "add-on glyph count")
     plow = "not_enough_glyphs:glyph_plow"
     expect(plow in glyphs and plow in pack.cut and (plow in pack.disabled or plow not in pack.recipes), "Plow returned")
-    for key in sorted((glyphs - {plow}) | {"ars_nouveau:glyph_" + n for n in ("projectile", "harm", "light", "lightning", "harvest")}):
+    # The base mod has three spell parts without a glyph_ prefix. Use the progression label.
+    tiers = {r["item"]: r["gate"].split()[1] for r in ledger
+             if r["gate"].startswith(("Tier I glyph", "Tier II glyph", "Tier III glyph"))}
+    expect(Counter(tiers.values()) == {"I": 55, "II": 39, "III": 24}, "glyph tiers in the spell books")
+    expect(glyphs - {plow} <= tiers.keys(), "missing add-on glyph routes")
+    for key in sorted(tiers):
         r = pack.recipes.get(key, {})
         expect(key not in pack.disabled and key not in pack.cut and r.get("type") == "ars_nouveau:glyph"
                and result(r) == key and r.get("exp") == 0 and pack.enabled(r), key + " scribing")
     for glyph, school in [("harm", "evocation"), ("lightning", "lightning")]:
         r = pack.recipes.get("ars_nouveau:glyph_" + glyph, {})
         expect("#irons_spellbooks:" + school + "_focus" in ingredients(r, pack), glyph + " lost school")
+    for short, label, count in [("projectile", "exile_core:arrow_rack", 1), ("projectile", "#minecraft:arrows", 1),
+                                ("pierce", "#minecraft:arrows", 1), ("gravity", "tconstruct:tinkers_anvil", 2),
+                                ("crush", "create:millstone", 1), ("split", "chipped:mason_table", 1)]:
+        recipe = pack.recipes.get("ars_nouveau:glyph_" + short, {})
+        quantities = Counter(name for name, _ in world.recipe_io(recipe, pack)[1])
+        expect(quantities[label] == count, f"{short} needs {count} × {label}")
+    # Scribing fees and casting circles follow the configured tier, independent of the late ingredient.
+    index = tomllib.loads((ROOT / "pack/index.toml").read_text())
+    indexed = {entry["file"]: entry["hash"] for entry in index["files"]}
+    contingencies = [k for k in tiers if k.startswith("not_enough_glyphs:glyph_contingency_")]
+    expect(len(contingencies) == 7, "contingency glyphs")
+    for key in contingencies:
+        path = "config/" + key.replace(":", "/") + ".toml"
+        cfg = ROOT / "pack" / path
+        content = cfg.read_bytes() if cfg.exists() else b""
+        tier = tomllib.loads(content.decode()).get("general", {}).get("glyph_tier")
+        expect(tier == 3 and tiers[key] == "III", key + " must be Archmage tier")
+        expect(indexed.get(path) == hashlib.sha256(content).hexdigest(), key + " pack index")
+        expect("minecraft:dragon_breath" in ingredients(pack.recipes.get(key, {}), pack), key + " dragon’s breath")
     heal = tomllib.loads((ROOT / "pack/config/ars_nouveau/glyph_heal.toml").read_text())["general"]
     expect(heal["enabled"] is False and heal["starter"] is False and "ars_nouveau:glyph_heal" not in pack.recipes,
            "duplicate Heal")
@@ -127,4 +153,4 @@ if __name__ == "__main__":
     issues = check(world.load(parser.parse_args().index))
     if issues:
         raise SystemExit("\n".join(issues))
-    print("125 filled foci, blank sources, storm rituals, glyphs and censer passed.")
+    print("125 filled foci, blank sources, storm rituals, 118 glyphs and censer passed.")

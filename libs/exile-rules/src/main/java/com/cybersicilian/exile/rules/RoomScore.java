@@ -18,7 +18,7 @@ public record RoomScore(double quality, double aesthetics, double size, double l
                         List<Part> parts) {
     /** Categories that are looked at rather than used; every other category is furnishing. */
     public static final Set<String> AESTHETIC = Set.of("decor", HomeScore.DECORATION, HomeScore.WINDOW, "plant", "picture", "rug", "banner",
-            "carving", "trophy", "fish_mount", "fossil", "photo", "candle");
+            "carving", "trophy", "fish_mount", "fossil", "photo", "candle", "patterned_cloth", "tooled_leather", "tapestry");
 
     /** The share of a room's looks that bare ground on every side leaves it. */
     public static final double BARE_FINISH = 0.6;
@@ -51,14 +51,37 @@ public record RoomScore(double quality, double aesthetics, double size, double l
             if (HomeScore.GARBAGE_CATEGORY.equals(p.spec().category())) litter += p.spec().value();
             else byCategory.computeIfAbsent(p.spec().category(), k -> new ArrayList<>()).add(p);
         }
-        double size = Math.min(1.25, 0.5 + room.floorArea() / 48.0);
-        double light = Math.min(1.0, 0.6 + 0.1 * (room.lights() + room.windows()));
+        double size = sizeFor(room.floorArea());
+        double light = lightFor(room.lights() + room.windows());
         double finish = room.walls() == 0 ? 1.0 : 1.0 - (1.0 - BARE_FINISH) * room.unworked() / room.walls();
         List<Part> parts = new ArrayList<>();
         for (Map.Entry<String, List<RoomScan.Placed>> e : byCategory.entrySet()) parts.add(part(e.getKey(), e.getValue()));
         parts.sort(Comparator.comparingDouble(Part::value).reversed().thenComparing(Part::category));
         RoomScore raw = new RoomScore(0, 0, size, light, finish, litter, List.copyOf(parts));
         return raw.assessed(raw.looks());
+    }
+
+    private static double sizeFor(int floor) { return Math.min(1.25, 0.5 + floor / 48.0); }
+    private static double lightFor(int lights) { return Math.min(1.0, 0.6 + 0.1 * lights); }
+
+    /** A shelter with one furnishing and no decoration or litter. */
+    public static double shelter(int floor, int lights, double value) {
+        return sizeFor(floor) * lightFor(lights) * value;
+    }
+
+    /** Count a room's best decoration once in its own additional category. */
+    public RoomScore withTapestry() {
+        Part best = null;
+        for (Part p : parts) {
+            if (p.category().equals("tapestry")) return this;
+            if (!p.aesthetic() || p.category().equals(HomeScore.WINDOW)) continue;
+            if (best == null || p.best().spec().value() > best.best().spec().value()) best = p;
+        }
+        if (best == null) return this;
+        var more = new ArrayList<>(parts);
+        more.add(new Part("tapestry", 1, best.best().spec().value(), 0, best.best()));
+        var result = new RoomScore(quality, aesthetics, size, light, finish, litter, List.copyOf(more));
+        return result.assessed(result.looks());
     }
 
     /** What its useful pieces come to, before litter. */

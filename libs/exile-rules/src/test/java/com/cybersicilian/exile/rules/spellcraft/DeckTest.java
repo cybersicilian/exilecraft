@@ -18,6 +18,29 @@ class DeckTest {
     }
 
     @Test
+    void aPalmedCardWaitsForAnotherCastEvenWithFusion() {
+        Deck d = Deck.of(List.of(FROST, FLARE, BOLT),1,Optional.empty(),false,0);
+        Deck.Cast first = d.cast(0,2);
+        assertEquals(new Shot.Together(List.of(new Shot.Leaf(FLARE),new Shot.Leaf(BOLT)),false),only(first));
+        Deck.Cast last = first.after().cast(0,2);
+        assertEquals(new Shot.Leaf(FROST),only(last));
+        assertTrue(last.recharge());
+        assertEquals(new Shot.Leaf(FROST),only(last.after().cast()));
+    }
+
+    @Test
+    void deckPreviewAndDrawUseTheSameDeferredSlotAcrossShuffles() {
+        var cards = List.<Card>of(FROST,FLARE,BOLT);
+        for (int seed=0;seed<32;seed++) {
+            var order = Deck.ordered(cards,true,seed,2,1);
+            Deck d = Deck.of(cards,1,Optional.empty(),true,seed).at(1,2);
+            Deck.Cast a=d.cast(1,1);
+            assertEquals(new Shot.Leaf((Card.Payload)order.get(1)),only(a));
+            assertEquals(new Shot.Leaf((Card.Payload)order.get(2)),only(a.after().cast(1,1)));
+        }
+    }
+
+    @Test
     void playsInOrderAndRechargesAtTheEnd() {
         Deck d = Deck.of(List.of(FROST, FLARE), 1, Optional.empty(), false, 0);
         Deck.Cast first = d.cast();

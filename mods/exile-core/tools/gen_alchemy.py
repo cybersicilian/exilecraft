@@ -288,7 +288,7 @@ eff("dissonant_pitch", C, 5, ["gravebell", "shardglass_dust"], "Dissonant pitch"
     on_hit=dict(mob_effect="minecraft:wither", seconds=3, ignite=2))
 eff("rot_oil", C, 5, ["pitcher_plant_fluid", "arsenic"], "Rot oil", "Hits weaken the target (Weakness)", hits=20,
     on_hit=dict(mob_effect="minecraft:weakness", seconds=6))
-eff("gilt_oil", C, 3, ["gold_dust", "pearl"], "Gilt oil", "Kills drop more coin", hits=30, on_hit=dict(custom=True))
+eff("gilt_oil", C, 3, ["gold_dust", "pearl"], "Gilt oil", "Kills drop more beads", hits=30, on_hit=dict(custom=True))
 eff("static_oil", C, 10, ["fulgurium_reagent", "copperleaf"], "Static oil", "Hits confuse", hits=15,
     on_hit=dict(mob_effect="minecraft:slowness", seconds=3), element="fulgurium")
 eff("festival_oil", C, 1, ["dyes", "sugar"], "Festival oil", "Hits burst into confetti", hits=40, on_hit=dict(confetti=True))

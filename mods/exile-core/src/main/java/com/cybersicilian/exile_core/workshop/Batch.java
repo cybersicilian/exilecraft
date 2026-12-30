@@ -41,6 +41,30 @@ public final class Batch {
     private final int ticksTotal;
     /** The stages: a carry (once an appliance takes it), the work, the collect. */
     private ProcessJob job;
+    // Null only for jobs saved before yield was fixed at the start of the batch.
+    @Nullable private Integer bonusSlot;
+
+    void reserveYield(WorkshopRecipes.Recipe r, @Nullable ServerPlayer player) {
+        bonusSlot = yieldSlot(r, player);
+    }
+
+    private static int yieldSlot(WorkshopRecipes.Recipe r, @Nullable ServerPlayer player) {
+        if (player == null || !r.perk(WorkshopRecipes.Perk.ONE_MORE, id -> ExileSkills.has(player, id))) return -1;
+        if (!r.perks().containsKey("chemistry.clean_cupel")) return 0;
+        var output = r.results();
+        for (int i = 0; i < output.size(); i++) {
+            if (BuiltInRegistries.ITEM.getKey(output.get(i).getItem()).getPath().equals("silver_nugget")) return i;
+        }
+        return -1;
+    }
+
+    private static void extra(List<ItemStack> output, int slot) {
+        if (slot < 0 || slot >= output.size()) return;
+        ItemStack stack = output.get(slot);
+        if (stack.getCount() < stack.getMaxStackSize()) stack.grow(1);
+        else output.add(stack.copyWithCount(1));
+    }
+
 
     Batch(ResourceLocation recipe, String domain, BlockPos table, @Nullable UUID worker, int ticks) {
         this.recipe = recipe;
@@ -127,13 +151,15 @@ public final class Batch {
                     com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(t), 1);   // the room panel's Record (#2589)
         List<ItemStack> out = r.results();
         ServerPlayer p = worker == null ? null : Characters.awake(level.getServer(), worker);
-        if (p == null) return out;   // a townsperson's batch, or a worker who left or sleeps: the products, no share
+        extra(out, bonusSlot != null ? bonusSlot : yieldSlot(r, p));
+        if (p == null) return out;   // no online XP or secondary bonuses
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(domain);
-        if (d.yieldStat() != null && level.random.nextDouble() < ExileSkills.bonus(p, d.yieldStat())) out.get(0).grow(1);
-        if (r.perk(WorkshopRecipes.Perk.ONE_MORE, id -> ExileSkills.has(p, id))) out.get(0).grow(1);
+        if (d.yieldStat() != null && level.random.nextDouble() < ExileSkills.bonus(p, d.yieldStat())) extra(out, 0);
         // the table's tier (#2133): finer work wastes less, a chance of one more by the grade it gives this worker
         if (!out.isEmpty() && out.get(0).getMaxStackSize() > 1 && level.random.nextDouble() < StationLadder.extraChance(grade(level, table, p)))
-            out.get(0).grow(1);
+            extra(out, 0);
+        if (domain.equals("lab") && r.needs().stream().anyMatch(n -> n.equals("cupel") || n.equals("hearth") || n.equals("retort")))
+            for (var item : out) com.cybersicilian.exile_core.chemistry.ChemistryPerks.stampAssay(p, item, 0);
         ForgeQuality made = grade(level, table, p);
         for (ItemStack o : out) com.cybersicilian.exile_core.storage.StorageGrade.stamp(o, made);   // a store comes out at the table's grade (#3436)
         List<String> skills = r.skills().isEmpty() ? d.skills() : r.skills();
@@ -162,6 +188,7 @@ public final class Batch {
     CompoundTag save() {
         CompoundTag t = new CompoundTag();
         t.putString("recipe", recipe.toString());
+        if (bonusSlot != null) t.putInt("bonusSlot", bonusSlot);
         t.putString("domain", domain);
         t.put("table", NbtUtils.writeBlockPos(table));
         if (worker != null) t.putUUID("worker", worker);
@@ -182,6 +209,8 @@ public final class Batch {
         // A batch saved before the hub (#2669) has no stage: it is at its work, with "left" of it to go.
         ProcessJob job = ProcessJob.restore(stages(t.getInt("carry"), station(id), total), t.getInt("stage"), t.getInt("left"),
                 t.getString("stopped"));
-        return new Batch(id, t.getString("domain"), table, t.hasUUID("worker") ? t.getUUID("worker") : null, total, job);
+        Batch restored = new Batch(id, t.getString("domain"), table, t.hasUUID("worker") ? t.getUUID("worker") : null, total, job);
+        if (t.contains("bonusSlot")) restored.bonusSlot = t.getInt("bonusSlot");
+        return restored;
     }
 }

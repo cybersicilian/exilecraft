@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PIP",
-    "I I",
+    "ILI",
     "PIP"
   ],
   "key": {
@@ -11,7 +11,10 @@
       "tag": "minecraft:planks"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "tag": "c:plates/iron"
+    },
+    "L": {
+      "item": "exile_core:steel_lock"
     }
   },
   "result": {

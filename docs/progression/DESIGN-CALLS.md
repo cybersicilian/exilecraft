@@ -1,5 +1,62 @@
 # Design calls from the progression ledger
 
+## Pack Materials and Progression (#3838)
+
+Use the job of each part and trace its first usable source in the pack. A tool that
+returns arrows needs a spring. A wooden spar accepts the local wooden rods. Keep the
+first way to make the part accessible, including when the normal method needs a machine.
+Check both the final recipe and the matching hand or powered route. The [audit](pack-materials.md) covers the Ledger, field actions and production costs.
+The [ingredient roles](design-calls-ingredient-roles.md#workshop-materials) list the
+compatible supplies and the conversions that stay separate.
+
+## Spellbuilding and Scribing (#3843)
+
+The full draw determines the casting circle. Only a card that fires spends its charge.
+A branch can skip a card, and two copies of the same scroll can sit in different slots.
+Track the slot through the draw, including delayed plays. An Echo or Repeat of that slot
+shares its charge. Each successful spell still pays Resonance. Treat an instant spell
+like Touch as a successful cast when it resolves, even if no projectile appears.
+
+Keep the seven contingencies at the Archmage tier. Dragon’s Breath delays their recipes,
+but the spell part’s configured tier also sets the scribing fee and casting circle.
+Use the Arrow Rack and the shared arrows tag for Projectile. Pierce takes the same tag.
+The Mason Table, two Tinker’s Anvils and the Millstone replace retired workstations for
+Split, Gravity and Crush respectively. See [Spellbuilding Checks](spellbuilding-checks.md)
+for the progression and runtime checks.
+
+## Artefact Fittings and Shared Resources (#3840)
+
+Frostmaw and the Echo of Tyros drop their cores in Act 5. The Tusk uses the Frostmaw Core.
+The Brand Staff needs the Echo of Tyros Core, starsteel and a Nether Star, so it stays in Act 7.
+The Sculptor’s trial moved to Act 6 in #1389. The Act 5 wand accepts pointed dripstone or the
+Sculptor Core in one slot. Both choices require the same cobalt and cinderite and claim the
+same unique wand. The [catalogue](artefacts.json) owns these choices.
+
+Artefact crossbows inherit the pack’s crossbow multipliers and retain their individual born traits.
+Shared item tags and loot lists keep their existing order. The generator updates only its own
+references, so the legendary and trophy hooks stay in place. Run
+`python3 -B tools/progression/artefacts.py --check` and the [regression tests](../../tools/progression/test_artefacts.py).
+
+## Worker Experience (#3833)
+
+Every adult keeps one record of skills, including people in other trades. Familiarity and enthusiasm belong to
+the person. Time a paid stroke by the action being performed. Award practice on success. Protect active hands
+and promised posts when the hiring hall makes its list. An idle, released hand remains available for wages.
+
+## Founding a Town (#3833)
+
+Keep the Charter as the first local planning surface. The Command Post keeps command authority. The founder
+can reserve a street before the first resident arrives. The first four invitations cost a real bed claim
+and two meals each. Temporary beds do not grow the permanent housing count. Scarce hands split time between
+the same jobs and tools a settled town uses. Prioritizing explicit posts can leave the watch short.
+
+The Builder’s Shed opens Workshop seats. The Crew Lodge houses four. Both can use oak or birch at Act 0,
+with six later timbers following the ledger. Keep lumber, stone, fittings and spare batches on one account.
+A crew can fill a bill through ordinary recipes or the player can contribute from inventory. Hand work stays
+useful for specialized parts, exploration and tools. Keep new sites under the founder’s control until delegated.
+
+See [From a Charter to a Working Street](../plans/three-scales.md#from-a-charter-to-a-working-street).
+
 ## Citizen Construction and the Council (#3833, #3828)
 
 A character supplies or builds by hand. The town chooses who works where and what the stores
@@ -76,11 +133,43 @@ A crusher can return up to 28 chips from a composter. Its seven slabs must conta
 28 chips, so a driven press pays eight per board and a hand batch pays nine. Dyeing eight panes
 must consume eight panes, since washing can recover them.
 
+Budget a refund against the least stock a machine or a hand recipe can spend.
+In a four-stair batch two whole blocks and two halves pay for three blocks of melt.
+Six walls use five blocks. Clay mortar adds to molten clay and contributes no seared stone.
+Keep whole blocks at their provider rates. A rod can become two hooks, so each
+recovers two iron nuggets. Split hanging signs by their board, canvas or log bill.
+Check the combined return from timber and iron because one can pay for the other.
+
+Use the pack's fitted ingredient choices and batch sizes for [joint material balances](manufacturing.md#recycling-and-joint-material-checks).
+Keep guaranteed drops and expected returns separate. The solver proposes a valuation
+or a repeatable batch. Exact arithmetic checks the proposal before the audit reports a result.
+
+A wood finish must keep its timber. A missing Every Compat child can fall back to the
+template's oak part. Fit a glass top to a matching coffee table, or reuse a matching end
+table. For woods without standard fence or hatch profiles, use their pickets and glazed
+trapdoors. Peg each pair of Dreadwood half boards on the bench. Keep the peg on a path
+batch too, since a plank and saw already make sticks. A driven saw or jig can omit it.
+
+Use the tailor's canvas to insulate four coils at a time. Keep the four conductors and
+their voltage when the machine saves wrapping. Dyeing a chair preserves the frame and
+seat height. Recover ordinary cherry from the cellar cabinet so salvage cannot supply
+retired Vinery timber.
+
+Trace a filled mould by its concrete liquid through pouring, draining and quenching.
+Include every workshop and joinery grid or cut in a family. Compare all changed grids
+against other work on the same station, even when neither output has a familiar name.
+
 Separate the stock of a trade from its daily quota of specialty imports. Account for demand
 and cash once even when two counters quote the same order. Keep local bids finite, give
 makers a labour margin, and preserve profit from scarcity, hauling and improved equipment.
 Use the existing settlement workrooms, market, shelves and linked production bills. Each
 shop carries only the lines its work or role justifies.
+
+Give a local input order room for a complete bill and one partly used item. A customer
+can leave a fraction on the books, while a delivery adds only whole pieces. Four sheets
+make an iron gear and three books fill a shelf, so the counters allow five sheets and
+four books. The maker still pays the full bill. Forecast a tied bench order with the
+coming morning's rotation, without spending stock or advancing the settlement clock.
 
 Recheck the registry and Survival trade in the combined build with
 [#3825](https://github.com/cybersicilian/exilecraft/issues/3825),
@@ -266,6 +355,25 @@ the coppice. The hand routes stay available. Nothing consumes a filled
 container, a working kitchen station or the last tool that builds its successor.
 
 Run `python3 -I tools/progression/check_household.py` against the pack index.
+
+## Nightly .10 Boons (#3838, #3749)
+
+Give each choice a concrete use in play. A signal must guide a decision or reach someone.
+The [mechanics review](../../tools/skills/mechanics_review.tsv) records that use for every
+boon. Four replacements and 62 reworks change play, 49 clarifications describe existing
+mechanics and 241 retain their existing role. Creation offers ten of 356 eligible choices.
+The full perk pool has four entries to spare above its minimum. Reuse grant IDs so saved
+characters and Emporium forfeits retain their slots.
+
+- Breakaway replaces the called toss. Garnet Patch pays for field repairs. Outstanding
+  deposits return once under the previous timer. Fire Blanket rescues people from flames
+  while Peacemaker prevents fights. Sailor’s Luck helps a swimmer overboard in rain.
+- Rumour Mill reports the nearest settlement’s offset, beds and guards before departure.
+  Named paper still sends news. The server supplies catalog names for the action picker.
+- Use garnet, topaz, sapphire and diamond beads in speech, prices and rewards. Retain
+  save keys and tag paths. Check money_words.py and check_mechanics.py with --prefix feat.
+  and --strict on the latter. Paired play uses [creation trials](../creation-playtests.md#boons)
+  and the perk_verbs batch, including nightTenBoonReplacements.
 
 ## Character feats (2026-12-28, #3461)
 
@@ -544,7 +652,7 @@ and infection immunity rules it out as a voluntary flaw. See [the trait table](.
 
 ## Stories & favours (#3702, 2026-12-27)
 
-Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s available copper earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.
+Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s payment in gem beads earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.
 
 ## 2026-12-28 · Ritual Cairn defenses
 
@@ -8249,14 +8357,20 @@ Check a historical room and the palace portrait, a sample of delve plots and occ
 
 ### Nightly .10 City (#3834)
 
-[Full scope and acceptance](https://github.com/cybersicilian/exilecraft/issues/3834). Keep this out of the .9 cut. Include the contents of `pack/tools/nightly-10/house-of-boul` as a server data pack in the .10 candidate. Its `exile_legends:house/city.json` marker selects the new arrival. Without the marker, the arch opens on the old archive. The overlay is staged only. Verify actual inclusion separately.
+[Full scope and acceptance](https://github.com/cybersicilian/exilecraft/issues/3834). For Nightly .10, the standard data pack sync picks up `datapacks/house-of-boul`. Its `exile_legends:house/city.json` marker selects the new arrival. Without the marker, the arch opens on the old archive. The dedicated supervisor must be updated before staging a five-pack export. It accepts four-pack exports and manages the optional House directory alongside the core packs. Keep the old world backup. The new release supplies its own marker.
 
-The balcony faces north over a new plot centred on (0, 64, -512). Walk up to the west register to reach the old archive. The east register there leads back. The arch behind the balcony and the original inner arch both lead home. No existing journey is repointed. The circle links seven ward registers. Each opens its local assignment when the Diary reaches it. The archive remains a shortcut. The last Exchange sign opens a separate warehouse. Its rear counter returns to the Exchange. The original shop door still owns its roll, ban, inventory, private function and return. No shop back door.
+For #3838 paired acceptance, check the loaded resources on a fresh world and on a disposable copy of an existing four-pack world, then restart each one. Check the enabled packs, cross the arch, verify the balcony and go home. Compare the old character’s Diary and exact return point. Check a second player already inside the old archive and keep their way out usable. On a separate disposable copy with the marker absent or the pack explicitly disabled, verify the original archive entry. Keep private release variants and real saves untouched.
+
+The balcony faces north over a new plot centred on (0, 64, -512). Walk up to the west register to reach the old archive. The east register there leads back. The arch behind the balcony and the original inner arch both lead home. No existing journey is repointed. Use any of the seven city registers to go inside. Use **City Ring** behind you to return. The matching staff register starts the current assignment. Crouch and use its street register to start there directly. The original archive still offers every assignment. Returning from a case remembers the room or street for that character. Old files with no origin use the archive.
+
+- `WardPlan` owns physical geometry and local interaction positions. Each room has its own stable plot along z = −704. `WardRooms` builds only on entry and places the exit register last. Check clear landings and two-block headroom, reentry after a save, alternate case origins, a character change, and two players inspecting different displays. Walk the four flights in the Grand Archive, the mill floor, the division aisle, the descent beneath the House, the locked exhibits, the three homes and the two rows of Exchange stalls. The descent leads to the trials. The throne stays on its original quest stage.
+- `WardDecor` draws the occupied room using local coordinates. Check crystal clarity, flying books and ladders, the Visitors wheel, guards, golf ball, labels and shop shutters at player height. The last street sign still enters the warehouse. Its counter leads to the Exchange. Follow [Rhev’s Entrance](../emporium.md#rhevs-entrance-in-the-exchange) for paired shop checks.
 
 - `BoulCity` builds the walkable ring, crossing paths and ward fittings. Check a cold first crossing, a player already inside an old archive, a disconnect, simultaneity, recovery from a fall, and a second entry. Check thirteen bell strikes and the carried papers at eye height.
 - `BoulSkyline` draws 96 sectors of 25 distant facades, orbits and moons. `DistrictScenes` limits detailed props to nearby wards. These are stage models, not 2,400 active houses. Check depth, culling, colour, roof clearance, transparent surfaces, cable silhouettes, rain, arrival view and sustained frame times on the actual pack. Compare server ticks and packet sizes. Check alternating graphics settings with shaders off.
-- `WorldOrrery` samples the generated Terrain ground field at 64 by 32 points on the geography worker, once per server. It uses the inverse of the Geo frame. It cannot show later block edits. A blank blue globe precedes the sample or substitutes for unavailable data. Night bands use the equator, known settlement lights use local time. The player’s saved named locations filter settlement pins. Realm labels and war markers require an already resolved region and the live realm index. Local weather supplies at most twelve storm centres. Five lenses cycle the known towns. Compare two characters with different maps against the atlas. Verify the selected town, current war, local day and weather after a refresh. Live shipping has no confirmed public source.
-- Remaining .10 work includes the full district interiors and environmental details, richer materials, textures, light, physical routes through the vertical tiers, a resolved live shop connection, observed sky and market data coverage, and acceptance above. The pending release checks stay on #3834. Use #3823 for the base journey and all eleven assignment regressions.
+- `WorldOrrery` samples the generated Terrain ground field at 64 by 32 points on the geography worker, once per server. It uses the inverse of the Geo frame. It cannot show later block edits. A blank blue globe precedes the sample or substitutes for unavailable data. Night bands use the equator, known settlement lights use local time. The first 48 discovered Overworld towns supply pins. The town register checks visits and mapped villages, including their dimension and actual ground. Market rumours alone never reveal a town. Switching characters invalidates the cached map and telescope selection. Realm labels and war markers require an already resolved region and the live realm index. Local weather supplies at most twelve storm centres. Five lenses cycle the known towns. Compare two characters with different maps against the atlas. Verify the selected town, current war, local day and weather after a refresh. Compare a visited port with a second character who knows it only by rumour.
+- `OrreryShipping` takes up to twelve crossings from the Commons timed caravan feed. Both ports must have pins and the link must have a surveyed sea route. Loads with the same departure, arrival and direction share a vessel. Only sampled positions, displacements and times go to the client. The globe interpolates for up to 200 ticks or until arrival. Check both directions, the longitude seam and the absence of traffic on the next refresh after the feed expires. Local same-day invoices have no travel interval and supply no ships. Verify timed sea traffic with an active hosted economy before claiming live coverage.
+- For #3838, collect observed gameplay on the same matched candidate, including new and upgraded saves, active freight, shared moon, private scene, all eleven assignments and the live shop. Check lighting, movement, frame times and collision before closing the room work. Upper skyline tiers beyond these rooms are scenery. The pending release checks stay on #3834. Use #3823 for the base journey and all eleven assignment regressions.
 
 ## Rhev Boul's Emporium (2026-12-04, Ian's calls)
 
@@ -18628,7 +18742,7 @@ Deep stone contributes 0.125 firedamp and 0.25 blackdamp per cut, so a fresh sti
 
 On the atlas, **P** or middle-click sends a short party signal. With Waymark, **Share with party** puts a flag on a separate, persistent party layer. The author can withdraw it. Leaving removes their flags. The server verifies the writer, party and charted ground. A party never receives the contents of the book.
 
-Navigation sets the maximum horizontal error at 16, 8, 4, 2 and 0 blocks across its existing milestones. Each new mark snaps to the centre of a cell small enough to fit inside that radius. This keeps everyone's reading consistent and prevents repeated pings from averaging away the uncertainty. Old labels retain their position.
+Navigation sets the maximum horizontal error for new pins and pings at 32, 16, 8, 4 and 0 blocks across its existing milestones. Each new mark snaps to the centre of a cell small enough to fit inside that radius. This keeps everyone's reading consistent and prevents repeated pings from averaging away the uncertainty. Old labels retain their position.
 
 A traveller can find their party from the first atlas. The compass supplies heading. The existing Navigation 25 Waymark perk lets a traveller write on explored ground. This preserves the survey tools and keeps Rendezvous useful for announcing a meeting point to the whole party. The atlas carries its ink, so a copied book serves as a route guide and later edits stay with each copy.
 

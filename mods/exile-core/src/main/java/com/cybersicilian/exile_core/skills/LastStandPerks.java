@@ -30,7 +30,7 @@ public final class LastStandPerks {
     public static final String LIVE_TO_RUN_AGAIN = "running_away.live_to_run_again", NOT_TODAY = "last_legs.not_today";
     static final String RAN_DAY = "exile_live_to_run_again_day", SPARED_DAY = "exile_not_today_day";
     /** Not Today: how far round it looks for a safe block. */
-    static final int SAFE_REACH = 6;
+    static final int SAFE_REACH = 16;
 
     private LastStandPerks() {}
 
@@ -62,33 +62,54 @@ public final class LastStandPerks {
 
     private static void onDeath(LivingDeathEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, NOT_TODAY)
-                || !RescuePolicy.available(e, p) || !takeToday(p, SPARED_DAY)) return;
+                || !RescuePolicy.available(e, p)) return;
+        BlockPos safe = safeNear(p);
+        if (safe == null || !takeToday(p, SPARED_DAY)) return;
         RescuePolicy.save(e, p, 1.0F, RescuePolicy.Source.NOT_TODAY);
         p.clearFire();
         p.fallDistance = 0;
-        BlockPos safe = safeNear(p.level(), p.blockPosition());
-        if (safe != null) p.teleportTo(safe.getX() + 0.5, safe.getY(), safe.getZ() + 0.5);
+        p.stopRiding();
+        p.setDeltaMovement(Vec3.ZERO);
+        p.hurtMarked = true;
+        p.teleportTo(safe.getX() + 0.5, safe.getY(), safe.getZ() + 0.5);
         p.level().playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.6F, 0.8F);
     }
 
-    /** The nearest block a body can stand in: solid below, two clear, dry blocks; where it is when that is safe. */
-    private static BlockPos safeNear(Level level, BlockPos at) {
+    /** Search loaded shells. A point beyond a shell cannot be closer than the distance to its next face. */
+    static BlockPos safeNear(ServerPlayer player) {
+        var at = player.blockPosition();
         BlockPos best = null;
-        double bestDist = Double.MAX_VALUE;
-        for (BlockPos p : BlockPos.betweenClosed(at.offset(-SAFE_REACH, -SAFE_REACH, -SAFE_REACH), at.offset(SAFE_REACH, SAFE_REACH, SAFE_REACH))) {
-            double d = p.distSqr(at);
-            if (d >= bestDist || !standable(level, p)) continue;
-            best = p.immutable();
-            bestDist = d;
+        double distance = Double.POSITIVE_INFINITY;
+        for (int r=1;r<=SAFE_REACH && r*r<distance;r++) {
+            for (int x=-r;x<=r;x++) for (int z=-r;z<=r;z++) {
+                int step = Math.max(Math.abs(x),Math.abs(z))==r ? 1 : 2*r;
+                for (int y=-r;y<=r;y+=step) {
+                    int d=x*x+y*y+z*z;
+                    if (d>=distance) continue;
+                    var pos = at.offset(x,y,z);
+                    if (!standable(player,pos)) continue;
+                    best = pos;
+                    distance = d;
+                }
+            }
         }
         return best;
     }
 
-    private static boolean standable(Level level, BlockPos p) {
-        BlockPos below = p.below();
-        return level.getBlockState(below).isFaceSturdy(level, below, net.minecraft.core.Direction.UP)
-                && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
-                && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty() && level.getFluidState(p.above()).isEmpty()
-                && !level.getBlockState(p).isBurning(level, p) && !level.getBlockState(below).isBurning(level, below);
+    private static boolean standable(ServerPlayer player, BlockPos pos) {
+        Level level = player.level();
+        if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
+                || level.isOutsideBuildHeight(pos.above()) || level.isOutsideBuildHeight(pos.below())) return false;
+        var floor = pos.below();
+        if (!level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)) return false;
+        for (int i=-1;i<=1;i++) {
+            BlockPos at = pos.above(i);
+            var block = level.getBlockState(at);
+            if (!level.getFluidState(at).isEmpty() || player.getType().isBlockDangerous(block)
+                    || block.isBurning(level,at) || block.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)
+                    || block.is(net.minecraft.world.level.block.Blocks.POINTED_DRIPSTONE)) return false;
+        }
+        var box = player.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(Vec3.atBottomCenterOf(pos));
+        return level.noCollision(player,box) && level.getWorldBorder().isWithinBounds(box);
     }
 }

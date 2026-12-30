@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.vessel;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
+import com.cybersicilian.exile_core.spellcraft.deck.CastHandling;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckLaying;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
@@ -67,7 +68,7 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
             if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp, Why.WRONG_TOOL);
             return InteractionResultHolder.fail(stack);
         }
-        if (!staff || player.isShiftKeyDown()) return DeckRuntime.use(player, hand, stats(stack));
+        if (!staff || player.isShiftKeyDown()) return CastHandling.wand(player, hand, stats(stack));
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
@@ -75,7 +76,7 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return staff ? HOLD : super.getUseDuration(stack, entity);
+        return staff ? HOLD : CastHandling.TAP;
     }
 
     @Override
@@ -86,16 +87,19 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
         if (!staff) {
-            super.releaseUsing(stack, level, entity, timeLeft);
+            CastHandling.tap(stack, entity, timeLeft);
             return;
         }
         if (!(entity instanceof ServerPlayer p) || ToolStack.from(stack).isBroken()) return;
         if (!bothHandsFree(p, p.getUsedItemHand())) return;
-        Vessel.Stats s = stats(stack);
-        int cap = Vessel.chargeCap(ExileSkills.level(p, Skill.CHANNELING));
-        int levels = Vessel.chargeLevels(s, HOLD - timeLeft, cap);
-        if (cap > 0 && levels >= cap && ExileSkills.has(p, DeckRuntime.GRAND_DECK)) DeckRuntime.playAll(p, p.getUsedItemHand(), s, levels);   // #2421
-        else DeckRuntime.use(p, p.getUsedItemHand(), s, levels);
+        CastHandling.release(p, stats(stack), HOLD-timeLeft);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if (!staff && entity instanceof ServerPlayer p && !ToolStack.from(stack).isBroken())
+            DeckRuntime.use(p,p.getUsedItemHand(),stats(stack));
+        return stack;
     }
 
     /** A found vessel is dealt its deck on its first tick in a player's inventory (#2403). */

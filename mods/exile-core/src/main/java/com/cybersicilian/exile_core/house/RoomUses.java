@@ -89,7 +89,74 @@ public final class RoomUses {
         return floor;
     }
 
-    private static RoomScan.Room roomAt(ServerLevel level, BlockPos pos) {
+    /** Return empty on an incomplete survey. An empty occupant list requires a complete house. */
+    public static java.util.Optional<java.util.List<net.minecraft.world.entity.LivingEntity>>
+            occupants(ServerLevel level, BlockPos door) {
+        if (!level.hasChunkAt(door)) return java.util.Optional.empty();
+        var facing = level.getBlockState(door).getOptionalValue(net.minecraft.world.level.block.DoorBlock.FACING);
+        if (facing.isEmpty()) return java.util.Optional.empty();
+        var grid = new LoadedBlockGrid(level);
+        for (var side : new net.minecraft.core.Direction[]{facing.get(), facing.get().getOpposite()}) {
+            var entry = door.relative(side);
+            if (!level.hasChunkAt(entry)) continue;
+            var room = roomAt(level, entry);
+            if (room == null) continue;
+            var house = com.cybersicilian.exile.rules.HouseScan.fromFirst(grid, room, Buildings.ROOM_VOLUME,
+                    Buildings.roofed(level));
+            if (!house.valid() || !BuildingRules.built(house)) continue;
+            var cells = house.interior();
+            if (cells.stream().anyMatch(cell -> !level.hasChunkAt(new BlockPos(cell.x(), cell.y(), cell.z()))))
+                return java.util.Optional.empty();
+            var bounds = house.bounds();
+            var box = new net.minecraft.world.phys.AABB(bounds[0], bounds[1], bounds[2],
+                    bounds[3]+1, bounds[4]+1, bounds[5]+1);
+            return java.util.Optional.of(level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                    box, who -> {
+                        var at = who.blockPosition();
+                        var feet = new Pos(at.getX(), at.getY(), at.getZ());
+                        return who.isAlive() && !who.isSpectator()
+                                && (cells.contains(feet) || cells.contains(feet.offset(0, 1, 0)));
+                    }));
+        }
+        return java.util.Optional.empty();
+    }
+
+    public record Storeys(int above, int below) {}
+
+    /** Count walkable levels in the connected building, including rooms away from the player's column. */
+    public static Storeys storeys(ServerPlayer p, BlockPos face) {
+        var level = p.serverLevel();
+        var grid = new LoadedBlockGrid(level);
+        for (var origin : new BlockPos[]{face, face.above(), p.blockPosition()}) {
+            if (!level.hasChunkAt(origin)) continue;
+            Pos seed = new Pos(origin.getX(), origin.getY(), origin.getZ());
+            if (!Buildings.open(grid, seed)) continue;
+            var house = com.cybersicilian.exile.rules.HouseScan.scan(grid, seed, Buildings.ROOM_VOLUME, Buildings.roofed(level));
+            if (!house.valid() || !BuildingRules.built(house)) continue;
+            var levels = new java.util.TreeSet<Integer>();
+            for (var room : house.rooms()) {
+                for (var floor : com.cybersicilian.exile.rules.RoomFloors.of(grid, room)) {
+                    if (floor.kind() == com.cybersicilian.exile.rules.RoomFloors.Kind.FLOOR && floor.clear() >= 2)
+                        levels.add(floor.height());
+                }
+            }
+            int above = 0, below = 0;
+            int last = Integer.MIN_VALUE;
+            for (int height : levels) {
+                // Slabs and carpet can differ by half a block on a single landing.
+                if (height <= last + 1) continue;
+                last = height;
+                double difference = height * .5 - p.getY();
+                if (difference > .75) above++;
+                else if (difference < -.75) below++;
+            }
+            if (!levels.isEmpty()) return new Storeys(above, below);
+        }
+        return null;
+    }
+
+    /** Loaded, enclosed building cells, or null outdoors. */
+    public static RoomScan.Room roomAt(ServerLevel level, BlockPos pos) {
         if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return null;
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         Pos seed = new Pos(pos.getX(), pos.getY(), pos.getZ());

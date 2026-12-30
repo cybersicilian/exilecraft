@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -37,7 +38,14 @@ public final class MachineSettings {
     /** For machines whose signal controls transport alone, without stopping a manual process. */
     public static final Def TRANSFER = new Def(REDSTONE.id(), REDSTONE.icon(), "exile_core.machine.setting.transfer", 3);
 
+    /** Zero keeps existing worlds connected. Hand access is independent of the external valves. */
+    public static final Def FEED = new Def("feed", Items.HOPPER, "exile_core.machine.setting.feed", 2);
+    public static final Def EJECT = new Def("eject", Items.DROPPER, "exile_core.machine.setting.eject", 2);
+
     private MachineSettings() {}
+
+    public static boolean feeds(PanelHost host) { return get(host, FEED) == 0; }
+    public static boolean ejects(PanelHost host) { return get(host, EJECT) == 0; }
 
     /** The option chosen, the first when never set. */
     public static int get(PanelHost machine, Def def) {
@@ -46,9 +54,15 @@ public final class MachineSettings {
 
     /** Chooses an option (wrapped into range) and saves and syncs the machine. */
     public static void set(PanelHost machine, Def def, int option) {
+        if (get(machine, def) == Math.floorMod(option, def.options())) return;
         CompoundTag all = machine.data().getCompound(TAG);
         all.putInt(def.id(), Math.floorMod(option, def.options()));
         machine.data().put(TAG, all);
+        PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
+        if (target instanceof FormedMasterBlockEntity master) {
+            if (def.equals(RUN) || def.equals(REDSTONE)) master.body().refreshState(master);
+            if (def.equals(FEED) || def.equals(EJECT)) master.invalidateFaces();
+        }
         machine.changed();
     }
 
@@ -57,7 +71,7 @@ public final class MachineSettings {
         if (get(machine, RUN) == 1) return false;
         int redstone = get(machine, REDSTONE);
         if (redstone == 0) return true;
-        return powered(machine) == (redstone == 1);
+        return Signal.accepts(redstone, powered(machine));
     }
 
     /** The State band for a machine {@link #running} stops: held from its panel, or waiting on its redstone setting (#2582). */
@@ -66,8 +80,42 @@ public final class MachineSettings {
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why." + why));
     }
 
-    /** Whether any of the host's {@link PanelHost#signalCells} has a redstone signal coming in. */
+    /** The local meter is physical redstone. A relay requests work without injecting a
+     * fictitious level into that meter. The interlock uses the same policy as the drive. */
+    record Signal(int strength, boolean demand) {
+        static boolean accepts(int mode, boolean requested) {
+            return mode == 0 || (mode == 1) == requested;
+        }
+
+        boolean admits(int mode) { return accepts(mode, strength > 0 || demand); }
+        boolean relayOnly() { return demand && strength == 0; }
+    }
+
+    static Signal signal(PanelHost machine) {
+        Level level = machine.level();
+        int strength = 0;
+        for (BlockPos cell : machine.signalCells()) {
+            if (level.isLoaded(cell)) strength = Math.max(strength, level.getBestNeighborSignal(cell));
+            if (strength == 15) break;
+        }
+        return new Signal(strength, frameDemand(machine));
+    }
+
+    private static boolean frameDemand(PanelHost machine) {
+        Level level = machine.level();
+        PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
+        if (target instanceof FormedMasterBlockEntity m) {
+            for (var offset : m.frameOffsets()) {
+                if (com.cybersicilian.exile_core.multiblock.form.FrameTelemetry.demand(level,m.controllerPos().offset(offset)))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    /** Hot path for work and transport. Stop at the first source without sampling a meter. */
     public static boolean powered(PanelHost machine) {
+        if (frameDemand(machine)) return true;
         Level level = machine.level();
         for (BlockPos cell : machine.signalCells()) {
             if (level.isLoaded(cell) && level.hasNeighborSignal(cell)) return true;

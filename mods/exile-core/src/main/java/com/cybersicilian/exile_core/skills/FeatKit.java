@@ -45,6 +45,11 @@ public final class FeatKit {
     static void act(String id, String how, Predicate<PerkAction> when, Predicate<PerkAction> effect) {
         add("feat." + id, "Feat", how, when, effect);
     }
+    /** Exposure of carried items only. Swimming still soaks the character and enables aquatic movement. */
+    public static boolean wetGear(net.minecraft.world.entity.LivingEntity holder) {
+        return holder.isInWaterOrRain() && !(holder instanceof Player p && p.isInWaterOrBubble() && feat(p, "oilskin"));
+    }
+
     public static boolean feat(Player p, String id) {
         return !p.isSpectator() && Characters.has(p, id);
     }

@@ -6,6 +6,10 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import com.cybersicilian.exile_core.gear.WornShield;
 import java.util.function.BiPredicate;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.ThrowPerks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -48,6 +52,13 @@ public final class KnifeBandolier {
 
     private static volatile BiPredicate<ServerPlayer, ItemStack> thrower = (p, knife) -> false;
 
+    @FunctionalInterface
+    public interface AimedThrow {
+        boolean launch(ServerPlayer player, ItemStack knife, Mob target);
+    }
+    private static AimedThrow aimed;
+    public static void provideAimedThrow(AimedThrow handler) { aimed = handler; }
+
     private KnifeBandolier() {}
 
     /** Set once by the knife's mod: throws {@code knife} (one, a copy out of the slot) from the player; true if it flew. */
@@ -56,7 +67,7 @@ public final class KnifeBandolier {
     static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Throw.TYPE, Throw.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p) throwOne(p);
+                    if (ctx.player() instanceof ServerPlayer p && !storm(p)) throwOne(p);
                 })));
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.combat.client.KnifeBandolierClient.init();
     }
@@ -71,6 +82,32 @@ public final class KnifeBandolier {
         if (!p.getOffhandItem().isEmpty() || WornShield.draws(p) || !NicheActs.wears(p, ClassAccessories.BANDOLIER)) return false;
         ItemStack knife = knife(p);
         return !knife.isEmpty() && !p.getCooldowns().isOnCooldown(knife.getItem());
+    }
+
+    /** Use the ordinary off-hand gesture while crouching. Pay only for tools actually launched. */
+    private static boolean storm(ServerPlayer p) {
+        if (aimed == null || !p.isShiftKeyDown() || p.isSpectator() || !p.isAlive() || !throwsKnife(p)
+                || !ExileSkills.has(p, "throwing.storm_of_blades") || !ThrowPerks.stormReady(p)) return false;
+        var eye = p.getEyePosition();
+        var look = p.getLookAngle();
+        var targets = p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16),
+                m -> m instanceof Enemy && m.isAlive() && !p.isAlliedTo(m) && m.distanceToSqr(p) <= 256
+                        && m.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > .5 && p.hasLineOfSight(m));
+        if (targets.isEmpty()) return false;
+        targets.sort(java.util.Comparator.comparingDouble(p::distanceToSqr));
+        int sent = 0;
+        for (ItemStack stack : AmmoSlots.stacks(p, Ammo.Kind.ARROWS)) {
+            if (!stack.is(KNIVES)) continue;
+            int count = stack.getCount();
+            var type = stack.getItem();
+            for (int i=0; i<count; i++) {
+                if (!aimed.launch(p, stack.copyWithCount(1), targets.get(sent % targets.size()))) break;
+                if (sent++ == 0) ThrowPerks.spendStorm(p);
+                if (!p.getAbilities().instabuild) stack.shrink(1);
+                p.getCooldowns().addCooldown(type, COOLDOWN);
+            }
+        }
+        return sent != 0;
     }
 
     /** Throws the first knife in the slots; true when one flew. */

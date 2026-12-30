@@ -167,7 +167,7 @@ public final class Forms {
             return b.has(p);
         }
         if (FormTable.get(form).isEmpty() || !state(p).afflicted.add(form)) return false;
-        if (form.equals(Vampire.FORM)) state(p).lastFed = p.level().getGameTime();
+        if (form.equals(Vampire.FORM)) state(p).fed(p.level().getGameTime());
         check(p);
         return true;
     }

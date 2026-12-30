@@ -30,6 +30,9 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 final class FieldGear {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("exile_core");
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("exile_core");
+    static final DeferredBlock<SilveredPane> PANE = BLOCKS.registerBlock("silvered_pane", SilveredPane::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE).noOcclusion());
+    static final DeferredItem<BlockItem> SILVERED = ITEMS.registerSimpleBlockItem(PANE);
     static final DeferredBlock<Stake> SPEAR = BLOCKS.registerBlock("planted_spear", Stake::new,
             BlockBehaviour.Properties.of().noOcclusion().strength(.5f).pushReaction(PushReaction.BLOCK).noLootTable());
     static final DeferredItem<Game> GAME = ITEMS.register("whole_game", Game::new);
@@ -86,7 +89,8 @@ final class FieldGear {
     static void kill(LivingDropsEvent e, Animal animal, ServerPlayer hunter) {
         if (animal.isBaby() || animal instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isTame()
                 || e.getDrops().isEmpty() || e.getDrops().size() > 128
-                || !hunter.getInventory().contains(s -> s.is(Items.STICK)))
+                || !(hunter.getOffhandItem().is(HuntingPerks.KNIVES) && has(hunter,"cooking.butchery"))
+                && !(has(hunter,"hunting.carry_pole") && hunter.getInventory().contains(s -> s.is(Items.STICK))))
             return;
         List<ItemStack> rolled = e.getDrops().stream().map(ItemEntity::getItem).toList();
         if (rolled.stream().anyMatch(s -> s.isEmpty() || !FieldObjects.packable(s)))
@@ -148,6 +152,8 @@ final class FieldGear {
             net.minecraft.world.entity.EntityType.byString(read(body, "quarry"))
                     .filter(t -> t.is(Pelts.PELTED))
                     .ifPresent(t -> outputs.add(Pelts.peltOf(t)));
+        if (!old && has(p,"cooking.butchery"))
+            com.cybersicilian.exile_core.food.CookingPerks.dress(outputs);
         if (body.is(POLE.get()))
             outputs.add(new ItemStack(Items.STICK));
         body.shrink(1);

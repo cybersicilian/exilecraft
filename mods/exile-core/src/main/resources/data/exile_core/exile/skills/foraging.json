@@ -53,26 +53,26 @@
         {
           "id": "leave_the_root",
           "name": "Leave the Root",
-          "text": "crouch as you pick a wild plant and you leave its root, so it is back in days and not seasons",
+          "text": "pick a flower, fern or mushroom and leave roots to regrow it in two days",
           "level": 5,
-          "needs": "",
-          "how": "Alt + Use · Leave a root when picking a wild flower."
+          "needs": "a small flower, fern or mushroom",
+          "how": "Alt + Use · Pick the plant and leave its root. Keep the spot clear for two days."
         },
         {
           "id": "nibble_test",
           "name": "Nibble Test",
-          "text": "nibble a wild plant you don't know to learn whether it is food, medicine or poison, without the sickness",
+          "text": "test food and herbs for harmful effects, spoilage and medicinal uses without eating them",
           "level": 10,
-          "needs": "a wild plant",
-          "how": "Alt + Use · Sample the plant safely."
+          "needs": "food, flower, mushroom or herb",
+          "how": "Alt + Use · Test the plant or food without consuming it."
         },
         {
           "id": "season_sense",
           "name": "Season Sense",
-          "text": "the Ledger shows which wild plants are in season, and where",
+          "text": "locate nearby plants ready to gather in the local season",
           "level": 15,
-          "needs": "",
-          "how": "Open the Ledger to see which wild plants are in season, and where."
+          "needs": "empty main hand",
+          "how": "Alt + Use · Find harvestable wild plants nearby and follow the nearest one."
         },
         {
           "id": "forage_patch",
@@ -80,15 +80,15 @@
           "text": "a patch you mark shows on your map with its regrowth",
           "level": 25,
           "needs": "a map",
-          "how": "Mark a patch of wild plants to show it on your map with its regrowth."
+          "how": "Use a map on a plant. Hold the map to update the pin’s growth. A question mark means the area is unloaded."
         },
         {
           "id": "wild_cutting",
           "name": "Wild Cutting",
-          "text": "take a cutting from a wild plant and grow it at home",
+          "text": "take a cutting without uprooting the parent plant",
           "level": 40,
           "needs": "shears",
-          "how": "Use shears on a wild plant to take a cutting and grow it at home."
+          "how": "Use shears on a wild flower, sapling, mushroom, fern, cane or berry bush. Give the plant a quarter day between cuts."
         },
         {
           "id": "wild_seed",
@@ -115,18 +115,18 @@
         {
           "id": "turn_a_stone",
           "name": "Turn a Stone",
-          "text": "flip a loose stone or a fallen log to find the critters under it",
+          "text": "search under cover for signs of a nearby critter you can catch",
           "level": 5,
-          "needs": "a loose stone or fallen log",
-          "how": "Alt + Use · Turn over the cover to flush a critter."
+          "needs": "stone, log or branch",
+          "how": "Alt + Use · Search the cover for a critter and follow its trail."
         },
         {
           "id": "cupped_hands",
           "name": "Cupped Hands",
-          "text": "catch a critter in your bare hands and carry it a minute without a jar",
+          "text": "carry one small creature without a jar for up to a minute, then let it go",
           "level": 10,
           "needs": "empty hands",
-          "how": "Alt + Use · Cup a small creature for up to a minute."
+          "how": "Alt + Use · Cup a critter. Repeat to release it early."
         },
         {
           "id": "net_sweep",
@@ -142,7 +142,7 @@
           "text": "a bait jar that draws a biome's critters at night",
           "level": 25,
           "needs": "a bait jar",
-          "how": "Set a bait jar at night to draw a biome's critters."
+          "how": "At night crouch and use a honey bottle or bait jar on a wild plant or log."
         },
         {
           "id": "terrarium",
@@ -158,7 +158,7 @@
           "text": "fireflies and glow critters in jars light a room",
           "level": 65,
           "needs": "a jar",
-          "how": "Keep fireflies and glow critters in jars to light a room."
+          "how": "Crouch and use a glass bottle on a firefly. For other glow critters, crouch and use their filled jar with an empty hand."
         },
         {
           "id": "collector",
@@ -185,10 +185,10 @@
         {
           "id": "pitch_glue",
           "name": "Pitch Glue",
-          "text": "cut a conifer's bark and come back for the resin, which mends a wooden tool a little",
+          "text": "tap a conifer for resin to mend a quarter of a bow, rod, shield or wooden tool",
           "level": 10,
-          "needs": "knife or axe",
-          "how": "Alt + Use · Tap conifer bark, then return with a wooden tool."
+          "needs": "knife or axe, then damaged gear",
+          "how": "Alt + Use · Tap spruce, pine or fir. Return a day later with worn gear."
         },
         {
           "id": "bark_tan",
@@ -196,15 +196,15 @@
           "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
           "level": 15,
           "needs": "a tanning rack",
-          "how": "Strip bark from wild trees and use it at the tanning rack instead of alum."
+          "how": "Strip bark with an axe. Use a raw hide on an empty drying rack with the bark in your other hand."
         },
         {
           "id": "wild_fibre",
           "name": "Wild Fibre",
-          "text": "nettle and reed spin into cordage at the loom",
+          "text": "spin two wild fibres into a string at a loom",
           "level": 25,
-          "needs": "a loom",
-          "how": "Spin nettle and reed into cordage at the loom."
+          "needs": "a loom and two matching fibres",
+          "how": "Use two sugar cane, ferns, grasses, vines, kelp or reeds of one kind on a loom."
         },
         {
           "id": "poultice",
@@ -220,7 +220,7 @@
           "text": "find tinder anywhere and start a fire in the rain",
           "level": 65,
           "needs": "a bow drill",
-          "how": "Works by itself: your bow drill catches in the rain as in the dry."
+          "how": "Crouch and use a bow drill in the air for dry kindling. The drill catches in rain as in dry weather."
         },
         {
           "id": "off_the_land",

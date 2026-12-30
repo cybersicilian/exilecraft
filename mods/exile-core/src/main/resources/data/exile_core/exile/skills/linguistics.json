@@ -52,7 +52,7 @@
           "text": "write down the phrases you hear, and an ally who carries the book can greet and thank in that tongue",
           "level": 5,
           "needs": "a book and a foreign speaker",
-          "how": "Alt + Use · Record a greeting and thanks."
+          "how": "Alt + Use · Record two phrases. Use the book to greet or crouch-use to give thanks."
         },
         {
           "id": "point_and_name",

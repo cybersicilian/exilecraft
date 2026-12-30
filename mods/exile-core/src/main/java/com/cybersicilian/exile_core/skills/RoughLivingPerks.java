@@ -259,7 +259,7 @@ public final class RoughLivingPerks {
 
     /** Lying on the ground is no bed: let a rough sleeper sleep on, but still wake them for the day. */
     private static void onContinueSleeping(CanContinueSleepingEvent e) {
-        if (e.mayContinueSleeping() || e.getProblem() != Player.BedSleepingProblem.OTHER_PROBLEM) return;
+        if (e.mayContinueSleeping() || e.getProblem() != Player.BedSleepingProblem.NOT_POSSIBLE_HERE) return;
         if (e.getEntity() instanceof ServerPlayer p && ROUGH.contains(p.getUUID())) e.setContinueSleeping(true);
     }
 

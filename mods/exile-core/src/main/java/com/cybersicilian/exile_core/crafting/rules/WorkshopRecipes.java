@@ -32,6 +32,15 @@ public final class WorkshopRecipes {
             var entry = it.next();
             if (!(entry.getValue() instanceof JsonObject source)) continue;
             String type = text(source.get("type"));
+            // A compact provider can keep its mod ID and omit whole colour ranges.
+            // Only offer the dye finish when the actual result is registered.
+            if (type.startsWith("garnished:") && type.endsWith("_dye_blowing")
+                    && source.get("results") instanceof JsonArray results && results.size() == 1
+                    && results.get(0) instanceof JsonObject finish) {
+                String item = id(finish.has("item") ? finish.get("item") : finish);
+                if (!item.isEmpty() && !item.startsWith("#") && !present.test(item)) it.remove();
+                continue;
+            }
             if (type.equals("create:crushing") || type.equals("create:milling")) {
                 var adjusted = Recovery.process(source);
                 if (adjusted != source) entry.setValue(adjusted);
@@ -53,7 +62,7 @@ public final class WorkshopRecipes {
             if (!present.test(out)) continue;
             Batch b = new Batch(source, out, type);
             if (b.stock.isEmpty()) continue;
-            if (!Recovery.cut(b) && !Fabrication.fit(b) && !Household.fit(b)
+            if (!GeneratedTimber.fit(b, present) && !Recovery.cut(b) && !Fabrication.fit(b) && !Household.fit(b)
                     && !Assembly.fit(b, present) && !WorkshopParts.fit(b)) continue;
             if (b.unsupported) continue;
             if (b.hand == null) it.remove();
@@ -65,6 +74,7 @@ public final class WorkshopRecipes {
             }
         }
         machines.forEach(recipes::putIfAbsent);
+        recipes.replaceAll((ignored, recipe) -> GeneratedTimber.complete(recipe, present));
     }
 
     /** Price extra output against the actual powered inputs. This includes the full grid
@@ -206,9 +216,7 @@ public final class WorkshopRecipes {
 
         boolean power(String plan) {
             if (plan == null && !shaped) return true;
-            machine = plan == null ? source.deepCopy() : grid(plan, count);
-            machine.addProperty("type", "create:mechanical_crafting");
-            machine.addProperty("accept_mirrored", false);
+            machine = mechanical(plan == null ? source.deepCopy() : grid(plan, count));
             return true;
         }
 

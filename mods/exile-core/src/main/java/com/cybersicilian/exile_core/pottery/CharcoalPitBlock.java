@@ -69,7 +69,8 @@ public class CharcoalPitBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof CharcoalPitBlockEntity pit)) return;
-        Waits.smoke(level, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, pit.charred(level.getGameTime()), random);
+        if (!com.cybersicilian.exile_core.food.campfire.Flues.vented(level, pos))
+            Waits.smoke(level, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, pit.charred(level.getGameTime()), random);
         if (random.nextInt(4) == 0) {
             level.addParticle(ParticleTypes.SMALL_FLAME, pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 0.3,
                     pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.01, 0);

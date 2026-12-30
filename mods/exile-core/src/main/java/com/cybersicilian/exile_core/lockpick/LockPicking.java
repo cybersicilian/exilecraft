@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.lockpick;
 
+import com.cybersicilian.exile_core.crafting.rules.FittingEffects;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
@@ -140,7 +141,7 @@ public final class LockPicking {
      */
     public static boolean start(ServerPlayer p, BlockPos pos, LockRecord lock, BlockHitResult hit, InteractionHand hand) {
         ServerLevel level = p.serverLevel();
-        if (lock.player() || !Locks.keepsOut(level, pos, lock, p) || !LockItems.isPick(p.getItemInHand(hand))) return false;
+        if (lock.player() || LockFrost.frozen(level, pos, lock) || !Locks.keepsOut(level, pos, lock, p) || !LockItems.isPick(p.getItemInHand(hand))) return false;
         PickSession s = PickSession.of(lock.seed(), difficulty(p, lock.tier()));
         ACTIVE.put(p.getUUID(), new Active(level, Locks.key(level, pos), lock, s, hit, hand));
         send(p, s, lock.tier(), Feel.STIFF, PICKING);
@@ -163,10 +164,11 @@ public final class LockPicking {
             return Optional.empty();
         }
         boolean lucky=com.cybersicilian.exile_core.skills.FeatLuck.third(p,"pick");
-        Feel feel = a.session.lift(lucky?a.session.binding():pin, lucky?()->1:p.getRandom()::nextDouble);
+        var spring = FittingEffects.metal(pick, "spring");
+        Feel feel = a.session.lift(lucky ? a.session.binding() : pin,
+                lucky ? () -> 1 : () -> spring.pinRoll(p.getRandom().nextDouble()));
         com.cybersicilian.exile_core.skills.FeatLuck.tried(p,"pick",feel!=Feel.SLIP && feel!=Feel.STIFF);
         int wear = LockRules.wear(a.lock.tier(), feel, level(p) >= CAREFUL_HANDS, p.getRandom().nextDouble());
-        if (com.cybersicilian.exile_core.skills.FieldMarks.markedAt(a.level,a.pos,"thawed")) wear = 0;
         if (feel.dropped() && a.session.drops() == 1 && ExileSkills.has(p, "lockpicking.second_wind")) wear = 0;
         if (wear > 0) {
             pick.hurtAndBreak(wear, p, a.hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -199,17 +201,26 @@ public final class LockPicking {
 
     private static void opened(ServerPlayer p, Active a) {
         ServerLevel level = a.level;
-        Locks.grantPass(level, p, a.pos, level(p) >= LOCKSMITH
-                ? LockRules.nextDawn(level.getGameTime(), level.getDayTime()) : level.getGameTime() + Locks.PASS_TICKS);
-        LockNet.tell(p, a.pos);   // the client lets them through, and stops drawing the padlock
         ActXpTable.award(p, PICK_ACT, null, a.lock.tier().ordinal() + 1);
-        report(level, a.pos, p, CrimeKind.LOCKPICK, a.lock.owner());
-        var block = level.getBlockState(a.pos).getBlock();
+        admit(p,level,a.pos,a.lock,a.hit,level(p) >= LOCKSMITH
+                ? LockRules.nextDawn(level.getGameTime(), level.getDayTime()) : level.getGameTime() + Locks.PASS_TICKS);
+    }
+
+    /** An opened lock always uses the real pass, witness, trespass and door or container paths. */
+    static void admit(ServerPlayer p, ServerLevel level, BlockPos pos, LockRecord lock, BlockHitResult hit, long until) {
+        Locks.grantPass(level,p,pos,until);
+        LockNet.tell(p,pos);
+        report(level,pos,p,CrimeKind.LOCKPICK,lock.owner());
+        var state = level.getBlockState(pos);
+        var block = state.getBlock();
         boolean door = block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock;
         if (door && !ExileSkills.has(p, "lockpicking.slip_through"))
-            LockEvents.watchTrespass(p, a.pos, a.lock.owner(), level.getGameTime() + Locks.PASS_TICKS);
-        // The plug turned: open what was locked, as a plain use would have.
-        level.getBlockState(a.hit.getBlockPos()).useWithoutItem(level, p, a.hit);
+            LockEvents.watchTrespass(p,pos,lock.owner(),level.getGameTime()+Locks.PASS_TICKS);
+        if (block == net.minecraft.world.level.block.Blocks.IRON_DOOR && block instanceof DoorBlock iron)
+            iron.setOpen(p, level, state, pos, true);
+        else if (block == net.minecraft.world.level.block.Blocks.IRON_TRAPDOOR)
+            level.setBlockAndUpdate(pos,state.setValue(TrapDoorBlock.OPEN,true));
+        else level.getBlockState(hit.getBlockPos()).useWithoutItem(level,p,hit);
     }
 
     /** Reports a crime by {@code p} at {@code pos} against {@code owner}, with whoever sees {@code p} now. */

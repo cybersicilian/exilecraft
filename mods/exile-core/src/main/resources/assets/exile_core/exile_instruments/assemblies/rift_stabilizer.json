@@ -1,0 +1,21 @@
+{
+  "windows": {"tabs": ["work", "beam", "site", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "machines": ["exile_frontier:rift_stabilizer"],
+  "signatures": ["astrolabe"],
+  "material": "ceramic",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3800,
+  "speed": 1,
+  "layers": [
+    {"art": "axle", "box": [23, 14, 9, 79]},
+    {"art": "axle", "box": [128, 14, 9, 79]},
+    {"art": "piston", "box": [16, 5, 128, 18]},
+    {"art": "platen", "box": [17, 87, 126, 22]},
+    {"art": "lens", "box": [38, 13, 85, 85], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [11, 67, 35, 35], "motion": "turn", "angle": -360},
+    {"art": "spark", "box": [66, 42, 12, 12], "motion": "pulse", "speed": 3, "offset": 0.39},
+    {"art": "wheel", "box": [32, 9, 96, 96], "motion": "turn", "angle": -360},
+    {"art": "spark", "box": [93, 49, 10, 10], "motion": "pulse", "speed": 3, "offset": 0.26}
+  ]
+}

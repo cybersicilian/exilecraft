@@ -31,7 +31,9 @@ OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 # boot test 2: Bits 'n' Bobs nixies are dyed on the placed block and have no yellow item; the fan recipes can't load
 # namespace -> mod id. Recipes there only load when that mod does.
 OPTIONAL_NS = {"aeronautics": "aeronautics", "simulated": "simulated", "offroad": "offroad",
-               "rocketnautics": "rocketnautics"}
+               "rocketnautics": "rocketnautics",
+               # #3751 trial 71 found two overrides that decode missing freeze items.
+               "create_diamond_factory": "create_diamond_factory"}
 REMOVE_GLOBS = ["bits_n_bobs/recipe/dye_blowing/*/*nixie*.json", "bits_n_bobs/recipe/splashing/undye/*nixie*.json"]
 
 

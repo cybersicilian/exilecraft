@@ -44,58 +44,58 @@
         {
           "id": "weed_mat",
           "name": "Weed Mat",
-          "text": "lay old sacking round a plant and no weeds come up beside it",
+          "text": "cover a planting with wool and turn nearby weeds into bone meal",
           "level": 5,
-          "needs": "sacking or wool",
-          "how": "Alt + Use · Suppress weeds at a plant."
+          "needs": "wool and a crop or flower",
+          "how": "Alt + Use · Cover a bed for four days. Two nearby weeds make one bone meal."
         },
         {
           "id": "stake",
           "name": "Stake",
-          "text": "tie a tall flower to a stick and neither wind nor feet can flatten it",
+          "text": "stake a bed to ward off livestock and stop trampling in a three-by-three patch",
           "level": 10,
-          "needs": "stick",
-          "how": "Alt + Use · Stake a flower upright."
+          "needs": "a stick and a crop or flower",
+          "how": "Alt + Use · Stake a bed for four days. Keep animals back and protect the surrounding farmland."
         },
         {
           "id": "deadhead",
           "name": "Deadhead",
-          "text": "clip a spent flower and it blooms again sooner",
+          "text": "clip a seed head to earn a second bloom and a double hand harvest",
           "level": 15,
-          "needs": "shears",
-          "how": "Clip a spent flower with shears and it blooms again sooner."
+          "needs": "shears and a seasonal seed head",
+          "how": "Alt + Use · Clip the spent head. Pick the new bloom by hand after a minute for two flowers."
         },
         {
           "id": "trellis",
           "name": "Trellis",
-          "text": "climbing flowers you plant grow up walls and fences",
+          "text": "grow a flowering hedge up a fence or wall with one azalea",
           "level": 25,
-          "needs": "climbing flower seeds",
-          "how": "Plant a climbing flower beside a wall or fence and it grows up it."
+          "needs": "a flowering azalea and off-hand bone meal",
+          "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to four blocks high."
         },
         {
           "id": "cutting",
           "name": "Cutting",
-          "text": "take a cutting from any flower or bush and plant it elsewhere",
+          "text": "take a daily cutting from a blooming flower or shrub without uprooting it",
           "level": 40,
-          "needs": "shears",
-          "how": "Clip a flower or bush with shears to take a cutting you can plant elsewhere."
+          "needs": "shears and a garden flower or shrub",
+          "how": "Alt + Use · Take one cutting a day. Clip the lower half of a tall flower or a ripe berry bush."
         },
         {
           "id": "hedge_maze",
           "name": "Hedge Maze",
-          "text": "mobs that wander into a maze you planted lose their way",
+          "text": "shape a hedge passage that makes pursuers lose their target",
           "level": 65,
-          "needs": "shrubs",
-          "how": "Works by itself: mobs that wander into a hedge maze you planted lose their way."
+          "needs": "shears and two planted hedges",
+          "how": "Alt + Use · Trim the middle of a three-block row facing another across a one-block path. Pursuers lose you here for four days."
         },
         {
           "id": "evergreen",
           "name": "Evergreen",
-          "text": "a garden you keep stays in bloom through winter",
+          "text": "keep a bed of wildflowers in bloom through winter",
           "level": 90,
-          "needs": "a garden",
-          "how": "Works by itself: a garden you keep stays in bloom through winter."
+          "needs": "one honeycomb and a winter wildflower",
+          "how": "Alt + Use · Protect the seasonal flowers in a five-by-five bed through the local winter."
         }
       ]
     }

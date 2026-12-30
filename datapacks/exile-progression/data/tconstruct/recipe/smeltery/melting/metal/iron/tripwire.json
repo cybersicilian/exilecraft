@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:tripwire_hook"
+  },
+  "result": {
+    "amount": 20,
+    "tag": "c:molten_iron"
+  },
+  "temperature": 800,
+  "time": 40
+}

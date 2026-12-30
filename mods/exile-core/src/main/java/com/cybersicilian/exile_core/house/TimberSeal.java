@@ -40,7 +40,7 @@ public final class TimberSeal {
         if (e.getUseItem() == TriState.FALSE) return;
         ItemStack held = e.getItemStack();
         boolean oil = held.is(OIL);
-        if (!oil && !held.is(Items.HONEYCOMB)) return;
+        if (!oil && !held.is(Items.HONEYCOMB) && !com.cybersicilian.exile_core.lumber.Joinery.coating(held)) return;
         var player = e.getEntity();
         BlockPos at = e.getPos();
         Direction face = e.getFace();

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock;
 
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile.rules.multiblock.Facing;
 import com.cybersicilian.exile.rules.multiblock.MultiblockMatch;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -119,8 +121,11 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
 
     /** Called every tick by the controller block; re-reads the shape when the interval is up. */
     public void serverTick() {
-        if (level == null || level.getGameTime() < nextCheck) return;
-        recheck();
+        if (level == null) return;
+        if (level.getGameTime() >= nextCheck) recheck();
+        // Constructing a hall panel inspects its links. Stagger the work and skip empty districts.
+        if (formed && Math.floorMod(level.getGameTime()+worldPosition.asLong(),MachinePlates.REFRESH_TICKS)==0
+                && MachinePlates.watched(level,worldPosition)) machineHost().ifPresent(MachineHost::refreshPlate);
     }
 
     /** Re-reads the shape now. Does nothing when the footprint is not all loaded (it cannot be judged). */
@@ -137,6 +142,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
                 formed = false;
                 addons = Map.of();
                 clearUpgrades(sl);
+                BlockPlates.refresh(this,Optional.empty());
                 setBlockState(sl, false, facingOfState());
                 setChanged();
                 onUnformed();
@@ -163,6 +169,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         }
         if (!was || !synced) onFormed(now);
         else if (changed || extensionsChanged()) onUpdated(now);
+        if ((changed || !synced) && MachinePlates.watched(sl,worldPosition)) panel().refreshPlate();
         synced = true;
     }
 
@@ -249,6 +256,10 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
 
     protected abstract class BuildingPanel extends BlockEntityHost<MultiblockControllerBlockEntity> {
         protected BuildingPanel() { super(MultiblockControllerBlockEntity.this); }
+
+        @Override protected Optional<BlockPlates.Placing> plateAt() {
+            return Optional.of(new BlockPlates.Placing(BlockPos.ZERO,facingOfState()));
+        }
 
         @Override public Component name() { return Component.translatable("exile_core.multiblock." + definitionId.getPath()); }
         @Override public MachinePanel.Era era() { return MachinePanel.Era.ofAct(definition().orElseThrow().act()); }

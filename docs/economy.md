@@ -19,7 +19,7 @@ Most of the market was built before this pass; this doc ties it together and fil
 | Price | Price follows stock against target: `base × clamp((target / stock)^0.6, ¼, 4)` | `economy/PriceRule`, now over `libs/exile-rules` `economy/PriceCurve` |
 | Price level | One server-wide multiplier from the money in circulation (inflation); stepped at the economy database's dawn while linked (#2323: the game sends the census its rows lack, `EconomyExport.inflation`, and reads the level back) | `economy/PriceLevel`, `WorldEconomy`; rules crate `econ::price_level` |
 | Ring factor | Each town's prices times its globe ring's factor (Ian's Q6, 2026-12-16): Wake 1, Settling 1.5, Frontier 3, Hardlands 8, Outlands 20, as money found grows ring on ring. Buying and selling alike, with the server's level on top; a travelling merchant and a room's rent go by the ring the player stands in. Not saved: the daily tick sets it from the town's centre each second | `economy/RingPrices`, `Market.level()` |
-| Price level's 4x cap | Checked 2026-12-16 against `money.json` and the goods' daily spend: the level reaches 4 only when coin is 16 times the demand. A world of twelve towns holds about 236,000 garnets of demand; a player's reserve is 500 x step^2 (5 million at level 999). Four level-600 players holding 2 million each set the target at 1.05; one level-999 player holding 50 million at 3.1; eight holding 100 million each reach 4. So the cap binds only for very rich late-game hoards, never in Acts 0-7; the ring factor multiplies on top of it | `PriceLevel`, `econ::price_level` |
+| Price level's 4x cap | Checked 2026-12-16 against `money.json` and the goods' daily spend: the level reaches 4 only when the value of beads in circulation reaches 16 times demand. A world of twelve towns holds about 236,000 garnets of demand; a player's reserve is 500 x step^2 (5 million at level 999). Four level-600 players holding 2 million each set the target at 1.05; one level-999 player holding 50 million at 3.1; eight holding 100 million each reach 4. So the cap binds only for very rich late-game hoards, never in Acts 0-7; the ring factor multiplies on top of it | `PriceLevel`, `econ::price_level` |
 | Production | Each worker makes their trade's product from its inputs, by skill and mood | `town/Settlement.produce`, `exile/economy/defaults.json` professions |
 | Jobs by pay | A newcomer takes the trade that pays best at today's prices | `Settlement.pay`, `work/Wages` |
 | Shops | Workers sell their product, selected supplies and spare workshop batches. Funded bids take their inputs. Keep a day of needs on hand. | `world/TownShop`, `economy/ShopLots`, `economy/WorkshopCatalog` |
@@ -148,7 +148,7 @@ the loss up as players' trades. Now:
   **Show needs** displays a supply gauge and how many units would cover today's shortfall. None of these
   moves an item. At the shop, right-click a sale to haggle. A check means a deal, arrows a counteroffer,
   a cross a refusal and an exclamation mark offence. Hover for the terms.
-- Another keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
+- Another keeper with nothing to trade says why: out of their goods, too few beads in the treasury to buy, no shop room of their own
   (docs/townsfolk-talk.md).
 - **The jobless hawk from a basket** (#2280, #3456). A grown townsperson with no trade, post or calling
   sells a small lot (8 at most) of two goods the town has to spare and buys one small lot of the good it is shortest
@@ -179,9 +179,10 @@ Each order names one product. Its item tag determines the stack. A production ro
 whole-batch inputs, yield, buyers, additional sellers and shop types. The Act 0 rope hinge uses a
 peg and cordage. Nails and screws can fasten furniture and boats later.
 
-**Choosing a supplier.** At base values, a casement costs 70 copper ready-made. Buy two boards,
-two pegs, a rope hinge, two panes, a frame and a copper ingot for 51 copper, then assemble it
-yourself. A village builder can supply the finished casement from Act 1. Compare the local bid
+**Choosing a Supplier.** A ready-made casement costs 70 garnet beads at base prices.
+Two boards, two pegs, a rope hinge, two panes, a frame and a copper ingot cost 51 garnet beads
+in all. Assembling the casement yourself saves 19 garnet beads. A village builder can supply
+the finished casement from Act 1. Compare the local bid
 before making one for sale. A trader may sell ingredients in lots or already have a full shelf.
 
 **Restocking.** A newcomer can exchange up to half the value of their ordinary stock in trade
@@ -202,13 +203,18 @@ prevents the next shelf survey from adding that material a second time.
 
 ## Prices and Reserves
 
+Markets settle trades in gem beads. The catalogue records each base price in garnet beads.
+100 garnet beads make one topaz bead, 100 topaz beads make one sapphire bead, and 100 sapphire
+beads make one diamond bead. For example, the purse shows a bucket priced at 150 garnet beads
+as 1 topaz bead and 50 garnet beads.
+
 Use the local stock curve, price level and ring, then apply the seller's mood, the buyer's
 goodwill, hygiene and negotiated terms. For small orders, add one order size to both stock and
 target in the curve. A craftsman can sell several pieces without the last fraction of a day's
 demand moving the price to its cap. The town keeps one day of needs back. Wants have no reserve.
 
 A local order can absorb up to the larger of one order size and twice target stock, less stock
-already held. Treasury, storage policy and representable coin lots limit delivery. The quote
+already held. Treasury, storage policy and the size of a payable lot limit delivery. The quote
 rechecks the real depth at one price. If a merchant and the counter can spend the same order,
 the seller gets the better executable bid for this stack. They keep the remainder. Workshop
 orders receive no unlimited travelling bid or generic perk payout. Ordinary goods retain the
@@ -255,13 +261,12 @@ money census). Each day, in `Households` (libs/exile-rules) through `TownWants.p
 1. **Wages.** Every adult with a trade who is at work (not employed by a player, not away) is owed half the town's pay
    (`Settlement.pay`) from the treasury. A short treasury pays everyone the same share of what they are owed.
 2. **Needs first.** Each good's needed portions are taken along the demand curve and shared out when stores run short.
-   Each pays what they can at today's price; the town covers the rest as alms, so nobody freezes for want of a coin, but
-   it costs the treasury.
+   Each resident pays what they can at today’s price. The town treasury covers the rest as alms.
 3. **Wants after,** from what is left, each only as far as their purse reaches: a good wage buys a drink, an empty purse
    does not. A dear want is bought less, and bought less still by the poor.
-4. A day's buy of a good is paid rounded up to the whole copper (garnet bead), so small daily portions are never free.
+4. Round the daily cost of each good up to the next whole garnet bead so even a small portion has a cost.
 
-Coin only moves between purses and the treasury, so the census still balances. A town's wages flow back through its
+Beads move only between purses and the treasury, so the census still balances. A town's wages flow back through its
 stores, and a rich trade's folk drink better than a poor one's.
 
 ## What the player sees
@@ -321,8 +326,9 @@ unit prices. **Limit** explains why a trade would stop short.
 
 - **Shop** shows the offer that fills the most whole items in one visit, with the better total
   breaking a tie. Buys use your current purse. Bring enough room to carry the purchase.
-- **Counter** shows how much the town will take as the price falls. The travelling buyer
-  takes ordinary surplus at their own rate. For local workshop orders the balance stays in your hands.
+- **Counter** shows how much the town can take from one stack as the price falls. Physical storage
+  can reduce the town's actual take. The travelling buyer takes ordinary surplus at their own rate.
+  For local workshop orders the balance stays in your hands.
 - **Tray** and **Stall** show the best standing stall prices for a single stack. Each unit
   changes the price of the next. Your purse gives a planning budget for the tray. At the
   stall the beads you set down are the actual budget.
@@ -352,10 +358,10 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   database runs takes its last day from the database (#2862): each market hour tallies what its people asked and got
   of each good (`econ::life::Tally`, the `asked`/`got` columns of `econ_market`), dawn turns the day into `met`, and
   the game reads `met` back and counts the streak on the database's day.
-- **Price slips** (#2125, built, not yet seen in a world): use a book and quill on a market stall and a sheet of paper
-  from your pack becomes a slip (Commons `economy/PriceSlips`): the town's name, the day, and each good the town deals
-  in at today's price. A slip is plain paper with Core's `exile_core:price_slip` component (`shop/PriceSlip`), named
-  for its town, its tooltip giving its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
+- **Price Slips** (#2125). Use a Book and Quill on a market stall or board to copy the town’s prices.
+  Commons `economy/PriceSlips` takes one blank sheet of parchment or paper from loose inventory first, then
+  a worn pack. It skips named sheets and existing records. The slip keeps the sheet’s material and stores
+  the town, day and prices in Core’s `exile_core:price_slip` component (`shop/PriceSlip`). Its tooltip gives its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
   backpack or box you carry) under "Prices on your slips" (`ledger/client/PriceNews`): each good with the town where
   it sold dearest and the one where it sold cheapest, and how many days old each figure is, widest gap first; a
   town's newest slip stands for it. The market board (#2123) copies through the same call. Prices
@@ -368,7 +374,7 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   goodwill, your Bartering and the tongue (`folk/Haggle`, Core `shop/Haggling`, Commons `world/TownHaggle`). Each
   people has a trade custom (open, gift first, fixed price, tea first, barter only, credit to kin).
 - **Barter** (#2280): goods on the counter are credit at the town's own price for them (`MarketBuyer`: stock against
-  target), so what a town is short of buys more there; coins fill the gap.
+  target), so what a town is short of buys more there. Beads cover the difference.
 
 ## Seeing it outside the game
 
@@ -540,9 +546,11 @@ Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
 
 ## Finance and the Eternal Hoard
 
-Crouch and use the top of a Town Ledger or a market board. You can also crouch and show paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
+Crouch and use the top of a Town Ledger or a market board. You can also crouch and show parchment or paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
 
 **The Counting House.** Select **Personal** to switch to a charter you direct. The selected account supplies cash and collateral. **Stocks** shows common and preferred issues, the latest sixteen prints and the best three price levels on each side. Choose a security, then **Buy** or **Sell**. Change quantities and limits with the step controls. An unmatched order stays in custody. **Portfolio** shows positions, resting orders, exposed contracts and the latest sixteen receipts. Use **Orders** to cancel. The cash totals cover recorded trades, dividends and option premiums since the account began keeping records.
+
+**Personal Forwards.** At the same town, the buyer opens **Contracts → Receive Offer** and shares the visiting desk number. The seller chooses **New Contract or Charter → Personal Forward**, selects that number and reviews the goods, price and fee. The number accepts one offer and expires when the buyer closes the window. Select **Stop** to withdraw it sooner. Refresh **Contracts → Offers** to take, counter or refuse. A refusal returns the goods and any counter payment. The offer itself survives closing the window. Your name stays off the board.
 
 **Private Forwards.** Pick **Private Forward**, choose a buyer charter and commit the goods. The invited firm can take the offered terms or select **Counter** and fund a different price and fee. The seller can agree, decline or close. A buyer can retract before agreement. A refusal refunds the counteroffer. Expiry also releases unsold goods. Once agreed, the fee goes to the seller and the price remains in custody until delivery. A secured borrower can use **Repay** to release a pledge early by paying all principal and interest.
 
@@ -550,13 +558,15 @@ Crouch and use the top of a Town Ledger or a market board. You can also crouch a
 
 **Working Stock.** A business pays the local asking price for each lot it buys. As stock changes, so does the next quote. The town bids for output from available funds. When the treasury cannot buy, the business keeps the unsold lots.
 
+**Evening Workshops.** From a factory or workshop account open Contracts → New Contract or Charter → Hire Evening Crew. Set the total cost limit for one extra shift within seven days. Cancel Evening Hire releases the request without charge. An evening needs an active day shift, a free worker who has eaten, a surveyed workshop, available supplies and a local buyer willing and able to cover costs and leave a profit. The town gets a bead in rent. A resident director can make the same hire from uncommitted capital. A smithy already counts as a workshop. The clerk may invoice a room, but cannot rent it twice.
+
 **Expansion.** From your personal account, choose **New Contract or Charter → Expand**. Factories need one lot of ingots, shops and workshops need timber, and traders and ventures need tools. The branch holds the current material quote plus four beads for labour and one for a permit. A lower price returns the difference. A higher price, a shortage, a closed market or a busy crew delays construction. Unused funds return after seven days. **Cancel Expansion** returns them sooner. A finished extension adds one lot per shift. The firm must still pay for the extra inputs, labour and tolls.
 
 **Filing Desks.** On **Stocks**, the number after each price and quantity identifies the desk. Leave the ticket on **Best** to search all local desks by price and then filing time. Pick a desk number to trade only there. An unfilled balance stays with that desk. Best sends the balance to the most reliable desk, favouring lower fees. If the desk closes, its unfilled orders return to their owners.
 
 Each secondary seller pays one bead per full twenty of each share’s sale price at The Eternal Hoard. Banks charge one per 25, brokers and cooperatives one per 40, and rival exchanges one per 50. The seller sees the fee before confirming a fill. New issues pay the issuer in full. Vellum calls the exemption a temporary misunderstanding of eternity.
 
-**Options** shows calls and puts by expiry and strike. The premium covers the entire lot. Write against available shares or cash, buy an open offer or exercise a right before its deadline. **Contracts** lists open deeds, bond sales, goods and your signed terms. Use **New Contract or Charter** for deposits, borrowing, shipments, insurance, public subscriptions, a new firm or an expedition. A charter director can file an expedition return from the personal account. A treasury can commission work or raise debt on its own.
+**Options** puts calls on the left and puts on the right. Choose **Offers** to buy or **Mine** to exercise a right, review an obligation or withdraw an unsigned offer. Narrow the list by expiry. Match the share class, strike and lot before comparing premiums. Choose a premium to review a single quote or compare competing writers for the same terms. Use **+ Call** or **+ Put** to write your own. On the review page, choose **Payoff** to try different share prices. The horizontal line is zero gain. The marker shows the selected price and the signed result includes the whole premium. Compare that with the cash or shares the ticket requires on exercise. The chart assumes you exercise when it pays to do so. The bank will not exercise for you. The chart leaves out any gain or loss on shares you already own. The premium covers the entire lot. Write against available shares or cash, buy an open offer or exercise a right before its deadline. **Contracts** lists open deeds, bond sales, goods and your signed terms. Use **New Contract or Charter** for deposits, borrowing, shipments, insurance, public subscriptions, a new firm or an expedition. A charter director can file an expedition return from the personal account. A treasury can commission work or raise debt on its own.
 
 **Review** asks the branch to calculate the actual trade. **Sign This Receipt** confirms it within thirty seconds. A changed book requires a fresh quote. Vellum calls this the grace period. Tithe charges interest on the word “grace”.
 
@@ -580,14 +590,59 @@ Put beads into your character's town account at the desk first. Use the followin
 | `return 9`, `margin 9 2`, `assign 9 3` | Return borrowed shares, add margin, or give a loan claim to a charter. |
 | `list 9 8`, `unlist 9`, `purchase 9` | Offer a held bond for eight beads, withdraw the offer or buy an available claim. Payment goes to the current lender. The borrower still owes the original sum at maturity. |
 | `subscribe 10`, `unsubscribe now` | Authorise a single public works loan from the local vault up to ten beads or revoke the instruction before allocation. Cash stays spendable until a loan is made. |
-| `will Ada` | Name another created sleeper on your register. The estate includes debts and outstanding orders. It passes at a finance dawn after the character leaves the register. |
+| `trustee 2` / `revoke trustee` | Reserve one vault bead for bank #2 to cancel open instructions at succession, or reclaim the fee now. |
+| `will Ada` | Name another created sleeper on your register. Debts pass with the estate. A serving trustee can cancel open orders. It passes at a finance dawn after the character leaves the register. |
 | `relief 10`, `rumour 20` | Give to the treasury or circulate an ore price. Publication costs two beads. A false circular risks a fine of six more. |
+
+**Short Sales.** Open a share loan under Contracts → Offers. Take borrows the shares. Borrow and Sell also sells the entire loan into one funded outside bid. You post the face value and pay a lending fee. The desk collects its commission on the sale. A higher last trade can bring a margin call. Before recall or maturity, return free shares or choose Buy to Cover. The branch first checks every missing share can be bought. It uses this loan’s margin first, then free cash. The review shows the cost and any margin left. A shortfall at recall costs the borrower the posted margin. The lender can lose the shares. “Tithe regrets that the last hero to sell you a share has already sold it.”
 
 **Deeds.** Calls lock shares and puts lock the strike. A short borrows real shares, with margin measured at the last local trade. Forwards lock goods and the full purchase price. Futures lock goods and a quarter of the price, rounded up. Pay the balance from your free vault at expiry. Falling local prices can require more margin. An unmet call at the next dawn closes the future against its collateral or recalls a short. A commodity swap caps each side's loss at face. Use a local good for these contracts. A loan pledges shares and a mortgage pledges a shop or factory stake. Convertible debt can deliver pledged issuer shares. Use `beads` for bond, sovereign, savings, policy or credit. Only the town offers sovereign debt. A policy covers a venture loss after signing. Some supposed monsters are licensed toll collectors, so a premium below a quarter of cover can leave a claim unpaid.
 
 **Salvage.** The company buys grain, hires a resident and pays clearing expenses. Crews may return with ore or lose the expedition. The miners' guild can recover a fifth before any sale. A town has to afford the recovered goods before the firm can count a sale as income.
 
-**Loan Payments.** A loan or mortgage borrower can choose **Instalment** from **Contracts → My Deeds** to reduce the outstanding principal. The interest is fixed. Use **Repay** to clear the remainder and release the whole pledge. A borrower who pays four beads against ten principal and two interest still owes eight. The Eternal Hoard regards a partly repaid loan as an especially personal introduction.
+**Market Ground.** Open **Contracts → Ground** at the local Ledger. When the middle of the largest commercial district is inside its painted boundary, the town can grant one lease for eight beads. It runs for 28 days. It conveys rent on the trading square. Homes, construction rights and chunk upkeep stay with their existing owners.
+
+Each other firm owes one bead per ten of settled wholesale sales to this town. Fractions carry between sales. The register shows recent turnover and rent actually collected. Moving the square, erasing the parcel or shutting the market suspends rent. The expiry date stands. The Hoard regrets that the map was more liquid than the investment.
+
+Use **List Ground Lease** or **Withdraw Sale** for a free title. **Mortgage Ground** locks the title and leaves the rent with the borrower. The debt must end before the lease. A short payment transfers the remaining term to the lender. A new buyer gets the time left on the original deed. No buyer, rent or recovery is guaranteed.
+
+**Loan Payments.** Choose **Daily** for automatic principal payments from the vault or leave **Maturity** for a single payment. The register splits principal over the days from signing to maturity, rounding cumulative payments down to whole beads. Interest falls due at the end. On a daily schedule, missing a payment makes the entire balance due. Check the next amount and day before signing. The Hoard counts a funeral as a banking day.
+
+A loan or mortgage borrower can choose **Instalment** from **Contracts → My Deeds** to reduce the outstanding principal. The interest is fixed. Use **Repay** to clear the remainder and release the whole pledge. A borrower who pays four beads against ten principal and two interest still owes eight. The Eternal Hoard regards a partly repaid loan as an especially personal introduction.
+
+**Crop and Freight Reports.** The weighhouse compares consecutive reports for grain and produce separately. If output falls by at least half from two or more units, shops can buy produce futures and expedition crews can buy grain futures. The town tally records staffed shifts. District scales weigh the crop after replanting. An Annal return measures a completed day before the cook takes a share. It reaches the register one close later than the scales. Missing returns, a change of source and a switch to winter timber all break the comparison. The filing shows both measures and the days they cover. A delivery receipt that comes up a whole unit short can also prompt a buyer to secure that good. After a freight loss, lenders count half a trader’s usual capital toward unsecured loans for seven days. See **Portfolio → News** or **Economy Explorer → Finance → Risks and Claims**. The Hoard insures a warehouse exactly where it stands. A crate halfway up the road is an adventurous former tenant.
+
+**The Daily Assay.** A public courier brings a dated ore price and word of any lost expedition. The price can travel one road farther in a paid newspaper. Read **Portfolio → News** for the original observation, printing and arrival days. The next town may already have a newer price. A printed quote conveys no right to buy goods or lend to the source.
+
+The local quote counts three times. Only the newest observation from each other town counts, even if several papers repeat it. An expedition loss halves the value a reader gives that report. An unverified circular can sway a trusting reader for one day. The editor cannot print it as fact. “Yesterday’s ore, at tomorrow’s prices. Vellum regrets that our first edition occasionally contains news.”
+
+**Sealed Dispatches.** Under Contracts → New Contract or Charter choose Sealed Dispatch. A solvent resident broker with little to show for the year may sell a copy of an ore report that has reached the spirits ahead of its courier. The broker keeps two beads. The guild locks six until the public copy is due. Sign to read the anonymous observation in Portfolio → News. Missing reports, public news and rumours cannot be sold this way.
+
+If a new venture share order fills before publication, the town takes the six. The investigator checks who controlled the account when the order was placed, including managed charters. An older bid, a cancelled order without a fill or waiting for the public courier or an earlier printing of the same report leaves the deposit intact. The receipt survives the signer. “The witness was the envelope.”
+
+**Corporate Control.** Open the account of a chartered corporation. In Stocks, buy common shares in a local business, select **Seek Control** and check the vote count before signing. A majority replaces the director. Return to your account picker to manage the business. The cash, stores and debts stay with the business. A new issue funds its operations. A resale pays the seller. A corporation cannot direct another holding company or The Eternal Hoard.
+
+**Merchant Bids.** Resident boards look for profitable businesses that worked in the past week or banks whose borrowers paid them back. A bid must cover the whole majority at the first offer and fit within half the board’s uncommitted cash. A change of director cancels unused branch and workshop instructions. Economy Explorer links the elected board to the businesses it directs.
+
+**House Equity.** A house leader or officer can open the account picker and choose House Equity → Open. Use House Capital and Charters under Contracts to deposit from that house’s town Ledger, withdraw to the same Ledger or found a commercial charter. Choose Stocks to buy shares, sell, vote and govern. Choose Manage a Charter to sign contracts from the controlled business. A traveling party has no house purse.
+
+House Equity itself holds cash and shares. A bank it controls can accept deposits, make loans and fail independently. Losing office ends authority. On dissolution the next local close cancels outstanding house orders and gives the town the remaining trading vault and titles. The house’s original town Ledger stays separate. The bank still owes its depositors.
+
+**Ticket Controls.** Choose a value between − and + to open the keypad or the list of available terms. Use number keys or select digits. Apply changes only the draft. Back returns to the previous value. The list shows issuer names and commodity holdings. Use the wheel, Previous and Next, Page Up and Page Down, or Home and End on long registers. Under Contracts → Goods, choose Buy or sell from a holding. Review checks the actual lot at the counter. Only Sign This Receipt submits it.
+
+**Trading Hours.** Read the dated register during a checkpoint. A trade can be reviewed and signed only when the branch has settled the current market day. Refresh and review again after a change of day.
+
+**Share Returns.** Open Portfolio → Returns for a private breakdown by share class. Details shows what you paid, what you actually received after commission, dividends and how much of your free stock current bids would buy. The last trade can estimate the value of open shares for two days. An empty book offers no proceeds even when a recent trade suggests a fortune. The Hoard calls this distinction “the difference between an estate and a eulogy.” A closed charter has no remaining equity. Unmatched holdings, including inherited stock without a purchase record, have no calculated return.
+
+**Joint Foundations.** When an application goes unfunded, a merchant and spouse can start a family bank. Two respected workers in the same craft can back a mutual for private loans. Two clerics in a town with a place of worship can establish the Order of the Last Garnet, which lends to treasuries. The poor inherit the earth. The Order retains the mineral rights.
+
+The lead pays seventeen beads for two voting shares and the filing fee. The second subscriber pays eight for one share. Both need enough to keep their households fed. The register records the charter, the shares and each loan separately. The shares can change hands and pass to heirs. Membership in a player house confers no title.
+
+**Royal Bank of Last Resort.** In the district where a reigning monarch holds court, a well-funded town can start a bank for a profitable local employer left without credit. The town pays twenty beads for two common shares and one filing fee. It keeps at least a hundred beads and seven days of wages clear of the subscription. An idle smith, ore on the shelf and a buyer for the ingot can make a loan worthwhile. War, a food shortage or an existing lender can stop the charter.
+
+The bank earns interest and competes for clearing fees. Find it under Financial Institutions in Economy Explorer, or trade its shares in Stocks. The town cannot charter a replacement after a failure. “His Majesty guarantees the seal. The seal guarantees nothing.”
+
+**Working Capital.** Lenders compare applications before employers hire. An accepted loan can put a smith to work that day. An idle shop leaves the hand available for the next firm. A competing bank with fewer missed payments or more cash can win the loan. The producer sees the wage, supplies and clearing charge under **Portfolio → Receipts**. The public register reports which institution lent and which borrowed without naming the crew.
 
 **Banking.** A desk lists its missed payments, cash available for operations and the share of longer debts it keeps in reserve. The whole of today’s and tomorrow’s payments comes first. Vellum keeps more cash than Tithe. The cooperative offers more interest for a week’s deposit and keeps a larger cushion than a private bank. Depositors can lose money. A bank assessing pledged shares considers the issuer’s available cash and outside bids. A splendid asking price has yet to repay a loan.
 
@@ -599,13 +654,41 @@ Put beads into your character's town account at the desk first. Use the followin
 
 The buyer first checks local merchant stock. A courier or a funded branch must bring a price before the lender will send money down a road. Ordinary loads go first. Keep orders, embargoes, tolls and cargo losses apply. Materials reach the town stores, where builders and road gangs can use them. An unpaid public works loan closes new public borrowing for fourteen days.
 
+**Quarantine Provisions.** For seven days after a local plague notice, a town can seek credit to keep two days of food on hand. Returning crews ask for two extra garnets a shift. The infirmary accepts fish. The underwriter wants to know when it died.
+
+**Outfitting Commissions.** A new land grant can bring an order for tools. Subscribe at the local desk or leave the risk to a bank. If a survey confirms a mine and a crew can spare one whole tool before the loan matures, the crew gets one chance to bring back two extra ore. The town takes one and the crew keeps one. A failed trip costs the tool. “The bond survives the pick.” — Vellum
+
+Check **Finance → Public Works** in the Economy Explorer for the delivery, the crew’s return and the amount still due. The commission identifies the borrowing town. The survey stays with the clerk.
+
+**Moving House.** An adult resident with cash at an old branch can collect it in another town. Each stop on the fastest open round trip needs a funded branch. A courier takes the address out and the reply back. Between two funded branches of The Eternal Hoard, a letter takes just one day per leg. If the route changes the letter sets out again. The bank charges one bead on a completed transfer. Small balances wait until there are at least two beads. The old branch keeps the shares and any cash needed for outstanding commitments. When an heir takes over, the address must be checked again. Vellum charges the living for postage. The dead have already provided a forwarding address.
+
+**Late Collections.** A branch loan can pay a smith in the next town. The bank cannot spend the repayment until it arrives. In Economy Explorer, open the lender and check **Branch Advance**. An overdue payment can mean the road is closed. **In Recovery** means the receiver has confirmed a shortfall. Late collections go to outstanding creditors even after the bank closes. Vellum calls this “a considerable improvement on burial with one’s valuables.”
+
+**Bridge Bonds.** A bank can run out of beads just before its borrower pays. Check **Portfolio → Risk → Bridge** on the bank account. A qualified bank can seek two to ten beads to meet deposits falling due within three days. The bond costs one bead in interest and comes due two days after the expected collection. A blocked road changes neither date. Buyers can read **Branch Cash Flow** in the Economy Explorer. Depositors rank ahead of the bond.
+
+**Letters Home.** Spouses living apart can request a contribution to food and dependents. The receiving office checks the household still needs help. A fed partner may send up to half the money left after reserves and debt, with a bead for postage. A bank without spare capital cannot relay the letter. Only the collecting bank reports the fee. “Your family has our sympathy. Kindly enclose it with the exact change.”
+
+**Receiver Sales.** Open Contracts → Estates to buy unpledged inventory from a failed business. The number identifies the closed charter. Check the quantity, price and final transfer to your vault before signing. The reserve price is three quarters of the current local fixing, rounded up. The receiver offers no more units than the outstanding claims can absorb. The board rotates up to 64 lots a day. No bid means no proceeds.
+
+A staffed workshop, shop or factory may buy an input if the shift can cover its costs. Recovery can reach a bank in time to pay its depositors. A late recovery still pays waiting creditors in order of priority. It cannot reopen a failed bank. The Explorer counts receiver sales once within reported revenue. The last trade and the closure of the order book are separate facts.
+
+**Buying a Debt.** In **Contracts → Estates**, a receiver may also list a corporate bond, a treasury bond or a convertible. The price is three quarters of principal rounded up. Payment goes to waiting creditors in order. You take the entire claim, including the risk of collecting nothing. The borrower still owes the original amount. “We sold the promise. Fulfilment was never in stock.”
+
 **Family Estates.** The family register passes a deceased resident’s financial holdings, signed debts, orders and directorships to a surviving spouse, then a living child, parent or sibling. Where nobody qualifies, the town takes the estate. A standing instruction to make new loans ends on death.
+
+**Appoint Trustee.** Open Portfolio → Risk and choose Appoint. Name your heir separately. A bank holds one bead in custody and earns it only on succession. It cancels resting orders and unsigned offers, returns counteroffer payments and releases the remaining assets to the estate. Signed contracts and their collateral stay together. Revoke to recover the bead. If the bank cannot serve, the heir gets the bead and the open instructions. Married residents can make the same appointment and reclaim the fee when food runs short. “We regret your loss. Our fee is a matter of public record.”
 
 **Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”
 
 **Expedition Claims.** Open **Portfolio → Positions** and select **Claim** to read the first recorded loss and payout. File now or wait for automatic settlement at expiry. One company may hold one policy. A crew lost in the wilds or to a raiding beast qualifies. Armed tax collectors require the toll rider, priced at a quarter of the cap or more. Vellum accepts a tooth as proof of service. A tooth bearing the royal seal requires the supplementary form.
 
+**Empty Tombs.** Sign cover before departing on a restless dead writ. File while both the writ and the policy are open. At a premium of at least a quarter of the cap, an empty tomb qualifies for the lost bounty less the wages saved. With a 24-bead bounty, clearing an empty site pays twelve. The officer earns three instead of six, so the venture can recover up to nine. A cheaper policy excludes the loss. As the insurer puts it, “Absence of treasure is not a species of monster.”
+
 **Branch News.** Read **Portfolio → News** for reports received here. A beast raid raises expedition risk for seven days. A revolt or title split makes local bankers reluctant to lend to the treasury. A lean season can prompt a shop to secure produce before shelves empty. A mill lets the shop process another lot if it can pay for the stock, labour and toll. Residents can start a rival bank to finance a public issue or keep their savings when local prospects look poor.
+
+**Sea Cargo.** Use Contracts → Insure Stores or Cargo → Sea Cargo. Choose the claim cap and premium. The full cap stays locked until settlement or expiry. The writer collects the premium only when a town buys. Towns compare protection per bead after observing seaborne purchases. An inbound convoy on a surveyed sea route has a one-in-twelve chance of sinking in thunder. The seller keeps the sale. The buyer loses its cargo and still owes its tab.
+
+The first covered wreck from the next dawn pays the town up to the cash it spent. Unpaid credit and routine freight loss are excluded. The remainder returns to the writer. Under Risks and Claims the same wreck can appear as both a goods shortage in units and an invoice loss in beads. Only the invoice qualifies for marine cover. “The manifest floated. The merchandise declined.”
 
 **Stores Insurance.** Use `offer calamity beads 1 12 2 7` to lock 12 beads for seven days and ask a two-bead premium. A solvent town with residents and food to spare can buy one policy. The town compares competing offers by protection per bead. The first recorded wildfire, flood or tornado that destroys whole units of stock pays one bead per unit lost, up to the cap. Unused collateral returns to the writer. The proceeds reach the treasury on its next local close. Tithe excludes invading armies. “Arson with a flag is foreign policy.”
 
@@ -613,10 +696,76 @@ The buyer first checks local merchant stock. A courier or a funded branch must b
 
 **Counter Agreements.** The town register lists open counters. A director can use `manage 2 sponsor smelter` if charter 2 runs a shop, workshop, factory, trading house or corporation. Four beads go to the treasury and two to the keeper. For seven days the shop has room for one more odd lot if there is spare stock, and the charter earns one bead per twenty of shop receipts. The merchant still has to make sales. Replacing the keeper suspends commissions. The full agreement and ownership totals appear under the issuer in the Explorer.
 
-**Expedition Writs.** A patron can use `offer writ beads 1 24 2 7` to post a 24-bead bounty for seven days. A town at risk may post one from surplus funds. A venture director uses `manage 2 take 5` to accept deed 5 and pay the two-bead fee from charter 2. The company suspends ordinary expeditions while its officer is away.
+**Ore Writs.** In **Contracts → New Contract or Charter → Expedition Writ**, choose **Ore Delivery**. Lock a bounty for three fresh units from an independent venture’s next staffed trip. Switch to a venture account to take an offer. The venture pays the fee immediately. Prior guild rights come first. On delivery, the crew receives a quarter of the bounty as a bonus. The remaining proceeds must still cover wages, equipment and tolls. A lost trip or expired writ returns the bounty to the patron. The fee belongs to the patron either way.
 
-Resolve a restless dead quest while carrying the writ. Lay the dead to rest or clear the site. Bring proof back to the issuing town and sign `file 5` before expiry. The branch publishes the result after filing. A peaceful return earns the full bounty. Combat without a prize earns half. The officer takes a quarter of the award in wages. On a recovered prize with a prior family claim, the treasury takes a third for restitution. The unused balance returns to the patron. Miss the deadline and the patron recovers the whole bounty. The fee survives.
+A forge short of ore may commission a crew if the ingots would cover the cost. A resident director weighs the offer against local buyers and the danger of the trip. Unsold stock from an earlier trip never counts. The guild has an excellent memory for pick marks.
 
-**Household Savings.** Residents reserve at least three days of wages and three units of the cheapest local staple for each dependent child. A fed adult can help a resident spouse from the surplus. Temperament, regard, work and dependents influence the risk they take. Employees consider their workplace first while avoiding investments their spouse already owns. A resident short of reserves can cancel bids and sell a share to a funded buyer. Private family relationships stay out of public filings.
+**Restless Dead Writs.** Choose **Contracts → New Contract or Charter → Expedition Writ**. Select **Restless Dead**, set the bounty, signing fee and duration, then review the amount locked. A town at risk may post one from surplus funds. Open the venture’s account and take the writ from Contracts. The venture pays the signing fee. The company suspends ordinary expeditions while its officer is away.
+
+Resolve a restless dead quest while carrying the writ. Lay the dead to rest or clear the site. Bring proof back to the issuing town. From your personal account, choose **Portfolio → Positions → File** before expiry. The branch publishes the result after filing. A peaceful return earns the full bounty. Combat without a prize earns half. The officer takes a quarter of the award in wages. On a recovered prize with a prior family claim, the treasury takes a third for restitution. The unused balance returns to the patron. Miss the deadline and the patron recovers the whole bounty. The fee survives.
+
+**Great Hunt Writs.** A town with a recent beast raid can post a Great Hunt from spare treasury beads. A private patron can use **Contracts → New Contract or Charter → Expedition Writ → Great Hunt**. The patron locks the bounty. An independent venture pays the signing fee. The director takes a fresh Great Hunt card at the issuing town's notice board. Read the writ payout on the card before taking it. The first new hunt at this board binds the writ. A hunt already underway cannot earn a second award.
+
+Land the final blow on a quarry of Act IV or higher to recover the full bounty. A lesser beast or a kill credited elsewhere pays half. The rest returns to the patron. The hunter earns a quarter of the award. The reeve pays the usual purse separately. File at the issuing town under **Portfolio → Positions** before the writ expires. A missed deadline returns the bounty to the patron, who keeps the fee.
+
+**The Nuisance Schedule.** “Three acts of terror are a pest problem. On the fourth we open the monster ledger.” A premium of at least a quarter of the limit covers the lost final blow on an Act IV or greater hunt. It pays the lost award less the wages saved, up to the limit. Lesser quarry never qualifies. Sign cover before taking the writ and file proof before the policy expires.
+
+**Economy Explorer → Finance → Expeditions and Writs** shows the last filed return for each local venture and the outstanding public writs in discovered markets. The settlement table separates proceeds, premium and a linked payment or denial. The hunt card, hunter and quarry location stay private.
+
+**Salvage Hearing.** Read the threshold and story rooms yourself before recovering the heirloom. If the family claims the prize, the returning director can choose **Salvage Hearing** alongside **File Expedition Proof**. The treasury takes a sixth for the family and the registrar charges a bead. On a 24-bead bounty with a two-bead signing fee, the venture keeps eleven. Ordinary filing leaves eight. Either signature settles the claim.
+
+**Food Price Surge.** The market board adds up one unit each of grain, produce and prepared meals. If the same basket costs at least a quarter more than seven days ago, local banks set aside a quarter of their lending headroom for three days. Missing quotes end the comparison for that day. Existing loans keep their terms. Check Risks and Claims for the public notice.
+
+**Household Savings.** Adults protect the largest of six beads, three days of wages and three units of the cheapest quoted staple. Each dependent child adds three more units. A saver below that floor can ask for principal back early and lose the interest. A bank short of cash may refuse. A fed adult can help a resident spouse from the surplus. Temperament, regard, work and dependents influence the risk they take. Employees consider their workplace first while avoiding investments their spouse already owns. A resident short of reserves can cancel bids and sell a share to a funded buyer. Private family relationships stay out of public filings.
+
+**Seven-Day Returns.** Stocks and Compare Charters use actual trades seven days apart. Compare Charters shows common shares. Open the charter to see each class. A share bought at four and marked at three with two beads of dividends since the opening day returns 25% before fees. No trade at either end or an incomplete dividend history leaves a gap. Portfolio → Returns separates this benchmark from your own results.
+
+Open **7d** in Stocks or **Basis** in Portfolio → Returns to see the two closes, dividends and local reports filed between the closes. In the Explorer, expand **Reports** beside the return. A warehouse clerk can swear to the missing barrels. The clerk cannot swear why someone sold the mill.
+
+**Director Elections.** In **Stocks → Register**, read how many common and preferred shares are outstanding, how many other charters own, and your own total including pledged shares and open offers. Open **Details** for costs, reserves and debts. Unissued shares and preferred shares have no vote.
+
+Common holders can back the incumbent, support another nominee or stand. **Retain Earnings** keeps the profits in the charter. **Resume Dividends** restores the five-day distribution of available surplus. Each account votes its whole common stake. Exactly half is a tie. A majority changes signing authority immediately. Review the effect before signing.
+
+A nomination is known by its local number. Changing your platform releases its supporters. **Withdraw** ends your candidacy. **Abstain** withdraws your vote. Offering shares for sale leaves you on the register until a buyer takes them. After you sell your last common share you must vote again if you return.
+
+Workers may favour reinvestment. A co-resident spouse may join a campaign. Banks and funds can back a paying charter if it can afford the distribution. The public **Ownership** report gives total votes and current policy. “The minutes are public. The minutes before the meeting cost extra.”
+
+**Reading the Counter.** The ruby share, spyglass, writ and vault mark the same counters in the Ledger and the Economy Explorer. Look for bead marks beside money. Plain numbers count shares, goods or days. A dash means the clerk has no price to quote. Point to a bead in the Explorer or use the screen reader to hear its name. Price fields take garnets. The counter keeps the value you typed when you change brokers.
+
+**Setting a Limit.** Buy starts at the best visible ask. Sell starts at the best bid. If the other side is empty or the best quote includes your own order, select **Set Limit**. A past trade has a date and can be stale. Choose a particular desk to see its quote or keep **Best** to search all open desks. Read the filled quantity, commission and any balance left in custody before signing.
+
+**Finding a Contract.** In **Contracts**, filter offers or your own deeds by Debt, Trade, Shares or Cover. Choose **New Contract or Charter** for the other side of a trade. Office includes staff and succession. Use 1–6 to switch groups while drafting. A link to Stocks, Goods, Orders or Accounts shows which requirement is missing. A covered call needs the selected class in your free holdings.
+
+**Trading History.** Choose **Last** in Stocks to inspect up to 16 closes per share class with volume and a seven-day comparison. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. In the Explorer, filter **Option Chains** by expiry and status. The two sides of a row refer to the same class, strike and lot. № opens the filing. Signed terms are off the market and a dash means there is no public quote. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
+
+**Customer Shares.** With **Investor**, crouch and use a gem bead on a shopkeeper. Review the bead’s value and your share of sales before signing. The town takes one bead of that denomination. Each right pays one percent of that keeper’s gross sales. It carries no vote or resale value. **Portfolio → Positions** shows your share, whole beads ready and amounts still due. The counter can sell ten rights in all. Crouch and use an empty hand to collect whole beads. A mediator may settle a quarrel first. Fractions stay with that customer and keeper. A trader who moves takes the book along.
+
+If the keeper dies, paid but uncollected beads go to the customer's local Ledger at the next available local settlement. Future receipts stop. A named heir takes the retiring character's branch account and local shop rights. Combining two fractional claims can create a bead due. It can be collected when a sale funds it. Friendships, favours and grudges remain personal.
+
+**At the Desk.** Crouch and show paper to an available resident. An on-duty employee opens the register at the hiring firm's listing. Read the clerk's account of the work in **Portfolio → News**. An introduction gives you no authority over the firm's cash.
+
+**Desk Payroll.** Select a bank, fund or trading desk you direct and open **Portfolio → Risk**. Pick a role and set a total limit including the wage. A clerk can accept one assignment within seven days. Nobody draws a wage for waiting. Withdraw an unfilled request in **Portfolio → Orders**. A new director must give fresh instructions.
+
+| Role | What the Clerk Can Do |
+| --- | --- |
+| Banker | Screen another borrower. Offered interest must exceed wages. A borrower can still default. |
+| Underwriter | Buy up to two new shares to cover a local shift short of capital. The issuer gets the proceeds. Failed sales and expeditions can wipe out the investment. |
+| Broker | Buy one share at one desk and immediately sell it at another when the standing bid covers the price, commission and wage with money left over. |
+| Analyst | Buy an existing share when the last week’s work, free cash and retained earnings support a value above price and wage. This money goes to the seller. |
+| Editor | Print a recent courier report for one bead plus wages. A bank, exchange or brokerage needs at least two open routes. Without a director’s request it needs exposure to ore or a venture and enough news to justify the cost. |
+
+Town duties and construction take precedence. Paid desk work competes with the remaining employers for fed workers. **Portfolio → News** reports recent work by role. **Latest Notices** in the Economy Explorer shows the last paid assignment on the institution's filing. Vellum regrets the cost of employing the living. They regularly ask for lunch.
+
+**Financing a Shift.** Open the charter account and choose **Contracts → New Contract → Debt → Corporate Bond**. Enter principal, interest and days. The offer raises nothing until someone accepts. The charter owes the whole amount by the due date, even if nobody shows up for work. Leave room for the reserve, upcoming debts, wages, inputs and clearing. An issuer under a ground lease may owe rent too.
+
+**Shift Receipts.** In **Stocks → Register → Shift**, read the last paid ordinary shift. Look for the day, goods made, purchases, wages, clearing and net change in the till. A firm can use goods bought earlier or sell from storage. Its sale puts stock in the town. Open **Trade Routes** to follow the next leg. A cart may arrive light.
+
+**Hiring Hall.** When funded shifts outnumber available hands, a charter can offer up to two extra beads per lot. It needs supplies, an affordable wage and a local customer. The worker keeps the premium. A worker already on duty cannot work the shift. An idle employer can lose access to cautious banks’ unsecured credit until it resumes work or three days pass. Find unfilled shifts under **Risks and Claims**.
+
+**Outside Hires.** After a missed shift, check **Portfolio → Risk → Post** on the charter account. The posting desk takes one bead now. An ordinary letter must reach a worker in another town. A bed, a better life and an open route still matter. If the applicant moves, finds housing and works the shift within seven days, the employer pays the premium. The fee stands even if the applicant stays home. The Explorer reports the shift and wages without naming the worker.
+
+**Daily Settlement.** A running world closes the books even when players are away. A local checkpoint can delay the next close. During a calendar jump Commons processes up to the last seven days in order. Older dates receive no extra labour or freight. A bond can still fall due across a skipped date. The current thunderstorm applies only to the current day.
+
+**Read-Only Accounts.** On a hosted economy the register shows your last local positions and terms. Trading, transfers and new filings are suspended. A lost connection or a server restart without the hosted target leaves those restrictions in force. A local Annal world needs its own adapter before trading resumes. During a local checkpoint, the clerk holds death notices and measured insurance losses for settlement. Refresh the register after the checkpoint to review the current balances and request a new receipt.
 
 **Public Reports.** Economy Explorer → Finance shows only visible markets. The register numbers are local to each market. A missing bid or last price appears as a dash. Market capitalisation requires a recorded trade in every issued class. Public Works shows the latest delivery, lender and repayment for a town. Bonds and Loans shows the return at the asking price if the borrower pays in full. Choose Option Chains, Bonds and Loans or All Contracts to compare terms across markets. The promised interest covers the whole term. Funds and Indices shows reported positions. The equity basket requires recent trades for all its shares. You keep your personal portfolio in game.

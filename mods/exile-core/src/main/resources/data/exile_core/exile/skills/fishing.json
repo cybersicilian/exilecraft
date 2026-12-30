@@ -71,15 +71,15 @@
           "text": "rings on the water show where a fish is feeding before you cast",
           "level": 5,
           "needs": "fishing rod",
-          "how": "Alt + Use · Watch the surface above feeding fish."
+          "how": "Alt + Use · Watch for feeding rings before casting. Try other water if there are none."
         },
         {
           "id": "unhook",
           "name": "Unhook",
-          "text": "let a hooked fish go before you land it, and the bait stays on your hook",
+          "text": "release a fish before reeling in and keep your live bait for the next cast",
           "level": 10,
-          "needs": "cast line",
-          "how": "Alt + Use · Release your catch before reeling in."
+          "needs": "cast line and rod",
+          "how": "Alt + Use · Release the line and recover any live bait on your rod."
         },
         {
           "id": "fly_casting",
@@ -130,10 +130,10 @@
         {
           "id": "dip_net",
           "name": "Dip Net",
-          "text": "scoop a single fish out of shallow water with a hand net",
+          "text": "lift a live fish and its water into an empty bucket in one scoop",
           "level": 5,
-          "needs": "net",
-          "how": "Alt + Use · Scoop a fish in shallow water."
+          "needs": "bug net and off-hand bucket",
+          "how": "Alt + Use · Scoop a shallow fish with its water. A water bucket also works."
         },
         {
           "id": "bait_bucket",
@@ -154,18 +154,18 @@
         {
           "id": "mend_nets",
           "name": "Mend Nets",
-          "text": "mend a torn net with string instead of making a new one",
+          "text": "a strand of string repairs a quarter of your hand net in the field",
           "level": 25,
-          "needs": "damaged net and off-hand string",
-          "how": "Alt + Use · Mend your net."
+          "needs": "damaged bug net and off-hand string",
+          "how": "Alt + Use · Mend your hand net with one string."
         },
         {
           "id": "salvage_hook",
           "name": "Salvage Hook",
-          "text": "fish up anything dropped or lost in water, your own things included",
+          "text": "reel in loose items from the water around your hook",
           "level": 40,
           "needs": "a fishing rod",
-          "how": "Catch a fish and it also brings up items lying in the water within 3 blocks of the hook."
+          "how": "Land a catch to collect items you can pick up in water within 3 blocks of the hook."
         },
         {
           "id": "fish_traps",
@@ -232,18 +232,18 @@
         {
           "id": "wreck_diver",
           "name": "Wreck Diver",
-          "text": "crates from shipwreck tables",
+          "text": "fishing up a crate brings extra cargo from a shipwreck",
           "level": 65,
           "needs": "a fishing rod",
-          "how": "Reel in a crate and it also brings up a roll from the shipwreck tables."
+          "how": "Reel in a crate to recover extra shipwreck loot."
         },
         {
           "id": "abyssal",
           "name": "Abyssal",
           "text": "fish the Reaches' strange fluids",
           "level": 90,
-          "needs": "a fishing rod",
-          "how": "Cast into the strange fluid of the Reaches."
+          "needs": "a voidproof fishing rod",
+          "how": "Cast into unusual Reach liquids or the void with a voidproof rod."
         }
       ]
     }

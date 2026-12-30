@@ -35,7 +35,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 
@@ -225,9 +224,7 @@ public final class OddVerbs {
         Cue.motes(p.serverLevel(), p.position().add(0, 1, 0), ParticleTypes.HEART, 4, 0.3);
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
-        UUID id = e.getEntity().getUUID();
+    static void forget(UUID id) {
         STOOD.remove(id);
         IDLE.remove(id);
         MARKS.remove(id);

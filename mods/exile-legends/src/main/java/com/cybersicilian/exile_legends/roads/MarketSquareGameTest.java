@@ -23,6 +23,17 @@ public final class MarketSquareGameTest {
     private MarketSquareGameTest() {
     }
 
+    @GameTest(template = "ferry_crossing", timeoutTicks = 20)
+    public static void escortPricesRespectTheMarketAndSplitOnlyPaidTrade(GameTestHelper h) {
+        var side = com.cybersicilian.exile_commons.economy.ShopLots.Side.SELLS;
+        var lot = new com.cybersicilian.exile_commons.economy.ShopLots.Lot(side, "grain", 3, 80, 2, 60);
+        var sale = com.cybersicilian.exile_commons.economy.ShopLots.bestAsk(lot);
+        h.assertTrue(sale.copper() == 60 && sale.units() == 3 && sale.uses() == 2, "Discount stops at the market floor");
+        h.assertTrue(CaravanWork.share(109, 2) == 5 && CaravanWork.share(0, 3) == 0
+                && CaravanWork.share(30, 0) == 0, "Split only whole garnets from actual proceeds");
+        h.succeed();
+    }
+
     /** A merchant without a leg in {@code town}: the daily pass starts their stay there. */
     private static Traveler stayIn(GameTestHelper h, SettlementData.Town town) {
         RoadsData data = new RoadsData();

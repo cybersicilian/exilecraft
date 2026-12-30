@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_commons.law.talk;
 
-import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile_commons.law.CrimePerks;
@@ -20,7 +19,6 @@ import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -91,6 +89,21 @@ final class Witness {
 
     private Witness() {}
 
+    /** Preview the actual case without spending, opening a negotiation or rolling a response. */
+    static String sizeUp(Ask a) {
+        int shortfall = Relationship.Level.TRUSTED.from - a.regard();
+        String favour = shortfall > 0 ? shortfall + " more regard for a favour"
+                : "Favour costs " + Persuasion.FAVOUR_REGARD + " regard";
+        var report = Case.of(a);
+        if (report.isEmpty()) return "No pending report · " + favour;
+        Case c = report.get();
+        long count = Law.witnessesTo(a.level(), a.entity().getUUID(), a.me());
+        String scope = count + (count == 1 ? " witness" : " witnesses");
+        if (failed(a, c).contains(Approach.BRIBE)) return scope + " · Bribe refused · " + favour;
+        String cost = a.level("bribery") >= READ_THE_ROOM ? " for " + Purse.format(price(a, c)) : "";
+        return scope + " · Bribe " + pct(chance(a, c, Approach.BRIBE)).getString() + cost + " · " + favour;
+    }
+
     /** The line the box opens on: what they saw, or that they're done talking once every way has failed. */
     static Component holdLine(Ask a, Case c) {
         if (options(a, c).isEmpty()) return Ask.line(TalkLines.WITNESS_DONE);
@@ -145,11 +158,15 @@ final class Witness {
             return Ask.line(TalkLines.SHORT);
         }
         if (roll(a) < chance) {
-            if (silence(a, LawEnds.Silence.BRIBED) == 0) {
+            int dropped;
+            if (a.perk("bribery.hush_money")) {
+                TRIED.remove(key(a));
+                dropped = Law.hush(a.level(), a.entity().getUUID(), a.me());
+            } else dropped = silence(a, LawEnds.Silence.BRIBED);
+            if (dropped == 0) {
                 handBack(a, price, credit);
                 return Ask.line(TalkLines.WITNESS_LATE);
             }
-            if (a.perk("bribery.hush_money")) hush(a, c);
             NicheActs.credit(a.player(), ACT_BRIBE, null, c.severity());
             Cue.took(a.level(), a.entity().blockPosition());
             return Ask.line(credit ? TalkLines.BRIBE_CREDIT : TalkLines.BRIBE_DONE);
@@ -315,17 +332,6 @@ final class Witness {
     private static int silence(Ask a, LawEnds.Silence how) {
         TRIED.remove(key(a));
         return Law.silence(a.level(), a.entity().getUUID(), a.me(), how);
-    }
-
-    /** Hush Money (Bribery 50): every other witness to the same crimes keeps quiet too. */
-    private static void hush(Ask a, Case c) {
-        Set<Crime> crimes = new HashSet<>();
-        for (Law.Pending p : c.reports()) crimes.add(p.crime());
-        for (Law.Pending p : Law.pendingAgainst(a.level(), a.me())) {
-            if (!p.witness().equals(a.entity().getUUID()) && crimes.contains(p.crime())) {
-                Law.silence(a.level(), p.witness(), a.me(), LawEnds.Silence.BRIBED);
-            }
-        }
     }
 
     private static void heat(Ask a, Case c, int heat) {

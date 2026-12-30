@@ -149,6 +149,69 @@ public final class Commission {
         }
     }
 
+    /**
+     * Resolve interchangeable ingredient slots against remaining stock. When the shelf is empty, prefer
+     * a material the same workshop can make from local inputs. An unresolved slot invalidates the batch.
+     */
+    public static Optional<Recipe> ingredients(List<List<String>> slots, int output,
+            java.util.function.ToLongFunction<String> stock, java.util.function.Predicate<String> canMake) {
+        if (slots.isEmpty() || output <= 0) return Optional.empty();
+        var inputs = new LinkedHashMap<String, Integer>();
+        for (List<String> slot : slots) {
+            if (slot.isEmpty()) return Optional.empty();
+            String chosen = slot.getFirst();
+            long most = 0;
+            for (String item : slot) {
+                long left = stock.applyAsLong(item) - inputs.getOrDefault(item, 0);
+                if (left > most) {
+                    most = left;
+                    chosen = item;
+                }
+            }
+            if (most == 0 && slot.size() > 1) chosen = slot.stream().filter(canMake).findFirst().orElse(chosen);
+            inputs.merge(chosen, 1, Integer::sum);
+        }
+        return Optional.of(new Recipe(inputs, output));
+    }
+
+    /**
+     * Plan at most two intermediate crafts, enough to saw boards, whittle sticks and then make lights.
+     * Each request is the shortfall for one product. Shared inputs use the largest single request and are
+     * reconsidered after the next real trip. Never unpack part of the output just to make it again.
+     */
+    public static Map<String, Integer> supplies(Map<String, Integer> orders, java.util.function.ToLongFunction<String> stock,
+            java.util.function.Function<String, Optional<Recipe>> find) {
+        return supplies(orders, stock, find, 2);
+    }
+
+    /** A deeper chain may be needed for bedding. Cycles are excluded at every level. */
+    public static Map<String, Integer> supplies(Map<String, Integer> orders, java.util.function.ToLongFunction<String> stock,
+            java.util.function.Function<String, Optional<Recipe>> find, int depth) {
+        var needs = new LinkedHashMap<>(orders);
+        var queue = new LinkedHashMap<>(orders);
+        var seen = new java.util.HashSet<String>();
+        for (int pass = 0; pass < depth && !queue.isEmpty(); pass++) {
+            var next = new LinkedHashMap<String, Integer>();
+            seen.addAll(queue.keySet());
+            for (var step : queue.entrySet()) {
+                Recipe recipe = find.apply(step.getKey()).orElse(null);
+                if (recipe == null || recipe.gives <= 0 || step.getValue() <= 0) continue;
+                long batches = Math.ceilDiv((long) step.getValue(), recipe.gives);
+                for (var in : recipe.inputs.entrySet()) {
+                    var id = in.getKey();
+                    long missing = batches * in.getValue() - Math.max(0, stock.applyAsLong(id));
+                    if (missing <= 0 || seen.contains(id)) continue;
+                    var part = find.apply(id).orElse(null);
+                    if (part == null || part.inputs.containsKey(id) || part.inputs.keySet().stream().anyMatch(seen::contains)) continue;
+                    next.merge(id, (int) Math.min(Integer.MAX_VALUE, missing), Math::max);
+                }
+            }
+            needs.putAll(next);
+            queue = next;
+        }
+        return needs;
+    }
+
     /** One batch run: the item made, how many batches, and what they took and gave. */
     public record Made(String item, int batches, Map<String, Integer> took, int gave) {}
 
@@ -167,7 +230,7 @@ public final class Commission {
             Recipe r = recipes.get(item);
             int lack = lacking.get(item);
             if (r == null || r.gives() <= 0 || lack <= 0 || batches <= 0 || r.inputs().isEmpty()) continue;
-            int n = Math.min(batches, (lack + r.gives() - 1) / r.gives());
+            int n = Math.min(batches, Math.ceilDiv(lack, r.gives()));
             for (Map.Entry<String, Integer> in : r.inputs().entrySet()) {
                 n = (int) Math.min(n, left.getOrDefault(in.getKey(), 0L) / Math.max(1, in.getValue()));
             }

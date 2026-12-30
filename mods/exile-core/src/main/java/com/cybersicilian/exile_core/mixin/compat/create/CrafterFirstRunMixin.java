@@ -22,6 +22,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = RecipeGridHandler.class, remap = false)
 abstract class CrafterFirstRunMixin {
+    @Inject(method = "tryToApplyRecipe", at = @At("RETURN"), cancellable = true)
+    private static void exile$machinePart(CallbackInfoReturnable<ItemStack> cir,
+            @com.llamalad7.mixinextras.sugar.Local CraftingInput input) {
+        if (cir.getReturnValue() != null) return;
+        ItemStack part = MachineRuns.precisionPart(input);
+        if (part != null && !part.isEmpty()) cir.setReturnValue(part);
+    }
+
     @Inject(method = {"lambda$tryToApplyRecipe$1", "lambda$tryToApplyRecipe$2"}, at = @At("HEAD"), cancellable = true, require = 0)
     private static void exile$firstRun(CraftingInput input, RegistryAccess access, RecipeHolder<?> holder,
                                        CallbackInfoReturnable<ItemStack> cir) {

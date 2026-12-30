@@ -172,6 +172,11 @@ public final class SpellcraftGameTest {
         if (!skipped(helper, VITAE)) SigilConcentrationChecks.aSecondSigilEndsTheFirst(helper);
     }
 
+    @GameTest(template = "empty")
+    public static void aShortSigilActivationPays(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, VITAE)) SigilConcentrationChecks.aShortSigilActivationPays(helper);
+    }
+
     /** #874: the held sigils borrowed from Animus. */
     @GameTest(template = "empty")
     public static void theHeldSigilsAreToggles(GameTestHelper helper) {

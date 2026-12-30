@@ -12,6 +12,7 @@ import recipe_rules
 import world
 
 from .families import FAMILIES, family_of
+from .wood import resolve as wood_slot
 
 
 HAND = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:tool_shapeless",
@@ -70,7 +71,7 @@ def labels(value):
         return set()
     if isinstance(value.get("tag"), str):
         return {"#" + value["tag"]}
-    for k in ("item", "id", "base", "children", "ingredient", "value", "input", "base_ingredient"):
+    for k in ("item", "id", "base", "children", "ingredients", "ingredient", "value", "input", "base_ingredient"):
         if k in value:
             return labels(value[k])
     return set()
@@ -86,35 +87,7 @@ class Tags:
         return frozenset(self.pack.resolve(world.tag_key(name)))
 
     def species(self, slot):
-        """Resolve simple Moonlight swaps only where the capture identifies the target.
-
-        Leave unrecognised swaps opaque. Resolving them all as oak makes unlike species
-        collide at a station. Glass, string, wire and other inserts retain their own costs.
-        """
-        if not isinstance(slot, dict) or slot.get("type") != "moonlight:block_type_swap":
-            return slot
-        source = slot.get("ingredient", {})
-        if not isinstance(source, dict):
-            return slot
-        if "tag" in source:
-            return source
-        old = slot.get("from", "").partition(":")[2]
-        namespace, _, wood = slot.get("to", "").partition(":")
-        mod, _, path = source.get("item", "").partition(":")
-        if not old or not wood or not path:
-            return slot
-        if not (path.startswith(old + "_") or path.startswith("stripped_" + old + "_")):
-            return source
-        target = path.replace(old, wood, 1)
-        if mod == "minecraft":
-            candidate = f"{namespace}:{target}"
-        elif mod == "create" and target.endswith("_window"):
-            candidate = f"everycomp:c/{namespace}/{target}"
-        else:
-            return slot
-        if candidate in self.pack.items:
-            return {"item": candidate}
-        return slot
+        return wood_slot(slot, self.pack.items)
 
     def resolved(self, row):
         if "key" in row and isinstance(row["key"], dict):
@@ -171,14 +144,22 @@ class Route:
                     return int(n) if isinstance(n, (int, float)) else 1
         return 1
 
-    def describe(self):
-        costs = Counter("|".join(sorted(labels(slot))) or "?" for slot in self.bill)
+    def describe(self, tags=None):
+        def material(slot):
+            if tags:
+                slot = tags.species(slot)
+                if isinstance(slot, dict) and slot.get("type") == "moonlight:block_type_swap":
+                    return "unresolved " + str(slot.get("to", "wood")) + " swap"
+            return "|".join(sorted(labels(slot))) or "?"
+
+        costs = Counter(material(slot) for slot in self.bill)
         return ", ".join(f"{n}x {s}" if n != 1 else s for s, n in costs.items())
 
 
 class Inventory:
     def __init__(self, pack, prior):
         self.pack = pack
+        self.prior = prior
         self.tags = Tags(pack)
         self.before = defaultdict(list)
         self.after = defaultdict(list)
@@ -221,5 +202,5 @@ class Inventory:
             for key, family in FAMILIES.items():
                 for r in sorted(self.rows[key], key=lambda x: (x.product, x.id)):
                     writer.writerow([family.name, r.product, r.id, r.row.get("type"), r.stage,
-                                     int(r.changed), int(r.conditional), r.describe(),
+                                     int(r.changed), int(r.conditional), r.describe(self.tags),
                                      json.dumps(r.row, separators=(",", ":"), sort_keys=True)])

@@ -44,6 +44,11 @@ public final class CoreWork {
     private CoreWork() {
     }
 
+    /** Discard no gear. A broken head remains available for repair, never for another shift. */
+    public static boolean broken(ItemStack tool) {
+        return loaded() && com.cybersicilian.exile_core.gear.BrokenGear.isBroken(tool);
+    }
+
     public static boolean loaded() {
         return ModList.get().isLoaded("exile_core");
     }
@@ -77,24 +82,17 @@ public final class CoreWork {
         }
     }
 
-    /**
-     * One step at {@code station} for {@code mob}; empty once no station stands there. {@code trade} is the skill its
-     * trade levels and {@code levelIn} its level in a skill (by id): a stroke is paced by that level when the station's
-     * skill is the trade's, else at level 1 ({@link StationPace}).
-     */
-    public static Optional<Turn> step(ServerLevel level, BlockPos station, PathfinderMob mob, Optional<String> trade,
-                                      ToIntFunction<String> levelIn) {
+    /** The station's skill determines both what the hand learns and how fast they work. */
+    public static Optional<Turn> step(ServerLevel level, BlockPos station, PathfinderMob mob, ToIntFunction<String> levelIn) {
         Optional<Workable> found = Workables.at(level, station);
         if (found.isEmpty()) return Optional.empty();
-        Optional<Skill> tradeSkill = trade.flatMap(Skill::byId);
-        int tradeLevel = tradeSkill.map(s -> levelIn.applyAsInt(s.id())).orElse(1);
-        Worker who = worker(level, station, mob, tradeSkill, tradeLevel);
+        Worker who = worker(level, station, mob, levelIn);
         StationWork.Result r = StationWork.step(level, station, who, WorkCrates.supply(level, station), WorkCrates.output(level, station));
         Workable w = found.get();
         return Optional.of(switch (r.outcome()) {
             case LOADED, TOOK -> new Turn(Task.WORKING, HANDLING, true, Optional.empty(), List.of());
             case STRUCK -> new Turn(Task.WORKING, StationPace.strokeTicks(w.strokeTicks(),
-                    StationPace.level(w.skill(), tradeSkill, tradeLevel)), true, w.skill().map(Skill::id), List.of());
+                    w.skill().map(skill -> levelIn.applyAsInt(skill.id())).orElse(1)), true, w.skill().map(Skill::id), List.of());
             case WAITING -> Turn.of(Task.WORKING, RECHECK);
             case SHORT -> new Turn(Task.WAITING_FOR_MATERIALS, RECHECK, false, Optional.empty(), wanted(r));
             case FULL -> Turn.of(Task.OUTPUT_FULL, RECHECK);
@@ -107,7 +105,7 @@ public final class CoreWork {
      * short of over its in crate, a knock on a full out crate.
      */
     public static void cue(ServerLevel level, BlockPos station, PathfinderMob mob, Turn turn) {
-        Worker who = worker(level, station, mob, Optional.empty(), 1);
+        Worker who = worker(level, station, mob, skill -> 1);
         if (turn.task() == Task.WAITING_FOR_MATERIALS && !turn.wanted().isEmpty()) {
             BlockPos at = crate(level, station, WorkMark.IN).orElse(station.above());
             who.cue(p -> Cue.want(p, turn.wanted(), at));
@@ -162,7 +160,7 @@ public final class CoreWork {
                 .map(w -> w.ghost().copyWithCount(Math.max(1, Math.min(w.count(), w.ghost().getMaxStackSize())))).toList();
         if (load.isEmpty()) return;
         WorkCrates.station(level, inCrate).ifPresent(station ->
-                worker(level, station, hauler, Optional.empty(), 1).cue(p -> Cue.showLoad(p, station, load)));
+                worker(level, station, hauler, skill -> 1).cue(p -> Cue.showLoad(p, station, load)));
     }
 
     /** The Work Crates within {@code range} of {@code center}, nearest first. */
@@ -287,9 +285,8 @@ public final class CoreWork {
         return ItemHandlerHelper.insertItem(c.worker(), stack, false);
     }
 
-    private static Worker worker(ServerLevel level, BlockPos station, PathfinderMob mob, Optional<Skill> trade, int tradeLevel) {
-        // Its own skill counts only where it is its trade's; what it is handed goes into the out crates, else drops.
-        return Worker.mob(mob, skill -> trade.filter(skill::equals).map(s -> tradeLevel).orElse(1),
+    private static Worker worker(ServerLevel level, BlockPos station, PathfinderMob mob, ToIntFunction<String> levelIn) {
+        return Worker.mob(mob, skill -> levelIn.applyAsInt(skill.id()),
                 stack -> ItemHandlerHelper.insertItem(WorkCrates.output(level, station), stack, false));
     }
 
