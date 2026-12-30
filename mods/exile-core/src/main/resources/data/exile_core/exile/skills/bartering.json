@@ -51,18 +51,18 @@
         {
           "id": "bite_the_coin",
           "name": "Test the Gold",
-          "text": "bite a gold piece to tell real gold from gilt",
+          "text": "test for real gold and barter a worn gold tool or armour piece instead of an ingot",
           "level": 5,
-          "needs": "a gold item",
-          "how": "Crouch and use the gold item."
+          "needs": "worn gold gear and an adult piglin",
+          "how": "Alt + Use · Crouch-use gold to check it. Offer a plain, damaged gold tool or armour piece for one barter. The piglin keeps it."
         },
         {
           "id": "trade_call",
           "name": "Trade Call",
-          "text": "grunt the piglins' trade call and they hold their fire long enough to see your gold",
+          "text": "call a brief truce with nearby piglins to make an offer",
           "level": 10,
-          "needs": "gold",
-          "how": "Alt + Use · Call for a truce with piglins."
+          "needs": "real gold or a bead accepted with Gold Standard",
+          "how": "Alt + Use · Show real gold, or a valid bead with Gold Standard. Piglins give you eight seconds to trade. Wait thirty seconds between calls."
         },
         {
           "id": "shiny",
@@ -75,10 +75,10 @@
         {
           "id": "bulk_deal",
           "name": "Bulk Deal",
-          "text": "trade a stack of gold at once",
+          "text": "offer a whole stack of gold ingots or accepted beads in one trade",
           "level": 25,
-          "needs": "a stack of gold",
-          "how": "Offer a stack of gold to a piglin to trade it all at once."
+          "needs": "a stack of gold ingots or accepted beads",
+          "how": "Use a stack on a willing adult piglin. Each ingot gives one barter. With Gold Standard each bead buys one barter and the purse receives the change."
         },
         {
           "id": "hoglin_calm",
@@ -99,10 +99,10 @@
         {
           "id": "gold_standard",
           "name": "Gold Standard",
-          "text": "piglins take beads as well as gold",
+          "text": "pay a piglin one garnet bead per barter and get change from larger beads",
           "level": 90,
           "needs": "a gem bead",
-          "how": "Offer a gem bead to a piglin as you would gold."
+          "how": "Use a bead on a willing adult piglin. Change goes to your purse. With Bulk Deal you trade the whole stack, one barter per bead."
         }
       ]
     }

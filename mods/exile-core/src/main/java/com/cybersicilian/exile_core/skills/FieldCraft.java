@@ -51,8 +51,19 @@ public final class FieldCraft {
         Workshop.init();
         NeoForge.EVENT_BUS.addListener(FieldCraft::fire);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
-        add("arson.tinder_bundle", "grass or straw and off-hand string", "Tie a dry bundle to light a campfire even in rain.",
-                c -> c.hand(".*grass|.*straw|wheat") && c.o.is(Items.STRING), c -> { c.o.shrink(1); return tinder(c,"Tinder bundle"); });
+        add("arson.tinder_bundle", "grass, straw or wheat and string, then optionally three logs", "Tie grass, straw or wheat with off-hand string. Use the bundle to light a campfire, or combine it with three off-hand logs to make a campfire.",
+                c -> marked(c.h,"dry_bundle") ? c.o.is(ItemTags.LOGS) && c.o.getCount()>=3
+                        : c.hand(".*grass|.*straw|wheat") && c.o.is(Items.STRING), c -> {
+            if (marked(c.h,"dry_bundle")) {
+                c.o.consume(3,c.p);
+                return c.make(new ItemStack(Items.CAMPFIRE));
+            }
+            var bundle=named(Items.STICK,"Tinder bundle");
+            mark(bundle,"tinder","1");
+            mark(bundle,"dry_bundle","1");
+            c.o.consume(1,c.p);
+            return c.make(bundle);
+        });
         add("cooking.laid_ready", "ingredients on the ground beside a cooking pot", "Stir in the next item in drop order.",
                 c -> c.edit() && c.at(".*cooking_pot"), FieldCraft::load);
         add("cooking.render", "fat or raw pork and a heat source", "Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion.",
@@ -203,7 +214,8 @@ public final class FieldCraft {
             }
             return;
         }
-        if(!CampfireBlock.canLight(s) || !(marked(h,"tinder") || has(p,"survivor.last_match") && h.getCount()==1 && is(h,"stick|.*tinder|.*straw"))) return;
+        if(com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(),e.getPos(),p)
+                || !CampfireBlock.canLight(s) || !(marked(h,"tinder") || has(p,"survivor.last_match") && h.getCount()==1 && is(h,"stick|.*tinder|.*straw"))) return;
         if(p.level().setBlockAndUpdate(e.getPos(),s.setValue(CampfireBlock.LIT,true))) {
             h.shrink(1); e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         }

@@ -341,7 +341,7 @@
  },
  "arson.burn_it_down": {
   "needs": "a way to light a fire",
-  "how": "Set a hostile camp alight; its fighters flee and its banner drops."
+  "how": "Set a hostile camp alight. Nearby fighters flee, and camp banners outside player homes fall as drops."
  },
  "arson.fuse_trail": {
   "needs": "a bucket of ethanol",
@@ -352,8 +352,8 @@
   "how": "Works by itself: only the room you lit counts against you, not what its fire spreads to."
  },
  "arson.strike_anywhere": {
-  "needs": "flint in one hand and any tool in the other",
-  "how": "Right-click a flammable block with a tool in hand and flint in your off hand."
+  "needs": "a tool and off-hand flint",
+  "how": "Use a tool on a flammable surface with flint in the other hand. Each spark costs a point of tool wear."
  },
  "artisan.absorbed": {
   "needs": "a station open",
@@ -388,12 +388,12 @@
   "how": "Works by itself: piglin brutes let you pass once you have traded with their bastion."
  },
  "bartering.bulk_deal": {
-  "needs": "a stack of gold",
-  "how": "Offer a stack of gold to a piglin to trade it all at once."
+  "needs": "a stack of gold ingots or accepted beads",
+  "how": "Use a stack on a willing adult piglin. Each ingot gives one barter. With Gold Standard each bead buys one barter and the purse receives the change."
  },
  "bartering.gold_standard": {
   "needs": "a gem bead",
-  "how": "Offer a gem bead to a piglin as you would gold."
+  "how": "Use a bead on a willing adult piglin. Change goes to your purse. With Bulk Deal you trade the whole stack, one barter per bead."
  },
  "bartering.hoglin_calm": {
   "needs": "",
@@ -5709,20 +5709,20 @@
   "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks."
  },
  "arson.tinder_bundle": {
-  "needs": "grass or straw and off-hand string",
-  "how": "Alt + Use · Tie a dry bundle to light a campfire even in rain."
+  "needs": "grass, straw or wheat and string, then optionally three logs",
+  "how": "Alt + Use · Tie grass, straw or wheat with off-hand string. Use the bundle to light a campfire, or combine it with three off-hand logs to make a campfire."
  },
  "arson.candle_timer": {
   "needs": "candle on straw or hay",
   "how": "Alt + Use · Set the tinder alight in one minute."
  },
  "bartering.bite_the_coin": {
-  "needs": "a gold item",
-  "how": "Crouch and use the gold item."
+  "needs": "worn gold gear and an adult piglin",
+  "how": "Alt + Use · Crouch-use gold to check it. Offer a plain, damaged gold tool or armour piece for one barter. The piglin keeps it."
  },
  "bartering.trade_call": {
-  "needs": "gold",
-  "how": "Alt + Use · Call for a truce with piglins."
+  "needs": "real gold or a bead accepted with Gold Standard",
+  "how": "Alt + Use · Show real gold, or a valid bead with Gold Standard. Piglins give you eight seconds to trade. Wait thirty seconds between calls."
  },
  "bomb_squad.sniff_powder": {
   "needs": "",

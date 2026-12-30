@@ -70,13 +70,24 @@ public final class FieldSociety {
         NeoForge.EVENT_BUS.addListener(FieldSociety::target);
         NeoForge.EVENT_BUS.addListener(FieldSociety::breakPot);
         NeoForge.EVENT_BUS.addListener(FieldSociety::egg);
-        add("bartering.trade_call", "gold", "Call for a truce with piglins.",
-                c -> c.hand(".*gold.*"), c -> {
+        add("bartering.bite_the_coin", "worn gold gear and an adult piglin", "Crouch-use gold to check it. Offer a plain, damaged gold tool or armour piece for one barter. The piglin keeps it.",
+                c -> c.mob instanceof Piglin pig && HandfulPerks.willing(c.p,pig) && HandVerbPerks.scrapGold(c.h)
+                        && !Purse.refuses(c.h) && c.p.hasLineOfSight(pig), HandfulPerks::scrap);
+        add("bartering.trade_call", "real gold or a bead accepted with Gold Standard", "Show real gold, or a valid bead with Gold Standard. Piglins give you eight seconds to trade. Wait thirty seconds between calls.",
+                c -> !active(c.p,"tradeCall") && !Purse.refuses(c.h) &&
+                        (HandVerbPerks.realGold(c.h) || has(c.p,"bartering.gold_standard") && Purse.value(c.h)>0)
+                        && !near(c.p,Piglin.class,12).isEmpty(), c -> {
             sound(c.p,SoundEvents.PIGLIN_ADMIRING_ITEM,1);
             for(Piglin pig:near(c.p,Piglin.class,12)) {
-                pig.getBrain().eraseMemory(MemoryModuleType.ANGRY_AT);
-                pig.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET); pig.setTarget(null);
-            } return c.buff("truce",160);
+                var brain=pig.getBrain();
+                if (brain.getMemory(MemoryModuleType.ANGRY_AT).filter(c.p.getUUID()::equals).isPresent())
+                    brain.eraseMemory(MemoryModuleType.ANGRY_AT);
+                if (brain.getMemory(MemoryModuleType.ATTACK_TARGET).orElse(null)==c.p)
+                    brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
+                if (pig.getTarget()==c.p) pig.setTarget(null);
+            }
+            start(c.p,"tradeCall",600);
+            return c.buff("truce",160);
         });
         add("bribery.size_up", "a townsperson", "Read what they will accept.",
                 c -> speaker(c), c -> talk(c,"wants"));

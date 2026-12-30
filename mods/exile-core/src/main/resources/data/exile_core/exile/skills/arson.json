@@ -49,10 +49,10 @@
         {
           "id": "tinder_bundle",
           "name": "Tinder Bundle",
-          "text": "carry a bundle of dry grass that takes a spark even in the rain",
+          "text": "tie dry tinder for lighting a campfire or making one without coal",
           "level": 5,
-          "needs": "grass or straw and off-hand string",
-          "how": "Alt + Use · Tie a dry bundle to light a campfire even in rain."
+          "needs": "grass, straw or wheat and string, then optionally three logs",
+          "how": "Alt + Use · Tie grass, straw or wheat with off-hand string. Use the bundle to light a campfire, or combine it with three off-hand logs to make a campfire."
         },
         {
           "id": "candle_timer",
@@ -67,8 +67,8 @@
           "name": "Strike Anywhere",
           "text": "flint in one hand and any tool in the other strikes a spark",
           "level": 15,
-          "needs": "flint in one hand and any tool in the other",
-          "how": "Right-click a flammable block with a tool in hand and flint in your off hand."
+          "needs": "a tool and off-hand flint",
+          "how": "Use a tool on a flammable surface with flint in the other hand. Each spark costs a point of tool wear."
         },
         {
           "id": "fuse_trail",
@@ -100,7 +100,7 @@
           "text": "a hostile camp you set alight breaks: its fighters flee and its banner drops",
           "level": 90,
           "needs": "a way to light a fire",
-          "how": "Set a hostile camp alight; its fighters flee and its banner drops."
+          "how": "Set a hostile camp alight. Nearby fighters flee, and camp banners outside player homes fall as drops."
         }
       ]
     }

@@ -59,7 +59,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Odd-jobs and ladder perks done with a hand and what is in it (#3461). Each answers through the world ({@link Cue}),
  * never on-screen text:
  * <ul>
- *   <li><b>Bite the Coin</b> ({@code bartering.bite_the_coin}): crouch and use a gold thing; real gold shows a nugget,
+ *   <li><b>Test the Gold</b> ({@code bartering.bite_the_coin}): crouch and use a gold thing; real gold shows a nugget,
  *       gilt is refused.</li>
  *   <li><b>Test Pit</b> ({@code digging.test_pit}): crouch and use a shovel on the ground: the layers beneath show in
  *       turn, and no hole is dug.</li>
@@ -155,6 +155,16 @@ public final class HandVerbPerks {
         String p = path(s);
         return BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")
                 && (p.startsWith("golden_") || p.startsWith("gold_") || p.equals("raw_gold"));
+    }
+
+    /** Only deliberately offered, plain worn gold equipment. A named heirloom or a full container stays put. */
+    static boolean scrapGold(ItemStack item) {
+        if (item.getCount()!=1 || !item.isDamaged() || item.isEnchanted() || !realGold(item)
+                || item.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME)
+                || item.has(net.minecraft.core.component.DataComponents.CONTAINER)
+                || item.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) return false;
+        return item.getItem() instanceof net.minecraft.world.item.TieredItem
+                || item.getItem() instanceof net.minecraft.world.item.ArmorItem;
     }
 
     private static void ok(PlayerInteractEvent e) {

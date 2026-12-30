@@ -41,7 +41,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * Perks done with a handful of something (#2421):
  * <ul>
  *   <li><b>Bartering's Bulk Deal</b>: offer a piglin a stack of gold (two or more) and it barters it all at once.</li>
- *   <li><b>Bartering's Gold Standard</b>: a piglin takes a coin as it would gold: one bead, one barter.</li>
+ *   <li><b>Bartering's Gold Standard</b>: each barter costs one garnet. Change from a higher bead goes to the purse.</li>
  *   <li><b>Bird Feeding's Molt</b>: a bird you feed always drops a feather, at your feet.</li>
  *   <li><b>Throwing's Dirty Fighting</b>: use a handful of sand or ash at a foe within 4 blocks to blind it (a mob
  *       loses its mark and stumbles) for three seconds.</li>
@@ -70,28 +70,47 @@ public final class HandfulPerks {
         p.spawnAtLocation(feather);
     }
 
-    private static boolean coin(ItemStack s) {
-        for (Purse.Kind k : Purse.Kind.values()) if (s.is(k.tag)) return true;
-        return false;
+    /** A physical bead buys one trade. Give the difference from its garnet value to the same player. */
+    static long changeFor(long value, int count) {
+        return value <= 1 || count <= 0 ? 0 : Math.multiplyExact(value - 1, count);
     }
 
-    /** Bulk Deal and Gold Standard. */
+    static boolean willing(ServerPlayer p, Piglin pig) {
+        return !pig.isBaby() && pig.isAlive() && pig.getTarget()!=p && !p.isSpectator() && NicheActs.real(p);
+    }
+
+    static boolean scrap(PerkAction c) {
+        if (!(c.mob instanceof Piglin pig) || !willing(c.p,pig) || !HandVerbPerks.scrapGold(c.h)
+                || Purse.refuses(c.h) || !c.p.hasLineOfSight(pig)) return false;
+        deal(c.p,pig,c.h,1,0);
+        return true;
+    }
+
     private static void onTouch(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof Piglin piglin) || piglin.isBaby() || !piglin.isAlive()
-                || !NicheActs.real(p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof Piglin piglin) || !willing(p,piglin)) return;
         ItemStack held = p.getItemInHand(e.getHand());
+        if (held.isEmpty() || Purse.refuses(held)) return;
+        boolean stack = ExileSkills.has(p,BULK_DEAL);
+        long value = Purse.value(held);
         int trades;
-        if (coin(held) && ExileSkills.has(p, GOLD_STANDARD)) {
-            trades = ExileSkills.has(p, BULK_DEAL) ? held.getCount() : 1;
-        } else if (held.is(Items.GOLD_INGOT) && held.getCount() > 1 && ExileSkills.has(p, BULK_DEAL)) {
+        if (value>0 && ExileSkills.has(p,GOLD_STANDARD)) {
+            trades = stack ? held.getCount() : 1;
+        } else if (held.is(Items.GOLD_INGOT) && held.getCount()>1 && stack) {
             trades = held.getCount();
-        } else {
-            return;
-        }
-        if (piglin.getTarget() == p) return;   // an angry piglin trades nothing
+        } else return;
+        long change = changeFor(value,trades);
+        if (!Purse.free(p) && Purse.balance(p)>Long.MAX_VALUE-change) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+        deal(p,piglin,held,trades,change);
+    }
+
+    private static void deal(ServerPlayer p,Piglin piglin,ItemStack held,int trades,long change) {
         ServerLevel level = p.serverLevel();
+        if (!Purse.free(p)) {
+            held.shrink(trades);
+            Purse.add(p,change);
+        }
         LootTable table = level.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.PIGLIN_BARTERING);
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, piglin).create(LootContextParamSets.PIGLIN_BARTER);
         Vec3 to = p.position().add(0, 1, 0);
@@ -99,7 +118,6 @@ public final class HandfulPerks {
             List<ItemStack> got = table.getRandomItems(params);
             for (ItemStack s : got) BehaviorUtils.throwItem(piglin, s, to);
         }
-        if (!p.getAbilities().instabuild) held.shrink(trades);
         com.cybersicilian.exile_core.event.NicheMakes.bartered(p, piglin);
         level.playSound(null, piglin.blockPosition(), SoundEvents.PIGLIN_ADMIRING_ITEM, SoundSource.NEUTRAL, 1F, 1F);
     }

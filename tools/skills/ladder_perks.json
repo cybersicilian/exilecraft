@@ -840,15 +840,15 @@
   },
   "arson": {
     "firebug": [
-      {"id": "tinder_bundle", "name": "Tinder Bundle", "text": "carry a bundle of dry grass that takes a spark even in the rain"},
+      {"id": "tinder_bundle", "name": "Tinder Bundle", "text": "tie dry tinder for lighting a campfire or making one without coal"},
       {"id": "candle_timer", "name": "Candle Timer", "text": "stand a candle in tinder and it sets the fire when it burns down, long after you have gone"},
       "strike_anywhere", "fuse_trail", "backdraft", "not_me", "burn_it_down"
     ]
   },
   "bartering": {
     "gold_rush": [
-      {"id": "bite_the_coin", "name": "Test the Gold", "text": "bite a gold piece to tell real gold from gilt"},
-      {"id": "trade_call", "name": "Trade Call", "text": "grunt the piglins' trade call and they hold their fire long enough to see your gold"},
+      {"id": "bite_the_coin", "name": "Test the Gold", "text": "test for real gold and barter a worn gold tool or armour piece instead of an ingot"},
+      {"id": "trade_call", "name": "Trade Call", "text": "call a brief truce with nearby piglins to make an offer"},
       "shiny", "bulk_deal", "hoglin_calm", "brute_respect", "gold_standard"
     ]
   },

@@ -247,7 +247,9 @@ public final class Arson {
         }
         int r = 16;
         for (BlockPos b : BlockPos.betweenClosed(fire.offset(-r, -6, -r), fire.offset(r, 10, r))) {
-            if (level.getBlockState(b).getBlock() instanceof AbstractBannerBlock) level.destroyBlock(b, true);
+            if (level.hasChunkAt(b) && level.getBlockState(b).getBlock() instanceof AbstractBannerBlock
+                    && CrimeActs.inCamp(level,b) && NicheActs.homeOwnerAt(level,b).isEmpty())
+                level.destroyBlock(b, true);
         }
     }
 
