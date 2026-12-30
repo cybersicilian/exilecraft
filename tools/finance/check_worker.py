@@ -110,7 +110,9 @@ def check(path, filings, contracts, works, inspect=False):
         assert '37.50% to maturity if paid' in html and 'investor' not in json.dumps(extra)
         for bad in [[8,0,3], [8,"private",1],[0,0,0]]:
             assert put([extra[0] | dict(terms=[['BOND','beads',1,10,1,8,True,*bad]])])==400
-        assert "1 principal paid · 3 due" in html
+        assert "1 principal paid · 3 due · Daily · Next 1 on day 6" in html
+        for bad in ([1,3],[1,True],[1,{}],[1,"owner"],[3,2],[False,1]):
+            assert put([extra[-1] | dict(terms=[['LOAN','c2',1,3,1,8,True,*bad]])])==400
         for tail in [0,3,"private",True]:
             assert put([extra[-1] | dict(terms=[['LOAN','c2',1,3,1,8,True,tail]])])==400
         assert put([extra[-1] | dict(terms=[['LOAN','c2',1,3,1,8,False,1]])])==400

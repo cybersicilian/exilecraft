@@ -28,7 +28,7 @@ final class Banking {
             long due=d.balance();
             // Today's and tomorrow's creditors have first call. More distant maturities
             // can fund wages and supplies but never dividends or director withdrawals.
-            keep=addExact(keep,d.end()<=b.day+1?due:ceilDiv(multiplyExact(due,cushion(f)),100));
+            keep=addExact(keep,max(d.dueOn(b.day+1),ceilDiv(multiplyExact(due,cushion(f)),100)));
         }
         return max(0,b.cash(f.key())-keep);
     }

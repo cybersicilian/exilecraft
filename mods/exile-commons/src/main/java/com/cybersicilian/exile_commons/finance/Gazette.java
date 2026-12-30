@@ -49,7 +49,8 @@ final class Gazette {
                      !d.writer().startsWith("f") && !d.writer().equals(TOWN) && !d.live() &&
                      d.asset().matches("[cp]"+f.id))) continue;
                 List<Object> term=new ArrayList<>(List.of(d.kind(),d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
-                if(d.prepaid()>0) term.add(d.prepaid());
+                if(d.daily() || d.prepaid()>0) term.add(d.prepaid());
+                if(d.daily()) term.add(d.opened());
                 if(b.resale.containsKey(d.id()) || b.basis.containsKey(d.id())) {
                     term.add(b.resale.getOrDefault(d.id(),0L));
                     term.add(b.basis.getOrDefault(d.id(),0L));

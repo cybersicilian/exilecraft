@@ -567,7 +567,7 @@ public final class CheckFinance {
         b.act("investor",0,b.revision,"take "+bond);
         b.act("investor",0,b.revision,"list "+bond+" 8");
         offer(b,"f6",Kind.SWAP,"ore",1,2,1,5);
-        offer(b,"f6",Kind.LOAN,"c2",1,3,1,6);
+        offer(b,"f6",Kind.LOAN,"c2",1,3,1,6,true);
         int loan=b.next-1;
         b.act("investor",0,b.revision,"take "+loan);
         command(b,"f6",new String[]{"instalment",""+loan,"1"});

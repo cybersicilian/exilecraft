@@ -8,21 +8,37 @@ import static com.cybersicilian.exile_commons.finance.BranchRecord.Result.*;
 /** Written terms are immutable. An offer locks the writer's leg before it is advertised. */
 final class Contracts {
     enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY, WRIT }
-    record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened,long prepaid) {
+    record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened,long prepaid,boolean daily) {
         Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened) {
-            this(id,kind,writer,holder,asset,units,price,fee,end,opened,0);
+            this(id,kind,writer,holder,asset,units,price,fee,end,opened,0,false);
         }
         boolean secured() { return kind==Kind.LOAN || kind==Kind.MORTGAGE; }
         long principal() { return subtractExact(face(),prepaid); }
         long balance() { return addExact(principal(),fee); }
         Deal payDown(long amount) {
-            return new Deal(id,kind,writer,holder,asset,units,price,fee,end,opened,addExact(prepaid,amount));
+            return new Deal(id,kind,writer,holder,asset,units,price,fee,end,opened,addExact(prepaid,amount),daily);
+        }
+        // Integer cumulative targets avoid rounding drift and double collection on catch-up.
+        long dueOn(long day) {
+            if(day>=end) return balance();
+            if(!daily || day<=opened) return 0;
+            return max(0,multiplyExact(face(),day-opened)/(end-opened)-prepaid);
+        }
+        String schedule(long today) {
+            if(!daily) return "";
+            Deal signed=live()?this:sign("",today);
+            for(long next=today+1;next<=end;next++) {
+                long amount=signed.dueOn(next);
+                if(amount>0) return "Daily principal · next "+amount+" on day "+next+
+                    " · interest at maturity. A missed payment makes the full balance due.";
+            }
+            return "";
         }
         boolean live() { return !holder.isEmpty(); }
         long face() { return multiplyExact(units,price); }
-        Deal sign(String who,long day) { return new Deal(id,kind,writer,who,asset,units,price,fee,end,day,prepaid); }
+        Deal sign(String who,long day) { return new Deal(id,kind,writer,who,asset,units,price,fee,end,day,prepaid,daily); }
         Deal inherit(String from,String into) {
-            return new Deal(id,kind,writer.equals(from)?into:writer,holder.equals(from)?into:holder,asset,units,price,fee,end,opened,prepaid);
+            return new Deal(id,kind,writer.equals(from)?into:writer,holder.equals(from)?into:holder,asset,units,price,fee,end,opened,prepaid,daily);
         }
         boolean debt() { return switch(kind) {
             case BOND,SOVEREIGN,CONVERTIBLE,MORTGAGE,LOAN,SAVINGS -> true;
@@ -59,8 +75,11 @@ final class Contracts {
             return;
         }
         if(a[0].equals("offer")) {
-            require(a.length==7,"offer kind asset units strike fee days");
-            offer(b,who,Kind.valueOf(a[1].toUpperCase(Locale.ROOT)),a[2],number(a[3]),number(a[4]),number(a[5]),number(a[6]));
+            require(a.length==7 || a.length==8,"offer kind asset units strike fee days [daily|maturity]");
+            Kind kind=Kind.valueOf(a[1].toUpperCase(Locale.ROOT));
+            if(a.length==8) require((kind==Kind.MORTGAGE || kind==Kind.LOAN) &&
+                Set.of("daily","maturity").contains(a[7]),"Choose Daily or Maturity for a secured loan");
+            offer(b,who,kind,a[2],number(a[3]),number(a[4]),number(a[5]),number(a[6]),a.length==8 && a[7].equals("daily"));
             return;
         }
         require(a.length>=2,"Choose a deed");
@@ -107,12 +126,7 @@ final class Contracts {
                 require(a.length==3 && d.live() && d.writer.equals(who) && d.secured(),"Choose your own secured loan");
                 long amount=number(a[2]);
                 require(amount<d.principal(),"Use Repay for the last principal and interest");
-                b.pay(who,d.holder,amount);
-                Deal revised=d.payDown(amount);
-                b.deals.put(d.id,revised);
-                String receipt=d.kind+" #"+d.id+" · principal paid "+amount+" · due "+revised.balance()+" on day "+d.end;
-                b.entry(who,receipt);
-                b.entry(d.holder,receipt);
+                instalment(b,d,amount);
             }
             case "repay" -> {
                 require(d.live() && d.writer.equals(who) && (d.kind==Kind.LOAN || d.kind==Kind.MORTGAGE),
@@ -185,10 +199,23 @@ final class Contracts {
             default -> throw new IllegalArgumentException("Unknown instruction");
         }
     }
+    static void instalment(Exchange b,Deal d,long amount) {
+        require(d.live() && d.secured() && amount>0 && amount<d.principal(),"Invalid instalment");
+        b.pay(d.writer,d.holder,amount);
+        Deal revised=d.payDown(amount);
+        b.deals.put(d.id,revised);
+        String receipt=d.kind+" #"+d.id+" · principal paid "+amount+" · due "+revised.balance()+" by day "+d.end;
+        b.entry(d.writer,receipt);
+        b.entry(d.holder,receipt);
+    }
     static void offer(Exchange b,String who,Kind kind,String asset,long units,long price,long fee,long days) {
+        offer(b,who,kind,asset,units,price,fee,days,false);
+    }
+    static void offer(Exchange b,String who,Kind kind,String asset,long units,long price,long fee,long days,boolean daily) {
         require(days<=120 && b.deals.size()<256,"Maximum term is 120 days or register full");
         int id=b.serial();
-        Deal d=new Deal(id,kind,who,"",asset,units,price,fee,addExact(b.day,days),b.day);
+        Deal d=new Deal(id,kind,who,"",asset,units,price,fee,addExact(b.day,days),b.day,0,daily);
+        require(!daily || d.secured() && days>=2 && d.face()>=2,"Daily requires at least two days and two principal");
         long face=d.face();
         String escrow=lock(id);
         boolean goods=kind==Kind.FUTURE||kind==Kind.FORWARD||kind==Kind.SWAP;

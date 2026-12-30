@@ -74,6 +74,18 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f|dict(terms=[f["terms"][0][:-1]+[bad]])]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_daily_principal(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        row=["MORTGAGE","c3",1,8,1,16,True]
+        f=dict(id=2,kind="SHOP",cash=10,reserve=2,income=3,wages=0,inputs=0,fees=0,debt=5,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,
+               terms=[row+[4,8],row[:-1]+[False,0,9]])
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["terms"],f["terms"])
+        for bad in ([3,8],[9,0],[4,"keeper"],[4,True],[4,13],[4,[]],[False,8]):
+            self.town["filings"]=[f|dict(terms=[row+bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_construction(self):
         q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
         f=dict(id=2,kind="SHOP",cash=10,reserve=2,income=3,wages=0,inputs=0,fees=0,debt=0,

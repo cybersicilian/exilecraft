@@ -86,7 +86,7 @@ public final class TradingDesk {
             b.cash(lock(d.id())),liable?Contracts.margin(b,d):0,
             liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1,b.invited.containsKey(d.id()),
             b.counters.containsKey(d.id())?b.counters.get(d.id()).price():0,
-            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,Underwriting.notice(b,d),d.prepaid());
+            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,d.daily()?d.schedule(b.day):Underwriting.notice(b,d),d.prepaid());
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
         require(account==0 || b.manages(principal,account),"Director only");
@@ -156,7 +156,7 @@ public final class TradingDesk {
                     (a[0].equals("take") || a[0].equals("offer")?" "+note:""));
                 impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
                 if(a[0].equals("offer") && !d.debt()) note+=" Premium arrives only if taken.";
-                if(d.debt()) note+=" Due "+(d.face()+d.fee())+" on day "+d.end()+".";
+                if(d.debt()) note+=" Total due "+d.balance()+" by day "+d.end()+".";
                 if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
                 if(a[0].equals("exercise")) note+=" Exercise ends the deed.";
             }
@@ -171,7 +171,7 @@ public final class TradingDesk {
             case "instalment" -> {
                 var d=after.deals.get((int)number(a[1]));
                 note="Pay "+a[2]+" principal now. Still due "+d.balance()+" by day "+d.end()+
-                     ", including "+d.fee()+" fixed interest. The pledge stays locked.";
+                     ", including "+d.fee()+" fixed interest. The pledge stays locked. "+d.schedule(after.day);
             }
             case "repay" -> {
                 var d=before.deals.get((int)number(a[1]));

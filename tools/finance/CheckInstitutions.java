@@ -176,13 +176,22 @@ public final class CheckInstitutions {
             Firm shop=firm(collateral,12);
             Firm bank=firm(Trade.BANK,25);
             b.order(factory.key(),"c"+shop.id,true,1,12);
-            factory.lastRun=8;
+            factory.lastRun=9;
+            if(collateral==SHOP) factory.income=10;
             b.change("n-bid",CASH,120);
             b.order("n-bid","c"+shop.id,true,8,12);
             day(false);
             Deal request=b.deals.values().stream().filter(d->d.kind()==(collateral==SHOP?Kind.MORTGAGE:Kind.LOAN)).findFirst().orElseThrow();
+            assert request.daily()==(collateral==SHOP);
             assert Banking.accepts(b,bank,request);
             take(b,bank.key(),request);
+            if(request.daily()) {
+                long before=b.cash(bank.key());
+                b.day+=2;
+                settle(b);
+                assert b.cash(bank.key())==before+1;
+                assert b.deals.get(request.id()).balance()==4;
+            }
             b.pay(factory.key(),TOWN,b.cash(factory.key()));
             close(request);
             assert b.get(bank.key(),"c"+shop.id)==1 && b.firms.get(factory.id).failed;

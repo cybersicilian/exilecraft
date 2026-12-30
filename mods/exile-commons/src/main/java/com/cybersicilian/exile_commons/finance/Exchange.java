@@ -188,6 +188,8 @@ public final class Exchange {
         }
         for(var d:deals.values()) {
             String escrow=lock(d.id());
+            require(!d.daily() || d.secured() && d.face()>=2 && d.opened()<=day &&
+                    d.end()>d.opened() && d.end()-d.opened()<=120,"Invalid daily schedule");
             require(d.prepaid()==0 || d.live() && d.secured() && d.prepaid()>0 && d.prepaid()<d.face(),"Invalid principal receipt");
             long pledged=switch(d.kind()) {
                 case PUT,SWAP,CREDIT,POLICY,CALAMITY,WRIT -> d.face();

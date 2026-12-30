@@ -133,7 +133,10 @@ final class InstitutionalOrders {
             Order bid=b.best(a,true,who);
             if(bid==null || bid.price()<6) continue;
             Kind k=other.kind==Trade.SHOP || other.kind==Trade.FACTORY?Kind.MORTGAGE:Kind.LOAN;
-            offer(b,who,k,a,1,min(10,bid.price()/3),1,6);
+            // Borrow against predictable receipts only when a missed daily payment is affordable.
+            long amount=min(10,bid.price()/3);
+            boolean daily=f.earnings()-f.paid>=amount && f.missed==0 && f.lastRun>=b.day-1;
+            offer(b,who,k,a,1,amount,1,6,daily);
             return;
         }
         String own="c"+f.id;
@@ -221,7 +224,7 @@ final class InstitutionalOrders {
                     command(b,who,new String[]{"agree",""+d.id()});
                 continue;
             }
-            if(d.secured() && d.live() && d.writer().equals(who) && d.end()>b.day) {
+            if(d.secured() && !d.daily() && d.live() && d.writer().equals(who) && d.end()>b.day) {
                 String id=""+d.id();
                 // Only uncommitted earnings. A struggling workshop needs its working capital.
                 long excess=min(b.free(f),max(0,f.earnings()-f.paid));

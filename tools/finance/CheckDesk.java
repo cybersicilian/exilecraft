@@ -69,7 +69,9 @@ public final class CheckDesk {
         for(var form:catalogue) if(form.verb().startsWith("offer ")) {
             String command=defaults(form);
             forms.add(Kind.valueOf(command.split(" ")[1].toUpperCase(Locale.ROOT)));
-            assert command.split(" ").length==7;
+            boolean secured=command.startsWith("offer loan ") || command.startsWith("offer mortgage ");
+            assert command.split(" ").length==(secured?8:7);
+            if(secured) assert command.endsWith(" Maturity");
         }
         assert forms.equals(EnumSet.complementOf(EnumSet.of(Kind.SOVEREIGN)));
         assert create(get(owner,0),"c2").stream().anyMatch(f->f.verb().equals("subscribe"));

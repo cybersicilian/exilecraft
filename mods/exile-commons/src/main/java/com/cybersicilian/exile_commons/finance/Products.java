@@ -89,6 +89,7 @@ public final class Products {
         fields.add(amount(debt?"Principal Each":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
         fields.add(amount(debt?"Total Interest":"Total Premium",1));
         fields.add(k==Kind.CALAMITY?select("Days",List.of("7")):amount("Days",7,120));
+        if(k==Kind.MORTGAGE || k==Kind.LOAN) fields.add(select("Repayment",List.of("Maturity","Daily")));
         return new Form(privateOffer?"Private Forward":label(k),risk(k),privateOffer?"forward":
             "offer "+k.name().toLowerCase(Locale.ROOT),fields);
     }

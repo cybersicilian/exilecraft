@@ -105,10 +105,14 @@ export function validFinance(e,{list,row,integer}){
     return typeof f.kind==="string"&&Object.hasOwn(names,f.kind)&&(f.kind==="HOARD")===(f.id===1)&&
       typeof f.news==="string"&&Object.hasOwn(news,f.news)&&integer(f.newsDay,0,e.day)&&typeof f.failed==="boolean"&&
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&list(f.terms,12,t=>{
-        if(!Array.isArray(t)||![7,8,10].includes(t.length))return false;
+        if(!Array.isArray(t)||![7,8,9,10].includes(t.length))return false;
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
         if(t.length===8&&(!["LOAN","MORTGAGE"].includes(kind)||!live||!integer(size,1,1e6)||
            !integer(price,1,1e6)||!integer(ask,1,size*price-1)))return false;
+        if(t.length===9&&(!["LOAN","MORTGAGE"].includes(kind)||typeof asset!=="string"||!(/^[cp][1-9][0-9]{0,8}$/.test(asset))||
+           !integer(size,1,1e6)||!integer(price,1,1e6)||size*price<2||!integer(ask,0,size*price-1)||
+           !integer(paid,0,e.day)||!integer(end,e.day+1,paid+120)||
+           (live?ask<Math.floor(size*price*(e.day-paid)/(end-paid)):ask!==0)))return false;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
         return kinds.includes(kind)&&(kind!=="WRIT"||asset==="beads"&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||asset==="beads"&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
@@ -122,15 +126,22 @@ function resale(ask,paid,when,due){
   const listing=ask?"Ask "+fmt(ask)+" · "+(100*(due-ask)/ask).toFixed(2)+"% to maturity if paid":"";
   return [listing,paid?"Last transfer "+fmt(paid)+" · Day "+fmt(when):""].filter(Boolean).join(" · ");
 }
-function transfer(kind,ask,paid,when,due){
-  if(kind==="LOAN"||kind==="MORTGAGE")
-    return ask?fmt(ask)+" principal paid · "+fmt(due-ask)+" due":fmt(due)+" due";
+function transfer(kind,ask,paid,when,due,fee,end,live){
+  if(kind==="LOAN"||kind==="MORTGAGE"){
+    const summary=ask?fmt(ask)+" principal paid · "+fmt(due-ask)+" due":fmt(due)+" due";
+    if(paid===undefined)return summary+" at maturity";
+    // Daily deeds carry cumulative principal and the opening date in the two extra columns.
+    if(!live)return summary+" · Daily principal from signing";
+    const next=paid+Math.ceil((ask+1)*(end-paid)/(due-fee));
+    const amount=next===end?due-ask:Math.floor((due-fee)*(next-paid)/(end-paid))-ask;
+    return summary+" · Daily · Next "+fmt(amount)+" on day "+fmt(next);
+  }
   return resale(ask,paid,when,due);
 }
 function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee)}</li>`;
+  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
 }
 // Finance is nested in the market page, whose goods table owns its own sort controls.
 function schedule(title,head,rows){
@@ -218,7 +229,7 @@ function instruments(filings,markets){
         <span role="cell"><i>Units </i>${fmt(n)}</span>
         <span role="cell"><i>${group==="Options"?"Strike":"Price"} </i>${fmt(price)}</span>
         <span role="cell"><i>${group==="Credit"?"Interest":"Fee"} </i>${fmt(fee)}${rate}</span>
-        <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${transfer(kind,ask,paid,when,n*price+fee)}</small></span></div>`);
+        <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</small></span></div>`);
     }
   }
   return `<div id="contracts" role="table" aria-label="Contract terms in garnet beads" hidden>

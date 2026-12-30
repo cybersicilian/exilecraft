@@ -136,12 +136,19 @@ def filings(town, day, goods):
                     and price(p[2]) and p[2] <= size and count(p[3], 1) for p in tape))
 
     def term(t):
-        if not isinstance(t, list) or len(t) not in (7,8,10):
+        if not isinstance(t, list) or len(t) not in (7,8,9,10):
             return False
         kind, asset, units, strike, fee, end, signed = t[:7]
         if len(t)==8 and not (kind in ('LOAN','MORTGAGE') and signed is True and price(units)
                               and price(strike) and price(t[7]) and t[7]<units*strike):
             return False
+        if len(t)==9:
+            prepaid, opened=t[7:]
+            if not (kind in ('LOAN','MORTGAGE') and isinstance(asset,str) and re.fullmatch('[cp][1-9][0-9]{0,8}',asset)
+                    and price(units) and price(strike) and units*strike>=2 and count(prepaid,units*strike-1)
+                    and count(opened,day) and count(end,opened+120) and end>day
+                    and (prepaid >= units*strike*(day-opened)//(end-opened) if signed else not prepaid)):
+                return False
         if len(t)==10:
             ask, paid, when = t[7:]
             if not (kind in ('BOND','SOVEREIGN','CONVERTIBLE') and signed is True
