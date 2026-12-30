@@ -101,6 +101,8 @@ public final class ThrownStones {
     private static void clatter(ServerLevel level, Stone s, ItemEntity stone, SoundEvent sound) {
         double depth = s.fromY() - stone.getY();
         if (depth < MIN_DROP) return;
+        com.cybersicilian.exile_core.cue.Cue.show(s.thrower(), s.thrower().blockPosition(),
+                stone.getItem(), (int) Math.round(depth));
         float pitch = (float) Math.max(0.5, 2.0 - 1.5 * (depth - MIN_DROP) / 60.0);
         float volume = (float) Math.max(1.0, depth / 12.0);
         s.thrower().connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.PLAYERS,

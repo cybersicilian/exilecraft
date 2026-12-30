@@ -156,6 +156,9 @@ public final class SettlePerksWaveTwoGameTest {
         h.setBlock(new BlockPos(7, 2, 7), Blocks.IRON_ORE);
         h.setBlock(new BlockPos(7, 2, 8), Blocks.DEEPSLATE_IRON_ORE);
         h.setBlock(new BlockPos(6, 2, 7), Blocks.COPPER_ORE);
+        var probe = h.absolutePos(new BlockPos(7, 2, 6));
+        h.assertTrue(h.absolutePos(new BlockPos(7, 2, 7)).equals(MiningVeins.findNearestOre(h.getLevel(), probe, 2, 1)),
+                "Lodestar must find the closer vein even when it lies at an odd offset");
         h.assertTrue(MiningVeins.neighbours(h.getLevel(), h.absolutePos(new BlockPos(7, 2, 7)),
                 Blocks.IRON_ORE, 1).isEmpty(), "The first break already fills a one-block limit");
         h.assertTrue(MiningVeins.countVein(h.getLevel(), h.absolutePos(new BlockPos(7, 2, 7)), Blocks.IRON_ORE) == 2,

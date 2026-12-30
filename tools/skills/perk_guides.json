@@ -2880,7 +2880,7 @@
  },
  "mining.assayer": {
   "needs": "",
-  "how": "Works by itself: ore tooltips show grade."
+  "how": "Hover over ore or raw material to pick feedstock. A symbol alone means the compound share is unknown."
  },
  "mining.blast_charges": {
   "needs": "a charge and a pickaxe",
@@ -2888,19 +2888,19 @@
  },
  "mining.cave_sense": {
   "needs": "",
-  "how": "Works by itself: caves and air pockets within 16 blocks ping."
+  "how": "Follow the sparks on the wall. A higher chime means a nearer hidden space."
  },
  "mining.clean_break": {
   "needs": "a pickaxe",
-  "how": "Works by itself: stone you mine drops as cut stone bricks instead of rubble."
+  "how": "Alt + Use · Switch between rubble and cut bricks when mining stone."
  },
  "mining.dowsing": {
   "needs": "a loose rock",
-  "how": "Pick up a loose rock: a bucket over it shows each water or lava pocket under that ground, and the nearest drips from where it lies."
+  "how": "Pick up a loose rock. A bucket shows each kind of buried fluid in this chunk. Listen for the nearest drip of each kind."
  },
  "mining.dust_mask": {
   "needs": "",
-  "how": "Works by itself: whenever you work in mining dust."
+  "how": "Breaking dusty blocks underground counts as wearing a dust mask. Smoke still calls for a respirator."
  },
  "mining.float": {
   "needs": "",
@@ -2912,19 +2912,19 @@
  },
  "mining.gossan": {
   "needs": "",
-  "how": "Works by itself: rust-stained ground over a buried vein shows as a stain on the grass."
+  "how": "Watch the grass as you walk. Each stain marks a column with ore within sixteen blocks of the surface."
  },
  "mining.lamp_hook": {
-  "needs": "a helmet lamp",
-  "how": "Wear a helmet and fit a lamp in its slot."
+  "needs": "a helmet and a light",
+  "how": "In your inventory, right-click a helmet with a torch, lantern or Davy lamp. Wear the helmet to light the way. Right-click it with shears to unclip the light."
  },
  "mining.lodestar": {
   "needs": "a compass",
-  "how": "Crouch and use the compass in the air. Follow the sparks toward an ore sample in the surrounding rock."
+  "how": "Crouch and use the compass in the air. Follow the bearing for thirty seconds. The arrow shows the change in height."
  },
  "mining.pebble_drop": {
-  "needs": "a stone",
-  "how": "Throw a stone down a shaft to hear how far down the floor is."
+  "needs": "a pebble",
+  "how": "Look steeply down a shaft and drop a pebble. A number at your feet gives the distance it fell. Listen for a splash, hiss or clatter."
  },
  "mining.shoring": {
   "needs": "a log",
@@ -2932,7 +2932,7 @@
  },
  "mining.stone_stairs": {
   "needs": "a pickaxe",
-  "how": "Crouch and mine the stone ahead at your feet: it cuts a step down with headroom."
+  "how": "Break the block at foot height directly beside you. The same swing clears headroom and the stone below if there is solid footing."
  },
  "mining.stoneheart": {
   "needs": "",
@@ -2947,8 +2947,8 @@
   "how": "Crouch and hit stone with an empty hand: a ring means ore behind it, a hollow knock a cave."
  },
  "mining.tunneler": {
-  "needs": "a tool that can mine the stone",
-  "how": "Break soft stone at foot or head height and the block above or below goes too."
+  "needs": "a mining tool",
+  "how": "Alt + Use · Switch between single cuts and a two-block passage through soft stone."
  },
  "mining.vein_chaser": {
   "needs": "a pickaxe",

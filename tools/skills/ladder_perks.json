@@ -3,16 +3,16 @@
   "mining": {
     "prospector": [
       {"id": "float", "name": "Float", "text": "pick up a loose stone on the surface and you know which ores lie under that ground"},
-      {"id": "gossan", "name": "Gossan", "text": "rust-stained ground over a buried vein shows to you as a stain on the grass"},
+      {"id": "gossan", "name": "Gossan", "text": "rust-coloured flecks on grass mark shallow ore below"},
       "tap_test", "assayer", "dowsing", "vein_map", "lodestar"
     ],
     "delver": [
       {"id": "way_back", "name": "Way Back", "text": "underground, your footsteps leave faint marks only you see for ten minutes, so you can follow them back out"},
-      {"id": "pebble_drop", "name": "Pebble Drop", "text": "throw a stone down a shaft and its clatter tells you how far down the floor is"},
+      {"id": "pebble_drop", "name": "Pebble Drop", "text": "drop a pebble down a shaft to measure the fall to rock or liquid"},
       "lamp_hook", "cave_sense", "gas_nose", "dust_mask", "stoneheart"
     ],
     "hewer": [
-      {"id": "stone_stairs", "name": "Stone Stairs", "text": "sneak as you dig downward and you cut a stair as you go"},
+      {"id": "stone_stairs", "name": "Stone Stairs", "text": "crouch and mine the next stone face to cut one step down over a solid landing"},
       {"id": "shoring", "name": "Shoring", "text": "a log you set under a cut ceiling stops the loose stone above it from falling"},
       "tunneler", "clean_break", "vein_chaser", "blast_charges", "survey_stakes"
     ]

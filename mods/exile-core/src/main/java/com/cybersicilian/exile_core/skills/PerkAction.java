@@ -76,6 +76,7 @@ final class PerkAction {
     static void register() {
         FieldMedicine.init();
         FieldMovement.init();
+        MiningPerks.registerCuts();
         FieldAnimals.init();
         FieldLab.init();
         FieldCraft.init();

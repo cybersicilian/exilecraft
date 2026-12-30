@@ -116,7 +116,8 @@ public final class NavigationPerks {
     private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
                 || !compass(e.getItemStack()) || p.level().getBlockState(e.getPos()).is(Blocks.LODESTONE)
-                || !NicheActs.real(p) || !ExileSkills.has(p, WAYMARK)) return;
+                || !NicheActs.real(p) || !ExileSkills.has(p, WAYMARK)
+                || e.getItemStack().is(Items.COMPASS) && MiningVeins.surveying(p, e.getPos())) return;
         CompoundTag d = p.getPersistentData();
         String world = p.level().dimension().location().toString();
         boolean same = d.contains(MARK) && d.getLong(MARK) == e.getPos().asLong() && world.equals(d.getString(MARK_IN));

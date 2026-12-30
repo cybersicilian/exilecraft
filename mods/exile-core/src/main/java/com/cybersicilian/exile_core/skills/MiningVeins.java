@@ -81,6 +81,7 @@ public final class MiningVeins {
                 || !p.getMainHandItem().is(net.minecraft.world.item.Items.COMPASS)
                 || !ExileSkills.has(p, LODESTAR)) return;
         ServerLevel level = p.serverLevel();
+        if (!NicheActs.rationed(p, "oreBearing", 10)) return;
         BlockPos found = findNearestOre(level, p.blockPosition(), 20, 8);
         if (found == null) {
             Cue.no(p, p.blockPosition(), com.cybersicilian.exile_core.cue.Why.EMPTY);
@@ -88,10 +89,14 @@ public final class MiningVeins {
         }
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        Cue.mark(p, found);
+        NavigationPerks.lead(p, found, 600);
+        int height = found.getY() - p.getBlockY();
+        ItemStack sample = new ItemStack(SeamlessOres.base(level.getBlockState(found).getBlock()).asItem());
+        if (!sample.isEmpty()) p.displayClientMessage(sample.getHoverName().copy()
+                .append(height == 0 ? "  →" : (height > 0 ? "  ↑ " : "  ↓ ") + Math.abs(height)), true);
         net.minecraft.world.phys.Vec3 dir = found.getCenter().subtract(p.getEyePosition()).normalize();
         for (int i = 1; i <= 5; i++) {
-            level.sendParticles(ParticleTypes.END_ROD, p.getX() + dir.x * i, p.getEyeY() + dir.y * i,
+            level.sendParticles(p, ParticleTypes.END_ROD, true, p.getX() + dir.x * i, p.getEyeY() + dir.y * i,
                     p.getZ() + dir.z * i, 1, 0.05, 0.05, 0.05, 0);
         }
         level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.35F);
@@ -101,14 +106,17 @@ public final class MiningVeins {
 
     static BlockPos findNearestOre(ServerLevel level, BlockPos origin, int radius, int dyRange) {
         BlockPos best = null;
-        double bestDist = Double.MAX_VALUE;
-        for (int dx = -radius; dx <= radius; dx += 2) {
-            for (int dz = -radius; dz <= radius; dz += 2) {
-                for (int dy = -dyRange; dy <= dyRange; dy += 2) {
-                    BlockPos probe = origin.offset(dx, dy, dz);
-                    if (!level.isLoaded(probe) || !isOre(level.getBlockState(probe))) continue;
-                    double d = probe.distSqr(origin);
-                    if (d < bestDist) {
+        int bestDist = Integer.MAX_VALUE;
+        BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                int horizontal = dx * dx + dz * dz;
+                if (horizontal >= bestDist || !level.hasChunkAt(probe.setWithOffset(origin, dx, 0, dz))) continue;
+                for (int dy = -dyRange; dy <= dyRange; dy++) {
+                    int d = horizontal + dy * dy;
+                    if (d >= bestDist) continue;
+                    probe.setY(origin.getY() + dy);
+                    if (isOre(level.getBlockState(probe))) {
                         bestDist = d;
                         best = probe.immutable();
                     }
@@ -119,6 +127,10 @@ public final class MiningVeins {
     }
 
     /** Survey Stakes (stick on two corners) and Vein Map (map/compass on exposed ore to log vein size). */
+    static boolean surveying(ServerPlayer p, BlockPos pos) {
+        return isOre(p.serverLevel().getBlockState(pos)) && ExileSkills.has(p, VEIN_MAP);
+    }
+
     private static void onStake(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -129,7 +141,7 @@ public final class MiningVeins {
         // Vein Map: sneak-use a map or compass onto an exposed ore to survey and log its vein size
         if ((held.is(net.minecraft.world.item.Items.MAP) || held.is(net.minecraft.world.item.Items.FILLED_MAP)
                 || held.is(net.minecraft.world.item.Items.COMPASS))
-                && isOre(level.getBlockState(pos)) && ExileSkills.has(p, VEIN_MAP)) {
+                && surveying(p, pos)) {
             e.setCanceled(true);
             e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
             int size = countVein(level, pos, level.getBlockState(pos).getBlock());
@@ -212,7 +224,7 @@ public final class MiningVeins {
     }
 
     private static void onBreak(BlockEvent.BreakEvent e) {
-        if (working || e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (working || MiningPerks.cuttingSingle() || e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack tool = p.getMainHandItem();
         BlockState state = e.getState();
         if (!p.hasCorrectToolForDrops(state)) return;
@@ -226,7 +238,14 @@ public final class MiningVeins {
         } else if (pick && p.isCrouching() && isOre(state) && ExileSkills.has(p, VEIN_CHASER)) {
             int limit = Math.min(MAX_VEIN, UltimineRange.blocks(ExileSkills.level(p, Skill.MINING)));
             breakAll(p, neighbours(p.serverLevel(), e.getPos(), state.getBlock(), limit));
-        } else if (state.is(SettlePerks.SOFT_STONE) && ExileSkills.has(p, SettlePerks.TUNNELER)) {
+        } else {
+            var cuts = pick ? MiningPerks.additionalCuts(p, e.getPos(), state) : List.<BlockPos>of();
+            if (!cuts.isEmpty()) {
+                breakAll(p, cuts);
+                return;
+            }
+            if (!state.is(SettlePerks.SOFT_STONE) || !ExileSkills.has(p, SettlePerks.TUNNELER)
+                    || PerkAction.state(p).getBoolean(SettlePerks.TUNNELER + ".paused")) return;
             BlockPos pos = e.getPos();
             int feet = p.getBlockY();
             BlockPos other = pos.getY() == feet ? pos.above() : pos.getY() == feet + 1 ? pos.below() : null;

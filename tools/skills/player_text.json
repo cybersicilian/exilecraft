@@ -229,7 +229,7 @@
     "enchanting.ring_test": "count compatible enchantments for an item",
     "mining.survey_stakes": "mark a box and clear up to 16 blocks per swing",
     "mining.vein_chaser": "follow the same vein across different kinds of rock",
-    "mining.lodestar": "a compass points toward nearby ore",
+    "mining.lodestar": "take a compass bearing to the nearest ore and see how far up or down to dig",
     "mining.vein_map": "count nearby pieces of the same ore across host rocks",
     "forgery.trade_writ": "a forged toll writ passes a toll post in place of beads",
     "cybernetics.interface": "work a terminal or computer by touch, without a keyboard",
