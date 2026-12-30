@@ -12,6 +12,7 @@ record Placements(Exchange b,MarketDay market,Conditions conditions,Firm desk,Re
     boolean fill(DeskStaff.Role role,List<Resident> hands) {
         if(role==DeskStaff.Role.BANKER) return finance();
         if(desk.association!=null || b.intelligence.exposed(b,desk.key())) return false;
+        if(role==DeskStaff.Role.EDITOR) return stake>=1 && b.dispatches.publish(b,desk,wage,conditions.roads());
         if(role==DeskStaff.Role.BROKER) return cross();
         if(b.perils.unrest(b.day)) return false;
         return role==DeskStaff.Role.UNDERWRITER?subscribe(hands):analyse();

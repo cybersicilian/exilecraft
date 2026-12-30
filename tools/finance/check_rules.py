@@ -15,7 +15,31 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = "com.cybersicilian.exile_commons.finance"
 RULES = ROOT / "mods/exile-commons/src/main/java" / PACKAGE.replace(".", "/")
-EXPORTS = {"CheckChain": ("PAIRS ", 1), "CheckBallot": ("BALLOT ", 1), "CheckFrontier": ("OUTFIT ", 1), "CheckProduction": ("YIELD ", 1), "CheckHunt": ("HUNT ", 1), "CheckStaff": ("STAFF ", 1), "CheckGround": ("GROUND ", 1), "CheckLabour": ("LABOUR ", 1), "CheckWeek": ("WEEK ", 1), "CheckMarine": ("MARINE ", 1), "CheckTrustees": ("PROBATE ", 1), "CheckHistory": ("HISTORY ", 1), "CheckCrown": ("CROWN ", 1), "CheckHearing": ("COURT ", 1), "CheckContagion": ("BRIDGE ", 1), "CheckControl": ("GROUP ", 1), "CheckHire": ("HIRE ", 1), "CheckSqueeze": ("SQUEEZE ", 1), "CheckCascade": ("CASCADE ", 1), "CheckAssociations": ("CIRCLE ", 3), "CheckCredit": ("CREDIT ", 1), "CheckSalvage": ("ASSAY ", 1)}
+EXPORTS = {
+    "CheckAssociations": ("CIRCLE ", 3),
+    "CheckBallot": ("BALLOT ", 1),
+    "CheckCascade": ("CASCADE ", 1),
+    "CheckChain": ("PAIRS ", 1),
+    "CheckContagion": ("BRIDGE ", 1),
+    "CheckControl": ("GROUP ", 1),
+    "CheckCredit": ("CREDIT ", 1),
+    "CheckCrown": ("CROWN ", 1),
+    "CheckFrontier": ("OUTFIT ", 1),
+    "CheckGround": ("GROUND ", 1),
+    "CheckHearing": ("COURT ", 1),
+    "CheckHire": ("HIRE ", 1),
+    "CheckHistory": ("HISTORY ", 1),
+    "CheckHunt": ("HUNT ", 1),
+    "CheckLabour": ("LABOUR ", 1),
+    "CheckMarine": ("MARINE ", 1),
+    "CheckPress": ("PRESS ", 1),
+    "CheckProduction": ("YIELD ", 1),
+    "CheckSalvage": ("ASSAY ", 1),
+    "CheckSqueeze": ("SQUEEZE ", 1),
+    "CheckStaff": ("STAFF ", 1),
+    "CheckTrustees": ("PROBATE ", 1),
+    "CheckWeek": ("WEEK ", 1),
+}
 
 
 def parse_gson():

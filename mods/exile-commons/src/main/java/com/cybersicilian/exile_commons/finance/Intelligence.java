@@ -8,8 +8,8 @@ import static com.cybersicilian.exile_commons.finance.Contracts.*;
 /** The guild matches numbered seals against later share executions. The public
  * register may record an audit, never the stolen price, origin or customer. */
 final class Intelligence {
-    static final String TERMS="Pay a broker 2 and lodge 6 until the public courier arrives. New venture share trades before then forfeit the 6, including orders through managed accounts. Read the report in Portfolio → News after signing.";
-    private record Seal(String reader,long observed,long published,long ore,boolean loss,boolean dealt) {}
+    static final String TERMS="Pay a broker 2 and lodge 6 until publication by courier or newspaper. New venture share trades before then forfeit the 6, including orders through managed accounts. Read the report in Portfolio → News after signing.";
+    private record Seal(String reader,String origin,long observed,long published,long ore,boolean loss,boolean dealt) {}
     private Map<Integer,Seal> seals=new TreeMap<>();
     private Map<Integer,List<Integer>> watch=new TreeMap<>();
     private int cases;
@@ -30,7 +30,7 @@ final class Intelligence {
         }
     }
     void inherit(String dead,String heir) {
-        seals.replaceAll((id,s)->s.reader.equals(dead)?new Seal(heir,s.observed,s.published,s.ore,s.loss,s.dealt):s);
+        seals.replaceAll((id,s)->s.reader.equals(dead)?new Seal(heir,s.origin,s.observed,s.published,s.ore,s.loss,s.dealt):s);
     }
     private Seal held(String who) {
         for(var s:seals.values()) if(s.reader.equals(who)) return s;
@@ -56,9 +56,9 @@ final class Intelligence {
         expense(b,who,2);
         b.pay(who,lock(id),6);
         var privateCopy=copy.secret();
-        var s=new Seal(who,privateCopy.observed(),copy.publicDay(),privateCopy.ore(),privateCopy.loss(),false);
+        var s=new Seal(who,privateCopy.origin(),privateCopy.observed(),copy.publicDay(),privateCopy.ore(),privateCopy.loss(),false);
         seals.put(id,s);
-        b.entry(who,"Six under seal until day "+s.published+". Read Portfolio → News.");
+        b.entry(who,"Six under seal to day "+s.published+" or earlier publication. Read Portfolio → News.");
         b.entry(broker.key(),"Two beads for a misplaced envelope. Our filing system regrets its good fortune.");
         return s;
     }
@@ -90,7 +90,7 @@ final class Intelligence {
         if(evidence==null) return;
         for(int id:evidence) {
             var s=seals.get(id);
-            seals.put(id,new Seal(s.reader,s.observed,s.published,s.ore,s.loss,true));
+            seals.put(id,new Seal(s.reader,s.origin,s.observed,s.published,s.ore,s.loss,true));
         }
     }
     boolean exposed(Exchange b,String reader) {
@@ -100,7 +100,9 @@ final class Intelligence {
         for(var it=seals.entrySet().iterator();it.hasNext();) {
             var e=it.next();
             var s=e.getValue();
-            if(s.published>b.day) continue;
+            // The same observation can become public first by another road.
+            // Old seals without provenance retain their recorded courier day.
+            if(s.published>b.day && (s.origin==null || b.dispatches.paper.publicDay(s.origin,s.observed,b.day)>b.day)) continue;
             b.pay(lock(e.getKey()),s.dealt?TOWN:s.reader,6);
             if(s.dealt) {
                 expense(b,s.reader,6);
@@ -108,7 +110,7 @@ final class Intelligence {
                 b.firms.get(1).report(News.AUDIT,b.day);
             }
             b.entry(s.reader,s.dealt?"Trading under seal · six forfeited to the town. The witness was the envelope.":
-                "Courier arrived · seal released · six returned.");
+                "Report published · seal released · six returned.");
             watch.values().removeIf(ids->{ ids.remove(e.getKey()); return ids.isEmpty(); });
             it.remove();
         }

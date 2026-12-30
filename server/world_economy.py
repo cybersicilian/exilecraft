@@ -315,11 +315,13 @@ def filings(town, day, goods):
             'BANKER':('BANK','HOARD','COOP'),
             'BROKER':('BANK','HOARD','BROKER','EXCHANGE'),
             'UNDERWRITER':('BANK','HOARD','BROKER','FUND'),
+            'EDITOR':('BANK','HOARD','BROKER','EXCHANGE'),
             'ANALYST':('BANK','HOARD','BROKER','FUND')
         }
         return (isinstance(s,dict) and set(s)=={'role','day'} and count(s['day'],day)
                 and isinstance(s['role'],str) and f['kind'] in desks.get(s['role'],())
-                and ('charter' not in f or s['role']=='BANKER') and f['wages']>0)
+                and ('charter' not in f or s['role']=='BANKER') and f['wages']>0
+                and (s['role']!='EDITOR' or f['fees']>0))
 
     def ground(f):
         if 'ground' not in f:

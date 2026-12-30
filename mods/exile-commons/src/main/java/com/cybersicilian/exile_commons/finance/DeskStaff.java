@@ -17,7 +17,9 @@ public final class DeskStaff {
         BROKER("Broker","Buy one share and resell it to a higher bid at another desk. Both orders must cover wages and commission.",
             "Two desks disagreed. A third party has invoiced them for the difference."),
         ANALYST("Analyst","Buy one existing share below a conservative estimate from recent work and reported earnings. The stake can lose its entire value.",
-            "One share acquired after scrutiny. Scrutiny confers no immunity to dragons.");
+            "One share acquired after scrutiny. Scrutiny confers no immunity to dragons."),
+        EDITOR("Editor","Print a verified ore dispatch for the next road. One bead for the licence plus wages. Two roads required. No sales or returns promised.",
+            "The Daily Assay went to press. The price of ink has been withheld for fear of a run.");
         final String title,terms,notice;
         Role(String title,String terms,String notice) { this.title=title; this.terms=terms; this.notice=notice; }
         String review(long cost,long through) {
@@ -36,6 +38,7 @@ public final class DeskStaff {
                 case BANKER -> "Read the due date under My Deeds. Our ghosts count funerals as banking days.";
                 case UNDERWRITER -> "I paid for a shift today. The prospectus promised me the first copy of the bad news.";
                 case BROKER -> "Read both desks’ fees before you cross the square. The difference was my lunch.";
+                case EDITOR -> "I print the assays. Vellum asked for tomorrow’s. I asked for tomorrow’s wages.";
                 case ANALYST -> "A price is what someone paid. Turn to Returns before you call it a bargain.";
             };
             return new Greeting(f.id,role.title,line);
@@ -54,10 +57,10 @@ public final class DeskStaff {
     static List<Role> roles(Firm f) {
         if(f.association!=null) return List.of(Role.BANKER);
         return switch(f.kind) {
-            case HOARD,BANK -> List.of(Role.BANKER,Role.UNDERWRITER,Role.BROKER,Role.ANALYST);
+            case HOARD,BANK -> List.of(Role.BANKER,Role.UNDERWRITER,Role.BROKER,Role.ANALYST,Role.EDITOR);
             case COOP -> List.of(Role.BANKER);
-            case BROKER -> List.of(Role.BROKER,Role.UNDERWRITER,Role.ANALYST);
-            case EXCHANGE -> List.of(Role.BROKER);
+            case BROKER -> List.of(Role.BROKER,Role.UNDERWRITER,Role.ANALYST,Role.EDITOR);
+            case EXCHANGE -> List.of(Role.BROKER,Role.EDITOR);
             case FUND -> List.of(Role.ANALYST,Role.UNDERWRITER);
             default -> List.of();
         };
@@ -70,7 +73,7 @@ public final class DeskStaff {
             return;
         }
         require(f.staff==null && roles(f).contains(role),"Choose a free desk qualified for this assignment");
-        require(limit>=2 && limit<=1_000_000,"Allow a wage and at least one bead for the order");
+        require(limit>=2 && limit<=1_000_000,"Allow a wage and at least one bead for the assignment");
         f.staff=new Instruction(role,limit,addExact(b.day,7),CorporateControl.officer(b,f));
         b.entry(f.key(),pending(f).terms());
     }

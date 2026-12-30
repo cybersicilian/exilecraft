@@ -463,9 +463,11 @@ final class CountingHouse {
                     var other=data.town(origin).orElse(null);
                     if(other==null || !open(other.settlement,s)) continue;
                     roads++;
-                    boolean shipment=TownLinks.lastHaul().stream().anyMatch(load->load.from().equals(origin) &&
+                    // A retry without its own receipt cannot borrow a fast
+                    // passage from the previous day's cached cargo.
+                    boolean shipment=arrivals.getOrDefault(s.id,List.of()).stream().anyMatch(load->load.from().equals(origin) &&
                         load.to().equals(s.id) && load.received()>0);
-                    b.dispatches.carry(origin.toString(),prior.get(origin),day,link.length,
+                    b.dispatches.carry(s.id.toString(),origin.toString(),prior.get(origin),day,link.length,
                             Math.max(1,(int)link.built.cargoPerDay*4),shipment);
                 }
                 boolean thunder=day==server.overworld().getDayTime()/24_000L && server.overworld().isThundering();

@@ -1,6 +1,6 @@
 """Feed the actual Java probe's final JSON line through the public exporter and local HTTPS Worker."""
 import json
-import os
+from browser_walk import browser_walk
 from pathlib import Path
 import secrets
 import sys
@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None, press=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -23,7 +23,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
     raw = dict(day=2, towns=[town, dict(town, x=32, id='hidden')])
     e = report['economy'] = project(raw, report, {})
     assert len(e['finance']) == len(filings) and 'private' not in json.dumps(e)
-    with worker(path, 'launcher', secrets.token_urlsafe(48), world=world) as (publisher, player):
+    with worker(path, 'launcher', secrets.token_urlsafe(48), world=world) as (publisher, player), browser_walk(inspect) as show:
         if inspect:
             import hashlib
             logo=(root/'pack/config/fancymenu/assets/exilecraft_logo.png').read_bytes()
@@ -31,6 +31,8 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
                            headers={"X-Content-SHA256": hashlib.sha256(logo).hexdigest()})
         site = player.endpoint.removesuffix('/v1/')
         session = requests.Session()
+        # Do not carry an idle local TLS connection across long browser walks.
+        session.headers["Connection"] = "close"
         session.verify = str(path/'cert.pem')
 
         def put(items):
@@ -105,8 +107,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put([civic[0] | dict(project=notice | bad)])==400
         print('PASS public works, delivery losses, inconsistent maturity and private-field rejection', flush=True)
         if inspect:
-            import subprocess
-            subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, WORKS='1'))
+            show(site,"WORKS")
         extra = project(dict(day=2, towns=[dict(town, filings=contracts)]), report, {})['finance']
         assert len(extra)==len(rows) and put(extra)==204
         html = session.get(site+'/economy?view=finance&book=Options').text
@@ -134,10 +135,9 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         assert put([extra[-1] | dict(basket=[[1,2,0,"private"]])])==400
         print('PASS option chain, bond terms, commodity, index constituents and privacy', flush=True)
         if inspect:
-            import subprocess
-            subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN='1'))
+            show(site,"CHAIN")
             assert put(rows)==204
-            subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN=''))
+            show(site,"DEFAULT")
         if circles:
             report["day"]=11
             names={"FAMILY":"Family Bank","GUILD":"Craft Mutual","ORDER":"Order of the Last Garnet"}
@@ -156,7 +156,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert not names
             print("PASS three joint bank charters with funded loans, public mandates and no member identity",flush=True)
             if inspect:
-                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,CIRCLE='1'))
+                show(site,"CIRCLE")
         if assay:
             report["day"]=2
             visible=dict(town,filings=assay)
@@ -172,7 +172,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(e["finance"])==204
             print("PASS funded ore writ, one visible recovery, forged payment and identity rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,ASSAY="1"))
+                show(site,"ASSAY")
         if cascade:
             report["day"]=3
             visible=dict(town,filings=cascade)
@@ -186,7 +186,22 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(e["finance"])==204
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+                show(site,"CASCADE")
+        if press:
+            report["day"]=11
+            register=dict(town,filings=press)
+            e=project(dict(day=11,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            bank=entries[1]
+            assert len(entries)==2 and bank["shift"]==dict(day=11,role="EDITOR") and bank["fees"]==bank["wages"]==1
+            assert not any(k in json.dumps(e) for k in ("n-chief","hidden","secret-diggings","private-harbour","printed","origin"))
+            for bad in (dict(fees=0),dict(wages=0),dict(shift=bank["shift"]|dict(origin="secret-diggings")),
+                        dict(shift=bank["shift"]|dict(ore=48))):
+                assert put([bank|bad])==400
+            assert put(entries)==204
+            print("PASS paid press licence, editor wages and rejection of private origin or quote",flush=True)
+            if inspect:
+                show(site,"PRESS")
         if staff:
             report["day"]=11
             register=dict(town,filings=staff)
@@ -205,7 +220,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS desk payroll from real underwriting, stale identity, invented role, unpaid and future shift rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,STAFF="1"))
+                show(site,"STAFF")
         if ground:
             report["day"]=2
             register=dict(town,filings=ground)
@@ -228,7 +243,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS surveyed ground lease, real proceeds and secured debt, no duplicate lien, identity, coordinates or excess rent",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,GROUND="1"))
+                show(site,"GROUND")
         if labour:
             report["day"]=11
             register=dict(town,filings=labour)
@@ -244,7 +259,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS lender-funded contested shift, one idle employer, no invented claim or worker identity",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,LABOUR="1"))
+                show(site,"LABOUR")
         if week:
             report["day"]=8
             register=dict(town,filings=week)
@@ -274,7 +289,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS matched endpoints, preferred payout, real zero, private holdings and excess income rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,WEEK="1"))
+                show(site,"WEEK")
             report["atlas"]["tiles"].pop()
         if marine:
             report["day"]=5
@@ -292,7 +307,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS marine terms, cash loss and indemnity, hidden origin, overclaim and false freight cover rejected",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,MARINE="1"))
+                show(site,"MARINE")
         if probate:
             report["day"]=1
             register=dict(town,filings=probate)
@@ -310,7 +325,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS only earned bank fees, private heirs, invalid probate and double counting rejected",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,PROBATE="1"))
+                show(site,"PROBATE")
         if timeseries:
             report["day"]=65
             register=dict(town,filings=timeseries)
@@ -331,7 +346,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS stale market, signed premiums, volume, hidden market and malformed history rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,HISTORY="1"))
+                show(site,"HISTORY")
         if crown:
             report["day"]=3
             register=dict(town,filings=crown)
@@ -348,7 +363,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS treasury charter, bank service, no government identity, hidden realm and wrong charter rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CROWN="1"))
+                show(site,"CROWN")
         if pairs:
             report["day"]=8
             market=dict(town,filings=pairs)
@@ -362,7 +377,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS paired option series, charter references, separate signed quotes, absent and concealed underlyings",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,PAIRS="1"))
+                show(site,"PAIRS")
         if ballot:
             report["day"]=1
             market=dict(town,filings=ballot)
@@ -379,7 +394,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS minority coalition, aggregate turnout and policy only, invalid votes and hidden shareholders rejected",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,BALLOT="1"))
+                show(site,"BALLOT")
         if outfit:
             report["day"]=2
             local=dict(town,filings=outfit)
@@ -400,7 +415,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS bank loan, funded supply and actual ore split without a survey, wrong dates and invented returns rejected",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,OUTFIT="1"))
+                show(site,"OUTFIT")
         if output:
             report["day"]=3
             record=dict(town,filings=output)
@@ -419,7 +434,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS actual return, dated evidence, private roster, missing market and mixed scales rejected",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,YIELD="1"))
+                show(site,"YIELD")
         if hunt:
             report["day"]=2
             register=dict(town,filings=hunt)
@@ -446,7 +461,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS Great Hunt, matched wages, real policy loss and funded town commission without disclosing hunters or quarry",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,HUNT="1"))
+                show(site,"HUNT")
         if court:
             report["day"]=2
             register=dict(town,filings=court)
@@ -465,7 +480,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS public court ruling with private evidence, rejected relabelled and forged prior charges",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,COURT="1"))
+                show(site,"COURT")
         if bridge:
             report["day"]=7
             register=dict(town,filings=bridge)
@@ -485,7 +500,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS cross-town collection, anonymous bank shortfall and malformed advance rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,BRIDGE="1"))
+                show(site,"BRIDGE")
         if group:
             report["day"]=3
             register=dict(town,filings=group)
@@ -503,7 +518,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert put(entries)==204
             print("PASS control filing, hidden town, identity, missing and closed board rejection",flush=True)
             if inspect:
-                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,GROUP="1"))
+                show(site,"GROUP")
         if hire:
             report["day"]=2
             register=dict(town,filings=hire)
@@ -518,7 +533,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert "Evening workshop hired" in session.get(site+'/economy?view=finance').text
             print("PASS hired shift from two workers, actual costs, hidden town and forged labour rejection",flush=True)
             if inspect:
-                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,HIRE='1'))
+                show(site,"HIRE")
         if squeeze:
             report["day"]=5
             register=dict(town,filings=squeeze)
@@ -536,7 +551,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert html.count("Day 5 · Short")==2 and html.count("Day 4 · Short")==2
             print("PASS two competing shorts, one default, one return, anonymous and visible sides only",flush=True)
             if inspect:
-                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,SQUEEZE='1'))
+                show(site,"SQUEEZE")
         if credit:
             report['day']=17
             visible=dict(town,filings=credit)
@@ -557,7 +572,23 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             assert "Borrower" in html and "Lender" in html and html.count("Day 17 · Mortgage")==2
             print("PASS real resident mortgage close, one public market, both sides and no identities",flush=True)
             if inspect:
-                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,CREDIT='1'))
+                show(site,"CREDIT")
+
+
+def scenarios(lines):
+    """Derive optional Worker scenarios from the rule probe registry."""
+    from check_rules import EXPORTS
+    result = {}
+    for tag, expected in EXPORTS.values():
+        filings = [json.loads(line[len(tag):]) for line in lines if line.startswith(tag)]
+        if not filings:
+            continue
+        if len(filings) != expected:
+            raise ValueError(f"{tag.strip()} expected {expected} filings")
+        key = tag.strip().lower()
+        parameter = {"circle": "circles", "history": "timeseries", "yield": "output"}.get(key, key)
+        result[parameter] = filings if expected > 1 else filings[0]
+    return result
 
 
 if __name__ == '__main__':
@@ -565,25 +596,4 @@ if __name__ == '__main__':
         lines = Path(sys.argv[1]).read_text().splitlines()
         check(Path(folder), json.loads(lines[-1]), json.loads(lines[-2].removeprefix('CONTRACTS ')), json.loads(lines[-3].removeprefix('WORKS ')),
               sys.argv[2] if len(sys.argv)>2 else None,
-              next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None),
-              [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")],
-              next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None),
-              next((json.loads(line[5:]) for line in lines if line.startswith("HIRE ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("GROUP ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("BRIDGE ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("COURT ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("CROWN ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("HISTORY ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("PROBATE ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("MARINE ")), None),
-              next((json.loads(line[5:]) for line in lines if line.startswith("WEEK ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("LABOUR ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("GROUND ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None),
-              next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("YIELD ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("OUTFIT ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("BALLOT ")), None),
-              next((json.loads(line[6:]) for line in lines if line.startswith("PAIRS ")), None))
+              **scenarios(lines[:-3]))

@@ -2,9 +2,8 @@
 const {chromium}=await import(process.env.FINANCE_PLAYWRIGHT||"playwright");
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
-const browser=await chromium.launch({channel:'chrome',headless:true});
-try {
-  const site=process.argv[2];
+import {createInterface} from 'node:readline';
+async function walk(browser,site,flags){
   const out=process.env.FINANCE_SHOTS;
   if(out)mkdirSync(out,{recursive:true});
   for(const width of [1320,390,320]) {
@@ -12,25 +11,29 @@ try {
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
     p.setDefaultTimeout(60000);
+    p.setDefaultNavigationTimeout(180000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
-    if(process.env.STAFF){
+    if(flags.STAFF||flags.PRESS){
+      const press=flags.PRESS;
+      const role=press?"Editor":"Underwriter";
       await p.locator("[name=book]").selectOption("News");
-      await p.locator("[name=q]").fill("Underwriter");
+      await p.locator("[name=q]").fill(role);
       const filed=p.locator("#filings details:visible");
       assert.equal(await filed.count(),1);
       assert.equal(await filed.getAttribute("data-day"),"11");
       if(!await filed.evaluate(d=>d.open))await filed.locator("summary").click();
       const terms=await filed.locator(".deskWork").innerText();
-      assert(terms.includes("Underwriter")&&terms.includes("Day 11")&&terms.includes("new shares"));
+      assert(terms.includes(role)&&terms.includes("Day 11")&&terms.includes(press?"one bead plus wages":"new shares"));
+      if(press)assert(!(await p.locator("body").innerText()).includes("secret-diggings"));
       assert(!(await p.locator("body").innerText()).includes("n-staff"));
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-      if(out)await p.screenshot({path:out+"/underwriter-"+width+".png",fullPage:true});
+      if(out)await p.screenshot({path:out+(press?"/editor-":"/underwriter-")+width+".png",fullPage:true});
       assert.deepEqual(errors,[]);
       await p.close();
       continue;
     }
-    if(process.env.GROUND){
+    if(flags.GROUND){
       await p.locator('[name=q]').fill("Market Ground");
       const office=p.locator("#filings details[data-sector=HOARD]:visible");
       await office.locator("summary").click();
@@ -48,7 +51,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.LABOUR){
+    if(flags.LABOUR){
       await p.locator("[name=book]").selectOption("Claims");
       const row=p.locator("#claimsList [data-claim]:visible");
       assert.equal(await row.count(),1);
@@ -61,7 +64,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.WEEK){
+    if(flags.WEEK){
       const book=p.locator('[name=book]');
       await book.selectOption('Compare');
       const rows=p.locator('#comparison [data-balance]:visible');
@@ -98,7 +101,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.MARINE){
+    if(flags.MARINE){
       const book=p.locator('[name=book]');
       await book.selectOption('Other');
       assert((await p.locator("#contracts").innerText()).includes("Marine · cash invoices only"));
@@ -113,7 +116,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.PROBATE){
+    if(flags.PROBATE){
       await p.locator('[name=book]').selectOption('Banks');
       const bank=p.locator('#filings details[data-sector="BANK"]');
       if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();
@@ -126,7 +129,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.HISTORY){
+    if(flags.HISTORY){
       const issuer=p.locator('#filings details[data-sector="INDEX"]');
       if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
       const table=name=>issuer.getByRole('table',{name,exact:true});
@@ -143,7 +146,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.CROWN){
+    if(flags.CROWN){
       await p.locator('[name=book]').selectOption('Banks');
       const bank=p.locator('#filings details[data-sector="BANK"]');
       if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();
@@ -158,7 +161,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.PAIRS){
+    if(flags.PAIRS){
       const book=p.locator("[name=book]"),expiry=p.locator("[name=expiry]"),status=p.locator("[name=deal]");
       await book.selectOption("Options");
       const row=p.locator("#chains [data-expiry]:visible"),leg=p.locator("#chains [data-leg]:visible");
@@ -212,7 +215,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.BALLOT){
+    if(flags.BALLOT){
       const q=p.locator("[name=q]");
       await q.fill("Receipted Rat");
       const issuer=p.locator("#filings details:visible");
@@ -232,7 +235,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.OUTFIT){
+    if(flags.OUTFIT){
       await p.locator("[name=book]").selectOption("Works");
       const row=p.locator("#worksList [data-project]:visible");
       assert.equal(await row.count(),1);
@@ -252,7 +255,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.YIELD){
+    if(flags.YIELD){
       await p.locator("[name=book]").selectOption("Claims");
       const row=p.locator("#claimsList [data-claim]:visible");
       assert.equal(await row.count(),1);
@@ -273,7 +276,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.HUNT){
+    if(flags.HUNT){
       const book=p.locator("[name=book]");
       await book.selectOption("Expeditions");
       const shown=p.locator("#filings details:visible");
@@ -314,7 +317,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.COURT){
+    if(flags.COURT){
       const issuer=p.locator('#filings details[data-sector="VENTURE"]');
       if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
       assert.match(await issuer.innerText(),/restitution 4.*fee 2\s+− court fee 1 = 11 net/);
@@ -325,7 +328,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.BRIDGE){
+    if(flags.BRIDGE){
       const bank=p.locator('#filings details[data-sector="BANK"]');
       if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();
       assert.match(await bank.innerText(),/In Recovery/);
@@ -338,7 +341,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.GROUP){
+    if(flags.GROUP){
       const issuer=p.locator('#filings details[data-sector="FACTORY"]');
       const board=p.locator('#filings details[data-sector="CORPORATION"]');
       await p.locator('input[name="q"]').fill("Elected Director");
@@ -357,7 +360,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.HIRE){
+    if(flags.HIRE){
       const issuer=p.locator("#filings details").filter({hasText:"The Night Shift"});
       if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
       assert.match(await issuer.innerText(),/Two workers paid/);
@@ -370,7 +373,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.SQUEEZE){
+    if(flags.SQUEEZE){
       const reports=p.getByRole("table",{name:"Recent Settlements",includeHidden:true});
       const issuer=p.locator("#filings details").filter({has:reports.filter({hasText:"Default"})});
       const broker=issuer.filter({hasText:"Borrower"}).first();
@@ -385,7 +388,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.CASCADE){
+    if(flags.CASCADE){
       await p.locator('[name=q]').fill("Receiver Sales");
       const estate=p.locator('#filings details:visible');
       assert.equal(await estate.count(),1);
@@ -401,7 +404,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.ASSAY){
+    if(flags.ASSAY){
       await p.locator('[name=q]').fill("fresh ore");
       const venture=p.locator('#filings details:visible');
       assert.equal(await venture.count(),1);
@@ -415,7 +418,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.CIRCLE){
+    if(flags.CIRCLE){
       await p.locator('[name=q]').fill("Last Garnet");
       const bank=p.locator('#filings details:visible');
       assert.equal(await bank.count(),1);
@@ -428,7 +431,7 @@ try {
       await p.close();
       continue;
     }
-    if(process.env.CREDIT){
+    if(flags.CREDIT){
       assert.equal(await p.locator('#filings details:visible').count(),4);
       for(const [title,role] of [["The Night Shift","Borrower"],["Garnet Trust","Lender"]]){
         await p.locator('[name=q]').fill(title);
@@ -453,8 +456,8 @@ try {
       await p.close();
       continue;
     }
-    assert.equal(await p.locator('#filings details:visible').count(),process.env.WORKS?5:3);
-    if(process.env.WORKS){
+    assert.equal(await p.locator('#filings details:visible').count(),flags.WORKS?5:3);
+    if(flags.WORKS){
       await p.locator('[name=q]').fill('heirloom');
       const expedition=p.locator('#filings details:visible');
       assert.equal(await expedition.count(),1);
@@ -506,15 +509,15 @@ try {
     const desks=current.getByRole("table",{name:"Common Desks"});
     assert.match(await desks.innerText(),/Ask №1/);
     assert(await desks.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-    if(out&&width!==320&&!process.env.CHAIN)await p.screenshot({path:out+'/finance-'+width+'.png',fullPage:true});
-    if(out&&width!==320&&!process.env.CHAIN){
+    if(out&&width!==320&&!flags.CHAIN)await p.screenshot({path:out+'/finance-'+width+'.png',fullPage:true});
+    if(out&&width!==320&&!flags.CHAIN){
       await current.getByRole("table",{name:"Operations",exact:true}).evaluate(element=>element.scrollIntoView({block:"start"}));
       await p.screenshot({path:out+'/accounts-'+width+'.png',fullPage:true});
       await desks.evaluate(element=>element.scrollIntoView({block:"start"}));
       await p.screenshot({path:out+'/desks-'+width+'.png',fullPage:true});
     }
     const sizes=await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#filings').scrollWidth,document.querySelector('#filings').clientWidth]);
-    console.log(width,sizes,errors);assert(sizes[0]<=width && sizes[1]<=sizes[2]+1);
+    assert(sizes[0]<=width && sizes[1]<=sizes[2]+1);
     await p.locator('[name=q]').fill('hoard');
     assert.equal(await p.locator('#filings details:visible').count(),1);
     await p.locator('[name=q]').fill('notfound');
@@ -540,7 +543,7 @@ try {
     await book.selectOption('Funds');
     assert.match(await p.locator('#filings details:visible').textContent(),/Equity Basket|No equity positions/);
     await book.selectOption('Options');
-    if(process.env.CHAIN){
+    if(flags.CHAIN){
       assert.equal(await p.locator('#chains .pair[data-expiry]:visible').count(),1);
       assert.equal(await p.locator('#chains [data-leg]:visible').count(),2);
       await p.reload();
@@ -572,5 +575,15 @@ try {
     await p.locator('#prices').click();assert(await p.locator('#quotes').isVisible());
     assert.deepEqual(errors,[]);
     await p.close();
+  }
+}
+
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try {
+  if(process.argv[2]!=="--serial")await walk(browser,process.argv[2],process.env);
+  else for await(const line of createInterface({input:process.stdin})){
+    const [site,scenario]=JSON.parse(line);
+    await walk(browser,site,{[scenario]:true});
+    console.log("Responsive",scenario,"1320 390 320");
   }
 } finally {await browser.close()}

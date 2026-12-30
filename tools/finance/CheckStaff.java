@@ -143,7 +143,7 @@ public final class CheckStaff {
         var mill=start(b,"p-smith",Trade.FACTORY,3);
         var s=TradingDesk.read(work(b,desk));
         var forms=Products.staffing(s);
-        assert forms.size()==4 && s.assignment()==null;
+        assert forms.size()==5 && s.assignment()==null;
         var hire=forms.stream().filter(f->f.label().equals("Hire Underwriter")).findFirst().orElseThrow();
         String prefix="manage "+desk.id+" ";
         String order=prefix+hire.instruction(new int[]{7});

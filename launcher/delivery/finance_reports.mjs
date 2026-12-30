@@ -101,12 +101,14 @@ const shifts={
   BANKER:[["HOARD","BANK","COOP"],"Banker","Loan Funded","An officer screened a further debt application. The borrower still has to pay."],
   UNDERWRITER:[["HOARD","BANK","BROKER","FUND"],"Underwriter","Issue Underwritten","Bought new shares to fund a working shift. “The prospectus guarantees a place in the queue for bad news.”"],
   BROKER:[["HOARD","BANK","BROKER","EXCHANGE"],"Broker","Orders Crossed","Cleared a price gap between desks. “A third party has invoiced them for the difference.”"],
+  EDITOR:[["HOARD","BANK","BROKER","EXCHANGE"],"Editor","The Daily Assay","A verified dispatch went to press for one bead plus wages. “We withhold the price of ink for fear of a run.”"],
   ANALYST:[["HOARD","BANK","BROKER","FUND"],"Analyst","Stake Purchased","Bought an existing share after reviewing earnings. “Scrutiny confers no immunity to dragons.”"]
 };
 export function validShift(f,day,integer,row){
   const s=f.shift;
   return row(s,["role","day"])&&integer(s.day,0,day)&&typeof s.role==="string"&&Object.hasOwn(shifts,s.role)&&
-    shifts[s.role][0].includes(f.kind)&&(!f.charter||s.role==="BANKER")&&f.wages>0;
+    shifts[s.role][0].includes(f.kind)&&(!f.charter||s.role==="BANKER")&&f.wages>0&&
+    (s.role!=="EDITOR"||f.fees>0);
 }
 export function deskWork(f,headline,fmt){
   const s=f.shift;

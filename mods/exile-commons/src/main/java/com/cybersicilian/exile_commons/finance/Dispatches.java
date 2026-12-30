@@ -8,9 +8,16 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 public final class Dispatches {
     record Letter(String origin,long observed,long arrives,long ore,boolean loss,boolean rumour,boolean spirit,Map<String,Long> offers,List<Correspondents.Circular> credit) {}
     private final List<Letter> letters=new ArrayList<>();
+    final Newspaper paper=new Newspaper();
     private int audits;
+    boolean publish(Exchange b,Firm desk,long wage,int roads) {
+        return paper.print(b,desk,wage,roads,letters);
+    }
     public void carry(String source,Exchange from,long today,int distance,int speed,boolean shipment) {
-        if(from.day<0 || from.day>=today) return;
+        carry("",source,from,today,distance,speed,shipment);
+    }
+    public void carry(String destination,String source,Exchange from,long today,int distance,int speed,boolean shipment) {
+        if(from.day<0 || from.day>=today || distance<0 || speed<=0 || destination.equals(source)) return;
         if(letters.stream().anyMatch(l->l.origin.equals(source)&&l.observed==from.day)) return;
         long price=from.quotes.getOrDefault("ore",0L);
         Map<String,Long> offers=new TreeMap<>();
@@ -18,6 +25,7 @@ public final class Dispatches {
             if(from.quotes.containsKey(id)) offers.put(id,from.quotes.get(id));
         boolean loss=from.firms.values().stream().anyMatch(f->f.lastLoss==from.day);
         long travel=shipment?1:Math.max(1,(distance+speed-1L)/speed);
+        if(!destination.isEmpty()) paper.receive(destination,from.dispatches.paper,from.day,travel);
         var credit=Correspondents.observe(from);
         letters.add(new Letter(source,from.day,from.day+travel,price,loss,false,false,offers,credit));
         if(from.cash(HOARD)>from.firms.get(1).reserve)
@@ -28,6 +36,7 @@ public final class Dispatches {
     Copy leak(long day) {
         for(Letter s:letters.reversed()) {
             if(!s.spirit || s.rumour || s.ore<=0 || s.ore>1_000_000 || s.arrives>day || day-s.observed>=10) continue;
+            if(paper.publicDay(s.origin,s.observed,day)<=day) continue;
             if(letters.stream().anyMatch(l->!l.spirit && !l.rumour && l.origin.equals(s.origin) &&
                     l.observed>=s.observed && l.arrives<=day)) continue;
             for(Letter l:letters) if(!l.spirit && !l.rumour && l.origin.equals(s.origin) &&
@@ -42,6 +51,7 @@ public final class Dispatches {
         letters.add(new Letter(author,b.day,b.day+1,claim,claim!=b.quotes.get("ore"),true,false,null,null));
     }
     void dawn(Exchange b) {
+        paper.expire(b.day);
         // Compare the claim with the price actually observed when it was posted.
         for(var l:letters) if(l.rumour && l.arrives<b.day && l.loss) {
             long fine=Math.min(6,b.cash(l.origin));
@@ -67,19 +77,31 @@ public final class Dispatches {
                     (!l.spirit || banker) && l.offers!=null && l.offers.containsKey(good)) return l.offers.get(good);
         return 0;
     }
+    /** Repeated dispatches from one source are updates, not independent votes.
+     * Spirits can also read ordinary mail. Only a direct letter grants trading
+     * access, regardless of how often a quotation circulates. */
+    private Map<String,Newspaper.Report> reports(long day,boolean banker) {
+        var out=new TreeMap<String,Newspaper.Report>();
+        for(var l:letters) {
+            if(l.ore<=0 || l.ore>1_000_000 || l.arrives>day || l.spirit&&!banker || l.rumour || day-l.observed>10) continue;
+            Newspaper.accept(out,l.origin,new Newspaper.Report(l.observed,-1,l.arrives,l.ore,l.loss));
+        }
+        paper.read(day,out);
+        return out;
+    }
     long estimate(long day,long local,boolean banker,boolean credulous) {
         long sum=local*3,count=3;
-        for(var l:letters) {
-            if(l.ore==0 || l.arrives>day || l.spirit!=banker || l.rumour&&!credulous) continue;
-            sum+=l.loss&&!l.rumour?l.ore/2:l.ore;
-            count++;
-        }
+        for(var r:reports(day,banker).values()) { sum+=r.estimate(); count++; }
+        if(credulous) for(var l:letters) if(l.rumour && l.arrives==day) { sum+=l.ore; count++; }
         return sum/count;
     }
     void read(long day,List<String> out) {
-        var latest=letters.reversed().stream().filter(l->l.ore>0 && !l.spirit && l.arrives<=day).limit(3).toList();
-        for(var l:latest) out.add((l.rumour?"Unverified circular":"Courier · observed day "+l.observed)+
-                " · ore "+l.ore+(l.loss&&!l.rumour?" · expedition lost":""));
+        for(var l:letters.reversed()) if(l.rumour && l.arrives==day) {
+            out.add("Unverified circular · ore "+l.ore);
+            break;
+        }
+        reports(day,false).values().stream().sorted(Comparator.comparingLong(Newspaper.Report::observed)
+            .thenComparingLong(Newspaper.Report::arrived).reversed()).limit(3).map(Newspaper.Report::line).forEach(out::add);
         if(audits>0) out.add("Vellum: We have audited "+audits+" exaggerations. Your optimism is now taxable.");
     }
 }

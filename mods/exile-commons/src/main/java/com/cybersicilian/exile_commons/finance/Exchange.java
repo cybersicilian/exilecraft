@@ -187,6 +187,7 @@ public final class Exchange {
         projects.audit(this);
         branches.audit(this);
         remittances.audit(this);
+        dispatches.paper.audit(this);
         intelligence.audit(this);
         estates.audit(this);
         trustees.audit(this);
