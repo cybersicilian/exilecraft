@@ -82,8 +82,7 @@ final class EconomyExport {
         double[] players = data.economy().moneyAndDemand(p, new WorldEconomy.Census(0, 0), day);
         long accounts = 0;
         for (SettlementData.Town t : data.towns()) {
-            accounts = Math.addExact(accounts, t.finance.census());
-            for (long v : t.accounts.values()) accounts = Math.addExact(accounts, v);
+            accounts = Math.addExact(accounts, CounterEscrow.custody(t));
         }
         o.addProperty("money", players[0] + accounts);
         o.addProperty("demand", players[1]);

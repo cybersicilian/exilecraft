@@ -702,6 +702,12 @@ Open **7d** in Stocks or **Basis** in Portfolio → Returns to see the two close
 
 **Trading History.** Stocks shows up to 16 closes per share class. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
 
+**Customer Shares.** With **Investor**, crouch and use a coin on a shopkeeper. Review the value of the coin and your share of sales before signing. The town takes one coin of that denomination. Each right pays one percent of that keeper’s gross sales. It carries no vote or resale value. **Portfolio → Positions** shows your share, whole beads ready and amounts still due. The counter can sell ten rights in all. Crouch and use an empty hand to collect whole beads. A mediator may settle a quarrel first. Fractions stay with that customer and keeper. A trader who moves takes the book along.
+
+If the keeper dies, paid but uncollected beads go to the customer's local Ledger at the next available local settlement. Future receipts stop. A named heir takes the retiring character's branch account and local shop rights. Combining two fractional claims can create a bead due. It can be collected when a sale funds it. Friendships, favours and grudges remain personal.
+
+**At the Desk.** Crouch and show paper to an available resident. An on-duty employee opens the register at the hiring firm's listing. Read the clerk's account of the work in **Portfolio → News**. An introduction gives you no authority over the firm's cash.
+
 **Desk Payroll.** Select a bank, fund or trading desk you direct and open **Portfolio → Risk**. Pick a role and set a total limit including the wage. A clerk can accept one assignment within seven days. Nobody draws a wage for waiting. Withdraw an unfilled request in **Portfolio → Orders**. A new director must give fresh instructions.
 
 | Role | What the Clerk Can Do |

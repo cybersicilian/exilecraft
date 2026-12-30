@@ -33,8 +33,9 @@ public final class DeskNet {
         final UUID character,town;
         long revision;
         int account,deadline,receiving;
-        UUID invitation,house;
-        void stop() { receiving=0; invitation=null; }
+        UUID invitation,house,speaker;
+        ShopOffer purchase;
+        void stop() { receiving=0; invitation=null; purchase=null; }
         void offerNumber() {
             int offset=java.util.concurrent.ThreadLocalRandom.current().nextInt(999);
             for(int n=0;n<999;n++) {

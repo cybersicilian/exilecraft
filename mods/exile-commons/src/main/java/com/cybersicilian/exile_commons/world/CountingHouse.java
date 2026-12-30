@@ -47,6 +47,31 @@ final class CountingHouse {
                 .withClickEvent(new ClickEvent(submit?ClickEvent.Action.RUN_COMMAND:ClickEvent.Action.SUGGEST_COMMAND,PREFIX+instruction))));
     }
     static void open(ServerPlayer p) { use(p,"desk"); }
+    static void open(ServerPlayer player,UUID speaker) { use(player,"desk",null,speaker); }
+    static boolean propose(ServerPlayer player,SettlementData.Town town,com.cybersicilian.exile_commons.town.Townsperson keeper) {
+        pending.remove(player);
+        try {
+            EconomyLink.financeAccess().requireSettlement();
+            var data=SettlementData.get(player.server);
+            Exchange.require(data.townAt(player.serverLevel(),player.blockPosition()).orElse(null)==town,"Visit the keeper’s town");
+            data.flushFinance();
+            town.finance.requireTradingDay(player.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
+            var offer=ShopOffer.open(player,town,keeper);
+            var actor=offer.terms().customer();
+            var w=new DeskNet.Window(actor,town.settlement.id);
+            w.purchase=offer;
+            long balance=data.balance(town,actor);
+            UUID token=UUID.randomUUID();
+            var sig=new Signature(token,w.town,town.finance.revision,balance,"shopright",w.token,player.server.getTickCount()+600);
+            String name=ShopOffer.name(player,keeper);
+            if(!statement(player,w,town.finance,town.settlement.name,balance,offer.terms().review(name),token.toString())) return false;
+            pending.put(player,sig);
+            return true;
+        } catch(IllegalArgumentException|ArithmeticException ex) {
+            player.displayClientMessage(Component.literal("Unsigned · "+ex.getMessage()),true);
+            return false;
+        }
+    }
     static void dismiss(ServerPlayer p) { pending.remove(p); }
     private static int use(ServerPlayer p,String input) { return use(p,input,null); }
     private static UUID office(ServerPlayer p) {
@@ -61,10 +86,14 @@ final class CountingHouse {
         String principal=w.house==null?key(w.character):com.cybersicilian.exile_commons.finance.HouseBooks.key(w.house);
         var access=EconomyLink.financeAccess();
         if(!access.writable()) w.stop();
-        var view=TradingDesk.view(b,principal,w.account,town,balance,heirs,w.receiving,office!=null,access.notice);
+        var visit=w.account==0 && w.house==null?ShopOffer.visit(p,w,b):TradingDesk.Visit.NONE;
+        var view=TradingDesk.view(b,principal,w.account,town,balance,heirs,w.receiving,office!=null,access.notice,visit);
         return DeskNet.send(p,w,b,view,msg,receipt);
     }
     static int use(ServerPlayer p,String input,DeskNet.Window w) {
+        return use(p,input,w,null);
+    }
+    private static int use(ServerPlayer p,String input,DeskNet.Window w,UUID speaker) {
         try {
             Exchange.require(!p.isSpectator() && p.isAlive() && Characters.created(p),"Choose a living character first");
             var data=SettlementData.get(p.server);
@@ -78,6 +107,7 @@ final class CountingHouse {
             }
             Exchange book=t.finance;
             if(w!=null) {
+                if(!input.startsWith("sign ")) w.purchase=null;
                 Exchange.require(w.valid(id,t.settlement.id,p.server.getTickCount()),"Window expired. Reopen the local Ledger.");
                 if(input.equals("desk house") || input.equals("desk personal")) {
                     UUID next=office(p);
@@ -97,7 +127,9 @@ final class CountingHouse {
             long balance=data.balance(t,owner);
             if(w==null && input.equals("desk")) {
                 pending.remove(p);
-                if(statement(p,new DeskNet.Window(id,t.settlement.id),book,t.settlement.name,balance,"","")) return 1;
+                var opening=new DeskNet.Window(id,t.settlement.id);
+                if(speaker!=null && t.settlement.person(speaker).isPresent()) opening.speaker=speaker;
+                if(statement(p,opening,book,t.settlement.name,balance,"","")) return 1;
                 input="";
             }
             if(w!=null) {
@@ -169,6 +201,17 @@ final class CountingHouse {
             if(signing) {
                 Exchange.require(sig!=null && input.equals("sign "+sig.token) && sig.deadline>=p.server.getTickCount()
                     && sig.town.equals(t.settlement.id) && sig.revision==book.revision && sig.balance==balance,"Receipt expired. Preview again");
+                if(sig.order.equals("shopright")) {
+                    Exchange.require(w!=null && w.account==0 && w.house==null && w.purchase!=null &&
+                        sig.result.equals(w.token),"Reopen the offer with the keeper");
+                    book.requireTradingDay(p.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
+                    var offer=w.purchase;
+                    w.purchase=null;
+                    offer.buy(p,t);
+                    data.setDirty();
+                    statement(p,w,t.finance,t.settlement.name,balance,"Paid "+offer.terms().price()+" · shop right acquired","");
+                    return 1;
+                }
                 input=sig.order;
             }
             var draft=book.tradingDraft(p.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
@@ -353,12 +396,18 @@ final class CountingHouse {
                 var b=t.finance.draft();
                 b.houses.reconcile(b,id->com.cybersicilian.exile_core.company.CompanyRegister.get(server).all().get(id)
                     .filter(g->g.kind()==com.cybersicilian.exile.rules.company.Company.Kind.HOUSE).isPresent());
+                var transfers=new TreeMap<UUID,UUID>();
                 if(!b.heirs.isEmpty()) {
                     var registry=SleeperRegister.get(server);
-                    for(var e:Map.copyOf(b.heirs).entrySet())
-                        if(registry.sleeper(UUID.fromString(e.getKey().substring(1))).isEmpty() &&
-                           registry.sleeper(UUID.fromString(e.getValue().substring(1))).isPresent()) b.inherit(e.getKey(),e.getValue());
+                    for(var e:new TreeMap<>(b.heirs).entrySet()) {
+                        UUID owner=UUID.fromString(e.getKey().substring(1)),heir=UUID.fromString(e.getValue().substring(1));
+                        if(registry.sleeper(owner).isEmpty() && registry.sleeper(heir).isPresent()) {
+                            b.inherit(e.getKey(),e.getValue());
+                            transfers.put(owner,heir);
+                        }
+                    }
                 }
+                var bequests=CounterEscrow.retirement(EconomyLink.financeAccess(),t,transfers);
                 MarketDay m=new MarketDay(b);
                 m.local=true;
                 m.square=MarketSurvey.square(t.districts);
@@ -427,6 +476,7 @@ final class CountingHouse {
                 FinanceStock.apply(t.shelves,s.market,before);
                 post.register(s.id,m);
                 for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
+                bequests.run();
                 t.finance=b;
                 changed=true;
                 data.setDirty();

@@ -193,7 +193,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             e=project(dict(day=11,towns=[register,dict(register,x=32,id="hidden")]),report,{})
             entries=e["finance"]
             assert len(entries)==3 and put(entries)==204
-            assert not any(k in json.dumps(e) for k in ("n-chief","n-staff","hidden","p-issuer","n-smith","officer"))
+            assert not any(k in json.dumps(e) for k in ("n-chief","n-staff","00000000-0000-001b-0000-0000000000bf","hidden","p-issuer","n-smith","officer"))
             bank=entries[1]
             assert bank["shift"]==dict(day=11,role="UNDERWRITER") and bank["wages"]==1
             assert entries[2]["wages"]==2 and entries[2]["inputs"]==5

@@ -43,7 +43,7 @@ final class TownGestures {
         ItemStack hand = player.getMainHandItem();
         if (hand.is(Items.PAPER) && !person.isBaby() && !person.occupied() && person.getTarget() == null
                 && !person.isMigrating() && TownTopics.held(player, person).isEmpty()) {
-            CountingHouse.open(player);
+            CountingHouse.open(player,person.getUUID());
             return true;
         }
         boolean aid = hand.is(BodyInit.BANDAGE.get());

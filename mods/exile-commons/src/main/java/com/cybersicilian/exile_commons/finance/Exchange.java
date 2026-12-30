@@ -137,9 +137,12 @@ public final class Exchange {
     public Exchange draft() { return load(save()); }
     /** Only the town close can open a new trading day. Apply this to both
      * preview and signature, even if the market revision is unchanged. */
-    public Exchange tradingDraft(long today,boolean checkpoint) {
+    public void requireTradingDay(long today,boolean checkpoint) {
         require(!checkpoint,"Settlement checkpoint in progress. Refresh before signing");
         require(day>=0 && day==today,"Wait for the market and calendar to agree, then review again");
+    }
+    public Exchange tradingDraft(long today,boolean checkpoint) {
+        requireTradingDay(today,checkpoint);
         return draft();
     }
     public static void require(boolean ok,String reason) {
@@ -500,7 +503,7 @@ public final class Exchange {
             case "stock","deliver" -> "Final delivery against the signed town quote.";
             case "trustee" -> Trustees.TERMS;
             case "revoke" -> "Cancel the appointment. The bead returns now. On succession orders and liabilities pass together.";
-            case "will" -> "Assets and debts pass together when this sleeper leaves the register. A serving trustee cancels unsigned instructions.";
+            case "will" -> "Local Ledger money, vault assets, shop rights and debts pass together when this sleeper leaves the register. A serving trustee cancels unsigned instructions.";
             case "hearing" -> "File both accounts. One bead to the registrar. A sixth of the award goes to the family claim. Final.";
             case "file" -> "Release the award and publish the outcome. The venture keeps only the balance after wages, restitution and its signing fee.";
             case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
