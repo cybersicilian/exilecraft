@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -314,7 +315,15 @@ public final class Prefabs {
         if (event.getTab() == TinkersItems.TAB.get()) {
             ITEMS_MADE.forEach(i -> {
                 if (i.get() instanceof IModifiable modifiable) {
-                    ToolBuildHandler.addVariants(event::accept, modifiable, "");
+                    // Two material rolls can yield the very same prefab. NeoForge rejects duplicates
+                    // in either set. Keep each distinct build and fill only the missing memberships.
+                    ToolBuildHandler.addVariants(stack -> {
+                        boolean parent = event.getParentEntries().contains(stack);
+                        boolean search = event.getSearchEntries().contains(stack);
+                        if (!parent && !search) event.accept(stack);
+                        else if (!parent) event.accept(stack, TabVisibility.PARENT_TAB_ONLY);
+                        else if (!search) event.accept(stack, TabVisibility.SEARCH_TAB_ONLY);
+                    }, modifiable, "");
                 }
             });
         }
