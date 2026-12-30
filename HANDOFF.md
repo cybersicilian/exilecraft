@@ -517,11 +517,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 19:20 MST** · codex-mcp-client · `h-2e6a94` — Nightly .9 and Launcher 1.1.7 build 108 are live. **Next:** No further reset or publish.
 - **2026-12-29 19:20 MST** · codex-mcp-client · `h-95d3f2` — #3798 Nightly .9 shipped on both feeds. **Next:** Keep #3798 for live multiplayer and visual checks, #3814 for real player sign-in and #3836 for the Bathhouse link. **Issues:** opened #3836.
 - **2026-12-29 19:14 MST** · codex-mcp-client · `h-c7cf45` — #3709 isolated class and model reads. **Next:** Check loader integration, GC and frame times after #3750.
 - **2026-12-29 18:58 MST** · codex-mcp-client · `h-b2d8e3` — #3709 Public ZIP replay matched 638,527 files across 418 active jars and reduced retained heap by 65 MiB. **Next:** Check cold mounts, loader integration, physical memory and frame times after #3750.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 18:46 MST** · codex-mcp-client · `h-0e2aed` — #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. **Next:** Verify corrected previews against real trades in the combined client, including storage and local orders; keep #3829 open.
 <!-- /composite:deltas -->
 
