@@ -4805,8 +4805,8 @@
   "how": "Stand in beast shape under the open night sky with a visible moon and no rain."
  },
  "werewolf.moonsworn": {
-  "needs": "a willing friend",
-  "how": "Bite a willing friend who crouches to accept it, passing on the curse."
+  "needs": "a nearby party member and an empty hand",
+  "how": "In beast form, use an empty hand on your party member. Within ten seconds they must face you, crouch empty-handed, press Alt + Use and choose Accept Werewolf Curse."
  },
  "werewolf.pack_tactics": {
   "needs": "a wolf or werewolf beside you",
