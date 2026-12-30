@@ -51,12 +51,12 @@ const RecipePlan = (() => {
       }
       return slot;
     });
-    const recipes = data.recipes.map(([id, type, station, grid, ins, outs, time], i) => {
+    const recipes = data.recipes.map(([id, type, station, grid, ins, outs, time, stationUrl], i) => {
       const inputs = ins.map(([slot, n, keep], pos) => ({
         slot: slots[slot], n: count(n), keep: !!keep, key: id + "@" + pos, pos
       }));
       const outputs = outs.map(([index, n, chance]) => ({item: items[index], n: count(n), chance}));
-      const recipe = {i, id, type, station, grid, inputs, outputs, time, methods: []};
+      const recipe = {i, id, type, station, stationUrl, grid, inputs, outputs, time, methods: []};
       for (const item of unique(outputs.map(o => o.item))) {
         const group = outputs.filter(o => o.item === item);
         const certain = group.filter(o => o.chance === 1);

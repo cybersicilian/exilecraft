@@ -5,7 +5,6 @@ from pathlib import Path
 
 import recipe_chain
 from paging import Write, page_url, pager, row_index
-from step_recipes import StepRecipes
 from views import Page, Site, esc, slugify
 
 GRIDS = 6
@@ -17,7 +16,6 @@ class RecipePages:
     def __init__(self, site: Site, write: Write, out: Path):
         self.site, self.write, self.out = site, write, out
         self.title = site.w["meta"].get("title", "Starfall Wiki")
-        self.labels = StepRecipes(site, {})
         self.recipes = site.w.get("recipes", [])
         self.anchors: dict[int, str] = {}
         self.targets: dict[int, str] = {}
@@ -52,14 +50,12 @@ class RecipePages:
 
     def compact(self, i: int, owner: str = "") -> str:
         r = self.recipes[i]
-        result = " + ".join(map(self.labels.label, r["out"])) or "Recipe"
-        ingredients = " + ".join(map(self.labels.label, r["in"]))
-        station = self.site.station_link(r.get("st") or "")
-        keys = recipe_chain.results(r)
-        item = next((k for k in keys if recipe_chain.for_article(self.site, k, owner)), None)
-        chain = recipe_chain.link(r, item if len(keys) > 1 else None)
-        return (f'<tr><td><a href="{self.targets[i]}">{esc(result)}</a></td>'
-                f'<td>{esc(ingredients)}</td><td>{station}<div>{chain}</div></td></tr>')
+        parts = self.site.ingredients
+        result = "".join(parts.item(o, result=True) for o in r["out"]) or "Recipe"
+        station = self.site.stations.link(r, illustrated=True)
+        chain = self.site.chain_link(r, owner)
+        return (f'<tr class="usage"><td><div class="result-set"><a href="{self.targets[i]}">{result}</a>{chain}</div></td>'
+                f'<td>{parts.parts(r["in"])}</td><td class="st">{station}</td></tr>')
 
     def section(self, p: Page, ids: list[int], making: bool) -> str:
         title = "Crafting" if making else "Used In"
@@ -76,7 +72,7 @@ class RecipePages:
                 table = self.site.recipe_table(ids[start:start + size], "", self.anchors, p["s"])
             else:
                 head = "".join(f"<th>{label}</th>" for label in COLUMNS)
-                table = (f'<div class="tw"><table class="wt"><thead><tr>{head}</tr></thead>'
+                table = (f'<div class="tw"><table class="wt uses"><thead><tr>{head}</tr></thead>'
                          f'<tbody>{"".join(rows[start:start + size])}</tbody></table></div>')
             heading = f"<h2>{title}</h2>" if n == 1 else ""
             body = (f'<section class="lookup" id="{key}">{heading}{search}'
@@ -97,14 +93,14 @@ class RecipePages:
                     if recipe_chain.for_article(self.site, x, p["s"])]
             if keys:
                 key = p.get("id") if p.get("id") in keys else keys[0]
-                links.append(recipe_chain.link(item=key))
+                links.append(recipe_chain.link(item=key, title=self.site.ingredients.index.title(key)))
             else:
-                links.append(recipe_chain.link(choices[0]))
+                links.append(self.site.chain_link(choices[0]))
         for key, anchor, label in (("rc", "crafting", "Crafting"), ("ru", "uses", "Used In")):
             count = len(p.get(key) or [])
             if count > GRIDS:
                 links.append(f'<a href="#{anchor}">{label} ({count:,}) ↓</a>')
-        return '<nav class="related" aria-label="Recipes">' + " · ".join(links) + '</nav>' if links else ""
+        return '<nav class="related" aria-label="Recipes">' + " ".join(links) + '</nav>' if links else ""
 
     def render(self, p: Page) -> str:
         made, used = p.get("rc") or [], p.get("ru") or []

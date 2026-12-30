@@ -144,13 +144,22 @@ function cyclers() {
   setInterval(() => {
     if (document.hidden) return;
     for (const c of active.values()) {
-      if (!c.el.isConnected) continue;
+      if (!c.el.isConnected || c.el.matches(":focus-within, :hover") || !c.mem?.length) continue;
       c.i = (c.i + 1) % c.mem.length;
       const [icon, name] = c.mem[c.i], s = c.el.querySelector(".slot");
       if (!s) continue;
-      const n = s.querySelector(".n"), tail = n ? n.outerHTML : "";
-      s.innerHTML = (icon ? `<img src="icons/${esc(icon)}" alt="">` : "") + tail;
-      s.title = name;
+      const n = s.querySelector(".n");
+      const preview = document.createElement(icon ? "img" : "span");
+      if (icon) {
+        preview.src = "icons/" + icon;
+        preview.alt = "";
+      } else {
+        preview.className = "glyph k-item";
+        preview.textContent = name.trim().split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase();
+      }
+      s.replaceChildren(preview);
+      if (n) s.append(n);
+      if (!c.el.hasAttribute("data-choices")) s.title = name;
     }
   }, 1200);
 }

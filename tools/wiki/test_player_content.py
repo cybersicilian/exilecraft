@@ -127,8 +127,9 @@ class ReadingPaths(unittest.TestCase):
             station = build.ledger_station("minecraft:campfire")
         self.assertEqual(station, "minecraft:campfire")
         for name in (station, "\x05minecraft:campfire\x06", "Campfire"):
-            self.assertEqual(self.site.station_link(name), '<a href="campfire.html">Campfire</a>')
-        self.assertEqual(self.site.station_link("Hammer & Tongs"), "Hammer &amp; Tongs")
+            self.assertEqual(self.site.station_link(name), '<a class="station-link" href="campfire.html">Campfire</a>')
+        self.assertEqual(self.site.station_link("Hammer & Tongs"),
+                         '<a class="station-link" href="process-hammer-tongs.html">Hammer &amp; Tongs</a>')
         self.assertEqual(player_title("Camp Banner of the %s"), "Camp Banner")
         self.assertEqual(player_title("Container [%1$s]"), "Container")
         self.assertEqual(player_line("Max rate: %s%%"), "")

@@ -58,14 +58,14 @@ class StepRecipes:
     def figure(self, r, item=None):
         if item:
             item = next((k for k in result_keys(r) if k.partition("|")[0] == item), None)
-        station = r.get("st") or ""
+        station = self.site.stations.link(r)
         if time := r.get("time"):
-            station += f" · {time}" + ("" if str(time).endswith("s") else " ticks")
-        ingredients = " + ".join(map(self.label, r["in"]))
+            station += f" · {esc(time)}" + ("" if str(time).endswith("s") else " ticks")
+        ingredients = self.site.ingredients.parts(r["in"])
         results = " + ".join(map(self.label, r["out"]))
         return ('<figure class="step-recipe"><figcaption>'
-                f'<strong>{esc(results)}</strong> · {esc(station)} · {link(r, item)}'
-                f'<div>{esc(ingredients)}</div></figcaption>'
+                f'<strong>{esc(results)}</strong> · {station} {link(r, item, results)}'
+                f'<div aria-label="{esc(" + ".join(map(self.label, r["in"])))}">{ingredients}</div></figcaption>'
                 f'<div class="step-diagram">{self.site.craft_ui(r)}</div></figure>')
 
     def preview(self, rid, slug):
@@ -76,4 +76,4 @@ class StepRecipes:
 
     def section(self, rid):
         figures = "".join(map(self.figure, self.choices(rid)))
-        return '<h2 id="making">How to make it</h2>' + figures if figures else ""
+        return '<h2 id="making">How to Make It</h2>' + figures if figures else ""

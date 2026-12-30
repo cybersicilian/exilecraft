@@ -500,7 +500,7 @@ def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> No
             if isinstance(j, dict):
                 W.jar_recipes.append((f"{rc.group(1)}:{rc.group(2)}", j, rc.group(1)))
             continue
-        t = re.match(r"data/([a-z0-9_.-]+)/tags/(items?|blocks?|fluids?)/(.+)\.json$", n)
+        t = re.match(r"data/([a-z0-9_.-]+)/tags/(items?|blocks?|fluids?|worldgen/biome|functions?)/(.+)\.json$", n)
         if t:
             try:
                 data = json.loads(z.read(n))
@@ -981,7 +981,7 @@ def block_sprite(bm: str, over: dict | None = None):
 def optional_member(key: str):
     # The item model registry cannot say which fluids are present. Milk is
     # registered by the loader, and fluid textures often live under the bucket.
-    if key.startswith("fluid:"):
+    if key.startswith(("fluid:", "worldgen/biome:", "function:")):
         return lambda value: ns_of(value) in loaded_mods()
     return registered if W.jar_ns else None
 
@@ -992,7 +992,7 @@ def read_tags(roots):
         if not d.is_dir():
             continue
         for nsd in d.iterdir():
-            for reg in ("item", "block", "entity_type", "fluid", "items", "blocks"):
+            for reg in ("item", "block", "entity_type", "fluid", "items", "blocks", "worldgen/biome", "function"):
                 td = nsd / "tags" / reg
                 if not td.is_dir():
                     continue
@@ -1477,10 +1477,7 @@ def read_skills():
 
 def link_tag(tag: str) -> str:
     t = tag.lstrip("#")
-    mem = tag_members(t)
-    if mem:
-        return f"\u0005#{t}\u0006"
-    return f"<span class='tag'>#{esc(t)}</span>"
+    return f"\u0005#{t}\u0006"
 
 
 W.link_tag = link_tag  # type: ignore[attr-defined]
@@ -2940,6 +2937,8 @@ def export(reference: bool = False) -> dict:
         items[rid] = {"t": title if reference else player_title(title), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
     links = RI.dependencies_of(W.recipes, W.intermediates)
     used = W.recipes + links
+    from wiki_stations import assign_grids
+    assign_grids(used, [r / "data" for _, r in ALL_ROOTS], tag_members)
     for r in used:
         for s in r["in"] + r["out"]:
             for o in s.get("o", []):
@@ -2961,18 +2960,34 @@ def export(reference: bool = False) -> dict:
         # The character guide is assembled after the icon cache, outside the class articles.
         from player_tables import backgrounds, species
         inline_icons.update(symbols.TOKEN.findall(species(None) + backgrounds(None)))
+    from recipe_parts import TAG
+    tags, references = {}, {}
     for rec in out_pages:
+        # Text references also occur in gates and biome IDs, outside item placeholders.
+        fields = [rec.get("id", ""), rec.get("led", {}).get("gate", "")]
+        fields.extend(b for _, b in rec.get("sec", []) + rec.get("ib", []))
+        fields.append(rec.get("d", ""))
+        for text in fields:
+            for tag in TAG.findall(text):
+                if tag in tags or tag in references:
+                    continue
+                kinds = ("worldgen/biome",) if rec["k"] == "biome" and text == rec.get("id") else (
+                    "item", "block", "worldgen/biome", "function")
+                kind = next((k for k in kinds if f"{k}:{tag}" in W.tags), kinds[0])
+                members = tag_members(tag, kind)
+                if kind in ("worldgen/biome", "function"):
+                    references[tag] = (kind.split("/")[-1], members)
+                else:
+                    tags[tag] = members
+                    for member in members:
+                        need(member)
         for blob in [rec.get("d", "")] + [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
             if "data-symbol=" in blob:
                 inline_icons.update(symbols.TOKEN.findall(blob))
             for m in re.finditer(r"data-i='([^']+)'", blob):
                 v = html.unescape(m.group(1))
-                if v.startswith("#"):
-                    for o in tag_members(v[1:])[:16]:
-                        need(o)
-                else:
+                if not v.startswith("#"):
                     need(v)
-    tags = {}
     for r in used:
         for s in r["in"] + r["out"]:
             for t in s.get("tags", [s["tag"]] if s.get("tag") else []):
@@ -2980,10 +2995,6 @@ def export(reference: bool = False) -> dict:
                     tags[t] = tag_members(t)
                     for member in tags[t]:
                         need(member)
-    for rec in out_pages:
-        for blob in [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
-            for m in re.finditer(r"data-i='#([^']+)'", blob):
-                tags[m.group(1)] = tag_members(m.group(1))
     # The chain shows the same bucket or texture as the other wiki views.
     fluids, fluid_icons = {}, {}
     for r in used:
@@ -3000,7 +3011,7 @@ def export(reference: bool = False) -> dict:
     ids = {rid: W.pages[key]["slug"] for rid, key in W.by_id.items()
            if key in W.pages and rid not in items and W.pages[key].get("id") != rid}
     W.used_tex.update(inline_icons)
-    return {"fluid_icons": fluid_icons, "intermediates": links, "tools": tag_members("exile_core:tools"), "inline_icons": sorted(inline_icons), "pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
+    return {"reference_tags": references, "fluid_icons": fluid_icons, "intermediates": links, "tools": tag_members("exile_core:tools"), "inline_icons": sorted(inline_icons), "pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
             "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,
             "mods": {k: v["name"] for k, v in MODS.items()}}
 
