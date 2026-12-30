@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 21:48 MST, by codex-mcp-client: #3709 Measured baked face reuse and hashing on two furniture catalogs. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:01 MST, by codex-mcp-client: #3838 Metal sprites landed locally at c7a7a1dfbc. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -95,6 +95,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Guides link retained items covered by wildcard rules. Recipe replay shares `replay-rules.txt` with manufacturing so Pages includes GeneratedTimber. Check Meals, apple packing, candles, copper and pixie dust in the player guides. Isolated omissions stay private.
 
 **2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs and 60 entries per page. [Recipe Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) · Live. Hover, focus or tap # to browse tags. [Checks](tools/wiki/README.md#recipe-chains).
+
+**2026-12-29 · Metal Sprites #3838** · Local `c7a7a1dfbc` adds 16 `mod_look` icons. Check Andesite Alloy in the next pack and published wiki.
 
 **2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
 
@@ -520,13 +522,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
-[Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
+[21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 21:48 MST** · codex-mcp-client · `h-9b42e2` — #3709 Measured baked face reuse and hashing on two furniture catalogs. **Next:** Verify actual loader, residency, shaders and frame times on paired routes only after #3750 clearance.
-- **2026-12-29 21:36 MST** · codex-mcp-client · `h-98e4c5` — #3838 .10 intake checked 117 chats and 47 receipts. **Next:** Verify late sources, #3751 trials and #3774 retests before pinning. **Issues:** opened #3838.
-- **2026-12-29 21:20 MST** · codex-mcp-client · `h-eeb7aa` — Manufacturing #3827 passed 424 specialist trials after 135a9a752b fixed tied dawn forecasts and 4e039937fd raised two input limits. **Next:** On the next combined pack verify package contents, both GameTest suites and settlement trades through dawn and reload.
-- **2026-12-29 21:10 MST** · codex-mcp-client · `h-c631a8` — #3709 Compared three private state layouts on the 34-hook .9 replay. **Next:** After #3750 clearance verify loader, note placement, Hollow Knock, joins, FPS, frame time tails and actual process memory.
+- **2026-12-29 22:01 MST** · codex-mcp-client · `h-c8bb1a` — #3838 Metal sprites landed locally at c7a7a1dfbc. **Next:** At the next authorized release, verify the 16 mod_look PNGs and inspect Andesite Alloy in game and on the published wiki.
 <!-- /composite:deltas -->
 
 ## Updating this document
