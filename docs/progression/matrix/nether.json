@@ -7,7 +7,7 @@
       "subsystems": {
         "places": {"name": "Catacombs, Piglin Manors, the Citadel and their mobs", "pillar": "explore", "act": 4,
           "role": "Three Nether structures with their own mobs (Wither Skeleton Knights on withered horses, Wex, Wraithers, Corpors, Piglin Hunters and Prisoners) and the withered blackstone and warped nether brick sets found in them.",
-          "leaf": "A sink: places to raid at Act 4; their chests give coins and Nether blocks, never gear.",
+          "leaf": "A sink: places to raid at Act 4; their chests give gem beads and Nether blocks, never gear.",
           "takes": [
             {"from": "incendium:nether", "via": "place", "what": "the Nether biomes the three structures sit in", "optional": true}
           ]}

@@ -33,7 +33,7 @@ vampirism,mob:vampirism:villager_converted,Vampire Villager,mob,0,Vanilla villag
 vampirism,mob:vampirism:villager_angry,Angry Villager,mob,-,Village capture cut,,,,cut,config,exile_legends invasions,
 vampirism,mob:vampirism:hunter,Vampire Hunter,mob,2,Hunter camps and outposts; level band 200,,,,keep,none,,"member of the Hunters' Lodge; a person (Peoples names, no Systema)"
 vampirism,mob:vampirism:advanced_hunter,Advanced Hunter,mob,2,Hunter outposts,,,,keep,none,,Lodge member
-vampirism,mob:vampirism:hunter_trainer,Hunter Trainer,mob,2,Hunter outposts,,,,keep,core-hook,,"the Lodge's envoy and quartermaster (exile/townsfolk/lodge_quartermaster.json, copper prices, no hunter levels); also stands guard (#3058)"
+vampirism,mob:vampirism:hunter_trainer,Hunter Trainer,mob,2,Hunter outposts,,,,keep,core-hook,,"the Lodge's envoy and quartermaster (exile/townsfolk/lodge_quartermaster.json, prices in garnet beads, no hunter levels); also stands guard (#3058)"
 vampirism,mob:vampirism:task_master_*,Representatives,mob,2,"Outposts, vampire huts",,,,keep,core-hook,exile_legends quartermasters,each faction's quartermaster (exile/townsfolk/blood_court_quartermaster.json); no tasks (#3058)
 werewolves,mob:werewolves:task_master_werewolf,Werewolf Representative,mob,2,Werewolf forest,,,,keep,core-hook,exile_legends quartermasters,the Moon Packs' quartermaster (exile/townsfolk/moon_pack_quartermaster.json); no tasks (#3058)
 vampirism,mob:vampirism:*_minion,Minions,mob,-,Minions cut,,,,cut,config,Command squads,

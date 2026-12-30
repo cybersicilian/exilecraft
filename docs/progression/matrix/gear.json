@@ -108,7 +108,7 @@
             {"from": "minecraft:mobs", "via": "hook", "what": "vanilla mobs rolled up as elites"}
           ]},
         "dungeons": {"name": "Boss dungeons, rogue spawners, tome towers", "pillar": "explore", "act": 0,
-          "role": "Underground boss dungeons, rogue spawners and the Act 2 tome towers, their chests rewritten to coins, rarity materials and books.",
+          "role": "Underground boss dungeons, rogue spawners and the Act 2 tome towers, their chests rewritten to gem beads, rarity materials and books.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "overworld placement"}
           ]}

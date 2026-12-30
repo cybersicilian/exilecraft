@@ -15,7 +15,8 @@ class MoneyWordsTest(unittest.TestCase):
                      "Shop prices are in copper.", "Those were my last coppers.", "That was copper well spent.",
                      "Charge 40 copper for a day.", "Store %1$s · collect %2$s copper", "I owe you one copper.",
                      "Pay 1,000 copper for a shipment.", "12 copper apiece", "Worth 101 copper",
-                     "A 20-copper good", "Base Copper per Piece"):
+                     "A 20-copper good", "Base Copper per Piece", "The price its owner sets in copper.",
+                     "Only received items earn copper.", "Lodge wares have copper prices."):
             with self.subTest(text=text):
                 self.assertRegex(text, PRICE)
                 self.assertRegex(text, OLD)
@@ -24,7 +25,7 @@ class MoneyWordsTest(unittest.TestCase):
         for text in ("Join one Copper Casing and one Chute.", "Mix 3 copper and 1 tin.",
                      "Save 1 tin per 3 copper for bronze.", "A module takes 5 copper, one Metal Beam and 2 silicon.",
                      "Pay for 2 copper ingots.", "One copper spring and one copper foil.",
-                     "A little copper hood", "One copper stair returns 150 mB.",
+                     "Brush is Act 0 copper", "Earn copper ingots.", "A little copper hood", "One copper stair returns 150 mB.",
                      "A casement costs 70 garnet beads.", "1 topaz bead 50 garnet beads",
                      "100 sapphire beads make a diamond bead."):
             with self.subTest(text=text):
@@ -46,3 +47,28 @@ class MoneyWordsTest(unittest.TestCase):
             found = money_words.coin_lines()
             self.assertEqual(set(found), {f"{lang.relative_to(root)}.demo.wage",
                                           f"{guide.relative_to(root)}:2", f"{field.relative_to(root)}:1"})
+
+    def test_market_and_projections(self):
+        with TemporaryDirectory() as folder, patch.object(money_words, "ROOT", Path(folder)):
+            samples = {
+                "docs/progression/matrix/demo.json": json.dumps({
+                    "mods": {"demo": {"subsystems": {"coin": {
+                        "role": "Vendors charge the price its owner sets in copper.",
+                        "takes": [{"from": "test:coin", "what": "the four coins"}],
+                    }}}}
+                }),
+                "docs/progression/ledger/demo.csv": "Brush is Act 0 copper\nOnly received items earn copper.",
+                "docs/progression/map/map-data.json": json.dumps({"role": "Lodge goods have copper prices."}),
+                "docs/master-list/mods/demo.md": "`coin_turret`\n25 copper a shard",
+            }
+            for path, text in samples.items():
+                file = Path(folder) / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(text)
+            self.assertEqual(set(money_words.coin_lines()), {
+                "docs/progression/matrix/demo.json.mods.demo.subsystems.coin.role",
+                "docs/progression/matrix/demo.json.mods.demo.subsystems.coin.takes[0].what",
+                "docs/progression/ledger/demo.csv:2",
+                "docs/progression/map/map-data.json:1",
+                "docs/master-list/mods/demo.md:2",
+            })

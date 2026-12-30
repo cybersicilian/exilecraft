@@ -171,11 +171,11 @@
       "name": "Ribbits",
       "subsystems": {
         "villages": {"name": "Ribbit villages and the Ribbits", "pillar": "settle", "act": 1,
-          "role": "Frog folk's swamp villages in the Settling ring: fishermen, gardeners, merchants and a sorcerer whose music buffs; traders once Commons turns their amethyst trades into coins (#591).",
+          "role": "Ribbit villages in the Settling swamps have fishermen, gardeners, merchants and a sorcerer whose music grants buffs. Ribbits trade in gem beads (#591).",
           "leaf": "A place: visited, traded with, nothing builds on it.",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "swamps"},
-            {"from": "exile_commons:market", "via": "hook", "what": "coin trades instead of amethyst (#591)"}
+            {"from": "exile_commons:market", "via": "hook", "what": "25 garnet beads per amethyst shard in Ribbit offers (#591)"}
           ]}
       }
     },
@@ -183,7 +183,7 @@
       "name": "Duckling",
       "subsystems": {
         "ducks": {"name": "Ducks and the quackling", "pillar": "survive", "act": 0,
-          "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch (coins once #640 lands).",
+          "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch for gem beads (#640).",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "rivers (#c:is_river) and swamps"}
           ]}

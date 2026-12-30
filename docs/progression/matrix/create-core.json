@@ -303,20 +303,20 @@
       "name": "Create: Numismatics",
       "subsystems": {
         "shops": {"name": "Vendors and Salepoints", "pillar": "settle", "act": 2,
-          "role": "A player's own shop: a Vendor sells or buys one item at the price its owner sets in copper, paid from and into the purse, with the takings banked on the Town Ledger; prices stay as set, so inflation shows as vendors to reprice (#507).",
-          "leaf": "A player's shop: coins change hands; nothing is made from it.",
+          "role": "A Vendor buys or sells one item. The owner sets a fixed price in garnet beads. Payments move between the customer's purse and the owner's Town Ledger account (#507).",
+          "leaf": "A player's shop exchanges goods for gem beads.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "brass casing and an electron tube", "items": ["create:electron_tube", "numismatics:vendor"]},
-            {"from": "exile_commons:market", "via": "trade", "what": "the four coins, spent from the Core purse"},
+            {"from": "exile_commons:market", "via": "trade", "what": "gem beads from the Core purse"},
             {"from": "exile_commons:towns", "via": "hook", "what": "takings go to the owner's Town Ledger account (exile_compat bridge)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},
         "depositors": {"name": "Andesite and Brass Depositors", "pillar": "move", "act": 2,
-          "role": "Paid redstone: a coin's worth (andesite) or a set price (brass, Act 4) from the purse powers the block, the pack's train tolls and paid gates (#507).",
-          "leaf": "Paid redstone: a toll or a paid gate spends coins; nothing is made from it.",
+          "role": "The Andesite Depositor charges one selected denomination for a redstone pulse. The Brass Depositor (Act 4) charges a set price in garnet beads. Both can collect train tolls or open paid gates (#507).",
+          "leaf": "The toll goes from the traveller's purse to the owner's account.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "a sturdy sheet in the brass one", "items": ["create:sturdy_sheet", "numismatics:brass_depositor"]},
-            {"from": "exile_commons:market", "via": "trade", "what": "the four coins, spent from the Core purse"},
+            {"from": "exile_commons:market", "via": "trade", "what": "gem beads from the Core purse"},
             {"from": "create:trains", "via": "host", "what": "a toll on a line, wired to a signal or a station", "optional": true}
           ]},
         "banking": {"name": "Bank Terminal, cards and the Blaze Banker", "pillar": "settle", "act": 2,

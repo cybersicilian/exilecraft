@@ -488,7 +488,7 @@
             {"from": "minecraft:terrain", "via": "place", "what": "the Overworld's caves and surface (a TerraBlender region and six structure sets)"}
           ]},
         "side_bosses": {"name": "Gob, the Trial Guardian and the two lightning-called Sniffers", "pillar": "fight", "act": 3,
-          "role": "Four optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Real lightning calls the Super Sniffer (Act 5) from a sniffer and the Ultra Sniffer (Act 7) from a near-defeated phase-two Super. Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
+          "role": "Four optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Real lightning calls the Super Sniffer (Act 5) from a sniffer and the Ultra Sniffer (Act 7) from a near-defeated phase-two Super. Each drops gem beads and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
           "leaf": "Optional encounters end in victory and loot. No act depends on winning them.",
           "takes": [
             {"from": "terramity:places", "via": "place", "what": "the Court of Gnomes and the Trial Spire"},

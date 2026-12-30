@@ -57,7 +57,7 @@
             {"from": "minecraft:nether", "via": "place", "what": "the ancient battleground (Act 4)"}
           ]},
         "bosses": {"name": "The Dead King and Echo of Tyros", "pillar": "fight", "act": 5,
-          "role": "The blood and fire schools' Act 5 bosses: the Catacombs throne (re-summoned with the phylactery) and the Nether Citadel (called with the Cinderous Soulcaller); loot is inks, scrolls, coins and two verb rings, no gear.",
+          "role": "The blood and fire schools' Act 5 bosses: the Catacombs throne (re-summoned with the phylactery) and the Nether Citadel (called with the Cinderous Soulcaller); loot is inks, scrolls, gem beads and two verb rings, no gear.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the Catacombs in overworld hills, forests, taiga and plains"},
             {"from": "minecraft:nether", "via": "place", "what": "the Citadel in bastion biomes"},

@@ -2140,7 +2140,7 @@
    "name": "Boss dungeons, rogue spawners, tome towers",
    "pillar": "explore",
    "act": 0,
-   "role": "Underground boss dungeons, rogue spawners and the Act 2 tome towers, their chests rewritten to coins, rarity materials and books.",
+   "role": "Underground boss dungeons, rogue spawners and the Act 2 tome towers, their chests rewritten to gem beads, rarity materials and books.",
    "gap": "",
    "takes": [
     {
@@ -2160,7 +2160,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins in Apotheosis dungeon chests"
+     "what": "gem beads in Apotheosis dungeon chests"
     },
     {
      "to": "tconstruct:modifiers",
@@ -4653,7 +4653,7 @@
    "name": "Ducks and the quackling",
    "pillar": "survive",
    "act": 0,
-   "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch (coins once #640 lands).",
+   "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch for gem beads (#640).",
    "gap": "",
    "takes": [
     {
@@ -5067,10 +5067,10 @@
    "family": "exile",
    "mod": "exile_commons",
    "modName": "Exile Commons",
-   "name": "Market and the four coins",
+   "name": "Market and Gem Beads",
    "pillar": "settle",
    "act": 0,
-   "role": "Garnet, topaz, sapphire and diamond beads with prices from supply and need; coins only come from loot, drops, trade and bounties.",
+   "role": "Town stock and demand set prices. Trade in garnet, topaz, sapphire and diamond beads. Earn beads through trade and bounties, or find them in loot and drops.",
    "gap": "",
    "takes": [
     {
@@ -5083,7 +5083,7 @@
     {
      "from": "exile_frontier:bosses",
      "via": "drop",
-     "what": "coins from bosses",
+     "what": "gem beads from bosses",
      "known": true,
      "optional": false
     },
@@ -5097,49 +5097,49 @@
     {
      "from": "mowziesmobs:bosses",
      "via": "drop",
-     "what": "coins in boss loot",
+     "what": "gem beads in boss loot",
      "known": true,
      "optional": false
     },
     {
      "from": "legendary_monsters:side_bosses",
      "via": "drop",
-     "what": "coins in its structures' chests",
+     "what": "gem beads in its structures' chests",
      "known": true,
      "optional": false
     },
     {
      "from": "twilightforest:bosses",
      "via": "drop",
-     "what": "coins in boss loot",
+     "what": "gem beads in boss loot",
      "known": true,
      "optional": false
     },
     {
      "from": "incendium:nether",
      "via": "drop",
-     "what": "coins in Incendium chests",
+     "what": "gem beads in Incendium chests",
      "known": true,
      "optional": false
     },
     {
      "from": "apotheosis:dungeons",
      "via": "drop",
-     "what": "coins in Apotheosis dungeon chests",
+     "what": "gem beads in Apotheosis dungeon chests",
      "known": true,
      "optional": false
     },
     {
      "from": "betterdungeons:dungeons",
      "via": "drop",
-     "what": "coins in YUNG's dungeon chests",
+     "what": "gem beads in YUNG's dungeon chests",
      "known": true,
      "optional": false
     },
     {
      "from": "minecraft:structures",
      "via": "drop",
-     "what": "coins where structure chests had emeralds",
+     "what": "gem beads where structure chests had emeralds",
      "known": true,
      "optional": false
     },
@@ -5160,7 +5160,7 @@
     {
      "from": "exile_legends:calling",
      "via": "trade",
-     "what": "the reeve's asks and the Calling pay in coins",
+     "what": "the reeve's asks and the Calling pay in gem beads",
      "known": true,
      "optional": false
     }
@@ -5174,27 +5174,27 @@
     {
      "to": "nova_structures:structures",
      "via": "trade",
-     "what": "tavern traders sell for coins"
+     "what": "tavern traders sell for gem beads"
     },
     {
      "to": "numismatics:shops",
      "via": "trade",
-     "what": "the four coins, spent from the Core purse"
+     "what": "gem beads from the Core purse"
     },
     {
      "to": "numismatics:depositors",
      "via": "trade",
-     "what": "the four coins, spent from the Core purse"
+     "what": "gem beads from the Core purse"
     },
     {
      "to": "exile_core:station_work",
      "via": "hook",
-     "what": "the daily coin wage"
+     "what": "the daily wage in gem beads"
     },
     {
      "to": "exile_commons:keeping",
      "via": "trade",
-     "what": "upkeep in coins"
+     "what": "upkeep in gem beads"
     },
     {
      "to": "exile_command:town_growth",
@@ -5204,12 +5204,12 @@
     {
      "to": "ribbits:villages",
      "via": "hook",
-     "what": "coin trades instead of amethyst (#591)"
+     "what": "25 garnet beads per amethyst shard in Ribbit offers (#591)"
     },
     {
      "to": "tradingpost:post",
      "via": "trade",
-     "what": "offers in the four coins; an emerald offer is converted on listing (rule 8)"
+     "what": "emerald offers convert to gem beads when listed (rule 8)"
     }
    ]
   },
@@ -11751,7 +11751,7 @@
    "name": "Mobs and their drops",
    "pillar": "fight",
    "act": 0,
-   "role": "Hostile and passive mobs whose drops (string, bone, gunpowder, leather, slime, rotten flesh) are ingredients everywhere; player kills pay coins.",
+   "role": "Hostile and passive mobs whose drops (string, bone, gunpowder, leather, slime, rotten flesh) are ingredients everywhere; player kills pay gem beads.",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -11845,7 +11845,7 @@
    "name": "Structures and their loot",
    "pillar": "explore",
    "act": 0,
-   "role": "Villages, mineshafts, temples, monuments, trial chambers, strongholds and ancient cities, each with chests set to its act (Tinkers casts, act metals, coins instead of emeralds).",
+   "role": "Villages, mineshafts, temples, monuments, trial chambers, strongholds and ancient cities, each with chests set to its act (Tinkers casts, act metals, gem beads instead of emeralds).",
    "gap": "",
    "takes": [
     {
@@ -11885,7 +11885,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins where structure chests had emeralds"
+     "what": "gem beads where structure chests had emeralds"
     },
     {
      "to": "fishofthieves:fish",
@@ -15456,7 +15456,7 @@
    "name": "Dungeons",
    "pillar": "explore",
    "act": 1,
-   "role": "Skeleton, zombie and spider dungeons under every ring, loot capped at Act 1: the first spawner fights and coins underground.",
+   "role": "Skeleton, zombie and spider dungeons under every ring, loot capped at Act 1: the first spawner fights and gem beads underground.",
    "gap": "",
    "takes": [
     {
@@ -15476,7 +15476,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins in YUNG's dungeon chests"
+     "what": "gem beads in YUNG's dungeon chests"
     },
     {
      "to": "paraglider:spirit_orbs",
@@ -17893,7 +17893,7 @@
    "name": "Station workers and Work Crates",
    "pillar": "settle",
    "act": 1,
-   "role": "Townspeople hired from the Command Post work the same hand-worked stations a player does, drawing from and filling chalked Work Crates for a daily coin wage (docs/station-work.md): the pack's one way to staff a workshop.",
+   "role": "Hire townspeople at the Command Post for a daily wage in gem beads. They work the same hand stations as players, taking supplies from chalked Work Crates and returning finished goods (docs/station-work.md).",
    "gap": "",
    "takes": [
     {
@@ -17913,7 +17913,7 @@
     {
      "from": "exile_commons:market",
      "via": "hook",
-     "what": "the daily coin wage",
+     "what": "the daily wage in gem beads",
      "known": true,
      "optional": false
     },
@@ -17981,7 +17981,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins from bosses"
+     "what": "gem beads from bosses"
     },
     {
      "to": "exile_frontier:residents",
@@ -18107,7 +18107,7 @@
     {
      "to": "exile_commons:market",
      "via": "trade",
-     "what": "the reeve's asks and the Calling pay in coins"
+     "what": "the reeve's asks and the Calling pay in gem beads"
     }
    ]
   },
@@ -19180,7 +19180,7 @@
    "name": "Taverns, Hollowed hideouts, ruins, shrines and keyed forts",
    "pillar": "explore",
    "act": 1,
-   "role": "Vanilla-style finds placed by ring: taverns and remnant towns to rest and trade in, Hollowed camps, hideouts and manors, and keyed combat shrines, crypts and forts whose floors climb from the Settling to the Hardlands ring; their chests pay the act's materials and coins.",
+   "role": "Vanilla-style finds placed by ring: taverns and remnant towns to rest and trade in, Hollowed camps, hideouts and manors, and keyed combat shrines, crypts and forts whose floors climb from the Settling to the Hardlands ring; their chests pay the act's materials and gem beads.",
    "gap": "",
    "takes": [
     {
@@ -19207,7 +19207,7 @@
     {
      "from": "exile_commons:market",
      "via": "trade",
-     "what": "tavern traders sell for coins",
+     "what": "tavern traders sell for gem beads",
      "known": true,
      "optional": true
     }
@@ -19467,7 +19467,7 @@
    "name": "Ribbit villages and the Ribbits",
    "pillar": "settle",
    "act": 1,
-   "role": "Frog folk's swamp villages in the Settling ring: fishermen, gardeners, merchants and a sorcerer whose music buffs; traders once Commons turns their amethyst trades into coins (#591).",
+   "role": "Ribbit villages in the Settling swamps have fishermen, gardeners, merchants and a sorcerer whose music grants buffs. Ribbits trade in gem beads (#591).",
    "gap": "",
    "takes": [
     {
@@ -19480,7 +19480,7 @@
     {
      "from": "exile_commons:market",
      "via": "hook",
-     "what": "coin trades instead of amethyst (#591)",
+     "what": "25 garnet beads per amethyst shard in Ribbit offers (#591)",
      "known": true,
      "optional": false
     }
@@ -20897,7 +20897,7 @@
     {
      "from": "exile_commons:market",
      "via": "trade",
-     "what": "upkeep in coins",
+     "what": "upkeep in gem beads",
      "known": true,
      "optional": false
     }
@@ -21320,7 +21320,7 @@
    "name": "Sixteen side bosses in thirteen structures",
    "pillar": "fight",
    "act": 2,
-   "role": "Side bosses on Acts 2 to 8, each in its ring's structure and found with a locator eye of the previous act's metal; they drop that act's materials, coins and discs. Their gear, summoners, warpers and Enderitium are cut.",
+   "role": "Side bosses on Acts 2 to 8, each in its ring's structure and found with a locator eye of the previous act's metal; they drop that act's materials, gem beads and discs. Their gear, summoners, warpers and Enderitium are cut.",
    "gap": "",
    "takes": [
     {
@@ -21356,7 +21356,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins in its structures' chests"
+     "what": "gem beads in its structures' chests"
     }
    ]
   },
@@ -21424,7 +21424,7 @@
    "name": "Andesite and Brass Depositors",
    "pillar": "move",
    "act": 2,
-   "role": "Paid redstone: a coin's worth (andesite) or a set price (brass, Act 4) from the purse powers the block, the pack's train tolls and paid gates (#507).",
+   "role": "The Andesite Depositor charges one selected denomination for a redstone pulse. The Brass Depositor (Act 4) charges a set price in garnet beads. Both can collect train tolls or open paid gates (#507).",
    "gap": "",
    "takes": [
     {
@@ -21437,7 +21437,7 @@
     {
      "from": "exile_commons:market",
      "via": "trade",
-     "what": "the four coins, spent from the Core purse",
+     "what": "gem beads from the Core purse",
      "known": true,
      "optional": false
     },
@@ -21459,7 +21459,7 @@
    "name": "Vendors and Salepoints",
    "pillar": "settle",
    "act": 2,
-   "role": "A player's own shop: a Vendor sells or buys one item at the price its owner sets in copper, paid from and into the purse, with the takings banked on the Town Ledger; prices stay as set, so inflation shows as vendors to reprice (#507).",
+   "role": "A Vendor buys or sells one item. The owner sets a fixed price in garnet beads. Payments move between the customer's purse and the owner's Town Ledger account (#507).",
    "gap": "",
    "takes": [
     {
@@ -21472,7 +21472,7 @@
     {
      "from": "exile_commons:market",
      "via": "trade",
-     "what": "the four coins, spent from the Core purse",
+     "what": "gem beads from the Core purse",
      "known": true,
      "optional": false
     },
@@ -21624,7 +21624,7 @@
    "name": "The Trading Post",
    "pillar": "settle",
    "act": 2,
-   "role": "Trade with the whole square at once: one post lists every Commons shopkeeper and road peddler in the same Market Hall, priced in coins (Ian kept it, 2026-11-29); it works only inside a Market Hall.",
+   "role": "A Trading Post lists offers in gem beads from every Commons shopkeeper and road peddler in the same Market Hall. The post works only inside the hall.",
    "gap": "",
    "takes": [
     {
@@ -21637,7 +21637,7 @@
     {
      "from": "exile_commons:market",
      "via": "trade",
-     "what": "offers in the four coins; an emerald offer is converted on listing (rule 8)",
+     "what": "emerald offers convert to gem beads when listed (rule 8)",
      "known": true,
      "optional": false
     },
@@ -24892,7 +24892,7 @@
    "name": "Gob, the Trial Guardian and the two lightning-called Sniffers",
    "pillar": "fight",
    "act": 3,
-   "role": "Four optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Real lightning calls the Super Sniffer (Act 5) from a sniffer and the Ultra Sniffer (Act 7) from a near-defeated phase-two Super. Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
+   "role": "Four optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Real lightning calls the Super Sniffer (Act 5) from a sniffer and the Ultra Sniffer (Act 7) from a near-defeated phase-two Super. Each drops gem beads and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
    "gap": "",
    "takes": [
     {
@@ -25846,7 +25846,7 @@
    "name": "The reworked Nether and its structures",
    "pillar": "explore",
    "act": 4,
-   "role": "The Act 4-6 Nether behind the Descent: new biomes, piglin villages, labs, the sanctum and the Forbidden Castle with the Hovering Inferno, their chests holding Act 4-5 metals and coins.",
+   "role": "The Act 4-6 Nether behind the Descent: new biomes, piglin villages, labs, the sanctum and the Forbidden Castle with the Hovering Inferno, their chests holding Act 4-5 metals and gem beads.",
    "gap": "",
    "takes": [
     {
@@ -25885,7 +25885,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins in Incendium chests"
+     "what": "gem beads in Incendium chests"
     },
     {
      "to": "tconstruct:foundry",
@@ -26133,7 +26133,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins in boss loot"
+     "what": "gem beads in boss loot"
     },
     {
      "to": "exile_frontier:bestiary",
@@ -26428,7 +26428,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "coins in boss loot"
+     "what": "gem beads in boss loot"
     },
     {
      "to": "exile_frontier:bestiary",
@@ -27533,7 +27533,7 @@
    "name": "Crypts, graveyards, keeps, shrines and the Final Terminal",
    "pillar": "explore",
    "act": 5,
-   "role": "Where the necromancer's craft is learned and its bosses wait: dark structures in the Frontier and Hardlands rings and the outer End, each one's biome tag set to its ring; their loot is coins, Goety's materials and scrolls, never gear.",
+   "role": "Where the necromancer's craft is learned and its bosses wait: dark structures in the Frontier and Hardlands rings and the outer End, each one's biome tag set to its ring; their loot is gem beads, Goety's materials and scrolls, never gear.",
    "gap": "",
    "takes": [
     {
@@ -27717,7 +27717,7 @@
    "name": "The Dead King and Echo of Tyros",
    "pillar": "fight",
    "act": 5,
-   "role": "The blood and fire schools' Act 5 bosses: the Catacombs throne (re-summoned with the phylactery) and the Nether Citadel (called with the Cinderous Soulcaller); loot is inks, scrolls, coins and two verb rings, no gear.",
+   "role": "The blood and fire schools' Act 5 bosses: the Catacombs throne (re-summoned with the phylactery) and the Nether Citadel (called with the Cinderous Soulcaller); loot is inks, scrolls, gem beads and two verb rings, no gear.",
    "gap": "",
    "takes": [
     {

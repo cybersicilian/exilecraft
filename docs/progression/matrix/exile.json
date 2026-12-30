@@ -1,6 +1,6 @@
 {
   "family": "exile",
-  "about": "Our own mods. They are the hubs: skills, stations, coins, towns and the Frontier bosses are what most other mods plug into. Other families reference these ids in their 'takes'.",
+  "about": "Our own mods. They are the hubs: skills, stations, gem beads, towns and the Frontier bosses are what most other mods plug into. Other families reference these ids in their 'takes'.",
   "mods": {
     "exile_core": {
       "name": "Exile Core",
@@ -207,12 +207,12 @@
             {"from": "exile_core:ledger", "via": "gate", "what": "the act, from the leads' closed chapters"}
           ]},
         "station_work": {"name": "Station workers and Work Crates", "pillar": "settle", "act": 1,
-          "role": "Townspeople hired from the Command Post work the same hand-worked stations a player does, drawing from and filling chalked Work Crates for a daily coin wage (docs/station-work.md): the pack's one way to staff a workshop.",
+          "role": "Hire townspeople at the Command Post for a daily wage in gem beads. They work the same hand stations as players, taking supplies from chalked Work Crates and returning finished goods (docs/station-work.md).",
           "leaf": "A service: what a worker makes goes into the out crate as the station's own output, so the station's links carry it on, not this one.",
           "takes": [
             {"from": "exile_core:stations", "via": "hook", "what": "the stations they work, through the Workable contract"},
             {"from": "exile_commons:towns", "via": "hook", "what": "the townspeople who take the job"},
-            {"from": "exile_commons:market", "via": "hook", "what": "the daily coin wage"},
+            {"from": "exile_commons:market", "via": "hook", "what": "the daily wage in gem beads"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"},
             {"from": "exile_command:command_post", "via": "hook", "what": "station workers are hired from the post"}
           ]},
@@ -290,27 +290,27 @@
             {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"},
             {"from": "exile_command:town_growth", "via": "hook", "what": "Completed construction stages place buildings in the settlement."}
           ]},
-        "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
-          "role": "Garnet, topaz, sapphire and diamond beads with prices from supply and need; coins only come from loot, drops, trade and bounties.",
+        "market": {"name": "Market and Gem Beads", "pillar": "settle", "act": 0,
+          "role": "Town stock and demand set prices. Trade in garnet, topaz, sapphire and diamond beads. Earn beads through trade and bounties, or find them in loot and drops.",
           "takes": [
             {"from": "exile_commons:towns", "via": "trade", "what": "what towns make and need"},
-            {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
+            {"from": "exile_frontier:bosses", "via": "drop", "what": "gem beads from bosses"},
             {"from": "neovitae:demon_realm", "via": "drop", "what": "beads by worth from the Demon Realm's chests"},
-            {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
-            {"from": "legendary_monsters:side_bosses", "via": "drop", "what": "coins in its structures' chests"},
-            {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},
-            {"from": "incendium:nether", "via": "drop", "what": "coins in Incendium chests"},
-            {"from": "apotheosis:dungeons", "via": "drop", "what": "coins in Apotheosis dungeon chests"},
-            {"from": "betterdungeons:dungeons", "via": "drop", "what": "coins in YUNG's dungeon chests"},
-            {"from": "minecraft:structures", "via": "drop", "what": "coins where structure chests had emeralds"},
+            {"from": "mowziesmobs:bosses", "via": "drop", "what": "gem beads in boss loot"},
+            {"from": "legendary_monsters:side_bosses", "via": "drop", "what": "gem beads in its structures' chests"},
+            {"from": "twilightforest:bosses", "via": "drop", "what": "gem beads in boss loot"},
+            {"from": "incendium:nether", "via": "drop", "what": "gem beads in Incendium chests"},
+            {"from": "apotheosis:dungeons", "via": "drop", "what": "gem beads in Apotheosis dungeon chests"},
+            {"from": "betterdungeons:dungeons", "via": "drop", "what": "gem beads in YUNG's dungeon chests"},
+            {"from": "minecraft:structures", "via": "drop", "what": "gem beads where structure chests had emeralds"},
             {"from": "exile_legends:raids", "via": "drop", "what": "lair loot and raid trophies"},
             {"from": "exile_legends:roads", "via": "trade", "what": "peddlers carry goods between towns"},
-            {"from": "exile_legends:calling", "via": "trade", "what": "the reeve's asks and the Calling pay in coins"}
+            {"from": "exile_legends:calling", "via": "trade", "what": "the reeve's asks and the Calling pay in gem beads"}
           ]},
         "keeping": {"name": "Chunk keeping and Outpost Deeds", "pillar": "settle", "act": 2,
           "role": "Chunks stay loaded only when the economy pays for it: the pack's one chunk loader.",
           "takes": [
-            {"from": "exile_commons:market", "via": "trade", "what": "upkeep in coins"}
+            {"from": "exile_commons:market", "via": "trade", "what": "upkeep in gem beads"}
           ]},
         "road_tamper": {"name": "The road tamper and the shared road surfaces", "pillar": "move", "act": 0,
           "role": "Lays road one tile a use from the material you carry (gravel, paving, flagstone, pavers; a dirt path with none), from the same surface table town roads pave from (#1465).",
