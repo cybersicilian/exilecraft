@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.Map;
 import java.util.Optional;
+import com.cybersicilian.exile_core.skills.FieldSociety;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
@@ -140,20 +141,29 @@ public final class LawPerks {
 
     // ---- Tax Evasion -------------------------------------------------------------------------------------------------
 
-    /** Bankruptcy: whether {@code p} may go bankrupt with {@code town}: more heat there than the mark it leaves, and not yet this calendar year. */
+    private static Optional<UUID> localAccount(ServerPlayer p,UUID town) {
+        return FieldSociety.creditor(p).filter(id->SettlementData.get(p.server).town(town)
+                .filter(t->t.settlement.person(id).isPresent()).isPresent());
+    }
+
+    /** Bankruptcy: whether {@code p} may go bankrupt with {@code town}: a fine or local debt, once per calendar year. */
     public static boolean canGoBankrupt(ServerPlayer p, UUID town) {
         ServerLevel level = p.serverLevel();
         UUID me = Characters.id(p);
         CompoundTag years = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(BANKRUPT);
         long year = WorldCalendar.date(level.getServer()).year();
         return (!years.contains(me.toString()) || years.getLong(me.toString()) < year)
-                && Law.standing(level, town, me).heat() > Heat.SUSPECT;
+                && (Law.standing(level,town,me).heat()>Heat.SUSPECT || localAccount(p,town).isPresent()
+                    || CrimePerks.iou(p).filter(i->i.town().equals(town)).isPresent());
     }
 
     /** Bankruptcy: wipes {@code p}'s heat and warrants with {@code town}, leaves the mark (Suspect) and notes the year. */
     public static void goBankrupt(ServerPlayer p, UUID town) {
         ServerLevel level = p.serverLevel();
         UUID me = Characters.id(p);
+        if (!ExileSkills.has(p,BANKRUPTCY) || !canGoBankrupt(p,town)) return;
+        localAccount(p,town).ifPresent(resident->FieldSociety.discharge(p,resident));
+        if (CrimePerks.iou(p).filter(i->i.town().equals(town)).isPresent()) CrimePerks.tearUp(p);
         Law.clear(level, town, me, LawEnds.Clearance.PARDONED);
         Law.addHeat(level, town, me, Heat.SUSPECT, Optional.empty());
         CompoundTag kept = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
@@ -175,12 +185,11 @@ public final class LawPerks {
         return artifact(stack) && !ExileSkills.has(seller, NO_QUESTIONS);
     }
 
-    /** Tax Evasion's Cash Only (Ian, 2026-12-14): a fence pays in coin, and keeps no cut of a sale it pays so. */
+    /** Cash Only pays loose gem beads on a fence sale. The purse takes overflow. */
     public static final String CASH_ONLY = "tax_evasion.cash_only";
 
     /**
-     * The share of the fence's cut taken off: all of it with Made or with Cash Only (every fence sale is paid in
-     * coin), else the seller's Fence's Cut bonus.
+     * The share of the fence's cut taken off: all of it with Made or with Cash Only, else the seller's Fence's Cut bonus.
      */
     public static double cutOff(ServerPlayer seller) {
         return ExileSkills.has(seller, MADE) || ExileSkills.has(seller, CASH_ONLY) ? 1

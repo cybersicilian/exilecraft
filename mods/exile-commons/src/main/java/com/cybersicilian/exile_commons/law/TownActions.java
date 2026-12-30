@@ -49,6 +49,28 @@ final class TownActions implements FieldSociety.Town {
         for(var t:town.settlement.people) if(!t.id.equals(m.getUUID()) && p.serverLevel().getEntity(t.id) instanceof Mob n && n.distanceTo(m)<8) return t;
         return null;
     }
+    private static boolean offer(ServerPlayer p,Mob m,Townsperson who,String which) {
+        if (who==null || !(m instanceof TownspersonEntity) || !m.isAlive() || m.isSleeping() || m.isBaby()
+                || p.distanceToSqr(m)>36 || !p.hasLineOfSight(m)) return false;
+        return switch (which) {
+            case "sample" -> "cook".equals(who.profession) || "baker".equals(who.profession);
+            case "sob" -> who.relationship(Characters.id(p))>=Relationship.Level.FRIENDLY.from
+                    && who.purse>=2 && Purse.balance(p)<=Long.MAX_VALUE-2;
+            default -> false;
+        };
+    }
+
+    private static long pawn(ServerPlayer p,Mob m,SettlementData.Town town,Townsperson resident) {
+        var stack=p.getMainHandItem();
+        if (resident==null || !(m instanceof TownspersonEntity local) || !m.isAlive() || m.isSleeping() || m.isBaby()
+                || !com.cybersicilian.exile_commons.law.talk.Underworld.keepsTavern(town,local)
+                || p.distanceToSqr(m)>36 || !p.hasLineOfSight(m) || local.getTradingPlayer()!=null
+                || stack.isEmpty() || Purse.value(stack)>0 || Purse.refuses(stack)
+                || com.cybersicilian.exile_core.shop.ShopValues.holdsContents(stack)) return 0;
+        long price=Math.min(resident.purse, FenceSale.honest(p,stack.copyWithCount(1)));
+        return price>0 && Purse.balance(p)<=Long.MAX_VALUE-price ? price : 0;
+    }
+
     @Override public String story(ServerPlayer p,Mob m,String topic) {
         if(topic.equals("sentence")) return WatchData.get(p.server).sentence(Characters.id(p)).map(s->s.secondsLeft()+" s").orElse("");
         var town=here(p);
@@ -56,12 +78,17 @@ final class TownActions implements FieldSociety.Town {
         var resident=person(p,m);
         var s=town.settlement;
         return switch(topic) {
+            case "pawn" -> {
+                long price=pawn(p,m,town,resident);
+                yield price>0 ? Purse.format(price) : "";
+            }
             case "founder" -> {
                 var founder=s.people.stream().filter(t->t.founder).findFirst().orElse(null);
                 var player=town.charteredBy==null?null:Characters.awake(p.server,town.charteredBy);
                 var elder=founder==null?null:p.serverLevel().getEntity(founder.id);
                 yield s.name+" · "+(player!=null?Characters.name(player):elder!=null?elder.getName().getString():"Founding families");
             }
+            case "sob","sample" -> offer(p,m,resident,topic) ? topic : "";
             case "stake" -> resident != null && m instanceof TownspersonEntity adult && !adult.isBaby()
                     ? (resident.purse >= 3 ? Purse.format(3) : "News") : "";
             case "news" -> {
@@ -181,6 +208,31 @@ final class TownActions implements FieldSociety.Town {
         var town=here(p); var t=person(p,m);
         if(town==null || t==null) return false;
         switch(kind) {
+            case "pawn": {
+                long price=pawn(p,m,town,t);
+                if (price<=0) return false;
+                t.purse-=price;
+                p.getMainHandItem().shrink(1);
+                Purse.add(p,price);
+                break;
+            }
+            case "sample": return offer(p,m,t,kind);
+            case "sob":
+                if (!offer(p,m,t,kind)) return false;
+                t.purse-=2;
+                Purse.add(p,2);
+                break;
+            case "newBrew","restockBrew": {
+                var bottle=p.getMainHandItem();
+                long price=kind.equals("restockBrew") ? 3 : 2;
+                if (m.isBaby() || m.isSleeping() || !m.isAlive() || !p.hasLineOfSight(m) || m.distanceToSqr(p)>36
+                        || !com.cybersicilian.exile_core.food.larder.CellarDrink.own(p,bottle)
+                        || t.purse<price || Purse.balance(p)>Long.MAX_VALUE-price) return false;
+                t.purse-=price;
+                bottle.shrink(1);
+                Purse.add(p,price);
+                break;
+            }
             case "wager":
                 if (t.purse < 3 || Purse.balance(p) > Long.MAX_VALUE - 3) return false;
                 t.purse -= 3;

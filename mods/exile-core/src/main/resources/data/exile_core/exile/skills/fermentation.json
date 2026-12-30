@@ -60,42 +60,42 @@
         {
           "id": "skim",
           "name": "Skim",
-          "text": "lift a spoiling batch out before it sours the keg",
+          "text": "lift a spoiling stack out of a ferment before it rots",
           "level": 15,
-          "needs": "a keg or wine barrel",
-          "how": "Right-click a spoiling keg to lift the batch out before it sours."
+          "needs": "an empty hand and a spoiling batch",
+          "how": "Alt + Use · Rescue a spoiling stack before it rots. Each stack gains one extra day, once."
         },
         {
           "id": "cellar_sense",
           "name": "Cellar Sense",
           "text": "see which room in your home suits each kind of ferment",
           "level": 25,
-          "needs": "",
-          "how": "Look at a keg to see which room suits its ferment."
+          "needs": "a home or keg",
+          "how": "Alt + Use · Use an empty hand at home to compare rooms and recipes. At a keg, hold a sample to find a suitable vessel."
         },
         {
           "id": "blend",
           "name": "Blend",
-          "text": "mix two finished batches of one kind into one that carries both effects",
+          "text": "blend two wines or two keg drinks into one carrying both benefits",
           "level": 40,
-          "needs": "two finished batches of one kind",
-          "how": "Mix two finished batches of one kind in a keg to carry both effects."
+          "needs": "two different wines or two keg drinks with distinct benefits",
+          "how": "Alt + Use · Hold one in each hand at a keg or fermentation barrel. Spend both for one drink with both benefits."
         },
         {
           "id": "bottle_conditioning",
           "name": "Bottle Conditioning",
-          "text": "bottles you fill keep improving on the shelf for a week",
+          "text": "let a bottled drink mature for up to a week to extend its beneficial effects",
           "level": 65,
-          "needs": "bottles",
-          "how": "Fill bottles from a batch and they keep improving on the shelf for a week."
+          "needs": "a finished drink with a timed benefit",
+          "how": "Take a finished drink from a keg or fermentation barrel by hand. Its timed benefits last 10% longer per day, up to 70%."
         },
         {
           "id": "house_style",
           "name": "House Style",
           "text": "a tavern you sell to asks for your batches by name, as a standing order",
           "level": 90,
-          "needs": "",
-          "how": "Sell batches to a tavern and it asks for yours by name as a standing order."
+          "needs": "a tavern merchant and a drink you bottled",
+          "how": "Alt + Use · Sell your own drink to start a daily order. Return empty-handed to ask which drink the keeper wants."
         }
       ]
     }

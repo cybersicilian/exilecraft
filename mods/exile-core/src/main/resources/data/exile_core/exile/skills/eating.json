@@ -76,10 +76,10 @@
         {
           "id": "spread",
           "name": "Spread",
-          "text": "set a dish on a table and everyone who eats from it gets its table effect",
+          "text": "divide a dish among four diners so each gets its table effect",
           "level": 40,
-          "needs": "a dish and a table",
-          "how": "Set a dish on a table; everyone who eats from it gets its table effect."
+          "needs": "a fresh dish with a table effect and a table",
+          "how": "Crouch and use a dish with a table effect on a table. For five minutes each guest can use an empty hand to take a share."
         },
         {
           "id": "eating_contest",

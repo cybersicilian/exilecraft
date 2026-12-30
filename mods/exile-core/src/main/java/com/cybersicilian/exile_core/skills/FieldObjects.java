@@ -28,6 +28,7 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.block.entity.*;
@@ -114,8 +115,9 @@ final class FieldObjects {
                 c -> c.edit() && c.at(".*(barrel|crate)") && !Locks.keepsOut(c.l,c.b,c.p), c -> bottom(c));
         add("tidying.sweep", "a broom or brush", "Sweep loose items into one place.",
                 c -> c.hand(".*(broom|brush)") && c.edit(), c -> sweep(c));
-        add("tidying.straighten", "a frame or sign", "Square it up.",
-                c -> c.target instanceof ItemFrame || c.edit() && c.s.hasProperty(BlockStateProperties.ROTATION_16), c -> straighten(c));
+        HomeChests.actions();
+        add("tidying.straighten", "a crooked frame, painting or sign", "Square it up.",
+                FieldObjects::canStraighten, FieldObjects::straighten);
         add("warding.keepsake", "a keepsake and a party member", "Give one to the ally. It signals their fall.",
                 c -> c.ally() && !c.h.isEmpty(), c -> {
             var token=c.h.split(1); mark(token,"keeper",Characters.id(c.p).toString()); give((ServerPlayer)c.target,token); return true;
@@ -340,11 +342,39 @@ final class FieldObjects {
         }
         return moved;
     }
-    static boolean straighten(PerkAction c) {
-        if(c.target instanceof ItemFrame frame && allowed(c.p,frame.blockPosition())) { frame.setRotation(0); return true; }
-        return c.edit() && c.l.setBlockAndUpdate(c.b,c.s.setValue(BlockStateProperties.ROTATION_16,
-                Math.round(c.s.getValue(BlockStateProperties.ROTATION_16)/4f)*4%16));
+    private static boolean canStraighten(PerkAction c) {
+        if (c.target instanceof ItemFrame frame) {
+            if (frame.getRotation() == 0 || !allowed(c.p, frame.getPos())) return false;
+            var data = new CompoundTag();
+            frame.addAdditionalSaveData(data);
+            return !data.getBoolean("Fixed") && !Locks.keepsOut(c.l, frame.getPos(), c.p);
+        }
+        if (c.target instanceof Painting painting) {
+            var anchor = painting.getPos();
+            var back = anchor.relative(painting.getDirection().getOpposite());
+            return allowed(c.p, anchor) && allowed(c.p, back) && !Locks.keepsOut(c.l, back, c.p) && painting.survives();
+        }
+        return c.edit() && c.l.getBlockEntity(c.b) instanceof SignBlockEntity sign && !sign.isWaxed()
+                && c.s.hasProperty(BlockStateProperties.ROTATION_16) && c.s.getValue(BlockStateProperties.ROTATION_16) % 4 != 0;
     }
+
+    /** Re-anchor the same painting using its own dimensions and wall. No respawn, variant draw or item drop. */
+    static void square(Painting painting) {
+        var pos = painting.getPos();
+        painting.setYRot(painting.getDirection().toYRot());
+        painting.setXRot(0);
+        painting.setPos(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    static boolean straighten(PerkAction c) {
+        if (!canStraighten(c)) return false;
+        if (c.target instanceof ItemFrame frame) frame.setRotation(0);
+        else if (c.target instanceof Painting painting) square(painting);
+        else return c.l.setBlockAndUpdate(c.b,c.s.setValue(BlockStateProperties.ROTATION_16,
+                Math.round(c.s.getValue(BlockStateProperties.ROTATION_16)/4f)*4%16));
+        return true;
+    }
+
     static void tick(ServerPlayer p) {
         if(p.tickCount%20!=0) return;
         var hit=(BlockHitResult)p.pick(4,1,false);

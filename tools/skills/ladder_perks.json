@@ -1305,14 +1305,14 @@
   "falling": {
     "pratfall": [
       {"id": "tuck", "name": "Tuck", "text": "curl up as you fall and only your legs are hurt"},
-      {"id": "look_out_below", "name": "Look Out Below", "text": "yell on the way down and allies below step aside"},
+      {"id": "look_out_below", "name": "Look Out Below", "text": "warn party members directly below you and help them step aside"},
       "soft_target", "spring_heels", "cannonball", "walk_it_off", "comet"
     ]
   },
   "fasting": {
     "ascetic": [
-      {"id": "tighten_the_belt", "name": "Tighten the Belt", "text": "pull your belt in a notch and your stomach stops growling"},
-      {"id": "water_fast", "name": "Water Fast", "text": "water alone quiets the pangs of a fast"},
+      {"id": "tighten_the_belt", "name": "Tighten the Belt", "text": "once a day, shake off the low-calorie slowdown for one hour"},
+      {"id": "water_fast", "name": "Water Fast", "text": "drink water while hungry to sprint and swim at resting calorie cost for two minutes"},
       "grumbling", "break_fast", "light_on_your_feet", "hollow", "vision_quest"
     ]
   },

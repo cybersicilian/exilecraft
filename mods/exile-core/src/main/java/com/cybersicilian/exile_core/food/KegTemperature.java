@@ -27,7 +27,7 @@ public final class KegTemperature {
     }
 
     /** The keg's temperature step, or -1 when it can't be read. */
-    static int of(@Nullable BlockEntity keg) {
+    public static int of(@Nullable BlockEntity keg) {
         if (keg == null) return -1;
         try {
             Method m = getter;

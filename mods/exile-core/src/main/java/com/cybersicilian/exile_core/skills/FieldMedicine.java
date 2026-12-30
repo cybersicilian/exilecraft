@@ -1,31 +1,21 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -102,8 +92,8 @@ public final class FieldMedicine {
             start(c.p,"cough",200);
             sound(c.p,SoundEvents.PANDA_SNEEZE,0.7f); return true;
         });
-        add("fasting.tighten_the_belt", "", "Tighten your belt to quiet hunger for an hour.",
-                c -> !active(c.p,"belt"), c -> c.buff("belt",1000));
+        add("fasting.tighten_the_belt", "some calories left, below a quarter full", "Tighten your belt to walk at full speed for one game hour. Eating ends it. Starvation still hurts.",
+                c -> RestPerks.low(c.p) && !active(c.p,"nextBelt"), c -> RestPerks.tighten(c.p));
         add("recovery.splint", "stick and off-hand string", "Splint your worst wound.",
                 c -> c.h.is(Items.STICK) && c.o.is(Items.STRING), c -> {
             if(ExileBody.treatNeediest(c.p,Treatment.SPLINT).isEmpty()) return false;
@@ -220,9 +210,10 @@ public final class FieldMedicine {
         return false;
     }
     private static void drink(LivingEntityUseItemEvent.Finish e) {
-        if(e.getEntity() instanceof ServerPlayer p && has(p,"fasting.water_fast") && e.getItem().getOrDefault(DataComponents.POTION_CONTENTS,
+        if(e.getEntity() instanceof ServerPlayer p && has(p,"fasting.water_fast") && RestPerks.low(p)
+                && e.getItem().is(Items.POTION) && e.getItem().getOrDefault(DataComponents.POTION_CONTENTS,
                 net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)) {
-            start(p,"belt",2400); p.removeEffect(MobEffects.HUNGER);
+            start(p,"waterFast",2400); p.removeEffect(MobEffects.HUNGER);
         }
     }
     private static void wound(LivingDamageEvent.Post e) {

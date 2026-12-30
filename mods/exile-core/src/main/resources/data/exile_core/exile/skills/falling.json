@@ -56,23 +56,23 @@
           "text": "take 40% less fall damage and limp for five seconds",
           "level": 5,
           "needs": "",
-          "how": "Hold crouch while falling."
+          "how": "Crouch and fall straight down. If you know Breakfall, moving sideways while crouched favours a roll."
         },
         {
           "id": "look_out_below",
           "name": "Look Out Below",
-          "text": "yell on the way down and allies below step aside",
+          "text": "warn party members directly below you and help them step aside",
           "level": 10,
-          "needs": "",
-          "how": "Alt + Use · Shout to warn allies below."
+          "needs": "a fall of over two blocks and a party member below",
+          "how": "Alt + Use · Warn allies in your landing path. Crouching allies hold their ground."
         },
         {
           "id": "soft_target",
           "name": "Soft Target",
-          "text": "land on a mob and it takes the fall",
+          "text": "land on a hostile mob and it takes the fall",
           "level": 15,
           "needs": "",
-          "how": "Land on a mob and it takes the fall."
+          "how": "Aim for a vulnerable foe below you. If it takes no damage you still take the fall."
         },
         {
           "id": "spring_heels",
@@ -80,7 +80,7 @@
           "text": "beds, hay, wool and slime bounce you most of the way back up",
           "level": 25,
           "needs": "a bed, hay, wool or slime",
-          "how": "Land on a bed, hay bale, wool or slime to bounce most of the way back up."
+          "how": "Land upright on a bed, hay bale, wool or slime. Hold crouch to stay down."
         },
         {
           "id": "cannonball",
