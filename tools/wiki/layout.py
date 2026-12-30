@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
@@ -12,10 +13,22 @@ from power_terms import display  # noqa: E402
 from views import BROWSE, ONE, TYPE, Page, Site, cat_slug, esc, slugify
 
 from catalogues import PAGE_SIZE, Catalogues
+from recipe_chain import article_assets
+from wiki_stations import StationMentions
 
 
-def rail(site: Site) -> str:
-    """The left rail, identical on every page except the current link (marked by shell())."""
+@dataclass(frozen=True)
+class Navigation:
+    """Shared internal links for the rail and page text of this edition."""
+    html: str
+    stations: StationMentions
+
+    def __contains__(self, href: str) -> bool:
+        return f'href="{href}"' in self.html
+
+
+def rail(site: Site) -> Navigation:
+    """Prepare destinations once. The shell marks the current page."""
     w, cnt = site.w, site.count
     a = lambda href, t, n=None: f'<a href="{href}">{esc(t)}{f"<span>{n}</span>" if n is not None else ""}</a>'
     top = w["guides"]
@@ -30,16 +43,22 @@ def rail(site: Site) -> str:
     if ledger:
         out += ['<h4>Progression Ledger</h4>', *(a(site.href(g["s"]), g["t"]) for g in ledger)]
     out += ['<h4>Tools</h4>', a("recipe-chain.html", "Recipe Chains"), a("random.html", "Random Page"), a("all.html", "All Categories")]
-    return "".join(out)
+    return Navigation("".join(out), StationMentions(site))
 
 
-def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str = "", main_cls: str = "") -> str:
+def shell(title: str, body: str, navigation: Navigation, here: str, rev: str, desc: str = "", main_cls: str = "") -> str:
+    if main_cls not in ("directory", "chains"):
+        body = navigation.stations(body, here)
     extra = (f'<link rel="stylesheet" href="{main_cls}.css?v={rev}"><script src="{main_cls}.js?v={rev}" defer></script>'
              if main_cls in ("field", "skills") else "")
     has_lists = main_cls == "directory" or 'class="lookup"' in body
     catalogue = f'<script src="catalogue.js?v={rev}" defer></script>' if has_lists else ""
+    if main_cls != "chains":
+        interactive = any(key in body for key in ('class="cui"', 'class="chain-link"', 'class="station-link"',
+                                                  'data-choices=', 'class="adv-screen"', 'class="adv-map"'))
+        extra += article_assets(interactive)
     cur = f'href="{here}"'
-    rail_html = rail_html.replace(cur + ">", cur + ' class="on" aria-current="page">', 1)
+    rail_html = navigation.html.replace(cur + ">", cur + ' class="on" aria-current="page">', 1)
     meta = f'<meta name="description" content="{esc(desc[:180])}">' if desc else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

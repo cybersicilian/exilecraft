@@ -187,7 +187,15 @@ function lookup(section) {
     const template = document.createElement("template");
     template.innerHTML = "<table><tbody>" + (await response.json()).join("") + "</tbody></table>";
     const rows = template.content.querySelector("tbody").rows;
-    return Array.from(rows, row => ({row, text: normalize([...row.cells].map(cell => cell.textContent).join(" "))}));
+    return Array.from(rows, row => {
+      const text = [...row.cells].map(cell => cell.textContent);
+      for (const tag of row.querySelectorAll("[data-tag]")) {
+        text.push("#" + tag.dataset.tag);
+        const name = tag.querySelector("strong");
+        if (name) text.push("#" + name.textContent);
+      }
+      return {row, text: normalize(text.join(" "))};
+    });
   }
   function append() {
     for (const {row} of matching.slice(count, count + 24)) body.append(row);

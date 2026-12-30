@@ -67,9 +67,7 @@
     const tag = el("label", "", root.item.fluid ? "Amount (mB)" : "Quantity");
     tag.htmlFor = count.id;
     const batch = el("span", "chain-batch", runs(graph.top.runs), " · ", units(root.item, root.n), " per run");
-    const method = root.item.methods.length > 1 ?
-      picker.processButton(graph.top, product, true, "chain-control chain-method", "Process · " + recipe.station) :
-      el("strong", "", recipe.station);
+    const method = picker.method(graph.top, product, true, "toolbar-method");
     const bars = el("div", "chain-tools", el("div", "qty-group", tag, qty), method, batch);
     if (recipe.grid) bars.append(link(recipe.grid, "Recipe Grid ↗"));
     if (quantity !== initial.n || root !== initial || graph.choices.inputs.size || graph.choices.methods.size) {
@@ -113,9 +111,8 @@
     const block = el("div", "chain-block", control);
     if (!node.cycle) {
       for (const product of node.products.values()) {
-        if (product.item.methods.length <= (top || product.method ? 1 : 0)) continue;
-        const text = node.products.size > 1 ? product.item.name : product.method?.recipe.station || "Processes";
-        block.append(picker.processButton(node, product, top, "node-process", text));
+        if (product.method) block.append(picker.method(node, product, top, "graph-method"));
+        else if (product.item.methods.length) block.append(picker.processButton(node, product, top, "node-process"));
       }
     }
     return block;
@@ -288,9 +285,7 @@
       const output = cell();
       for (const p of node.products.values()) {
         output.append(named(p.item, p.made));
-        if (p.item.methods.length > (node === graph.top ? 1 : 0)) {
-          output.append(picker.processButton(node, p, node === graph.top, "", r.station));
-        } else output.append(el("small", "", r.station));
+        output.append(picker.method(node, p, node === graph.top));
         if (p.spare) output.append(el("small", "", units(p.item, p.spare) + " left over"));
         if (p.method.chance < 1) output.append(el("small", "", percent(p.method.chance) + " chance"));
       }

@@ -119,7 +119,7 @@ def recipes(site: Site, p: Page) -> str:
             time = recipe.get("time", "").replace(" s", " seconds")
             gear = f" with {esc(needs)}" if needs else ""
             servings = f" Each batch makes {count}." if count > 1 else ""
-            return f'<p>At the Cook’s Table{gear}, this dish takes {esc(time)}.{servings}</p>' if time else ""
+            return f'<p>At the {site.station_link("exile_core:cooks_table")}{gear}, this dish takes {esc(time)}.{servings}</p>' if time else ""
         if not recipe.get("in") or len(recipe["in"]) > 5 or not recipe.get("st"):
             continue
         if any(slot.get("o") == [rid] for slot in recipe["in"]):

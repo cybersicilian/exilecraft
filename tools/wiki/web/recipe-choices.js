@@ -52,6 +52,13 @@ const RecipeChoices = (() => {
     node.item.missing ? "No Matching Ingredient" : choices.methods.get(node.item.id) === "stock" ? "On Hand" :
       node.recipe ? node.recipe.station : node.item.raw ? "Raw Material" : "Obtain Separately";
 
+  function station(recipe) {
+    if (!recipe.stationUrl) return recipe.station;
+    const target = link(recipe.stationUrl, recipe.station);
+    target.className = "station-link";
+    return target;
+  }
+
   function attach(book, actions) {
     const pop = el("div", "recipe-pop");
     pop.setAttribute("role", "dialog");
@@ -61,6 +68,8 @@ const RecipeChoices = (() => {
     dialog.setAttribute("aria-labelledby", "choice-title");
     document.body.append(pop, dialog);
     const hints = RecipeHints.attach(dialog, {el, btn, icon, fmt});
+    hints.delegate(".station-link", link => [el("strong", "", link.textContent),
+      el("span", "hint-note", link.pathname.split("/").pop().startsWith("process-") ? "Browse Recipes" : "View Station")]);
     let back;
     let anchor, returnTo, timer, pinned = false, restoring = false;
     function focusBack(target) {
@@ -179,9 +188,9 @@ const RecipeChoices = (() => {
     }, true);
     window.addEventListener("resize", position);
 
-    function picker({title, hint, entries, row, key, prompt, limit = Infinity}) {
+    function picker({title, hint, entries, row, key, prompt, limit = Infinity, origin, replace = false}) {
       hints.hide();
-      if (dialog.open) {
+      if (dialog.open && !replace) {
         // Keep the original list, query and scroll position when looking inside a process.
         const parent = [...dialog.childNodes], trigger = document.activeElement;
         const previous = dialog.querySelector(".choice-list"), scroll = previous.scrollTop;
@@ -193,8 +202,8 @@ const RecipeChoices = (() => {
           focusBack(trigger);
           hints.hide();
         };
-      } else {
-        returnTo = anchor || document.activeElement;
+      } else if (!dialog.open) {
+        returnTo = origin || anchor || document.activeElement;
         back = null;
         close();
       }
@@ -227,7 +236,7 @@ const RecipeChoices = (() => {
           batch.append(btn("pick-more", "", () => {
             const start = shown;
             addRows();
-            list.children[start]?.querySelector("button")?.focus();
+            list.children[start]?.querySelector("button,a[href]")?.focus();
           }, "Show More"));
         }
         list.append(batch);
@@ -251,7 +260,7 @@ const RecipeChoices = (() => {
       filter.addEventListener("keydown", e => {
         if (e.key === "ArrowDown" || e.key === "Enter") {
           e.preventDefault();
-          const first = list.querySelector("button:not(:disabled)");
+          const first = list.querySelector(".process-pick") || list.querySelector("button:not(:disabled),a[href]");
           if (e.key === "ArrowDown") first?.focus();
           else if (matches.length === 1) first?.click();
         }
@@ -317,12 +326,13 @@ const RecipeChoices = (() => {
       const other = entries.some(item => !allowed.has(item));
       const use = item => process ? actions.make(process.node, process.product, process.method,
         {input: edge.input, item}) : actions.swap(edge, item);
-      const hint = process ? "Choose an ingredient to use " + process.method.recipe.station +
-        " for " + process.product.item.name + "." :
-        "Choose " + units(edge.item, edge.qty) + " for " + edge.parent.item.name + ".";
+      const hint = process ? el("span", "", "Choose an ingredient to use ", station(process.method.recipe),
+        " for " + process.product.item.name + ".") :
+        el("span", "", "Choose " + units(edge.item, edge.qty) + " for " + edge.parent.item.name + ".");
+      if (other) hint.append(" Greyed entries are in the tag but don’t match this recipe.");
       picker({
         title: tag ? hints.tagName(tag) : "Ingredient Choices",
-        hint: hint + (other ? " Greyed entries are in the tag but don’t match this recipe." : ""),
+        hint,
         entries, key: itemKey, prompt: "Filter by name or ID",
         row: item => itemButton(item, item === edge.item && allowed.has(item), allowed.has(item), () => use(item))
       });
@@ -377,14 +387,14 @@ const RecipeChoices = (() => {
         },
         row: ({m, heading, details, name}) => {
           const active = (product.method || null) === m;
-          const head = el("span", "process-name", el("strong", "", m?.recipe.station || heading));
+          const head = el("span", "process-name", el("strong", "", m ? station(m.recipe) : heading));
           if (m) head.append(el("b", "process-yield", amount(item, m.n)));
           if (m?.chance < 1) head.append(el("span", "process-chance", percent(m.chance) + " chance"));
           const button = btn("choice-option process-pick", heading + ", " + details,
-            choose(() => actions.make(node, product, m)), head, el("span", "pick-mark", active ? "✓" : "›"));
+            choose(() => actions.make(node, product, m)), el("span", "pick-mark", active ? "✓" : "›"));
           button.dataset.method = name || "stock";
           if (active) button.setAttribute("aria-current", "true");
-          const row = el("div", "process-row", button);
+          const row = el("div", "process-row", el("div", "process-heading", head, button));
           const parts = el("div", "process-ingredients");
           if (m) {
             for (const input of m.recipe.inputs) parts.append(ingredient(input, {node, product, method: m}));
@@ -403,10 +413,23 @@ const RecipeChoices = (() => {
       const label = "Choose Process for " + item.name + current + ", " + fmt(item.methods.length) +
         (item.methods.length === 1 ? " process" : " processes");
       const button = btn("method-open " + cls, label, () => methods(node, product, top),
-        el("span", "", text), el("span", "method-count", fmt(item.methods.length), " ▾"));
+        text ? el("span", "", text) : null, el("span", "method-count", fmt(item.methods.length), " ▾"));
       button.setAttribute("aria-haspopup", "dialog");
       button.dataset.product = item.id;
       return button;
+    }
+    function method(node, product, top, cls = "") {
+      const recipe = product.method?.recipe;
+      if (!recipe) return processButton(node, product, top, cls, "Processes");
+      const line = el("span", "method-line " + cls, station(recipe));
+      if (product.item.methods.length > (top || cls === "graph-method" ? 1 : 0)) {
+        const name = cls === "graph-method" && node.products.size > 1 ? product.item.name : "";
+        const button = processButton(node, product, top, cls === "graph-method" ? "node-process" :
+          cls === "toolbar-method" ? "chain-method" : "", name);
+        hints.describe(button, () => ["Choose Process", el("span", "hint-note", product.item.name)]);
+        line.append(button);
+      }
+      return line;
     }
     function group(edge, tag) {
       const allowed = edge.input.slot.options;
@@ -451,8 +474,9 @@ const RecipeChoices = (() => {
           }
         }
         const method = p.method;
-        const text = method ? methodName(method) + " · " + runs(node.runs) : status(node, graph.choices);
-        const foot = el("div", "preview-method", el("span", "", text));
+        const text = method ? [station(method.recipe), methodName(method).slice(method.recipe.station.length),
+          " · " + runs(node.runs)] : [status(node, graph.choices)];
+        const foot = el("div", "preview-method", el("span", "", ...text));
         const top = node === graph.top;
         if (!node.cycle && p.item.methods.length > (top ? 1 : 0)) {
           foot.append(processButton(node, p, top));
@@ -468,7 +492,7 @@ const RecipeChoices = (() => {
       if (node.cycle) parts.push(el("small", "", "This route loops back. Supply this amount before starting."));
       return parts;
     }
-    return {bind, items, processButton, tagButton: hints.tagButton, close, alternatives, restore: focusBack, dismiss() {
+    return {bind, items, processButton, method, picker, hints, tagButton: hints.tagButton, close, alternatives, restore: focusBack, dismiss() {
       hints.hide();
       closePicker();
       close();

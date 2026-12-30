@@ -50,7 +50,7 @@ def shared_tags(archive: Path):
     # Load the loader's built-in common tags before the mods and datapacks.
     with zipfile.ZipFile(archive) as jar:
         for name in jar.namelist():
-            match = re.fullmatch(r"data/([\w.-]+)/tags/(item|block|fluid)/(.+)\.json", name)
+            match = re.fullmatch(r"data/([\w.-]+)/tags/(item|block|fluid|worldgen/biome|function)/(.+)\.json", name)
             if match:
                 ns, kind, tag = match.groups()
                 yield f"{kind}:{ns}:{tag}", json.loads(jar.read(name))

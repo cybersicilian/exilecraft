@@ -37,7 +37,7 @@
 }
 .chain-count:focus { width: 10ch; }
 #chain button.chain-control:hover, .zoom button:enabled:hover, .chain-quantity button:enabled:hover,
-.swap-item:hover, .tag-open:hover, .choice-option:enabled:hover, .pick-close:hover {
+.swap-item:hover, .tag-open:hover, .choice-option:enabled:hover:not(.process-pick), .pick-close:hover {
   background: var(--ground-2) !important; color: var(--ink);
 }
 .chain-frame { border: 1px solid var(--rule); overflow: hidden; border-radius: 4px; }
@@ -127,14 +127,32 @@ button.method-open {
   font-size: .78rem; padding: 2px 4px; font-variant-numeric: tabular-nums;
 }
 .legend-method { color: var(--link); margin-left: 6px; font-size: 1.1rem; }
-#chain button.node-process {
-  display: flex; width: 100%; position: relative; padding: 3px 5px; border: 1px solid var(--brass);
+#chain .method-line {
+  display: inline-flex; gap: 6px; align-items: center; max-width: 100%; line-height: 1.15;
+}
+.method-line .station-link { white-space: normal; min-width: 0; }
+#chain .toolbar-method { border: 1px solid var(--rule); padding-left: 9px; border-radius: 5px; background: var(--panel-2); }
+#chain .toolbar-method .station-link { white-space: normal; padding-block: 7px; }
+#chain .toolbar-method .method-open { padding-inline: 4px; min-height: 34px; border-left: 1px solid var(--rule); }
+#chain .toolbar-method:not(:has(button)) { padding-right: 9px; }
+#chain .method-line button { flex-shrink: 0; }
+#chain .chain-table .method-line { display: flex; flex-wrap: wrap; font-size: .81rem; gap: 2px 5px; }
+#chain .graph-method, #chain .chain-block > button.node-process {
+  display: flex; justify-content: space-between; width: 100%; position: relative; padding: 3px 5px; border: 1px solid var(--brass);
   border-top: none; border-radius: 0 0 5px 5px; font-size: .76rem; min-height: 28px;
   background: var(--panel-2); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
 }
+#chain .graph-method .station-link { flex: 1; text-align: center; }
+#chain .graph-method { gap: 3px; padding-inline: 3px; }
+#chain .graph-method:has(button) .station-link { text-align: left; }
+#chain .graph-method .method-count { padding: 3px; }
+#chain .graph-method .method-open { justify-content: center; }
+#chain .graph-method .method-open { font-size: .76rem; min-height: 25px; max-width: 55%; flex-wrap: wrap; }
+#chain .graph-method .method-open:has(span:only-child) { min-width: 27px; }
+#chain .graph-method .method-open span { min-width: 0; }
 #chain button.node-process:is(:hover,:focus-visible) { color: var(--ink); background: var(--ground-2); }
 #chain .node-process .method-count { padding: 1px 2px; }
-#chain .chain-node:has(+ .node-process) { border-radius: 5px 5px 0 0; }
+#chain .chain-node:has(+ :is(.node-process, .graph-method)) { border-radius: 5px 5px 0 0; }
 #chain .chain-node:has(.node-tag) .node-product { padding-inline: 10px; }
 #chain .node-process:focus-visible { z-index: 2; }
 button.method-open:hover, button.chain-reset:hover, button.pick-more:hover { text-decoration: underline; }
@@ -212,7 +230,7 @@ button.pick-close { border-radius: 4px; font-size: 1.6rem; min-width: 38px; min-
 .choice-line + .choice-line { border-top: 1px solid var(--rule); }
 button.choice-option { gap: 10px; text-align: left; width: 100%; padding: 8px 10px; min-height: 52px; }
 button.choice-option:focus-visible { outline-offset: -3px; }
-button.choice-option[aria-current=true] { background: color-mix(in srgb, var(--good) 12%, var(--panel)); }
+button.choice-option[aria-current=true]:not(.process-pick) { background: color-mix(in srgb, var(--good) 12%, var(--panel)); }
 .pick-text { display: grid; gap: 2px; min-width: 0; flex: auto; }
 .pick-text strong { font-size: var(--step-0); font-weight: 600; }
 .pick-text small { color: var(--ink-soft); font-size: .75rem; }
@@ -221,12 +239,14 @@ button.choice-option[aria-current=true] { background: color-mix(in srgb, var(--g
 button.pick-more, .pick-empty { display: block; text-align: center; width: 100%; margin: 6px auto; }
 /* The row is one large target. Tag controls are independent siblings above it. */
 .process-row { position: relative; padding: 10px 12px; isolation: isolate; }
-.process-row:has([aria-current=true]) {
+.process-row:has(.process-pick[aria-current=true]) {
   background: color-mix(in srgb, var(--good) 9%, var(--panel)); box-shadow: inset 3px 0 var(--good);
 }
-.process-row:has(.process-pick:is(:hover,:focus-visible)) { background: var(--panel-2); }
+.process-row:has(.process-pick:is(:hover,:focus-visible)):not(:has(.process-pick[aria-current])) { background: var(--panel-2); }
+.process-heading { display: flex; align-items: center; gap: 6px; }
+.process-heading .station-link { position: relative; z-index: 2; font-weight: 600; }
 .process-row button.process-pick {
-  min-height: 0; width: 100%; padding: 0; justify-content: space-between; background: transparent !important;
+  min-height: 24px; width: auto; flex: 1 0 24px; padding: 0; justify-content: flex-end;
 }
 .process-pick::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .process-pick:focus-visible::after { outline: 2px solid var(--res); outline-offset: -2px; }

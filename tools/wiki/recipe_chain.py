@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -41,9 +42,10 @@ def for_article(site, key: str, owner: str) -> bool:
     return bool(owner) and site.info(key.partition("|")[0].lstrip("~"))["s"] == owner
 
 
-def link(recipe=None, item=None) -> str:
+def link(recipe=None, item=None, title: str = "") -> str:
     from html import escape
-    return f'<a class="chain-link" href="{escape(href(recipe, item))}">Recipe Chain</a>'
+    name = "Recipe Chain" + (" for " + title if title else "")
+    return f'<a class="chain-link" href="{escape(href(recipe, item))}" aria-label="{escape(name)}"></a>'
 
 
 def chance(row: dict, slot: dict) -> float:
@@ -127,6 +129,9 @@ class RecipeIndex:
         self.items.append((key, label(name), icon, page, int(resource(key)), int(key in self.tools), *([sources] if sources else [])))
         return idx
 
+    def title(self, key: str) -> str:
+        return self.items[self.item(key)][1]
+
     def tag(self, key: str, members: list[str], fluid=False) -> int:
         prefix = "~" if fluid else ""
         handle = prefix + key
@@ -156,13 +161,9 @@ class RecipeIndex:
         for s in row["out"]:
             for key in keys(s, output=True):
                 outputs.append((self.item(key), s.get("n", 1), chance(row, s)))
-        station = row.get("st", "").strip("\x05\x06")
-        if re.fullmatch(r"[\w.-]+:[\w./-]+", station):
-            station = self.site.info(station)["t"]
-        station = {"Crafting grid": "Crafting Grid", "Blast furnace": "Blast Furnace",
-                   "Smithing table": "Smithing Table"}.get(station, station)
-        return (row["id"], row.get("ty", ""), label(station) or "Crafting", grid,
-                inputs, outputs, row.get("time") or "")
+        station, url = self.site.stations.resolve(row)
+        return (row["id"], row.get("ty", ""), station, grid,
+                inputs, outputs, row.get("time") or "", url)
 
     def export(self, targets: dict) -> dict:
         public = self.site.w["recipes"]
@@ -207,21 +208,37 @@ def bookmarks(out: Path, targets: dict) -> None:
                                 f'<a href="{target}">View Recipes</a></html>', encoding="utf-8")
 
 
+ARTICLE_ASSETS = ("recipe-chain.css", "recipe-wiki.css", "recipe-hints.js", "recipe-choices.js", "recipe-wiki.js")
+
+
+def asset(name: str, raw: bytes) -> str:
+    url = name + "?v=" + hashlib.sha256(raw).hexdigest()[:12]
+    return f'<link rel="stylesheet" href="{url}">' if name.endswith(".css") else f'<script defer src="{url}"></script>'
+
+
+@lru_cache(maxsize=2)
+def article_assets(interactive: bool) -> str:
+    names = ARTICLE_ASSETS if interactive else ("recipe-wiki.css",)
+    return "".join(asset(name, (WEB / name).read_bytes()) for name in names)
+
+
 def publish(site, book, write, out: Path, title: str):
+    site.stations.publish(book)
+    site.ingredients.write(out)
     bookmarks(out, book.targets)
     data = RecipeIndex(site).export(book.targets)
     # A plain external script makes a downloaded wiki usable over file:// too.
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     assets = {"recipe-index.js": "window.recipeIndex=" + encoded + ";\n"}
-    for name in ("recipe-chain.css", "recipe-plan.js", "recipe-layout.js", "recipe-hints.js",
+    for name in ("recipe-chain.css", "recipe-wiki.css", "recipe-plan.js", "recipe-layout.js", "recipe-hints.js",
                  "recipe-choices.js", "recipe-chain.js"):
         assets[name] = (WEB / name).read_text(encoding="utf-8")
     refs = []
     for name, text in assets.items():
         raw = text.encode()
         (out / name).write_bytes(raw)
-        url = name + "?v=" + hashlib.sha256(raw).hexdigest()[:12]
-        refs.append(f'<link rel="stylesheet" href="{url}">' if name.endswith(".css") else f'<script defer src="{url}"></script>')
+        refs.append(asset(name, raw))
+    (out / "recipe-wiki.js").write_bytes((WEB / "recipe-wiki.js").read_bytes())
     intro = 'Trace a recipe to its raw materials. Change ingredients or processes and see how much to gather.'
     html = f'''{''.join(refs)}
 <article id="chain" class="page">
