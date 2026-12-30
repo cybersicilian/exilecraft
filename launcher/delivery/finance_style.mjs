@@ -33,6 +33,13 @@ export const financeStyle=`
 #filings p{margin:8px 0}
 #filings .columns,#filings .accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0}
 #filings .depth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+#filings .sessions{margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#filings .sessions svg{display:block;width:100%;max-height:130px;margin:6px 0}
+#filings .sessions b{color:var(--gold);font-size:14px}
+#filings .scrollDays{max-height:174px;overflow:auto;padding-right:4px}
+#filings .scrollDays [role=row]:first-child{position:sticky;top:0;background:#211e19;z-index:1}
+#filings .premiums{overflow:auto;margin:12px 0}
+#filings .premiums .statement{min-width:260px}
 #filings .statement{font-size:13px}
 #filings .statement [role=row]{display:grid;grid-template-columns:1.45fr repeat(var(--measures),minmax(0,1fr));padding:5px 0;gap:5px;border-bottom:1px solid var(--rule);text-align:right;align-items:baseline}
 #filings .statement [role=row]>:first-child{color:var(--dim);text-align:left}

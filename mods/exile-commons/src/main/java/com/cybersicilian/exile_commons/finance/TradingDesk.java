@@ -115,11 +115,7 @@ public final class TradingDesk {
             String asset=prefix+f.id;
             var owners=b.owners(asset);
             long issued=(prefix.equals("p")?4:10)-owners.getOrDefault(f.key(),0L);
-            List<Tick> ticks=new ArrayList<>();
-            for(var t:b.tape.reversed()) if(t.asset().equals(asset)) {
-                ticks.addFirst(new Tick(t.day(),t.price(),t.units()));
-                if(ticks.size()==16) break;
-            }
+            List<Tick> ticks=b.history.chart(b,asset);
             Firm parent=CorporateControl.parent(b,f);
             String name=f.id==1?BANK:(f.association==null?f.kind.name():f.association.title)+" #"+f.id;
             if(parent!=null && !f.failed) name+=" · Board #"+parent.id;

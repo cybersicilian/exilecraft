@@ -5,7 +5,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 
 /** No party keys, private orders, account names, external locations or arbitrary text cross this boundary. */
 final class Gazette {
-    record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks) {}
+    record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks,List<long[]> daily,List<long[]> premiums) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
                   long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
@@ -25,7 +25,7 @@ final class Gazette {
             desks.add(new long[]{l.venue(),side?1:0,l.price(),l.size(),l.divisor()});
         long depth=ask==null?0:b.orders.values().stream().filter(o->!o.bid() && o.asset().equals(a) &&
                 o.price()==ask.price()).mapToLong(Order::units).sum();
-        return new Quote(b.issued(a),bid==null?0:bid.price(),ask==null?0:ask.price(),depth,prints,desks.isEmpty()?null:desks);
+        return new Quote(b.issued(a),bid==null?0:bid.price(),ask==null?0:ask.price(),depth,prints,desks.isEmpty()?null:desks,b.history.daily(a),b.history.options(a));
     }
     static String publish(Exchange b) {
         List<Filing> out=new ArrayList<>();

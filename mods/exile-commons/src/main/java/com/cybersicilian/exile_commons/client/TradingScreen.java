@@ -286,7 +286,7 @@ public final class TradingScreen extends Screen {
         line(1,81,w/2-2,"Last · "+price(s),RED_INK);
         line(w/2,81,w/2,"Yours "+s.owned()+" / "+s.issued()+" · free "+s.free(),INK);
         int third=w/3;
-        line(1,96,third,"Price →",INK);
+        line(1,96,third,"Closes →",INK);
         line(third,96,third,"Bid × Size #Desk",INK);
         line(third*2,96,third,"Ask × Size #Desk",INK);
         for(int i=0;i<3;i++) {

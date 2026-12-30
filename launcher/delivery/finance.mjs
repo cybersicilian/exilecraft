@@ -40,12 +40,30 @@ function validDepth(q,max,integer){
   }
   return !!count[0]===!!q.ask&&!!count[1]===!!q.bid;
 }
+function validSeries(q,max,day,integer){
+  for(const [key,cap,width] of [["daily",28,4],["premiums",8,6]]){
+    if(!Object.hasOwn(q,key))continue;
+    if(!Array.isArray(q[key])||!q[key].length||q[key].length>cap)return false;
+    let last=day;
+    for(const r of q[key]){
+      if(!Array.isArray(r)||r.length!==width||!integer(r[0],0,last))return false;
+      if(key==="daily"){
+        if(!integer(r[1],1,1e12)||!integer(r[2],1,1e12)||!integer(r[3],0,Math.min(max,r[2])))return false;
+        last=r[0]-1;
+      }else{
+        if(!integer(r[1],r[0]+1,r[0]+120)||!integer(r[2],0,1)||!r.slice(3).every(n=>integer(n,1,1e6))||!r[2]&&r[4]>max)return false;
+        last=r[0];
+      }
+    }
+  }
+  return !q.daily||!q.tape.length||q.daily[0][0]===q.tape[0][0]&&q.daily[0][1]===q.tape[0][1];
+}
 export function validFinance(e,{list,row,integer}){
   if(!Object.hasOwn(e,"finance"))return true;
   const keys=new Set(),amount=n=>integer(n,0,1e12);
-  const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape",...(q&&Object.hasOwn(q,"desks")?["desks"]:[])])&&validDepth(q,max,integer)&&integer(q.issued,0,max)&&
+  const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape",...["desks","daily","premiums"].filter(k=>q&&Object.hasOwn(q,k))])&&validDepth(q,max,integer)&&integer(q.issued,0,max)&&
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
-      integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
+      integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
     if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
@@ -173,12 +191,13 @@ function schedule(title,head,rows){
     ${rows.map(([name,...values])=>`<div role="row">${cell(name,"rowheader")}${values.map(x=>cell(x,"cell")).join("")}</div>`).join("")}
   </div>`;
 }
+const close=q=>q.daily?.[0]??q.tape[0];
 function valuation(f,day){
   const classes=f.kind==="HOARD"?[f.common]:[f.common,f.preferred];
   const float=classes.filter(q=>q.issued>0);
-  const recent=q=>q.tape.length&&day-q.tape[0][0]<=2;
+  const recent=q=>close(q)&&day-close(q)[0]<=2;
   return !f.failed&&float.length&&float.every(recent)?
-    float.reduce((sum,q)=>sum+q.issued*q.tape[0][1],0):"—";
+    float.reduce((sum,q)=>sum+q.issued*close(q)[1],0):"—";
 }
 function comparison(filings,markets,day){
   // Never sum unlike currencies, count unplaced stock as issued, or invent missing quotes.
@@ -214,7 +233,7 @@ function accounts(f,profit,day){
 }
 function tape(q,day,kind){
   const rows=q.tape.map(([d,p,n,i])=>[i?"Issue":"Resale",d,p,n]);
-  if(!rows.length)return `<div><b>${kind}</b><small>No recorded trades</small></div>`;
+  if(!rows.length)return `<div><b>${kind}</b><small>${q.daily?"Earlier trades below":"No recorded trades"}</small></div>`;
   const volume=q.tape.reduce((sum,t)=>sum+t[2],0);
   const gap=q.tape[0][1]-q.tape.at(-1)[1];
   const move=rows.length>1?` · <span aria-label="Price change">${gap>0?"↑ +":gap<0?"↓ ":"→ "}${fmt(gap)}</span>`:"";
@@ -422,7 +441,7 @@ function fundReport(f,filings,day){
     labels.push((issuer?nameOf(issuer):"Charter")+" №"+id+" · "+[c&&c+" common",p&&p+" preferred"].filter(Boolean).join(", "));
     for(const [units,q] of [[c,issuer?.common],[p,issuer?.preferred]]){
       if(!units)continue;
-      const last=q?.tape[0];
+      const last=q&&close(q);
       if(!last||day-last[0]>2||issuer.failed)complete=false;
       else value+=units*last[1];
     }
@@ -490,6 +509,23 @@ function depthTable(f){
   return `<div class="depth">${book(f.common,"Common Desks")}${book(f.preferred,"Preferred Desks")}</div>
     <small>Up to three levels per side. Secondary sellers pay the desk fee per share, rounded down. New issues are exempt.</small>`;
 }
+function sessions(q,kind,day){
+  const rows=q.daily||[],last=rows[0],first=rows.at(-1);
+  let body="";
+  if(rows.length>1||last&&!q.tape.length){
+    const high=Math.max(...rows.map(r=>r[1])),peak=Math.max(...rows.map(r=>r[2]));
+    const caption=`${kind} · Days ${first[0]}–${last[0]} · Close ${fmt(last[1])}${day-last[0]>2?" · stale":""}`;
+    const marks=rows.map(([d,p,n],i)=>{
+      const x=280-(i+1)*280/rows.length+140/rows.length,h=54*p/high,v=20*n/peak;
+      return `<g><title>Day ${d} · close ${p} · volume ${n}</title><path d="M${x} 58v-${h}" stroke="var(--gold)" stroke-width="4"/><circle cx="${x}" cy="${58-h}" r="3" fill="var(--gold)"/><path d="M${x} 86v-${v}" stroke="var(--sky)" stroke-width="7"/></g>`;
+    });
+    body=`<div class="sessions"><div><b>${caption}</b><svg viewBox="0 0 280 90" role="img" aria-label="${caption}. Price above volume."><path stroke="var(--rule)" d="M0 58H280 M0 86H280"/>${marks.join("")}</svg>
+      <small>● Close above · ▮ volume below · trading days only</small></div>
+      <div class="scrollDays" tabindex="0" aria-label="${kind} daily prices and volume">${schedule(kind+" History",["Close","Units","New"],rows.map(([d,p,n,a])=>["Day "+d,p,n,a]))}</div></div>`;
+  }
+  if(q.premiums)body+=`<div class="premiums">${schedule(kind+" Options",["Expiry","Strike","Units","Paid"],q.premiums.map(([d,end,put,k,n,fee])=>[(put?"Put":"Call")+" · d"+d,end,k,n,fee]))}<small>Premiums paid per contract at signing · charter writers only</small></div>`;
+  return body;
+}
 function board(f,filings){
   if(!f.parent&&f.kind!=="CORPORATION")return "";
   const links=filings.flatMap((p,i)=>p.market===f.market&&(p.id===f.parent||p.parent===f.id)?
@@ -497,7 +533,7 @@ function board(f,filings){
   return links.length?`<p><b>${f.parent?"Elected Director":"Directs"}</b> · ${links.join(" · ")}<br>“The chair has changed hands. The debts prefer to sit where they are.”</p>`:"";
 }
 function filing(f,day,market,rank,filings){
-  const q=f.common,last=q.tape[0],profit=f.income-f.wages-f.inputs-f.fees;
+  const q=f.common,last=close(q),profit=f.income-f.wages-f.inputs-f.fees;
   return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${f.newsDay}">
    <summary><span><strong>${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
@@ -517,6 +553,7 @@ function filing(f,day,market,rank,filings){
    ${activity(f)}
    ${accounts(f,profit,day)}
    ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} lots per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
+   ${sessions(q,"Common",day)}${sessions(f.preferred,"Preferred",day)}
    ${depthTable(f)}
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
      ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.

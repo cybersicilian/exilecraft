@@ -126,14 +126,36 @@ def filings(town, day, goods):
             seen.add(key)
         return bool(counts[0])==bool(q['ask']) and bool(counts[1])==bool(q['bid'])
 
+    def history(q, size):
+        for field, limit, columns in (("daily",28,4),("premiums",8,6)):
+            if field not in q:
+                continue
+            rows = q[field]
+            if not isinstance(rows,list) or not 1 <= len(rows) <= limit:
+                return False
+            latest = day
+            for r in rows:
+                if not isinstance(r,list) or len(r)!=columns or not count(r[0],latest):
+                    return False
+                if field=="daily":
+                    if not (price(r[1]) and price(r[2]) and count(r[3],min(size,r[2]))):
+                        return False
+                    latest = r[0]-1
+                else:
+                    if not (count(r[1],r[0]+120) and r[1]>r[0] and count(r[2],1)
+                            and all(price(n) and n<=1_000_000 for n in r[3:]) and (r[2] or r[4]<=size)):
+                        return False
+                    latest = r[0]
+        return ("daily" not in q or not q["tape"] or q["daily"][0][:2]==q["tape"][0][:2])
+
     def quote(q, size):
-        if not isinstance(q, dict) or set(q)-{'desks'} != {'bid', 'ask', 'issued', 'depth', 'tape'}:
+        if not isinstance(q, dict) or set(q)-{'desks','daily','premiums'} != {'bid', 'ask', 'issued', 'depth', 'tape'}:
             return False
         tape = q['tape']
         return (count(q['issued'], size) and count(q['depth'], size) and count(q['bid']) and count(q['ask'])
                 and depth(q,size) and isinstance(tape, list) and len(tape) <= 7 and all(
                     isinstance(p, list) and len(p) == 4 and count(p[0], day) and price(p[1])
-                    and price(p[2]) and p[2] <= size and count(p[3], 1) for p in tape))
+                    and price(p[2]) and p[2] <= size and count(p[3], 1) for p in tape) and history(q,size))
 
     def term(t):
         if not isinstance(t, list) or len(t) not in (7,8,9,10):
@@ -411,6 +433,17 @@ def add_economy(world, report, read, ids=None):
         economy = project(raw, report, history, ids)
         # Leave room for the map under the Worker's existing 3.6 MB request limit.
         budget = 3570000 - len(json.dumps(report, separators=(',', ':')).encode())
+        if len(json.dumps(economy)) >= budget and "finance" in economy:
+            # Drop optional time series first. Keep the latest observations
+            # whenever they are still on the original transaction tape.
+            for filing in economy["finance"]:
+                for field in ("common","preferred"):
+                    q = dict(filing[field])
+                    q.pop("premiums",None)
+                    if "daily" in q:
+                        q["daily"] = q["daily"][:1]
+                    filing[field] = q
+            economy["limited"] = True
         if len(json.dumps(economy)) >= budget and "finance" in economy:
             economy.pop("finance")
             economy["limited"] = True

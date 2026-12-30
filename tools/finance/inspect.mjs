@@ -14,6 +14,23 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.HISTORY){
+      const issuer=p.locator('#filings details[data-sector="INDEX"]');
+      if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
+      const table=name=>issuer.getByRole('table',{name,exact:true});
+      assert.equal(await table("Common History").getByRole("row").count(),29);
+      assert((await issuer.innerText()).includes("Close 6 · stale"));
+      assert((await table("Common History").innerText()).includes("Day 58"));
+      const receipts=await table("Common Options").innerText();
+      assert(receipts.includes("Call · d58")&&receipts.includes("Put · d58"));
+      await issuer.locator(".scrollDays").first().focus();
+      await issuer.locator(".sessions").first().evaluate(el=>el.scrollIntoView({block:"start"}));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/history-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.CROWN){
       await p.locator('[name=book]').selectOption('Banks');
       const bank=p.locator('#filings details[data-sector="BANK"]');

@@ -280,6 +280,7 @@ final class Contracts {
             b.entry(d.writer,d.kind+" #"+d.id+" signed · fee +"+d.fee);
             b.entry(who,d.kind+" #"+d.id+" signed · fee −"+d.fee);
             if(d.kind==Kind.CALL || d.kind==Kind.PUT) {
+                if(!b.invited.containsKey(d.id)) b.history.option(d,b.day);
                 TradingDesk.flow(b,who,0,0,0,-d.fee);
                 TradingDesk.flow(b,d.writer,0,0,0,d.fee);
             }
@@ -330,7 +331,7 @@ final class Contracts {
             long required=max(ceilDiv(d.face(),4L),multiplyExact(max(0,d.price-spot),d.units));
             return max(0,required-b.cash(lock(d.id)));
         }
-        long last=b.tape.reversed().stream().filter(t->t.asset().equals(d.asset)).findFirst().map(Print::price).orElse(d.price);
+        long last=b.history.mark(b,d.asset,d.price);
         return max(0,multiplyExact(last,d.units)-b.cash(lock(d.id)));
     }
     static void settle(Exchange b) {

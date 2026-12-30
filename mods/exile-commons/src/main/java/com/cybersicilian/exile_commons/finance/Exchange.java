@@ -62,6 +62,7 @@ public final class Exchange {
     public final HouseBooks houses=new HouseBooks();
     final Performance performance=new Performance();
     Map<String,TradingDesk.Flows> flows=new TreeMap<>();
+    MarketHistory history=new MarketHistory();
     List<Print> tape = new ArrayList<>();
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
@@ -96,6 +97,7 @@ public final class Exchange {
         x.statements=new TreeMap<>(x.statements);
         x.flows=new TreeMap<>(x.flows);
         x.performance.restore();
+        x.history.restore();
         x.houses.restore();
         x.intelligence.restore();
         x.orders=new TreeMap<>(x.orders);
@@ -284,6 +286,7 @@ public final class Exchange {
     }
     void print(String asset,long price,long units,boolean issue) {
         tape.add(new Print(day,asset,price,units,issue));
+        history.trade(tape.getLast());
         if(tape.size()>256) tape.removeFirst();
     }
     Order best(String asset,boolean bid,String skip) {
