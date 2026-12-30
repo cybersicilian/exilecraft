@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.character.TraitBalance;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.house.Sleep;
@@ -184,7 +185,7 @@ public final class BoonVerbs {
     static List<LivingEntity> scout(ServerPlayer p) {
         if (!p.isShiftKeyDown()) return List.of();
         boolean people = has(p, OddVerbs.SILVER_TONGUE)
-                && (p.getMainHandItem().is(Items.PAPER) || p.getMainHandItem().is(Items.WRITABLE_BOOK));
+                && (RoleMaterials.writingSurface(p.getMainHandItem()) || p.getMainHandItem().is(Items.WRITABLE_BOOK));
         boolean vermin = has(p, OddVerbs.TERRIER);
         boolean grave = has(p, SHALLOW_GRAVE) && p.level().getBlockState(p.blockPosition().below()).is(BlockTags.DIRT);
         if (!people && !vermin && !grave) return List.of();
