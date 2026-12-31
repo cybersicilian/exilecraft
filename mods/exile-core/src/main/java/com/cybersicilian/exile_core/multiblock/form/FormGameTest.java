@@ -327,7 +327,7 @@ public final class FormGameTest {
     }
 
     /** Puts a cell's first matcher's block there (a tag's first block); air and "any" cells are left empty. */
-    private static void place(GameTestHelper h, BlockPos p, @Nullable List<BlockMatcher> matchers) {
+    public static void place(GameTestHelper h, BlockPos p, @Nullable List<BlockMatcher> matchers) {
         if (matchers == null || matchers.isEmpty()) return;
         BlockMatcher m = matchers.get(0);
         ResourceLocation id = ResourceLocation.tryParse(m.value());
