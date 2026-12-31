@@ -5,13 +5,10 @@
       "item": "ars_nouveau:abjuration_essence"
     },
     {
-      "item": "exile_core:focus_lens"
-    },
-    {
       "item": "ars_nouveau:dowsing_rod"
     },
     {
-      "item": "minecraft:spyglass"
+      "item": "ars_nouveau:spell_sensor"
     },
     {
       "tag": "irons_spellbooks:eldritch_focus"

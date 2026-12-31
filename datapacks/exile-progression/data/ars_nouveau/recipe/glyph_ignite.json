@@ -2,16 +2,13 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "supplementaries:flint_shard"
-    },
-    {
-      "item": "ars_nouveau:fire_essence"
+      "item": "minecraft:flint"
     },
     {
       "tag": "minecraft:coals"
     },
     {
-      "tag": "minecraft:coals"
+      "item": "create:cinder_flour"
     },
     {
       "tag": "irons_spellbooks:fire_focus"

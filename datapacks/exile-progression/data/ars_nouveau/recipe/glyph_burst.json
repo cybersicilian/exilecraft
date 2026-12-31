@@ -5,22 +5,13 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
-      "item": "create:precision_mechanism"
-    },
-    {
-      "item": "minecraft:tnt"
-    },
-    {
-      "item": "minecraft:tnt"
-    },
-    {
-      "item": "minecraft:tnt"
-    },
-    {
-      "item": "minecraft:tnt"
-    },
-    {
       "item": "minecraft:firework_star"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:dragon_breath"
     }
   ],
   "output": {

@@ -41,6 +41,7 @@ Run from the repository root. Keep the checkout's build queue, the shared game s
 python3 -B -m unittest discover -s tools/wiki -p 'test_*.py'
 python3 -B tools/gui/spellbook_tabs.py --check
 python3 -B tools/progression/test_focus_routes.py
+python3 -B tools/progression/test_glyph_routes.py --log docs/progression/glyph-scribing.txt
 python3 -B tools/progression/build.py --check
 python3 -B tools/wiki/build.py --vanilla "$VANILLA_JAR" --jars "$MOD_DIR" --out "$WIKI_OUT"
 python3 -B tools/wiki/check_links.py "$WIKI_OUT"
@@ -65,6 +66,27 @@ The focus check uses the local content index (by default `pack-run/content-index
 | `aSpentCarrierCannotStartATimer`, `aTimerUsesOnlyItsLiveSlot`, `repeatRequiresASuccessfulFirstPlay` | Compare mana before and after the beat. Check successful, failed and edited decks. A removed scroll never returns. |
 | `fanTurnsTheBoltsAndRestoresAim`, `mixedDecksShareOneBalance`, `arsChargedCardAmplifiesForFree` | Two directions separate and the caster's aim is restored. With only enough mana for either spell, the first succeeds and the second fails in both orders. A charged cast still pays for its base spell. |
 
+### Scribing by Act
+
+All 118 cases passed in the isolated server run. The tables used 399 units across 170 distinct item IDs. Players learned 113 new words and scribed copies of the five starters. Fees were 3, 5 and 10 Resonance for tiers I, II and III.
+
+Use [Glyph Recipes](../../tools/wiki/player/guide-glyph-recipes.md) for the player lookup. [Scribing receipts](glyph-scribing.txt) record the item IDs used for each slot in a focused NeoForge server run. Repeated IDs mean separate units. Each tag needs one available choice. For example, Lightning can use a Lightning Bottle without drawing on the optional dust entry in the shared school tag.
+
+| Act | Glyphs | What Determines the Earliest Route |
+| --- | ---: | --- |
+| 3 | 54 | Novice book. For Conjure Magelight, harvest an open Sunwort in full sun and bring a lantern. Prestidigitation uses Mana Powder and a Firework Star. |
+| 4 | 1 | Ignite adds the Fire reagent to flint, coal or charcoal and Cinder Flour. |
+| 5 | 35 | Mage’s book. Feed takes a Cabbage Leaf, Kelp Roll, Sweet Roll and Earth Essence. |
+| 6 | 2 | Sense Magic needs a Spell Sensor and an Eldritch reagent. Propagate Plane needs a Diamond Block. |
+| 7 | 1 | Conjure Water needs Certus Quartz Crystal. |
+| 8 | 25 | The Archmage book opens Tier III. Access Ender Inventory also needs an Ender Chest. |
+
+Run `python3 -B tools/progression/test_glyph_routes.py --log docs/progression/glyph-scribing.txt` against the current content index. This checks all 399 ingredient slots after pack rewrites, prerequisite glyphs, pool catalysts, fees, distinct formulas and ledger Acts. A material floor uses the earliest eligible tag member. Check for world or loot sources before assigning a machine recipe as the only route. The Wither drops a Nether Star before the star can be farmed.
+
+For the server check, use an empty world inside the world border. Give each survival test player the target Act advancement and its Arcana level. Select the actual loaded recipe on a Scribe’s Table, check the Resonance deduction and unchanged XP, and drop one matching item per slot. Wait for the table to clear and emit exactly one glyph. Use each unfamiliar glyph and verify it is consumed and learned. Initialize the five starter words from the Ars registry. Verify their outputs without consuming a duplicate. Check the same Act before dropping items, on output and after learning.
+
+The isolated run used 41 mods, NeoForge 21.1.267 and Ars Nouveau 5.13.5. It loaded the progression recipes, current metal forms and Frontier Act roots with manual-only advancement criteria and substitute icons for absent Frontier blocks. This prevents automatic advancement when prerequisite nodes are missing. Glass around the drop area keeps loose items within pickup distance. The empty world omitted unrelated terrain and equipment effects. The fixture supplied registered items and called the table selection method directly. Survival gathering, earlier-Act refusal, book UI and paired release testing remain separate checks.
+
 ### Reference Run for #3843
 
 An isolated NeoForge 21.1.267 GameTest server ran the spell and vessel sources over copied Nightly .9 jars. The relevant pins were Ars Nouveau 5.13.5, Iron’s Spells ’n Spellbooks 3.16.4, Not Enough Glyphs 4.6.4 and Ars Additions 21.3.0. The test pack explicitly registered the progression recipe overrides, 242 recipe rule files, focus tags, school mappings and tier settings. A normal GameTest launch can load the provider defaults. Check the active data before drawing conclusions about the pack.
@@ -73,7 +95,7 @@ The focused run passed 66 checks, comprising 49 repository methods, one mod-pres
 
 | What to Recheck | Expected Observation |
 | --- | --- |
-| Registry and scribing | Exactly 118 active glyph recipes. All inputs resolve. No XP. Tier I, II and III have 55, 39 and 24 entries and cost 3, 5 and 10 Resonance. After a refused selection at zero, Magelight costs 10 → 7. A lantern and torch yield one learnable glyph. |
+| Registry and scribing | Exactly 118 active glyph recipes. All inputs resolve. No XP. Tier I, II and III have 55, 39 and 24 entries and cost 3, 5 and 10 Resonance. After a refused selection at zero, Magelight costs 10 → 7. See Scribing by Act for the current Magelight ingredients. |
 | Books and study | With a five-block-square interior, three high, the dedicated study has six places. Novice takes two strokes and Mage’s takes three. The nine-place Archmage upgrade takes two at night. The saved spell survives the upgrades. |
 | Starter spell and control | A copied Harm Bolt in a Starglass wand with Twin Cast and a second copy produces two projectiles, one completed cycle and 100 → 50 Resonance. The focus holds three cards. The fixture supplies Act 3 to the worktop. |
 | Targeting and validation | Touch → Conjure Magelight places a level 14 light for 30 before modifiers. A loose Harm can pass the editor validator but fails the casting validator. Projectile → Amplify → Harm fails the editor validator. Check the order in the editor as well as the resulting cast. |

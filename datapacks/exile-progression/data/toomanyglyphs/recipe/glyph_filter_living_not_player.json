@@ -5,7 +5,10 @@
       "item": "create:attribute_filter"
     },
     {
-      "item": "botania:light_blue_mystical_petal"
+      "item": "minecraft:armor_stand"
+    },
+    {
+      "item": "create:gearshift"
     }
   ],
   "output": {

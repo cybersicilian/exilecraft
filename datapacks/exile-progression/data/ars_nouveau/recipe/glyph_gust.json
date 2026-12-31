@@ -5,13 +5,7 @@
       "item": "ars_nouveau:air_essence"
     },
     {
-      "item": "create:mechanical_piston"
-    },
-    {
-      "item": "create:mechanical_piston"
-    },
-    {
-      "item": "create:mechanical_piston"
+      "item": "create:propeller"
     },
     {
       "tag": "irons_spellbooks:evocation_focus"

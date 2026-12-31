@@ -5,7 +5,10 @@
       "item": "create:attribute_filter"
     },
     {
-      "item": "botania:purple_mystical_petal"
+      "item": "ars_nouveau:magebloom_fiber"
+    },
+    {
+      "item": "create:gearshift"
     }
   ],
   "output": {

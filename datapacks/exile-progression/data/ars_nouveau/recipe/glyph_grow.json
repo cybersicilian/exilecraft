@@ -5,25 +5,13 @@
       "item": "ars_nouveau:earth_essence"
     },
     {
-      "item": "farmersdelight:organic_compost"
-    },
-    {
-      "item": "minecraft:bone_block"
-    },
-    {
-      "item": "minecraft:bone_block"
-    },
-    {
-      "item": "minecraft:bone_block"
-    },
-    {
-      "item": "minecraft:bone_block"
+      "item": "botania:rune_of_spring"
     },
     {
       "tag": "c:seeds"
     },
     {
-      "tag": "c:seeds"
+      "item": "minecraft:bone_block"
     },
     {
       "tag": "irons_spellbooks:nature_focus"

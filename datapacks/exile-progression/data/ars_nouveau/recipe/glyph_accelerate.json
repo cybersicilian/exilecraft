@@ -2,13 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "create:rotation_speed_controller"
+      "item": "botania:velocity_lens"
     },
     {
-      "item": "minecraft:powered_rail"
-    },
-    {
-      "item": "exile_core:timer_1s"
+      "item": "minecraft:sugar"
     }
   ],
   "output": {

@@ -5,7 +5,10 @@
       "item": "create:attribute_filter"
     },
     {
-      "item": "botania:white_mystical_petal"
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "create:gearshift"
     }
   ],
   "output": {

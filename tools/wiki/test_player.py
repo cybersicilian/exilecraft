@@ -96,6 +96,9 @@ class PlayerWikiTests(unittest.TestCase):
         self.assertIn('Harm<br><span class="sub">Act 3 · Evocation', first)
         self.assertIn("earth essence, 2 × Iron Ingot, flint, brass sheet or bell shard", first)
         self.assertIn("Conjure Magelight", first)
+        self.assertIn("lantern, sunwort bloom", first)
+        self.assertIn("2 × Source Gem, resonium dust", first)
+        self.assertNotIn("Block of Redstone", body)
         self.assertIn("Effect · Base cost 25", first)
         for role, count in [("Form", 12), ("Effect", 77), ("Filter", 16), ("Augment", 13)]:
             self.assertEqual(body.count(f"{role} · Base cost "), count)

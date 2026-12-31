@@ -8,10 +8,7 @@
       "item": "minecraft:enchanted_book"
     },
     {
-      "item": "create:powered_latch"
-    },
-    {
-      "item": "ae2:logic_processor"
+      "item": "ars_nouveau:spell_sensor"
     }
   ],
   "output": {

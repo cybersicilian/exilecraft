@@ -5,13 +5,7 @@
       "item": "ars_nouveau:abjuration_essence"
     },
     {
-      "item": "minecraft:milk_bucket"
-    },
-    {
-      "item": "minecraft:milk_bucket"
-    },
-    {
-      "item": "minecraft:milk_bucket"
+      "item": "farmersdelight:milk_bottle"
     },
     {
       "tag": "irons_spellbooks:holy_focus"

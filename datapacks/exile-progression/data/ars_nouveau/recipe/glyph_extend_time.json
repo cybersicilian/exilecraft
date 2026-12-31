@@ -5,10 +5,7 @@
       "item": "exile_core:timer_5s"
     },
     {
-      "tag": "c:storage_blocks/redstone"
-    },
-    {
-      "item": "create:flywheel"
+      "item": "botania:hovering_hourglass"
     }
   ],
   "output": {

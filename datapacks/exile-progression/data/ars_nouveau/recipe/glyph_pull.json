@@ -5,10 +5,10 @@
       "item": "minecraft:lead"
     },
     {
-      "item": "botania:mana_string"
+      "tag": "exile_core:cordage"
     },
     {
-      "item": "create:belt_connector"
+      "item": "create:rope_pulley"
     }
   ],
   "output": {

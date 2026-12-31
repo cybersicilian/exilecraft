@@ -8,13 +8,7 @@
       "item": "minecraft:dragon_breath"
     },
     {
-      "tag": "c:storage_blocks/diamond"
-    },
-    {
-      "item": "exile_core:timer_5s"
-    },
-    {
-      "tag": "c:rods/blaze"
+      "item": "botania:hovering_hourglass"
     }
   ],
   "output": {

@@ -5,13 +5,10 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
-      "item": "create:propeller"
-    },
-    {
       "item": "minecraft:sponge"
     },
     {
-      "item": "minecraft:sponge"
+      "item": "create:encased_fan"
     }
   ],
   "output": {

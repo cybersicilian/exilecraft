@@ -2,10 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:leathers"
-    },
-    {
-      "item": "exile_core:iron_spring"
+      "item": "exile_core:dry_leather"
     },
     {
       "tag": "minecraft:wooden_pressure_plates"

@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "ars_nouveau:conjuration_essence"
+      "item": "botania:mana_powder"
     },
     {
-      "item": "hexalia:spirit_powder"
+      "item": "minecraft:firework_star"
     }
   ],
   "output": {

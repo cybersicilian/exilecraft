@@ -2,24 +2,6 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "item": "botania:managlass"
-    },
-    {
-      "item": "botania:managlass"
-    },
-    {
       "item": "botania:managlass"
     },
     {

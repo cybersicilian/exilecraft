@@ -117,7 +117,7 @@ GLYPH_FAMILIES = {
     "c:ingots/bronze": "Bronze Ingot", "c:ingots/iron": "Iron Ingot", "c:ingots/netherite": "Netherite Ingot",
     "c:leathers": "Leather", "c:nuggets/iron": "Iron Nugget", "c:rods/blaze": "Blaze Rod",
     "c:seeds": "Seeds", "c:slime_balls": "Slimeball", "c:storage_blocks/diamond": "Block of Diamond",
-    "c:storage_blocks/redstone": "Block of Redstone", "minecraft:arrows": "Arrow", "minecraft:boats": "Boat",
+    "exile_core:cordage": "Cordage", "minecraft:arrows": "Arrow", "minecraft:boats": "Boat",
     "minecraft:buttons": "Button", "minecraft:coals": "Coal or Charcoal", "minecraft:skulls": "Skull",
     "minecraft:wooden_pressure_plates": "Wooden Pressure Plate", "minecraft:wool": "Wool",
 }

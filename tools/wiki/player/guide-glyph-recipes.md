@@ -8,6 +8,14 @@ Hold the book and use the table while standing upright. Selecting a recipe spend
 - **School** tells you which [[guide-wand-decks|wand or staff]] can carry the spell. A dash means this word adds no school. Check the other words too.
 - A school ingredient such as a Brass Sheet goes into the **glyph recipe**. Save your cut **Focus Crystal** for assembling the wand.
 
+### Gather Your Ingredients
+
+- **Conjure Magelight** costs 3 Resonance. Pick an open Sunwort in full sunlight and bring its bloom with a lantern. For **Filter: Light**, pair another bloom with a Create Filter. Use a Nightlace Bloom for **Filter: Dark**.
+- **Amplify** takes two Source Gems and one Resonium Dust. Mill Starglass Shards for the dust. For **Extend Time**, bring a 5 Second Timer and a Hovering Hourglass.
+- **Power Signal** takes a Red Signal Wire, a 1 Second Timer and Manipulation Essence. **Chaining** uses a Blue Signal Wire, two chains, a Source Gem Block and Manipulation Essence.
+- **Filter: Self** takes an Attribute Filter and Magebloom Fiber. Add a Gearshift to reverse the test for **Filter: Not Self**. The same trick works for the monster and player filters.
+- **Feed** takes a Cabbage Leaf, a Kelp Roll, a Sweet Roll and Earth Essence. **Sense Magic** needs a Spell Sensor, so look for a Sculk Sensor in Act 6.
+
 ### Match an Augment to a Word
 
 | Word to Change | What to Put After It |

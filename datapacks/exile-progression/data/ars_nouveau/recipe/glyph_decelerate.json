@@ -2,13 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:soul_sand"
-    },
-    {
       "item": "create:clutch"
     },
     {
-      "item": "exile_core:timer_3s"
+      "item": "minecraft:cobweb"
     }
   ],
   "output": {

@@ -102,7 +102,7 @@ Use your book on the Scribe’s Table **while standing upright**. Select a glyph
 | Mage’s (Apprentice) | II | Act 5, Arcana 30 | 5 |
 | Archmage | III | Act 8, Arcana 55 | 10 |
 
-The table takes the glyph fee when you select the recipe. Casting the finished spell draws its own cost each time. A school can open later than the book tier. Projectile, Touch, Self, Break and Harm are starter glyphs. Try **Conjure Magelight** next. Bring one lantern, one torch and 3 Resonance. Wait for the table to finish writing, then use the glyph. The town Scribe also offers a rotating selection of glyphs.
+The table takes the glyph fee when you select the recipe. Casting the finished spell draws its own cost each time. A school can open later than the book tier. Projectile, Touch, Self, Break and Harm are starter glyphs. Try **Conjure Magelight** next. Bring a lantern, a [[exile_core:sunwort_bloom|Sunwort Bloom]] and 3 Resonance. Pick the bloom when the flower opens in full sunlight. Wait for the table to finish writing, then use the glyph. The town Scribe also offers a rotating selection of glyphs.
 
 ### Upgrade the Book
 
