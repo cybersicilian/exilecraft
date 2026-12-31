@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 18:10 MST, by codex-mcp-client: Glyph recipes c45b342700 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 18:16 MST, by codex-mcp-client: Expanded workshop crafting landed on local main in 0e9b6eb136 and ea5db16d71 (#700 #1155 #2575 #3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -501,8 +501,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 17:57 MST, December 30](docs/handoff/deltas-2026-12-30-through-1757.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 18:16 MST** · codex-mcp-client · `h-75c9ac` — Expanded workshop crafting landed on local main in 0e9b6eb136 and ea5db16d71 (#700 #1155 #2575 #3838). **Next:** Combined #3838 testing should run wixieLearnsExpandedRecipes, torchWorkshop and expandedOrdersKeepEveryPart and send real 5×1 and 6×6 orders to powered assemblers.
 - **2026-12-30 18:10 MST** · codex-mcp-client · `h-b3b073` — Glyph recipes c45b342700 (#3838). **Next:** Verify gathering and book selection in paired .10.
-- **2026-12-30 16:57 MST** · codex-mcp-client · `h-e19e6a` — Create Mechanical Crafters cover all expanded grids through 6×6 in 0148cf8f81 (#700, #2570, #3838). **Next:** Run expandedGridsRunInMechanicalCrafters with Create on the next combined #3838 build.
+- **2026-12-30 17:57 MST** · codex-mcp-client · `h-692236` — Portable Item Filters landed on local main 9ede01be24 (#3851). **Next:** Run python3 -B tools/tests/test_portable_filters.py and the three #3851 GameTests on the combined build. **Issues:** opened #3851.
+- **2026-12-30 17:50 MST** · codex-mcp-client · `h-968c50` — AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. **Next:** Use the combined #3838 run for expandedPatternsReachTheAssembler, single and batch terminal encoding, and a formed ExtendedAE Matrix job.
+- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
 <!-- /composite:deltas -->
 
 ## Updating this document
