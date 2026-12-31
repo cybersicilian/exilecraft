@@ -22,7 +22,13 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CHECK=0
 if [ "${1:-}" = "--check" ]; then CHECK=1; shift; fi
 RUN="${1:-$ROOT/pack-run}"
+case "$RUN" in /*) ;; *) RUN="$PWD/$RUN" ;; esac
 IDX="${REGEN_INDEX:-$RUN/content-index}"
+case "$IDX" in /*) ;; *) IDX="$PWD/$IDX" ;; esac
+
+if [ "$CHECK" = 1 ]; then
+  python3 "$ROOT/tools/lang/power_words.py" --check-owned
+fi
 
 log=$(mktemp)
 "$ROOT/tools/progression/index_pack.sh" "$IDX" "$RUN" 2>"$log" || { cat "$log" >&2; rm -f "$log"; exit 1; }
@@ -36,6 +42,8 @@ rm -f "$log"
 cd "$ROOT"
 if [ "$CHECK" = 1 ]; then
   status=0
+  PACK_RUN="$RUN" python3 tools/lang/power_words.py --check-pack || status=1
+  python3 tools/progression/test_wiring_routes.py --index "$IDX" || status=1
   python3 tools/progression/pacing.py check --index "$IDX" || status=1
   python3 tools/progression/build.py --index "$IDX" --check --verify || status=1
   tools/progression/generators/check_folded.sh --index "$IDX" || status=1   # #1292, #1293
