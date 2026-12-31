@@ -229,14 +229,14 @@ independent baseline per sight session. Use matching Core versions. `MachineHost
 ### Fit an Operator Wall
 
 On machines enabled by `interface_frames.json`, fit panels to eligible outward faces.
-Each connected group on one face has a working cabinet at its upper left as seen by the player.
-The next cells enlarge individual public readings in order. Extra cells show the mechanism,
-then the public dials beyond the mechanism range. Hold, failures and calibration follow the
-original controller. Twin rails join panels sharing an edge on the same machine face.
-Right-click any fitted panel with an empty hand to open the cabinet. On a connected wall,
-**Wall** enlarges the selected dial or mechanism. Select another row or scroll to switch
-instruments. **Work** operates the same machine. Hold Alt while using the upper-left panel
-to operate controls directly in the world. An installation change cancels an active grip.
+Panels join along shared edges on the same face. Right-click any connected panel with
+an empty hand to enlarge the whole group. The mechanism, controls and gauges stay in
+their fitted positions, including corners and stacked rows. Click the controls directly.
+Hover over a gauge for its reading. Use Tab and Enter to operate a control by keyboard.
+
+Use **More Controls** for settings and inventory. Choose **Wall** to return. Hold Alt
+while using the operator panel to work directly in the world. Changing the installation
+cancels an active grip.
 
 Locate shows each loaded transport hatch on its fitted side. The primary store owns the
 reading and transfer limits. A matching hatch can show that reading on hover. An ambiguous

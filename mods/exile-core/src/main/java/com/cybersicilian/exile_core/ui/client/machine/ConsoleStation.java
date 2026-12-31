@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.ui.client.machine.CabinetSeam.*;
 import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.shade;
 import static java.lang.Math.*;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import com.cybersicilian.exile_core.ui.client.machine.RackLayout.Plane;
@@ -13,7 +14,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 /** Positions are in the original 528 by 384 aim plane, even on a stepped case.
- * The bank stays fixed when a viewer approaches and the upper key rail becomes active. */
+ * The bank stays fixed when a viewer approaches or enlarges the wall. */
 final class ConsoleStation {
     private static final List<List<Area>> SOCKETS=List.of(
             List.of(new Area(54,74,420,270)),
@@ -43,7 +44,14 @@ final class ConsoleStation {
         }
         for(int i=0;i<controls.size();i++) {
             var h=controls.get(i);
-            painter.accept(h,fit(ink,h,sockets.get(i)));
+            var box=sockets.get(i);
+            painter.accept(h,fit(ink,h,box));
+            if (ink.close && (i<2 || controls.size()<3)) {
+                if (ink.joins(PanelShape.TOP))
+                    ink.mould.shoe(box.x()+2,-8,box.w()-4,44,1.4,6,0x211916,iron);
+                ink.plane(8);
+                ink.text(h.binding.title(),box.cx(),14,box.w()-18,28,CabinetInk.CREAM);
+            }
         }
     }
 

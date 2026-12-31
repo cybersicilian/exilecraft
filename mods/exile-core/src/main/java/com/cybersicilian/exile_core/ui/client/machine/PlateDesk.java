@@ -59,6 +59,7 @@ final class PlateDesk {
     /** A new sightline can start at the local task without playing a click or sending an action.
      * A refresh on the same controller always leaves the user's current tab alone. */
     void approach(PanelShape shape) {
+        if (shape!=null && shape.joined()) return;
         var chosen=input.motion.windows.displays().first(shape,order);
         if (chosen!=WORK && deck.has(chosen)) {
             deck.leave();
@@ -228,6 +229,16 @@ final class PlateDesk {
         tabs.clear();
         hits.clear();
         ink.energized=InstrumentMotion.running(data);
+        if (ink.shape!=null && ink.shape.joined()) {
+            deck.beginFront();
+            ConsoleFace.operate(ink,data,motion,deck.switches,hits,now,contacts);
+            point(px,py);
+            if (selected!=null) {
+                ink.plane(31);
+                ink.focus(selected.area());
+            }
+            return;
+        }
         cabinet(ink,data.era(),data.state().kind(),motion.progress(),true);
         head(ink);
         if (page==WORK) {

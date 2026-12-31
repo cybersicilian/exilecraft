@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.ui.client.machine;
 
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import com.cybersicilian.exile_core.multiblock.panel.PanelKnowledge;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -37,17 +38,21 @@ final class PlateOperator {
     private static PlateOperator current;
     private static int sequence;
     private static boolean held;
-    record Opening(ClientLevel level,BlockPos origin,PanelWall.Tile tile,Plate.Aim aim,long time) {}
+    record Opening(ClientLevel level,BlockPos origin,PanelWall.Tile tile,long time) {}
     private static Opening opening;
 
     // A presentation hint only. The server still decides whether a screen opens at all.
-    static Opening opened(Minecraft mc,BlockPos origin) {
+    static WallView opened(Minecraft mc,BlockPos origin) {
         var hint=opening;
         opening=null;
         if (hint==null || mc.level!=hint.level || !origin.equals(hint.origin)
-                || Util.getMillis()-hint.time>2500) return null;
+                || Util.getMillis()-hint.time>2500 || !hint.tile.shape().joined()) return null;
         var master=FormedParts.loadedMaster(mc.level,origin).orElse(null);
-        return master!=null && PanelWall.tiles(master).contains(hint.tile)?hint:null;
+        if (master==null) return null;
+        var tiles=PanelWall.tiles(master);
+        if (!tiles.contains(hint.tile)) return null;
+        var plate=MachinePlates.of(master.data()).orElse(null);
+        return plate==null?null:new WallView(WallView.group(tiles,hint.tile),plate);
     }
 
     private static boolean openWall(Minecraft mc) {
@@ -59,17 +64,7 @@ final class PlateOperator {
         var origin=master.controllerPos();
         var tile=PanelWall.find(PanelWall.tiles(master),hit.getBlockPos().subtract(origin),hit.getDirection());
         if (tile==null || tile.operator() && Screen.hasAltDown()) return false;
-        var base=com.cybersicilian.exile_core.multiblock.panel.MachinePlates.of(master.data()).orElse(null);
-        if (base==null) return false;
-        var plate=tile.mount(base);
-        var book=InstrumentAssets.current();
-        var rig=InstrumentAssets.resolve(book,mc,origin,base.glance().title());
-        var shell=book.housing().select(plate.era(),rig.id());
-        var camera=mc.gameRenderer.getMainCamera();
-        var eye=camera.getPosition().subtract(Vec3.atCenterOf(hit.getBlockPos()));
-        var ray=new Vec3(camera.getLookVector());
-        var aim=plate.aim(eye,ray,shell.pick()).orElse(null);
-        opening=new Opening(mc.level,origin,tile,aim,Util.getMillis());
+        opening=new Opening(mc.level,origin,tile,Util.getMillis());
         return true;
     }
 

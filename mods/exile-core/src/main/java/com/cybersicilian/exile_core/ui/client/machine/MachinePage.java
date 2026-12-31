@@ -56,8 +56,8 @@ final class MachinePage {
 
     String name() { return service!=null?service.id().toUpperCase(Locale.ROOT):kind.name(); }
     @Override public String toString() { return name(); }
-    boolean deck() { return this==WALL || this==METERS || this==CHECKS || controls(); }
-    boolean controls() { return this==TUNE || service!=null; }
+    boolean deck() { return this==METERS || this==CHECKS || controls(); }
+    boolean controls() { return this==WALL || this==TUNE || service!=null; }
     boolean inventory() { return service!=null && service.inventory(); }
 
     static List<MachinePage> pages(MachinePanel p) { return pages(p,null); }

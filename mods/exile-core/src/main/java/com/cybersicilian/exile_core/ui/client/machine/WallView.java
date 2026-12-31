@@ -3,122 +3,137 @@ package com.cybersicilian.exile_core.ui.client.machine;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInput.cell;
 import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.BatchClock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates.Plate;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall.Tile;
 import com.cybersicilian.exile_core.ui.client.machine.CabinetInput.Hit;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.network.chat.Component;
 
-/** Inspect the live mechanism and its fitted dials using the open cabinet's samples and clock.
- * Index zero is the drive. Spare panels repeating the drive need no duplicate selector. */
+/** Orthographic view of the installed castings. The public windows retain their physical
+ * instruments. Only the operator binds switches to the server-authorized screen snapshot. */
 final class WallView {
-    private static final Area MAIN=new Area(11,29,311,290);
-    private final PanelWall.Tile tile;
-    private final MachinePlates.Plate.Aim aim;
-    private int selected;
-    private boolean opening=true;
+    private final List<Tile> group;
+    private final SurfaceMesh mesh=new SurfaceMesh();
+    private final PlateMotion[] motions;
+    private Plate plate;
     private PanelMeters meters;
+    WallLayout layout;
 
-    WallView(PanelWall.Tile tile,MachinePlates.Plate.Aim aim) {
-        this.tile=tile;
-        this.aim=aim;
+    WallView(List<Tile> group,Plate plate) {
+        this.group=List.copyOf(group);
+        this.plate=plate;
+        motions=new PlateMotion[group.size()];
     }
 
-    // A fitted cell is not a gauge index. One bank may carry several gauges.
-    // Only choose an initial view. A refresh must leave the player's tab alone.
-    MachinePage openAt(DisplayPlan plan,MachinePage page) {
-        if (!opening) return page;
-        opening=false;
-        if (tile.operator()) return page;
-        return switch (plan.bay(tile.index())) {
-            case DRIVE -> MachinePage.WALL;
-            case GAUGES -> {
-                selected=dial(aim,count()-1);
-                yield MachinePage.WALL;
-            }
-            case STOCK,CYCLE -> MachinePage.PROCESS;
-            case STATE -> MachinePage.CHECKS;
-            case VENT -> page;
-        };
+    static List<Tile> group(List<Tile> all,Tile clicked) {
+        // PanelWall returns station order, which always starts at the operating cell.
+        return all.stream().filter(t->t.face()==clicked.face() && t.shape().island()==clicked.shape().island()).toList();
     }
 
-    static int dial(MachinePlates.Plate.Aim aim,int count) {
-        if (count<=0) return 0;
-        if (aim==null) return 1;
-        double x=aim.u()*PlateFrame.W,y=aim.v()*PlateFrame.H;
-        int best=1;
-        double dist=Double.POSITIVE_INFINITY;
-        for(int i=0;i<count;i++) {
-            var seat=ConsoleFace.dialBox(count,i);
-            double d=Math.hypot(seat.cx()-x,seat.cy()-y);
-            if (d<dist) {
-                best=i+1;
-                dist=d;
-            }
-        }
-        return best;
+    boolean current(FormedMasterBlockEntity master) {
+        var all=PanelWall.tiles(master);
+        if (!all.contains(group.getFirst()) || !group.equals(group(all,group.getFirst()))) return false;
+        plate=MachinePlates.of(master.data()).orElse(null);
+        return plate!=null;
     }
 
-    void observe(MachinePanel panel) {
+    void observe(MachinePanel panel,int width,int height) {
         meters=new PanelMeters(panel);
-        if (selected>=count()) selected=0;
+        layout=WallLayout.fit(group,width,height);
     }
 
-    int count() { return 1+Math.min(MachinePlates.MAX_GAUGES,meters.count()); }
-    int selected() { return selected; }
-
-    boolean scroll(int delta) {
-        int next=Math.clamp(selected+delta,0,count()-1);
-        if (next==selected) return false;
-        selected=next;
-        return true;
+    void draw(GuiGraphics g,CabinetInk ui,InstrumentMotion motion,MachinePanel panel,InstrumentDeck deck,
+              ProcessStrip process,List<Hit> hits,long now,FormedMasterBlockEntity master,double tick,
+              Runnable more,Runnable close) {
+        var pose=g.pose();
+        g.flush();
+        pose.pushPose();
+        Lighting.setupForFlatItems();
+        try {
+            pose.translate(layout.left(),layout.top(),32);
+            pose.scale((float)layout.sx(),(float)layout.sy(),.65f);
+            var ink=new WorldInk(ui.font,pose,g.bufferSource(),mesh,motion.book.world().finish(panel.era()),
+                    MachinePlate.material(panel.era()),LightTexture.FULL_BRIGHT,true,0,0);
+            paint(ink,motion,panel,deck,process,hits,now,master,tick);
+            mesh.emit(pose.last(),g.bufferSource());
+            // GuiGraphics.flush disables depth while draining its buffers. These are raised castings.
+            RenderSystem.enableDepthTest();
+            g.bufferSource().endBatch();
+        } finally {
+            mesh.reset();
+            pose.popPose();
+            Lighting.setupFor3DItems();
+        }
+        tools(ui,hits,more,close);
     }
 
-    static Area row(int index,int count) {
-        int height=Math.min(112,MAIN.h()/count);
-        return new Area(326,MAIN.y()+(MAIN.h()-height*count)/2+height*index,190,height-2);
+    void tools(CabinetInk ui,List<Hit> hits,Runnable more,Runnable close) {
+        ui.push(layout.left(),layout.top(),layout.sx(),layout.sy());
+        button(ui,hits,layout.more(),MachinePage.TUNE.mark.rows(),tr("wall.more"),more);
+        button(ui,hits,layout.close(),new int[]{17,10,4,10,17},tr("action.close"),close);
+        ui.pop();
     }
 
-    void draw(CabinetInk ink,InstrumentMotion motion,MachinePanel panel,List<Hit> hits) {
-        instrument(ink,motion,panel,selected,MAIN);
-        for (int i=0;i<count();i++) {
-            int index=i;
-            var box=row(i,count());
-            ink.die(i==selected?InstrumentSprite.DOWN:InstrumentSprite.TAB,box);
-            int side=Math.min(68,box.h()-16);
-            var icon=new Area(box.x()+10,box.y()+(box.h()-side)/2,side,side);
-            instrument(ink,motion,panel,i,icon);
-            var label=i==0?tr("wall.drive"):meters.plate(i-1).name();
-            var value=i==0?InstrumentMotion.status(panel):Component.literal(meters.plate(i-1).figure());
-            int width=box.end()-icon.end()-22;
-            double center=icon.end()+6+width*.5;
-            int color=i==selected?CabinetInk.CREAM:0x301a0b;
-            ink.text(label,center,box.cy()-9,width,12,color);
-            ink.text(value,center,box.cy()+8,width,13,color);
-            var help=i==0?panel.state().why():motion.notes.gauge(null,panel.gauges().get(i-1));
-            var name=label.copy().append(" · ").append(value);
-            if (selected==i) name.append(" · ").append(tr("tab.selected"));
-            hits.add(new Hit(box,cell(box,name,help,()->selected=index),null,-1));
+    void paint(WorldInk ink,InstrumentMotion motion,MachinePanel panel,InstrumentDeck deck,
+               ProcessStrip process,List<Hit> hits,long now,FormedMasterBlockEntity master,double tick) {
+        ink.mount(motion.book.housing().select(panel.era(),motion.rig.id()));
+        ink.style(motion.style);
+        ink.energized=InstrumentMotion.running(panel);
+        var kind=panel.state().kind();
+        int period=master==null?0:PanelReadings.period(master,0);
+        long start=master==null?BatchClock.UNKNOWN:BatchClock.started(master.data());
+        boolean moving=master==null?motion.moving():master.body().moving(master,(long)tick);
+        deck.beginFront();
+        for (var seat:layout.seats()) {
+            var tile=seat.tile();
+            ink.shape=tile.shape();
+            ink.push(seat.x(),seat.y(),1,1);
+            if (tile.operator()) {
+                ConsoleFace.operate(ink,panel,motion,deck.switches,hits,now,null);
+            } else {
+                int i=tile.index();
+                var m=motions[i];
+                if (m==null || m.book!=motion.book || m.rig!=motion.rig)
+                    motions[i]=m=new PlateMotion(motion.book,motion.rig,plate,tick,i);
+                boolean active=m.update(plate,kind,moving,tick,period,start,clip->{});
+                if(m.glass.installed()) m.glass.observe(panel,now);
+                ConsoleFace.glance(ink,panel.name(),plate,kind,m,active);
+                switch (motion.windows.displays().bay(i)) {
+                    case GAUGES -> {
+                        int n=Math.min(plate.gauges().size(),MachinePlates.MAX_GAUGES);
+                        for(int j=0;j<Math.min(n,meters.count());j++) {
+                            var box=seat.offset(ConsoleFace.dialBox(n,j));
+                            var d=meters.plate(j);
+                            var name=d.name().copy().append(" · ").append(d.figure());
+                            hits.add(new Hit(box,cell(box,name,motion.notes.gauge(null,panel.gauges().get(j)),null),null,-1));
+                        }
+                    }
+                    case STOCK -> {
+                        for(int j=0;j<2;j++) process.wallStock(hits,j==0,seat.offset(ConsoleFace.stockBox(j)));
+                    }
+                    default -> {}
+                }
+            }
+            ink.pop();
         }
     }
 
-    private void instrument(CabinetInk ink,InstrumentMotion motion,MachinePanel panel,int index,Area box) {
-        if (index>0) {
-            int i=index-1;
-            var travel=PlateMotion.gaugePart(motion.layout,i).travel();
-            if (box==MAIN) PanelMeters.mounted(ink,box,meters.plate(i),travel,motion.gauge(i));
-            else PanelMeters.distant(ink,box,travel,motion.gauge(i));
-            return;
-        }
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        double scale=Math.min((box.w()-8.)/160,(box.h()-8.)/112);
-        ink.clip(box);
-        ink.push(box.cx()-80*scale,box.cy()-56*scale,scale,scale);
-        MachineDrive.mechanism(ink,motion.rig,motion.phase(),motion.moving(),
-                MachineDrive.stocked(panel.flow().in()),MachineDrive.stocked(panel.flow().out()),InstrumentMotion.fault(panel));
-        ink.pop();
-        ink.unclip();
+    private static void button(CabinetInk ink,List<Hit> hits,Area a,int[] mask,Component name,Runnable action) {
+        ink.die(InstrumentSprite.TAB,a);
+        double dx=a.w()/10.,dy=a.h()/10.;
+        for(int y=0;y<5;y++) for(int x=0;x<5;x++) if ((mask[y]&(1<<x))!=0)
+            ink.tile(a.cx()+(x-2.5)*dx,a.cy()+(y-2.5)*dy,dx+.5,dy+.5,0xff321905);
+        hits.add(new Hit(a,cell(a,name,null,action),null,-1));
     }
 }

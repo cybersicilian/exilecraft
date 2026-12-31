@@ -11,6 +11,8 @@ import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.works.client.WorksBeam;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
@@ -100,10 +102,8 @@ public final class MachinePanelScreen extends Screen {
             open.refresh(p);
         } else if (p.opens()) {
             var screen=new MachinePanelScreen(p);
-            var hint=PlateOperator.opened(mc,p.at());
-            screen.page=PlateOperator.selected(mc,p.at());
-            if (hint!=null && hint.tile().size()>1)
-                screen.wall=new WallView(hint.tile(),hint.aim());
+            screen.wall=PlateOperator.opened(mc,p.at());
+            screen.page=screen.wall==null?PlateOperator.selected(mc,p.at()):WALL;
             mc.setScreen(screen);
             Moves.moment(WorkBeat.PLATE.moment());
             Moves.play(WorkBeat.PLATE.moment());
@@ -126,7 +126,16 @@ public final class MachinePanelScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
 
+    private FormedMasterBlockEntity master() {
+        return minecraft==null || minecraft.level==null?null:
+                FormedParts.loadedMaster(minecraft.level,panel.at()).orElse(null);
+    }
+
     @Override public void tick() {
+        if (wall!=null) {
+            var host=master();
+            if (host==null || !wall.current(host)) { onClose();return; }
+        }
         if (peek>0) peek--;
         if (input.motion.book!=InstrumentAssets.current()) init();
         if (minecraft!=null && minecraft.player!=null && !MachinePanels.inReach(minecraft.player,panel.at())) onClose();
@@ -172,8 +181,7 @@ public final class MachinePanelScreen extends Screen {
         hits.clear();
         pages=MachinePage.pages(panel,deck);
         if (wall!=null) {
-            wall.observe(panel);
-            page=wall.openAt(input.motion.windows.displays(),page);
+            wall.observe(panel,width,height);
             var tabs=new ArrayList<>(pages);
             tabs.add(1,WALL);
             pages=List.copyOf(tabs);
@@ -186,13 +194,17 @@ public final class MachinePanelScreen extends Screen {
             focus=-1;
             hovered=null;
         }
+        process=new ProcessStrip(panel,input,font,()->selectPage(PROCESS),selection);
+        if (page==WALL) {
+            rows=List.of();
+            return;
+        }
         head=new CabinetHeader(panel,input.motion,page,pages,width,height,this::selectPage,this::locate,this::locateController,this::onClose);
         var rail=head.rail();
         scale=rail.scale(width,height);
         left=(width-(InstrumentBook.WIDTH-rail.extraX())*scale)/2;
         top=(height-(InstrumentBook.HEIGHT-rail.extraY())*scale)/2;
         controls=new ControlBank(panel,input,clock,this::locate,()->selectPage(PROCESS));
-        process=new ProcessStrip(panel,input,font,()->selectPage(PROCESS),selection);
         drawers=new StockDrawers(panel,input,selection,this::locate,()->selectPage(pages.contains(SETUP)?SETUP:PROCESS));
         rows=rows(WIDTH);
         if (rows.size()>VISIBLE) rows=rows(WIDTH-GUTTER);
@@ -290,12 +302,28 @@ public final class MachinePanelScreen extends Screen {
         var ink=new CabinetInk(g,font,scale);
         ink.style(input.motion.style);
         input.motion.notes.observe(panel);
+        if (page==WALL) {
+            var host=master();
+            double tick=host==null?now/50.:host.level().getGameTime()+minecraft.getTimer().getGameTimeDeltaPartialTick(false);
+            wall.draw(g,ink,input.motion,panel,deck,process,hits,now,host,tick,()->selectPage(WORK),this::onClose);
+            if (focus>=hits.size()) focus=-1;
+            Hit over=focus<0?under(localX(mx),localY(my)):hits.get(focus);
+            if (over!=null && (over.actionable() || focus>=0)) {
+                var box=over.area();
+                var l=wall.layout;
+                g.pose().pushPose();
+                g.pose().translate(0,0,170);
+                g.renderOutline((int)l.screenX(box.x()),(int)l.screenY(box.y()),
+                        (int)Math.ceil(box.w()*l.sx()),(int)Math.ceil(box.h()*l.sy()),0xffffd55b);
+                g.pose().popPose();
+            }
+            return over;
+        }
         ink.push(left,top,scale,scale);
         double x=localX(mx),y=localY(my);
         ink.ground();
         head.draw(ink,hits);
-        if (page==WALL) wall.draw(ink,input.motion,panel,hits);
-        else if (page.deck()) {
+        if (page.deck()) {
             deck.draw(ink,page,hits,model,this::locate,this::locateController,x,y,this::scroll);
             if (page.inventory()) {
                 drawers.draw(ink,hits,minecraft,bag);
@@ -329,8 +357,8 @@ public final class MachinePanelScreen extends Screen {
 
     private void tooltip(GuiGraphics g,int mx,int my,Hit hit) {
         var c=hit.cell();
-        int x=focus<0?mx:(int)(left+hit.area().cx()*scale);
-        int y=focus<0?my:(int)(top+hit.area().cy()*scale);
+        int x=focus<0?mx:(int)(page==WALL?wall.layout.screenX(hit.area().cx()):left+hit.area().cx()*scale);
+        int y=focus<0?my:(int)(page==WALL?wall.layout.screenY(hit.area().cy()):top+hit.area().cy()*scale);
         if (!c.item().isEmpty()) {
             var stack=c.item();
             var text=new ArrayList<>(getTooltipFromItem(minecraft,stack));
@@ -409,8 +437,8 @@ public final class MachinePanelScreen extends Screen {
         for (var hit:hits) if (hit.over(x,y)) return model.pointed(hit,x,y);
         return null;
     }
-    private double localX(double x) { return (x-left)/scale; }
-    private double localY(double y) { return (y-top)/scale; }
+    private double localX(double x) { return page==WALL?wall.layout.localX(x):(x-left)/scale; }
+    private double localY(double y) { return page==WALL?wall.layout.localY(y):(y-top)/scale; }
 
     @Override public void mouseMoved(double x,double y) {
         focus=-1;
@@ -443,7 +471,7 @@ public final class MachinePanelScreen extends Screen {
 
     private boolean scroll(int delta) {
         if (page.deck()) {
-            if (!(page==WALL?wall.scroll(delta):deck.scroll(page,delta))) return false;
+            if (page==WALL || !deck.scroll(page,delta)) return false;
             focus=-1;
             hits.clear();
             return true;

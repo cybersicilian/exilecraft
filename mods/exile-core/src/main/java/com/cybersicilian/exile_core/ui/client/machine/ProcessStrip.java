@@ -115,6 +115,15 @@ final class ProcessStrip {
         hits.addAll(targets);
     }
 
+    /** An unambiguous well uses the very same transfer as Work. A bank of several
+     * different stacks cannot safely identify a slot from an aggregate lamp. */
+    void wallStock(List<Hit> hits,boolean input,Area box) {
+        var entries=input?in:out;
+        if (entries.size()==1) hits.add(new Hit(box,entries.getFirst().action(),null,-1));
+        else if (!entries.isEmpty()) hits.add(new Hit(box,cell(box,tr(input?"side.in":"side.out"),
+                tr("hardware.inspector"),inspect),null,-1));
+    }
+
     private void well(CabinetInk ink,boolean input,List<Hit> hits) {
         var a=input?inlet:outlet;
         var entries=input?in:out;

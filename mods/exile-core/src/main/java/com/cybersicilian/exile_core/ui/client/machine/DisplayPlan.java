@@ -24,7 +24,7 @@ record DisplayPlan(boolean solo,List<String> order,Map<Direction,List<String>> f
     }
     static final DisplayPlan DEFAULT=new DisplayPlan(false,List.of("work","checks","meters","tune"),Map.of(),Map.of(),
             List.of(Bay.DRIVE,Bay.GAUGES,Bay.STOCK,Bay.CYCLE,Bay.STATE),
-            List.of("drive","run","halt","redstone","direction"),true,List.of());
+            List.of("drive","run","halt"),true,List.of());
 
     DisplayPlan apply(JsonObject patch,Map<String,MachinePage> sections,List<ControlRack.Switch> fittings) {
         fields(patch,"solo","order","faces","beside","bays","station","controls_first","sights");

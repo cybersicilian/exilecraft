@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 08:31 MST, by codex-mcp-client: Signal Dial 5128789f98 (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 09:10 MST, by codex-mcp-client: Whole Wall Controls (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -120,7 +120,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-31 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** [Operator controls](tools/gui/machine/README.md) at 66f2e99df include 6 grades, fitted Wall controls and linked-only service filters. Offline checks covered 137 tests, 2,554 frames and 468 views. Verify both Lumber Factory faces, Alt + Use, gauges, ports, relay demand at zero local input, interlocks and PanelRefreshGameTest.reloadingAFrameEndsTheOldGrip. Preserve the separate 45-device sound and access checks for P01. Earlier furnace footage has no sound.
+**2026-12-31 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** [Operator controls](tools/gui/machine/README.md) at 66f2e99df include 6 grades, fitted Wall controls and linked-only service filters. Offline checks covered 137 tests, 2,554 frames and 468 views. Right-click any joined panel for the same full wall. Operate it directly or open More Controls. Checked 26 tests and six offline interactions across straight, stepped and square walls. Verify both Lumber Factory faces, Alt + Use, gauges, ports, relay demand at zero local input, interlocks and PanelRefreshGameTest.reloadingAFrameEndsTheOldGrip. Preserve the separate 45-device sound and access checks for P01. Earlier furnace footage has no sound.
 
 [December 29 materials, item tooltips, Emporium, Rhev, map menus and cargo checks](docs/handoff/items-and-maps-2026-12-29.md)
 
@@ -516,6 +516,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-31 09:10 MST** · codex-mcp-client · `h-60e674` — Whole Wall Controls (#3821). **Next:** P01 under #3838.
 - **2026-12-31 08:31 MST** · codex-mcp-client · `h-338e7b` — Signal Dial 5128789f98 (#3821). **Next:** Keep #3838 hold.
 - **2026-12-31 08:16 MST** · codex-mcp-client · `h-1e2996` — Rune alarm 7ce63c615f (#3838). **Next:** Hold builds.
 - **2026-12-31 08:09 MST** · codex-mcp-client · `h-247222` — Dial Clearance (#3821) after connected panels 90c61d1ca. **Next:** Check panel joins and both Use routes in P01.

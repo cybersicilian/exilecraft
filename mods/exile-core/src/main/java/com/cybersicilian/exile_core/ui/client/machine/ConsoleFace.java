@@ -8,10 +8,14 @@ import static com.cybersicilian.exile_core.ui.client.machine.PlateFrame.*;
 import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
 import static java.lang.Math.*;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
 import com.cybersicilian.exile_core.ui.client.machine.DisplayPlan.Bay;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
+import com.cybersicilian.exile_core.ui.client.machine.CabinetInput.Hit;
+import java.util.List;
 import net.minecraft.network.chat.Component;
 
 /** A process, a readout bank and one working station share a case. All other
@@ -32,6 +36,23 @@ final class ConsoleFace {
         return plate.lever()==Lever.HOLD?tr("setting.run.1"):tr("state."+kind.id());
     }
 
+    /** The same cutouts, live bindings and lamp in first person and in the enlarged wall. */
+    static void operate(WorldInk ink,MachinePanel panel,InstrumentMotion motion,SwitchBoard handles,
+                        List<Hit> hits,long now,GripPlane contacts) {
+        CabinetCase.mount(ink,panel.era());
+        var controls=ConsoleStation.pick(motion.windows.displays(),handles::control);
+        var state=InstrumentMotion.status(panel);
+        if (controls.isEmpty()) {
+            diagnostics(ink,state,panel.state().kind());
+            return;
+        }
+        ConsoleStation.draw(ink,panel.era(),controls,(h,plane)->{
+            if(contacts!=null) contacts.track(ink,h,plane);
+            handles.station(ink,hits,h,plane,now);
+        });
+        status(ink,state,panel.state().kind());
+    }
+
     static void glance(WorldInk ink,Component name,Plate plate,Kind kind,PlateMotion m,boolean moving) {
         var era=plate.era();
         CabinetCase.mount(ink,era);
@@ -44,23 +65,11 @@ final class ConsoleFace {
                     SwitchArt.draw(ink,h,-1,-1);
                     ink.pop();
                 });
-                // The die itself shows play/stop. Controls without a clear
-                // pictogram retain their one-word titles on the rail.
-                if (controls.size()==3 && ink.close) {
-                    ink.plane(6);
-                    for(int i=0;i<2;i++) {
-                        var b=controls.get(i).binding;
-                        switch(b.spec().shape()) {
-                            case START,STOP -> {}
-                            default -> ink.text(b.title(),136+i*256,14,208,29,LETTER);
-                        }
-                    }
-                }
-                status(ink,plate,kind);
+                status(ink,state(plate,kind),kind);
                 return;
             }
             // A fitted station without a public actuator must never impersonate a switch.
-            diagnostics(ink,plate,kind);
+            diagnostics(ink,state(plate,kind),kind);
             return;
         }
         var bay=m.tileIndex==0?Bay.GAUGES:plan.bay(m.tileIndex);
@@ -68,17 +77,17 @@ final class ConsoleFace {
             case DRIVE -> motor(ink,name,plate,m,kind,moving);
             case GAUGES -> gauges(ink,plate,kind,m);
             case STOCK -> stock(ink,plate,kind);
-            case STATE -> diagnostics(ink,plate,kind);
+            case STATE -> diagnostics(ink,state(plate,kind),kind);
             case CYCLE -> cycle(ink,plate,kind,m.progress());
             case VENT -> vent(ink,era);
         }
     }
 
-    private static void status(WorldInk ink,Plate plate,Kind kind) {
+    private static void status(WorldInk ink,Component label,Kind kind) {
         ink.mould.shoe(81,383,366,51,1.4,5,0x211916,iron(ink));
         ink.mould.band(84,386,360,45,5,5.1,2.2,6,alloy(ink));
         ink.plane(12);
-        ink.text(state(plate,kind),W*.5,407,328,27,CREAM);
+        ink.text(label,W*.5,407,328,27,CREAM);
         lamp(ink,45,406,kind,1.05);
     }
 
@@ -89,7 +98,9 @@ final class ConsoleFace {
     private static void motor(WorldInk ink,Component name,Plate plate,PlateMotion m,Kind kind,boolean moving) {
         var era=plate.era();
         int brass=alloy(ink),cast=iron(ink);
-        ink.plane(6);
+        if (ink.close && ink.joins(PanelShape.TOP))
+            ink.mould.shoe(20,-50,488,55,1.4,6,0x211916,cast);
+        ink.plane(8);
         ink.text(name,W*.5,-22,471,39,CREAM);
         if(ink.close && !ink.shell.skin().radiance().press()) {
             CaseFittings.well(ink,33,12,462,347,16,32,12,cast,shade(brass,.79));
@@ -113,7 +124,7 @@ final class ConsoleFace {
     private static void gauges(WorldInk ink,Plate plate,Kind kind,PlateMotion m) {
         int count=min(MAX_GAUGES,plate.gauges().size());
         if(count==0) {
-            diagnostics(ink,plate,kind);
+            diagnostics(ink,state(plate,kind),kind);
             return;
         }
         if(ink.close) SightRail.draw(ink,plate,m,count);
@@ -131,21 +142,24 @@ final class ConsoleFace {
         ink.solid(x,y+h*.75,w,h*.1,9.5,shade(copper,.52),ink.light);
     }
 
-    private static void diagnostics(WorldInk ink,Plate plate,Kind kind) {
+    private static void diagnostics(WorldInk ink,Component label,Kind kind) {
         lamp(ink,W*.5,135,kind,4.18);
         ink.plane(14);
-        ink.text(state(plate,kind),W*.5,297,434,42,CREAM);
+        ink.text(label,W*.5,297,434,42,CREAM);
 
     }
+
+    static Area stockBox(int side) { return new Area(50+side*250,80,178,208); }
 
     private static void stock(WorldInk ink,Plate plate,Kind kind) {
         int load=plate.glance().load();
         for(int i=0;i<2;i++) {
             boolean present=(load&(1<<i))!=0;
-            double x=139+i*250;
+            var box=stockBox(i);
+            double x=box.cx();
             ink.plane(4);
             ink.text(i==0?tr("side.in"):tr("side.out"),x,19,206,30,CREAM);
-            ink.mould.shoe(x-89,80,178,208,1.2,4.2,0x160e0c,ink.stock.rim());
+            ink.mould.shoe(box.x(),box.y(),box.w(),box.h(),1.2,4.2,0x160e0c,ink.stock.rim());
             ink.mould.band(x-84,85,168,198,7,4.3,4,9,ink.stock.face());
             if(present) {
                 ink.slab(x-46,141,92,91,4.4,8,ink.stock.rim(),ink.stock.face());
@@ -154,7 +168,7 @@ final class ConsoleFace {
             } else ink.solid(x-33,182,66,7,5,ink.stock.face(),ink.light);
             if(ink.close) ink.pane(x-78,91,156,186,10);
         }
-        status(ink,plate,kind);
+        status(ink,state(plate,kind),kind);
     }
 
     private static void cycle(WorldInk ink,Plate plate,Kind kind,double share) {

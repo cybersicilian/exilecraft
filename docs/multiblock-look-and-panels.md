@@ -189,10 +189,10 @@ Aim at the face to see **Work**, **Dials**, **Checks** and **Tune** where the ma
 The lower strip names the part under your crosshair. A lit switch shows the last confirmed setting.
 A machine can have permission to run and still be waiting for fuel, a signal or a clear outlet.
 
-- On a fitted control panel, right-click with an empty hand to open the cabinet. Rails join
-  adjacent panels on the same face. **Wall** enlarges the instrument you clicked. Click another
-  reading or scroll to enlarge it. Choose **Work** to operate the machine. For direct control in
-  the world, hold **Alt** and use the upper-left panel.
+- Right-click any connected panel with an empty hand to enlarge the whole wall. Panels join
+  along shared edges on the same machine face. Click the lever to switch between **Run** and
+  **Hold**. Point at a gauge to read it. Use **More Controls** for settings and stock, then
+  choose **Wall** to return. Press **Esc** to close the panel.
 - Use an empty main hand. Hold **Alt** to magnify the face or to operate it while holding material.
   This lets you turn the Sifter with gravel in hand. Pointing away releases the close view.
 - Use a button once. Lift a guard before pressing **Reset**. For a moving control, hold Use, move

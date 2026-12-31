@@ -4,11 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import com.google.gson.JsonParser;
+import java.util.List;
 import java.util.stream.IntStream;
 import org.joml.Matrix3x2f;
 import org.junit.jupiter.api.Test;
@@ -84,16 +87,23 @@ class SurfaceTest {
         }
     }
 
-    @Test void wallSelectorsStayInTheCabinetAndClearTheEnlargedInstrument() {
-        for (int count=1;count<=1+MachinePlates.MAX_GAUGES;count++) {
-            int bottom=28;
-            for (int i=0;i<count;i++) {
-                var box=WallView.row(i,count);
-                assertTrue(box.x()>322 && box.end()<=InstrumentBook.WIDTH-10);
-                assertTrue(box.y()>bottom && box.bottom()<=InstrumentBook.HEIGHT-10);
-                assertTrue(box.h()>=70);
-                bottom=box.bottom();
-            }
+    @Test void everyOpeningKeepsTheSameConnectedFaceAndItsMissingCorner() {
+        for (var face:Direction.Plane.HORIZONTAL) {
+            var right=face.getCounterClockWise();
+            var cells=List.of(BlockPos.ZERO,BlockPos.ZERO.relative(right),BlockPos.ZERO.above());
+            var shape=new PanelShape(0,2,0,face,cells,PanelShape.RIGHT|PanelShape.TOP,Role.FRAME,true);
+            var group=IntStream.range(0,3).mapToObj(i->new PanelWall.Tile(cells.get(i),face,i,shape)).toList();
+            var all=new java.util.ArrayList<>(group);
+            all.add(new PanelWall.Tile(BlockPos.ZERO,face.getOpposite(),0));
+            var other=BlockPos.ZERO.below(3);
+            all.add(new PanelWall.Tile(other,face,0,new PanelShape(1,2,1,face,List.of(other),0,Role.FRAME,false)));
+            for(var clicked:group) assertEquals(group,WallView.group(all,clicked));
+            var layout=WallLayout.fit(group,320,240);
+            var seats=layout.seats();
+            assertEquals(3,seats.size());
+            assertTrue(seats.get(1).x()>0 && seats.get(1).y()==0);
+            assertTrue(seats.get(2).x()==0 && seats.get(2).y()<0);
+            assertEquals(seats.get(1).x()*layout.sx(),-seats.get(2).y()*layout.sy(),1e-6);
         }
     }
 
@@ -132,13 +142,23 @@ class SurfaceTest {
         }
     }
 
-    @Test void enlargedWallSelectsTheDialUnderTheRayInEveryBank() {
-        assertEquals(0,WallView.dial(null,0));
-        for (int count=1;count<=MachinePlates.MAX_GAUGES;count++) {
-            for (int i=0;i<count;i++) {
-                var box=ConsoleFace.dialBox(count,i);
-                var aim=new MachinePlates.Plate.Aim((double)box.cx()/PlateFrame.W,(double)box.cy()/PlateFrame.H);
-                assertEquals(i+1,WallView.dial(aim,count));
+    @Test void pointerTransformAndServiceKeysFitTallAndWideWalls() {
+        for (var direction:List.of(Direction.UP,Direction.WEST)) {
+            var group=IntStream.range(0,4).mapToObj(i->
+                    new PanelWall.Tile(BlockPos.ZERO.relative(direction,i),Direction.SOUTH,i)).toList();
+            for(int width:new int[]{320,1280}) for(int height:new int[]{240,720}) {
+                var layout=WallLayout.fit(group,width,height);
+                for(var seat:layout.seats()) {
+                    double x=layout.screenX(seat.x()),y=layout.screenY(seat.y());
+                    assertTrue(x>=0 && y>=0);
+                    assertTrue(layout.screenX(seat.x()+PlateFrame.W)<=width);
+                    assertTrue(seat.y()+PlateFrame.H<layout.more().y());
+                    assertEquals(seat.x(),layout.localX(x),1e-6);
+                    assertEquals(seat.y(),layout.localY(y),1e-6);
+                }
+                assertTrue(layout.more().end()<layout.close().x());
+                assertTrue(layout.screenX(layout.more().x())>=0 && layout.screenX(layout.close().end())<=width);
+                assertTrue(layout.screenY(layout.close().bottom())<=height);
             }
         }
     }
