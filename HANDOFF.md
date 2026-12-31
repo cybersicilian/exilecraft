@@ -503,7 +503,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 22:05 MST** · codex-mcp-client · `h-293694` — Act 5 Rare Ink cda871c813 (#3838). **Next:** Verify 118 glyphs in survival after hold.
 - **2026-12-30 21:58 MST** · codex-mcp-client · `h-26f881` — Aligned Cinnabar, Signal Wire, Energy Wire, dials, timers and Rune ingredients across recipes, skills, shops, artwork, manuals and the player wiki on local main f8bbe71117 and 11fd1ad166. **Next:** Keep P01 on hold under #3838.
 <!-- /composite:deltas -->
