@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:wind_charge"
+      "item": "create:propeller"
     },
     {
       "item": "minecraft:wind_charge"

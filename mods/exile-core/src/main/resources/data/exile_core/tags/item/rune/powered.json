@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "createaddition:capacitor",
+      "required": false
+    }
+  ]
+}

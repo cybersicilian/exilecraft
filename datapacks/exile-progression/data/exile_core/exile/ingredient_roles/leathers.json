@@ -11,6 +11,19 @@
     "*tiny_drum",
     "exile_core:bellows",
     "exile_core:clothes/gloves",
-    "exile_core:parts_pouch"
+    "exile_core:parts_pouch",
+    "ars_nouveau:annotated_codex",
+    "hexalia:*_sac",
+    "hexalia:earplugs",
+    "alexsmobs:falconry_*",
+    "aether:aether_saddle",
+    "createbigcannons:gas_mask",
+    "createdieselgenerators:crafting/track_layers_bag",
+    "fossilslegacy:drum",
+    "iceandfire:blindfold",
+    "immersiveengineering:crafting/survey_tools",
+    "kaleidoscope_cookery:transmutation_lunch_bag",
+    "parcool:traceur_gloves",
+    "monsterexpansion:vigor_belt_crafting"
   ]
 }

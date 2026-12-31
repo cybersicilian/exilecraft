@@ -1,0 +1,24 @@
+{
+  "role": "#c:glass_panes/colorless",
+  "stands_for": [
+    "minecraft:glass_pane"
+  ],
+  "recipes": [
+    "*_specimen_case",
+    "*bloomingnature*window",
+    "*mcwdoors*door",
+    "mcwtrpdoors:*trapdoor",
+    "vinery:*_wine_rack_mid",
+    "mcwwindows:*gothic",
+    "mcwbridges:glass_bridge*",
+    "bakery:*",
+    "candlelight:*glass",
+    "fairylights:*",
+    "exile_genomics:breeders_loupe",
+    "exile_legends:display_case",
+    "betterfishtanks:fish_tank",
+    "exposure:glass_photograph_frame",
+    "herbalbrews:jug",
+    "wok_and_bowl:ingredient_cubby"
+  ]
+}

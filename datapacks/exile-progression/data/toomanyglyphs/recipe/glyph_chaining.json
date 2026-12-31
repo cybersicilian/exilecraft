@@ -5,13 +5,13 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
-      "item": "minecraft:chain"
+      "item": "exile_core:brass_chain"
     },
     {
-      "item": "minecraft:chain"
+      "item": "exile_core:brass_chain"
     },
     {
-      "item": "minecraft:chain"
+      "tag": "c:wires/copper"
     },
     {
       "item": "minecraft:lapis_block"

@@ -20,10 +20,10 @@
       "item": "ars_nouveau:source_gem"
     },
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "tag": "exile_core:rune/lenses"
     },
     "S": {
-      "item": "minecraft:chiseled_stone_bricks"
+      "tag": "exile_core:rune/bases"
     }
   },
   "result": {

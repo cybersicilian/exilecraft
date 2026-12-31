@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:coarse_dirt",
+    {
+      "id": "immersive_weathering:sandy_dirt",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:packed_dirt",
+      "required": false
+    }
+  ]
+}

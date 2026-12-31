@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:dyes/magenta",
+    {
+      "id": "exile_tinkers:magenta_gem_powder",
+      "required": false
+    }
+  ]
+}

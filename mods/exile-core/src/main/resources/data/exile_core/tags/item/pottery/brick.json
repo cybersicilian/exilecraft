@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:brick",
+    {
+      "id": "supplementaries:ash_brick",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:black_brick",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:blue_brick",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:red_brick",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:white_brick",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:yellow_brick",
+      "required": false
+    }
+  ]
+}

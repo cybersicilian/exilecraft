@@ -7,10 +7,42 @@ import java.util.concurrent.CompletableFuture;
 /** Ordered strands. Each nested ward encloses everything below it up to the next strand.
  * Only leaves can point at a book slot. No recursive calls or unbounded repetitions. */
 public record Weave(int source, List<Strand> strands) {
-    public enum Ward { MONSTER, GROUND, RAIN, NIGHT, BURNING, WOUNDED, LIVING, SKY }
-    public enum Vessel { AMBER, RAIN, BLOOD }
+    // Append only. The first eight ordinals are saved in version 1 books.
+    public enum Ward {
+        MONSTER, GROUND, RAIN, NIGHT, BURNING, WOUNDED, LIVING, SKY,
+        TURNING, RESONANT, POWERED, RIPE;
+
+        public boolean onBlock() {
+            return this == GROUND || this == TURNING || this == RESONANT || this == POWERED || this == RIPE;
+        }
+    }
+    public enum Vessel {
+        AMBER(Supply.AMBER), RAIN(Supply.RAIN), BLOOD(Supply.BLOOD);
+        private final Supply supply;
+        Vessel(Supply supply) { this.supply = supply; }
+        public Supply supply() { return supply; }
+    }
+    public enum Supply { THREAD, AMBER, RAIN, BLOOD }
+
+    /** Refit existing strands and settings in any order. Nothing is paid out on removal. */
+    public List<Supply> needed(Optional<Weave> previous) {
+        var due = new ArrayList<Supply>();
+        var old = previous.map(Weave::strands).orElse(List.of());
+        for (int i = old.size(); i < strands.size(); i++) due.add(Supply.THREAD);
+        for (Strand strand : strands) due.add(strand.vessel().supply());
+        for (Strand strand : old) due.remove(strand.vessel().supply());
+        return List.copyOf(due);
+    }
+
     public record Signs(boolean monster, boolean ground, boolean rain, boolean night, boolean burning,
-                        boolean wounded, boolean living, boolean sky, int drops, int wounds) {
+                        boolean wounded, boolean living, boolean sky, int drops, int wounds, Set<Ward> processes) {
+        public Signs {
+            processes = Set.copyOf(processes);
+        }
+        public Signs(boolean monster, boolean ground, boolean rain, boolean night, boolean burning,
+                     boolean wounded, boolean living, boolean sky, int drops, int wounds) {
+            this(monster, ground, rain, night, burning, wounded, living, sky, drops, wounds, Set.of());
+        }
         boolean admits(Ward ward) {
             return switch (ward) {
                 case MONSTER -> monster;
@@ -21,6 +53,7 @@ public record Weave(int source, List<Strand> strands) {
                 case WOUNDED -> wounded;
                 case LIVING -> living;
                 case SKY -> sky;
+                case TURNING, RESONANT, POWERED, RIPE -> ground && processes.contains(ward);
             };
         }
     }
@@ -40,7 +73,7 @@ public record Weave(int source, List<Strand> strands) {
             return Math.clamp(stored, 0, limit);
         }
         public boolean impossible() {
-            return wards.contains(Ward.GROUND) && (wards.contains(Ward.MONSTER) || wards.contains(Ward.LIVING)
+            return wards.stream().anyMatch(Ward::onBlock) && (wards.contains(Ward.MONSTER) || wards.contains(Ward.LIVING)
                     || wards.contains(Ward.BURNING) || wards.contains(Ward.WOUNDED));
         }
     }
@@ -55,7 +88,10 @@ public record Weave(int source, List<Strand> strands) {
         return -1;
     }
     public boolean shadowed(int i) {
-        for (int n = 0; n < i; n++) if (strands.get(i).wards.containsAll(strands.get(n).wards)) return true;
+        var facts = EnumSet.noneOf(Ward.class);
+        facts.addAll(strands.get(i).wards);
+        if (facts.stream().anyMatch(Ward::onBlock)) facts.add(Ward.GROUND);
+        for (int n = 0; n < i; n++) if (facts.containsAll(strands.get(n).wards)) return true;
         return false;
     }
     /** Each option and potential repetition multiplies the premium. Restrictive wards are free.
@@ -67,7 +103,8 @@ public record Weave(int source, List<Strand> strands) {
     }
     /** Stable versioned form for item data and the network. */
     public String encode() {
-        var b = new StringBuilder("1" + source);
+        boolean extended = strands.stream().flatMap(s -> s.wards.stream()).anyMatch(w -> w.ordinal() >= 8);
+        var b = new StringBuilder(extended ? "2" : "1").append(source);
         for (var s : strands) {
             b.append('/').append(s.seal).append(s.limit).append(s.vessel.name().charAt(0));
             for (var w : s.wards) b.append((char)('a' + w.ordinal()));
@@ -75,7 +112,8 @@ public record Weave(int source, List<Strand> strands) {
         return b.toString();
     }
     public static Optional<Weave> decode(String raw) {
-        if (!raw.matches("1[0-9](/[0-9][1-3][ARB][a-h]{0,3}){1,3}")) return Optional.empty();
+        if (raw == null || raw.length() > 23 || !raw.matches("[12][0-9](/[0-9][1-3][ARB][a-l]{0,3}){1,3}"))
+            return Optional.empty();
         var rows = new ArrayList<Strand>();
         try {
             for (var s : raw.substring(3).split("/")) {
@@ -83,7 +121,8 @@ public record Weave(int source, List<Strand> strands) {
                 var vessel = switch (s.charAt(2)) {case 'R' -> Vessel.RAIN; case 'B' -> Vessel.BLOOD; default -> Vessel.AMBER;};
                 rows.add(new Strand(wards, vessel, s.charAt(1)-'0', s.charAt(0)-'0'));
             }
-            return Optional.of(new Weave(raw.charAt(1)-'0', rows));
+            var weave = new Weave(raw.charAt(1)-'0', rows);
+            return weave.encode().equals(raw) ? Optional.of(weave) : Optional.empty();
         } catch (IllegalArgumentException invalid) { return Optional.empty(); }
     }
     /** Only bounded server-generated spell facts. Empty means the rules stand. */

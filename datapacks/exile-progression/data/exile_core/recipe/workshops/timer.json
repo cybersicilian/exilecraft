@@ -1,0 +1,33 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "reagent": {
+    "item": "botania:livingrock_slab"
+  },
+  "pedestalItems": [
+    {
+      "item": "exile_core:red_signal_wire"
+    },
+    {
+      "item": "botania:redstone_root"
+    },
+    {
+      "item": "ars_nouveau:manipulation_essence"
+    }
+  ],
+  "result": {
+    "id": "exile_core:timer_1s",
+    "count": 1
+  },
+  "keepNbtOfReagent": false,
+  "sourceCost": 100
+}

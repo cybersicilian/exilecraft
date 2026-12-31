@@ -8,10 +8,10 @@
       "tag": "c:storage_blocks/redstone"
     },
     {
-      "tag": "c:storage_blocks/redstone"
+      "item": "exile_core:red_signal_wire"
     },
     {
-      "tag": "c:storage_blocks/redstone"
+      "item": "create:powered_latch"
     }
   ],
   "output": {

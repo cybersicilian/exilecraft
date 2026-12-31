@@ -36,22 +36,28 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class Spellforge {
     private Spellforge() {}
     static final String KEY = "exile_core:spellforge";
-    public static final int PREVIEW = 0, BIND = 1, REMOVE = 2, QUOTE = 3, SAVED = 4, FAILED = 5;
+    public static final int PREVIEW = 0, BIND = 1, REMOVE = 2, QUOTE = 3, SAVED = 4, FAILED = 5, MISSING = 6;
     private record Offer(ItemStack book, String pattern, int price, long expires) {}
     private static final Map<ServerPlayer, Offer> offers = new WeakHashMap<>();
     private static final Map<ServerPlayer, Long> lastRequest = new WeakHashMap<>();
     private static final Map<ServerPlayer, Long> cooldown = new WeakHashMap<>();
 
-    public record Message(int action, String pattern, int stamp, int price) implements CustomPacketPayload {
+    /** Only a bind names supplies, at most one thread and one setting for each of three strands.
+     * The client can decline a substitution. Only the server can choose and consume inventory slots. */
+    public record Message(int action, String pattern, int stamp, int price, List<ResourceLocation> shown)
+            implements CustomPacketPayload {
+        public Message { shown = List.copyOf(shown); }
         static final Type<Message> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("exile_core", "spellforge"));
         static final StreamCodec<FriendlyByteBuf, Message> CODEC = StreamCodec.of((b,m) -> {
             b.writeByte(m.action); b.writeUtf(m.pattern, 24); b.writeInt(m.stamp); b.writeByte(m.price);
-        }, b -> new Message(b.readByte(), b.readUtf(24), b.readInt(), b.readByte()));
+            b.writeCollection(m.shown, (buf, id) -> buf.writeUtf(id.toString(), 256));
+        }, b -> new Message(b.readByte(), b.readUtf(24), b.readInt(), b.readByte(),
+                b.readCollection(FriendlyByteBuf.limitValue(ArrayList::new, 6), buf -> ResourceLocation.parse(buf.readUtf(256)))));
         public Type<Message> type() { return TYPE; }
     }
 
     public static void init(IEventBus bus) {
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playBidirectional(
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2").playBidirectional(
                 Message.TYPE, Message.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) handle(p, m);
                     else if (FMLEnvironment.dist.isClient()) ForgeBook.receive(m);
@@ -183,6 +189,7 @@ public final class Spellforge {
             saved.putInt("stamp", m.stamp);
             saved.putInt("price", offer.price);
             saved.putInt("drops", Math.clamp(data(stack).getInt("drops"), 0, 3));
+            if (!ForgeStock.pay(p, weave, stack, m.shown)) { reply(p, m, MISSING, offer.price); return; }
             CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.put(KEY, saved));
             offers.remove(p);
             reply(p, m, SAVED, offer.price);
@@ -206,6 +213,6 @@ public final class Spellforge {
 
     private static void fail(ServerPlayer p, Message m) { reply(p, m, FAILED, 0); }
     private static void reply(ServerPlayer p, Message m, int action, int price) {
-        PacketDistributor.sendToPlayer(p, new Message(action, m.pattern, m.stamp, price));
+        PacketDistributor.sendToPlayer(p, new Message(action, m.pattern, m.stamp, price, List.of()));
     }
 }

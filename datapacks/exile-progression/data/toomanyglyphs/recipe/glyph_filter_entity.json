@@ -2,7 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:nuggets/iron"
+      "item": "create:attribute_filter"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
     }
   ],
   "output": {

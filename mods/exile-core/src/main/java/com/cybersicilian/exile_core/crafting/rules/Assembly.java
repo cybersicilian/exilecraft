@@ -89,7 +89,7 @@ final class Assembly {
         if (out.endsWith("_pressure_plate") && b.shape(1, 2) && b.material(0).endsWith("planks"))
             return b.fit("00/JC");
         if (out.endsWith("_chest") && b.shape(2, 8) && b.material(0).endsWith("planks")
-                && b.has("#c:ingots/copper")) return fasten(b, HINGE);
+                && b.has("#c:rods/copper")) return fasten(b, HINGE);
         if (out.equals("create:redstone_contact") && b.shape(3, 7) && b.has("#c:plates/iron")
                 && b.has("#c:dusts/redstone") && b.material(0).equals("minecraft:cobblestone")) {
             // The crafter seats the dust directly against the plate. The hand contact needs a conductor.

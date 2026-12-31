@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stone_bricks",
+    {
+      "id": "meadow:limestone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cragstone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "quark:dripstone_bricks",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_bricks",
+      "required": false
+    }
+  ]
+}

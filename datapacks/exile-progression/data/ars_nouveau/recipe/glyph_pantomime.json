@@ -2,28 +2,28 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:glass_blocks"
+      "item": "create:framed_glass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "create:framed_glass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "create:framed_glass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "create:framed_glass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     }
   ],
   "output": {

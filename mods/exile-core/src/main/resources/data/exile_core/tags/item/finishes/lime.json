@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:dyes/lime",
+    {
+      "id": "exile_tinkers:lime_gem_powder",
+      "required": false
+    }
+  ]
+}

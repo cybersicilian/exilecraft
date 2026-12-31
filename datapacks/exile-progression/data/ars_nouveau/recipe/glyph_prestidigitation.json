@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "ars_nouveau:conjuration_essence"
+    },
+    {
+      "item": "hexalia:spirit_powder"
     }
   ],
   "output": {

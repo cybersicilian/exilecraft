@@ -84,7 +84,8 @@ final class ForgeImpact {
         int wounds = (int)Math.ceil(3 * (1 - p.getHealth() / p.getMaxHealth()));
         var signs = new Weave.Signs(target instanceof Enemy, hit instanceof BlockHitResult, level.isRainingAt(pos),
                 level.isNight(), target != null && target.isOnFire(), target != null && target.getHealth() < target.getMaxHealth(),
-                target != null, level.canSeeSky(pos), Spellforge.data(shot.book).getInt("drops"), wounds);
+                target != null, level.canSeeSky(pos), Spellforge.data(shot.book).getInt("drops"), wounds,
+                WorkshopWards.read(shot.weave, level, hit));
         int index = shot.weave.match(signs);
         if (index < 0) return;
         int count = shot.weave.strands().get(index).count(signs);

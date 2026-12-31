@@ -121,7 +121,7 @@ def gate(route):
         return (PEG,)
     if timber and path.endswith("_pressure_plate"):
         return (PEG, TWINE)
-    if item.startswith("exile_core:") and path.endswith("_chest") and timber and "#c:ingots/copper" in names:
+    if item.startswith("exile_core:") and path.endswith("_chest") and timber and "#c:rods/copper" in names:
         return (HINGE,)
     if path.endswith("_ladder") and (timber or names == {"#c:rods/wooden"}):
         return (TWINE,)

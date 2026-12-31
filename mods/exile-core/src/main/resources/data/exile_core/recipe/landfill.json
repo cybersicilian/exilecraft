@@ -3,12 +3,15 @@
   "category": "misc",
   "key": {
     "C": {
-      "item": "minecraft:coarse_dirt"
+      "tag": "exile_core:subsoil"
+    },
+    "B": {
+      "tag": "exile_core:bark_strips"
     }
   },
   "pattern": [
     "CCC",
-    "C C",
+    "CBC",
     "CCC"
   ],
   "result": {

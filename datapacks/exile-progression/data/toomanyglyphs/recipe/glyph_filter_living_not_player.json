@@ -2,7 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:blue_orchid"
+      "item": "create:attribute_filter"
+    },
+    {
+      "item": "botania:light_blue_mystical_petal"
     }
   ],
   "output": {

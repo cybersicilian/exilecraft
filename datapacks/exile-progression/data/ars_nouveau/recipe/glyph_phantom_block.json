@@ -14,16 +14,16 @@
       "tag": "c:glass_blocks"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     },
     {
-      "tag": "c:glass_blocks"
+      "item": "botania:phantom_ink"
     }
   ],
   "output": {

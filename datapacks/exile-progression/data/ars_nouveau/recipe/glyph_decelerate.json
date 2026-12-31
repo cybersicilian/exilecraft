@@ -5,10 +5,10 @@
       "item": "minecraft:soul_sand"
     },
     {
-      "item": "minecraft:cobweb"
+      "item": "create:clutch"
     },
     {
-      "item": "minecraft:clock"
+      "item": "exile_core:timer_3s"
     }
   ],
   "output": {

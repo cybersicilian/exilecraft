@@ -220,7 +220,7 @@ public final class ConstructionRecipes {
                 JsonElement cap = has.test(half) ? ingredient(half) : stock;
                 if (LOOSE.contains(material))
                     return cut(r, 6, CHISEL, stock, stock, stock, stock, cap, cap);
-                return cut(r, 6, CHISEL, stock, stock, stock, stock, cap, cap, ingredient("minecraft:clay_ball"));
+                return cut(r, 6, CHISEL, stock, stock, stock, stock, cap, cap, ingredient(MORTAR));
             }
             if (kind.endsWith("_trapdoor") && !material.endsWith("_trapdoor") && rows.matches(".../.../|../../")) {
                 if (material.endsWith("_ingot") || material.contains("ingots/") || material.endsWith("_sheet"))
@@ -271,7 +271,7 @@ public final class ConstructionRecipes {
         if (out.equals("stoneworks:polished_calcite_wall")) {
             // Quark owns the polished block in this pack. Keep calcite from the provider's alternatives.
             JsonElement block = raw;
-            return cut(r, 6, CHISEL, block, block, block, block, block, block, ingredient("minecraft:clay_ball"));
+            return cut(r, 6, CHISEL, block, block, block, block, block, block, ingredient(MORTAR));
         }
         if (out.startsWith("mcwstairs:")) {
             String base = out.substring(out.indexOf(':') + 1);
@@ -295,7 +295,7 @@ public final class ConstructionRecipes {
             if (role(out).endsWith("_stairs")) return cut(r, 4, CHISEL, s, s, s, s, s, s);
             if (role(out).endsWith("_gate") && out.startsWith("neovitae:"))
                 return fitted(r, s, 1, "CPP", "LPP", "CPP");
-            if (role(out).endsWith("_wall")) return cut(r, 4, CHISEL, s, s, s, s, s, s, ingredient("minecraft:clay_ball"));
+            if (role(out).endsWith("_wall")) return cut(r, 4, CHISEL, s, s, s, s, s, s, ingredient(MORTAR));
         }
         return null;
     }

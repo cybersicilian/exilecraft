@@ -5,6 +5,8 @@
     python3 tools/progression/gen_dyes.py --check   (fail when a written file is stale, missing or orphaned)
 
 Writes, and owns every file in these folders:
+    datapacks/exile-progression/data/exile_core/exile/ingredient_roles/finish_*.json  mineral pigments for surfaces
+    mods/exile-core/src/main/resources/data/exile_core/tags/item/finishes/  dye and milled gem by colour
     datapacks/exile-progression/data/exile_core/recipe/dyestuff/        new plant and animal dye routes, by hand
     datapacks/exile-progression/data/exile_core/recipe/milling/dyestuff_*  the same in bulk at Create's millstone
     mods/exile-core/src/main/resources/data/exile_core/exile_core/dye_kind/  one wearable dye kind per file
@@ -43,6 +45,8 @@ WILD = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_w
 COMMONS = os.path.join(ROOT, "mods/exile-commons/src/main/resources/data/exile_commons")
 OWNED = {  # folder -> filename prefix the generator owns in it
     os.path.join(DP, "recipe/dyestuff"): "",
+    os.path.join(DP, "exile/ingredient_roles"): "finish_",
+    os.path.join(CORE, "tags/item/finishes"): "",
     os.path.join(DP, "recipe/milling"): "dyestuff_",
     os.path.join(CORE, "exile_core/dye_kind"): "",
     os.path.join(CORE, "recipe/wearable_dye"): "",
@@ -128,6 +132,26 @@ def kinds(d):
     nacre = next(m for m in d["mordants"] if m.get("tag") == "exile_core:nacre")
     out[os.path.join(CORE, "tags/item/nacre.json")] = {
         "values": [{"id": i, "required": False} for i in nacre["items"]]}
+    return out
+
+
+def finishes(d):
+    """Dry pigments work as surface colour. Keep food, dye mixing, effects and glass staining separate."""
+    recipes = [
+        "ae2:network/cables/*", "create:crafting/*", "railways:crafting/palettes/*", "simulated:*",
+        "tfmg:crafting/materials/*", "dndecor:crafting/*", "dndesires:crafting/*",
+        "farmersdelight:*canvas_sign", "hearth_and_timber:*_plaster", "wok_and_bowl:*", "mcwholidays:*",
+        "mcwroofs:gutter_*", "tide:bobbers/*", "modulargolems:*_config_card", "fossilslegacy:*_cultivator",
+        "exile_core:paint/*",
+    ]
+    out = {}
+    for color in d["colours"]:
+        dye = "#c:dyes/" + color
+        out[os.path.join(CORE, "tags/item/finishes", color + ".json")] = {
+            "values": [dye, {"id": f"exile_tinkers:{color}_gem_powder", "required": False}]}
+        out[os.path.join(DP, "exile/ingredient_roles", f"finish_{color}.json")] = {
+            "role": "#exile_core:finishes/" + color, "stands_for": [dye, f"minecraft:{color}_dye"],
+            "recipes": recipes}
     return out
 
 
@@ -218,7 +242,7 @@ def boss_drops(d):
 def main():
     with open(ROSTER) as f:
         d = json.load(f)
-    files = {**dyestuff(d), **kinds(d), **paint(d), **biomes(d), **dyer(d), **boss_drops(d)}
+    files = {**dyestuff(d), **kinds(d), **paint(d), **finishes(d), **biomes(d), **dyer(d), **boss_drops(d)}
     texts = {p: json.dumps(v, indent=2) + "\n" for p, v in files.items()}
     check = "--check" in sys.argv
     errs = []

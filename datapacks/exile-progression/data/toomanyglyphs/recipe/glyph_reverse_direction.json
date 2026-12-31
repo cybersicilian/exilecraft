@@ -5,7 +5,10 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
-      "item": "minecraft:glass_pane"
+      "item": "create:gearshift"
+    },
+    {
+      "item": "botania:managlass"
     }
   ],
   "output": {

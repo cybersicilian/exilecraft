@@ -2,7 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:torch"
+      "item": "create:filter"
+    },
+    {
+      "item": "hexalia:ghost_powder"
     },
     {
       "tag": "c:dyes/black"

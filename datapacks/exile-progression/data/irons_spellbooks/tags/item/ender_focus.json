@@ -2,6 +2,10 @@
   "replace": true,
   "values": [
     "minecraft:popped_chorus_fruit",
-    "minecraft:shulker_shell"
+    "minecraft:shulker_shell",
+    {
+      "id": "tconstruct:ender_slime_ball",
+      "required": false
+    }
   ]
 }

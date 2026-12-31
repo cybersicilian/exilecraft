@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.compat.ars.runes;
 
+import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
+import com.cybersicilian.exile_core.compat.resonance.ResonanceFluidHandler;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -20,5 +25,10 @@ public final class Runes {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
+        if (ModList.get().isLoaded(LiquidResonance.MOD)) {
+            bus.addListener((RegisterCapabilitiesEvent event) ->
+                    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TYPE.get(),
+                            (rune, side) -> new ResonanceFluidHandler(rune.inlet)));
+        }
     }
 }

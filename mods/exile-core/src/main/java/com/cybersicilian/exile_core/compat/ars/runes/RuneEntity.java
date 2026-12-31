@@ -2,6 +2,12 @@ package com.cybersicilian.exile_core.compat.ars.runes;
 
 import com.cybersicilian.exile.rules.spellcraft.RuneLogic;
 import com.cybersicilian.exile_core.compat.ars.ArsCards;
+import com.cybersicilian.exile_core.compat.ars.WorkshopWards;
+import com.cybersicilian.exile_core.compat.resonance.ResonanceStore;
+import com.cybersicilian.exile.rules.units.ResonanceUnit;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.resources.ResourceLocation;
 import com.cybersicilian.exile_core.compat.ars.ArsSpellcraft;
 import com.cybersicilian.exile_core.spellcraft.*;
 import com.cybersicilian.exile_core.spellcraft.deck.*;
@@ -61,8 +67,23 @@ final class RuneEntity extends BlockEntity {
                 || !api.getSpellCastingSpellValidator().validate(new ArrayList<>(s.unsafeList())).isEmpty())return null;
         return s.getCastMethod() instanceof MethodProjectile || s.getCastMethod() instanceof MethodTouch ? s:null;
     }
+    private static boolean key(ItemStack stack, String name) {
+        return stack.is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("exile_core", "rune/"+name)));
+    }
+
+    /** A machine sits behind the rune so the spell can fly away from it. Harvest faces its crop.
+     * Keep the previous level at a chunk boundary instead of arming a false rising edge. */
+    private boolean signal(RuneLogic.When when) {
+        if (!(level instanceof ServerLevel l)) return false;
+        if (when == RuneLogic.When.PULSE) return l.hasNeighborSignal(worldPosition);
+        if (when.ward().isEmpty()) return false;
+        Direction to = when == RuneLogic.When.RIPE ? face : face.getOpposite();
+        BlockPos at = worldPosition.relative(to);
+        return l.hasChunkAt(at) ? WorkshopWards.matches(when.ward().get(), l, at, to.getOpposite()) : logic.save().high();
+    }
+
     private void mode(RuneLogic.When when) {
-        logic.configure(when,level.getGameTime(),level.getDayTime(),level.hasNeighborSignal(worldPosition));
+        logic.configure(when,level.getGameTime(),level.getDayTime(),signal(when));
     }
     private void status(ServerPlayer p,String key) {
         var message=Component.translatable("exile_core.rune."+key,
@@ -106,12 +127,13 @@ final class RuneEntity extends BlockEntity {
         } else if(cost<=0) {
             status(p,"help");
             return;
-        } else if(stack.is(Items.CLOCK)) {
+        } else if(key(stack,"cycle")) {
             var options=RuneLogic.When.values();
             mode(options[(logic.mode().ordinal()+1)%options.length]);
-        } else if(stack.is(Items.COMPASS)) {
+        } else if(key(stack,"aim")) {
             face=p.getDirection();
-        } else if(stack.is(Items.AMETHYST_SHARD)) {
+            logic.reorient(signal(logic.mode()));
+        } else if(key(stack,"charge")) {
             ArsSpellcraft.mirror(p);
             SpellBody body=Spellcraft.body();
             int n=Math.min(50,Math.min((int)body.mana(p),RuneLogic.CAPACITY-logic.power()));
@@ -121,7 +143,12 @@ final class RuneEntity extends BlockEntity {
                 logic.fill(Math.min(n,(int)(before-body.mana(p))));
                 ArsSpellcraft.mirror(p);
             }
-        } else if(!stack.isEmpty()) {status(p,"controls");return;}
+        } else if(!stack.isEmpty()) {
+            var choice = Arrays.stream(RuneLogic.When.values())
+                    .filter(v -> v.ward().isPresent() && key(stack, v.name().toLowerCase(Locale.ROOT))).findFirst();
+            if (choice.isEmpty()) {status(p,"controls");return;}
+            mode(choice.get());
+        }
         setChanged();
         light(cost>0 && logic.power()>=cost);
         status(p,logic.power()>=cost?"armed":"empty");
@@ -130,6 +157,24 @@ final class RuneEntity extends BlockEntity {
         if(!isRemoved() && level!=null && getBlockState().getValue(BlockStateProperties.LIT)!=on)
             level.setBlock(worldPosition,getBlockState().setValue(BlockStateProperties.LIT,on),Block.UPDATE_CLIENTS);
     }
+    /** A pipe may contribute only the missing charge for one cast. It cannot siphon hand-paid mana. */
+    final ResonanceStore inlet = new ResonanceStore() {
+        public ResonanceUnit unit() { return ResonanceUnit.LIQUID; }
+        public long stored() { return logic.power(); }
+        public long capacity() { return RuneLogic.CAPACITY; }
+        public long maxOut() { return 0; }
+        public long maxIn() {
+            return !isRemoved() && validated && !parchment.isEmpty() && owner != null
+                    && level instanceof ServerLevel ? logic.request(cost) : 0;
+        }
+        public void add(long amount) {
+            if (amount > 0 && amount <= maxIn() && logic.fill((int)amount) > 0) {
+                setChanged();
+                light(logic.power() >= cost);
+            }
+        }
+    };
+
     private boolean clear(ServerLevel l,Vec3 from,Vec3 to) {
         return l.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,
             net.minecraft.world.phys.shapes.CollisionContext.empty())).getType()==HitResult.Type.MISS;
@@ -164,6 +209,7 @@ final class RuneEntity extends BlockEntity {
         if(Math.floorMod(now+worldPosition.asLong(),4)!=0)return;
         if(!validated)validatePage();
         if(cost<=0)return;
+        boolean observed = signal(logic.mode());
         if(logic.request(cost)>0 && Math.floorMod(now+worldPosition.asLong(),20)==0)recharge(l);
         Vec3 origin=worldPosition.getCenter().add(0,.6,0);
         List<UUID> ids=List.of();
@@ -178,7 +224,7 @@ final class RuneEntity extends BlockEntity {
                 .map(LivingEntity::getUUID).toList();
         }
         var before=logic.save();
-        var result=logic.sample(now,l.getDayTime(),logic.mode()==RuneLogic.When.PULSE && l.hasNeighborSignal(worldPosition),
+        var result=logic.sample(now,l.getDayTime(),observed,
                 ids,cost,()->cast(l,origin));
         if(!before.equals(logic.save()))setChanged();
         if(result==RuneLogic.Result.FIRED) {
@@ -188,15 +234,18 @@ final class RuneEntity extends BlockEntity {
     }
     private int cast(ServerLevel l,Vec3 origin) {
         HitResult hit;
+        boolean crop = logic.mode() == RuneLogic.When.RIPE;
         if(logic.target()!=null) {
             if(!(l.getEntity(logic.target()) instanceof LivingEntity e) || !e.isAlive())return 0;
             hit=new EntityHitResult(e,e.getEyePosition());
         } else {
             BlockPos to=worldPosition.relative(face);
             if(!l.hasChunkAt(to))return 0;
-            hit=new BlockHitResult(to.getCenter().add(0,.5,0),Direction.UP,to,false);
+            hit = new BlockHitResult(crop ? to.getCenter() : to.getCenter().add(0,.5,0), Direction.UP, to, false);
         }
-        Vec3 aim=logic.target()==null?Vec3.atLowerCornerOf(face.getNormal()):hit.getLocation().subtract(origin).normalize();
+        // Projectiles leave above the rune. Level flight would pass over the crop that tripped it.
+        Vec3 aim = logic.target() == null && !crop ? Vec3.atLowerCornerOf(face.getNormal())
+                : hit.getLocation().subtract(origin).normalize();
         ServerPlayer caster=Sentries.caster(l);
         SpellBody body=Spellcraft.body();
         ArsSpellcraft.mirror(caster);

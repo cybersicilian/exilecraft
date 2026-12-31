@@ -2,7 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:cobblestones"
+      "item": "create:filter"
+    },
+    {
+      "item": "botania:livingrock"
     }
   ],
   "output": {

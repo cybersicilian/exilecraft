@@ -1,0 +1,12 @@
+{
+  "role": "#exile_core:pottery/clay",
+  "stands_for": [
+    "minecraft:clay_ball"
+  ],
+  "recipes": [
+    "tconstruct:smeltery/seared/grout",
+    "createbigcannons:casting_sand",
+    "oritech:crafting/claybeads",
+    "celestech:mesa/crisol_ceramico_crudo"
+  ]
+}

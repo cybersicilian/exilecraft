@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:hopper"
+      "item": "create:andesite_funnel"
     },
     {
       "item": "minecraft:hopper"

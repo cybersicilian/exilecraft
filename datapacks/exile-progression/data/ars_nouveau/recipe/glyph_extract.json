@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "minecraft:wool"
+      "item": "tconstruct:silky_cloth"
     },
     {
       "tag": "c:gems/source"

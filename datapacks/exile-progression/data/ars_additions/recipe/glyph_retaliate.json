@@ -6,6 +6,12 @@
     },
     {
       "item": "minecraft:enchanted_book"
+    },
+    {
+      "item": "create:powered_latch"
+    },
+    {
+      "item": "ae2:logic_processor"
     }
   ],
   "output": {

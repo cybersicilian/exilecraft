@@ -5,10 +5,10 @@
       "item": "minecraft:lead"
     },
     {
-      "item": "minecraft:string"
+      "item": "botania:mana_string"
     },
     {
-      "item": "minecraft:string"
+      "item": "create:belt_connector"
     }
   ],
   "output": {

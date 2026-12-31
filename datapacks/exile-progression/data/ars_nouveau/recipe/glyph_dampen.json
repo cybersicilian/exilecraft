@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "minecraft:nether_brick"
+    },
+    {
+      "item": "botania:manaweave_cloth"
     }
   ],
   "output": {

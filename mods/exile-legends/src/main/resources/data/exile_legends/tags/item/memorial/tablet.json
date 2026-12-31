@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:smooth_stone_slab",
+    {
+      "id": "meadow:limestone_slab",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chalk_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_plate_slab",
+      "required": false
+    },
+    {
+      "id": "botania:livingrock_slab",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_slab",
+      "required": false
+    }
+  ]
+}

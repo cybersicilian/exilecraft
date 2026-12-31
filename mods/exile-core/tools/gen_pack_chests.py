@@ -497,7 +497,7 @@ def main() -> None:
                     r["neoforge:conditions"] = crate_recipe["neoforge:conditions"]
                 pattern = ["PIP", "P P", "PPP"] if kind == "chest" else ["PIP", "P P", "PIP"]
                 r.update({"type": "minecraft:crafting_shaped", "category": "misc", "group": f"{NS}:{kind}",
-                          "pattern": pattern, "key": {"P": planks, "I": {"tag": "c:ingots/copper"}},
+                          "pattern": pattern, "key": {"P": planks, "I": {"tag": "c:rods/copper"}},
                           "result": {"id": f"{NS}:{block}", "count": 1}})
                 write(os.path.join(D, NS, "recipe", f"{block}.json"), r)
                 skilled.append(f"{NS}:{block}")

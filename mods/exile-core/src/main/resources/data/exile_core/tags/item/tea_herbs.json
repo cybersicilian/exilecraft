@@ -4,6 +4,22 @@
     "minecraft:oxeye_daisy",
     "minecraft:lily_of_the_valley",
     "minecraft:cornflower",
-    "minecraft:fern"
+    "minecraft:fern",
+    {
+      "id": "herbalbrews:green_tea_leaf",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:hibiscus",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:lavender",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_nettle",
+      "required": false
+    }
   ]
 }

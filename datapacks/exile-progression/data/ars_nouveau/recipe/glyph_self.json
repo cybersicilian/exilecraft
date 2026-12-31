@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "minecraft:wooden_pressure_plates"
+      "item": "irons_spellbooks:magic_cloth"
     },
     {
-      "item": "minecraft:armor_stand"
+      "tag": "minecraft:wooden_pressure_plates"
     }
   ],
   "output": {

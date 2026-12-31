@@ -1600,7 +1600,7 @@
     "hint": "Set zinc above copper and a signal torch, with paper beside the zinc. Save one capacitor per motor."
   },
   "createaddition:copper_rod": {
-    "recipe": "createaddition:rolling/copper_ingot",
+    "recipe": "exile_core:stock/hand/rod/copper",
     "hint": "File one copper ingot for one rod, or roll it for 2. The connector needs 3 rods."
   },
   "createaddition:copper_spool": {
@@ -1948,6 +1948,10 @@
     "recipe": "exile_core:factory_port",
     "hint": "At the Grand Assembly Table, pair a hopper and a Brass Funnel. Add 2 pipes, 2 iron sheets, 2 brass sheets and 2 sets of screws for 2 ports."
   },
+  "exile_core:flickerroot_bloom": {
+    "action": "pick",
+    "hint": "Look for Flickerroot on moss in lush caves. Pick an open plant for its bloom. Each plant opens for three minutes, then rests for three."
+  },
   "exile_core:gold_bricks": {
     "recipe": "exile_core:metal_family/bricks/gold",
     "hint": "Cut one gold block at the side of a Mason Table into 4 Gold Bricks."
@@ -1958,7 +1962,7 @@
   },
   "exile_core:heartblood_altar": {
     "recipe": "exile_core:station/heartblood_altar",
-    "hint": "Set amethyst into 5 stone bricks. Add red dye between 2 copper ingots. The finished Cairn sits above the centre."
+    "hint": "Set amethyst into 5 stone bricks. Put a Flickerroot Bloom or Redstone Root between 2 copper ingots. The finished Cairn sits above the centre."
   },
   "exile_core:ingot_mould": {
     "action": "fire",
@@ -2016,11 +2020,11 @@
   },
   "exile_core:oak_barrel": {
     "recipe": "exile_core:oak_barrel",
-    "hint": "Band 6 oak planks with 2 copper ingots. Save a barrel for each fluid tank."
+    "hint": "Band 6 oak planks with 2 Copper Rods. File two ingots or roll one in a Rolling Mill. Save a barrel for each fluid tank."
   },
   "exile_core:oak_chest": {
     "recipe": "exile_core:oak_chest",
-    "hint": "Surround a rope hinge with 7 oak planks and a copper ingot at the top centre. A builder sells the parts. Mechanical Crafters fold the hinge from the copper."
+    "hint": "Set a Copper Rod at the top centre and a Rope Hinge in the middle. Fill the other 7 places with oak planks. Mechanical Crafters bend the hinge from the rod."
   },
   "exile_core:oak_crafting_stump": {
     "action": "cut",

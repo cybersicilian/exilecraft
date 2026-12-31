@@ -9,6 +9,8 @@ final class FittedRecipes {
     static final String PEG = "exile_core:wooden_peg", FRAME = "exile_core:wooden_frame",
             HINGE = "exile_core:rope_hinge", SCREWS = "#c:screws";
     static final String SAW = "#exile_core:tools/saws", CHISEL = "#exile_core:tools/chisels";
+    // A wall needs a joint. Unfired pots and glass moulds still need actual clay.
+    static final String MORTAR = "#exile_core:mortar", CLAY = "#exile_core:pottery/clay";
     private FittedRecipes() {}
 
     static String text(JsonElement e) {
@@ -64,9 +66,9 @@ final class FittedRecipes {
                     case 'J' -> ingredient(PEG);
                     case 'F' -> ingredient(FRAME);
                     case 'H' -> ingredient(HINGE);
-                    case 'S' -> ingredient("minecraft:stick");
+                    case 'S' -> ingredient("#c:rods/wooden");
                     case 'C' -> ingredient("minecraft:copper_ingot");
-                    case 'M' -> ingredient("minecraft:clay_ball");
+                    case 'M' -> ingredient(MORTAR);
                     case 'L' -> ingredient("minecraft:lever");
                     default -> throw new IllegalArgumentException("Unknown joinery symbol " + c);
                 });

@@ -2,7 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:cornflower"
+      "item": "create:attribute_filter"
+    },
+    {
+      "item": "botania:blue_mystical_petal"
     }
   ],
   "output": {

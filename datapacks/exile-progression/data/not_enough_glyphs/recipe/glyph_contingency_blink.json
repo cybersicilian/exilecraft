@@ -8,7 +8,7 @@
       "item": "exile_core:timer_1s"
     },
     {
-      "item": "minecraft:ender_pearl"
+      "tag": "c:gems/mana_pearl"
     },
     {
       "item": "minecraft:dragon_breath"

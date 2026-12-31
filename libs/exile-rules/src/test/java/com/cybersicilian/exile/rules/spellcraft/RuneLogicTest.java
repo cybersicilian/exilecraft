@@ -13,6 +13,29 @@ class RuneLogicTest {
     }
     static IntSupplier fire=()->{casts++;return 45;};
     static IntSupplier never=()->{throw new AssertionError("unexpected cast");};
+    @org.junit.jupiter.api.Test void workshopEdgesSurviveReaimAndReload() {
+        for (var when : List.of(TURNING, POWERED, RESONANT, RIPE)) {
+            var rune = new RuneLogic();
+            var none = List.<UUID>of();
+            rune.configure(when, 0, 0, true);
+            check(rune.sample(4,4,true,none,30,never), IDLE);
+            check(rune.sample(8,8,false,none,30,never), IDLE);
+            check(rune.sample(12,12,true,none,30,never), DORMANT);
+            rune.fill(60);
+            check(rune.sample(16,16,true,none,30,never), IDLE);
+            rune.reorient(false);
+            check(rune.sample(20,20,true,none,30,()->30), FIRED);
+            var saved = new RuneLogic(rune.save());
+            check(saved.sample(100,100,true,none,30,never), IDLE);
+            check(saved.sample(104,104,false,none,30,never), IDLE);
+            saved.reorient(true);
+            check(saved.sample(108,108,true,none,30,never), IDLE);
+            check(saved.sample(112,112,false,none,30,never), IDLE);
+            check(saved.sample(116,116,true,none,30,()->30), FIRED);
+            check(saved.power(), 0);
+        }
+    }
+
     @org.junit.jupiter.api.Test void triggersPowerAndReload() {
         casts=0; tests=0;
         var l=new RuneLogic();
@@ -80,6 +103,6 @@ class RuneLogicTest {
         check(p.request(451),0);
         check(p.power(),45);
         check(p.request(25),0);
-        System.out.println(tests+" checks passed, all six triggers");
+        System.out.println(tests+" checks passed for the six original triggers");
     }
 }

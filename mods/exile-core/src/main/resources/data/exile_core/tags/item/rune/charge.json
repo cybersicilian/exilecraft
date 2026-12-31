@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:amethyst_shard",
+    "exile_core:starglass_shard",
+    {
+      "id": "ars_nouveau:source_gem",
+      "required": false
+    }
+  ]
+}

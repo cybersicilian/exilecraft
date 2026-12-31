@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:dyes/brown",
+    {
+      "id": "exile_tinkers:brown_gem_powder",
+      "required": false
+    }
+  ]
+}

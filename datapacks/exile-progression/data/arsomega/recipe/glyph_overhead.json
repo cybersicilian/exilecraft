@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:armor_stand"
+      "item": "create:encased_fan"
     },
     {
       "item": "ars_nouveau:air_essence"

@@ -26,10 +26,20 @@ public final class Bill {
      * @param fits   whether place {@code p}'s item serves unit {@code u}: {@code fits.test(u, p)}
      */
     public static int[] assign(int units, int[] counts, BiPredicate<Integer, Integer> fits) {
+        return assign(units, counts, fits, true);
+    }
+
+    /** Draw from inventory. Unlike a station tray, unrelated and surplus stacks may stay untouched.
+     * A null result never authorizes a partial withdrawal. */
+    public static int[] pick(int units, int[] counts, BiPredicate<Integer, Integer> fits) {
+        return units == 0 ? new int[0] : assign(units, counts, fits, false);
+    }
+
+    private static int[] assign(int units, int[] counts, BiPredicate<Integer, Integer> fits, boolean tray) {
         int places = counts.length;
         int laid = 0;
         for (int c : counts) if (c > 0) laid++;
-        if (units <= 0 || laid > units) return null;   // a stray place can't be used by fewer units than places
+        if (units <= 0 || (tray && laid > units)) return null;   // a stray place can't be used by fewer units than places
         // nodes: s, units, places, t, then the lower-bound source and sink
         int s = 0, u0 = 1, p0 = 1 + units, t = p0 + places, ss = t + 1, tt = t + 2;
         Flow f = new Flow(tt + 1);
@@ -47,7 +57,8 @@ public final class Bill {
         f.add(s, tt, units);
         for (int p = 0; p < places; p++) {
             if (counts[p] <= 0) continue;
-            f.add(p0 + p, t, counts[p] - 1);   // place -> t, at least 1, at most its count
+            f.add(p0 + p, t, counts[p] - (tray ? 1 : 0));
+            if (!tray) continue;
             f.add(ss, t, 1);
             f.add(p0 + p, tt, 1);
             lows++;

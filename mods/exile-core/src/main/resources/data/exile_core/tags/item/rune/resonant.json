@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "ars_nouveau:source_jar",
+      "required": false
+    },
+    {
+      "id": "botania:mana_pool",
+      "required": false
+    }
+  ]
+}

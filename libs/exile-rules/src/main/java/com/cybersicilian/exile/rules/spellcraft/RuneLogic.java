@@ -6,7 +6,16 @@ import java.util.function.IntSupplier;
 /** One server-thread controller per loaded rune. No world or player references survive a sample. */
 public final class RuneLogic {
     public static final int CAPACITY = 450, COOLDOWN = 60, PERIOD = 200;
-    public enum When { HOSTILE, CONTACT, PULSE, TIMER, DAWN, DUSK }
+    public enum When {
+        HOSTILE, CONTACT, PULSE, TIMER, DAWN, DUSK,
+        TURNING(Weave.Ward.TURNING), RESONANT(Weave.Ward.RESONANT),
+        POWERED(Weave.Ward.POWERED), RIPE(Weave.Ward.RIPE);
+
+        private final Weave.Ward ward;
+        When() { this(null); }
+        When(Weave.Ward ward) { this.ward = ward; }
+        public Optional<Weave.Ward> ward() { return Optional.ofNullable(ward); }
+    }
     public enum Result { IDLE, COOLING, DORMANT, FAILED, FIRED }
     public record Saved(int power, When when, long ready, long next, long day, boolean high,
                         Set<UUID> inside) {
@@ -46,6 +55,11 @@ public final class RuneLogic {
         when=Objects.requireNonNull(mode);
         next=now+PERIOD; high=signal; day=phase(time); inside=Set.of(); target=null;
     }
+    /** Re-aiming a sensor must not fabricate a rising edge. */
+    public void reorient(boolean signal) {
+        if (when.ward().isPresent()) high = signal;
+    }
+
     /** Candidate order is nearest first. Unpowered events expire, including across unloads. */
     public Result sample(long now,long time,boolean signal,List<UUID> candidates,int cost,IntSupplier cast) {
         if (casting) return Result.COOLING;
@@ -56,7 +70,7 @@ public final class RuneLogic {
                 inside=Set.copyOf(candidates);
                 yield target!=null;
             }
-            case PULSE -> {boolean rise=signal&&!high; high=signal; yield rise;}
+            case PULSE, TURNING, RESONANT, POWERED, RIPE -> {boolean rise=signal&&!high; high=signal; yield rise;}
             case TIMER -> {
                 boolean due=now>=next;
                 if(due) next=now+PERIOD;

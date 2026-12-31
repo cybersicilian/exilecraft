@@ -5,10 +5,10 @@
       "item": "ars_nouveau:earth_essence"
     },
     {
-      "tag": "c:ingots/iron"
+      "tag": "c:plates/iron"
     },
     {
-      "item": "minecraft:anvil"
+      "item": "tconstruct:tinkers_anvil"
     }
   ],
   "output": {

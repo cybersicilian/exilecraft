@@ -2,25 +2,25 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
       "item": "ars_nouveau:conjuration_essence"
+    },
+    {
+      "item": "farmersdelight:bone_broth"
+    },
+    {
+      "tag": "c:foods"
+    },
+    {
+      "tag": "c:foods"
+    },
+    {
+      "tag": "c:foods"
+    },
+    {
+      "tag": "c:foods"
+    },
+    {
+      "tag": "c:foods"
     }
   ],
   "output": {

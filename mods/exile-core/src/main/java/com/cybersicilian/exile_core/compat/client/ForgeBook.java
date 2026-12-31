@@ -16,6 +16,9 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import java.util.Set;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -27,16 +30,46 @@ import static com.cybersicilian.exile_core.compat.client.Gilt.*;
 /** The second leaf of a saved main-hand book. Leave the vanilla Ars editor and its draft underneath. */
 public final class ForgeBook extends Screen {
     private static final String[] WARDS = {"Against Monsters","On Ground","In Rain","At Night",
-        "Against Burning","Against Wounded","Against Life","Under Open Sky"};
+        "Against Burning","Against Wounded","Against Life","Under Open Sky",
+        "In Motion","Liquid Resonance","Stored Power","Ripe Crop"};
+    private static String wardHint(Ward ward) {
+        String title = WARDS[ward.ordinal()];
+        return switch (ward) {
+            case TURNING -> title+" · Hit a turning Create shaft, cog or machine.";
+            case RESONANT -> title+" · Hit a face holding Liquid Resonance, such as a charged jar or pool.";
+            case POWERED -> title+" · Hit a face with stored energy.";
+            case RIPE -> title+" · Hit a fully grown crop.";
+            default -> title;
+        };
+    }
     private static final String[] VESSELS = {"Sun Amber", "Rain Pearl", "Blood Ruby"};
     private static final String[] HELP = {"Always full. Choose one to three echoes.",
         "Stand in rain with the bound book. One stored drop pays for each echo, up to three.",
         "One echo per missing third of your health, rounded up. None at full health."};
-    private static final ItemStack[] ICONS = {Items.SKELETON_SKULL.getDefaultInstance(), Items.GRASS_BLOCK.getDefaultInstance(),
-        Items.WATER_BUCKET.getDefaultInstance(), Items.ENDER_PEARL.getDefaultInstance(), Items.BLAZE_POWDER.getDefaultInstance(),
-        Items.FERMENTED_SPIDER_EYE.getDefaultInstance(), Items.OAK_SAPLING.getDefaultInstance(), Items.FEATHER.getDefaultInstance()};
-    private static final ItemStack[] STONES = {Items.HONEYCOMB.getDefaultInstance(), Items.DIAMOND.getDefaultInstance(),
-        Items.REDSTONE.getDefaultInstance()};
+    private final ItemStack[] icons = new ItemStack[Ward.values().length];
+    private final ItemStack[] stones = new ItemStack[Vessel.values().length];
+    private ForgeBill bill;
+    private Gilt confirm;
+    private int checkStock;
+
+    private static ItemStack symbol(Ward ward) {
+        String id = switch (ward) {
+            case MONSTER -> "toomanyglyphs:glyph_filter_monster";
+            case GROUND -> "toomanyglyphs:glyph_filter_block";
+            case RAIN -> "ars_nouveau:water_essence";
+            case NIGHT -> "not_enough_glyphs:glyph_filter_dark";
+            case BURNING -> "ars_nouveau:fire_essence";
+            case WOUNDED -> "exile_core:congealed_blood";
+            case LIVING -> "toomanyglyphs:glyph_filter_living";
+            case SKY -> "ars_nouveau:air_essence";
+            case TURNING -> "create:cogwheel";
+            case RESONANT -> "ars_nouveau:source_jar";
+            case POWERED -> "createaddition:capacitor";
+            case RIPE -> "farmersdelight:organic_compost";
+        };
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id))
+                .orElse(Items.BARRIER).getDefaultInstance();
+    }
     private final AbstractCaster<?> caster;
     private final List<Integer> bolts = new ArrayList<>(), seals = new ArrayList<>();
     private final List<Strand> rows = new ArrayList<>();
@@ -90,6 +123,8 @@ public final class ForgeBook extends Screen {
     }
     @Override public void render(GuiGraphics g,int mx,int my,float tick) {
         super.render(g,mx,my,tick);
+        if (held == null && bill != null && mx >= x+leaf+11 && mx < x+2*leaf-11 && my >= y+28 && my < y+45)
+            g.renderTooltip(font, font.split(Component.literal(bill.hint()), Math.min(202, width-26)), mx, my);
         if (held != null) {
             g.pose().pushPose();
             g.pose().translate(0,0,350);
@@ -99,11 +134,21 @@ public final class ForgeBook extends Screen {
     }
     private int vision;
     private boolean wet = true;
-    private static final String[] TARGETS = {"Monster", "Ground", "Creature", "Burning Beast"};
+    private static final String[] TARGETS = {"Monster", "Ground", "Creature", "Burning Beast",
+        "Moving Shaft", "Source Jar", "Power Cell", "Ripe Crop", "Live Motor"};
     private static final String[] WEATHER = {"Clear Sky", "Rain"};
     private Signs vision() {
-        return new Signs(vision==0 || vision==3, vision==1, wet, minecraft.level.isNight(),
-            vision==3, vision==3, vision!=1, true, 3, 2);
+        Set<Ward> signs = switch (vision) {
+            case 4 -> Set.of(Ward.TURNING);
+            case 5 -> Set.of(Ward.RESONANT);
+            case 6 -> Set.of(Ward.POWERED);
+            case 7 -> Set.of(Ward.RIPE);
+            case 8 -> Set.of(Ward.TURNING, Ward.POWERED);
+            default -> Set.of();
+        };
+        boolean ground = vision == 1 || !signs.isEmpty();
+        return new Signs(vision==0 || vision==3, ground, wet, minecraft.level.isNight(),
+            vision==3, vision==3, !ground, true, 3, 2, signs);
     }
     private void visionButton(int left,int top,int w,String label,String tooltip,Runnable action) {
         addRenderableWidget(new Gilt(left,top,w,16,label,tooltip,ItemStack.EMPTY,TEAL,false,true,action));
@@ -189,19 +234,21 @@ public final class ForgeBook extends Screen {
     private void request(int action) {
         if (waiting) return;
         if (action!=Spellforge.REMOVE) undo=false;
+        if (action==Spellforge.BIND && !bill.ready()) { note="Check binding supplies."; return; }
         if (action==Spellforge.BIND && !original.isEmpty() && !original.equals(weave().encode()) && !replacing) {
             replacing=true; note="Press again to replace."; return;
         }
-        if (action==Spellforge.REMOVE && !undo) { undo=true; note="Unbind? Press again to confirm."; return; }
+        if (action==Spellforge.REMOVE && !undo) { undo=true; note="Lose stock? Confirm."; return; }
         if (action!=Spellforge.REMOVE) {
             for (int i=0;i<rows.size();i++) {
-                if (rows.get(i).impossible()) { note="Ground cannot be a creature."; return; }
+                if (rows.get(i).impossible()) { note="Block and creature clash."; return; }
                 if (weave().shadowed(i)) { note="An earlier strand catches this."; return; }
             }
         }
         String pattern=action==Spellforge.REMOVE?original:weave().encode();
         waiting=true; timeout=200; note="Reading the threads…";
-        PacketDistributor.sendToServer(new Spellforge.Message(action,pattern,stamp,price));
+        var shown = action == Spellforge.BIND ? bill.shown() : List.<ResourceLocation>of();
+        PacketDistributor.sendToServer(new Spellforge.Message(action,pattern,stamp,price,shown));
     }
     public static void receive(Spellforge.Message reply) {
         if (!(Minecraft.getInstance().screen instanceof ForgeBook screen) || reply.stamp()!=screen.stamp) return;
@@ -213,12 +260,27 @@ public final class ForgeBook extends Screen {
         }
         if (reply.action()!=Spellforge.FAILED && (screen.rows.isEmpty() || !reply.pattern().equals(screen.weave().encode()))) return;
         screen.waiting=false;
-        screen.quoted=reply.action()==Spellforge.QUOTE;
+        boolean shortfall = reply.action()==Spellforge.MISSING;
+        screen.quoted=reply.action()==Spellforge.QUOTE || shortfall;
         screen.price=reply.price();
-        screen.note=screen.quoted ? "" : "Check book, glyphs and Arcana.";
+        screen.note=shortfall ? "Check changed stock." : screen.quoted ? "" : "Check book, glyphs and Arcana.";
         screen.rebuildWidgets();
     }
+    private String quoteHint() { return "Appraisal is free.\n" + bill.hint(); }
+
     public void tick() {
+        // A delivery or a pickup can change the offered ingredients while this page is open.
+        // Update the tooltip in place so a keyboard selection or a drag is not interrupted.
+        if (confirm != null && !waiting && --checkStock <= 0) {
+            checkStock = 10;
+            var next = ForgeBill.read(minecraft.player, weave(), original);
+            if (!next.shown().equals(bill.shown()) || !next.hint().equals(bill.hint())) {
+                bill = next;
+                replacing = false;
+                note = quoted ? "Check changed stock." : "";
+                confirm.setTooltip(Tooltip.create(Component.literal(quoteHint())));
+            }
+        }
         if (waiting && --timeout==0) { waiting=false; note="No answer. Try again."; }
     }
     public boolean isPauseScreen() { return false; }
@@ -232,15 +294,18 @@ public final class ForgeBook extends Screen {
         button(left,top,w,16,label,hint,ItemStack.EMPTY,PLUM,false,true,click);
     }
     protected void init() {
-        picks.clear(); held=null;
+        picks.clear(); held=null; confirm=null;
         leaf=Math.min(196,(width-26)/2);
         x=width/2-leaf; y=(height-222)/2;
         int r=x+leaf+11, w=leaf-22;
         small(x+leaf*2-29,y+9,17,"×","Return to the spell book",this::onClose);
-        if (!original.isEmpty()) small(x+11,y+195,47,"Unbind","Release the weave. Keep the saved spells.",()->request(Spellforge.REMOVE));
+        if (!original.isEmpty()) small(x+11,y+195,47,"Unbind","Keep spells. Thread and settings are spent.",()->request(Spellforge.REMOVE));
         if (rows.isEmpty()) return;
+        bill = ForgeBill.read(minecraft.player, weave(), original);
+        for (var ward : Ward.values()) icons[ward.ordinal()] = symbol(ward);
+        for (var vessel : Vessel.values()) stones[vessel.ordinal()] = ForgeBill.example(vessel.supply());
         if (preview) {
-            visionButton(x+11,y+99,w/2+6,TARGETS[vision],"Change the imagined target. Burning Beast is wounded.",()->{
+            visionButton(x+11,y+99,w/2+6,TARGETS[vision],"Change the target. Burning Beast is wounded. Live Motor turns and stores energy.",()->{
                 vision=(vision+1)%TARGETS.length; rebuildWidgets();
             });
             visionButton(x+19+w/2,y+99,w/2-8,WEATHER[wet?1:0],"Change the imagined weather.",()->{
@@ -248,11 +313,11 @@ public final class ForgeBook extends Screen {
             });
         }
         for (var ward : Ward.values()) {
-            int i=ward.ordinal(), step=(w-25)/3;
+            int i=ward.ordinal(), size=Math.min(23,(w-2)/6), step=(w-size-2)/5;
             String label=WARDS[i];
-            if (!preview) picks.add(new Pick(addRenderableWidget(new Gilt(x+12+i%4*step,y+28+i/4*24,23,22,
-                label,label+" · Click or drag onto a strand",ICONS[i],
-                active().wards().contains(ward)?TEAL:PLUM,active().wards().contains(ward),false,()->ward(ward))),i,-1,ICONS[i]));
+            if (!preview) picks.add(new Pick(addRenderableWidget(new Gilt(x+12+i%6*step,y+28+i/6*24,size,22,
+                label,wardHint(ward)+" Click or drag onto a strand.",icons[i],
+                active().wards().contains(ward)?TEAL:PLUM,active().wards().contains(ward),false,()->ward(ward))),i,-1,icons[i]));
         }
         if (seals.size()>3) small(x+leaf-39,y+78,26,"›","More saved Touch spells",()->{
             page=(page+1)%((seals.size()+2)/3); rebuildWidgets();
@@ -264,7 +329,7 @@ public final class ForgeBook extends Screen {
                 slot==active().seal(),false,()->seal(slot))),-1,slot,glyph(slot)));
         }
         int v=active().vessel().ordinal();
-        button(x+11,y+164,w,20,VESSELS[v],HELP[v]+" Click to change vessel.",STONES[v],BLUE,false,false,this::vessel);
+        button(x+11,y+164,w,20,VESSELS[v],HELP[v]+" Click to change vessel.",stones[v],BLUE,false,false,this::vessel);
         if (!preview && rows.size()<3) small(x+leaf-73,y+195,62,"+ Strand","Try another path if earlier wards fail.",this::add);
         button(r,y+8,w-21,18,name(source),details(source)+"\nChoose the next saved Projectile.",ItemStack.EMPTY,PLUM,
             false,false,()->{source=bolts.get((bolts.indexOf(source)+1)%bolts.size());change();});
@@ -279,12 +344,12 @@ public final class ForgeBook extends Screen {
                 rows.remove(index); selected=Math.min(selected,rows.size()-1); change();
             });
             for (var ward:row.wards()) {
-                knot(left,top,r+w-19,WARDS[ward.ordinal()],"Lift this ward",ICONS[ward.ordinal()],BLUE,
+                knot(left,top,r+w-19,WARDS[ward.ordinal()],wardHint(ward)+" Lift this ward.",icons[ward.ordinal()],BLUE,
                     ()->select(index,()->ward(ward)));
                 top+=pitch; left+=7;
             }
             knot(left,top,r+w-19,"Echo ×"+row.limit(),HELP[row.vessel().ordinal()]+" Click to set the count.",
-                STONES[row.vessel().ordinal()],TEAL,()->select(index,this::echo));
+                stones[row.vessel().ordinal()],TEAL,()->select(index,this::echo));
             top+=pitch;
             knot(left+7,top,r+w,name(row.seal()),details(row.seal())+"\nSelect this strand.",glyph(row.seal()),
                 index==selected?PLUM:INK,()->select(index,()->seal(seals.get((seals.indexOf(row.seal())+1)%seals.size()))));
@@ -293,8 +358,8 @@ public final class ForgeBook extends Screen {
         small(r,y+195,w/2-2,preview?"Back":"Preview","See the most this spell can cost before discounts.",()->{
             preview=!preview; note=""; rebuildWidgets();
         });
-        button(r+w/2+1,y+195,w-w/2-1,16,quoted?"Bind Spell":"Appraise","Check the price before binding this weave.",
-            ItemStack.EMPTY,PLUM,true,true,()->request(quoted?Spellforge.BIND:Spellforge.PREVIEW));
+        confirm = addRenderableWidget(new Gilt(r+w/2+1,y+195,w-w/2-1,16,quoted?"Bind Spell":"Appraise",quoteHint(),
+            ItemStack.EMPTY,PLUM,true,true,()->request(quoted?Spellforge.BIND:Spellforge.PREVIEW)));
     }
     private void knot(int left,int top,int end,String title,String hint,ItemStack icon,int color,Runnable action) {
         button(left,top,end-left,pitch,title,hint,pitch>=18?icon:ItemStack.EMPTY,color,false,false,action);
@@ -319,7 +384,7 @@ public final class ForgeBook extends Screen {
             cut(g,u+1,v+1,12,18,i==highlighted?0xff9543aa:PLUM);
             g.drawString(font,String.valueOf(i+1),u+4,v+6,IVORY,true);
         }
-        line(g,"Glyphs",x+14,y+14,w,PLUM);
+        line(g,"Wards",x+14,y+14,w,PLUM);
         g.fill(x+54,y+17,x+leaf-22,y+18,GOLD);
         gem(g,x+leaf-22,y+17,TEAL);
         line(g,"Bound Spells",x+14,y+82,w-25,PLUM);
@@ -334,8 +399,7 @@ public final class ForgeBook extends Screen {
             case RAIN -> stored+" of 3 drops stored";
             case BLOOD -> "Draws on lost health";
         },x+14,y+185,w,TEAL);
-        line(g,"On Impact",r+9,y+31,w,TEAL);
-        g.fill(r+66,y+34,r+w-3,y+35,GOLD);
+        bill.draw(g,font,r+9,y+28,w-9);
         int top=y+47;
         for(int i=0;i<rows.size();i++) {
             var strand=rows.get(i);

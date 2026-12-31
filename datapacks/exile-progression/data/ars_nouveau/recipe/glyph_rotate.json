@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "ars_nouveau:manipulation_essence"
+    },
+    {
+      "item": "create:gearshift"
     }
   ],
   "output": {

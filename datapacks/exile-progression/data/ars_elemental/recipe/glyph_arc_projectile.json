@@ -2,13 +2,13 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:arrow"
+      "tag": "minecraft:arrows"
     },
     {
-      "item": "minecraft:snowball"
+      "item": "tconstruct:sky_slime_ball"
     },
     {
-      "item": "minecraft:slime_ball"
+      "item": "exile_core:brass_spring"
     },
     {
       "item": "minecraft:ender_pearl"

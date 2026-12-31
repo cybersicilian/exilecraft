@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "minecraft:target"
+    },
+    {
+      "item": "create:powered_latch"
     }
   ],
   "output": {

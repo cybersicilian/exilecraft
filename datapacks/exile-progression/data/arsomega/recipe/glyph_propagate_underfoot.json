@@ -5,6 +5,9 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
+      "item": "create:redstone_link"
+    },
+    {
       "item": "ars_nouveau:glyph_underfoot"
     }
   ],

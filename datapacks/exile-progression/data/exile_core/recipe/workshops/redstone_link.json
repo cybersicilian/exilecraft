@@ -1,0 +1,37 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "reagent": {
+    "item": "create:transmitter"
+  },
+  "pedestalItems": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "botania:mana_powder"
+    },
+    {
+      "item": "botania:rune_of_mana"
+    }
+  ],
+  "result": {
+    "id": "create:redstone_link",
+    "count": 2
+  },
+  "keepNbtOfReagent": false,
+  "sourceCost": 500
+}

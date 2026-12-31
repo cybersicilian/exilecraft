@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:scaffolding"
+      "item": "create:content_observer"
     },
     {
-      "item": "minecraft:poppy"
+      "item": "botania:red_mystical_petal"
     },
     {
       "item": "minecraft:water_bucket"

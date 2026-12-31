@@ -123,28 +123,36 @@ class Economy:
                 problems.append(f"{good} has no merchant line")
             if not c.get("order_size") or not 0 < c["daily_use"] < 1:
                 problems.append(f"{good} no funded order or consumption")
-            if len(self.items[good]) != 1 or self.items[good][0].startswith("#"):
+            items = self.items[good]
+            # Only a gathered good can accept several identities. Fabrication has one output.
+            gather = row["make"].get("gather") and not row["make"]["from"]
+            if not items or (len(items) != 1 and not gather) or len(set(items)) != len(items) \
+                    or any(item.startswith("#") for item in items):
                 problems.append(f"{good} mixes workshop products")
                 continue
-            item = self.items[good][0]
-            if owned[item] != {good}:
-                problems.append(f"{item} can be sold as {owned[item]}")
-            if inventory is None:
-                continue
-            pack = inventory.pack
-            # A recipe or a registration can establish an identity in the static model.
-            if item not in pack.items and item not in inventory.after:
-                problems.append(f"{good} item {item} has no source registration or recipe")
-            if item in pack.cut or item in pack.merged:
-                problems.append(f"{good} trades retired {item}")
-            # A retag of e.g. an acidifier is not a new act for redstone itself.
-            last = pack.last.get(item, {})
-            placed = explicit.get(item, last.get("act", "") if not last.get("item", "").startswith("#") else "")
-            if str(placed).isdigit() and int(placed) > c.get("min_act", 0):
-                problems.append(f"{good} sold before {item} opens in Act {placed}")
-            other = [k for k, row in self.goods.items() if k != good and item in inventory.tags.items(row["tag"])]
-            if other:
-                problems.append(f"{item} also maps to {other} after tag expansion")
+            for i, item in enumerate(items):
+                if owned[item] != {good}:
+                    problems.append(f"{item} can be sold as {owned[item]}")
+                if inventory is None:
+                    continue
+                pack = inventory.pack
+                # A recipe or a registration can establish an identity in the static model.
+                if item not in pack.items and item not in inventory.after:
+                    problems.append(f"{good} item {item} has no source registration or recipe")
+                if item in pack.cut or item in pack.merged:
+                    problems.append(f"{good} trades retired {item}")
+                # A retag of e.g. an acidifier is not a new act for redstone itself.
+                last = pack.last.get(item, {})
+                placed = explicit.get(item, last.get("act", "") if not last.get("item", "").startswith("#") else "")
+                if str(placed).isdigit() and int(placed) > c.get("min_act", 0):
+                    # TownShop supplies the first live product. Later alternatives must be date-gated
+                    # on their own as well as individually registered and exclusive to this commodity.
+                    dated = inventory.tags.items(f"exile_commons:stock/act_{placed}")
+                    if i == 0 or item not in dated:
+                        problems.append(f"{good} sold before {item} opens in Act {placed}")
+                other = [k for k, row in self.goods.items() if k != good and item in inventory.tags.items(row["tag"])]
+                if other:
+                    problems.append(f"{item} also maps to {other} after tag expansion")
         extra = set(self.goods) - required
         for good in sorted(extra & self.orders.keys()):
             if "make" in self.orders[good]:

@@ -53,6 +53,21 @@ class CertificateTest(unittest.TestCase):
                 self.assertEqual(1, counts["profile bills"])
                 self.assertEqual(bool(bonus), bool(errors), (fluid, errors))
 
+    def test_prepared_mortar_cannot_pay_for_recovered_clay(self):
+        for amount in (833, 834):
+            def melt(item, n):
+                return {"type": "tconstruct:melting", "ingredient": {"item": item},
+                        "result": {"fluid": "tconstruct:molten_clay", "amount": n}}
+
+            rows = {"a:full": melt("m:block", 1000), "a:half": melt("m:slab", 500),
+                    "a:wall": melt("m:brick_wall", amount),
+                    "a:join": grid("m:brick_wall", 6, *(["m:block"] * 4), "m:slab", "m:slab",
+                                   "#exile_core:mortar")}
+            errors, counts = [], Counter()
+            bills(fixture(["m:block", "m:slab", "m:brick_wall"], rows), errors, counts)
+            self.assertEqual(1, counts["profile bills"])
+            self.assertEqual(amount > 833, bool(errors), errors)
+
     def test_tripwire_hooks_pay_one_rod_for_the_pair(self):
         for refund in (20, 40):
             recipe = grid("minecraft:tripwire_hook", 2, "#c:rods/iron", "m:plank")

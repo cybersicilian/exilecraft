@@ -221,6 +221,14 @@ class FinishTest(unittest.TestCase):
         powered = {**grid(item, 1, glass, stand), "type": "create:mechanical_crafting"}
         data = {"a:t": hand, "b:t": powered, "c:t": grid(stand, 1, "trees:cedar_log")}
         self.assertFalse(work_finishes(fixture(stock, data))[0])
+        for row in (hand, powered):
+            row["ingredients"][0] = {"tag": "c:glass_blocks/colorless"}
+        tags = {"c:glass_blocks/colorless": {glass, "create:framed_glass"}}
+        self.assertFalse(work_finishes(fixture(stock + ["create:framed_glass"], data, tags))[0])
+        powered["ingredients"][0] = {"item": "minecraft:glass_pane"}
+        self.assertTrue(work_finishes(fixture(stock, data, tags))[0])
+        powered["ingredients"][0] = {"item": glass}
+        hand["ingredients"][0] = {"item": glass}
         powered["ingredients"][1]["item"] = "mcwfurnitures:oak_end_table"
         self.assertTrue(work_finishes(fixture(stock, data))[0])
         del data["b:t"]
@@ -241,6 +249,11 @@ class FinishTest(unittest.TestCase):
         source = grid(seat, 1, "#interiors:floor_chairs", "#c:red_dyes")
         tints = {"x:red": grid(seat, 1, "#interiors:floor_chairs", "#c:dyes/red")}
         prior = {"x:old": source}
+        self.assertFalse(work_finishes(fixture([seat], tints, prior=prior))[0])
+        pigment = tints["x:red"]["ingredients"][1]
+        pigment["tag"] = "exile_core:finishes/blue"
+        self.assertTrue(work_finishes(fixture([seat], tints, prior=prior))[0])
+        pigment["tag"] = "exile_core:finishes/red"
         self.assertFalse(work_finishes(fixture([seat], tints, prior=prior))[0])
         tints["x:red"]["ingredients"][0]["tag"] = "interiors:chairs"
         self.assertTrue(work_finishes(fixture([seat], tints, prior=prior))[0])
@@ -492,6 +505,15 @@ class EconomyTest(unittest.TestCase):
         for market in (basic, full):
             uses = market.orders["redstone_contacts"]["make"]["from"]
             self.assertEqual("copper_springs" in market.goods, "copper_springs" in uses)
+
+    def test_only_gathered_goods_can_take_alternative_stocks(self):
+        market = copy.deepcopy(self.original)
+        market.items["wax"] = ["minecraft:honeycomb", "complicated_bees:beeswax"]
+        self.assertEqual([], market.check())
+        market.items["wax"].append(market.items["pegs"][0])
+        self.assertTrue(any("can be sold as" in error for error in market.check()))
+        market.items["pegs"].append("test:unrelated")
+        self.assertIn("pegs mixes workshop products", market.check())
 
     def test_input_bid_cannot_stall_below_one_batch(self):
         market = copy.deepcopy(self.original)

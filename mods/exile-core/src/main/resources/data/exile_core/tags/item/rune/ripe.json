@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:organic_compost",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_harvest",
+      "required": false
+    }
+  ]
+}

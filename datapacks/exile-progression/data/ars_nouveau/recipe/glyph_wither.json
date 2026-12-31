@@ -14,6 +14,9 @@
       "item": "minecraft:wither_skeleton_skull"
     },
     {
+      "item": "iceandfire:wither_shard"
+    },
+    {
       "tag": "irons_spellbooks:blood_focus"
     }
   ],

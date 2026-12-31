@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:flint"
+      "item": "supplementaries:flint_shard"
     },
     {
-      "tag": "minecraft:coals"
+      "item": "ars_nouveau:fire_essence"
     },
     {
       "tag": "minecraft:coals"

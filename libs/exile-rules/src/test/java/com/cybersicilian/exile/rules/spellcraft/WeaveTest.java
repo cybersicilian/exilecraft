@@ -32,6 +32,34 @@ class WeaveTest {
         assertTrue(new Weave(0,List.of(new Strand(List.of(),Vessel.AMBER,1,2),RAIN)).shadowed(1));
         assertTrue(new Strand(List.of(Ward.GROUND,Ward.LIVING),Vessel.AMBER,1,1).impossible());
     }
+    @Test void rethreadOnlyAdditionalStrandsAndVessels() {
+        assertEquals(List.of(Supply.THREAD, Supply.THREAD, Supply.RAIN, Supply.AMBER), STORM.needed(Optional.empty()));
+        assertTrue(new Weave(0,List.of(FLOOR,RAIN)).needed(Optional.of(STORM)).isEmpty());
+        assertTrue(new Weave(0,List.of(FLOOR)).needed(Optional.of(STORM)).isEmpty());
+        var second = new Strand(List.of(Ward.POWERED), Vessel.AMBER, 3, 2);
+        var changed = new Weave(0,List.of(second,FLOOR));
+        assertEquals(List.of(Supply.AMBER), changed.needed(Optional.of(STORM)));
+        assertEquals(List.of(Supply.THREAD, Supply.AMBER),
+                new Weave(0,List.of(second,RAIN,FLOOR)).needed(Optional.of(STORM)));
+        assertTrue(new Weave(0,List.of(second,RAIN)).needed(Optional.of(STORM)).isEmpty());
+    }
+
+    @Test void workshopWardsUseRealBlockStateAndPreserveOldBooks() {
+        assertEquals("10/13Rac/21Ab", STORM.encode());
+        for (var ward : List.of(Ward.TURNING, Ward.RESONANT, Ward.POWERED, Ward.RIPE)) {
+            var machine = new Strand(List.of(ward), Vessel.AMBER, 1, 1);
+            var draft = new Weave(0, List.of(machine,FLOOR));
+            assertTrue(draft.encode().startsWith("2"));
+            assertEquals(0, draft.match(new Signs(false,true,false,false,false,false,false,true,0,0,Set.of(ward))));
+            assertEquals(-1, draft.match(new Signs(true,false,false,false,false,false,true,true,0,0,Set.of(ward))));
+            assertEquals(1, draft.match(hit(false,false,0)));
+            assertTrue(new Weave(0,List.of(FLOOR,machine)).shadowed(1));
+            assertTrue(new Strand(List.of(ward,Ward.WOUNDED),Vessel.AMBER,1,1).impossible());
+        }
+        assertTrue(Weave.decode("20/11Aa").isEmpty());
+        assertTrue(Weave.decode("20/11Am").isEmpty());
+    }
+
     @Test void exponentialCurveAndBounds() {
         var first = new Weave(0,List.of(FLOOR));
         assertEquals(4,first.fee(0,0,25,25,1));

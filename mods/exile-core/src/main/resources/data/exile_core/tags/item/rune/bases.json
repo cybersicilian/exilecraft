@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:livingrock",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourcestone",
+      "required": false
+    }
+  ]
+}
