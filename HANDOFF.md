@@ -100,7 +100,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
 
-**2026-12-29 · [Nightly .9](https://github.com/cybersicilian/exilecraft/tree/modpack-v0.1.0-alpha.20261227.9) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Client `bc98cbc57710` and server `2fb1fccfc65f` live. Seattle runs a new world with separate simulation and map history. Automatic updates remain paused. Tag parent 357e5c966f includes the 12 foundry corrections from 357acffa4. Build inputs and notes live under `pack/release-inputs/20261227.9` on the tag. Signed launcher 1.1.7 build 108 is live and was used for both Standard and Compact. Offline launches checked startup and 173 active labels each. The disposable server passed 27 crafting and tag checks, 12 foundry reads and 213 loaded routes. Multiplayer and visual checks remain under #3798. [Bathhouse tutorial #3836](https://github.com/cybersicilian/exilecraft/issues/3836) lacks an item link.
+**2026-12-29 · [Nightly .9](docs/handoff/nightly-9-release-2026-12-29.md) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Client and server are live; multiplayer and visual checks remain under #3798.
 
 **2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `1b4c6c6f0c` includes district joins and sight previews, supply trips `ee3d498662`, yard, tools, staffing, skills and Council. Command 15. P01 source checks pass. The single private game remains with #3838. Retry seed 35173 first. Keep the direct setup distinct from actual Charter controls and distant pickup. W3838-01 uses local Commons with #3820. Preserve original saves and captures. The route and checks are in the linked guide.
 
@@ -503,8 +503,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Late afternoon, 2026-12-29](docs/handoff/deltas-2026-12-29-late-afternoon.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 17:50 MST** · codex-mcp-client · `h-968c50` — AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. **Next:** Use the combined #3838 run for expandedPatternsReachTheAssembler, single and batch terminal encoding, and a formed ExtendedAE Matrix job.
+- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
 <!-- /composite:deltas -->
 
 ## Updating this document
