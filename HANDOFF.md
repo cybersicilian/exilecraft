@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 21:58 MST, by codex-mcp-client: Signals and Energy on local main. See Deltas.
+**Last updated:** 2026-12-30 22:05 MST, by codex-mcp-client: Act 5 Rare Ink cda871c813 (#3838). See Deltas.
 
 ## Handoff policy
 
@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
 
-**2026-12-30 · Spellbuilding [#3850](https://github.com/cybersicilian/exilecraft/issues/3850) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** `c45b342700` passed 118 scribing cases with supplied items. [Play](http://exo/office/o-dc786914dc04) · [Recipes](http://exo/office/o-7438f5c78eb2) · [Checks](http://exo/office/o-44bc464f5398) · [Steps](docs/progression/spellbuilding-checks.md). Pair .10 Core, exile-rules, Tinkers, Progression and seven Ars configs. Verify gathering, book UI, gilt tabs and removed links, decks, [Forge](docs/progression/spellforging.md) (main-hand book, local fees or configured Jev, reload and disconnect), [Rune networks](tools/wiki/player/guide-spellbuilding.md#connect-runes-into-a-circle) and [farm checks](docs/progression/spellbuilding-checks.md#rune-network-acceptance). #3850 and #3838 include 102 focused rules checks and [automatic harvest and chest delivery](tools/wiki/player/guide-spellbuilding.md#collect-the-harvest). Run GatherGameTest for partial storage and retry persistence. Verify combined .10, two owners, restart and claims before release.
+**2026-12-30 · [Spellbuilding #3850](https://github.com/cybersicilian/exilecraft/issues/3850) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Include `cda871c813` (Rare Ink) after hold. Verify 118 [recipes](http://exo/office/o-7438f5c78eb2) from gathering through book UI and scribing. Supplied tests missed survival and 12 filters changed. [Play](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). Pair Core, rules, Tinkers, Progression and seven Ars configs. Check tabs, decks, Forge, Jev, Runes, two owners, claims, restart and GatherGameTest storage retries.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
 
@@ -503,6 +503,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 22:05 MST** · codex-mcp-client · `h-293694` — Act 5 Rare Ink cda871c813 (#3838). **Next:** Verify 118 glyphs in survival after hold.
 - **2026-12-30 21:58 MST** · codex-mcp-client · `h-26f881` — Aligned Cinnabar, Signal Wire, Energy Wire, dials, timers and Rune ingredients across recipes, skills, shops, artwork, manuals and the player wiki on local main f8bbe71117 and 11fd1ad166. **Next:** Keep P01 on hold under #3838.
 <!-- /composite:deltas -->
 
