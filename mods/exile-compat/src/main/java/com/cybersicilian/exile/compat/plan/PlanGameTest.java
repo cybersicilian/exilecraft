@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Request;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Status;
 import net.minecraft.core.GlobalPos;
+import com.projectreddog.minetorio.blueprint.GhostBlock;
 import com.projectreddog.minetorio.blueprint.GhostBlockEntity;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
@@ -19,6 +20,9 @@ import com.projectreddog.minetorio.blueprint.Blueprint;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +31,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -420,7 +426,36 @@ public final class PlanGameTest {
         h.assertTrue(job.prepare(player, 6) == Status.QUEUED, "could not send the projection");
         // A real block arrives between confirmation and the first tick. It must survive.
         level.setBlockAndUpdate(at.above(), Blocks.GOLD_BLOCK.defaultBlockState());
-        h.assertTrue(job.step(player), "six cells fit in a single tick");
+        var veto = frame.position(at, Direction.EAST, 0, 0, 0);
+        var visits = new ArrayList<BlockPos>();
+        Consumer<BlockEvent.EntityPlaceEvent> refuse = event -> {
+            if (event.getEntity() != player || event.getLevel() != level) return;
+            visits.add(event.getPos().immutable());
+            if (event.getPos().equals(veto)) event.setCanceled(true);
+        };
+        NeoForge.EVENT_BUS.addListener(BlockEvent.EntityPlaceEvent.class, refuse);
+        try {
+            h.assertTrue(job.step(player), "six cells fit in a single tick");
+        } finally {
+            NeoForge.EVENT_BUS.unregister(refuse);
+        }
+        h.assertTrue(visits.size() == 4 && visits.contains(veto), "only four open cells should attempt placement");
+        h.assertTrue(level.isEmptyBlock(veto) && level.getBlockEntity(veto) == null, "veto left a ghost or job");
+        h.assertTrue(count(h, pos -> level.getBlockEntity(pos) instanceof GhostBlockEntity) == 3, "wrong partial count");
+
+        var retry = new DroneOrders(order);
+        h.assertTrue(retry.prepare(player, 6) == Status.QUEUED, "missing retry");
+        visits.clear();
+        Consumer<BlockEvent.EntityPlaceEvent> observe = event -> {
+            if (event.getEntity() == player && event.getLevel() == level) visits.add(event.getPos().immutable());
+        };
+        NeoForge.EVENT_BUS.addListener(BlockEvent.EntityPlaceEvent.class, observe);
+        try {
+            h.assertTrue(retry.step(player), "one missing cell should finish this tick");
+        } finally {
+            NeoForge.EVENT_BUS.unregister(observe);
+        }
+        h.assertTrue(visits.equals(List.of(veto)), "retry replaced an accepted job");
         h.assertTrue(level.getBlockState(at).is(Blocks.COBBLESTONE)
                 && level.getBlockState(at.above()).is(Blocks.GOLD_BLOCK), "overwrote a real block");
         for (var cell : layout.cells()) {
@@ -431,7 +466,46 @@ public final class PlanGameTest {
                     "wrong robot target at " + pos);
         }
         level.setBlockAndUpdate(at.above(), Blocks.GRAVEL.defaultBlockState());
+        h.assertTrue(new DroneOrders(order).prepare(player, 6) == Status.BLOCKED, "obstructions are not matches");
+        // Replace the two obstructions with what this projection actually requested.
+        for (var cell : layout.cells()) {
+            var pos = frame.position(at, Direction.EAST, cell.x(), cell.y(), cell.z());
+            if (pos.equals(at) || pos.equals(at.above())) {
+                var target = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(cell.block()));
+                h.assertTrue(target != Blocks.AIR && level.setBlockAndUpdate(pos, target.defaultBlockState()),
+                        "missing centre material " + cell.block());
+            }
+        }
         h.assertTrue(new DroneOrders(order).prepare(player, 6) == Status.NOTHING, "duplicate jobs");
+
+        // Pay for the retried cell through MineTorio's survival inventory path.
+        var inventory = player.getInventory();
+        h.assertTrue(!player.getAbilities().instabuild && inventory.isEmpty(), "expected empty survival inventory");
+        var marker = (GhostBlockEntity) level.getBlockEntity(veto);
+        var target = marker.target().getBlock();
+        var cost = marker.item();
+        h.assertTrue(target == Blocks.COBBLESTONE && cost == Items.COBBLESTONE, "wrong bill for retry");
+        inventory.setItem(8, new ItemStack(Items.DIRT, 2));
+        h.assertTrue(!GhostBlock.buildFromInventory(player, marker)
+                && inventory.countItem(Items.DIRT) == 2 && level.getBlockEntity(veto) == marker
+                && marker.wantsRobot(level.getGameTime()), "wrong item spent or order retired");
+
+        inventory.setItem(7, new ItemStack(cost, 2));
+        h.assertTrue(GhostBlock.buildFromInventory(player, marker), "stocked marker refused payment");
+        h.assertTrue(level.getBlockState(veto).is(target) && level.getBlockEntity(veto) == null,
+                "paid piece did not replace the marker");
+        h.assertTrue(inventory.countItem(cost) == 1 && inventory.countItem(Items.DIRT) == 2, "wrong construction debit");
+        h.assertTrue(new DroneOrders(order).prepare(player, 6) == Status.NOTHING, "paid cell requeued");
+        h.assertTrue(inventory.countItem(cost) == 1 && inventory.countItem(Items.DIRT) == 2,
+                "checking the completed order spent stock");
+        for (var cell : layout.cells()) {
+            var pos = frame.position(at, Direction.EAST, cell.x(), cell.y(), cell.z());
+            if (pos.equals(veto) || pos.equals(at) || pos.equals(at.above())) continue;
+            h.assertTrue(level.getBlockEntity(pos) instanceof GhostBlockEntity remaining
+                    && remaining.wantsRobot(level.getGameTime())
+                    && BuiltInRegistries.BLOCK.getKey(remaining.target().getBlock()).toString().equals(cell.block()),
+                    "payment changed another job at " + pos);
+        }
         h.succeed();
     }
 

@@ -65,7 +65,18 @@ public final class FoundingCargoGameTest {
             h.assertTrue(level.getBlockState(bin).is(Blocks.COBBLESTONE), "the interrupted load was lost");
             mason = new Mender(worker);
             h.assertTrue(mason.find() && mason.tick(), "a clear plan could not resume");
-            mason.tick();
+            var gap = plans.at(at).orElseThrow();
+            h.assertTrue(Mender.inTransit(level, gap) == 1 && level.isEmptyBlock(bin), "piece never left storage");
+            h.assertTrue(level.setBlock(at, Blocks.GOLD_BLOCK.defaultBlockState(), 3), "competing placement failed");
+            h.assertTrue(!mason.tick() && mason.finished() == 0, "a lost placement counted as work");
+            h.assertTrue(level.getBlockState(at).is(Blocks.GOLD_BLOCK) && plans.at(at).isEmpty()
+                    && !Mender.assigned(level, gap), "competing block overwritten or claim retained");
+            mason.stop();
+            h.assertTrue(level.getBlockState(bin).is(Blocks.COBBLESTONE), "second load not returned");
+            level.removeBlock(at, false);
+            h.assertTrue(plans.planPiece(level, at, Blocks.COBBLESTONE.defaultBlockState()), "retry refused");
+            h.assertTrue(mason.find() && mason.tick(), "retry did not fetch the original piece");
+            h.assertTrue(!mason.tick() && mason.finished() == 1, "expected one successful placement");
             h.assertTrue(level.getBlockState(at).is(Blocks.COBBLESTONE) && plans.at(at).isEmpty()
                     && level.isEmptyBlock(bin), "wall was not built exactly once");
             h.succeed();

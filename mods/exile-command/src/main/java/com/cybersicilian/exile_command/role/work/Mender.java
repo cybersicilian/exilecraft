@@ -339,23 +339,26 @@ public final class Mender extends Work {
             if (--placing > 0) return true;
         }
         boolean set = construction ? ConstructionSupply.build(level, job, () -> place(level, job)) : place(level, job);
-        if (construction && !set) {
-            // A robot, another builder, or a replaced plan won the race. Leave a live plan available to be retried.
-            CoreRepairs.release(level, job.pos());
+        if (!set) {
+            // A refused write can leave the same gap open. Yield it before looking for another use of this load.
+            if (!construction && book.at(job.pos()).orElse(null) == job) gaveUp();
+            else CoreRepairs.release(level, job.pos());
+            boolean pooled = construction;
+            Item unused = job.cost();
             drop();
-            return false;
+            return !pooled && next(level, unused);
         }
         BlockState s = job.state();
-        if (set && s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+        if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
                 && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
             book.at(job.pos().above()).filter(o -> o.state().is(s.getBlock()) && o.cost() == Items.AIR)
                     .filter(o -> !(book instanceof PlanBook plans) || plans.active(o)).ifPresent(o -> place(level, o));
         }
         Item item = job.cost();
-        if (set && home != null && item != Items.AIR && resident()) {
+        if (home != null && item != Items.AIR && resident()) {
             CommonsRoles.train(level, mob, "construction", 2);
         }
-        if (set && !carried.isEmpty()) {
+        if (!carried.isEmpty()) {
             carried.shrink(1);
             updateLoad();
         }

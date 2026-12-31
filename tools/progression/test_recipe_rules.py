@@ -30,6 +30,16 @@ def shared_cases():
     return len(cases)
 
 
+def provider_cases():
+    shared = {"remove": ["example:other"], "keep": ["example:kept"]}
+    optional = {"requires_mod": "provider", "remove": ["example:copy", "example:kept"]}
+    for mods, enabled in [(None, True), (set(), False), ({"unrelated"}, False), ({"provider"}, True)]:
+        rules = rr.Rules([shared, optional], loaded_mods=mods)
+        assert rules.removes_by_id("example:copy") == enabled
+        assert rules.removes_by_id("example:other")
+        assert not rules.removes_by_id("example:kept")
+
+
 def collapse_cases():
     removed = {"m:a/1", "m:a/2", "m:b/1", "m:b/2", "n:x", "n:y", "o:only"}
     known = removed | {"m:b/3", "m:c"}
@@ -58,6 +68,7 @@ def conversion_cases():
 
 if __name__ == "__main__":
     n = shared_cases()
+    provider_cases()
     collapse_cases()
     conversion_cases()
     print(f"ok: {n} shared cases, collapse, conversions")

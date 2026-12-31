@@ -13,6 +13,7 @@ import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.neoforged.fml.ModList;
 import org.slf4j.Logger;
 
 /**
@@ -42,7 +43,9 @@ public final class RecipeRuleFiles {
         List<RecipeRules.Spec> specs = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
             try (Reader reader = e.getValue().openAsReader()) {
-                specs.add(spec(JsonParser.parseReader(reader).getAsJsonObject()));
+                JsonObject rule = JsonParser.parseReader(reader).getAsJsonObject();
+                if (rule.has("requires_mod") && !ModList.get().isLoaded(rule.get("requires_mod").getAsString())) continue;
+                specs.add(spec(rule));
             } catch (Exception ex) {
                 LOGGER.error("Exile recipe rules: skipping {}: {}", e.getKey(), ex.toString());
             }

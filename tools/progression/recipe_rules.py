@@ -7,6 +7,7 @@
 
 Rule files live at data/<ns>/exile/recipe_rules/**.json in any data pack or mod. Each holds lists of ids or globs
 (`*` is any run of characters, `/` included; nothing else is special):
+  requires_mod    apply this file only with that provider (offline default assumes the full source pack)
   remove          recipe ids, dropped before parsing (what a `neoforge:false` override of that id did)
   remove_types    recipe type ids, dropped after parsing
   remove_outputs  result item ids, dropped after parsing (survives a mod renaming its recipe ids)
@@ -57,9 +58,11 @@ class IdPatterns:
 class Rules:
     """Every rule file's lists, merged; mirrors RecipeRules.java."""
 
-    def __init__(self, specs=()):
+    def __init__(self, specs=(), *, loaded_mods=None):
         merged = {k: [] for k in LISTS}
         for s in specs:
+            if loaded_mods is not None and "requires_mod" in s and s["requires_mod"] not in loaded_mods:
+                continue
             for k in LISTS:
                 merged[k] += s.get(k, [])
         self.lists = merged
@@ -126,13 +129,13 @@ def rule_files(roots=None):
         yield from sorted(glob.glob(os.path.join(base, "*", RULE_DIR, "**/*.json"), recursive=True))
 
 
-def load(roots=None):
+def load(roots=None, *, loaded_mods=None):
     """The rules every data root's rule files add up to."""
     specs = []
     for p in rule_files(roots):
         with open(p, encoding="utf-8") as f:
             specs.append(json.load(f))
-    return Rules(specs)
+    return Rules(specs, loaded_mods=loaded_mods)
 
 
 def recipe_id(path, base):

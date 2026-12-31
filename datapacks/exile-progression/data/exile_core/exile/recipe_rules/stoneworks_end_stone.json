@@ -1,0 +1,29 @@
+{
+  "_comment": "Stoneworks supplies these End Stone variants when installed. Keep the Goety recipes in packs without it.",
+  "requires_mod": "stoneworks",
+  "remove": [
+    "goety:end/chiseled_end_stone",
+    "goety:end/chiseled_end_stone_stonecutting",
+    "goety:end/chiseled_end_stone_stonecutting2",
+    "goety:end/cobbled_end_stone_slab",
+    "goety:end/cobbled_end_stone_slab_stonecutting",
+    "goety:end/cobbled_end_stone_stairs",
+    "goety:end/cobbled_end_stone_stairs_stonecutting",
+    "goety:end/cobbled_end_stone_wall",
+    "goety:end/cobbled_end_stone_wall_from_stonecutting",
+    "goety:end/end_stone_pillar",
+    "goety:end/end_stone_pillar_stonecutting",
+    "goety:end/end_stone_pillar_stonecutting2",
+    "goety:end/end_stone_tile_slab",
+    "goety:end/end_stone_tile_slab_stonecutting",
+    "goety:end/end_stone_tile_slab_stonecutting2",
+    "goety:end/end_stone_tile_slab_stonecutting3",
+    "goety:end/end_stone_tile_stairs",
+    "goety:end/end_stone_tile_stairs_stonecutting",
+    "goety:end/end_stone_tile_stairs_stonecutting2",
+    "goety:end/end_stone_tile_stairs_stonecutting3",
+    "goety:end/end_stone_tiles",
+    "goety:end/end_stone_tiles_stonecutting",
+    "goety:end/end_stone_tiles_stonecutting2"
+  ]
+}

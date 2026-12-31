@@ -15,7 +15,9 @@ import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -31,7 +33,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -78,33 +83,103 @@ public final class MenderGameTest {
         if (DamageHooks.repairsInBattle(level, gap, Blocks.CRACKED_STONE_BRICKS.defaultBlockState())) h.fail("at peace a repair is no raid's");
         Alarms.set(level, town, Alarm.State.BATTLE);
         ServerPlayer p = MockPlayers.join(h, "sapper");
-        try {
-            if (!DamageHooks.repairsInBattle(level, gap, Blocks.CRACKED_STONE_BRICKS.defaultBlockState())) h.fail("the same block in battle is a repair");
-            if (DamageHooks.repairsInBattle(level, gap, Blocks.OAK_PLANKS.defaultBlockState())) h.fail("another block is no repair");
-            long before = ExileXp.of(p).xp(Skill.SIEGECRAFT);
-            place(h, p, wall, Blocks.CRACKED_STONE_BRICKS);
-            long once = ExileXp.of(p).xp(Skill.SIEGECRAFT);
-            if (once <= before) h.fail("putting the wall back in battle should train Siegecraft");
-            if (ledger.at(h.absolutePos(wall)).isPresent()) h.fail("the repair should be struck off the ledger");
-            place(h, p, wall, Blocks.CRACKED_STONE_BRICKS);
-            place(h, p, other, Blocks.OAK_PLANKS);
-            if (ExileXp.of(p).xp(Skill.SIEGECRAFT) != once) h.fail("a repair pays once, and another block pays nothing");
-            Alarms.set(level, town, Alarm.State.PEACE);
-            place(h, p, calm, Blocks.CRACKED_STONE_BRICKS);
-            if (ExileXp.of(p).xp(Skill.SIEGECRAFT) != once) h.fail("a repair at peace pays nothing");
-            h.succeed();
-        } finally {
-            Alarms.set(level, town, Alarm.State.PEACE);
-            MockPlayers.leave(p);
+        BlockPos site = h.absolutePos(wall);
+        BlockPos again = new BlockPos(9, 1, 9);
+        class Breach implements Runnable {
+            int phase;
+            long before, once;
+            GapBook.Gap renewed;
+
+            @Override
+            public void run() {
+                boolean next = false;
+                try {
+                    switch (phase++) {
+                        case 0 -> {
+                            if (!DamageHooks.repairsInBattle(level, gap, Blocks.CRACKED_STONE_BRICKS.defaultBlockState()))
+                                h.fail("the same block in battle is a repair");
+                            if (DamageHooks.repairsInBattle(level, gap, Blocks.OAK_PLANKS.defaultBlockState()))
+                                h.fail("another block is no repair");
+                            before = ExileXp.of(p).xp(Skill.SIEGECRAFT);
+                            AtomicBoolean seen = new AtomicBoolean();
+                            Consumer<BlockEvent.EntityPlaceEvent> deny = event -> {
+                                if (event.getEntity() == p && event.getLevel() == level && event.getPos().equals(site)) {
+                                    seen.set(true);
+                                    event.setCanceled(true);
+                                }
+                            };
+                            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, BlockEvent.EntityPlaceEvent.class, deny);
+                            try {
+                                h.assertTrue(!place(h, p, wall, Blocks.CRACKED_STONE_BRICKS) && seen.get(), "late veto missing");
+                            } finally {
+                                NeoForge.EVENT_BUS.unregister(deny);
+                            }
+                            h.assertTrue(level.isEmptyBlock(site) && ledger.at(site).orElse(null) == gap, "veto lost the breach");
+                            h.assertTrue(ExileXp.of(p).xp(Skill.SIEGECRAFT) == before, "veto trained Siegecraft");
+                        }
+                        case 1 -> {
+                            h.assertTrue(ledger.at(site).orElse(null) == gap && ExileXp.of(p).xp(Skill.SIEGECRAFT) == before,
+                                    "canceled work was settled");
+                            Alarms.set(level, town, Alarm.State.BATTLE);
+                            h.assertTrue(place(h, p, wall, Blocks.CRACKED_STONE_BRICKS), "retry denied");
+                        }
+                        case 2 -> {
+                            once = ExileXp.of(p).xp(Skill.SIEGECRAFT);
+                            if (once <= before) h.fail("putting the wall back in battle should train Siegecraft");
+                            if (ledger.at(site).isPresent()) h.fail("the repair should be struck off the ledger");
+                            Alarms.set(level, town, Alarm.State.BATTLE);
+                            level.removeBlock(site, false);
+                            h.assertTrue(place(h, p, wall, Blocks.CRACKED_STONE_BRICKS), "repeat denied");
+                            h.assertTrue(place(h, p, other, Blocks.OAK_PLANKS), "different block denied");
+                            // A new gap can have the same position, state and tick as its predecessor.
+                            broken(h, again, Blocks.CRACKED_STONE_BRICKS);
+                            var old = ledger.at(h.absolutePos(again)).orElseThrow();
+                            h.assertTrue(place(h, p, again, Blocks.CRACKED_STONE_BRICKS), "second site denied");
+                            h.assertTrue(ledger.at(h.absolutePos(again)).orElse(null) == old, "gap retired before confirmation");
+                            ledger.clear(h.absolutePos(again));
+                            broken(h, again, Blocks.CRACKED_STONE_BRICKS);
+                            renewed = ledger.at(h.absolutePos(again)).orElseThrow();
+                            h.assertTrue(renewed != old, "expected a fresh gap");
+                            h.setBlock(again, Blocks.CRACKED_STONE_BRICKS);
+                        }
+                        case 3 -> {
+                            if (ExileXp.of(p).xp(Skill.SIEGECRAFT) != once)
+                                h.fail("a repair pays once, and another block pays nothing");
+                            h.assertTrue(ledger.at(h.absolutePos(other)).isEmpty(), "accepted redesign remains in the ledger");
+                            h.assertTrue(ledger.at(h.absolutePos(again)).orElse(null) == renewed, "old callback erased a new gap");
+                            Alarms.set(level, town, Alarm.State.PEACE);
+                            h.assertTrue(place(h, p, calm, Blocks.CRACKED_STONE_BRICKS), "peaceful repair denied");
+                        }
+                        default -> {
+                            if (ExileXp.of(p).xp(Skill.SIEGECRAFT) != once) h.fail("a repair at peace pays nothing");
+                            h.assertTrue(ledger.at(h.absolutePos(calm)).isEmpty(), "peaceful repair remains open");
+                            h.succeed();
+                            return;
+                        }
+                    }
+                    // Give the server task queue time to drain even when the tick overruns.
+                    h.runAfterDelay(6, this);
+                    next = true;
+                } finally {
+                    if (!next) {
+                        ledger.clear(h.absolutePos(again));
+                        Alarms.set(level, town, Alarm.State.PEACE);
+                        MockPlayers.leave(p);
+                    }
+                }
+            }
         }
+        new Breach().run();
     }
 
-    /** The player sets {@code block} at {@code at} and the place event fires, as a hand placing it would. */
-    private static void place(GameTestHelper h, ServerPlayer p, BlockPos at, Block block) {
+    /** Use the real event bus and roll back the snapshot on refusal, as the construction order does. */
+    private static boolean place(GameTestHelper h, ServerPlayer p, BlockPos at, Block block) {
         BlockPos abs = h.absolutePos(at);
         BlockSnapshot snap = BlockSnapshot.create(h.getLevel().dimension(), h.getLevel(), abs);
-        h.getLevel().setBlockAndUpdate(abs, block.defaultBlockState());
-        DamageHooks.onPlace(new BlockEvent.EntityPlaceEvent(snap, h.getLevel().getBlockState(abs.below()), p));
+        h.assertTrue(h.getLevel().setBlockAndUpdate(abs, block.defaultBlockState()), "placement did not change the site");
+        if (!EventHooks.onBlockPlace(p, snap, Direction.UP)) return true;
+        h.assertTrue(snap.restore(snap.getFlags() | 2), "restore failed");
+        return false;
     }
 
     /** #898: the mender walks to the barrel for the block before it carries it to the gap. */

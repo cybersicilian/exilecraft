@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CoreSkills;
 import com.cybersicilian.exile_command.post.Alarms;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -73,20 +72,32 @@ public final class DamageHooks {
     }
 
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (event.getEntity() instanceof Player player && event.getLevel() instanceof ServerLevel level) {
-            DamageLedger ledger = DamageLedger.get(level);
-            Optional<GapBook.Gap> gap = ledger.at(event.getPos());
-            ledger.clear(event.getPos());
-            if (player instanceof ServerPlayer p && gap.isPresent() && repairsInBattle(level, gap.get(), event.getPlacedBlock())) {
+        if (event.isCanceled() || !(event.getEntity() instanceof Player player)
+                || !(event.getLevel() instanceof ServerLevel level)) return;
+        DamageLedger ledger = DamageLedger.get(level);
+        GapBook.Gap gap = ledger.at(event.getPos()).orElse(null);
+        if (gap == null) return;
+        BlockState placed = event.getPlacedBlock();
+        if (placed.isAir() || placed.equals(event.getBlockSnapshot().getState())) return;
+
+        // A later listener can still veto the placement. Capture the alarm now, then check the outcome.
+        boolean trained = player instanceof ServerPlayer && repairsInBattle(level, gap, placed);
+        var server = level.getServer();
+        server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> {
+            BlockPos pos = gap.pos();
+            if (event.isCanceled() || ledger.at(pos).orElse(null) != gap || !level.isLoaded(pos)
+                    || !level.getBlockState(pos).is(placed.getBlock())) return;
+            ledger.clear(pos);
+            if (trained && player instanceof ServerPlayer p && !p.isRemoved()) {
                 CoreSkills.credit(p, REPAIR_DEFENCE, 0);
             }
-        }
+        }));
     }
 
     /**
      * Whether putting {@code placed} on a ledgered gap is a repair in a raid (#915): the block that stood there (or the
-     * dirt a mender would set on silk-touch ground) while the gap's town is at battle. The gap is struck off as it is
-     * placed, so each pays once.
+     * dirt a mender would set on silk-touch ground) while the gap's town is at battle. Only a confirmed placement retires
+     * the original gap and pays once.
      */
     public static boolean repairsInBattle(ServerLevel level, GapBook.Gap gap, BlockState placed) {
         if (!placed.is(gap.state().getBlock()) && !placed.is(gap.mended().getBlock())) return false;
