@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 08:16 MST, by codex-mcp-client: Rune alarm 7ce63c615f (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 08:31 MST, by codex-mcp-client: Signal Dial 5128789f98 (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
 
-**2026-12-31 · Signals #3838.** 859d6c2019, 7ce63c615f offline. Check AE2 steps, Store alarms, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
+**2026-12-31 · Signals #3838.** Offline through 5128789f98. Check AE2 steps, Store alarms, Signal Dial, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
 
 **2026-12-31 · [Nightly .10 Source Integration](https://github.com/cybersicilian/exilecraft/issues/3838).** Local source includes Multiblock 354e8f777, Spellforging 5c7f0f224, City Management 39def7c67 and order custody 8daa75573. All 442 reviews and [ten client and nine server trials](https://github.com/cybersicilian/exilecraft/issues/3751) complete on source and .9 respectively. Retain private removal patch pending clearance here, especially stock losses 71 and 75. Both P01 stops (cf1ed0e10, 1ae29ddf0), fixes and general build hold stand. #3838 alone may build, stage and run one isolated [M01 capture](http://exo/office/o-eaa991dc86d9) after #3845 integration. Mill then Furnace. No live proof, pushes, publication, original saves or hosted writes. [Full play](http://exo/office/o-4eb12b2d6f14) deferred, 35173 before solo W3838-01. Peer checks deferred.
 
@@ -517,7 +517,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 08:31 MST** · codex-mcp-client · `h-338e7b` — Signal Dial 5128789f98 (#3821). **Next:** Keep #3838 hold.
 - **2026-12-31 08:16 MST** · codex-mcp-client · `h-1e2996` — Rune alarm 7ce63c615f (#3838). **Next:** Hold builds.
+- **2026-12-31 08:09 MST** · codex-mcp-client · `h-247222` — Dial Clearance (#3821) after connected panels 90c61d1ca. **Next:** Check panel joins and both Use routes in P01.
 <!-- /composite:deltas -->
 
 ## Updating this document
