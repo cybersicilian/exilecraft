@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 16:57 MST, by codex-mcp-client: Create Mechanical Crafters cover all expanded grids through 6×6 in 0148cf8f81 (#700, #2570, #3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 17:19 MST, by codex-mcp-client: Spellbuilding #3850 landed in d63d423813 and 5a42827bea. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
 
-**2026-12-30 · Spellbuilding [#3843](https://github.com/cybersicilian/exilecraft/issues/3843) and [#3844](https://github.com/cybersicilian/exilecraft/issues/3844).** Local main `19caf6806` and `0373c0f968` cover deck payments, glyph routes, Spell Order and ten Ledger chapters. The [glyph reference](http://exo/office/o-7438f5c78eb2) in `6281674c09` separates 16 filters from the other 77 effects. [Player guide](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). The focused server passed 66 tests. The client covered 118 glyphs, 329 augment pairs, 50 captures and a separate title boot without Ars. Keep Core with exile-rules, Tinkers, Progression and the seven indexed Ars configs together for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Paired .10 acceptance is open. The four gilt bookmarks and removal of Discord and store buttons from the editor and guide passed offline checks only. Include them in #3838.
+**2026-12-30 · Spellbuilding [#3850](https://github.com/cybersicilian/exilecraft/issues/3850).** Local main `d63d423813` adds 24 tests, When on Branch, a direct picker and 12 decks. `5a42827bea` indexes them. `19caf6806` and `0373c0f968` cover payments, glyph routes and Spell Order (#3843, #3844). [Play](http://exo/office/o-dc786914dc04) · [118 glyphs](http://exo/office/o-7438f5c78eb2) · [Evidence](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). Isolated checks passed 61 rules and 95 GameTests. Client covered 329 augment pairs, 16 chapters, harvesting and card writes. Pair Core, exile-rules, Tinkers, Progression and seven indexed Ars configs for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Combined .10 and multiplayer remain open. The four gilt bookmarks and removal of Discord and store buttons from the editor and guide passed offline checks only. Include them in #3838.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
 
@@ -502,9 +502,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-30 16:57 MST** · codex-mcp-client · `h-e19e6a` — Create Mechanical Crafters cover all expanded grids through 6×6 in 0148cf8f81 (#700, #2570, #3838). **Next:** Run expandedGridsRunInMechanicalCrafters with Create on the next combined #3838 build.
-- **2026-12-30 16:23 MST** · codex-mcp-client · `h-7ec319` — Spellforging landed on local main in 4ad6164cae for #3838. **Next:** Test a matching pair of clients and server with a configured Jev key, reload and interrupted chains in #3838.
-- **2026-12-30 16:18 MST** · codex-mcp-client · `h-ee92df` — Resonance Runes for #3838 landed in f944f921e9. **Next:** In the combined .10 candidate test protected areas, ownership and offline behavior with a second player.
+- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
 <!-- /composite:deltas -->
 
 ## Updating this document
