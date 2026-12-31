@@ -89,7 +89,7 @@
     { "line": "exile_core:slip_time", "icon": "item:minecraft:clock", "read": ["pottery 5", "smithing 5", "cooking 5", "observation 20"] },
     { "line": "exile_core:slip_fuel", "icon": "item:minecraft:charcoal", "read": ["firemaking 5", "pottery 5", "smithing 5", "observation 20"] },
     { "line": "*", "icon": null, "read": ["observation 5"] },
-    { "line": "exile_core:service_yard", "icon": "item:minecraft:comparator",
+    { "line": "exile_core:service_yard", "icon": "item:create:stockpile_switch",
       "read": ["construction 10", "engineering 12", "observation 16"] }
   ]
 }

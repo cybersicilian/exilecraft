@@ -17,7 +17,9 @@ import world
 from repo_paths import CONTENT_INDEX
 
 ROOT = Path(world.ROOT)
-DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core"
+RESOURCES = ROOT / "mods/exile-core/src/main/resources"
+DATA = RESOURCES / "data/exile_core"
+LOOK_AT = RESOURCES / "assets/exile_core/look_at.json"
 RULES = ROOT / "datapacks/exile-progression/data/exile_core/exile/recipe_rules"
 SHOP = ROOT / "mods/exile-legends/src/main/resources/data/exile_legends/exile/emporium/pool.json"
 TRAPS = ROOT / "mods/exile-wilderness/src/main/resources/data/exile_wilderness/exile/structure_rewrites/traps.json"
@@ -126,6 +128,10 @@ def issues(pack):
     yield from decorations(pack)
     retired = set(read(RULES / "wiring_s4.json")["remove_outputs"]) | CONTROL.keys()
     retired.update(k for k in pack.cut if "redstone" in k or "comparator" in k or "pulse_" in k)
+    for line in read(LOOK_AT)["lines"]:
+        icon = line.get("icon") or ""
+        if icon.startswith("item:") and icon.removeprefix("item:") in retired:
+            yield f"{line['line']} displays retired {icon}"
     stock = read(SHOP)
     for item in sorted(retired - pack.cut.keys()):
         yield f"Missing cut for {item}"
