@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 14:39 MST, by codex-mcp-client: Expanded Lua worker commands (#3858). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 15:27 MST, by codex-mcp-client: #3857 assessed the two focus texture options; no asset or pin changed pending owner choice and asset permission. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 
 **2026-12-31 · [Shared Lua Orders](docs/programmable-units.md) · #3858.** Native fleet work selection, powered golem duties and Clay Soldier goals added. 35 simulated role/verb pairs and 60 pinned methods passed. No build or game run.
 
@@ -493,17 +495,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-31 14:39 MST** · codex-mcp-client · `h-319581` — Expanded Lua worker commands (#3858). **Next:** On authorized build run both worker GameTests and real terminal, work selection and fallback checks.
-- **2026-12-31 14:36 MST** · codex-mcp-client · `h-14663b` — Storage cleanup verified 7c874e90dc560fba42f148abd39a32d45d225501 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
-- **2026-12-31 14:15 MST** · codex-mcp-client · `h-f73e2c` — Added Shared Lua Orders for seven targets (#3858). **Next:** Run the hold GameTest and verify all seven in the next authorized pack build. **Issues:** opened #3858.
-- **2026-12-31 12:52 MST** · codex-mcp-client · `h-fa941b` — Verified all three .10 systems through 331d2c329 (#3838). **Next:** Keep builds and publishing on hold.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-31 11:33 MST** · codex-mcp-client · `h-1c2558` — Redstone Checks eaad25272d and f1caef82e8 (#3838). **Next:** Keep the build hold.
-- **2026-12-31 11:27 MST** · codex-mcp-client · `h-433b69` — Regional Supplies (#3838). **Next:** Keep the build hold.
-- **2026-12-31 11:10 MST** · codex-mcp-client · `h-c04b32` — Production Orders (#3848). **Next:** Serial #3849.
-- **2026-12-31 11:03 MST** · codex-mcp-client · `h-099562` — Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). **Next:** After clearance, h-359b96 coordinate tools/perf/check_release.py and verify five-pack supervisor, performance and restart.
-- **2026-12-31 10:27 MST** · codex-mcp-client · `h-97aeeb` — Analog Signal Wire, Powered Controls and Relay Recipes (#3838). **Next:** After the hold run SignalWireGameTest in the pack.
-- **2026-12-31 10:19 MST** · codex-mcp-client · `h-6795f6` — Chamber-gated batches (#3848). **Next:** Serial #3849 tests.
+- **2026-12-31 15:27 MST** · codex-mcp-client · `h-1ecb17` — #3857 assessed the two focus texture options; no asset or pin changed pending owner choice and asset permission. **Next:** Confirm permitted asset-only backport and owner approval; add both PNGs to always-on mod_look if cleared, verify isolated client, both Mystic Core rituals and normal-pack logs, then relay verified re…
+- **2026-12-31 15:27 MST** · codex-mcp-client · `h-72cfff` — Storage cleanup verified 915339e027ad60243107495f1ae397097a70cf3d on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2026-12-31 15:25 MST** · codex-mcp-client · `h-ec9f6c` — Storage cleanup verified 837c71fb3cdc02a1b3f45591ae509baad3946b08 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
 ## Updating this document
