@@ -1,6 +1,9 @@
 {
   "item.exile_core.assembly_pattern": "Assembly Pattern",
   "exile_core.assembly_pattern.encode": "Encode this layout on one Blank Pattern. Stored ingredients take priority.",
+  "exile_core.assembly_order.prepare": "Prepare one crafting package. Review the address before sending.",
+  "exile_core.assembly_order.busy": "Start with an empty order and wait for the stock list.",
+  "exile_core.assembly_order.short": "The network lacks a complete batch of parts.",
   "exile_core.assembly_pattern.occupied": "Take the encoded pattern first.",
   "exile_core.assembly_pattern.blank": "Insert a Blank Pattern or add one to the network.",
   "exile_core.assembly_pattern.unavailable": "This layout cannot be encoded. Check the ingredients and the nine-stack limit.",

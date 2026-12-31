@@ -22,6 +22,12 @@ public final class WixieGameTest {
         com.cybersicilian.exile_core.compat.ars.WixieChecks.craftsButNeverBrews(helper);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void wixieLearnsExpandedRecipes(GameTestHelper helper) {
+        if (!ModList.get().isLoaded(ExileCompat.ARS)) { helper.succeed(); return; }
+        com.cybersicilian.exile_core.compat.ars.WixieChecks.expanded(helper);
+    }
+
     @GameTest(template = "empty", timeoutTicks = 1050)
     public static void torchWorkshop(GameTestHelper helper) {
         if (!ModList.get().isLoaded(ExileCompat.ARS)) { helper.succeed(); return; }

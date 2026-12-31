@@ -104,6 +104,8 @@ public final class ExileClient {
             com.cybersicilian.exile_core.recipes.RecipeBook.add(com.cybersicilian.exile_core.compat.weathering.WeatheringPages::write);
         }
         if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            com.cybersicilian.exile_core.recipes.RecipeBook.screens(
+                    new com.cybersicilian.exile_core.compat.client.StockKeeperOrders());
             com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
             com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
             com.cybersicilian.exile_core.compat.belt.client.DrivePulleyRenderer.register(modBus);   // the drive pulley's drums (#2680)

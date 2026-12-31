@@ -76,6 +76,11 @@ public final class LargeGridCrafterGameTest {
         }
     }
 
+    @GameTest(template = "empty", templateNamespace = "exile_core", timeoutTicks = 400)
+    public static void expandedOrdersKeepEveryPart(GameTestHelper h) {
+        com.cybersicilian.exile_core.compat.create.AssemblyOrderChecks.run(h);
+    }
+
     /** Feed every row right, then down. Covered crafters keep the empty spaces between parts. */
     private static GroupedItems group(GridShapedRecipe hand, boolean mirror) {
         GroupedItems rows = null;

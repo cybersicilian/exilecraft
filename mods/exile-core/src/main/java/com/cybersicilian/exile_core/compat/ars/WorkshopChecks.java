@@ -55,6 +55,7 @@ public final class WorkshopChecks {
         place(h, pot, "exile_core:cauldron");
         charm(player, h.absolutePos(pot), "wixie", 0);
         var tile = (WixieCauldronTile) h.getBlockEntity(pot);
+        expectTrue(tile.hasData(com.cybersicilian.exile_core.compat.CompatAttachments.MACHINE_OWNER), "summoner owns the workshop");
         place(h, store, "exile_core:oak_chest");
         place(h, stock, "exile_core:oak_chest");
         place(h, source, "ars_nouveau:source_jar");

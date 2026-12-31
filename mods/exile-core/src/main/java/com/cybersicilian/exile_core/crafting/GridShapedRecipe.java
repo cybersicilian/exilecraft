@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -8,6 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
@@ -21,7 +23,14 @@ import net.minecraft.world.item.crafting.ShapedRecipePattern;
  * bigger than 3x3. Create's mechanical crafters make the same shapes from their own recipe files.
  */
 public class GridShapedRecipe extends ShapedRecipe {
-    public static final int MAX = com.cybersicilian.exile.rules.CraftGrid.MAX;
+    public static final int MAX = CraftGrid.MAX;
+
+    /** Only fixed-output hand assemblies. Custom serializers can transform ingredients or compute a result. */
+    public static boolean expanded(Recipe<?> recipe) {
+        return recipe.getClass() == GridShapedRecipe.class
+                && !recipe.canCraftInDimensions(CraftGrid.HAND_MAX, CraftGrid.HAND_MAX)
+                && recipe.canCraftInDimensions(MAX, MAX);
+    }
 
     public GridShapedRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result,
                             boolean showNotification) {

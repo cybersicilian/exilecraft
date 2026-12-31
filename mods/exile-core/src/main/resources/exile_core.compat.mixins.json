@@ -145,6 +145,7 @@
     "create.BasinRecipeCookMixin",
     "create.BasinLoadMixin",
     "create.ProcessingOutputMixin",
+    "create.ExpandedRepackMixin",
     "create.CrafterFirstRunMixin",
     "create.PressWorkMixin",
     "create.ArmFirstWorkMixin",
@@ -213,6 +214,7 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "create.FactoryPanelAssemblyMixin",
     "jei.EnchantmentExamplesMixin",
     "focus.AmbienceMixin",
     "focus.WeatherMixin",

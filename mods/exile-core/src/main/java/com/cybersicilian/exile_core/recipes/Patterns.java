@@ -255,6 +255,11 @@ public final class Patterns {
         ExileHints.fire(near, hint, recipe.toString());
     }
 
+    /** Candidate hand IDs for output-driven workers. Ownership stays local to the requesting machine. */
+    public static List<ResourceLocation> forOutput(ServerLevel level, Item item) {
+        return List.copyOf(handRecipes(level).getOrDefault(item, List.of()));
+    }
+
     /** Crafting recipes by the item they make, indexed once per reload (the server's recipe manager changes). */
     private static Map<Item, List<ResourceLocation>> handRecipes(ServerLevel level) {
         RecipeManager manager = level.getRecipeManager();

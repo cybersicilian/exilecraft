@@ -9,7 +9,6 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.crafting.pattern.AECraftingPattern;
-import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.GridShapedRecipe;
 import java.util.List;
 import java.util.Objects;
@@ -33,9 +32,7 @@ public final class AssemblyPattern implements IMolecularAssemblerSupportedPatter
     private final ItemStack[] returns;
 
     static boolean supports(@Nullable RecipeHolder<?> holder) {
-        return holder != null && holder.value().getClass() == GridShapedRecipe.class
-                && !holder.value().canCraftInDimensions(CraftGrid.HAND_MAX, CraftGrid.HAND_MAX)
-                && holder.value().canCraftInDimensions(CraftGrid.MAX, CraftGrid.MAX);
+        return holder != null && GridShapedRecipe.expanded(holder.value());
     }
 
     AssemblyPattern(AEItemKey definition, Level level) {

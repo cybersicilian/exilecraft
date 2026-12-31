@@ -62,6 +62,31 @@ parts. The assembler checks the full layout and makes the hand recipe's base bat
 returns. Run `PackedGridTest` for slot and quantity checks and `expandedPatternsReachTheAssembler` in
 the combined pack for saved patterns, loaded recipes, owner checks and powered 6×6 crafting.
 
+## Workshop Autocrafting
+
+The Wixie, Create logistics and Oritech use the same expanded hand patterns as the benches. Learn
+the hand recipe first. The summoner owns the Wixie’s cauldron. The builder owns the Assembler.
+
+| System | How to Run a Batch |
+| --- | --- |
+| Wixie | Put a sample on a linked pedestal. Supply Source and all the parts in linked stores. The Wixie gathers the parts and drops the result and empty containers. Use a Wixie Charm on an older, unowned cauldron to bind it. |
+| Stock Keeper | Start with an empty order. Choose the expanded recipe in the Ledger and use Fill. Check the destination and send the order. |
+| Factory Gauge | Connect the ingredient gauges to the output gauge. Enable crafting and set the delivery address. Each linked ingredient can supply multiple cells. |
+| Repackager | Combine split deliveries before feeding a machine. Each package carries one whole layout, including gaps, with repeated parts stacked together. |
+| Mechanical Crafters | Unpack into a connected wall the size of the pattern. Cover the gaps. |
+| Oritech Assembler | Feed the sealed crafting package directly into an input. Keep it sealed until the machine consumes it. The machine uses its normal power and upgrades, puts the product in its output and drops empty containers above the machine. |
+
+The Assembler requires the order and the exact contents of one batch. It leaves partial, surplus,
+ambiguous and unlearned orders intact. Ordinary loose-input recipes retain their own timings.
+Expanded batches take 144 base ticks, the same as the Flux Gate. Package capacity is nine physical
+stacks. The current 268 layouts fit. Dedicated machine recipes and disabled machines keep their
+existing progression rules.
+
+Run `AssemblyStockTest`, `wixieLearnsExpandedRecipes`, `torchWorkshop` and `expandedOrdersKeepEveryPart`.
+In the combined pack, send a narrow order and a 6×6 order through the Repackager. Check a powered
+Assembler with and without the pattern, with a blocked output and with power cut midway. Check the
+gauge preview and the Ledger order before sending.
+
 ## Machinery and Assemblies
 
 The machinery pass expands 140 small crafting recipes for 138 items. The two additional paths are
