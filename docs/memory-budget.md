@@ -5,6 +5,36 @@ system RAM**. Heap, native allocations, graphics, the operating system and other
 The older tests below use an 8 GiB Java heap on larger machines. Multiplayer and singleplayer need separate
 verification. We have not established an 8 GB minimum requirement.
 
+## Nightly .10 Client and Seattle Checks
+
+[#3838](https://github.com/cybersicilian/exilecraft/issues/3838) keeps Compact multiplayer at
+4096 MiB and the Seattle dedicated JVM at 8192 MiB. Keep Standard and custom preferences intact.
+The completed release checks the effective client Core for all three launcher capabilities.
+Missing Compact support makes the launcher fall back to Standard. The dedicated installer checks
+the five managed data packs, including House of Boul. Use the matching supervisor and operator
+kit before staging. The old installer rejects five packs during unpacking. Keep the .9 supervisor
+and archive together for rollback.
+
+Use the release owner's serial queue after clearance. The Standard solo run cannot verify this pair.
+Use a disposable Linux host with Seattle's Java 21, CPU and memory limits, its view and simulation
+distances, and a private simulation. Recheck available disk, the 14 GiB staging minimum and room for
+the stopped world plus 1 GiB. Preserve live data and review removed blocks and items on a copy.
+
+1. Capture one isolated supervisor session from startup through clean shutdown. Set
+   `JDK_JAVA_OPTIONS=-Xlog:gc+init=info` only for this test. Keep raw stdout and stderr together
+   without a service log prefix. Require two empty probes, then the expected archive digest.
+2. Use the [managed recorder](play-measurements.md#matched-feature-tests) on the matching Compact
+   client. Include title, join, a minute of active play, disconnect, rejoin and a second active
+   minute. Exercise the new town and machine interfaces, leave normally and verify a clean save.
+   Record the server archive SHA-256 in `exercise.json`. Keep raw logs and the recording private.
+3. Run `python3 -B tools/perf/check_release.py "$PACK" "$LABEL" "$OUT" "$CONSOLE" --java "$JAVA_HOME/bin/java"`
+   with the publisher's exact label. It derives both hashes from the same archive, checks the captured
+   JVMs and reports each visit's heap, process footprint, frame timing and pauses. Two or more full
+   collections in a play window flag memory pressure for review. Missing post-GC data stays null.
+4. Review server tick times, native memory, GC stalls, simulation health, saved data and restart
+   separately. A rehearsal does not establish live Seattle capacity, singleplayer performance or
+   suitability for an entire 8 GB machine. Keep the release on hold if evidence is missing.
+
 ## Nightly .8 priority for both clients
 
 The .8 source targets lower memory at startup, reload and world entry in both Standard (Normal) and

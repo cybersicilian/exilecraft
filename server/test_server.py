@@ -141,6 +141,16 @@ class Packaging(Fixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown data pack layout"):
             self.candidate()
 
+    def test_nightly_ten_seattle(self):
+        self.index["versionId"] = "0.1.0-alpha.20261227.10"
+        with self.assertRaisesRegex(ValueError, "House of Boul"):
+            self.candidate()
+        self.add_city()
+        game = self.store.game(self.candidate())
+        self.assertEqual({p.name for p in (game / "world/datapacks").iterdir()}, release.MANAGED_PACKS)
+        self.assertEqual([a for a in JVM if a.startswith(("-Xmx", "-XX:MaxHeapSize="))], ["-Xmx8G"])
+        self.assertLess(JVM.index("-Xmx8G"), JVM.index("@" + release.ARGS))
+
     def test_chunky_backpressure(self):
         self.assertEqual([arg for arg in JVM if arg.startswith("-Dchunky.maxWorkingCount=")],
                          ["-Dchunky.maxWorkingCount=1"])

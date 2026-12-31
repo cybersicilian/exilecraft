@@ -14,6 +14,7 @@ def pack_version(index):
 
 
 NIGHTLY_9 = "0.1.0-alpha.20261227.9"
+NIGHTLY_10 = re.compile(r"0\.1\.0-alpha\.[0-9]{8}\.10")
 # Pin the two reviewed shader sources from 67b055d77c, independent of ZIP compression.
 LANTERN_9 = {
     "shaders/lib/pbr.glsl": "55fa5faf2d583e641658e3ca3df2697d096cb113216e6fb3ab323fb02165a5cd",
@@ -102,10 +103,31 @@ def verify_inventory(version, archive):
         checked.add(path)
 
 
+def verify_compact(archive):
+    """The launcher falls back to Standard (8 GiB) when the effective Core lacks Compact."""
+    entries = archive.namelist()
+    path = "client-overrides/mods/exile_core.jar"
+    if path not in entries:
+        path = "overrides/mods/exile_core.jar"
+    error = f"Nightly .10 requires a Compact-capable client for 4 GiB in {path}"
+    if entries.count(path) != 1 or archive.getinfo(path).file_size > 95 * 1024 * 1024:
+        raise ValueError(error)
+    try:
+        with ZipFile(BytesIO(archive.read(path))) as jar:
+            names = jar.namelist()
+            for marker in ("compact-v1", "optimizations-v1", "client-features-v1"):
+                if names.count("META-INF/exilecraft/" + marker) != 1:
+                    raise ValueError(f"{error} ({marker})")
+    except BadZipFile as exc:
+        raise ValueError(error) from exc
+
+
 def release_version(index, archive):
     """Only completed packs have mod layers. packwiz stages the version label before adding them."""
     version = archive_version(index, archive)
     verify_inventory(version, archive)
+    if NIGHTLY_10.fullmatch(version):
+        verify_compact(archive)
     return version
 
 

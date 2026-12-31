@@ -166,6 +166,8 @@ def plan(archive):
     folders = {path.removeprefix(prefix).split("/")[0] for path in outputs if path.startswith(prefix)}
     if folders - MANAGED_PACKS:
         raise ValueError("Unknown data pack layout")
+    if re.fullmatch(r"0\.1\.0-alpha\.[0-9]{8}\.10", index.get("versionId", "")) and CITY_PACK not in folders:
+        raise ValueError("Nightly .10 requires the House of Boul data pack")
     if CITY_PACK in folders:
         def city_json(name):
             entry = outputs.get(prefix + CITY_PACK + "/" + name)

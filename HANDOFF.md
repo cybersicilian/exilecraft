@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 10:27 MST, by codex-mcp-client: Analog Signal Wire, Powered Controls and Relay Recipes (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 11:03 MST, by codex-mcp-client: Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-31 · [Nightly .10 Memory and Seattle](docs/memory-budget.md#nightly-10-client-and-seattle-checks) · #3838.** Hold remains. Launcher 108 and server flags checked. Seattle .9 active, updates paused. Require tools/perf/check_release.py on the matched Compact 4096 MiB and dedicated 8192 MiB pair after clearance. Refresh supervisor for five packs. No .10 runtime proof.
 
 **2026-12-31 · Industry #3838.** Flour and Signal Wires reviewed. Check 2,586 rows with `python3 -B tools/multiblocks/industry.py`.
 
@@ -516,6 +518,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-31 11:03 MST** · codex-mcp-client · `h-099562` — Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). **Next:** After clearance, h-359b96 coordinate tools/perf/check_release.py and verify five-pack supervisor, performance and restart.
 - **2026-12-31 10:27 MST** · codex-mcp-client · `h-97aeeb` — Analog Signal Wire, Powered Controls and Relay Recipes (#3838). **Next:** After the hold run SignalWireGameTest in the pack.
 - **2026-12-31 10:19 MST** · codex-mcp-client · `h-6795f6` — Chamber-gated batches (#3848). **Next:** Serial #3849 tests.
 - **2026-12-31 09:57 MST** · codex-mcp-client · `h-f10b6b` — Tiered Control Panels and paid parallel batches (#3846, #3848). **Next:** Serial #3849 after #3838 hold.
