@@ -302,8 +302,8 @@ create,create:package/*,,item,4,Package models,,,,keep,none,,
 create,create:cardboard_package_*,,item,4,Package items,,,,keep,none,,
 create,create:rare_*,,item,4,Cosmetic package skins,,,,hide,datapack,,Developer-name package skins; not offered
 create,create:package_transforms,,item,4,Internal,,,,hide,datapack,,
-create,create:redstone_link,Signal Link,block,4,"Engineering 22; transmitter, glowstone, casing",exile:workbench,engineering,22,gate,datapack,,Wireless wiring is Act 4 in the wiring plan (#22); glowstone added
-create,create:linked_controller,,item,4,Engineering 22; Signal Links,exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
+create,create:redstone_link,Signal Link,block,4,"Engineering 22; transmitter, glowstone, casing and two Signal Wires",exile:workbench,engineering,22,gate,datapack,,Two links per batch. Any Signal Wire colours work at the bench or Enchanting Apparatus.
+create,create:linked_controller,,item,4,Engineering 22; a Signal Link and two Signal Wires,exile:workbench,engineering,22,recipe,datapack,,ring 4 recipe (#700)
 create,create:linked_controller/*,,item,4,Model,,,,keep,none,,
 create,create:lectern_controller,,block,4,Linked controller on a lectern,exile:workbench,engineering,22,keep,none,,
 create,create:item_vault,Item Vault,block,3,"Engineering 15; iron sheet, barrel and iron (housings are iron, C10b, #404)",exile:workbench,engineering,15,gate,datapack,,"Vaults are the Act 3 item storage (storage ladder); holds only items you cannot place (stockpile rule, Core #16)"

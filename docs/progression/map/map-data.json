@@ -16517,7 +16517,7 @@
    "name": "Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links",
    "pillar": "power",
    "act": 1,
-   "role": "Gauges and displays show factory speed, stress and stock. Signal Links use Glowstone to send commands wirelessly in Act 4.",
+   "role": "Gauges and displays show factory speed, stress and stock. In Act 4, craft Signal Links and Linked Controllers with Signal Wire of any colour to send commands wirelessly.",
    "gap": "",
    "takes": [
     {

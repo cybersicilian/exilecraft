@@ -9,12 +9,15 @@
     },
     "D": {
       "tag": "c:dusts/glowstone"
+    },
+    "W": {
+      "tag": "exile_core:signal_wires"
     }
   },
   "pattern": [
-    "C",
-    "D",
-    "S"
+    " C ",
+    "WDW",
+    " S "
   ],
   "result": {
     "count": 2,

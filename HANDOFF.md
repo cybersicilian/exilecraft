@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-31 · [Wireless Controls](http://exo/office/o-bf13c91d81cc) · #3838.** Two Signal Wires per pair of links or controller. Offline checks passed. Next play check covers mixed colours, sensor power and dial outputs.
+
 **2026-12-31 · [Regional Supplies](docs/progression/variant-supplies.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local plants, livestock, game, monsters and rock now supply 414 existing recipes and 16 new ones. Pinned and cached generated recipes replayed offline. No pack build. At the next authorized survival check, try Hydroangeas, grass, a stone quern, crop credit, milk returns and regional loot.
 
 **2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
@@ -513,6 +515,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 07:59 MST** · codex-mcp-client · `h-07af89` — Signal Wire for Create links and controllers (#3838). **Next:** At the next authorized #3838 play check, verify mixed-colour crafts, switch supply transitions and Oritech dials.
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-90498c` — Signals 859d6c2019 (#3838). **Next:** Hold builds.
 - **2026-12-31 07:19 MST** · codex-mcp-client · `h-823b0e` — Regional Supplies (#3838). **Next:** Keep .10 held.
 - **2026-12-31 05:47 MST** · codex-mcp-client · `h-9e7803` — Starfall Wiki #3842 live at e09876271b. **Next:** Track #3852 and #3853. **Issues:** opened #3842, #3852, #3853; closed #3842.

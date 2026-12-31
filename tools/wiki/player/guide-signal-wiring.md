@@ -67,6 +67,8 @@ The small ring at a gate’s output marks an inverted result. A [[exile_core:fau
 
 **For automatic control**, place a [[create:stockpile_switch|Threshold Switch]] against a supported tank or inventory. Put a charged cell or an energy store beside the switch. Set the high and low marks. Run Signal Wire to a Clutch on the feed shaft. The switch changes state at the high mark and holds it until the level falls to the low mark.
 
-**For a wireless run**, put the same two items in the same order on a pair of [[create:redstone_link|Signal Links]]. Sneak and use one link to make it the receiver. Feed the other from your circuit.
+**For a wireless run**, craft a pair of [[create:redstone_link|Signal Links]] with two Signal Wires of any colour. For a handheld remote, use one link and two more wires to make a [[create:linked_controller|Linked Controller]].
+
+To connect two placed links, put the same two items in the same order on both. Sneak and use one link to make it the receiver. Feed the other from your circuit.
 
 **For an energy supply**, take Test Lamp at Engineering 5. Once you have a [[light_bulb_addon_create_crafts_and__addions:light_bulb|Light Bulb]], sneak and use it on the Energy Wire. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty. The gauge shows the share of stored charge in the connected supplies.

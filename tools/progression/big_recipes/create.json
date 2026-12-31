@@ -136,15 +136,16 @@
    "pattern": [
     "SSSS",
     "LPEL",
-    "SSSS"
+    "SWWS"
    ],
    "key": {
     "S": "#minecraft:wooden_buttons",
     "L": "#c:plates/brass",
     "P": "create:redstone_link",
+    "W": "#exile_core:signal_wires",
     "E": "create:electron_tube"
    },
-   "why": "A wide handset: two button rows round a brass-cased link and an electron tube (4x3)."
+   "why": "Six buttons surround the brass grips. Two signal wires join the link and electron tube underneath (4x3)."
   },
   {
    "item": "create:controls",

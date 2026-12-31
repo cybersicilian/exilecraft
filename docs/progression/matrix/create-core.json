@@ -126,7 +126,7 @@
             {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "asurine, crimsite, ochrum, veridium and limestone grown from stone and metal grist (Act 7)", "optional": true}
           ]},
         "signals": {"name": "Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links", "pillar": "power", "act": 1,
-          "role": "Gauges and displays show factory speed, stress and stock. Signal Links use Glowstone to send commands wirelessly in Act 4.",
+          "role": "Gauges and displays show factory speed, stress and stock. In Act 4, craft Signal Links and Linked Controllers with Signal Wire of any colour to send commands wirelessly.",
           "leaf": "A view and switch layer over the other Create systems.",
           "takes": [
             {"from": "create:logistics", "via": "host", "what": "display links and observers read belts, vaults and stock"},

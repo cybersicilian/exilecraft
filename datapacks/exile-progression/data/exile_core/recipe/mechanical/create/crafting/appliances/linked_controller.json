@@ -14,12 +14,15 @@
     },
     "S": {
       "tag": "minecraft:wooden_buttons"
+    },
+    "W": {
+      "tag": "exile_core:signal_wires"
     }
   },
   "pattern": [
     "SSSS",
     "LPEL",
-    "SSSS"
+    "SWWS"
   ],
   "result": {
     "count": 1,

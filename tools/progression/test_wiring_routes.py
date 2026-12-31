@@ -51,6 +51,27 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def wireless(pack):
+    tag = "exile_core:signal_wires"
+    if pack.resolve(world.tag_key(tag)) != {f"exile_core:{c}_signal_wire" for c in COLOURS}:
+        yield "Wireless controls must accept all four Signal Wires and no power wires"
+    for rid, item, count in (
+        ("create:crafting/logistics/redstone_link", "create:redstone_link", 2),
+        ("exile_core:workshops/redstone_link", "create:redstone_link", 2),
+        ("create:crafting/appliances/linked_controller", "create:linked_controller", 1),
+        ("exile_core:mechanical/create/crafting/appliances/linked_controller", "create:linked_controller", 1),
+    ):
+        recipe = pack.recipes.get(rid, {})
+        if not pack.possible(recipe) or recipe.get("result") != {"id": item, "count": count}:
+            yield f"Expected {rid} to make {count} {item}"
+            continue
+        slots = recipe.get("pedestalItems", []) + [
+            recipe["key"][key] for row in recipe.get("pattern", []) for key in row if key != " "
+        ]
+        if slots.count({"tag": tag}) != 2:
+            yield f"{rid} must take two Signal Wires"
+
+
 def routes(pack, retired, required):
     seen, checked = set(), 0
     for rid, recipe in pack.recipes.items():
@@ -101,6 +122,7 @@ def decorations(pack):
 
 
 def issues(pack):
+    yield from wireless(pack)
     yield from decorations(pack)
     retired = set(read(RULES / "wiring_s4.json")["remove_outputs"]) | CONTROL.keys()
     retired.update(k for k in pack.cut if "redstone" in k or "comparator" in k or "pulse_" in k)
