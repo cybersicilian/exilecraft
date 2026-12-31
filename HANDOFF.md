@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-31 · Industry Inventory [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Reviewed the flour tag and both Signal Wire patterns. Verify all 2,598 rows with `python3 -B tools/multiblocks/industry.py`. Source only.
+
 **2026-12-31 · [Wireless Controls](http://exo/office/o-bf13c91d81cc) · #3838.** Two Signal Wires per pair of links or controller. Offline checks passed. Next play check covers mixed colours, sensor power and dial outputs.
 
 **2026-12-31 · [Regional Supplies](docs/progression/variant-supplies.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local plants, livestock, game, monsters and rock now supply 414 existing recipes and 16 new ones. Pinned and cached generated recipes replayed offline. No pack build. At the next authorized survival check, try Hydroangeas, grass, a stone quern, crop credit, milk returns and regional loot.
