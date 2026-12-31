@@ -41,6 +41,18 @@ public record YardRating(ResourceLocation core, Measure measure, double ceiling,
             };
         }
 
+        /** The curve stores potential, never extra physical lanes, bottles or redstone.
+         * Display the capped primary and its secondary benefit together. */
+        double amount(ServiceBook.Module module,ServiceBook.Tier tier) {
+            return switch(this) {
+                case CHAMBERS -> tier.totalUnits();
+                case BATCH -> Math.min(5,tier.totalUnits());
+                case SIGNAL -> 5*Math.min(5,tier.totalUnits());
+                case DURATION -> Math.min(.75,module.at(tier).effect().capacity());
+                default -> amount(module.at(tier).effect());
+            };
+        }
+
         double amount(UpgradeEffect effect) {
             return switch(this) {
                 case SPEED -> effect.speed();
@@ -59,19 +71,38 @@ public record YardRating(ResourceLocation core, Measure measure, double ceiling,
         private boolean valid(double value) {
             if(!Double.isFinite(value) || value<0 || value==0 && this!=REACH || discrete() && Math.rint(value)!=value)return false;
             return switch(this) {
-                case BATCH -> value<=3;
+                case BATCH -> value<=5;
+                case CHAMBERS -> value<=8;
                 case REACH -> value<=8;
-                case SIGNAL -> value<=15 && value%5==0;
-                case DURATION -> value<=.5;
+                case SIGNAL -> value<=25 && value%5==0;
+                case DURATION -> value<=.75;
                 case YIELD -> value<=1;
+                case SPEED, EFFICIENCY -> value<=4.25;
                 default -> value<=4;
             };
         }
 
         public String figure(double amount) {
+            if(this==CHAMBERS && amount>4)return "+4 / +"+(10*((int)amount-4))+"%";
+            if(this==BATCH && amount>3)return "+3 / "+ServiceWork.responseTicks((int)amount)+"t";
+            if(this==SIGNAL && amount>15)return "15 / "+ServiceWork.responseTicks((int)amount/5)+"t";
+            if(this==DURATION && amount>.5)return "+50% / −"+ServiceWork.channelReduction(amount)+"%";
             if(discrete())return (this==SIGNAL || amount==0?"":"+")+(int)amount;
             var percent=BigDecimal.valueOf(amount).movePointRight(2).setScale(5,RoundingMode.HALF_UP).stripTrailingZeros();
             return (percent.signum()==0?"<0.00001":"+"+percent.toPlainString())+"%";
+        }
+
+        public Component title(double amount) {
+            String secondary = switch(this) {
+                case CHAMBERS -> amount>4 ? "Speed" : "";
+                case BATCH -> amount>3 ? "Water Check" : "";
+                case SIGNAL -> amount>15 ? "Sky Check" : "";
+                case DURATION -> amount>.5 ? "Channel Time" : "";
+                default -> "";
+            };
+            if(secondary.isEmpty())return title();
+            return title().copy().append(" / ").append(Component.translatableWithFallback(
+                    "exile_core.service.secondary."+name().toLowerCase(Locale.ROOT),secondary));
         }
 
         public Component title() {
@@ -131,15 +162,16 @@ public record YardRating(ResourceLocation core, Measure measure, double ceiling,
         var measure=Measure.of(host,module);
         var plain=new ArrayList<Double>();
         var high=new ArrayList<Double>();
-        double bare=measure.amount(module.at(ServiceLink.effectiveTier(tier,ServiceYards.Installed.NONE,boosted)).effect());
+        double bare=measure.amount(module,ServiceLink.effectiveTier(tier,ServiceYards.Installed.NONE,boosted));
         for(int i=0;i<=rules.courses().size();i++) {
             var base=ServiceLink.effectiveTier(tier,rules.result(i,false,null),boosted);
-            plain.add(measure.amount(module.at(base).effect()));
+            plain.add(measure.amount(module,base));
             if(!rules.high().isEmpty()) {
                 var improved=ServiceLink.effectiveTier(tier,rules.result(i,true,null),boosted);
-                high.add(measure.amount(module.at(improved).effect()));
+                high.add(measure.amount(module,improved));
             }
         }
-        return new YardRating(core,measure,measure.amount(module.at(MAX).effect()),bare,plain,high);
+        double top = Math.max(measure.amount(module,MAX), high.isEmpty()?plain.getLast():high.getLast());
+        return new YardRating(core,measure,top,bare,plain,high);
     }
 }

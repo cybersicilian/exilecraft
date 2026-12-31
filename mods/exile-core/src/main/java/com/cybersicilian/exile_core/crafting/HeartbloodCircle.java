@@ -57,7 +57,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
     public static final String KEY = "exile_core.heartblood.";
     private record Channel(FormedMasterBlockEntity master, CraftingStumpBlockEntity tray,
-                           HeartbloodLayout rules, Action action, Spell spell, int tier, int links, long start, Draw draw,
+                           HeartbloodLayout rules, Action action, Spell spell, int tier, int links, int reduction, long start, Draw draw,
                            PlinthRites.Binding binding) {}
 
     /** One outstanding draw per player. Limit returns to the real bar so a cancel cannot farm overflow. */
@@ -310,7 +310,10 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         var tray = p.level().getBlockEntity(pos);
         Action match = rules.identify(tray);
         int links = m==null ? 0 : CairnConfluence.scan(p.level(),pos,false);
-        var rites = rules.rites().stream().map(r -> r.spell(tier,links)).toList();
+        var active = m == null ? null : channels.values().stream().filter(c -> c.master == m).findFirst().orElse(null);
+        int reduction = active == null ? ServiceWork.channelReduction(ServiceWork.ritualCapacity(m)) : active.reduction;
+        var rites = rules.rites().stream().map(r -> active != null && active.action == r.action()
+                ? active.spell : r.spell(tier,links,reduction)).toList();
         var spell = rites.stream().filter(r -> r.action()==match).findFirst().orElse(null);
         long now = p.serverLevel().getGameTime();
         var mine = channels.get(p.getUUID());
@@ -318,7 +321,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         State state = own ? State.CHANNEL : mine != null || channels.values().stream().anyMatch(c -> c.master == m)
                 ? State.BUSY : ready(p,m,match,spell,tier,0);
         if (state == State.READY && match == request && tray instanceof CraftingStumpBlockEntity stump) {
-            channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,links,now,new Draw(p),
+            channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,links,reduction,now,new Draw(p),
                     match==Action.SOUL_STITCH ? PlinthRites.Binding.start(m,p) : null));
             m.data().putLong("cairn_start",now);
             m.data().putInt("cairn_duration",spell.ticks());

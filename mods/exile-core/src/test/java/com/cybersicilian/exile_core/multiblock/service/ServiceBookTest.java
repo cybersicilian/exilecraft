@@ -39,6 +39,24 @@ public final class ServiceBookTest {
         var cobalt = table.tier(id("exile_core:cobalt_machine_core"));
         check(table.tier(id("exile_core:brass_machine_core")).equals(ServiceBook.Tier.BASE)
                 && bronze.units() == 2 && cobalt.units() == 3, "service tier order");
+        var extension = new ServiceYards.Installed(true,2,2,false,.5,3,null);
+        for (var testTier : List.of(ServiceBook.Tier.BASE, bronze, cobalt)) {
+            var actual = ServiceLink.effectiveTier(testTier,extension,false);
+            var active = table.match(host,bay).at(actual).effect();
+            var stats = UpgradeStats.of(List.of(active));
+            check(stats.jobs()==5 && actual.units()==4 && actual.totalUnits()==testTier.units()+3, "chamber limit");
+            check(stats.ticks(100)==List.of(100,91,83).get(testTier.units()-1), "surplus chamber cadence");
+            check(ServiceWork.rapid(active,5)==(testTier.units()>1) && ServiceWork.rapid(active,10), "fast sample");
+            check(ServiceLink.effectiveTier(testTier,ServiceYards.Installed.NONE,false).equals(testTier), "removed yard");
+        }
+        var high = new ServiceYards.Installed(true,2,2,true,1.25,1,null);
+        var lease = ServiceLink.effectiveTier(cobalt,high,true);
+        check(lease.scale()==4 && lease.totalScale()==4.25, "graded lease");
+        check(UpgradeStats.of(List.of(table.match(host,fan).at(lease).effect())).ticks(600)==324, "leased cycle");
+        check(ServiceWork.responseTicks(3)==20 && ServiceWork.responseTicks(4)==10
+                && ServiceWork.responseTicks(5)==5, "secondary sample clock");
+        check(ServiceWork.channelReduction(.5)==0 && ServiceWork.channelReduction(.625)==10
+                && ServiceWork.channelReduction(.75)==20, "channel speed");
         for (var module : table.caps().values()) {
             var a0 = module.upgrade().effect();
             var a1 = module.at(bronze).effect();

@@ -144,6 +144,22 @@ public final class ServiceCore extends Block {
         return InteractionResult.CONSUME;
     }
 
+    static boolean signalMatches(ServerLevel level, BlockPos core, boolean clearNight) {
+        return level.getBlockState(core).getValue(POWER) == (clearNight ? 15 : 0);
+    }
+
+    static void refreshSky(ServerLevel level, BlockPos core) {
+        var state = level.getBlockState(core);
+        if (!(state.getBlock() instanceof ServiceCore)) return;
+        int signal = 0;
+        for (var side : ServiceLink.SIDES) {
+            var link = ServiceLink.from(level, core, side);
+            if (link != null && link.module(level) != null)
+                signal = Math.max(signal, ServiceWork.nightSignal(level, link));
+        }
+        if (signal != state.getValue(POWER)) level.setBlockAndUpdate(core, state.setValue(POWER, signal));
+    }
+
     private void schedule(Level level, BlockPos pos) {
         if (!level.getBlockTicks().hasScheduledTick(pos, this)) level.scheduleTick(pos, this, 20);
     }

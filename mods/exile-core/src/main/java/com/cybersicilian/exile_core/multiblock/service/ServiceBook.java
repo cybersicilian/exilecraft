@@ -26,10 +26,17 @@ public final class ServiceBook extends SimpleJsonResourceReloadListener {
     private ServiceBook() { super(new Gson(), "exile/machine_services"); }
     @SubscribeEvent public static void register(AddReloadListenerEvent e) { e.addListener(INSTANCE); }
 
-    record Tier(double scale, int units) {
+    /** The two-argument constructor is the data-pack boundary. Only a resolved yard
+     * may carry extra cadence or the last fraction of a temporary speed/efficiency lease. */
+    record Tier(double scale, int units, int surplus, double remainder) {
+        Tier(double scale, int units) { this(scale, units, 0, 0); }
+        int totalUnits() { return units + surplus; }
+        double totalScale() { return scale + remainder; }
         static final Tier BASE = new Tier(1, 1);
         Tier {
-            if (!(scale >= 1 && scale <= 4) || units < 1 || units > 4)
+            if (!(scale >= 1 && scale <= 4) || units < 1 || units > 4
+                    || surplus < 0 || surplus > 4 || surplus > 0 && units != 4
+                    || !(remainder >= 0 && remainder <= .25) || remainder > 0 && scale != 4)
                 throw new IllegalArgumentException("Invalid service tier");
         }
     }
@@ -38,8 +45,12 @@ public final class ServiceBook extends SimpleJsonResourceReloadListener {
             if (tier.equals(Tier.BASE)) return upgrade;
             var e = upgrade.effect();
             double k = tier.scale();
+            double leased = tier.totalScale();
+            // Extra installed chambers shorten a pass. Neither a user-selected lane
+            // limit nor insufficient power can turn an idle job into speed.
+            double cadence = e.chambers() == 0 ? 0 : tier.surplus() * .10;
             return new Upgrade(upgrade.kind(), upgrade.act(), new UpgradeEffect(
-                    e.speed()*k, e.efficiency()*k, e.capacity()*k, e.chambers()*tier.units(),
+                    e.speed()*leased + cadence, e.efficiency()*leased, e.capacity()*k, e.chambers()*tier.units(),
                     Math.min(1, e.yield()*k), false));
         }
     }

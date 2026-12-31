@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.service;
 
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
 import com.cybersicilian.exile_core.crafting.GrandAssemblyForm;
 import com.cybersicilian.exile_core.crafting.Observatory;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -25,10 +26,10 @@ public final class ServiceWork {
     public static double costFactor(FormedMachine m) { return Math.max(.5, stats(m).fuel()); }
     public static long cost(FormedMachine m, long base) { return Math.max(1L, Math.round(base * costFactor(m))); }
 
-    /** Keep the Cairn's zero machine slots. A single strongest external vessel holds a timed blessing longer.
-     * Look only at arms facing one of this circle's own cells, once on successful channel completion. */
-    public static int ritualDuration(FormedMachine m, int ticks) {
-        if (!(m.level() instanceof ServerLevel level) || ticks <= 0) return ticks;
+    /** Only the strongest vessel applies. Channel time locks at start, while
+     * blessing duration still uses the live fitting on successful completion. */
+    public static double ritualCapacity(FormedMachine m) {
+        if (m == null || !(m.level() instanceof ServerLevel level)) return 0;
         double extra = 0;
         for (var at : m.signalCells()) for (var side : ServiceLink.SIDES) {
             var core = at.relative(side, 2);
@@ -37,7 +38,66 @@ public final class ServiceWork {
             var module = link.module(level);
             if (module != null) extra = Math.max(extra, module.at(link.effectiveTier(level, module)).effect().capacity());
         }
-        return (int) Math.min(Integer.MAX_VALUE, Math.round(ticks * (1 + Math.min(.5, extra))));
+        return extra;
+    }
+
+    public static int ritualDuration(FormedMachine m, int ticks) {
+        if (ticks <= 0) return ticks;
+        return (int) Math.min(Integer.MAX_VALUE, Math.round(ticks * (1 + Math.min(.5, ritualCapacity(m)))));
+    }
+
+    public static int channelReduction(double capacity) {
+        return (int) Math.round(Math.clamp((capacity - .5) * 80, 0, 20));
+    }
+
+    /** Response after three chambers: halve the sampling period twice.
+     * No extra bottles, redstone strength, transfers or machine slots. */
+    public static int responseTicks(int units) {
+        return units <= 3 ? 20 : units == 4 ? 10 : 5;
+    }
+
+    /** Extra checks use the existing fitted-part cache as a cheap negative filter.
+     * Revalidate a live admitted arm before doing any work. */
+    public static boolean refillDue(FormedMachine m) {
+        int phase = Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), 20);
+        if (phase == 0) return true;
+        if (phase % 5 != 0 || !(m instanceof FormedMasterBlockEntity master)
+                || master.body().upgrades() == null) return false;
+        for (var found : master.body().upgrades().found()) {
+            if (rapid(found.upgrade().effect(), phase))
+                return MachinePanels.upgrades(master).found().stream()
+                        .anyMatch(active -> rapid(active.upgrade().effect(), phase));
+        }
+        return false;
+    }
+
+    /** Recheck only fast eyes. A shared core still combines all live signals and
+     * its normal transfer, trace and capability schedule is never rescheduled. */
+    public static void sampleSky(FormedMachine m) {
+        if (!(m instanceof FormedMasterBlockEntity master) || !(m.level() instanceof ServerLevel level)) return;
+        int phase = Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), 20);
+        if (phase % 5 != 0 || master.body().upgrades() == null) return;
+        for (var found : master.body().upgrades().found()) {
+            if (!rapid(found.upgrade().effect(), phase)) continue;
+            var p = found.pos();
+            var eye = new BlockPos(p.x(), p.y(), p.z());
+            if (!level.isLoaded(eye)) continue;
+            var into = ServiceEye.target(level.getBlockState(eye));
+            if (into == null) continue;
+            var link = ServiceLink.from(level, eye.relative(into.getOpposite()), into.getOpposite());
+            if (link == null || !Observatory.ID.equals(link.host())
+                    || FormedParts.master(level, link.target()).orElse(null) != master) continue;
+            if (ServiceCore.signalMatches(level, link.core(), Observatory.refusal(master).isEmpty())) continue;
+            for (var active : MachinePanels.upgrades(master).found())
+                if (active.pos().equals(p) && rapid(active.upgrade().effect(), phase)) {
+                    ServiceCore.refreshSky(level, link.core());
+                    break;
+                }
+        }
+    }
+
+    static boolean rapid(UpgradeEffect effect, int phase) {
+        return effect.chambers() >= 4 && phase % responseTicks(effect.speed() > 0 ? 5 : 4) == 0;
     }
 
     /** Reach along four lines beyond the station's normal cube, retaining its own source order and deduplication. */

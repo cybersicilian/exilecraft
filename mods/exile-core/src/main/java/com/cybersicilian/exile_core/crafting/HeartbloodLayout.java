@@ -31,10 +31,13 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
                 throw new IllegalArgumentException("Invalid sacrifice for " + action);
         }
         Spell spell(int tier) { return spell(tier,0); }
-        Spell spell(int tier, int links) {
+        Spell spell(int tier, int links) { return spell(tier, links, 0); }
+        Spell spell(int tier, int links, int reduction) {
             var power = pattern.power(Math.max(tier, minimum) - minimum + 1);
+            int channel = RitualRules.channelTicks(power.ticks(),links);
             return new Spell(action, school, pattern.wells(), power.seconds(),
-                    action.star() ? new RitualRules.Aura(Math.max(tier, minimum)).radius() : power.radius(), power.resonance(), RitualRules.channelTicks(power.ticks(),links),
+                    action.star() ? new RitualRules.Aura(Math.max(tier, minimum)).radius() : power.radius(), power.resonance(),
+                    Math.max(10, (channel * (100 - reduction) + 50) / 100),
                     minimum, blood, offering, count);
         }
     }

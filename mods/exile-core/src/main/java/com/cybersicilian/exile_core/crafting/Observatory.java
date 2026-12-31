@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -101,6 +102,7 @@ public final class Observatory implements FormedBehaviour, MachinePanelSource {
     }
 
     @Override public boolean ticks() { return true; }
+    @Override public void serverTick(FormedMachine m) { ServiceWork.sampleSky(m); }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
         long phase = Math.round(100 * moon(m.level().getMoonPhase()));

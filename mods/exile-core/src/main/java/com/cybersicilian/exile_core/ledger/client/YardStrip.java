@@ -27,7 +27,7 @@ record YardStrip(List<Reading> readings) {
             boolean full = r.capped(count, high);
             var tip = new ArrayList<Component>();
             tip.add(FrameDiagram.nameOf(r.core().toString()));
-            tip.add(tr("frames.yard_effect", unit.title(), unit.figure(r.bare()), value));
+            tip.add(tr("frames.yard_effect", unit.title(r.ceiling()), unit.figure(r.bare()), value));
             if (full) {
                 tip.add(tr("frames.yard_limit"));
             } else {

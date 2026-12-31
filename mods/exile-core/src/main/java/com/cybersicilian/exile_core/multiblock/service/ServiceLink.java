@@ -79,8 +79,10 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
     /** The guide and installed link apply the same tier limits to an evaluated yard. */
     static ServiceBook.Tier effectiveTier(ServiceBook.Tier base, ServiceYards.Installed fit, boolean boosted) {
         if (!fit.built() && !boosted) return base;
-        return new ServiceBook.Tier(Math.min(4, base.scale() + fit.scaleBonus() + (boosted ? 1 : 0)),
-                Math.min(4, base.units() + fit.unitBonus()));
+        double scale = base.scale() + fit.scaleBonus() + (boosted ? 1 : 0);
+        int units = base.units() + fit.unitBonus();
+        return new ServiceBook.Tier(Math.min(4, scale), Math.min(4, units),
+                Math.max(0, units - 4), boosted ? Math.clamp(scale - 4, 0, .25) : 0);
     }
 
     /** Called only for an observer in the existing perimeter scan. An adjacent machine cannot borrow another face. */

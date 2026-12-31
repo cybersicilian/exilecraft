@@ -32,7 +32,7 @@ final class YardReadout {
         var rating=YardRating.forCore(link.host(),core,base,module,plan.sections(),ticks>0);
         var actual=ServiceLink.effectiveTier(base,fit,ticks>0);
         var measure=rating.measure();
-        double amount=measure.amount(module.at(actual).effect());
+        double amount=measure.amount(module,actual);
         int count=fit.built()?fit.sections():-1;
         boolean full=loaded && amount>=rating.ceiling();
         boolean canGrade=rating.upgrade(count);
@@ -41,7 +41,7 @@ final class YardReadout {
         // Neither is reduced just because a different core could use fewer parts.
         text.append(plan.name());
         if(fit.built() || !full)text.append(status(fit,fit.upgraded() || canGrade,loaded));
-        if(reads && loaded)text.append("  ").append(measure.title()).append(" "+measure.figure(amount));
+        if(reads && loaded)text.append("  ").append(measure.title(amount)).append(" "+measure.figure(amount));
         if(full)text.append("  ").append(Component.translatable("exile_core.service.limit"));
         if(ticks>0)text.append(" ↑ "+((ticks+19)/20)+"s");
 

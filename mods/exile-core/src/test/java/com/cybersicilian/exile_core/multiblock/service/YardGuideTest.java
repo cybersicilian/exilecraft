@@ -89,6 +89,16 @@ final class YardGuideTest {
         assertEquals("+43.75%",YardRating.Measure.DURATION.figure(.4375));
     }
 
+    @Test void secondaryBenefitsAreNeverShownAsExtraHardware() {
+        var signal = new YardRating(LOW,YardRating.Measure.SIGNAL,25,15,List.of(20.,25.),List.of());
+        assertEquals(1,signal.next(0,false));
+        assertFalse(signal.capped(0,false));
+        assertEquals("15 / 5t",signal.measure().figure(signal.at(1,false)));
+        assertEquals("+3 / 10t",YardRating.Measure.BATCH.figure(4));
+        assertEquals("+4 / +20%",YardRating.Measure.CHAMBERS.figure(6));
+        assertEquals("+50% / −10%",YardRating.Measure.DURATION.figure(.625));
+    }
+
     @Test void invalidServiceProjectionsCannotOverrideThePattern() {
         var guide=YardGuide.of(HOST,PLAN,List.of(HIGH));
         var measure=YardRating.Measure.SIGNAL;
