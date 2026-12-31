@@ -76,6 +76,8 @@
     "parcoolxsable.MethodLookupCacheMixin",
     "ironsspellbooks.CurioEquippedCacheMixin",
     "filters.RobotOrdersMixin",
+    "filters.TieredFilterMixin",
+    "filters.FilterTabsMixin",
     "filters.ArsFrameMixin",
     "filters.ArsDetectorMixin",
     "filters.ArsRepositoryMixin",

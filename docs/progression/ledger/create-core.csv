@@ -234,9 +234,9 @@ create,create:brass_funnel,Brass Funnel,block,2,"Engineering 10; Brass, electron
 create,create:brass_belt_funnel,,block,1,Engineering 5; Brass funnel,exile:workbench,engineering,5,keep,none,,
 create,create:brass_tunnel,Brass Tunnel,block,2,"Engineering 10; Brass, electron tube",exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:item_hatch,Item Hatch,block,1,Engineering 5; Iron trapdoor,exile:workbench,engineering,5,keep,none,,
-create,create:filter,Filter,block,1,"Engineering 5; Iron nuggets, wool",exile:workbench,engineering,5,keep,none,,
-create,create:attribute_filter,Attribute Filter,block,1,"Engineering 5; Brass nuggets, wool",exile:workbench,engineering,5,keep,none,,
-create,create:package_filter,Package Filter,block,4,"Engineering 22; Zinc nuggets, wool; for packages",exile:workbench,engineering,22,keep,none,,
+create,create:filter,Filter,block,1,"Engineering 5; Iron nuggets, wool",exile:workbench,engineering,5,keep,none,,Items and Traits. Allow or deny matches and compare components (#3851).
+create,create:attribute_filter,Attribute Filter,block,1,Legacy item,,,,hide,datapack,create:filter,Saved filters still work. New rules use the two Filter tiers (#3851).
+create,create:package_filter,Routing Filter,block,4,Engineering 22; Zinc nuggets and wool,exile:workbench,engineering,22,keep,none,,All Filter modes plus package addresses and matching destination contents (#3851).
 create,create:display_board,Display Board,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:display_link,Display Link,block,2,"Engineering 10; Brass casing, transmitter",exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:content_observer,Smart Observer,block,2,Engineering 10; Observer (wiring may replace observers),exile:workbench,engineering,10,keep,none,,paced: factory-readouts

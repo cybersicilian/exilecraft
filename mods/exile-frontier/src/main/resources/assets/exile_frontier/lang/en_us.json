@@ -3336,7 +3336,7 @@
   "exile_frontier.adv.tolling_ring.gauges.desc": "Place a Stressometer or a Speedometer on a rotating shaft. The first shows how much load the line can handle. The second shows how fast the shaft turns.",
   "betteradvancements.criterion.exile_frontier:tolling_ring/gauges.c0": "Place a stressometer or speedometer",
   "exile_frontier.adv.tolling_ring.filter": "Only What You Want",
-  "exile_frontier.adv.tolling_ring.filter.desc": "A funnel or arm takes everything unless told otherwise. A filter (iron nuggets and wool) set in it lets only what it names through; an attribute filter sorts by kind.",
+  "exile_frontier.adv.tolling_ring.filter.desc": "Make a Filter with iron nuggets and wool. Choose Items for specific stacks or Traits to sort by kind. Fit it to a funnel or arm.",
   "betteradvancements.criterion.exile_frontier:tolling_ring/filter.c0": "A filter",
   "exile_frontier.adv.tolling_ring.chute": "Chute",
   "exile_frontier.adv.tolling_ring.chute.desc": "Tighten screws between two iron sheets with a screwdriver to make four chutes. Place one to drop goods. Blow air up through it with an Encased Fan to lift them.",

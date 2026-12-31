@@ -31,6 +31,8 @@ public final class ScrollRules extends FilterItemStack {
     /** Adapt a filter at Ars' scroll boundary without replacing the item in the player's hand or frame. */
     public static ItemStack asScroll(ItemStack sample) {
         if (!(sample.getItem() instanceof FilterItem) || !ItemRules.configured(sample)) return sample;
+        if (FilterMode.of(sample) == FilterMode.MIMIC)
+            return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("ars_nouveau:mimic_scroll")));
         ItemStack scroll = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("ars_nouveau:allow_scroll")));
         scroll.set(DataComponentRegistry.ITEM_SCROLL_DATA.get(), new ItemScrollData(List.of(sample.copyWithCount(1))));
         return scroll;

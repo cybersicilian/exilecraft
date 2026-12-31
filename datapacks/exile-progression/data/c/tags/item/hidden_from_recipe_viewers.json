@@ -4442,6 +4442,10 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:allow_scroll",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:alteration_apparatus",
       "required": false
     },
@@ -4559,6 +4563,10 @@
     },
     {
       "id": "ars_nouveau:debug",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:deny_scroll",
       "required": false
     },
     {
@@ -4699,6 +4707,10 @@
     },
     {
       "id": "ars_nouveau:lingering_flask_cannon",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:mimic_scroll",
       "required": false
     },
     {
@@ -15503,6 +15515,10 @@
     },
     {
       "id": "create:aqua_valve_handle",
+      "required": false
+    },
+    {
+      "id": "create:attribute_filter",
       "required": false
     },
     {

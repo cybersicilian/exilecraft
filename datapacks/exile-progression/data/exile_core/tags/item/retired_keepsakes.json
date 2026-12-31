@@ -3,6 +3,22 @@
     {
       "id": "creategoggles:goggle_armor_trim_smithing_template",
       "required": false
+    },
+    {
+      "id": "ars_nouveau:allow_scroll",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:deny_scroll",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:mimic_scroll",
+      "required": false
+    },
+    {
+      "id": "create:attribute_filter",
+      "required": false
     }
   ]
 }

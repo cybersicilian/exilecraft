@@ -225,9 +225,9 @@ ars_nouveau,ars_nouveau:repository,Repository,item,-,Not offered: see replaced_b
 ars_nouveau,ars_nouveau:repository_controller,Repository Controller,item,-,Not offered: see replaced_by,,,,cut,datapack,storagedrawers,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:alakarkinos_token,Alakarkinos Token,item,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:alakarkinos_hat,Alakarkinos Hat,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic),"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:allow_scroll,Allow Scroll,item,4,Blank parchment and a chest,,arcana,22,keep,none,,A starbuncle's filter (#1137)
-ars_nouveau,ars_nouveau:deny_scroll,Deny Scroll,item,4,Blank parchment and cobblestone,,arcana,22,keep,none,,A starbuncle's filter (#1137)
-ars_nouveau,ars_nouveau:mimic_scroll,Mimic Scroll,item,4,An allow scroll and a chest,,arcana,22,keep,none,,A starbuncle's filter that copies a container (#1137)
+ars_nouveau,ars_nouveau:allow_scroll,Allow Scroll,item,4,Legacy item,,,,hide,datapack,create:filter,Saved filters still work. New rules use the two Filter tiers (#3851).
+ars_nouveau,ars_nouveau:deny_scroll,Deny Scroll,item,4,Legacy item,,,,hide,datapack,create:filter,Saved filters still work. New rules use the two Filter tiers (#3851).
+ars_nouveau,ars_nouveau:mimic_scroll,Mimic Scroll,item,4,Legacy item,,,,hide,datapack,create:package_filter,Saved filters still work. New rules use the two Filter tiers (#3851).
 ars_nouveau,ars_nouveau:*_sbed,Summon beds,item,-,Not offered: see replaced_by,,,,cut,datapack,handcrafted furniture,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:familiar_*,Familiars,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summons and Exile constructs,"Belongs to a cut worker, familiar or network"
 ars_nouveau,mob:ars_nouveau:familiar_*,Familiar mobs,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summons and Exile constructs,"Belongs to a cut worker, familiar or network"

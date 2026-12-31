@@ -28,7 +28,39 @@ PINS = {
 }
 
 
+def check_tiers():
+    data = ROOT / 'datapacks/exile-progression/data'
+    progression = ROOT / 'mods/exile-core/src/main/resources/data/exile_core/exile/progression'
+    active = {'create:filter': (1, 5), 'create:package_filter': (4, 22)}
+    legacy = {'create:attribute_filter', 'ars_nouveau:allow_scroll', 'ars_nouveau:deny_scroll',
+              'ars_nouveau:mimic_scroll'}
+    rows = {row['id']: row for family in ('ars', 'create-core')
+            for row in json.loads((progression / (family + '.json')).read_text())['entries']}
+    hidden = {row['id'] for row in json.loads((data / 'c/tags/item/hidden_from_recipe_viewers.json')
+                                               .read_text())['values']}
+    rules = json.loads((data / 'exile_core/exile/recipe_rules/portable_filters.json').read_text())
+    assert legacy == set(rules['remove_outputs']) and legacy <= hidden and not hidden.intersection(active)
+    assert all(rows[item]['change'] == 'hide' for item in legacy)
+    # CutGear clears hidden stacks on opening a chest or loading a frame unless explicitly preserved.
+    saved = json.loads((data / 'exile_core/tags/item/retired_keepsakes.json').read_text())
+    assert legacy <= {row['id'] for row in saved['values'] if row.get('required') is False}
+    for item, gate in active.items():
+        row = rows[item]
+        assert row['change'] == 'keep' and row['skill'] == 'engineering'
+        assert (row['act'], row['level']) == gate
+    glyphs = 0
+    for path in data.glob('*/recipe/glyph_filter*.json'):
+        ids = {entry.get('item') for entry in json.loads(path.read_text()).get('inputs', [])}
+        assert ids.isdisjoint(legacy), path
+        glyphs += 'create:filter' in ids
+    assert glyphs >= 12, glyphs
+    workshop = json.loads((data / 'exile_core/recipe/workshops/attribute_filter.json').read_text())
+    assert workshop['results'][0]['id'] == 'create:filter'
+    print(f'Two filter tiers, {len(legacy)} legacy outputs retired, {glyphs} glyph recipes checked')
+
+
 def check(mods):
+    check_tiers()
     mixins = json.loads((MAIN / 'resources/exile_compat.mixins.json').read_text())['mixins']
     gates = (JAVA / 'CompatPatch.java').read_text()
     adapters = {p.stem: p.read_text() for p in (JAVA / 'mixin/filters').glob('*.java')}

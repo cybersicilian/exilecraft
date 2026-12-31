@@ -2,26 +2,35 @@
 
 ## Portable Item Filters (#3851)
 
-Use the same programmed sample anywhere an item is selected for routing. Create owns
-list, component, attribute and address matching. Ars Allow and Deny Scrolls carry
-their own entries. Its Mimic Scroll reads the destination, so it stays with that
-inventory. Keep the Filter Upgrade as the backpack's input and output control.
+Right-click a **Filter** (Act 1, Engineering 5) to choose **Items** or **Traits**.
+Items allows or denies stacks and can compare components. Traits reads a sample's
+properties, including tags. Require any or all of them, or exclude matches.
 
-For example, put oak and birch logs on a List Filter. Fit it to an extracting
-funnel, copy it into a backpack or golem pickup slot, teach it to a Starbuncle,
-place it in an item frame on a destination or set it on an ME bus. A Deny slot
-reverses the match. A scroll can also carry the list as an entry. Ghost slots
-remember a copy, so replace the sample after editing it.
+A **Routing Filter** (Act 4, Engineering 22) adds **Address** for packages and
+**Mimic** for live Ars destinations. Where no Ars destination is supplied, Mimic
+uses the Items list shown in its editor. Both tabs edit the same list. Only the
+selected tab runs. Switching preserves the list, traits and address.
+
+Fit a programmed filter to a funnel, copy it into a backpack upgrade or golem
+pickup slot, teach it to a Starbuncle, frame it at a destination or set it on
+an ME bus. Deny slots invert the result. Replace ghost samples after editing.
+The backpack's Filter Upgrade still controls input and output.
 
 A depot or weighted ejector with an extracting funnel requests one matching
 stack across the robot network. Leave the source unfiltered. The request stays
 on one variant until the destination empties and outstanding deliveries arrive.
 ME export buses draw existing stock. Use a literal item for autocrafting.
-For a Vendor, put a programmed scroll inside a List Filter to sell matches.
+For a Vendor, put a programmed scroll on the Items tab of a Filter to sell matches.
 A scroll in the merchandise slot on its own stays merchandise.
 Precise limits and thresholds apply per matching variant. Recipes, sale prices,
 target cards, spell targets and remembered inventory contents keep their own
-identities. No item IDs, recipes, skill gates or save formats change.
+identities.
+
+Keep Create's filter and package_filter IDs so old lists and addresses open in
+their original editors. Existing Attribute Filters and Ars Allow, Deny and Mimic
+Scrolls retain their native data and behavior. Hide their recipes and use Filter
+for glyphs. The optional exile_filter_mode field selects an editor without
+replacing a held item or changing the sample returned when a machine breaks.
 
 ## Pack Materials and Progression (#3838)
 
@@ -14171,8 +14180,8 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
   slot as the filtered depot. Create 6 (the pinned jar) gives neither the depot nor the ejector a filter: the ejector has
   only its stack-size scroll. So a depot or ejector with a **filtered brass funnel beside it, facing away and
   extracting**, requests one stack of that funnel's item; robots top it up and the funnel carries it on to the line.
-  Every other depot or ejector in a roboport's 25-block area **provides** what sits on it. A funnel holding a list or
-  attribute filter names no one item, so its depot stays off the network. No storage role: robots with leftover cargo
+  Every other depot or ejector in a roboport's 25-block area **provides** what sits on it. A programmed Filter requests one
+  matching variant at a time, keeping that choice until stock and orders clear. No storage role: robots with leftover cargo
   find no storage end and bring it home.
 - Robots stack their deliveries onto a requesting depot up to one stack (Create's own handler would refuse a second
   delivery). Exile Compat `minetorio/DepotEnd*`, two mixins; uncompiled until Ian's build.

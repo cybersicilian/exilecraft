@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "create:attribute_filter"
+      "item": "create:filter"
     },
     {
       "item": "minecraft:lead"

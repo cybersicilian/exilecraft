@@ -887,7 +887,7 @@
       "frame": "task",
       "icon": "create:filter",
       "title": "Only What You Want",
-      "description": "A funnel or arm takes everything unless told otherwise. A filter (iron nuggets and wool) set in it lets only what it names through; an attribute filter sorts by kind.",
+      "description": "Make a Filter with iron nuggets and wool. Choose Items for specific stacks or Traits to sort by kind. Fit it to a funnel or arm.",
       "criteria": [
         {
           "kind": "have",

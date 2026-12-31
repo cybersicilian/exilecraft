@@ -14,6 +14,7 @@ import net.neoforged.fml.loading.LoadingModList;
  */
 public enum CompatPatch {
     // #3851. Each adapter loads only alongside the native filter engine and its own host.
+    FILTER_TIERS(Set.of("TieredFilterMixin", "FilterTabsMixin"), Set.of(), "create"),
     ARS_ITEM_RULES(Set.of("ArsFrameMixin", "ArsDetectorMixin", "ArsRepositoryMixin", "CreateScrollMixin", "ScrollEntriesMixin", "StarbuncleRulesMixin"),
             Set.of(), "create", Mods.ARS_NOUVEAU),
     BACKPACK_ITEM_RULES(Set.of("BackpackRulesMixin", "BackpackSamplesMixin"),
