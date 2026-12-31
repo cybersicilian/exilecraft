@@ -15,7 +15,7 @@
     "mysticalagradditions:nether_star_shard", "mysticalagradditions:dragon_egg_chunk",
     "mysticalagriculture:*_seeds", "mysticalagriculture:*_crop", "mysticalagriculture:*_essence",
     "mysticalagriculture:prosperity_*", "mysticalagriculture:infusion_altar",
-    "mysticalagriculture:infusion_pedestal", "create_diamond_factory:*"
+    "mysticalagriculture:infusion_pedestal"
   ],
   "lots": 12,
   "enchant_chance": 0.45,

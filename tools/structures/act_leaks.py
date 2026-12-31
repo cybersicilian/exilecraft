@@ -59,8 +59,6 @@ LEAKS = [
 
 # (jar prefix, template pool in the jar, location prefix of the elements to drop)
 POOL_DROPS = [
-    ("YungsBetterJungleTemples-", "data/betterjungletemples/worldgen/template_pool/floor_2_room.json",
-     "betterjungletemples:mod_integration/create_"),
 ]
 
 

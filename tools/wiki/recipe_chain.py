@@ -241,7 +241,6 @@ PROCESS_MOVES = {
 MOD_MOVES = {
     "create-aeronautics": "aeronautics",
     "create-let-the-adventure-begin": "create-ltab",
-    "dungeons-and-taverns-ancient-city-overhaul": "mr-dungeons-andtavernsancientcityoverhaul",
     "mes-moog-s-end-structures": "mes",
 }
 

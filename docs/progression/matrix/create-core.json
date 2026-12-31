@@ -20,7 +20,7 @@
             {"from": "createdeco:metal_decor", "via": "material", "what": "an andesite sheet turns a re-cased drive back into Create's own (Create Encased's recipes); dyed placards wash back to the plain one"}
           ]},
         "processing": {"name": "Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0)", "pillar": "make", "act": 1,
-          "role": "Machine processing by rotation: press, crush, mill, mix, wash and assemble ore and stock into the sheets, brass, electron tubes and precision mechanisms the rest of the tech spine is built from.",
+          "role": "Machine processing by rotation: press, crush, mill, mix, wash and assemble ore and stock into the sheets, brass, electron tubes and precision mechanisms the rest of the tech spine is built from. Includes compacting calcite and deepslate, crushing mushrooms, dead coral and crying obsidian, mixing dripstone and washing dyed terracotta.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation"},
             {"from": "exile_core:heater", "via": "power", "what": "Heated from a wire under a basin or in a fan's air, no fuel (#1343)", "optional": true},
@@ -32,7 +32,6 @@
             {"from": "tfmg:industry", "via": "part", "what": "TFMG lead and nickel ores crushed into Create's crushed ores", "items": ["tfmg:lead_ore", "create:crushed_raw_lead"]},
             {"from": "createcobblestone", "via": "material", "what": "generated cobblestone for crushing into gravel and sand (Act 2; hand-quarried cobble before it)", "optional": true},
             {"from": "createbiomass", "via": "host", "what": "Biomass's crushing and pressing recipes for plant waste"},
-            {"from": "create_ultimate_factory", "via": "host", "what": "its eight extra press, mixer, crushing and washing recipes"},
             {"from": "create_dragons_plus", "via": "host", "what": "the freezing, sanding and ending fan types"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
@@ -289,16 +288,6 @@
           ]}
       }
     },
-    "create_ultimate_factory": {
-      "name": "Create: Ultimate Factory",
-      "subsystems": {
-        "recipes": {"name": "Eight extra Create recipes", "pillar": "make", "act": 1,
-          "role": "The eight recipes left after the infinite loops were cut: compacting calcite and deepslate, crushing mushrooms, dead coral and crying obsidian, mixing dripstone, washing terracotta.",
-          "takes": [
-            {"from": "minecraft:terrain", "via": "material", "what": "stone, coral and mushrooms"}
-          ]}
-      }
-    },
     "numismatics": {
       "name": "Create: Numismatics",
       "subsystems": {
@@ -331,7 +320,6 @@
   },
   "excluded": {
     "create_mixed_casing": "All content cut: merged into Create Encased (wave 3, design call 9).",
-    "extendedwrenches": "All content cut: a second wrench; Create's wrench is the one (wave 3).",
     "petrolpark": "Library for Petrol's Parts; its shared items are hidden or internal, and its drying rack is cut for Twilight Forest's.",
     "createschematicchecker": "QoL: compares a placed build with its schematic; no content of its own.",
     "smart_bounds": "Adjusts the client render bounds of Create block entities such as arms and belts.",

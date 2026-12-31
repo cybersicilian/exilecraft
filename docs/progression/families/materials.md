@@ -1,8 +1,7 @@
 # Materials family
 
 Mods: ChemLib 2.1.5 (`chemlib`), Create: The Factory Must Grow 1.3.3a (`tfmg`), Create Metallurgy 1.0.3
-(`createmetallurgy`), Alloyed 3.0.7 (`alloyed`), Mechanical Extruder (`create_mechanical_extruder`), Diamond & Factory
-(`create_diamond_factory`), Broken Bad (`createbb`, two jars: 1.1.3 and 4.1.0), Mad Lab (`createmadlab`), Chromatic
+(`createmetallurgy`), Alloyed 3.0.7 (`alloyed`), Mechanical Extruder (`create_mechanical_extruder`), Broken Bad (`createbb`, two jars: 1.1.3 and 4.1.0), Mad Lab (`createmadlab`), Chromatic
 Return (`createchromaticreturn`), Better Material (`better_material`), Ore Excavation 1.6.8 (`createoreexcavation`),
 Almost Unified 1.4.2 (`almostunified`, config only). This family also owns every shared `#c:` material tag
 (`datapacks/exile-progression/data/c/tags/`) and the Almost Unified config (`pack/config/almostunified/`).
@@ -45,7 +44,7 @@ Ledger: `ledger/materials.csv`, 1,044 rows. The seven freeze-chain entries descr
 | 3 | **Bronze** (Alloyed: 3 Cu + 1 Sn, heated mixer; Tinkers alloying the same ratio). Bronze decor, casing and bell. H, Li, O, Na, P and Cl; sulfuric acid and lye on the Chart. |
 | 4 | **Steel** (Alloyed: Fe + coke, superheated mixer, Blazing; Tinkers foundry the same). Steel decor and casing, rebar concrete, cinder blocks. Chromatic compound (mixer). |
 | 5 | Cobalt (Tinkers ore, ChemLib ingot), arsenic. |
-| 7 | Nickel (Oritech ore, ChemLib ingot), silicon (AE2). Nickel decor. Refined radiance (Create's item, certus gate). Mechanical Extruder (bulk stone, upgraded with brass and nickel). Diamond & Factory (ice and nickel grow a second diamond from a sample). |
+| 7 | Nickel (Oritech ore, ChemLib ingot), silicon (AE2). Nickel decor. Refined radiance (Create's item, certus gate). Mechanical Extruder (bulk stone, upgraded with brass and nickel). |
 | 8 | Platinum and uranium (Oritech ores). Shadow steel (Create's item, chorus gate). **Ore Excavation**: infinite base metal veins (iron, copper, zinc, lead, plus what Oritech and New Age add). The drilling machine and extractor need a platinum block; the drill needs steel. |
 | 9 | Aluminium (ChemLib; aluminium decor), titanium, tungsten, iridium, helium. |
 
@@ -133,7 +132,6 @@ files under `c/`.
     - Chromatic compound: obsidian dust, polished rose quartz, glowstone.
     - Refined radiance: plus certus quartz.
     - Shadow steel: plus popped chorus.
-  - Diamond & Factory: the freeze base takes `c:ingots/nickel`.
   - Mechanical Extruder: fit the original machine into the brass upgrade. Both End Stone recipes require an End biome. The advanced recipe also needs an End Stone catalyst and consumes lava.
   - Ore Excavation:
     - A lead vein and its drilling recipe (`tfmg:raw_lead`).
@@ -549,12 +547,8 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
   on AU's ignore list, so AU doesn't fold it a second time.
 - **Name-only look-alikes:** `tfmg:sulfur` is the mined deposit block, while ChemLib's sulfur is the hidden element.
   `minecraft:lead` (the leash) and `chemlib:water` are name clashes only.
-- **Diamond & Factory.** Drain ice for 100 mB apiece. The drain and bucket can handle the fluid in Act 1,
-  before it has a use. Five nickel ingots make four blanks in Act 7. Fill each with 250 mB at a spout.
-  Split freeze ingots between crushing wheels and the Exile blast furnace. Polish the quartz with sandpaper.
-  Superheat two polished quartz, two powder and one diamond. The mixer returns two freeze ingots and
-  two diamonds. Keep one diamond in circulation and send the other to the workshop. The Act 9 farm
-  instead takes four diamonds and four pure grist at the altar, then nine diamond grist per diamond.
+- **Diamonds.** Mine diamond ore first. In Act 9, infuse a seed blank with four diamonds and four pure grist.
+  Grow the seeds and combine nine diamond grist for one diamond.
 - **Fireproof brick:** follows vanilla's clay-ball-to-brick-to-bricks pattern.
 - **Slag:** IE's blast furnace's byproduct (hook 4), and its reuse in concrete is a verb (TFMG's concrete mixture
   takes `#c:slag`).

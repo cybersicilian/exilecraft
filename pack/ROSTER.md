@@ -57,9 +57,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Legendary Monsters | `legendary-monsters` | 2.2.4 | ARR | Sixteen side bosses in thirteen structures (Ian, 2026-11-29), placed on Acts 2 to 8 in their rings and found with locator eyes that need the previous act's metal; drops are the act's materials, coins and discs. All gear, the summoners, warpers and Enderitium are cut; projectile immunity off so archers can fight them. Bosses family (`docs/progression/families/bosses.md`); leftovers #642, #643 |
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |
-| YUNG's Better Mineshafts | `yungs-better-mineshafts` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
-| YUNG's Better Ocean Monuments | `yungs-better-ocean-monuments` | 1.21.1-NeoForge-4.1.2 | LGPL-3.0-only |  |
-| YUNG's Better Jungle Temples | `yungs-better-jungle-temples` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
 | YUNG's Better Nether Fortresses | `yungs-better-nether-fortresses` | 1.21.1-NeoForge-3.1.5 | LGPL-3.0-only |  |
 | YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only | Kept as the base of our Act 8 Ender Dragon rework (Ian, 2026-12-05, #2295) |
 | Abridged | `abridged` | 2.0.2-neoforge-21.1 | MIT | Eleven bridges over creeks, rivers and canyons; replaced YUNG's Bridges (Ian, 2026-11-29). Needs Lithostitched. The pillager and badlands mining bridges keep chests, rewritten to Acts 1 and 3; its page warns of odd placement on Tectonic terrain (checked in the #632 boot) |
@@ -69,7 +66,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
 | Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only | Castles, bunker, Juno's house and the Nether roof house off; the rest wait for the Exile Lens tour (docs/worldgen.md, #40) |
 | Dungeons and Taverns | `dungeons-and-taverns` | v4.4.4 | LicenseRef-All-Rights-Reserved | Taverns, illager hideouts and small dungeons (Ian, 2026-11-29). ARR, kept as a download reference. **Owes its Exile Lens tour** and a check against YUNG's set and the Commons village pools before a real world is made (#569) |
-| DnT Ancient City Overhaul | `dungeons-and-taverns-ancient-city-overhaul` | v2 | ARR | On trial: the ancient city rebuilt bigger (houses, alarm towers, archaeology rubble) beside Deeper and Darker; its loot rebuilt to Act 6. The Otherside portal frame's shape is a playtest check (#870, #672) |
 | The Lost Castle | `the-lost-castle` | 2.1.0 | LGPL-3.0-only | Server only. A ruined castle (formerly End Remastered's) as the End's herald at Act 7 (Ian, 2026-11-29). Owes its ring placement, Lens tour and loot pass (#591) |
 | Ribbits | `ribbits` | 4.1.6 | LGPL-3.0-only | Swamp villages of frog folk who trade and play music (Ian, 2026-11-29). Traders to coins or Commons townsfolk, Lens tour, Systema name (#591). Needs Geckolib and YUNG's API |
 | Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). One ward torch kept, very late tier (Act 9, Ian): it stops natural monster spawns in a large area; the emerald and amethyst torches are cut (#588). Needs Puzzles Lib |
@@ -167,10 +163,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: TFMG Community Edition | `tfmg-community-edition` | 1.3.3a | LicenseRef-MIT-NON-AI | Replaces TFMG 1.2.0 (same mod id): Power Grid needs TFMG 1.3.x, Bits 'n' Bobs refuses TFMG <= 1.2.2 (BOOT-TEST.md) |
 | Alloyed | `create-alloyed` | 3.0.7+1.21.1-neoforge | MIT |  |
 | Create Mechanical Extruder | `create-mechanical-extruder` | 1.21.1-2.2.2-6.0.10 | LGPL-3.0-only |  |
-| Create: Diamond & Factory | `create-diamond-factory` | 1.0.2 | LicenseRef-Academic-Free-License-v3.0 |  |
 | Create: Biomass | `create-biomass` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Dreams & Desires | `create-dreams-and-desires` | 2.3a-BETA | LicenseRef-MIT-Code-AND-ARR-Art |  |
-| Create: Ultimate Factory | `create-ultimate-factory` | 2.2.4 | LicenseRef-All-Rights-Reserved |  |
 | Create Cobblestone | `create-cobblestone` | 1.5.1+neoforge-1.21.1-160 | CC0-1.0 | Kept as is (Ian, 2026-11-28): the cobblestone generator is fine |
 | Create: Enchantment Industry | `create-enchantment-industry` | 2.4.2 | LGPL-3.0-or-later |  |
 | Create: Molten Metals - Neoforged | `create-molten-metals-neoforged` | 1.0.1 | GPL-3.0 | Ian, 2026-12-01: "compatible with all metals; tinkers". Create's melt and pour for 30 metals on Tinkers' fluids at 90 mB an ingot: a mixer melts ingots, nuggets and blocks (heated, superheated from Act 4); a spout fills the iron ingot mold; fan splashing quenches it. One filled mold for every metal (`exile_tinkers:filled_ingot_mold`). The port's 14 fluids, all its recipes, 28 per-metal molds, ceramic molds and slag are cut; no raw-ore melting, no fluid alloying. Calls: design-calls-mod-wave-1201-d.md; #1493, #1494 |
@@ -188,7 +182,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Pattern Schematics | `create-pattern-schematics` | 2.0.10 | MIT |  |
 | Create: SchematicChecker | `createschematicchecker` | 1.21.1-3.30.63-6.0-neoforge | GPL-3.0-only |  |
 | Create Smart Bounds | `create-smart-bounds` | 1.0.0 | MIT |  |
-| Create: Extended Wrenches | `extended-wrenches` | 2.0.2 | MIT |  |
 | Create: Misc and Things | `create-misc-and-things` | 4.1.1 | CC-BY-ND-4.0 |  |
 
 ## Create addons: vehicles, flight and trains
@@ -212,7 +205,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
 | Create: Bells & Whistles | `bellsandwhistles` | v0.4.7-1.21.1 | GPL-3.0-or-later |  |
 | Create: Blocks & Bogies | `blocks-bogies` | 1.0.8-1.21.1 | LGPL-3.0-only |  |
-| Create: Track Map (UNOFFICIAL FORK) | `create-track-map-unofficial-fork` | 2.1+1.21.1-neoforge | MIT |  |
 | Create Railways Navigator | `create-railways-navigator` | 0.10.1-beta+1.21.1-neoforge (beta) | LGPL-3.0-or-later |  |
 | Create: Pantographs & Wires | `create-pantographs-and-wires` | 1.21.1-beta-0.2.3-C6 (beta) | GPL-3.0-or-later |  |
 
@@ -329,7 +321,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Alex's Caves Continued Delight | `alexs-caves-continued-delight` | 1.0.0+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight cuts and dishes from cave foods (#575) |
 | Brewin' And Chewin' | `brewin-and-chewin` | 4.5.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | The keg: fermenting drinks, cheese and preserves (needs Farmer's Delight; jar-in-jar Greenhouse Config). Ledger family `brewing`; drinks are fluids through Exile Core's beverage table |
 | Cultural Delights | `cultural-delights` | 0.19.8-1.21.1 | LicenseRef-All-Rights-Reserved | Farmer's Delight dishes and crops from around the world (Ian, 2026-11-29). Crops another mod already grows are merged into one; foods in Exile Core's food table, Cooking and Farming XP, Serene Seasons tags. Incompatible with Cook's Collection (not in the pack). Ledger family `food` |
-| Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT | Core suppresses the vanilla health layer before this renderer runs. Check the player list and food overlays in a client-only omission trial (#3751). |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
 | Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |
 | Mystical Agradditions | `mystical-agradditions` | 8.0.15 | MIT | Ian, 2026-11-29: Insanium, a sixth grist at Act 9 (four pure grist around a Prometheum ingot), grows the boss seeds (Nether Star, Dragon Egg, Gaia Spirit). Paxels kept (Ian), made from their grist's blocks. Coals, apples, ores, ingots, molten fluids cut; Draconium, Neutronium and Nitro crops hidden (mods absent) |
@@ -527,7 +518,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | GlitchCore | `glitchcore` | 2.1.0.2 (beta) | LicenseRef-All-Rights-Reserved | serene-seasons |
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
-| Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, observable |
+| Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | observable |
 | iChunUtil | `ichunutil` | 1.0.3 | LGPL-3.0-only | ding |
 | Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
@@ -658,7 +649,6 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 | ME Requester | `merequester` | 1.21.1-1.5.1 | LGPL-3.0 | Ian asked for it again, reversing the 28 Nov "out": one block keeps chosen items and fluids in stock (fewer clicks than a level emitter and crafting card per item). Act of AE2; late-tech ledger rows pending |
 | Terra Curio | `terra-curio` | 1.1.1 | LGPL-3.0 | 150+ Terraria accessories into the accessory pool (docs/accessories.md), ledger `accessories.csv`. Standalone again since Confluence was dropped (Ian, 2026-12-09); Modrinth's newest for 1.21.1 is 1.1.1, which the ledger and the crafting-stump combos were written against. Pending: cut its duplicates of Artifacts, loot by act, recipes onto pack materials |
 | Trail&Tales Delight | `trailtales-delight` | 2.40 | MIT | Farmer's Delight dishes from 1.20 content (cherry, pitcher, sniffer egg). Food family fit pending (fit_kitchen_mods pattern) |
-| GravelMiner | `gravelminer` | 21.1.3 | ARR | Can clear up to 257 consecutive gravel blocks above a mined block. Requires Balm. Compare a supported tunnel and a loose roof without it (#3751). |
 | Fish of Thieves | `fish-of-thieves` | 21.1.3.1 | MIT | Sea of Thieves fish as mobs. Pending: its catches into Tide's tables (Tide is the one fishing engine, #322), its 24 placed features, 3 structures and fishing loot against the rings and acts |
 | Twilight's Flavor & Delight | `twilight-delight` | 3.2.10 | LGPL-2.1 | Twilight Forest food for Farmer's Delight, at Twilight's act. Food family fit pending |
 | Display Delight | `display-delight` | 1.7.0 | LGPL-3.0 | Places Farmer's Delight foods in 3D (397 food blocks) and food plates. Ian: "should extend to everything": every food in the pack sets down, through Exile Core's set-down group (`storage/SetDown.java`) for foods Display Delight has no model for. Its wandering-trader emerald trades go (rule 8) |

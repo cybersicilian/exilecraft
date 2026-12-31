@@ -3139,7 +3139,7 @@ RESERVED = {"settings", "sidebar", "customize", "upgrade", "downloads"}
 # must survive a corrected display name (including namespace suffixes).
 MOD_BOOKMARKS = {
     "aeronautics", "avaritia_integration", "create_ltab", "deep_aether", "mes", "mvs",
-    "mr_dungeons_andtavernsancientcityoverhaul", "simulated", "starbunclemania",
+    "simulated", "starbunclemania",
 }
 MOD_SUFFIXES = {"alexscaves", "createdeco", "mcwdoors", "mcwtrpdoors", "mysticalagradditions", "railways", "simulated"}
 

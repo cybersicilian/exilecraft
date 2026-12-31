@@ -15,19 +15,6 @@
           ]}
       }
     },
-    "mr_dungeons_andtavernsancientcityoverhaul": {
-      "name": "DnT Ancient City Overhaul",
-      "subsystems": {
-        "ancient_city": {"name": "The ancient city, overhauled", "pillar": "explore", "act": 6,
-          "role": "Vanilla's ancient city rebuilt bigger, with houses, alarm towers and archaeology rubble: Act 6's place to explore around the Warden and the Otherside's portal.",
-          "leaf": "a place to find: its loot is the act's own",
-          "takes": [
-            {"from": "minecraft:structures", "via": "host", "what": "it replaces the vanilla ancient city's pieces"},
-            {"from": "deeperdarker:otherside", "via": "place", "what": "the portal frame in its centre opens the Otherside"},
-            {"from": "lootr:per_player_loot", "via": "host", "what": "every chest is per player"}
-          ]}
-      }
-    },
     "witherreincarnated": {
       "name": "Wither: Reincarnated",
       "subsystems": {
@@ -137,9 +124,9 @@
           "leaf": "A rule on loot chests, not a resource.",
           "takes": [
             {"from": "betterdungeons", "via": "host", "what": "dungeon chests"},
-            {"from": "bettermineshafts", "via": "host", "what": "minecart chests"},
-            {"from": "betterjungletemples", "via": "host", "what": "temple chests"},
-            {"from": "betteroceanmonuments", "via": "host", "what": "monument chests"},
+            {"from": "exile_wilderness:old_workings", "via": "host", "what": "Old Workings finds"},
+            {"from": "exile_wilderness:overgrown_reliquary", "via": "host", "what": "Overgrown Reliquary finds"},
+            {"from": "exile_wilderness:drowned_resonator", "via": "host", "what": "Drowned Resonator finds"},
             {"from": "betterfortresses", "via": "host", "what": "fortress chests"},
             {"from": "yungsextras", "via": "host", "what": "desert well loot"},
             {"from": "create_ltab:ruins", "via": "host", "what": "ruin chests"},
@@ -156,26 +143,6 @@
           "role": "Skeleton, zombie and spider dungeons under every ring, loot capped at Act 1: the first spawner fights and gem beads underground.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "under every ring"}
-          ]}
-      }
-    },
-    "bettermineshafts": {
-      "name": "YUNG's Better Mineshafts",
-      "subsystems": {
-        "mineshafts": {"name": "Mineshafts", "pillar": "explore", "act": 1,
-          "role": "Abandoned mineshafts under every ring with vanilla's mineshaft loot; their ore deposits are off so ore comes from the one ore table.",
-          "takes": [
-            {"from": "terralith:biomes", "via": "place", "what": "under every ring"}
-          ]}
-      }
-    },
-    "betterjungletemples": {
-      "name": "YUNG's Better Jungle Temples",
-      "subsystems": {
-        "jungle_temples": {"name": "Jungle temples", "pillar": "explore", "act": 3,
-          "role": "Trapped jungle temples in the Frontier ring with Act 3 loot.",
-          "takes": [
-            {"from": "terralith:biomes", "via": "place", "what": "Frontier ring jungles"}
           ]}
       }
     },
@@ -209,16 +176,6 @@
           "role": "Act 4 Nether fortresses: blazes, wither skeletons and nether wart, and the place the Wither's altar stands at Act 7.",
           "takes": [
             {"from": "incendium:nether", "via": "place", "what": "Nether biomes"}
-          ]}
-      }
-    },
-    "betteroceanmonuments": {
-      "name": "YUNG's Better Ocean Monuments",
-      "subsystems": {
-        "monuments": {"name": "Ocean monuments", "pillar": "explore", "act": 3,
-          "role": "Deep-ocean monuments where the Elder Guardian is an Act 3 boss (vanilla.csv); their chests keep prismarine and sponges.",
-          "takes": [
-            {"from": "tectonic:terrain", "via": "place", "what": "deep oceans"}
           ]}
       }
     },

@@ -80,18 +80,6 @@
           ]}
       }
     },
-    "create_diamond_factory": {
-      "name": "Diamond & Factory",
-      "subsystems": {
-        "diamonds": {"name": "Synthetic diamond", "pillar": "make", "act": 7,
-          "role": "Fill nickel blanks with ice fluid. Blast and polish some, crush others. Superheat with a diamond. Reuse one diamond and both freeze ingots.",
-          "takes": [
-            {"from": "chemlib:elements", "via": "material", "what": "nickel for the freeze ingot base"},
-            {"from": "create:processing", "via": "gate", "what": "drain, spout, crushing wheels, sandpaper and a superheated mixer"},
-            {"from": "exile_core:finite", "via": "gate", "what": "an Act 6 diamond and Act 7 nickel start the line"}
-          ]}
-      }
-    },
     "create_mechanical_extruder": {
       "name": "Create Mechanical Extruder",
       "subsystems": {

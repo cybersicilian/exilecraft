@@ -1,8 +1,8 @@
 {
  "summary": {
-  "tables": 1139,
+  "tables": 1130,
   "by_place": {
-   "overworld": 875,
+   "overworld": 866,
    "the Aether": 59,
    "the End": 44,
    "the Nether": 86,
@@ -11,7 +11,7 @@
    "the Twilight Forest": 44
   },
   "hand_made_bases": 93,
-  "graded_by_ring": 807
+  "graded_by_ring": 799
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -2490,79 +2490,6 @@
    ],
    "changes": [
     "late minecraft:diamond"
-   ]
-  },
-  "betterjungletemples:archaeology/emerald": {
-   "from": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "archaeology",
-   "tier": 3,
-   "acts": [
-    0
-   ],
-   "changes": [
-    "emerald->coin"
-   ]
-  },
-  "betterjungletemples:chests/campsite": {
-   "from": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 3,
-   "acts": [
-    0,
-    2,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "filler minecraft:rotten_flesh",
-    "gear minecraft:diamond_horse_armor",
-    "gear minecraft:golden_horse_armor",
-    "gear minecraft:iron_horse_armor",
-    "late minecraft:bamboo",
-    "late minecraft:iron_ingot"
-   ]
-  },
-  "betterjungletemples:chests/treasure": {
-   "from": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 3,
-   "acts": [
-    0,
-    2,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "late minecraft:diamond",
-    "late minecraft:gold_ingot"
-   ]
-  },
-  "betteroceanmonuments:chests/upper_side_chamber": {
-   "from": "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 3,
-   "acts": [
-    0,
-    2,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "late minecraft:nautilus_shell",
-    "late minecraft:prismarine_crystals",
-    "late minecraft:prismarine_shard"
    ]
   },
   "betterwitchhuts:chests/hut_0": {
@@ -8346,44 +8273,6 @@
     "gear minecraft:ward_armor_trim_smithing_template"
    ]
   },
-  "minecraft:archaelogy/ancient_city": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "archaeology",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "enchant stripped minecraft:book",
-    "gear minecraft:iron_hoe",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:arms_up_pottery_sherd",
-    "late minecraft:burn_pottery_sherd",
-    "late minecraft:compass",
-    "late minecraft:diamond",
-    "late minecraft:disc_fragment_5",
-    "late minecraft:echo_shard",
-    "late minecraft:enchanted_golden_apple",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:golden_apple",
-    "late minecraft:heartbreak_pottery_sherd",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:lapis_lazuli",
-    "late minecraft:mourner_pottery_sherd",
-    "late minecraft:redstone",
-    "late minecraft:skull_pottery_sherd"
-   ]
-  },
   "minecraft:archaelogy/jungle_ruins": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
    "base": "mod",
@@ -8680,60 +8569,6 @@
     "late minecraft:soul_torch",
     "late tconstruct:leggings_plating_cast",
     "late tconstruct:tool_binding_cast"
-   ]
-  },
-  "minecraft:chests/ancient_city_center": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "brewed potion cut",
-    "cut minecraft:experience_bottle",
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_axe",
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_hoe",
-    "gear minecraft:diamond_leggings",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_shovel",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:iron_axe",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_hoe",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_pickaxe",
-    "gear minecraft:iron_shovel",
-    "gear minecraft:iron_sword",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:diamond",
-    "late minecraft:disc_fragment_5",
-    "late minecraft:dragon_breath",
-    "late minecraft:echo_shard",
-    "late minecraft:enchanted_golden_apple",
-    "late minecraft:glow_berries",
-    "late minecraft:iron_ingot",
-    "late minecraft:music_disc_13",
-    "late minecraft:music_disc_otherside",
-    "late minecraft:redstone",
-    "late minecraft:sculk",
-    "late minecraft:sculk_catalyst",
-    "late minecraft:sculk_sensor",
-    "late minecraft:sculk_shrieker",
-    "late minecraft:sculk_vein"
    ]
   },
   "minecraft:chests/ancient_city_ice_box": {
@@ -11986,85 +11821,6 @@
     "late minecraft:skull_pottery_sherd"
    ]
   },
-  "nova_structures:chests/ancient_city": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "brewed potion cut",
-    "cut minecraft:experience_bottle",
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_axe",
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_hoe",
-    "gear minecraft:diamond_horse_armor",
-    "gear minecraft:diamond_leggings",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_shovel",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:iron_axe",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_hoe",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_pickaxe",
-    "gear minecraft:iron_shovel",
-    "gear minecraft:iron_sword",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:compass",
-    "late minecraft:diamond",
-    "late minecraft:disc_fragment_5",
-    "late minecraft:dragon_breath",
-    "late minecraft:echo_shard",
-    "late minecraft:enchanted_golden_apple",
-    "late minecraft:glow_berries",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:music_disc_13",
-    "late minecraft:music_disc_cat",
-    "late minecraft:music_disc_otherside",
-    "late minecraft:sculk",
-    "late minecraft:sculk_catalyst",
-    "late minecraft:sculk_sensor",
-    "late minecraft:soul_torch"
-   ]
-  },
-  "nova_structures:chests/ancient_city_ice_box": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "filler minecraft:snowball",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:golden_carrot",
-    "late minecraft:packed_ice"
-   ]
-  },
   "nova_structures:chests/badland_miner_outpost": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
    "base": "mod",
@@ -15093,35 +14849,6 @@
     "late minecraft:lapis_lazuli",
     "late minecraft:packed_ice",
     "late minecraft:wind_charge"
-   ]
-  },
-  "nova_structures:pots/pot_ancient_city": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "pot",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6
-   ],
-   "changes": [
-    "brewed potion cut",
-    "cut minecraft:experience_bottle",
-    "emerald->coin",
-    "enchant stripped minecraft:book",
-    "filler minecraft:snowball",
-    "late minecraft:diamond",
-    "late minecraft:echo_shard",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:lapis_lazuli",
-    "late minecraft:redstone",
-    "late minecraft:sculk"
    ]
   },
   "nova_structures:pots/pot_badland_miner_outpost": {

@@ -443,7 +443,6 @@
     "createtranscontinental": "Cut 2026-12-01 (Ian: get rid of the infinite railway): roads (Via Romana) are the world's travel network; players lay railways with Create.",
     "railwaysuntold": "Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees.",
     "createornithopterglider": "Cut (Ian, 2026-11-29: \"Paraglider early, cut glider\"): Paragliders is the one glider.",
-    "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items.",
     "aero_cam_sync": "Aeronautics Camera Sync: the client camera turns with the deck you stand on; no content. Required by Aeronautics Player Tilt, and one job with it (riding a tilting deck)."
   }
 }

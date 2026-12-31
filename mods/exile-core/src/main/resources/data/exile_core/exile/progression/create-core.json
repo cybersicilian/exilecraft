@@ -14371,51 +14371,6 @@
       "change": "keep"
     },
     {
-      "id": "extendedwrenches:extended_wrench",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:extended_wrench/gear",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:extended_wrench/item",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:incomplete_wrench_head_augment",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:nope_fake_wrench_name_i_hate_you_registrate",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "extendedwrenches:wrench_axis_augment",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:wrench_cog_augment",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:wrench_handle_augment",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "extendedwrenches:wrench_head_augment",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "gnkinetics:andesite_cogwheel",
       "act": 1,
       "change": "merge"

@@ -1,16 +1,13 @@
-"""Compare external packwiz inputs on both sides, one omission at a time (#3751).
+"""Validate the fresh-world content cut on both sides (#3751).
 
-Offline only. Supply additional --cache MODS directories for missing pins. Optionally
---stage NAME --out NEW_DIRECTORY to copy the exact external inputs of one trial.
-Use matching internal builds, configs, packs and a disposable world for game tests.
-No writes to installed instances or saves. A clean report cannot certify saved data.
+Supply additional --cache MODS directories for missing pins. Supply --inspect JAR
+for additional local provider metadata. This check never writes a pack or world.
 """
 from pathlib import Path
 import argparse
 import hashlib
 import io
 import json
-import shutil
 import sys
 import tomllib
 from zipfile import ZipFile
@@ -85,6 +82,11 @@ def compare(pins, side, omitted, extra=()):
     # Still check both for duplicate providers and broken hard dependencies.
     active.pop(omitted, None)
     require({"create", "create-railways-navigator", "dungeons-and-taverns"} <= active.keys(), "lost a base mod")
+    optional = check_provider(active, side, target, extra)
+    return [v[0] for v in active.values()], optional
+
+
+def check_provider(active, side, target, extra):
     optional = set()
     for entries in [v[2] for v in active.values()] + [extra]:
         for source, ids, groups in entries:
@@ -96,7 +98,7 @@ def compare(pins, side, omitted, extra=()):
                     required = dep.get("type", "required").lower() == "required" and dep.get("mandatory", True)
                     require(not required, f"{source} requires {target} on {side}")
                     optional.add(source)
-    return [v[0] for v in active.values()], sorted(optional)
+    return sorted(optional)
 
 
 def present(path, mods):
@@ -106,12 +108,10 @@ def present(path, mods):
 
 def check_sites():
     world = ROOT / "datapacks/exile-world/data"
-    pool = ROOT / "datapacks/exile-progression/data/betterjungletemples/worldgen/template_pool/floor_2_room.json"
     wilderness = ROOT / "mods/exile-wilderness/src/main/resources/data/exile_wilderness"
     all_ids = {"minecraft", "neoforge", "exile_wilderness", "yungsapi"} | {v[0] for v in TRIALS.values()}
     for absent in [set(), *[{v[0]} for v in TRIALS.values()], {v[0] for v in TRIALS.values()}]:
         mods = all_ids - absent
-        require(present(pool, mods) == ("betterjungletemples" in mods), str(pool))
         for provider, vanilla, replacement, upstream in TRIALS.values():
             if not vanilla:
                 continue
@@ -122,73 +122,56 @@ def check_sites():
             require(present(successor, mods), f"{successor} unavailable without {absent}")
             if upstream:
                 path = world / provider / f"worldgen/structure_set/{upstream}.json"
-                require(present(path, mods) == (provider in mods), str(path))
-                require(json.loads(path.read_text())["placement"]["frequency"] == 0, str(path))
+                require(not path.exists(), f"retired structure set still present: {path}")
 
 
-def check_factory(jar):
-    """Eight routes survive with Create alone. Verify their mechanics against the pinned reference."""
-    import fnmatch
+def check_factory():
+    """Only the eight retained processes remain, backed by Create and the pack's coral tag."""
     root = ROOT / "datapacks/exile-progression/data"
-    name = "create_ultimate_factory"
-    rules = root / f"exile_core/exile/recipe_rules/progression/{name}.json"
-    removed = json.loads(rules.read_text())["remove"]
-    owned = {f.stem: json.loads(f.read_text()) for f in (root / name / "recipe").glob("*.json")}
-    with ZipFile(jar) as z:
-        prefix = f"data/{name}/recipe/"
-        kept = {p[len(prefix):-5]: json.loads(z.read(p)) for p in z.namelist()
-                if p.startswith(prefix) and p.endswith(".json") and not
-                any(fnmatch.fnmatchcase(name + ":" + p[len(prefix):-5], rule) for rule in removed)}
-        require(len(kept) == 8 and owned.keys() == kept.keys(), "unexpected factory recipe set")
-        for rid, row in owned.items():
-            conditions = row.pop("neoforge:conditions")
-            require(conditions == [{"type": "neoforge:mod_loaded", "modid": "create"}], rid)
-            require(row == kept[rid], f"factory ingredients or yields changed for {rid}")
-        tag = f"{name}/tags/item/dead_corals.json"
-        values = json.loads((root / tag).read_text())["values"]
-        require(set(values) == set(json.loads(z.read("data/" + tag))["values"]), "dead coral inputs changed")
+    recipes = root / "exile/recipe/factory"
+    expected = {"compacting_calcite", "compacting_deepslate", "crushing_brownmushroom",
+                "crushing_redmushroom", "crushing_cryingobsidian", "crushing_deadcorals",
+                "mixing_dripstone", "splashing_terracotta"}
+    rows = {f.stem: json.loads(f.read_text()) for f in recipes.glob("*.json")}
+    require(rows.keys() == expected, "unexpected Create process set")
+    for name, row in rows.items():
+        require(row["type"] == "create:" + name.split("_")[0], name)
+        require(row["neoforge:conditions"] == [{"type": "neoforge:mod_loaded", "modid": "create"}], name)
+    require(rows["crushing_deadcorals"]["ingredients"] == [{"tag": "exile:dead_corals"}], "coral tag")
+    values = json.loads((root / "exile/tags/item/dead_corals.json").read_text())["values"]
+    require(values and all(k.startswith("minecraft:dead_") for k in values), "empty or invalid coral tag")
+    for name in ("create_diamond_factory", "create_ultimate_factory", "extendedwrenches"):
+        require(not (root / name / "recipe").exists(), f"retired recipes for {name}")
+
+
+def check_cut(pins, side, extra=()):
+    require(side in SIDES, side)
+    require(not set(TRIALS).intersection(pins), "a retired pin is still present")
+    active = {k: v for k, v in pins.items() if v[1] in ("both", side)}
+    require({"create", "create-railways-navigator", "dungeons-and-taverns"} <= active.keys(), "lost a base mod")
+    for target, *_ in TRIALS.values():
+        check_provider(active, side, target, extra)
+    return len(active)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cache", type=Path, action="append", default=[])
     ap.add_argument("--inspect", type=Path, action="append", default=[], help="additional jar metadata only")
-    ap.add_argument("--stage", choices=TRIALS)
-    ap.add_argument("--out", type=Path)
     args = ap.parse_args()
-    if bool(args.stage) != bool(args.out):
-        ap.error("use --stage and --out together")
     pins = inputs(args.cache + [ROOT / "pack-run" / side / "mods" for side in SIDES])
-    print(f"{len(pins)} verified pins")
+    extra = []
+    for jar in args.inspect:
+        with ZipFile(jar) as z:
+            extra.extend(metadata(z, jar.name))
+    for side in SIDES:
+        print(f"{side} verified {check_cut(pins, side, extra)} pins")
     with ZipFile(pins["create"][0]) as create:
         tag = json.loads(create.read("data/c/tags/item/tools/wrench.json"))
         require("create:wrench" in tag["values"], "lost the ordinary wrench tag")
         require("assets/create/models/item/wrench.json" in create.namelist(), "lost the ordinary wrench model")
     check_sites()
-    check_factory(pins["create-ultimate-factory"][0])
-    extra = []
-    for jar in args.inspect:
-        with ZipFile(jar) as z:
-            extra.extend(metadata(z, jar.name))
-    results = {}
-    for name in TRIALS:
-        results[name] = {}
-        for side in SIDES:
-            paths, optional = compare(pins, side, name, extra)
-            results[name][side] = paths
-            action = "omit" if pins[name][1] in ("both", side) else "unchanged"
-            print(f"{name} {side} ({action}): {len(paths)} kept, optional or incompatible declarations {optional}")
-    if args.stage:
-        args.out.mkdir(exist_ok=False)
-        for side, paths in results[args.stage].items():
-            dest = args.out / side / "mods"
-            dest.mkdir(parents=True)
-            for path in paths:
-                shutil.copyfile(path, dest / path.name)
-        (args.out / "trial.json").write_text(json.dumps(
-            {"omitted": args.stage, "external_pins_only": True,
-             "changed_sides": [s for s in SIDES if pins[args.stage][1] in ("both", s)],
-             "sides": {s: [p.name for p in paths] for s, paths in results[args.stage].items()}}, indent=2) + "\n")
+    check_factory()
 
 
 if __name__ == "__main__":

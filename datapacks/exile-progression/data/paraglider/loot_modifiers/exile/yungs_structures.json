@@ -41,10 +41,6 @@
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "betterjungletemples:chests/treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
           "loot_table_id": "betterstrongholds:chests/treasure"
         },
         {
@@ -66,10 +62,6 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "betterfortresses:chests/obsidian"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "betteroceanmonuments:chests/upper_side_chamber"
         }
       ]
     },

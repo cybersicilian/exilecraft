@@ -8,7 +8,13 @@
   "type": "create:splashing",
   "ingredients": [
     {
-      "tag": "minecraft:terracotta"
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "minecraft:terracotta"
+      },
+      "subtracted": {
+        "item": "minecraft:terracotta"
+      }
     }
   ],
   "results": [

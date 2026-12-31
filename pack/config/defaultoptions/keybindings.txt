@@ -177,7 +177,6 @@ key_key.goety.witch.brewBag:key.keyboard.left.bracket:SHIFT
 key_key.goety.witch.brewCircle:key.keyboard.right.bracket:SHIFT
 key_key.goety.witch.extractPotions:key.keyboard.e:SHIFT
 key_key.goety.witch.robe:key.keyboard.v:SHIFT
-key_key.gravelminer.toggle:key.keyboard.unknown:NONE
 key_key.guideme.guide:key.keyboard.unknown:NONE
 key_key.hide_icons:key.keyboard.unknown:NONE
 key_key.hotbar.1:key.keyboard.1:NONE

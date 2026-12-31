@@ -171,11 +171,10 @@
       "gate": "The Wither (Act 7): nickel ore; Engineering 46",
       "by": [
         "oritech:machines",
-        "oritech:oil",
-        "create_diamond_factory:diamonds"
+        "oritech:oil"
       ],
       "status": "built",
-      "notes": "Use a mined diamond to start the superheated mixer. Return one diamond and both freeze ingots to the line. The extra diamond goes into adamant with nickel.",
+      "notes": "Combine mined diamonds with nickel to make adamant. Diamond crops open in Act 9.",
       "also": [
         {
           "verb": "Grow a gem in the lab: alum spun clean and calcined is alumina, flame fusion grows it into corundum, and a pinch of chromium oxide washed from nickel ore turns it to ruby (and regrown beryl to emerald).",

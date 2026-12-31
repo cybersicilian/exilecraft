@@ -158,7 +158,7 @@ A friend asked for Tinkers, AE2, Iron's Spells, Quark, MineColonies, Advent of A
 | Twilight Forest | 4.8 on NeoForge | In, as a dimension on the ladder | Already a candidate in the roster. Its boss chain (Naga to Snow Queen) sits beside the Act 5 Overworld bosses; its metals (ironwood, steeleaf, knightmetal, fiery) become Tinkers materials and its gear is converted, per the gear rule. Takes the Aether's slot |
 | Spice of Life: Onion | 1.5.5 on NeoForge, LGPL-3.0 | Out as a mod; its idea goes into Exile Core | Exile Core's meals already reward variety. Add max health for a varied diet there, so there is one food system; borrow its lunchbox (auto-picks the most varied food) and put its food book on a Ledger page |
 
-A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks has since come in as the worn backpack). Proposed verdicts, waiting on Ian:
+A second friend's list added AE2 add-ons, FTB Ultimine, and Trash Cans (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks has since come in as the worn backpack). Proposed verdicts, waiting on Ian:
 
 | Mod | 1.21.1 | Verdict | Why |
 | --- | --- | --- | --- |
@@ -171,7 +171,6 @@ A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful 
 | Applied Mekanistics |  | Out | No Mekanism |
 | FTB Ultimine | 2101.1.15, All Rights Reserved | In, skill-gated | Vein mining fits if it costs what mining costs: its block cap comes from your Mining level (a few blocks early, up to 64 at 99), each block burns calories and wears the tool, it needs the right tool tier, and logs are excluded because Eco-style felling owns trees |
 | Trash Cans |  | Out; replaced by disposal with a cost | Deleting items for free breaks the garbage and pollution rules. Exile Core's garbage system (#16) takes the job: a refuse pit fills up and smells, an incinerator burns waste for a little heat but pollutes, and crushing on Create recycles waste back into elements |
-| Colorful Hearts | 10.5.9, MIT, client only | In | One row of colored hearts shows the extra max health from food variety. It's retextured to the UI kit and has to sit with First Aid's per-limb display |
 
 ## Glue: Exile Core and the bridges
 
@@ -498,13 +497,13 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Role | Addons (1.21.1 NeoForge) | Cohesion note |
 | --- | --- | --- |
 | Power and electricity | Crafts & Additions, New Age, Power Grid, Advanced Electricity, Diesel Generators, Better Motors, Stats & Power | Four electricity systems. All stay, but they convert through FE and sit at stated tech tiers |
-| Processing and industry | The Factory Must Grow, Metallurgy, Alloyed, Mechanical Extruder, Diamond & Factory, Biomass, Mad Lab, Broken Bad, Chromatic Return, Dreams & Desires, Ultimate Factory, Cobblestone | Alloys join the shared material ladder. Diamond & Factory and Extruder outputs are gated by tier |
+| Processing and industry | The Factory Must Grow, Metallurgy, Alloyed, Mechanical Extruder, Biomass, Mad Lab, Broken Bad, Chromatic Return, Dreams & Desires, Cobblestone | Alloys join the shared material ladder. Extruder outputs are gated by tier |
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
-| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals was cut: a contraption's storage counts as nearby storage (#73) |
+| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Pattern Schematics, Schematic Checker, Smart Bounds, Misc & Things | Fine as they are. Contraption Terminals was cut: a contraption's storage counts as nearby storage (#73) |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
 | Vehicles and flight | Aeronautics, Sable, Ballast, Aeroworks, Create Propulsion, Paragliders, Create Jetpack | A paraglider slows a descent. The builder jetpack lifts you up to eight blocks above a solid surface. For cargo, assemble a hull, trim it under load and test steering before lighting a solid thruster. |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |
-| Trains | Steam 'n' Rails (unofficial 1.21.1 port), Train Parts, Bells and Whistles, Blocks & Bogies, Railways Untold, Track Map fork, Railways Navigator, Pantographs & Wires | Steam 'n' Rails is an unofficial port, so we test it first |
+| Trains | Steam 'n' Rails (unofficial 1.21.1 port), Train Parts, Bells and Whistles, Blocks & Bogies, Railways Untold, Railways Navigator, Pantographs & Wires | Steam 'n' Rails is an unofficial port, so we test it first |
 | Weapons and defense | Big Cannons, Guardian Beam Defense | Contraption weapons, not gear, so they're allowed |
 | Gear (conflicts) | Stuff & Additions (tools), Protection Pixel (armor), Goggles (helmets) | The gear rule says no non-Tinkers gear: their tools and armor become Tinkers modifiers or parts, and the goggle function becomes a Tinkers helmet modifier |
 | Building and decor | Deco, Design n' Decor, Framed, Copycats+, Bits 'n' Bobs, Interiors, Wooden Sails, Let The Adventure Begin (structures) | Fine as they are. Let The Adventure Begin's structure loot goes into the Exile Core loot tables |

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_wilderness:hushed_city",
+      "required": false
+    }
+  ]
+}

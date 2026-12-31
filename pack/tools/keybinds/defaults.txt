@@ -286,7 +286,6 @@ key.goety.witch.brewBag:key.keyboard.h
 key.goety.witch.brewCircle:key.keyboard.j
 key.goety.witch.extractPotions:key.keyboard.g
 key.goety.witch.robe:key.keyboard.v
-key.gravelminer.toggle:key.keyboard.unknown
 key.hide_icons:key.keyboard.h
 key.hypertube.tube_escape:key.keyboard.left.shift
 key.immersiveengineering.chemthrowerSwitch:key.keyboard.unknown

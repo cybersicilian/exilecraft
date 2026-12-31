@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 7 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 7 workshop (#1145): its 9 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act6/workshop"
   ],
@@ -15,7 +15,6 @@
   "time": 35,
   "unlocks": [
     "ars_nouveau:mob_jar",
-    "create_diamond_factory:freezeingotbase",
     "create_mechanical_extruder:mechanical_extruder",
     "createpropulsion:ion_thruster",
     "exile_core:arc_pack",

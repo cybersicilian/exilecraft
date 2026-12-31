@@ -2,7 +2,7 @@
 
 Mods: Create Aeronautics 1.3.3 (bundles Simulated, Offroad; Sable 2.0.6 is the physics library, no items), Ballast,
 Paragliders, Create Jetpack, Steam 'n' Rails (`railways`), Train Parts, Bells & Whistles, Blocks & Bogies
-(`create_bb`), Railways Untold, Track Map, Railways Navigator, Pantographs & Wires, Create Big Cannons, Guardian Beam
+(`create_bb`), Railways Untold, Railways Navigator, Pantographs & Wires, Create Big Cannons, Guardian Beam
 Defense. Ledger: `ledger/vehicles.csv` (205 rows, every id of the 15 namespaces covered: 1,714 ids).
 
 ## What was checked
@@ -181,8 +181,7 @@ cart's calories are #912.
    the old order's derelict lines (no train, starting outside the exclusion, stations at Commons villages, so the
    coach stops' rail links run on it, after a Lens tour); keep it off. Recommend: the derelict-lines version once
    world generation agrees. Applied: generation off.
-4. **Track Map** serves a web map of the rail network on port 3876, outside the game, where maps are the Ledger's
-   job. Options: drop the mod; keep it as a server-side dispatcher page. Recommend: drop. Applied: disabled.
+4. **Rail maps.** Use the Ledger for maps and Railways Navigator for train journeys.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.

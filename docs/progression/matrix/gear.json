@@ -124,7 +124,7 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Arcana 15 (Act 3) up to 55 (Act 8)"},
             {"from": "minecraft:terrain", "via": "material", "what": "amethyst, andesite, deepslate"},
             {"from": "chemlib:elements", "via": "material", "what": "silver blocks in the sightshelf II and treasure shelf"},
-            {"from": "betteroceanmonuments", "via": "drop", "what": "prismarine and pufferfish for seashelves"},
+            {"from": "exile_wilderness:drowned_resonator", "via": "drop", "what": "Drowned Resonator finds"},
             {"from": "betterfortresses", "via": "drop", "what": "blaze rods and nether bricks for hellshelves"}
           ]}
       }

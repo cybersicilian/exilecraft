@@ -205,10 +205,6 @@ file = "config/betterfortresses/neoforge-1_21/itemframes.json"
 hash = "898348f5f86ac54fdc853e1c145b1e2ea346c8901ab8ae1819dca6af80185d86"
 
 [[files]]
-file = "config/bettermineshafts-neoforge-1_21.toml"
-hash = "21bee08f322e5aa071899dca391d318c554adced8350a63dc3792627664cfa8e"
-
-[[files]]
 file = "config/bits_n_bobs-common.toml"
 hash = "eb923879b71551e0e8b4e79dbb34ef6671e03b1523d30854a92d0632911a20bd"
 
@@ -263,10 +259,6 @@ hash = "22e356e8a98e6785b9f87d944a074829a922170d97dc22218fbb39fccb29dbb7"
 [[files]]
 file = "config/create-server.toml"
 hash = "fe356468b94ce73c2348e3bddee417c5998be978cd1b7c7532e66e121186f865"
-
-[[files]]
-file = "config/create-track-map.json"
-hash = "834b19288393b575fafd4f8cccf1d26d1b304272cad31fab2473d867e500a6f2"
 
 [[files]]
 file = "config/create_connected-common.toml"
@@ -362,7 +354,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "e46f05a7e8f43a237e7a1428214f6168d8b461a6ad9e36bd4c351b75bbf4b43d"
+hash = "8ee7d11ae52f6d5a77ffd2fd112dcd0609ab1913de5269b77d29539e7934a195"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -422,7 +414,7 @@ hash = "906d56603cbbe6d588cdd9b1032e9a4e1641fd6b57e6a5e856796f08a7c667b3"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "bba474e48197c47b9c51af146e17b4558ebdb52d223bbb0ca5fdc080ecbe3cee"
+hash = "46cd42e76499de79505eb079943d45fd88a996c74e8b95740257f45a9b673991"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -1254,11 +1246,6 @@ hash = "3e331904b85935623be0af57b1bd308778a6568e7a0556ef6f8c644b4380d864"
 metafile = true
 
 [[files]]
-file = "mods/colorful-hearts.pw.toml"
-hash = "3f6e74711a0c2677548ec3a5ef36a3fbf79b5a9f2b406aab73b1ca678fc518f9"
-metafile = true
-
-[[files]]
 file = "mods/complicated-bees.pw.toml"
 hash = "1ca9fef9210fb4eec4e4203ccb531a4e9821e067e52767beee139e519a72e551"
 metafile = true
@@ -1389,11 +1376,6 @@ hash = "e05bc0c3ee97da0dfcf9dabd3c3eaee0e90819091ead3f500ddc3b1caf77fe54"
 metafile = true
 
 [[files]]
-file = "mods/create-diamond-factory.pw.toml"
-hash = "a61cec5d18db6b69d62b59c5d53a7d94d687c9f622c16d15ae5c1ade5e1b4542"
-metafile = true
-
-[[files]]
 file = "mods/create-diesel-generators.pw.toml"
 hash = "c9a4c5929341af6f88616f13151b3efdc44eb868db7d9c01ba5300ef96d9b8a3"
 metafile = true
@@ -1514,11 +1496,6 @@ hash = "84cff9a09538552608e32a14b4f7f37d5ac0f4cface3953e68c3af5104217554"
 metafile = true
 
 [[files]]
-file = "mods/create-track-map-unofficial-fork.pw.toml"
-hash = "983ca492e57dad0d62577dbf3a81c20c83c672bfedbda530156335e3b3fdb864"
-metafile = true
-
-[[files]]
 file = "mods/create-train-parts.pw.toml"
 hash = "2df0e06c7f4e5d93e05935ad83394b4b3cea031931ea37246c6486a29c3e5f2e"
 metafile = true
@@ -1526,11 +1503,6 @@ metafile = true
 [[files]]
 file = "mods/create-train-perspective.pw.toml"
 hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
-metafile = true
-
-[[files]]
-file = "mods/create-ultimate-factory.pw.toml"
-hash = "34d808989e71221b8e01a44bc8031f20af1c94981acb0cba4669e0e58be69629"
 metafile = true
 
 [[files]]
@@ -1674,11 +1646,6 @@ hash = "476221491bda103461f62cee975c913f96498e39ad21b68007272d667e9eb6d5"
 metafile = true
 
 [[files]]
-file = "mods/dungeons-and-taverns-ancient-city-overhaul.pw.toml"
-hash = "d92fc8263e986d682e6a207e434cbffc2844ea180e916553b280033d560d7c89"
-metafile = true
-
-[[files]]
 file = "mods/dungeons-and-taverns.pw.toml"
 hash = "b9244dca740d333c22f3425991fdd2fd40d3ae12384079a40a6fb7d4bca18a18"
 metafile = true
@@ -1804,11 +1771,6 @@ hash = "2c88d3eceb7be9c5964ca32c24612ca08d7326b4cb06104e98d56efa777de640"
 metafile = true
 
 [[files]]
-file = "mods/extended-wrenches.pw.toml"
-hash = "59cfcbd44968549b7dc2f6e13b691d50c9c65af6bad966b47e097c7c937e6cfc"
-metafile = true
-
-[[files]]
 file = "mods/fairy-lighting.pw.toml"
 hash = "4c86768e520a76a87d8d365bb9aa5ed91a389853d2ebb8a59fd53cfc3012d006"
 metafile = true
@@ -1926,11 +1888,6 @@ metafile = true
 [[files]]
 file = "mods/golem-magicka.pw.toml"
 hash = "a920cd266bdec252e53d479e78dbc767f2d2df067bd7fa203fe2a1098c9fef76"
-metafile = true
-
-[[files]]
-file = "mods/gravelminer.pw.toml"
-hash = "d5f214f1b0e43a03eee71f4800e1a38b80efc36b38f9e2e40de7177d9e87f054"
 metafile = true
 
 [[files]]
@@ -2969,23 +2926,8 @@ hash = "03d964cba45be30fbcbef52f89f3953185737f55c8934d12e199b67194c2b368"
 metafile = true
 
 [[files]]
-file = "mods/yungs-better-jungle-temples.pw.toml"
-hash = "c2dc09f214e7c1cecca6cf434776c2616f6d36bd27c06a6b39f985da0453a4f5"
-metafile = true
-
-[[files]]
-file = "mods/yungs-better-mineshafts.pw.toml"
-hash = "e839608ebc974e9e7819adc7bf29132ea86fc41b46af540fe0fa39b2007b2439"
-metafile = true
-
-[[files]]
 file = "mods/yungs-better-nether-fortresses.pw.toml"
 hash = "50c1731148d91a4ef05cfc47f759ca8fb3dad254e15ce4ecc5732d6fbfa68637"
-metafile = true
-
-[[files]]
-file = "mods/yungs-better-ocean-monuments.pw.toml"
-hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
 metafile = true
 
 [[files]]

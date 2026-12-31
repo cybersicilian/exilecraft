@@ -524,6 +524,30 @@
             {"from": "terralith:biomes", "via": "place", "what": "biome tags pick the garden's kind"},
             {"from": "exile_core:skills", "via": "hook", "what": "foraging one trains Farming"},
             {"from": "pamhc2crops:crops", "via": "material", "what": "the garden crops and their seeds"}
+          ]},
+        "old_workings": {"name": "Old Workings", "pillar": "explore", "act": 1,
+          "role": "Explore underground galleries for mine loot and cave spiders.",
+          "leaf": "Exploration and local finds.",
+          "takes": [
+            {"via": "place", "what": "A landmark in the Overworld.", "from": "minecraft:terrain"}
+          ]},
+        "overgrown_reliquary": {"name": "Overgrown Reliquary", "pillar": "explore", "act": 3,
+          "role": "Search a trapped jungle tomb for relics.",
+          "leaf": "Exploration and local finds.",
+          "takes": [
+            {"via": "place", "what": "A landmark in the Overworld.", "from": "minecraft:terrain"}
+          ]},
+        "drowned_resonator": {"name": "Drowned Resonator", "pillar": "explore", "act": 5,
+          "role": "Fight guardians in the deep ocean for prismarine and sponges.",
+          "leaf": "Exploration and local finds.",
+          "takes": [
+            {"via": "place", "what": "A landmark in the Overworld.", "from": "minecraft:terrain"}
+          ]},
+        "hushed_city": {"name": "Hushed City", "pillar": "explore", "act": 6,
+          "role": "Explore the Warden’s city for echo shards and the shared gate to the Sift and the Otherside.",
+          "leaf": "Exploration and local finds.",
+          "takes": [
+            {"via": "place", "what": "A landmark in the Overworld.", "from": "minecraft:terrain"}
           ]}
       }
     },

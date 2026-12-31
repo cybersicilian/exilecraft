@@ -8,10 +8,6 @@
     {
       "id": "#minecraft:mineshaft",
       "required": false
-    },
-    {
-      "id": "#bettermineshafts:better_mineshafts",
-      "required": false
     }
   ]
 }

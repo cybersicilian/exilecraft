@@ -3005,11 +3005,6 @@
      "what": "tin for bronze"
     },
     {
-     "to": "create_diamond_factory:diamonds",
-     "via": "material",
-     "what": "nickel for the freeze ingot base"
-    },
-    {
      "to": "create_mechanical_extruder:extruder",
      "via": "material",
      "what": "nickel (hot-working dies)"
@@ -5508,11 +5503,6 @@
      "to": "oritech:deep_drill",
      "via": "gate",
      "what": "endless ore from the bedrock waits for Act 9"
-    },
-    {
-     "to": "create_diamond_factory:diamonds",
-     "via": "gate",
-     "what": "an Act 6 diamond and Act 7 nickel start the line"
     },
     {
      "to": "create_mechanical_extruder:extruder",
@@ -10610,23 +10600,23 @@
      "optional": false
     },
     {
-     "from": "bettermineshafts:mineshafts",
+     "from": "exile_wilderness:old_workings",
      "via": "host",
-     "what": "minecart chests",
+     "what": "Old Workings finds",
      "known": true,
      "optional": false
     },
     {
-     "from": "betterjungletemples:jungle_temples",
+     "from": "exile_wilderness:overgrown_reliquary",
      "via": "host",
-     "what": "temple chests",
+     "what": "Overgrown Reliquary finds",
      "known": true,
      "optional": false
     },
     {
-     "from": "betteroceanmonuments:monuments",
+     "from": "exile_wilderness:drowned_resonator",
      "via": "host",
-     "what": "monument chests",
+     "what": "Drowned Resonator finds",
      "known": true,
      "optional": false
     },
@@ -10674,11 +10664,6 @@
     }
    ],
    "feeds": [
-    {
-     "to": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
-     "via": "host",
-     "what": "every chest is per player"
-    },
     {
      "to": "mes:end_structures",
      "via": "host",
@@ -11868,11 +11853,6 @@
      "what": "chests of the act's structures"
     },
     {
-     "to": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
-     "via": "host",
-     "what": "it replaces the vanilla ancient city's pieces"
-    },
-    {
      "to": "deeperdarker:otherside",
      "via": "place",
      "what": "the ancient city's portal"
@@ -11965,11 +11945,6 @@
      "to": "create_dragons_plus:fan_types",
      "via": "material",
      "what": "powder snow and sand as fan catalysts"
-    },
-    {
-     "to": "create_ultimate_factory:recipes",
-     "via": "material",
-     "what": "stone, coral and mushrooms"
     },
     {
      "to": "light_bulb_addon_create_crafts_and__addions:street",
@@ -12112,6 +12087,26 @@
      "what": "stone, deepslate and the outer End's end stone"
     },
     {
+     "to": "exile_wilderness:old_workings",
+     "via": "place",
+     "what": "A landmark in the Overworld."
+    },
+    {
+     "to": "exile_wilderness:overgrown_reliquary",
+     "via": "place",
+     "what": "A landmark in the Overworld."
+    },
+    {
+     "to": "exile_wilderness:drowned_resonator",
+     "via": "place",
+     "what": "A landmark in the Overworld."
+    },
+    {
+     "to": "exile_wilderness:hushed_city",
+     "via": "place",
+     "what": "A landmark in the Overworld."
+    },
+    {
      "to": "satiscraftory:scanner",
      "via": "place",
      "what": "the ores and rich deposits it reads"
@@ -12235,6 +12230,11 @@
      "to": "immersiveengineering:steelworks",
      "via": "material",
      "what": "bricks, nether bricks, sand and clay"
+    },
+    {
+     "to": "oritech:machines",
+     "via": "material",
+     "what": "Combine mined diamonds with nickel in the foundry."
     },
     {
      "to": "rocketnautics:titanium_ore",
@@ -14379,11 +14379,6 @@
      "to": "abridged:bridges",
      "via": "place",
      "what": "rivers"
-    },
-    {
-     "to": "betteroceanmonuments:monuments",
-     "via": "place",
-     "what": "deep oceans"
     }
    ]
   },
@@ -14441,16 +14436,6 @@
      "to": "betterdungeons:dungeons",
      "via": "place",
      "what": "under every ring"
-    },
-    {
-     "to": "bettermineshafts:mineshafts",
-     "via": "place",
-     "what": "under every ring"
-    },
-    {
-     "to": "betterjungletemples:jungle_temples",
-     "via": "place",
-     "what": "Frontier ring jungles"
     },
     {
      "to": "yungsextras:wells",
@@ -15486,33 +15471,6 @@
    ]
   },
   {
-   "id": "bettermineshafts:mineshafts",
-   "family": "bosses",
-   "mod": "bettermineshafts",
-   "modName": "YUNG's Better Mineshafts",
-   "name": "Mineshafts",
-   "pillar": "explore",
-   "act": 1,
-   "role": "Abandoned mineshafts under every ring with vanilla's mineshaft loot; their ore deposits are off so ore comes from the one ore table.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "terralith:biomes",
-     "via": "place",
-     "what": "under every ring",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "lootr:per_player_loot",
-     "via": "host",
-     "what": "minecart chests"
-    }
-   ]
-  },
-  {
    "id": "bits_n_bobs:kinetic_extras",
    "family": "decor",
    "mod": "bits_n_bobs",
@@ -15957,7 +15915,7 @@
    "name": "Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0)",
    "pillar": "make",
    "act": 1,
-   "role": "Machine processing by rotation: press, crush, mill, mix, wash and assemble ore and stock into the sheets, brass, electron tubes and precision mechanisms the rest of the tech spine is built from.",
+   "role": "Machine processing by rotation: press, crush, mill, mix, wash and assemble ore and stock into the sheets, brass, electron tubes and precision mechanisms the rest of the tech spine is built from. Includes compacting calcite and deepslate, crushing mushrooms, dead coral and crying obsidian, mixing dripstone and washing dyed terracotta.",
    "gap": "",
    "takes": [
     {
@@ -16027,13 +15985,6 @@
      "from": "createbiomass:biofuel",
      "via": "host",
      "what": "Biomass's crushing and pressing recipes for plant waste",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create_ultimate_factory:recipes",
-     "via": "host",
-     "what": "its eight extra press, mixer, crushing and washing recipes",
      "known": true,
      "optional": false
     },
@@ -16403,11 +16354,6 @@
      "what": "Mix bronze at the basin. Make new steel in a blast furnace or foundry."
     },
     {
-     "to": "create_diamond_factory:diamonds",
-     "via": "gate",
-     "what": "drain, spout, crushing wheels, sandpaper and a superheated mixer"
-    },
-    {
      "to": "complicated_bees:apiary",
      "via": "part",
      "what": "brass for the analyzer"
@@ -16743,33 +16689,6 @@
      "to": "minecraft:farming",
      "via": "host",
      "what": "the sprinkler waters farmland"
-    }
-   ]
-  },
-  {
-   "id": "create_ultimate_factory:recipes",
-   "family": "create-core",
-   "mod": "create_ultimate_factory",
-   "modName": "Create: Ultimate Factory",
-   "name": "Eight extra Create recipes",
-   "pillar": "make",
-   "act": 1,
-   "role": "The eight recipes left after the infinite loops were cut: compacting calcite and deepslate, crushing mushrooms, dead coral and crying obsidian, mixing dripstone, washing terracotta.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:terrain",
-     "via": "material",
-     "what": "stone, coral and mushrooms",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "create:processing",
-     "via": "host",
-     "what": "its eight extra press, mixer, crushing and washing recipes"
     }
    ]
   },
@@ -18299,6 +18218,33 @@
      "to": "exile_core:food",
      "via": "drop",
      "what": "Biome-specific fish caught by retrieving a baited line."
+    }
+   ]
+  },
+  {
+   "id": "exile_wilderness:old_workings",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Old Workings",
+   "pillar": "explore",
+   "act": 1,
+   "role": "Explore underground galleries for mine loot and cave spiders.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "A landmark in the Overworld.",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "lootr:per_player_loot",
+     "via": "host",
+     "what": "Old Workings finds"
     }
    ]
   },
@@ -22151,9 +22097,9 @@
      "optional": false
     },
     {
-     "from": "betteroceanmonuments:monuments",
+     "from": "exile_wilderness:drowned_resonator",
      "via": "drop",
-     "what": "prismarine and pufferfish for seashelves",
+     "what": "Drowned Resonator finds",
      "known": true,
      "optional": false
     },
@@ -22521,65 +22467,6 @@
      "to": "simulated:vehicles",
      "via": "place",
      "what": "ballast stones placed into a build set its mass and balance"
-    }
-   ]
-  },
-  {
-   "id": "betterjungletemples:jungle_temples",
-   "family": "bosses",
-   "mod": "betterjungletemples",
-   "modName": "YUNG's Better Jungle Temples",
-   "name": "Jungle temples",
-   "pillar": "explore",
-   "act": 3,
-   "role": "Trapped jungle temples in the Frontier ring with Act 3 loot.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "terralith:biomes",
-     "via": "place",
-     "what": "Frontier ring jungles",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "lootr:per_player_loot",
-     "via": "host",
-     "what": "temple chests"
-    }
-   ]
-  },
-  {
-   "id": "betteroceanmonuments:monuments",
-   "family": "bosses",
-   "mod": "betteroceanmonuments",
-   "modName": "YUNG's Better Ocean Monuments",
-   "name": "Ocean monuments",
-   "pillar": "explore",
-   "act": 3,
-   "role": "Deep-ocean monuments where the Elder Guardian is an Act 3 boss (vanilla.csv); their chests keep prismarine and sponges.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "tectonic:terrain",
-     "via": "place",
-     "what": "deep oceans",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "lootr:per_player_loot",
-     "via": "host",
-     "what": "monument chests"
-    },
-    {
-     "to": "apothic_enchanting:enchanting",
-     "via": "drop",
-     "what": "prismarine and pufferfish for seashelves"
     }
    ]
   },
@@ -24249,6 +24136,33 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "exile_wilderness:overgrown_reliquary",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Overgrown Reliquary",
+   "pillar": "explore",
+   "act": 3,
+   "role": "Search a trapped jungle tomb for relics.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "A landmark in the Overworld.",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "lootr:per_player_loot",
+     "via": "host",
+     "what": "Overgrown Reliquary finds"
+    }
+   ]
   },
   {
    "id": "farmers_spell:gluttony",
@@ -27321,6 +27235,38 @@
    "feeds": []
   },
   {
+   "id": "exile_wilderness:drowned_resonator",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Drowned Resonator",
+   "pillar": "explore",
+   "act": 5,
+   "role": "Fight guardians in the deep ocean for prismarine and sponges.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "A landmark in the Overworld.",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "lootr:per_player_loot",
+     "via": "host",
+     "what": "Drowned Resonator finds"
+    },
+    {
+     "to": "apothic_enchanting:enchanting",
+     "via": "drop",
+     "what": "Drowned Resonator finds"
+    }
+   ]
+  },
+  {
    "id": "friendsandfoes:wildfire",
    "family": "fauna",
    "mod": "friendsandfoes",
@@ -28263,11 +28209,6 @@
    ],
    "feeds": [
     {
-     "to": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
-     "via": "place",
-     "what": "the portal frame in its centre opens the Otherside"
-    },
-    {
      "to": "create:processing",
      "via": "material",
      "what": "the Otherside's sculk stone and gloomslate ores crush like any ore"
@@ -28332,6 +28273,33 @@
      "to": "oritech:machines",
      "via": "material",
      "what": "press washed iron into blocks for the foundry and add coke dust from a coal wash"
+    }
+   ]
+  },
+  {
+   "id": "exile_wilderness:hushed_city",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Hushed City",
+   "pillar": "explore",
+   "act": 6,
+   "role": "Explore the Warden’s city for echo shards and the shared gate to the Sift and the Otherside.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "A landmark in the Overworld.",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "irons_spellbooks:eldritch",
+     "via": "drop",
+     "what": "Ancient Knowledge Fragments in the Hushed City"
     }
    ]
   },
@@ -28403,9 +28371,9 @@
      "optional": false
     },
     {
-     "from": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
+     "from": "exile_wilderness:hushed_city",
      "via": "drop",
-     "what": "ancient knowledge fragments in the ancient city's library chests",
+     "what": "Ancient Knowledge Fragments in the Hushed City",
      "known": true,
      "optional": false
     },
@@ -28591,47 +28559,6 @@
     }
    ],
    "feeds": []
-  },
-  {
-   "id": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
-   "family": "bosses",
-   "mod": "mr_dungeons_andtavernsancientcityoverhaul",
-   "modName": "DnT Ancient City Overhaul",
-   "name": "The ancient city, overhauled",
-   "pillar": "explore",
-   "act": 6,
-   "role": "Vanilla's ancient city rebuilt bigger, with houses, alarm towers and archaeology rubble: Act 6's place to explore around the Warden and the Otherside's portal.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:structures",
-     "via": "host",
-     "what": "it replaces the vanilla ancient city's pieces",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "deeperdarker:otherside",
-     "via": "place",
-     "what": "the portal frame in its centre opens the Otherside",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "lootr:per_player_loot",
-     "via": "host",
-     "what": "every chest is per player",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "irons_spellbooks:eldritch",
-     "via": "drop",
-     "what": "ancient knowledge fragments in the ancient city's library chests"
-    }
-   ]
   },
   {
    "id": "satiscraftory:miner",
@@ -29018,47 +28945,6 @@
      "to": "neovitae:demon_realm",
      "via": "gate",
      "what": "certus quartz in the master ritual stone and the simple key"
-    }
-   ]
-  },
-  {
-   "id": "create_diamond_factory:diamonds",
-   "family": "materials",
-   "mod": "create_diamond_factory",
-   "modName": "Diamond & Factory",
-   "name": "Synthetic diamond",
-   "pillar": "make",
-   "act": 7,
-   "role": "Fill nickel blanks with ice fluid. Blast and polish some, crush others. Superheat with a diamond. Reuse one diamond and both freeze ingots.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "chemlib:elements",
-     "via": "material",
-     "what": "nickel for the freeze ingot base",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:processing",
-     "via": "gate",
-     "what": "drain, spout, crushing wheels, sandpaper and a superheated mixer",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:finite",
-     "via": "gate",
-     "what": "an Act 6 diamond and Act 7 nickel start the line",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "oritech:machines",
-     "via": "material",
-     "what": "diamond with nickel makes adamant in the foundry"
     }
    ]
   },
@@ -29888,9 +29774,9 @@
      "optional": false
     },
     {
-     "from": "create_diamond_factory:diamonds",
+     "from": "minecraft:terrain",
      "via": "material",
-     "what": "diamond with nickel makes adamant in the foundry",
+     "what": "Combine mined diamonds with nickel in the foundry.",
      "known": true,
      "optional": false
     },
@@ -34374,28 +34260,28 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 543,
-   "links": 1865,
-   "mods": 273
+   "subsystems": 541,
+   "links": 1858,
+   "mods": 267
   },
   "ledger": {
-   "rows": 27455,
+   "rows": 27406,
    "byChange": {
-    "keep": 14049,
-    "loot": 531,
-    "cut": 5643,
-    "hide": 2645,
+    "keep": 14043,
+    "loot": 530,
+    "cut": 5605,
+    "hide": 2644,
     "merge": 1234,
     "retag": 52,
-    "recipe": 1991,
-    "config": 100,
-    "gate": 922,
+    "recipe": 1990,
+    "config": 99,
+    "gate": 921,
     "hook": 89,
     "worldgen": 199
    },
    "byActChange": {
     "1": {
-     "keep": 2803,
+     "keep": 2801,
      "merge": 238,
      "recipe": 442,
      "hide": 466,
@@ -34439,7 +34325,7 @@
      "hide": 185,
      "retag": 3,
      "recipe": 113,
-     "config": 14,
+     "config": 13,
      "merge": 51,
      "gate": 77,
      "worldgen": 34,
@@ -34460,10 +34346,10 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5552
+     "cut": 5515
     },
     "0": {
-     "hide": 1158,
+     "hide": 1157,
      "keep": 4124,
      "merge": 477,
      "loot": 53,
@@ -34491,24 +34377,23 @@
     "6": {
      "keep": 488,
      "retag": 1,
-     "loot": 31,
+     "loot": 30,
      "recipe": 66,
      "gate": 26,
      "worldgen": 7,
-     "cut": 1,
      "hook": 5,
      "hide": 20,
      "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 521,
+     "keep": 517,
      "loot": 36,
      "hide": 137,
-     "recipe": 143,
+     "recipe": 142,
      "worldgen": 5,
      "hook": 3,
-     "gate": 46,
+     "gate": 45,
      "config": 1,
      "cut": 5,
      "merge": 76,
@@ -34590,7 +34475,7 @@
      "0": 124,
      "3": 121,
      "1": 123,
-     "6": 44,
+     "6": 42,
      "4": 57,
      "8": 51,
      "2": 89,
@@ -34625,7 +34510,7 @@
      "4": 7
     },
     "create-core": {
-     "0": 158,
+     "0": 157,
      "1": 300,
      "4": 108,
      "2": 104,
@@ -34860,9 +34745,9 @@
      "0": 57,
      "3": 59,
      "9": 56,
-     "7": 73,
+     "7": 67,
      "8": 47,
-     "1": 194,
+     "1": 192,
      "5": 52,
      "2": 91,
      "4": 53,
@@ -34959,7 +34844,7 @@
      "3": 92,
      "0": 43,
      "4": 79,
-     "5": 44,
+     "5": 43,
      "8": 19,
      "1": 28,
      "2": 3,

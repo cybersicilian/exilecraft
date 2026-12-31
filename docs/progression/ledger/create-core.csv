@@ -639,9 +639,6 @@ create_mobile_packages,mechanic:robo_bee_delivery,,mechanic,4,Bee ports and pack
 create_pattern_schematics,create_pattern_schematics:empty_pattern_schematic,Empty Pattern Schematic,item,1,Engineering 5; iron sheet and paper,exile:workbench,engineering,5,keep,none,,
 create_pattern_schematics,create_pattern_schematics:pattern_schematic,Pattern Schematic,item,1,Engineering 5; iron sheet and paper,exile:workbench,engineering,5,keep,none,,
 create_pattern_schematics,create_pattern_schematics:pattern_schematic_and_quill,Pattern Schematic And Quill,item,1,Engineering 5; iron sheet and paper,exile:workbench,engineering,5,keep,none,,
-extendedwrenches,extendedwrenches:*,Extended Wrench,item,-,Not offered: see replaced_by,,,,cut,datapack,create:wrench,Wave 3: a second wrench (cosmetic parts and augments); Create's wrench is the one
-extendedwrenches,extendedwrenches:wrench_cog_augment,,item,-,Not offered: see replaced_by,,,,cut,datapack,create:wrench,Wave 3: a second wrench (cosmetic parts and augments); Create's wrench is the one
-extendedwrenches,extendedwrenches:nope_fake_wrench_name_i_hate_you_registrate,,item,0,Internal,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:acacia_sail,Acacia Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:andesite_casing_trapdoor,Andesite Casing Trapdoor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:bamboo_sail,Bamboo Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
@@ -767,43 +764,14 @@ frogport_overhaul,mechanic:frogport_overhaul,,mechanic,4,"Frogport capacity and 
 createschematicchecker,mechanic:createschematicchecker,,mechanic,1,Checks a schematic against the world (client QoL),,,,keep,none,,
 smart_bounds,mechanic:smart_bounds,,mechanic,1,Client render bounds for Create machines,,,,keep,none,,Only changes which machines the client draws.
 struts,mechanic:struts,,mechanic,1,"Library for struts (Diesel Generators, Bits n Bobs)",,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_asurine,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite zinc (crush it back)
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_crimsite,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite iron
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_ochrum,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite gold
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_veridium,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite copper
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_blazepowder,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",blaze rods only from blazes
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_coalblock,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",diamonds from coal: out of act (Act 6) and a second source
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_tuff,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",tuff crushes into four metals: an ore source with no ore
-create_ultimate_factory,recipe:create_ultimate_factory:compat/aeronautics_crushing_endstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite ender pearls
-create_ultimate_factory,recipe:create_ultimate_factory:compat/aeronautics_mixing_endstonepowder,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite end stone
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_endstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite ender pearls
-create_ultimate_factory,recipe:create_ultimate_factory:compat/tfmg_crushing_limestone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",lapis and quartz from honey and lava
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_limestone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",lapis and quartz from honey and lava
-create_ultimate_factory,recipe:create_ultimate_factory:compat/wst_crushing_blackstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite wither skulls
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_blackstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",infinite wither skulls (Act 7 boss material)
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_coral,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",hearts of the sea are treasure only
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_netherite,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",netherite from nether bricks (infinite with haunting)
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_redsandstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",nautilus shells are fishing and loot only
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_scoria,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",blaze powder without blazes
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_soulsand,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second source of glowstone
-create_ultimate_factory,recipe:create_ultimate_factory:haunting_apple,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",chorus fruit is an End (Act 8) material
-create_ultimate_factory,recipe:create_ultimate_factory:haunting_charcoal,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",charcoal to coal: free fuel upgrade
-create_ultimate_factory,recipe:create_ultimate_factory:haunting_netherrack,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second source of netherrack
-create_ultimate_factory,recipe:create_ultimate_factory:haunting_obsidian,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second source of crying obsidian (then amethyst by crushing)
-create_ultimate_factory,recipe:create_ultimate_factory:haunting_spidereye,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second recipe for fermented spider eye (alchemy owns it)
-create_ultimate_factory,recipe:create_ultimate_factory:haunting_witherrose,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",wither roses come from the Wither (Act 7)
-create_ultimate_factory,recipe:create_ultimate_factory:mixing_gunpowder,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second source of gunpowder (chemistry owns it)
-create_ultimate_factory,recipe:create_ultimate_factory:mixing_redstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",redstone from lava and netherrack: a second source of an Act 1 ore
-create_ultimate_factory,recipe:create_ultimate_factory:splashing_magma_cream,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second source of slime
-create_ultimate_factory,recipe:create_ultimate_factory:splashing_packed_ice,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second recipe for blue ice
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_calcite,,recipe,1,Press gravel and three bone meal into calcite,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_deepslate,,recipe,1,Press stone with 50 mB of lava into deepslate,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_brownmushroom,,recipe,1,Crush a brown mushroom block for brown mushrooms,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_redmushroom,,recipe,1,Crush a red mushroom block for red mushrooms,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_deadcorals,,recipe,1,Crush dead coral for bone meal,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_cryingobsidian,,recipe,4,Crush finite crying obsidian for powder and a chance of amethyst,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:mixing_dripstone,,recipe,1,Mix calcite with 200 mB of water for dripstone,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:splashing_terracotta,,recipe,1,Wash dyed terracotta back to plain terracotta,,,,keep,none,,
+create,recipe:exile:factory/compacting_calcite,,recipe,1,Press gravel and three bone meal into calcite,,,,keep,none,,
+create,recipe:exile:factory/compacting_deepslate,,recipe,1,Press stone with 50 mB of lava into deepslate,,,,keep,none,,
+create,recipe:exile:factory/crushing_brownmushroom,,recipe,1,Crush a brown mushroom block for brown mushrooms,,,,keep,none,,
+create,recipe:exile:factory/crushing_redmushroom,,recipe,1,Crush a red mushroom block for red mushrooms,,,,keep,none,,
+create,recipe:exile:factory/crushing_deadcorals,,recipe,1,Crush dead coral for bone meal,,,,keep,none,,
+create,recipe:exile:factory/crushing_cryingobsidian,,recipe,4,Crush finite crying obsidian for powder and a chance of amethyst,,,,keep,none,,
+create,recipe:exile:factory/mixing_dripstone,,recipe,1,Mix calcite with 200 mB of water for dripstone,,,,keep,none,,
+create,recipe:exile:factory/splashing_terracotta,,recipe,1,Wash dyed terracotta back to plain terracotta,,,,keep,none,,
 petrolpark,petrolpark:shared/drying_rack,,block,-,Not offered: see replaced_by,,,,cut,datapack,twilightforest:oak_drying_rack,One drying rack (Twilight Forest's); recipe and Petrolpark's drying recipe removed
 create_dragons_plus,mechanic:fan_coloring_contact,Dye fluid colours what touches it,mechanic,-,Not offered: see replaced_by,,,,cut,config,mechanic:garnished_dye_blowing,[dyeFluid] contact and open-pipe colouring off; Garnished's dye blowing and fan colouring stay
 create,create:copper_encased_shaft,,,0,Not offered: see replaced_by,,,,merge,datapack,createcasing:copper_encased_shaft,Wave 3: registered in create: by Mixed Casing; Create Encased's block does the same job

@@ -47,8 +47,8 @@ class PackRoutes(unittest.TestCase):
             location = step["criteria"]["c0"]["conditions"]["player"][0]["predicate"]["location"]
             self.assertEqual(location["structures"], "#exile_core:" + tag)
             entries = json.loads((CORE / f"tags/worldgen/structure/{tag}.json").read_text())["values"]
-            for rid in [old, "exile_wilderness:" + new]:
-                self.assertIn({"id": rid, "required": False}, entries)
+            self.assertNotIn(old, str(entries))
+            self.assertIn({"id": "exile_wilderness:" + new, "required": False}, entries)
             base = ROOT / "mods/exile-wilderness/src/main/resources/data/exile_wilderness/worldgen"
             self.assertTrue((base / f"structure/{new}.json").is_file())
             places = json.loads((base / f"structure_set/{new}.json").read_text())

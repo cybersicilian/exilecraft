@@ -16,6 +16,27 @@ def fixture():
 
 
 class ContentTrials(unittest.TestCase):
+    def test_cut_rejects_retired_pins_and_hidden_dependencies(self):
+        pins = fixture()
+        with self.assertRaisesRegex(ValueError, "retired pin"):
+            trials.check_cut(pins, "client")
+        del pins["extended-wrenches"]
+        self.assertEqual(trials.check_cut(pins, "client"), 3)
+        for target, *_ in trials.TRIALS.values():
+            with self.subTest(target=target):
+                with self.assertRaisesRegex(ValueError, "also provides"):
+                    trials.check_cut(pins, "client", [("duplicate.jar", {target}, {})])
+                rule = {"modId": target, "type": "required", "side": "SERVER"}
+                addon = [("addon.jar", {"addon"}, {"addon": [rule]})]
+                self.assertEqual(trials.check_cut(pins, "client", addon), 3)
+                with self.assertRaisesRegex(ValueError, "requires"):
+                    trials.check_cut(pins, "server", addon)
+                rule["type"] = "optional"
+                self.assertEqual(trials.check_cut(pins, "server", addon), 3)
+
+    def test_factory_routes(self):
+        trials.check_factory()
+
     def test_vanilla_and_rebuilt_sites(self):
         trials.check_sites()
 

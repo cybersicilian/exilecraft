@@ -68,7 +68,7 @@
           "leaf": "A school cast from the one mana bar; nothing is made from it.",
           "takes": [
             {"from": "irons_spellbooks:spells", "via": "gate", "what": "the eldritch school on the act ladder (the scroll forge's school tag, Act 6)"},
-            {"from": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city", "via": "drop", "what": "ancient knowledge fragments in the ancient city's library chests"},
+            {"from": "exile_wilderness:hushed_city", "via": "drop", "what": "Ancient Knowledge Fragments in the Hushed City"},
             {"from": "exile_core:skills", "via": "gate", "what": "Channeling: eldritch spells sit at the higher circles"}
           ]},
         "elixirs": {"name": "Iron's elixirs and tinctures (loot stand-ins)", "pillar": "magic", "act": 2,

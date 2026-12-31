@@ -97,7 +97,7 @@ _carbon and its carbide._
 
 | Gem | Act | Home | Rough | Cut | Verb | What it does | Bonus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Diamond** `C` | 6 | Deep diamond ore, y -64 to -40 | `minecraft:diamond` | facet | Breach | armour pierce on light weapons, reach on tools, protection pierce on bows. Also: precise cuts (abrasive, cutting edge); synthetic diamond (Act 7) cuts too | existing: `apotheosis:core/breach` |
+| **Diamond** `C` | 6 | Deep diamond ore, y -64 to -40 | `minecraft:diamond` | facet | Breach | armour pierce on light weapons, reach on tools, protection pierce on bows. Also: precise cuts (abrasive, cutting edge) | existing: `apotheosis:core/breach` |
 | **Lonsdaleite** `C (hexagonal)` | 9 | Second Starfall impact craters | uncut gem | facet | Shred | hits strip a share of the target's armour (Armor Shred) | data: `exile_tinkers:carbon/lonsdaleite` |
 | **Moissanite** `SiC` | 9 | Second Starfall meteorites | uncut gem | facet | Unseal | hits strip a share of the target's protection (Protection Shred) | data: `exile_tinkers:carbon/moissanite` |
 
@@ -202,12 +202,12 @@ A gem with a job besides its socket can be made (Ian, 2026-12-01). New lab roads
 | **Obsidian** | blast-proof plates (Act 4) | already made: lava meets water | the world | lava and water | minecraft:obsidian | 4 |
 | **Rose Quartz** | electron tubes | already made: Create mixes quartz with redstone | Create's mixer | quartz and redstone | create:rose_quartz | 4 |
 | **Amethyst** | tunes (amethyst bronze, tuned instruments); counts as Resonium | already made: AE2's crystal growth accelerator speeds budding amethyst (NeoForge's c:budding_blocks holds it) | AE2's crystal growth accelerator | a geode's budding amethyst, which can't be moved | minecraft:amethyst_shard | 7 |
-| **Diamond** | precise cuts (abrasive, cutting edge); synthetic diamond (Act 7) cuts too | already made: Create Diamond Factory's freeze chain | Create's superheated mixer (the freeze chain) | ice and a nickel freeze ingot | minecraft:diamond | 7 |
 | **Emerald** | the Tinkers emerald modifier and reinforcement, the emerald block (rule 8: never money) | flux growth: pale beryl dissolved in molten litharge regrows green on a seed once chromium is added (emerald is beryl coloured by chromium) | Create's superheated mixer | beryl crystal, chromium oxide (washed out of nickel ore, Act 7) and litharge flux | minecraft:emerald | 7 |
 | **Jade** | Goety's soul gem | melt and press: a glass of jadeite's makeup pressed hot until it recrystallises, the high-pressure route that first made synthetic jadeite | Create's superheated press (compacting) | salt, alumina and quartz | goety:jade | 7 |
 | **Lapis Lazuli** | ultramarine, the blue of rare ink | made as the pigment, not the stone: synthetic ultramarine, clay, soda, sulfur and charcoal fired together (Guimet's process) | Create's heated mixer | alumina, quartz, salt, sulfur and charcoal | exile_core:ultramarine, the pigment rare ink takes in lapis's place (exile_core:pigments/ultramarine); it cuts nothing | 7 |
 | **Ruby** | the laser's ruby rod, its gain medium (Act 7) | flame fusion (Verneuil): alumina with a pinch of chromium oxide builds a red boule on a seed | Create's superheated mixer | alumina (alum spun in Oritech's centrifuge, then calcined) and chromium oxide (washed out of nickel ore, Act 7) | quark:red_corundum_cluster | 7 |
 | **Sapphire** | sapphire glass: a laser beam passes through it unburnt (Act 7) | flame fusion, undoped: alumina melts in the flame and builds a colourless boule on a seed, which is what real sapphire windows are | Create's superheated mixer | alumina (alum spun in Oritech's centrifuge, then calcined) | quark:white_corundum_cluster | 7 |
+| **Diamond** | precise cuts (abrasive, cutting edge) | Grow diamond seeds for diamond grist in Act 9. | Diamond crop | nine diamond grist | minecraft:diamond | 9 |
 
 ## Gem pockets
 

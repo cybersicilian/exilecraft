@@ -14,12 +14,12 @@
     "frequency": 0.0
   },
   "_original": {
-    "source": "jar:dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+    "source": "jar:server-1.21.1-20240808.144430-extra.jar",
     "placement": {
-      "spacing": 24,
-      "separation": 8,
+      "type": "minecraft:random_spread",
       "salt": 20083232,
-      "type": "minecraft:random_spread"
+      "separation": 8,
+      "spacing": 24
     }
   }
 }

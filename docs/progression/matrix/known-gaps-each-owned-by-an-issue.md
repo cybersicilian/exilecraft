@@ -179,7 +179,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `createoreexcavation` | materials | Cut (#1043; IE call 3): endless veins break finite early and repeat IE's excavator, the one vein system (finite veins, Act 6); zinc and lead come from exile-ores. All its recipes are removed and its items hidden. |
 | `createornithopterglider` | vehicles | Cut (Ian, 2026-11-29: "Paraglider early, cut glider"): Paragliders is the one glider. |
 | `createschematicchecker` | create-core | QoL: compares a placed build with its schematic; no content of its own. |
-| `createtrackmap` | vehicles | A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items. |
 | `createtranscontinental` | vehicles | Cut 2026-12-01 (Ian: get rid of the infinite railway): roads (Via Romana) are the world's travel network; players lay railways with Create. |
 | `creatingspace` | late-tech | Dropped from the pack (hook 11, #120): design call 1 gives space to Cosmonautics and CelesTech. |
 | `cucumber` | nature | Library for Mystical Agriculture. |
@@ -189,7 +188,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `enhancedcelestials` | nature | Left the pack on 2026-11-30 (ROSTER): Enhanced Celestials 6 was replaced by Enhanced Celestials 2's Core and Default Lunar Events, placed above. |
 | `exile_compat` | exile | Mixin patches between other mods; no content. |
 | `exile_lens` | exile | Dev-only screenshot client; not in the pack. |
-| `extendedwrenches` | create-core | All content cut: a second wrench; Create's wrench is the one (wave 3). |
 | `fastitemframes` | decor | Cut: Botania declares it incompatible (#881); vanilla item frames stay. |
 | `fragmentum` | depths | Library for Aquamirae. |
 | `frameworks` | frameworks | Not a mod: the ledger's namespace for the framework rulings (#139). Their owners are placed where they live: create:fluids (fluid transport), tconstruct:smeltery (molten metals), chemlib:elements (gases as fluids), create_dragons_plus:fan_types (the dye fluid) and supplementaries:soap (clearing colour). |

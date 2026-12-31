@@ -373,7 +373,6 @@ Variety also raises your maximum health, as Spice of Life does. This lives insid
 
 - Every 8 distinct dishes you have ever eaten adds half a heart, up to 10 extra hearts.
 - Only campfire, cooked and complex dishes count, not raw food or intermediates. A complex dish counts twice, so a built kitchen is the way to build health.
-- Colorful Hearts draws the extra hearts in their own row, in the UI kit's colours, beside First Aid's limb display.
 - The Ledger's food page lists each dish you have eaten and the ones you haven't. A lunchbox Curio eats the most varied food in it for you.
 
 Max health from variety is permanent. The meals multiplier comes from recent meals and changes daily. The two never count the same thing twice.

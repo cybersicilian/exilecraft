@@ -6,7 +6,6 @@
       "type": "tide:found_in_structures",
       "structures": [
         "minecraft:monument",
-        "betteroceanmonuments:ocean_monument",
         "exile_wilderness:drowned_resonator"
       ]
     },

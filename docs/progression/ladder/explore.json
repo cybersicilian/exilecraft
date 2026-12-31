@@ -22,7 +22,7 @@
       "by": [
         "ae2:meteorites",
         "betterdungeons:dungeons",
-        "bettermineshafts:mineshafts",
+        "exile_wilderness:old_workings",
         "nova_structures:structures"
       ],
       "status": "built"
@@ -45,7 +45,7 @@
       "gate": "Mossback Engine (Act 3)",
       "by": [
         "aquamirae:ice_maze",
-        "betterjungletemples:jungle_temples"
+        "exile_wilderness:overgrown_reliquary"
       ],
       "status": "built",
       "notes": "Alex's Magnetic Caves (Act 3) come by the Act 2 cave maps."
@@ -89,18 +89,18 @@
         "aether:dimension",
         "integrated_aether:observatory",
         "goety:places",
-        "betteroceanmonuments:monuments"
+        "exile_wilderness:drowned_resonator"
       ],
       "status": "built",
       "notes": "Place: Smokewater Hollows (Hardlands), docs/biomes.md, #2289."
     },
     "6": {
-      "verb": "Pass the Warden: the ancient city's portal, opened with the Heart of the Deep, leads into the Otherside.",
+      "verb": "Use the Heart of the Deep at the Hushed City gate to enter the Otherside.",
       "materials": [],
       "gate": "The Warden (Act 6): its drop, the Heart of the Deep",
       "by": [
         "deeperdarker:otherside",
-        "mr_dungeons_andtavernsancientcityoverhaul:ancient_city"
+        "exile_wilderness:hushed_city"
       ],
       "status": "built",
       "notes": "Place: the Outwash Plain (Hardlands, #1663), docs/biomes.md, #2289.",

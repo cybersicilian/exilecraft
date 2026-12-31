@@ -13,7 +13,7 @@
             {"from": "createaddition:power", "via": "part", "what": "every coil is wound from a Crafts & Additions copper spool (weave)", "items": ["createaddition:copper_spool", "oritech:magnetic_coil"]},
             {"from": "chemlib:elements", "via": "material", "what": "nickel in every coil and motor; silver for electrum"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in coils, motors and frames"},
-            {"from": "create_diamond_factory:diamonds", "via": "material", "what": "diamond with nickel makes adamant in the foundry"},
+            {"from": "minecraft:terrain", "via": "material", "what": "Combine mined diamonds with nickel in the foundry."},
             {"from": "ae2:certus", "via": "material", "what": "fluix with nickel makes energite (power parts)"},
             {"from": "createbiomass", "via": "part", "what": "bio-pellets for biopolymer (one biomass line)"},
             {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "ethanol extracts Liquid Resonance from Sourceberries in a centrifuge", "optional": true},

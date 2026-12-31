@@ -3008,16 +3008,6 @@
    "infinity_water_cell",
    "void_cell"
   ],
-  "extendedwrenches": [
-   "extended_wrench",
-   "extended_wrench/gear",
-   "extended_wrench/item",
-   "incomplete_wrench_head_augment",
-   "wrench_axis_augment",
-   "wrench_cog_augment",
-   "wrench_handle_augment",
-   "wrench_head_augment"
-  ],
   "farm_and_charm": [
    "bacon",
    "beetroot_bag",
