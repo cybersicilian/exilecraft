@@ -163,6 +163,8 @@ public final class Hauler extends Work {
         List<CoreWork.Want> wants = new ArrayList<>();
         for (CoreWork.Crate c : board.crates(mob.blockPosition(), CRATES)) {
             if (taken(null, c.pos()) || !inTown(level, c.pos())) continue;
+            // HaulBoard can outlive the crate's mark or ownership.
+            if (!(c.out() ? CoreWork.isOutCrate(level, c.pos()) : CoreWork.isInCrate(level, c.pos()))) continue;
             if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), List.of());
             if (c.out()) continue;
             if (wantAt == null) {   // what the station's next step is short of comes before its lid sample (#2809)
@@ -255,6 +257,7 @@ public final class Hauler extends Work {
                 if (!out.isEmpty()) carried.add(out);
             }
             case STOCK -> {
+                if (crate == null || !CoreWork.isInCrate(level, crate)) return false;
                 BlockPos drop = dropOff();
                 if (!walk(drop, 2.5)) return true;
                 carried.addAll(gather(level, drop, wanted));
@@ -289,6 +292,10 @@ public final class Hauler extends Work {
      */
     private boolean deliver() {
         ServerLevel level = (ServerLevel) mob.level();
+        // Once a reserved destination closes, finish this trip at home even if the crate reopens en route.
+        // Keep the recorded pack until the normal deposit or interruption code accounts for every stack.
+        boolean refund = trip == Trip.STOCK && (crate == null || !CoreWork.isInCrate(level, crate));
+        if (refund) crate = null;
         int accepted = carried.stream().mapToInt(ItemStack::getCount).sum();
         if (carried.size() > 1 && level.getGameTime() % SHOW_EACH == 0) {
             hold(carried.get((int) (level.getGameTime() / SHOW_EACH % carried.size())).copyWithCount(1));
@@ -342,7 +349,7 @@ public final class Hauler extends Work {
                 if (!rest.isEmpty()) setDown(rest);
             }
         }
-        delivered(level, accepted);
+        if (!refund) delivered(level, accepted);
         carried.clear();
         HaulBoard.strike(level, dropOff());
         hold(ItemStack.EMPTY);

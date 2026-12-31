@@ -42,7 +42,7 @@ public final class WorkRegistry {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
-                WORK_CRATE_BE.get(), (crate, side) -> new SidedInvWrapper(crate, side)));
+                WORK_CRATE_BE.get(), (crate, side) -> WorkCrates.sided(crate, new SidedInvWrapper(crate, side))));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(WORK_CRATE_ITEM);
         });

@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.work;
 
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.multiblock.LivePorts;
 import com.cybersicilian.exile_core.worktop.Worktop;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -105,9 +107,50 @@ public final class WorkCrates {
         return Worktop.get(level, crate, WorkCrateBlock.SAMPLE);
     }
 
+    /** A crate can be fitted, unloaded or replaced after discovery. The controller uses its own checked route. */
+    private static boolean open(WorkCrateBlockEntity crate) {
+        if (crate.isRemoved() || !(crate.getLevel() instanceof ServerLevel level)) return false;
+        BlockPos at = crate.getBlockPos();
+        return level.isLoaded(at) && level.getBlockEntity(at) == crate && !KeptStores.claimed(level, at);
+    }
+
+    /** Keep the original face rules. A previously issued capability must close on assembly too. */
+    static IItemHandler sided(WorkCrateBlockEntity crate, IItemHandler face) {
+        if (crate.getLevel() != null && crate.getLevel().isClientSide()) return face;
+        BooleanSupplier allowed = () -> open(crate);
+        return face instanceof IItemHandlerModifiable slots ? guarded(slots, allowed)
+                : new LivePorts.Items(new LivePorts.Bound<>(face, allowed));
+    }
+
+    /** Ordinary workers keep the original direction. Never redirect a saved input to a new output. */
+    public static IItemHandlerModifiable worker(WorkCrateBlockEntity crate) {
+        WorkMark mark = crate.mark();
+        return guarded(crate.worker(), () -> open(crate) && crate.mark() == mark);
+    }
+
+    // CombinedInvWrapper needs modifiable parts. Guard each one so closing one crate leaves its siblings usable.
+    private static IItemHandlerModifiable guarded(IItemHandlerModifiable slots, BooleanSupplier allowed) {
+        var live = new LivePorts.Items(new LivePorts.Bound<>(slots, allowed));
+        return new IItemHandlerModifiable() {
+            @Override public int getSlots() { return live.getSlots(); }
+            @Override public int getSlotLimit(int i) { return live.getSlotLimit(i); }
+            @Override public ItemStack getStackInSlot(int i) { return live.getStackInSlot(i); }
+            @Override public boolean isItemValid(int i, ItemStack stack) { return live.isItemValid(i, stack); }
+            @Override public ItemStack insertItem(int i, ItemStack stack, boolean simulate) {
+                return live.insertItem(i, stack, simulate);
+            }
+            @Override public ItemStack extractItem(int i, int count, boolean simulate) {
+                return live.extractItem(i, count, simulate);
+            }
+            @Override public void setStackInSlot(int i, ItemStack stack) {
+                if (allowed.getAsBoolean()) slots.setStackInSlot(i, stack.copy());
+            }
+        };
+    }
+
     private static IItemHandler joined(ServerLevel level, BlockPos station, WorkMark mark) {
         List<IItemHandlerModifiable> parts = new ArrayList<>();
-        for (WorkCrateBlockEntity crate : around(level, station)) if (crate.mark() == mark) parts.add(crate.worker());
+        for (WorkCrateBlockEntity crate : around(level, station)) if (crate.mark() == mark) parts.add(worker(crate));
         if (parts.isEmpty()) return EmptyItemHandler.INSTANCE;
         return parts.size() == 1 ? parts.get(0) : new CombinedInvWrapper(parts.toArray(IItemHandlerModifiable[]::new));
     }

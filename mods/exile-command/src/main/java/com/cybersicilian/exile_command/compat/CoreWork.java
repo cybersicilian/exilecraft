@@ -6,6 +6,7 @@ import com.cybersicilian.exile_command.role.Task;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile_core.work.StationWork;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 /**
  * Station work's one way into Exile Core (docs/station-work.md, #689): whether a block is a station, and one step of
@@ -188,7 +190,7 @@ public final class CoreWork {
     public static Optional<Want> refill(ServerLevel level, BlockPos stores, int radius, Crate crate,
                                         Predicate<ItemStack> stocked) {
         ItemStack sample = crate.sample();
-        if (crate.out() || sample.isEmpty()) return Optional.empty();
+        if (crate.out() || sample.isEmpty() || !isInCrate(level, crate.pos())) return Optional.empty();
         var selector = ExileServices.itemSelectors().compile(level, sample);
         if (selector.isEmpty()) {
             if (crate.missing() <= 0 || !stocked.test(sample)) return Optional.empty();
@@ -229,8 +231,13 @@ public final class CoreWork {
                 : animal instanceof net.minecraft.world.entity.animal.Cow;
     }
 
+    private static boolean available(BlockGetter level, BlockPos pos) {
+        return !(level instanceof ServerLevel server) || server.isLoaded(pos) && !KeptStores.claimed(server, pos);
+    }
+
     /** Whether the block is a Work Crate chalked "out" (a district's output, #2445). */
     public static boolean isOutCrate(BlockGetter level, BlockPos pos) {
+        if (!available(level, pos)) return false;
         BlockState state = level.getBlockState(pos);
         return state.is(WorkRegistry.WORK_CRATE.get()) && state.getValue(WorkCrateBlock.MARK) == WorkMark.OUT;
     }
@@ -266,7 +273,7 @@ public final class CoreWork {
 
     /** Chalks {@code sample} on the lid of the Work Crate at {@code pos} when it has none (#2451); false when no crate stands there. */
     public static boolean chalk(ServerLevel level, BlockPos pos, ItemStack sample) {
-        if (!loaded() || !(level.getBlockEntity(pos) instanceof WorkCrateBlockEntity)) return false;
+        if (!loaded() || !available(level, pos) || !(level.getBlockEntity(pos) instanceof WorkCrateBlockEntity)) return false;
         if (WorkCrates.sample(level, pos).isEmpty()) WorkCrateBlock.setSample(level, pos, sample);
         return true;
     }
@@ -288,16 +295,18 @@ public final class CoreWork {
 
     /** Whether the block is a Work Crate chalked "in" (a squad's supply crate, #1049); the client asks it too. */
     public static boolean isInCrate(BlockGetter level, BlockPos pos) {
+        if (!available(level, pos)) return false;
         BlockState state = level.getBlockState(pos);
         return state.is(WorkRegistry.WORK_CRATE.get()) && state.getValue(WorkCrateBlock.MARK) == WorkMark.IN;
     }
 
-    /** A loaded in crate's slots, as a worker reaches them; empty when there is none there now. */
+    /** A fitted assignment is present but closed. Absence would authorize fallback to the home stores. */
     public static Optional<IItemHandler> purse(ServerLevel level, BlockPos crate) {
+        if (KeptStores.claimed(level, crate)) return Optional.of(EmptyItemHandler.INSTANCE);
         if (!level.isLoaded(crate) || !(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c) || c.mark() != WorkMark.IN) {
             return Optional.empty();
         }
-        return Optional.of(c.worker());
+        return Optional.of(WorkCrates.worker(c));
     }
 
     /** Takes up to {@code amount} matching items out of a crate's slots; empty if none. */
@@ -310,22 +319,24 @@ public final class CoreWork {
 
     /** Takes the first stack out of a crate (a hauler's armful), past the lid's rules as a worker would. */
     public static ItemStack takeOut(ServerLevel level, BlockPos crate) {
-        if (!(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return ItemStack.EMPTY;
+        if (!isOutCrate(level, crate) || !(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c))
+            return ItemStack.EMPTY;
         var selector = WorkCrates.selector(level, crate);
-        for (int i = 0; i < c.getContainerSize(); i++) {
-            ItemStack here = c.getItem(i);
+        IItemHandler out = WorkCrates.worker(c);
+        for (int i = 0; i < out.getSlots(); i++) {
+            ItemStack here = out.getStackInSlot(i);
             if (!here.isEmpty() && (selector.isEmpty() || selector.get().test(here)))
-                return c.worker().extractItem(i, here.getCount(), false);
+                return out.extractItem(i, here.getCount(), false);
         }
         return ItemStack.EMPTY;
     }
 
     /** Puts a stack into a crate; returns what didn't fit (all of it when the crate is gone). */
     public static ItemStack fill(ServerLevel level, BlockPos crate, ItemStack stack) {
-        if (!(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return stack;
+        if (!available(level, crate) || !(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return stack;
         if (c.mark() == WorkMark.IN && WorkCrates.selector(level, crate).filter(rule -> !rule.test(stack)).isPresent())
             return stack;
-        return ItemHandlerHelper.insertItem(c.worker(), stack, false);
+        return ItemHandlerHelper.insertItem(WorkCrates.worker(c), stack, false);
     }
 
     private static Worker worker(ServerLevel level, BlockPos station, PathfinderMob mob, ToIntFunction<String> levelIn) {
