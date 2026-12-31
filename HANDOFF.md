@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 11:33 MST, by codex-mcp-client: Redstone Checks eaad25272d and f1caef82e8 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 12:52 MST, by codex-mcp-client: Verified all three .10 systems through 331d2c329 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -518,9 +518,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-31 11:33 MST** · codex-mcp-client · `h-1c2558` — Redstone Checks eaad25272d and f1caef82e8 (#3838). **Next:** Keep the build hold.
-- **2026-12-31 11:27 MST** · codex-mcp-client · `h-433b69` — Regional Supplies (#3838). **Next:** Keep the build hold.
-- **2026-12-31 11:10 MST** · codex-mcp-client · `h-c04b32` — Production Orders (#3848). **Next:** Serial #3849.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 12:52 MST** · codex-mcp-client · `h-fa941b` — Verified all three .10 systems through 331d2c329 (#3838). **Next:** Keep builds and publishing on hold.
 <!-- /composite:deltas -->
 
 ## Updating this document
