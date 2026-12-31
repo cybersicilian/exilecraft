@@ -13,10 +13,10 @@
     },
     {
       "id": "exile_core:alternator_module",
-      "act": 3,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 15,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -53,6 +53,14 @@
     },
     {
       "id": "exile_core:brass_generator_module",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_hand_crank",
       "act": 1,
       "change": "keep",
       "skill": "engineering",
@@ -128,6 +136,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:bronze_alternator_module",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:bronze_capacity_upgrade",
       "act": 3,
       "change": "keep",
@@ -139,8 +155,8 @@
       "id": "exile_core:bronze_drain_hatch",
       "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 15,
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
@@ -155,24 +171,32 @@
       "id": "exile_core:bronze_fluid_hatch",
       "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 15,
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
       "id": "exile_core:bronze_generator_module",
       "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 15,
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_hand_crank",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
       "id": "exile_core:bronze_input_hatch",
       "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 15,
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
@@ -192,19 +216,35 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:bronze_mechanical_power_receiver",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_operator_panel",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:bronze_output_hatch",
       "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 15,
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
       "id": "exile_core:bronze_power_receiver",
       "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 15,
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
@@ -219,6 +259,14 @@
       "id": "exile_core:bronze_screw",
       "act": 3,
       "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_signal_interface",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
@@ -238,20 +286,12 @@
       "station": "exile:workbench"
     },
     {
-      "id": "exile_core:charge_meter",
-      "act": 1,
+      "id": "exile_core:cobalt_alternator_module",
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
-    },
-    {
-      "id": "exile_core:charge_relay",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_capacity_upgrade",
@@ -266,8 +306,8 @@
       "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_efficiency_upgrade",
@@ -282,24 +322,32 @@
       "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_generator_module",
       "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_hand_crank",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_input_hatch",
       "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_machine_core",
@@ -318,20 +366,36 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:cobalt_mechanical_power_receiver",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_operator_panel",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:cobalt_output_hatch",
       "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_power_receiver",
       "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "level": 45,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:cobalt_processing_upgrade",
@@ -354,6 +418,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:cobalt_signal_interface",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:cobalt_speed_upgrade",
       "act": 5,
       "change": "keep",
@@ -370,7 +442,79 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:duratium_alternator_module",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_drain_hatch",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_fluid_hatch",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_generator_module",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_hand_crank",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_input_hatch",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
       "id": "exile_core:duratium_machine_frame",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_mechanical_power_receiver",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_operator_panel",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
+      "id": "exile_core:duratium_output_hatch",
       "act": 8,
       "change": "keep",
       "skill": "engineering",
@@ -384,6 +528,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:duratium_power_receiver",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
       "id": "exile_core:duratium_rod",
       "act": 8,
       "change": "keep",
@@ -394,6 +546,14 @@
       "act": 8,
       "change": "keep",
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:duratium_signal_interface",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "exile_core:hand_crank",
@@ -424,17 +584,125 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:primitive_alternator_module",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_drain_hatch",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_fluid_hatch",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_generator_module",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_input_hatch",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:primitive_machine_frame",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:primitive_mechanical_power_receiver",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_operator_panel",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_output_hatch",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_power_receiver",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:primitive_signal_interface",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:signal_interface",
-      "act": 2,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 10,
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_alternator_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_drain_hatch",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_fluid_hatch",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_generator_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_hand_crank",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_input_hatch",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
@@ -446,9 +714,49 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:steel_mechanical_power_receiver",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_operator_panel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_output_hatch",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_power_receiver",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:steel_screw",
       "act": 4,
       "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_signal_interface",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
       "station": "exile:workbench"
     },
     {

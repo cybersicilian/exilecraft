@@ -15,6 +15,20 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def check_gates(ledger, ids, entries):
+    """Check guide metadata only. Crafting enforcement uses separate station and recipe rules."""
+    gates = {entry['id']: entry for entry in entries}
+    assert len(gates) == len(entries), 'Duplicate framework progression ID'
+    for item in sorted(ids):
+        row = ledger[item]
+        want = dict(id=item, act=int(row['act']), change=row['change'])
+        for key in ('station', 'skill', 'level'):
+            if row[key]:
+                want[key] = int(row[key]) if key == 'level' else row[key].lower() if key == 'skill' else row[key]
+        assert gates.get(item) == want, (item, gates.get(item), want)
+    return gates
+
+
 def check():
     ledger = {}
     for path in LEDGER.glob('*.csv'):
@@ -64,11 +78,14 @@ def check():
                 assert read(ASSETS/f'models/formed/facades/{name}{suffix}.json')['elements']
             assert read(ASSETS/f'models/item/{name}.json')['elements']
     assert len(PANELS) == 11 and len(ids) == 66 and 'exile_core:operator_panel' in ids
+    frames = {f'exile_core:{grade}_machine_frame' for grade in TIERS}
+    gates = check_gates(ledger, ids | frames, read(DATA/'exile/progression/frameworks.json')['entries'])
     for grade in TIERS:
         assert lang['tooltip.exile_core.operator_panel.'+grade]
         for part in ('charge_meter', 'charge_relay'):
             name = part if grade == 'brass' else grade+'_'+part
             assert 'exile_core:'+name not in ledger and 'exile_core:'+name not in stations
+            assert 'exile_core:'+name not in gates
             assert not (DATA/f'recipe/{name}.json').exists()
     rates = re.findall(r'^    ([A-Z]+)\(([\d_]+), ([\d_]+), ([\d_]+), (\d)\)', (JAVA/'PanelGrade.java').read_text(), re.M)
     assert [r[0].lower() for r in rates] == list(TIERS)
@@ -79,7 +96,7 @@ def check():
         assert int(power) > (int(rates[i-1][3]) if i else 0), grade
         if i >= 3:
             assert int(power) == (i-2)*ring, grade
-    print(f'{len(ids)} unique panel recipes, six matching grids, stock Acts, labels, models and rates OK')
+    print(f'{len(ids)} unique panel recipes, six matching grids, generated progression, stock Acts, labels, models and rates OK')
 
 
 if __name__ == '__main__':
