@@ -103,7 +103,7 @@ arc("novice_spell_book", "Novice Spell Book", 3, "A book, two source gems, leath
     "recipe", "exile:arcana_bench",
     notes="Was a book and four iron tools (cut gear). Tier I glyphs. The worn-notebook alternate is off (one recipe)")
 arc("apprentice_spell_book", "Apprentice Spell Book", 5,
-    "Novice book, obsidian, two gold, epic ink, two source blocks, two blaze rods (tier from the ink; C10c, #404)",
+    "Novice book, obsidian, two gold, rare ink, two source blocks, two blaze rods (Arcana 30)",
     "recipe", "exile:arcana_bench", notes="Was diamonds and quartz blocks (diamonds are Act 6). Tier II glyphs")
 arc("archmage_spell_book", "Archmage Spell Book", 8,
     "Apprentice book, the ender reagent, two gold, legendary ink, a nether star, a wilden tribute, two source blocks (C10c, #404)",

@@ -151,7 +151,7 @@ Use the book you already carry so the upgrade keeps its spells. Group duplicate 
 
 | Book to Make | Add to the Previous Book | Where and When |
 | --- | --- | --- |
-| [[ars_nouveau:apprentice_spell_book|Mage’s Spell Book]] | Obsidian, two gold ingots, Epic Ink, two Source Gem Blocks and two blaze rods | Work the front edge three times at the six-place Arcana Bench. |
+| [[ars_nouveau:apprentice_spell_book|Mage’s Spell Book]] | Obsidian, two gold ingots, Rare Ink, two Source Gem Blocks and two blaze rods | Work the front edge three times at the six-place Arcana Bench. |
 | [[ars_nouveau:archmage_spell_book|Archmage Spell Book]] | Popped chorus fruit or a shulker shell, two gold ingots, Legendary Ink, a nether star, Wilden Tribute and two Source Gem Blocks | **At night**, on a tray with at least seven places. Keep the study and add a Scribe’s Table, Inscription Table or Scroll Forge touching the bench to reach nine. Work the front edge twice. |
 
 ## Copy a Spell to Parchment
