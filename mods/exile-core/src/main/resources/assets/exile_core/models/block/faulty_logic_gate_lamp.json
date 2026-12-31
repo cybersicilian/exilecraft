@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/copper_bulb"
+    "all": "exile_core:block/wiring/faulty_logic_gate_lamp"
   }
 }

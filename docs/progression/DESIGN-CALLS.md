@@ -14404,6 +14404,14 @@ points.
   item-to-fluid recipes, not block points). `tools/progression/check_block_heat.py` (CI) keeps it that way and checks
   the table's rows.
 
+## Signal Variants and Charge (#405, #3427, #3838)
+
+The Tinkering Table offers any member of a matching group as a fresh item. Keep cells outside that group so a
+spent cell cannot come back fully charged. Cut a cell into Cinnabar Block Bricks at the side of a Mason Table.
+Only the decorative finishes convert back and forth. Glowstone starts the decorative Signal Lamp group, matching
+other lamp ingredient substitutions. A Framed Signal Source lacks the cell’s charge property, so it needs a
+neighbouring supply just like a framed switch or a decorated Signal Torch.
+
 ## Wiring S4: the redstone hook rows (#2498, agent defaults, 2026-12-12; default, Ian may overrule)
 
 Each modded `hook` row of #2498 is settled against what signal wiring now does (wires #3382, timers and actuators

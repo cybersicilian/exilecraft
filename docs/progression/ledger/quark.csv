@@ -158,7 +158,7 @@ quark,quark:chorus_fruit_block,Chorus fruit block,block,8,"Chorus fruit; Mechani
 quark,quark:stick_block,Stick block,block,1,"Sticks; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,Fuel 900 ticks
 quark,quark:bonded_leather,Bonded leather,block,1,"Leather; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,tailoring,1,keep,none,,
 quark,quark:bonded_rabbit_hide,Bonded rabbit hide,block,1,"Rabbit hide; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,tailoring,1,keep,none,,
-quark,quark:*_crystal_lamp,Crystal lamps,block,4,"Amethyst, glowstone and redstone at the workbench",exile:workbench,construction,22,keep,none,,Rainbow Lamps made from amethyst (Use Corundum false). Glowstone puts it at Act 4
+quark,quark:*_crystal_lamp,Crystal lamps,block,4,"Amethyst, glowstone and Cinnabar Dust at the workbench",exile:workbench,construction,22,keep,none,,Rainbow Lamps made from amethyst (Use Corundum false). Glowstone puts it at Act 4
 quark,quark:stone_lamp,Quark stone lamp,block,-,Cut: one lamp family,,,,cut,config,supplementaries:stone_lamp,Celebratory Lamps off
 quark,quark:stone_brick_lamp,Quark stone brick lamp,block,-,Cut: one lamp family,,,,cut,config,supplementaries:stone_lamp,
 quark,quark:*corundum*,"Corundum crystals, panes and lamps",block,2,"Mined from crystal pockets world generation places, one colour per climate; clusters grow on the blocks",exile:workbench,construction,10,worldgen,datapack,,"exile-ores (#949), y 0-48: red badlands, orange savanna, yellow desert, green jungle, blue ocean, indigo forest, violet mountains, white snowy, black swamp. Quark's own placement stays off (dimensions list empty). A decor crystal for rockhounding; nothing in the pack uses alumina (materials.md)"
@@ -203,7 +203,7 @@ quark,quark:crab_bucket*,Crab bucket,item,0,Catch a crab in a water bucket,,,,ke
 quark,quark:axolotl_bucket_*,Axolotl bucket variants,item,0,Vanilla axolotl bucket (Buckets Show Inhabitants model ids),,,,keep,none,,
 quark,quark:tropical_fish_bucket_*,Tropical fish bucket variants,item,0,Vanilla tropical fish bucket (model ids),,,,keep,none,,
 quark,quark:*_spawn_egg,Quark spawn eggs,item,0,Creative only,,,,hide,none,,Spawn eggs are creative only; hidden from EMI
-quark,quark:ender_watcher,Ender watcher,block,4,"Redstone, an ender eye and obsidian",exile:workbench,engineering,22,keep,none,,"verb: watch: a trigger lit while a player looks at it, read by a signal wire beside it (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
+quark,quark:ender_watcher,Ender watcher,block,4,"Cinnabar Dust, an ender eye and obsidian",exile:workbench,engineering,22,keep,none,,"verb: watch: a trigger lit while a player looks at it, read by a signal wire beside it (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 quark,quark:redstone_randomizer,Redstone randomizer,block,-,Not offered: see replaced_by,,,,cut,datapack,exile_core:faulty_logic_gate_lamp,"Random output is the faulty gate lamp's job (#3408). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 quark,quark:obsidian_pressure_plate,Obsidian pressure plate,block,4,Obsidian,exile:workbench,engineering,22,keep,none,,"verb: sense players: a plate only players press, a trigger on a signal wire (#3382); redstone is the wire's hidden carrier. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 quark,quark:iron_button,Iron button,block,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:stone_button,"One button per job: any button is a trigger on a signal wire (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
@@ -346,7 +346,7 @@ supplementaries,supplementaries:blackstone_*,Blackstone tiles and lamp,block,4,B
 supplementaries,supplementaries:stone_lamp,Stone lamp (the one stone lamp),block,0,Stone and a torch at the masonry table,exile:masonry_table,construction,1,keep,none,,
 supplementaries,supplementaries:deepslate_lamp,Deepslate lamp,block,0,Deepslate and a torch,exile:masonry_table,construction,1,keep,none,,
 supplementaries,supplementaries:end_stone_lamp,End stone lamp,block,8,End stone and an end rod,exile:masonry_table,construction,55,keep,none,,
-supplementaries,supplementaries:redstone_lantern,Redstone lantern,block,1,Iron nugget and a redstone torch,exile:forge,smithing,5,keep,none,,"A lamp, not a circuit part: kept as decor"
+supplementaries,supplementaries:redstone_lantern,Signal Lantern,block,1,Iron nugget and a Signal Torch,exile:forge,smithing,5,keep,none,,"A lamp, not a circuit part: kept as decor"
 supplementaries,supplementaries:lapis_bricks*,Lapis bricks,block,3,Lapis,exile:masonry_table,construction,15,keep,none,,
 supplementaries,supplementaries:checker*,Checker blocks,block,4,Cobblestone and blackstone,exile:masonry_table,construction,22,keep,none,,Needs blackstone (Act 4) by its recipe; raised: its materials open at Act 4 (#2512)
 supplementaries,supplementaries:ash*,"Ash, ash bricks",block,0,Ash falls from burnt wood and burning mobs; ash bricks are fired ash,exile:masonry_table,construction,1,keep,none,,Wood ash (#c:dusts/ash) is the in-world source of potash and lye: materials asked to make lye from it

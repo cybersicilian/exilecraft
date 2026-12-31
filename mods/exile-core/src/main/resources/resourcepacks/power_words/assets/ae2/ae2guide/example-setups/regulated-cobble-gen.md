@@ -15,7 +15,7 @@ Due to how annihilation planes work (they act like <ItemLink id="import_bus" />s
 facing an <ItemLink id="export_bus" /> with a <ItemLink id="redstone_card" /> (since you cannot go directly import to export
 with no storage in between). We have to be a bit more roundabout.
 
-<ItemLink id="toggle_bus" />ses allow you to connect and disconnect parts of your network with power, but they cause
+<ItemLink id="toggle_bus" />ses allow you to connect and disconnect parts of your network with signals, but they cause
 the network to reboot whenever they do this. There is a simple workaround: put the toggle bus on a [subnetwork](../ae2-mechanics/subnetworks.md)
 such that it only reboots the subnet.
 

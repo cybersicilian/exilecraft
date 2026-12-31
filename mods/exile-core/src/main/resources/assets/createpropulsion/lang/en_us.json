@@ -1,3 +1,3 @@
 {
-  "createpropulsion.solid_fuel_thruster.tooltip.summary": "Pulse redstone to ignite one item. Cutting the signal leaves it burning. Wrench the hatch open to feed more fuel automatically from storage behind it."
+  "createpropulsion.solid_fuel_thruster.tooltip.summary": "Send a signal pulse to ignite one fuel item. Cutting the signal leaves it burning. Wrench the hatch open to feed more fuel automatically from storage behind it."
 }

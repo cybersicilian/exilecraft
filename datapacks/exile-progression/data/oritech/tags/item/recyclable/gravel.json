@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:dispenser",
+    "minecraft:dropper",
+    "minecraft:observer"
+  ]
+}

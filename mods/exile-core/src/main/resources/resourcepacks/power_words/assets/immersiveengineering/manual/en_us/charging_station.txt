@@ -1,6 +1,3 @@
-Charging Station
-Charge your glasses!
-<&recipe>The Charging Station is a device that allows you to charge tools and other items that can accept energy.<br>
-Power can be input through the bottom or the back and items can be placed in manually or inserted automatically.<np>
-The electron tubes at the front give a feedback about the charge fraction of the item.<br>
-Comparators can be used to read the current charge fraction of the item as power.<br>
+Checking a Supply
+Test Lamp
+<&recipe>Choose Test Lamp at Engineering 5. Sneak and use a Light Bulb on an Energy Wire. A chime and sparks mean the line is live. Smoke means a cut or empty feed. The gauge reports the share of charge in the stores feeding the line. Check a tool’s own charge on the tool.

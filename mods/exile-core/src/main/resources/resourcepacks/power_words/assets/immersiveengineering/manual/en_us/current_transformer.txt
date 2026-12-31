@@ -1,0 +1,5 @@
+Current Transformer
+88 Flux per hour!
+The Current Transformer is a measurement device for electrical throughput.<br>
+It can be hooked up in any powerline and will keep track of energy transferred through it, returning an average Flux/t upon rightclick.<br>
+Read the base with Wet Finger. The dial shows the share of the wire’s maximum transfer rate in use, from 0 to 15.

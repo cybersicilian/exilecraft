@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_daylight_detector",
+  "textures": {
+    "top": "exile_core:block/wiring/timer_3s_pulse",
+    "side": "exile_core:block/wiring/housing_pulse"
+  }
+}

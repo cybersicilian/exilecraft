@@ -19,7 +19,7 @@ superbwarfare,superbwarfare:awm,AWM,item,-,cut,,,,cut,datapack,Iron's Arms and C
 superbwarfare,superbwarfare:awm_blueprint,AWM Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:backpack_linked_magazine,Backpack Linked Magazine,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:barbed_wire,Barbed Wire,block,1,iron bars,,construction,,keep,none,,slows and cuts whatever walks through it: the approach
-superbwarfare,superbwarfare:battery,Battery,item,3,copper and redstone,,engineering,,keep,none,,
+superbwarfare,superbwarfare:battery,Battery,item,3,copper and Cinnabar Dust,,engineering,,keep,none,,
 superbwarfare,superbwarfare:battle_of_wits,Battle of Wits,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perks go to the vise
 superbwarfare,superbwarfare:beast,BEAST,item,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:beast_bullet,BEAST Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
@@ -38,7 +38,7 @@ superbwarfare,superbwarfare:cannon_core,Cannon Core,item,5,steel and a precision
 superbwarfare,superbwarfare:cast_no_shadows,Cast No Shadows,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:catapult_controller,Catapult Controller,block,9,A wired stockpile switch inside an iron plate frame,exile:grand_assembly_table,engineering,,keep,none,,vehicles are Act 9 and 10; ring 6 recipe (#700)
 superbwarfare,superbwarfare:catapult_shuttle,Catapult Shuttle,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:cell,Cell,item,3,"redstone, gold and iron",,engineering,,keep,none,,
+superbwarfare,superbwarfare:cell,Cell,item,3,"Cinnabar Dust, gold and iron",,engineering,,keep,none,,
 superbwarfare,superbwarfare:cemented_carbide_action,Cemented Carbide Action,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
 superbwarfare,superbwarfare:cemented_carbide_axe,Cemented Carbide Axe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_barrel,Cemented Carbide Barrel,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
@@ -78,7 +78,7 @@ superbwarfare,superbwarfare:deepslate_scheelite_ore,Deepslate Scheelite Ore,bloc
 superbwarfare,superbwarfare:deepslate_silver_ore,Deepslate Silver Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
 superbwarfare,superbwarfare:defuser,Defuser,item,3,"An iron ingot, an iron nugget and two sticks",,engineering,,recipe,datapack,,"makes a mine safe to lift; recipe rewritten: iron for the steel (Act 4), so it comes with the claymore (#1093)"
 superbwarfare,superbwarfare:desperado,Desperado,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
-superbwarfare,superbwarfare:detonator,Detonator,item,3,a redstone torch and a copper sheet,,engineering,,recipe,datapack,,plastic swapped for copper: a switch carries power
+superbwarfare,superbwarfare:detonator,Detonator,item,3,a Signal Torch and a copper sheet,,engineering,,recipe,datapack,,plastic swapped for copper: a switch carries power
 superbwarfare,superbwarfare:devotion,Devotion,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:devotion_blueprint,DEVOTION Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:diamond_hammer,Diamond Hammer,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
@@ -106,7 +106,7 @@ superbwarfare,superbwarfare:flying_flare_ammo,Aircraft Flare Ammo,item,9,"the as
 superbwarfare,superbwarfare:fourth_times_charm,Fourth Time's The Charm,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:fumo_25,FuMO25 Fire Control Radar,block,-,cut,,,,cut,datapack,Exile fire control (CBC) and the artillery indicator,a second fire-control system
 superbwarfare,superbwarfare:functional_perk_data_chip,Functional Perk Data Chip,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perks go to the vise
-superbwarfare,superbwarfare:fusee,Fuse,item,3,redstone and iron,,engineering,,keep,none,,
+superbwarfare,superbwarfare:fusee,Fuse,item,3,Cinnabar Dust and iron,,engineering,,keep,none,,
 superbwarfare,superbwarfare:galena,Raw Galena,item,2,one item: chemlib:lead_ingot,,,,merge,datapack,chemlib:lead_ingot,one item per material (Almost Unified)
 superbwarfare,superbwarfare:galena_ore,Galena Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
 superbwarfare,superbwarfare:ge_helmet_m_35,German M35 Helmet,item,-,cut,,,,cut,datapack,Tinkers armor and the accessory pool,gear rule
@@ -138,7 +138,7 @@ superbwarfare,superbwarfare:homemade_shotgun,Homemade Shotgun,item,-,cut,,,,cut,
 superbwarfare,superbwarfare:hpj_11_blueprint,H/PJ-11 CIWS Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:hunting_rifle,Hunting Rifle,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:hunting_rifle_blueprint,Hunting Rifle Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:iff,IFF,item,7,"copper, lapis, redstone",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"friend or foe: worn in its slot, it marks your party on screen out to 512 blocks (a party is a vanilla team, #3013); towers do not read it (#2960)"
+superbwarfare,superbwarfare:iff,IFF,item,7,"copper, lapis, Cinnabar Dust",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"friend or foe: worn in its slot, it marks your party on screen out to 512 blocks (a party is a vanilla team, #3013); towers do not read it (#2960)"
 superbwarfare,superbwarfare:igla_9k38,IGLA-9K38 MANPADS,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:igla_9k38_blueprint,IGLA-9K38 MANPADS Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:incendiary_bullet,Incendiary Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
@@ -288,7 +288,7 @@ superbwarfare,superbwarfare:scheelite,Raw Scheelite,item,9,one item: chemlib:tun
 superbwarfare,superbwarfare:scheelite_ore,Scheelite Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
 superbwarfare,superbwarfare:secondary_cataclysm,Secondary Cataclysm,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:secondary_cataclysm_blueprint,Secondary Cataclysm Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:seeker,Seeker,item,5,"quartz, compass, comparator",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
+superbwarfare,superbwarfare:seeker,Seeker,item,5,"Amethyst shard, iron, compass, quartz and Threshold Switch",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:senpai_spawn_egg,Senpai Spawn Egg,item,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:sentinel,Sentinel,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:sentinel_blueprint,SENTINEL Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
@@ -304,7 +304,7 @@ superbwarfare,superbwarfare:sks,SKS,item,-,cut,,,,cut,datapack,Iron's Arms and C
 superbwarfare,superbwarfare:sks_blueprint,SKS Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:slime_covered_leather,Slime Covered Leather,item,-,cut,,,,cut,datapack,the pack's plastic (Act 7),one plastic
 superbwarfare,superbwarfare:small_aerial_bomb,Small Aerial Bomb,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:small_battery_pack,Small Battery Pack,item,5,"copper, lithium, glass and redstone",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,verb: the one battery pack: a part of the vehicles and powered emplacements at the assembling table; lithium cell (material-roles C15); the four-battery recipe is removed; the one battery pack
+superbwarfare,superbwarfare:small_battery_pack,Small Battery Pack,item,5,"copper, lithium, glass and Cinnabar Dust",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,verb: the one battery pack: a part of the vehicles and powered emplacements at the assembling table; lithium cell (material-roles C15); the four-battery recipe is removed; the one battery pack
 superbwarfare,superbwarfare:small_container,Small Container,block,4,made by the assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:small_rocket,Small Caliber Rocket,item,4,"copper, explosives, grain",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,Type-63 rounds
 superbwarfare,superbwarfare:small_shell_aa,Small Caliber Anti Air Shells,item,7,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,anti-air

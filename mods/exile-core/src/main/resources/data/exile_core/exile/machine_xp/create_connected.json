@@ -68,9 +68,6 @@
   "create_connected:kinetic_battery": {
     "build": 8
   },
-  "create_connected:sequenced_pulse_generator": {
-    "build": 8
-  },
   "create_connected:linked_transmitter": {
     "build": 3
   }

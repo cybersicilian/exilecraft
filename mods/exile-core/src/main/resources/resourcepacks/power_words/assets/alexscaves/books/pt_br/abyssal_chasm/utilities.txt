@@ -39,7 +39,7 @@
 
 
 
-    Provided there is liquid above and empty space below when activated by power, this block will move all the fluids above it below it, making it 	Desde que haja líquido acima e espaço vazio abaixo quando ativado com energia, este bloco moverá todos os fluidos acima para baixo, tornando-o conveniente para construção aquática.
+    Provided there is liquid above and empty space below when activated by a signal, this block will move all the fluids above it below it, making it 	Desde que haja líquido acima e espaço vazio abaixo quando ativado com energia, este bloco moverá todos os fluidos acima para baixo, tornando-o conveniente para construção aquática.
 	Os Profundos podem trocar uma grande variedade de itens - alguns exclusivos para eles. Um comum é a §lBomba §lde §lTinta§r e a §lBomba §lde §lTinta §lLuminosa§r, que criam uma poça de tinta quando lançadas, que pode causar cegueira e brilho, respectivamente. A variante de brilho pode ser útil para chamar a atenção de um Quebra-Casco nas proximidades.
 	A Pérola de Observação pode ser uma novidade útil para acompanhar a opinião dos Profundos. Ela muda de cor dependendo do humor deles em relação ao estranho que a observa.
 	A Ortolança é uma arma corpo a corpo que pode ser mantida pressionada para realizar um ataque de carga poderoso. Essa carga deixará um rastro de ondas atrás de si, que causam dano adicional.

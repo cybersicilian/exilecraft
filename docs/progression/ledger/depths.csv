@@ -262,7 +262,7 @@ alexscaves,alexscaves:ominous_catalyst,Ominous Catalyst,item,2,an amber curiosit
 alexscaves,alexscaves:heavy_bone,Heavy Bone,item,2,large dinosaurs,,,,keep,none,,"bone meal; ominous catalyst. Not a Tinkers material (#623): the stun is the warhammer's Smash"
 alexscaves,alexscaves:sea_glass_shards,Sea Glass Shards,item,4,breaking muck,,,,keep,none,,depth glass; glass
 alexscaves,alexscaves:depth_charge,Depth Charge,item,4,Mine Guardians,,,,keep,none,,thrown underwater explosive; the drain
-alexscaves,alexscaves:drain,Drain,block,4,"a bucket, a depth charge and redstone",exile:workbench,engineering,22,keep,none,,moves fluid from above to below
+alexscaves,alexscaves:drain,Drain,block,4,"a bucket, a depth charge and Cinnabar Dust",exile:workbench,engineering,22,keep,none,,moves fluid from above to below
 alexscaves,alexscaves:bioluminesscence,Bioluminesscence,item,4,Gossamer Worms,,,,keep,none,,"torches, floater, glowing potion"
 alexscaves,alexscaves:floater,Floater,item,4,bioluminescence and a ping-pong sponge,exile:workbench,agility,22,keep,none,,rises to the surface fast
 alexscaves,alexscaves:ink_bomb,Ink Bomb,item,4,Deep One barter,,,,keep,none,,thrown blindness
@@ -315,7 +315,7 @@ alexscaves,alexscaves:fissile_core,Fissile Core,item,8,Nucleepers,,,,keep,none,,
 alexscaves,alexscaves:nuclear_furnace*,,item,8,"charred remnants, raw uranium and the pack's blast furnace",exile:engineering_bench,engineering,55,recipe,datapack,,eight make a smelter five times as fast (blasting recipes only) that burns uranium rods; waste must be drummed or it goes critical
 alexscaves,alexscaves:nuclear_bomb,Nuclear Bomb,block,8,"Not offered: merged into hbm:nuke_gun_type",,,,merge,datapack,hbm:nuke_gun_type,"Ian 2026-12-07 (hbm-port.md call 2, #3400): recipe removed by recipe_rules/hbm_merges.json; the Tremorzilla egg hatches from an HBM strike instead (#3401)"
 alexscaves,alexscaves:nuclear_siren,Nuclear Siren,block,8,"charred remnant, iron and raw uranium",exile:grand_assembly_table,engineering,55,keep,none,,ring 6 recipe (#700)
-alexscaves,alexscaves:remote_detonator*,,item,8,"a fissile core, plastic plates and redstone",exile:engineering_bench,engineering,55,recipe,datapack,,plastic plates in place of polymer
+alexscaves,alexscaves:remote_detonator*,,item,8,"a fissile core, plastic plates and Cinnabar Dust",exile:engineering_bench,engineering,55,recipe,datapack,,plastic plates in place of polymer
 alexscaves,alexscaves:music_disc_fusion,Music Disc,item,8,disc fragments,,,,keep,none,,
 alexscaves,alexscaves:disc_fragment_fusion,Disc Fragment,item,8,toxic ruins,,,,keep,none,,
 alexscaves,alexscaves:cave_tablet,Cave Tablet,item,2,"vanilla structures (bastion, desert, jungle temple, ocean ruins, mansion, witch hut) and cave cabins",,exploration,10,keep,none,,names one cave biome: the spelunkery table reads it
@@ -334,7 +334,7 @@ alexscaves,alexscaves:corrodent_teeth,Corrodent Teeth,item,6,Corrodents,,,,keep,
 alexscaves,alexscaves:vesper_wing,Vesper Wing,item,6,Vespers,,,,keep,none,,food row
 alexscaves,alexscaves:peering_coprolith,Peering Coprolith,block,6,porous coprolith and pure darkness,exile:masonry_table,construction,38,keep,none,,
 alexscaves,alexscaves:coprolith_coal_ore,Coprolith Coal Ore,block,6,mined in the Forlorn Hollows,,mining,38,keep,none,,"c:ores/coal; Forlorn-only, so exile-ores stays the one ore table"
-alexscaves,alexscaves:guanostone_redstone_ore,Guanostone Redstone Ore,block,6,mined in the Forlorn Hollows,,mining,38,keep,none,,c:ores/redstone; deep redstone
+alexscaves,alexscaves:guanostone_redstone_ore,Guanostone Cinnabar Ore,block,6,mined in the Forlorn Hollows,,mining,38,keep,none,,c:ores/redstone; deep redstone
 alexscaves,alexscaves:galena_iron_ore,Galena Iron Ore,block,3,mined in the Magnetic Caves,,mining,15,keep,none,,c:ores/iron; Magnetic-only
 alexscaves,alexscaves:radrock_uranium_ore,Radrock Uranium Ore,block,8,Mining 55; Act 8 tool tier,,mining,55,gate,datapack,,"c:ores/uranium; the Toxic Caves are the pack's uranium deposit; in #exile_tinkers:needs_tier_8_tool, so only an Enderite-headed pick mines it (#860, #929)"
 alexscaves,alexscaves:occult_gem,Occult Gem,item,6,Watchers; forlorn ruins,,,,keep,none,,"totem, beholder, idol"
@@ -492,7 +492,7 @@ alexscaves,alexscaves:ferrouslime_ball,Ferrouslimeball,item,3,Ferrouslimes,,,,ke
 alexscaves,alexscaves:metal_swarf,Metal Swarf,block,3,"ferrouslime, raw iron and gravel",,,,keep,none,,smelts to scrap metal
 alexscaves,alexscaves:copper_valve,Copper Valve,block,3,copper and scrap metal,exile:workbench,construction,15,keep,none,,ruin decor
 alexscaves,alexscaves:quarry,Magnetic Quarry,block,-,removed: an area quarry,,,,cut,datapack,create:mechanical_drill (Create's drills and contraptions),recipe off
-alexscaves,alexscaves:magnetic_activator,Magnetic Activator,block,3,scrap metal and redstone,exile:workbench,engineering,15,keep,none,,ring 4 recipe (#700)
+alexscaves,alexscaves:magnetic_activator,Magnetic Activator,block,3,scrap metal and Cinnabar Dust,exile:workbench,engineering,15,keep,none,,ring 4 recipe (#700)
 alexscaves,alexscaves:magnetic_levitation_rail,Magnetic Levitation Rail,block,3,"azure neodymium, iron, sticks",exile:workbench,engineering,15,keep,none,,lifts and speeds minecarts
 alexscaves,alexscaves:magnetic_light,Magnetic Light,block,3,a Notor gizmo and iron,exile:workbench,engineering,15,keep,none,,lamp (furniture row)
 alexscaves,alexscaves:tesla_bulb,Tesla Bulb,block,3,a telecore and energized galena,exile:workbench,engineering,15,keep,none,,zaps nearby monsters; lamp (furniture row)

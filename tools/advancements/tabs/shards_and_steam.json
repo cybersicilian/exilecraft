@@ -1057,7 +1057,7 @@
       "required": false,
       "frame": "goal",
       "title": "A Chute for Each Ore",
-      "description": "Install a pair of smart chutes and a content observer at the receiving bin. Set one filter for raw lead and one for raw gold.",
+      "description": "Install a pair of Smart Chutes and a Smart Observer at the receiving bin. Set one filter for raw lead and one for raw gold.",
       "icon": "create:smart_chute",
       "criteria": [
         {
@@ -1069,7 +1069,7 @@
         },
         {
           "kind": "hint",
-          "say": "Place a content observer",
+          "say": "Place a Smart Observer",
           "trigger": "place",
           "match": "create:content_observer"
         },

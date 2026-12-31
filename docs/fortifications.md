@@ -29,7 +29,7 @@ magazine, and excludes the separate cannon and consumables.
 | 3 | Artillery Battery | 13 × 17 × 7 | 294 | Fire Control | CBC rounds | 56 |
 | 4 | Frost Spire | 7 × 7 × 15 | 110 | Fire Control | Frost Sac (8 pulses) or snowball (1 pulse) | 20 |
 | 5 | Grave Bell | 9 × 9 × 13 | 137 | Fire Control | Congealed Blood (8 pulses) or rotten flesh (1 pulse) | 22 |
-| 7 | Storm Coil | 11 × 11 × 21 | 299 | Fire Control | Charged Certus Quartz Crystal (12 pulses) or redstone dust (1 pulse) | 35 |
+| 7 | Storm Coil | 11 × 11 × 21 | 299 | Fire Control | Charged Certus Quartz Crystal (12 pulses) or Cinnabar Dust (1 pulse) | 35 |
 | 7 | Anti-Air Battery | 13 × 13 × 9 | 214 | Musket Turret | bullets or charged cells | 44 |
 | 8 | Arcane Shield Generator | 17 × 17 × 19 | 237 | Fire Control | Source Gem (8 pulses) or amethyst shard (1 pulse) | 22 |
 | 10 | Strategic Defense Array | 31 × 31 × 25 | 887 | Fire Control | Prismium Dust (16 pulses) or glowstone dust (1 pulse) | 64 |
@@ -40,7 +40,7 @@ magazine, and excludes the separate cannon and consumables.
   cycles a sliding breech. The Ballista Tower winds two torsion arms and shoots
   critical, heavier arrows. Fit the extra barrel for a second paid shot.
 - The Gatehouse winch covers a **three-wide** road. Its fence gates open when the
-  approach is clear and shut on hostiles. Redstone power overrides the automatic
+  approach is clear and shut on hostiles. A signal overrides the automatic
   close. Leave the approaches clear. The turret also fires arrows.
 - The Watchtower sweeps a telescope, marks visible enemies and rings the town
   alarm on a raid. Guards muster without luring the next wave. A lookout waits
@@ -96,7 +96,7 @@ plan positive X is east, positive Y is up and positive Z is south.
 | Barrel | Deployer | Fires a second shot after four ticks if ammunition and a target remain |
 | Cooling | Packed ice | Shortens the cycle by a quarter, rounded down to whole ticks |
 | Capacitor | Brass, Fluix or full copper block, including waxed or aged copper | Shortens the cycle by a fifth, rounded down to whole ticks |
-| Link | Redstone Link or target | Prioritizes marked enemies, extends designation or marks intercepted attackers |
+| Link | Signal Link or target | Prioritizes marked enemies, extends designation or marks intercepted attackers |
 | Rune | Source Gem Block or amethyst block | Doubles the targets or interceptions in a group |
 
 No cycle runs faster than four ticks.

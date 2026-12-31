@@ -1344,8 +1344,8 @@
   "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on a distant wire in the same dimension. Matching colours share power while both ends are loaded. Repeat to unlink."
  },
  "engineering.test_lamp": {
-  "needs": "a Light Bulb and a power wire",
-  "how": "Sneak and use the bulb on a power wire. Sparks show stored charge. Smoke means the line is empty or switched off."
+  "needs": "a Light Bulb and an Energy Wire",
+  "how": "Sneak and use the bulb on an Energy Wire. The gauge shows the stored charge. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty."
  },
  "engineering.tolerances": {
   "needs": "a Create mechanical crafter and a marked forging blank",

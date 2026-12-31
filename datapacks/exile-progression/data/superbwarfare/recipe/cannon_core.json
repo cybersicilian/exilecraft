@@ -6,13 +6,13 @@
       "tag": "c:ingots/steel"
     },
     "b": {
-      "item": "minecraft:dispenser"
+      "item": "create:deployer"
     },
     "c": {
       "item": "create:precision_mechanism"
     },
     "d": {
-      "item": "minecraft:piston"
+      "item": "create:mechanical_piston"
     }
   },
   "pattern": [

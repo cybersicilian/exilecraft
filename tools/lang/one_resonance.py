@@ -15,7 +15,7 @@ FIXED holds the screens that charge Resonance by the level since #142 (Exile Tin
 1 level per R, so a level count on them is an R count): the enchanting table, the anvil, Apothic Enchanting's tooltips
 and Apotheosis' augmenting (#738). Vanilla ships no en_us.json in a jar, so these are written as set here, not read.
 The raw-XP lines show the XP points the screen thinks it takes, which are not what is charged, so they read empty.
-Every string also gets tools/lang/power_words.py's rewording (power, not redstone signals, #1352), so this pack and
+Every string also gets tools/lang/power_words.py's rewording (signals and energy, #1352, #3427), so this pack and
 that one never override the same key.
 """
 import glob, json, os, re, sys, zipfile
@@ -82,15 +82,29 @@ def find_jars(args):
     return {ns: max(js, key=os.path.getmtime) for ns, js in jars.items()}
 
 
+REFERENCE = re.compile(r"\$\([^)]*\)|\]\([^)\n]*\)")
+
+
+def magic_name(ns, text):
+    def replace(span):
+        for pat, rep in RULES[ns]:
+            span = re.sub(pat, rep, span)
+        return span
+
+    out, start = [], 0
+    for match in REFERENCE.finditer(text):
+        out.extend((replace(text[start:match.start()]), match[0]))
+        start = match.end()
+    return "".join(out) + replace(text[start:])
+
+
 def renamed(ns, lang):
     out = {}
     for key, text in sorted(lang.items()):
         if not isinstance(text, str):
             continue
-        new = text
-        for pat, rep in RULES[ns]:
-            new = re.sub(pat, rep, new)
-        new = power_words.HAND.get(ns, {}).get(key) or power_words.rewrite(new)  # power, not redstone signals (#1352)
+        new = magic_name(ns, text)
+        new = power_words.HAND.get(ns, {}).get(key) or power_words.rewrite(new)  # shared wording
         new = NAMES.get(ns, {}).get(key, new)
         if new != text:
             out[key] = new

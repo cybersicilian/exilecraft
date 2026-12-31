@@ -218,7 +218,7 @@ Follow the turquoise arrows. A flash shows which step ran. The gold ring follows
 | Gather | Wheat seeds | Finish the route by depositing fresh crop drops in a chest one step ahead. |
 | Cast | Written Circle 1 parchment | Cast at the selected subject or along the configured facing. A successful launch passes the signal forward even if the shot misses. |
 
-Run Signal Wire from a powered switch to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
+Run [[guide-signal-wiring|Signal Wire from a powered switch]] to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
 
 Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within ten blocks while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within five blocks of the casting point with a clear path. Keep both ends close to the crop.
 

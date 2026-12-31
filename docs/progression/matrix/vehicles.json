@@ -26,8 +26,8 @@
           "role": "A rangefinder signal, a throttle curve, a quieter thruster.",
           "leaf": "control: nothing is made from it",
           "takes": [
-            {"from": "create:signals", "via": "hook", "what": "redstone links and analog signals"},
-            {"from": "simulated:sensors", "via": "part", "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters"}
+            {"from": "create:signals", "via": "hook", "what": "Signal Links and analog signals"},
+            {"from": "simulated:sensors", "via": "part", "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and Signal Magnets in the vectoring and ion thrusters"}
           ]}
       }
     },
@@ -35,12 +35,12 @@
       "name": "Create: Aeroworks",
       "subsystems": {
         "cockpit": {"name": "Gyroscopes, servos and the cockpit", "pillar": "move", "act": 4,
-          "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+          "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles through Signal Links.",
           "leaf": "control: nothing is made from it",
           "takes": [
             {"from": "aeronautics:airships", "via": "host", "what": "the assembled ship it steadies and steers"},
             {"from": "create:kinetics", "via": "power", "what": "rotation for the gyroscope"},
-            {"from": "create:signals", "via": "hook", "what": "module outputs on redstone link frequencies"},
+            {"from": "create:signals", "via": "hook", "what": "module outputs on Signal Link frequencies"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]}
       }

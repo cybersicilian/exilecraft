@@ -17,10 +17,10 @@ item_ids:
   <ImportStructure src="../assets/blocks/level_emitter.snbt" />
 </GameScene>
 
-The Level Emitter emits power depending on the quantity of an item in
+The Level Emitter emits a signal depending on the quantity of an item in
 [network storage](../ae2-mechanics/import-export-storage.md).
 
-There is also a version that emits power depending on the [energy](../ae2-mechanics/energy.md) stored
+There is also a version that emits a signal depending on the [energy](../ae2-mechanics/energy.md) stored
 in your network.
 
 Items and fluids can be dragged into the slot from JEI/REI even if you don't actually have any of that item.
@@ -34,8 +34,8 @@ Unlike other [devices](../ae2-mechanics/devices.md), level emitters *do not* req
 ## Settings
 
 *   The Level Emitter can be set to either "greater than/equal to" or "less than" mode
-*   When a <ItemLink id="crafting_card" /> is inserted, it can be set to "emit power while item is crafting" or
-    "emit power to craft item"
+*   When a <ItemLink id="crafting_card" /> is inserted, it can be set to "emit a signal while item is crafting" or
+    "emit a signal to craft item"
 
 ## Upgrades
 
@@ -50,18 +50,18 @@ If a <ItemLink id="crafting_card" /> is inserted, the emitter will be switched i
 
 This enables two options:
 
-The first option, "emit power while item is crafting", makes the emitter emit power while your [autocrafting](../ae2-mechanics/autocrafting.md)
+The first option, "emit a signal while item is crafting", makes the emitter emit a signal while your [autocrafting](../ae2-mechanics/autocrafting.md)
 is crafting some specific item through <ItemLink id="pattern_provider" />s. This is useful for only turning on specific
 power-hungry automation setups while they are actually being used.
 
-The second option, "emit power to craft item", is extremely useful for specific use cases like infinite farms and
+The second option, "emit a signal to craft item", is extremely useful for specific use cases like infinite farms and
 automation setups that only have a chance of making an output, instead of a guaranteed output.
 This setting creates a virtual [pattern](patterns.md) for [autocrafting](../ae2-mechanics/autocrafting.md) to use, for whatever item
 is in the emitter's filter slot.
 (For correct functionality, an actual pattern for the same item **should not exist** in your <ItemLink id="pattern_provider" />s)
 
 This "pattern" does not define, or even care about ingredients.
-All it says is "If you emit power from this level emitter, the ME system will receive this item at some point in the
+All it says is "If you emit a signal from this level emitter, the ME system will receive this item at some point in the
 near or distant future". This is usually used to activate and deactivate infinite farms which require no input ingredients,
 or to activate [a system that handles recursive recipes](../example-setups/recursive-crafting-setup.md) (which standard autocafting cannot understand)
 like, for example, "1 cobblestone = 2 cobblestone" if you have a machine that duplicates cobblestone.

@@ -9,7 +9,7 @@
       "item": "create:precision_mechanism"
     },
     "c": {
-      "item": "minecraft:dispenser"
+      "item": "create:deployer"
     },
     "d": {
       "tag": "c:ingots/steel"

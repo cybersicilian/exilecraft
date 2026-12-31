@@ -1,0 +1,8 @@
+{
+  "recipe": {
+    "type": "item_display",
+    "id": {
+      "id": "light_bulb_addon_create_crafts_and__addions:light_bulb"
+    }
+  }
+}

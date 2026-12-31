@@ -1,0 +1,14 @@
+{
+  "crate": {
+    "type": "item_display",
+    "id": {
+      "id": "exile_core:oak_chest"
+    }
+  },
+  "reinforced_crate": {
+    "type": "item_display",
+    "id": {
+      "id": "create:stockpile_switch"
+    }
+  }
+}

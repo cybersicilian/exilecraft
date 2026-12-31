@@ -1,16 +1,18 @@
 {
   "advMode.mode.redstoneTriggered": "Needs Power",
-  "block.minecraft.comparator": "Signal Comparator",
+  "advancements.adventure.read_power_from_chiseled_bookshelf.description": "Check which slot of a Chiseled Bookshelf was used most recently",
+  "block.minecraft.comparator": "Level Reader",
   "block.minecraft.deepslate_redstone_ore": "Deepslate Cinnabar Ore",
   "block.minecraft.redstone_block": "Cinnabar Block",
-  "block.minecraft.redstone_lamp": "Test Lamp",
+  "block.minecraft.redstone_lamp": "Signal Lamp Block",
   "block.minecraft.redstone_ore": "Cinnabar Ore",
   "block.minecraft.redstone_torch": "Signal Torch",
   "block.minecraft.redstone_wall_torch": "Signal Wall Torch",
-  "block.minecraft.redstone_wire": "Cinnabar Wire",
-  "block.minecraft.repeater": "Signal Repeater",
+  "block.minecraft.redstone_wire": "Signal Trace",
+  "block.minecraft.repeater": "Delay Relay",
   "flat_world_preset.minecraft.redstone_ready": "Circuit Workshop",
   "item.minecraft.redstone": "Cinnabar Dust",
   "itemGroup.redstone": "Signal Components",
+  "subtitles.block.comparator.click": "Level reader clicks",
   "trim_material.minecraft.redstone": "Cinnabar Material"
 }

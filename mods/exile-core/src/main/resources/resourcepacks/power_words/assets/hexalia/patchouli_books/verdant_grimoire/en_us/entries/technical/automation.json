@@ -23,9 +23,9 @@
     },
     {
       "type": "text",
-      "title": "Cinnabar",
+      "title": "Signal Control",
       "anchor": "redstone",
-      "text": "The Mortar and Pestle can be triggered using power, allowing its processing to be automated."
+      "text": "Run Signal Wire from a timer to the Mortar and Pestle to start processing with a pulse."
     },
     {
       "type": "text",

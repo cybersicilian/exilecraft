@@ -444,7 +444,7 @@
           "leaf": "Decor; lamps count in rooms (furniture/bits_n_bobs.json).",
           "takes": [
             {"from": "create:logistics", "via": "host", "what": "nixie tubes show what a display link sends"},
-            {"from": "minecraft:terrain", "via": "material", "what": "glass, iron, redstone and palette stones"}
+            {"from": "minecraft:terrain", "via": "material", "what": "glass, iron, Cinnabar Dust and palette stones"}
           ]}
       }
     },

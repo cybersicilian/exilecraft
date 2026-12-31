@@ -10,7 +10,7 @@
       "model": "exile_core:block/timer_1s_on"
     },
     "enabled=true,powered=true": {
-      "model": "exile_core:block/timer_1s_on"
+      "model": "exile_core:block/timer_1s_pulse"
     }
   }
 }

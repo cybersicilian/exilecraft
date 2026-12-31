@@ -1,0 +1,33 @@
+{
+  "name": "botania.entry.redString",
+  "category": "botania:ender",
+  "icon": "create:andesite_funnel",
+  "entry_color": "aa00",
+  "advancement": "botania:main/elf_lexicon_pickup",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.redString0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.redString1"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.redString5"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.redString6"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.redString9"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.redString10"
+    }
+  ]
+}

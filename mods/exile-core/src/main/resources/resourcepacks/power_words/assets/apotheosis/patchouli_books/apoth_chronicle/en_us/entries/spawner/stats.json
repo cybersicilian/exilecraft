@@ -46,8 +46,8 @@
         },
 		{
             "type": "patchouli:text",
-			"title": "Power Control",
-            "text": "A spawner with $(9)Power Control$() requires power to operate.$(p)This lets you control when the spawner is operating."
+			"title": "Signal Control",
+            "text": "A spawner with $(9)Signal Control$() requires a signal to operate.$(p)This lets you control when the spawner is operating."
         },
 		{
             "type": "patchouli:text",

@@ -123,7 +123,7 @@ all of which serve a specific purpose in the setup.
 ## Connections In The Context of P2P
 
 One variant of [P2P Tunnel](../items-blocks-machines/p2p_tunnels.md) moves [Channels](channels.md) instead of items or fluids
-or power, and this confuses people for some reason. The network the tunnel is mounted to has nothing to do with the
+or signal, and this confuses people for some reason. The network the tunnel is mounted to has nothing to do with the
 network the tunnel is carrying. they *can* be the same network, but they don't have to be, and usually aren't.
 
 <GameScene zoom="6" background="transparent">

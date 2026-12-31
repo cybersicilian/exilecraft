@@ -91,14 +91,14 @@ create,create:crushed_raw_platinum,,item,8,Crushing wheels (Act 1) on platinum o
 create,create:crushed_raw_uranium,,item,8,Crushing wheels (Act 1) on uranium ore,create:crushing_wheel,engineering,55,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
 create,create:crushed_raw_osmium,,item,0,No osmium in the pack,,,,hide,datapack,,"Compat item for Mekanism, not in the pack"
 create,create:crushed_raw_quicksilver,,item,0,No quicksilver in the pack,,,,hide,datapack,,Compat item for mods not in the pack
-create,create:rose_quartz,,item,4,"Quartz (milled diorite, Act 4) with redstone",exile:workbench,engineering,22,keep,none,,paced: material-acts
+create,create:rose_quartz,,item,4,"Quartz (milled diorite, Act 4) with Cinnabar Dust",exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:polished_rose_quartz,,item,4,Sanded rose quartz,exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:rose_quartz_block,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: material-acts
 create,create:rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:small_rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
-create,create:rose_quartz_lamp,,block,4,"Rose quartz, zinc, redstone",exile:workbench,engineering,22,keep,none,,Furniture (lamp); paced: material-acts
+create,create:rose_quartz_lamp,,block,4,"Rose quartz, zinc, Cinnabar Dust",exile:workbench,engineering,22,keep,none,,Furniture (lamp); paced: material-acts
 create,create:electron_tube,,item,2,"Glass pane, copper wire and iron sheet; or polished rose quartz (Act 4) and iron sheet",exile:workbench,engineering,10,recipe,datapack,,paced: material-acts; the glass tube is the Act 2 road (#1896)
-create,create:transmitter,,item,1,"Copper sheet, lightning rod, redstone",exile:workbench,engineering,5,keep,none,,
+create,create:transmitter,,item,1,"Copper sheet, lightning rod, Cinnabar Dust",exile:workbench,engineering,5,keep,none,,
 create,create:precision_mechanism,,item,2,Sequenced assembly on gold sheet (gold is Act 2),create:deployer,engineering,10,keep,none,,"Gates arms, steam engines and speed controllers to Act 2: a new verb at the gold act"
 create,create:incomplete_precision_mechanism,,item,2,Sequenced assembly,create:deployer,engineering,10,keep,none,,
 create,create:sand_paper,,item,0,Paper and sand,exile:workbench,engineering,1,keep,none,,
@@ -176,15 +176,15 @@ create,create:schematic,,item,0,Engineering 1; Written schematic,exile:workbench
 create,create:schematic_table,Schematic Table,block,0,Engineering 1; Slabs and smooth stone,exile:workbench,engineering,1,keep,none,,
 create,create:powered_shaft,,block,0,Engineering 1; Internal shaft block,exile:workbench,engineering,1,keep,none,,
 create,create:wrench,Wrench,item,0,Engineering 1; copper ingots and a cogwheel,exile:workbench,engineering,1,recipe,datapack,,Gold sheet became copper ingots: the wrench is the first tool of Create and of wiring (Act 1 plan)
-create,create:clutch,Clutch,block,1,Engineering 5; Redstone,exile:workbench,engineering,5,keep,none,,
-create,create:gearshift,Gearshift,block,1,Engineering 5; Redstone,exile:workbench,engineering,5,keep,none,,
+create,create:clutch,Clutch,block,1,Engineering 5; Cinnabar Dust,exile:workbench,engineering,5,keep,none,,
+create,create:gearshift,Gearshift,block,1,Engineering 5; Cinnabar Dust,exile:workbench,engineering,5,keep,none,,
 create,create:encased_chain_drive,,block,1,Engineering 5; Iron or zinc nuggets,exile:workbench,engineering,5,keep,none,,
 create,create:adjustable_chain_gearshift,,block,1,Engineering 5; Electron tube,exile:workbench,engineering,5,keep,none,,
 create,create:gantry_carriage,,block,1,Engineering 5; Andesite casing,exile:workbench,engineering,5,keep,none,,
-create,create:gantry_shaft,,block,1,Engineering 5; Redstone,exile:workbench,engineering,5,keep,none,,
-create,create:sticker,Sticker,block,1,Engineering 5; Redstone and slime,exile:workbench,engineering,5,keep,none,,
+create,create:gantry_shaft,,block,1,Engineering 5; Cinnabar Dust,exile:workbench,engineering,5,keep,none,,
+create,create:sticker,Sticker,block,1,Engineering 5; Cinnabar Dust and slime,exile:workbench,engineering,5,keep,none,,
 create,create:sticky_mechanical_piston,,block,1,Engineering 5; Slime,exile:workbench,engineering,5,keep,none,,
-create,create:cart_assembler,Cart Assembler,block,1,Engineering 5; Redstone,exile:workbench,engineering,5,keep,none,,
+create,create:cart_assembler,Cart Assembler,block,1,Engineering 5; Cinnabar Dust,exile:workbench,engineering,5,keep,none,,
 create,create:minecart_coupling,,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,
 create,create:controller_rail,Controller Rail,block,2,Engineering 10; Gold,exile:workbench,engineering,10,keep,none,,
 create,create:rope_pulley,Rope Pulley,block,1,Engineering 5; Iron sheet and wool,exile:workbench,engineering,5,keep,none,,
@@ -239,8 +239,8 @@ create,create:attribute_filter,Attribute Filter,block,1,Legacy item,,,,hide,data
 create,create:package_filter,Routing Filter,block,4,Engineering 22; Zinc nuggets and wool,exile:workbench,engineering,22,keep,none,,All Filter modes plus package addresses and matching destination contents (#3851).
 create,create:display_board,Display Board,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:display_link,Display Link,block,2,"Engineering 10; Brass casing, transmitter",exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create,create:content_observer,Smart Observer,block,2,Engineering 10; Observer (wiring may replace observers),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create,create:stockpile_switch,Threshold Switch,block,4,"Engineering 22; brass casing, electron tube and quartz",exile:workbench,engineering,22,keep,none,,paced: material-acts
+create,create:content_observer,Smart Observer,block,2,"Engineering 10. Brass casing, Cinnabar Dust and an electron tube",exile:workbench,engineering,10,keep,none,,paced: factory-readouts
+create,create:stockpile_switch,Threshold Switch,block,4,"Engineering 22. Brass casing, electron tube and quartz",exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:contraption_controls,,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:metal_bracket,,block,1,Engineering 5; Iron,exile:workbench,engineering,5,keep,none,,
 create,create:metal_girder,Metal Girder,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,
@@ -249,7 +249,7 @@ create,create:copycat_panel,Copycat Panel,block,1,Not offered: see replaced_by,,
 create,create:copycat_step,Copycat Step,block,1,Not offered: see replaced_by,,,,hide,datapack,framedblocks:framed_slab_edge,R6: FramedBlocks covers it; zinc stonecutting removed. Kept registered for placed blocks and recipes that name it
 create,create:copycat_base,,block,1,Engineering 5; Internal,exile:workbench,engineering,5,keep,none,,
 create,create:copycat_bars,,block,1,Engineering 5; Internal,exile:workbench,engineering,5,keep,none,,
-create,create:schematicannon,Schematicannon,block,1,Engineering 5; Dispenser and iron block,exile:workbench,engineering,5,keep,none,,
+create,create:schematicannon,Schematicannon,block,1,"Engineering 5. Deployer, iron block, logs and smooth stone",exile:workbench,engineering,5,keep,none,,
 create,create:peculiar_bell,Peculiar Bell,block,1,Engineering 5; Brass,exile:workbench,engineering,5,keep,none,,
 create,create:placard,Placard,block,1,Engineering 5; Brass sheet,exile:workbench,engineering,5,keep,none,,
 create,create:track,Train Track,block,5,"Engineering 30; sleepers with a steel nugget and an iron or zinc nugget (steel rails, C10f, #404)",exile:engineering_bench,engineering,30,gate,datapack,,R2: trains are Act 5
@@ -272,8 +272,8 @@ create,create:minecart_anchor,,block,1,Internal cart part,,,,keep,none,,
 create,create:pulse_repeater,,block,-,Not offered: see replaced_by,,,,cut,datapack,exile_core:timer_1s,"Pulses and delays are the timers' job (#3388). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:pulse_extender,,block,-,Not offered: see replaced_by,,,,cut,datapack,exile_core:timer_1s,"Pulses and delays are the timers' job (#3388). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:pulse_timer,,block,-,Not offered: see replaced_by,,,,cut,datapack,exile_core:timer_1s,"Pulses and delays are the timers' job (#3388). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
-create,create:powered_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,keep,none,,"verb: remember: wiring's set-reset memory; a signal wire beside it sets or resets it (#3382), no Exile part holds state. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
-create,create:powered_toggle_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,keep,none,,"verb: toggle: each pulse from a signal wire flips it (#3382), wiring's toggle memory. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
+create,create:powered_latch,,block,1,"Lever, Cinnabar Dust, stone and Signal Torch",exile:workbench,engineering,5,keep,none,,"verb: remember: wiring's set-reset memory; a signal wire beside it sets or resets it (#3382), no Exile part holds state. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
+create,create:powered_toggle_latch,,block,1,"Lever, stone and Signal Torch",exile:workbench,engineering,5,keep,none,,"verb: toggle: each pulse from a signal wire flips it (#3382), wiring's toggle memory. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:redstone_contact,,block,1,"An iron plate, copper wire and Cinnabar Dust on five cobblestone make two contacts.",exile:workbench,engineering,5,keep,none,,"verb: detect: one of Create's readers, a trigger when a contraption arrives, read by a signal wire beside it (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 create,create:empty_blaze_burner,Empty Blaze Burner,block,1,Engineering 5; iron sheets round a campfire,exile:workbench,engineering,5,recipe,datapack,,Netherrack (Act 4) became a campfire
 create,create:blaze_burner,Blaze Burner (coal-fired),block,1,Engineering 5; empty burner and a coal block: burns coal for Heated,exile:workbench,engineering,5,recipe,datapack,,"New recipe create:crafting/kinetics/blaze_burner_from_coal. Superheated needs a blaze cake (cinder flour, Act 4). Catching a blaze still works at Act 4. Retexture/rename to a coal burner until it is fed a cake (hook, resource pack)"
@@ -289,21 +289,21 @@ create,create:small_bogey,,block,5,"Engineering 30; train casing (brass casing a
 create,create:large_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:schedule,Train Schedule,item,5,Engineering 30; obsidian sheet and paper,exile:workbench,engineering,30,keep,none,,paced: train-schedule
 create,create:fake_track,,block,4,Internal,,,,hide,datapack,,
-create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:workbench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder); ring 4 recipe (#700)
+create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, Cinnabar Dust and steel",exile:workbench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder); ring 4 recipe (#700)
 create,create:repackager,,block,4,Engineering 22; from a packager,exile:workbench,engineering,22,keep,none,,
 create,create:package_frogport,Package Frogport,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:stock_link,Stock Link,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,
 create,create:stock_ticker,Stock Ticker,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:factory_gauge,Factory Gauge,block,8,"Engineering 55; needs packagers (steel, Act 4); Create's road to recursion beside AE2's autocrafting (Act 8 signature)",exile:workbench,engineering,55,keep,none,,"Act 8 by Ian's card, 2026-12-05: request-driven chains that make the parts of parts, Create's second road to recursion (rule 13; #2368). Was Act 4"
-create,create:redstone_requester,Redstone Requester,block,8,"Engineering 55; needs packagers (steel, Act 4); Create's road to recursion beside AE2's autocrafting (Act 8 signature)",exile:workbench,engineering,55,keep,none,,"Act 8 by Ian's card, 2026-12-05: request-driven chains that make the parts of parts, Create's second road to recursion (rule 13; #2368). Was Act 4"
+create,create:redstone_requester,Signal Requester,block,8,"Engineering 55; needs packagers (steel, Act 4); Create's road to recursion beside AE2's autocrafting (Act 8 signature)",exile:workbench,engineering,55,keep,none,,"Act 8 by Ian's card, 2026-12-05: request-driven chains that make the parts of parts, Create's second road to recursion (rule 13; #2368). Was Act 4"
 create,create:shopping_list,,item,4,From a stock ticker shop,exile:workbench,engineering,22,keep,none,,verb: carries: a Create package or order (code); Create shops sit beside Commons' shop counters: design call
 create,create:package,,item,4,Made by a packager,,,,keep,none,,verb: carries: a Create package or order (code)
 create,create:package/*,,item,4,Package models,,,,keep,none,,
 create,create:cardboard_package_*,,item,4,Package items,,,,keep,none,,
 create,create:rare_*,,item,4,Cosmetic package skins,,,,hide,datapack,,Developer-name package skins; not offered
 create,create:package_transforms,,item,4,Internal,,,,hide,datapack,,
-create,create:redstone_link,Redstone Link,block,4,"Engineering 22; transmitter, glowstone, casing",exile:workbench,engineering,22,gate,datapack,,Wireless wiring is Act 4 in the wiring plan (#22); glowstone added
-create,create:linked_controller,,item,4,Engineering 22; redstone links,exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
+create,create:redstone_link,Signal Link,block,4,"Engineering 22; transmitter, glowstone, casing",exile:workbench,engineering,22,gate,datapack,,Wireless wiring is Act 4 in the wiring plan (#22); glowstone added
+create,create:linked_controller,,item,4,Engineering 22; Signal Links,exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:linked_controller/*,,item,4,Model,,,,keep,none,,
 create,create:lectern_controller,,block,4,Linked controller on a lectern,exile:workbench,engineering,22,keep,none,,
 create,create:item_vault,Item Vault,block,3,"Engineering 15; iron sheet, barrel and iron (housings are iron, C10b, #404)",exile:workbench,engineering,15,gate,datapack,,"Vaults are the Act 3 item storage (storage ladder); holds only items you cannot place (stockpile rule, Core #16)"
@@ -359,12 +359,12 @@ create,mechanic:fan_washing,,mechanic,1,Encased fan through water,,,,keep,none,,
 create,mechanic:fan_smoking,,mechanic,1,Encased fan through fire,,,,keep,none,,
 create,mechanic:fan_blasting,,mechanic,1,Encased fan through lava,,,,keep,none,,
 create,mechanic:fan_haunting,,mechanic,4,Encased fan through soul fire (soul sand from the Nether),,,,recipe,datapack,,Haunting sand to soul sand and dirt to soul soil cut (infinite)
-create,mechanic:contraptions,,mechanic,0,"Bearings, pistons, chassis, glue",,,,keep,none,,
+create,mechanic:contraptions,,mechanic,0,"Bearings, Mechanical Pistons, chassis and glue",,,,keep,none,,
 create,mechanic:mechanical_crafting,,mechanic,1,Mechanical crafters,,,,keep,core-hook,,"verb: runs learned patterns: a crafter runs a crafting recipe only once its owner has hand-crafted it enough times (6, one fewer per 20 skill levels, never under 2; data exile/patterns), base output, no skill extras (Exile Core recipes/Patterns, gate in compat/MachineRuns.mayRun from CrafterFirstRunMixin; PatternGateGameTest; #2570). Create's own mechanical_crafting recipes need no pattern. The same check gates AE2's molecular assembler (pushed or own pattern; AssemblerPatternMixin) and Oritech assembler recipes that make what a hand recipe makes (OritechPatternMixin, Patterns.machineMayMake; #2575)"
 create,mechanic:schematics,,mechanic,1,Schematic table and schematicannon,,,,keep,none,,Prints from real materials; Create: Pattern Schematics adds repeats
 create,mechanic:trains,,mechanic,5,"Train casing (cobalt), stations, schedules",,,,keep,none,,R2: Act 5 train rung; Steam 'n' Rails (vehicles) at 5 too
 create,mechanic:package_logistics,,mechanic,4,"Packagers (steel), frogports, stock links and tickers",,,,gate,datapack,,Act 4-5 storage ladder: links storehouses
-create,mechanic:wireless_redstone,,mechanic,4,Redstone links (glowstone),,,,gate,datapack,,Create links are wireless wiring (#22)
+create,mechanic:wireless_redstone,,mechanic,4,Signal Links tuned with matching items,,,,gate,datapack,,Create links are wireless wiring (#22)
 create,mechanic:xp_from_crushing,,mechanic,-,Not offered: see replaced_by,,,,cut,datapack,Resonance (Arcana machines),Experience nuggets stripped from 160 Create recipes
 create,mechanic:item_copying,,mechanic,0,"Copy clipboards, schedules, filters in the grid",,,,keep,none,,
 create,mechanic:ponder,,mechanic,0,Built-in Ponder scenes,,,,keep,none,,"In-world, allowed (skeuomorphic rule)"
@@ -431,23 +431,23 @@ create_connected,create_connected:kinetic_battery_level_5,,item,2,Engineering 10
 create_connected,create_connected:kinetic_bridge,Kinetic Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:kinetic_bridge_destination,Kinetic Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:large_crank_wheel,Large Crank Wheel,item,-,Cut: gnkinetics:large_cog_crank,,,,cut,datapack,gnkinetics:large_cog_crank,"One job twice (#3467): a hand crank that meshes as a cogwheel; G&N Kinetics' cog crank is the one, as for Create Dreams & Desires' (Wave 3)"
-create_connected,create_connected:linked_acacia_button,Linked Acacia Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_analog_lever,Linked Analog Lever,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_bamboo_button,Linked Bamboo Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_birch_button,Linked Birch Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_cherry_button,Linked Cherry Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_crimson_button,Linked Crimson Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_dark_oak_button,Linked Dark Oak Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_jungle_button,Linked Jungle Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_lever,Linked Lever,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_mangrove_button,Linked Mangrove Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_oak_button,Linked Oak Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_polished_blackstone_button,Linked Polished Blackstone Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_spruce_button,Linked Spruce Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_stone_button,Linked Stone Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_throttle_lever,Linked Throttle Lever,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_transmitter,Linked Transmitter,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
-create_connected,create_connected:linked_warped_button,Linked Warped Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_acacia_button,Linked Acacia Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_analog_lever,Linked Analog Lever,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_bamboo_button,Linked Bamboo Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_birch_button,Linked Birch Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_cherry_button,Linked Cherry Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_crimson_button,Linked Crimson Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_dark_oak_button,Linked Dark Oak Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_jungle_button,Linked Jungle Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_lever,Linked Lever,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_mangrove_button,Linked Mangrove Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_oak_button,Linked Oak Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_polished_blackstone_button,Linked Polished Blackstone Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_spruce_button,Linked Spruce Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_stone_button,Linked Stone Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_throttle_lever,Linked Throttle Lever,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_transmitter,Linked Transmitter,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:linked_warped_button,Linked Warped Button,item,4,"Engineering 22; a Signal Link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
 create_connected,create_connected:music_disc_elevator,Music Disc,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:music_disc_interlude,Music Disc,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:overstress_clutch,Overstress Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,Disconnects after a set overload delay. Reset with a wrench or redstone.
@@ -457,7 +457,7 @@ create_connected,create_connected:six_way_gearbox,6-way Gearbox,item,1,Engineeri
 create_connected,create_connected:vertical_parallel_gearbox,Vertical Parallel Gearbox,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_connected,create_connected:vertical_six_way_gearbox,Vertical 6-way Gearbox,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_connected,create_connected:*copycat*,Copycat set,item,-,Not offered: see replaced_by,,,,cut,config,Copycats+ working copycats (copycats:copycat_cogwheel...) and FramedBlocks shapes,feature_categories.copycats = false; placed ones migrate to Copycats+
-create_connected,create_connected:*linked_*,,item,4,"Engineering 22; Linked buttons, levers, transmitter: wireless wiring, Act 4 like redstone links",exile:workbench,engineering,22,keep,none,,
+create_connected,create_connected:*linked_*,,item,4,"Engineering 22; Linked buttons, levers, transmitter: wireless wiring, Act 4 like Signal Links",exile:workbench,engineering,22,keep,none,,
 create_connected,create_connected:redstone_link_wildcard,,item,4,Engineering 22; Wildcard link,exile:workbench,engineering,22,keep,none,,
 create_connected,create_connected:*kinetic_battery*,,item,2,Engineering 10; Precision mechanism,exile:workbench,engineering,10,keep,none,,
 create_connected,create_connected:control_chip,,item,2,Engineering 10; ,exile:workbench,engineering,10,keep,none,,
@@ -528,7 +528,7 @@ petrolsparts,petrolsparts:bevel_cogwheel/*,,block,1,Assembly state,,,,hide,datap
 petrolsparts,petrolsparts:*assemblage*,,block,1,Assembly state,,,,hide,datapack,,Assemble the halves in place.
 petrolsparts,petrolsparts:pneumatic_tube,Pneumatic Tube,item,-,Not offered: see replaced_by,,,,cut,config,"Create belts, chutes and chain conveyors",recipes.pneumaticTube = false: one item transport (redundancy audit)
 petrolsparts,petrolsparts:friction_heater,Friction Heater,item,-,"Engineering 22; high-friction compound (obsidian, superheated)",exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,Rule 2 (#432): a heated basin with no new verb; its recipe is off
-petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and redstone,exile:workbench,engineering,10,keep,none,,"verb: shift: a gearbox a lit signal wire shifts (#3382); rotation stays on shafts. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
+petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and Cinnabar Dust,exile:workbench,engineering,10,keep,none,,"verb: shift: a gearbox a lit signal wire shifts (#3382); rotation stays on shafts. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 petrolsparts,petrolsparts:hydraulic_transmission,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:movement,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,keep,none,,
 petrolpark,petrolpark:*,,item,1,Library content,,,,hide,datapack,,"Petrolpark's shared content is switched on only by a mod that asks for it (Destroy, not in the pack)"

@@ -11,7 +11,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "goety:ice_bouquet_trap",
-      "text": "The machine will activate with power. The fire doesn't hurt the placer."
+      "text": "The machine will activate with a signal. The fire doesn't hurt the placer."
     }
   ]
 }

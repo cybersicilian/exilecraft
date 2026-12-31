@@ -506,7 +506,7 @@ autumnity,autumnity:large_pumpkin_slice,Giant pumpkin slice,block,0,Four pumpkin
 autumnity,autumnity:carved_large_pumpkin_slice,Carved giant pumpkin slice,block,0,Shears on a giant pumpkin slice,,,,keep,none,,
 autumnity,autumnity:large_jack_o_lantern_slice,Giant jack o'lantern slice,block,0,A carved slice and a torch,exile:workbench,construction,1,keep,none,,
 autumnity,autumnity:*soul_jack_o_lantern*,Soul jack o'lanterns,block,4,"A carved pumpkin or slice and a soul torch (soul soil, Nether)",exile:workbench,construction,22,keep,none,,Blue soul light; keeps piglins off
-autumnity,autumnity:*redstone_jack_o_lantern*,Redstone jack o'lanterns,block,1,A carved pumpkin or slice and a redstone torch,exile:workbench,construction,5,keep,none,,Lit by a redstone signal; follows the redstone torch when wiring replaces it (#22)
+autumnity,autumnity:*redstone_jack_o_lantern*,Signal Jack o'Lanterns,block,1,A carved pumpkin or slice and a Signal Torch,exile:workbench,construction,5,keep,none,,Lit by a redstone signal; follows the redstone torch when wiring replaces it (#22)
 autumnity,autumnity:*cupric_jack_o_lantern*,Cupric jack o'lanterns,block,1,Caverns and Chasms' torch only (not in the pack),,,,hide,none,,
 autumnity,autumnity:*ender_jack_o_lantern*,Ender jack o'lanterns,block,1,Endergetic's torch only (not in the pack),,,,hide,none,,
 autumnity,mob:autumnity:turkey,Turkey (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,hybrid_birds:turkey,Hybrid Birds owns the turkey (ROSTER: one mod per animal); Systema Meleagris gallopavo kept for the record
@@ -906,9 +906,9 @@ mysticalagriculture,mysticalagriculture:nether_quartz_crop,Nether quartz crop,bl
 mysticalagriculture,mysticalagriculture:glowstone_seeds,Glowstone seeds,item,7,Infusion: four glowstone and four fine grist around a seed blank,,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:glowstone_essence,Glowstone grist,item,7,Grows from glowstone seeds,,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:glowstone_crop,Glowstone crop,block,7,Plant glowstone seeds on farmland,,farming,54,keep,none,,
-mysticalagriculture,mysticalagriculture:redstone_seeds,Redstone seeds,item,7,Infusion: four redstone and four fine grist around a seed blank,,farming,54,keep,none,,
-mysticalagriculture,mysticalagriculture:redstone_essence,Redstone grist,item,7,Grows from redstone seeds,,farming,54,keep,none,,
-mysticalagriculture,mysticalagriculture:redstone_crop,Redstone crop,block,7,Plant redstone seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:redstone_seeds,Cinnabar Seeds,item,7,Infusion: four Cinnabar Dust and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:redstone_essence,Cinnabar Grist,item,7,Grows from Cinnabar Seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:redstone_crop,Cinnabar Crop,block,7,Plant Cinnabar Seeds on farmland,,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:obsidian_seeds,Obsidian seeds,item,7,Infusion: four obsidian and four fine grist around a seed blank,,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:obsidian_essence,Obsidian grist,item,7,Grows from obsidian seeds,,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:obsidian_crop,Obsidian crop,block,7,Plant obsidian seeds on farmland,,farming,54,keep,none,,

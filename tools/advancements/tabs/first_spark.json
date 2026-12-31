@@ -492,7 +492,7 @@
       ],
       "icon": "exile_core:drive_pulley",
       "title": "Drive Pulley",
-      "description": "Brass sheets, copper spools and an andesite casing make it. Wrench it onto a belt's end with it in your off hand; a wire runs the belt, a signal of 0-15 sets its speed.",
+      "description": "Brass sheets, copper spools and an andesite casing make it. Hold it offhand and wrench a belt end. Supply FE with Energy Wire. Set speed with a powered Analog Lever beside it. Signal Wire turns it on or off.",
       "criteria": [
         {
           "kind": "hint",
@@ -1051,7 +1051,7 @@
       "required": false,
       "icon": "exile_core:timer_3s",
       "title": "The Night Shift",
-      "description": "Place a three-second timer. Make blue signal wire and actuators for a timed gate at the kitchen, then set a breaker switch on the electrical supply.",
+      "description": "Connect a 3 Second Timer to the kitchen gate’s actuators with Blue Signal Wire. Use the timer empty-handed to start its pulses. Fit a breaker on the separate energy line.",
       "criteria": [
         {
           "kind": "hint",

@@ -836,10 +836,10 @@
    "status": "ok (C10g, C16 applied)"
   },
   {
-   "material": "Redstone",
+   "material": "Cinnabar Dust",
    "act": 1,
    "acts": "1",
-   "role": "Carries signals, never power: every logic wire, comparator and contraption link",
+   "role": "Makes Signal Wire and controls. Press nine dust with water to form a fading Cinnabar Block cell.",
    "where": "machine",
    "status": "ok"
   },
@@ -927,7 +927,7 @@
    "material": "Mercury",
    "act": 2,
    "acts": "2",
-   "role": "Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083)",
+   "role": "Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed Cinnabar Ore, roasted in the retort, #1083)",
    "where": "alchemy",
    "status": "ok (C9 applied)"
   },
@@ -1023,7 +1023,7 @@
    "material": "Nether quartz",
    "act": 4,
    "acts": "4",
-   "role": "The oscillator: comparators, observers and timing parts; reduced to silicon from Act 7",
+   "role": "Sets thresholds in the Threshold Switch and timing in combinators. Reduce it to silicon from Act 7.",
    "where": "machine",
    "status": "ok"
   },
@@ -1183,7 +1183,7 @@
    "material": "Carminite (Twilight)",
    "act": 6,
    "acts": "6",
-   "role": "Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, redstone and a ghast tear, in the Dark Tower",
+   "role": "Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, Cinnabar Dust and a ghast tear, in the Dark Tower",
    "where": "machine, gear",
    "status": "ok (#1386)"
   },
@@ -2263,7 +2263,7 @@
    "name": "Giant pumpkins and jack o'lanterns",
    "pillar": "build",
    "act": 0,
-   "role": "Giant pumpkins built from eight slices, carved and lit, and the soul and redstone jack o'lanterns: blue soul light and a lantern a redstone signal lights.",
+   "role": "Assemble eight slices into a giant pumpkin, then carve and light it. A Soul Jack o’Lantern glows blue. A Signal Jack o’Lantern lights when it receives a signal.",
    "gap": "",
    "takes": [
     {
@@ -2276,7 +2276,7 @@
     {
      "from": "minecraft:redstone",
      "via": "part",
-     "what": "a redstone torch (Act 1)",
+     "what": "a Signal Torch (Act 1)",
      "known": true,
      "optional": true
     },
@@ -2413,7 +2413,7 @@
     {
      "from": "minecraft:terrain",
      "via": "material",
-     "what": "glass, iron, redstone and palette stones",
+     "what": "glass, iron, Cinnabar Dust and palette stones",
      "known": true,
      "optional": false
     }
@@ -9686,7 +9686,7 @@
    "name": "Mob-vote creatures and the copper golem",
    "pillar": "settle",
    "act": 0,
-   "role": "The mob-vote animals and illagers; the copper golem presses copper buttons and polishes rods, a living redstone helper in a settlement.",
+   "role": "The copper golem presses buttons and polishes rods. A powered press supplies the switch from the golem’s cell.",
    "gap": "",
    "takes": [
     {
@@ -12064,7 +12064,7 @@
     {
      "to": "bits_n_bobs:lights_and_tiles",
      "via": "material",
-     "what": "glass, iron, redstone and palette stones"
+     "what": "glass, iron, Cinnabar Dust and palette stones"
     },
     {
      "to": "terramity:blocks",
@@ -12244,7 +12244,7 @@
     {
      "to": "cyberspace:virtual_machine",
      "via": "material",
-     "what": "coal, string, iron, copper, redstone and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)"
+     "what": "coal, string, iron, copper, Cinnabar Dust and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)"
     },
     {
      "to": "beachparty:beach",
@@ -12329,7 +12329,7 @@
     {
      "to": "quark:redstone",
      "via": "material",
-     "what": "iron, gold and obsidian"
+     "what": "sand for Gravisand and obsidian for the plate and watcher"
     },
     {
      "to": "supplementaries:surfaces",
@@ -12374,7 +12374,7 @@
     {
      "to": "minecraft:redstone",
      "via": "material",
-     "what": "redstone ore"
+     "what": "Cinnabar Ore"
     },
     {
      "to": "minecraft:structures",
@@ -16514,10 +16514,10 @@
    "family": "create-core",
    "mod": "create",
    "modName": "Create",
-   "name": "Readouts and signals: gauges, display links and boards, nixie tubes, observers, redstone links",
+   "name": "Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links",
    "pillar": "power",
    "act": 1,
-   "role": "Shows what a factory is doing (speed, stress, stock, text on boards) and sends signals between machines; redstone links wait for glowstone at Act 4.",
+   "role": "Gauges and displays show factory speed, stress and stock. Signal Links use Glowstone to send commands wirelessly in Act 4.",
    "gap": "",
    "takes": [
     {
@@ -16530,7 +16530,7 @@
     {
      "from": "create_connected:controls",
      "via": "host",
-     "what": "linked buttons and levers send on redstone-link frequencies",
+     "what": "linked buttons and levers transmit on Signal Link frequencies",
      "known": true,
      "optional": false
     },
@@ -16553,12 +16553,12 @@
     {
      "to": "createpropulsion:cockpit",
      "via": "hook",
-     "what": "redstone links and analog signals"
+     "what": "Signal Links and analog signals"
     },
     {
      "to": "aeroworks:cockpit",
      "via": "hook",
-     "what": "module outputs on redstone link frequencies"
+     "what": "module outputs on Signal Link frequencies"
     }
    ]
   },
@@ -16567,10 +16567,10 @@
    "family": "create-core",
    "mod": "create_connected",
    "modName": "Create: Connected",
-   "name": "Linked buttons and levers, dashboard, sequenced pulse generator",
+   "name": "Linked Buttons, Linked Levers and Dashboard",
    "pillar": "power",
    "act": 1,
-   "role": "Hand controls on Create's redstone-link frequencies, so a lever across the base works a machine; the pulse generator waits for Core wiring's timers (#22).",
+   "role": "A linked lever controls a remote machine on a matching Signal Link frequency. Use a 1, 3 or 5 Second Timer for regular pulses.",
    "gap": "",
    "takes": [
     {
@@ -16592,7 +16592,7 @@
     {
      "to": "create:signals",
      "via": "host",
-     "what": "linked buttons and levers send on redstone-link frequencies"
+     "what": "linked buttons and levers transmit on Signal Link frequencies"
     }
    ]
   },
@@ -18900,16 +18900,16 @@
    "family": "vanilla",
    "mod": "minecraft",
    "modName": "Minecraft",
-   "name": "Redstone on electricity",
+   "name": "Cinnabar Cells and Powered Switches",
    "pillar": "power",
    "act": 1,
-   "role": "Dust, repeaters and comparators carry a signal that switches pass on only when powered; the Block of Redstone is a single-use cell that decays.",
+   "role": "A Cinnabar Block stores a fading charge. Switches need a charged cell or FE store beside them. Signal Wire carries on or off. Timers send regular pulses and a Threshold Switch reads stock.",
    "gap": "",
    "takes": [
     {
      "from": "minecraft:terrain",
      "via": "material",
-     "what": "redstone ore",
+     "what": "Cinnabar Ore",
      "known": true,
      "optional": false
     },
@@ -18932,22 +18932,22 @@
     {
      "to": "exile_core:wiring",
      "via": "hook",
-     "what": "a redstone signal into a wire tile stops it taking energy in"
+     "what": "a signal stops energy intake"
     },
     {
      "to": "minetorio:signals",
      "via": "material",
-     "what": "redstone, a comparator and a torch"
+     "what": "Cinnabar Dust and a Signal Torch"
     },
     {
      "to": "autumnity:pumpkins",
      "via": "part",
-     "what": "a redstone torch (Act 1)"
+     "what": "a Signal Torch (Act 1)"
     },
     {
      "to": "quark:redstone",
      "via": "material",
-     "what": "redstone dust and torches"
+     "what": "Cinnabar Dust in the Ender Watcher"
     }
    ]
   },
@@ -19408,23 +19408,23 @@
    "family": "quark",
    "mod": "quark",
    "modName": "Quark",
-   "name": "Sensors and gates",
+   "name": "Sensors and Gravisand",
    "pillar": "power",
    "act": 1,
-   "role": "The ender watcher, weather sensor, redstone randomizer, iron and gold buttons, obsidian plate and gravisand, kept until the wiring replaces redstone.",
+   "role": "The Ender Watcher detects a gaze. The Obsidian Pressure Plate detects a player. A signal makes Gravisand fall.",
    "gap": "",
    "takes": [
     {
      "from": "minecraft:redstone",
      "via": "material",
-     "what": "redstone dust and torches",
+     "what": "Cinnabar Dust in the Ender Watcher",
      "known": true,
      "optional": false
     },
     {
      "from": "minecraft:terrain",
      "via": "material",
-     "what": "iron, gold and obsidian",
+     "what": "sand for Gravisand and obsidian for the plate and watcher",
      "known": true,
      "optional": false
     }
@@ -21424,7 +21424,7 @@
    "name": "Andesite and Brass Depositors",
    "pillar": "move",
    "act": 2,
-   "role": "The Andesite Depositor charges one selected denomination for a redstone pulse. The Brass Depositor (Act 4) charges a set price in garnet beads. Both can collect train tolls or open paid gates (#507).",
+   "role": "The Andesite Depositor charges one selected denomination for a signal pulse. The Brass Depositor (Act 4) charges a set price in garnet beads. Both can collect train tolls or open paid gates (#507).",
    "gap": "",
    "takes": [
     {
@@ -23099,7 +23099,7 @@
     {
      "from": "exile_core:wiring",
      "via": "hook",
-     "what": "redstone output needs a powered neighbour (exile_core:needs_power)",
+     "what": "signal output needs a charged cell or FE store beside the computer (exile_core:needs_power)",
      "known": true,
      "optional": false
     },
@@ -23146,7 +23146,7 @@
    "family": "computers",
    "mod": "computercraft",
    "modName": "CC: Tweaked",
-   "name": "Networking cable, wired and wireless modems, redstone relay, peripherals",
+   "name": "Networking Cable, Modems, Signal Relay and Peripherals",
    "pillar": "make",
    "act": 3,
    "role": "Puts other mods' blocks under a program: Create's speed controllers, gearshifts, gauges, display links, stations, signals and stock tickers through Create's own peripherals, and any FE, item or fluid block (Oritech, vaults, tanks) through CC's generic ones.",
@@ -24113,10 +24113,10 @@
    "family": "exile",
    "mod": "exile_core",
    "modName": "Exile Core",
-   "name": "Energy wires: red, blue, green, yellow",
+   "name": "Energy Wire in Four Colours",
    "pillar": "power",
    "act": 3,
-   "role": "The one FE cable inside a base (exile_core:wire_bundle, #1230): four colours share a tile and never join, so separate circuits run through one wall; a wrench sets each side; redstone into the tile breaks its circuit.",
+   "role": "Energy Wire carries FE. Four colours can share a block and stay separate. Set each face with a wrench. An incoming signal stops the wire taking in FE.",
    "gap": "",
    "takes": [
     {
@@ -24150,7 +24150,7 @@
     {
      "from": "minecraft:redstone",
      "via": "hook",
-     "what": "a redstone signal into a wire tile stops it taking energy in",
+     "what": "a signal stops energy intake",
      "known": true,
      "optional": false
     }
@@ -24159,7 +24159,7 @@
     {
      "to": "computercraft:computers",
      "via": "hook",
-     "what": "redstone output needs a powered neighbour (exile_core:needs_power)"
+     "what": "signal output needs a charged cell or FE store beside the computer (exile_core:needs_power)"
     },
     {
      "to": "createaddition:power",
@@ -24995,7 +24995,7 @@
    "name": "Gyroscopes, servos and the cockpit",
    "pillar": "move",
    "act": 4,
-   "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+   "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles through Signal Links.",
    "gap": "",
    "takes": [
     {
@@ -25015,7 +25015,7 @@
     {
      "from": "create:signals",
      "via": "hook",
-     "what": "module outputs on redstone link frequencies",
+     "what": "module outputs on Signal Link frequencies",
      "known": true,
      "optional": false
     },
@@ -25625,14 +25625,14 @@
     {
      "from": "create:signals",
      "via": "hook",
-     "what": "redstone links and analog signals",
+     "what": "Signal Links and analog signals",
      "known": true,
      "optional": false
     },
     {
      "from": "simulated:sensors",
      "via": "part",
-     "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters",
+     "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and Signal Magnets in the vectoring and ion thrusters",
      "known": true,
      "optional": false
     }
@@ -26055,13 +26055,13 @@
    "name": "Combinators, circuit wire, display panel and speaker",
    "pillar": "power",
    "act": 4,
-   "role": "Numeric signals: arithmetic, decider and constant combinators on red and green wire, shown on a panel or sounded by a speaker; the number road beside redstone's on-off and CC: Tweaked's programs.",
+   "role": "Combinators send numbers over red and green circuit wire to a panel or speaker. Use a Threshold Switch in the Decider Combinator. Signal Wire carries on or off.",
    "gap": "",
    "takes": [
     {
      "from": "minecraft:redstone",
      "via": "material",
-     "what": "redstone, a comparator and a torch",
+     "what": "Cinnabar Dust and a Signal Torch",
      "known": true,
      "optional": false
     },
@@ -26224,7 +26224,7 @@
     {
      "to": "createpropulsion:cockpit",
      "via": "part",
-     "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters"
+     "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and Signal Magnets in the vectoring and ion thrusters"
     }
    ]
   },
@@ -29294,7 +29294,7 @@
     {
      "from": "minecraft:terrain",
      "via": "material",
-     "what": "coal, string, iron, copper, redstone and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)",
+     "what": "coal, string, iron, copper, Cinnabar Dust and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)",
      "known": true,
      "optional": false
     }
@@ -32290,7 +32290,7 @@
       "materials": [
        "carminite"
       ],
-      "gate": "the Dark Tower (Twilight Forest): borer essence, redstone and a ghast tear",
+      "gate": "the Dark Tower (Twilight Forest): borer essence, Cinnabar Dust and a ghast tear",
       "by": [
        "twilightforest:materials"
       ],
@@ -32796,7 +32796,7 @@
     "issue": "#1528",
     "also": [
      {
-      "verb": "Render and quicken: Diesel Generators' plant oil opens the coatings map, and a drop of quicksilver (cinnabar from crushed redstone ore, roasted in the retort) makes a flask act at once.",
+      "verb": "Render and quicken: Diesel Generators' plant oil opens the coatings map, and a drop of quicksilver (cinnabar from crushed Cinnabar Ore, roasted in the retort) makes a flask act at once.",
       "materials": [
        "mercury"
       ],
@@ -33007,10 +33007,10 @@
     "also": null
    },
    "3": {
-    "verb": "Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper.",
+    "verb": "Use Lua on a CC: Tweaked computer to control nearby machines and show their state on monitors. Make its boards with tin, Cinnabar Dust and copper.",
     "materials": [
      "tin",
-     "redstone",
+     "cinnabar dust",
      "copper"
     ],
     "gate": "Mossback Engine (Act 3); Engineering 15 at the engineering bench",

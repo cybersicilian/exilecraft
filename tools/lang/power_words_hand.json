@@ -1,29 +1,87 @@
 {
   "ars_nouveau": {
-    "ars_nouveau.augment_desc.glyph_redstone_signal_glyph_sensitive": "Sets the target block as a power source, powering itself and its neighbors.",
-    "ars_nouveau.glyph_desc.glyph_redstone_signal": "Places a temporary cinnabar block with configurable power and duration. Augment with Sensitive to set the target block as a power source for itself and surrounding blocks. Dampen and Amplify will adjust the power from the base value of 10.",
+    "ars_nouveau.augment_desc.glyph_redstone_signal_glyph_sensitive": "Makes the target block a temporary signal source for itself and its neighbors.",
+    "ars_nouveau.glyph_desc.glyph_redstone_signal": "Creates a temporary signal source. Its starting level is 10. Amplify raises the level and Dampen lowers it. Extend Time and Duration Down change how long it lasts. Sensitive applies the signal to the target block and its neighbors.",
     "ars_nouveau.glyph_name.glyph_redstone_signal": "Power Source",
-    "ars_nouveau.page1.basic_spell_turret": "Turrets can be used to cast spells when powered, functioning like a dispenser. Turrets will accept spells that use Touch and Projectile. Spells may be set using an inscribed piece of Spell Parchment. To cast spells, turrets will draw Resonance from linked or nearby Resonance Jars. Turrets may use Item Pickup and Place Block as long as an inventory is placed adjacent to this block.",
-    "ars_nouveau.page3.wixie_charm": "The Wixie will select the recipe for crafting based on the inventories nearby, you need not specify the exact materials for the recipe. For example, if you want to craft Sticks, the Wixie will mix and match planks from nearby chests in order to fulfill the recipe. Each craft requires a small amount of Resonance and will be drained from nearby Resonance Jars. Powering the cauldron will stop crafting."
+    "ars_nouveau.page1.basic_spell_turret": "Turrets can be used to cast spells when they receive a signal. Turrets will accept spells that use Touch and Projectile. Spells may be set using an inscribed piece of Spell Parchment. To cast spells, turrets will draw Resonance from linked or nearby Resonance Jars. Turrets may use Item Pickup and Place Block as long as an inventory is placed adjacent to this block.",
+    "ars_nouveau.page3.wixie_charm": "The Wixie will select the recipe for crafting based on the inventories nearby, you need not specify the exact materials for the recipe. For example, if you want to craft Sticks, the Wixie will mix and match planks from nearby chests in order to fulfill the recipe. Each craft requires a small amount of Resonance and will be drained from nearby Resonance Jars. Powering the cauldron will stop crafting.",
+    "ars_nouveau.page.source_lamp": "The lamp toggles like a copper bulb. Cast Light with Dampen to adjust its brightness and dial reading.",
+    "ars_nouveau.sound.comparator_click": "Level Reader Click",
+    "ars_nouveau.page.potion_jar": "A jar that stores up to 100 potions. Potion can be removed by using an Empty Bottle, Potion Flask, or Arrows on the jar. Wixies will use these jars during Potion Autocrafting. The jar may be locked by using a Dominion Wand while sneaking. Locked Jars will only receive the potion it is locked to from Wixies. Read the fill level with Wet Finger.",
+    "ars_nouveau.page.source_jar": "Resonance Jars store Resonance gathered from nearby Resonance Links. Resonance is used in rituals and automation by powering devices like the Imbuement Chamber and Enchanting Apparatus. Resonance may be moved using a Resonance Relay or by breaking and moving it. Devices will use Resonance from nearby jars. With Wet Finger, hold Alt and use a wet, empty hand on a jar to check its level.",
+    "ars_nouveau.page.spell_prism": "Aim a projectile spell at the prism. The spell leaves through the front face. Turn the prism to change its path."
   },
   "botania": {
-    "botania.page.hourglass6": "$(l:Resonance/pool)$(item)Resonance Powder$(0)$(/l) can be used in lieu of sand; doing this turns an hourglass from a $(thing)timer$(0) into a $(thing)counter$(0).$(p)Instead of sand flowing over time, the hourglass will drop one unit of powder every time a $(thing)Resonance Burst$(0) collides with it. For example, ten pieces of powder in an hourglass will require 10 $(thing)Resonance Bursts$(0) for a pulse of power.",
-    "botania.page.incense5": "For incense lovers who're also automation junkies, the $(item)Incense Plate$(0) can receive items through $(item)Hoppers$(0) or other inputs. It'll output a $(item)Comparator$(0) power level of 1 when it has a stick and 2 when it's burning it, and if a $(thing)Resonance Burst$(0) with a $(l:Resonance/lens)$(item)Kindle Lens$(0)$(/l) hits a plate with an unlit stick, it'll light it.",
+    "botania.page.hourglass6": "$(l:mana/pool)$(item)Resonance Powder$(0)$(/l) can be used in lieu of sand; doing this turns an hourglass from a $(thing)timer$(0) into a $(thing)counter$(0).$(p)Instead of sand flowing over time, the hourglass will drop one unit of powder every time a $(thing)Resonance Burst$(0) collides with it. For example, ten pieces of powder in an hourglass will require 10 $(thing)Resonance Bursts$(0) for a signal pulse.",
+    "botania.page.incense5": "Feed sticks into the $(item)Incense Plate$(0) through an item input. Its dial reads 1 for a stick and 2 while the stick burns.$(p)A $(thing)Resonance Burst$(0) with a $(l:mana/lens)$(item)Kindle Lens$(0)$(/l) can light an unlit stick.",
     "botania.page.manaDetector0": "The $(item)Resonance Detector$(0) detects when a $(thing)Resonance Burst$(0) flows through it (bursts pass through this block like air) and gives off power for the occasion.",
-    "botania.page.poolCart2": "$(thing)Resonance$(0) will flow from the blue side of the pump in the direction of the arrow.$(p)The pump can be turned off by powering it, and an attached $(item)Comparator$(0) will measure the amount of $(thing)Resonance$(0) in the cart.$(p)Lastly, a pool on a cart serves purely for transport, and can not receive, send, transfer, or infuse any items with its $(thing)Resonance$(0).",
-    "botania.page.redstoneSpreader0": "By combining a $(l:Resonance/spreader)$(item)Resonance Spreader$(0)$(/l) with a pinch of $(item)Cinnabar Dust$(0), a $(item)Pulse Resonance Spreader$(0) is created, which (as the name implies) fires when given a $(thing)pulse of power$(0), regardless of target.$(p)Keep in mind that it still won't shoot a burst until the last one dissipates or is absorbed.",
-    "botania.page.runeAltar20": "Right clicking the $(item)Runic Altar$(0) with an empty hand while it's not accepting Resonance will pull out the last item input.$(p)Additionally, an attached $(item)Comparator$(0) will put out power $(thing)1$(0) if the altar is accepting $(thing)Resonance$(0), and power $(thing)2$(0) if it's ready to craft the rune.",
-    "botania.page.sparkChanger1": "When the $(item)Spark Tinkerer$(0) is powered, it'll randomly pick an adjacent connected $(l:Resonance/sparks)$(item)Spark$(0)$(/l) with a different augment and swap the augment on that $(item)Spark$(0) with the one stored in the Tinkerer.$(p)The stored augment can be withdrawn or deposited with $(item)Hoppers$(0) or other automation methods. $(item)Comparators$(0) can read the type of augment stored.",
-    "botania.page.spreader11": "Applying $(thing)Power$(0) to a spreader will pause its firing of bursts. If finer control is required, a $(l:Resonance/redstone_spreader)$(item)Pulse Resonance Spreader$(0)$(/l) is recommended, as it fires when powered in lieu of a target.",
-    "botania.page.turntable0": "The $(item)Spreader Turntable$(0), as its name implies, continually rotates a $(l:Resonance/spreader)$(item)Resonance Spreader$(0)$(/l) placed upon it. Placing a spreader on a turntable will set it spinning; powering it pauses its spin.$(p)To change the speed of a turntable, right-click it with a $(l:basics/wand)$(item)Wand of the Forest$(0)$(/l); sneak-right clicking it will change its direction.",
-    "botania.tagline.manaDetector": "Detects Resonance Bursts and gives off power"
+    "botania.page.poolCart2": "$(thing)Resonance$(0) flows from the blue side of the pump in the direction of the arrow. Send a signal to stop the pump.$(p)The cart transports Resonance. Pump it into a stationary pool to use it for infusion.",
+    "botania.page.redstoneSpreader0": "By combining a $(l:mana/spreader)$(item)Resonance Spreader$(0)$(/l) with a pinch of $(item)Cinnabar Dust$(0), a $(item)Pulse Resonance Spreader$(0) is created, which (as the name implies) fires when given a $(thing)signal pulse$(0), regardless of target.$(p)Keep in mind that it still won't shoot a burst until the last one dissipates or is absorbed.",
+    "botania.page.runeAltar20": "Use the $(item)Runic Altar$(0) empty-handed while it is idle to recover the last ingredient.$(p)With $(item)Wet Finger$(0), hold Alt and use a wet, empty hand on the altar. A dial reading of $(thing)1$(0) means it is accepting Resonance. At $(thing)2$(0) the rune is ready.",
+    "botania.page.sparkChanger1": "A signal makes the $(item)Spark Tinkerer$(0) exchange its stored augment with a random adjacent $(l:mana/sparks)$(item)Spark$(0)$(/l) that has a different augment.$(p)Move augments through the Tinkerer with an item transfer line. Its dial identifies the stored type.",
+    "botania.page.spreader11": "Applying $(thing)Power$(0) to a spreader will pause its firing of bursts. If finer control is required, a $(l:mana/redstone_spreader)$(item)Pulse Resonance Spreader$(0)$(/l) is recommended, as it fires when powered in lieu of a target.",
+    "botania.page.turntable0": "The $(item)Spreader Turntable$(0), as its name implies, continually rotates a $(l:mana/spreader)$(item)Resonance Spreader$(0)$(/l) placed upon it. Placing a spreader on a turntable will set it spinning; powering it pauses its spin.$(p)To change the speed of a turntable, right-click it with a $(l:basics/wand)$(item)Wand of the Forest$(0)$(/l); sneak-right clicking it will change its direction.",
+    "botania.tagline.manaDetector": "Detects Resonance Bursts and gives off power",
+    "block.botania.red_stringed_comparator": "Red String Reader",
+    "botania.page.apothecary7": "With $(item)Wet Finger$(0), use a wet, empty hand and hold Alt to read the $(item)Petal Apothecary$(0).$(p)Drop a $(item)Water Bucket$(0) into it to refill the basin.",
+    "botania.page.spreader12": "Use $(item)Scaffolding$(0) on the spreader to fit a frame. You can mount a lever or button on the frame. Give the switch a charged cell or a block storing FE on an adjacent face.$(p)The frame can also contain water. Sneak and use the spreader to remove the frame.",
+    "botania.page.pool2": "Drop ingredients into a $(item)Resonance Pool$(0) to infuse them. Iron becomes Manasteel and an Ender Pearl becomes a Resonance Pearl.$(p)Use the $(item)Wand of the Forest$(0) to check the level in a pool or spreader.",
+    "botania.page.thermalily1": "The cooldown of a $(item)Thermalily$(0) varies from 20 seconds to five minutes. With $(item)Wet Finger$(0), check the flower’s dial after it drinks. Each step stands for 20 seconds of cooldown.",
+    "botania.page.forestEye0": "The $(item)Eye of the Ancients$(0) watches for nearby animals. The more it finds, the higher the reading on its dial. Check it with $(item)Wet Finger$(0).",
+    "botania.page.craftCrate7": "Try the layout by hand before feeding ingredients through funnels. Route each ingredient to its own slot.",
+    "botania.page.teruTeruBozu0": "A $(item)Teru Teru Bozu$(0) shortens rain and snowstorms. Offer a $(item)Sunflower$(0) by hand or throw one to bring back the sun. The amulet’s dial reacts to bad weather.",
+    "botania.page.redString9": "Use a $(item)Threshold Switch$(0) against a supported tank or inventory. Place a charged $(item)Cinnabar Block$(0) next to the switch. Set high and low marks for the supply.",
+    "botania.page.redString10": "Run $(item)Signal Wire$(0) to a $(item)Clutch$(0) in the supply shaft. When stock reaches the high mark, the clutch stops the feed. Use up stock to the low mark to resume it.",
+    "botania.page.corporeaCrystalCube3": "The $(item)Corporea Crystal Cube$(0) has a dial for the stock it finds. It reads 0 when empty, 1 for a single item and 2 for two. Each doubling adds one step, up to 15 at 16,384 items.",
+    "botania.page.corporeaRetainer2": "A $(item)Corporea Retainer$(0) shares its Interceptor’s Spark. It remembers one request at a time. A new request replaces the last one.$(p)The dial shows whether a request is waiting and gives its size.",
+    "botania.challenge.reedFarm.desc": "Build an automatic sugar cane farm and collect the harvest in a chest.",
+    "botania.entry.dispenserTweaks": "Planting With a Deployer",
+    "botania.tagline.dispenserTweaks": "Sow a field with a moving tool",
+    "botania.page.dispenserTweaks0": "Fit a $(item)Deployer$(0) to a moving farm with its hand pointing down at the tilled row. Set its filter to $(item)Wheat Seeds$(0). Give the contraption a chest of seeds.$(p)Run one pass over an empty row. Check the seedlings before extending the farm.",
+    "botania.page.wand2": "Sneak-right clicking a block in $(thing)Function Mode$(0) rotates the block around the axis of the side it was clicked on-- for example, using the wand on the top of a $(item)Chest$(0) will change the direction it faces. Most blocks with orientations can be reoriented this way.",
+    "botania.page.lens34": "Fire a $(thing)Resonance Burst$(0) through a $(item)Force Lens$(0) to push a movable block one space along the path of the burst.",
+    "botania.page.elvenLenses3": "Fit the $(item)Bore Lens$(0) first and combine it with a $(item)Warp Lens$(0). Blocks the burst breaks return to the place it was fired from. Keep that space clear for collection.",
+    "botania.page.thermalily3": "Keep a supply of $(item)Lava$(0) within reach. Wait for the $(item)Thermalily$(0) to finish cooling before you place the next source block.",
+    "botania.page.turntable2": "Run $(item)Signal Wire$(0) to the $(item)Spreader Turntable$(0) from a lever mounted on a charged $(item)Cinnabar Block$(0). Flip it to hold your aim. Switch it off to resume turning.",
+    "botania.page.enderEssenceCapture": "Once the cloud forms, use an $(item)Alfglass Flask$(0) on it quickly. The cloud disperses after a short time.",
+    "botania.page.enderEssenceStoneConversion": "Throw a flask of $(item)Pure Ender Essence$(0) directly at $(item)Stone$(0) to turn it into $(item)End Stone$(0). You can extract more essence from the result.",
+    "botania.page.pistonRelay0": "A $(item)Mechanical Piston$(0) moves blocks in a straight line. Put $(item)Piston Extension Poles$(0) behind the base, in line with the head. Leave room in front for the full stroke.",
+    "botania.page.pistonRelay1": "Connect a shaft to drive the piston. Reverse the rotation to retract it. Use a $(item)Sticky Mechanical Piston$(0) to pull the block back.",
+    "botania.page.pistonRelay2": "Fit a $(item)Gearshift$(0) to the shaft. Feed it from a lever on a charged $(item)Cinnabar Block$(0) using $(item)Signal Wire$(0). Flip the lever to reverse the stroke.",
+    "botania.page.openCrate0": "Fit a $(item)Chute$(0) below a chest and leave the bottom open. Drop in one item. It should fall straight through the chute.",
+    "botania.page.openCrate1": "To receive the falling items, put another chest directly below the chute. For a horizontal feed, attach an $(item)Andesite Funnel$(0) to the chest beside a moving belt.",
+    "botania.page.openCrate2": "A $(item)Smart Chute$(0) lets you choose the items that pass. Apply a filter and test the feed with two different items.",
+    "botania.page.craftCrate0": "For a shaped recipe, mount $(item)Mechanical Crafters$(0) in a wall facing you. Each crafter holds one slot of the recipe. Connect a rotating shaft to drive the group.",
+    "botania.page.craftCrate1": "Use a $(item)Wrench$(0) on the arrows to bring the ingredients together. Leave one arrow pointing out of the group into a chest. Cover the slots that stay empty.",
+    "botania.page.craftCrate4": "Place each ingredient in its slot. Watch the path the parts take towards the output. Check the arrows if any ingredient gets left behind.",
+    "botania.page.redString0": "To send items from one chest to another, put an $(item)Andesite Funnel$(0) on each chest and a moving belt between them.",
+    "botania.page.redString1": "Use a $(item)Wrench$(0) to point the first funnel out of the chest and the second into the receiving chest. Send one item down the line.",
+    "botania.page.redString5": "A $(item)Deployer$(0) can use the items you send it. Aim the hand at its work, supply rotation and set a filter for the tool or material you want it to take.",
+    "botania.page.redString6": "Feed the $(item)Deployer$(0) with a funnel. Use a second filtered funnel for the results. Test the route with one batch before opening the supply.",
+    "botania.entry.pistonRelay": "Moving a Block",
+    "botania.tagline.pistonRelay": "Control a stroke with a Gearshift",
+    "botania.entry.openCrate": "Chutes and Funnels",
+    "botania.tagline.openCrate": "Deliver items to a precise spot",
+    "botania.entry.craftCrate": "Mechanical Crafting",
+    "botania.tagline.craftCrate": "Arrange a wall of crafters",
+    "botania.entry.redString": "Feeding a Workshop",
+    "botania.tagline.redString": "Carry items and sense stock",
+    "botania.page.manaTablet1": "Tossing a tablet into a $(l:mana/pool)$(item)Resonance Pool$(0)$(/l) will allow for flow of $(thing)Resonance$(0) between them.$(p)Sneak-right clicking on the $(l:mana/pool)$(item)Resonance Pool$(0)$(/l) with a $(l:basics/wand)$(item)Wand of the Forest$(0)$(/l) will change which way the $(thing)Resonance$(0) will flow.$(p)Unlike normal items, dropped tablets never despawn.",
+    "botania.page.hopperhock1": "A non-empty container item, such as a $(l:basics/flower_pouch)$(item)Flower Pouch$(0)$(/l), in a $(item)Glow Item Frame$(0) filters by the contents of the item instead of the item itself.$(p)Any inventory with no adjacent $(item)Item Frame$(0) can accept any items, but labelled inventories will take priority.$(p)The rule used to sort items can be changed by sneak-right clicking on the flower with a $(l:basics/wand)$(item)Wand of the Forest$(0)$(/l) in $(thing)Function Mode$(0).",
+    "botania.page.pollidisiac2": "Sneak-right clicking on the flower with a $(l:basics/wand)$(item)Wand of the Forest$(0)$(/l) in $(thing)Function Mode$(0) toggles whether the flower feeds just adults, just babies, or all animals.",
+    "botania.page.grassSeeds0": "Watching the slow grow of $(item)Grass$(0) is seldom a fun activity. $(item)Tall Grass$(0), infused with $(thing)Resonance$(0), becomes $(item)Pasture Seeds$(0), which will grow grass in a nearby area when used on a $(item)Dirt$(0) block.$(p)Other dirt-type blocks can also be grown, such as $(item)Podzol$(0) or $(item)Mycelium$(0), from alternative seeds.",
+    "botania.page.dandelifeon7": "$(item)Cellular Blocks$(0) are crafted with $(item)Cactus$(0), $(item)Carrots$(0), $(item)Potatoes$(0), and $(item)Beetroots$(0), and are extremely fragile. They won't yield anything when broken. They won't be generated by a $(item)Dandelifeon$(0) on any cell that doesn't contain air.$(p)However, when not within the range of a $(item)Dandelifeon$(0) they hold no other special properties.",
+    "botania.page.flasksEnderEssence": "The wider bottleneck of $(item)Alfglass Flasks$(0) is also suitable for capturing $(l:ender/ender_essence)$(item)Ender Essence$(0)$(/l). The clouds this substance forms when $(item)End Stone$(0) is $(l:basics/pure_daisy)purified$(/l) or when a $(l:functional_flowers/vinculotus)$(item)Vinculotus$(0)$(/l) strips an $(thing)Enderman$(0) of its teleportation ability can be collected by hand.",
+    "botania.page.corporea1": "A few things to know: $(item)Corporea Sparks$(0) are placed over $(thing)Inventories$(0) (like a $(item)Chest$(0)), as opposed to $(thing)Resonance Containers$(0). There are $(o)two$() types of $(item)Corporea Sparks$(0): the plain old $(item)Corporea Spark$(0), and the $(item)Master Corporea Spark$(0). These Sparks work in networks: each $(thing)Corporea Network$(0) needs one $(item)Master Corporea Spark$(0), but $(o)any$() spark can communicate with any other in the network.",
+    "botania.page.obedienceStick0": "For some inexplicable reason, a piece of $(item)Resonancesteel$(0) attached to some $(item)Livingwood Twigs$(0) is a thing flowers $(o)pay attention to$().$(p)When used on a $(l:mana/spreader)$(item)Resonance Spreader$(0)$(/l) or $(l:mana/pool)$(item)Resonance Pool$(0)$(/l), this tool (dubbed the $(item)Floral Obedience Stick$(0)) binds all nearby $(thing)Generating$(0) or $(thing)Functional$(0) flowers, respectively, to that block.",
+    "botania.page.obedienceStick_unbind": "On rare occasions it might not be desirable to have a flower pull mana from a nearby pool or output its mana to any spreader.$(p)Holding a $(item)Floral Obedience Stick$(0) while placing a flower will prevent it from automatically binding to a nearby spreader or pool. If the flower is already placed it can be unbound by using a $(item)Floral Obedience Stick$(0) on it."
   },
   "neovitae": {
     "book.neovitae.guide.alchemy_arrays.redstone_arrays.intro.text": "These arrays bridge the gap between vitaemancy and power engineering.\\\n\\\nThe [#](8B0000)Signal Array[#]() puts out power from 0 to 15, proportional to the Resonance stored in the owner's soul network. It scales linearly up to 1,000,000 R. Requires a bound [#](8B0000)Arcane Ash[#]() to function.",
-    "book.neovitae.guide.altar.redstone_automation.comparator.text": "A comparator placed beside the [#](8B0000)Ara Vitae[#]() reads the level of [#](4A0080)Resonance[#]() within, much like a chest.\\\n\\\nPlace a [#](8B0000)Blood Stained Glass[#]() block directly beneath the altar, and the comparator instead reads the [#](4A0080)Anima[#]() of whoever owns the orb resting in the altar's basin. The power level scales to the orb's tier, not the maximum capacity of the network.",
-    "book.neovitae.guide.altar.redstone_automation.comparator_examples.text": "For example, [#](8B0000)500,000 R[#]() would register as overflowing through a Weak Novicius Orb, but only half-strength through a Magus Orb. Clever use of this lets you shut down costly rituals before your [#](4A0080)Anima[#]() runs dry.\\\n\\\n[#](2E8B57)When the orb is bound to a team via NeoVitae Teams, the comparator reads the team's pooled Anima automatically; no special setup is needed.[#]()\\\n\\\n[#](2E8B57)Place a Note Block beneath the altar and it will give off a pulse of power the instant a transmutation completes, useful for chained automation.[#]()",
-    "book.neovitae.guide.altar.vitae_link.orb_link.text": "A cousin of the Link, the [#](8B0000)Orb Vitae Link[#]() does not craft; it [#](8B0000)charges[#](). Seat a single [#](8B0000)Orb of Vitae[#]() within it (use with an orb in hand, use empty-handed to take it back), and it pulls [#](4A0080)Resonance[#]() from its bound altar straight into the orb owner's [#](8B0000)Anima[#](), at the altar's [#](8B0000)full tier[#]() and runes, until the network is full.\\\n\\\n[#](2E8B57)It sits lowest in the chain: it draws only while the altar is idle and no Vitae Link is crafting, sipping the leftover essence so it never starves a working.[#]()\\\n\\\nTo make the most of those idle moments, the Link draws at [#](8B0000)five times[#]() the rate an orb resting on the altar would, raised further by [#](8B0000)Speed Runes[#](). Several Orb Vitae Links on one altar [#](8B0000)share[#]() that rate between them, so a second Link charges no faster than the first.\\\n\\\nFeed it [#](8B0000)power[#]() to pause it: while powered, the Link stops charging until the signal drops, letting you gate it off your altar's own comparator.",
-    "book.neovitae.guide.utility.teleposer.redstone.text": "[#](2E8B57)Any power will rouse the Teleposer: a wire running into its side, a powered lever or button upon it, even an adjacent charged cell.[#]()\\\n\\\n[#](4A0080)Resonance[#]() is not free, so the Teleposer fires but once per pulse. The current must fall away entirely before it will fire again. Precision in all things.",
+    "book.neovitae.guide.altar.redstone_automation.comparator.text": "Use a [#](8B0000)Divination Sigil[#]() on the [#](8B0000)Ara Vitae[#]() to read its tier, stored [#](4A0080)Resonance[#]() and capacity. For a local reading, hold Alt and use a wet, empty hand with [#](8B0000)Wet Finger[#](). Blood Stained Glass directly beneath the altar changes the dial to show the orb owner’s Anima, scaled to the orb’s tier.",
+    "book.neovitae.guide.altar.redstone_automation.comparator_examples.text": "A bound team orb shows the team’s pooled Anima. The same reserve can fill a Novicius Orb’s scale but leave a Magus Orb’s scale half full.\\\n\\\nFor a completion pulse, put a [#](8B0000)Note Block[#]() beneath the altar. Run [#](8B0000)Signal Wire[#]() from the altar to the next device. Each completed transmutation sends one pulse.",
+    "book.neovitae.guide.altar.vitae_link.orb_link.text": "A cousin of the Link, the [#](8B0000)Orb Vitae Link[#]() does not craft; it [#](8B0000)charges[#](). Seat a single [#](8B0000)Orb of Vitae[#]() within it (use with an orb in hand, use empty-handed to take it back), and it pulls [#](4A0080)Resonance[#]() from its bound altar straight into the orb owner's [#](8B0000)Anima[#](), at the altar's [#](8B0000)full tier[#]() and runes, until the network is full.\\\n\\\n[#](2E8B57)It sits lowest in the chain: it draws only while the altar is idle and no Vitae Link is crafting, sipping the leftover essence so it never starves a working.[#]()\\\n\\\nTo make the most of those idle moments, the Link draws at [#](8B0000)five times[#]() the rate an orb resting on the altar would, raised further by [#](8B0000)Speed Runes[#](). Several Orb Vitae Links on one altar [#](8B0000)share[#]() that rate between them, so a second Link charges no faster than the first.\\\n\\\nRun [#](8B0000)Signal Wire[#]() from a powered lever to the Link. Switch it on to pause charging. Switch it off to resume.",
+    "book.neovitae.guide.utility.teleposer.redstone.text": "A [#](8B0000)Teleposer[#]() fires once when its input switches on. Run Signal Wire to its side from a stone button mounted on a charged Cinnabar Block. Let the signal fall to zero before pressing again.",
     "jei.neovitae.effect.signal.desc": "Puts out power proportional to owner's R",
     "tooltip.neovitae.array_effect.signal": "Puts out power 0-15 based on the owner's R level.",
     "book.neovitae.guide.alchemy_arrays.name": "Sigils",
@@ -44,28 +102,37 @@
     "book.neovitae.guide.utility.glossary.blood.text": "[#](8B0000)Blood[#]() is the raw, unrefined substance found coursing through every living creature. When you offer your own vitality, or when a creature dies on spikes beside the altar, it is this crude vitality you offer to the Ara Vitae for purification.",
     "book.neovitae.guide.utility.glossary.essentia_vitae.text": "[#](4A0080)Resonance[#]() is blood that has been sanctified within the Ara Vitae - refined into a luminous crimson fluid of considerable power. It pools in the altar's basin, can be drawn into a bucket, and is consumed in altar crafting.\\\n\\\nWhen this grimoire speaks of the altar's capacity or contents, it refers to Resonance.",
     "book.neovitae.guide.utility.glossary.lp.text": "Throughout this grimoire, [#](4A0080)Resonance[#]() is often shortened to [#](4A0080)R[#](). It pools in the basin of your Ara Vitae and is spent in altar crafting and by sigils.",
-    "book.neovitae.guide.utility.glossary.refinement.text": "To distill the essence of this lexicon:\\\n\\\n- [#](8B0000)Blood[#]() (raw): torn from living flesh by blade or sacrifice\n- [#](4A0080)Resonance[#]() (refined): sanctified within the [#](8B0000)Ara Vitae[#](), pooling as luminous crimson fluid\\\n\\\nThe Ara Vitae transmutes blood into R."
+    "book.neovitae.guide.utility.glossary.refinement.text": "To distill the essence of this lexicon:\\\n\\\n- [#](8B0000)Blood[#]() (raw): torn from living flesh by blade or sacrifice\n- [#](4A0080)Resonance[#]() (refined): sanctified within the [#](8B0000)Ara Vitae[#](), pooling as luminous crimson fluid\\\n\\\nThe Ara Vitae transmutes blood into R.",
+    "book.neovitae.guide.altar.redstone_automation.description": "Moving items, checking Resonance and triggering a device when a transmutation finishes.",
+    "book.neovitae.guide.altar.vitae_link.orb_link_recipe.text": "Combine a [#](8B0000)Vitae Link[#]() with two iron ingots and a glass block. The dial on the finished [#](8B0000)Orb Vitae Link[#]() rises as its owner’s Anima fills.",
+    "book.neovitae.guide.alchemy_arrays.utility_arrays.endless_fountain2.text": "The array keeps a cache of its six adjacent tanks. The cache refreshes on a timer and also reacts instantly whenever a neighboring block is placed or broken, so tanks can be swapped in or out freely without waiting for the next scan. Neighbors in unloaded chunks are left alone until their chunk ticks in again.\\\n\\\nWhen every cached tank is full the array backs off progressively (like the [#](8B0000)Serenade of the Nether[#]()). While backing off it emits a small puff of drowsy slate-gray particles so you can spot a stalled fountain at a glance; the moment a tank opens up it snaps back to full cadence.\\\n\\\nSend a signal to any face to pause the array without clearing its cache or backoff state. A lever on a charged Cinnabar Block and a length of Signal Wire make a convenient control.",
+    "book.neovitae.guide.rituals.ritual_basics.redstone.text": "Mount a lever on a charged [#](8B0000)Cinnabar Block[#](). Lead [#](8B0000)Signal Wire[#]() from the lever to the [#](8B0000)Master Ritual Stone[#](). Switch on to pause the ritual and conserve [#](4A0080)Anima[#](). Switch off to resume.",
+    "book.neovitae.guide.utility.demon_lantern.upkeep.text": "The lantern [#](2E8B57)binds to whoever sets it down[#]() (or right-click it in hand beforehand to bind it for another), drawing thereafter on that soul's [#](4A0080)Soul Network[#](): a steady toll of [#](4A0080)Resonance[#]() each second it runs, falling dormant the moment the well runs dry.\\\n\\\nFeed it a [#](8B0000)signal[#]() to stop it. While the signal lasts the lantern stays dark and draws no Resonance.",
+    "book.neovitae.guide.alchemy_arrays.utility_arrays.miner.text": "Scribe the [#](8B0000)Miner Array[#]() with an [#](8B0000)Iron Pickaxe[#]() and awaken it with [#](8B0000)Cinnabar Dust[#](). It digs out the block [#](8B0000)directly beneath it[#](), at the pace a pickaxe would, and places what falls into a [#](8B0000)container[#]() beside it or above it.\\\n\\\nLeft to itself it mines as an iron pickaxe would. Use [#](8B0000)any pickaxe[#]() on the array to set it in the working's grip; from then on the array mines with that pickaxe, its tier, speed and enchantments alike, wearing it as you would. It stops short of breaking the tool. Use the array empty-handed to take the pickaxe back.",
+    "book.neovitae.guide.alchemy_arrays.sigil_blood_lamp.redstone.text": "Use [#](8B0000)Cinnabar Dust[#]() on a blood light to put it under signal control. It glows and sheds particles while the signal is on. Use [#](8B0000)Cinnabar Dust[#]() again for steady light."
   },
   "numismatics": {
-    "block.numismatics.andesite_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ with a card or gem beads in hand to pay and send a pulse of power.",
-    "block.numismatics.brass_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ to pay with a held card or gem beads from your inventory and send a pulse of power.",
-    "numismatics.ponder.depositor_automation.text_1": "At a price of zero, Brass Depositors accept gem beads by item transfer without sending a pulse of power."
+    "block.numismatics.andesite_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ with a card or gem beads in hand to pay and send a signal pulse.",
+    "block.numismatics.brass_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ to pay with a held card or gem beads from your inventory and send a signal pulse.",
+    "numismatics.ponder.depositor_automation.text_1": "At a price of zero, Brass Depositors accept gem beads by item transfer without sending a signal pulse."
   },
   "minecraft": {
     "advMode.mode.redstoneTriggered": "Needs Power",
-    "block.minecraft.comparator": "Signal Comparator",
+    "block.minecraft.comparator": "Level Reader",
     "block.minecraft.deepslate_redstone_ore": "Deepslate Cinnabar Ore",
     "block.minecraft.redstone_block": "Cinnabar Block",
-    "block.minecraft.redstone_lamp": "Test Lamp",
+    "block.minecraft.redstone_lamp": "Signal Lamp Block",
     "block.minecraft.redstone_ore": "Cinnabar Ore",
     "block.minecraft.redstone_torch": "Signal Torch",
     "block.minecraft.redstone_wall_torch": "Signal Wall Torch",
-    "block.minecraft.redstone_wire": "Cinnabar Wire",
-    "block.minecraft.repeater": "Signal Repeater",
+    "block.minecraft.redstone_wire": "Signal Trace",
+    "block.minecraft.repeater": "Delay Relay",
     "flat_world_preset.minecraft.redstone_ready": "Circuit Workshop",
     "item.minecraft.redstone": "Cinnabar Dust",
     "itemGroup.redstone": "Signal Components",
-    "trim_material.minecraft.redstone": "Cinnabar Material"
+    "trim_material.minecraft.redstone": "Cinnabar Material",
+    "advancements.adventure.read_power_from_chiseled_bookshelf.description": "Check which slot of a Chiseled Bookshelf was used most recently",
+    "subtitles.block.comparator.click": "Level reader clicks"
   },
   "supplementaries": {
     "supplementaries.configuration.redstone": "Signals"
@@ -97,6 +164,116 @@
     "jei.celestech.nota.canon": "The Portable Stellar Cannon, aimed with the stellar tablet, breaks apart a star of this type: it gives its stellar matter (the amount varies) and, if it has one, its signature material.",
     "celestech.configuration.canon": "Portable Stellar Cannon",
     "celestech.configuration.canon.tooltip": "Portable Stellar Cannon: breaks up a star with a beam and gives stellar matter",
-    "mision.celestech.estrella_deshecha.desc": "Put the loaded tablet in the portable stellar cannon and hold the beam until the star breaks apart."
+    "mision.celestech.estrella_deshecha.desc": "Put the loaded tablet in the portable stellar cannon and hold the beam until the star breaks apart.",
+    "gui.celestech.tanque.comparador": "Fill Level",
+    "gui.celestech.tanque.senal": "Tank level: %s",
+    "mision.celestech.ensamblador.desc": "Make the Structure Assembler at a Workbench. Use the Structure Loader to load it with machines."
+  },
+  "ars_additions": {
+    "ars_additions.page.source_spawner": "The Resonance Spawner reads nearby Mob Jars to choose a creature. Each spawn draws Resonance from nearby jars. The cost depends on the creature. A signal pauses spawning. The dial follows the remaining delay."
+  },
+  "create": {
+    "block.create.pulse_extender": "Hold Circuit",
+    "block.create.pulse_repeater": "Delay Circuit",
+    "block.create.pulse_timer": "Interval Circuit",
+    "create.ponder.auto_schedule.text_2": "The station’s dial shows when a train is present",
+    "create.ponder.fluid_tank_storage.text_3": "Read the tank with Wet Finger or use a powered Threshold Switch to control filling",
+    "create.ponder.rose_quartz_lamp.text_5": "The dial shows the distance to a powered lamp",
+    "create.ponder.sequenced_gearshift.text_5": "Check the current step on the gearshift’s dial with Wet Finger",
+    "create.ponder.speedometer.text_3": "Read the Speedometer’s dial with Wet Finger to check relative speed",
+    "create.ponder.stressometer.text_3": "Read the Stressometer’s dial with Wet Finger to check relative stress",
+    "create.ponder.train_signal_redstone.text_2": "A train signal has a dial reading while it is red",
+    "create.ponder.pulse_extender.header": "Holding a Signal",
+    "create.ponder.pulse_extender.text_1": "A held signal keeps a mechanism active",
+    "create.ponder.pulse_extender.text_2": "To hold a workshop circuit on, use a Powered Latch",
+    "create.ponder.pulse_extender.text_3": "Run Signal Wire into the back to set it",
+    "create.ponder.pulse_extender.text_4": "Run a separate wire to the side to reset it",
+    "create.ponder.pulse_extender.text_5": "The output stays on between the two inputs",
+    "create.ponder.pulse_repeater.header": "Starting a Pulse",
+    "create.ponder.pulse_repeater.text_1": "A button on a charged Cinnabar Block sends a short pulse",
+    "create.ponder.pulse_repeater.text_2": "For regular pulses, choose a 1, 3 or 5 Second Timer",
+    "create.ponder.pulse_repeater.text_3": "Use the timer empty-handed to start or stop it",
+    "create.ponder.pulse_timer.header": "Timing a Signal",
+    "create.ponder.pulse_timer.text_1": "Workshop timers emit regular pulses",
+    "create.ponder.pulse_timer.text_2": "Choose a 1, 3 or 5 Second Timer for the interval",
+    "create.ponder.pulse_timer.text_3": "Use the timer empty-handed to start or stop it",
+    "create.ponder.pulse_timer.text_4": "Each pulse lasts half a second",
+    "create.ponder.pulse_timer.text_5": "Run Signal Wire from the timer to the device",
+    "create.ponder.analog_lever.text_1": "Put a charged cell or a block storing FE beside an Analog Lever",
+    "create.ponder.analog_lever.text_2": "Use the lever to raise its level. Place the receiver directly beside it for fine control",
+    "create.ponder.analog_lever.text_3": "Sneak and use the lever to lower the level. Signal Wire carries on or off",
+    "create.ponder.powered_latch.text_1": "A Powered Latch remembers its state between pulses",
+    "create.ponder.redstone_contact.text_1": "Facing Signal Contacts need a charged cell or a block storing FE beside the contact sending the signal",
+    "create.ponder.redstone_link.text_1": "Signal Links send control signals wirelessly",
+    "create.ponder.redstone_link.text_4": "Receivers reproduce the signal of transmitters within 256 blocks",
+    "create.ponder.threshold_switch.text_1": "Set the Threshold Switch against a container and give it an adjacent charged cell or FE store",
+    "create.ponder.threshold_switch.text_3": "...the switch changes its output",
+    "create.ponder.threshold_switch.text_5": "Connect Signal Wire to control the supply and keep the buffer stocked",
+    "create.ponder.display_link_redstone.text_1": "A signal stops a Display Link from sending updates"
+  },
+  "create_connected": {
+    "advancement.create_connected.pulse_generator_infinite_loop.desc": "A looping sequence has overloaded the controller",
+    "advancement.create_connected.sequenced_pulse_generator.desc": "A controller for timed signal sequences",
+    "block.create_connected.sequenced_pulse_generator": "Sequence Controller",
+    "create_connected.gui.sequenced_pulse_generator.title": "Sequence Controller",
+    "create_connected.ponder.kinetic_battery.text_7": "The battery’s dial shows how much energy it holds",
+    "create_connected.ponder.sequenced_pulse_generator.header": "Reading a Timed Sequence",
+    "create_connected.ponder.sequenced_pulse_generator.text_6": "Check the dial to see how far the sequence has run"
+  },
+  "createbigcannons": {
+    "createbigcannons.ponder.cannon_crafting/cannon_casting.text_5": "Use Wet Finger to read the dial on the cast."
+  },
+  "draconicevolution": {
+    "gui.draconicevolution.reactor.rs_mode.info": "Choose which measurement appears on this reactor part’s dial."
+  },
+  "immersiveengineering": {
+    "gui.immersiveengineering.config.machine_interface.option.comparator": "Scaled Level"
+  },
+  "jade": {
+    "tooltip.jade.mode_comparator": "Level Reader"
+  },
+  "light_bulb_addon_create_crafts_and__addions": {
+    "tooltip.light_bulb_addon_create_crafts_and__addions.flare_stack.redstone": "A signal closes the valve and puts out the flame. The dial shows tank fill.",
+    "light_bulb_addon_create_crafts_and__addions.ponder.flare_stack.text_5": "A signal closes the valve and puts out the flame. Check the fill level on the dial",
+    "jei.light_bulb_addon_create_crafts_and__addions.info.flare_stack": "Flare stack: burns diesel, biodiesel, gasoline, kerosene, naphtha, LPG, ethanol, crude oil, heavy oil and plant oil (up to 100 mB/t). Pipe or bucket the fuel into the base and stack flare stack pipes on top - the flame burns at the tip. Oil and diesel make thick soot, ethanol and gas hardly any. A signal at the base puts out the flame. The dial shows the fill level."
+  },
+  "lootr": {
+    "lootr.configuration.power_comparators": "Allow Fill Readings",
+    "text.autoconfig.lootr.option.breaking.power_comparators": "Allow Fill Readings"
+  },
+  "nuclearscience": {
+    "guidebook.nuclearscience.chapter.reactorlogistics.thermometermodule": "The Thermometer Module monitors its linked reactor. Read the dial with Wet Finger. In Constant mode it shows 15 at or above the target temperature and 0 below it. Build-up mode rises steadily from 0 to 15 as the temperature approaches the target. Invert either reading to count down from 15 instead. A reactor can have several linked modules."
+  },
+  "oritech": {
+    "tooltip.oritech.addon_redstone_desc": "Configure the control signal and choose what the dial measures.",
+    "tooltip.oritech.reactor_redstone_port": "Send a signal to control the reactor. Read the port’s dial with Wet Finger.",
+    "tooltip.oritech.reactor_redstone_port.3": "Select the reading you want to see on the reactor port’s dial.",
+    "tooltip.oritech.redstone_output_power": "The dial shows stored energy.",
+    "tooltip.oritech.redstone_output_slot": "The dial shows how full the selected slot is.",
+    "tooltip.oritech.redstone_output_progress": "The dial shows progress on the current recipe.",
+    "tooltip.oritech.redstone_output_active": "The dial shows whether the machine is working."
+  },
+  "quark": {
+    "quark.jei.hint.gravisand": "A signal makes adjacent Gravisand fall together. If it cannot fall, it floats upwards. Its dial reads 15.",
+    "quark.jei.hint.pipe": "Feed items through a funnel or drop them onto the end of the pipe. They travel down first, then forward, sideways and finally upward. A full container sends items back. A signal disables the pipe. The dial shows how much it holds. More than 16 items break it."
+  },
+  "railways": {
+    "railways.ponder.train_switch.text_5": "The switch dial reads 1 for left, 0 for straight and 2 for right"
+  },
+  "simulated": {
+    "simulated.ponder.docking_connector.text_8": "Read docking progress at the connector",
+    "simulated.ponder.steering_wheel_comparator.header": "Reading a Steering Wheel",
+    "simulated.ponder.steering_wheel_comparator.text_1": "The wheel’s dial shows the steering angle",
+    "simulated.ponder.steering_wheel_comparator.text_3": "The rear indicator shows whether someone is at the wheel",
+    "simulated.ponder.torsion_spring.text_6": "The torsion spring’s dial shows its current angle"
+  },
+  "sodium-extra": {
+    "options.particles.minecraft.dust.tooltip": "Particles from live signal components, torches, levers and Cinnabar Ore."
+  },
+  "createpropulsion": {
+    "createpropulsion.solid_fuel_thruster.tooltip.summary": "Send a signal pulse to ignite one fuel item. Cutting the signal leaves it burning. Wrench the hatch open to feed more fuel automatically from storage behind it."
+  },
+  "framedblocks": {
+    "block.framedblocks.framed_redstone_block": "Framed Signal Source"
   }
 }

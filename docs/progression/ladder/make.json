@@ -63,10 +63,10 @@
       "notes": "Silver has no source today: its crushing recipes wait on #c:ores/silver, which nothing places. Create's sequenced assembly (the precision mechanism) also opens here and is built."
     },
     "3": {
-      "verb": "Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper.",
+      "verb": "Use Lua on a CC: Tweaked computer to control nearby machines and show their state on monitors. Make its boards with tin, Cinnabar Dust and copper.",
       "materials": [
         "tin",
-        "redstone",
+        "cinnabar dust",
         "copper"
       ],
       "gate": "Mossback Engine (Act 3); Engineering 15 at the engineering bench",

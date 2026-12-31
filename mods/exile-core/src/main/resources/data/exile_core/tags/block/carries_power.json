@@ -1,6 +1,16 @@
 {
   "replace": false,
   "values": [
+    "exile_core:signal_bundle",
+    "exile_core:timer_1s",
+    "exile_core:timer_3s",
+    "exile_core:timer_5s",
+    "exile_core:and_gate",
+    "exile_core:or_gate",
+    "exile_core:nand_gate",
+    "exile_core:nor_gate",
+    "exile_core:xor_gate",
+    "exile_core:xnor_gate",
     "minecraft:redstone_wire",
     "minecraft:repeater",
     "minecraft:comparator",

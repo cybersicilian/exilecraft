@@ -64,7 +64,7 @@ ae2,ae2:fluid_p2p_tunnel,Fluid P2P Tunnel,,-,Cut,,,,cut,datapack,create:fluid_pi
 ae2,recipe:ae2:p2p_attunements,,recipe,7,Attuning an ME P2P tunnel,,,,retag,datapack,,"#ae2:p2p_attunements/fe_p2p_tunnel and fluid_p2p_tunnel replaced with empty lists; capability attunement refused by compat/ae2/Ae2Tunnels and P2PAttunementMixin (#exile_core:storage/unattunable_tunnels, #953)"
 ae2,ae2:item_storage_cell_1k,1k ME Item Storage Cell,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Verb: networked storage. Holds non-placeables only (hook)
 ae2,ae2:portable_item_cell_1k,1k Portable Item Cell,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Verb: a network in your pocket; non-placeables only
-ae2,ae2:cell_component_4k,4k ME Storage Component,,7,Resonium salts (Act 3) replace the redstone,exile:engineering_bench,engineering,46,recipe,datapack,,The Resonium component
+ae2,ae2:cell_component_4k,4k ME Storage Component,,7,Resonium salts (Act 3),exile:engineering_bench,engineering,46,recipe,datapack,,The Resonium component
 ae2,ae2:item_storage_cell_4k,4k ME Item Storage Cell,,7,Resonium component,exile:engineering_bench,engineering,46,keep,core-hook,,"The Resonium cell: verb = holds placeable blocks; Built (compat/ae2/Ae2Cells: every basic cell outside #exile_core:storage/holds_blocks refuses placeable blocks, #950); flipped from hook (#2647)"
 ae2,ae2:portable_item_cell_4k,4k Portable Item Cell,,7,Resonium component,exile:engineering_bench,engineering,46,keep,none,,"Portable Resonium cell, holds blocks"
 ae2,ae2:fluid_storage_cell_1k,1k ME Fluid Storage Cell,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Verb: fluids (mB)
@@ -218,8 +218,8 @@ storagedrawers,storagedrawers:crimson_trim,,,4,Planks and sticks,exile:carpentry
 storagedrawers,storagedrawers:warped_trim,,,4,Planks and sticks,exile:carpentry_bench,construction,22,keep,none,,Split from storagedrawers:*_trim: its materials open at Act 4 (#2512)
 storagedrawers,storagedrawers:compacting*drawers_*,,,3,Resonium salts and bronze (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,Ian: compacting stays
 storagedrawers,storagedrawers:framed_*,,,3,A drawer plus look blocks at the framing table,storagedrawers:framing_table,construction,15,keep,none,,
-storagedrawers,storagedrawers:controller,Drawer Controller,,3,"Brass, a precision mechanism and redstone (signals, C10i #404)",exile:workbench,construction,15,recipe,datapack,,One controller = one stockpile for Exile Core's StockpileAccess (#76); ring 4 recipe (#700)
-storagedrawers,storagedrawers:controller_io,Drawer Controller IO,,3,"Brass sheet and redstone (C10i, #404)",exile:carpentry_bench,construction,15,recipe,datapack,,
+storagedrawers,storagedrawers:controller,Drawer Controller,,3,"Brass, a precision mechanism and Cinnabar Dust (signals, C10i #404)",exile:workbench,construction,15,recipe,datapack,,One controller = one stockpile for Exile Core's StockpileAccess (#76); ring 4 recipe (#700)
+storagedrawers,storagedrawers:controller_io,Drawer Controller IO,,3,"Brass sheet and Cinnabar Dust (C10i, #404)",exile:carpentry_bench,construction,15,recipe,datapack,,
 storagedrawers,storagedrawers:obsidian_storage_upgrade,Storage Upgrade (I),,4,"Iron and obsidian (Act 4; C10e, #404)",exile:carpentry_bench,construction,15,recipe,datapack,,Density tier I (x2): obsidian
 storagedrawers,storagedrawers:copper_storage_upgrade,Storage Upgrade (II),,6,"Echo shards (Act 6) and brass (C10e, #404)",exile:carpentry_bench,construction,38,recipe,datapack,,Density tier II (x4): echo shards
 storagedrawers,storagedrawers:iron_storage_upgrade,Storage Upgrade (III),,9,"Prometheum (Act 9, bigger on the inside) and ender pearls (C10e, #404)",exile:carpentry_bench,construction,46,recipe,datapack,,Density tier III (x8): Prometheum
@@ -257,15 +257,15 @@ sophisticatedbackpacks,sophisticatedbackpacks:netherite_backpack,Netherite Backp
 sophisticatedbackpacks,sophisticatedbackpacks:copper_backpack,Copper Backpack,,1,Merged into its replacement,,,,merge,datapack,sophisticatedbackpacks:iron_backpack,Four tiers on the four inventory steps (design 'Inventory')
 sophisticatedbackpacks,sophisticatedbackpacks:gold_backpack,Gold Backpack,,1,Merged into its replacement,,,,merge,datapack,sophisticatedbackpacks:diamond_backpack,Four tiers on the four inventory steps
 sophisticatedbackpacks,sophisticatedbackpacks:upgrade_base,Upgrade Base,,1,"Dry Leather, string, iron",exile:loom,tailoring,5,keep,none,,
-sophisticatedbackpacks,sophisticatedbackpacks:pickup_upgrade,Pickup Upgrade,,1,"Sticky piston, string",exile:loom,tailoring,5,keep,none,,
-sophisticatedbackpacks,sophisticatedbackpacks:filter_upgrade,Filter Upgrade,,1,"String, redstone",exile:loom,tailoring,5,keep,none,,
-sophisticatedbackpacks,sophisticatedbackpacks:deposit_upgrade,Deposit Upgrade,,1,"Piston, crate, iron",exile:loom,tailoring,5,keep,none,,
-sophisticatedbackpacks,sophisticatedbackpacks:restock_upgrade,Restock Upgrade,,1,"Sticky piston, crate",exile:loom,tailoring,5,keep,none,,
+sophisticatedbackpacks,sophisticatedbackpacks:pickup_upgrade,Pickup Upgrade,,1,"Upgrade Base, Sticky Mechanical Piston, Cinnabar Dust and cordage",exile:loom,tailoring,5,keep,none,,
+sophisticatedbackpacks,sophisticatedbackpacks:filter_upgrade,Filter Upgrade,,1,"String, Cinnabar Dust",exile:loom,tailoring,5,keep,none,,
+sophisticatedbackpacks,sophisticatedbackpacks:deposit_upgrade,Deposit Upgrade,,1,"Upgrade Base, Mechanical Piston, wooden chest, iron and Cinnabar Dust",exile:loom,tailoring,5,keep,none,,
+sophisticatedbackpacks,sophisticatedbackpacks:restock_upgrade,Restock Upgrade,,1,"Upgrade Base, Sticky Mechanical Piston, wooden chest, iron and Cinnabar Dust",exile:loom,tailoring,5,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:refill_upgrade,Refill Upgrade,,1,"Ender pearl, crate",exile:loom,tailoring,5,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_filter_upgrade,Advanced Filter Upgrade,,-,Cut,,,,cut,datapack,sophisticatedbackpacks:filter_upgrade,"Ian, 2026-12-01 (#1369): folded into the base upgrade; a bigger filter is a number, not a verb (rule 2). The base takes the advanced filter size (pack/config/sophisticatedbackpacks-server.toml)."
 sophisticatedbackpacks,sophisticatedbackpacks:magnet_upgrade,Magnet Upgrade,,3,Lapis (Act 3),exile:loom,tailoring,15,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:tank_upgrade,Tank Upgrade,,1,Glass; fluids in mB,exile:loom,tailoring,5,keep,none,,
-sophisticatedbackpacks,sophisticatedbackpacks:pump_upgrade,Pump Upgrade,,1,Pistons and a bucket; finite fluids,exile:loom,tailoring,5,keep,none,,
+sophisticatedbackpacks,sophisticatedbackpacks:pump_upgrade,Pump Upgrade,,1,"Upgrade Base, glass, Mechanical Piston, Sticky Mechanical Piston and bucket",exile:loom,tailoring,5,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:jukebox_upgrade,Jukebox Upgrade,,6,"A jukebox (diamond, Act 6)",exile:loom,tailoring,38,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_jukebox_upgrade,Advanced Jukebox Upgrade,,-,Cut,,,,cut,datapack,sophisticatedbackpacks:jukebox_upgrade,"Ian, 2026-12-01 (#1369): folded into the base upgrade; a bigger filter is a number, not a verb (rule 2). The base takes the advanced filter size (pack/config/sophisticatedbackpacks-server.toml)."
 sophisticatedbackpacks,sophisticatedbackpacks:void_upgrade,Void Upgrade,,4,Obsidian (Act 4),exile:loom,tailoring,22,keep,none,,

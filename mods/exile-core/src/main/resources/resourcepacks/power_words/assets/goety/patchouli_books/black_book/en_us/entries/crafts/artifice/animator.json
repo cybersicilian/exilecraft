@@ -14,7 +14,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The Animator not only requires to be placed atop of a filled $(l:intro/cursed_cage)Cursed Cage$(), it also requires a bound $(l:crafts/waystone)Waystone$() placed in it. Animating a golem or construct requires soul energy, with the amount depending on how far the bound location is towards the Animator. The bound location should be where the summoner would've used an Animation Core at to summon a golem. Power is needed to activate the machine, provided that both requirements were reached."
+      "text": "The Animator not only requires to be placed atop of a filled $(l:intro/cursed_cage)Cursed Cage$(), it also requires a bound $(l:crafts/waystone)Waystone$() placed in it. Animating a golem or construct requires soul energy, with the amount depending on how far the bound location is towards the Animator. The bound location should be where the summoner would've used an Animation Core at to summon a golem. A signal is needed to activate the machine, provided that both requirements were reached."
     },
     {
       "type": "patchouli:text",

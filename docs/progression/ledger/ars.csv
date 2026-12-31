@@ -43,7 +43,7 @@ ars_nouveau,ars_nouveau:glyph_interact,Glyph: Interact,item,3,"Tier I glyph (boo
 ars_nouveau,ars_nouveau:glyph_toss,Glyph: Toss,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 ars_nouveau,ars_nouveau:glyph_rotate,Glyph: Rotate,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 ars_nouveau,ars_nouveau:glyph_name,Glyph: Name,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
-ars_nouveau,ars_nouveau:glyph_redstone_signal,Glyph: Redstone Signal,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_redstone_signal,Glyph: Power Source,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 ars_nouveau,ars_nouveau:glyph_delay,Glyph: Delay,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 ars_nouveau,ars_nouveau:glyph_cut,Glyph: Cut,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); manipulation essence with two iron ingots and wool
 ars_nouveau,ars_nouveau:glyph_evaporate,Glyph: Evaporate,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook); sponges (Act 3)
@@ -146,21 +146,21 @@ ars_nouveau,ars_nouveau:ring_of_potential,Ring of Potential,item,3,Iron nuggets 
 ars_nouveau,ars_nouveau:jump_ring,Ring of Jumping,item,-,"Apparatus: ring of potential, wilden wings, air essence",ars_nouveau:enchanting_apparatus,arcana,22,cut,datapack,botania:cirrus_amulet,"Rule 1 (#432): one double jump at Act 4, the Cirrus Amulet on the way to the Flugel Tiara"
 ars_nouveau,ars_nouveau:enchanters_mirror,Enchanter's Mirror,item,4,"Apparatus: source block, glass, manipulation essence, archwood, gold",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,Casts its spell on the user
 ars_nouveau,ars_nouveau:enchanters_eye,Enchanter's Eye,item,4,"Apparatus: scryer's crystal, blaze powder, ender pearls",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
-ars_nouveau,ars_nouveau:jar_of_light,Jar of Light,block,4,"Apparatus: glass bottle, glowstone, redstone lamps",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,verb: placed: a jar of light (code)
+ars_nouveau,ars_nouveau:jar_of_light,Jar of Light,block,4,"Apparatus: glass bottle, six glowstone blocks and two glass blocks",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,verb: placed: a jar of light (code)
 ars_nouveau,ars_nouveau:decor_blossom,Decor Blossom,block,4,"Apparatus: spore blossom, conjuration essence",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
-ars_nouveau,ars_nouveau:shapers_focus,Focus of Block Shaping,item,6,"Apparatus: manipulation essence, gold, piston, slime block, diamond (Act 6)",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,A verb focus: spells move blocks as falling blocks
+ars_nouveau,ars_nouveau:shapers_focus,Focus of Block Shaping,item,6,"Apparatus: Manipulation Essence, gold, Mechanical Piston, slime block and diamond",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,A verb focus: spells move blocks as falling blocks
 ars_nouveau,ars_nouveau:scryers_crystal,Scryer's Crystal,block,4,Eye of ender and a source gem,,arcana,22,keep,none,,
-ars_nouveau,ars_nouveau:scryers_oculus,Scryer's Oculus,block,6,"Apparatus: eye of ender, observer, spyglass, source block, diamond (Act 6)",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,
+ars_nouveau,ars_nouveau:scryers_oculus,Scryer's Oculus,block,6,"Apparatus: eye of ender, Smart Observer, spyglass, Resonance Gem Block and diamond",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,
 ars_nouveau,ars_nouveau:scryer_scroll,Scryer's Scroll,item,6,Bound at the oculus,,arcana,38,keep,none,,
 ars_nouveau,ars_nouveau:spell_sensor,Spell Sensor,block,6,Apparatus: sculk sensor (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,
-ars_nouveau,ars_nouveau:basic_spell_turret,Basic Spell Turret,block,3,"Source gem, gold, redstone block",,arcana,15,keep,none,,Casts a touch spell on a signal; draws Source from jars (bridge)
+ars_nouveau,ars_nouveau:basic_spell_turret,Basic Spell Turret,block,3,"Resonance Gem, gold and a Cinnabar Block",,arcana,15,keep,none,,Casts a touch spell on a signal; draws Source from jars (bridge)
 ars_nouveau,ars_nouveau:rotating_spell_turret,Rotating Spell Turret,block,3,A basic turret,,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:timer_spell_turret,Timer Spell Turret,block,4,"Apparatus: basic turret, clock",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:spell_turret,Spell Turret,block,4,"Apparatus: basic turret, source block, blaze rods",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:spell_prism,Spell Prism,block,4,"Gold, quartz block (Act 4), archwood",,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:void_prism,Void Prism,block,4,Obsidian around a spell prism,,arcana,22,keep,none,,
-ars_nouveau,ars_nouveau:redstone_relay,Redstone Relay,block,3,"Source block, gold and redstone",,arcana,15,keep,none,,"Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it"
-ars_nouveau,ars_nouveau:item_detector,Item Detector,block,2,"Glass, an observer, archwood planks",,arcana,10,keep,none,,Redstone from an inventory's count; paced: material-acts-2
+ars_nouveau,ars_nouveau:redstone_relay,Signal Relay,block,3,"Resonance Gem Block, gold and Cinnabar Dust",,arcana,15,keep,none,,"Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it"
+ars_nouveau,ars_nouveau:item_detector,Item Detector,block,2,"Glass, a Smart Observer and archwood planks",,arcana,10,keep,none,,Redstone from an inventory's count; paced: material-acts-2
 ars_nouveau,recipe:ars_nouveau:spell_write,Spell writing on the apparatus,recipe,4,Apparatus,ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509"
 ars_nouveau,recipe:ars_nouveau:*_armor_upgrade,Armor upgrades,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Ars armour is cut
 ars_nouveau,ars_nouveau:ritual_*,Ritual tablets,item,5,Tablets crafted from archwood logs and reagents; cast at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,
@@ -291,7 +291,7 @@ ars_nouveau,ars_nouveau:*sourcestone*,Sourcestone family,block,3,Stone around a 
 ars_nouveau,ars_nouveau:sconce,Sconce,block,3,"Source gem, gold nuggets",,construction,15,keep,none,,
 ars_nouveau,ars_nouveau:polished_sconce,Polished Sconce,block,3,A sourcestone sconce,,construction,15,keep,none,,
 ars_nouveau,ars_nouveau:magelight_torch,Magelight Torch,block,3,"Gold nuggets, a source gem",,construction,15,keep,none,,
-ars_nouveau,ars_nouveau:source_lamp,Source Lamp,block,4,"Source gem, blaze rod, redstone",,construction,22,keep,none,,
+ars_nouveau,ars_nouveau:source_lamp,Resonance Gem Lamp,block,4,"Resonance Gem, blaze rod and Cinnabar Dust",,construction,22,keep,none,,
 ars_nouveau,ars_nouveau:gold_grate,Gold Grate,block,2,Gold and iron bars,,construction,10,keep,none,,
 ars_nouveau,ars_nouveau:mage_block,Mage Block,block,3,A spell,,construction,15,keep,none,,
 ars_nouveau,ars_nouveau:light_block,Light (spell),block,3,The Light glyph,,construction,15,keep,none,,
@@ -302,7 +302,7 @@ ars_nouveau,ars_nouveau:ghostweave,Ghostweave,block,3,"Magebloom block, abjurati
 ars_nouveau,ars_nouveau:mirrorweave,Mirrorweave,block,3,"Magebloom block, conjuration essence",,construction,15,keep,none,,
 ars_nouveau,ars_nouveau:ars_stencil,Ars banner stencil,item,3,"Paper, abjuration essence",,construction,15,keep,none,,
 ars_nouveau,ars_nouveau:intangible_air,Intangible air,block,3,Made by a spell (technical),,,,keep,none,,
-ars_nouveau,ars_nouveau:redstone_air,Redstone air,block,3,Made by a spell (technical),,,,keep,none,,
+ars_nouveau,ars_nouveau:redstone_air,Temporary Signal Source,block,3,Made by a spell (technical),,,,keep,none,,
 ars_nouveau,ars_nouveau:temporary_block,Temporary block,block,3,Made by a spell (technical),,,,keep,none,,
 ars_nouveau,ars_nouveau:temporary_light_block,Temporary light,block,3,Made by a spell (technical),,,,keep,none,,
 ars_nouveau,ars_nouveau:particle_block,Particle block,block,3,Made by a spell (technical),,,,keep,none,,

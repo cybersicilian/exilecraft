@@ -1,0 +1,9 @@
+{
+  "tooltip.oritech.addon_redstone_desc": "Configure the control signal and choose what the dial measures.",
+  "tooltip.oritech.reactor_redstone_port": "Send a signal to control the reactor. Read the port’s dial with Wet Finger.",
+  "tooltip.oritech.reactor_redstone_port.3": "Select the reading you want to see on the reactor port’s dial.",
+  "tooltip.oritech.redstone_output_active": "The dial shows whether the machine is working.",
+  "tooltip.oritech.redstone_output_power": "The dial shows stored energy.",
+  "tooltip.oritech.redstone_output_progress": "The dial shows progress on the current recipe.",
+  "tooltip.oritech.redstone_output_slot": "The dial shows how full the selected slot is."
+}

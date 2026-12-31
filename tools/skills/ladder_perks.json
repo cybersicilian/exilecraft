@@ -139,7 +139,7 @@
       "hand_crank", "field_repair", "overclock", "tolerances", "clockmaker"
     ],
     "electrician": [
-      {"id": "test_lamp", "name": "Test Lamp", "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly"},
+      {"id": "test_lamp", "name": "Test Lamp", "text": "check an Energy Wire with a Light Bulb"},
       {"id": "fuse_box", "name": "Fuse Box", "text": "a fuse you set blows before a fault can burn the machines behind it"},
       "hot_work", "logic", "substations", "insulation", "lightning_tamer"
     ],

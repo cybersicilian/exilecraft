@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="58 266 1826 350" width="1826" height="350" role="img" aria-labelledby="map desc">
 <title id="map">Research • The Brass Line</title>
-<desc id="desc">Feed one sheet from the left. Stop the belt if an unfinished kit skips a station. Brass sheet Infeed → Deployer Add cogwheel → Deployer Add redstone → Press Close the kit → Brass kit Into the lab</desc>
+<desc id="desc">Feed one sheet from the left. Stop the belt if an unfinished kit skips a station. Brass sheet Infeed → Deployer Add cogwheel → Deployer Add cinnabar → Press Close the kit → Brass kit Into the lab</desc>
 <rect x="58" y="266" width="1826" height="350" fill="#101721"/>
 <defs>
 <symbol id="i71792a8aa6" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH6QESEhcYM6I9kAAAAPpJREFUOMtjYBgFBMHMKNv/M6Ns/+OSZ8GlCcZOKtJmYGBgYLj75sP/rl2XGdHVMuLSxCKvw/Dn4RU4zcDAwFBddZQB3RBGmOa0+V0QkU9nUWwgZAgzAwMDgwgTW4MK7wMGMcN0BgZWZgYGdikGhp/PGRgYGBiYBMTghvz7+IrB2VmO4eeDnw1H775qRPFCgr7K/+IiQwad2AUMDL8vYXUNMkh0mcCw4OIdRnggLrh4h5Ghj+H/bO1iBhajXoghfMYIQ/iMGRgYGBi21TcxPHn0BTMQkV0ye64LwhA0TcevPmdAtpQRm/Nghszru4pVE9ZoxGYILk2DCwAAPENxLB6BAyQAAAAASUVORK5CYII="/></symbol>
@@ -20,7 +20,7 @@
 <text x="721" y="355.9" font-size="54" font-weight="bold" fill="#80D7DE">→</text>
 <use x="882" y="282" width="110" height="110" href="#i6d0e6a1fd5"/>
 <text x="814" y="452.9" font-size="36" font-weight="bold" fill="#F0C486">Deployer</text>
-<text x="814" y="510.2" font-size="31" fill="#EDF1F7">Add redstone</text>
+<text x="814" y="510.2" font-size="31" fill="#EDF1F7">Add cinnabar</text>
 <text x="1086" y="355.9" font-size="54" font-weight="bold" fill="#80D7DE">→</text>
 <use x="1247" y="282" width="110" height="110" href="#i910646c90f"/>
 <text x="1179" y="452.9" font-size="36" font-weight="bold" fill="#F0C486">Press</text>

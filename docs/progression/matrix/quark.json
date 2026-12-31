@@ -45,12 +45,12 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "iron for the trowel and abacus"}
           ]},
-        "redstone": {"name": "Sensors and gates", "pillar": "power", "act": 1,
-          "role": "The ender watcher, weather sensor, redstone randomizer, iron and gold buttons, obsidian plate and gravisand, kept until the wiring replaces redstone.",
-          "leaf": "A redstone signal; the wiring (#22) decides whether each is cut or rebuilt as a wiring part.",
+        "redstone": {"name": "Sensors and Gravisand", "pillar": "power", "act": 1,
+          "role": "The Ender Watcher detects a gaze. The Obsidian Pressure Plate detects a player. A signal makes Gravisand fall.",
+          "leaf": "A detector can trigger Signal Wire. Use a Faulty Logic Gate Lamp for a random output.",
           "takes": [
-            {"from": "minecraft:redstone", "via": "material", "what": "redstone dust and torches"},
-            {"from": "minecraft:terrain", "via": "material", "what": "iron, gold and obsidian"}
+            {"from": "minecraft:redstone", "via": "material", "what": "Cinnabar Dust in the Ender Watcher"},
+            {"from": "minecraft:terrain", "via": "material", "what": "sand for Gravisand and obsidian for the plate and watcher"}
           ]}
       }
     },

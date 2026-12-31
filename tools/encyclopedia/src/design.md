@@ -60,7 +60,7 @@ The pack today, one job per row, with the single choice that stays:
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
 | Money | Emerald trades, Numismatics | Four coins | Others are cut; the emerald stays as a gem |
-| Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
+| Signals | Switches and sensors | Signal Wire, powered readers and wireless Signal Links | Cinnabar Dust makes wiring and cells |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
 The audit is redone whenever a mod is added. If a new mod overlaps a row, it replaces that row's choice, has its content reworked into that row's system (rule 7), or stays out.
@@ -143,7 +143,7 @@ Ian asked for an audit to make sure no mechanic or component is done in two simi
 | Food effects | Farmer's Delight's Comfort and Nourishment; Core's home multiplier and calories | Cut both effects. Farmer's Delight keeps its stations and dishes | Config |
 | Storage, small | Supplementaries' sacks and safes; chests and backpacks | Cut sacks and safes | Config |
 | Weapons and maps, small | Supplementaries' cannon, slingshot and globe | Cut. Create Big Cannons, Tinkers and the Core map cover them | Config |
-| Redstone | Supplementaries' redstone blocks; wiring | Cut; wiring replaces redstone | Config |
+| Signals | Supplementaries | Use Signal Wire, timers and gates | Config |
 | Soap | Supplementaries' soap; chemistry's lye and soap | One soap, made from lye | Config and recipe |
 | Recipe viewers | EMI; Oritech's built-in JEI and REI support | The Ledger only; JEI is read unseen, EMI and REI never ship | Pack (#4, #1758) |
 | Money | Coins; PoE-style orbs | Kept: different jobs. Coins buy things; orbs are consumed in crafting. Neither turns into the other | Commons; Core |
@@ -516,27 +516,25 @@ Automation and progression after the first acts work like Factorio, built on Cre
 6. **Pollution comes with scale.** Lines pollute in proportion to throughput, and depletion limits raw input, so a bigger factory needs scrubbers, recycling and new ground. As in Factorio, heavy pollution draws attacks: hostile raids from the region's monsters, tuned with the Terraria-track thread.
 7. **AE2 comes late.** AE2 autocrafting arrives at Act 7 and uses the same patterns, so it organizes a factory you've already built rather than replacing it.
 
-### Wiring instead of redstone
+### Signals and Energy
 
-Most vanilla redstone content goes, and a Terraria-style wiring system replaces it.
+A workshop uses three kinds of connection. Signal Wire gives a command, Energy Wire carries FE and shafts carry rotation.
 
-- **Wires live inside blocks.** You lay wires with a wrench through any block, in four colours (red, blue, green and yellow), and they're hidden unless you hold the wrench or wear a wiring lens. Colours don't mix, so four circuits can share a wall.
-- **Triggers, actuators and logic.** Triggers are levers, buttons, pressure plates, timers, sensors and Create's readers. Actuators toggle a block between solid and passable, and any wired machine, door, piston or lamp responds. Logic gates and gate lamps work as in Terraria.
-- **Redstone is the hidden carrier.** Under the hood a wire carries a redstone signal, so vanilla doors and pistons and Create's redstone-reading blocks respond without changes, and Minecraft's own tricks still work where they fit.
-- **Removed:** redstone dust, repeaters, comparators and observers, plus hoppers in favour of Create's funnels and chutes. Redstone ore stays as an ore, and the dust is a crafting material for wire and electronics.
-- **On the map:** the wrench, red wire and switches at Act 1; all four colours, timers and actuators at Act 3; logic gates and Create's redstone links as wireless wiring at Act 4; and compact circuit boards later, with [Create: Circuit Board](https://github.com/cubypig/Create-Circuit-Board) (NeoForge 1.21.1) as a candidate.
+| Job | Part | Setup |
+| --- | --- | --- |
+| Open a door | Red Signal Wire | At Act 1, mount a lever on a charged Cinnabar Block. Lead the wire from beside the lever to the door. |
+| Remember a pulse | Powered Latch | Feed the back to switch on and the side to switch off. |
+| Run at intervals | Workshop Timer | At Act 3, choose a period of 1, 3 or 5 seconds. Use the timer empty-handed. Each pulse lasts half a second. |
+| Open a passage | Actuator | Fit it to a plain block beside Signal Wire. The block becomes passable while the wire is live. |
+| Combine conditions | Logic Gate | At Act 4, stack Logic Gate Lamps on a gate. Feed each lamp separately and take the output from the gate. |
+| Regulate a buffer | Threshold Switch | Supply the switch with a charged cell or FE store beside it. Set the high and low marks on a supported inventory or tank. |
+| Send a command across a gap | Signal Link | Match both frequency items and set one end to receive. |
 
-**Signals run on electricity (Ian, 2026-11-29; #405).** A trigger passes on only the power it is given: a lever,
-button, plate or sensor emits nothing unless a charged cell or a block holding FE touches it, and the wires and dust
-carry that signal on unchanged. The Block of Redstone is the first cell, a single-use battery whose charge decays
-with a half-life and makes you mildly sick close by. Pistons, dispensers, droppers, observers and redstone lamps are
-cut for Create's machines and Advanced Electricity's lamps. A closed switch draws nothing from its source, and the
-traps in vanilla structures stay dead (`docs/progression/DESIGN-CALLS.md`, redstone on electricity). How it is built:
-`docs/progression/families/vanilla.md`, "Redstone runs on electricity".
+**Power for switches.** A lever, button, plate or sensor needs a charged cell or a block storing FE against a face. Press nine Cinnabar Dust in a basin with 100 mB of water to make a cell. A cell loses charge over time. Its radiation can cause Hunger and Weakness within two blocks. A wire beside the cell itself stays on while it has charge.
 
-No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on the energy wires, and rotation runs on Create's shafts.
+**Separate circuits.** Signal Wire carries an on/off command. Place a powered Analog Lever directly against a drive for intermediate speeds. Grounding’s Wet Finger reads a local dial. Electrical machines draw FE through Energy Wire. The four colours can share a space within either kind of wiring. Each colour forms a separate network. Use a wrench to inspect the connections behind a facade.
 
-**Energy wires.** FE has one carrier: energy wires on Ender IO's conduits, in the same four colours (red, blue, green and yellow). All four share one block and never join, so four power networks can run through one wall, hidden behind facades and shown by the wrench like signal wires. They arrive at Act 3 with Crafts & Additions' first electricity, carry 10,000 FE/t each, and replace Oritech's and CelesTech's cables; the rest of Ender IO (its machines and its item, fluid and redstone conduits) is cut. Signal wiring stays Exile Core's own, above.
+**Hazards.** Watch the walls and floors of ruins. A plate or a change in front of a Warding Eye can trigger a Dart Trap, a Ram Trap or a spill. Approach from the side.
 
 ### Vehicles
 
@@ -694,7 +692,7 @@ The ore table's Reach materials (spring steel, kiln glass, charged copper, starl
 
 | Substance | Its makeup | Why |
 | --- | --- | --- |
-| Redstone | Cinnabar HgS carrying Fulgurium | Fulgurium is signal |
+| Cinnabar | HgS carrying Fulgurium | Fulgurium carries signals |
 | Glowstone, glow ink, glow berries, glow lichen | Phosphor (Ca, P) with Prismium | Prismium is light |
 | Prismarine, sea lanterns, the heart of the sea | Silica with Prismium | Light under water |
 | Blaze rods and powder, magma cream, fire charges | Sulfur with Pyrrhium | Pyrrhium is heat |
@@ -705,7 +703,7 @@ The ore table's Reach materials (spring steel, kiln glass, charged copper, starl
 | Ender pearls, chorus, purpur, shulkers, end stone, the dragon | Nullium | The void; teleport draughts already take a Nullium trace |
 | Nether wart and fungi | Organic matter with sulfur | Real chemistry |
 
-An item can hold a trace of an element long before you can isolate it, as Starglass holds Resonium from Act 1 and only gives it up at Act 3. Redstone carries Fulgurium from Act 1, and an ender pearl carries Nullium from Act 8; refining them out waits for the element's act. The new squares this adds to the chart are real elements only (beryllium from emerald, magnesium and manganese from rock, chromium, titanium, tungsten, osmium and others that makeups need).
+An item can hold a trace of an element long before you can isolate it, as Starglass holds Resonium from Act 1 and only gives it up at Act 3. Cinnabar carries Fulgurium from Act 1, and an ender pearl carries Nullium from Act 8; refining them out waits for the element's act. The new squares this adds to the chart are real elements only (beryllium from emerald, magnesium and manganese from rock, chromium, titanium, tungsten, osmium and others that makeups need).
 
 **Ores are minerals.** Each ore block is a mineral, and its tooltip shows the formula. Examples are hematite Fe₂O₃, chalcopyrite CuFeS₂, cassiterite SnO₂, galena PbS, sphalerite ZnS and bauxite. The ore data pack places them. Processing is chemistry done on Create: crush, wash, roast, reduce and refine. Each step frees elements and byproducts:
 

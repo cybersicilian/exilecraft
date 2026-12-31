@@ -23,6 +23,7 @@ KEPT = {"keep", "recipe", "gate", "hook", "loot", "retag", "worldgen"}
 KINDS = {"item", "block"}
 ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
 LEFT_OUT = re.compile(r"(_spawn_egg$|^exile_commons:.*coin|^exile_legends:(lawn_flamingo|disco_ball|kazoo)$"
+                      r"|^exile_core:(wire_bundle|signal_bundle|actuated_block)$"
                       r"|command_block|structure_block|^minecraft:(barrier|light|jigsaw|debug_stick|knowledge_book)$)")
 
 

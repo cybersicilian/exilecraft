@@ -119,7 +119,7 @@ Pattern providers have a variety of modes:
 
 *   **Blocking Mode** stops the provider from pushing a new batch of ingredients if there are already
     ingredients in the machine.
-*   **Lock Crafting** can lock the provider under various cinnabar conditions, or until the result of the
+*   **Lock Crafting** can lock the provider under various signal conditions, or until the result of the
     previous craft is inserted into that specific pattern provider.
 *   The provider can be shown or hidden on <ItemLink id="pattern_access_terminal" />s.
 

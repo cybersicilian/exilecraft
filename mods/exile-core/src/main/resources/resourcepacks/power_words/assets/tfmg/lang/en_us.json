@@ -1,5 +1,5 @@
 {
-  "block.tfmg.electrical_switch.tooltip.summary": "Lets power through when powered",
+  "block.tfmg.electrical_switch.tooltip.summary": "Lets power through when powered by a signal",
   "block.tfmg.voltage_observer.tooltip.summary": "Powers power when any voltage is detected",
   "tfmg.ponder.electric_subnetworks.text_6": "The switch works similarly but with power"
 }

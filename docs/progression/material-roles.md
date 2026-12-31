@@ -66,7 +66,7 @@ have a row here.
 | Brass | 1 | Create's precision tier: fittings and mechanisms | machine | ok |
 | Zinc | 1 | Brass's other half: no brass without it; Create's zinc parts and decor | machine | ok |
 | Tin | 1 | Solder and plating: the join in the processing unit, computers' plates and the tin can; bronze's other half. Tin keeps rust off only as a coat on another metal, never as a part of its own (C16) | machine | ok (C10g, C16 applied) |
-| Redstone | 1 | Carries signals, never power: every logic wire, comparator and contraption link | machine | ok |
+| Cinnabar Dust | 1 | Makes Signal Wire and controls. Press nine dust with water to form a fading Cinnabar Block cell. | machine | ok |
 | Starglass | 1 | The first star material: cut whole on the Arcana bench into Act 1 focus shards; holds Resonium only Act 3 can refine out | magic | ok |
 | Bellbronze | 1 | Its hits ring and strike nearby enemies (Tolling) | gear | ok |
 | Earth and sky slime, slimesteel | 0-1 | Overslime, each slime its own way: earth Overgrowth (grows it), sky Skyfall, slimesteel Overcast (holds more) | gear | ok (C3 applied) |
@@ -77,7 +77,7 @@ have a row here.
 | Electrum | 2 | Carries Resonance: contacts in Resonance parts. The fuses left it for copper (C6) | magic | ok (C6 applied) |
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7) | machine, gear | ok |
-| Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
+| Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed Cinnabar Ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
 | Bronze | 3 | The Electric Age's core material ([ages.md](ages.md)). Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in clear daylight, on blades and plating (the Mossback Engine's drop; built in #934) | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
@@ -89,7 +89,7 @@ have a row here.
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching): pairs with fiery, which lights them | gear | ok (C5 applied) |
 | Obsidian | 4 | Blast-proof plates | world | ok |
-| Nether quartz | 4 | The oscillator: comparators, observers and timing parts; reduced to silicon from Act 7 | machine | ok |
+| Nether quartz | 4 | Sets thresholds in the Threshold Switch and timing in combinators. Reduce it to silicon from Act 7. | machine | ok |
 | Blaze powder | 4 | Blazing heat | world | ok |
 | Ironwood (Twilight) | 4 | Deciduous: shares its durability with the other tools you carry (Tinkers' own). Rooted would repeat the Heavy prefab's Immovable | gear | ok (C9 applied) |
 | Steeleaf (Twilight) | 4 | The gardener's metal: Harvest, reaps ripe crops and replants them (Tinkers' Harvest as its trait; no XP, no looting arrows) | gear | ok (C4 applied) |
@@ -109,7 +109,7 @@ have a row here.
 | Ichor slime | 4 | Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling | gear | ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01); kept, Ian 2026-12-12 (#2482: the cap is a target) |
 | Knightmetal (Twilight) | 5 | Valiant: more damage to armored targets; Stalwart armor (confirmed in Tinkers 3.12) | gear | ok |
 | Fiery (Twilight) | 5 | Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers | gear | ok (C5 applied); kept, Ian 2026-12-12 (#2482: the cap is a target) |
-| Carminite (Twilight) | 6 | Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, redstone and a ghast tear, in the Dark Tower | machine, gear | ok (#1386) |
+| Carminite (Twilight) | 6 | Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, Cinnabar Dust and a ghast tear, in the Dark Tower | machine, gear | ok (#1386) |
 | Zanite (Aether) | 5 | Cling: a zanite tool used on a block while falling bites in and stops the fall, a piton (exile_tinkers:zanite, #633). Was Plunge, which is the warhammer's Smash | gear | ok |
 | Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
@@ -382,7 +382,7 @@ Engine bronze is an aluminium bronze.
   - Diamond: precise cuts (the abrasive and cutting edge) and adamant's ingredient.
   - Mercury: quicksilver is the quick finish at the Alchemy bench
     (`mods/exile-core/.../exile/alchemy_finishes/mercury.json`). Its source landed with #1083: cinnabar from crushed
-    redstone ore, roasted in the retort (DESIGN-CALLS materials call 17 is resolved).
+    Cinnabar Ore, roasted in the retort (DESIGN-CALLS materials call 17 is resolved).
   - Ender slime keeps Tinkers' Enderdodging: you blink away from a hit. Enderite's Displace moves you to the foe.
   - Titanium takes rocket exhaust (Rocketnautics' nozzle); iridium alloy contains stellar matter (CelesTech's
     containment cells, tier 4 tanks and pipes); helium is what the condenser packs into star cores.
@@ -454,7 +454,7 @@ swaps a material for the one whose role fits, and keeps the recipe's act by gati
     - (a) Drawers take iron hardware at Act 1, and only compacting drawers take resonium.
     - (b) Drawers keep resonium as "holds more than it should", and Prometheum's spatial role starts at Act 9 from there.
   - Recommend (a).
-  - Applied: (a). Every full and half drawer takes an iron ingot (Act 1); the controllers take redstone (signals).
+  - Applied: (a). Every full and half drawer takes an iron ingot (Act 1); the controllers take Cinnabar Dust.
 - **j. Strays.**
   - Invar (CelesTech, security console): merge it into steel, or give it a role (it barely expands with heat, so
     precision parts that get hot).

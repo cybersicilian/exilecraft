@@ -166,11 +166,11 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the kitchen"}
           ]},
         "pumpkins": {"name": "Giant pumpkins and jack o'lanterns", "pillar": "build", "act": 0,
-          "role": "Giant pumpkins built from eight slices, carved and lit, and the soul and redstone jack o'lanterns: blue soul light and a lantern a redstone signal lights.",
+          "role": "Assemble eight slices into a giant pumpkin, then carve and light it. A Soul Jack o’Lantern glows blue. A Signal Jack o’Lantern lights when it receives a signal.",
           "leaf": "Decor and light.",
           "takes": [
             {"from": "minecraft:farming", "via": "material", "what": "four pumpkins a slice"},
-            {"from": "minecraft:redstone", "via": "part", "what": "a redstone torch (Act 1)", "optional": true},
+            {"from": "minecraft:redstone", "via": "part", "what": "a Signal Torch (Act 1)", "optional": true},
             {"from": "minecraft:nether", "via": "material", "what": "a soul torch from soul soil (Act 4)", "optional": true}
           ]}
       }

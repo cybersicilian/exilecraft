@@ -1,0 +1,8 @@
+{
+  "recipe": {
+    "type": "item_display",
+    "id": {
+      "id": "create:clutch"
+    }
+  }
+}

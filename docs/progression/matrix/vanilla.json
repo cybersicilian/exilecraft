@@ -1,6 +1,6 @@
 {
   "family": "vanilla",
-  "about": "Minecraft itself, grouped by system: the root most mods take from. Vanilla gear, XP, emeralds, brewing and the Nether portal are cut (ledger); hoppers, redstone, maps, the crafting grid and villagers are hooks onto our systems.",
+  "about": "Minecraft itself, grouped by system: the root most mods take from. Vanilla gear, XP, emeralds, brewing and the Nether portal are cut (ledger); hoppers, switches, maps, the crafting grid and villagers are hooks onto our systems.",
   "mods": {
     "minecraft": {
       "name": "Minecraft",
@@ -45,10 +45,10 @@
             {"from": "exile_core:fire", "via": "power", "what": "furnaces read the heat ladder (iron needs Hot)"},
             {"from": "exile_core:stations", "via": "hook", "what": "each block maps to a station (#20)"}
           ]},
-        "redstone": {"name": "Redstone on electricity", "pillar": "power", "act": 1,
-          "role": "Dust, repeaters and comparators carry a signal that switches pass on only when powered; the Block of Redstone is a single-use cell that decays.",
+        "redstone": {"name": "Cinnabar Cells and Powered Switches", "pillar": "power", "act": 1,
+          "role": "A Cinnabar Block stores a fading charge. Switches need a charged cell or FE store beside them. Signal Wire carries on or off. Timers send regular pulses and a Threshold Switch reads stock.",
           "takes": [
-            {"from": "minecraft:terrain", "via": "material", "what": "redstone ore"},
+            {"from": "minecraft:terrain", "via": "material", "what": "Cinnabar Ore"},
             {"from": "exile_core:wiring", "via": "hook", "what": "switches need FE or a charged cell"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:engineering_bench"}
           ]},

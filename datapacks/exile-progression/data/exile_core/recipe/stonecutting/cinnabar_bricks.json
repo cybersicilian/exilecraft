@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "chipped:redstone_block_bricks",
+    "count": 1
+  }
+}

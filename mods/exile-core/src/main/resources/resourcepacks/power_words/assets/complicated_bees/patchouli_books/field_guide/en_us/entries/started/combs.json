@@ -7,27 +7,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "But how do you get the honey out of the combs? It's a little too sticky to manually dig out of the combs cleanly, and you have MUCH better things to do with your time, I'm sure. Enter the Centrifuge: this machine will spin things really, really fast, separating them by density - in this case, your combs into honey, wax, and other potential extra things."
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "complicated_bees:centrifuge",
-      "title": "The Strong Centrifuge",
-      "text": "$(o)No relation to any similarly-named machines."
+      "text": "In Act 2, run a $(item)Mechanical Press$() from a rotating shaft. Set a Depot under the press and put one comb on it. Collect the products after the press rises."
     },
     {
       "type": "patchouli:text",
-      "text": "However, this spinning needs something with a little more oomph than some hot air from burning things. This is where a Furnace Generator comes in - by taking hot air from burning things, you can generate oomph! (or as others like to call it, Cinnabar Flux a.k.a. RF)"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "complicated_bees:furnace_generator",
-      "title": "The Sly Generator",
-      "text": "$(o)Capable of boiling water!"
+      "text": "A Cinnabar Comb can yield Beeswax and Honey Droplets. Mine Cinnabar Ore for the dust used in wiring. Press a Royal Comb for a chance at Royal Jelly."
     },
     {
       "type": "patchouli:text",
-      "text": "Just put a furnace generator next to a centrifuge, give it some fuel, and you'll have your centrifuge up and running in no time!$(br2)Most combs produce honey and wax, which have their uses - some combs, though, will produce special resources in addition to those."
+      "text": "For a steady supply, run a belt under the press and collect the products at the far end. In Act 7 an Oritech Centrifuge can also process combs using FE."
     }
   ]
 }

@@ -21,7 +21,7 @@ item_ids:
 
 The charged quartz fixture is a little greeble that emits light.
 
-The light detecting fixture instead emits power according to the light level of its block.
+The light detecting fixture instead emits a signal according to the light level of its block.
 
 ## Recipes
 

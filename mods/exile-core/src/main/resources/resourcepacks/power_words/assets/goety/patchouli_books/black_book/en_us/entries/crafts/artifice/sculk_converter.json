@@ -11,7 +11,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "goety:sculk_converter",
-      "text": "The Sculk Converter requires Power to absorb Soul Energy and spread Sculk."
+      "text": "The Sculk Converter requires a Signal to absorb Soul Energy and spread Sculk."
     },
     {
       "type": "patchouli:multiblock",

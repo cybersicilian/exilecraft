@@ -11,7 +11,7 @@ templates belong to the gear family, so this ledger has no rows for them.
   armor. The gear notes keep them, but the gear ledger has no rows for them yet.
 - **All 1,290 vanilla recipes.** Most are unchanged: the row for each output gives its station and act, and Exile Core
   enforces them (#20). 9 recipe files changed. Before writing, I checked every other jar for recipes that use a vanilla
-  item I meant to cut. As a result, hopper, crafter, comparator, compass and the redstone torch became hooks, not cuts.
+  item I meant to cut. See the current Signal Wiring section for the settled parts and protected structure paths.
 - **All 196 non-block loot tables** (chests, entities, gameplay, archaeology, trial spawners, dispensers, pots and
   equipment). 80 of them changed. The 982 block tables are unchanged. Their shears checks are vanilla's raw data, and
   NeoForge patches those checks to tool abilities, so the Tinkers kama still shears. Emerald ore is placed in mountains only.
@@ -87,7 +87,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 - workshop: the station blocks and anvils;
 - study: chiseled bookshelves, the cartography table, the enchanting table;
 - decor: jukebox, bell, decorated pot, flower pots and banners;
-- lamps: candles, sea, soul and redstone lamps, end rods, copper bulbs;
+- lamps: candles, sea lanterns, soul lanterns, end rods and FE lighting,
 - the beacon and the conduit;
 - trophies: mob heads and the dragon egg.
 
@@ -196,7 +196,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 12. **Already-filed hooks this ledger points at** (no new issue needed)
     - Containers refuse blocks (#16).
     - Stations replace the crafting table and the stonecutter (#20).
-    - Wiring replaces redstone dust, repeaters, comparators, observers and redstone torches (#22).
+    - Signal Wire carries commands. Cinnabar Dust makes wire and charged cells. Signal Torches invert a powered input (#405, #2498).
     - Commons replaces vanilla trading (#26) and the wandering trader (#29).
     - Pollution raids replace Bad Omen raids (#59).
     - The Ledger map replaces maps, compasses, the lodestone and the cartography table (#51).
@@ -209,8 +209,8 @@ templates belong to the gear family, so this ledger has no rows for them.
 **Done for other families' requests**
 - bosses: Incendium's `entities/wither` (a named netherite sword) is emptied; the nether star comes from the Wither's
   code. Incendium's ghast, silverfish and `blocks/*_log` tables, Nullscape's `blocks/amethyst_block` and Incendium's
-  comparator, dropper, lever, observer, piston and repeater recipes are checked and kept (act-correct, no cut items).
-  Its dispenser is overridden by ours. The LTAB tables were already the base of ours. Wither summon: hook 10.
+  mechanisms follow the same cuts as other recipes. The lever stays. Timers, readers and Create machines supply
+  the workshop parts. The LTAB tables were already the base of ours. Wither summon: hook 10.
 - gear: Mending, Life Mending and Capturing are gone from `minecraft:enchantment/{non_treasure, treasure,
   on_random_loot, tradeable, in_enchanting_table, on_traded_equipment, on_mob_spawn_equipment}` (replace:true copies of
   every jar's members without them). Carrot and warped-fungus sticks take `#c:tools/fishing_rod`.
@@ -226,7 +226,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 - twilight: darkwood already burns (`#twilightforest:darkwood_logs`); the totem of undying stays.
 - quark: Quark bookshelves already reach `#minecraft:enchantment_power_provider` through `#c:bookshelves` (Quark's tag
   plus materials' list). The variant furnaces follow the furnace (Act 0).
-- decor: FramedBlocks and Chipped redstone and chest pieces follow the redstone hook (#22) and the container hook (#16).
+- decor: FramedBlocks and Chipped signal devices and chest pieces follow the wiring rules (#2498) and the container hook (#16).
 
 **Declined, with the reason**
 - gear's `#c:tools/bow` in the dispenser: the dispenser is Act 1 engineering and the Tinkers longbow is a built tool;
@@ -404,28 +404,31 @@ their rows.
    - Options: Act 4, when eyes of ender open; or Act 7, when the End path opens.
    - Applied: Act 4, since strongholds are found by accident early.
 
-## Redstone runs on electricity (Ian, 2026-11-29; #405)
+## Signal Wiring (#405, #2498, #3427)
 
-Redstone blocks are removed or run on electricity, and the Block of Redstone is a single-use, decaying battery.
-
-- **Switches pass on only the power they are given** (Exile Core `power/`, `SignalNeedsPowerMixin`). A block in
-  `#exile_core:needs_power` (levers, buttons, plates, tripwire hooks, daylight detectors, sculk sensors, target,
-  torches, observer, trapped chest, lectern, detector rail, lightning rod, jukebox; Create's analog lever, contacts,
-  stockpile switch, smart and track observers) emits nothing unless a charged cell or a block holding FE touches it.
-  Carriers (`#exile_core:carries_power`: dust, repeater, comparator, Create's links, pulse blocks and latches) pass a
-  signal on unchanged. Every actuator downstream therefore runs on electricity without per-block changes. The game
-  writes `logs/exile-power.tsv` (every signal source and its class; `unsorted` ones still emit unpowered: tag them).
-- **The Block of Redstone is a single-use cell** (`PoweredBlockMixin`). Its `power` state (15 down to 0) is its
-  signal; each unit decays on random ticks like an atom, so the charge has a half-life (`exile_core-power.toml`,
-  default 3 game days; a full cell lasts about 4.8 half-lives; `libs/exile-rules` `power/Decay`). It never recharges,
-  `minecraft:redstone` (block to dust) is off, and a mined cell keeps its charge (Core's loot table, `copy_state`).
-  Mildly radioactive: Hunger and Weakness I within 2 blocks of a charged cell.
-- **Cut for the Create (or Advanced Electricity) machine:** piston and sticky piston (mechanical pistons), dispenser
-  (deployer), dropper (andesite funnel), observer (smart observer, whose recipe now takes redstone dust), redstone lamp
-  and the eight copper bulbs (Advanced Electricity lamps on FE). Recipes that used them take the Create part (a lamp
-  becomes glowstone); Tinkers' melting lists drop them. All 78 recipe files come from
-  `tools/progression/generators/vanilla/redstone_electric.py --index DIR` (idempotent; `--check`).
-- Rotation to FE and back stays Crafts & Additions' alternator and electric motor (Ian: no per-machine electric input).
+- **Materials.** Cinnabar Ore and Cinnabar Dust retain the underlying mineral IDs for recipe and save compatibility.
+  Loose dust is an ingredient. `LooseDust` prevents laying it on the ground. Press nine dust with 100 mB water in a
+  basin to make a Cinnabar Block. The cell decays from 15 to 0, keeps its charge when mined and cannot be unpacked.
+  The default half-life is three game days. A charged cell can inflict Hunger and Weakness within two blocks.
+- **Triggers.** `SignalNeedsPowerMixin` checks `#exile_core:needs_power`. A lever, button, plate, contact or reader needs
+  a charged cell or FE store on a neighbouring face. The cell also emits its own level, so lead Signal Wire from
+  beside the switch. Keep the cell one level below the wire. A live wire gives 15 on each output face.
+- **Decorative Variants.** Framed controls, the Framed Signal Source and Chipped torches also need a supply.
+  The Framed Signal Source has no charge property. It passes a signal while a cell or FE store touches it.
+  Chipped offers every member of a bench tag as output. Keep cells out of the reversible group. Cut a cell into
+  decorative bricks on the side of a Mason Table, then change the finish at the Tinkering Table. Use Glowstone
+  for decorative Signal Lamps, as in other lamp ingredient substitutions.
+- **Readers.** A Threshold Switch controls a buffer between two levels. Wet Finger reads a local dial without
+  supplying a signal. The Test Lamp perk uses a Light Bulb on an Energy Wire. FE and commands travel separately.
+- **Recipes.** `recipe_rules/wiring_s4.json` and `ingredient_swaps/{vanilla,wiring}.json` govern the cuts. Recipes
+  that take a repeater use a 1 Second Timer. Recipes that take a comparator use the Threshold Switch. These
+  substitutions preserve the ingredient route. Timers generate regular pulses.
+  Pistons, dispensers, droppers and observers use the matching mechanical piston, Deployer, Andesite Funnel
+  and Smart Observer. An old lamp ingredient uses Glowstone. Lighting uses FE lamps.
+  Vehicle assembly stores some inputs as strings, so the three affected recipes specify the replacement directly.
+- **Structures.** Keep the underlying connection states and saved wiring. `exile_wilderness/exile/structure_rewrites/traps.json`
+  converts six mechanism bodies into working hazards and frames. Replacing a delay or graded reader with an
+  independent timer or unpowered switch would break an existing trap circuit.
 
 ## One sunflower (Ian, 2026-12-01, by card; #1403)
 

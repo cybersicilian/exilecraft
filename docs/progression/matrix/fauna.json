@@ -36,7 +36,7 @@
       "name": "Friends&Foes",
       "subsystems": {
         "mobs": {"name": "Mob-vote creatures and the copper golem", "pillar": "settle", "act": 0,
-          "role": "The mob-vote animals and illagers; the copper golem presses copper buttons and polishes rods, a living redstone helper in a settlement.",
+          "role": "The copper golem presses buttons and polishes rods. A powered press supplies the switch from the golem’s cell.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
             {"from": "minecraft:mobs", "via": "place", "what": "illagers join raids and mansions"}

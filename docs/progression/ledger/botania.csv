@@ -61,7 +61,7 @@ botania,botania:azulejo_*,Azulejo tiles (16),block,4,blue dye and a quartz block
 botania,botania:*mana_quartz*,Mana quartz and its blocks,block,4,quartz in a mana pool,,construction,22,keep,datapack,,
 botania,botania:*blaze_quartz*,Blaze quartz and its blocks,block,4,quartz and blaze powder,,construction,22,keep,datapack,,
 botania,botania:*lavender_quartz*,Lavender quartz and its blocks,block,4,quartz and a pink flower,,construction,22,keep,datapack,,
-botania,botania:*red_quartz*,Red quartz and its blocks,block,4,quartz and redstone,,construction,22,keep,datapack,,
+botania,botania:*red_quartz*,Red quartz and its blocks,block,4,quartz and Cinnabar Dust,,construction,22,keep,datapack,,
 botania,botania:*sunny_quartz*,Sunny quartz and its blocks,block,4,quartz and a sunflower,,construction,22,keep,datapack,,
 botania,botania:*smokey_quartz*,Smokey quartz and its blocks,block,4,quartz and coal,,construction,22,keep,datapack,,
 botania,botania:*elven_quartz*,Elven quartz and its blocks,block,6,quartz on the apparatus with a terrasteel nugget,,construction,38,keep,datapack,,
@@ -108,17 +108,17 @@ botania,botania:*creative_mana_pool,Creative mana pools,block,0,-,,,,hide,datapa
 botania,botania:mana_pool_minecart,Minecart with Mana Pool,item,3,a mana pool and a minecart,,,,keep,datapack,,
 botania,botania:mana_pump,Mana Pump,block,4,"livingrock, manasteel",,,,keep,datapack,,Fills and empties a pool minecart
 botania,botania:*mana_spreader,Mana spreaders (and wool-covered ones),block,3,"livingwood, copper, petal, Resonium (Act 3)",exile:arcana_bench,arcana,15,recipe,datapack,,The one wireless Resonance carrier
-botania,botania:*pulse_mana_spreader,Pulse Mana Spreader,block,3,a mana spreader and redstone,,arcana,15,keep,datapack,,
+botania,botania:*pulse_mana_spreader,Pulse Resonance Spreader,block,3,Resonance Spreader and Cinnabar Dust,,arcana,15,keep,datapack,,
 botania,botania:*elven_mana_spreader,Elven Mana Spreader,block,6,dreamwood and elementium,,arcana,38,keep,datapack,,"verb: the mana spreader's Act 6 grade: more mana a burst, faster and farther; Ian, 2026-12-01, by card: spreader tiers stay"
 botania,botania:*gaia_mana_spreader,Gaia Mana Spreader,block,8,"an elven spreader, dragonstone, gaia spirit",,arcana,55,keep,datapack,,"verb: the mana spreader's Act 8 grade, past the Gaia Guardian; Ian, 2026-12-01, by card: spreader tiers stay"
-botania,botania:spreader_turntable,Spreader Turntable,block,3,livingwood and a sticky piston,,,,keep,datapack,,
-botania,botania:mana_detector,Mana Detector,block,3,"livingrock, redstone, target",,,,keep,datapack,,
+botania,botania:spreader_turntable,Spreader Turntable,block,3,Livingwood and a Sticky Mechanical Piston,,,,keep,datapack,,
+botania,botania:mana_detector,Resonance Detector,block,3,"livingrock, Cinnabar Dust, target",,,,keep,datapack,,
 botania,botania:mana_void,Mana Void,block,4,livingrock and obsidian (Act 4),,,,keep,datapack,,
 botania,botania:mana_splitter,Mana Splitter,block,4,livingrock and manasteel,,,,keep,datapack,,
 botania,botania:mana_prism,Mana Prism,block,6,"glass, prismarine, spectral platform",,,,keep,datapack,,
 botania,botania:hovering_hourglass,Hovering Hourglass,block,4,"gold, managlass, manasteel",,,,keep,datapack,,
-botania,botania:animated_torch,Animated Torch,block,3,mana powder and a redstone torch,,,,keep,datapack,,
-botania,botania:ender_overseer,Ender Overseer,block,4,"ender eyes, obsidian, redstone",,,,keep,datapack,,
+botania,botania:animated_torch,Animated Torch,block,3,Resonance Powder and a Signal Torch,,,,keep,datapack,,
+botania,botania:ender_overseer,Ender Overseer,block,4,"ender eyes, obsidian, Cinnabar Dust",,,,keep,datapack,,
 botania,botania:alchemy_catalyst,Alchemy Catalyst,block,3,"livingrock, gold, mana pearl, cauldron",,arcana,15,recipe,datapack,,Brewing stand (cut in the pack) swapped for a cauldron
 botania,botania:conjuration_catalyst,Conjuration Catalyst,block,7,"alchemy catalyst, elementium, Resonant Pixie Dust, a Nether Star (Act 7)",,arcana,46,recipe,datapack,,Item doubling is an infinite source (rule 7)
 botania,botania:mana_fluxfield,Mana Fluxfield,block,-,removed,,,,cut,datapack,Crafts and Additions generators (Act 3) and Create rotation,Resonance to FE would be a second power system; Resonance converts to other forms only through the Bridge (#382)
@@ -161,13 +161,13 @@ botania,botania:*hydroangeas*,"Hydroangeas (with petite, floating, potted)",bloc
 botania,botania:*munchdew*,"Munchdew (with petite, floating, potted)",block,3,"lime, red, green petals and Resonium (was a gluttony rune)",botania:petal_apothecary,farming,15,recipe,datapack,,Eats leaves
 botania,botania:*gourmaryllis*,"Gourmaryllis (with petite, floating, potted)",block,3,"light gray, yellow, red petals and Resonium (was fire and summer runes)",botania:petal_apothecary,farming,15,recipe,datapack,,Eats food
 botania,botania:*thermalily*,"Thermalily (with petite, floating, potted)",block,4,earth and fire runes (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Drinks lava (lava is finite)
-botania,botania:*hopperhock*,"Hopperhock (with petite, floating, potted)",block,3,"gray petals, redstone root, Resonium (was an air rune)",botania:petal_apothecary,farming,15,recipe,datapack,,Collects items into inventories (rule 9)
-botania,botania:*rannuncarpus*,"Rannuncarpus (with petite, floating, potted)",block,3,"orange and yellow petals, redstone root, Resonium (was an earth rune)",botania:petal_apothecary,farming,15,recipe,datapack,,Places items as blocks over an area (rule 9)
+botania,botania:*hopperhock*,"Hopperhock (with petite, floating, potted)",block,3,"gray petals, Cinnabar Root, Resonium (was an air rune)",botania:petal_apothecary,farming,15,recipe,datapack,,Collects items into inventories (rule 9)
+botania,botania:*rannuncarpus*,"Rannuncarpus (with petite, floating, potted)",block,3,"orange and yellow petals, Cinnabar Root, Resonium (was an earth rune)",botania:petal_apothecary,farming,15,recipe,datapack,,Places items as blocks over an area (rule 9)
 botania,botania:*agricarnation*,"Agricarnation (with petite, floating, potted)",block,4,spring rune (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Grows crops; replaces Ars' Whirlisprig. Should respect Serene Seasons and soil
 botania,botania:*jaded_amaranthus*,"Jaded Amaranthus (with petite, floating, potted)",block,4,spring rune (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Grows mystical flowers: the garden's own petal supply
 botania,botania:*clayconia*,"Clayconia (with petite, floating, potted)",block,4,earth rune (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Sand to clay
 botania,botania:*marimorphosis*,"Marimorphosis (with petite, floating, potted)",block,4,earth and fire runes (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Makes the eight metamorphic stones
-botania,botania:*bergamute*,"Bergamute (with petite, floating, potted)",block,3,"orange and green petals, redstone root",botania:petal_apothecary,farming,15,keep,datapack,,Mutes sound near it
+botania,botania:*bergamute*,"Bergamute (with petite, floating, potted)",block,3,"orange and green petals, Cinnabar Root",botania:petal_apothecary,farming,15,keep,datapack,,Mutes sound near it
 botania,botania:*manastar*,"Manastar (with petite, floating, potted)",block,3,"light blue, green, red, cyan petals",botania:petal_apothecary,farming,15,keep,datapack,,Shows whether nearby pools gain or lose mana
 botania,botania:*jiyuulia*,"Jiyuulia (with petite, floating, potted)",block,4,water and air runes (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Pushes hostile mobs away: a safe garden
 botania,botania:*orechid*,"Orechid (with petite, floating, potted)",block,8,"pride and greed runes, Resonant Pixie Dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,Stone to vanilla ore: endless ore at Act 8 (rule 7)
@@ -218,7 +218,7 @@ botania,botania:dragonstone,Dragonstone,item,6,a mana diamond and a terrasteel n
 botania,botania:dragonstone_block,Block of Dragonstone,block,6,"nine dragonstone; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,,,keep,datapack,,
 botania,botania:gaia_spirit,Gaia Spirit,item,8,Gaia Guardian drop,,,,keep,datapack,,
 botania,botania:gaia_ingot,Gaia Spirit Ingot,item,8,terrasteel and gaia spirits,,,,keep,datapack,,
-botania,botania:redstone_root,Redstone Root,item,1,redstone and a fern or grass,,,,keep,datapack,,
+botania,botania:redstone_root,Cinnabar Root,item,1,Cinnabar Dust and a fern or grass,,,,keep,datapack,,
 botania,botania:pure_ender_essence,Pure Ender Essence,item,8,"Pure Daisy on End stone, caught in an alfglass flask",,,,keep,datapack,,
 botania,botania:diluted_ender_essence,Diluted Ender Essence,item,8,ender essence outside the End,,,,keep,datapack,,Its Soulscribe source is cut
 botania,botania:alfglass_flask,Alfglass Flask,item,6,alfglass,,,,keep,datapack,,Kept to catch ender essence clouds; its brews are cut
