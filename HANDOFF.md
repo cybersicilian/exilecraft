@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-30 · [P01 Local Observation](https://github.com/cybersicilian/exilecraft/issues/3838).** Six source confirmations, 442 reviews and ten client plus nine server omission trials are recorded. Keep 71 and 75 for saved stock. Reserve the sole build for the release owner h-359b96 after the projectile work lands. Optional `lensFixture` adds private Java probes to the dev client and excludes standalone data from its jar. Use the matched five packs, 217 settings, seed 35173 first and a separate Commons-local W3838-01. Keep hosted writes off, paired access deferred and original saves intact. Live checks remain open.
+**2026-12-30 · [P01 Private Testing](https://github.com/cybersicilian/exilecraft/issues/3838).** Ian cancelled cf1ed0e10 at 19:39 MST. Keep the failed log and discard no original inputs. A later explicit reply approved one corrected attempt and one separate follow-up, exclusively through h-359b96. Core needs the pinned Vampirism API and Sable with its embedded companion. Recheck all six owners before admission. Keep 71 and 75 for saved stock. Private Lens runs with the actual five data packs, 217 settings and disposable seed 35173 first. Use a separate local Commons W3838-01. Keep hosted writes off and peer tests deferred. [Live checks](http://exo/office/o-4eb12b2d6f14) remain open.
 
 **2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Filter and Routing Filter share native editors. Legacy stacks protected. Unbuilt.
 
