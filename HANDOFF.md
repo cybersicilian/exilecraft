@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Nightly .10 Memory and Seattle](docs/memory-budget.md#nightly-10-client-and-seattle-checks) · #3838.** Hold remains. Launcher 108 and server flags checked. Seattle .9 active, updates paused. Require tools/perf/check_release.py on the matched Compact 4096 MiB and dedicated 8192 MiB pair after clearance. Refresh supervisor for five packs. No .10 runtime proof.
 
-**2026-12-31 · Industry #3838.** Flour and Signal Wires reviewed. Check 2,586 rows with `python3 -B tools/multiblocks/industry.py`.
+**2026-12-31 · Industry #3838.** Flour and Signal Wires reviewed. Run `python3 -B tools/multiblocks/industry.py` for current rows.
 
 **2026-12-31 · [Signal Wire](http://exo/office/o-bf13c91d81cc) · #3838.** Levels 0–15, Extract dials, powered controls and wired relay recipes. Run SignalWireGameTest and check mixed colours after the hold.
 
