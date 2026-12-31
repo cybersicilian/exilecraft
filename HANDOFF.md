@@ -518,7 +518,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 12:52 MST** · codex-mcp-client · `h-fa941b` — Verified all three .10 systems through 331d2c329 (#3838). **Next:** Keep builds and publishing on hold.
 <!-- /composite:deltas -->
 
