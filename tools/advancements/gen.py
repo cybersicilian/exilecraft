@@ -101,7 +101,7 @@ def item_of(give):
 
 def validate(tabs, problems):
     """Structural checks across every source; returns the set of advancement ids the sources define."""
-    known, names = set(), set()
+    known, names, tallies = set(), set(), {}
     for t in list(tabs):
         f = t["_file"]
         for key in ("tab", "mod", "title", "icon"):
@@ -156,6 +156,7 @@ def validate(tabs, problems):
                 problems.append(f"{where}: no criteria")
             for c in n.get("criteria", []):
                 check_criterion(where, c, problems)
+                check_tally(where, c, tallies, problems)
             for e in n.get("exists", []):
                 if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", e):
                     problems.append(f"{where}: bad exists {e!r}")
@@ -209,6 +210,21 @@ def check_criterion(where, c, problems):
             problems.append(f"{where}: {kind} needs {field}")
 
 
+def check_tally(where, c, tallies, problems):
+    """Keep partial event counts when adding alternatives. A shared counter must mean the same thing everywhere."""
+    match = c.get("match", "")
+    if c.get("kind") not in ("hint", "kill") or c.get("count", 1) <= 1:
+        if "tally" in c:
+            problems.append(f"{where}: only counted events use a tally")
+        return
+    tally = c.get("tally", match)
+    if "tally" in c and (not tally or not match.startswith(tally + "|")):
+        problems.append(f"{where}: tally must be the original match followed by new alternatives")
+    key = c["kind"], c.get("trigger", ""), tally
+    if tallies.setdefault(key, match) != match:
+        problems.append(f"{where}: different events share tally {key}")
+
+
 def criterion(c):
     kind = c["kind"]
     if kind == "raw":
@@ -230,6 +246,8 @@ def criterion(c):
     else:  # advancement: every one named, or any one of alternatives
         alts = alternatives(c["match"])
         cond = {"advancements": alts, "any": len(alts) > 1}
+    if "tally" in c:
+        cond["tally"] = c["tally"]
     return {"trigger": KINDS[kind][0], "conditions": cond}
 
 

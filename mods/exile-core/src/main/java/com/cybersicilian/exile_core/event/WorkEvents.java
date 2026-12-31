@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.carry.Carrying;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.data.SkillXpTable;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -11,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -47,9 +49,16 @@ public final class WorkEvents {
         boolean watered = com.cybersicilian.exile_core.world.FieldWater.wateredHarvest(level, pos, state);
         MinecraftServer server = level.getServer();
         server.tell(new TickTask(server.getTickCount(), () -> {
-            if (!player.isRemoved() && level.getBlockState(pos) != state) {
-                broke(player, level, pos, state);
-                if (watered) HandActs.fieldHarvested(player);
+            if (player.isRemoved()) return;
+            BlockState after = level.getBlockState(pos);
+            if (after == state) return;
+            broke(player, level, pos, state);
+            if (watered) HandActs.fieldHarvested(player);
+            // RightClickHarvest, Green Thumb and rice stalks all post this break. Count only a successful
+            // reset, once. Pass the ripe state so block tags and literal crop IDs both work.
+            if (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)
+                    && after.is(crop) && crop.getAge(after) == 0) {
+                ExileHints.fire(player, "exile_core:replant", state);
             }
         }));
     }

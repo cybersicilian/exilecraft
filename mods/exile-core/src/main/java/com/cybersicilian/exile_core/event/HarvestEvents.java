@@ -1,7 +1,5 @@
 package com.cybersicilian.exile_core.event;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.SkillXpTable;
 import com.cybersicilian.exile_core.food.TableEffects;
@@ -121,10 +119,7 @@ public final class HarvestEvents {
         List<ItemStack> drops = Block.getDrops(ripe, level, pos, null, player, player.getMainHandItem());
         ItemStack seed = crop.getCloneItemStack(level, pos, ripe);
         boolean replant = ripe.is(REGROWS) || reserveSeed(drops, seed);
-        if (replant) {
-            level.setBlock(pos, crop.getStateForAge(0), Block.UPDATE_ALL);
-            ExileHints.fire(player, "exile_core:replant", BuiltInRegistries.BLOCK.getKey(crop).toString());
-        }
+        if (replant) level.setBlock(pos, crop.getStateForAge(0), Block.UPDATE_ALL);
         else level.destroyBlock(pos, false, player);
         for (ItemStack d : drops) if (!d.isEmpty()) Block.popResource(level, pos, d);
         level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1f, 1f);

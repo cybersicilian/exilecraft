@@ -12,6 +12,7 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
@@ -33,8 +34,10 @@ public final class HintEvents {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onPlace(BlockEvent.EntityPlaceEvent event) {
+        // A harvest permission check presents the ripe crop already standing there.
+        if (event.getBlockSnapshot().getState() == event.getPlacedBlock()) return;
         if (event.getEntity() instanceof ServerPlayer player) {
             ExileHints.fire(player, "place", event.getPlacedBlock(), event.getPos());
         }

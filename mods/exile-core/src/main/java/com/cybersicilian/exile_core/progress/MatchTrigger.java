@@ -24,14 +24,15 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public final class MatchTrigger extends SimpleCriterionTrigger<MatchTrigger.Instance> {
     public record Instance(Optional<ContextAwarePredicate> player, String trigger, String match, int count,
-                           String biome, String dimension) implements SimpleCriterionTrigger.SimpleInstance {
+                           String biome, String dimension, String tally) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<Instance> CODEC = RecordCodecBuilder.create(i -> i.group(
                 EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Instance::player),
                 Codec.STRING.optionalFieldOf("trigger", "").forGetter(Instance::trigger),
                 Codec.STRING.optionalFieldOf("match", "").forGetter(Instance::match),
                 Codec.INT.optionalFieldOf("count", 1).forGetter(Instance::count),
                 Codec.STRING.optionalFieldOf("biome", "").forGetter(Instance::biome),
-                Codec.STRING.optionalFieldOf("dimension", "").forGetter(Instance::dimension)
+                Codec.STRING.optionalFieldOf("dimension", "").forGetter(Instance::dimension),
+                Codec.STRING.optionalFieldOf("tally", "").forGetter(Instance::tally)
         ).apply(i, Instance::new));
 
         /** {@code skill} criteria write {@code skill}/{@code level}; they read as trigger/count. */
@@ -39,7 +40,7 @@ public final class MatchTrigger extends SimpleCriterionTrigger<MatchTrigger.Inst
                 EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Instance::player),
                 Codec.STRING.fieldOf("skill").forGetter(Instance::trigger),
                 Codec.INT.optionalFieldOf("level", 1).forGetter(Instance::count)
-        ).apply(i, (p, s, l) -> new Instance(p, s, "", l, "", "")));
+        ).apply(i, (p, s, l) -> new Instance(p, s, "", l, "", "", "")));
     }
 
     private final String name;
@@ -69,7 +70,8 @@ public final class MatchTrigger extends SimpleCriterionTrigger<MatchTrigger.Inst
         trigger(player, inst -> {
             if (!inst.trigger().equals(trigger) || !Match.any(inst.match(), subject)) return false;
             if (inst.count() <= 1) return amount >= 1;
-            String key = name + "|" + trigger + "|" + inst.match();
+            // A broadened match can keep the original key so half-finished counts survive the upgrade.
+            String key = name + "|" + trigger + "|" + (inst.tally().isEmpty() ? inst.match() : inst.tally());
             int n = bumped.add(key) ? tallies.add(key, amount) : tallies.get(key);
             dirty[0] = true;
             return n >= inst.count();
