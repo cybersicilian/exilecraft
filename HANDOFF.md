@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-30 · [P01 Local Observation](https://github.com/cybersicilian/exilecraft/issues/3838).** Six source confirmations, 442 reviews and ten client plus nine server omission trials are recorded. Keep 71 and 75 for saved stock. Reserve the sole build for the release owner h-359b96 after the projectile work lands. Optional `lensFixture` adds private Java probes to the dev client and excludes standalone data from its jar. Use the matched five packs, 217 settings, seed 35173 first and a separate Commons-local W3838-01. Keep hosted writes off, paired access deferred and original saves intact. Live checks remain open.
+
 **2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Exile Compat applies programmed Create filters and Ars scrolls to routing and stock requests. Eight pinned jars and 17 adapters checked. Unbuilt.
 
 **2026-12-30 · [Spellforging](docs/progression/spellforging.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local main `4ad6164ca` adds Forge to the main-hand Ars book. Core includes the Weave rules. Keep matching client and server versions. Test two players, reload, disconnect and a configured Jev appraisal on the combined pack. The book uses local exponential Resonance fees without a key. The Ledger now has twelve Spellbuilding chapters.

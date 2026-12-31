@@ -367,7 +367,7 @@ final class LensClient {
         }
     }
 
-    private static void send(Minecraft mc, String command) {
+    static void send(Minecraft mc, String command) {
         String c = command.startsWith("/") ? command.substring(1) : command;
         if (c.startsWith("@ground ")) {
             String[] a = c.substring("@ground ".length()).trim().split("\\s+");
