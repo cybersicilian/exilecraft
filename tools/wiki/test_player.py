@@ -137,6 +137,11 @@ class PlayerWikiTests(unittest.TestCase):
                            "Growing Crop", "Seek Foe", "When Wet", "Repeat Ripe Crop", "Nature-tuned"):
                 self.assertIn(phrase, decks)
             self.assertNotIn("16 blocks each way", decks)
+            topics = {g["s"]: g["topics"] for g in guides}
+            for phrase in ("logic card", "when ripe crop", "growing crop", "is not powered", "seek foe", "when wet"):
+                self.assertIn(phrase, topics["guide-wand-decks"])
+            for phrase in ("spellforging", "resonance rune"):
+                self.assertIn(phrase, topics["guide-spellbuilding"])
 
     def test_map_omits_pending_steps_and_links(self):
         atlas = Atlas(Site({"meta": {"reference": False}, "pages": [], "guides": []}, lambda spec: None))
