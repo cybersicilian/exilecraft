@@ -6,18 +6,109 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "exile_wilderness:chalk",
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "wake",
+                "settling"
+              ],
+              "default": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:parchment",
+          "weight": 4,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "wake",
+                "settling"
+              ],
+              "default": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "butterflies:silk",
+          "weight": 4,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "wake",
+                "settling"
+              ],
+              "default": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "frontier"
+              ],
+              "default": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "goety:jade",
-          "weight": 20
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "hardlands",
+                "outlands"
+              ],
+              "default": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "fossilslegacy:jade_ocelot",
-          "weight": 4
+          "weight": 4,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "frontier",
+                "hardlands",
+                "outlands"
+              ],
+              "default": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "fossilslegacy:jade_villager",
-          "weight": 4
+          "weight": 4,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "frontier",
+                "hardlands",
+                "outlands"
+              ],
+              "default": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",

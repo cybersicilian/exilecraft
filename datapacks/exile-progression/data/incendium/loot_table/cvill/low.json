@@ -181,36 +181,14 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/steel",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_nugget",
+          "weight": 2
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -244,36 +222,14 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/steel",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_nugget",
+          "weight": 2
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 2
         },
         {
           "type": "minecraft:item",

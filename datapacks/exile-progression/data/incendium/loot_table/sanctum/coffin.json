@@ -23,36 +23,14 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 50
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_nugget",
+          "weight": 50
         },
         {
           "name": "minecraft:book",
@@ -140,9 +118,8 @@
           "weight": 20
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_ingot",
           "weight": 10
         },
         {

@@ -128,7 +128,7 @@
               "materials": [
                 {
                   "type": "tconstruct:fixed",
-                  "material": "tconstruct:cobalt"
+                  "material": "tconstruct:bronze"
                 },
                 {
                   "type": "tconstruct:fixed",
@@ -151,7 +151,7 @@
               "materials": [
                 {
                   "type": "tconstruct:fixed",
-                  "material": "tconstruct:cobalt"
+                  "material": "tconstruct:bronze"
                 },
                 {
                   "type": "tconstruct:fixed",
@@ -174,7 +174,7 @@
               "materials": [
                 {
                   "type": "tconstruct:fixed",
-                  "material": "tconstruct:cobalt"
+                  "material": "tconstruct:bronze"
                 },
                 {
                   "type": "tconstruct:fixed",
@@ -197,7 +197,7 @@
               "materials": [
                 {
                   "type": "tconstruct:fixed",
-                  "material": "tconstruct:cobalt"
+                  "material": "tconstruct:bronze"
                 },
                 {
                   "type": "tconstruct:fixed",
@@ -205,7 +205,7 @@
                 },
                 {
                   "type": "tconstruct:fixed",
-                  "material": "tconstruct:cobalt"
+                  "material": "tconstruct:bronze"
                 }
               ]
             }
@@ -220,7 +220,7 @@
               "materials": [
                 {
                   "type": "tconstruct:fixed",
-                  "material": "tconstruct:cobalt"
+                  "material": "tconstruct:bronze"
                 },
                 {
                   "type": "tconstruct:fixed",
@@ -378,21 +378,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:arrow"
+          "name": "supplementaries:rope_arrow"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:tipped_arrow"
+          "name": "monsterexpansion:flash_arrow"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spectral_arrow"
-        }
-      ],
-      "functions": [
-        {
-          "function": "minecraft:set_potion",
-          "id": "minecraft:harming"
+          "name": "quark:torch_arrow"
         }
       ],
       "rolls": {

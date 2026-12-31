@@ -1,0 +1,46 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "fossilslegacy:quipu",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:iron_llama_statue",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:copper_llama_statue",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:exposed_copper_llama_statue",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:weathered_copper_llama_statue",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:oxidized_copper_llama_statue",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "iceandfire:amphithere_feather",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "butterflies:silk",
+          "type": "minecraft:item",
+          "weight": 2
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "fossilslegacy:archaeology/inca_loot",
+  "type": "minecraft:archaeology"
+}

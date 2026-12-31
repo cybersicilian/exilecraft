@@ -1,0 +1,81 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "name": "minecraft:apple",
+          "type": "minecraft:item",
+          "weight": 80,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "expandeddelight:cranberries",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "name": "minecraft:feather",
+          "type": "minecraft:item",
+          "weight": 70,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "alexsmobs:bison_fur",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:wheat_seeds",
+          "type": "minecraft:item",
+          "weight": 70,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:tomato_seeds",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:stick",
+          "type": "minecraft:item",
+          "weight": 60
+        },
+        {
+          "name": "minecraft:rabbit_hide",
+          "type": "minecraft:item",
+          "weight": 40
+        },
+        {
+          "name": "minecraft:apple",
+          "type": "minecraft:item",
+          "weight": 50,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "fruitsdelight:blueberry",
+              "limit": 1
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:gift"
+}

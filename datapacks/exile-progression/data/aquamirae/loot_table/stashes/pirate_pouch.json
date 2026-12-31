@@ -12,20 +12,9 @@
           "weight": 20
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/electrum",
-          "expand": true,
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "createaddition:electrum_ingot",
+          "weight": 10
         }
       ],
       "rolls": 1

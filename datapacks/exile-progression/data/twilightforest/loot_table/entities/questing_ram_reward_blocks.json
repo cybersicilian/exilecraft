@@ -4,8 +4,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:coal_block",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "twilightforest:firefly_jar"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:cicada_jar"
         }
       ],
       "rolls": 1.0
@@ -14,8 +18,14 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:iron_block",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "twilightforest:liveroot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
         }
       ],
       "rolls": 1.0
@@ -24,8 +34,14 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:copper_block",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "twilightforest:torchberries",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 4
+            }
+          ]
         }
       ],
       "rolls": 1.0
@@ -34,8 +50,94 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:lapis_block",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:blue_wool",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:chambray_wool",
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:purple_wool",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:jacquard_wool",
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_wool",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:plaid_wool",
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:white_wool",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:rustic_wool",
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brown_wool",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:tweed_wool",
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cyan_wool",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:warped_wool",
+              "limit": 3
+            }
+          ]
         }
       ],
       "rolls": 1.0
@@ -44,8 +146,49 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:gold_block",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:lapis_lazuli",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 4
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "butterflies:silk",
+              "limit": 4
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lapis_lazuli",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "botania:manaweave_cloth",
+              "limit": 2
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lapis_lazuli",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:canvas",
+              "limit": 3
+            }
+          ]
         }
       ],
       "rolls": 1.0

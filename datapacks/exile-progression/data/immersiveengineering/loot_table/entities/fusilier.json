@@ -23,9 +23,21 @@
                 "min": 1.0
               },
               "function": "minecraft:set_count"
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:steel_rod",
+              "limit": 4,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 4,
+                  "killer": true
+                }
+              ]
             }
           ],
-          "name": "immersiveengineering:stick_steel"
+          "name": "create:shaft"
         }
       ],
       "rolls": 1.0

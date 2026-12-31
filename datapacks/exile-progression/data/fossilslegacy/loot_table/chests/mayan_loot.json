@@ -6,8 +6,34 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "wake",
+                "settling",
+                "frontier"
+              ],
+              "default": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "goety:jade",
-          "weight": 20
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "hardlands",
+                "outlands"
+              ],
+              "default": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",

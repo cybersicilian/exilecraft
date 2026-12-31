@@ -5,19 +5,8 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/lead",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 0,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "chemlib:lead_ingot"
         }
       ],
       "conditions": [

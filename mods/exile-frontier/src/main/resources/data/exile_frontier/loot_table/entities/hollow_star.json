@@ -21,6 +21,62 @@
       ]
     },
     {
+      "name": "first_keepsake",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/hollow_star"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:end_rod",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "rocketnautics:lunar_rock_tall",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:end_rod",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "twilightforest:pocket_watch",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:end_rod",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "botania:cosmetic_ancient_mask",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:end_rod",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "alexscaves:radon_lamp_white",
+              "limit": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "trophy_painting",
       "rolls": {
         "type": "exile_frontier:fighters"
