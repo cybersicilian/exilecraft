@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.wiring;
 import com.cybersicilian.exile_core.multiblock.panel.DisplaySources;
 import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile_core.hints.ScenePose;
+import com.cybersicilian.exile.rules.wiring.SignalLevels;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
  * items when the tile breaks; the side modes belong to the place.
  *
  * <p>A signal tile ({@link Wiring#SIGNAL_BUNDLE}, #3382) is the same tile carrying signal wires: its links run only to
- * other signal tiles and to redstone sources beside it, it moves no energy, and it keeps which colours are lit
+ * other signal tiles, sources and machine contacts. It moves no energy and keeps each colour’s level
  * ({@link WireSignals}). Toward a block a side's mode reads as: extract takes a trigger in, insert gives the signal out.
  */
 @KeepsState.Exempt("Its wires and facade drop as their own items; the side modes belong to where the wire runs.")
@@ -49,8 +50,10 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
     /** False until the first relink after load, which tells the wire grid the tile is back (#2261 item 4). */
     private boolean linked;
     private final WireEnergy energy = new WireEnergy(this);
-    /** Signal tiles: whether each colour's network is on (bit per colour ordinal). */
-    private int lit;
+    private SignalLevels levels = SignalLevels.OFF;
+    /** Local source samples and colours that need polling. Rebuilt on the server after load. */
+    SignalLevels inputs = SignalLevels.OFF;
+    int watched;
     /** Signal tiles: each colour's kept network walk, for {@link WireSignals}. Server side. */
     final WireGrid.Net[] signalNets = new WireGrid.Net[4];
     private final boolean signal;
@@ -72,23 +75,26 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
     /** Whether this tile carries signal wires rather than energy wires. */
     public boolean isSignal() { return signal; }
 
-    /** Whether colour {@code c}'s signal network is on here. */
-    public boolean lit(WireColour c) { return (lit & 1 << c.ordinal()) != 0; }
+    public int strength(WireColour c) { return has(c) ? levels.get(c) : 0; }
 
-    /** Sets colour {@code c} on or off; true when that changed it. */
-    boolean setLit(WireColour c, boolean on) {
-        int next = on ? lit | 1 << c.ordinal() : lit & ~(1 << c.ordinal());
-        if (next == lit) return false;
-        lit = next;
-        setChanged();
+    public boolean lit(WireColour c) { return strength(c) > 0; }
+
+    /** WireSignals notifies listeners after setting all tiles of a colour. */
+    boolean setStrength(WireColour c, int value) {
+        SignalLevels next = levels.with(c, value);
+        if (next == levels) return false;
+        levels = next;
         return true;
     }
 
-    /** The redstone signal this tile gives out of {@code side}: 15 while a colour that gives out there is lit. */
+    /** Only colours that give out on this face compete to drive its single output. */
     public int signalOut(Direction side) {
-        if (!signal || lit == 0) return 0;
-        for (WireColour c : WireColour.values()) if (lit(c) && has(c) && mode(c, side).inserts()) return 15;
-        return 0;
+        if (!signal || levels.packed() == 0) return 0;
+        int strongest = 0;
+        for (WireColour c : WireColour.values()) {
+            if (mode(c, side).inserts()) strongest = Math.max(strongest, strength(c));
+        }
+        return strongest;
     }
 
     public WireLook look() { return new WireLook(colours, links, WireLook.sockets(links, modes), facade, kind); }
@@ -151,7 +157,9 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
     public boolean remove(WireColour c) {
         if (!has(c)) return false;
         colours &= ~(1 << c.ordinal());
-        lit &= ~(1 << c.ordinal());
+        levels = levels.with(c, 0);
+        inputs = inputs.with(c, 0);
+        signalNets[c.ordinal()] = null;
         rewired();
         return true;
     }
@@ -190,8 +198,8 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
         relink();
         changed();
         if (level != null && !level.isClientSide) {
-            level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
             if (signal) WireSignals.around(level, worldPosition);
+            level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
         }
     }
 
@@ -200,6 +208,7 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
         stale = false;
         if (level == null || level.isClientSide) return;
         long next = 0;
+        watched = 0;
         for (WireColour c : WireColour.values()) {
             if (!has(c)) continue;
             int wires = 0, blocks = 0;
@@ -208,9 +217,13 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
                 if (mode(c, d) == WireMode.OFF || !level.isLoaded(n)) continue;
                 if (level.getBlockEntity(n) instanceof WireBundleBlockEntity o) {
                     if (o.signal == signal && o.has(c) && o.mode(c, d.getOpposite()) != WireMode.OFF) wires |= 1 << d.get3DDataValue();
-                } else if (signal ? level.getBlockState(n).isSignalSource()
-                        || DisplaySources.contact(level,n,d.getOpposite())
-                        : level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite()) != null) {
+                } else if (signal) {
+                    var state = level.getBlockState(n);
+                    Direction face = d.getOpposite();
+                    if (WireSignals.watch(state, face, mode(c, d))) watched |= 1 << c.ordinal();
+                    if (state.isSignalSource() || WireSignals.dial(state, face) || DisplaySources.contact(level, n, face))
+                        blocks |= 1 << d.get3DDataValue();
+                } else if (level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite()) != null) {
                     blocks |= 1 << d.get3DDataValue();
                 }
             }
@@ -232,6 +245,7 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
 
     static void serverTick(Level level, BlockPos pos, BlockState state, WireBundleBlockEntity be) {
         if (be.stale) be.relink();
+        else if (be.signal) WireSignals.tick(level, be);
         if (!be.signal) be.energy.pull();
     }
 
@@ -253,7 +267,7 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
         tag.putInt("colours", colours);
         tag.putByteArray("modes", modes.clone());
         tag.putLong("links", links);
-        if (lit != 0) tag.putInt("lit", lit);
+        if (levels.packed() != 0) tag.putInt("signal_levels", levels.packed());
         if (facade != null && kind != null) {
             tag.put("facade", NbtUtils.writeBlockState(facade));
             tag.putString("facade_kind", kind.id());
@@ -267,7 +281,10 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
         byte[] m = tag.getByteArray("modes");
         System.arraycopy(m, 0, modes, 0, Math.min(m.length, modes.length));
         links = tag.getLong("links");
-        lit = tag.getInt("lit") & 15;
+        levels = tag.contains("signal_levels") ? new SignalLevels(tag.getInt("signal_levels"))
+                : SignalLevels.fromLit(tag.getInt("lit"));
+        inputs = SignalLevels.OFF;
+        linked = false;
         kind = FacadeKind.byId(tag.getString("facade_kind")).orElse(null);
         facade = kind != null && tag.contains("facade")
                 ? NbtUtils.readBlockState(registries.lookupOrThrow(Registries.BLOCK), tag.getCompound("facade")) : null;

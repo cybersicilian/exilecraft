@@ -8,7 +8,7 @@
       "tag": "c:ingots/gold"
     },
     "x": {
-      "tag": "c:dusts/redstone"
+      "tag": "exile_core:signal_wires"
     }
   },
   "pattern": [

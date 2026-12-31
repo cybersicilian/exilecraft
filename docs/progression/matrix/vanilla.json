@@ -46,7 +46,7 @@
             {"from": "exile_core:stations", "via": "hook", "what": "each block maps to a station (#20)"}
           ]},
         "redstone": {"name": "Cinnabar Cells and Powered Switches", "pillar": "power", "act": 1,
-          "role": "A Cinnabar Block stores a fading charge. Switches need a charged cell or FE store beside them. Signal Wire carries on or off. Timers send regular pulses and a Threshold Switch reads stock.",
+          "role": "A Cinnabar Block stores a fading charge. Switches need a charged cell or FE store beside them. Each Signal Wire colour carries its strongest input from 0 to 15. Timers send regular pulses and a Threshold Switch reads stock.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "Cinnabar Ore"},
             {"from": "exile_core:wiring", "via": "hook", "what": "switches need FE or a charged cell"},

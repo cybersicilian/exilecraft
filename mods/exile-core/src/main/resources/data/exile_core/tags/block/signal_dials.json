@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:composter",
+    {"id": "oritech:machine_redstone_addon", "required": false},
+    {"id": "oritech:reactor_redstone_port", "required": false},
+    {"id": "oritech:accelerator_sensor", "required": false},
+    {"id": "create:speedometer", "required": false},
+    {"id": "create:stressometer", "required": false}
+  ]
+}

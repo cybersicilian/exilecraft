@@ -218,8 +218,8 @@
     "create.ponder.pulse_timer.text_4": "Each pulse lasts half a second",
     "create.ponder.pulse_timer.text_5": "Run Signal Wire from the timer to the device",
     "create.ponder.analog_lever.text_1": "Put a charged cell or a block storing energy beside an Analog Lever",
-    "create.ponder.analog_lever.text_2": "Use the lever to raise its level. Place the receiver directly beside it for fine control",
-    "create.ponder.analog_lever.text_3": "Sneak and use the lever to lower the level. Signal Wire carries on or off",
+    "create.ponder.analog_lever.text_2": "Use the lever to raise its level. Signal Wire carries the setting from 0 to 15",
+    "create.ponder.analog_lever.text_3": "Sneak and use the lever to lower the level. The strongest input on each wire colour wins",
     "create.ponder.powered_latch.text_1": "A Powered Latch remembers its state between pulses",
     "create.ponder.redstone_contact.text_1": "Facing Signal Contacts need a charged cell or a block storing energy beside the contact sending the signal",
     "create.ponder.redstone_link.text_1": "Signal Links send control signals wirelessly",
@@ -277,8 +277,9 @@
     "guidebook.nuclearscience.chapter.reactorlogistics.thermometermodule": "The Thermometer Module monitors its linked reactor. Read the dial with Wet Finger. In Constant mode it shows 15 at or above the target temperature and 0 below it. Build-up mode rises steadily from 0 to 15 as the temperature approaches the target. Invert either reading to count down from 15 instead. A reactor can have several linked modules."
   },
   "oritech": {
-    "tooltip.oritech.addon_redstone_desc": "Configure the control signal and choose what the dial measures.",
-    "tooltip.oritech.reactor_redstone_port": "Send a signal to control the reactor. Read the port’s dial with Wet Finger.",
+    "tooltip.oritech.accelerator_sensor": "Read the dial with Wet Finger or set the wire socket to Extract. Faster particles give a higher reading.",
+    "tooltip.oritech.addon_redstone_desc": "Choose a control input or a dial reading. Set the wire socket to Extract to carry the reading.",
+    "tooltip.oritech.reactor_redstone_port": "Send a signal to control the reactor. Set a separate wire socket to Extract to read the dial.",
     "tooltip.oritech.reactor_redstone_port.3": "Select the reading you want to see on the reactor port’s dial.",
     "tooltip.oritech.redstone_output_power": "The dial shows stored energy.",
     "tooltip.oritech.redstone_output_slot": "The dial shows how full the selected slot is.",

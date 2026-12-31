@@ -10,6 +10,13 @@ Control Panels include charge sensing and switching. Each additional batch needs
 processing chamber. Steel, Cobalt and Duratium panels can control up to two, four and eight
 batches on the current plan. Use the highest fitted grade once per machine (#3848).
 
+## Signal Wire Levels (#3838)
+
+Carry the strongest input from 0 to 15 on each colour without loss. A positive level still opens a door.
+An Extract socket can read a [public dial](../wiring-conduits.md#signal-wire-3382-2498) without sending
+the value back to the same machine. Physical sensors need a supply. Use finished strands for relay
+contacts and keep loose Cinnabar Dust as a mineral ingredient.
+
 ## Portable Item Filters (#3851)
 
 Right-click a **Filter** (Act 1, Engineering 5) to choose **Items** or **Traits**.

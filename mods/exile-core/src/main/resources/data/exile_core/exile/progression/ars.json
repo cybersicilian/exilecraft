@@ -2444,7 +2444,7 @@
     {
       "id": "ars_nouveau:redstone_relay",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "arcana",
       "level": 15
     },

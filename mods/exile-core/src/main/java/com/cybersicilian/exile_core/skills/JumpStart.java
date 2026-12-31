@@ -46,7 +46,7 @@ final class JumpStart {
         return dial == null ? reading : reading == null ? dial : reading + " · " + dial;
     }
 
-    /** A dial reports a local measurement. It does not energise an adjacent signal wire. */
+    /** A local measurement. Signal Wire can also read a public instrument through an Extract socket. */
     static String dial(ServerLevel level, BlockPos pos, BlockState state) {
         if (!state.hasAnalogOutputSignal()) return null;
         // A container can roll unopened loot when asked for fullness, including the other half of a chest.

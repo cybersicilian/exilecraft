@@ -18849,7 +18849,7 @@
    "name": "Cinnabar Cells and Powered Switches",
    "pillar": "power",
    "act": 1,
-   "role": "A Cinnabar Block stores a fading charge. Switches need a charged cell or FE store beside them. Signal Wire carries on or off. Timers send regular pulses and a Threshold Switch reads stock.",
+   "role": "A Cinnabar Block stores a fading charge. Switches need a charged cell or FE store beside them. Each Signal Wire colour carries its strongest input from 0 to 15. Timers send regular pulses and a Threshold Switch reads stock.",
    "gap": "",
    "takes": [
     {
@@ -25969,7 +25969,7 @@
    "name": "Combinators, circuit wire, display panel and speaker",
    "pillar": "power",
    "act": 4,
-   "role": "Combinators send numbers over red and green circuit wire to a panel or speaker. Use a Threshold Switch in the Decider Combinator. Signal Wire carries on or off.",
+   "role": "Combinators send numbers over red and green circuit wire to a panel or speaker. Use a Threshold Switch in the Decider Combinator. Each Signal Wire colour carries its strongest input from 0 to 15.",
    "gap": "",
    "takes": [
     {
@@ -34267,13 +34267,13 @@
   "ledger": {
    "rows": 27394,
    "byChange": {
-    "keep": 14031,
+    "keep": 14030,
     "loot": 530,
     "cut": 5605,
     "hide": 2644,
     "merge": 1234,
     "retag": 52,
-    "recipe": 1990,
+    "recipe": 1991,
     "config": 99,
     "gate": 921,
     "hook": 89,
@@ -34362,9 +34362,9 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1384,
+     "keep": 1383,
      "merge": 72,
-     "recipe": 195,
+     "recipe": 196,
      "gate": 115,
      "hide": 226,
      "loot": 38,

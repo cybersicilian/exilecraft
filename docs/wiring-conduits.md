@@ -1,6 +1,6 @@
 # Signal Wire, Energy Wire and Facades
 
-Signal Wire carries on/off commands. Energy Wire carries FE. Each uses its own bundle with separate red, blue, green and yellow networks. Both support facades and a wrench for side control. The player walkthrough is in [Signals and Energy](../tools/wiki/player/guide-signal-wiring.md).
+Signal Wire carries levels from 0 to 15. Energy Wire carries FE. Each uses its own bundle with separate red, blue, green and yellow networks. Both support facades and a wrench for side control. The player walkthrough is in [Signals and Energy](../tools/wiki/player/guide-signal-wiring.md).
 
 ## What a Player Gets
 
@@ -80,7 +80,7 @@ the wrench's mode clicks and sparks, tooltips. [#1252](https://github.com/cybers
   five colours in a `long`.
 - A later tier would be a new verb, not a faster wire (rule 2); the power ladder's next step is lasers (#1104).
 - The signal wiring reuses the bundle whole: see Signal wires below.
-- `TestBatteries` gives any GameTest an FE battery on a lodestone outside production.
+- `TestBatteries` gives a GameTest an FE battery on a lodestone or barrel outside production.
 
 ## Signal Wire (#3382, #2498)
 
@@ -89,15 +89,19 @@ green, yellow; red at Act 1, all four at Act 3) place `exile_core:signal_bundle`
 wires (`WireBundleBlockEntity`, flagged `isSignal()`) in a block of its own, so the two kinds never share a tile or
 join. Laying, the wrench, the cutters, facades and the reveal work as for energy wires.
 
-- `WireSignals`: a colour's network (a kept `WireGrid` walk) is on while any trigger beside one of its tiles is on. A
-  trigger is any non-wire signal source (lever, button, pressure plate, a block a lever powers), read on
-  a side whose mode takes in (extract or both). A trigger change re-reads the triggers along the kept walk; a wire
-  change re-walks (`bump`).
-- A lit colour gives a weak signal of 15 on each output side (Insert or Both)
-  through `WireBundleBlock.getSignal`. Doors and Create machines respond to that signal. A lit signal
-  tile beside an energy input can cut its supply.
-- `SignalWireGameTest`: a lever, a 20-tile run and an iron door; an off side ignores the lever; signal and energy
-  wires never join. Uncompiled and not yet run (Ian's build).
+- Each colour shares a `WireGrid.signal` walk. `WireSignals` reads ordinary sources and powered solids through
+  Both or Extract. Every strand carries the strongest input from 0 to 15, regardless of distance. If an input
+  falls, the next strongest wins. Each Insert or Both face gives the highest eligible colour as a weak signal.
+  Any positive level can open a door, move an actuator or cut an Energy Wire input.
+- Set the socket facing a public dial to **Extract**. The level travels away from that socket. Both keeps the
+  ordinary control path so existing machine commands work. Info Panels expose the sides and back. The
+  `#exile_core:signal_dials` block tag opts in other instruments with a safe analog output. Keep private
+  inventories and loot containers out of it. A display or charge data connection alone supplies no signal.
+- Ordinary changes settle on neighbour updates. The server checks active dial and powered-switch inputs
+  every four ticks to catch quiet changes, including an FE store crossing zero. Unchanged samples reuse
+  the walk. One nibble per colour is saved in `signal_levels`. Old `lit` bits load as 15 or 0.
+- `SignalWireGameTest` covers a 20-tile run, stronger and weaker inputs, a split, a passive dial, supply
+  changes, colour and face isolation, a door and separate Energy Wire.
 - Art: the signal wires have their own item icons, and a signal tile's strands are drawn a pixel thinner than an
   energy tile's (2 px square, `WireBundleModel`; #3387).
 - The [Signal Wiring](progression/families/vanilla.md#signal-wiring-405-2498-3427) section covers switch power, local readings and component substitutions.
@@ -110,7 +114,7 @@ join. Laying, the wrench, the cutters, facades and the reveal work as for energy
   saved data), so the block stays its own vanilla self while solid. While a signal tile beside it gives a lit signal
   toward it, the block becomes `exile_core:actuated_block` (`ActuatedBlock`, holding the state in
   `ActuatedBlockEntity`): no collision, no occlusion, drawn only for a player who reveals wires (`ActuatedRenderer`).
-  When the wire goes dark it turns back. An actuator requires an adjacent Signal Wire. `WireSignals.settle`
+  When the wire goes dark it turns back. An actuator requires an adjacent Signal Wire. `WireSignals.refresh`
   settles the actuated blocks beside every tile that flipped; the ghost's `neighborChanged` settles on a cut wire.
   The wire cutters take an actuator out (and put a ghost back); breaking the block drops it.
 - **Timers** (`exile_core:timer_1s`, `timer_3s`, `timer_5s`, Act 3; the 1 s from a smooth stone slab, two Cinnabar Dust

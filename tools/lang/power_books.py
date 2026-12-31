@@ -130,7 +130,7 @@ Test with one bucket. Check both the tank level and the empty bucket at the end 
 }
 
 PORT = ("The port can also be used with a comparator to output data. It has 3 modes:",
-        "Use Wet Finger to check the dial on the port. Choose one of three readings:")
+        "Read the port with Wet Finger or set a Signal Wire socket to **Extract**. Use a separate connection for commands. Choose a reading.")
 EDITS = {
     IE + "en_us/basic_tools.txt": [
         ("Multimeters can also be used to read redstone levels of blocks such as redstone connectors and redstone dust.",
@@ -158,7 +158,7 @@ EDITS = {
         ("A comparator output reflects the tank's fill level.", "Read the fill level with Wet Finger.")],
     ORI + "content/machines/addons/machine_redstone_addon.mdx": [
         ("A comparator attached to the addon can output a\nsignal based on energy storage, inventory contents, or recipe progress.",
-         "Use Wet Finger to read the addon’s dial. Select stored energy, inventory contents or recipe progress.")],
+         "Select stored energy, slot fill, recipe progress or activity. Read the dial with Wet Finger or set the Signal Wire socket facing the addon to **Extract**.")],
     ORI + "content/machines/powergen/steam_engine_block.mdx": [
         ("With some tanks, comparators and redstone you can build a self-sustaining loop.",
          "Fit a powered Threshold Switch to a tank and run Signal Wire to the pump’s Clutch to regulate the supply.")],
@@ -172,10 +172,10 @@ EDITS = {
     ORI + "content/nuclear/reactor_redstone_port.mdx": [PORT],
     ORI + "docs/reactor/components.mdx": [PORT],
     ORI + "content/particle/accelerator_sensor.mdx": [
-        ("A comparator can then provide a redstone signal based on that speed.", "Read the sensor’s dial with Wet Finger.")],
+        ("A comparator can then provide a redstone signal based on that speed.", "Read the sensor with Wet Finger or set its Signal Wire socket to **Extract**.")],
     ORI + "docs/particle_accelerator.mdx": [
         ("A comparator can then provide a redstone signal based on the particle's speed. The following table shows the required speed for each redstone level:",
-         "Check the sensor with Wet Finger. The table gives the speed for each dial reading.")],
+         "Read the sensor with Wet Finger or set its Signal Wire socket to **Extract**. The table gives the speed for each level.")],
     TINKER + "casting/automation.json": [
         ("Comparators also make redstone turn funny colors when connected to a basin or table, and a redstone pulse can be used to swap the input and output.",
          "Check the dial on a basin or table with Wet Finger. Send a pulse along Signal Wire to swap the input and output.")],

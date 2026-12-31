@@ -37,6 +37,8 @@ public final class WireGrid {
         final List<End> inserts, sources;
         private final long[] tiles;
         private boolean stale;
+        /** A panel may create a walk before the wire's first electrical sample. */
+        boolean settled;
 
         private Net(List<End> inserts, List<End> sources, long[] tiles) {
             this.inserts = inserts;
@@ -89,7 +91,13 @@ public final class WireGrid {
                 if (be.isSignal() && look.toBlock(c, d) && be.mode(c, d).extracts()) sources.add(new End(p, d));
                 if (look.toBlock(c, d) && be.mode(c, d).inserts()) out.add(new End(p, d));
                 BlockPos n = p.relative(d);
-                if (look.toWire(c, d) && level.isLoaded(n) && seen.add(n)) todo.add(n);
+                if (be.isSignal()) {
+                    // A cached arm can predate a chunk load or a change at the opposite socket.
+                    if (be.mode(c, d) != WireMode.OFF && !seen.contains(n) && level.isLoaded(n)
+                            && level.getBlockEntity(n) instanceof WireBundleBlockEntity other
+                            && !other.isRemoved() && other.isSignal() && other.has(c)
+                            && other.mode(c, d.getOpposite()) != WireMode.OFF && seen.add(n)) todo.add(n);
+                } else if (look.toWire(c, d) && level.isLoaded(n) && seen.add(n)) todo.add(n);
             }
         }
         long[] tiles = new long[seen.size()];

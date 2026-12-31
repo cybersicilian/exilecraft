@@ -159,7 +159,7 @@ ars_nouveau,ars_nouveau:timer_spell_turret,Timer Spell Turret,block,4,"Apparatus
 ars_nouveau,ars_nouveau:spell_turret,Spell Turret,block,4,"Apparatus: basic turret, source block, blaze rods",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:spell_prism,Spell Prism,block,4,"Gold, quartz block (Act 4), archwood",,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:void_prism,Void Prism,block,4,Obsidian around a spell prism,,arcana,22,keep,none,,
-ars_nouveau,ars_nouveau:redstone_relay,Signal Relay,block,3,"Resonance Gem Block, gold and Cinnabar Dust",,arcana,15,keep,none,,"Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it"
+ars_nouveau,ars_nouveau:redstone_relay,Signal Relay,block,3,"Resonance Gem Block, six gold ingots and two Signal Wires",,arcana,15,recipe,datapack,,Carries a wireless signal. Either wire can be any colour.
 ars_nouveau,ars_nouveau:item_detector,Item Detector,block,2,"Glass, a Smart Observer and archwood planks",,arcana,10,keep,none,,Redstone from an inventory's count; paced: material-acts-2
 ars_nouveau,recipe:ars_nouveau:spell_write,Spell writing on the apparatus,recipe,4,Apparatus,ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509"
 ars_nouveau,recipe:ars_nouveau:*_armor_upgrade,Armor upgrades,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Ars armour is cut

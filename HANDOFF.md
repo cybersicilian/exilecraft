@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 10:19 MST, by codex-mcp-client: Chamber-gated batches (#3848). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 10:27 MST, by codex-mcp-client: Analog Signal Wire, Powered Controls and Relay Recipes (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · Industry #3838.** Flour and Signal Wires reviewed. Check 2,586 rows with `python3 -B tools/multiblocks/industry.py`.
 
-**2026-12-31 · [Wireless Controls](http://exo/office/o-bf13c91d81cc) · #3838.** Two Signal Wires per pair of links or controller. Offline checks passed. Next play check covers mixed colours, sensor power and dial outputs.
+**2026-12-31 · [Signal Wire](http://exo/office/o-bf13c91d81cc) · #3838.** Levels 0–15, Extract dials, powered controls and wired relay recipes. Run SignalWireGameTest and check mixed colours after the hold.
 
 **2026-12-31 · [Regional Supplies](docs/progression/variant-supplies.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local plants, livestock, game, monsters and rock now supply 414 existing recipes and 16 new ones. Pinned and cached generated recipes replayed offline. No pack build. At the next authorized survival check, try Hydroangeas, grass, a stone quern, crop credit, milk returns and regional loot.
 
@@ -516,6 +516,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-31 10:27 MST** · codex-mcp-client · `h-97aeeb` — Analog Signal Wire, Powered Controls and Relay Recipes (#3838). **Next:** After the hold run SignalWireGameTest in the pack.
 - **2026-12-31 10:19 MST** · codex-mcp-client · `h-6795f6` — Chamber-gated batches (#3848). **Next:** Serial #3849 tests.
 - **2026-12-31 09:57 MST** · codex-mcp-client · `h-f10b6b` — Tiered Control Panels and paid parallel batches (#3846, #3848). **Next:** Serial #3849 after #3838 hold.
 - **2026-12-31 09:10 MST** · codex-mcp-client · `h-60e674` — Whole Wall Controls (#3821). **Next:** P01 under #3838.

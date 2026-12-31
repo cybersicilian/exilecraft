@@ -56,12 +56,19 @@ def read(path):
 def wireless(pack):
     tag = "exile_core:signal_wires"
     if pack.resolve(world.tag_key(tag)) != {f"exile_core:{c}_signal_wire" for c in COLOURS}:
-        yield "Wireless controls must accept all four Signal Wires and no power wires"
-    for rid, item, count in (
-        ("create:crafting/logistics/redstone_link", "create:redstone_link", 2),
-        ("exile_core:workshops/redstone_link", "create:redstone_link", 2),
-        ("create:crafting/appliances/linked_controller", "create:linked_controller", 1),
-        ("exile_core:mechanical/create/crafting/appliances/linked_controller", "create:linked_controller", 1),
+        yield "Controls and relays must accept all four Signal Wires and no power wires"
+    for colour in COLOURS:
+        rid = f"exile_core:wiring/{colour}_signal_wire"
+        recipe = pack.recipes.get(rid, {})
+        if recipe.get("ingredients", []).count({"tag": "c:dusts/redstone"}) != 2:
+            yield f"{rid} should retain two Cinnabar Dust as a material"
+    for rid, item, count, wires in (
+        ("create:crafting/logistics/redstone_link", "create:redstone_link", 2, 2),
+        ("exile_core:workshops/redstone_link", "create:redstone_link", 2, 2),
+        ("create:crafting/appliances/linked_controller", "create:linked_controller", 1, 2),
+        ("exile_core:mechanical/create/crafting/appliances/linked_controller", "create:linked_controller", 1, 2),
+        ("computercraft:redstone_relay", "computercraft:redstone_relay", 1, 4),
+        ("ars_nouveau:redstone_relay", "ars_nouveau:redstone_relay", 1, 2),
     ):
         recipe = pack.recipes.get(rid, {})
         if not pack.possible(recipe) or recipe.get("result") != {"id": item, "count": count}:
@@ -70,8 +77,11 @@ def wireless(pack):
         slots = recipe.get("pedestalItems", []) + [
             recipe["key"][key] for row in recipe.get("pattern", []) for key in row if key != " "
         ]
-        if slots.count({"tag": tag}) != 2:
-            yield f"{rid} must take two Signal Wires"
+        if slots.count({"tag": tag}) != wires:
+            yield f"{rid} must take {wires} Signal Wires"
+        if item.endswith(":redstone_relay") and any("minecraft:redstone" in options
+                                                     for _, options in world.recipe_io(recipe, pack)[1]):
+            yield f"{rid} still accepts loose dust as wiring"
 
 
 def routes(pack, retired, required):
@@ -112,6 +122,14 @@ def decorations(pack):
         if not choices or choices.intersection(CONTROL):
             yield f"Check the {group} recycling choices"
     supply = {world._entry(v) for v in read(DATA / "tags/block/needs_power.json")["values"]}
+    for control in ("dndecor:stepped_lever", "burnt:smoke_detector", "weather2:tornado_sensor"):
+        if control not in supply:
+            yield f"{control} should require a supply"
+    dials = {world._entry(v) for v in read(DATA / "tags/block/signal_dials.json")["values"]}
+    for gauge in ("oritech:machine_redstone_addon", "oritech:reactor_redstone_port", "oritech:accelerator_sensor",
+                  "create:speedometer", "create:stressometer", "minecraft:composter"):
+        if gauge not in dials:
+            yield f"{gauge} needs a readable dial on Extract"
     if "#chipped:redstone_torch" not in supply:
         yield "Chipped torches should require a supply"
     for torch in pack.resolve("chipped:item/redstone_torch"):

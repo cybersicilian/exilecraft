@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Player terminology for Cinnabar, signals and energy (#1352, #2498, #3427).
-Signal Wire carries on/off commands. Energy Wire carries FE. Local dials can give graded readings.
+Signal Wire carries levels from 0 to 15. Energy Wire carries FE. Extract reads a public dial.
 
     python3 tools/lang/power_words.py [--check] [JAR_OR_DIR ...]
     python3 tools/lang/power_words.py --check-owned   # check Exile text directly, no installed jars needed

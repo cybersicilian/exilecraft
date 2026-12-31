@@ -107,7 +107,7 @@
             {"from": "ae2:network", "via": "material", "what": "silicon in the dimension gate"}
           ]},
         "signals": {"name": "Combinators, circuit wire, display panel and speaker", "pillar": "power", "act": 4,
-          "role": "Combinators send numbers over red and green circuit wire to a panel or speaker. Use a Threshold Switch in the Decider Combinator. Signal Wire carries on or off.",
+          "role": "Combinators send numbers over red and green circuit wire to a panel or speaker. Use a Threshold Switch in the Decider Combinator. Each Signal Wire colour carries its strongest input from 0 to 15.",
           "leaf": "Signals end in displays, speakers and the machines they switch.",
           "takes": [
             {"from": "minecraft:redstone", "via": "material", "what": "Cinnabar Dust and a Signal Torch"},

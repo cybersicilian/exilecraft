@@ -12,7 +12,7 @@
       "tag": "c:plates/iron"
     },
     "R": {
-      "tag": "c:dusts/redstone"
+      "tag": "exile_core:signal_wires"
     },
     "M": {
       "item": "computercraft:wired_modem"

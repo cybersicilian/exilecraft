@@ -39,8 +39,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The wire block: a tile of up to four wire colours ({@link WireBundleBlockEntity}), energy wires in
  * {@link Wiring#BUNDLE} and signal wires in {@link Wiring#SIGNAL_BUNDLE} (#3382). Shaped like its strands, or a full
  * cube behind a facade (except for whoever holds a wrench or wears goggles, who aims at the strands). A hardened facade
- * makes it blast-proof and as hard to break as obsidian. A signal tile is a redstone source: a lit colour gives 15 out
- * of every side it gives out of ({@link WireSignals}).
+ * makes it blast-proof and as hard to break as obsidian. A signal tile is a redstone source: each face gives the
+ * strongest level of its output colours ({@link WireSignals}).
  */
 public final class WireBundleBlock extends BaseEntityBlock {
     public static final MapCodec<WireBundleBlock> CODEC = simpleCodec(WireBundleBlock::new);
@@ -102,6 +102,15 @@ public final class WireBundleBlock extends BaseEntityBlock {
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         WireLook look = look(level, pos);
         return look.hasFacade() ? Shapes.block() : WireGeometry.shape(look);
+    }
+
+    /** Machine block entities report dial changes through the comparator notification path. */
+    @Override
+    public void onNeighborChange(BlockState state, LevelReader reader, BlockPos pos, BlockPos neighbor) {
+        if (signal && reader instanceof Level level && !level.isClientSide && level.isLoaded(neighbor)
+                && level.getBlockState(neighbor).hasAnalogOutputSignal()
+                && level.getBlockEntity(pos) instanceof WireBundleBlockEntity be && be.watched != 0)
+            WireSignals.update(level, pos);
     }
 
     @Override

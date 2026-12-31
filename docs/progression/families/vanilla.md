@@ -412,7 +412,10 @@ their rows.
   The default half-life is three game days. A charged cell can inflict Hunger and Weakness within two blocks.
 - **Triggers.** `SignalNeedsPowerMixin` checks `#exile_core:needs_power`. A lever, button, plate, contact or reader needs
   a charged cell or FE store on a neighbouring face. The cell also emits its own level, so lead Signal Wire from
-  beside the switch. Keep the cell one level below the wire. A live wire gives 15 on each output face.
+  beside the switch. Keep the cell one level below the wire. The Stepped Lever, Smoke Detector and Tornado Sensor follow the same rule.
+- **Levels.** Each colour carries its strongest input from 0 to 15 without decay. Each output face gives the
+  strongest colour allowed out. Doors and switches respond to any positive level. A wire set to Extract at a
+  public dial carries its measurement. A default socket still accepts ordinary commands.
 - **Decorative Variants.** Framed controls, the Framed Signal Source and Chipped torches also need a supply.
   The Framed Signal Source has no charge property. It passes a signal while a cell or FE store touches it.
   Chipped offers every member of a bench tag as output. Keep cells out of the reversible group. Cut a cell into
@@ -423,6 +426,8 @@ their rows.
 - **Recipes.** `recipe_rules/wiring_s4.json` and `ingredient_swaps/{vanilla,wiring}.json` govern the cuts. Recipes
   that take a repeater use a 1 Second Timer. Recipes that take a comparator use the Threshold Switch. These
   substitutions preserve the ingredient route. Timers generate regular pulses.
+  ComputerCraft fits four Signal Wires around a Wired Modem. The Ars Nouveau Signal Relay takes two Signal
+  Wires and six gold ingots around a Resonance Gem Block. Each slot accepts any colour independently.
   Pistons, dispensers, droppers and observers use the matching mechanical piston, Deployer, Andesite Funnel
   and Smart Observer. An old lamp ingredient uses Glowstone. Lighting uses FE lamps.
   Vehicle assembly stores some inputs as strings, so the three affected recipes specify the replacement directly.

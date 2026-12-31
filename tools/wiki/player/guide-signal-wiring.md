@@ -10,7 +10,7 @@ Bring a lever, an iron door, a [[minecraft:redstone_block|Cinnabar Block]] and a
 
 If the door stays open, check the first strand. Touching the charged block directly can keep the wire on even with the lever off.
 
-At **Act 1, Engineering 5**, combine a copper wire, two [[minecraft:redstone|Cinnabar Dust]] and red dye at a Workbench for eight strands. To make a cell, press nine dust with 100 mB of water in a basin. A cell loses charge over time and keeps its remaining charge when mined. Keep a charged cell at least three blocks from a spot where you work or sleep to avoid Hunger and Weakness.
+At **Act 1, Engineering 5**, combine a copper wire, two [[minecraft:redstone|Cinnabar Dust]] and red dye at a Workbench for eight strands. Loose dust is a crafting ingredient. Lay the strands to make a circuit. To make a cell, press nine dust with 100 mB of water in a basin. A cell loses charge over time and keeps its remaining charge when mined. Keep a charged cell at least three blocks from a spot where you work or sleep to avoid Hunger and Weakness.
 
 **Spent cell?** Use the side of a Mason Table to cut it into decorative bricks. Change their finish at the Tinkering Table. Cutting a cell spends any charge it has left. At the same Tinkering Table, put in Glowstone to make a Signal Lamp.
 
@@ -20,12 +20,27 @@ A Framed Signal Source, a framed lever and a decorated Signal Torch all need a c
 
 | Job | Connection | Check |
 | --- | --- | --- |
-| Start or stop a device | Signal Wire | A live input gives the whole connected colour a full signal. A wire is either on or off. |
+| Start or stop a device | Signal Wire | A door or switch turns on at any level above zero. |
 | Run an electric motor | [[exile_core:red_wire|Energy Wire]] | Set the supply end to **Extract** and the motor end to **Insert** with a wrench. Check the power supply. |
-| Set a belt’s speed | [[create:analog_lever|Analog Lever]] | Put a charged cell or an energy store beside the lever. Place the lever directly against the drive to keep the intermediate settings. |
+| Set a belt’s speed | [[create:analog_lever|Analog Lever]] | Put a charged cell or an energy store beside the lever. Run Signal Wire from the lever to the drive. Each setting reaches the far end at the same strength. |
 | Stop a shaft | [[create:clutch|Clutch]] | A signal disconnects the shaft. When the signal stops, the drive engages again. |
 
 At **Act 3, Engineering 15**, you can run all four colours. Different colours in one bundle stay separate. A switch touching that bundle can still trigger several colours at once. Give each input its own approach or close an unwanted connection with a wrench. Keep Energy Wire and Signal Wire in separate spaces.
+
+## Send a Signal Level
+
+Each colour carries a level from **0 to 15** over the whole run. If two levers on red supply 4 and 11, the far end reads 11. Lower the second lever to 2 and it reads 4. A receiver touching several colours gets the strongest one allowed out of that face.
+
+Use a wrench on the strand facing a device. Each click advances one setting.
+
+| Setting | What the Socket Does |
+| --- | --- |
+| Both | Reads ordinary signals and sends the line’s level to the device. This is the starting setting. |
+| Insert | Sends the level to the device. |
+| Extract | Reads the device without sending a level back. On a supported gauge it reads the dial. |
+| Off | Closes that connection for this colour. |
+
+Keep a charged cell or an energy store against a **Stepped Lever**, **Smoke Detector** or **Tornado Sensor**. If the supply runs flat, the control stops sending a signal. A cell touching the wire itself can still set the level.
 
 ## Read the Gauges
 
@@ -65,10 +80,14 @@ The small ring at a gate’s output marks an inverted result. A [[exile_core:fau
 
 **For a local reading**, take Wet Finger at Grounding 5. Stand by water or in the rain. With an empty hand, hold **Alt** and use the block. A signal or dial reads from 0 to 15. An energy store shows its charge and capacity in joules. Reading a dial leaves the line alone.
 
+**To carry a machine reading**, select a measurement on the Control Unit Addon or Reactor Signal Port. Connect Signal Wire and click its socket twice with a wrench to reach **Extract** from **Both**. Run the wire to the receiver. Give a reactor shutoff command its own connection. You can also read the side or back of an Info Panel, a Particle Accelerator Sensor, a Speedometer, a Stressometer or a Composter this way.
+
 **For automatic control**, place a [[create:stockpile_switch|Threshold Switch]] against a supported tank or inventory. Put a charged cell or an energy store beside the switch. Set the high and low marks. Run Signal Wire to a Clutch on the feed shaft. The switch changes state at the high mark and holds it until the level falls to the low mark.
 
 **For a wireless run**, craft a pair of [[create:redstone_link|Signal Links]] with two Signal Wires of any colour. For a handheld remote, use one link and two more wires to make a [[create:linked_controller|Linked Controller]].
 
 To connect two placed links, put the same two items in the same order on both. Sneak and use one link to make it the receiver. Feed the other from your circuit.
+
+**For a relay**, fit four Signal Wires around a Wired Modem with an iron plate in each corner for a Computer Signal Relay. For the magical Signal Relay, put a Signal Wire above and below a Resonance Gem Block and fill the remaining slots with gold ingots. You can mix wire colours.
 
 **For an energy supply**, take Test Lamp at Engineering 5. Once you have a [[light_bulb_addon_create_crafts_and__addions:light_bulb|Light Bulb]], sneak and use it on the Energy Wire. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty. The gauge shows the share of stored charge in the connected supplies.
