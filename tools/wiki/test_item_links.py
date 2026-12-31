@@ -58,6 +58,208 @@ class ItemLinkTests(unittest.TestCase):
         self.assertNotIn("torch.html", link("Take two torchs.", "other.html"))
         self.assertEqual(link("Apply 2 bandages and 2 bandages.", "other.html").count("bandage.html"), 2)
 
+    def test_replacements_get_sprites_without_needing_a_recipe(self):
+        from reference_context import replaced_references
+        rid = "minecraft:dispenser"
+        site = fixture()
+        ledger = {rid: (0, rid), "minecraft:piston": (1, "minecraft:piston"), "test:unrelated": (2, "test:unrelated")}
+        for key in replaced_references(set(ledger)):
+            title = key.split(":")[1].title()
+            site.w["items"][key] = {"t": title, "sp": {"i": title.lower()}}
+        self.assertNotIn("test:unrelated", site.w["items"])
+        site.w["equivalents"] = ledger
+        text = "Use a dispenser. Watch for dispensers, pistons and TNT."
+        linked = site.references(text, "skill-trapfinding.html")
+        self.assertEqual(linked.count('href="removed-content.html#equivalent-minecraft:dispenser"'), 2)
+        self.assertEqual(linked.count('src="icons/dispenser.png"'), 2)
+        self.assertIn('href="removed-content.html#equivalent-minecraft:piston"', linked)
+        self.assertEqual(site.references(text, "another.html"), text)
+
+    def test_old_signal_terms_resolve_by_context_even_with_namesakes(self):
+        site = fixture()
+        for rid, slug, name in [("botania:mana_detector", "detector", "Resonance Detector"),
+                                ("create:redstone_link", "link", "Signal Link"),
+                                ("ars_nouveau:redstone_relay", "magic", "Signal Relay"),
+                                ("computercraft:redstone_relay", "wired", "Signal Relay")]:
+            site.pages.append(dict(id=rid, s=slug, t=name, k="block", sp={"i": slug}))
+        link = site.references
+        self.assertIn('href="detector.html"', link("Place a Mana Detector.", "adv-exile_frontier-first_spark-mana_clock"))
+        self.assertEqual(link("Use Signal Links or a Redstone Link Receiver.", "linked-controller").count('href="link.html"'), 2)
+        self.assertIn('href="wired.html"', link("Signal Relay", "cc-tweaked"))
+        self.assertEqual(link("Signal Relay", "another.html"), "Signal Relay")
+
+    def test_signal_and_filter_bookmarks_keep_named_targets(self):
+        from recipe_chain import moved_pages
+        moved = dict(moved_pages())
+        for old, target in [("redstone-torch--uses--p2", "signal-torch--uses--p2"),
+                            ("mana-detector", "resonance-detector"), ("list-filter", "filter"),
+                            ("attribute-filter", "filter"), ("mimic-scroll", "routing-filter")]:
+            self.assertEqual(moved[old], target)
+            self.assertNotIn(target, moved)
+
+    def test_perk_requirements_preserve_hidden_ids_and_avoid_namesakes(self):
+        site = fixture()
+        for slug, rid, name in [("horn", "minecraft:goat_horn", "Goat Horn"),
+                                ("reagent", "mod:horn", "Goat Horn"),
+                                ("wheel", "exile_tinkers:lapidary_wheel", "Lapidary Wheel")]:
+            site.pages.append(dict(s=slug, id=rid, k="item", t=name, sp={"i": slug}))
+        rid = "minecraft:grindstone"
+        site.w["items"][rid] = {"t": "Grindstone", "sp": {"i": "wheel-block"}}
+        site.row_links[rid] = "removed-content.html#equivalent-" + rid
+        link = site.references
+        step = link("Use a wheel, grindstone or stonecutter. Use a grindstone.", "skill-gemcutting.html")
+        self.assertEqual(step.count('href="removed-content.html#equivalent-minecraft:grindstone"'), 2)
+        self.assertEqual(step.count("wheel-block.png"), 2)
+        self.assertIn('href="wheel.html"', step)
+        self.assertNotIn("wheel.html", link("a wheel of cheese", "skill-cooking.html"))
+        self.assertIn('href="horn.html"', link("Blow a goat horn.", "skill-summoning.html"))
+        self.assertNotIn("horn.html", link("a goat horn", "other.html"))
+        self.assertNotIn("removed-content", link("grindstone", "other.html"))
+
+    def test_perk_families_and_materials_keep_their_meaning(self):
+        site = fixture()
+        for slug, name, rid in [("energy-wire", "Energy Wire", "exile_core:wire_bundle"),
+                                ("leather", "Leather", "minecraft:leather"),
+                                ("stick", "Stick", "minecraft:stick")]:
+            site.pages.append(dict(s=slug, id=rid, k="item", t=name, sp={"i": slug}))
+        site.pages.append(dict(s="energy-wire-core", t="Energy Wire", k="item",
+                               var=[["exile_core:red_wire", "Red Energy Wire", 3]], sp={"i": "wire"}))
+        link = site.references
+        wire = link("a spare energy wire", "skill-engineering.html")
+        self.assertIn('href="energy-wire-core.html"', wire)
+        self.assertNotIn('href="energy-wire.html"', wire)
+        self.assertNotIn("energy-wire-core.html", link("Energy Wire", "other.html"))
+        cloth = link("one leather, worn leather armour and leather gear", "skill-tailoring.html")
+        self.assertEqual(cloth.count('href="leather.html"'), 1)
+        self.assertIn("worn leather armour and leather gear", cloth)
+        self.assertIn('href="stick.html"', link("stick and off-hand string", "skill-recovery.html"))
+        self.assertNotIn("stick.html", link("stick a flag by a charge", "skill-bomb-squad.html"))
+
+    def test_perk_names_are_neither_stations_nor_items(self):
+        from wiki_stations import StationMentions
+        self.site.w["recipes"] = [{"st": "Smoker"}]
+        stations = StationMentions(self.site)
+        title = ('<div class="perk-heading"><img alt=""><div id="perk-smoker"><strong>Smoker</strong>'
+                 '<div class="perk-meta"><span>Level 15</span></div></div></div>')
+        body = stations(title + "<p>Use a Smoker.</p>", "skill-husbandry.html")
+        self.assertTrue(body.startswith(title))
+        self.assertEqual(body.count('class="station-link"'), 1)
+        self.assertIn('>Smoker</a>.', body)
+
+    def test_commands_and_materials_do_not_link_to_namesake_objects(self):
+        from item_links import ItemLinks
+        for name in ("Dress", "Scoop", "Fuse", "Hide", "Saddle", "Drain", "Track", "Stick", "Chisel",
+                     "Movement", "Clear Glass", "Cut Stone", "Rose", "Pump", "Sling", "Display", "Shielded"):
+            slug = name.lower().replace(" ", "-")
+            self.site.pages.append(dict(t=name, s=slug, k="item", id="test:" + slug, sp={"i": slug}))
+        link = ItemLinks(self.site)
+        for text in ("Dress a block.", "Scoop lava.", "Fuse a table.", "Hide or reveal it.", "Saddle it.",
+                     "Drain charge.", "Track the weather.", "Stick a note to it.", "Chisel four blocks.",
+                     "Movement controls.", "Cut stone at a station.", "A cut stone in a case.",
+                     "Mix rose gold.", "Pump water.", "Sling the carcass.", "Display new things.",
+                     "A shielded or missed blow."):
+            with self.subTest(text=text):
+                self.assertEqual(link(text), text)
+        self.assertIn('href="stick.html"', link("Use a stick to check the water."))
+        self.assertIn('href="stick.html"', link("Fit 2 sticks to 4 planks."))
+        self.assertEqual(link("Sticks to its target."), "Sticks to its target.")
+        self.assertIn('href="chisel.html"', link("Use a chisel six times."))
+        for name in ("Scoop", "Dress", "Sling", "Chisel", "Stick"):
+            self.assertIn(f'href="{name.lower()}.html"', link("Use a " + name + "."))
+
+    def test_skill_objects_distinguish_namesakes_and_verbs(self):
+        from item_links import ItemLinks
+        for name, rid in [("Photograph", "exposure:photograph"), ("Photo", "meadow:photo"),
+                          ("Lead", "minecraft:lead"), ("Map", "minecraft:filled_map"), ("Empty Map", "minecraft:map"),
+                          ("Map", "other:map"), ("Resonance Coil", "exile_core:resonance_coil"),
+                          ("Coil", "species:coil"), ("Chisel", "exile_tinkers:chisel")]:
+            self.site.pages.append(dict(t=name, s=rid.replace(":", "-"), k="item", id=rid, sp={"i": rid[1:]}))
+        link = ItemLinks(self.site)
+        for page, phrase, slug in [
+            ("photography", "Send a photo to an ally.", "exposure-photograph"),
+            ("engineering", "Use the map.", "minecraft-map"),
+            ("getting-lost", "Carry a map.", "minecraft-filled_map"),
+            ("arcana", "Draw power from a coil.", "exile_core-resonance_coil"),
+            ("riding", "Each link takes one lead.", "minecraft-lead"),
+            ("masonry", "chisel or flint", "exile_tinkers-chisel"),
+        ]:
+            self.assertIn(f'href="{slug}.html"', link(phrase, f"skill-{page}.html"))
+        self.assertEqual(link("lead three mounts", "skill-riding.html"), "lead three mounts")
+        self.assertEqual(link("chisel a rough block", "skill-masonry.html"), "chisel a rough block")
+
+    def test_known_glass_ingredients_share_grid_controls_and_keep_specific_items(self):
+        from item_links import ItemLinks
+        self.site.w["tags"] = {"c:glass_blocks/colorless": ["test:glass-bottle", "test:ice"]}
+        self.site.pages.append(dict(t="Clear Glass", s="clear", k="block", id="tconstruct:clear_glass"))
+        links = ItemLinks(self.site)
+        phrase = 'Set 3 clear glass beside a Water Bucket.'
+        row = links(phrase, "glass-bottle.html")
+        self.assertIn('3 ×', row)
+        self.assertIn('data-amount="3 ×"', row)
+        self.assertIn('data-amount="6 ×"', links("Shape six clear glass blocks.", "glass-bottle.html"))
+        self.assertIn('data-tag="c:glass_blocks/colorless"', row)
+        self.assertIn('>Any Clear Glass Block<', row)
+        self.assertIn('href="water-bucket.html"', row)
+        self.assertEqual(links(row, "glass-bottle.html"), row)
+        specific = links('Use Clear Glass.', "clear-armor-stand.html")
+        self.assertIn('href="clear.html"', specific)
+        self.assertNotIn('data-tag=', specific)
+        pane = links('Shape eight blocks of clear glass.', 'adv-exile_frontier-shards_and_steam-amber_pool.html')
+        self.assertIn('data-amount="8 ×"', pane)
+        self.assertNotIn('blocks of', pane)
+        self.assertNotIn('data-tag=', links('Clear glass.', 'light-bulb.html'))
+        self.assertNotIn('data-tag=', links('<a href="else.html">clear glass</a>', "glass-bottle.html"))
+
+    def test_registered_ingredients_and_tools_are_not_commands(self):
+        from item_links import ItemLinks
+        for name, rid in (("Fuse", "superbwarfare:fusee"), ("Diamond", "minecraft:diamond"),
+                          ("Lead", "minecraft:lead"), ("Saw", "exile_tinkers:saw"), ("String", "minecraft:string"),
+                          ("Bank Terminal", "numismatics:bank_terminal"), ("Terminal", "cyberspace:terminal")):
+            slug = rid.split(":")[1]
+            self.site.pages.append(dict(t=name, s=slug, k="item", id=rid, sp={"i": slug}))
+        link = ItemLinks(self.site)
+        self.assertEqual(link("Lead a pack animal.", "skill-tailoring.html"), "Lead a pack animal.")
+        self.assertIn('href="lead.html"', link("Use a lead.", "skill-tailoring.html"))
+        self.assertIn('href="fusee.html"', link("explosives, a fuse", "mortar-shell.html"))
+        self.assertIn('href="bank_terminal.html"', link("At the terminal.", "adv-exile_commons-commons-bank.html"))
+        self.assertIn('href="terminal.html"', link("Use a terminal.", "skill-cybernetics.html"))
+        self.assertEqual(link("Crouch and saw a log."), "Crouch and saw a log.")
+        self.assertEqual(link("Set four coils in a diamond.", "guide-crafting.html"), "Set four coils in a diamond.")
+        self.assertEqual(link("Use string and string it high.").count("string.html"), 1)
+        self.assertIn('href="diamond.html"', link("Use a diamond."))
+
+    def test_only_prelinked_advance_previews_skip_the_normal_pass(self):
+        from wiki_stations import StationMentions
+        self.site.w["recipes"] = [{"st": "Smoker"}]
+        stations = StationMentions(self.site)
+        text = ("Use a Smoker and a <a href='water-bucket.html'>Water Bucket</a>. "
+                "Fill another <em>Water</em> Bucket.")
+        preview = f'<template id="about-adv-test">{text}</template>'
+        element = f"<template id='el-0'>{text}</template>"
+        self.assertEqual(self.links(stations(preview, "advancements.html")), preview)
+        panel = self.links(stations(element, "periodic-table.html"))
+        self.assertEqual(panel.count('class="station-link"'), 1)
+        self.assertEqual(panel.count('class="item-ref"'), 2)
+        self.assertEqual(panel.count('src="icons/water-bucket.png"'), 2)
+
+    def test_map_preview_uses_identical_controls_and_escapes_the_description(self):
+        from advancements import Atlas
+        site = fixture()
+        site.w["tags"] = {"c:glass_blocks/colorless": ["test:ice"]}
+        site.w["recipes"] = [{"st": "Smoker"}]
+        atlas = Atlas.__new__(Atlas)
+        atlas.site = site
+        text = 'Shape six clear glass blocks with a Water Bucket. <raw> & "plain"'
+        name = "adv-exile_frontier-tolling_ring-ring_iron_pot"
+        body = atlas.rich_description(name, text)
+        self.assertIn('data-tag="c:glass_blocks/colorless"', body)
+        self.assertIn('data-amount="6 ×"', body)
+        self.assertIn('href="water-bucket.html"', body)
+        self.assertNotIn("<raw>", body)
+        self.assertIn("&lt;raw&gt; &amp;", body)
+        self.assertFalse(atlas.rich_description("plain", "Use a Water Bucket."))
+        self.assertIn('class="station-link"', atlas.rich_description("step", "Use a Smoker."))
+
     def test_knapping_references_loose_variants_and_not_construction_blocks(self):
         site = fixture()
         rid = "exile_tinkers:loose_andesite"
