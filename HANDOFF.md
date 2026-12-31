@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 03:53 MST, by codex-mcp-client: Player measurements a9c2ababc7 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 05:43 MST, by codex-mcp-client: Field Guide 248/248 (#3774). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
 
 **2026-12-31 · [Gauges and Signals](tools/wiki/player/guide-signal-wiring.md#read-the-gauges) · #3838.** Offline only. Next authorized cut checks AE2 steps, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
 
@@ -328,7 +330,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — Compare two characters’ offers with the shop. At narrow GUI scales check food warnings, long recipes, gear comparisons, hidden minerals, local seasons, stolen goods and cart limits. See [Tooltip Pages](docs/progression/DESIGN-CALLS.md#tooltip-pages-3826-3829).
 
-- [#3774](https://github.com/cybersicilian/exilecraft/issues/3774) — Check 116 BC27 procedures without direct coverage and repeat the flagged trials in play.
+- [#3774](https://github.com/cybersicilian/exilecraft/issues/3774) — Recheck D280. G135 stays private.
 
 - [#3789](https://github.com/cybersicilian/exilecraft/issues/3789) — Capture the Nightly workshops and Ritual Cairn in play and check the illustrated instructions.
 
@@ -506,6 +508,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 05:43 MST** · codex-mcp-client · `h-21d56a` — Field Guide 248/248 (#3774). **Next:** Check D280 on the next approved pack.
 - **2026-12-31 03:53 MST** · codex-mcp-client · `h-c29084` — Player measurements a9c2ababc7 (#3838). **Next:** At the next authorized #3838 combined test, compare Jade, goggles, machine panels and recipe units.
 - **2026-12-30 22:05 MST** · codex-mcp-client · `h-293694` — Act 5 Rare Ink cda871c813 (#3838). **Next:** Verify 118 glyphs in survival after hold.
 - **2026-12-30 21:58 MST** · codex-mcp-client · `h-26f881` — Aligned Cinnabar, Signal Wire, Energy Wire, dials, timers and Rune ingredients across recipes, skills, shops, artwork, manuals and the player wiki on local main f8bbe71117 and 11fd1ad166. **Next:** Keep P01 on hold under #3838.
