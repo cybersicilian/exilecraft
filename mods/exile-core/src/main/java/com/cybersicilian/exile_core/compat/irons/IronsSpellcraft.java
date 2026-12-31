@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.compat.irons;
 
 import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile.rules.spellcraft.SpellTags;
+import com.cybersicilian.exile_core.spellcraft.SchoolSkills;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
@@ -78,6 +80,7 @@ public final class IronsSpellcraft {
 
     /** Iron's school for one of ours. */
     static SchoolType type(School s) {
+        if (s == School.ARTIFICE) return null;
         return SchoolRegistry.getSchool(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("irons_spellbooks", s.id()));
     }
 
@@ -92,8 +95,9 @@ public final class IronsSpellcraft {
             }
         }
         Optional<School> s = school(e.getSchoolType());
+        if (e.getEntity() instanceof ServerPlayer player)
+            SchoolSkills.cast(player, new SpellTags.Recipe(java.util.List.of(e.getSpellId()), s.map(Set::of).orElse(Set.of())));
         if (s.isEmpty()) return;
-        Spellcraft.mark(e.getEntity(), Set.of(s.get()));
         e.setManaCost(Math.round(e.getManaCost() * StainReaders.bloodCost(() -> aimedAt(e.getEntity()), s.get())));
         if (e.getCastSource() != CastSource.SPELLBOOK) return;
         Spellcraft.dual(e.getEntity(), Set.of(s.get())).ifPresent(d -> {
