@@ -1,5 +1,28 @@
 # Design calls from the progression ledger
 
+## Portable Item Filters (#3851)
+
+Use the same programmed sample anywhere an item is selected for routing. Create owns
+list, component, attribute and address matching. Ars Allow and Deny Scrolls carry
+their own entries. Its Mimic Scroll reads the destination, so it stays with that
+inventory. Keep the Filter Upgrade as the backpack's input and output control.
+
+For example, put oak and birch logs on a List Filter. Fit it to an extracting
+funnel, copy it into a backpack or golem pickup slot, teach it to a Starbuncle,
+place it in an item frame on a destination or set it on an ME bus. A Deny slot
+reverses the match. A scroll can also carry the list as an entry. Ghost slots
+remember a copy, so replace the sample after editing it.
+
+A depot or weighted ejector with an extracting funnel requests one matching
+stack across the robot network. Leave the source unfiltered. The request stays
+on one variant until the destination empties and outstanding deliveries arrive.
+ME export buses draw existing stock. Use a literal item for autocrafting.
+For a Vendor, put a programmed scroll inside a List Filter to sell matches.
+A scroll in the merchandise slot on its own stays merchandise.
+Precise limits and thresholds apply per matching variant. Recipes, sale prices,
+target cards, spell targets and remembered inventory contents keep their own
+identities. No item IDs, recipes, skill gates or save formats change.
+
 ## Pack Materials and Progression (#3838)
 
 Use the job of each part and trace its first usable source in the pack. A tool that

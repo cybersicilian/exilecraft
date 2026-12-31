@@ -1,4 +1,12 @@
 {
+  "item_text.create.filter.does": "Use this list in item filter slots or teach it to a Starbuncle.",
+  "item_text.create.attribute_filter.does": "Sort by traits in machines, packs and ME networks.",
+  "item_text.create.package_filter.does": "Sort packages by address in any item filter slot.",
+  "item_text.ars_nouveau.allow_scroll.does": "Only listed items pass. Scribe a filter to include every match.",
+  "item_text.ars_nouveau.deny_scroll.does": "Listed items stay out. Scribe a filter to exclude every match.",
+  "item_text.sophisticatedbackpacks.filter_upgrade.does": "Use samples, filters or scrolls. Deny reverses the match.",
+  "item_text.minetorio.logistic_robot.does": "Filter the receiving depot’s funnel to request a stack.",
+  "item_text.ae2.export_bus.does": "Filters draw stock. Use a sample to request crafting.",
   "block.exile_compat.bronze_bogie_steps": "Bronze Steps",
   "block.exile_compat.bronze_grab_rails": "Bronze Grab Bars",
   "block.exile_compat.bronze_pilot": "Bronze Pilot",

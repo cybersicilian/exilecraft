@@ -13,6 +13,19 @@ import net.neoforged.fml.loading.LoadingModList;
  * either side.
  */
 public enum CompatPatch {
+    // #3851. Each adapter loads only alongside the native filter engine and its own host.
+    ARS_ITEM_RULES(Set.of("ArsFrameMixin", "ArsDetectorMixin", "ArsRepositoryMixin", "CreateScrollMixin", "ScrollEntriesMixin", "StarbuncleRulesMixin"),
+            Set.of(), "create", Mods.ARS_NOUVEAU),
+    BACKPACK_ITEM_RULES(Set.of("BackpackRulesMixin", "BackpackSamplesMixin"),
+            Set.of(), "create", "sophisticatedcore"),
+    REFILL_ITEM_RULES(Set.of("RefillRulesMixin", "UpgradeStorageAccessMixin"),
+            Set.of(), "create", "sophisticatedcore", "sophisticatedbackpacks"),
+    GOLEM_ITEM_RULES(Set.of("GolemRulesMixin"),
+            Set.of(), "create", "modulargolems"),
+    NETWORK_ITEM_RULES(Set.of("NetworkPartitionMixin", "ExportRulesMixin"),
+            Set.of(), "create", "ae2"),
+    EXTENDED_ITEM_RULES(Set.of("PreciseStorageMixin", "PreciseExportMixin", "ThresholdExportMixin"),
+            Set.of(), "create", "ae2", "extendedae"),
     /** Size the per-move particle scratch space for sparse ship contacts on the client. */
     SABLE_PARTICLE_CONTACTS("ParticleContactsMixin", null, Mods.SABLE),
     /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
@@ -387,10 +400,10 @@ public enum CompatPatch {
     MINETORIO_CIRCUIT_RELAYS(Set.of("CircuitRelaysMixin", "CircuitWireAnchorMixin"), Set.of(), Mods.MINETORIO, Mods.MANIFOLD),
     /**
      * MineTorio's logistic robots use Create depots and weighted ejectors as their ends, in place of its cut logistic
-     * chests (#2369, #3399): an unfiltered depot provides, a depot with a filtered funnel taking from it requests that
-     * item ({@code minetorio.DepotEnds}, {@code minetorio.DepotEndRoboportMixin}, {@code minetorio.DepotEndRobotMixin}).
+     * chests (#2369, #3399): an unfiltered depot provides, a depot with a filtered funnel taking from it requests a
+     * matching stack ({@code minetorio.DepotEnds}, {@code minetorio.DepotEndRoboportMixin}, {@code minetorio.DepotEndRobotMixin}).
      */
-    MINETORIO_DEPOT_ENDS(Set.of("DepotEndRoboportMixin", "DepotEndRobotMixin"), Set.of(), Mods.MINETORIO, "create"),
+    MINETORIO_DEPOT_ENDS(Set.of("DepotEndRoboportMixin", "DepotEndRobotMixin", "RobotOrdersMixin"), Set.of(), Mods.MINETORIO, "create"),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */

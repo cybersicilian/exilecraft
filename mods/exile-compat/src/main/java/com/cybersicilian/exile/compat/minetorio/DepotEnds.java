@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat.minetorio;
 
+import com.cybersicilian.exile.compat.filters.ItemRules;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.logistics.depot.EjectorBlockEntity;
 import com.simibubi.create.content.logistics.filter.FilterItem;
@@ -46,7 +47,7 @@ public final class DepotEnds {
     /**
      * What the depot here asks for: the filter item of a filtered Create funnel that takes from it (a funnel beside it,
      * facing away from it, extracting), or empty for an unfiltered depot, which provides. {@code null} when the depot
-     * should stay off the network: its funnel holds a list or attribute filter, which names no one item.
+     * should stay off the network: its funnel holds a blank filter. Resolve configured rules after gathering providers.
      */
     @Nullable
     public static ItemStack read(ServerLevel level, BlockPos pos) {
@@ -58,7 +59,7 @@ public final class DepotEnds {
             FilteringBehaviour filtering = BlockEntityBehaviour.get(level, at, FilteringBehaviour.TYPE);
             ItemStack filter = filtering == null ? ItemStack.EMPTY : filtering.getFilter();
             if (filter.isEmpty()) continue;
-            if (filter.getItem() instanceof FilterItem) return null;
+            if (filter.getItem() instanceof FilterItem && !ItemRules.configured(filter)) return null;
             return filter.copyWithCount(1);
         }
         return ItemStack.EMPTY;

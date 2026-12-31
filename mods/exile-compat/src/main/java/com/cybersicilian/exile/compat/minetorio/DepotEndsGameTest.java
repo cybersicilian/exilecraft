@@ -2,7 +2,10 @@ package com.cybersicilian.exile.compat.minetorio;
 
 import com.cybersicilian.exile.compat.ExileCompat;
 import com.projectreddog.minetorio.logistics.LogisticRole;
+import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
+import java.util.List;
+import net.minecraft.world.item.component.ItemContainerContents;
 import com.simibubi.create.content.logistics.funnel.AbstractDirectionalFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelBlock;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -78,6 +81,30 @@ public final class DepotEndsGameTest {
                     h.assertTrue(to.automationItems().insertItem(0, new ItemStack(Items.GOLD_INGOT), false).getCount() == 1,
                             "a depot holding iron takes no gold");
 
+                    to.takeContents();
+                    ItemStack list = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("create:filter")));
+                    list.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(List.of(iron)));
+                    h.assertTrue(filter.setFilter(list), "the funnel accepts a list");
+                    DepotEnd matching = DepotEnds.at(level, requester);
+                    h.assertTrue(matching != null && matching.requestsUsed() == 0, "never order the filter itself");
+                    DepotEnd.resolveOrders(level, List.of(matching, from));
+                    h.assertTrue(matching.request().is(Items.IRON_INGOT), "resolve against provider stock");
+                    matching.expect(iron, 1);
+                    from.takeContents();
+                    DepotEnd.resolveOrders(level, List.of(matching, from));
+                    h.assertTrue(matching.expected(0) == 1 && matching.request().is(Items.IRON_INGOT),
+                            "the last piece is in flight");
+                    matching.expect(iron, -1);
+                    from.menuItems().setStackInSlot(0, new ItemStack(Items.GOLD_INGOT));
+                    DepotEnd.resolveOrders(level, List.of(matching, from));
+                    h.assertTrue(matching.requestsUsed() == 0 && matching.role() == LogisticRole.REQUESTER,
+                            "no match waits without offering stock");
+                    list.set(AllDataComponents.FILTER_ITEMS_BLACKLIST, true);
+                    h.assertTrue(filter.setFilter(list), "change to deny iron");
+                    DepotEnd denied = DepotEnds.at(level, requester);
+                    DepotEnd.resolveOrders(level, List.of(denied, from));
+                    h.assertTrue(matching.isRemoved() && denied.request().is(Items.GOLD_INGOT),
+                            "changing only the mode retires the old order");
                     level.removeBlock(provider, false);
                     h.assertTrue(from.isRemoved() && DepotEnds.at(level, provider) == null, "a broken depot leaves the network");
                 })
