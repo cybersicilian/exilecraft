@@ -110,6 +110,8 @@ final class PanelMeters {
         double scaleX=area.w()/106.,scaleY=area.h()/110.;
         ink.push(area.x(),area.y(),scaleX,scaleY);
         ink.die(DIAL,0,0,106,106);
+        // The number window crosses the bottom of the raised ring. Seat it over the crest.
+        double crest=ink instanceof WorldInk world?world.depth()+world.bezelRise(53):0;
         int glowing=scale.energy()?0xffdb8126:0xff27bcb0;
         if (!(ink instanceof WorldInk world) || world.close) ink.managed(() -> {
             for(int i=0;i<40;i++) {
@@ -146,6 +148,7 @@ final class PanelMeters {
             ink.text(scale.name(),53,74,60,12.2,CREAM);
         }
         hand(ink,travel,amount,amount<scale.cost());
+        if (ink instanceof WorldInk world && world.depth()<crest) world.plane(crest);
         ink.die(SCALE,6.4,92.4,93.2,pocket?18:16);
         ink.text(scale.figure(),53,pocket?101.2:100,78.7,pocket?11:8,CREAM);
         ink.pop();

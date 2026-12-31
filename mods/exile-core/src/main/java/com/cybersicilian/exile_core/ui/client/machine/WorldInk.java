@@ -363,9 +363,13 @@ class WorldInk extends InstrumentCanvas {
         return true;
     }
 
+    double bezelRise(double radius) {
+        return close && radius>=6?clamp(radius*.19*hypot(m.m00,m.m01),2,8)*shell.roundness():0;
+    }
+
     private void bezel(double x,double y,double r,double z) {
-        if (r<6 || shell.roundness()==0) return;
-        double top=z+max(2,min(8,r*.19*hypot(m.m00,m.m01)))*shell.roundness();
+        double top=z+bezelRise(r);
+        if (top==z) return;
         mould.ring(x,y,r,r,z-.2,.978,top-1,stock.face());
         mould.ring(x,y,r*.978,r*.978,top-1,.966,top,stock.accent());
         mould.ring(x,y,r*.9447,r*.9447,top,.963,z+.05,stock.rim());
