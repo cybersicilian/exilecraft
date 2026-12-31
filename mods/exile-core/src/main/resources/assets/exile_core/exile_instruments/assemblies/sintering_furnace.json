@@ -36,7 +36,7 @@
   "period": 3000,
   "speed": 1,
   "firebox": true,
-  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "stop", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "redstone", {"ref": "feed", "shape": "run_hold", "material": "iron"}, "eject", "feed_rate", "take_size", "limits", "valve", "throttle", "mixture", "restore"],
+  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "stop", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "redstone", {"ref": "feed", "shape": "run_hold", "material": "iron"}, "eject", "feed_rate", "take_size", "limits", "valve", "throttle", "mixture", "restore", "panel_request", "panel_band", "panel_source", "panel_delay", "panel_join", "panel_lead", "panel_lanes_2", "panel_lanes_4", "panel_lanes_8"],
   "layers": [
     {"art": "pipe", "box": [1, 40, 54, 26]},
     {"art": "pipe", "box": [105, 40, 54, 26]},

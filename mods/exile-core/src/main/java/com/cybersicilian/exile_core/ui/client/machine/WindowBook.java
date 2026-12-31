@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.ui.client.machine.MachinePage.*;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -56,7 +57,7 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
 
     static WindowBook parse(JsonObject root,Map<String,JsonObject> assemblies,
                             RackSpec<InstrumentRack.Dial> dials,RackSpec<ControlRack.Switch> switches) {
-        var sections=new HashMap<String,MachinePage>();
+        var sections=new LinkedHashMap<String,MachinePage>();
         var meters=ServiceTab.keys(dials,InstrumentRack.Dial::id);
         var controls=ServiceTab.keys(switches,ControlRack.Switch::id);
         if (root.has("windows")) ServiceTab.register(sections,object(root,"windows"),meters,controls);
@@ -64,7 +65,7 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
         var map=new HashMap<String,Plan>();
         assemblies.forEach((id,file)->{
             if (!file.has("windows")) return;
-            var local=new HashMap<>(sections);
+            var local=new LinkedHashMap<>(sections);
             ServiceTab.register(local,object(file,"windows"),meters,controls);
             map.put(id,apply(file,common,dials.forRig(id),switches.forRig(id),local));
         });
@@ -91,11 +92,18 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
                 check(tab!=null,"Unknown tab "+name);
                 check(unique.add(tab),"Repeated tab "+key);
             }
-            check(unique.stream().filter(page->page.service!=null).count()<=8,"At most eight task tabs per assembly");
             tabs=List.copyOf(unique);
         } else if (o.has("sections")) {
-            tabs=base.tabs.stream().map(t->t.service==null?t:sections.get(t.service.id())).toList();
+            tabs=base.tabs.stream().filter(t->t.service==null || !t.service.shared() ||
+                    sections.get(t.service.id()).service.shared())
+                    .map(t->t.service==null?t:sections.get(t.service.id())).toList();
         }
+        // Binding-gated sections follow the machine's own tasks, retaining an explicit
+        // position when specified. Resolve in pack order, even on a custom tab list.
+        var shared=new LinkedHashSet<>(tabs);
+        for (var tab:sections.values()) if (tab.service.shared()) shared.add(tab);
+        check(shared.stream().filter(page->page.service!=null).count()<=8,"At most eight task tabs per assembly");
+        tabs=List.copyOf(shared);
         Predicate<String> supported=name->{
             if (name.matches("gauge\\.[0-2]")) return true;
             if (name.startsWith("control.")) return switches.stream().anyMatch(s->name.equals("control."+s.id()));

@@ -31,9 +31,47 @@ final class ControlRack {
             };
         }
     }
+    /** A short inscription on the physical detent. The full reading always comes from the server. */
+    record Legend(String mark,int tint) {
+        static List<Legend> read(JsonObject o,Shape shape) {
+            if(!o.has("legends"))return List.of();
+            check(shape==Shape.SELECTOR || shape==Shape.MODE_BANK,"Only selectors and banks have legends");
+            var rows=array(o,"legends");
+            check(rows.size()>=2 && rows.size()<=(shape==Shape.SELECTOR?7:6),"Invalid legend count");
+            var result=new ArrayList<Legend>();
+            var seen=new HashSet<String>();
+            for(var item:rows) {
+                String mark;
+                int tint=-1;
+                if(item.isJsonObject()) {
+                    var entry=item.getAsJsonObject();
+                    fields(entry,"mark","tint");
+                    mark=string(entry,"mark");
+                    check(shape==Shape.SELECTOR || !entry.has("tint"),"Only selector stops can be coloured");
+                    tint=ConsoleSkin.colour(entry,"tint",-1);
+                } else {
+                    check(item.isJsonPrimitive() && item.getAsJsonPrimitive().isString(),"Expected a legend");
+                    mark=item.getAsString();
+                }
+                check(mark.matches("[\\p{L}\\p{N}+&%<>/=|.-]{1,3}") &&
+                        seen.add(mark.toUpperCase(Locale.ROOT)),"Invalid or duplicate legend");
+                result.add(new Legend(mark,tint));
+            }
+            return List.copyOf(result);
+        }
+    }
+
     record Switch(String id, Shape shape, List<String> bindings, String title, int span, double scale,
                   int step, int coarse, int target, double resistance, int returnMs, int guardMs,
-                  Travel travel, Event event, Clip sound, boolean silent, RotaryDrive rotary) {
+                  Travel travel, Event event, Clip sound, boolean silent, RotaryDrive rotary,
+                  int onIndex,List<Legend> legends) {
+        // Never apply partial or shifted captions to a different number of server options.
+        Legend legend(int i,int count) {
+            return count==legends.size()?legends.get(i):null;
+        }
+        double togglePosition(double position) {
+            return onIndex==0?position:1-position;
+        }
         Part part(boolean returning) {
             var t=returning?new Travel(returnMs,travel.reach(),travel.initial(),Easing.SPRING,List.of(),travel.material()):travel;
             return new Part(Kind.BUTTON,id,new Area(0,0,1,1),t);
@@ -49,7 +87,12 @@ final class ControlRack {
                                   Map<String,Material> materials, Predicate<String> soundExists) {
         return RackSpec.parse("controls",root,assemblies,o->parse(o,materials,soundExists),Switch::id,
                 (base,edit)->{
-                    if(edit.has("shape") && !string(edit,"shape").equals(string(base,"shape"))) {
+                    boolean changed=edit.has("shape") && !string(edit,"shape").equals(string(base,"shape"));
+                    if(changed || edit.has("bind") && !edit.get("bind").equals(base.get("bind"))) {
+                        base.remove("on_index");
+                        base.remove("legends");
+                    }
+                    if(changed) {
                         base.remove("sweep");
                         base.remove("fine_steps");
                     }
@@ -58,8 +101,9 @@ final class ControlRack {
 
     private static Switch parse(JsonObject o,Map<String,Material> materials,Predicate<String> sounds) {
         fields(o,"id","shape","bind","title","span","scale","step","coarse","target","ms","reach","start",
-                "detents","ease","return_ms","resistance","material","guard_ms","event","sound","silent","sweep","fine_steps");
+                "detents","ease","return_ms","resistance","material","guard_ms","event","sound","silent","sweep","fine_steps","on_index","legends");
         Shape shape=value(Shape.class,string(o,"shape"));
+        check(!o.has("on_index") || shape==Shape.TOGGLE,"Only toggles have an on index");
         String id=text(o,"id",shape.id());
         check(id.matches("[a-z][a-z0-9_.-]{0,63}"),"Invalid fitting ID");
         var bindings=new ArrayList<String>();
@@ -113,6 +157,7 @@ final class ControlRack {
                 number(o,"scale",.55,1,1),step,o.has("coarse")?integer(o,"coarse",step,65537):Math.min(65537,step*10),
                 target,number(o,"resistance",.05,.95,Double.NaN),o.has("return_ms")?integer(o,"return_ms",30,3000):180,
                 o.has("guard_ms")?integer(o,"guard_ms",750,15000):4200,travel,
-                value(Event.class,text(o,"event",shape.binary()?"snap":"click")),RackSpec.clip(o,sounds),flag(o,"silent"),RotaryDrive.parse(o,shape));
+                value(Event.class,text(o,"event",shape.binary()?"snap":"click")),RackSpec.clip(o,sounds),flag(o,"silent"),RotaryDrive.parse(o,shape),
+                o.has("on_index")?integer(o,"on_index",0,1):0,Legend.read(o,shape));
     }
 }

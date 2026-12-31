@@ -18,15 +18,21 @@ import net.minecraft.network.chat.Component;
 /** A pack can name and arrange a task without adding a Java page or a new network action.
  * Headers are translated using the optional key, with the supplied label as fallback. */
 record ServiceTab(String id,String title,String shortTitle,String help,String translation,HudGlyph icon,
-                  List<Source> parts,Set<Source> require,boolean inventory,
+                  List<Source> parts,Set<Source> require,boolean inventory,boolean shared,
                   WindowBook.Grid screen,WindowBook.Grid plate,ServiceLayout layout) {
     enum SourceKind { INPUT, OUTPUT, CONTROL, METER, PORT, GAUGE, CHANNEL }
     record Source(SourceKind kind,String key) {
         boolean matches(int i) { return key.isEmpty() || key.equals(Integer.toString(i)); }
+        // A stable, untranslated gauge label survives optional gauges and reordered ports.
+        boolean gauge(int i,MachinePanel.Gauge gauge) {
+            return matches(i) || gauge.kind().name().equalsIgnoreCase(key)
+                    || key.startsWith("unit.") && gauge.unit().endsWith(key.substring(4))
+                    || key.startsWith("label.") && key.equals("label."+gauge.label());
+        }
     }
 
     private ServiceTab arrangement(JsonObject patch) {
-        return new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,screen,plate,
+        return new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,shared,screen,plate,
                 layout.apply(patch,parts));
     }
 
@@ -47,7 +53,7 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
                 tabs.put(id,new MachinePage(tabs.get(id).service.arrangement(object(spec,"layout"))));
                 continue;
             }
-            fields(spec,"title","short","help","translation","icon","parts","require","inventory","screen","plate","layout");
+            fields(spec,"title","short","help","translation","icon","parts","require","inventory","shared","screen","plate","layout");
             String title=string(spec,"title");
             String shortTitle=text(spec,"short",title);
             String help=text(spec,"help",title);
@@ -75,11 +81,13 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
             var require=spec.has("require")?Set.copyOf(sources(spec,"require",dials,controls)):Set.<Source>of();
             check(parts.containsAll(require),"A visibility condition must refer to a mounted binding "+id);
             boolean inventory=spec.has("inventory") && flag(spec,"inventory");
+            boolean shared=spec.has("shared") && flag(spec,"shared");
+            check(!shared || !require.isEmpty(),"A shared tab needs an availability condition "+id);
             var grid=WindowBook.Grid.AUTO;
             var screen=spec.has("screen")?grid.patch(object(spec,"screen")):null;
             var plate=spec.has("plate")?grid.patch(object(spec,"plate")):null;
             var layout=spec.has("layout")?ServiceLayout.PLAIN.apply(object(spec,"layout"),parts):ServiceLayout.PLAIN;
-            tabs.put(id,new MachinePage(new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,screen,plate,layout)));
+            tabs.put(id,new MachinePage(new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,shared,screen,plate,layout)));
         }
     }
 
@@ -97,7 +105,10 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
                 case CONTROL -> controls.contains(key);
                 case METER -> dials.contains(key);
                 case PORT -> split<0 || value(MachinePanel.Link.class,key)!=null;
-                case GAUGE -> split<0 || key.matches("0|[1-9][0-9]?") || value(Cue.Gauge.class,key)!=null;
+                case GAUGE -> split<0 || key.matches("0|[1-9][0-9]?")
+                        || key.length()<=192 && key.matches("label\\.[a-z][a-z0-9_]*(?:\\.[a-z0-9_]+)+")
+                        || key.matches("unit\\.[a-z][a-z0-9_]{0,47}")
+                        || value(Cue.Gauge.class,key)!=null;
                 case CHANNEL -> PanelResource.validKey(key);
             };
             check(valid,"Unknown tab binding "+token);

@@ -95,7 +95,7 @@ final class ServiceRack {
                     }
                     case GAUGE -> {
                         for (int i=0;i<data.gauges().size();i++)
-                            if (source.matches(i) || data.gauges().get(i).kind().name().equalsIgnoreCase(key))
+                            if (source.gauge(i,data.gauges().get(i)))
                                 matches.putIfAbsent("g."+i,new Item(source,i,1));
                     }
                     case PORT -> {

@@ -48,15 +48,18 @@ final class SwitchArt {
                 ink.mounted(MICA,4,5,92,50,2.5);
                 ink.mounted(PORCELAIN,THROW_X-18,14,36,33,6);
                 ink.elevation(3);
-                ink.text("I",13,12.7,8,8,CREAM);
-                ink.text("O",13,47.3,9,8,CREAM);
-                ink.rule(17.5,12.7,21,12.7,1,0xffedcf93);
-                ink.rule(17.5,47.3,21,47.3,1,0xffedcf93);
-                ink.pivot(THROW_X,30,-28-124*(v+test));
+                // The two incisions occupy the strip between the mica screws.
+                // Their outer edge stays inside x=21 throughout the handle sweep.
+                ink.tile(14.3,14.3,3.4,10.1,0xff170e0a);
+                ink.tile(14.9,14.8,2.2,8.7,0xffffdf9e);
+                ink.tile(11.3,36,9.4,10.1,0xff180f0b);
+                ink.tile(12,36.5,8,8.7,0xffffdf9e);
+                ink.tile(13.8,38.2,4.4,5.2,0xff231812);
+                ink.pivot(THROW_X,30,-28-124*b.spec().togglePosition(v+test));
                 ink.mounted(THROW,THROW_X-THROW_R,30-THROW_LENGTH,THROW_R*2,THROW_LENGTH+2.2,13.4-q,6.7);
                 ink.pop();
                 ink.elevation(3.2);
-                lamp(ink,82,30,7.42,on);
+                lamp(ink,82,30,7.42,b.main().value()==b.spec().onIndex());
             }
             case KNIFE_SWITCH -> MountedSwitches.disconnect(ink,h.tilt(),on);
             case REVERSER -> MountedSwitches.direction(ink,h.tilt(),q,on);
@@ -96,6 +99,14 @@ final class SwitchArt {
             ink.tile(14,7.5,72,.64,0xffe2b275);
         }
         double dx=74./count;
+        // Abbreviate the entire bank together. Mixing an index with a literal value
+        // can give two different buttons the same caption, e.g. Automatic and 1.
+        boolean ordinal=false;
+        if(!jog && b.spec().legend(0,count)==null) {
+            ordinal=!b.spec().legends().isEmpty();
+            for(int i=0;!ordinal && i<count;i++)
+                ordinal=ink.font.width(b.main().format().apply(i))>(dx-5)*1.6;
+        }
         for (int i=0;i<count;i++) {
             double x=13+dx*(i+.5);
             boolean chose=!jog && b.main().value()==i;
@@ -108,8 +119,9 @@ final class SwitchArt {
                 ink.tile(x-5,y+14,10,2.2,0xff301509);
                 if (i==1) ink.tile(x-1.11,y+10,2.22,10,0xff301509);
             } else {
-                Component text=b.main().format().apply(i);
-                if (ink.font.width(text)>(dx-5)*1.6) text=Component.literal(Integer.toString(i+1));
+                var mark=b.spec().legend(i,count);
+                Component text=mark!=null?Component.literal(mark.mark()):
+                        ordinal?Component.literal(Integer.toString(i+1)):b.main().format().apply(i);
                 ink.lettering(text,x,y+14,dx-5,9.4,color,false);
             }
         }

@@ -15,6 +15,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 /** Prepare lettering and the 20 ink samples once per snapshot. Exact amounts are never read back off a needle. */
 final class PanelMeters {
     record Faceplate(Component name, Component unit, String figure, String[] legends, boolean energy, double cost) {
+        boolean available() { return !figure.equals("—"); }
         // Keep full wording and the calibrated maximum available to focus, but
         // omit the denominator on a single narrow engraved strip.
         String engraving(boolean narrow) {
@@ -108,8 +109,14 @@ final class PanelMeters {
     static void mounted(InstrumentCanvas ink,Area box,Faceplate scale,Travel travel,double amount) {
         ServiceCasting.seat(ink,box);
         int w=ink.shared?diameter(box):min(box.w()-14,box.h()-14);
-        var face=new Area(box.x()+(box.w()-w)/2,box.y()+(box.h()-w)/2,w,w);
-        draw(ink,scale,travel,amount,face,true);
+        // Give the name its own engraved rail when the socket has the headroom.
+        // Keep the gauge centre fixed on the incoming pipe wherever possible.
+        int rail=(int)ceil(CabinetType.rail(box));
+        boolean titled=ink.shared && box.h()-w>=rail+6;
+        int top=max(titled?rail+1:0,(box.h()-w)/2);
+        if(titled) CabinetType.badge(ink,box,true,scale.name(),CREAM);
+        var face=new Area(box.x()+(box.w()-w)/2,box.y()+top,w,w);
+        draw(ink,scale,travel,amount,face,true,titled);
     }
 
     static void console(WorldInk ink,Area face,Faceplate scale,Travel travel,double amount) {
@@ -127,12 +134,16 @@ final class PanelMeters {
     }
 
     private static void draw(InstrumentCanvas ink,Faceplate scale,Travel travel,double amount,Area area,boolean pocket) {
+        draw(ink,scale,travel,amount,area,pocket,false);
+    }
+
+    private static void draw(InstrumentCanvas ink,Faceplate scale,Travel travel,double amount,Area area,boolean pocket,boolean titled) {
         double scaleX=area.w()/106.,scaleY=area.h()/110.;
         ink.push(area.x(),area.y(),scaleX,scaleY);
         ink.die(DIAL,0,0,106,106);
         double dial=ink instanceof WorldInk world?world.depth():0;
         int glowing=scale.energy()?0xffdb8126:0xff27bcb0;
-        if (!(ink instanceof WorldInk world) || world.close) ink.managed(() -> {
+        if (scale.available() && (!(ink instanceof WorldInk world) || world.close)) ink.managed(() -> {
             for(int i=0;i<40;i++) {
                 double d=(i+.5)/40;
                 int c=d<scale.cost() ? 0xffc53617 : d<=amount ? glowing : 0;
@@ -144,7 +155,7 @@ final class PanelMeters {
                 ink.pop();
             }
         });
-        if (scale.cost()>=.03) {
+        if (scale.available() && scale.cost()>=.03) {
             ink.pivot(53,52.3,travel.initial()+travel.reach()*scale.cost()+90);
             ink.die(SCALE_TICK,50,12.8);
             ink.pop();
@@ -164,9 +175,18 @@ final class PanelMeters {
             ink.pivot(53,52.3,travel.initial()+travel.reach()*.5);
             ink.tile(89.5,51.4,6.5,1.8,0xffffebbe);
             ink.pop();
-            ink.text(scale.name(),53,74,60,12.2,CREAM);
+            if(!titled) ink.text(scale.name(),53,74,60,12.2,CREAM);
         }
-        hand(ink,travel,amount,amount<scale.cost());
+        if(scale.available())hand(ink,travel,amount,amount<scale.cost());
+        else {
+            // Broken contact is distinct from an empty store. Do not sweep through
+            // plausible readings or light any divisions while telemetry is absent.
+            ink.rule(34,52.3,45,52.3,2.4,0xffdaac6f);
+            ink.rule(61,52.3,72,52.3,2.4,0xffdaac6f);
+            ink.rule(45,52.3,60,41,2.8,0xffffd697);
+            ink.tile(43,50.3,4,4,0xffdaac6f);
+            ink.tile(59,50.3,4,4,0xffdaac6f);
+        }
         if (ink instanceof WorldInk world) {
             // The counter crosses the bezel at the foot of the dial. Keep the
             // glass inside the rim and the number window above its crest.

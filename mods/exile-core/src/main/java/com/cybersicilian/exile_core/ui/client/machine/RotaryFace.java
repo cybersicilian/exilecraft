@@ -34,8 +34,10 @@ final class RotaryFace {
                 double lx=hub.labelX(a),ly=hub.labelY(a);
                 // Do not overprint legends on a tightly spaced custom cam.
                 if(!RotaryDrive.legible(lx,previous))continue;
-                String label=switch(j) { case 0 -> "I";case 1 -> "II";case 2 -> "III";default -> Integer.toString(j+1); };
-                ink.text(label,lx,ly,15.2,8.2,CREAM);
+                var mark=binding.spec().legend(j,n+1);
+                String label=mark!=null?mark.mark():n<=2?"I".repeat(j+1):Integer.toString(j+1);
+                int tint=mark!=null && mark.tint()>=0?0xff000000|mark.tint():CREAM;
+                ink.text(label,lx,ly,15.2,8.2,tint);
                 previous=lx;
             }
         } else {

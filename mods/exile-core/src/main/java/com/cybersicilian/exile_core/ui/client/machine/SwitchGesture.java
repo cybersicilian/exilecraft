@@ -74,6 +74,7 @@ record SwitchGesture(SwitchMotion handle, Plane plane, int axis,int sub,Area box
         if (!moved || channel().moment() || binding.spec().target()>=0) return activate(false,coarse);
         if(rotary!=null)return rotary.adjust(this,startX,startY,dx,dy,sweep,coarse);
         double distance=switch(shape()) {
+            case TOGGLE -> binding.spec().onIndex()==1?-dy:dy;
             case SLIDE_GATE -> -dx;
             case KEY_SWITCH -> dx;
             default -> dy;
