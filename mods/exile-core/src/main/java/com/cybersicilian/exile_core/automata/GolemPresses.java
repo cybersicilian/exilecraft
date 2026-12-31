@@ -34,7 +34,7 @@ public final class GolemPresses {
         if (level.isClientSide || Automata.duty(golem).orElse(null) != Duty.PRESS) return;
         BlockPos pos = BlockPos.containing(e.getEventPosition());
         BlockState s = level.getBlockState(pos);
-        if (!s.is(PowerCells.NEEDS_POWER) || !Automata.spend(golem, Automaton.PRESS_COST)) return;
+        if (!s.is(PowerCells.NEEDS_POWER) || !Automata.powered(golem) || !Automata.spend(golem, Automaton.PRESS_COST)) return;
         press(level, pos);
     }
 

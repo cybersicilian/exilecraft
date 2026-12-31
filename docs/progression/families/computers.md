@@ -8,6 +8,8 @@ Matrix: `docs/progression/matrix/computers.json`.
 
 ## What it is for here
 
+[Programming Autonomous Units](../../programmable-units.md) covers the shared Lua interface and the `orders` shell command.
+
 The programmable control layer. Create already moves, processes and stores. A computer reads and drives those
 blocks and shows their state on monitors: a wall of monitors is the in-world screen (#38), and the terminal is an
 allowed menu, like the AE2 terminals, because programming needs a keyboard. No other mod in the pack does this.

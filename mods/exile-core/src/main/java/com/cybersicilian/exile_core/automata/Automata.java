@@ -91,9 +91,10 @@ public final class Automata {
         if (isCell(cell)) cell.set(CHARGE.get(), Automaton.clamp(r));
     }
 
-    /** Whether this entity is a golem with a charged cell on its back. */
+    /** Whether this entity is a golem with a charged cell on its back and its duty enabled. */
     public static boolean powered(Entity e) {
-        return e instanceof LivingEntity l && duty(e).isPresent() && charge(cell(l)) > 0;
+        return e instanceof LivingEntity l && duty(e).isPresent() && charge(cell(l)) > 0
+                && (!(e instanceof Mob mob) || !WorkOrders.held(mob, WorkOrders.Channel.DUTY));
     }
 
     /** Spends {@code r} from a golem's cell; returns whether it had any charge before. */

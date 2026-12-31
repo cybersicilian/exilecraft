@@ -113,6 +113,8 @@
     "minetorio.CircuitRelaysMixin",
     "minetorio.DepotEndRoboportMixin",
     "minetorio.DepotEndRobotMixin",
+    "minetorio.FleetOrdersMixin",
+    "minetorio.SpidertronOrdersMixin",
     "minetorio.NoBodyMixin",
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",

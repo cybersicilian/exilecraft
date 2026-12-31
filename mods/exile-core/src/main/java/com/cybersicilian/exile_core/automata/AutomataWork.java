@@ -33,6 +33,7 @@ public final class AutomataWork {
 
     /** One work step for a powered golem. Public for GameTests. */
     public static void step(Mob golem, Duty duty, ServerLevel level) {
+        if (WorkOrders.held(golem, WorkOrders.Channel.DUTY)) return;
         GolemBody body = GolemBody.of(golem);
         body.powered(golem);
         if (!body.awake(golem)) return;

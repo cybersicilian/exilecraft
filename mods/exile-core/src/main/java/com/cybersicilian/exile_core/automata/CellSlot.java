@@ -27,6 +27,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * trained by building machines); slotting more trains nothing, so swapping cells can't be farmed.
  */
 public final class CellSlot {
+    private static final String OPERATOR = "exile_core:cell_operator";
+
+    public static boolean operates(Mob golem, ServerPlayer player) {
+        var data = golem.getPersistentData();
+        return data.hasUUID(OPERATOR) && data.getUUID(OPERATOR).equals(player.getUUID());
+    }
+
     /** Persistent data key: the golem's post, as a packed block position. */
     public static final String POST = "exile_core:automaton_post";
     /** Base Engineering XP for a player's first automaton of a kind (the firsts multiplier applies). */
@@ -53,6 +60,9 @@ public final class CellSlot {
         ItemStack in = p.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1);
         golem.setItemSlot(Automata.CELL_SLOT, in);
         golem.setGuaranteedDrop(Automata.CELL_SLOT);
+        WorkOrders.clear(golem);
+        if (p instanceof FakePlayer) golem.getPersistentData().remove(OPERATOR);
+        else golem.getPersistentData().putUUID(OPERATOR, p.getUUID());
         BlockPos post = golem.blockPosition();
         golem.getPersistentData().putLong(POST, post.asLong());
         GolemBody.of(golem).slotted(golem, post);
@@ -69,6 +79,8 @@ public final class CellSlot {
     /** Hands the golem's cell to the player. */
     public static void unslot(Mob golem, ServerPlayer p) {
         ItemStack cell = golem.getItemBySlot(Automata.CELL_SLOT).copy();
+        WorkOrders.clear(golem);
+        golem.getPersistentData().remove(OPERATOR);
         golem.setItemSlot(Automata.CELL_SLOT, ItemStack.EMPTY);
         if (!p.addItem(cell)) p.drop(cell, false);
         golem.level().playSound(null, golem.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.NEUTRAL, 0.8f, 1f);

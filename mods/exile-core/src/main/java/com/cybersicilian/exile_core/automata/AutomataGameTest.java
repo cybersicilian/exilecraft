@@ -48,6 +48,32 @@ public final class AutomataGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void jobHoldsExpireAndKeepTheirChannelsSeparate(GameTestHelper h) {
+        var g = golem(h, new BlockPos(0, 2, 0), 5);
+        var owner = java.util.UUID.randomUUID();
+        long now = h.getLevel().getGameTime();
+        var duty = WorkOrders.Channel.DUTY;
+        h.assertTrue(WorkOrders.set(g, duty, owner, now, 2) && !Automata.powered(g), "held duty");
+        for (int i = 0; i < Automaton.TICKS_PER_R / AutomataWork.STEP; i++)
+            AutomataWork.step(g, Duty.GUARD, h.getLevel());
+        h.assertTrue(Automata.charge(Automata.cell(g)) == 5, "a hold consumed charge");
+        h.assertTrue(!WorkOrders.set(g, duty, java.util.UUID.randomUUID(), now, 0), "another operator released it");
+        h.assertTrue(WorkOrders.remaining(g, duty, now + 39) == 1, "ended too soon");
+        h.assertTrue(WorkOrders.remaining(g, duty, now + 40) == 0 && Automata.powered(g), "did not expire");
+        Object port = new Object();
+        var build = WorkOrders.Channel.CONSTRUCTION;
+        var haul = WorkOrders.Channel.LOGISTICS;
+        h.assertTrue(!WorkOrders.set(port, build, owner, now, 61), "accepted an unbounded hold");
+        WorkOrders.set(port, build, owner, now, 5);
+        h.assertTrue(WorkOrders.remaining(port, haul, now) == 0, "blocked both fleets");
+        WorkOrders.set(port, haul, owner, now, 6);
+        WorkOrders.set(port, build, owner, now, 0);
+        h.assertTrue(WorkOrders.remaining(port, haul, now) == 120, "released both fleets");
+        WorkOrders.clear(port);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void aCellPowersAGolemAndDrainsAsItWorks(GameTestHelper h) {
         floor(h, 3);
         IronGolem g = golem(h, new BlockPos(0, 2, 0), 5);

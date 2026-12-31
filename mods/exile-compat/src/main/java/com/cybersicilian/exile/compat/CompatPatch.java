@@ -413,6 +413,8 @@ public enum CompatPatch {
      * matching stack ({@code minetorio.DepotEnds}, {@code minetorio.DepotEndRoboportMixin}, {@code minetorio.DepotEndRobotMixin}).
      */
     MINETORIO_DEPOT_ENDS(Set.of("DepotEndRoboportMixin", "DepotEndRobotMixin", "RobotOrdersMixin"), Set.of(), Mods.MINETORIO, "create"),
+    MINETORIO_FLEET_ORDERS(Set.of("FleetOrdersMixin", "SpidertronOrdersMixin"), Set.of(),
+            Mods.MINETORIO, Mods.CC_TWEAKED, Mods.EXILE_CORE),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */

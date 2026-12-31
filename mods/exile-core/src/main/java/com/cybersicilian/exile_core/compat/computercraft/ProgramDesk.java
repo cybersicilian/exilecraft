@@ -19,6 +19,7 @@ public final class ProgramDesk implements ILuaAPI {
 
     public static void init(IEventBus modBus, IEventBus game) {
         ComputerCraftAPI.registerAPIFactory(ProgramDesk::new);
+        ComputerCraftAPI.registerAPIFactory(UnitDesk::new);
         ProgramStage.init(game);
         TurtleDrive.init(modBus, game);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ProgrammingGameTest.class));

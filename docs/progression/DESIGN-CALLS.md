@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Shared Lua Orders (#3858)
+
+Use one player language for programmable vehicles and entities, CC: Tweaked's Lua.
+[Shared Lua Orders](../programmable-units.md) defines discovery, commands, status and errors.
+Turtles retain their tools, stations own train schedules, roboports assign flights, golems keep
+their material duties, Clay Soldiers keep their owner, and vehicles need their linked remote.
+Extend the same interface for new targets. Keep existing native controls and saved programs.
+
 ## Machine Panel Grades (#3846)
 
 [Machine panels](../multiblocks/machine-interfaces.md#panel-assembly-and-transfer-limits) follow the
