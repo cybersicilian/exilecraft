@@ -12,6 +12,8 @@ import net.minecraft.network.chat.Component;
 /** The terrain and the flat district map share one placement and one legend. */
 final class ZoneNames {
     record Tag(MapCaptions.Bounds box, int district) {}
+    private static final int BADGE_WIDTH = 21, BADGE_HEIGHT = 14;
+    private static final int[][] AROUND = {{0,-1},{0,1},{-1,0},{1,0},{-1,-1},{1,-1},{-1,1},{1,1}};
 
     static List<Tag> draw(GuiGraphics g, Font font, ZoneMesh mesh, MapCaptions captions, List<Shown> book,
                           Predicate<Shown> active, boolean zoning, int w, DistrictMap map) {
@@ -22,11 +24,11 @@ final class ZoneNames {
         }
         anchors.sort(java.util.Comparator.comparingInt(Anchor::order).thenComparingInt(a -> a.d.view().id()));
         var placed = new ArrayList<Caption>();
+        var crowded = new ArrayList<Anchor>();
         boolean wings = map != null && map.box().folded() && margins(anchors, placed, map, book);
         if (!wings) for (var a : anchors) {
-            int rank = a.d.view().priority();
             // Hover changes ink only. Neither the size nor the placement order may depend on focus.
-            boolean priority = rank == 0 || rank > 0 && zoning && rank != WorkPriority.NORMAL.number;
+            boolean priority = a.priority(zoning);
             Predicate<MapCaptions.Bounds> fits = box -> mesh.clearFor(a.d.plot(), box);
             int extra = priority ? 14 : 0;
             String text = a.d.view().name();
@@ -64,13 +66,19 @@ final class ZoneNames {
                     }
                 }
             }
-            captions.at(a.x, a.y, 30 + extra, 16, fits).ifPresent(b -> placed.add(new Caption(a, b, "", priority)));
+            var icon = captions.at(a.x, a.y, 30 + extra, 16, fits);
+            if (icon.isPresent()) placed.add(new Caption(a, icon.get(), "", priority));
+            else if (map == null) crowded.add(a);
         }
+        // A crowded plot must never displace a name already on the map.
+        for (var a : crowded) addBadge(a, a.priority(zoning), captions, mesh, placed);
         // Draw connectors first, so they can never strike through another name.
         for (var c : placed) {
             if (wings) {
                 int tx = c.b.x() > c.a.x ? c.b.x() : c.b.x() + c.b.w();
                 leader(g, c.a.x, c.a.y, tx, c.b.mid(), c.a.color, c.a.focus);
+            } else if (c.compact()) {
+                if (c.link != null) leader(g, c.a.x, c.a.y, c.link.x, c.link.y, c.a.color, c.a.focus);
             } else if (c.b.mid() != c.a.y) {
                 int x = c.a.x, y = c.a.y;
                 g.fill(x - 1, Math.min(y, c.b.mid()), x + 2, Math.max(y, c.b.mid()) + 1, ZoneMark.INK);
@@ -82,12 +90,13 @@ final class ZoneNames {
             var b = c.b;
             int x = b.x(), y = b.y();
             g.fill(x, y, x + b.w(), y + b.h(), c.a.focus ? TownInk.SELECT : 0xED120D0A);
-            g.fill(x, y + 1, x + 2, y + b.h() - 1, c.a.color);
-            ZoneLayer.seal(g, c.a.d.mark(), x + 22, b.mid());
+            boolean small = c.compact();
+            if (!small) g.fill(x, y + 1, x + 2, y + b.h() - 1, c.a.color);
+            ZoneLayer.seal(g, c.a.d.mark(), x + (small ? 16 : 22), b.mid());
             if (c.priority) TownInk.priority(g, font, x + b.w() - 15, y, 14, b.h(),
                     WorkPriority.fromNumber(c.a.d.view().priority()), true, false);
             if (c.a.focus) g.renderOutline(x, y, b.w(), b.h(), TownInk.GOLD);
-            FieldGlyph.of(c.a.d.kind()).center(g, x + 9, b.mid());
+            FieldGlyph.of(c.a.d.kind()).center(g, x + (small ? 6 : 9), b.mid());
             if (!c.text.isEmpty()) {
                 int space = b.w() - 31 - (c.priority ? 14 : 0);
                 String name = c.text;
@@ -99,6 +108,36 @@ final class ZoneNames {
             }
         }
         return placed.stream().map(c -> new Tag(c.b, c.a.d.view().id())).toList();
+    }
+
+    /** Keep the 11-pixel activity and the 9-pixel district seal at native size.
+     * Try the land first, then nearby gaps, using the same control and plot exclusions. */
+    private static void addBadge(Anchor a, boolean priority, MapCaptions space, ZoneMesh mesh, List<Caption> placed) {
+        int width = BADGE_WIDTH + (priority ? 14 : 0);
+        Predicate<MapCaptions.Bounds> clear = b -> {
+            if (!mesh.clearFor(a.d.plot(), b)) return false;
+            var link = Link.to(a, b);
+            if (link != null && !link.exposed(space)) return false;
+            for (var old : placed) {
+                if (old.link != null && old.link.span.hits(b)) return false;
+                if (link != null && (link.span.hits(old.b)
+                        || old.link != null && old.link.span.hits(link.span))) return false;
+            }
+            return true;
+        };
+        // One centre, then four rings. At most 33 candidates even on a completely full screen.
+        for (int r = 0; r <= 24; r += 6) {
+            int dx = r == 0 ? 0 : Math.max(r, (BADGE_WIDTH + 1) / 2);
+            for (int[] direction : AROUND) {
+                int cx = a.x + dx * direction[0], cy = a.y + r * direction[1];
+                var box = space.centred(cx, cy, width, BADGE_HEIGHT, clear);
+                if (box.isPresent()) {
+                    placed.add(new Caption(a, box.get(), "", priority));
+                    return;
+                }
+                if (r == 0) break;
+            }
+        }
     }
 
     /** At minimum GUI size the world itself can be narrower than one name. Use the two
@@ -167,6 +206,31 @@ final class ZoneNames {
 
     private record Anchor(Shown d, int x, int y, ZoneFootprint.Pin pin, boolean focus, int color) {
         int order() { return d.view().priority() == 0 ? 0 : 1; }
+        boolean priority(boolean zoning) {
+            int rank = d.view().priority();
+            return rank == 0 || rank > 0 && zoning && rank != WorkPriority.NORMAL.number;
+        }
     }
-    private record Caption(Anchor a, MapCaptions.Bounds b, String text, boolean priority) {}
+    private record Caption(Anchor a, MapCaptions.Bounds b, String text, boolean priority, Link link) {
+        Caption(Anchor a, MapCaptions.Bounds b, String text, boolean priority) {
+            this(a, b, text, priority, Link.to(a, b));
+        }
+        boolean compact() { return b.h() == BADGE_HEIGHT; }
+    }
+
+    /** Keep each pointer clear of other names, leaders and the edge of a panel. */
+    private record Link(int x, int y, MapCaptions.Bounds span) {
+        static Link to(Anchor a, MapCaptions.Bounds b) {
+            int x = Math.clamp(a.x, b.x(), b.x() + b.w() - 1);
+            int y = Math.clamp(a.y, b.y(), b.y() + b.h() - 1);
+            int dx = Math.abs(x - a.x), dy = Math.abs(y - a.y);
+            if (Math.max(dx, dy) <= 2) return null;
+            return new Link(x, y, new MapCaptions.Bounds(Math.min(a.x, x), Math.min(a.y, y), dx + 1, dy + 1));
+        }
+        boolean exposed(MapCaptions space) {
+            int x0 = span.x(), y0 = span.y(), x1 = x0 + span.w() - 1, y1 = y0 + span.h() - 1;
+            return space.exposed(x0, y0, 1) && space.exposed(x1, y0, 1)
+                    && space.exposed(x0, y1, 1) && space.exposed(x1, y1, 1);
+        }
+    }
 }
