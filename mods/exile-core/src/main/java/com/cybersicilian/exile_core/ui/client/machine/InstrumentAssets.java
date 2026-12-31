@@ -78,13 +78,18 @@ public final class InstrumentAssets extends SimpleJsonResourceReloadListener {
                     throw new IllegalArgumentException("Missing " + layer.art() + " for " + rig.id());
             }
             var sheets=new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
-            for(var rig:rigs) for(var era:MachinePanel.Era.values())
+            for(var rig:rigs) for(var era:MachinePanel.Era.values()) {
                 sheets.add(candidate.craft().select(era,rig.id()).sheet());
+                var finish=candidate.housing().select(era,rig.id()).skin();
+                sheets.add(finish.backing());
+                if (!finish.grain().equals(SurfaceMesh.WHITE)) sheets.add(finish.grain());
+            }
+            for (var site : candidate.working().sites().values()) sheets.addAll(site.metals().sheets());
             for(var sheet:sheets) if (resources.getResource(sheet).isEmpty())
                 throw new IllegalArgumentException("Missing instrument sheet "+sheet);
             for (var image:candidate.media().textures()) if (resources.getResource(image).isEmpty())
                 throw new IllegalArgumentException("Missing medium texture "+image);
-            ReliefProfile.reload(resources);
+            ReliefProfile.reload(resources,rigs);
             book = candidate;
         } catch (RuntimeException ex) {
             ExileCore.LOGGER.error("Keeping previous machine instruments after invalid resource reload", ex);

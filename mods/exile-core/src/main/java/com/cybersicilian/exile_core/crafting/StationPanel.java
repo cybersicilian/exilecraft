@@ -145,7 +145,14 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
 
     @Override
     public MultiblockDefinition.UpgradeSpec upgradeSpec() {
-        return new MultiblockDefinition.UpgradeSpec(MachineUpgrades.DEFAULT_SLOTS, standing.tier().act());
+        return be.kind().tray()
+                ? new MultiblockDefinition.UpgradeSpec(MachineUpgrades.DEFAULT_SLOTS, standing.tier().act())
+                : NO_UPGRADES;
+    }
+
+    @Override
+    public java.util.Set<String> upgradeKinds() {
+        return StationTiers.TRAY_UPGRADE_KINDS;
     }
 
     @Override

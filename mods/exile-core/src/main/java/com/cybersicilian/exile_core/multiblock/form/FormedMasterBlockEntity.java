@@ -83,8 +83,8 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         invalidate();
         body.formed(this, level == null ? 0 : level.getGameTime());   // the client plays the forming from here (#2547)
         if (level != null && !level.isClientSide()) {
-            MachinePlates.refresh(this);   // the control part's plate (#2552)
             body.read(this, true);
+            MachinePlates.refresh(this);   // the control part's plate (#2552)
         }
     }
 
@@ -191,8 +191,10 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         if (level == null) return;
         long beat = level.getGameTime() + worldPosition.asLong();
         if (Math.floorMod(beat, MachinePlates.REFRESH_TICKS) == 0) {
+            // Resolve the drive before sampling the public stroke, including a stop or a restart.
+            boolean poseChanged = body.read(this, Math.floorMod(beat, FormedBody.UPGRADE_TICKS) == 0);
             MachinePlates.refresh(this);
-            if (body.read(this, Math.floorMod(beat, FormedBody.UPGRADE_TICKS) == 0)) changed();   // state on the body (#2547)
+            if (poseChanged) changed();
             Dispatch.tick(this);
             Fittings.refresh(this);
         }
@@ -215,10 +217,11 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
                     && server.hasChunkAt(worldPosition) && server.getBlockEntity(worldPosition)==this)
                 server.setBlock(worldPosition,getBlockState().setValue(FormedMasterBlock.TICKING,true),
                         Block.UPDATE_CLIENTS);
-            MachinePlates.refresh(this);
             reconnect(FormBehaviours.of(definition).orElse(null));
             boolean relooked = body.relook(this);
-            if (body.read(this, true) || relooked) changed();
+            boolean poseChanged = body.read(this, true);
+            MachinePlates.refresh(this);
+            if (poseChanged || relooked) changed();
         }));
     }
 

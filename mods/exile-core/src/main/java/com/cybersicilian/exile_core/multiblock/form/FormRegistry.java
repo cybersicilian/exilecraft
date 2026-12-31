@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.InfoPanelBlock;
+import com.cybersicilian.exile_core.multiblock.panel.InfoPanelEntity;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -36,6 +38,24 @@ public final class FormRegistry {
     public static final DeferredBlock<FormedMasterBlock> MASTER = BLOCKS.registerBlock("formed_master", FormedMasterBlock::new, props());
 
     public static final DeferredBlock<FrameSocket> SOCKET = BLOCKS.registerBlock("fitted_machine_frame", FrameSocket::new, props());
+
+    // Grade is the actual placed item and block. Breaking or picking a remote
+    // display must return exactly its paid tier, even after unloading the chunk.
+    private static final java.util.Map<PanelGrade,DeferredBlock<InfoPanelBlock>> PANELS =
+            new java.util.EnumMap<>(PanelGrade.class);
+    static {
+        for (var grade : PanelGrade.values()) {
+            PANELS.put(grade, BLOCKS.registerBlock(grade.item(FrameSocket.Role.PANEL), InfoPanelBlock::new,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f,4.0f)
+                            .sound(grade==PanelGrade.PRIMITIVE ? SoundType.WOOD : SoundType.COPPER)
+                            .noOcclusion().pushReaction(PushReaction.BLOCK)));
+        }
+    }
+    static DeferredBlock<InfoPanelBlock> info(PanelGrade grade) { return PANELS.get(grade); }
+    public static final DeferredBlock<InfoPanelBlock> INFO = info(PanelGrade.BRASS);
+    public static final Supplier<BlockEntityType<InfoPanelEntity>> INFO_BE = BLOCK_ENTITIES.register("operator_panel",
+            () -> BlockEntityType.Builder.of(InfoPanelEntity::new,
+                    PANELS.values().stream().map(DeferredBlock::get).toArray(InfoPanelBlock[]::new)).build(null));
 
     public static final Supplier<BlockEntityType<FormedPartBlockEntity>> PART_BE = BLOCK_ENTITIES.register("formed_part",
             () -> BlockEntityType.Builder.of(FormedPartBlockEntity::new, MachineFrame.hosts()).build(null));

@@ -30,11 +30,19 @@ final class SwitchBoard {
     private final Map<Hit,SwitchGesture> regions=new IdentityHashMap<>();
     private final Map<String,Request> pending=new HashMap<>();
     private record Request(int target,long until) {}
-    private record Grip(SwitchGesture gesture,int button,int from,double x,double y,long at) {}
+    private record Grip(SwitchGesture gesture,int button,int from,int limit,double x,double y,long at) {
+        boolean valid() {
+            var a=gesture.channel();
+            return a.value()==from && a.max()==limit && gesture.handle().binding.enabled();
+        }
+    }
     private Grip grip;
     private double angle,sweep;
     private int ghost=-1;
     private RackLayout.Panel<SwitchMotion> panel;
+    private ServiceLayout.Drawing casting;
+    ServiceLayout.Drawing casting() { return casting; }
+    private List<SwitchMotion> drawer=List.of();
 
     SwitchBoard(InstrumentMotion motion,LongSupplier clock,Consumer<MachinePanels.Act> send,RackLayout.Bay bay) {
         this.bay=bay;
@@ -66,26 +74,38 @@ final class SwitchBoard {
         }
         handles.clear();
         handles.putAll(order);
+    }
+
+    /** Resolve duties before arranging a page. Building a temporary all-device page
+     * here would invalidate a live grip when the same handle was on a later page. */
+    void assigned(ServiceRack tasks) {
+        drawer=handles.values().stream()
+                .filter(h->!tasks.placed(ServiceTab.SourceKind.CONTROL,h.binding.spec().id())).toList();
         arrange(panel==null?0:panel.page());
         if (grip!=null) {
             var g=grip.gesture();
-            if (!visible(g.handle()) || !g.handle().binding.enabled() || g.channel().value()!=grip.from()) cancel();
+            if (!visible(g.handle()) || !grip.valid())cancel();
         }
     }
 
     int pages() { return panel.pages(); }
     int page() { return panel.page(); }
-    boolean exists() { return !handles.isEmpty(); }
+    boolean exists() { return !drawer.isEmpty(); }
+
     boolean gripped() { return grip!=null; }
     private final List<SwitchMotion> front = new ArrayList<>();
 
     private boolean visible(SwitchMotion h) {
+        if(handles.get(h.binding.spec().id())!=h) return false;
         if (!front.isEmpty()) return front.contains(h);
         if (panel!=null) for (var mount:panel.entries()) if (mount.value()==h) return true;
         return false;
     }
     void arrange(int requested) {
-        panel=RackLayout.arrange(List.copyOf(handles.values()),h->h.binding.spec().span(),requested,bay,motion.windows.grid(bay));
+        var bank=DrawerBank.fit(drawer,h->h.binding.spec().span(),h->h.binding.spec().id(),
+                ServiceTab.SourceKind.CONTROL,requested,bay,motion.windows);
+        panel=bank.panel();
+        casting=bank.drawing();
         regions.clear();
     }
     void cancel() {
@@ -110,7 +130,7 @@ final class SwitchBoard {
         front.clear();
         regions.clear();
         for (var entry:panel.entries()) {
-            fit(ink,hits,now,entry.value(),entry.tile());
+            fit(ink,hits,now,entry.value(),entry.tile(),witness(entry.value()));
         }
     }
 
@@ -123,27 +143,57 @@ final class SwitchBoard {
     SwitchMotion control(String key) { return handles.get(key); }
 
     void show(InstrumentCanvas ink,List<Hit> hits,long now,SwitchMotion h,InstrumentBook.Area tile) {
-        front.add(h);
-        fit(ink,hits,now,h,tile);
+        show(ink,hits,now,h,tile,witness(h));
     }
 
-    private void fit(InstrumentCanvas ink,List<Hit> hits,long now,SwitchMotion h,InstrumentBook.Area tile) {
+    MediumSurface witness(SwitchMotion h) { return windows.get(h.binding.spec().id()); }
+
+    void show(InstrumentCanvas ink,List<Hit> hits,long now,SwitchMotion h,InstrumentBook.Area tile,MediumSurface mark) {
+        front.add(h);
+        fit(ink,hits,now,h,tile,mark);
+    }
+
+    private void fit(InstrumentCanvas ink,List<Hit> hits,long now,SwitchMotion h,InstrumentBook.Area tile,MediumSurface mark) {
         var b=h.binding;
         var plane=RackLayout.Plane.fit(tile,b.spec().scale());
         boolean drag=grip!=null && grip.gesture().handle()==h && ghost>=0;
         Component line=drag?tr("switch.test",grip.gesture().channel().format().apply(ghost)):caption(h,now);
-        RackPlate.print(ink,tile,b.title(),line,drag || h.armed(now)?CabinetInk.LIT:CabinetInk.CREAM);
+        ControlMark.print(ink,tile,b.title(),line,mark,
+                drag || h.armed(now)?CabinetInk.LIT:CabinetInk.CREAM);
         RackPlate.annotation(ink,tile,motion.notes.forDevice(b.spec().shape().id()));
+        attach(ink,hits,h,plane,drag,now,false);
+    }
+
+    /** No duplicate name strip on a common casting. The same gesture regions and
+     * narrator information remain available on every mounted control. */
+    void station(WorldInk ink,List<Hit> hits,SwitchMotion h,RackLayout.Plane plane,long now) {
+        front.add(h);
+        attach(ink,hits,h,plane,grip!=null && grip.gesture().handle()==h && ghost>=0,now,true);
+    }
+
+    private void attach(InstrumentCanvas ink,List<Hit> hits,SwitchMotion h,RackLayout.Plane plane,boolean drag,long now,boolean station) {
+        if(grip!=null && grip.gesture().handle()==h && !grip.gesture().plane().equals(plane)) {
+            cancel();
+            drag=false;
+        }
+        var b=h.binding;
+        if(station)ControlMark.witness(ink,windows.get(b.spec().id()),plane);
         plane.enter(ink);
-        MediumArt.witness(ink,windows.get(b.spec().id()));
+        if(!station) ControlSeat.fit(ink,motion.skin,b.spec().shape());
         SwitchArt.draw(ink,h,drag?grip.gesture().axis():-1,ghost);
         ink.pop();
-        for (var g:SwitchGesture.regions(h,plane)) {
+        for (var region:SwitchGesture.regions(h,plane)) {
+            var g=station && region.box().equals(plane.tile())
+                    ?new SwitchGesture(h,plane,region.axis(),region.sub(),GripPlane.contact(region.shape(),plane)):region;
             var a=g.channel();
-            var label=b.title().copy().append(" · ").append(a.label()).append(" · ").append(a.reading());
+            // A reading and the action always remain accessible. The die's
+            // mechanical name appears on inspection, never on all nearby plates.
+            var topic=motion.notes.name(g.shape().id(),b.title());
+            var label=FittingNames.join(FittingNames.join(topic,a.label()),a.reading());
             var medium=windows.get(b.spec().id());
-            if (medium!=null && medium.known()) label.append(" · ").append(medium.name());
-            var hint=motion.notes.with(hint(g,now),g.shape().id());
+            if (medium!=null && medium.known()) label=FittingNames.join(label,medium.name());
+            var hint=drag && station && grip.gesture().axis()==g.axis()
+                    ?tr("switch.test",a.format().apply(ghost)):motion.notes.with(hint(g,now),g.shape().id());
             var cell=new Cell(g.box().w(),label,hint,b.enabled()?()->tap(g,false,false):null,
                     b.enabled() && !a.moment() && b.spec().target()<0?()->tap(g,true,false):null,
                     b.enabled() && a.numeric()?()->tap(g,false,true):null,CabinetInput.PRINTED);
@@ -155,10 +205,18 @@ final class SwitchBoard {
 
     private static Component caption(SwitchMotion h,long now) {
         var b=h.binding;
+        // The common Run and Hold buttons already have a name and a pilot.
+        // Never hide the destination of a custom or inverted binding.
+        var axis=b.main();
+        if(axis.key().equals("setting.run") &&
+                (b.spec().shape()==Shape.START && b.spec().target()==0 ||
+                 b.spec().shape()==Shape.STOP && b.spec().target()==1))return null;
+        if(axis.max()==1 && (axis.key().equals("setting.feed") || axis.key().equals("setting.eject")))
+            return tr(axis.value()==0?"mode.open":"mode.closed");
         return switch(b.spec().shape()) {
-            // An individual fixed button carries its destination. The two pilot lamps
-            // and the expanded reading show which command the server has accepted.
-            case START,STOP -> b.main().format().apply(b.spec().target());
+            case START,STOP -> axis.format().apply(b.spec().target());
+            case THUMBWHEELS -> axis.key().equals("adjust.take_size") && axis.value()!=axis.max()
+                    && b.spec().title().equals("exile_core.machine.dial.adjust.take_size")?null:axis.reading();
             case RESET -> h.armed(now)?tr("switch.confirm"):b.main().reading();
             case LIMITS -> tr("switch.bounds",b.main().value(),b.axes().get(1).value());
             case MIXTURE -> tr("switch.mix",b.main().value(),b.axes().get(1).value(),b.axes().get(2).value());
@@ -186,8 +244,8 @@ final class SwitchBoard {
         var g=regions.get(hit);
         if (g==null) return false;
         var now=clock.getAsLong();
-        if (grip!=null || !g.handle().binding.enabled() || waiting(g,now) || button==1 && hit.cell().right()==null) return true;
-        grip=new Grip(g,button,g.channel().value(),x,y,now);
+        if (grip!=null || !visible(g.handle()) || !g.handle().binding.enabled() || waiting(g,now) || button==1 && hit.cell().right()==null) return true;
+        grip=new Grip(g,button,g.channel().value(),g.channel().max(),x,y,now);
         g.handle().press(g.sub(),now);
         angle=g.angle(x,y);
         sweep=0;
@@ -198,11 +256,13 @@ final class SwitchBoard {
         var g=grip.gesture();
         if (g.shape().turn()) {
             double next=g.angle(x,y);
-            double length=hypot(g.plane().x(x)-50,g.plane().y(y)-30);
-            if (length>5) sweep=clamp(sweep+IEEEremainder(next-angle,2*PI),-32*PI,32*PI);
+            sweep=RotaryDrive.advance(angle,next,sweep);
             angle=next;
         }
-        if (!g.channel().moment() && hypot(x-grip.x(),y-grip.y())>1.2) ghost=target(g,x,y,coarse);
+        if(!g.channel().moment()) {
+            boolean moved=hypot(x-grip.x(),y-grip.y())>1.2 || abs(sweep)>.1;
+            ghost=moved?target(g,x,y,coarse):-1;
+        }
         return true;
     }
     private int target(SwitchGesture g,double x,double y,boolean coarse) {
@@ -213,7 +273,7 @@ final class SwitchBoard {
         var g=grip.gesture();
         int value=target(g,x,y,coarse);
         long now=clock.getAsLong();
-        boolean valid=now-grip.at()<5000 && g.channel().value()==grip.from() && g.plane().tile().has(x,y)
+        boolean valid=now-grip.at()<5000 && grip.valid() && g.plane().tile().has(x,y)
                 && (g.channel().numeric() || g.box().has(x,y));
         cancel();
         if (valid) submit(g,value,now);

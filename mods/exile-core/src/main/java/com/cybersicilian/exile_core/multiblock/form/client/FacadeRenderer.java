@@ -50,7 +50,7 @@ final class FacadeRenderer implements net.minecraft.client.renderer.blockentity.
         var rack=part.rack();
         for (var side:rack.faces()) {
             var module=rack.module(side);
-            if (module==null || !loose && module.role==Role.PANEL) continue; // MachinePlate draws the interactive surface.
+            if (module==null || !loose && module.role()==Role.PANEL) continue; // MachinePlate draws the interactive surface.
             var near=at.relative(side);
             int light=level.hasChunkAt(near)?LevelRenderer.getLightColor(level,near):fallback;
             pose.pushPose();
@@ -58,9 +58,9 @@ final class FacadeRenderer implements net.minecraft.client.renderer.blockentity.
             pose.mulPose(Axis.YP.rotationDegrees(180-side.toYRot()));
             pose.translate(-.5,-.5,-.5);
             layer(module.model(),pose,out,blocks,light);
-            if (module.role.rated()) {
+            if (module.role().rated()) {
                 float phase=rack.progress(side,partial);
-                if (module.role==Role.RECEIVER || module.role==Role.GENERATOR) pose.translate(0,0,-phase*.04);
+                if (module.role()==Role.RECEIVER || module.role()==Role.GENERATOR) pose.translate(0,0,-phase*.04);
                 else pose.translate(0,phase*.31,0);
                 layer(module.model()+"_moving",pose,out,blocks,light);
             }

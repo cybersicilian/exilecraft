@@ -207,6 +207,9 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
     public MultiblockDefinition.UpgradeSpec upgradeSpec() { return UPGRADES; }
 
     @Override
+    public java.util.Set<String> upgradeKinds() { return WorkshopTableBlockEntity.UPGRADE_KINDS; }
+
+    @Override
     public Optional<BlockPos> workCell() { return Optional.of(be.getBlockPos()); }
 
     /** A click on a waiting product takes that appliance's products; a click on a recipe starts one batch of it. */

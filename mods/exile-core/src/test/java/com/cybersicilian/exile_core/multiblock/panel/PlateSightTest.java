@@ -116,7 +116,7 @@ class PlateSightTest {
         }
     }
 
-    @Test void wallOperatorsFollowTheTopLeftOfEachIslandAndNeverBorrowAGrip() {
+    @Test void wallOperatorsStayBesideTheDriveAndNeverBorrowAGrip() {
         for (var face:Direction.Plane.HORIZONTAL) {
             var base=new Plate(BlockPos.ZERO,face,MachinePanel.Era.HEARTH,List.of(),Mount.FULL,Lever.RUN);
             var left=BlockPos.ZERO.relative(face,2);
@@ -129,18 +129,24 @@ class PlateSightTest {
             cells.put(right.above(),face.getOpposite());
             var wall=PanelWall.arrange(cells);
             assertEquals(5,wall.size());
-            var desk=PanelWall.find(wall,left,face);
+            var corner=PanelWall.find(wall,left,face);
+            var desk=PanelWall.find(wall,right,face);
             assertEquals(3,desk.size());
-            assertTrue(desk.right() && desk.below());
-            assertEquals(1,PanelWall.find(wall,right,face).index());
+            assertTrue(corner.right() && corner.below());
+            assertEquals(0,desk.index());
+            assertTrue(desk.operator());
+            assertEquals(1,corner.index());
+            assertFalse(corner.operator());
+            assertEquals(List.of(right,left,left.below()),desk.shape().cells());
+            assertEquals(desk.shape().cells(),corner.shape().cells());
             assertEquals(2,PanelWall.find(wall,left.below(),face).index());
             assertNull(PanelWall.find(wall,right,face.getOpposite()));
             assertEquals(1,wall.stream().filter(PanelWall.Tile::right).count());
             assertEquals(1,wall.stream().filter(PanelWall.Tile::below).count());
             assertEquals(3,wall.stream().filter(PanelWall.Tile::operator).count());
-            assertEquals(Lever.RUN,PanelWall.operator(wall,base,left).lever());
+            assertEquals(Lever.RUN,PanelWall.operator(wall,base,right).lever());
             assertEquals(face.getOpposite(),PanelWall.operator(wall,base,right.above()).face());
-            assertNull(PanelWall.operator(wall,base,right));
+            assertNull(PanelWall.operator(wall,base,left));
             assertNull(PanelWall.operator(wall,base,left.below()));
             for (var tile:wall) {
                 var mounted=tile.mount(base);
@@ -205,5 +211,23 @@ class PlateSightTest {
             cursor.watch=null;
             assertFalse(cursor.covers(at,plate,15));
         }
+    }
+
+    @Test void publicHardwareNeverGuessesTheKnobFromItsPosition() {
+        for(var axis:List.of(Knob.REDSTONE,Knob.DIRECTION)) for(int i=0;i<axis.stops;i++) {
+            var tag=new CompoundTag();
+            var sample=new Glance(MachinePanel.Kind.WORKING,151,3,i,"",axis,true);
+            sample.write(tag);
+            assertEquals(sample,Glance.load(tag));
+            tag.remove("plate_axis");
+            assertEquals(Knob.NONE,Glance.load(tag).knob());
+            tag.putString("plate_axis","unknown");
+            assertEquals(Knob.NONE,Glance.load(tag).knob());
+            tag.remove("plate_stroke");
+            assertFalse(Glance.load(tag).manual());
+        }
+        assertEquals(Knob.NONE,Knob.of("redstone",2,0));
+        assertEquals(Knob.NONE,Knob.of("direction",3,1));
+        assertEquals(Knob.NONE,Knob.of("direction",2,2));
     }
 }

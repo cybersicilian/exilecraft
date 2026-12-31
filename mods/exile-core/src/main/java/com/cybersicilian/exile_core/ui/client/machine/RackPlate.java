@@ -12,8 +12,7 @@ final class RackPlate {
     private RackPlate() {}
 
     static void print(InstrumentCanvas ink,Area box,Component title,Component value,int color) {
-        ink.recess(box);
-        ink.die(FASCIA,box.x(),box.y(),box.w(),box.h());
+        ServiceCasting.seat(ink,box);
         CabinetType.badge(ink,box,true,title,CREAM);
         CabinetType.badge(ink,box,false,value,color);
     }

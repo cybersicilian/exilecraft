@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form.client;
 
+import com.cybersicilian.exile_core.ui.client.machine.WorkingParts;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormLook;
 import com.cybersicilian.exile_core.multiblock.form.FormedBody;
@@ -109,8 +110,11 @@ public final class FormedBodyRenderer {
         if (s == null || level == null) return;
         BakedModel model = FormedMasterRenderer.model(s.model());
         if (model == null) return;
+        var coupled = WorkingParts.draw(be,s,partial,pose,buffers,light,!Float.isNaN(phaseOverride));
         float angle = 0f;
-        if (be.data().getBoolean("hand_process")) {
+        if (coupled != null) {
+            angle = coupled.pixels();
+        } else if (be.data().getBoolean("hand_process")) {
             // A real stroke starts immediately. Accelerate, coast, settle exactly at the rest pose, even on a long-lived world.
             float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
             if (t > 0 && t < 1) {
@@ -138,6 +142,7 @@ public final class FormedBodyRenderer {
             angle = s.angle((double) level.getGameTime() + partial, cycle, beat);
         }
         pose.pushPose();
+        if (coupled != null) pose.translate(0,coupled.rise(),0);
         pose.translate(s.px() / 16f, s.py() / 16f, s.pz() / 16f);
         if (s.motion() == FormLook.Motion.SLIDE) {   // to and fro along the axis, in pixels (#2550)
             float by = angle / 16f;

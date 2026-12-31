@@ -15,7 +15,6 @@ import com.cybersicilian.exile_core.ui.client.machine.RackLayout.Panel;
 import com.cybersicilian.exile_core.ui.client.machine.RackLayout.Plane;
 import com.cybersicilian.exile_core.ui.client.machine.ServiceTab.Source;
 import com.cybersicilian.exile_core.ui.client.machine.ServiceTab.SourceKind;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,35 +26,25 @@ import net.minecraft.world.item.ItemStack;
 /** Resolve descriptors against this viewer's current snapshot. Keep original side/slot
  * indices through filtering, pagination and resource changes. A port is never a slot. */
 final class ServiceRack {
-    record Item(Source source,int index,int span) {}
-    private record Sheet(List<Item> items,WindowBook.Grid grid,Bay bay,Panel<Item> panel) {
-        static Sheet arrange(List<Item> items,WindowBook.Grid grid,Bay bay,int at) {
-            // Fill the last row without stretching the mechanisms or changing their hit geometry.
-            var arranged=RackLayout.arrange(items,Item::span,at,bay,grid);
-            var mounts=arranged.entries();
-            if (grid.columns()==0 && !mounts.isEmpty() && mounts.getLast().tile().end()<517) {
-                var fit=new ArrayList<RackLayout.Mount<Item>>(mounts.size());
-                int y=mounts.getLast().tile().y();
-                int total=mounts.stream().filter(e->e.tile().y()==y).mapToInt(e->e.value().span()).sum();
-                int used=0;
-                for (var m:mounts) {
-                    if (m.tile().y()!=y) { fit.add(m);continue; }
-                    int x=11+506*used/total;
-                    used+=m.value().span();
-                    var box=new Area(x,y,11+506*used/total-x,m.tile().h());
-                    fit.add(new RackLayout.Mount<>(m.value(),box));
-                }
-                arranged=new Panel<>(List.copyOf(fit),arranged.page(),arranged.pages());
-            }
-            return new Sheet(items,grid,bay,arranged);
+    record Item(Source source,int index,int span,Source binding) {
+        Item(Source source,int index,int span) { this(source,index,span,source); }
+    }
+    private record Sheet(List<Item> items,WindowBook.Grid grid,Bay bay,ServiceLayout.Drawing drawing) {
+        static Sheet arrange(List<Item> items,WindowBook.Grid grid,Bay bay,int at,ServiceLayout layout) {
+            var pages=RackLayout.arrange(items,Item::span,at,bay,grid);
+            return new Sheet(items,grid,bay,layout.place(pages,grid,bay));
         }
     }
+
     private final Map<MachinePage,Sheet> sheets=new HashMap<>();
+    private final Map<Source,MachinePage> assigned=new HashMap<>();
+    private final Map<Integer,MachinePage> gaugePages=new HashMap<>();
     private final Map<String,MediumSurface> surfaces=new HashMap<>();
     private final CabinetInput input;
     private final Bay bay;
     private MachinePanel data;
     private PanelMeters meters;
+    private Map<String,MeterMotion> metersById=Map.of();
 
     ServiceRack(CabinetInput input,Bay bay) {
         this.input=input;
@@ -63,19 +52,23 @@ final class ServiceRack {
     }
 
     boolean has(MachinePage page) { return sheets.containsKey(page); }
-    Panel<Item> panel(MachinePage page) { return sheets.get(page).panel(); }
+    Panel<Item> panel(MachinePage page) { return drawing(page).panel(); }
+    ServiceLayout.Drawing drawing(MachinePage page) { return sheets.get(page).drawing(); }
     Bay bay(MachinePage page) { return sheets.get(page).bay(); }
 
     void arrange(MachinePage page,int index) {
         var sheet=sheets.get(page);
-        sheets.put(page,Sheet.arrange(sheet.items(),sheet.grid(),sheet.bay(),index));
+        sheets.put(page,Sheet.arrange(sheet.items(),sheet.grid(),sheet.bay(),index,page.service.layout()));
     }
 
     void observe(MachinePanel next,Map<String,MeterMotion> dials,SwitchBoard handles) {
         data=next;
+        metersById=dials;
         surfaces.clear();
         meters=null;
         var windows=input.motion.windows;
+        assigned.clear();
+        gaugePages.clear();
         boolean wall=bay.equals(Bay.PLATE);
         for (var page:windows.tabs()) {
             var tab=page.service;
@@ -111,7 +104,7 @@ final class ServiceRack {
                             boolean sampled=false;
                             for (var resource:data.signals().contents()) if (resource.port()==i && resource.matches(data.ports().get(i).link())) {
                                 matches.putIfAbsent("r."+resource.key(),new Item(
-                                        new Source(SourceKind.CHANNEL,resource.key()),i,1));
+                                        new Source(SourceKind.CHANNEL,resource.key()),i,1,source));
                                 sampled=true;
                             }
                             if (!sampled) matches.putIfAbsent("p."+i,new Item(source,i,1));
@@ -130,6 +123,8 @@ final class ServiceRack {
                 if (!available && tab.require().contains(source) && !matches.isEmpty()) available=true;
                 matches.forEach(entries::putIfAbsent);
             }
+            if(!wall && tab.inventory() && tab.layout().terminals()==ServiceLayout.Terminals.STRIP)
+                foldPorts(entries,tab);
             if (!available || entries.isEmpty()) {
                 sheets.remove(page);
                 continue;
@@ -144,15 +139,79 @@ final class ServiceRack {
                 region=new Bay(end-32);
                 grid=new WindowBook.Grid(grid.columns(),min(2,grid.rows()));
             }
-            sheets.put(page,Sheet.arrange(List.copyOf(entries.values()),grid,region,index));
+            sheets.put(page,Sheet.arrange(List.copyOf(entries.values()),grid,region,index,page.service.layout()));
+            // Only a currently available task can take over an instrument. Index all
+            // pages in the task, not just the group visible on the first sheet.
+            for(var item:entries.values()) {
+                var source=item.source();
+                if(source.kind()==SourceKind.METER || source.kind()==SourceKind.CONTROL)
+                    assigned.putIfAbsent(source,page);
+                if(source.kind()==SourceKind.GAUGE)gaugePages.putIfAbsent(item.index(),page);
+            }
         }
+    }
+
+    boolean placed(SourceKind kind,String id) {
+        return input.motion.windows.drawers()==WindowBook.Drawers.UNASSIGNED &&
+                assigned.containsKey(new Source(kind,id));
+    }
+
+    /** Front-face inspections land on the actual mounted reading, even on a later leaf. */
+    boolean reveal(String id,Consumer<MachinePage> open) {
+        var target=new Source(SourceKind.METER,id);
+        return reveal(assigned.get(target),item->item.source().equals(target),open);
+    }
+
+    Runnable inspectGauge(int index,Consumer<MachinePage> open) {
+        if(!gaugePages.containsKey(index))return null;
+        return ()->reveal(gaugePages.get(index),item->item.source().kind()==SourceKind.GAUGE &&
+                item.index()==index,open);
+    }
+
+    private boolean reveal(MachinePage page,java.util.function.Predicate<Item> match,Consumer<MachinePage> open) {
+        if(page==null)return false;
+        var sheet=sheets.get(page);
+        int count=sheet.drawing().panel().pages();
+        for(int at=0;at<count;at++) {
+            var next=at==sheet.drawing().panel().page()?sheet:Sheet.arrange(
+                    sheet.items(),sheet.grid(),sheet.bay(),at,page.service.layout());
+            for(var entry:next.drawing().panel().entries())if(match.test(entry.value())) {
+                sheets.put(page,next);
+                open.accept(page);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Inventory tabs already have a local locator and status strip. Only fold a
+     * port when the strip contains its key and its entire set of readings fits.
+     * A port need never be equated with a flow slot, even for matching stacks. */
+    private void foldPorts(Map<String,Item> entries,ServiceTab tab) {
+        var box=input.motion.layout.get("ports").area();
+        var strip=MachineModel.strip(box,data.ports().size(),0);
+        if(strip.keys().isEmpty() || strip.earlier()==null && strip.keys().size()<data.ports().size())return;
+        if(entries.values().stream().noneMatch(i->i.binding().kind()!=SourceKind.PORT))return;
+        entries.values().removeIf(item->{
+            if(item.binding().kind()!=SourceKind.PORT || item.index()<0 ||
+                    tab.parts().contains(item.source()) && item.source().kind()==SourceKind.CHANNEL)return false;
+            var port=data.ports().get(item.index());
+            if(port.sharedHatch() || port.access()!=MachinePanel.Access.DIRECT)return false;
+            int n=0;
+            for(var sample:data.signals().contents()) if(sample.port()==item.index() && sample.matches(port.link())) {
+                // A second tank, another slot or a fluid window still gets
+                // a separate view, even if the two stacks happen to be equal.
+                if(++n>1 || sample.kind()!=PanelResource.Kind.ITEM)return false;
+            }
+            return true;
+        });
     }
 
     void draw(InstrumentCanvas ink,MachinePage page,Area area,Item item,List<Hit> hits,Consumer<MachinePanel.Port> locate) {
         int index=item.index();
         switch (item.source().kind()) {
             case INPUT, OUTPUT -> well(ink,area,index,item.source().kind()==SourceKind.INPUT,page,hits);
-            case PORT, CHANNEL -> channel(ink,area,item,locate,hits);
+            case PORT, CHANNEL -> channel(ink,area,item,page,locate,hits);
             case GAUGE -> {
                 if (meters==null) meters=new PanelMeters(data);
                 var face=meters.plate(index);
@@ -185,8 +244,8 @@ final class ServiceRack {
         if (count.isBlank() && !stack.isEmpty()) count="×"+number(stack.getCount());
         Component amount=count.isEmpty()?name:name.copy().append(" "+count);
         RackPlate.print(ink,box,badge,amount,CREAM);
-        Plane.fit(box,1).enter(ink);
-        ink.die(InstrumentSprite.TILE,25,5,50,50);
+        new Plane(box,min(1.28,Plane.fit(box,1).scale())).enter(ink);
+        ink.die(InstrumentSprite.SOCKET,22,2,56,56);
         double rise=inlet?input.motion.seat()*4:0;
         if (!stack.isEmpty()) ink.item(stack,50,30-rise,38+rise,false,false);
         else if (!ghost.isEmpty()) ink.item(ghost,50,30,36,false,true);
@@ -195,7 +254,8 @@ final class ServiceRack {
         double fill=clamp(well.fill(),0,1);
         ink.tile(16,7,5,46,0xff251803);
         if (fill>0) ink.tile(17,52-44*fill,3,44*fill,0xff000000|well.tint());
-        RackPlate.arrow(ink,85,29,12,inlet?180:0,CREAM);
+        var window=drawing(page).window();
+        if (window==null || box.y()>=window.bottom()) RackPlate.arrow(ink,86,29,10,inlet?180:0,CREAM);
         ink.pop();
         // Opening the inventory uses the normal block interaction and permission check.
         // Never send a PUT, TAKE or ORDER on the remote world channel.
@@ -203,7 +263,47 @@ final class ServiceRack {
         hits.add(new Hit(box,action,null,-1));
     }
 
-    private void channel(InstrumentCanvas ink,Area box,Item item,Consumer<MachinePanel.Port> locate,List<Hit> hits) {
+    /** A terminal can borrow the scale of a visible device, never a key on another
+     * page or a second store with equal contents. A named channel opts out. */
+    boolean linked(MachinePage page,Item item,PanelResource resource) {
+        if (page.service.layout().terminals()!=ServiceLayout.Terminals.LINK || resource==null ||
+                item.binding().kind()!=SourceKind.PORT || resource.port()!=item.index() ||
+                item.index()<0 || item.index()>=data.ports().size() || page.service.parts().contains(item.source()))
+            return false;
+        var port=data.ports().get(item.index());
+        if (port.access()!=MachinePanel.Access.DIRECT || !resource.matches(port.link())) return false;
+        return resource.kind()!=PanelResource.Kind.ITEM && displayed(page,resource);
+    }
+
+    /** The witness is part of the handle in every other view. Suppress only the
+     * painted sample when an entire matching instrument is on this same leaf. */
+    MediumSurface witness(MachinePage page,MediumSurface face) {
+        if(!ControlMark.visible(face) || page.service.layout().terminals()==ServiceLayout.Terminals.DETAIL)
+            return face;
+        return displayed(page,face.sample())?null:face;
+    }
+
+    private boolean displayed(MachinePage page,PanelResource resource) {
+        var needed=switch(resource.kind()) {
+            case FLUID -> InstrumentRack.Face.TANK;
+            case ENERGY -> InstrumentRack.Face.CHARGE;
+            case ITEM -> InstrumentRack.Face.LOAD;
+        };
+        for (var mount:panel(page).entries()) {
+            var source=mount.value().source();
+            if(source.kind()!=SourceKind.METER)continue;
+            var device=metersById.get(source.key());
+            if(device==null || device.sample.dial().face()!=needed)continue;
+            var point=device.sample.point();
+            var actual=device.medium.sample();
+            if(point!=null && actual!=null && actual.sameChannel(resource) && actual.amount()==resource.amount() &&
+                    point.value()==resource.amount() && point.capacity()==resource.capacity() &&
+                    data.signals().content(point.key())==resource) return true;
+        }
+        return false;
+    }
+
+    private void channel(InstrumentCanvas ink,Area box,Item item,MachinePage page,Consumer<MachinePanel.Port> locate,List<Hit> hits) {
         int index=item.index();
         var port=index<0 || index>=data.ports().size()?null:data.ports().get(index);
         PanelResource resource=null;
@@ -230,23 +330,31 @@ final class ServiceRack {
         if (resource!=null) {
             text=text.copy().append(" · ").append(MachineUnits.contents(resource));
         } else if (port!=null) text=PortTable.name(port);
-        RackPlate.print(ink,box,title,text,CREAM);
+        boolean linked=port!=null && linked(page,item,resource);
+        var stamp=linked?(resource.kind()==PanelResource.Kind.ENERGY?tr("hardware.locate"):surface.name()):text;
+        RackPlate.print(ink,box,title,stamp,CREAM);
         Plane.fit(box,1).enter(ink);
-        if (resource==null || resource.kind()==PanelResource.Kind.ITEM) {
+        if (linked) {
+            PortPlate.jack(ink,data,port);
+        } else if (resource==null || resource.kind()==PanelResource.Kind.ITEM) {
             ink.die(InstrumentSprite.TILE,26,6,48,48);
             if (resource==null && port!=null) ink.item(new ItemStack(MachineKit.icon(port.link())),50,30,35,false,false);
             else if (surface.present()) MediumArt.window(ink,surface,50,30,37,37);
             else ink.text("0",50,30,19,16,MUTE);
         } else if (resource.kind()==PanelResource.Kind.ENERGY) {
-            ink.die(RackSprite.SOCKETS,12,9,68,40);
-            for (int i=0;i<8;i++) {
-                double x=18+i*7.1;
-                ink.die(RackSprite.EMPTY_CELL,x,13,6.5,32);
-                double level=clamp(surface.fill()*8-i,0,1);
-                if (level>0) ink.tint(RackSprite.AMBER_CELL,x,13,6.5,32,surface.colour(0xefbb5f),level);
-            }
+            // The charge display already shows the cells. This jack identifies the
+            // actual connection, independent of the current stored quantity.
+            ink.die(InstrumentSprite.WIRE,0,22,33,16);
+            ink.die(InstrumentSprite.KEY_BASE,23,4,52,52);
+            ink.die(InstrumentSprite.LOCATOR,30,11,38,38);
+            double fill=clamp(surface.fill(),0,1);
+            ink.die(surface.present()?InstrumentSprite.SIGNAL:InstrumentSprite.DARK,42,23,14,14);
+            ink.tile(80,10,6,40,0xff170f0a);
+            ink.tile(81,11,4,38,0xff60421c);
+            if (fill>0) ink.tile(81,49-38*fill,4,38*fill,0xff000000|surface.colour(0xefbb5f));
         } else MediumArt.window(ink,surface,50,30,32,51);
-        if (port!=null) RackPlate.arrow(ink,84,30,14,0,CREAM);
+        if (!linked && port!=null && (resource==null || resource.kind()!=PanelResource.Kind.ENERGY))
+            RackPlate.arrow(ink,84,30,14,0,CREAM);
         ink.pop();
         var label=title.copy().append(" · ").append(text);
         var help=port==null?null:PortTable.help(port);

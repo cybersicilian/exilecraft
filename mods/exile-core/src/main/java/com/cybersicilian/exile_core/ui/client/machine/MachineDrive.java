@@ -12,20 +12,32 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 final class MachineDrive {
     private MachineDrive() {}
 
+    static final double PEG=13;
+
+    static DriveView view(InstrumentMotion motion,MachinePanel panel) {
+        var v=motion.layout.get("drive").area();
+        var crank=motion.layout.get("action.stroke");
+        double clear=InstrumentMotion.crank(panel)?crank.area().x()-v.x()+6:panel.gauges().isEmpty()?v.w()-5:v.w()-65;
+        return DriveView.bank(v,clear);
+    }
+
     static void draw(CabinetInk ink, InstrumentMotion motion, MachinePanel panel) {
         var v=motion.layout.get("drive").area();
         var crank=motion.layout.get("action.stroke");
         boolean hand=InstrumentMotion.crank(panel);
-        double width=hand ? crank.area().x()-v.x()+6 : panel.gauges().isEmpty() ? v.w()-5 : v.w()-65;
-        double height=min(v.h()-3,width*.744);
-        double x=v.x()+2+(width-min(width,height*1.48))*.5,y=v.cy()-height*.5;
-        width=min(width,height*1.48);
+        var view=view(motion,panel);
+        double x=view.x(),y=view.y(),width=view.sx()*160,height=view.sy()*112;
         // A closed or refused crank gives under the operator's hand, without driving the rod.
         double angle=motion.phase()*2*PI;
         ink.clip(v);
-        ink.push(x,y,width/160.,height/112.);
+        if (!hand && PressCutaway.draw(ink,motion,panel,
+                view.crop(),Double.NaN)) {
+            ink.unclip();
+            return;
+        }
+        view.push(ink);
         var pin=mechanism(ink,motion.rig,motion.phase(),motion.moving(),stocked(panel.flow().in()),
-                stocked(panel.flow().out()),InstrumentMotion.fault(panel));
+                stocked(panel.flow().out()),InstrumentMotion.fault(panel),motion.heating(),motion.glass);
         ink.pop();
         if (hand) {
             var a=crank.area();
@@ -48,11 +60,20 @@ final class MachineDrive {
     /** The same kinematic chain draws the room-scale mechanism and the inspection window. */
     static InstrumentPose.Point mechanism(InstrumentCanvas ink, Rig rig, double turn, boolean moving,
                                            boolean loaded, boolean output, boolean fault) {
+        return mechanism(ink,rig,turn,moving,loaded,output,fault,rig.firebox() && moving);
+    }
+
+    static InstrumentPose.Point mechanism(InstrumentCanvas ink, Rig rig, double turn, boolean moving,
+                                           boolean loaded, boolean output, boolean fault, boolean heating) {
+        return mechanism(ink,rig,turn,moving,loaded,output,fault,heating,null);
+    }
+
+    static InstrumentPose.Point mechanism(InstrumentCanvas ink,Rig rig,double turn,boolean moving,
+                                           boolean loaded,boolean output,boolean fault,boolean heating,FaceGlass glass) {
         InstrumentPose.Point pin=null;
         for (var layer : rig.layers()) {
-            if (!visible(layer,moving,loaded,output,fault)) continue;
+            if(!active(layer,rig,turn,moving,loaded,output,fault,heating))continue;
             double phase=turn*layer.speed()+layer.offset();
-            if (layer.motion()==Motion.IMPACT && (!moving || phase-floor(phase)>.12)) continue;
             if (layer.motion()==Motion.FALL) {
                 if (moving) falling(ink,layer,phase);
                 continue;
@@ -63,18 +84,29 @@ final class MachineDrive {
                 if (rig.linkage()==Linkage.SIEVE) {
                     for(double u:new double[]{.18,.82}) {
                         var eye=pose.point(u,.09);
-                        hang(ink,layer.area().x()+u*layer.area().w(),13,eye.x(),eye.y());
+                        hang(ink,layer.area().x()+u*layer.area().w(),PEG,eye.x(),eye.y());
                     }
                 }
             }
             if (pose.angle()!=0) ink.pivot(pose.cx(),pose.cy(),pose.angle());
             ink.layer(layer,pose.x(),pose.y(),pose.w(),pose.h());
+            if(layer.vessel()!=null && glass!=null)glass.vial(ink,pose,layer.vessel());
             if (pose.angle()!=0) ink.pop();
         }
         return pin;
     }
 
-    private static boolean visible(Layer layer,boolean moving,boolean loaded,boolean output,boolean fault) {
+    static boolean active(Layer layer,Rig rig,double turn,boolean moving,boolean loaded,
+                          boolean output,boolean fault,boolean heating) {
+        // A coasting shaft must never relight a furnace under a hold or fault.
+        boolean thermal=layer.motion()==Motion.HEAT || rig.firebox() && layer.motion()==Motion.PULSE;
+        if(!visible(layer,thermal?heating && !fault:moving,loaded,output,fault))return false;
+        if(layer.motion()!=Motion.IMPACT)return layer.motion()!=Motion.FALL || moving;
+        double phase=turn*layer.speed()+layer.offset();
+        return moving && phase-floor(phase)<=.12;
+    }
+
+    static boolean visible(Layer layer,boolean moving,boolean loaded,boolean output,boolean fault) {
         if ((layer.motion()==Motion.HEAT || layer.motion()==Motion.PULSE) && !moving) return false;
         return switch(layer.when()) {
             case ALWAYS -> true;
@@ -129,12 +161,12 @@ final class MachineDrive {
     static void firebox(CabinetInk ink,double x,double y,double w,double h,InstrumentMotion m) {
         ink.push(x,y,w/84,h/42);
         ink.die(CHAMBER,0,0);ink.die(GLASS,15,11);
-        if (m.moving()) {
+        if (m.heating()) {
             double phase=m.phase()*2*PI;
             double light=.89+.08*sin(14*phase)+.03*cos(19*phase);
             ink.shade(FIRE,15,11,54,21,0xffffff,light);
             ink.shade(HALO,9,4,65,34,0xffb446,.57);
-            for(int i=0;i<17;i++) {
+            if (m.moving()) for(int i=0;i<17;i++) {
                 double f=m.phase()*(5+i%4)+i*.971;
                 double u=18+(i*23%46)+sin(f*PI)*.95;
                 double b=f-floor(f);

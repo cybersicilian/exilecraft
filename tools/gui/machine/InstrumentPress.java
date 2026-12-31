@@ -31,12 +31,13 @@ public final class InstrumentPress {
         }
         g.dispose();
         System.out.println(values().length+" dies used "+high+" / "+SIZE+" rows");
+        CastingDies.make(path,check);
         publish(sheet,path.resolve("hardware.png"),check);
         publish(CabinetDies.cabinet(),path.resolve("cabinet.png"),check);
         for(var era:EraDies.values()) publish(FittingsPress.sheet(era),path.resolve(era.asset+".png"),check);
     }
 
-    private static void publish(BufferedImage art,Path path,boolean check) throws Exception {
+    static void publish(BufferedImage art,Path path,boolean check) throws Exception {
         if (!check) {
             if (!ImageIO.write(art,"png",path.toFile())) throw new IllegalStateException("PNG writer unavailable");
             return;

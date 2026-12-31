@@ -39,7 +39,7 @@ public final class MachinePlate {
         for (var tile : PanelWall.tiles(be)) {
             var plate = tile.mount(found.get());
             if (!seen(be.getBlockPos(),plate)) continue;
-            var operator = tile.operator() ? PlateOperator.target(Minecraft.getInstance(),be.getBlockPos(),plate) : null;
+            var operator = tile.operator() ? PlateOperator.target(Minecraft.getInstance(),be.getBlockPos(),plate,tile.shape()) : null;
             WorldCabinet.drawMount(be.getLevel(),be.getBlockPos(),plate,pose,buffers,
                     be.body().state(),operator,tile,found.get());
         }

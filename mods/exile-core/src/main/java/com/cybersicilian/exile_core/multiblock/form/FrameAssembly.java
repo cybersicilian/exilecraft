@@ -81,7 +81,7 @@ final class FrameAssembly {
         }
         if (install) {
             var item=(FacadeItem)stack.getItem();
-            if (!FrameSocket.clear(level,at,side) || !available(at,actor,side,item.role)) {
+            if (!FrameSocket.clear(level,at,side) || !available(at,actor,side,item.role())) {
                 actor.displayClientMessage(Component.translatable(FrameSocket.clear(level,at,side)
                         ? "exile_core.frame.assembly" : "exile_core.frame.clearance"),true);
                 return ItemInteractionResult.SUCCESS;

@@ -28,10 +28,14 @@ final class PanelTopology {
                     if (remaining.remove(q,face)) queue.add(q);
                 }
             }
-            group.sort(Comparator.comparingInt((BlockPos p) -> p.getY()).reversed().thenComparingInt(p ->
-                    p.getX()*face.getCounterClockWise().getStepX()+p.getZ()*face.getCounterClockWise().getStepZ()));
+            group.sort(order(face));
             groups.add(List.copyOf(group));
         }
         return List.copyOf(groups);
+    }
+
+    static Comparator<BlockPos> order(Direction face) {
+        return Comparator.comparingInt((BlockPos p) -> p.getY()).reversed().thenComparingInt(p ->
+                    p.getX()*face.getCounterClockWise().getStepX()+p.getZ()*face.getCounterClockWise().getStepZ());
     }
 }

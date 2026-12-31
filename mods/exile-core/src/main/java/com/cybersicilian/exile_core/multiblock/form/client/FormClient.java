@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form.client;
 
+import com.cybersicilian.exile_core.ui.client.machine.InfoPanelRenderer;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -24,6 +25,7 @@ public final class FormClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(FormRegistry.MASTER_BE.get(), FormedMasterRenderer::new);
             e.registerBlockEntityRenderer(FormRegistry.PART_BE.get(), FacadeRenderer::new);
+            e.registerBlockEntityRenderer(FormRegistry.INFO_BE.get(), InfoPanelRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> Minecraft.getInstance().getResourceManager()
                 .listResources(FOLDER, file -> file.getPath().endsWith(".json")).keySet().forEach(file -> {

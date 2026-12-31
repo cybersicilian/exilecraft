@@ -1,5 +1,5 @@
 {
-  "windows": {"upper": ["meter.batch_supply", "gauge.0"], "lower": ["control.redstone", "meter.outlet"], "tabs": ["work", "input", "power", "tools", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "windows": {"displays": {"faces": {"south": ["work", "output"], "west": ["input"], "east": ["checks"], "north": ["power"]}}, "sections": {"power": {"layout": {"mechanism": 188, "split": 60}}, "tools": {"layout": {"mechanism": 196, "coupling": "shaft"}}}, "upper": ["meter.batch_supply", "gauge.0"], "lower": ["control.redstone", "meter.outlet"], "tabs": ["work", "input", "power", "tools", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:machine_shop"],
   "signatures": ["chuck"],
   "material": "era",

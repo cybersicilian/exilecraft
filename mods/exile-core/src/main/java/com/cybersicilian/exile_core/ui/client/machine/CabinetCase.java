@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import static com.cybersicilian.exile_core.multiblock.panel.PanelShape.*;
 import static com.cybersicilian.exile_core.ui.client.machine.PlateFrame.*;
 import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
 import static java.lang.Math.*;
@@ -22,15 +23,19 @@ final class CabinetCase {
         double w=W+2*e,h=H+2*e;
         int frame=metal.face(),edge=metal.accent(),joint=metal.rim();
         int dark=shade(joint,.48);
+        if (ink.console()) {
+            CabinetSeam.connect(ink,era);
+            return;
+        }
         // Soft contact at the block. No projected stroke obscures the writing surface.
         ink.solid(-e-3,-e+1,w+13,h+11,back,alpha(.25,0x100e0b),ink.light);
         ink.solid(-e-2,-e,w+8,h+7,back+.21,alpha(.47,0x100c07),ink.light);
-        mould.band(-e,-e,w,h,c,back,0,back*.78,joint);
+        mould.band(-e,-e,w,h,c,back,0,back*.78,shade(joint,.65));
         mould.band(-e,-e,w,h,c,back*.78,4,back*.67,frame);
         mould.band(-e+4,-e+4,w-8,h-8,c-2,back*.67,0,back*.16,frame);
         mould.band(-e+4,-e+4,w-8,h-8,c-2,back*.16,0,0,dark);
         // The door overlaps the wall. Outside roll, cut face, inner step, recessed base.
-        double face=6+lip*.39;
+        double face=7.5+lip*.49;
         mould.band(-e,-e,w,h,c,back*.16,0,face*.54,joint);
         mould.band(-e,-e,w,h,c,face*.54,lip*.31,face,edge);
         double x=e-lip*.31;
@@ -39,12 +44,13 @@ final class CabinetCase {
         mould.band(-2.5,-2.5,W+5,H+5,4,face*.38,1,0,dark);
         if (!ink.close) return;
         if (shape.ears()) for(int side=0;side<2;side++) for(int row=0;row<2;row++) {
+            if (ink.joins(side==0?LEFT:RIGHT)) continue;
             double center=side==0?-e-10:W+e+10,y=row==0?44:H-44;
             // Centre a socket through a foot let into the backplate. The flange hides the seam.
             mould.shoe(center-13,y-23,26,46,back,back*.70,joint,frame);
             if (shape.fasteners()) bolt(ink,center,y,back*.70,8.2);
         }
-        if (shape.hinges()) for(int i=0;i<2;i++) {
+        if (shape.hinges() && !ink.joins(LEFT)) for(int i=0;i<2;i++) {
             double y=i==0?76:H-137;
             int pin=era==Era.HEARTH?0x4a413a:joint;
             mould.shoe(-e-7,y-4,13,69,back*.47,4,pin,edge);
@@ -64,7 +70,7 @@ final class CabinetCase {
                 ink.solid(74+j*61,y-1,3.75,3.65,face+.47,shade(edge,.93),ink.print);
             }
         }
-        if (shape.fasteners()) for(int i=0;i<4;i++) {
+        if (shape.fasteners() && !ink.joins(RIGHT)) for(int i=0;i<4;i++) {
             double y=53+i*(H-106)/3.;
             bolt(ink,W+e-lip*.51-1,y,face,lip*.34);
         }

@@ -70,11 +70,11 @@ public final class FacadeGameTest {
         var part=(FormedPartBlockEntity)h.getBlockEntity(cell);
         var saved=part.saveWithId(level.registryAccess());
         part.loadWithComponents(saved,level.registryAccess());
-        h.assertTrue(part.rack().module(face).grade==PanelGrade.BRONZE && !FormedParts.isFormed(part.getBlockState())
+        h.assertTrue(part.rack().module(face).grade()==PanelGrade.BRONZE && !FormedParts.isFormed(part.getBlockState())
                 && level.getCapability(Capabilities.EnergyStorage.BLOCK,at,face)==null,"loose frame advertised power");
         h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())==FormService.Outcome.FORMED,"assembled frame refused to bind");
         var bound=(FormedPartBlockEntity)h.getBlockEntity(cell);
-        h.assertTrue(bound.rack().module(face).grade==PanelGrade.BRONZE && bound.originalData()==null && bound.original()==original,
+        h.assertTrue(bound.rack().module(face).grade()==PanelGrade.BRONZE && bound.originalData()==null && bound.original()==original,
                 "bound a second copy or lost the original");
         var power=level.getCapability(Capabilities.EnergyStorage.BLOCK,at,face);
         h.assertTrue(power!=null && power.receiveEnergy(700,false)==700,"preinstalled receiver unavailable");
@@ -123,7 +123,7 @@ public final class FacadeGameTest {
         use(player,at,Direction.NORTH,panel);
         h.assertTrue(panel.getCount()==1 && part.rack().role(Direction.NORTH)==Role.FRAME,"interior interface");
         use(player,at,front,panel);
-        h.assertTrue(panel.isEmpty() && part.rack().module(front).grade==PanelGrade.COBALT && level.getBlockState(at)==bound,"unpaid or wrong tier");
+        h.assertTrue(panel.isEmpty() && part.rack().module(front).grade()==PanelGrade.COBALT && level.getBlockState(at)==bound,"unpaid or wrong tier");
         var power=Capabilities.EnergyStorage.BLOCK;
         var receiver=level.getCapability(power,at,front);
         h.assertTrue(receiver!=null && level.getCapability(power,at,edge)==null,"cross-face leak");
@@ -140,7 +140,7 @@ public final class FacadeGameTest {
         saved.putBoolean("charge_request",true);
         part.loadWithComponents(saved,level.registryAccess());
         h.assertTrue(!FrameTelemetry.demand(level,at) && part.rack().role(edge)==Role.OUTPUT
-                && part.rack().module(front).grade==PanelGrade.COBALT,"bad restore");
+                && part.rack().module(front).grade()==PanelGrade.COBALT,"bad restore");
         player.setPos(Vec3.atCenterOf(at.south(2)));
         var meter=FacadeItem.stack(Role.METER,PanelGrade.BRASS);
         var meterType=meter.getItem();

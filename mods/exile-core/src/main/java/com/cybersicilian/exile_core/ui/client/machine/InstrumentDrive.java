@@ -20,7 +20,8 @@ final class InstrumentDrive {
         }
     }
 
-    private static final long UPDATE=500, GRACE=150;
+    private static final long GRACE=150;
+    private final long updateMs;
     private static final double EPS=1e-5;
     private final Rig rig;
     private final Travel slide;
@@ -30,12 +31,18 @@ final class InstrumentDrive {
     private boolean driven, pulsing;
 
     InstrumentDrive(Rig rig, Travel slide, Reading state, long now) {
+        this(rig,slide,state,now,10);
+    }
+
+    /** Advance at most one source interval. Menus and public faces refresh at different rates. */
+    InstrumentDrive(Rig rig, Travel slide, Reading state, long now, int updateTicks) {
+        this.updateMs=50L*max(1,updateTicks);
         this.rig=rig;
         this.slide=slide;
         this.state=state;
         sample=at=now;
         target=from=progress=state.share;
-        if (timed() || rig.clock()==Clock.READING) phase=progress*rig.speed();
+        if (timed() || resting() || rig.clock()==Clock.READING) phase=progress*rig.speed();
         if (rig.clock()==Clock.INTERVAL) phase=state.cycle*rig.speed();
         driven=state.working && switch (rig.clock()) {
             case PULSE, READING -> false;
@@ -46,6 +53,12 @@ final class InstrumentDrive {
 
     private boolean timed() {
         return (rig.clock()==Clock.AUTO || rig.clock()==Clock.BATCH) && state.ticks>0;
+    }
+
+    // Losing the last ingredient can also remove the recipe and its duration.
+    // An idle drive still has a real, server-confirmed position in the flow.
+    private boolean resting() {
+        return !state.working && (rig.clock()==Clock.BATCH || rig.clock()==Clock.AUTO && state.share>0);
     }
 
     void accept(Reading next, long now, boolean output) {
@@ -62,7 +75,10 @@ final class InstrumentDrive {
         if (!next.working || rig.clock()==Clock.PULSE) {
             driven=pulsing;
             // Latch the last reported position on stop. An expiring cooldown under Hold is not a stroke.
-            if (old.working || old.ticks!=next.ticks) progress=next.share;
+            if (old.working || old.ticks!=next.ticks) {
+                progress=next.share;
+                if (timed() || resting()) phase=progress*rig.speed();
+            }
             return;
         }
         if (rig.clock()==Clock.READING) {
@@ -77,7 +93,7 @@ final class InstrumentDrive {
             if (changed || restart || output) sample=now;
             if (restart || next.share>=1 || old.share-next.share>EPS || output && !changed) progress=next.share;
             phase=progress*rig.speed();
-            driven=next.share<1 && progress<.99989 && now-sample<=UPDATE+GRACE;
+            driven=next.share<1 && progress<.99989 && now-sample<=updateMs+GRACE;
         } else {
             if (rig.clock()==Clock.INTERVAL) phase=next.cycle*rig.speed();
             driven=switch(rig.clock()) {
@@ -102,8 +118,8 @@ final class InstrumentDrive {
         double before=phase;
         if (timed()) {
             long age=now-sample;
-            if (age>UPDATE+GRACE) { driven=false; return false; }
-            double ahead=clamp(age,0L,UPDATE)/(50.*state.ticks);
+            if (age>updateMs+GRACE) { driven=false; return false; }
+            double ahead=clamp(age,0L,updateMs)/(50.*state.ticks);
             double goal=min(state.share>=1?1:.9999,state.share+ahead);
             progress+=(goal-progress)*(1-exp(-dt*30));
             phase=progress*rig.speed();

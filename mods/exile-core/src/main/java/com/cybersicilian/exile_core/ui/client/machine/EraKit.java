@@ -42,7 +42,7 @@ record EraKit(Map<Era,Pattern> defaults,Map<String,Map<Era,Pattern>> special) {
             return new ControlRack.Switch(control.id(),control.shape(),control.bindings(),control.title(),control.span(),
                     clamp(f.scale*control.scale(),.58,1),control.step(),control.coarse(),control.target(),
                     clamp(resistance*f.friction,.03,.94),clamp((int)round(control.returnMs()*f.time),35,2500),
-                    control.guardMs(),f.adapt(control.travel(),1.35),control.event(),control.sound(),control.silent());
+                    control.guardMs(),f.adapt(control.travel(),control.shape().turn()?1-control.travel().initial():1.35),control.event(),control.sound(),control.silent(),control.rotary());
         }
     }
 

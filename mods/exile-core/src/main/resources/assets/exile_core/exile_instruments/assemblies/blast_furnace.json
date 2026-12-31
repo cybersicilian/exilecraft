@@ -1,5 +1,13 @@
 {
-  "windows": {"tabs": ["work", "ore", "fuel", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "windows": {"front": [
+      {"source": "gauge.1", "style":"enamel", "box":[14,60,118,120]},
+      {"source": "gauge.0", "style":"round", "box":[14,181,118,120]},
+      {"source": "work", "style":"aperture", "box":[135,60,256,183]},
+      {"source": "gauge.2", "style":"register", "box":[135,246,256,55]},
+      {"source": "control.run", "box":[395,60,119,120]},
+      {"source": "control.redstone", "box":[395,181,119,120]}
+    ],
+    "displays": {"order": ["work", "fuel", "ore", "output", "auto", "checks"], "beside": {"input": "ore"}}, "sections": {"fuel": {"layout": {"mechanism": 210, "split": 55}}, "output": {"layout": {"mechanism": 182, "coupling": "chute"}}}, "tabs": ["work", "ore", "fuel", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/immersiveengineering:blast_furnace", "block/immersiveengineering:advanced_blast_furnace"],
   "signatures": [],
@@ -12,6 +20,8 @@
   "layers": [
     {"art": "pipe", "box": [1, 40, 54, 26]},
     {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "axle", "box": [47, 62, 8, 39]},
+    {"art": "axle", "box": [92, 62, 8, 39]},
     {"art": "chamber", "box": [24, 15, 112, 62]},
     {"art": "glass", "box": [44, 30, 72, 31]},
     {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},

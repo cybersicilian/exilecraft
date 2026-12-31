@@ -100,11 +100,10 @@ public final class MachinePanelScreen extends Screen {
             open.refresh(p);
         } else if (p.opens()) {
             var screen=new MachinePanelScreen(p);
-            var tile=PlateOperator.opened(mc,p.at());
-            if (tile!=null && tile.size()>1) {
-                screen.wall=new WallView(tile);
-                screen.page=WALL;
-            } else screen.page=PlateOperator.selected(mc,p.at());
+            var hint=PlateOperator.opened(mc,p.at());
+            screen.page=PlateOperator.selected(mc,p.at());
+            if (hint!=null && hint.tile().size()>1)
+                screen.wall=new WallView(hint.tile(),hint.aim());
             mc.setScreen(screen);
             Moves.moment(WorkBeat.PLATE.moment());
             Moves.play(WorkBeat.PLATE.moment());
@@ -116,16 +115,12 @@ public final class MachinePanelScreen extends Screen {
     protected void init() {
         var book=InstrumentAssets.current();
         var rig=InstrumentAssets.resolve(book,minecraft,panel);
-        bind(new InstrumentMotion(book,rig,panel,clock.getAsLong(),InstrumentMotion::play),MachineModel.create(minecraft,panel));
+        bind(new InstrumentMotion(book,rig,panel,clock.getAsLong(),InstrumentMotion::play),new MachineModel());
     }
     void bind(InstrumentMotion motion,MachineModel model) {
         input=new CabinetInput(motion,send);
         deck=new InstrumentDeck(input,clock,panel);
         this.model=model;
-        scale=Math.min((width-4)/(float)InstrumentBook.WIDTH,(height-4)/(float)InstrumentBook.HEIGHT);
-        scale=Math.max(.1f,scale);
-        left=(width-InstrumentBook.WIDTH*scale)/2;
-        top=(height-InstrumentBook.HEIGHT*scale)/2;
         arrange();
     }
 
@@ -178,6 +173,7 @@ public final class MachinePanelScreen extends Screen {
         pages=MachinePage.pages(panel,deck);
         if (wall!=null) {
             wall.observe(panel);
+            page=wall.openAt(input.motion.windows.displays(),page);
             var tabs=new ArrayList<>(pages);
             tabs.add(1,WALL);
             pages=List.copyOf(tabs);
@@ -190,7 +186,11 @@ public final class MachinePanelScreen extends Screen {
             focus=-1;
             hovered=null;
         }
-        head=new CabinetHeader(panel,input.motion,page,pages,this::selectPage,this::locate,this::locateController,this::onClose);
+        head=new CabinetHeader(panel,input.motion,page,pages,width,height,this::selectPage,this::locate,this::locateController,this::onClose);
+        var rail=head.rail();
+        scale=rail.scale(width,height);
+        left=(width-(InstrumentBook.WIDTH-rail.extraX())*scale)/2;
+        top=(height-(InstrumentBook.HEIGHT-rail.extraY())*scale)/2;
         controls=new ControlBank(panel,input,clock,this::locate,()->selectPage(PROCESS));
         process=new ProcessStrip(panel,input,font,()->selectPage(PROCESS),selection);
         drawers=new StockDrawers(panel,input,selection,this::locate,()->selectPage(pages.contains(SETUP)?SETUP:PROCESS));
@@ -287,7 +287,7 @@ public final class MachinePanelScreen extends Screen {
         long now=clock.getAsLong();
         input.motion.advance(now);
         deck.advance(now);
-        var ink=new CabinetInk(g,font);
+        var ink=new CabinetInk(g,font,scale);
         ink.style(input.motion.style);
         input.motion.notes.observe(panel);
         ink.push(left,top,scale,scale);
@@ -311,7 +311,8 @@ public final class MachinePanelScreen extends Screen {
         }
         if (focus>=hits.size()) focus=-1;
         Hit over=focus<0?under(x,y):hits.get(focus);
-        if (!page.deck() || page.inventory()) model.draw(ink,modelArea(),input.motion,panel,over==null?null:over.cell().target());
+        if(page==WORK && focus<0)over=controls.identify(over,x,y);
+        if (!page.deck() || page.inventory()) model.focus(ink,modelArea(),panel,over);
         if (over!=null && (over.actionable() || focus>=0)) ink.focus(over.area());
         ink.pop();
         return over;
@@ -405,7 +406,7 @@ public final class MachinePanelScreen extends Screen {
     }
 
     private Hit under(double x,double y) {
-        for (var hit:hits) if (hit.over(x,y)) return hit;
+        for (var hit:hits) if (hit.over(x,y)) return model.pointed(hit,x,y);
         return null;
     }
     private double localX(double x) { return (x-left)/scale; }
@@ -413,7 +414,7 @@ public final class MachinePanelScreen extends Screen {
 
     @Override public void mouseMoved(double x,double y) {
         focus=-1;
-        if (model!=null && !onModel(localX(x),localY(y))) model.resetPin();
+        if (model!=null && !onModel(localX(x),localY(y))) model.leave();
     }
     @Override public boolean mouseClicked(double mx,double my,int button) {
         if (peek>0) { peek=0;return true; }
@@ -468,7 +469,11 @@ public final class MachinePanelScreen extends Screen {
             return true;
         }
         if (page.controls() && deck.switches.wheel(hit,-by,minecraft!=null && hasShiftDown())) return true;
-        if (onModel(x,y) && model.cycle(panel,by)) return true;
+        if (onModel(x,y) && model.cycle(panel,by)) {
+            focus=-1;
+            hits.clear();
+            return true;
+        }
         if (shortTable() && process.scroll(x,y,by) || showPack() && drawers.scroll(x,y,by)) {
             hits.clear();
             return true;

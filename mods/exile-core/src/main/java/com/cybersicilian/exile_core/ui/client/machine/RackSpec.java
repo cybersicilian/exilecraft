@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import java.util.function.BiConsumer;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.*;
 
 import com.google.gson.JsonObject;
@@ -18,6 +19,14 @@ record RackSpec<T>(List<T> defaults, Map<String,List<T>> custom) {
 
     static <T> RackSpec<T> parse(String name, JsonObject root, Map<String,JsonObject> assemblies,
                                   Function<JsonObject,T> parser, Function<T,String> key) {
+        return parse(name,root,assemblies,parser,key,(base,edit)->{});
+    }
+
+    /** A bank can drop shape-specific inherited attributes before applying the
+     * explicit edit. Validate the resulting fitting, including all explicit fields. */
+    static <T> RackSpec<T> parse(String name, JsonObject root, Map<String,JsonObject> assemblies,
+                                  Function<JsonObject,T> parser, Function<T,String> key,
+                                  BiConsumer<JsonObject,JsonObject> inherit) {
         var templates=new LinkedHashMap<String,JsonObject>();
         var defaults=new LinkedHashMap<String,T>();
         if (root.has(name)) for (var element:array(root,name)) {
@@ -44,6 +53,7 @@ record RackSpec<T>(List<T> defaults, Map<String,List<T>> custom) {
                         String ref=string(edit,"ref");
                         check(templates.containsKey(ref),"Unknown "+name+" entry "+ref);
                         selected=templates.get(ref).deepCopy();
+                        inherit.accept(selected,edit);
                         for (var field:edit.entrySet()) if (!field.getKey().equals("ref")) selected.add(field.getKey(),field.getValue());
                     } else selected=edit;
                 } else {

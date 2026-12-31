@@ -24,9 +24,20 @@ final class CabinetInk extends InstrumentCanvas {
     static final ResourceLocation SHEET = texture("hardware"), BASE = texture("cabinet"), FITTINGS = texture("fittings");
     final GuiGraphics g;
 
-    CabinetInk(GuiGraphics g, Font font) {
+    private final double zoom;
+
+    CabinetInk(GuiGraphics g, Font font) { this(g,font,1); }
+    CabinetInk(GuiGraphics g, Font font,double zoom) {
         super(font);
         this.g=g;
+        this.zoom=zoom;
+    }
+
+    boolean compact() { return zoom<.93; }
+
+    /** Aim for a native line in the space actually reserved by this stamp. */
+    double em(double regular,double room) {
+        return compact()?min(room,max(regular,8/zoom)):regular;
     }
 
     private static ResourceLocation texture(String name) {

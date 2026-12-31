@@ -74,7 +74,7 @@ public class FrameSocket extends FormedBlock {
         var rack=part.rack();
         if (next.isEmpty()) {
             if (rack.role(side)==Role.FRAME) return false;
-        } else if (!(next.getItem() instanceof FacadeItem item) || !allows(m,pos,item.role,side)
+        } else if (!(next.getItem() instanceof FacadeItem item) || !allows(m,pos,item.role(),side)
                 || !clear(level,pos,side) || ItemStack.isSameItemSameComponents(next,rack.item(side))) return false;
         rack.replace(side,next);
         return true;

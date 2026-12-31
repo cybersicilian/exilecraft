@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.panel.BatchClock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
@@ -134,7 +135,12 @@ public final class FormedBody {
 
     /** Settings can change mid-stroke. Refresh the pose before sending the change, without an upgrade search. */
     public boolean refreshState(FormedMasterBlockEntity master) {
-        return MachinePanels.source(master).map(s -> s.state(master)).map(s -> set(s.kind(), mark(s))).orElse(false);
+        var source = MachinePanels.source(master).orElse(null);
+        if (source == null) return false;
+        var reading = source.state(master);
+        if (reading == null) return false;
+        boolean changed = set(reading.kind(), mark(reading));
+        return BatchClock.sync(master, source, reading.kind()) || changed;
     }
 
     /**

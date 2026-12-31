@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.ControlPart;
@@ -30,11 +31,13 @@ public final class MachinePlates {
 
     /** Whether someone is near enough to see a plate at {@code pos} soon: a host whose reading scans a room asks first. */
     public static boolean watched(net.minecraft.world.level.Level level, BlockPos pos) {
-        return level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, WATCHED, false) != null;
+        return DisplaySources.watched(level, pos) || level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, WATCHED, false) != null;
     }
 
     /** The plate fits this many dials. */
     public static final int MAX_GAUGES = 3;
+    /** Maximum physical reach above the mount. Shared with the client gesture projection. */
+    public static final double MAX_REACH = .16;
     /** A full plate's half width and half height, in blocks, before its {@link Mount#scale}. */
     public static final float HALF_W = 0.42f, HALF_H = 0.28f;
 
@@ -109,7 +112,7 @@ public final class MachinePlates {
             double forward = -(ray.x * face.getStepX() + ray.z * face.getStepZ());
             if (forward <= 1e-5 || !(mount.scale() > 0)) return false;
             double z = eye.x * face.getStepX() + eye.z * face.getStepZ() - (.502 - mount.inset());
-            double start = Math.max(0, (z - .16 * mount.scale()) / forward), end = z / forward;
+            double start = Math.max(0, (z - MAX_REACH * mount.scale()) / forward), end = z / forward;
             if (!(end >= start)) return false;
             double x = across(eye), dx = across(ray), w = HALF_W * mount.scale();
             if (Math.abs(dx) < 1e-8) {
@@ -232,7 +235,8 @@ public final class MachinePlates {
     static Optional<Plate> build(FormedMachine machine) {
         Optional<ControlPart> control = ControlPart.of(machine);
         if (control.isEmpty()) return Optional.empty();
-        Optional<BlockPos> at = control.get().offset(machine.layout());
+        boolean modular = machine instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty();
+        Optional<BlockPos> at = control.get().stationOffset(machine.layout(), modular);
         if (at.isEmpty()) return Optional.empty();
         List<MachinePanel.Gauge> gauges = MachinePanels.source(machine).map(s -> s.gauges(machine)).orElse(List.of());
         if (gauges.size() > MAX_GAUGES) gauges = gauges.subList(0, MAX_GAUGES);
@@ -248,7 +252,63 @@ public final class MachinePlates {
 
     /** A thumbnail sent in the existing, change-only block update. Never serialize a panel or stacks
      * into the plate. A face with no reported process is stationary, even with its run lever up. */
-    public record Glance(MachinePanel.Kind state, int stroke, int load, int selector, String title) {
+    /** Public hardware description. A legacy knob position with no named axis stays
+     * anonymous. Neither operation nor inspection-only data is exposed by this tag. */
+    public enum Knob {
+        NONE("",0), REDSTONE("redstone",3), DIRECTION("direction",2);
+        public final String setting;
+        public final int stops;
+        Knob(String setting,int stops) { this.setting=setting;this.stops=stops; }
+        static Knob of(String key,int stops,int selected) {
+            if (selected<0 || selected>=stops) return NONE;
+            for(var axis:values()) if(axis.setting.equals(key) && axis.stops==stops) return axis;
+            return NONE;
+        }
+    }
+
+    /** Only the fitted gates and a normalized bed level. No items, recipe, viewing
+     * context or claims enter this thumbnail. -1 means the channel is not fitted. */
+    public record Hardware(int feed, int eject, int bed, int readings) {
+        /** Distinguish reported empty buffers from a host without those readings. */
+        public static final int IN = 1, OUT = 2, CYCLE = 4;
+        public Hardware(int feed, int eject, int bed) { this(feed,eject,bed,0); }
+        public static final Hardware NONE = new Hardware(-1, -1, -1);
+        public Hardware {
+            if (feed < -1 || feed > 1) feed = -1;
+            if (eject < -1 || eject > 1) eject = -1;
+            if (bed < -1 || bed > 255) bed = -1;
+            if ((readings & ~7) != 0) readings = 0;
+        }
+
+        int packed() { return (feed + 1) | ((eject + 1) << 2) | ((bed + 1) << 4); }
+        static Hardware unpack(int bits) {
+            if ((bits & ~0x1fff) != 0) return NONE;
+            return new Hardware((bits & 3) - 1, ((bits >>> 2) & 3) - 1, (bits >>> 4) - 1);
+        }
+
+        static Hardware load(CompoundTag tag) {
+            var h = unpack(tag.getInt("plate_fittings"));
+            return new Hardware(h.feed,h.eject,h.bed,tag.getInt("plate_readings"));
+        }
+
+        static Hardware read(MachineHost host, List<MachineSettings.Def> settings, MachinePanel.Flow flow, boolean hand) {
+            int feed = settings.contains(MachineSettings.FEED) ? MachineSettings.get(host, MachineSettings.FEED) : -1;
+            int eject = settings.contains(MachineSettings.EJECT) ? MachineSettings.get(host, MachineSettings.EJECT) : -1;
+            int bed = hand && !flow.in().isEmpty() ? Math.round(255 * flow.in().getFirst().fill()) : -1;
+            int visible = (!flow.in().isEmpty() ? IN : 0) | (!flow.out().isEmpty() ? OUT : 0);
+            if (hand || flow.progress() > 0) visible |= CYCLE;
+            return new Hardware(feed, eject, bed, visible);
+        }
+    }
+
+    public record Glance(MachinePanel.Kind state, int stroke, int load, int selector, String title, Knob knob,
+                         boolean manual, Hardware hardware) {
+        public Glance(MachinePanel.Kind state, int stroke, int load, int selector, String title, Knob knob, boolean manual) {
+            this(state, stroke, load, selector, title, knob, manual, Hardware.NONE);
+        }
+        public Glance(MachinePanel.Kind state, int stroke, int load, int selector, String title) {
+            this(state,stroke,load,selector,title,Knob.NONE,false);
+        }
         public Glance(MachinePanel.Kind state, int stroke, int load, int selector) {
             this(state,stroke,load,selector,"");
         }
@@ -274,11 +334,17 @@ public final class MachinePlates {
             if (!(host instanceof FormedHost)
                     && host.name().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents text
                     && text.getArgs().length==0 && text.getKey().length()<=160) title=text.getKey();
-            return new Glance(state, stroke, stock, selected, title);
+            var knob=def.map(d->Knob.of(d.id(),d.options(),selected)).orElse(Knob.NONE);
+            boolean manual=!flow.in().isEmpty() && flow.in().getFirst().allows(MachinePanel.Buffer.STROKE);
+            return new Glance(state, stroke, stock, selected, title,knob,manual,Hardware.read(host,settings,flow,manual));
         }
 
         void write(CompoundTag tag) {
             if (!title.isEmpty()) tag.putString("plate_title",title);
+            if (knob!=Knob.NONE) tag.putString("plate_axis",knob.setting);
+            if (manual) tag.putBoolean("plate_stroke",true);
+            if (hardware.packed()!=0) tag.putInt("plate_fittings",hardware.packed());
+            if (hardware.readings()!=0) tag.putInt("plate_readings",hardware.readings());
             if (!equals(EMPTY))
                 tag.putInt("glance", state.ordinal() | (stroke << 3) | (load << 11) | ((selector + 1) << 13));
         }
@@ -287,7 +353,12 @@ public final class MachinePlates {
             int bits = tag.getInt("glance");
             int n = bits & 7;
             if (n >= MachinePanel.Kind.values().length) return EMPTY;
-            return new Glance(MachinePanel.Kind.values()[n], (bits >>> 3) & 255, (bits >>> 11) & 3, (bits >>> 13) - 1, tag.getString("plate_title"));
+            int selected=(bits >>> 13)-1;
+            String axis=tag.getString("plate_axis");
+            var knob=Knob.of(axis,axis.equals("redstone")?3:2,selected);
+            return new Glance(MachinePanel.Kind.values()[n], (bits >>> 3) & 255, (bits >>> 11) & 3,
+                    selected,tag.getString("plate_title"),knob,tag.getBoolean("plate_stroke"),
+                    Hardware.load(tag));
         }
     }
 }

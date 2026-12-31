@@ -104,4 +104,18 @@ public final class WireGrid {
         }
         return net;
     }
+
+    /** One shared signal walk. Consumers check their own endpoint direction and limits. */
+    static Net signal(Level level, WireBundleBlockEntity be, WireColour colour) {
+        var net=be.signalNets[colour.ordinal()];
+        if (net==null || net.stale()) {
+            net=walk(level,be.getBlockPos(),colour);
+            for (long cell:net.tiles()) {
+                var pos=BlockPos.of(cell);
+                if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof WireBundleBlockEntity tile
+                        && tile.isSignal() && tile.has(colour)) tile.signalNets[colour.ordinal()]=net;
+            }
+        }
+        return net;
+    }
 }

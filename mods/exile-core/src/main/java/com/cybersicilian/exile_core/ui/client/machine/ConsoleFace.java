@@ -1,0 +1,205 @@
+package com.cybersicilian.exile_core.ui.client.machine;
+
+import static com.cybersicilian.exile_core.multiblock.panel.MachinePlates.*;
+import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
+import static com.cybersicilian.exile_core.ui.client.machine.CabinetSeam.*;
+import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
+import static com.cybersicilian.exile_core.ui.client.machine.PlateFrame.*;
+import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
+import static java.lang.Math.*;
+
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
+import com.cybersicilian.exile_core.ui.client.machine.DisplayPlan.Bay;
+import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
+import net.minecraft.network.chat.Component;
+
+/** A process, a readout bank and one working station share a case. All other
+ * stations are real, separately paid islands with their own local coordinates. */
+final class ConsoleFace {
+    static final int FOOT=78;
+    private ConsoleFace() {}
+
+    /** The precise details move into the unused lower apron, outside the control sweep. */
+    static void rail(WorldInk ink,Era era,Kind kind,double progress) {
+        int metal=alloy(ink);
+        ink.mould.shoe(66,383,444,52,1.2,4,0x291c16,metal);
+        ink.mould.band(68,385,440,48,4,4.1,2,5.3,shade(metal,.65));
+        lamp(ink,37,408,kind,1.02);
+    }
+
+    private static Component state(Plate plate,Kind kind) {
+        return plate.lever()==Lever.HOLD?tr("setting.run.1"):tr("state."+kind.id());
+    }
+
+    static void glance(WorldInk ink,Component name,Plate plate,Kind kind,PlateMotion m,boolean moving) {
+        var era=plate.era();
+        CabinetCase.mount(ink,era);
+        var plan=m.book.windows().forRig(m.rig.id()).displays();
+        if(m.tileIndex==0 && ink.shape.joined()) {
+            var controls=m.station(plate).controls();
+            if(!controls.isEmpty()) {
+                ConsoleStation.draw(ink,era,controls,(h,plane)->{
+                    plane.enter(ink);
+                    SwitchArt.draw(ink,h,-1,-1);
+                    ink.pop();
+                });
+                // The die itself shows play/stop. Controls without a clear
+                // pictogram retain their one-word titles on the rail.
+                if (controls.size()==3 && ink.close) {
+                    ink.plane(6);
+                    for(int i=0;i<2;i++) {
+                        var b=controls.get(i).binding;
+                        switch(b.spec().shape()) {
+                            case START,STOP -> {}
+                            default -> ink.text(b.title(),136+i*256,14,208,29,LETTER);
+                        }
+                    }
+                }
+                status(ink,plate,kind);
+                return;
+            }
+            // A fitted station without a public actuator must never impersonate a switch.
+            diagnostics(ink,plate,kind);
+            return;
+        }
+        var bay=m.tileIndex==0?Bay.GAUGES:plan.bay(m.tileIndex);
+        switch(bay) {
+            case DRIVE -> motor(ink,name,plate,m,kind,moving);
+            case GAUGES -> gauges(ink,plate,kind,m);
+            case STOCK -> stock(ink,plate,kind);
+            case STATE -> diagnostics(ink,plate,kind);
+            case CYCLE -> cycle(ink,plate,kind,m.progress());
+            case VENT -> vent(ink,era);
+        }
+    }
+
+    private static void status(WorldInk ink,Plate plate,Kind kind) {
+        ink.mould.shoe(81,383,366,51,1.4,5,0x211916,iron(ink));
+        ink.mould.band(84,386,360,45,5,5.1,2.2,6,alloy(ink));
+        ink.plane(12);
+        ink.text(state(plate,kind),W*.5,407,328,27,CREAM);
+        lamp(ink,45,406,kind,1.05);
+    }
+
+    static Area driveBox(ConsoleSkin skin) {
+        return skin.radiance().press()?new Area(19,10,490,346):new Area(48,27,432,317);
+    }
+
+    private static void motor(WorldInk ink,Component name,Plate plate,PlateMotion m,Kind kind,boolean moving) {
+        var era=plate.era();
+        int brass=alloy(ink),cast=iron(ink);
+        ink.plane(6);
+        ink.text(name,W*.5,-22,471,39,CREAM);
+        if(ink.close && !ink.shell.skin().radiance().press()) {
+            CaseFittings.well(ink,33,12,462,347,16,32,12,cast,shade(brass,.79));
+            int pipe=era==Era.HEARTH?cast:brass;
+            for(int i=0;i<2;i++) {
+                double x=i==0?1:W-67;
+                tube(ink,x,151,66,42,pipe);
+                ink.mould.shoe(i==0?12:W-40,136,28,72,2.5,21,pipe,shade(pipe,1.42));
+                ink.mould.shoe(i==0?42:W-58,144,16,56,2.5,16,shade(pipe,.79),pipe);
+            }
+        }
+        int load=plate.glance().load();
+        boolean heating=m.rig.firebox() && kind==Kind.WORKING && plate.lever()!=Lever.HOLD;
+        var view=driveBox(ink.shell.skin());
+        engine(ink,m.rig,view,m.phase(),moving,(load&1)!=0,(load&2)!=0,
+                PlateMotion.fault(kind),heating,m.glass);
+        CaseFittings.well(ink,38,370,452,58,10,16,6.7,cast,shade(brass,.86));
+        progress(ink,52,386,424,24,m.progress(),kind);
+    }
+
+    private static void gauges(WorldInk ink,Plate plate,Kind kind,PlateMotion m) {
+        int count=min(MAX_GAUGES,plate.gauges().size());
+        if(count==0) {
+            diagnostics(ink,plate,kind);
+            return;
+        }
+        if(ink.close) SightRail.draw(ink,plate,m,count);
+        for(int i=0;i<count;i++) {
+            var box=dialBox(count,i);
+            if(ink.close) CaseFittings.dialSeat(ink,box.cx(),box.cy(),box.w(),count==1?357:count==2?326:242);
+            PanelMeters.console(ink,box,m.scale(i,plate.gauges().get(i)),m.travel(i),m.needle(i));
+        }
+    }
+
+    static void tube(WorldInk ink,double x,double y,double w,double h,int copper) {
+        ink.slab(x,y,w,h,1.3,9,shade(copper,.45),shade(copper,.71));
+        ink.solid(x,y+h*.14,w,h*.63,9.22,copper,ink.light);
+        ink.solid(x,y+h*.2,w,h*.18,9.41,shade(copper,1.58),ink.print);
+        ink.solid(x,y+h*.75,w,h*.1,9.5,shade(copper,.52),ink.light);
+    }
+
+    private static void diagnostics(WorldInk ink,Plate plate,Kind kind) {
+        lamp(ink,W*.5,135,kind,4.18);
+        ink.plane(14);
+        ink.text(state(plate,kind),W*.5,297,434,42,CREAM);
+
+    }
+
+    private static void stock(WorldInk ink,Plate plate,Kind kind) {
+        int load=plate.glance().load();
+        for(int i=0;i<2;i++) {
+            boolean present=(load&(1<<i))!=0;
+            double x=139+i*250;
+            ink.plane(4);
+            ink.text(i==0?tr("side.in"):tr("side.out"),x,19,206,30,CREAM);
+            ink.mould.shoe(x-89,80,178,208,1.2,4.2,0x160e0c,ink.stock.rim());
+            ink.mould.band(x-84,85,168,198,7,4.3,4,9,ink.stock.face());
+            if(present) {
+                ink.slab(x-46,141,92,91,4.4,8,ink.stock.rim(),ink.stock.face());
+                ink.solid(x-40,147,81,10,8.2,ink.stock.accent(),ink.print);
+                ink.solid(x-5,142,10,89,8.3,ink.stock.accent(),ink.print);
+            } else ink.solid(x-33,182,66,7,5,ink.stock.face(),ink.light);
+            if(ink.close) ink.pane(x-78,91,156,186,10);
+        }
+        status(ink,plate,kind);
+    }
+
+    private static void cycle(WorldInk ink,Plate plate,Kind kind,double share) {
+        int metal=alloy(ink);
+        for(int i=0;i<20;i++) {
+            double a=round(i*15.5);
+            ink.pivot(264,183,a-147);
+            ink.slab(257,4,14,41,1.2,6,ink.stock.rim(),i<share*20?metal:shade(metal,.25));
+            ink.pop();
+        }
+        lamp(ink,264,183,kind,2.2);
+        ink.plane(14);
+        ink.text(state(plate,kind),264,389,428,30,CREAM);
+    }
+
+    private static void vent(WorldInk ink,Era era) {
+        int metal=iron(ink);
+        ink.mould.shoe(54,11,420,362,1.1,4.4,shade(metal,.52),metal);
+        for(int i=0;i<6;i++){
+            double y=54+i*49;
+            ink.solid(105,y,318,27,4.7,0xff100d0b,ink.light);
+            ink.slab(103,y,322,10,4.8,12.2,shade(metal,.52),metal);
+            ink.solid(104,y,320,2,12.4,shade(metal,1.25),ink.print);
+        }
+    }
+
+    static void distant(WorldInk ink,Plate plate,Kind kind,InstrumentBook book,InstrumentBook.Rig rig,int index) {
+        CabinetCase.mount(ink,plate.era());
+        var plan=book.windows().forRig(rig.id()).displays();
+        if((index==0 && !ink.shape.joined() || index>0 && plan.bay(index)==Bay.GAUGES) && !plate.gauges().isEmpty()) {
+            var layout=book.layouts().get(rig.layout());
+            int n=min(MAX_GAUGES,plate.gauges().size());
+            for(int i=0;i<n;i++) PanelMeters.distant(ink,distantGauge(n,i),PlateMotion.gaugePart(layout,i).travel(),
+                    InstrumentResponse.bounded(plate.gauges().get(i).share()));
+        } else if(index>0 && plan.bay(index)==Bay.VENT) vent(ink,plate.era());
+        else {
+            lamp(ink,264,145,kind,3.75);
+            progress(ink,42,303,444,34,plate.glance().stroke()/255.,kind);
+        }
+    }
+
+    static Area dialBox(int count,int i) {
+        int size=count==1?356:count==2?248:218;
+        int x=count==3 && i<2?(i==0?133:395):264;
+        int y=count==1?183:count==2?(i==0?61:320):(i==2?314:76);
+        return new Area(x-size/2,y-size/2,size,size);
+    }
+}

@@ -15,12 +15,19 @@ import net.minecraft.core.Direction;
 import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
 
 /** Geometry changes on fitting, removal and chunk boundaries. Gauge changes never move a control.
- * Every island starts with a full operator plate. Further tiles give individual dials room. */
+ * Every island starts with a full operator plate. Other cells share the mechanism, gauges and stock indicators. */
 public final class PanelWall {
     private PanelWall() {}
-    /** A wall's first cell carries the working desk. Other cells enlarge one public reading.
-     * Keep the original gauge index through projection and calibration. */
-    public record Tile(BlockPos offset,Direction face,int index,int size,boolean right,boolean below) {
+    /** A connected wall has one operator. Every tile opens its enlarged readout.
+     * The shape is also the server grip boundary. Right and bottom own their shared seams. */
+    public record Tile(BlockPos offset,Direction face,int index,int size,boolean right,boolean below,PanelShape shape) {
+        public Tile(BlockPos offset,Direction face,int index,PanelShape shape) {
+            this(offset,face,index,shape.cells().size(),shape.has(PanelShape.RIGHT),shape.has(PanelShape.BOTTOM),shape);
+        }
+        public Tile(BlockPos offset,Direction face,int index,int size,boolean right,boolean below) {
+            this(offset,face,index,size,right,below,new PanelShape(0,1,0,face,List.of(offset),
+                    (right?PanelShape.RIGHT:0)|(below?PanelShape.BOTTOM:0),FrameSocket.Role.FRAME,true));
+        }
         public Tile(BlockPos offset,Direction face,int index) {
             this(offset,face,index,index+1,false,false);
         }
@@ -64,37 +71,36 @@ public final class PanelWall {
     }
 
     static Plate operator(List<Tile> tiles,Plate base,BlockPos offset,Direction side) {
+        var tile=active(tiles,offset,side);
+        return tile==null?null:tile.mount(base);
+    }
+
+    static Tile active(List<Tile> tiles,BlockPos offset,Direction side) {
         for (var tile:tiles) if (tile.operator() && tile.offset().equals(offset)
-                && (side==null || tile.face()==side)) return tile.mount(base);
+                && (side==null || tile.face()==side)) return tile;
         return null;
     }
 
     private static List<Tile> layout(FormedMasterBlockEntity m) {
         var level=m.level();
         var planes=new java.util.EnumMap<Direction,Map<BlockPos,Direction>>(Direction.class);
+        var fittings=new ArrayList<PanelShape.Fitting>();
         for (var offset:m.frameOffsets()) {
             var at=m.controllerPos().offset(offset);
             if (!level.isLoaded(at) || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
                     || !part.fitted() || !part.masterPos().equals(m.controllerPos())) continue;
             for (var side:part.rack().faces()) {
-                if (part.rack().role(side)==FrameSocket.Role.PANEL
-                        && (level.isClientSide || FrameSocket.allows(m,at,FrameSocket.Role.PANEL,side)))
-                    planes.computeIfAbsent(side,key->new HashMap<>()).put(offset,side);
+                var role=part.rack().role(side);
+                if (role==FrameSocket.Role.FRAME || !level.isClientSide && !FrameSocket.allows(m,at,role,side)) continue;
+                if (role==FrameSocket.Role.PANEL) planes.computeIfAbsent(side,key->new HashMap<>()).put(offset,side);
+                else fittings.add(new PanelShape.Fitting(offset,side,role));
             }
         }
-        return planes.values().stream().flatMap(cells->arrange(cells).stream()).toList();
+        return PanelShape.arrange(planes.values(),fittings,m.rotation());
     }
 
     static List<Tile> arrange(Map<BlockPos,Direction> cells) {
-        var result=new ArrayList<Tile>();
-        // Each seam belongs to its left or upper cabinet, in the same axes used for picking.
-        for (var group:PanelTopology.groups(cells)) for (int i=0;i<group.size();i++) {
-            var at=group.get(i);
-            var face=cells.get(at);
-            result.add(new Tile(at,face,i,group.size(),
-                    cells.get(at.relative(face.getCounterClockWise()))==face,cells.get(at.below())==face));
-        }
-        return List.copyOf(result);
+        return PanelShape.arrange(List.of(cells),List.of(),0);
     }
 
     public static void useExtension(ServerPlayer player, FormedMasterBlockEntity master,BlockHitResult hit) {

@@ -58,14 +58,43 @@ final class CabinetType {
         }
     }
 
+    private static double sharedHeight(Area box,boolean label,CabinetInk compact) {
+        double height=clamp(box.h()*.081,9.25,11.5);
+        return compact==null?height:compact.em(height,rail(box)-4.5-(label?.35:2.3));
+    }
+
+    /** Left edge of actual engraved letters. A wrapped title owns the entire rail. */
+    static double titleLeft(InstrumentCanvas ink,Area box,Component text) {
+        var panel=ink instanceof CabinetInk gui && gui.compact()?gui:null;
+        double width=box.w()-(panel==null?14:8);
+        double height=sharedHeight(box,true,panel);
+        int length=ink.font.width(text);
+        if(length*height/8>width*1.37) return box.cx()-width*.5;
+        return fit(length,box.cx(),0,width,height,false).left();
+    }
+
     static void badge(InstrumentCanvas ink,Area box,boolean label,Component full,int colour) {
         double h=rail(box)-4.5;
         double y=label?box.y()+3.85+h*.5:box.bottom()-3.85-h*.5;
         double em=min(h-4.1,clamp(box.h()*.094,8.7,11.6));
-        double available=box.w()-24;
+        var panel=ink instanceof CabinetInk screen && screen.compact()?screen:null;
+        double available=box.w()-(ink.shared?(panel==null?14:8):24);
+        if (panel!=null) em=panel.em(em,h-2.6);
+        if (ink.shared) {
+            double height=sharedHeight(box,label,panel);
+            if (ink instanceof WorldInk world) world.plane(6.8);
+            if (label) {
+                double span=ink.font.width(full)*height/8;
+                if (span>available*1.37) pair(ink,full,box.cx(),y,available,h+1.2,CabinetInk.LETTER);
+                else ink.lettering(full,box.cx(),y,available,height,CabinetInk.LETTER,false);
+                if (ink instanceof WorldInk world) world.plane(3.6);
+                return;
+            }
+            em=height;
+        }
         Component value=full;
         double length=ink.font.width(full)+2;
-        if (!label && length*.92>available-11 && full.getString().contains(" / ")) {
+        if (!label && length*(panel==null?.92:em/8)>available-11 && full.getString().contains(" / ")) {
             value=Component.literal(full.getString().replace(" / ","/"));
             length=ink.font.width(value)+2;
         }
@@ -77,6 +106,7 @@ final class CabinetType {
             pair(ink,value,box.cx(),y,w-11.5,h-3.3,colour);
         else ink.lettering(value,box.cx(),y,w-11.5,em,colour,false);
         ink.endBadge();
+        if (ink.shared && ink instanceof WorldInk world) world.plane(3.6);
     }
 
     /** The footer sits below the glass and above the travelling completion rule. Reserve a

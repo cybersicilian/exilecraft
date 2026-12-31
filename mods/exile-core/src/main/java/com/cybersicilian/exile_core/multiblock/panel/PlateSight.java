@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FrameSocket;
+import java.util.List;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
 import net.minecraft.core.Direction;
@@ -38,6 +40,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  */
 public final class PlateSight {
     public static final String LOOK = "look";
+    public static final String INSPECT = "read_fitting";
     public static final int PERIOD = 5;
     private static final int LEASE = 20;
     private static final Map<UUID, Cursor> viewers = new HashMap<>();
@@ -85,12 +88,22 @@ public final class PlateSight {
     // Gauge values and lever position can change while the player holds a control.
     // Only the identity of the physical mount and its installation invalidate the grip.
     record Target(BlockPos offset, Direction face, MachinePlates.Mount mount, Object part, long revision) {
+        private record Installation(Object rack,List<BlockPos> cells,boolean console) {}
+
         static Target of(MachinePlates.Plate plate, Object part) {
+            return of(plate,part,List.of(plate.control()));
+        }
+
+        static Target of(MachinePlates.Plate plate, Object part, List<BlockPos> cells) {
+            return of(plate,part,cells,cells.size()>1);
+        }
+
+        static Target of(MachinePlates.Plate plate, Object part, List<BlockPos> cells,boolean console) {
             // Reload replaces the rack on the same part and restarts face counters.
             // Keep the rack identity and the chosen face revision independent of adjacent refits.
             if (part instanceof FormedPartBlockEntity f && f.fitted()) {
                 var rack = f.rack();
-                return new Target(plate.control(), plate.face(), plate.mount(), rack, rack.revision(plate.face()));
+                return new Target(plate.control(), plate.face(), plate.mount(), new Installation(rack,List.copyOf(cells),console), rack.revision(plate.face()));
             }
             return new Target(plate.control(), plate.face(), plate.mount(), part, 0);
         }
@@ -102,6 +115,7 @@ public final class PlateSight {
         boolean sampled, operated;
         int session;
         MachinePanels.Watch watch;
+        final PanelKnowledge.Delivery inspection=new PanelKnowledge.Delivery();
         Object owner;
         Target target;
 
@@ -166,13 +180,33 @@ public final class PlateSight {
                 || !level.mayInteract(p, cell) || !level.mayInteract(p, origin)) return null;
         var plate = base;
         var offset = cell.subtract(origin);
+        var footprint = List.of(offset);
+        boolean console=false;
         if (level.getBlockEntity(origin) instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty()) {
             if (!master.frameOffsets().contains(offset)) return null;
-            plate = PanelWall.operator(PanelWall.tiles(master), base, offset, block.getDirection());
+            var tile = PanelWall.active(PanelWall.tiles(master), offset, block.getDirection());
+            if (tile == null) return null;
+            plate = tile.mount(base);
+            footprint = tile.shape().cells();
+            console=tile.shape().console();
         } else if (!base.control().equals(offset)) return null;
         if (plate == null || block.getDirection() != plate.face()) return null;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
-        return plate.aimedAtCabinet(eye, p.getLookAngle()) ? Target.of(plate, level.getBlockEntity(cell)) : null;
+        return plate.aimedAtCabinet(eye, p.getLookAngle()) ? Target.of(plate, level.getBlockEntity(cell), footprint,console) : null;
+    }
+
+    private static boolean passive(ServerPlayer p,BlockPos pos) {
+        if(!p.canInteractWithBlock(pos,0) || !p.serverLevel().mayInteract(p,pos))return false;
+        var hit=p.pick(p.blockInteractionRange(),1,false);
+        if(!(hit instanceof BlockHitResult block) || hit.getType()!=HitResult.Type.BLOCK
+                || !block.getBlockPos().equals(pos) || block.getDirection().getStepY()!=0) return false;
+        var side=block.getDirection();
+        var tile=p.serverLevel().getBlockEntity(pos);
+        if(tile instanceof InfoPanelEntity receiver)
+            return receiver.getBlockState().getBlock() instanceof InfoPanelBlock
+                    && receiver.getBlockState().getValue(InfoPanelBlock.FACING)==side;
+        return tile instanceof FormedPartBlockEntity part && part.fitted()
+                && part.rack().role(side)==FrameSocket.Role.PANEL;
     }
 
     private static void handle(ServerPlayer p, Request request) {
@@ -188,6 +222,16 @@ public final class PlateSight {
         if (!cursor.due(now, look)) return;
         if (!level.isLoaded(pos) || !MachinePanels.inReach(p, pos)) {
             if (cursor.session == id) cursor.release(p);
+            return;
+        }
+        if (look && INSPECT.equals(msg.arg())) {
+            // Reading a remote plate does not subscribe to the machine behind
+            // its cable, extend an old grip, or authorize any command.
+            if (passive(p,pos)) {
+                cursor.release(p);
+                cursor.last=now;
+                cursor.inspection.send(p);
+            }
             return;
         }
         var plate = MachinePlates.at(level, pos);

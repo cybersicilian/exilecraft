@@ -17,6 +17,30 @@ final class Moulding {
         }
     }
 
+    private static final int FLUTES=SIDES*2;
+    private static final double[] FX=new double[FLUTES+1],FY=new double[FLUTES+1];
+    private static final double[] TX=new double[FLUTES+1],TY=new double[FLUTES+1];
+    static {
+        // The valleys finish exactly on the straight segments of the turned
+        // bevel. This closes the tiny gaps that appear at grazing angles.
+        for(int i=0;i<=FLUTES;i++) {
+            int a=(i/2)%SIDES,b=((i+1)/2)%SIDES;
+            TX[i]=(COS[a]+COS[b])*.5;
+            TY[i]=(SIN[a]+SIN[b])*.5;
+            double f=i%2==0?1:.935;
+            FX[i]=TX[i]*f;
+            FY[i]=TY[i]*f;
+        }
+    }
+    void flutes(double cx,double cy,double rx,double ry,double back,double top,int colour) {
+        for(int i=0;i<FLUTES;i++) {
+            double x=cx+rx*FX[i],y=cy+ry*FY[i];
+            double u=cx+rx*FX[i+1],v=cy+ry*FY[i+1];
+            face(x,y,u,v,back,cx+rx*TX[i],cy+ry*TY[i],cx+rx*TX[i+1],cy+ry*TY[i+1],top,
+                    shade(colour,i%2==0?1.39:.74));
+        }
+    }
+
     private final WorldInk ink;
     private final Matrix3x2f transform;
 
@@ -47,7 +71,16 @@ final class Moulding {
         if (d<=0) return;
         band(x,y,w,h,d*1.45,back,0,top-d,rgb);
         band(x,y,w,h,d*1.45,top-d,d,top,trim);
-        ink.solid(x+d,y+d,w-2*d,h-2*d,top,shade(rgb,1),ink.light);
+        ink.stockFace(x+d,y+d,w-2*d,h-2*d,top,rgb);
+    }
+
+    private static final double[] HX={1,.5,-.5,-1,-.5,.5,1};
+    private static final double[] HY={0,.8660254,.8660254,0,-.8660254,-.8660254,0};
+
+    /** Six flats on the same normal-bearing stock as a turned rim. */
+    void hex(double x,double y,double r,double z,double end,double top,int metal) {
+        for(int i=0;i<6;i++)face(x+r*HX[i],y+r*HY[i],x+r*HX[i+1],y+r*HY[i+1],z,
+                x+end*HX[i],y+end*HY[i],x+end*HX[i+1],y+end*HY[i+1],top,metal);
     }
 
     /** A closed annulus or the sides of a turned cap. Independent axial radii allow elliptical glass. */
@@ -63,7 +96,7 @@ final class Moulding {
         }
     }
 
-    private void face(double x,double y,double u,double v,double z,
+    void face(double x,double y,double u,double v,double z,
                       double a,double b,double c,double d,double k,int colour) {
         // Normals in plate coordinates. Account for any rotation or scaling of the parent first.
         var m=transform;
@@ -79,12 +112,23 @@ final class Moulding {
         double lz=.73+sqrt(max(0,1-ink.eyeX*ink.eyeX-ink.eyeY*ink.eyeY));
         double cos=clamp((nx*lx+ny*ly+nz*lz)/sqrt(lx*lx+ly*ly+lz*lz),0,1);
         double spec=ink.close?ink.finish.polish()*pow(cos,16):0;
-        double light=.68+.36*max(0,nz)-.24*ny-.16*nx+spec*.84;
-        int tint=shade(colour,light);
-        var quad=ink.mesh.batch(SurfaceMesh.WHITE,tint,false,ink.light);
-        quad.point(m,x,y,z,0,0,(float)nx,(float)ny,(float)nz);
-        quad.point(m,a,b,k,0,1,(float)nx,(float)ny,(float)nz);
-        quad.point(m,c,d,k,1,1,(float)nx,(float)ny,(float)nz);
-        quad.point(m,u,v,z,1,0,(float)nx,(float)ny,(float)nz);
+        boolean grain=ink.close && !ink.shell.skin().grain().equals(SurfaceMesh.WHITE);
+        // The shadowed return and the burnished crest see different lights.
+        double light=.57+.44*max(0,nz)-.29*ny-.19*nx+spec*.68;
+        var art=grain?ink.shell.skin().grain():SurfaceMesh.WHITE;
+        int surface=shade(colour,grain?light*1.075:light);
+        if(ink.incident!=null) surface=ink.incident.tint(surface,(x+u+a+c)*.25,(y+v+b+d)*.25,(z+k)*.5,nx,ny,nz);
+        var quad=ink.mesh.batch(art,surface,false,ink.light);
+        // Rotate stock along the extrusion. The same local dimensions give the same
+        // grain at every view angle, without subdividing a wall into small quads.
+        double along=clamp((abs(dx)+abs(dy))/525.,.023,.994);
+        double across=clamp((abs(hx)+abs(hy)+abs(k-z))/109.,.052,.994);
+        double u0=x*.05093+y*.01592, v0=x*.01751+y*.05411;
+        double us=grain?(1-along)*(u0-floor(u0)):0;
+        double vs=grain?(1-across)*(v0-floor(v0)):0;
+        quad.point(m,x,y,z,us,vs,(float)nx,(float)ny,(float)nz);
+        quad.point(m,a,b,k,us,vs+across,(float)nx,(float)ny,(float)nz);
+        quad.point(m,c,d,k,us+along,vs+across,(float)nx,(float)ny,(float)nz);
+        quad.point(m,u,v,z,us+along,vs,(float)nx,(float)ny,(float)nz);
     }
 }

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.ui.client.machine;
 
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import com.cybersicilian.exile_core.multiblock.panel.PanelKnowledge;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -36,17 +37,17 @@ final class PlateOperator {
     private static PlateOperator current;
     private static int sequence;
     private static boolean held;
-    private record Opening(ClientLevel level,BlockPos origin,PanelWall.Tile tile,long time) {}
+    record Opening(ClientLevel level,BlockPos origin,PanelWall.Tile tile,Plate.Aim aim,long time) {}
     private static Opening opening;
 
     // A presentation hint only. The server still decides whether a screen opens at all.
-    static PanelWall.Tile opened(Minecraft mc,BlockPos origin) {
+    static Opening opened(Minecraft mc,BlockPos origin) {
         var hint=opening;
         opening=null;
         if (hint==null || mc.level!=hint.level || !origin.equals(hint.origin)
                 || Util.getMillis()-hint.time>2500) return null;
         var master=FormedParts.loadedMaster(mc.level,origin).orElse(null);
-        return master!=null && PanelWall.tiles(master).contains(hint.tile)?hint.tile:null;
+        return master!=null && PanelWall.tiles(master).contains(hint.tile)?hint:null;
     }
 
     private static boolean openWall(Minecraft mc) {
@@ -58,7 +59,17 @@ final class PlateOperator {
         var origin=master.controllerPos();
         var tile=PanelWall.find(PanelWall.tiles(master),hit.getBlockPos().subtract(origin),hit.getDirection());
         if (tile==null || tile.operator() && Screen.hasAltDown()) return false;
-        opening=new Opening(mc.level,origin,tile,Util.getMillis());
+        var base=com.cybersicilian.exile_core.multiblock.panel.MachinePlates.of(master.data()).orElse(null);
+        if (base==null) return false;
+        var plate=tile.mount(base);
+        var book=InstrumentAssets.current();
+        var rig=InstrumentAssets.resolve(book,mc,origin,base.glance().title());
+        var shell=book.housing().select(plate.era(),rig.id());
+        var camera=mc.gameRenderer.getMainCamera();
+        var eye=camera.getPosition().subtract(Vec3.atCenterOf(hit.getBlockPos()));
+        var ray=new Vec3(camera.getLookVector());
+        var aim=plate.aim(eye,ray,shell.pick()).orElse(null);
+        opening=new Opening(mc.level,origin,tile,aim,Util.getMillis());
         return true;
     }
 
@@ -69,12 +80,14 @@ final class PlateOperator {
     final BlockPos origin,cell;
     final int session;
     private Plate plate;
+    private final PanelShape placement;
     private long seen;
     private int refresh;
     private PlateDesk desk;
     private double x,y;
 
-    private PlateOperator(ClientLevel level,BlockPos origin,Plate plate) {
+    private PlateOperator(ClientLevel level,BlockPos origin,Plate plate,PanelShape placement) {
+        this.placement=placement;
         this.level=level;
         this.origin=origin.immutable();
         cell=origin.offset(plate.control()).immutable();
@@ -100,11 +113,13 @@ final class PlateOperator {
             zoom=1;
             opening=null;
             PanelKnowledge.clear();
+            InstrumentFocus.clear();
         });
         bus.addListener((ClientTickEvent.Post e)->tick());
         bus.addListener(PlateOperator::use);
         bus.addListener(PlateOperator::turn);
         bus.addListener(PlateOperator::focus);
+        bus.addListener(InstrumentFocus::render);
         bus.addListener((RenderHighlightEvent.Block e)-> {
             if (current!=null && current.desk!=null && current.cell.equals(e.getTarget().getBlockPos())
                     && current.aligned(Minecraft.getInstance())) e.setCanceled(true);
@@ -132,6 +147,7 @@ final class PlateOperator {
         var shell=desk==null?InstrumentAssets.current().housing().select(plate.era(),
                 InstrumentAssets.resolve(InstrumentAssets.current(),mc,origin,plate.glance().title()).id()):desk.shell();
         var aim=plate.aim(eye,ray,shell.pick()).orElseGet(()->plate.aim(eye,ray,shell.offset()).orElse(null));
+        if(desk!=null) aim=desk.contacts.through(plate,eye,ray,aim,desk.gripped());
         if (aim==null) return false;
         x=aim.u()*PlateFrame.W;
         y=aim.v()*PlateFrame.H;
@@ -140,11 +156,20 @@ final class PlateOperator {
 
     /** Called only from a rendered plate, including plates on ordinary blocks and inset worktops. */
     static PlateOperator target(Minecraft mc,BlockPos origin,Plate plate) {
+        return target(mc,origin,plate,null);
+    }
+
+    private boolean sameIsland(PanelShape next) {
+        return placement==null ? next==null : next!=null && placement.console()==next.console() && placement.cells().equals(next.cells());
+    }
+
+    static PlateOperator target(Minecraft mc,BlockPos origin,Plate plate,PanelShape shape) {
         if (!eligible(mc) || !hits(mc,origin.offset(plate.control()),plate)) return null;
         var next=current;
         if (next==null || mc.level!=next.level || !next.origin.equals(origin)
                 || !next.plate.control().equals(plate.control()) || next.plate.face()!=plate.face()
-                || !next.plate.mount().equals(plate.mount())) next=new PlateOperator(mc.level,origin,plate);
+                || !next.sameIsland(shape) || !next.plate.mount().equals(plate.mount()))
+            next=new PlateOperator(mc.level,origin,plate,shape);
         next.plate=plate;
         if (!next.aligned(mc)) return null;
         if (next!=current) { leave();current=next; }
@@ -168,6 +193,7 @@ final class PlateOperator {
     private static void tick() {
         var mc=Minecraft.getInstance();
         var t=current;
+        InstrumentFocus.tick(mc);
         boolean down=mc.options.keyUse.isDown();
         if (!down) held=false;
         if (opening!=null && (mc.level!=opening.level || Util.getMillis()-opening.time>2500)) opening=null;
@@ -211,7 +237,8 @@ final class PlateOperator {
         if (t.desk==null || t.desk.book()!=book) {
             var motion=new InstrumentMotion(book,InstrumentAssets.resolve(book,mc,panel),panel,
                     Util.getMillis(),s->play(t.level,t.cell,s));
-            t.desk=new PlateDesk(panel,motion,MachineModel.create(mc,panel),Util::getMillis,t::send);
+            t.desk=new PlateDesk(panel,motion,new MachineModel(),Util::getMillis,t::send);
+            t.desk.approach(t.placement);
         } else t.desk.observe(panel);
     }
 
@@ -224,6 +251,7 @@ final class PlateOperator {
         var t=current;
         if (!held) {
             if (e.getHand()!=InteractionHand.MAIN_HAND || openWall(mc) || t==null || t.desk==null
+                    || t.desk.book()!=InstrumentAssets.current()
                     || !canTouch(mc) || !t.aligned(mc) || !t.desk.press(t.x,t.y)) return;
             held=true;
         }
@@ -233,7 +261,8 @@ final class PlateOperator {
     }
     private static void turn(InputEvent.MouseScrollingEvent e) {
         var t=current;
-        if (t==null || t.desk==null || !Screen.hasAltDown() || e.getScrollDeltaY()==0
+        if (t==null || t.desk==null || t.desk.book()!=InstrumentAssets.current()
+                || !Screen.hasAltDown() || e.getScrollDeltaY()==0
                 || !t.aligned(Minecraft.getInstance())) return;
         if (t.desk.wheel(t.x,t.y,e.getScrollDeltaY()>0?1:-1,Screen.hasControlDown())) e.setCanceled(true);
     }

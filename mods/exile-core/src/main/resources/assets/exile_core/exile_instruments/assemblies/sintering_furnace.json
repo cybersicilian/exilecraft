@@ -1,6 +1,32 @@
 {
-  "windows": {"left": 132, "split": 124, "upper": ["meter.tank", "meter.charge", "gauge.0"], "lower": ["control.redstone", "meter.power_reserve", "gauge.1"], "tabs": ["work", "input", "power", "gas", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
-  "housing": {"foundry":{"depth":1.7}, "star":{"depth":1.32}},
+  "studies": [{"detail":"identify","devices":["work"],"read":["smithing 18","engineering 27","observation 38"],"title":"exile_core.fitting.press"}],
+  "working_parts": {
+    "body": "exile_core:formed/sintering_furnace",
+    "carrier": "exile_core:formed/sintering_furnace_ram",
+    "part": "ram",
+    "pivot": [8, 24, -24],
+    "swing": -10,
+    "scale": 1,
+    "stock": {"frame": "exile_core:textures/formed/star/stock_d_232634.png", "shaft": "exile_core:textures/formed/star/stock_p_8d9ba2.png", "edge": "exile_core:textures/formed/star/stock_j_af6134.png", "brace": "exile_core:textures/formed/star/stock_c_e6dec6.png"},
+    "glass": [
+      {"center": [-0.5365, 1.405, -3.788], "normal": "north", "width": 0.917, "height": 0.79, "tint": "a4dcea", "opacity": 0.06, "gloss": 0.88, "warmth": 0.12},
+      {"center": [0.5055, 0.945, -3.788], "normal": "north", "width": 1.003, "height": 1.71, "tint": "a4dcea", "opacity": 0.06, "gloss": 0.92, "warmth": 0.54},
+      {"center": [1.542, 0.945, -3.788], "normal": "north", "width": 0.904, "height": 1.71, "tint": "a4dcea", "opacity": 0.06, "gloss": 0.82, "warmth": 0.43}
+    ],
+    "press": {"bed": [0.5, 0.048, -1.5], "shoulder": 1.0625, "die_width": 1.05, "die_height": 0.148, "pad": 0.087, "spacing": 0.927, "tips": 0.658, "crown": 1.99, "heat": 0.94, "colour": "ff8528"}
+  },
+  "windows": {
+    "front": [
+      {"source": "gauge.0", "box": [16, 60, 110, 114], "style": "glass", "content": "tank.2.0", "inspect": "tank"},
+      {"source": "work", "style":"aperture", "inspect": "cycle_stage", "box": [132, 60, 263, 114]},
+      {"source": "gauge.1", "box": [401, 60, 111, 114], "style": "cells", "content": "charge.3.0", "inspect": "charge"},
+      {"source": "control.halt", "box": [16, 181, 110, 118]},
+      {"source": "control.run", "box": [131, 181, 116, 118]},
+      {"source": "control.redstone", "box": [252, 181, 130, 118]},
+      {"source": "control.feed", "box": [387, 181, 125, 118]}
+    ],
+    "displays": {"sights": [{"side": "left", "gauge": 0, "source": "tank.2.0"}], "station": ["run","halt","redstone"], "bays": ["drive","gauges","stock","state","cycle"], "faces": {"north": ["work", "gas"], "south": ["power", "output"], "west": ["input"], "east": ["checks"]}, "beside": {"fluid": "gas"}}, "sections": {"power": {"layout": {"mechanism": 162, "split": 56}}, "gas": {"layout": {"mechanism": 181, "split": 57}}, "input": {"layout": {"mechanism": 166, "coupling": "chute"}}}, "left": 132, "split": 124, "upper": ["meter.tank", "meter.charge", "gauge.0"], "lower": ["control.redstone", "meter.power_reserve", "gauge.1"], "tabs": ["work", "input", "power", "gas", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "housing": {"all":{"skin":{"radiance":{"press":true,"colour":"ff761b","output":1.31,"aperture":1,"falloff":21,"flicker":0.075}}}, "foundry":{"depth":1.7}, "star":{"depth":1.32, "hinges":true, "skin":{"casting":"695f60", "trim":"d58b33", "recess":1.33}}},
   "media": [{"device":"tank","travel":0.72},{"device":"flow","speed":0.92}],
   "machines": ["exile_core:sintering_furnace"],
   "signatures": [],
@@ -10,10 +36,12 @@
   "period": 3000,
   "speed": 1,
   "firebox": true,
-  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "stop", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "redstone", "feed", "eject", "feed_rate", "take_size", "limits", "valve", "throttle", "mixture", "restore"],
+  "controls": [{"ref": "run", "shape": "start", "material": "ceramic", "ms": 135}, {"ref": "run", "shape": "stop", "id": "halt", "material": "iron", "ms": 268, "return_ms": 260}, "redstone", {"ref": "feed", "shape": "run_hold", "material": "iron"}, "eject", "feed_rate", "take_size", "limits", "valve", "throttle", "mixture", "restore"],
   "layers": [
     {"art": "pipe", "box": [1, 40, 54, 26]},
     {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "axle", "box": [41, 68, 8, 37]},
+    {"art": "axle", "box": [111, 68, 8, 37]},
     {"art": "chamber", "box": [24, 15, 112, 62]},
     {"art": "glass", "box": [44, 30, 72, 31]},
     {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},

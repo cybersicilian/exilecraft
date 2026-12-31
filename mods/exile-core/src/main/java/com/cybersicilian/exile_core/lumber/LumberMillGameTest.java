@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.Optional;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -86,7 +87,18 @@ public final class LumberMillGameTest {
             IEnergyStorage power = level.getCapability(Capabilities.EnergyStorage.BLOCK, controller.offset(0, 0, -1), Direction.NORTH);
             if (power == null) throw new AssertionError("the power block has no energy face");
             int fed = 0;
-            while (fed < LumberMill.BATCH * LumberMill.FE_PER_LOG) fed += power.receiveEnergy(LumberMill.MAX_IN, false);
+            while (fed < LumberMill.BATCH * LumberMill.FE_PER_LOG) {
+                int extra = power.receiveEnergy(LumberMill.MAX_IN, false);
+                h.assertTrue(extra > 0, "the saw refused power");
+                fed += extra;
+            }
+            var saw = MillPanel.recipe(master).batch();
+            h.assertTrue(saw != null && saw.costs().getFirst().amount() == 1
+                    && saw.costs().getLast().amount() == LumberMill.feFor(master)
+                    && saw.limit() == LumberMill.BATCH && saw.ticks() == master.data().getInt(LumberMill.PERIOD),
+                    "the saw prices each log once and shows the current interval");
+            h.assertTrue(MillPanel.state(master).kind() == MachinePanel.Kind.WORKING
+                    && LumberMill.charge(master) == fed, "reading the saw spent charge");
             h.assertTrue(LumberMill.cut(master, level, 1) == LumberMill.BATCH, "a charged cut saws a batch");
             FormedStock s = LumberMill.stock(master);
             h.assertTrue(s.count() == 8 - LumberMill.BATCH, "four logs left on the deck");

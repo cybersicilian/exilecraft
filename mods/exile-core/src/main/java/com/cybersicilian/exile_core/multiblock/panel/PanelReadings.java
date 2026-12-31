@@ -65,19 +65,15 @@ public final class PanelReadings {
 
     /** Persist the interval that was actually scheduled. Speed changes apply to the next cycle. */
     public static void schedule(FormedMachine m, String next, long now, int ticks) {
-        m.data().putInt("cycle_ticks", ticks);
-        m.data().putLong(next, now + ticks);
+        BatchClock.schedule(m.data(), next, now, ticks);
     }
 
     public static float progress(FormedMachine m, String next, int fallback) {
-        int ticks = period(m, fallback);
-        long left = m.data().getLong(next) - m.level().getGameTime();
-        return 1f - Math.clamp(left / (float) Math.max(1, ticks), 0f, 1f);
+        return BatchClock.progress(m.data(), next, m.level().getGameTime(), fallback);
     }
 
     public static int period(FormedMachine m, int fallback) {
-        int ticks = m.data().getInt("cycle_ticks");
-        return ticks > 0 ? ticks : fallback;
+        return BatchClock.period(m.data(), fallback);
     }
 
     /** Keep the displayed recipe tied to the selected job, its actual unit costs and scheduled duration. */
@@ -90,6 +86,21 @@ public final class PanelReadings {
         if (power > 0) costs.add(measure(Items.REDSTONE, power, "fe", "power"));
         return new MachinePanel.Recipe(output.isEmpty() ? List.of() : List.of(output), false, false,
                 new MachinePanel.Batch(List.copyOf(costs), output.isEmpty() ? List.of() : List.of(Quantity.items(output)), ticks, limit));
+    }
+
+    /** A rack pass can split stock across several real products. Limit counts
+     * independent jobs per cycle, never the number of stacks one job produces. */
+    public static MachinePanel.Recipe machining(ItemStack input, List<ItemStack> products,
+                                                  int ticks, int limit, int power) {
+        if (input.isEmpty() || products.isEmpty()) return MachinePanel.Recipe.NONE;
+        var costs = new ArrayList<Quantity>();
+        costs.add(Quantity.items(input));
+        if (power > 0) costs.add(measure(Items.REDSTONE, power, "fe", "power"));
+        var queue = products.stream().filter(p -> !p.isEmpty()).map(ItemStack::copy).toList();
+        if (queue.isEmpty()) return MachinePanel.Recipe.NONE;
+        var made = queue.stream().map(Quantity::items).toList();
+        return new MachinePanel.Recipe(queue, false, false,
+                new MachinePanel.Batch(List.copyOf(costs), made, Math.max(0, ticks), Math.max(1, limit)));
     }
 
     public static Quantity measure(Item icon, int count, String unit, String key) {

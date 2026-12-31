@@ -30,6 +30,7 @@ final class InstrumentDeck {
     private final Map<String,MeterMotion> dials=new HashMap<>();
     private final Map<String,Integer> offsets=new HashMap<>();
     private final Map<MachinePage,Panel<MeterMotion>> panels=new HashMap<>();
+    private final Map<MachinePage,ServiceLayout.Drawing> castings=new HashMap<>();
     private final Map<MachinePage,List<MeterMotion>> entries=new HashMap<>();
     private final LongSupplier clock;
     private long previous;
@@ -70,6 +71,9 @@ final class InstrumentDeck {
         dials.clear();
         dials.putAll(readings);
         service.observe(p,dials,switches);
+        switches.assigned(service);
+        for(var group:entries.values())
+            group.removeIf(m->service.placed(ServiceTab.SourceKind.METER,m.sample.dial().id()));
         for (var tab:entries.keySet()) arrange(tab,index(tab));
     }
 
@@ -80,7 +84,12 @@ final class InstrumentDeck {
     private void arrange(MachinePage tab,int page) {
         if (tab==TUNE) switches.arrange(page);
         else if (tab.service!=null) service.arrange(tab,page);
-        else panels.put(tab,RackLayout.arrange(entries.get(tab),m->m.sample.dial().span(),page,bay,motion.windows.grid(bay)));
+        else {
+            var bank=DrawerBank.fit(entries.get(tab),m->m.sample.dial().span(),m->m.sample.dial().id(),
+                    ServiceTab.SourceKind.METER,page,bay,motion.windows);
+            panels.put(tab,bank.panel());
+            castings.put(tab,bank.drawing());
+        }
         finder=null;
     }
     private int index(MachinePage tab) {
@@ -111,26 +120,46 @@ final class InstrumentDeck {
     void draw(InstrumentCanvas ink,MachinePage page,List<Hit> hits,MachineModel model,
               Consumer<MachinePanel.Port> locate,Runnable controller,double x,double y,Consumer<Integer> slide) {
         finder=null;
-        var region=bay;
+        var region=page.service==null?bay:service.bay(page);
+        var body=new Area(11,27,506,region.height()-(count(page)>1?18:0));
+        var drawing=page.service!=null?service.drawing(page):page==TUNE?switches.casting():castings.get(page);
+        ServiceCasting.open(ink,body,drawing,snapshot,motion);
         if (page==TUNE) switches.draw(ink,hits,clock.getAsLong());
         else if (page.service!=null) {
             beginFront();
-            region=service.bay(page);
             for (var mount:service.panel(page).entries()) {
                 var item=mount.value();
                 var source=item.source();
+                var dial=source.kind()==ServiceTab.SourceKind.METER?dials.get(source.key()):null;
+                boolean reverse=ServiceCasting.connect(ink,service.drawing(page),mount,dial);
                 switch(source.kind()) {
                     case METER -> {
-                        var part=dials.get(source.key());
-                        front.add(part);
-                        drawMeter(ink,mount.tile(),part,hits,model,locate,controller,x,y);
+                        front.add(dial);
+                        drawMeter(ink,mount.tile(),dial,hits,model,locate,controller,x,y,reverse);
                     }
-                    case CONTROL -> switches.show(ink,hits,clock.getAsLong(),switches.control(source.key()),mount.tile());
+                    case CONTROL -> {
+                        var handle=switches.control(source.key());
+                        var mark=service.witness(page,switches.witness(handle));
+                        switches.show(ink,hits,clock.getAsLong(),handle,mount.tile(),mark);
+                    }
                     default -> service.draw(ink,page,mount.tile(),item,hits,locate);
                 }
             }
         } else for (var mount:panels.get(page).entries())
-            drawMeter(ink,mount.tile(),mount.value(),hits,model,locate,controller,x,y);
+            drawMeter(ink,mount.tile(),mount.value(),hits,model,locate,controller,x,y,false);
+        // One read-only aperture, after the actual controls. Its presence is
+        // independent of the viewer's skills, so tab navigation never jumps.
+        if(drawing!=null && drawing.window()!=null) {
+            var window=drawing.window();
+            var a=ServiceCasting.sight(window);
+            String key=a.has(x,y)?DriveInspection.of(motion,snapshot)
+                    .through(a,ink instanceof WorldInk,window.cy(),x,y):"work";
+            var title=motion.notes.name(key,null);
+            if(title==null)title=InstrumentMotion.status(snapshot);
+            var hint=InstrumentMotion.fault(snapshot)?snapshot.state().why():motion.notes.forDevice("work");
+            hits.add(new Hit(a,cell(a,title,hint,null),null,-1));
+        }
+        ink.shared=false;
         if (count(page)>1) {
             var a=new Area(220,region.footer(),88,18);
             ink.die(InstrumentSprite.TAG,a);
@@ -145,7 +174,7 @@ final class InstrumentDeck {
     }
 
     private void drawMeter(InstrumentCanvas ink,Area tile,MeterMotion part,List<Hit> hits,MachineModel model,
-                           Consumer<MachinePanel.Port> locate,Runnable controller,double x,double y) {
+                           Consumer<MachinePanel.Port> locate,Runnable controller,double x,double y,boolean reverse) {
         var s=part.sample;
         var plane=Plane.fit(tile,s.dial().scale());
         Face face=s.dial().face();
@@ -155,19 +184,20 @@ final class InstrumentDeck {
         }
         int n=CheckArt.count(s);
         int offset=3*floorMod(offsets.getOrDefault(s.dial().id(),0),max(1,ceilDiv(n,3)));
-        var caption=s.caption();
+        var caption=InspectionNotes.legend(s);
         if(n>3) caption=tr("dial.subpage",caption,1+offset/3,ceilDiv(n,3));
         RackPlate.print(ink,tile,s.title(),caption,s.warning()?0xffae66:CabinetInk.CREAM);
         RackPlate.annotation(ink,tile,motion.notes.forDevice(face.id()));
         plane.enter(ink);
-        if (face.measurement()) MeterArt.draw(ink,part);
+        if(face==Face.SIGNAL)ControlSeat.indicator(ink,motion.skin);
+        if (face.measurement()) MeterArt.draw(ink,part,reverse);
         else CheckArt.draw(ink,part,offset);
         ink.pop();
         ink.glass(tile,face);
         if (face==Face.HISTORY) samples(hits,s,plane);
-        Component name=s.title().copy().append(" · ").append(s.caption());
+        Component name=FittingNames.join(motion.notes.name(face.id(),s.title()),s.caption());
         if (part.medium.known() || face==Face.TANK)
-            name=name.copy().append(" · ").append(part.medium.name());
+            name=FittingNames.join(name,part.medium.name());
         var hint=motion.notes.with(CheckArt.describe(s,offset),face.id());
         Runnable next=n>3?()->cycle(s,1):null;
         Runnable previous=n>3?()->cycle(s,-1):null;
@@ -197,19 +227,22 @@ final class InstrumentDeck {
         finder=hasResources?plane.box(1,1,72,58):plane.box(9,1,82,58);
         model.add(finder,snapshot,hits,x,y,locate,controller);
         var port=model.port(snapshot);
+        if(port==null) {
+            model.draw(ink,finder,snapshot,null);
+            return;
+        }
         var type=PortTable.type(port);
         var name=port.face()==null?type:tr("face."+port.face().getSerializedName());
         var caption=tr("dial.connection",name,tr("mode."+PortTable.mode(port)));
         RackPlate.print(ink,plane.tile(),s.title(),caption,CabinetInk.CREAM);
         RackPlate.annotation(ink,plane.tile(),motion.notes.forDevice("port_finder"));
-        if (ink instanceof CabinetInk gui) model.draw(gui,finder,motion,snapshot,port.at());
-        else model.diagram(ink,finder,snapshot,port.at());
+        model.draw(ink,finder,snapshot,port.at());
         if (hasResources) {
-            int index=snapshot.ports().indexOf(port);
+            int index=port.resourceIndex(snapshot.ports());
             int count=0;
             plane.enter(ink);
             for (var channel:snapshot.signals().contents()) {
-                if (channel.port()!=index || !channel.matches(port.link()) || count>=3) continue;
+                if (index<0 || channel.port()!=index || !channel.matches(port.link()) || count>=3) continue;
                 double cy=11+19*count;
                 ink.die(RackSprite.NUMBER,77.5,cy-9,21.2,18);
                 var glass=meter.glass(channel.key());
@@ -219,7 +252,7 @@ final class InstrumentDeck {
             }
             ink.pop();
         }
-        var c=new Cell(plane.tile().w(),PortTable.name(port),
+        var c=new Cell(plane.tile().w(),motion.notes.name("port_finder",PortTable.name(port)),
                 motion.notes.with(MachineModel.details(snapshot,port,tr("dial.help.port_finder")),"port_finder"),
                 ()->model.cycle(snapshot,1),()->model.cycle(snapshot,-1),null,CabinetInput.PRINTED);
         hits.add(new Hit(plane.tile(),c,null,-1));
@@ -231,6 +264,29 @@ final class InstrumentDeck {
         return motion.windows.order(all);
     }
 
+    /** A work fitting names a mounted instrument, or points to the exact server gauge
+     * by slot. A coincident label, amount or recipe never chooses a destination. */
+    Runnable inspect(String key,int gauge,Consumer<MachinePage> open) {
+        if(!key.isEmpty() && dials.containsKey(key))return ()->reveal(key,open);
+        return gauge<0?null:service.inspectGauge(gauge,open);
+    }
+
+    boolean reveal(String key,Consumer<MachinePage> open) {
+        var meter=dials.get(key);
+        if(meter==null)return false;
+        if(service.reveal(key,open))return true;
+        var tab=meter.sample.dial().page()==Page.METERS?METERS:CHECKS;
+        if(!entries.get(tab).contains(meter))return false;
+        open.accept(tab);
+        for(int i=0;i<count(tab) && !shown(meter,tab);i++)arrange(tab,i);
+        return true;
+    }
+
+    boolean mountable(String key) {
+        var dial=dials.get(key);
+        return dial!=null && dial.sample.dial().face()!=Face.PORT_FINDER;
+    }
+
     /** The work window borrows the active reading and spring from its drawer. */
     boolean front(InstrumentCanvas ink,Area tile,String key,List<Hit> hits,Consumer<MachinePage> open) {
         var meter=dials.get(key);
@@ -239,21 +295,17 @@ final class InstrumentDeck {
         var face=s.dial().face();
         if (face==Face.PORT_FINDER) return false;
         front.add(meter);
-        var tab=s.dial().page()==Page.METERS?METERS:CHECKS;
-        RackPlate.print(ink,tile,s.title(),s.caption(),s.warning()?0xffae66:CabinetInk.CREAM);
+        RackPlate.print(ink,tile,s.title(),InspectionNotes.legend(s),s.warning()?0xffae66:CabinetInk.CREAM);
         RackPlate.annotation(ink,tile,motion.notes.forDevice(face.id()));
         Plane.fit(tile,s.dial().scale()).enter(ink);
         if (face.measurement()) MeterArt.draw(ink,meter);
         else CheckArt.draw(ink,meter,0);
         ink.pop();
         ink.glass(tile,face);
-        var name=s.title().copy().append(" · ").append(s.caption());
-        if (meter.medium.known() || face==Face.TANK) name.append(" · ").append(meter.medium.name());
+        var name=FittingNames.join(motion.notes.name(face.id(),s.title()),s.caption());
+        if (meter.medium.known() || face==Face.TANK) name=FittingNames.join(name,meter.medium.name());
         var details=motion.notes.with(CheckArt.describe(s,0),face.id());
-        hits.add(new Hit(tile,cell(tile,name,details,()->{
-            open.accept(tab);
-            for (int i=0;i<count(tab) && !shown(meter,tab);i++) arrange(tab,i);
-        }),null,-1));
+        hits.add(new Hit(tile,cell(tile,name,details,()->reveal(key,open)),null,-1));
         return true;
     }
 }

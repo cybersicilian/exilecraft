@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import static java.lang.Math.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.DETAIL;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.SIZE;
@@ -38,8 +40,16 @@ class WorldInk extends InstrumentCanvas {
     private double left, top, right, bottom;
     private boolean clipped;
     HousingBook.Shell shell=HousingBook.STANDARD;
+    PanelShape shape;
+    /** Edges sharing a signal bus can carry a continuous run of tube instead of a partition. */
+    int sharedEdges;
+    boolean receiver,energized;
+    boolean carries(int edge) { return (sharedEdges & edge) != 0; }
+    boolean console() { return shape!=null && shape.console(); }
+    boolean joins(int edge) { return shape!=null && shape.has(edge); }
     private double z, phase, returnDepth;
     private boolean hot;
+    RadiantGlass.Light incident;
 
     WorldInk(Font font, PoseStack pose, MultiBufferSource buffers, SurfaceMesh mesh, SurfaceBook.Finish finish,
              Dusk.Material stock, int light, boolean close, double eyeX, double eyeY) {
@@ -115,6 +125,17 @@ class WorldInk extends InstrumentCanvas {
         solid(x,y,w,h,front,colour|0xff000000,light);
     }
 
+    void stockFace(double x,double y,double w,double h,double at,int colour) {
+        if (incident!=null) colour=incident.tint(colour,x+w*.5,y+h*.5,at,0,0,1);
+        var grain=shell.skin().grain();
+        if (!close || grain.equals(SurfaceMesh.WHITE)) {
+            solid(x,y,w,h,at,colour|0xff000000,light);
+            return;
+        }
+        mesh.front(m,grain,x,y,w,h,at,.01,.01,clamp(w/515.,.06,.98),clamp(h/125.,.1,.98),
+                shade(colour,1.075),light,false);
+    }
+
     void solid(double x,double y,double w,double h,double at,int argb,int lit) {
         mesh.front(m,SurfaceMesh.WHITE,x,y,w,h,at,0,0,1,1,argb,lit,false);
     }
@@ -123,7 +144,16 @@ class WorldInk extends InstrumentCanvas {
     }
 
     private double altitude(double height) {
-        return 3+max(0,height)*hypot(m.m10,m.m11)*finish.relief()*shell.projection();
+        return capDepth(height,hypot(m.m10,m.m11));
+    }
+
+    double capDepth(double height,double scale) {
+        double reach=scale*finish.relief()*shell.projection();
+        // The full switch travel must fit the same sight envelope on both single
+        // and joined plates, even on the deepest legal housing. Scale the whole
+        // linkage, not just the peak. The moving cap and the pick stay coincident.
+        reach=min(reach,((MachinePlates.MAX_REACH-shell.offset())/HousingBook.UNIT-3)/21.);
+        return 3+max(0,height)*reach;
     }
 
     @Override void elevation(double height) { z=altitude(height); }
@@ -358,21 +388,26 @@ class WorldInk extends InstrumentCanvas {
             mould.ring(cx,cy,rx*neck,ry*neck,mid,shoulder/neck,mid+bevel*.22,shade(base,.78));
             back=mid+bevel*.22;
         }
-        mould.ring(cx,cy,rx*shoulder,ry*shoulder,back,1,z-bevel,base);
+        if(tool==RackSprite.KNOB && z-bevel-back>.22) {
+            // Narrow vertical flutes follow the spindle around, not the camera.
+            mould.flutes(cx,cy,rx*shoulder,ry*shoulder,back,z-bevel,base);
+        } else mould.ring(cx,cy,rx*shoulder,ry*shoulder,back,1,z-bevel,base);
         mould.ring(cx,cy,rx*shoulder,ry*shoulder,z-bevel,.986/shoulder,z-.04,shade(base,1.47));
         return true;
     }
 
-    double bezelRise(double radius) {
-        return close && radius>=6?clamp(radius*.19*hypot(m.m00,m.m01),2,8)*shell.roundness():0;
+    double bezelRise(double r) {
+        if (!close || r<6) return 0;
+        return max(2.8,min(10.75,r*.27*hypot(m.m00,m.m01)))*shell.roundness();
     }
 
     private void bezel(double x,double y,double r,double z) {
         double top=z+bezelRise(r);
         if (top==z) return;
-        mould.ring(x,y,r,r,z-.2,.978,top-1,stock.face());
-        mould.ring(x,y,r*.978,r*.978,top-1,.966,top,stock.accent());
-        mould.ring(x,y,r*.9447,r*.9447,top,.963,z+.05,stock.rim());
+        mould.ring(x,y,r,r,z-.2,.978,top-1.6,shade(stock.rim(),.67));
+        mould.ring(x,y,r*.978,r*.978,top-1.6,.966,top,shade(stock.face(),1.13));
+        mould.ring(x,y,r*.9447,r*.9447,top,.981,top-.35,shell.skin().trim());
+        mould.ring(x,y,r*.927,r*.927,top-.35,.976,z+.05,shade(stock.rim(),.55));
     }
 
     @Override void sample(MediumSurface.Tile tile,double x,double y,double w,double h,
@@ -380,5 +415,51 @@ class WorldInk extends InstrumentCanvas {
         var at=LightTexture.pack(max(brightness,LightTexture.block(light)),LightTexture.sky(light));
         mesh.front(m,tile.atlas(),x,y,w,h,next(),tile.u()+a*tile.width(),tile.v()+b*tile.height(),
                 width*tile.width(),height*tile.height(),colour,at,true);
+    }
+
+    /** Keep a single continuous grain around the chamfers and folded inside corners. */
+    void lining(ConsoleSkin skin,double x,double y,double u,double v) {
+        double dx=ConsoleOutline.X,dy=ConsoleOutline.Y;
+        double w=PlateFrame.W+2*dx,h=PlateFrame.H+2*dy;
+        var batch=mesh.batch(skin.backing(),0xff000000|skin.glaze(),false,light);
+        batch.point(m,x,y,1,(x+dx)/w,(y+dy)/h,0,0,1);
+        for(int i=0;i<2;i++) batch.point(m,PlateFrame.W*.5,PlateFrame.H*.5,1,.5,.5,0,0,1);
+        batch.point(m,u,v,1,(u+dx)/w,(v+dy)/h,0,0,1);
+    }
+
+    /** Mount the scale on two layers. The glass clears the spindle. The number
+     * plate bridges the lower rim even on low-relief ceramic cabinets. */
+    void scaleGlass(double dial,double cx,double cy,double radius,double x,double y,double w,double h) {
+        if (!close) return;
+        double rim=dial+bezelRise(radius);
+        double cover=max(rim-.35,z+.55);
+        double gloss=finish.glass();
+        if (gloss>0) {
+            double f=gloss*(.1+.64*pow(min(1,hypot(eyeX,eyeY)),3));
+            double r=radius*.905;
+            // Chords follow the turned inside edge. The moving glints end on the same circle.
+            for(int i=0;i<10;i++)
+                chord(cx,cy,r,-cos(i*PI/10),-cos((i+1)*PI/10),cover,alpha(.20*f,0x90dbed),print);
+            pivot(cx,cy,10+eyeY*13);
+            double left=-.21-.63*eyeX;
+            chord(cx,cy,r,left,left+.139,cover+.09,alpha(gloss*.082+f*.16,0xe7f8ff),LightTexture.FULL_BRIGHT);
+            chord(cx,cy,r,left+.19,left+.222,cover+.11,alpha(gloss*.165+f*.16,0xe7f8ff),LightTexture.FULL_BRIGHT);
+            pop();
+        }
+        // A recessed pocket has a second, higher body ring. Carry the
+        // digit strip over that ring, a full step clear even at maximum depth.
+        double bridge=max(rim,cover)+.62;
+        if(console()) bridge=max(bridge,CaseFittings.tablet(this));
+        mould.shoe(x+.62,y+.33,w-1.24,h-.66,dial-.1,bridge,stock.rim(),stock.face());
+        plane(bridge+.07);
+    }
+
+    private void chord(double x,double y,double r,double a,double b,double at,int tint,int lit) {
+        double l=x+a*r,u=x+b*r,p=r*sqrt(max(0,1-a*a)),q=r*sqrt(max(0,1-b*b));
+        var out=mesh.batch(SurfaceMesh.WHITE,tint,true,lit);
+        out.point(m,l,y-p,at,0,0,0,0,1);
+        out.point(m,l,y+p,at,0,1,0,0,1);
+        out.point(m,u,y+q,at,1,1,0,0,1);
+        out.point(m,u,y-q,at,1,0,0,0,1);
     }
 }

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormTable;
+import com.cybersicilian.exile_core.multiblock.service.YardArchive;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.progress.Acts;
 import java.util.ArrayList;
@@ -91,9 +92,13 @@ public record FrameGuide(ResourceLocation id, String family, int act, boolean fo
     public static volatile Consumer<List<FrameGuide>> onList = rows -> {};
 
     static void init(IEventBus bus) {
+        YardArchive.init(bus);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer player) ToClient.send(player, listing(player));
+                    if (ctx.player() instanceof ServerPlayer player) {
+                        var designs = listing(player);
+                        if (ToClient.send(player, designs)) YardArchive.offer(player, designs);
+                    }
                 }))
                 .playToClient(Listing.TYPE, Listing.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onList.accept(msg.rows()))));
     }

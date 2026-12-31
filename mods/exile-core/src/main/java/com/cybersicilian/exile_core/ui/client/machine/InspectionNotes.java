@@ -24,6 +24,7 @@ import net.minecraft.network.chat.Component;
 final class InspectionNotes {
     private final InstrumentMotion motion;
     private final Map<String,Optional<Component>> cache=new HashMap<>();
+    private final Map<String,Optional<Component>> labels=new HashMap<>();
     private MachinePanel panel;
     private PanelKnowledge reader;
 
@@ -35,11 +36,18 @@ final class InspectionNotes {
     }
     void observe(MachinePanel next,PanelKnowledge profile) {
         if (next==panel && reader==profile) return;
+        if (panel==null || panel.era()!=next.era() || reader!=profile) labels.clear();
         panel=next;
         reader=profile;
         cache.clear();
     }
 
+    /** Compute once per viewer, rig and era even if the readings change. */
+    Component name(String key,Component action) {
+        var part=labels.computeIfAbsent(key,k->Optional.ofNullable(FittingNames.lookup(motion.book.studies(),
+                k,panel.era(),motion.rig.id(),reader))).orElse(null);
+        return FittingNames.join(action,part);
+    }
     Component forDevice(String key) {
         return cache.computeIfAbsent(key,k->Optional.ofNullable(explain(k))).orElse(null);
     }
@@ -229,19 +237,16 @@ final class InspectionNotes {
 
     /** Match the host's unlocalized unit and type, not a translated title. */
     Component gauge(Component basic,MachinePanel.Gauge gauge) {
-        String unit=gauge.unit();
-        String key=switch(unit.substring(unit.lastIndexOf('.')+1).toLowerCase(java.util.Locale.ROOT)) {
-            case "fe" -> "charge";
-            case "mb" -> "tank";
-            case "rpm" -> "speed";
-            case "celsius","temperature","kelvin","degrees" -> "heat";
-            default -> switch(gauge.kind()) {
-                case WEAR -> "wear";
-                case HEAT -> "heat";
-                case TIME, PROGRESS -> "cycle";
-                default -> "work";
-            };
-        };
+        String key=FittingNames.type(gauge);
+        if (key.equals("condition") || key.equals("indicator") || key.equals("fuel")) key="work";
         return with(basic,key);
+    }
+
+    /** A reserve is a job threshold. The charge instrument owns the total.
+     * Keep the reading and units used by the machine's own scale. */
+    static Component legend(MeterSample sample) {
+        if(sample.dial().face()!=InstrumentRack.Face.POWER_RESERVE || sample.warning())
+            return sample.caption();
+        return tr("dial.minimum",value(sample.point(),sample.requirement()));
     }
 }

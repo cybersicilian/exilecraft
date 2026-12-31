@@ -1,5 +1,5 @@
 {
-  "windows": {"tabs": ["work", "input", "fluids", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "windows": {"displays": {"sights": [{"side": "left", "gauge": 0, "source": "tank.2.0"}]}, "tabs": ["work", "input", "fluids", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:dissolving_plant"],
   "signatures": ["agitator"],
   "material": "era",

@@ -6,9 +6,20 @@ import static java.lang.Math.*;
  * A flap rotates about an axle parallel to the face. The two projections use its same end point. */
 final class SwitchJoints {
     private SwitchJoints() {}
+    static double crankHeight(double push) { return 14.4-1.35*push; }
+    static double gateHeight(double push) { return 10-1.2*push; }
+    static double startHeight(double push) { return 14.4-6.15*push; }
+    static double stopHeight(double push) { return 20.8-8.2*push; }
+    /** Both lamp centres are drilled in the fitting sheet. The mushroom has
+     * a narrow raised sleeve that clears its shoulder even at full travel. */
+    record Pilot(double x,double y,double radius,double glass,double base,double depth) {}
+    static final Pilot START_LENS=new Pilot(77.4,30,7.14,5.6,3,5.75);
+    static final Pilot STOP_LENS=new Pilot(79.5,33.4,4.38,3.71,5,13.7);
+
+    static double selectorHeight(double push) { return 14.8-1.65*push; }
     static final double PITCH=32, AXLE=46.5, HINGE=16.3, TIP=32.6;
     static final double BARREL_X=35, BARREL_Y=25, KEY_LENGTH=21;
-    static final double RIM_X=42, RIM_Y=30, CRANK_RADIUS=19.4;
+    static final double RIM_X=42, RIM_Y=30, RIM_RADIUS=27.4, CRANK_RADIUS=19.4;
 
     record Flap(double y,double z) {
         static Flap about(double pivot,double arm,double angle) {

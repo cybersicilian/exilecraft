@@ -55,6 +55,10 @@ public interface MachineHost extends PanelHost {
     /** The upgrade slots it reads and the act that grades them; no slots (the default) leaves the band empty. */
     default MultiblockDefinition.UpgradeSpec upgradeSpec() { return NO_UPGRADES; }
 
+    /** Allowed external upgrade kinds. Empty keeps the ordinary unrestricted search.
+     * Hosts with no consumers return NO_UPGRADES from upgradeSpec. */
+    default java.util.Set<String> upgradeKinds() { return java.util.Set.of(); }
+
     /** Every cell its upgrades stand against: its own cell by default. */
     default List<BlockPos> footprint() { return List.of(controllerPos()); }
 

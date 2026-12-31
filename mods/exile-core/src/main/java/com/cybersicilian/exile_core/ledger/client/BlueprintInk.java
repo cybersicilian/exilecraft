@@ -21,6 +21,7 @@ enum BlueprintInk {
     HOLOGRAM("project", "aim", "....###..../..##...##../##.......##/#.##...##.#/#...###...#/#....#....#/.+...#...+./..++.+.++../....+++..../.........../.#########."),
     DRONES("build", "build_tip", "####...####/.##.....##./..#.....#../..#######../.#+++++++#./.#.#+++#.#./.#+++++++#./..#######../...#...#.../..#.....#../.##.....##."),
     PIN("send", "send_tip", "...#####.../..#+++++#../..#++#++#../..#+++++#../...#+++#.../....#+#..../.....#...../.........../..###.###../.#.......#./..#######.."),
+    YARD("yard", "yard_tip", ".........../....###..../....#+#..../....###..../.....#...../.#########./.#...#...#./###.###.###/#+#.#+#.#+#/###.###.###/..........."),
     MIRROR("mirrored", "mirror", ".....#...../....+#+..../...#+#+#.../..#.+#+.#../.#..+#+..#./#...+#+...#/#...+#+...#/#...+#+...#/####+#+####/.....#...../.....#.....");
 
     final String title, tip;
@@ -51,7 +52,9 @@ enum BlueprintInk {
         int accent = selected || click == null ? PAPER_EDGE : this == HOLOGRAM || this == ISO ? RESONANT : BRASS;
         c.g().drawManaged(() -> draw(c, x + (width - 11) / 2, y + 2, ink, accent));
         var lines = new ArrayList<Component>();
-        lines.add(tr("frames." + title));
+        if (this == YARD && selected) {
+            lines.add(tr("frames.yard_return"));
+        } else lines.add(tr("frames." + title));
         if (this == CAPTURE || this == DRONES || this == HOLOGRAM) {
             String key = this == CAPTURE ? "capture_keys" : this == DRONES ? "confirm" : "pin";
             lines.add(tr("frames." + key, LedgerClient.OPEN.getTranslatedKeyMessage()));

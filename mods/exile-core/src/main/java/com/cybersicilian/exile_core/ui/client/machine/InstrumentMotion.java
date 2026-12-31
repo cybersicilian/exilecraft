@@ -28,8 +28,10 @@ final class InstrumentMotion {
     final Layout layout;
     final Rig rig;
     final WindowBook.Plan windows;
+    final FaceGlass glass;
     final Material body;
     final EraKit.Pattern style;
+    final ConsoleSkin skin;
     final InspectionNotes notes;
     final List<InstrumentRack.Dial> gauges;
     final List<ControlRack.Switch> fittings;
@@ -49,8 +51,10 @@ final class InstrumentMotion {
         this.layout = book.layouts().get(rig.layout());
         this.rig = rig;
         windows=book.windows().forRig(rig.id());
+        glass=new FaceGlass(book,rig,panel.era(),0);
         this.audio = audio;
         style=book.craft().select(panel.era(),rig.id());
+        skin=book.housing().select(panel.era(),rig.id()).skin();
         body=material(book,rig,panel.era());
         gauges=book.rack().forRig(rig.id()).stream().map(style::fit).toList();
         fittings=book.controls().forRig(rig.id()).stream().map(s->style.fit(s,book.materials())).toList();
@@ -211,6 +215,8 @@ final class InstrumentMotion {
     }
 
     private void sample(MachinePanel p,long now,boolean first,boolean workSounds) {
+        glass.frame(now);
+        glass.observe(p,now);
         for (var part : layout.parts()) {
             double target;
             if (part.kind()==Kind.NEEDLE) {
@@ -249,12 +255,16 @@ final class InstrumentMotion {
     void advance(long now) {
         double seconds=clamp((now-frameAt)*.001,0,.125);
         frameAt=now;
+        glass.frame(now);
         for (var r : responses.values()) r.advance(seconds);
         if (!held.isEmpty() && now-lastPress>5000) release();
         if (pressure!=null) pressure.advance(seconds);
         if (drive.advance(now)) sound(Event.CYCLE,now);
     }
     boolean moving() { return drive.moving(); }
+    // A confirmed burning furnace remains hot between progress samples. Its mechanism
+    // still needs evidence of motion. A hold or a fault extinguishes both immediately.
+    boolean heating() { return rig.firebox() && running(panel); }
     double progress() {
         // An auxiliary gauge may animate a drive without measuring progress on the job.
         return rig.clock()==Clock.READING && rig.source()>=0 ? bounded(panel.flow().progress()) : drive.progress();

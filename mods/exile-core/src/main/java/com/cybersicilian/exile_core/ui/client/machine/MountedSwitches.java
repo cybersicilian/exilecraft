@@ -46,18 +46,15 @@ final class MountedSwitches {
         ink.mounted(MICA,9,4,82,52,3);
         ink.mounted(ENAMEL,8,0,63,60,6);
         double r=24.8-1.1*push;
-        ink.mounted(START,39.5-r,29.4-r+1.4*push,2*r,2*r,11.6-4*push);
-        ink.elevation(4);
-        ink.mounted(CROWN,70.5,23.1,13.8,13.8,5.5);
-        lamp(ink,77.4,30,5.6,running);
+        ink.mounted(START,39.5-r,29.4-r+1.4*push,2*r,2*r,SwitchJoints.startHeight(push));
+        pilot(ink,START_LENS,running);
     }
 
     static void stopButton(InstrumentCanvas ink,double push,boolean held) {
         ink.mounted(DANGER,13.5,8.4,73,50,5);
         ink.mounted(COLLAR,27,24,46,28,10);
-        ink.mounted(STOP,26,1.3+7.9*push,48,42-1.1*push,20-7.4*push);
-        ink.elevation(5.1);
-        lamp(ink,79.5,33.4,4.44,held);
+        ink.mounted(STOP,26,1.3+7.9*push,48,42-1.1*push,SwitchJoints.stopHeight(push));
+        pilot(ink,STOP_LENS,held);
     }
 
     static void reset(InstrumentCanvas ink,double push,double open,boolean changed) {
@@ -111,14 +108,34 @@ final class MountedSwitches {
     static void crank(InstrumentCanvas ink,double stroke,double pressure) {
         var k=SwitchJoints.crank(stroke);
         ink.pivot(RIM_X,RIM_Y,toDegrees(k.angle()));
-        ink.mounted(FLYWHEEL,RIM_X-27.4,RIM_Y-27.4,54.8,54.8,5.2);
+        ink.mounted(FLYWHEEL,RIM_X-RIM_RADIUS,RIM_Y-RIM_RADIUS,2*RIM_RADIUS,2*RIM_RADIUS,5.2);
         double pitch=CRANK_RADIUS/22;
         ink.mounted(BRACE,RIM_X-7*pitch,RIM_Y-7*pitch,35*pitch,14*pitch,8.8);
         ink.pop();
         // The bearing circles the rim. The freely rotating grip stays level in the operator's hand.
-        ink.mounted(CRANK,k.pinX()-4.3,k.pinY()-6.1+pressure,23.4,12.2,14.4-1.35*pressure);
+        ink.mounted(CRANK,k.pinX()-4.3,k.pinY()-6.1+pressure,23.4,12.2,crankHeight(pressure));
         ink.mounted(CROWN,k.pinX()-3.1,k.pinY()-3.1,6.2,6.2,15.9-1.35*pressure);
         ink.elevation(4.4);
         arc(ink,82,21,12,214,109,CREAM);
+    }
+
+    /** Glazed pilot in a threaded cup. The housing is stationary throughout the stroke. */
+    private static void pilot(InstrumentCanvas ink,Pilot lens,boolean lit) {
+        double x=lens.x(),y=lens.y(),cup=lens.radius(),base=lens.base();
+        if(ink instanceof WorldInk w && w.close) {
+            ink.elevation(base);
+            double bed=w.depth();
+            ink.elevation(lens.depth());
+            double face=w.depth();
+            int brass=w.shell.skin().trim();
+            w.mould.ring(x,y,cup,cup,bed,.95,face-.67,WorldInk.shade(brass,.49));
+            w.mould.ring(x,y,.95*cup,.95*cup,face-.67,.91,face,WorldInk.shade(brass,1.46));
+            w.mould.ring(x,y,.865*cup,.865*cup,face,.82,face-.93,0x1d1109);
+            w.plane(face-.7);
+        } else {
+            ink.mounted(CROWN,x-cup,y-cup,2*cup,2*cup,lens.depth()-.05);
+            ink.elevation(lens.depth());
+        }
+        lamp(ink,x,y,lens.glass(),lit);
     }
 }

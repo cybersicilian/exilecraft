@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.ControlPart;
 import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import net.minecraft.network.chat.HoverEvent;
@@ -222,7 +223,21 @@ public final class MachinePanels {
         // Modular builds expose their paid cabinets only through PanelWall.
         if (!master.frameOffsets().isEmpty()) return false;
         var plate = MachinePlates.of(master.data());
-        if (plate.isEmpty() || !pos.subtract(master.controllerPos()).equals(plate.get().control())) return false;
+        if (plate.isEmpty()) return false;
+        var relative = pos.subtract(master.controllerPos());
+        if (!relative.equals(plate.get().control())) {
+            // A remote client does not have the form table. The server resolves the
+            // original empty-hand access independently. It cannot throw a remote lever.
+            if (!(player instanceof ServerPlayer sp) || !sp.isAlive() || sp.isSpectator()
+                    || !sp.canInteractWithBlock(pos, .25) || !sp.level().mayInteract(sp, pos)
+                    || !sp.level().mayInteract(sp, master.controllerPos())) return false;
+            var control = ControlPart.of(master).orElse(null);
+            if (control == null || control.part().equals(control.station())
+                    || master.knownLayout().filter(layout -> control.accessOnly(layout, relative, plate.get().control())).isEmpty())
+                return false;
+            open(sp, master);
+            return true;
+        }
         if (player instanceof ServerPlayer sp) {
             if (hit == null) open(sp, master);
             else atPlate(sp, new FormedHost(master), plate.get(), hit);
@@ -239,9 +254,12 @@ public final class MachinePanels {
                     || host instanceof MachineHost.Monitor || !player.canInteractWithBlock(cell, 1.0)
                     || !player.level().mayInteract(player, cell)
                     || !player.serverLevel().mayInteract(player, host.controllerPos())) return;
-            // Desk gestures use the validated sight channel. A native use over the old lever
-            // region belongs to the visible drawer, reading or bezel.
-            if (PlateSight.covers(player, host.controllerPos(), plate)) {
+            // Native use must not toggle an invisible old lever under a feed gate or
+            // a reading. This also covers the round trip before the first desk snapshot
+            // and a delayed release after refitting. Only a legacy connection uses
+            // the single-lever geometry. New gestures still require an active sight lease.
+            if (player.connection != null && player.connection.hasChannel(PlateSight.Request.TYPE)
+                    || PlateSight.covers(player, host.controllerPos(), plate)) {
                 open(player, host);
                 return;
             }
@@ -458,10 +476,12 @@ public final class MachinePanels {
         if (spec.slots() == 0 || !(host.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
         if (host instanceof FormedHost formed) {
             var profile = Fittings.of(formed.machine());
-            var external = MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), profile::accepts);
+            var external = MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), profile::accepts, profile::acceptsLoose);
             return com.cybersicilian.exile_core.multiblock.form.FrameComponent.apply(formed.machine(), external);
         }
-        return MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act());
+        var kinds = host.upgradeKinds();
+        return kinds.isEmpty() ? MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act())
+                : MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), kinds::contains);
     }
 
     static MultiblockDefinition.UpgradeSpec spec(FormedMachine machine) {
@@ -482,10 +502,13 @@ public final class MachinePanels {
         int grade = body != null && body.upgrades() != null ? body.grade() : machine.level() instanceof ServerLevel level
                 ? MachineUpgrades.grade(level, machine.footprint(), spec.act()) : spec.act();
         var examples = UpgradeTable.INSTANCE.examples(grade);
-        var kinds = machine instanceof FormedHost formed ? Fittings.of(formed.machine()).accepts() : java.util.Set.<String>of();
+        var profile = machine instanceof FormedHost formed ? Fittings.of(formed.machine()) : null;
+        var kinds = profile == null ? machine.upgradeKinds() : profile.accepts();
         // A localizable hover item travels with the accepted kind. The socket never becomes an inventory.
         var accepts = (kinds.isEmpty() ? examples.keySet() : kinds).stream().sorted().map(kind -> {
             var name = kindName(kind);
+            if (profile != null && profile.serviceOnly().contains(kind))
+                return (Component) Component.translatable("exile_core.machine.upgrade.linked_only", name);
             var block = examples.get(kind);
             if (block == null) return name;
             return (Component) name.copy().withStyle(s -> s.withHoverEvent(

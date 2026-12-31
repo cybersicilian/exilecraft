@@ -21,8 +21,8 @@ final class FrameRates implements LivePorts.Limits {
     FrameRates(FormedPartBlockEntity part,Direction face) { this.part=part; this.face=face; }
     private long tick() { return part.getLevel().getGameTime(); }
     static String rating(FacadeItem module) {
-        var grade=module.grade;
-        return switch (module.role) {
+        var grade=module.grade();
+        return switch (module.role()) {
             case INPUT, OUTPUT -> "  "+PhysicalUnits.ITEM_RATE.show(grade.items);
             case FLUID -> "  "+PhysicalUnits.FLUID_RATE.show(grade.millibuckets);
             case GENERATOR, RECEIVER -> "  "+EnergyUnits.watts(grade.fe);
@@ -65,20 +65,20 @@ final class FrameRates implements LivePorts.Limits {
     public int insertion(IItemHandler h,int slot) { return extraction(); }
     public int extraction() {
         var module=part.rack().module(face);
-        return module==null ? 0 : items.remaining(tick(),module.grade.items,Integer.MAX_VALUE);
+        return module==null ? 0 : items.remaining(tick(),module.grade().items,Integer.MAX_VALUE);
     }
     public void inserted(IItemHandler h,int slot,int n) { commit(items,n); }
     public void extracted(int n) { commit(items,n); }
     public int power(IEnergyStorage h) { return discharge(); }
     public int discharge() {
         var module=part.rack().module(face);
-        return module==null ? 0 : energy.remaining(tick(),module.grade.fe,Integer.MAX_VALUE);
+        return module==null ? 0 : energy.remaining(tick(),module.grade().fe,Integer.MAX_VALUE);
     }
     public void charged(int n) { commit(energy,n); }
     public void discharged(int n) { commit(energy,n); }
     public int fluid(IFluidHandler h) {
         var module=part.rack().module(face);
-        return module==null ? 0 : fluid.remaining(tick(),module.grade.millibuckets,Integer.MAX_VALUE);
+        return module==null ? 0 : fluid.remaining(tick(),module.grade().millibuckets,Integer.MAX_VALUE);
     }
     public void filled(int n) { commit(fluid,n); }
 }

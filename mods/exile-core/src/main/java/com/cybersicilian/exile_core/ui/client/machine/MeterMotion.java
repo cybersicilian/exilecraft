@@ -20,8 +20,7 @@ final class MeterMotion {
     private final MediumBook.Selection selection;
     MediumSurface medium;
     private Map<String,MediumSurface> samples=Map.of();
-    private long disturbed;
-    private double energy;
+    private TransferWave wave=TransferWave.STILL;
 
     MeterMotion(InstrumentMotion drive,MeterSample first,long now) {
         this.drive=drive;
@@ -46,15 +45,12 @@ final class MeterMotion {
         var previous=medium.sample();
         boolean replaced=previous==null?contents!=null:contents==null || !previous.sameChannel(contents);
         if (replaced || previous!=null && previous.amount()!=contents.amount()) {
+            wave=wave.observe(previous,contents,now,sample.dial().speed()*medium.pace());
             medium=MediumSurface.resolve(selection,next.panel(),true);
             if (replaced) {
                 rotation=0;
-                energy=0;
                 spring.x=spring.start=spring.target=next.target();
                 spring.velocity=0;
-            } else {
-                disturbed=now;
-                energy=bounded(.44+abs(contents.amount()-previous.amount())*24./max(1,contents.capacity()));
             }
         }
         boolean transfer=outflow(old.panel(),next.panel());
@@ -104,9 +100,7 @@ final class MeterMotion {
                 // A rate belongs to an observed interval. Do not spin indefinitely after a lost update.
                 if (now-receivedAt<700 && sample.amount()!=0) rotation+=scaled*spring.x;
             }
-            case TANK -> {
-                if (medium.present() && impulse()>.001) rotation+=dt*sample.dial().speed()*medium.pace();
-            }
+            case TANK -> rotation=wave.turn(now,sample.dial().speed()*medium.pace());
             case OUTLET -> {
                 if (!sample.warning() && now-flowAt<600) rotation+=scaled*1.43;
             }
@@ -127,7 +121,7 @@ final class MeterMotion {
         }
         time=now;
     }
-    double impulse() { return energy*exp(-max(0,time-disturbed)/520.); }
+    double impulse() { return wave.impulse(time); }
     double turn() { return rotation-floor(rotation); }
     double travel() { return sample.physical(spring.x); }
     double direct() { return sample.physical(sample.target()); }

@@ -24,11 +24,16 @@ final class MediumArt {
             ink.tile(19,52.2,33,.8,0xff927962);
             return;
         }
+        surface(ink,face,m.turn(),m.impulse());
+    }
+
+    /** Normalized 36 by 44 sight, independent of the instrument or housing. */
+    static void surface(InstrumentCanvas ink,MediumSurface face,double turn,double energy) {
         double d=44*face.fill();
         if (d<=0) return;
         double y=53-d;
         int color=face.argb()&0xffffff;
-        double wave=m.turn()*2*PI,energy=m.impulse();
+        double wave=turn*2*PI;
         boolean vapour=face.phase()==VAPOUR;
         if (vapour) {
             // Vapour fills the vessel. The separate marker carries the exact stored fraction.
@@ -61,7 +66,7 @@ final class MediumArt {
             if (slosh<.25) ink.tint(MENISCUS,17,y-2.73,37,5.46,color,.8);
             if (energy>.03 && face.viscosity()<3600) {
                 for(int i=0;i<5;i++) {
-                    double p=(i*.417+m.turn())%1,v=53-d*p,r=1.35+.4*cos(i);
+                    double p=(i*.417+turn)%1,v=53-d*p,r=1.35+.4*cos(i);
                     if (v<y+2 || v>51) continue;
                     ink.tint(SPRITE,20+(i*13.9)%30+.8*sin(wave+i),v,r,r,0xffffff,energy*.82);
                 }
@@ -86,13 +91,14 @@ final class MediumArt {
     }
 
     /** A narrow sample beside a control is read-only. Do not imply a valve setting changed. */
-    static void witness(InstrumentCanvas ink,MediumSurface s) {
-        if (s==null || !s.known()) return;
+    static void witness(InstrumentCanvas ink,MediumSurface s,double cx,double cy,double size) {
+        if (s==null || !s.known() || size<5) return;
+        if(ink instanceof WorldInk w)w.plane(4.6);
         if (s.sample().kind()==PanelResource.Kind.ITEM) {
-            if (s.present()) ink.item(s.sample().item(),7,9,12,false,false);
-            return;
-        }
-        window(ink,s,5.25,30,5.4,38);
+            if(!s.present())return;
+            ink.die(RackSprite.NUMBER,cx-size*.56,cy-size*.53,size*1.12,size*1.06);
+            ink.item(s.sample().item(),cx,cy,size*.9,false,false);
+        } else window(ink,s,cx,cy,size*.65,size);
     }
 
     /** A front-facing inset with two ferrules and a grounded zero mark. A sealed or unknown

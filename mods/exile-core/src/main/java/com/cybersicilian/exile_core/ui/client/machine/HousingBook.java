@@ -16,7 +16,11 @@ record HousingBook(Map<Era, HousingBook.Shell> defaults, Map<String,Map<Era,Hous
     static final double UNIT=.0015;
     static final Shell STANDARD=new Shell(1,11,12,1.24,.82,true,true,true);
     record Shell(double depth,double lip,double corner,double projection,double roundness,
-                 boolean ears,boolean fasteners,boolean hinges) {
+                 boolean ears,boolean fasteners,boolean hinges,ConsoleSkin skin) {
+        Shell(double depth,double lip,double corner,double projection,double roundness,
+              boolean ears,boolean fasteners,boolean hinges) {
+            this(depth,lip,corner,projection,roundness,ears,fasteners,hinges,ConsoleSkin.STANDARD);
+        }
         double offset() { return depth/16; }
         double drawingDepth() { return offset()/UNIT; }
         double pick() { return offset()+.016*projection; }
@@ -48,11 +52,12 @@ record HousingBook(Map<Era, HousingBook.Shell> defaults, Map<String,Map<Era,Hous
         return Collections.unmodifiableMap(local);
     }
     private static Shell patch(JsonObject o,Shell prior) {
-        fields(o,"depth","lip","corner","projection","roundness","ears","fasteners","hinges");
+        fields(o,"depth","lip","corner","projection","roundness","ears","fasteners","hinges","skin");
         return new Shell(number(o,"depth",.35,2,prior.depth()),number(o,"lip",6,18,prior.lip()),
                 number(o,"corner",5,22,prior.corner()),number(o,"projection",.75,1.75,prior.projection()),
                 number(o,"roundness",0,1,prior.roundness()),flag(o,"ears",prior.ears()),
-                flag(o,"fasteners",prior.fasteners()),flag(o,"hinges",prior.hinges()));
+                flag(o,"fasteners",prior.fasteners()),flag(o,"hinges",prior.hinges()),
+                o.has("skin")?prior.skin().patch(object(o,"skin")):prior.skin());
     }
     private static boolean flag(JsonObject o,String name,boolean value) {
         return o.has(name)?InstrumentBook.flag(o,name):value;

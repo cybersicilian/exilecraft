@@ -1,5 +1,26 @@
 {
-  "windows": {"upper": ["meter.load", "gauge.0"], "lower": ["control.redstone", "control.feed", "meter.outlet"], "auxiliary": ["control.eject", "control.feed_rate", "meter.cycle"], "tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "studies": [{"detail":"identify","devices":["work"],"read":["mining 3","construction 4","observation 7"],"title":"exile_core.fitting.mesh"}],
+  "working_parts": {
+    "body": "exile_core:formed/gravel_riddle",
+    "carrier": "exile_core:formed/gravel_riddle_sieve",
+    "part": "sieve",
+    "pivot": [8, 9, 6],
+    "swing": 3,
+    "scale": 1,
+    "stock": {"frame": "exile_core:textures/formed/hearth/stock_f_a46e44.png", "shaft": "exile_core:textures/formed/hearth/stock_j_78442d.png", "edge": "exile_core:textures/formed/hearth/stock_g_66564e.png", "brace": "exile_core:textures/formed/hearth/stock_t_e3b877.png"},
+    "suspension": {"axle": [1.53125, 0.34, 0.815], "joint": [1.015625, 0.21875, 0.901], "rear": [-0.015625, 0.28125, 0.175], "front": [1.015625, 0.28125, 0.81875], "ceiling": 0.784, "bracket": 0.144375, "eccentric": 0.112, "handle": 0.204, "drawer": [0.5, -0.584, 0.55],
+      "weave": {"centre": [0.5, 0.13125, 0.496875], "columns": 7, "rows": 3, "pitch": [0.096875, 0.0875], "opening": [0.06875, 0.0625], "release": 0.07, "spread": 0.66, "fall": 0.255}
+    }
+  },
+  "windows": {
+    "front": [
+      {"source": "load", "box": [15, 60, 184, 239], "style": "carved", "inspect": "load"},
+      {"source": "control.run", "box": [205, 60, 119, 126]},
+      {"source": "control.redstone", "box": [205, 190, 119, 109]},
+      {"source": "control.drive", "box": [329, 60, 184, 126]},
+      {"source": "control.eject", "box": [329, 190, 184, 109]}
+    ],
+    "displays": {"faces": {"south": ["stroke", "output"], "west": ["input"], "east": ["auto"]}}, "sections": {"stroke": {"layout": {"mechanism": 242, "split": 65}}, "input": {"layout": {"mechanism": 218, "coupling": "belt"}}}, "upper": ["meter.load", "gauge.0"], "lower": ["control.redstone", "control.feed", "meter.outlet"], "auxiliary": ["control.eject", "control.feed_rate", "meter.cycle"], "tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "housing": {"hearth":{"depth":1.35, "lip":14, "hinges":true}},
   "machines": ["exile_core:gravel_riddle"],
   "signatures": ["sieve"],

@@ -58,7 +58,9 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
     }
 
     @Override
-    public MachinePanel.Flow flow() { return source().map(s -> s.flow(machine)).orElse(MachinePanel.Flow.NONE); }
+    public MachinePanel.Flow flow() {
+        return BatchClock.display(machine.data(), source().map(s -> s.flow(machine)).orElse(MachinePanel.Flow.NONE));
+    }
 
     @Override
     public MachinePanel.Recipe recipe() { return source().map(s -> s.recipe(machine)).orElse(MachinePanel.Recipe.NONE); }

@@ -10,10 +10,25 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 /** Prepare lettering and the 20 ink samples once per snapshot. Exact amounts are never read back off a needle. */
 final class PanelMeters {
-    record Faceplate(Component name, Component unit, String figure, String[] legends, boolean energy, double cost) {}
+    record Faceplate(Component name, Component unit, String figure, String[] legends, boolean energy, double cost) {
+        // Keep full wording and the calibrated maximum available to focus, but
+        // omit the denominator on a single narrow engraved strip.
+        String engraving(boolean narrow) {
+            String text=figure;
+            if(narrow) {
+                int cut=text.indexOf(" / ");
+                if(cut>0)text=text.substring(0,cut)+" "+unit.getString();
+            }
+            if(unit.getContents() instanceof TranslatableContents u && u.getKey().endsWith(".mb_minute")
+                    && text.endsWith(unit.getString()))
+                text=text.substring(0,text.length()-unit.getString().length())+tr("unit.mb").getString()+"/min";
+            return text.strip();
+        }
+    }
     private final List<Faceplate> scales = new ArrayList<>();
     private final List<Integer> history;
     private final int peak;
@@ -88,13 +103,18 @@ final class PanelMeters {
     }
 
     /** Shared by the working face and the public readings. Only the operator knows batch requirements. */
+    static int diameter(Area box) { return min(127,min(box.w()-14,box.h()-14)); }
+
     static void mounted(InstrumentCanvas ink,Area box,Faceplate scale,Travel travel,double amount) {
-        ink.recess(box);
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        int w=Math.min(box.w()-14,box.h()-14);
+        ServiceCasting.seat(ink,box);
+        int w=ink.shared?diameter(box):min(box.w()-14,box.h()-14);
         var face=new Area(box.x()+(box.w()-w)/2,box.y()+(box.h()-w)/2,w,w);
         draw(ink,scale,travel,amount,face,true);
-        if (ink instanceof WorldInk world) world.pane(face.x()+10,face.y()+11,face.w()-20,face.h()-24,world.depth()+.77);
+    }
+
+    static void console(WorldInk ink,Area face,Faceplate scale,Travel travel,double amount) {
+        ink.plane(4.3);
+        draw(ink,scale,travel,amount,face,true);
     }
 
     /** Three textured pieces per remote reading. Omit lettering, illuminated divisions and glass. */
@@ -110,8 +130,7 @@ final class PanelMeters {
         double scaleX=area.w()/106.,scaleY=area.h()/110.;
         ink.push(area.x(),area.y(),scaleX,scaleY);
         ink.die(DIAL,0,0,106,106);
-        // The number window crosses the bottom of the raised ring. Seat it over the crest.
-        double crest=ink instanceof WorldInk world?world.depth()+world.bezelRise(53):0;
+        double dial=ink instanceof WorldInk world?world.depth():0;
         int glowing=scale.energy()?0xffdb8126:0xff27bcb0;
         if (!(ink instanceof WorldInk world) || world.close) ink.managed(() -> {
             for(int i=0;i<40;i++) {
@@ -148,9 +167,15 @@ final class PanelMeters {
             ink.text(scale.name(),53,74,60,12.2,CREAM);
         }
         hand(ink,travel,amount,amount<scale.cost());
-        if (ink instanceof WorldInk world && world.depth()<crest) world.plane(crest);
+        if (ink instanceof WorldInk world) {
+            // The counter crosses the bezel at the foot of the dial. Keep the
+            // glass inside the rim and the number window above its crest.
+            double crest=dial+world.bezelRise(53);
+            world.scaleGlass(dial,53,53,53,6.4,92.4,93.2,pocket?18:16);
+            if (world.depth()<crest) world.plane(crest);
+        }
         ink.die(SCALE,6.4,92.4,93.2,pocket?18:16);
-        ink.text(scale.figure(),53,pocket?101.2:100,78.7,pocket?11:8,CREAM);
+        ink.text(scale.engraving(pocket && scale.figure().length()>13),53,pocket?101.2:100,78.7,pocket?11:8,CREAM);
         ink.pop();
     }
 

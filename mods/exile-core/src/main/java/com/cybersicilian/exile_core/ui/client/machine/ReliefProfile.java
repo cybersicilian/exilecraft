@@ -42,7 +42,7 @@ record ReliefProfile(double height, List<Edge> edges) {
         };
     }
 
-    static void reload(ResourceManager resources) {
+    static void reload(ResourceManager resources,java.util.Set<InstrumentBook.Rig> rigs) {
         Map<Enum<?>, ReliefProfile> cuts = new HashMap<>();
         try (var in = resources.open(CabinetInk.FITTINGS); var sheet = NativeImage.read(in)) {
             for (var s : RackSprite.values()) {
@@ -53,11 +53,13 @@ record ReliefProfile(double height, List<Edge> edges) {
             ExileCore.LOGGER.warn("Cannot read fitting outlines. Keeping their printed faces",e);
         }
         try (var in = resources.open(CabinetInk.SHEET); var sheet = NativeImage.read(in)) {
+            DriveMask.reload(resources,rigs,sheet);
             for (var s : InstrumentSprite.values()) {
                 double height=height(s);
                 if (height>0) cuts.put(s,cut(sheet,s.u,s.v,s.width,s.height,height,InstrumentSprite.SIZE));
             }
         } catch (IOException | RuntimeException e) {
+            DriveMask.install(Map.of(),Map.of());
             ExileCore.LOGGER.warn("Cannot read workshop outlines. Keeping their printed faces",e);
         }
         library = Map.copyOf(cuts);

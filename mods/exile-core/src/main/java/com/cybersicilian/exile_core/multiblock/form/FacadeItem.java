@@ -1,37 +1,79 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import static com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import static com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
 
-/** The paid, recoverable part. A module's rating never comes from the frame supporting it. */
-public final class FacadeItem extends Item {
-    private static final List<Supplier<FacadeItem>> TYPES=new ArrayList<>();
-    public final Role role;
-    final PanelGrade grade;
+/** The same paid part in a rack or in the world. No separate item conversion or saved grade. */
+public sealed interface FacadeItem {
+    Role role();
+    PanelGrade grade();
+    Component getDescription();
 
-    private FacadeItem(Role role, PanelGrade grade) {
-        super(new Item.Properties().stacksTo(16));
-        this.role=role;
-        this.grade=grade;
+    default String model() {
+        return "exile_core:formed/facades/"+grade().item(role());
     }
 
-    public String model() {
-        return "exile_core:formed/facades/"+grade.item(role);
+    final class Part extends Item implements FacadeItem {
+        private final Role role;
+        private final PanelGrade grade;
+        private Part(Role role, PanelGrade grade) {
+            super(new Item.Properties().stacksTo(16));
+            this.role=role;
+            this.grade=grade;
+        }
+        @Override public Role role() { return role; }
+        @Override public PanelGrade grade() { return grade; }
+    }
+
+    final class Operator extends BlockItem implements FacadeItem {
+        private final PanelGrade grade;
+        private Operator(PanelGrade grade) {
+            super(FormRegistry.info(grade).get(),new Item.Properties().stacksTo(16));
+            this.grade=grade;
+        }
+        @Override public Role role() { return Role.PANEL; }
+        @Override public PanelGrade grade() { return grade; }
+        @Override public String getDescriptionId() { return "item.exile_core."+grade.item(Role.PANEL); }
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tip, TooltipFlag flag) {
+            super.appendHoverText(stack,context,tip,flag);
+            tip.add(Component.translatable("tooltip.exile_core.operator_panel.mount").withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.exile_core.operator_panel.link").withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.exile_core.operator_panel.adjust").withStyle(ChatFormatting.GRAY));
+        }
+
+        @Override public InteractionResult useOn(UseOnContext ctx) {
+            // Shift-use and a failed fitting must never fall through into a loose placement.
+            var state = ctx.getLevel().getBlockState(ctx.getClickedPos());
+            if (state.getBlock() instanceof FrameSocket || FormedParts.isFormed(state))
+                return InteractionResult.PASS;
+            return super.useOn(ctx);
+        }
+    }
+
+    final class Parts {
+        private Parts() {}
+        private static final List<Supplier<? extends Item>> TYPES=new ArrayList<>();
     }
 
     static ItemStack stack(Role role, PanelGrade grade) {
         if (role==Role.FRAME) return ItemStack.EMPTY;
-        for (var type:TYPES) {
+        for (var type:Parts.TYPES) {
             var item=type.get();
-            if (item.role==role && item.grade==grade) return new ItemStack(item);
+            if (item instanceof FacadeItem p && p.role()==role && p.grade()==grade) return new ItemStack(item);
         }
         throw new IllegalArgumentException("No such interface "+role+" "+grade);
     }
@@ -39,10 +81,11 @@ public final class FacadeItem extends Item {
     static void register(DeferredRegister.Items items,IEventBus bus) {
         for (var role:Role.values()) if (role!=Role.FRAME) {
             for (var grade:PanelGrade.values())
-                TYPES.add(items.register(grade.item(role),()->new FacadeItem(role,grade)));
+                Parts.TYPES.add(items.register(grade.item(role),
+                        () -> role==Role.PANEL ? new Operator(grade) : new Part(role,grade)));
         }
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) TYPES.forEach(type->e.accept(type.get()));
+            if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) Parts.TYPES.forEach(type->e.accept(type.get()));
         });
     }
 }

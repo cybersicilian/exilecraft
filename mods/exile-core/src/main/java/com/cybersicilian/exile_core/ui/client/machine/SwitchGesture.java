@@ -45,7 +45,10 @@ record SwitchGesture(SwitchMotion handle, Plane plane, int axis,int sub,Area box
             default -> bump(other?-1:1,coarse);
         };
     }
-    double angle(double x,double y) { return atan2(plane.y(y)-30,plane.x(x)-50); }
+    double angle(double x,double y) {
+        var hub=handle.binding.spec().rotary();
+        return hub==null?Double.NaN:hub.pointer(plane.x(x),plane.y(y));
+    }
     int target(double x0,double y0,double x,double y,boolean other,boolean coarse,double sweep) {
         var binding=handle.binding;
         double u=plane.x(x),v=plane.y(y),startX=plane.x(x0),startY=plane.y(y0);
@@ -54,20 +57,22 @@ record SwitchGesture(SwitchMotion handle, Plane plane, int axis,int sub,Area box
         int now=channel().value();
         if (shape()==Shape.THUMBWHEELS) return bump(other || (moved?dy>0:v>=30)?-1:1,coarse);
         if (shape()==Shape.JOG || shape()==Shape.MODE_BANK) return activate(other,coarse);
-        if (shape()==Shape.FINE_TUNE && hypot(startX-50,startY-30)>16) coarse=true;
+        var rotary=binding.spec().rotary();
+        if(rotary!=null) {
+            moved|=abs(sweep)>.082+.085*handle.resistance();
+            if(shape()==Shape.SELECTOR && !other && !moved) {
+                int choice=rotary.marked(binding,u,v);
+                if(choice>=0)return choice;
+            }
+            if(rotary.fineSteps()>0 && rotary.radius(startX,startY)>16)coarse=true;
+        }
         if (other) return bump(-1,coarse);
         if (shape()==Shape.FEED_RATE || shape()==Shape.LIMITS) return onTrack((u-10)/80);
         if (shape()==Shape.MIXTURE) return onTrack((52-v)/44);
         if (shape()==Shape.THROTTLE) return onTrack(atan2(u-50,51-v)/toRadians(146)+.5);
         if (shape()==Shape.REVERSER) return moved?binding.closest(axis,(u-27.5)/45):1-now;
         if (!moved || channel().moment() || binding.spec().target()>=0) return activate(false,coarse);
-        if (shape().turn()) {
-            double distance=abs(sweep)>.10?sweep:(dx-dy)/35;
-            double stops=shape()==Shape.SELECTOR?max(2,channel().max()):12;
-            int increments=(int)round(distance*stops/(shape()==Shape.SELECTOR?PI:PI*2));
-            if (increments==0 && abs(distance)>.22) increments=distance>0?1:-1;
-            return binding.limit(axis,now+increments*step(coarse));
-        }
+        if(rotary!=null)return rotary.adjust(this,startX,startY,dx,dy,sweep,coarse);
         double distance=switch(shape()) {
             case SLIDE_GATE -> -dx;
             case KEY_SWITCH -> dx;

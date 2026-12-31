@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -52,7 +53,7 @@ final class MillPanel {
                         s.count() / (float) Math.max(1, cap), s.count() + "/" + cap, "", KEY + "gauge.deck"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.OAK_PLANKS, s.table().size() / (float) s.slots(),
                         Integer.toString(s.made()), "", KEY + "gauge.tables"),
-                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) LumberMill.CAPACITY, Integer.toString(fe),
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) LumberMill.CAPACITY, fe + "/" + LumberMill.CAPACITY,
                         KEY + "unit.fe", KEY + "gauge.charge"));
     }
 
@@ -83,8 +84,12 @@ final class MillPanel {
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {
-        List<ItemStack> made = product(m, LumberMill.stock(m));
-        return made.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(made, false);
+        var stock = LumberMill.stock(m);
+        if (stock.count() == 0) return MachinePanel.Recipe.NONE;
+        // Each log is paid for and fitted separately, even within one pass.
+        int jobs = Math.max(1, MachinePanels.upgrades(m).stats().jobs());
+        return PanelReadings.machining(stock.kind().copyWithCount(1), product(m, stock),
+                m.data().getInt(LumberMill.PERIOD), LumberMill.BATCH * jobs, LumberMill.feFor(m));
     }
 
     /** Take a table stack out, take a stack of logs back off the deck, or load the main hand on the deck. */

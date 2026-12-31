@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -32,11 +33,15 @@ final class ShopPanel {
 
     static PartsPlan plan(FormedMachine m) { return PartsPlan.of(MachineSettings.get(m, PLAN)); }
 
-    /** What a full pass of the rack's metal gives on the plan set, whatever the charge. */
-    private static List<ItemStack> product(FormedMachine m, FormedStock s) {
-        if (s.kind().isEmpty() || !(m.level() instanceof ServerLevel level)) return List.of();
-        int n = Math.min(s.count(), Math.max(1, MachinePanels.upgrades(m).stats().jobs()) * MachineShop.BATCH);
-        return Machining.parts(level, s.kind(), plan(m), n, MachineShop.laserGrade(m));
+    /** Apply exactly the controller's stock, job and energy bounds. In particular,
+     * do not test bin space for an eight-piece order when only two pieces are funded. */
+    private static int funded(FormedMachine m, FormedStock stock) {
+        return MachineShop.pass(m, stock, MachinePanels.upgrades(m).stats().jobs());
+    }
+
+    private static List<ItemStack> product(FormedMachine m, FormedStock s, int pieces) {
+        if (s.kind().isEmpty() || pieces <= 0 || !(m.level() instanceof ServerLevel level)) return List.of();
+        return Machining.parts(level, s.kind(), plan(m), pieces, MachineShop.laserGrade(m));
     }
 
     static float progress(FormedMachine m) {
@@ -54,7 +59,7 @@ final class ShopPanel {
                         s.count() / (float) Math.max(1, cap), s.count() + "/" + cap, "", KEY + "gauge.rack"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, s.table().size() / (float) s.slots(),
                         Integer.toString(s.made()), "", KEY + "gauge.bins"),
-                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) MachineShop.CAPACITY, Integer.toString(fe),
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) MachineShop.CAPACITY, fe + "/" + MachineShop.CAPACITY,
                         KEY + "unit.fe", KEY + "gauge.charge"));
     }
 
@@ -64,9 +69,10 @@ final class ShopPanel {
         if (s.count() == 0) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("empty")).pointing(cell(m, MachineShop.RACK), MetalStock.ingotSample());
         if (!MachineShop.laserGrade(m) && Machining.bar(s.kind(), false) == null && Machining.bar(s.kind(), true) != null)
             return com.cybersicilian.exile_core.multiblock.form.Fittings.required(m, "laser", KEY + "why.laser");
-        if (MachineShop.charge(m) < MachineShop.feFor(m))
+        int n = funded(m, s);
+        if (n == 0)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("power")).pointing(cell(m, MachineShop.POWER), new ItemStack(Items.REDSTONE));
-        List<ItemStack> made = product(m, s);
+        List<ItemStack> made = product(m, s, n);
         if (made.isEmpty()) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("stock"));
         if (!s.fits(made)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("full")).pointing(cell(m, MachineShop.BINS), ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.cutting", s.kind().getHoverName(),
@@ -87,8 +93,13 @@ final class ShopPanel {
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {
-        List<ItemStack> made = product(m, MachineShop.stock(m));
-        return made.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(made, false);
+        var stock = MachineShop.stock(m);
+        if (stock.count() == 0) return MachinePanel.Recipe.NONE;
+        // With an empty battery, show the smallest payable job and its shortfall.
+        // The START/STOP state is independent of this prospective bill.
+        int n = Math.max(1, funded(m, stock));
+        return PanelReadings.machining(stock.kind().copyWithCount(n), product(m, stock, n),
+                m.data().getInt(MachineShop.PERIOD), 1, Math.multiplyExact(n, MachineShop.feFor(m)));
     }
 
     /** Take a bin stack out, take a stack of bar stock back off the rack, or load the main hand on the rack. */

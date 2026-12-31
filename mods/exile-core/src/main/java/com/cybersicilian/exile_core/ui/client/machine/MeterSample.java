@@ -95,8 +95,15 @@ record MeterSample(Dial dial,MachinePanel panel,Point point,double low,double hi
     double physical(double amount) {
         return dial.travel().initial()+amount*dial.travel().reach();
     }
+    double requirement() {
+        return Double.isFinite(dial.threshold())?dial.threshold():point==null?0:point.threshold();
+    }
+
     boolean warning() {
         return switch(dial.face()) {
+            // The pointer may be on the stop before the real supply reaches
+            // a requirement beyond the tank or buffer capacity.
+            case POWER_RESERVE -> amount()<requirement();
             case INTERLOCKS,BATCH_SUPPLY -> target<1;
             case OUTLET -> point.value()!=0;
             case FAULT_LOG,CYCLE_STAGE -> InstrumentMotion.fault(panel);

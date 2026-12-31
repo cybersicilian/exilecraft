@@ -23,8 +23,9 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
                     o.has("rows")?integer(o,"rows",1,3):rows);
         }
     }
+    enum Drawers { ALL, UNASSIGNED }
     record Plan(int left,int right,int split,int drive,List<String> upper,List<String> lower,
-                List<String> auxiliary,List<String> end,List<MachinePage> tabs,Grid screen,Grid plate) {
+                List<String> auxiliary,List<String> end,List<MachinePage> tabs,Grid screen,Grid plate,DisplayPlan displays,FaceLayout front,Drawers drawers) {
         int begin() { return 12+left; }
         int edge() { return 516-right; }
         Area first() { return new Area(12,60,left,split); }
@@ -51,7 +52,7 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
             List.of("gauge.0","control.feed","control.lock","control.plan","control.vent","control.pace","control.ignition"),
             List.of("control.redstone","control.direction","control.eject","control.press","control.take","gauge.1"),
             List.of("control.eject","control.feed_rate","control.take_size"),List.of("gauge.1"),
-            List.of(),Grid.AUTO,Grid.AUTO);
+            List.of(),Grid.AUTO,Grid.AUTO,DisplayPlan.DEFAULT,FaceLayout.STANDARD,Drawers.ALL);
 
     static WindowBook parse(JsonObject root,Map<String,JsonObject> assemblies,
                             RackSpec<InstrumentRack.Dial> dials,RackSpec<ControlRack.Switch> switches) {
@@ -74,7 +75,7 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
                               Map<String,MachinePage> sections) {
         if (!file.has("windows")) return base;
         var o=object(file,"windows");
-        fields(o,"left","right","split","drive","upper","lower","auxiliary","end","tabs","plate","screen","sections");
+        fields(o,"left","right","split","drive","upper","lower","auxiliary","end","tabs","plate","screen","sections","displays","front","drawers");
         int a=o.has("left")?integer(o,"left",98,162):base.left;
         int b=o.has("right")?integer(o,"right",106,158):base.right;
         int y=o.has("split")?integer(o,"split",90,151):base.split;
@@ -103,7 +104,10 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
         return new Plan(a,b,y,d,choices(o,"upper",base.upper,supported),choices(o,"lower",base.lower,supported),
                 choices(o,"auxiliary",base.auxiliary,supported),choices(o,"end",base.end,supported),tabs,
                 o.has("screen")?base.screen.patch(object(o,"screen")):base.screen,
-                o.has("plate")?base.plate.patch(object(o,"plate")):base.plate);
+                o.has("plate")?base.plate.patch(object(o,"plate")):base.plate,
+                o.has("displays")?base.displays.apply(object(o,"displays"),sections,switches):base.displays,
+                o.has("front")?FaceLayout.parse(o,switches,dials):base.front,
+                o.has("drawers")?value(Drawers.class,string(o,"drawers")):base.drawers);
     }
 
     private static List<String> choices(JsonObject o,String key,List<String> fallback,Predicate<String> supported) {

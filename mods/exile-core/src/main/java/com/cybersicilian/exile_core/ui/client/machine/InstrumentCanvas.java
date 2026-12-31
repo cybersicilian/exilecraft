@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
  * Clipping is local, including when applied to a spinning or translated part. */
 abstract class InstrumentCanvas {
     final Font font;
+    boolean shared;
     private ResourceLocation fittings=CabinetInk.FITTINGS;
 
     void style(EraKit.Pattern stamp) { fittings=stamp.sheet(); }

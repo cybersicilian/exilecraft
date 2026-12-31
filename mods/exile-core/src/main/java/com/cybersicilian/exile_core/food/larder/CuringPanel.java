@@ -62,15 +62,41 @@ final class CuringPanel {
 
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
         Count c = count(m);
-        return List.of(
+        var live = List.of(
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.CHAIN, c.hung() / (float) Math.max(1, c.hooks()), c.hung() + "/" + c.hooks(),
                         "", KEY + "gauge.hung"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.COOKED_BEEF, c.cured() / (float) Math.max(1, c.hung()),
                         Integer.toString(c.cured()), "", KEY + "gauge.cured"));
+        int stored = CuringChamber.reserveCount(m);
+        if (stored <= 0) return live;
+        // Portion of the actual contents out of circulation, never of active hook capacity.
+        var parked = new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, stored / (float) (stored + c.hung()),
+                Integer.toString(stored), "", KEY + "gauge.stored");
+        return List.of(live.get(0), live.get(1), parked);
     }
 
     static MachinePanel.State state(FormedMachine m) {
         Count c = count(m);
+        var active = activity(m, c);
+        int stored = CuringChamber.reserveCount(m);
+        if (stored <= 0) return active;
+        // The player still uses the actual chain. A removed loft is never a live
+        // buffer, an automation endpoint or a second way to take the same item.
+        var chain = CuringChamber.recoveryChain(m);
+        String cue = chain.isEmpty() ? "restore" : readyOnly(m) ? "ready" : "recover";
+        var line = Component.translatable(KEY + "why." + cue, stored);
+        // Preserve the all-cured location and every active fault. An empty room
+        // points to the recoverable stock before it suggests adding fresh cuts.
+        if (c.hung() == 0) {
+            var state = MachinePanel.State.of(active.kind(), line);
+            return chain.map(pos -> state.pointing(pos, ItemStack.EMPTY)).orElse(state);
+        }
+        var message = active.why().copy().append(" · ").append(line);
+        return new MachinePanel.State(active.kind(), message,
+                active.at() == null ? chain.orElse(null) : active.at(), active.wanted());
+    }
+
+    private static MachinePanel.State activity(FormedMachine m, Count c) {
         BlockPos chain = m.layout().cellsOf(CuringChamber.HOOKS).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
         if (c.hung() == 0) {
             ItemStack salted = new ItemStack(Items.BEEF);

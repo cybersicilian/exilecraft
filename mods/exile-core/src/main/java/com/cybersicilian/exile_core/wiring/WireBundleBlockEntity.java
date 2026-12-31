@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.multiblock.panel.DisplaySources;
 import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile.rules.wiring.WireColour;
@@ -208,6 +209,7 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
                 if (level.getBlockEntity(n) instanceof WireBundleBlockEntity o) {
                     if (o.signal == signal && o.has(c) && o.mode(c, d.getOpposite()) != WireMode.OFF) wires |= 1 << d.get3DDataValue();
                 } else if (signal ? level.getBlockState(n).isSignalSource()
+                        || DisplaySources.contact(level,n,d.getOpposite())
                         : level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite()) != null) {
                     blocks |= 1 << d.get3DDataValue();
                 }

@@ -19,10 +19,15 @@ import net.minecraft.network.chat.Component;
  * Headers are translated using the optional key, with the supplied label as fallback. */
 record ServiceTab(String id,String title,String shortTitle,String help,String translation,HudGlyph icon,
                   List<Source> parts,Set<Source> require,boolean inventory,
-                  WindowBook.Grid screen,WindowBook.Grid plate) {
+                  WindowBook.Grid screen,WindowBook.Grid plate,ServiceLayout layout) {
     enum SourceKind { INPUT, OUTPUT, CONTROL, METER, PORT, GAUGE, CHANNEL }
     record Source(SourceKind kind,String key) {
         boolean matches(int i) { return key.isEmpty() || key.equals(Integer.toString(i)); }
+    }
+
+    private ServiceTab arrangement(JsonObject patch) {
+        return new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,screen,plate,
+                layout.apply(patch,parts));
     }
 
     Component label() { return Component.translatableWithFallback(translation,title); }
@@ -38,7 +43,11 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
         for (String id:all.keySet()) {
             check(id.matches("[a-z][a-z0-9_]{0,35}") && MachinePage.stock(id)==null,"Reserved tab "+id);
             var spec=object(all,id);
-            fields(spec,"title","short","help","translation","icon","parts","require","inventory","screen","plate");
+            if (spec.size()==1 && spec.has("layout") && tabs.containsKey(id)) {
+                tabs.put(id,new MachinePage(tabs.get(id).service.arrangement(object(spec,"layout"))));
+                continue;
+            }
+            fields(spec,"title","short","help","translation","icon","parts","require","inventory","screen","plate","layout");
             String title=string(spec,"title");
             String shortTitle=text(spec,"short",title);
             String help=text(spec,"help",title);
@@ -69,7 +78,8 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
             var grid=WindowBook.Grid.AUTO;
             var screen=spec.has("screen")?grid.patch(object(spec,"screen")):null;
             var plate=spec.has("plate")?grid.patch(object(spec,"plate")):null;
-            tabs.put(id,new MachinePage(new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,screen,plate)));
+            var layout=spec.has("layout")?ServiceLayout.PLAIN.apply(object(spec,"layout"),parts):ServiceLayout.PLAIN;
+            tabs.put(id,new MachinePage(new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,screen,plate,layout)));
         }
     }
 

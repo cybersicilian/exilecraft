@@ -61,7 +61,7 @@ public final class PanelRefreshGameTest {
     public static void reloadingAFrameEndsTheOldGrip(GameTestHelper h) {
         var shop = FormGameTest.build(h, ResourceLocation.parse("exile_core:machine_shop"), FormGameTest.hammer());
         var c = shop.controller();
-        var frame = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        var frame = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:steel_machine_frame"));
         for (int x : new int[]{-2, -1, 1, 2}) h.setBlock(c.offset(x, 0, 1), frame);
         h.assertTrue(FormGameTest.strikeAt(h, c, shop.hammer()) == FormService.Outcome.FORMED, "shop did not form");
 

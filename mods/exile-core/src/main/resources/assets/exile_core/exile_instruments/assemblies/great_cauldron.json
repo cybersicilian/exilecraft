@@ -1,5 +1,5 @@
 {
-  "windows": {"tabs": ["work", "input", "craft", "fluids", "heat", "output", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "windows": {"upper": ["gauge.2", "gauge.0"], "displays": {"sights": [{"side": "right", "gauge": 2, "source": "tank.0.0"}]}, "tabs": ["work", "input", "craft", "fluids", "heat", "output", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:great_cauldron"],
   "signatures": ["ladle"],
   "material": "era",

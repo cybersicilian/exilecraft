@@ -146,7 +146,13 @@ final class CabinetInput {
         int n=s.options().size();
         int next=detent<0?(s.chosen()+1)%n:detent;
         var option=s.options().get(s.chosen());
-        var name=s.label().copy().append(" · ").append(option);
+        var label=switch(part.kind()) {
+            case LEVER -> motion.notes.name("run_hold",s.label());
+            case SELECTOR -> motion.notes.name("selector",s.label());
+            case TOGGLE -> motion.notes.name("toggle",s.label());
+            default -> s.label();
+        };
+        var name=FittingNames.join(label,option);
         var hint=detent==s.chosen()?tr("tab.selected"):tr("action.next",s.options().get(next));
         if (part.kind()==Kind.TOGGLE && (s.id().equals("feed") || s.id().equals("eject")))
             hint=tr("hardware."+s.id()+"."+s.chosen()).copy().append(" ").append(hint);

@@ -16,35 +16,25 @@ final class RegulatorArt {
         double position=seat(h,0), push=h.push();
         double pending=axis<0?-1:clamp(t.initial()+b.position(axis,requested)*t.reach(),0,1);
         switch(b.spec().shape()) {
-            case SELECTOR -> {
-                int n=b.main().max();
-                double x=50,y=37.2;
-                if (n<=6) for(int j=0;j<=n;j++) {
-                    double a=toRadians(-150+120*b.position(0,j));
-                    ink.mounted(CROWN,x+28*cos(a)-3,y+24*sin(a)-3,6,6,4.1);
-                    String label=switch(j) { case 0 -> "I"; case 1 -> "II"; case 2 -> "III"; default -> Integer.toString(j+1); };
-                    // The legend stays beyond the knob's projected sweep at either detent.
-                    ink.elevation(3.1);
-                    ink.text(label,x+43.5*cos(a),19+13.4*sin(a),15.2,8.2,CREAM);
-                } else ticks(ink,x,y,27,-150,120,min(n,28),4,CREAM);
-                ink.pivot(x,y,-60+120*position+push*2.5);
-                ink.mounted(KNOB,x-20.2,y-20.2,40.4,40.4,11.8-.8*push);
-                ink.pop();
-            }
+            case SELECTOR -> RotaryFace.selector(ink,h,position,pending);
             case FINE_TUNE -> {
-                ticks(ink,50,30,29,135,270,40,4,CREAM);
-                rotate(ink,TRIM,50,30,47,47,270*position);
+                var hub=b.spec().rotary();
+                double x=hub.x(),y=hub.y();
+                ticks(ink,x,y,29,hub.angle(t.initial())-90,hub.sweep()*t.reach(),40,4,CREAM);
+                rotate(ink,TRIM,x,y,47,47,hub.sweep()*position);
                 double d=31-1.38*push;
-                rotate(ink,FINE,50,30,d,d,-135+270*position);
-                if (pending>=0) mark(ink,50,30,-135+270*pending,27);
+                rotate(ink,FINE,x,y,d,d,hub.angle(position));
+                if(pending>=0)mark(ink,x,y,hub.angle(pending),27);
             }
             case VALVE -> {
+                var hub=b.spec().rotary();
+                double x=hub.x(),y=hub.y();
                 ink.die(HOSE,0,19);
                 arc(ink,49,38,38,208,27,CREAM); arc(ink,51,38,38,-28,-27,CREAM);
-                ink.pivot(50,28.7,position*660+2*push);
-                ink.mounted(WHEEL,24,2.7,52,52,11.6-push*.8);
+                ink.pivot(x,y,hub.angle(position));
+                ink.mounted(WHEEL,x-26,y-26,52,52,11.6-push*.8);
                 ink.pop();
-                if (pending>=0) mark(ink,50,30,660*pending,27);
+                if(pending>=0)mark(ink,x,y,hub.angle(pending),26);
             }
             case THUMBWHEELS -> {
                 int count=SwitchGesture.digits(b.main().max());
@@ -104,7 +94,9 @@ final class RegulatorArt {
             case MIXTURE -> {
                 for(int i=0;i<3;i++) {
                     int x=16+i*33;
-                    ink.die(FADER,x-7,1.5);
+                    // Each rail bolts to the same crossbars, independent of its neighbour's grip.
+                    ink.mounted(FADER,x-7,1.5,14,57,3.5);
+                    ink.elevation(4);
                     for(int j=0;j<=10;j++) ink.tile(x+9,8+4.4*j,j%5==0?5:3,.67,0xffeac990);
                     double y=52-44*seat(h,i)+(h.active()==i?push:0);
                     ink.mounted(i==0?BLUE:i==1?IVORY_KNOB:BRONZE,x-12.5,y-6.5,25,13,11-(h.active()==i?push:0));
@@ -136,13 +128,14 @@ final class RegulatorArt {
             case SLIDE_GATE -> {
                 double travel=17*(1-position)-push*2;
                 ink.die(HOPPER,5,3,68,54);
-                ink.mounted(GATE,20+travel,40,60,14.2,10-1.2*push);
+                ink.mounted(GATE,20+travel,40,60,14.2,SwitchJoints.gateHeight(push));
                 arrow(ink,84,24,14,0,CREAM);
             }
             default -> throw new AssertionError(b.spec().shape());
         }
     }
 
+    /** The close-up shows the same raised, fluted grip and inlaid pointer as the spindle. */
     private static void mark(InstrumentCanvas ink,double x,double y,double angle,double radius) {
         ink.pivot(x,y,angle);
         ink.die(MARKER,x-3.72,y-radius,7.44,6.24);

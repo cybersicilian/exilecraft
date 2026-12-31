@@ -19,7 +19,8 @@ import java.util.function.Predicate;
 record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materials,
                       Map<String, Rig> machines, Map<String, Rig> signatures, Map<String, Rig> hosts, Rig fallback,
                       RackSpec<InstrumentRack.Dial> rack, RackSpec<ControlRack.Switch> controls, SurfaceBook world,
-                      EraKit craft, StudyBook studies, HousingBook housing, MediumBook media, WindowBook windows) {
+                      EraKit craft, StudyBook studies, HousingBook housing, MediumBook media, WindowBook windows,
+                      WorkingBook working) {
     static final int WIDTH = 528, HEIGHT = 330;
 
     enum Kind { LAMP, LEVER, SELECTOR, TOGGLE, BUTTON, NEEDLE, CHART, ENGINE, CRANK,
@@ -63,7 +64,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
     record Hinge(double x, double y) {}
     record Layer(String art, InstrumentSprite sprite, Area area, Motion motion, double x, double y, double angle,
                  double speed, double offset, double ox, double oy, double rotation,
-                 double bounce, Visible when, Pin pin, Hinge hinge) {}
+                 double bounce, Visible when, Pin pin, Hinge hinge, SupplyTap vessel, String component) {}
     record Rig(String id, String material, String layout, Face face, Clock clock, Linkage linkage,
                boolean firebox, double speed, int period, double reach, int source, String reverse,
                List<Layer> layers) {}
@@ -111,7 +112,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
             try {
                 var d = entry.getValue();
                 fields(d, "machines", "signatures", "hosts", "material", "layout", "face", "clock", "linkage", "source", "reverse",
-                        "firebox", "speed", "period", "reach", "layers", "instruments", "controls", "workmanship", "studies", "housing", "media", "windows");
+                        "firebox", "speed", "period", "reach", "layers", "instruments", "controls", "workmanship", "studies", "housing", "media", "windows", "working_parts");
                 String material = text(d, "material", "era"), layout = text(d, "layout", "standard");
                 check(layouts.containsKey(layout), "Unknown layout " + layout);
                 check(material.equals("era") || materials.containsKey(material), "Unknown material " + material);
@@ -164,7 +165,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
                 Map.copyOf(signatures), Map.copyOf(hosts), fallback, dials, switches, SurfaceBook.parse(root),
                 EraKit.parse(root,assemblies,materials),StudyBook.parse(root,assemblies),
                 HousingBook.parse(root,assemblies),MediumBook.parse(root,assemblies).validate(dials,switches),
-                WindowBook.parse(root,assemblies,dials,switches));
+                WindowBook.parse(root,assemblies,dials,switches),WorkingBook.parse(assemblies));
     }
 
     /** A derived layout may patch named parts of a concrete layout, with no recursive inheritance. */
@@ -283,7 +284,7 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
     private static boolean nested(Kind k) { return k == Kind.NEEDLE || k == Kind.CRANK; }
 
     private static Layer layer(JsonObject q) {
-        fields(q,"art","box","motion","x","y","angle","speed","offset","ox","oy","rotation","pin","when","bounce","hinge");
+        fields(q,"art","box","motion","x","y","angle","speed","offset","ox","oy","rotation","pin","when","bounce","hinge","vessel","component");
         var name = string(q,"art");
         InstrumentSprite sprite = null;
         if (name.contains(":")) check(identifier(name).endsWith(".png"), "A texture must be a PNG");
@@ -306,10 +307,19 @@ record InstrumentBook(Map<String, Layout> layouts, Map<String, Material> materia
         var box=bounds(q,160,112);
         check(motion!=Motion.EXTEND || box.h()+number(q,"y",-112,112)>0,"Inverted extension");
         check(!q.has("bounce") || motion==Motion.SHAKE,"Bounce requires a shaking layer");
+        SupplyTap vessel=null;
+        if(q.has("vessel")) {
+            check(sprite==InstrumentSprite.VIAL && when==Visible.ALWAYS,
+                    "Only a permanently visible vial can carry a liquid");
+            check(motion==Motion.FIXED || motion==Motion.SLIDE || motion==Motion.LIFT || motion==Motion.SHAKE,
+                    "A sight stays upright throughout travel");
+            check(number(q,"rotation",-360,360,0)==0 && box.w()>=10 && box.h()>=20,"Invalid sight dimensions");
+            vessel=SupplyTap.parse(object(q,"vessel"));
+        }
         return new Layer(name,sprite,box,motion,number(q,"x",-160,160,0),
                 number(q,"y",-112,112,0),number(q,"angle",-720,720,0),number(q,"speed",.01,20,1),
                 number(q,"offset",-2,2,0),number(q,"ox",0,1,.5),number(q,"oy",0,1,.5),
-                number(q,"rotation",-360,360,0),number(q,"bounce",0,12,0),when,pin,hinge);
+                number(q,"rotation",-360,360,0),number(q,"bounce",0,12,0),when,pin,hinge,vessel,StudyBook.component(q,sprite,motion));
     }
 
     private static Area bounds(JsonObject q,int w,int h) {

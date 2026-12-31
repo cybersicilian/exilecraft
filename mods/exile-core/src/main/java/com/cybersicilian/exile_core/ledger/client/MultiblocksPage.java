@@ -30,6 +30,7 @@ final class MultiblocksPage {
     private List<FrameGuide> machines, personal;
     private static boolean isometric;
     private boolean stock;
+    final YardPage yard = new YardPage();
     private BlueprintCamera viewport;
     private FrameIsometric model;
     private final BlueprintFolders folders = new BlueprintFolders();
@@ -110,6 +111,7 @@ final class MultiblocksPage {
     }
 
     private void select(Family family, FrameGuide size, int y) {
+        yard.close();
         selected = family;
         bookmark = size.id();
         savedLayer = y;
@@ -130,6 +132,7 @@ final class MultiblocksPage {
         viewport = null;
         if (askedAct != ActCardClient.current()) {
             askedAct = ActCardClient.current();
+            yard.accept(List.of());
             machines = null;
             families = null;
             if (unlocked()) blueprints.refresh();
@@ -281,12 +284,24 @@ final class MultiblocksPage {
                 ? Component.literal(c.font().plainSubstrByWidth(selected.name.getString(), (int) ((w() - 20) / 1.25f)))
                 : selected.name;
         c.header(heading, x);
-        FrameProjection.receipt(c, f);
+        if (!yard.open()) FrameProjection.receipt(c, f);
         int y = c.top() + 20;
+        var service = custom(f) ? null : yard.match(f);
+        if (service != null) {
+            BlueprintInk.YARD.button(c,end-18,y,18,yard.open(),() -> {
+                cancelDrag();
+                yard.toggle(f,service);
+            });
+            if (yard.open()) {
+                yard.draw(c,y);
+                return;
+            }
+        }
         if (!custom(f)) {
             var use = Component.translatableWithFallback(f.id().getNamespace() + ".multiblock.use." + f.id().getPath(),
                     selected.use.getString());
-            y = c.wrap(use, x, y, INK) + 4;
+            if (service == null) y = c.wrap(use, x, y, INK) + 4;
+            else y = Math.max(y+18,LedgerInk.wrap(c.g(),c.font(),use,x,y,w()-22,INK)+4);
         }
         var match = FrameVariantSelection.find(selected.sizes, selected.mirrors, f, FrameGuide::id);
         if (match == null) {
@@ -426,6 +441,7 @@ final class MultiblocksPage {
 
     boolean scroll(double x, double y, double delta, boolean shift) {
         if (diagram == null || delta == 0) return false;
+        if (yard.open()) return yard.scroll(delta,shift);
         if (stock) return diagram.materials.scroll.scrolled(x, y, delta);
         if (isometric) {
             if (viewport != null) viewport.scroll(x, y, delta, shift);
@@ -435,13 +451,14 @@ final class MultiblocksPage {
         return true;
     }
 
-    private static void stepper(LedgerCtx c, int x, int y, int width, Component text, int at, int count,
+    static void stepper(LedgerCtx c, int x, int y, int width, Component text, int at, int count,
                                 java.util.function.IntConsumer pick) {
         if (count > 1) {
             button(c, x, y, 19, Component.literal("◀"), "previous", at > 0 ? () -> pick.accept(at - 1) : null);
             button(c, x + width - 19, y, 19, Component.literal("▶"), "next", at + 1 < count ? () -> pick.accept(at + 1) : null);
         }
-        c.text(text, x + (width - c.font().width(text)) / 2, y + 2, INK);
+        int gap = count > 1 ? 20 : 0;
+        fitted(c,x+gap,y,Math.max(1,width-2*gap),text,INK);
     }
 
     static void button(LedgerCtx c, int x, int y, int width, Component label, String tip, Runnable click) {
@@ -451,5 +468,15 @@ final class MultiblocksPage {
         c.text(label, x + (width - c.font().width(label)) / 2, y + 3, click == null ? FADED : INK);
         var lines = List.of(tr("frames." + tip));
         c.hot().add(x, y, width, 13, click, lines);
+    }
+
+    static void fitted(LedgerCtx c,int x,int y,int width,Component value,int ink) {
+        int pixels = Math.max(1,c.font().width(value));
+        float k = Math.min(1f,width/(float)pixels);
+        c.g().pose().pushPose();
+        c.g().pose().translate(x+(width-pixels*k)/2,y+2+(1-k)*4,0);
+        c.g().pose().scale(k,k,1);
+        c.text(value,0,0,ink);
+        c.g().pose().popPose();
     }
 }

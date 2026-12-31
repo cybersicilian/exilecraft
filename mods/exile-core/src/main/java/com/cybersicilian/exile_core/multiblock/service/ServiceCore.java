@@ -112,28 +112,16 @@ public final class ServiceCore extends Block {
             trace(server, link, true);
             if (found) text.append("  ·  ");
             found = true;
+            var module = link.module(server);
+            var plan = module == null ? null : ServiceYards.plan(link,module);
+            if (plan != null && YardReadout.show(who,link,module,plan,text)) continue;
             text.append(Component.translatableWithFallback(link.host().getNamespace() + ".multiblock." + link.host().getPath(),
                     link.host().getPath().replace('_', ' ')));
-            var module = link.module(server);
             if (module != null) text.append(" + ").append(Component.translatableWithFallback(
                     "exile_core.service." + module.name(), module.name().replace('_', ' ')));
             if (module != null) {
                 long service = ServiceBoost.remaining(server, link, module);
                 if (service > 0) text.append(" ↑ +1 · " + ((service + 19) / 20) + "s");
-                var plan = ServiceYards.plan(link, module);
-                if (plan != null) {
-                    var gap = plan.missing(server, link);
-                    text.append("  ·  ").append(plan.name());
-                    if (gap == null) text.append("  ✓");
-                    else {
-                        var at = gap.at(link);
-                        var item = BuiltInRegistries.BLOCK.get(gap.block());
-                        if (server.isLoaded(at) && item != Blocks.AIR) {
-                            if (server.getBlockState(at).canBeReplaced()) Cue.want(who, at, item);
-                            else Cue.no(who, at, Why.PLACE, new ItemStack(item));
-                        }
-                    }
-                }
             } else {
                 var options = ServiceBook.current().caps().entrySet().stream()
                         .filter(e -> e.getValue().hosts().contains(link.host()))

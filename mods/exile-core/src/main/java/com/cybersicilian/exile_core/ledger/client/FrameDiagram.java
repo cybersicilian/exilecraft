@@ -31,7 +31,16 @@ final class FrameDiagram {
     final Map<Character, Tile> tiles = new HashMap<>();
     private final List<Map<Character, Integer>> counts = new ArrayList<>();
 
-    FrameDiagram(FrameGuide frame) {
+    interface Inlay {
+        Component edge();
+        void mark(LedgerCtx c, int x, int y, int cell, int row, char key);
+    }
+
+    private final Inlay inlay;
+    FrameDiagram(FrameGuide frame) { this(frame,null); }
+
+    FrameDiagram(FrameGuide frame, Inlay inlay) {
+        this.inlay = inlay;
         this.frame = frame;
         layout = com.cybersicilian.exile_core.multiblock.ConstructionOrders.layout(frame);
         Map<Character, Integer> total = new HashMap<>();
@@ -54,7 +63,7 @@ final class FrameDiagram {
             tip.add(name);
             int cells = total.getOrDefault(key, 0);
             tip.add(tr("frames.total", cells));
-            var provider = LedgerClient.blueprints;
+            var provider = inlay == null ? LedgerClient.blueprints : null;
             var exact = provider == null ? null : provider.state(frame.id(), key);
             var state = exact == null ? block.defaultBlockState() : exact;
             if (block != Blocks.AIR || !choice.isEmpty() && !"minecraft:air".equals(choice)
@@ -73,7 +82,7 @@ final class FrameDiagram {
         });
     }
 
-    private static Component nameOf(String id) {
+    static Component nameOf(String id) {
         ResourceLocation key = ResourceLocation.tryParse(id);
         return key == null ? Component.literal(id) : BuiltInRegistries.BLOCK.getOptional(key)
                 .<Component>map(Block::getName).orElse(Component.literal(id));
@@ -129,10 +138,11 @@ final class FrameDiagram {
                     c.text(Component.literal(String.valueOf(key)), 0, 0, INK);
                     c.g().pose().popPose();
                 }
+                if (inlay != null) inlay.mark(c,left,at,cell,rowStart + z,key);
                 c.hot().add(left, at, cell, cell, LedgerRecipes.making(tile.icon()), tile.tip());
             }
         }
-        Component front = tr("frames.front");
+        Component front = inlay == null ? tr("frames.front") : inlay.edge();
         c.text(front, c.rx() + (w() - c.font().width(front)) / 2, top + depth * cell + 2, FADED);
         int i = 0, colWidth = w() / 2;
         for (var entry : legend.entrySet()) {
@@ -155,7 +165,7 @@ final class FrameDiagram {
         c.hot().add(x, y, 17, 12, go, List.of(tr("frames.pan")));
     }
 
-    private static void icon(GuiGraphics g, ItemStack stack, int x, int y, int size) {
+    static void icon(GuiGraphics g, ItemStack stack, int x, int y, int size) {
         if (stack.isEmpty()) return;
         g.pose().pushPose();
         g.pose().translate(x, y, 0);

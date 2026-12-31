@@ -25,7 +25,7 @@ final class ControlBank {
     private final LongSupplier time;
     private final List<Hit> permanent = new ArrayList<>(), work = new ArrayList<>();
     private final boolean clocks, hand;
-    private final Hit locator;
+    private final Hit locator,aperture;
     private final List<Area> gauges = new ArrayList<>();
 
     ControlBank(MachinePanel panel, CabinetInput input, LongSupplier time, Runnable locate, Runnable detail) {
@@ -85,8 +85,9 @@ final class ControlBank {
         }
         if (!clocks) {
             var label=panel.state().why().getString().isBlank()?panel.name():panel.state().why();
-            work.add(new Hit(v,cell(v,label,motion.notes.with(tr("hardware.inspector"),"work"),detail),null,-1));
-        }
+            aperture=new Hit(v,cell(v,label,motion.notes.with(tr("hardware.inspector"),"work"),detail),null,-1);
+            work.add(aperture);
+        } else aperture=null;
     }
 
     private void switches(Part part) {
@@ -117,6 +118,19 @@ final class ControlBank {
             }
             default -> {}
         }
+    }
+
+    /** Keep the original target and detail route. A foreground gauge or
+     * crank always wins, even when it overlaps the work window. */
+    Hit identify(Hit hit,double x,double y) {
+        if(hit==null || hit!=aperture)return hit;
+        var key=DriveInspection.of(motion,panel).bank(MachineDrive.view(motion,panel),hand,x,y);
+        var label=motion.notes.name(key,null);
+        if(label==null)return hit;
+        var why=panel.state().why();
+        if(!why.getString().isBlank())label=FittingNames.join(why,label);
+        var a=hit.area();
+        return new Hit(a,cell(a,label,hit.cell().hint(),hit.cell().click()),null,-1);
     }
 
     void draw(CabinetInk ink,boolean main,List<Hit> hits) {

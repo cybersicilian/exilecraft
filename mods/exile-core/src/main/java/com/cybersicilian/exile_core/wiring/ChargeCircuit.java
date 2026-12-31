@@ -33,15 +33,7 @@ public final class ChargeCircuit {
             colour=c;
         }
         if (colour==null) return ChargeSignal.NONE;
-        var net=be.signalNets[colour.ordinal()];
-        if (net==null || net.stale()) {
-            net=WireGrid.walk(level,wire,colour);
-            for (long cell:net.tiles()) {
-                var pos=BlockPos.of(cell);
-                if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof WireBundleBlockEntity tile
-                        && tile.isSignal() && tile.has(colour)) tile.signalNets[colour.ordinal()]=net;
-            }
-        }
+        var net=WireGrid.signal(level,be,colour);
         if (net.tiles().length>WireGrid.MAX_TILES) return ChargeSignal.NONE;
         Channel ch=CHANNELS.computeIfAbsent(net,n->new Channel(n.sources));
         if (ch.tick==level.getGameTime()) return ch.value;

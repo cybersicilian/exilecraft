@@ -23,6 +23,10 @@ final class PlateFrame {
 
     static void cabinet(WorldInk ink,Era era,Kind state,double share,boolean near) {
         CabinetCase.mount(ink,era);
+        if(ink.console()) {
+            ConsoleFace.rail(ink,era,state,share);
+            return;
+        }
         var die=ink.stock;
         int rim=die.rim(),face=die.face(),bright=die.accent();
         double z=12*ink.finish.relief();
@@ -139,22 +143,18 @@ final class PlateFrame {
 
     static void engine(WorldInk ink,InstrumentBook.Rig spec,Area box,double turn,
                        boolean moving,boolean loaded,boolean output,boolean fault) {
-        ink.slab(box.x(),box.y(),box.w(),box.h(),1,2,ink.stock.rim(),0x160f0a);
-        if (ink.close) {
-            ink.mould.band(box.x(),box.y(),box.w(),box.h(),6,2,1.55,7,ink.stock.face());
-            ink.mould.band(box.x()+1.55,box.y()+1.55,box.w()-3.1,box.h()-3.1,4.5,7,1.15,7.25,ink.stock.accent());
-            ink.mould.band(box.x()+2.7,box.y()+2.7,box.w()-5.4,box.h()-5.4,3.85,7.25,2,2,ink.stock.rim());
-        }
-        ink.plane(3);
-        if (spec.firebox() && moving)
-            ink.shade(InstrumentSprite.HALO,box.x(),box.y(),box.w(),box.h(),ink.finish.light(),ink.finish.glow());
-        double scale=min((box.w()-8.)/160,(box.h()-6.)/112);
-        ink.heat(moving,turn);
-        ink.push(box.cx()-80*scale,box.cy()-56*scale,scale,scale);
-        MachineDrive.mechanism(ink,spec,turn,moving,loaded,output,fault);
-        ink.pop();
-        if (ink.close) ink.pane(box.x()+4,box.y()+3,box.w()-8,box.h()-6,max(13,ink.depth()+1));
-        ink.heat(false,turn);
+        engine(ink,spec,box,turn,moving,loaded,output,fault,spec.firebox() && moving);
+    }
+
+    static void engine(WorldInk ink,InstrumentBook.Rig spec,Area box,double turn,
+                       boolean moving,boolean loaded,boolean output,boolean fault,boolean heating) {
+        engine(ink,spec,box,turn,moving,loaded,output,fault,heating,null);
+    }
+
+    static void engine(WorldInk ink,InstrumentBook.Rig spec,Area box,double turn,boolean moving,
+                       boolean loaded,boolean output,boolean fault,boolean heating,FaceGlass glass) {
+        if(PressWindow.draw(ink,spec,box,turn,heating && !fault))return;
+        DriveHousing.draw(ink,spec,box,turn,moving,loaded,output,fault,heating,glass);
     }
 
     /** Clear the lamp above and the progress strip below, even with three gauges. */

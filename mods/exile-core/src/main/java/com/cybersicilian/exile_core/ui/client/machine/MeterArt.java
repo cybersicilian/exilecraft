@@ -15,7 +15,9 @@ final class MeterArt {
     private static final int INK=0x39210e;
     private MeterArt() {}
 
-    static void draw(InstrumentCanvas ink,MeterMotion motion) {
+    static void draw(InstrumentCanvas ink,MeterMotion motion) { draw(ink,motion,false); }
+
+    static void draw(InstrumentCanvas ink,MeterMotion motion,boolean scaleOnLeft) {
         var s=motion.sample;
         double f=motion.measure();
         int n=s.dial().segments();
@@ -24,8 +26,8 @@ final class MeterArt {
             case SPEED -> radial(ink,motion,true);
             case LOAD,BALANCE -> scale(ink,motion,s.dial().face()==InstrumentRack.Face.LOAD);
             case CYCLE -> stopwatch(ink,motion);
-            case HEAT -> heat(ink,motion);
-            case TANK -> tank(ink,motion);
+            case HEAT -> heat(ink,motion,scaleOnLeft);
+            case TANK -> tank(ink,motion,scaleOnLeft);
             case FLOW -> {
                 ink.die(TURBINE,0,3.5);
                 MediumArt.pipe(ink,motion.medium,5,25,25,10,motion.turn());
@@ -121,6 +123,7 @@ final class MeterArt {
     private static void scale(InstrumentCanvas ink,MeterMotion m,boolean load) {
         var s=m.sample;
         double y=load?10:6;
+        ControlSeat.beam(ink,m.drive.skin,load);
         if (load) {
             for (int i:new int[]{16,78}) {
                 ink.die(InstrumentSprite.ARM,i,3,5,23);
@@ -177,14 +180,19 @@ final class MeterArt {
         ink.pop();
         needle(ink,50,32.8,10.4,degrees,false);
     }
-    private static void gradations(InstrumentCanvas ink,MeterSample s,double x,double bottom,double height,int divisions) {
+    private static void gradations(InstrumentCanvas ink,MeterSample s,double x,double bottom,double height,
+                                    int divisions,boolean left) {
+        if (left) x=100-x;
         for(int j=0;j<=divisions*2;j++) {
             double y=bottom-height*j/(2*divisions);
-            ink.tile(x,y-.38,j%2==0?5.5:3.2,.76,0xffe6c586);
-            if(j%2==0) ink.text(s.legend(j/(2.*divisions)),x+17.1,y,21.3,5.62,CREAM);
+            double tick=j%2==0?5.5:3.2;
+            ink.tile(left?x-tick:x,y-.38,tick,.76,0xffe6c586);
+            if(j%2==0) ink.lettering(Component.literal(s.legend(j/(2.*divisions))),
+                    x+(left?-18:18),y,22,5.9,CREAM,false);
         }
     }
-    private static void heat(InstrumentCanvas ink,MeterMotion m) {
+    private static void heat(InstrumentCanvas ink,MeterMotion m,boolean left) {
+        if (left) ink.push(25,0,1,1);
         var s=m.sample;
         ink.die(THERMAL,20,0);
         if (m.drive.moving() && m.measure()>.45 && m.medium.style().shimmer()>0)
@@ -202,9 +210,11 @@ final class MeterArt {
         ink.pivot(50.4,y,90);
         ink.die(MARKER,46.4,y-3.25,8,7);
         ink.pop();
-        gradations(ink,s,55,50,44,5);
+        if (left) ink.pop();
+        gradations(ink,s,55,50,44,5,left);
     }
-    private static void tank(InstrumentCanvas ink,MeterMotion m) {
+    private static void tank(InstrumentCanvas ink,MeterMotion m,boolean left) {
+        if (left) ink.push(29,0,1,1);
         var s=m.sample;
         ink.die(CYLINDER,13,0);
         MediumArt.glass(ink,m);
@@ -213,7 +223,8 @@ final class MeterArt {
             ink.tile(18.2,top-.38,34.6,.76,0xffffae31);
         }
         ink.die(VITRINE,13,0);
-        gradations(ink,s,60,53,44,4);
+        if (left) ink.pop();
+        gradations(ink,s,60,53,44,4,left);
     }
     private static void counter(InstrumentCanvas ink,MeterMotion m) {
         ink.die(COUNTER,2,4);
@@ -225,12 +236,7 @@ final class MeterArt {
             double x=15+i*dx;
             ink.die(REEL,x,14,dx,26);
             long was=prev/div%10,now=value/div%10;
-            if (was==now || m.age()>=1) ink.text(Long.toString(now),x+dx*.5,27,dx*.8,11.2,CREAM);
-            else {
-                double step=signum(value-prev);
-                CabinetType.reel(ink,Long.toString(was),x+dx*.5,27,dx*.8,11.2,-step*m.age(),CREAM);
-                CabinetType.reel(ink,Long.toString(now),x+dx*.5,27,dx*.8,11.2,step*(1-m.age()),CREAM);
-            }
+            FaceRegister.digit(ink,was,now,signum(value-prev),m.age(),x+dx*.5,27,dx*.8,11.2,CREAM);
             if (i>0) div*=10;
         }
         double angle=signum(value-prev)*m.age()*67.5;

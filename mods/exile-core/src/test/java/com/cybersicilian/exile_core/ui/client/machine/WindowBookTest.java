@@ -223,4 +223,59 @@ final class WindowBookTest {
                 """);
         assertThrows(IllegalArgumentException.class,()->WindowBook.parse(reserved,Map.of(),b.rack(),b.controls()));
     }
+
+    @Test void taskDrawersAreExplicitInheritedAndReversible() throws Exception {
+        var book=book();
+        var shared=json("""
+                {"windows":{"drawers":"unassigned"}}
+                """);
+        var all=json("""
+                {"windows":{"drawers":"all"}}
+                """);
+        var defaults=WindowBook.parse(new JsonObject(),Map.of(),book.rack(),book.controls());
+        var custom=WindowBook.parse(shared,Map.of("mill",all),book.rack(),book.controls());
+        assertEquals(WindowBook.Drawers.ALL,defaults.forRig("unconfigured").drawers());
+        assertEquals(WindowBook.Drawers.ALL,custom.forRig("mill").drawers());
+        assertEquals(WindowBook.Drawers.UNASSIGNED,custom.forRig("other").drawers());
+        for(String bad:List.of("none","false","unknown")) {
+            var spec=json("{\"windows\":{\"drawers\":\""+bad+"\"}}");
+            assertThrows(IllegalArgumentException.class,()->WindowBook.parse(spec,Map.of(),book.rack(),book.controls()));
+        }
+    }
+
+    @Test void wiresRespectShutFacesGapsAndReadOnlyControls() throws Exception {
+        var book=book();
+        var furnace=book.windows().forRig(book.find("exile_core:sintering_furnace","").id()).front();
+        assertEquals(5,furnace.links().size());
+        var sifter=book.windows().forRig(book.find("exile_core:gravel_riddle","").id()).front();
+        assertEquals(4,sifter.links().size());
+        var glass=furnace.pockets().getFirst();
+        assertEquals("tank",glass.inspect());
+        var seed=json("""
+                {"windows":{"front":[
+                   {"source":"gauge.0","style":"round","box":[16,63,100,200]},
+                   {"source":"gauge.1","style":"enamel","box":[120,63,100,90],"wired":false},
+                   {"source":"gauge.2","style":"cells","box":[225,63,100,90],"inspect":"charge"}
+                ]}}
+                """);
+        var layout=WindowBook.parse(seed,Map.of(),book.rack(),book.controls()).defaults().front();
+        assertTrue(layout.links().isEmpty(),"Never bridge through a disabled fitting");
+        var parts=seed.getAsJsonObject("windows").getAsJsonArray("front");
+        parts.get(1).getAsJsonObject().addProperty("wired",true);
+        layout=WindowBook.parse(seed,Map.of(),book.rack(),book.controls()).defaults().front();
+        assertEquals(2,layout.links().size());
+        parts.get(1).getAsJsonObject().add("box",JsonParser.parseString("[120,169,100,90]"));
+        layout=WindowBook.parse(seed,Map.of(),book.rack(),book.controls()).defaults().front();
+        assertEquals(2,layout.links().size());
+        assertTrue(layout.links().stream().allMatch(link->link.left().source().equals("gauge.0")));
+        parts.get(1).getAsJsonObject().addProperty("wired","yes");
+        assertThrows(IllegalArgumentException.class,()->WindowBook.parse(seed,Map.of(),book.rack(),book.controls()));
+        parts.get(1).getAsJsonObject().addProperty("wired",true);
+        parts.get(1).getAsJsonObject().addProperty("inspect","missing_dial");
+        assertThrows(IllegalArgumentException.class,()->WindowBook.parse(seed,Map.of(),book.rack(),book.controls()));
+        var direct=json("""
+                {"windows":{"front":[{"source":"control.run","box":[16,60,140,90],"inspect":"cycle_stage"}]}}
+                """);
+        assertThrows(IllegalArgumentException.class,()->WindowBook.parse(direct,Map.of(),book.rack(),book.controls()));
+    }
 }

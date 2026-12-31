@@ -42,7 +42,7 @@ public final class FaceRack {
     }
     public Role role(Direction face) {
         var mount=mounts.get(face);
-        return mount!=null && mount.stack.getItem() instanceof FacadeItem item ? item.role : Role.FRAME;
+        return mount!=null && mount.stack.getItem() instanceof FacadeItem item ? item.role() : Role.FRAME;
     }
     public long revision(Direction face) { return mounts.containsKey(face)?mounts.get(face).revision:0; }
     FrameRates rates(Direction face) { return mounts.get(face).rates; }

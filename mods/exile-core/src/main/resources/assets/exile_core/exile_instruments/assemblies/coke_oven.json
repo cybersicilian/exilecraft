@@ -1,5 +1,13 @@
 {
-  "windows": {"tabs": ["work", "input", "creosote", "output", "yard", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "windows": {"front": [
+      {"source": "gauge.1", "style":"round", "box":[14,60,118,120]},
+      {"source": "gauge.0", "style":"round", "box":[14,181,118,120]},
+      {"source": "work", "style":"aperture", "box":[135,60,256,183]},
+      {"source": "gauge.2", "style":"register", "box":[135,246,256,55]},
+      {"source": "control.run", "box":[395,60,119,120]},
+      {"source": "control.redstone", "box":[395,181,119,120]}
+    ],
+    "tabs": ["work", "input", "creosote", "output", "yard", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/immersiveengineering:coke_oven"],
   "signatures": [],
@@ -16,6 +24,6 @@
     {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
     {"art": "tray", "box": [18, 78, 124, 30]},
     {"art": "gate", "box": [15, 9, 24, 67], "motion": "lift", "y": 14},
-    {"art": "vial", "box": [120, 23, 26, 68]}
+    {"art": "vial", "vessel": {"gauge": 1, "source": "tank"}, "box": [120, 23, 26, 68]}
   ]
 }

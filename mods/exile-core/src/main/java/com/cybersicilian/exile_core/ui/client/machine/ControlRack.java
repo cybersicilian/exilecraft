@@ -33,7 +33,7 @@ final class ControlRack {
     }
     record Switch(String id, Shape shape, List<String> bindings, String title, int span, double scale,
                   int step, int coarse, int target, double resistance, int returnMs, int guardMs,
-                  Travel travel, Event event, Clip sound, boolean silent) {
+                  Travel travel, Event event, Clip sound, boolean silent, RotaryDrive rotary) {
         Part part(boolean returning) {
             var t=returning?new Travel(returnMs,travel.reach(),travel.initial(),Easing.SPRING,List.of(),travel.material()):travel;
             return new Part(Kind.BUTTON,id,new Area(0,0,1,1),t);
@@ -47,12 +47,18 @@ final class ControlRack {
 
     static RackSpec<Switch> parse(JsonObject root, Map<String,JsonObject> assemblies,
                                   Map<String,Material> materials, Predicate<String> soundExists) {
-        return RackSpec.parse("controls",root,assemblies,o->parse(o,materials,soundExists),Switch::id);
+        return RackSpec.parse("controls",root,assemblies,o->parse(o,materials,soundExists),Switch::id,
+                (base,edit)->{
+                    if(edit.has("shape") && !string(edit,"shape").equals(string(base,"shape"))) {
+                        base.remove("sweep");
+                        base.remove("fine_steps");
+                    }
+                });
     }
 
     private static Switch parse(JsonObject o,Map<String,Material> materials,Predicate<String> sounds) {
         fields(o,"id","shape","bind","title","span","scale","step","coarse","target","ms","reach","start",
-                "detents","ease","return_ms","resistance","material","guard_ms","event","sound","silent");
+                "detents","ease","return_ms","resistance","material","guard_ms","event","sound","silent","sweep","fine_steps");
         Shape shape=value(Shape.class,string(o,"shape"));
         String id=text(o,"id",shape.id());
         check(id.matches("[a-z][a-z0-9_.-]{0,63}"),"Invalid fitting ID");
@@ -101,10 +107,12 @@ final class ControlRack {
         var travel=new Travel(o.has("ms")?integer(o,"ms",30,4000):220,number(o,"reach",.05,1.35,1),
                 number(o,"start",-.25,.25,0),value(Easing.class,text(o,"ease",shape.binary()?"detent":"spring")),
                 List.copyOf(detents),material);
+        if(shape.turn())check(travel.initial()>=0 && travel.initial()+travel.reach()<=1.000001,
+                "Rotary stops must fit on the graduated face");
         return new Switch(id,shape,List.copyOf(bindings),title,o.has("span")?integer(o,"span",1,2):1,
                 number(o,"scale",.55,1,1),step,o.has("coarse")?integer(o,"coarse",step,65537):Math.min(65537,step*10),
                 target,number(o,"resistance",.05,.95,Double.NaN),o.has("return_ms")?integer(o,"return_ms",30,3000):180,
                 o.has("guard_ms")?integer(o,"guard_ms",750,15000):4200,travel,
-                value(Event.class,text(o,"event",shape.binary()?"snap":"click")),RackSpec.clip(o,sounds),flag(o,"silent"));
+                value(Event.class,text(o,"event",shape.binary()?"snap":"click")),RackSpec.clip(o,sounds),flag(o,"silent"),RotaryDrive.parse(o,shape));
     }
 }

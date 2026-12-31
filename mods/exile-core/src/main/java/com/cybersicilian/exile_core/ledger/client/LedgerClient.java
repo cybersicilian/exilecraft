@@ -81,7 +81,13 @@ public final class LedgerClient {
 
     public static void init(IEventBus modBus) {
         com.cybersicilian.exile_core.multiblock.FrameGuide.onList = rows -> {
-            if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.multiblocks.accept(rows);
+            if (Minecraft.getInstance().screen instanceof LedgerScreen s) {
+                s.multiblocks.yard.accept(java.util.List.of());
+                s.multiblocks.accept(rows);
+            }
+        };
+        com.cybersicilian.exile_core.multiblock.service.YardArchive.onList = rows -> {
+            if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.multiblocks.yard.accept(rows);
         };
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) ->
                 e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)

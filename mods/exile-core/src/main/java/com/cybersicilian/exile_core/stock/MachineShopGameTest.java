@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.Optional;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -90,7 +91,33 @@ public final class MachineShopGameTest {
             h.assertTrue(MachineShop.cut(master, level, 1, false) == 0, "no charge, no pass");
             IEnergyStorage power = level.getCapability(Capabilities.EnergyStorage.BLOCK, controller.offset(0, 0, -1), Direction.NORTH);
             if (power == null) throw new AssertionError("the power block has no energy face");
-            feed(power, MachineShop.BATCH * MachineShop.FE_PER_PIECE);
+            // The recipe, the reserve dial and the actual cut must agree when
+            // only a single piece is paid for and one product fits in the bins.
+            int cost = MachineShop.feFor(master);
+            var first = ShopPanel.recipe(master).batch();
+            h.assertTrue(first != null && first.costs().getFirst().amount() == 1
+                    && first.costs().getLast().amount() == cost, "the reserve shows the smallest payable pass");
+            feed(power, cost);
+            var original = MachineShop.stock(master);
+            var almostFull = MachineShop.stock(master);
+            for (int i = 0; i < almostFull.slots() - 1; i++) almostFull.lay(new ItemStack(Items.STONE, 64));
+            int space = sheet.getMaxStackSize() - sheet.getCount();
+            if (space > 0) almostFull.lay(sheet.copyWithCount(space));
+            MachineShop.save(master, almostFull);
+            h.assertTrue(ShopPanel.state(master).kind() == MachinePanel.Kind.WORKING, "one funded piece fits");
+            var one = ShopPanel.recipe(master);
+            h.assertTrue(one.queue().getFirst().getCount() == sheet.getCount() && one.batch().costs().getLast().amount() == cost,
+                    "the operator sees exactly one paid-for piece");
+            feed(power, cost);
+            h.assertTrue(ShopPanel.state(master).kind() == MachinePanel.Kind.BLOCKED, "two funded pieces no longer fit");
+            h.assertTrue(MachineShop.cut(master, level, 1, false) == 0 && MachineShop.charge(master) == 2 * cost
+                    && MachineShop.stock(master).count() == original.count(), "blocked pass altered its inputs");
+            MachineShop.save(master, original);
+            feed(power, (MachineShop.BATCH - 2) * cost);
+            var full = ShopPanel.recipe(master).batch();
+            h.assertTrue(full.costs().getFirst().amount() == MachineShop.BATCH
+                    && full.costs().getLast().amount() == MachineShop.BATCH * cost
+                    && full.ticks() == master.data().getInt(MachineShop.PERIOD), "recovered pass or schedule misreported");
             h.assertTrue(MachineShop.cut(master, level, 1, false) == MachineShop.BATCH, "a charged pass cuts a batch");
             FormedStock s = MachineShop.stock(master);
             h.assertTrue(s.count() == MachineShop.BATCH + 4, "the rest stays on the rack");

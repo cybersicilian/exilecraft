@@ -15,13 +15,50 @@ import net.minecraft.network.chat.Component;
  * Index zero is the drive. Spare panels repeating the drive need no duplicate selector. */
 final class WallView {
     private static final Area MAIN=new Area(11,29,311,290);
-    private final int capacity;
+    private final PanelWall.Tile tile;
+    private final MachinePlates.Plate.Aim aim;
     private int selected;
+    private boolean opening=true;
     private PanelMeters meters;
 
-    WallView(PanelWall.Tile tile) {
-        capacity=Math.min(tile.size()-1,MachinePlates.MAX_GAUGES);
-        selected=tile.index();
+    WallView(PanelWall.Tile tile,MachinePlates.Plate.Aim aim) {
+        this.tile=tile;
+        this.aim=aim;
+    }
+
+    // A fitted cell is not a gauge index. One bank may carry several gauges.
+    // Only choose an initial view. A refresh must leave the player's tab alone.
+    MachinePage openAt(DisplayPlan plan,MachinePage page) {
+        if (!opening) return page;
+        opening=false;
+        if (tile.operator()) return page;
+        return switch (plan.bay(tile.index())) {
+            case DRIVE -> MachinePage.WALL;
+            case GAUGES -> {
+                selected=dial(aim,count()-1);
+                yield MachinePage.WALL;
+            }
+            case STOCK,CYCLE -> MachinePage.PROCESS;
+            case STATE -> MachinePage.CHECKS;
+            case VENT -> page;
+        };
+    }
+
+    static int dial(MachinePlates.Plate.Aim aim,int count) {
+        if (count<=0) return 0;
+        if (aim==null) return 1;
+        double x=aim.u()*PlateFrame.W,y=aim.v()*PlateFrame.H;
+        int best=1;
+        double dist=Double.POSITIVE_INFINITY;
+        for(int i=0;i<count;i++) {
+            var seat=ConsoleFace.dialBox(count,i);
+            double d=Math.hypot(seat.cx()-x,seat.cy()-y);
+            if (d<dist) {
+                best=i+1;
+                dist=d;
+            }
+        }
+        return best;
     }
 
     void observe(MachinePanel panel) {
@@ -29,7 +66,7 @@ final class WallView {
         if (selected>=count()) selected=0;
     }
 
-    int count() { return 1+Math.min(capacity,meters.count()); }
+    int count() { return 1+Math.min(MachinePlates.MAX_GAUGES,meters.count()); }
     int selected() { return selected; }
 
     boolean scroll(int delta) {

@@ -131,4 +131,15 @@ class SurfaceTest {
             }
         }
     }
+
+    @Test void enlargedWallSelectsTheDialUnderTheRayInEveryBank() {
+        assertEquals(0,WallView.dial(null,0));
+        for (int count=1;count<=MachinePlates.MAX_GAUGES;count++) {
+            for (int i=0;i<count;i++) {
+                var box=ConsoleFace.dialBox(count,i);
+                var aim=new MachinePlates.Plate.Aim((double)box.cx()/PlateFrame.W,(double)box.cy()/PlateFrame.H);
+                assertEquals(i+1,WallView.dial(aim,count));
+            }
+        }
+    }
 }

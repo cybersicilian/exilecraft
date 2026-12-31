@@ -111,4 +111,22 @@ final class InstrumentDriveTest {
         assertEquals(0,motor.phase());
         assertFalse(motor.moving());
     }
+
+    @Test void losingTheRecipeKeepsTheStoppedPoseForNewViewers() {
+        for (Clock clock : List.of(Clock.AUTO, Clock.BATCH)) {
+            var drive=drive(clock,new Reading(true,true,.55,600,0));
+            drive.advance(400);
+            Reading starved=new Reading(false,false,.57,0,0);
+            drive.accept(starved,450,false);
+            var late=drive(clock,starved);
+            assertEquals(.57,drive.phase());
+            assertEquals(drive.phase(),late.phase());
+            assertFalse(late.moving());
+            assertFalse(drive.advance(40000));
+            assertEquals(late.phase(),drive.phase());
+            drive.accept(new Reading(true,true,.11,600,0),40000,false);
+            assertTrue(drive.moving());
+            assertEquals(.11,drive.phase());
+        }
+    }
 }

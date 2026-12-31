@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInput.cell;
 import static com.cybersicilian.exile_core.ui.client.machine.MachinePage.*;
@@ -29,24 +30,40 @@ final class PlateDesk {
     private final InstrumentDeck deck;
     private final List<Hit> hits=new ArrayList<>();
     private final List<Hit> tabs=new ArrayList<>();
-    private final java.util.Set<String> fitted=new java.util.HashSet<>();
-    private List<MachinePage> order;
+    private FaceLayout workFace;
+    private List<MachinePage> order=List.of();
+    private List<PlateKeys> keys=List.of();
     private MachinePage page=WORK;
     private MachinePanel data;
     private PanelMeters meters;
+    private final FaceGlass glass;
     private Hit selected;
+    private boolean linked;
     private double x,y;
     private long lastRender;
+    final GripPlane contacts=new GripPlane();
 
     PlateDesk(MachinePanel initial,InstrumentMotion motion,MachineModel model,
               LongSupplier clock,Consumer<MachinePanels.Act> send) {
         this.model=model;
         this.clock=clock;
         input=new CabinetInput(motion,send);
+        glass=motion.glass;
         deck=new InstrumentDeck(input,clock,initial,RackLayout.Bay.PLATE);
-        order=deck.order(TABS);
+        navigation();
         meters=new PanelMeters(initial);
         data=initial;
+        fitWork();
+    }
+
+    /** A new sightline can start at the local task without playing a click or sending an action.
+     * A refresh on the same controller always leaves the user's current tab alone. */
+    void approach(PanelShape shape) {
+        var chosen=input.motion.windows.displays().first(shape,order);
+        if (chosen!=WORK && deck.has(chosen)) {
+            deck.leave();
+            page=chosen;
+        }
     }
 
     MachinePanel data() { return data; }
@@ -54,18 +71,22 @@ final class PlateDesk {
     InstrumentBook book() { return input.motion.book; }
     HousingBook.Shell shell() { return book().housing().select(data.era(),input.motion.rig.id()); }
     boolean gripped() { return deck.switches.gripped(); }
-    void cancel() { deck.leave();input.cancel();hits.clear();tabs.clear();selected=null; }
+    void cancel() { contacts.clear();deck.leave();input.cancel();hits.clear();tabs.clear();selected=null; }
 
     void observe(MachinePanel next) {
         if (!data.at().equals(next.at())) return;
         input.motion.accept(next,clock.getAsLong(),false);
         // The work bay contains a subset of the very same physical controls.
         deck.observe(next,page==WORK?TUNE:page);
-        order=deck.order(TABS);
+        navigation();
         input.sync(next);
         meters=new PanelMeters(next);
         data=next;
-        if (page!=WORK && !deck.has(page)) change(WORK);
+        fitWork();
+        if (page!=WORK && !deck.has(page)) {
+            cancel();
+            page=WORK;
+        }
     }
 
     private void change(MachinePage next) {
@@ -83,109 +104,122 @@ final class PlateDesk {
         }
     }
 
+    private void navigation() {
+        var next=deck.order(TABS).stream().filter(t->t==WORK || deck.has(t)).toList();
+        if (!next.equals(order)) {
+            order=next;
+            keys=List.of();
+        }
+    }
+
     private void head(WorldInk ink) {
-        int count=(int)order.stream().filter(t->t==WORK || deck.has(t)).count();
-        int index=0;
-        for(var tab:order) {
-            if (tab!=WORK && !deck.has(tab)) continue;
-            int at=14+400*index/count;
-            int width=14+400*++index/count-at;
-            Area box=new Area(at,11,width,41);
-            boolean current=page==tab;
-            // Leave an uninterrupted sightline over adjacent buttons at grazing angles.
-            double depth=current?(width>=88?7:10.45):12;
-            ink.slab(at,13,width-2,37,4,depth,ink.stock.rim(),current?0x281d13:ink.stock.face());
-            ink.plane(depth+.4);
-            ink.die(current?InstrumentSprite.DOWN:InstrumentSprite.TAB,at,12,width-2,39);
-            int colour=current?CREAM:0x321d10;
-            Component label=width>=88?tab.label():tab.compact();
-            int letters=ink.font.width(label);
-            if (width>=88) {
-                glyph(ink,at+15,32,2.9,colour,tab.mark.rows(),depth+1);
-                ink.text(label,box.cx()+9,32,width-31,14.5,colour);
-            } else if (letters<=width-11 || current) {
-                CabinetType.pair(ink,label,box.cx()-1,32,width-9,19,colour);
-            } else glyph(ink,box.cx()-1,32,3.3,colour,tab.mark.rows(),depth+1);
-            tabs.add(new Hit(box,cell(box,tab.label(),tab.description(data),()->change(tab)),null,-1));
+        if (keys.isEmpty()) keys=PlateKeys.cut(ink.font,order);
+        for(var key:keys) {
+            key.draw(ink,page==key.tab());
+            var tab=key.tab();
+            var hit=key.hit();
+            tabs.add(new Hit(hit,cell(hit,tab.label(),tab.description(data),()->change(tab)),null,-1));
         }
         // The unclaimed copper badge is the original empty-hand use route into the full panel.
         ink.plane(7);
-        ink.die(InstrumentSprite.TAG,419,13,93,37);
-        ink.text(tr("surface.open"),465.5,32,77,14,CREAM);
+        ink.die(InstrumentSprite.TAG,434,13,78,37);
+        ink.lettering(tr("surface.open"),473,31.5,62,12.8,CREAM,false);
     }
 
-    private void meter(WorldInk ink,int index,Area box) {
-        if (index>=meters.count()) return;
-        var part=PlateMotion.gaugePart(input.motion.layout,index);
-        PanelMeters.mounted(ink,box,meters.plate(index),part.travel(),input.motion.gauge(index));
-        var name=Component.translatable(data.gauges().get(index).label()).append(" · ").append(meters.plate(index).figure());
-        Runnable more=deck.has(METERS)?()->change(METERS):null;
+    private void fitWork() {
+        var next=WorkFace.resolve(input.motion.windows,meters.count(),
+                key->deck.switches.control(key)!=null,deck::mountable,SightRail.mask(data.gauges()));
+        if(workFace!=null && !workFace.equals(next) && page==WORK)cancel();
+        if(!next.equals(workFace))workFace=next;
+    }
+
+    private void meterHit(FaceLayout.Pocket p) {
+        int index=p.channel();
+        Area box=p.box();
+        var dial=meters.plate(index);
+        var type=p.style()==FaceLayout.Style.REGISTER?"output":FittingNames.type(data.gauges().get(index));
+        var name=FittingNames.join(input.motion.notes.name(type,dial.name()),
+                Component.literal(dial.figure()));
+        var sight=glass.get(p);
+        if(sight!=null && input.motion.notes.name(type,null)!=null)
+            name=FittingNames.join(name,sight.medium().name());
+        Runnable more=deck.inspect(p.inspect(),index,this::change);
         hits.add(new Hit(box,cell(box,name,input.motion.notes.gauge(null,data.gauges().get(index)),more),null,-1));
     }
 
-    private boolean control(WorldInk ink,String name,Area box,long now) {
-        var part=deck.switches.control(name);
-        if (part==null) return false;
-        deck.switches.show(ink,hits,now,part,box);
+    private boolean station(WorldInk ink,long now) {
+        var handles=deck.switches;
+        var spec=input.motion.windows.displays();
+        var controls=ConsoleStation.pick(spec,handles::control);
+        if(controls.isEmpty()) return false;
+        linked=ink.close && StationLink.paired(controls);
+        deck.beginFront();
+        ConsoleStation.draw(ink,data.era(),controls,(h,plane)->{
+            contacts.track(ink,h,plane);
+            handles.station(ink,hits,h,plane,now);
+        });
         return true;
     }
-    private void window(WorldInk ink,Area box,List<String> sources,long now) {
-        for (String source:sources) {
-            if (fitted.contains(source)) continue;
-            if (source.startsWith("meter.")) {
-                if (!deck.front(ink,box,source.substring(6),hits,this::change)) continue;
-            } else if (source.startsWith("control.")) {
-                if (!control(ink,source.substring(8),box,now)) continue;
-            } else {
-                int index=source.charAt(6)-'0';
-                if (index>=meters.count()) continue;
-                meter(ink,index,box);
-            }
-            fitted.add(source);
-            return;
-        }
-        stamp(ink,box);
-    }
 
-    private void work(WorldInk ink,long now) {
+    private void operate(WorldInk ink,FaceLayout face,long now,double px,double py) {
         var motion=input.motion;
-        var plan=motion.windows;
-        var switches=deck.switches;
-        deck.beginFront();
-        fitted.clear();
-        var glance=data.flow();
-        boolean drive=switches.control("drive")!=null;
-        boolean two=switches.control("halt")!=null;
-        engine(ink,motion.rig,plan.engine(drive),motion.phase(),motion.moving(),stocked(glance.in()),stocked(glance.out()),
-                InstrumentMotion.fault(data));
-        window(ink,plan.first(),plan.upper(),now);
-        window(ink,plan.second(),plan.lower(),now);
-        if (drive) {
-            window(ink,plan.feed(),plan.auxiliary(),now);
-            control(ink,"drive",plan.stroke(),now);
+        var handles=deck.switches;
+        ink.shared=true;
+        FaceInstruments.bed(ink,face,data.era(),motion.rig,handles.control("drive"));
+        for(var p:face.pockets()) {
+            var box=p.box();
+            if(p.style()==FaceLayout.Style.APERTURE) {
+                var flow=data.flow();
+                engine(ink,motion.rig,box,motion.phase(),motion.moving(),MachineDrive.stocked(flow.in()),
+                        MachineDrive.stocked(flow.out()),InstrumentMotion.fault(data),motion.heating(),glass);
+                inspection(box,p.inspect(),px,py);
+            } else if(p.style()==FaceLayout.Style.METER) {
+                if(!deck.front(ink,box,p.source().substring(6),hits,this::change))FaceInstruments.blank(ink,box);
+            } else if(p.style()==FaceLayout.Style.CONTROL) {
+                var h=handles.control(p.id());
+                if(h==null) { FaceInstruments.blank(ink,box); continue; }
+                var plane=FaceInstruments.seat(ink,h,box);
+                contacts.track(ink,h,plane);
+                handles.station(ink,hits,h,plane,now);
+            } else if (p.channel()<0) {
+                var in=data.flow().in();
+                if(!InstrumentMotion.crank(data) || in.isEmpty()) { FaceInstruments.blank(ink,box); continue; }
+                var bed=in.getFirst();
+                FaceInstruments.meter(ink,p,null,null,bed.fill(),null,now);
+                hits.add(new Hit(box,cell(box,motion.notes.name("load",tr("dial.load")),bed.hover(),deck.inspect(p.inspect(),-1,this::change)),null,-1));
+            } else {
+                int i=p.channel();
+                if(i>=meters.count()) { FaceInstruments.blank(ink,box); continue; }
+                FaceInstruments.meter(ink,p,meters.plate(i),PlateMotion.gaugePart(motion.layout,i).travel(),
+                        motion.gauge(i),glass,now);
+                meterHit(p);
+            }
         }
-        if (!control(ink,"run",plan.run(two),now)) window(ink,plan.run(two),plan.end(),now);
-        if (two) control(ink,"halt",plan.stop(),now);
+        ink.shared=false;
     }
 
-    private static boolean stocked(List<MachinePanel.Buffer> items) {
-        for (var v:items) if (!v.stack().isEmpty() || v.fill()>0) return true;
-        return false;
+    private void inspection(Area box,String inspect,double px,double py) {
+        var notes=input.motion.notes;
+        var state=InstrumentMotion.status(data);
+        var part=box.has(px,py)?DriveInspection.of(input.motion,data).through(box,true,Double.NaN,px,py):"work";
+        var title=notes.name(part,state);
+        var help=InstrumentMotion.fault(data)?data.state().why():notes.forDevice("work");
+        Runnable more=InstrumentMotion.fault(data)?null:deck.inspect(inspect,-1,this::change);
+        if(more==null && deck.has(CHECKS))more=()->change(CHECKS);
+        hits.add(new Hit(box,cell(box,title,help,more),null,-1));
     }
 
-    private void stamp(WorldInk ink,Area box) {
-        ink.recess(box);
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        var state=data.state();
-        lamp(ink,box.cx(),box.cy()-14,state.kind(),1.25);
-        ink.plane(15);
-        ink.text(InstrumentMotion.status(data),box.cx(),box.cy()+25,box.w()-10,14,CREAM);
+    private void work(WorldInk ink,long now,double px,double py) {
+        deck.beginFront();
+        operate(ink,workFace,now,px,py);
     }
 
     void draw(WorldInk ink,double px,double py) {
         var motion=input.motion;
         long now=clock.getAsLong();
+        contacts.clear();
         lastRender=now;
+        linked=false;
         ink.mount(shell());
         ink.style(motion.style);
         motion.notes.observe(data);
@@ -193,9 +227,12 @@ final class PlateDesk {
         deck.advance(now);
         tabs.clear();
         hits.clear();
+        ink.energized=InstrumentMotion.running(data);
         cabinet(ink,data.era(),data.state().kind(),motion.progress(),true);
         head(ink);
-        if (page==WORK) work(ink,now);
+        if (page==WORK) {
+            if(!ink.console() || !station(ink,now))work(ink,now,px,py);
+        }
         else {
             ink.push(0,BANK_TOP,1,1);
             deck.draw(ink,page,hits,model,port->WorksBeam.showPart(port.at()),()->WorksBeam.showPart(data.at()),
@@ -213,12 +250,19 @@ final class PlateDesk {
         var label=selected!=null ? selected.cell().name() : data.name();
         Component line=selected!=null ? selected.cell().hint() : why.getString().isBlank()?null:why;
         if (page==WORK && selected==null && !InstrumentMotion.fault(data)) {
-            var study=motion.notes.forDevice("work");
-            if (study!=null) line=study;
+            var part=linked?StationLink.inspect(px,py):null;
+            var name=part==null?null:motion.notes.name(part,null);
+            if(name!=null)label=name;
+            else {
+                var study=motion.notes.forDevice("work");
+                if (study!=null) line=study;
+            }
         }
         if (line==null || line.getString().isBlank()) line=tr("surface.help");
         ink.plane(9.55);
+        if (ink.console()) ink.push(0,ConsoleFace.FOOT,1,1);
         CabinetType.footer(ink,label,line);
+        if (ink.console()) ink.pop();
     }
 
     private int shift() { return page==WORK || tabs.contains(selected)?0:BANK_TOP; }
@@ -230,7 +274,7 @@ final class PlateDesk {
         y=py;
         for (var tab:tabs) if (tab.over(px,py)) { selected=tab;return; }
         y-=page==WORK?0:BANK_TOP;
-        for(var hit:hits) if (hit.over(x,y)) { selected=hit;return; }
+        for(var hit:hits) if (hit.over(x,y)) { selected=model.pointed(hit,x,y);return; }
     }
 
     boolean press(double u,double v) {
@@ -249,9 +293,14 @@ final class PlateDesk {
         else deck.switches.drag(0,u,v-(page==WORK?0:BANK_TOP),coarse);
     }
     boolean wheel(double u,double v,int by,boolean coarse) {
+        if (clock.getAsLong()-lastRender>350) return false;
         point(u,v);
         if (selected==null || gripped()) return false;
         if (deck.switches.wheel(selected,by,coarse)) return true;
+        if (page!=WORK && !tabs.contains(selected) && deck.onModel(x,y) && model.cycle(data,-by)) {
+            input.motion.sound(InstrumentBook.Event.CLICK,clock.getAsLong());
+            return true;
+        }
         if (by<0 && selected.cell().right()!=null) {
             selected.cell().right().run();
             return true;

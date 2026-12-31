@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import java.util.List;
 import java.util.Optional;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -73,15 +74,23 @@ public final class LatexWorksGameTest {
 
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.NO_LATEX, "no latex, nothing set");
             IItemHandler intake = LatexWorks.items(master, level, LatexWorks.INTAKE);
-            int racks = LatexWorks.rackCells(master);
+            int racks = LatexWorks.rackLimit(master);
+            h.assertTrue(LatexPanel.flow(master).in().getFirst().stack().isEmpty()
+                    && LatexPanel.flow(master).out().getFirst().stack().isEmpty(), "empty buffers invented product");
             h.assertTrue(racks > 0, "the line has drying racks");
             int latex = spec.perSheet() * racks + 1;
             h.assertTrue(intake != null && ItemHandlerHelper.insertItemStacked(intake, new ItemStack(spec.latex(), latex), false).isEmpty(), "latex goes in");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.NO_WATER, "no water, no batch");
 
             BlockPos tankAt = LatexWorks.cell(master, LatexWorks.WATER).orElseThrow();
+            var thirsty = LatexPanel.state(master);
+            h.assertTrue(thirsty.kind() == MachinePanel.Kind.STARVED && tankAt.equals(thirsty.at())
+                    && LatexWorks.count(intake, spec.latex()) == latex, "water refusal and intact latex");
             IFluidHandler water = level.getCapability(Capabilities.FluidHandler.BLOCK, tankAt, null);
             h.assertTrue(water != null && water.fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE) > 0, "the tank takes water");
+            h.assertTrue(LatexPanel.state(master).kind() == MachinePanel.Kind.WORKING
+                    && water.getFluidInTank(0).getAmount() == 8000 && LatexWorks.count(intake, spec.latex()) == latex,
+                    "the intake simulation consumed supplies");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.HUNG, "the tank sets batches on the racks");
             h.assertTrue(master.data().getInt(LatexWorks.HANGING) == racks, "one batch a rack cell");
             h.assertTrue(LatexWorks.count(intake, spec.latex()) == 1, "the batches took their latex");
@@ -89,6 +98,13 @@ public final class LatexWorksGameTest {
             IItemHandler output = LatexWorks.items(master, level, LatexWorks.OUTPUT);
             h.assertTrue(output != null && LatexWorks.count(output, spec.container()) == spec.perSheet() * racks, "each latex's bowl comes back");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.DRYING, "wet batches wait");
+            h.assertTrue(LatexPanel.gauges(master).get(1).figure().equals(racks + "/" + racks), "wrong rack limit");
+            // Read a retained overload as-is. A smaller denominator must never discard paid stock.
+            master.data().putInt(LatexWorks.HANGING, racks + 1);
+            var retained = LatexPanel.gauges(master).get(1);
+            h.assertTrue(retained.share() == 1f && retained.figure().equals((racks + 1) + "/" + racks)
+                    && master.data().getInt(LatexWorks.HANGING) == racks + 1, "overage lost during inspection");
+            master.data().putInt(LatexWorks.HANGING, racks);
 
             master.data().putLong(LatexWorks.DRY_AT, level.getGameTime());   // as if the drying time had passed
             MachinePlates.refresh(master);
@@ -105,6 +121,24 @@ public final class LatexWorksGameTest {
                 if (took <= 0) break;
                 fed += took;
             }
+            BlockPos outlet = LatexWorks.cell(master, LatexWorks.OUTPUT).orElseThrow();
+            int filled = -1;
+            for (int i = 0; i < output.getSlots(); i++) if (output.getStackInSlot(i).isEmpty()) {
+                var plug = new ItemStack(Items.STONE, output.getSlotLimit(i));
+                h.assertTrue(output.insertItem(i, plug, false).isEmpty(), "unable to fill test outlet");
+                filled = i;
+            }
+            var blocked = LatexPanel.state(master);
+            h.assertTrue(filled >= 0 && blocked.kind() == MachinePanel.Kind.BLOCKED && outlet.equals(blocked.at()),
+                    "full barrel was not identified");
+            h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.OUTPUT_FULL && LatexWorks.charge(master) == fed,
+                    "blocked sheets consumed power");
+            output.extractItem(filled, output.getSlotLimit(filled), false);
+            h.assertTrue(LatexPanel.state(master).kind() == MachinePanel.Kind.WORKING
+                    && LatexWorks.charge(master) == fed && LatexWorks.count(output, spec.sheet()) == 0,
+                    "a freed outlet must recover without a simulated press");
+            for (int i = 0; i < output.getSlots(); i++) if (output.getStackInSlot(i).is(Items.STONE))
+                output.extractItem(i, output.getSlotLimit(i), false);
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.PRESSED, "dry batches are pressed");
             h.assertTrue(LatexWorks.count(output, spec.sheet()) == racks, "a plastic sheet a batch");
             h.assertTrue(LatexWorks.charge(master) == fed - need, "each sheet spent its FE");

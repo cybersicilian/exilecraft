@@ -12,6 +12,14 @@ record InstrumentPose(double x, double y, double w, double h, double cx, double 
         return new Point(cx+cos(radians)*a-sin(radians)*b, cy+sin(radians)*a+cos(radians)*b);
     }
 
+    /** Undo rotation about the real hinge, then normalize the translated,
+     * telescoping or shaken die, including any eccentric pivot. */
+    Point local(double px,double py) {
+        double radians=toRadians(angle),a=px-cx,b=py-cy;
+        return new Point((cx+cos(radians)*a+sin(radians)*b-x)/w,
+                (cy-sin(radians)*a+cos(radians)*b-y)/h);
+    }
+
     static InstrumentPose of(Layer l,double phase) {
         var a=l.area();
         double x=a.x(),y=a.y(),w=a.w(),h=a.h();
