@@ -7,22 +7,14 @@ import com.cybersicilian.exile.rules.body.BodyPenalties.Relief;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 
 /**
- * Perks of grit and bad hours (#2421), each on one event:
+ * Perks of grit and bad hours (#2421):
  * <ul>
- *   <li><b>Improvised Weapons' Haymaker</b>: a fully charged swing with a tool knocks the struck creature's held item
- *       out of its hand (never a boss).</li>
+ *   <li><b>Improvised Weapons' Haymaker</b>: a charged tool hit disarms a foe, including an opposing player.</li>
  *   <li><b>Insomnia's Witching Hour</b>: from three in the morning, for a minute, each hit is a critical.</li>
  *   <li><b>Last Legs' Bite the Bullet</b>: under a quarter health, new slowness and mining fatigue don't take.</li>
  *   <li><b>Last Legs' Death Grip</b>: under half health nothing knocks you off a mount; you still get off by crouching.</li>
@@ -42,7 +34,7 @@ public final class GritPerks {
     private GritPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(GritPerks::onAttack);
+        Haymaker.init();
         NeoForge.EVENT_BUS.addListener(GritPerks::onCrit);
         NeoForge.EVENT_BUS.addListener(GritPerks::impact);
         NeoForge.EVENT_BUS.addListener(GritPerks::ranged);
@@ -79,17 +71,6 @@ public final class GritPerks {
 
     private static boolean under(ServerPlayer p, float share) {
         return p.getHealth() < p.getMaxHealth() * share;
-    }
-
-    /** Haymaker: read before the blow lands, while the swing's charge still stands. */
-    private static void onAttack(AttackEntityEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof Mob m) || !NicheActs.real(p)) return;
-        if (!p.getMainHandItem().is(Tags.Items.TOOLS) || p.getAttackStrengthScale(0.5F) < CHARGED) return;
-        ItemStack held = m.getMainHandItem();
-        if (held.isEmpty() || m.getType().is(Tags.EntityTypes.BOSSES) || !ExileSkills.has(p, HAYMAKER)) return;
-        m.spawnAtLocation(held.copy());
-        m.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-        p.level().playSound(null, m.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.7F, 1.4F);
     }
 
     static boolean witching(long tick) {

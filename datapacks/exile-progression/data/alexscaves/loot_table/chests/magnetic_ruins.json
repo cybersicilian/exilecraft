@@ -238,7 +238,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 3
         },
         {
@@ -553,7 +553,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 3
         },
         {
@@ -1028,7 +1028,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "weight": 1,
           "functions": [
             {
@@ -1206,7 +1206,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 3
         },
         {
@@ -1554,7 +1554,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 3
         },
         {

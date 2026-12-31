@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SPS","PCP","SWS"],"key":{"P":{"tag":"c:plates/bronze"},"C":{"item":"exile_core:bronze_machine_core"},"S":{"tag":"c:screws/bronze"},"W":{"item":"minecraft:bucket"}},"result":{"id":"exile_core:bronze_fluid_hatch","count":1}}

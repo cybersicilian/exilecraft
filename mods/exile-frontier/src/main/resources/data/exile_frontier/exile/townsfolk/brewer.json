@@ -29,6 +29,18 @@
       "item": "brewinandchewin:keg",
       "copper": 400,
       "per_day": 1
+    },
+    {
+      "item": "vinery:wine_bottle",
+      "count": 3,
+      "copper": 21,
+      "per_day": 2
+    },
+    {
+      "item": "brewery:dried_barley",
+      "count": 3,
+      "copper": 28,
+      "per_day": 2
     }
   ],
   "likes": [

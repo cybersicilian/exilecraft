@@ -980,7 +980,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1039,7 +1039,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1112,7 +1112,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",

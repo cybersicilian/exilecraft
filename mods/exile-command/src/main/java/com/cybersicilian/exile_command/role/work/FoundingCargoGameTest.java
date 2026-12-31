@@ -97,6 +97,39 @@ public final class FoundingCargoGameTest {
         }
     }
 
+    @GameTest(template = "field", batch = "pioneer_cargo")
+    public static void aCuttingEdgeKeepsItsWearBetweenLoans(GameTestHelper h) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("exile_tinkers")) {
+            h.succeed();
+            return;
+        }
+        var level = h.getLevel();
+        var blade = com.cybersicilian.exile_command.compat.CoreAssembly.form(level, CampNeeds.item(CampNeeds.BLADE), Items.FLINT);
+        h.assertTrue(CampNeeds.cutter(blade) && !CampNeeds.cutter(new ItemStack(Items.IRON_SWORD))
+                && !CampNeeds.cutter(new ItemStack(Items.STICK)), "wrong forage implements");
+        var corner = new BlockPos(3, 11, 3);
+        for (var p : BlockPos.betweenClosed(corner.below(), corner.offset(6, -1, 6))) h.setBlock(p, Blocks.STONE);
+        h.assertTrue(CoreStores.ropeYard(level, h.absolutePos(corner), 4, 2), "no tool store");
+        var hall = h.absolutePos(corner.offset(6, 0, 2));
+        var home = new CommonsRoles.Home(UUID.randomUUID(), hall);
+        var first = CrewDepot.route(level, home, blade).orElseThrow();
+        h.assertTrue(first.put(level, blade.copy(), false).isEmpty(), "could not store the knapped blade");
+        for (int n = 1; n <= 2; n++) {
+            var source = CrewDepot.tool(level, home, CampNeeds::cutter).orElseThrow();
+            var held = CoreStores.borrow(level, source, 0, CampNeeds::cutter, false);
+            h.assertTrue(held.getCount() == 1 && held.getDamageValue() == n - 1
+                    && CrewDepot.tool(level, home, CampNeeds::cutter).isEmpty(), "loan duplicated or restored a blade");
+            var worn = CampNeeds.used(held, 1);
+            h.assertTrue(worn.getDamageValue() == n && held.getDamageValue() == n - 1
+                    && CampNeeds.used(worn, worn.getMaxDamage() - n).isEmpty(), "blade wear lost");
+            var rack = CrewDepot.route(level, home, worn).orElseThrow();
+            h.assertTrue(rack.put(level, worn, false).isEmpty(), "could not return blade");
+        }
+        var issued = CoreStores.takePublic(level, hall, 8, CampNeeds::cutter, 2, false);
+        h.assertTrue(issued.getCount() == 1 && issued.getDamageValue() == 2, "blade was lost or renewed");
+        h.succeed();
+    }
+
     /** An interrupted miner may leave a rare cutting blank at dusk. The next shift must return it exactly once. */
     @GameTest(template = "field", batch = "pioneer_cargo")
     public static void anInterruptedLoadReturnsToPublicStock(GameTestHelper h) {

@@ -280,7 +280,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "create:cogwheel",
           "weight": 2
         },
         {
@@ -290,13 +290,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_core:wooden_peg",
           "weight": 2
         }
       ],
@@ -460,7 +460,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "exile_core:bronze_foil",
           "weight": 2
         },
         {
@@ -470,13 +470,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tconstruct:rose_gold_nugget",
           "weight": 2
         }
       ],
@@ -582,7 +582,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -642,15 +642,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_gold",
+          "name": "tconstruct:steel_shard",
           "weight": 2
         },
         {
@@ -666,7 +662,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 2
         },
         {
@@ -896,7 +892,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron",
+          "name": "create_submarine:steel_cable",
           "weight": 2
         },
         {

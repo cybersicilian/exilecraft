@@ -43,7 +43,7 @@ public final class CheckGround {
         var trial=b.tradingDraft(1,false);
         trial.act(BUYER,0,b.revision,grant);
         String review=TradingDesk.review(b,trial,BUYER,grant,0,0);
-        assert review.contains("Pay 8 beads") && review.contains("to day 29") && review.contains("No refund");
+        assert review.contains("Pay "+DeskMoney.amount(8)) && review.contains("to day 29") && review.contains("No refund");
         assert b.cash(BUYER)==50 && trial.cash(TOWN)==8 && trial.census()==all;
         b.act(BUYER,0,b.revision,grant);
         var lease=desk(b,BUYER).ground();

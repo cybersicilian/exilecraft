@@ -22253,7 +22253,7 @@
    "name": "Glyph spellcraft: spell books, the scribe's table, turrets and runes",
    "pillar": "magic",
    "act": 3,
-   "role": "Composed utility magic: glyphs learned at the scribe's table are combined in a novice, apprentice or archmage book (Acts 3, 5, 8) to break, place, harvest, grow, light, blink and leap; turrets and runes cast the same spells in the world. No damage glyphs: fighting is Iron's.",
+   "role": "Build spells from glyphs in three tiers of books. A Resonance Rune holds one written spell and casts it on contact, hostile entry, a redstone pulse, a timer, dawn or dusk. An adjacent Source Jar supplies Resonance.",
    "gap": "",
    "takes": [
     {
@@ -34379,23 +34379,23 @@
    "mods": 273
   },
   "ledger": {
-   "rows": 27392,
+   "rows": 27425,
    "byChange": {
-    "keep": 13997,
+    "keep": 14030,
     "loot": 525,
     "cut": 5643,
     "hide": 2641,
     "merge": 1234,
     "retag": 52,
-    "recipe": 1988,
+    "recipe": 1990,
     "config": 100,
-    "gate": 924,
+    "gate": 922,
     "hook": 89,
     "worldgen": 199
    },
    "byActChange": {
     "1": {
-     "keep": 2795,
+     "keep": 2805,
      "merge": 238,
      "recipe": 442,
      "hide": 465,
@@ -34423,7 +34423,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1174,
+     "keep": 1176,
      "recipe": 231,
      "worldgen": 17,
      "cut": 5,
@@ -34435,20 +34435,20 @@
     },
     "5": {
      "loot": 85,
-     "keep": 917,
+     "keep": 925,
      "hide": 185,
      "retag": 3,
-     "recipe": 112,
+     "recipe": 113,
      "config": 14,
      "merge": 51,
-     "gate": 78,
+     "gate": 77,
      "worldgen": 34,
      "cut": 1,
      "hook": 9
     },
     "8": {
      "loot": 25,
-     "keep": 717,
+     "keep": 721,
      "recipe": 97,
      "gate": 160,
      "hide": 159,
@@ -34464,7 +34464,7 @@
     },
     "0": {
      "hide": 1158,
-     "keep": 4115,
+     "keep": 4116,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -34476,10 +34476,10 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1377,
+     "keep": 1385,
      "merge": 72,
-     "recipe": 194,
-     "gate": 116,
+     "recipe": 195,
+     "gate": 115,
      "hide": 226,
      "loot": 36,
      "cut": 8,
@@ -34737,13 +34737,14 @@
      "9": 1
     },
     "frameworks": {
-     "0": 22,
-     "3": 13,
-     "1": 17,
+     "0": 23,
+     "3": 20,
+     "1": 27,
      "7": 6,
      "9": 1,
-     "8": 3,
-     "5": 6
+     "8": 7,
+     "5": 14,
+     "4": 2
     },
     "gear": {
      "1": 332,
@@ -34753,7 +34754,7 @@
      "6": 59,
      "5": 109,
      "2": 111,
-     "3": 119,
+     "3": 120,
      "10": 25,
      "7": 52,
      "9": 47

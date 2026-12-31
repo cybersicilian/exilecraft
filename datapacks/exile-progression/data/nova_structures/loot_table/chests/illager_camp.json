@@ -212,12 +212,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:cherry"
         },
         {
           "type": "exile_commons:coins",
@@ -372,12 +372,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "exile_commons:coins",
@@ -400,7 +400,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         }
       ],
       "conditions": [
@@ -510,16 +510,16 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -558,12 +558,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "exile_commons:coins",
@@ -586,7 +586,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:steel_foil"
         }
       ],
       "conditions": [
@@ -719,12 +719,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:tag",
@@ -796,7 +796,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create_submarine:steel_cable"
         }
       ],
       "conditions": [

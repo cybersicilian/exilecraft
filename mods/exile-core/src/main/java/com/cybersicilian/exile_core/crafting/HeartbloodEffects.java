@@ -2,7 +2,12 @@ package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -13,9 +18,34 @@ import net.minecraft.world.phys.Vec3;
 
 /** Animate the channel in world space, independently of the panel. No spawned entities or delayed tasks. */
 final class HeartbloodEffects {
+    static final DeferredRegister<SoundEvent> SOUNDS =
+            DeferredRegister.create(Registries.SOUND_EVENT, "exile_core");
+    private static final Supplier<SoundEvent> POUR = SOUNDS.register("ritual.chalice", SoundEvent::createVariableRangeEvent);
+    private static final Supplier<SoundEvent> PULSE = SOUNDS.register("ritual.tempest_pulse", SoundEvent::createVariableRangeEvent);
+    private static final Supplier<SoundEvent> BREAK = SOUNDS.register("ritual.tempest_release", SoundEvent::createVariableRangeEvent);
+
     private HeartbloodEffects() {}
 
+    /** One cue per transfer, including pipes that deliver several measures in one tick. */
+    static void poured(FormedMachine m, int added, int partialIndex, float previous) {
+        if (added == 0 || !(m.level() instanceof ServerLevel level)) return;
+        int first = Integer.numberOfTrailingZeros(added);
+        for (int i=0; i<4; i++) if ((added & 1<<i)!=0) {
+            long end = level.getGameTime() + CairnMotion.POUR_TICKS;
+            m.data().putLong("pour_until_"+i, end);
+            m.data().putFloat("pour_from_"+i, i==partialIndex ? previous : 0);
+        }
+        Vec3 at = Vec3.atCenterOf(HeartbloodCircle.cupPos(m,first)).add(0,.25,0);
+        Cue.burst(level,at,POUR.get(),.68f,1f,ParticleTypes.CRIMSON_SPORE,14);
+    }
+
     static void channel(ServerLevel level, BlockPos pos, Action action, int tick, int duration) {
+        if (action == Action.TEMPEST) {
+            int beat = CairnMotion.beat(tick,duration);
+            if (beat>=0) level.playSound(null,pos,PULSE.get(),SoundSource.BLOCKS,
+                    .32f+.026f*beat,.6f+(beat+1)/12f);
+            return;
+        }
         double phase = (double)tick/duration;
         boolean storm = action == Action.STORM_SIGHT;
         if (tick%10 == 0) {
@@ -59,7 +89,9 @@ final class HeartbloodEffects {
     static void release(ServerPlayer player, BlockPos pos, Action action) {
         var level = player.serverLevel();
         Vec3 origin = Vec3.atCenterOf(pos).add(0,.55,0);
-        if (action == Action.STORM_SIGHT) {
+        if (action == Action.TEMPEST) {
+            Cue.burst(level,origin,BREAK.get(),.95f,1f,mote(action),24);
+        } else if (action == Action.STORM_SIGHT) {
             Cue.burst(level,origin,SoundEvents.TRIDENT_THUNDER.value(),.45f,1.55f,ParticleTypes.ELECTRIC_SPARK,22);
             for (int i=0; i<32; i++) {
                 double a = i*Math.PI/16;

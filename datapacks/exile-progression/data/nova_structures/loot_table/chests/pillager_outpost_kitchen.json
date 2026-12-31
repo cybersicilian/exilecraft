@@ -14,7 +14,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "weight": 5,
           "functions": [
             {
@@ -22,7 +22,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
@@ -62,32 +62,24 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_mutton_chops",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              },
+              "count": 2,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:fried_egg",
           "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 3
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -110,23 +102,19 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "brewery:sausage",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              },
+              "count": 2,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_wilderness:chanterelle",
           "weight": 1,
           "functions": [
             {
@@ -142,7 +130,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
+          "name": "exile_core:copperleaf",
           "weight": 1,
           "functions": [
             {
@@ -217,7 +205,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farmersdelight:cabbage",
           "weight": 5,
           "functions": [
             {
@@ -225,7 +213,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
@@ -249,7 +237,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:corn",
           "weight": 5,
           "functions": [
             {
@@ -257,7 +245,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -265,32 +253,24 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              },
+              "count": 2,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:fried_egg",
           "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 3
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -313,23 +293,19 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "brewery:sausage",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              },
+              "count": 2,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "hexalia:dreamshroom",
           "weight": 1,
           "functions": [
             {
@@ -420,7 +396,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farmersdelight:onion",
           "weight": 5,
           "functions": [
             {
@@ -428,7 +404,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
@@ -452,7 +428,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "weight": 5,
           "functions": [
             {
@@ -460,7 +436,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -468,16 +444,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -532,7 +504,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 1,
           "functions": [
             {
@@ -548,7 +520,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
+          "name": "botania:mana_powder",
           "weight": 1,
           "functions": [
             {
@@ -650,7 +622,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "weight": 5,
           "functions": [
             {
@@ -658,7 +630,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
@@ -682,7 +654,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "weight": 5,
           "functions": [
             {
@@ -690,7 +662,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -730,39 +702,31 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_porkchop",
+          "name": "farmersdelight:apple_pie",
           "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 3
-              },
+              "count": 2,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_chicken",
+          "name": "meadow:sausage_with_cheese",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              },
+              "count": 2,
               "add": false
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 1,
           "functions": [
             {
@@ -903,7 +867,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:oat",
           "weight": 5,
           "functions": [
             {
@@ -911,7 +875,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 4
               },
               "add": false
             }
@@ -951,16 +915,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -983,16 +943,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_porkchop",
+          "name": "meadow:sausage_with_cheese",
           "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 3
-              },
+              "count": 2,
               "add": false
             }
           ]
@@ -1031,7 +987,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
+          "name": "botania:mana_powder",
           "weight": 1,
           "functions": [
             {

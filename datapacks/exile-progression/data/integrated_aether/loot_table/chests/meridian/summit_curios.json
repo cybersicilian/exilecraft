@@ -174,7 +174,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "aether:aechor_petal",
           "weight": 5
         }
       ]

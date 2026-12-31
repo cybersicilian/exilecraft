@@ -5,10 +5,10 @@
       "item": "minecraft:lead"
     },
     {
-      "item": "minecraft:string"
+      "tag": "exile_core:cordage"
     },
     {
-      "item": "minecraft:string"
+      "item": "create:rope_pulley"
     }
   ],
   "output": {

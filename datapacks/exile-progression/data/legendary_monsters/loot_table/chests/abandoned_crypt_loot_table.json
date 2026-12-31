@@ -11,22 +11,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "exile_core:rock_salt",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "farmersdelight:canvas",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -61,15 +57,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "exile_wilderness:chalk",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 5
@@ -187,22 +179,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:pine_resin",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "meadow:linen",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -217,7 +205,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "create:brass_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -237,22 +225,18 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "supplementaries:flint_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:brass_wire",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -362,22 +346,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "alexscaves:amber",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "ars_nouveau:magebloom_fiber",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -392,7 +372,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:rose_gold_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -412,15 +392,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "botania:livingwood_twig",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 5
@@ -563,22 +539,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -593,7 +565,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:cobalt_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -613,15 +585,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "goety:grave_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 5
@@ -802,7 +770,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "alexscaves:shadow_silk",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -837,15 +805,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "oritech:quartz_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ],
           "weight": 5

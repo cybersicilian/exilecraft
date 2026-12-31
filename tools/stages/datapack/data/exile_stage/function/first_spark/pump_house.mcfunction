@@ -7,7 +7,6 @@ advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s from exile_frontier:shards_and_steam/root
 advancement grant @s only exile_frontier:first_spark/root
 advancement grant @s until exile_frontier:first_spark/line_crew
-advancement grant @s until exile_frontier:first_spark/line_crew
 exile trial skill all 15
 give @s immersiveengineering:connector_lv_relay 1
 give @s immersiveengineering:voltmeter 1

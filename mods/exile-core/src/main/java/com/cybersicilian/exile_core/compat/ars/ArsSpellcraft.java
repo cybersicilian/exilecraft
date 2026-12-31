@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile.rules.spellcraft.Concentration.Kind;
 import com.cybersicilian.exile.rules.spellcraft.Concentration.Sustained;
 import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile.rules.spellcraft.SpellTags;
+import com.cybersicilian.exile_core.spellcraft.SchoolSkills;
 import com.cybersicilian.exile_core.spellcraft.Concentrating;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_core.spellcraft.GlyphSchools;
@@ -65,6 +67,7 @@ public final class ArsSpellcraft {
     private static final Map<UUID, Double> MIRROR = new ConcurrentHashMap<>();
 
     public static void init() {
+        GlyphContact.init();
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p) mirror(p);
         });
@@ -72,7 +75,7 @@ public final class ArsSpellcraft {
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::maxMana);
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::regen);
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::onDamage);
-        NeoForge.EVENT_BUS.addListener(ArsSpellcraft::onCast);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, ArsSpellcraft::onCast);
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::amplify);
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Pre e) -> cost(e));
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Post e) -> cost(e));
@@ -138,7 +141,9 @@ public final class ArsSpellcraft {
 
     private static void onCast(SpellCastEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        Spellcraft.mark(p, schools(e.spell));
+        List<String> parts = new ArrayList<>();
+        for (AbstractSpellPart part : e.spell.recipe()) parts.add(part.getRegistryName().toString());
+        SchoolSkills.cast(p, new SpellTags.Recipe(parts, schools(e.spell)));
         ActXpTable.award(p, CAST, null, e.spell.size()); // Channeling, a little more per glyph (#99)
     }
 

@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.cybersicilian.exile.rules.commission.Brief;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -18,11 +19,12 @@ import net.minecraft.resources.ResourceLocation;
  * @param furniture at least this many of each furniture category
  * @param work      work blocks it must hold
  * @param reward    the item it pays, found nowhere else
+ * @param furnishing optional room fitting given with the first payment, never sold with a repeat order
  * @param copper    what the specialist sells the reward for afterwards, one a day (#486); 0 never sells it
  */
 public record Commission(ResourceLocation by, String title, String room, double minScore, int windows, int light,
                          Map<String, Integer> furniture, List<ResourceLocation> work, ResourceLocation reward,
-                         int count, long copper) {
+                         int count, long copper, Optional<ResourceLocation> furnishing) {
     /** A paid commission's reward costs this much at the specialist's shop unless its file says otherwise. */
     public static final long DEFAULT_COPPER = 400;
 
@@ -37,7 +39,8 @@ public record Commission(ResourceLocation by, String title, String room, double 
             ResourceLocation.CODEC.listOf().optionalFieldOf("work", List.of()).forGetter(Commission::work),
             ResourceLocation.CODEC.fieldOf("reward").forGetter(Commission::reward),
             Codec.INT.optionalFieldOf("count", 1).forGetter(Commission::count),
-            Codec.LONG.optionalFieldOf("copper", DEFAULT_COPPER).forGetter(Commission::copper)
+            Codec.LONG.optionalFieldOf("copper", DEFAULT_COPPER).forGetter(Commission::copper),
+            ResourceLocation.CODEC.optionalFieldOf("furnishing").forGetter(Commission::furnishing)
     ).apply(i, Commission::new));
 
     /** The brief alone, for the rules' judge. */

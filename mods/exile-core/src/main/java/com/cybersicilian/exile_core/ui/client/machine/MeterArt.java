@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentResponse.bounded;
 import static com.cybersicilian.exile_core.ui.client.machine.RackPlate.*;
@@ -27,6 +28,8 @@ final class MeterArt {
             case TANK -> tank(ink,motion);
             case FLOW -> {
                 ink.die(TURBINE,0,3.5);
+                MediumArt.pipe(ink,motion.medium,5,25,25,10,motion.turn());
+                MediumArt.pipe(ink,motion.medium,70,25,25,10,motion.turn());
                 rotate(ink,IMPELLER,50,30,37,37,360*motion.turn());
                 ink.die(CROWN,46,26);
                 if(s.amount()!=0) {
@@ -40,16 +43,17 @@ final class MeterArt {
             }
             case CHARGE -> {
                 ink.die(SOCKETS,3,6,94,48);
+                int tint=motion.medium.colour(s.dial().accent());
                 double dx=82./n;
                 for(int i=0;i<n;i++) {
                     double x=9+dx*i+.2,w=dx-.4;
                     ink.die(EMPTY_CELL,x,11,w,38);
                     double intensity=bounded(f*n-i);
                     if (intensity>0) {
-                        ink.tint(AMBER_CELL,x,11,w,38,s.dial().accent(),intensity);
+                        ink.tint(AMBER_CELL,x,11,w,38,tint,intensity);
                         ink.tile(x+w*.37,19,w*.24,21,((int)(160*intensity))<<24|0xffee94);
                         ink.tile(x+w*.28,18,.58,4.6,0xaaffedb3);
-                        ink.shade(InstrumentSprite.HALO,x-.1*dx,15,dx*1.22,29,s.dial().accent(),intensity*.72);
+                        ink.shade(InstrumentSprite.HALO,x-.1*dx,15,dx*1.22,29,tint,intensity*.72);
                     }
                 }
                 mark(ink,s,9,82,5);
@@ -87,7 +91,9 @@ final class MeterArt {
     private static void radial(InstrumentCanvas ink,MeterMotion m,boolean wide) {
         var s=m.sample;
         int n=s.dial().segments();
-        double y=wide?45.52:30.25,r=wide?34:24.3,begin=wide?202:146,span=wide?136:248;
+        // The pointer sweeps inside the printed figures. The tick track joins it
+        // to the scale even at a detent directly in line with a number.
+        double y=wide?45.52:30.25,r=wide?24:16.2,begin=wide?202:146,span=wide?136:248;
         if (wide) ink.die(SWEEP,6,6); else ink.die(RIM,19.5,-.25,61,61);
         if(Double.isFinite(s.limit())) {
             double d=bounded(s.physical(s.limit()));
@@ -104,10 +110,11 @@ final class MeterArt {
         }
         ticks(ink,50,y,r,begin,span,n,max(1,n/4),CREAM);
         for(int i=0;i<5;i++) {
-            double t=i*.25,a=toRadians(begin+span*t),rho=r-8.6;
-            ink.text(s.legend(t),50+rho*cos(a),y+rho*sin(a),wide?15.4:12.31,wide?5.46:4.96,CREAM);
+            double t=i*.25,a=toRadians(begin+span*t),rho=wide?30.45:21.05;
+            ink.text(s.legend(t),50+rho*cos(a),y+rho*sin(a),wide?13.4:10,wide?5.86:5.32,CREAM);
         }
-        if(!wide) ink.text(MeterSample.unit(s.point()),50,46.1,17,5.7,CREAM);
+        if(!wide) ink.text(MeterSample.unit(s.point()),50,48.5,15,5.7,CREAM);
+        if (!wide && m.medium.present()) MediumArt.window(ink,m.medium,7,31,10,30);
         needle(ink,50,y,r-.9,begin+span*clamp(m.travel(),-.03,1.03),s.warning());
     }
 
@@ -123,7 +130,12 @@ final class MeterArt {
             ink.die(SPRING,16,1.6,max(3,x-15),7.55);
             ink.die(SPRING,x,1.6,max(3,84-x),7.55);
             ink.die(InstrumentSprite.ARM,48,36,4,18);
-            ink.die(WEIGHT,41.55,43-2.1*sin(PI*m.measure()),17,15);
+            double offset=2.1*sin(PI*m.measure());
+            var actual=m.medium.sample();
+            if (m.medium.present() && actual.kind()==PanelResource.Kind.ITEM) {
+                ink.die(NUMBER,39,42-offset,22,17);
+                ink.item(actual.item(),50,50.5-offset,14,false,false);
+            } else ink.die(WEIGHT,41.55,43-offset,17,15);
         }
         ink.die(IVORY,6,y);
         int n=s.dial().segments();
@@ -143,7 +155,7 @@ final class MeterArt {
         } else {
             arrow(ink,22,17,8.9,180,0xad3011); arrow(ink,78,17,8.9,0,0x197332);
             ink.die(HOSE,26,48,48,10);
-            double x=16+68*m.measure(),v=y+16+5*pow(2*m.measure()-1,2);
+            double x=16+68*m.measure(),v=y+22.4+5*pow(2*m.measure()-1,2);
             needle(ink,50,49,hypot(x-50,v-49),toDegrees(atan2(v-49,x-50)),false);
         }
     }
@@ -153,17 +165,17 @@ final class MeterArt {
         for (int i=0;i<4;i++) {
             if(i==2) continue; // The seconds subdial occupies six o'clock.
             double a=PI*i/2;
-            ink.lettering(Component.literal(s.legend(i*.25)),50+sin(a)*13.9,32.8-cos(a)*14,11.8,4.95,INK,false);
+            ink.lettering(Component.literal(s.legend(i*.25)),50+sin(a)*16.9,32.8-cos(a)*16.85,11.8,5.35,INK,false);
         }
         double f=m.measure();
-        if (s.dial().source().equals("cycle") && m.drive.moving() && s.point().capacity()>0)
+        if (s.dial().source().equals("cycle") && s.point().capacity()>0 && s.panel().recipe().batch()!=null)
             f=bounded(s.physical(m.drive.progress()));
         double degrees=-90+360*f;
         double minor=s.point().unit().endsWith(".ticks")?f*s.point().capacity()/20:f*4;
         ink.pivot(50,44.23,-90+(minor-floor(minor))*360);
         ink.tile(49,43.93,5,.58,0xff441e06);
         ink.pop();
-        needle(ink,50,32.8,21,degrees,false);
+        needle(ink,50,32.8,10.4,degrees,false);
     }
     private static void gradations(InstrumentCanvas ink,MeterSample s,double x,double bottom,double height,int divisions) {
         for(int j=0;j<=divisions*2;j++) {
@@ -175,8 +187,14 @@ final class MeterArt {
     private static void heat(InstrumentCanvas ink,MeterMotion m) {
         var s=m.sample;
         ink.die(THERMAL,20,0);
+        if (m.drive.moving() && m.measure()>.45 && m.medium.style().shimmer()>0)
+            for(int j=0;j<3;j++) {
+                double t=(m.turn()+j/3.)%1;
+                ink.shade(InstrumentSprite.HALO,13+2.4*sin(t*PI*2),31-t*27,19,13,
+                        m.medium.colour(s.dial().accent()),m.medium.style().shimmer()*m.measure()*.34*sin(t*PI));
+            }
         double y=50-m.measure()*44;
-        int rgb=s.dial().accent();
+        int rgb=m.medium.colour(s.dial().accent());
         ink.tile(36.78,y,5.45,51-y,0xff000000|rgb);
         ink.tile(37.7,y,1.19,50.5-y,0xb7fff8ba);
         ink.die(BULB,33,44);
@@ -189,22 +207,7 @@ final class MeterArt {
     private static void tank(InstrumentCanvas ink,MeterMotion m) {
         var s=m.sample;
         ink.die(CYLINDER,13,0);
-        double d=44*m.measure(),y=53-d;
-        int color=s.dial().accent();
-        if(d>0) {
-            ink.tile(17.5,y,36,d,0xff000000|color);
-            for(int i=0;i<9;i++) {
-                int alpha=(int)(110+53*pow((i-4.)/4,2));
-                ink.tile(17.5+4*i,y,4,d,alpha<<24|0x001220);
-            }
-            for(int i=0;i<11;i++) {
-                double p=(1+i*.417+m.turn())%1,x=20+(i*13.9)%30+sin(2*PI*p+i)*.86;
-                if (p*d<2 || (1-p)*d<1) continue;
-                double v=53-d*p,r=1.7+1.24*sin(i*7.)+.35;
-                ink.die(SPRITE,x-r*.5,v-r*.5,r,r);
-            }
-            ink.tint(MENISCUS,17,y-2.73,37,5.46,color,1);
-        }
+        MediumArt.glass(ink,m);
         if (Double.isFinite(s.limit())) {
             double top=53-44*bounded(s.physical(s.limit()));
             ink.tile(18.2,top-.38,34.6,.76,0xffffae31);
@@ -224,11 +227,9 @@ final class MeterArt {
             long was=prev/div%10,now=value/div%10;
             if (was==now || m.age()>=1) ink.text(Long.toString(now),x+dx*.5,27,dx*.8,11.2,CREAM);
             else {
-                ink.clip(new Area((int)floor(x),19,(int)ceil(dx+.5),16));
-                double dy=signum(value-prev)*16;
-                ink.text(Long.toString(was),x+dx*.5,27-dy*m.age(),dx*.8,11.2,CREAM);
-                ink.text(Long.toString(now),x+dx*.5,27+dy*(1-m.age()),dx*.8,11.2,CREAM);
-                ink.unclip();
+                double step=signum(value-prev);
+                CabinetType.reel(ink,Long.toString(was),x+dx*.5,27,dx*.8,11.2,-step*m.age(),CREAM);
+                CabinetType.reel(ink,Long.toString(now),x+dx*.5,27,dx*.8,11.2,step*(1-m.age()),CREAM);
             }
             if (i>0) div*=10;
         }

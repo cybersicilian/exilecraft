@@ -3,10 +3,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "storagedrawers"
     }
   ],
   "parent": "exile_frontier:first_spark/root",

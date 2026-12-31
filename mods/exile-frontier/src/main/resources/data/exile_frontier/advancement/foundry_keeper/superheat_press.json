@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:diamond_block|minecraft:emerald_block",
+        "match": "minecraft:diamond_block|minecraft:emerald_block|#exile_core:ledger/crystal_press",
         "count": 1
       }
     },

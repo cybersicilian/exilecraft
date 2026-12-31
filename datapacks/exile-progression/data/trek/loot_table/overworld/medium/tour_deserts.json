@@ -319,7 +319,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:rose_gold_nugget",
           "weight": 1
         }
       ],
@@ -501,7 +501,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 3,
           "functions": [
             {
@@ -659,7 +659,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "oritech:small_nickel_dust",
           "weight": 1
         }
       ],

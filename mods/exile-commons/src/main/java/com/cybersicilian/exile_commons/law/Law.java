@@ -216,6 +216,11 @@ public final class Law {
         return LawData.get(level.getServer()).copies(witness, offender).stream().map(Pending::witness).distinct().count();
     }
 
+    /** Let only the undelivered reports for this hold-up lapse. */
+    public static int loseTrail(ServerLevel level, UUID offender, Set<UUID> reports) {
+        return LawData.get(level.getServer()).drop(p -> offender.equals(p.offender()) && reports.contains(p.id()));
+    }
+
     /** Hush Money. A different theft of identical goods still has a different report id. */
     public static int hush(ServerLevel level, UUID witness, UUID offender) {
         LawData data = LawData.get(level.getServer());

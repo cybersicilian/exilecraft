@@ -20,7 +20,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -213,7 +213,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 1
         },
         {
@@ -323,7 +323,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 1
         },
         {

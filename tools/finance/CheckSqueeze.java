@@ -112,7 +112,7 @@ public final class CheckSqueeze {
         var original=b.draft();
         b.act("p-borrower",0,b.revision,CheckDesk.defaults(open));
         String disclosure=TradingDesk.review(original,b,"p-borrower",CheckDesk.defaults(open),0,0);
-        assert disclosure.contains("sell 2 c2 for 8") && disclosure.contains("lock 8 margin");
+        assert disclosure.contains("sell 2 c2 for "+DeskMoney.amount(8)) && disclosure.contains("lock "+DeskMoney.amount(8)+" margin");
         b.order("p-bid","c2",false,1,6);
         String action="cover "+id;
         String before=b.save();
@@ -131,8 +131,8 @@ public final class CheckSqueeze {
         var draft=b.draft();
         draft.act("p-borrower",0,b.revision,action);
         String review=TradingDesk.review(b,draft,"p-borrower",action,0,0);
-        assert review.contains("2 asks for 13") && review.contains("8 margin and 5 free cash");
-        assert review.contains("Net after fees -6");
+        assert review.contains("2 asks for "+DeskMoney.amount(13)) && review.contains(DeskMoney.amount(8)+" margin and "+DeskMoney.amount(5)+" free cash");
+        assert review.contains("Net after fees "+DeskMoney.amount(-6));
         assert b.cash("p-borrower")==8 && draft.cash("p-borrower")==3;
         assert draft.get("p-lender","c2")==2 && draft.census()==b.census();
         assert draft.cash("p-bid")==6 && draft.cash("p-second")==7;

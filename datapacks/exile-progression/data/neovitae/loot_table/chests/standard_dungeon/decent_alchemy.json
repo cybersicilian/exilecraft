@@ -421,13 +421,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_wilderness:duskthorn",
           "weight": 8
         },
         {
@@ -646,15 +646,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 14.0,
-                "min": 6.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:redstone",
+          "name": "tconstruct:seared_tinted_glass",
           "weight": 15
         },
         {
@@ -696,13 +692,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:fermented_spider_eye",
+          "name": "exile_core:gravebell_bloom",
           "weight": 8
         },
         {
@@ -1269,15 +1265,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 14.0,
-                "min": 6.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:redstone",
+          "name": "exile_tinkers:echo_glass",
           "weight": 15
         },
         {

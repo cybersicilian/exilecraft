@@ -119,6 +119,7 @@ public final class ForgedTools {
             }
         }
         temper.ifPresent(t -> add(tool, temperModifier(t)));
+        PartGrades.applyEdges(tool, parts);
         fold.ifPresent(f -> add(tool, Folds.modifier(f)));   // the first folded part's trait (#302)
         Profile.lean(profiles(parts)).ifPresent(p -> add(tool, profileModifier(p)));   // the first shaped part's lean (#2912)
         fit.flatMap(ForgedTools::fitModifier).ifPresent(look -> add(tool, look));

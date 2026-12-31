@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:storm_ground_works"],
   "signatures": ["arrester"],
   "material": "ceramic",

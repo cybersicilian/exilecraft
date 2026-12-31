@@ -51,7 +51,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       the creature you look at within 6 blocks: it takes the rest of your dose.</li>
  *   <li><b>Cursed's Mirror Curse</b>: a hostile cast rebounds before it can take hold.</li>
  *   <li><b>Getting Ambushed's I Knew It</b>: once a day, whatever hits you from where you couldn't see glows for
- *       thirty seconds, for everyone.</li>
+ *       thirty seconds, for you and your party.</li>
  * </ul>
  */
 public final class QuirkPerks {
@@ -72,6 +72,7 @@ public final class QuirkPerks {
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onDrink);
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onStrikeBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, QuirkPerks::onHurt);
+        NeoForge.EVENT_BUS.addListener(QuirkPerks::afterAmbush);
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onTarget);
         ServerPerkTicks.add(e -> {
             var p = (ServerPlayer)e.getEntity();
@@ -247,9 +248,14 @@ public final class QuirkPerks {
         if (e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p)
                 || !(e.getSource().getEntity() instanceof LivingEntity foe) || foe == p) return;
         if (p.getHealth() < p.getMaxHealth()/2 && p.isSprinting() && has(p,SCREAM)) scream(p,foe);
+    }
+
+    private static void afterAmbush(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getNewDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer p)
+                || !(e.getSource().getEntity() instanceof LivingEntity foe) || foe == p || !foe.isAlive()) return;
         Vec3 to = foe.position().subtract(p.position());
         boolean unseen = to.lengthSqr() > 1e-4 && (p.getLookAngle().dot(to.normalize()) < 0 || !p.hasLineOfSight(foe));
-        if (unseen && has(p, KNEW_IT) && today(p, KNEW_DAY)) foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARKED, 0, false, false));
+        if (unseen && has(p, KNEW_IT) && today(p, KNEW_DAY)) AmbushSense.warn(p, foe, MARKED);
     }
 
     // ---- Standing Still --------------------------------------------------------------------------------------------

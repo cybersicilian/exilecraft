@@ -1,0 +1,29 @@
+{
+  "type": "ae2:inscriber",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "ingredients": {
+    "top": {
+      "item": "ae2:quartz_fiber"
+    },
+    "middle": {
+      "tag": "c:wires/copper"
+    },
+    "bottom": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "mode": "press",
+  "result": {
+    "id": "create:electron_tube",
+    "count": 1
+  }
+}

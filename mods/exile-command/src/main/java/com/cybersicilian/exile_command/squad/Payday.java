@@ -55,7 +55,8 @@ public final class Payday {
     /** Whether this unit owes upkeep while in a squad: a townsperson no other mod enlisted. */
     public static boolean owes(PathfinderMob mob) {
         return ModList.get().isLoaded("exile_commons") && CommonsRoles.isTownsperson(mob)
-                && !mob.getPersistentData().getBoolean(Roles.ENLISTED);
+                && !mob.getPersistentData().getBoolean(Roles.ENLISTED)
+                && !(mob.level() instanceof ServerLevel level && CommonsRoles.onDayHire(level, mob));
     }
 
     static void onTick(ServerTickEvent.Post e) {

@@ -72,7 +72,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -87,7 +87,7 @@
               }
             }
           ],
-          "name": "minecraft:wheat"
+          "name": "brewery:dried_wheat"
         }
       ],
       "conditions": [
@@ -173,7 +173,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farmersdelight:cooked_rice"
         },
         {
           "type": "minecraft:item",
@@ -274,7 +274,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -402,7 +402,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -553,7 +553,7 @@
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",

@@ -2,6 +2,10 @@ package com.cybersicilian.exile_tinkers.mixin;
 
 import com.cybersicilian.exile_tinkers.chem.ToolCorrosion;
 import javax.annotation.Nullable;
+import com.cybersicilian.exile_tinkers.station.ToolBrace;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +25,18 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
  */
 @Mixin(value = ToolDamageUtil.class, remap = false)
 abstract class ToolRustMixin {
+    @Inject(method="damage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lslimeknights/tconstruct/library/modifiers/ModifierId;)Z",
+            at=@At("HEAD"),cancellable=true)
+    private static void exile_tinkers$spend(IToolStackView tool,int amount,LivingEntity user,ItemStack stack,
+                                            ModifierId cause,CallbackInfoReturnable<Boolean> result) {
+        if (ToolBrace.spend(tool,amount)) result.setReturnValue(true);
+    }
+
+    @Inject(method="repair",at=@At("RETURN"))
+    private static void exile_tinkers$repair(IToolStackView tool,int amount,CallbackInfo ci) {
+        if (amount>0) ToolBrace.repaired(tool);
+    }
+
     @ModifyVariable(
             method = "damage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lslimeknights/tconstruct/library/modifiers/ModifierId;)Z",
             at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)

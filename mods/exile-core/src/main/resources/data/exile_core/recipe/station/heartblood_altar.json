@@ -11,7 +11,7 @@
       "tag": "c:ingots/copper"
     },
     "R": {
-      "tag": "c:dyes/red"
+      "tag": "exile_core:ritual_root"
     },
     "S": {
       "item": "minecraft:stone_bricks"

@@ -26,14 +26,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "type": "minecraft:item",
           "weight": 4
         },
@@ -109,14 +109,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:fried_egg",
           "type": "minecraft:item",
           "weight": 4
         },
@@ -192,14 +192,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:chocolate_pie",
           "type": "minecraft:item",
           "weight": 4
         },
@@ -305,7 +305,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:steel_spring",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -464,14 +464,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "type": "minecraft:item",
           "weight": 4
         },

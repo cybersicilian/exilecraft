@@ -130,11 +130,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_core:ash_flatbread"
         }
       ],
       "conditions": [
@@ -238,11 +238,11 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               }
             }
           ],
-          "name": "minecraft:string"
+          "name": "ars_nouveau:magebloom_fiber"
         }
       ],
       "conditions": [
@@ -425,7 +425,7 @@
               }
             }
           ],
-          "name": "minecraft:charcoal"
+          "name": "tconstruct:cinderslime_nugget"
         }
       ],
       "conditions": [
@@ -583,7 +583,7 @@
               }
             }
           ],
-          "name": "minecraft:charcoal"
+          "name": "oritech:coal_dust"
         }
       ],
       "conditions": [

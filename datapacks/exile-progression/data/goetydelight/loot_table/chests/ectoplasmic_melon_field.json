@@ -48,7 +48,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "exile_core:rock_salt",
           "weight": 5
         },
         {
@@ -160,7 +160,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "exile_wilderness:pine_resin",
           "weight": 5
         },
         {
@@ -384,7 +384,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "exile_core:steel_foil",
           "weight": 2
         }
       ],
@@ -408,7 +408,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "tconstruct:blazing_bone",
           "weight": 5
         },
         {
@@ -543,7 +543,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 2
         }
       ],
@@ -567,7 +567,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
+          "name": "oritech:quartz_dust",
           "weight": 5
         },
         {

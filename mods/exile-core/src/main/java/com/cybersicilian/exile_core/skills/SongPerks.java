@@ -2,7 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.List;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -26,8 +26,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Perfect Pitch</b>: striking or tuning a note block spawns a tuned note particle and names its note
  *       (F♯3 to F♯5); sneak-use one with an empty hand to tune it down a step by ear.</li>
  *   <li><b>Campfire Song</b>: strike up a song ({@link #songStarted}, from {@code NicheMods.songStarted}) within
- *       {@link #FIRE_REACH} blocks of a lit campfire with another player within {@link #CIRCLE}: everyone in the
- *       circle is warmed through (frost gone) and cheered (a short regeneration). Once a {@link #SONG_GAP}.</li>
+ *       {@link #FIRE_REACH} blocks of a lit campfire with another player or resident within {@link #CIRCLE}: everyone in the
+ *       circle is warmed and cheered. Once a {@link #SONG_GAP}.</li>
  * </ul>
  */
 public final class SongPerks {
@@ -42,7 +42,8 @@ public final class SongPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(SongPerks::onUseBlock);
-        NeoForge.EVENT_BUS.addListener(SongPerks::onStrike);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,SongPerks::onStrike);
+        ServerPerkTicks.add(e -> HandPlayed.tick((ServerPlayer)e.getEntity()));
     }
 
     /** A note block's note as a name with its octave: 0 is F♯3, 6 is C4, 24 is F♯5. */
@@ -71,6 +72,7 @@ public final class SongPerks {
         if (e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         BlockState state = p.level().getBlockState(e.getPos());
+        if (!e.isCanceled() && state.is(Blocks.NOTE_BLOCK)) HandPlayed.strike(p,e.getPos());
         if (state.is(Blocks.NOTE_BLOCK) && ExileSkills.has(p, PERFECT_PITCH)) say(p, e.getPos(), state.getValue(NoteBlock.NOTE));
     }
 
@@ -80,23 +82,51 @@ public final class SongPerks {
         Cue.overheard(p, p, Component.translatableWithFallback("exile_core.musicianship.note", "♪ %s", noteName(note)));
     }
 
-    /** A song was struck up: a Campfire Song by a lit fire warms and cheers the circle. */
+    public interface Audience {
+        void listen(ServerPlayer performer, int[] notes);
+        java.util.UUID wholeTown(ServerPlayer performer);
+        boolean resident(LivingEntity listener);
+        void cheer(ServerLevel level, LivingEntity listener);
+    }
+
+    private static Audience audience;
+    public static void audience(Audience bridge) { audience=bridge; }
+
+    static java.util.UUID wholeTown(ServerPlayer performer) {
+        return audience==null ? null : audience.wholeTown(performer);
+    }
+
     public static void songStarted(Player musician) {
-        if (!(musician instanceof ServerPlayer p) || !ExileSkills.has(p, CAMPFIRE_SONG) || !litFireNear(p)) return;
-        ServerLevel level = p.serverLevel();
-        List<ServerPlayer> circle = level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(CIRCLE),
-                o -> o.isAlive() && !o.isSpectator());
-        if (circle.size() < 2 || !NicheActs.rationed(p, "campfire_song", SONG_GAP)) return;
-        for (ServerPlayer o : circle) {
+        if (musician instanceof ServerPlayer p) perform(p,new int[0]);
+    }
+
+    static void perform(ServerPlayer p,int[] notes) {
+        if (!p.isAlive() || p.isSpectator()) return;
+        if (audience!=null && (notes.length>0 || ExileSkills.has(p,OddJobsWaveEightPerks.SERENADE)
+                || ExileSkills.has(p,OddJobsWaveEightPerks.ENCORE))) audience.listen(p,notes);
+        if (!ExileSkills.has(p,CAMPFIRE_SONG) || PerkAction.active(p,"hearthSong") || !litFireNear(p)) return;
+        ServerLevel level=p.serverLevel();
+        var circle=level.getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(CIRCLE),
+                o -> o!=p && o.isAlive() && !o.isSpectator() && o.distanceToSqr(p)<=CIRCLE*CIRCLE
+                && (o instanceof ServerPlayer || audience!=null && audience.resident(o)));
+        if (circle.isEmpty()) return;
+        PerkAction.start(p,"hearthSong",SONG_GAP);
+        circle.add(p);
+        for (var o:circle) {
             o.setTicksFrozen(0);
-            o.addEffect(new MobEffectInstance(MobEffects.REGENERATION, CHEER_TICKS, 0, true, true));
-            level.sendParticles(ParticleTypes.NOTE, o.getX(), o.getY() + 2.1, o.getZ(), 2, 0.3, 0.1, 0.3, 1);
+            if (o instanceof ServerPlayer listener) {
+                com.cybersicilian.exile_core.body.BodyTemperature.warmFor(listener,CHEER_TICKS);
+                com.cybersicilian.exile_core.stamina.Stamina.restore(listener,20);
+                listener.displayClientMessage(Component.literal("♪ Warmed and heartened"),true);
+            } else audience.cheer(level,o);
+            level.sendParticles(ParticleTypes.NOTE,o.getX(),o.getY()+2.1,o.getZ(),2,.3,.1,.3,1);
         }
     }
 
     private static boolean litFireNear(ServerPlayer p) {
         BlockPos at = p.blockPosition();
         for (BlockPos q : BlockPos.betweenClosed(at.offset(-FIRE_REACH, -2, -FIRE_REACH), at.offset(FIRE_REACH, 2, FIRE_REACH))) {
+            if (!p.level().hasChunkAt(q)) continue;
             BlockState s = p.level().getBlockState(q);
             if (s.getBlock() instanceof CampfireBlock && CampfireBlock.isLitCampfire(s)) return true;
         }

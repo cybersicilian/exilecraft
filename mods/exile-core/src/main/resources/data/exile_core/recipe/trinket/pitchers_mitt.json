@@ -3,11 +3,15 @@
   "category": "equipment",
   "pattern": [
     "LL ",
-    "LLS"
+    "LRS",
+    " L "
   ],
   "key": {
     "L": {
       "tag": "c:leathers"
+    },
+    "R": {
+      "tag": "c:resins"
     },
     "S": {
       "tag": "c:strings"

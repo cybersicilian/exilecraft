@@ -1,4 +1,4 @@
-# Wood that won't burn (exile_frontier:slag_regent/fireproof), act 5
+# Wood That Will Not Burn (exile_frontier:slag_regent/fireproof), act 5
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -12,4 +12,4 @@ advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s only exile_frontier:slag_regent/root
 advancement grant @s until exile_frontier:slag_regent/nether
 exile trial skill all 30
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Wood that won't burn"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Wood That Will Not Burn"}]

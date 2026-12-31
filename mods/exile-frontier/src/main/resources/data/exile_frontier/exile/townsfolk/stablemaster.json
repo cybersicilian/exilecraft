@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "farmersdelight:horse_feed",
+      "exile_core:fodder_net",
       "minecraft:saddle",
       "minecraft:lead",
       "minecraft:hay_block"
@@ -21,9 +23,9 @@
   "goods": [],
   "wares": [
     {
-      "item": "minecraft:hay_block",
-      "count": 2,
-      "copper": 30
+      "item": "exile_core:fodder_net",
+      "count": 1,
+      "copper": 72
     },
     {
       "item": "minecraft:lead",
@@ -43,6 +45,17 @@
       "item": "minecraft:name_tag",
       "copper": 200,
       "after": "boss/tolling_ring",
+      "per_day": 1
+    },
+    {
+      "item": "farmersdelight:horse_feed",
+      "count": 2,
+      "copper": 66,
+      "per_day": 1
+    },
+    {
+      "item": "farm_and_charm:oat_ball",
+      "copper": 32,
       "per_day": 1
     }
   ],

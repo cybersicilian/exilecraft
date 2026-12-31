@@ -15,7 +15,30 @@ import java.util.Optional;
 /** A saved serving is edible in its bowl. The original item id and serving index identify the nutrition row. */
 final class Portions {
     private Portions() {}
-    private static final String SOURCE = "exile_portion", INDEX = "exile_serving";
+    private static final String SOURCE = "exile_portion", INDEX = "exile_serving", QUARTER = "exile_table_quarter";
+
+    /** Existing half meals retain their old nutrition. A place setting carries one sequential quarter. */
+    static com.cybersicilian.exile.rules.Food profile(ItemStack stack,com.cybersicilian.exile.rules.Food whole) {
+        int share=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt(QUARTER);
+        return share>=1 && share<=EatingPerks.SPREAD_SERVINGS ? whole.bite(share-1,EatingPerks.SPREAD_SERVINGS) : whole.remainder();
+    }
+
+    static ItemStack pack(ItemStack stack,int index) {
+        var bowl=new ItemStack(Items.BOWL);
+        bowl.set(DataComponents.MAX_STACK_SIZE,1);
+        bowl.set(DataComponents.CUSTOM_NAME,Component.literal("¼ ").append(stack.getHoverName()));
+        var food=stack.get(DataComponents.FOOD);
+        bowl.set(DataComponents.FOOD,new FoodProperties(food==null?1:food.nutrition()/4,
+                food==null?0:food.saturation()/4,true,.8F,Optional.of(new ItemStack(Items.BOWL)),java.util.List.of()));
+        if (stack.has(ExileFood.STAMP.get())) bowl.set(ExileFood.STAMP.get(),stack.get(ExileFood.STAMP.get()));
+        if (stack.has(ExileFood.SIGNATURE.get())) bowl.set(ExileFood.SIGNATURE.get(),stack.get(ExileFood.SIGNATURE.get()));
+        CustomData.update(DataComponents.CUSTOM_DATA,bowl,tag -> {
+            tag.putBoolean(EatingPerks.LEFTOVER_KEY,true);
+            tag.putString(SOURCE,BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+            tag.putInt(QUARTER,index+1);
+        });
+        return bowl;
+    }
 
     static boolean halfway(int duration, int left) {
         return duration>1 && left>0 && left<=duration/2;

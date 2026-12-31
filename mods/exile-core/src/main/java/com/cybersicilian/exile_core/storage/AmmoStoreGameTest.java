@@ -116,14 +116,14 @@ public final class AmmoStoreGameTest {
         ItemStack offered = new ItemStack(Items.SPECTRAL_ARROW, 30);
         int accepted = AmmoSlots.put(p, Ammo.Kind.ARROWS, 0, offered);
         ItemStack held = AmmoSlots.stacks(p, Ammo.Kind.ARROWS).get(0);
-        if (offered.getCount() != 30 || accepted != held.getCount() || accepted < 1 || accepted > 30) {
+        if (offered.getCount() != 30 || accepted != held.getCount() || accepted != Math.min(30, AmmoSlots.limit(p, Ammo.Kind.ARROWS, 0, offered)) || accepted < 1) {
             helper.fail("Adapter retained " + held + " and reported " + accepted + "; input " + offered);
             return;
         }
         held.setCount(0);
         int moved = AmmoRefills.fromStore(p, Ammo.Kind.ARROWS, rack);
         held = AmmoSlots.stacks(p, Ammo.Kind.ARROWS).get(0);
-        if (!held.is(Items.SPECTRAL_ARROW) || moved != held.getCount()
+        if (!held.is(Items.SPECTRAL_ARROW) || moved != accepted || moved != held.getCount()
                 || held.getCount() + rack.getItem(1).getCount() != 30 || rack.getItem(0).getCount() != 20) {
             helper.fail("Refill moved " + moved + "; slot " + held + ", rack " + rack.getItem(0) + ", " + rack.getItem(1));
             return;

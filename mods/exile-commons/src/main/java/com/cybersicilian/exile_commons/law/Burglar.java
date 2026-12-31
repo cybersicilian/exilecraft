@@ -248,6 +248,7 @@ final class Burglar {
         for (Iterator<Take> it = takes.iterator(); it.hasNext(); ) {
             Take t = it.next();
             if (!t.pos().equals(pos) || !t.dim().equals(level.dimension())) continue;
+            if (Law.now(level) - t.at() > FILL_TICKS) { it.remove(); continue; }
             it.remove();
             covered++;
             LATE.removeIf(l -> l.crime().equals(t.crime()));

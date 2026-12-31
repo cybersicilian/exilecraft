@@ -10,12 +10,24 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_shard",
-          "weight": 5
+          "weight": 2,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 3
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_crystals",
-          "weight": 3
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 3
+            }
+          ]
         },
         {
           "type": "minecraft:item",
@@ -25,7 +37,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_nugget",
-          "weight": 2,
+          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -34,12 +46,90 @@
                 "max": 3
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 2
+            }
           ]
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:lapis_lazuli",
-          "weight": 1
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:urchin_roe",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "tide:nautilus_bobber",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.35
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:rock_salt",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "tide:crystal_shrimp",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 2
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:cut_bait",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "alexscaves:mussel",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 4
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.8
+                }
+              ]
+            }
+          ]
         }
       ]
     }

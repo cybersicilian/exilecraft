@@ -224,7 +224,8 @@ public final class TownWants {
      * Pays the day's wages from the treasury into townsfolk's purses (Ian, 2026-12-03: "each their own"): each adult
      * working their own trade earns {@link #WAGE_SHARE} of what a day of it is worth at today's prices
      * ({@link Settlement#pay}), everyone the same share of it when the treasury runs short. A hired hand is paid by
-     * their station (Payroll), not here.
+     * their station. Local processing trades need a personal work record for this day. Physical trades
+     * use the district or station's own work record.
      */
     public static long payWages(Settlement s, CommodityRegistry goods, Map<String, com.cybersicilian.exile_commons.town.Profession> professions) {
         Map<UUID, Long> owed = new LinkedHashMap<>();
@@ -233,6 +234,7 @@ public final class TownWants {
                     || com.cybersicilian.exile_commons.town.Absences.away(s, p)) continue;
             var job = professions.get(p.profession);
             if (job == null) continue;
+            if (!job.fromLand() && !s.workedToday(p.id) && !Settlement.REAL_WORK.test(s, job.id())) continue;
             owed.put(p.id, Math.round(Math.max(0, s.pay(p, job, goods)) * WAGE_SHARE));
         }
         Map<UUID, Long> paid = Households.wages(owed, s.market.treasury());

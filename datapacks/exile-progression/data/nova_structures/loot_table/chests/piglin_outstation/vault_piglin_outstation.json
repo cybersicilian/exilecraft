@@ -163,7 +163,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:nether_grout",
           "functions": [
             {
               "function": "minecraft:set_count",

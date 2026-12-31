@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "tconstruct:cinderslime_nugget"
         }
       ],
       "conditions": [

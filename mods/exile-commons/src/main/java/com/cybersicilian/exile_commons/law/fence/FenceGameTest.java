@@ -7,8 +7,10 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.world.TownShopGameTest;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.pickpocket.LiftedMark;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -49,6 +51,89 @@ public final class FenceGameTest {
     private static final int GRAIN = 16;
 
     private FenceGameTest() {}
+
+    @GameTest(template="empty",batch="perk_verbs")
+    public static void cashOnlyPaysLooseOnce(GameTestHelper h) {
+        var shop=TownShopGameTest.shop(h,"butcher");
+        var seller=com.cybersicilian.exile_core.api.MockPlayers.join(h,"cash_only");
+        try {
+            var fence=fence(h,shop);
+            com.cybersicilian.exile_core.api.MockPlayers.trained(seller,fence.blockPosition(),
+                    Skill.named("tax_evasion"),99,"tax_evasion.cash_only");
+            seller.getInventory().clearContent();
+            var menu=new MerchantMenu(2,seller.getInventory(),fence);
+            seller.containerMenu=menu;
+            FenceSale.begin(seller,menu,fence.getUUID(),shop.town().settlement.id);
+            var stack=marked(new ItemStack(grain(),GRAIN));
+            long before=Purse.balance(seller);
+            long quote=ShopValues.quote(seller,menu,stack).map(ShopValues.Quote::copper).orElse(0L);
+            h.assertTrue(quote>0 && TownShopGameTest.coinsIn(seller)==0,"Quote paid or failed");
+            long paid=ShopValues.sell(seller,menu,stack);
+            h.assertTrue(paid==quote && stack.isEmpty() && TownShopGameTest.coinsIn(seller)==paid
+                    && Purse.balance(seller)==before,"Loose payment did not match quote");
+            h.assertTrue(ShopValues.sell(seller,menu,stack)==0,"Sold twice");
+            for (int i=0;i<9;i++) seller.getInventory().setItem(i,new ItemStack(grain(),1));
+            Purse.payInHand(seller,103);
+            h.assertTrue(Purse.balance(seller)==before+103,"Full hotbar must bank the exact overflow");
+        } finally {
+            seller.containerMenu=seller.inventoryMenu;
+            com.cybersicilian.exile_core.api.MockPlayers.leave(seller);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void handSignSkipsWashingAndReusedWindowsCannotSell(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        var fence = fence(h, shop);
+        var p = com.cybersicilian.exile_core.api.MockPlayers.join(h, "fence_sign");
+        try {
+            var host = com.cybersicilian.exile_core.skills.FieldSociety.host;
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p, fence.blockPosition(), Skill.named("fencing"), 99, "fencing.hand_sign");
+            var goods = marked(new ItemStack(grain(), GRAIN));
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, goods);
+            long before = Purse.balance(p);
+            h.assertTrue(host.isFence(p, fence) && !host.isFence(p, shop.entity()) && host.deal(p, fence, "fence"),
+                    "signal only the resident fence");
+            var window = (MerchantMenu) p.containerMenu;
+            h.assertTrue(fence.getOffers().stream().anyMatch(o->o.getResult().is(net.minecraft.world.item.Items.INK_SAC))
+                    && fence.getOffers().stream().anyMatch(o->RoleMaterials.blankSheet(o.getResult()) && o.getResult().getCount()==3),
+                    "Hand Sign should reveal ink and three blank sheets on the back shelf");
+            h.assertTrue(ShopValues.quote(p, window, goods).isPresent() && Purse.balance(p) == before && Law.stolen(goods),
+                    "opening the counter must not wash the goods");
+            var other = new MerchantMenu(window.containerId, p.getInventory(), shop.entity());
+            p.containerMenu = other;
+            h.assertTrue(ShopValues.quote(p, other, goods).isEmpty() && ShopValues.sell(p, other, goods) == 0
+                    && goods.getCount() == GRAIN, "a different counter reused the window number");
+            p.containerMenu = window;
+            p.closeContainer();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aFenceCommissionPaysOnce(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        var town = shop.town().settlement.id;
+        var fence = fence(h,shop);
+        var p = com.cybersicilian.exile_core.api.MockPlayers.join(h,"fence_job");
+        try {
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p,fence.blockPosition(),Skill.named("doing_time"),99,"doing_time.connections");
+            FenceJob.post(p,town);
+            h.assertTrue(!FenceJob.take(p,UUID.randomUUID()),"Other town accepted the commission");
+            h.assertTrue(FenceJob.take(p,town) && !FenceJob.take(p,town),"Accept once");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),0,true)==0,"Clean goods paid a bonus");
+            h.assertTrue(FenceJob.price(p,town,UUID.randomUUID(),5,true)==5,"Wrong fence paid");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),5,false)==9,"Missing quote");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),5,true)==9,"Missing payout");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),5,true)==5,"Duplicate payout");
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void chalkSignFollowsTheResidentFence(GameTestHelper helper) {

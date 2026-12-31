@@ -1,0 +1,65 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "butterflies"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "butterflies:silk"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/ring_spider",
+  "display": {
+    "icon": {
+      "id": "butterflies:silk"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.fieldwork_silk"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.fieldwork_silk.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "butterflies:silk",
+        "count": 4
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "#exile_core:binders",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/ring_spider",
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

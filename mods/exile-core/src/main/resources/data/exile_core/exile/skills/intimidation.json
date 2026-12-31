@@ -52,7 +52,7 @@
           "text": "stand over a seated townsperson and they stop talking to anyone else",
           "level": 5,
           "needs": "a seated resident",
-          "how": "Alt + Use · Command their attention."
+          "how": "Alt + Use · Stand over the resident to hold their attention until you move away."
         },
         {
           "id": "break_something",
@@ -100,7 +100,7 @@
           "text": "your name in a town's rumours keeps every witness there quiet",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: your name in a town's rumours keeps every witness there quiet."
+          "how": "Scare a witness into silence. For a week, the town repeats your name and witnesses there keep quiet."
         }
       ]
     }

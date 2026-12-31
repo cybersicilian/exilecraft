@@ -48,7 +48,7 @@ public final class MarketDay {
     public void run(Conditions c) {
         if(c.day<=b.day) return;
         long before=addExact(b.census(),treasury);
-        b.day=c.day; b.revision=incrementExact(b.revision);
+        b.openDay(c.day);
         b.quotes=new TreeMap<>(prices);
         if(local) {
             b.ground.survey(b,c.shut?null:square);
@@ -363,15 +363,18 @@ public final class MarketDay {
         long buy=purchase.units();
         long count=held+buy;
         if(f.kind==Trade.TRADER && c.roads==0) count=0;
+        long opening=b.cash(who);
+        int counter=0;
         if(local && count>0) {
             b.send(TOWN,who,input,buy);
             b.change(who,input,-count);
             b.pay(who,TOWN,purchase.value());
-            b.pay(who,worker.id,wage*count);
+            b.payShift(who,worker.id,wage*count);
             Firm desk=Banking.counter(b,who);
+            counter=desk.id;
             b.pay(who,desk.key(),toll*count);
             income(b,desk.key(),toll*count);
-            b.entry(who,"Shift · "+wage*count+" wages"+(premium==0?"":" including "+premium*count+" hiring premium")+
+            if(!ShiftReceipt.covered(f.kind)) b.entry(who,"Shift · "+wage*count+" wages"+(premium==0?"":" including "+premium*count+" hiring premium")+
                 " · "+purchase.value()+" supplies · "+toll*count+
                 " clearing at desk #"+desk.id);
             f.wages+=wage*count; f.inputs+=purchase.value(); f.fees+=toll*count;
@@ -394,7 +397,10 @@ public final class MarketDay {
             }
         }
         if(local) {
+            long income=f.income,fees=f.fees;
             long sold=lots.sell(f,output,100,Long.MAX_VALUE);
+            if(count>0 && ShiftReceipt.covered(f.kind))
+                ShiftReceipt.file(b,f,opening,count,purchase,wage*count,sold,f.income-income,f.fees-fees,counter,premium*count);
             needed.computeIfPresent(output,(key,n)->max(0,n-sold));
         }
         if(local && CorporateControl.resident(b,f) && Banking.liquid(b,f)<cost+wage+toll && b.deals.size()<220 &&

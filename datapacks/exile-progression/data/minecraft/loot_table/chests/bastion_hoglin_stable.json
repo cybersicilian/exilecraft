@@ -70,7 +70,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_nugget",
           "type": "minecraft:item",
           "weight": 8
         },
@@ -267,14 +267,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "type": "minecraft:item"
         },
         {
@@ -282,14 +282,14 @@
             {
               "add": false,
               "count": {
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "exile_core:dry_leather",
           "type": "minecraft:item"
         },
         {

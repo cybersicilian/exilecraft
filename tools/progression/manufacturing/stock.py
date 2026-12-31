@@ -10,7 +10,7 @@ from .inventory import labels, slots
 
 TOOLS = "exile_core:tool_shapeless"
 SAW = "#exile_core:tools/saws"
-STICK = "minecraft:stick"
+WOODEN_RODS = {"minecraft:stick", "#c:rods/wooden"}
 SCREWS = "#c:screws"
 
 
@@ -77,6 +77,12 @@ def profile(r):
     return None
 
 
+def wooden_rod(part):
+    """Stock is fitted before ingredient roles run. A mixed slot may still contain a board."""
+    names = labels(part)
+    return bool(names) and names <= WOODEN_RODS
+
+
 def joinery_routes(inv):
     """Match the actual timber, including the complete species swap, without inferring it from the ID."""
     problems = []
@@ -93,7 +99,7 @@ def joinery_routes(inv):
         fittings = {PEG, FRAME, SAW, SCREWS}
         stock = [x for x in hand.bill if not labels(x).intersection(fittings)]
         paid = Counter(key for part in hand.bill for key in labels(part) & fittings)
-        timber = [x for x in stock if STICK not in labels(x)]
+        timber = [x for x in stock if not wooden_rod(x)]
         if role == "stairs" and paid != {PEG: 2, FRAME: 1}:
             problems.append(f"{item} needs two pegs and a frame")
         if role == "fences" and paid not in ({PEG: 2}, {SCREWS: 2}):
@@ -119,7 +125,7 @@ def joinery_routes(inv):
                 if len(stock) != expected or hand.count != (3 if item.endswith("_loft_stairs") else 4):
                     problems.append(f"{item} has the wrong timber bill or yield")
             if role == "fences" and (len(stock) != 6 or len(timber) != 2 or hand.count != 4):
-                problems.append(f"{item} needs two boards and four sticks for four fence sections")
+                problems.append(f"{item} needs two boards and four wooden rods for four fence sections")
             count = 2 if role == "slabs" else 1
             if (assemblies or len(saws) != 1 or saws[0].bill != [timber[0]] or saws[0].count != count
                     or saws[0].row.get("processing_time") != 50):
@@ -160,7 +166,9 @@ def work_finishes(inv):
         if not any(coffee in s and s <= {coffee, end} for s in slots) or not inv.after.get(coffee):
             problems.append(f"{route.id} needs a craftable matching base {coffee}")
         size = 3 if route.stage == "hand" else 2
-        if len(slots) != size or {"minecraft:glass"} not in slots or route.count != 1:
+        clear = inv.tags.items("c:glass_blocks/colorless") | {"minecraft:glass"}
+        tops = sum("minecraft:glass" in s and s <= clear for s in slots)
+        if len(slots) != size or tops != 1 or route.count != 1:
             problems.append(f"{route.id} needs one full glass top per table")
         if (route.stage == "hand") != ("#exile_core:seals" in route.names):
             problems.append(f"{route.id} should use a seal only by hand")
@@ -195,7 +203,8 @@ def work_finishes(inv):
                 problems.append(f"{product} lost its {kind} recolouring route")
             for route in tints:
                 cost = Counter(name for p in route.bill for name in labels(p))
-                if cost != {chair: 1, "#c:dyes/" + colour: 1} or route.count != 1:
-                    problems.append(f"{route.id} must recolour one matching chair with {colour} dye")
+                pigments = ("#c:dyes/" + colour, "#exile_core:finishes/" + colour)
+                if route.count != 1 or not any(cost == {chair: 1, tint: 1} for tint in pigments):
+                    problems.append(f"{route.id} must recolour one matching chair with {colour} pigment")
                 counts["chair tints"] += 1
     return problems, counts

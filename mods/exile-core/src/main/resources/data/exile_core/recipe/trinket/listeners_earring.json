@@ -2,15 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "N",
-    "A"
+    "G",
+    "A",
+    "R"
   ],
   "key": {
-    "N": {
-      "tag": "c:nuggets/gold"
+    "G": {
+      "tag": "c:wires/gold"
     },
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "tag": "c:gems/amethyst"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
     }
   },
   "result": {

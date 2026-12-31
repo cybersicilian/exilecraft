@@ -47,31 +47,23 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_mutton_chops",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "brewery:sausage",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         }
@@ -187,31 +179,23 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:fried_egg",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         }
@@ -311,46 +295,34 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         }
@@ -476,46 +448,34 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:apple_pie",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         }
@@ -664,16 +624,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "meadow:sausage_with_cheese",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         },
@@ -694,16 +650,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 150,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+              "count": 2
             }
           ]
         }

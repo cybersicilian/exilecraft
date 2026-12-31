@@ -63,13 +63,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "exile_tinkers:cordage",
           "weight": 15
         },
         {
@@ -267,13 +267,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 16.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "create:copper_nugget",
           "weight": 5
         },
         {
@@ -408,13 +408,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 15
         },
         {
@@ -556,7 +556,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 5
         },
         {
@@ -830,13 +830,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 15
         },
         {
@@ -862,13 +862,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 16.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tconstruct:cobalt_shard",
           "weight": 5
         },
         {

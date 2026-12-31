@@ -4,10 +4,11 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "exile_core:alum",
+      "exile_core:wearable_dye",
       "minecraft:red_dye",
       "minecraft:blue_dye",
-      "minecraft:yellow_dye",
-      "exile_core:wearable_dye"
+      "minecraft:yellow_dye"
     ]
   },
   "slim": true,
@@ -55,6 +56,17 @@
       "item": "exile_core:wearable_dye",
       "copper": 40,
       "per_day": 4
+    },
+    {
+      "item": "exile_wilderness:cochineal",
+      "count": 2,
+      "copper": 40,
+      "per_day": 1
+    },
+    {
+      "item": "botania:phantom_ink",
+      "copper": 205,
+      "per_day": 1
     }
   ],
   "likes": [

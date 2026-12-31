@@ -72,7 +72,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cod",
+          "name": "tide:mooneye",
           "weight": 6,
           "functions": [
             {

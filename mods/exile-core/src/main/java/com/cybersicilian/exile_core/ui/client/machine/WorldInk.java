@@ -34,9 +34,11 @@ class WorldInk extends InstrumentCanvas {
     private final ArrayDeque<Matrix3x2f> transforms = new ArrayDeque<>();
     private final ArrayDeque<Matrix3x2f> spare = new ArrayDeque<>();
     private final Matrix3x2f m = new Matrix3x2f();
+    final Moulding mould=new Moulding(this,m);
     private double left, top, right, bottom;
     private boolean clipped;
-    private double z, phase;
+    HousingBook.Shell shell=HousingBook.STANDARD;
+    private double z, phase, returnDepth;
     private boolean hot;
 
     WorldInk(Font font, PoseStack pose, MultiBufferSource buffers, SurfaceMesh mesh, SurfaceBook.Finish finish,
@@ -54,6 +56,11 @@ class WorldInk extends InstrumentCanvas {
         this.print=LightTexture.pack(max(12,LightTexture.block(light)),LightTexture.sky(light));
     }
 
+    // The enclosing renderer owns the matrix push/pop. Mesh and lettering share the new origin.
+    void mount(HousingBook.Shell shape) {
+        shell=shape;
+        if (pose!=null) pose.translate(0,0,shell.drawingDepth());
+    }
     void plane(double depth) { z=depth; }
     double depth() { return z; }
     void heat(boolean enabled,double phase) { hot=enabled;this.phase=phase; }
@@ -116,7 +123,7 @@ class WorldInk extends InstrumentCanvas {
     }
 
     private double altitude(double height) {
-        return 3+max(0,height)*hypot(m.m10,m.m11)*finish.relief();
+        return 3+max(0,height)*hypot(m.m10,m.m11)*finish.relief()*shell.projection();
     }
 
     @Override void elevation(double height) { z=altitude(height); }
@@ -147,7 +154,7 @@ class WorldInk extends InstrumentCanvas {
             }
         }
         var profile=die==null || !close || trimmed ? null : ReliefProfile.of(die);
-        var rise=profile==null?0:profile.height()*finish.relief();
+        double rise=profile==null?0:profile.height()*clamp(hypot(m.m00,m.m01),.55,1.25)*finish.relief()*shell.projection();
         double base=next();
         boolean attached=topDepth>0;
         double cap=attached?topDepth:rise>0?max(base+1,4+rise):base;
@@ -156,19 +163,30 @@ class WorldInk extends InstrumentCanvas {
             // An offset silhouette makes the moving part readable even with shader packs disabled.
             double lift=attached?.5*(cap+end)-3:rise;
             double on=attached?max(2.6,min(cap,end)-rise-.05):max(.28,base-.012);
-            mesh.front(m,atlas,x+lift*.054,y+lift*.106,w,h,on,u,v,du,dv,0x760e0805,light,true);
+            double dx=(.116-eyeX*.048)*lift,dy=(.19-eyeY*.055)*lift;
+            mesh.front(m,atlas,x+dx*1.4,y+dy*1.4,w,h,on,u,v,du,dv,0x420e0805,light,true);
+            mesh.front(m,atlas,x+dx*.68,y+dy*.68,w,h,on+.04,u,v,du,dv,0x8c120c09,light,true);
             double glint=finish.polish();
-            for(var edge:profile.edges()) {
+            // A wheel is a rim and spokes on a spindle. Its whole stand-off is not solid stock.
+            boolean wheel=die==RackSprite.WHEEL || die==RackSprite.FLYWHEEL || die==InstrumentSprite.WHEEL;
+            if (wheel) {
+                double hub=min(w,h)*.095;
+                mould.ring(x+w*.5,y+h*.5,hub,hub,1.5,1,cap-.1,stock.rim());
+            }
+            if (!turned(die,x,y,w,h,cap,end,lift)) for(var edge:profile.edges()) {
                 double l=.69-.17*edge.ny()-.06*edge.nx()
                         +glint*max(0,eyeX*edge.nx()+eyeY*edge.ny())*.8;
                 int tone=shade(stock.face(),l);
                 double a=cap+(end-cap)*edge.y(),b=cap+(end-cap)*edge.v();
                 // Low fixtures sit flush. A moving blade or cap only exposes its own thickness.
                 double wall=attached && topDepth==bottomDepth && cap<=altitude(5)?cap-.28:rise;
+                if (wheel) wall=min(wall,hypot(m.m00,m.m01)*3.25);
                 mesh.wall(m,x+edge.x()*w,y+edge.y()*h,x+edge.u()*w,y+edge.v()*h,
                         max(.15,a-wall),a,max(.15,b-wall),b,edge.nx(),edge.ny(),tone,light);
             }
         }
+        if (close && !trimmed && (die==RackSprite.RIM || die==InstrumentSprite.DIAL))
+            bezel(x+w*.5,y+h*.5,min(w,h)*.5,cap);
         z=max(cap,end);
         int strength=luminous?LightTexture.FULL_BRIGHT:print;
         if (die==InstrumentSprite.FIRE && hot && close && finish.heat()>0) {
@@ -222,19 +240,30 @@ class WorldInk extends InstrumentCanvas {
 
     @Override void recess(Area box) {
         double x=box.x(),y=box.y(),w=box.w(),h=box.h();
-        // Rails sit above the pressed face. Leave the centre free for the instrument to move.
-        slab(x,y,w,2,-2,5,stock.rim(),stock.face());
-        slab(x,y+h-2,w,2,-2,5,stock.rim(),stock.rim());
-        slab(x,y+2,2,h-4,-2,5,stock.rim(),stock.face());
-        slab(x+w-2,y+2,2,h-4,-2,5,stock.rim(),stock.rim());
+        // The outer roll and the shadowed inner return share edges with the face.
+        double lip=5+shell.projection()*1.5;
+        mould.band(x,y,w,h,4,1,1.44,lip,stock.face());
+        mould.band(x+1.44,y+1.44,w-2.88,h-2.88,3.16,lip,1,lip,stock.accent());
+        mould.band(x+2.44,y+2.44,w-4.88,h-4.88,2.58,lip,1.85,1.58,stock.rim());
         z=1.45;
     }
 
+    @Override void beginBadge(double x,double y,double w,double h) {
+        // The bonded plate and lettering sit proud of the inner lip. The mechanism remains
+        // seated in the original well, even when the two labels have different widths.
+        returnDepth=z;
+        double top=6.3+1.65*shell.projection();
+        if (close) mould.shoe(x-.6,y-.38,w+1.2,h+.76,1.55,top,stock.rim(),stock.face());
+        z=top+.07;
+    }
+    @Override void endBadge() { z=returnDepth; }
+
     @Override void glass(Area box,InstrumentRack.Face face) {
         if (!close) return;
+        double edge=CabinetType.rail(box);
         switch(face) {
             case HEAT, TANK, FLOW, CHARGE, SPEED, PRESSURE, CYCLE, BALANCE, POWER_RESERVE ->
-                    pane(box.x()+7,box.y()+15,box.w()-14,box.h()-30,max(11,z+1));
+                    pane(box.x()+7,box.y()+edge,box.w()-14,box.h()-2*edge,max(11,z+1));
             default -> {}
         }
     }
@@ -265,25 +294,35 @@ class WorldInk extends InstrumentCanvas {
     }
     @Override void lettering(Component value,double cx,double cy,double width,double height,int rgb,boolean shadow) {
         if (!close && height<10 || width<=0 || height<=0) return;
-        double y=m.m21+m.m01*cx+m.m11*cy;
-        if (clipped && (y<top || y>=bottom)) return;
-        double fit=min(height/8,width/max(1,font.width(value)));
-        if (fit<.55 && width>15) {
-            value=MachineRows.fit(font,value,(int)(width/.55));
-            fit=min(height/8,width/max(1,font.width(value)));
+        int widthInPixels=font.width(value);
+        if (widthInPixels==0) return;
+        var line=CabinetType.fit(widthInPixels,cx,cy,width,height,false);
+        if (clipped) {
+            double y=m.m21+m.m01*cx+m.m11*line.top();
+            if (y<top || y+line.height()*m.m11>bottom) return;
         }
-        var matrix=transform(cx,cy,next()+.22,fit);
-        font.drawInBatch(value.getVisualOrderText(),-font.width(value)/2f,-3.8f,rgb|0xff000000,false,matrix,buffers,
+        var matrix=transform(line.left(),line.top(),next()+.23,line.scale());
+        font.drawInBatch(value.getVisualOrderText(),0,0,rgb|0xff000000,false,matrix,buffers,
                 Font.DisplayMode.NORMAL,0,print);
         z+=.24;
     }
     @Override void item(ItemStack stack,double cx,double cy,double size,boolean count,boolean ghost) {
         if (stack.isEmpty() || !close) return;
+        if (ghost) {
+            // In a world buffer the ordinary item renderer owns its tint. Mark a requested
+            // ingredient or expected product with a broken outline and a smaller, unlit model.
+            double r=size*.48;
+            for (int a:new int[]{-1,1}) for (int b:new int[]{-1,1}) {
+                rule(cx+a*r,cy+b*r,cx+a*r*.53,cy+b*r,.83,0xffc9aa6a);
+                rule(cx+a*r,cy+b*r,cx+a*r,cy+b*r*.53,.83,0xffc9aa6a);
+            }
+            size*=.72;
+        }
         var mc=Minecraft.getInstance();
         pose.pushPose();
         pose.mulPose(transformLocal(cx,cy,next()+3));
         pose.scale((float)size,(float)-size,2);
-        mc.getItemRenderer().renderStatic(stack,ItemDisplayContext.GUI,print,OverlayTexture.NO_OVERLAY,
+        mc.getItemRenderer().renderStatic(stack,ItemDisplayContext.GUI,ghost?light:print,OverlayTexture.NO_OVERLAY,
                 pose,buffers,mc.level,0);
         pose.popPose();
         z+=4;
@@ -291,5 +330,51 @@ class WorldInk extends InstrumentCanvas {
     private Matrix4f transformLocal(double x,double y,double at) {
         return new Matrix4f().m00(m.m00).m01(m.m01).m10(m.m10).m11(m.m11).m30(m.m20).m31(m.m21)
                 .translate((float)x,(float)y,(float)at);
+    }
+
+    /** Turning the shoulders eliminates the staircase produced by extruding a circular sprite. */
+    private boolean turned(Enum<?> die,double x,double y,double w,double h,double z,double end,double lift) {
+        if (z!=end || shell.roundness()==0 || !(die instanceof RackSprite tool)) return false;
+        double cx=x+w*.5,cy=y+h*.5,rx,ry;
+        int base;
+        switch(tool) {
+            case START -> { rx=w*.475;ry=h*.475;base=0x22631a; }
+            case STOP -> { rx=w*.477;ry=h*.471;base=0xa92712; }
+            case BALL -> { rx=w*.45;ry=h*.45;base=0x35281d; }
+            case FINE -> { rx=w*.46;ry=h*.46;base=stock.face(); }
+            case KNOB -> { rx=w*.39;ry=h*.39;base=0x332a21; }
+            default -> { return false; }
+        }
+        double seat=tool==RackSprite.STOP?altitude(5):tool==RackSprite.START?altitude(3):2.8;
+        double back=max(seat,z-max(lift,2.5));
+        if (back>=z-.18) return false;
+        double bevel=min((z-back)*.42,rx*hypot(m.m00,m.m01)*.2)*shell.roundness();
+        double shoulder=1+.092*shell.roundness();
+        // Caps are broader than their shafts. A mushroom retains a visible neck even when pressed.
+        if (tool==RackSprite.STOP || tool==RackSprite.BALL) {
+            double neck=tool==RackSprite.STOP?.64:.4;
+            double mid=back+.43*(z-back);
+            mould.ring(cx,cy,rx*neck,ry*neck,back,1,mid,stock.rim());
+            mould.ring(cx,cy,rx*neck,ry*neck,mid,shoulder/neck,mid+bevel*.22,shade(base,.78));
+            back=mid+bevel*.22;
+        }
+        mould.ring(cx,cy,rx*shoulder,ry*shoulder,back,1,z-bevel,base);
+        mould.ring(cx,cy,rx*shoulder,ry*shoulder,z-bevel,.986/shoulder,z-.04,shade(base,1.47));
+        return true;
+    }
+
+    private void bezel(double x,double y,double r,double z) {
+        if (r<6 || shell.roundness()==0) return;
+        double top=z+max(2,min(8,r*.19*hypot(m.m00,m.m01)))*shell.roundness();
+        mould.ring(x,y,r,r,z-.2,.978,top-1,stock.face());
+        mould.ring(x,y,r*.978,r*.978,top-1,.966,top,stock.accent());
+        mould.ring(x,y,r*.9447,r*.9447,top,.963,z+.05,stock.rim());
+    }
+
+    @Override void sample(MediumSurface.Tile tile,double x,double y,double w,double h,
+                          double a,double b,double width,double height,int colour,int brightness) {
+        var at=LightTexture.pack(max(brightness,LightTexture.block(light)),LightTexture.sky(light));
+        mesh.front(m,tile.atlas(),x,y,w,h,next(),tile.u()+a*tile.width(),tile.v()+b*tile.height(),
+                width*tile.width(),height*tile.height(),colour,at,true);
     }
 }

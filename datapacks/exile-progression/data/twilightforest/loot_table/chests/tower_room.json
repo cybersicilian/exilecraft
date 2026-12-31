@@ -16,15 +16,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "twilightforest:root",
           "weight": 75
         },
         {
@@ -64,15 +60,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 24.0,
-                "min": 9.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "twilightforest:red_thread",
           "weight": 75
         },
         {
@@ -117,15 +109,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 20.0,
-                "min": 6.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "twilightforest:liveroot",
           "weight": 75
         },
         {
@@ -135,13 +123,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "twilightforest:blightberry",
           "weight": 75
         }
       ],
@@ -201,15 +189,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:red_thread",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 5
-              }
+              "count": 3
             }
           ]
         },
@@ -218,15 +202,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 13.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "exile_core:bronze_dust"
         },
         {
           "type": "minecraft:item",
@@ -284,7 +264,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "twilightforest:root"
         }
       ],
       "rolls": 2.0
@@ -330,13 +310,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:red_thread",
           "weight": 75
         },
         {
@@ -357,12 +337,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:raven_feather",
           "weight": 75
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "twilightforest:root",
           "weight": 75
         },
         {

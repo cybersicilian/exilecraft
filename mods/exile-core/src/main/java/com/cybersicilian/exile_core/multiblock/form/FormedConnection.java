@@ -20,6 +20,15 @@ record FormedConnection(FormedMasterBlockEntity master, ServerLevel level, Block
         return new FormedConnection(m, server, pos.immutable(), behaviour, cell.part());
     }
 
+    static boolean external(@Nullable Level level,BlockPos pos) {
+        var link=at(level,pos);
+        if (link==null) return false;
+        var master=link.master();
+        if (master.frameOffsets().isEmpty()) return true;
+        var plan=FramePlans.get(master.definition(),master.spec());
+        return plan!=null && !plan.ports().containsValue(link.part());
+    }
+
     boolean open() {
         return !master.isRemoved() && !master.unforming() && level.isLoaded(master.controllerPos())
                 && FormedParts.loadedMaster(level, pos).orElse(null) == master

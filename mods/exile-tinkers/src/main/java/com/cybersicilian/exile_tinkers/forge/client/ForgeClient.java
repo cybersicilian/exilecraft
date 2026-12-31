@@ -73,6 +73,9 @@ public final class ForgeClient {
                         .withStyle(ChatFormatting.AQUA));
                 forged.profile().ifPresent(p -> event.getToolTip().add(Component.translatable(
                         "exile_tinkers.forging.profile." + p.id()).withStyle(ChatFormatting.GRAY)));
+                if (forged.differential()) event.getToolTip().add(Component.translatable(
+                        "exile_tinkers.forging.tooltip.temper",
+                        Component.translatable("exile_tinkers.forging.temper.blue")).withStyle(ChatFormatting.AQUA));
                 forged.temper().ifPresent(t -> event.getToolTip().add(Component.translatable(
                         "exile_tinkers.forging.tooltip.temper",
                         Component.translatable("exile_tinkers.forging.temper." + t.id()))

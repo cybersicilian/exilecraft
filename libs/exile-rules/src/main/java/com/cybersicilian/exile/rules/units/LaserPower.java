@@ -51,17 +51,19 @@ public final class LaserPower {
     /** FE a receiver gives for {@code beamFe} of beam. Rounds down: the loss is never zero. */
     public static long received(long beamFe) {
         if (beamFe <= 0) return 0;
-        return beamFe * RECEIVER_PERCENT / 100;
+        return beamFe / 100 * RECEIVER_PERCENT + beamFe % 100 * RECEIVER_PERCENT / 100;
     }
 
     /** FE a beam charge takes: as much as was sent, up to the room left. */
     public static long accept(long charge, long incoming, long capacity) {
-        return Math.max(0, Math.min(incoming, capacity - Math.max(0, charge)));
+        if (charge < 0 || charge >= capacity || incoming <= 0) return 0;
+        return Math.min(incoming, capacity - charge);
     }
 
     /** The beam charge a block that draws {@code fePerTick} keeps. */
     public static long buffer(long fePerTick) {
-        return Math.max(0, fePerTick) * CHARGE_BUFFER_TICKS;
+        return fePerTick > Long.MAX_VALUE / CHARGE_BUFFER_TICKS
+                ? Long.MAX_VALUE : Math.max(0, fePerTick) * CHARGE_BUFFER_TICKS;
     }
 
     /** {@code aeCost} in FE at AE2's own rate. Not what a beam pays for a spatial transfer: see {@link #spatialBeamFe}. */
@@ -77,6 +79,6 @@ public final class LaserPower {
     /** Ticks a beam of {@code fePerTick} takes over one item of beam work; -1 when it carries nothing. */
     public static long beamWorkTicks(long fePerTick) {
         if (fePerTick <= 0) return -1;
-        return (BEAM_WORK_FE + fePerTick - 1) / fePerTick;
+        return Math.ceilDiv(BEAM_WORK_FE, fePerTick);
     }
 }

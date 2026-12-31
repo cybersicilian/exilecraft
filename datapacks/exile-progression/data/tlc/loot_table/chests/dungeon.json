@@ -147,12 +147,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:tag",
@@ -469,12 +469,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
@@ -651,12 +651,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",

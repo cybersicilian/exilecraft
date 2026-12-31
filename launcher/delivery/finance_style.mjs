@@ -62,6 +62,11 @@ export const financeStyle=`
 #filings .statement [role=row]:first-child{color:var(--dim);font-size:12px}
 #filings .statement [role=row]:first-child>:first-child{font-size:14px;color:var(--gold);font-weight:700}
 #filings .accounts .statement:nth-child(-n+2) [role=row]:last-child{font-weight:700}
+#filings .batch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));max-width:760px;gap:6px 24px;margin:12px 0}
+#filings .batch p{margin:0;font-weight:600;line-height:44px}
+#filings .batch p a{display:inline-block;min-height:44px}
+#filings .batch .batchRoute{display:flex;flex-direction:row;align-items:center;gap:4px;width:fit-content;min-height:44px}
+#filings .batch [role=row]:last-child{font-weight:700}
 #filings .report small{line-height:1.4}
 @media(max-width:1000px){#filings .accounts,#filings .columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){#filings .accounts,#filings .columns{grid-template-columns:1fr;gap:12px}}

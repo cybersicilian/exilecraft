@@ -2,10 +2,9 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_commons.town.Transport;
-import com.cybersicilian.exile_commons.world.Caravans;
+import com.cybersicilian.exile_commons.world.FreightView.Passage;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -16,12 +15,11 @@ final class OrreryShipping {
     private OrreryShipping() {}
     static final int LIMIT=12;
     private record Direction(UUID from,UUID to) {}
-    private record Sailing(Direction direction,long left,long arrives) {}
 
     static ListTag sample(Geo.Frame frame,Set<UUID> ports,Collection<Transport.Link> links,
-                          Caravans.Traffic traffic,long dayTime,long gameTime) {
+                          Collection<Passage> traffic,long dayTime,long gameTime) {
         var ships=new ListTag();
-        if (!traffic.linked() || traffic.loads().isEmpty() || ports.size()<2) return ships;
+        if (traffic.isEmpty() || ports.size()<2) return ships;
         var lanes=new HashMap<Direction,Transport.Link>();
         for (var lane:links) {
             if (!lane.sea || !lane.surveyed || lane.route==null || lane.route.length()<=0
@@ -30,12 +28,10 @@ final class OrreryShipping {
             lanes.put(new Direction(lane.b,lane.a),lane);
         }
         if (lanes.isEmpty()) return ships;
-        var seen=new HashSet<Sailing>();
-        for (var load:traffic.loads()) {
+        for (var load:traffic) {
             var direction=new Direction(load.from(),load.to());
             var lane=lanes.get(direction);
-            if (lane==null || !load.onTheRoad(dayTime) || !Double.isFinite(load.cargo()) || load.cargo()<=0
-                    || !seen.add(new Sailing(direction,load.leftAt(),load.arrives()))) continue;
+            if (lane==null || !load.underway(dayTime)) continue;
             // Commerce measures journeys in day time. The renderer uses the steady game clock.
             int span=(int)Math.min(WorldOrrery.REFRESH,load.arrives()-dayTime);
             boolean outbound=lane.a.equals(load.from());

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minersdelight:baked_cave_carrot",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:baked_sweet_potato",
+      "required": false
+    }
+  ]
+}

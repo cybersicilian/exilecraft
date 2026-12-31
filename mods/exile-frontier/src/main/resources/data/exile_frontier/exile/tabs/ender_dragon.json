@@ -61,7 +61,9 @@
     "exile_frontier:ender_dragon/frame_charge_retort",
     "exile_frontier:ender_dragon/frame_void_anchor",
     "exile_frontier:ender_dragon/frame_rbmk",
-    "exile_frontier:ender_dragon/shielded"
+    "exile_frontier:ender_dragon/shielded",
+    "exile_frontier:ender_dragon/fieldwork_vents",
+    "exile_frontier:ender_dragon/fieldwork_lamps"
   ],
   "required": [
     "exile_frontier:ender_dragon/autocraft",

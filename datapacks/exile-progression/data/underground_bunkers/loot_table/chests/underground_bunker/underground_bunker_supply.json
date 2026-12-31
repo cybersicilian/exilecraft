@@ -779,7 +779,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "exile_core:steel_foil",
           "functions": [
             {
               "function": "minecraft:set_count",

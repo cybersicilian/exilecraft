@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
 import com.cybersicilian.exile_core.multiblock.panel.PanelSignals;
-import net.minecraft.world.phys.Vec3;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -112,7 +111,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     @Override public ItemInteractionResult use(FormedMachine m, String part, Player player,
                                               InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || player.isSpectator()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        stroke(m, player, stack, hit.getBlockPos(), hit.getLocation());
+        stroke(m, player, stack, hit.getBlockPos());
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -128,11 +127,11 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         if (!MachinePanels.IN.equals(arg) || value != 0 || player.isSpectator() || !player.isAlive()
                 || player.level() != m.level() || !MachinePanels.inReach(player, at) || !m.level().mayInteract(player, at))
             return false;
-        return stroke(m, player, player.getMainHandItem(), at, Vec3.atCenterOf(at));
+        return stroke(m, player, player.getMainHandItem(), at);
     }
 
     /** Panel crank and world stroke share payment, protection, obstruction and recovery. */
-    private boolean stroke(FormedMachine m, Player player, ItemStack stack, BlockPos at, Vec3 point) {
+    private boolean stroke(FormedMachine m, Player player, ItemStack stack, BlockPos at) {
         Why refusal;
         if (!MachineSettings.running(m)) refusal = Why.CHOOSE;
         else if (progress(m) < 1) refusal = Why.BUSY;
@@ -153,7 +152,8 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
                     Cue.made(sp.serverLevel(), at, result.display(), sp);
                 if (result instanceof Treatment)
                     Cue.stirred(sp.serverLevel(), Fittings.fitted(m, "patient").map(Fittings.Site::at).orElse(at));
-                Cue.glance(sp, point, Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
+                // Keep the cue on its owning cell, including hits on the upper, south and east boundaries.
+                Cue.glance(sp, at, Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
                 ExileHints.fire(sp, WORKED, m.definition().toString());
                 if (!m.spec().group().isEmpty() && !m.spec().group().equals(m.definition().getPath()))
                     ExileHints.fire(sp, WORKED, m.definition().getNamespace() + ":" + m.spec().group());

@@ -2,7 +2,7 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_commons.world.SettlementData;
-import com.cybersicilian.exile_commons.world.Caravans;
+import com.cybersicilian.exile_commons.world.FreightView;
 import com.cybersicilian.exile_commons.world.TownBook;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.sky.LocalSky;
@@ -83,7 +83,7 @@ final class WorldOrrery {
         result.put("towns",towns);
         if (ports.size()>=2) {
             long now=world.getDayTime();
-            var ships=OrreryShipping.sample(frame,ports,data.links(),Caravans.traffic(now),now,tick);
+            var ships=OrreryShipping.sample(frame,ports,data.links(),FreightView.current(data,now),now,tick);
             if (!ships.isEmpty()) result.put("ships",ships);
         }
         ListTag storms=new ListTag();

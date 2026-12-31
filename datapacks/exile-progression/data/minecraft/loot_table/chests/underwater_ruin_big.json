@@ -11,14 +11,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_tinkers:cordage",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -53,7 +53,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -81,7 +81,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -149,14 +149,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:oyster_rope",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -172,7 +172,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "farmersdelight:safety_net",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -220,7 +220,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -370,11 +370,11 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -591,7 +591,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -780,14 +780,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tide:diamond_line",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -803,7 +803,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tide:echo_bobber",
           "type": "minecraft:item",
           "weight": 10
         },

@@ -46,17 +46,18 @@ final class WorkerTable {
 
     static Component activity(Row r) {
         var s = r.state();
-        if (s.duty().equals("sleeping") || s.duty().equals("away") || s.duty().equals("arriving"))
-            return word("now." + s.duty());
-        if (s.task().showActivity()) return Component.translatable(s.task().langKey());
-        if (s.task() == Task.IDLE && s.duty().equals("off_shift")) return word("now.off_shift");
-        if (s.duty().equals("available") || s.duty().equals("off_shift")) return Component.translatable(s.task().langKey());
-        return word("now." + s.duty());
+        return Component.translatable(s.task().activityKey(s.duty()));
     }
 
     private static Component title(Row row) {
         return word("person", SkillTable.name(row), word("nature." + row.state().profile().nature()),
                 SkillTable.trade(row.job()));
+    }
+
+    private static Component thought(Row row) {
+        var note = row.state().profile().outlook();
+        return !note.message().isEmpty() && net.minecraft.client.resources.language.I18n.exists(note.message())
+                ? Component.translatable(note.message(), note.detail()) : Component.empty();
     }
 
     private static Component detail(Row row, int i) {
@@ -74,6 +75,10 @@ final class WorkerTable {
         var list = new ArrayList<Component>();
         list.add(title(r));
         list.add(word("doing", activity(r), r.state().needs().mood()));
+        var note = r.state().profile().outlook();
+        var line = thought(r);
+        if (!line.getString().isBlank()) list.add(note.warning() ? word("attention", line) : line);
+        if (!note.lesson().isEmpty()) list.add(word("lesson", SkillTable.skill(note.lesson())));
         if (!r.pin().isEmpty()) list.add(SkillTable.words(r.job().equals(r.pin()) ? "assigned" : "reserved",
                 SkillTable.trade(r.pin())));
         if (i >= 0) {
@@ -93,7 +98,7 @@ final class WorkerTable {
             for (int j = 0; j < n.length; j += 2) list.add(word("need_pair",
                     word("need." + LABELS[j]), n[j], word("need." + LABELS[j + 1]), n[j + 1]));
             String friend = r.state().profile().friend();
-            if (!friend.isEmpty()) list.add(word("friend", friend));
+            if (!friend.isEmpty()) list.add(word(note.tie().equals("neighbour") ? "friend" : "tie." + note.tie(), friend));
             list.add(word("view_skills"));
             list.add(word("find_worker"));
         }
@@ -160,7 +165,7 @@ final class WorkerTable {
             row(g, x, top, w, h - 1, j, j == over, j == focus);
             label(g, f, SkillTable.name(r), x + 4, top + 5, grid.activity() - 7, j == focus ? GOLD : INK);
             label(g, f, activity(r).getString(), x + grid.activity(), top + 5, grid.mood() - grid.activity() - 2,
-                    r.state().task().free() ? DIM : PALE);
+                    r.state().task().free() && r.held().isEmpty() ? DIM : PALE);
             int mood = r.state().needs().mood();
             g.drawCenteredString(f, Integer.toString(mood), x + grid.mood() + 12, top + 3, tone(mood));
             meter(g, x + grid.mood() + 3, top + h - 5, 18, mood, tone(mood));
@@ -169,7 +174,11 @@ final class WorkerTable {
             for (int i = 0; i < WORK.length; i++)
                 workCell(g, f, x + grid.duty(i), top, grid.col(), h, r, i, plan.rank(WORK[i]), edit,
                         over == j && i == cell || over < first && j == focus && i == selected, compare);
+            var outlook = r.state().profile().outlook();
+            if (outlook.warning()) g.drawString(f, "!", x + grid.end() + 2, top + 5, WARN, false);
+            else if (!outlook.lesson().isEmpty()) g.drawString(f, "+", x + grid.end() + 1, top + 5, GREEN, false);
             if (over == j && dx >= grid.end()) target(g, x + w - 16, top + h / 2, GOLD);
+            else if (Task.DAY_HIRE.equals(r.held())) icon(g, Items.CLOCK, x + w - 16, top + h / 2);
             else if (!edit) icon(g, Items.IRON_BARS, x + w - 16, top + h / 2);
             else if (!r.pin().isEmpty()) icon(g, Items.NAME_TAG, x + w - 16, top + h / 2);
             else if (!r.job().isEmpty()) JobsTab.jobIcon(g, r.job(), x + w - 20, top + 5);
@@ -179,6 +188,8 @@ final class WorkerTable {
         int bottom = y + (count + 1) * h + 2;
         g.fill(x, bottom, x + w, bottom + 1, SEAM);
         var focusText = r.held().isEmpty() ? detail(r, inspect) : SkillTable.words(r.held());
+        var thought = thought(r);
+        if (inspect < 0 && r.held().isEmpty() && !thought.getString().isBlank()) focusText = thought;
         String note = SkillTable.name(r) + "   " + focusText.getString();
         label(g, f, note, x + 4, bottom + 5, w - 8, GOLD);
         var nums = values(r);
@@ -192,7 +203,7 @@ final class WorkerTable {
         if (keys && focus >= first && focus < limit)
             g.renderComponentTooltip(f, describe(r, selected, header.mayEdit()), x - 3, y + (focus - first + 1) * h);
         else if (over >= first && over < limit) g.renderComponentTooltip(f, dx >= grid.end()
-                ? List.of(title(r), word("find_worker")) : describe(r, cell, header.mayEdit()), mx, my);
+                ? describe(r, -1, header.mayEdit()) : describe(r, cell, header.mayEdit()), mx, my);
         else if (head) {
             var hint = cell >= 0 ? List.of(word("work." + WORK[cell].id()), word("sort_work"), word("levels"), word("compare_work"))
                     : dx >= grid.end() ? List.of(SkillTable.words("roster", page + 1, pages, header.total()))

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:pottery/clay",
+    {
+      "id": "immersive_weathering:mortar",
+      "required": false
+    },
+    {
+      "id": "tconstruct:grout",
+      "required": false
+    }
+  ]
+}

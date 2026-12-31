@@ -2,10 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:scaffolding"
-    },
-    {
-      "item": "minecraft:poppy"
+      "item": "exile_core:focus_lens"
     },
     {
       "item": "minecraft:water_bucket"

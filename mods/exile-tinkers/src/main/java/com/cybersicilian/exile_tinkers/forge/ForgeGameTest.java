@@ -45,6 +45,25 @@ public final class ForgeGameTest {
     private ForgeGameTest() {
     }
 
+    @GameTest(template = "empty",batch="perk_verbs")
+    public static void onlyTheTreatedPartAddsASpringBack(GameTestHelper helper) {
+        ItemStack head=new ItemStack(item("tconstruct:pick_head"));
+        var raw=new Forged(ForgeQuality.PLAIN,Optional.of(Temper.SOFT),"Test",ResourceLocation.parse("tconstruct:steel"));
+        var edge=raw.quenched(Temper.STRAW,true);
+        helper.assertTrue(edge.differential() && !raw.quenched(Temper.STRAW,false).differential()
+                && !edge.withTemper(Temper.SOFT).differential(),"only the trained straw quench");
+        head.set(Forge.FORGED.get(),edge);
+        IModifiable pickaxe=(IModifiable)item("tconstruct:pickaxe");
+        ToolStack tool=ToolStack.from(ToolBuildHandler.buildItemRandomMaterials(pickaxe,helper.getLevel().random));
+        ForgedTools.apply(tool,List.of(head,ItemStack.EMPTY),Optional.empty());
+        var edgeId=ForgedTools.temperModifier(Temper.STRAW);
+        var back=ForgedTools.temperModifier(Temper.BLUE);
+        helper.assertTrue(tool.getUpgrades().getLevel(edgeId)==1 && tool.getUpgrades().getLevel(back)==1,"both traits");
+        PartGrades.swap(tool,0,new ItemStack(item("tconstruct:pick_head")));
+        helper.assertTrue(tool.getUpgrades().getLevel(back)==0,"removing the treated part removes the extra trait");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void steelHeadHeatedStruckQuenchedTempered(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();

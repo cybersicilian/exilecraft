@@ -15,6 +15,7 @@ from views import BROWSE, ONE, TYPE, Page, Site, cat_slug, esc, slugify
 from catalogues import PAGE_SIZE, Catalogues
 from recipe_chain import article_assets
 from wiki_stations import StationMentions
+from item_links import ItemLinks
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,7 @@ class Navigation:
     """Shared internal links for the rail and page text of this edition."""
     html: str
     stations: StationMentions
+    items: ItemLinks
 
     def __contains__(self, href: str) -> bool:
         return f'href="{href}"' in self.html
@@ -43,20 +45,20 @@ def rail(site: Site) -> Navigation:
     if ledger:
         out += ['<h4>Progression Ledger</h4>', *(a(site.href(g["s"]), g["t"]) for g in ledger)]
     out += ['<h4>Tools</h4>', a("recipe-chain.html", "Recipe Chains"), a("random.html", "Random Page"), a("all.html", "All Categories")]
-    return Navigation("".join(out), StationMentions(site))
+    return Navigation("".join(out), StationMentions(site), site.references)
 
 
 def shell(title: str, body: str, navigation: Navigation, here: str, rev: str, desc: str = "", main_cls: str = "") -> str:
     if main_cls not in ("directory", "chains"):
-        body = navigation.stations(body, here)
+        body = navigation.items(navigation.stations(body, here), here)
     extra = (f'<link rel="stylesheet" href="{main_cls}.css?v={rev}"><script src="{main_cls}.js?v={rev}" defer></script>'
              if main_cls in ("field", "skills") else "")
-    has_lists = main_cls == "directory" or 'class="lookup"' in body
+    has_lists = main_cls == "directory" or 'class="lookup"' in body or ' data-uses="' in body
     catalogue = f'<script src="catalogue.js?v={rev}" defer></script>' if has_lists else ""
     if main_cls != "chains":
-        interactive = any(key in body for key in ('class="cui"', 'class="chain-link"', 'class="station-link"',
-                                                  'data-choices=', 'class="adv-screen"', 'class="adv-map"'))
-        extra += article_assets(interactive)
+        # Search suggestions and filtered rows can introduce item links on
+        # any page. Only the standalone graph needs the recipe index.
+        extra += article_assets()
     cur = f'href="{here}"'
     rail_html = navigation.html.replace(cur + ">", cur + ' class="on" aria-current="page">', 1)
     meta = f'<meta name="description" content="{esc(desc[:180])}">' if desc else ""
@@ -89,6 +91,9 @@ def first_text(h: str) -> str:
 
 
 def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catalogues | None = None) -> str:
+    if p.get("inventory") and book:
+        from inventory_pages import article
+        return article(site, p, art, book.recipes)
     w = site.w
     crumbs = [site.link(cat_slug(TYPE.get(p["k"], p["k"])), site.category_label(TYPE.get(p["k"], p["k"])))]
     if p.get("m") and p["k"] != "mod" and (p["m"] in w["mods"] or p["m"] in site.mod_page):
@@ -125,6 +130,14 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
             h.append(book.overview(p, members, site.w["mods"].get(p["m"], p["t"])))
         else:
             h.append(site.by_kind(members, lambda k: site.category_label(TYPE[k])))
+
+        if p["m"] == "oritech":
+            h.append('<h2>Image Credits</h2><p>Oritech uses models and textures by '
+                     '<a href="https://github.com/Ycarx/artoftecharium">YCar, Gecko and the Techarium team</a> '
+                     '(<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) '
+                     'and textures by <a href="https://github.com/malcolmriley/unused-textures">malcolmriley</a> '
+                     '(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). '
+                     'Icons show in-game assets cropped, recoloured or rendered at inventory size.</p>')
 
     def relations(key: str, heading: str) -> str:
         entries = [site.by_slug[s] for s in p.get(key) or [] if s in site.by_slug]
@@ -166,8 +179,10 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
         h.append(site.path_diagram(p["path"]))
     if p.get("var"):
         mat = p["k"] == "material"
-        rows = "".join(f'<tr><td><span class="il">{site.slot(site.info(i)["sp"], t, "item")}<span>{esc(t)}</span></span></td><td><code>{esc(i)}</code></td>'
-                       f'<td class="num">{esc(a) if a is not None else ""}</td></tr>' for i, t, a in p["var"])
+        rows = "".join(
+            f'<tr id="variant-{esc(i)}"><td><a class="il" href="#variant-{esc(i)}">'
+            f'{site.slot(site.info(i)["sp"], t, "item")}<span>{esc(t)}</span></a></td><td><code>{esc(i)}</code></td>'
+            f'<td class="num">{esc(a) if a is not None else ""}</td></tr>' for i, t, a in p["var"])
         what = f"{len(p['var'])} forms of {esc(p['t'])}, from every mod in the pack, share this page" if mat else f"{len(p['var'])} variants share this page"
         h.append(f'<h2>{"Forms" if mat else "Variants"}</h2><p class="meta">{what}. The recipe and drop tables cover all of them.</p>'
                  f'<div class="tw"><table class="wt"><thead><tr><th>{"Form" if mat else "Variant"}</th><th>ID</th><th class="num">Act</th></tr></thead><tbody>{rows}</tbody></table></div>')
@@ -176,9 +191,16 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
         shown = f"; the first {len(p['mem'])} are shown" if n > len(p["mem"]) else ""
         rows = []
         for i in p["mem"]:
-            inf = site.info(i)
-            name = site.link(inf["s"], inf["t"]) if inf["s"] in site.by_slug else esc(inf["t"])
-            rows.append(f'<tr><td><span class="il">{site.slot(inf["sp"], inf["t"], inf["k"])}{name}</span></td><td><code>{esc(i)}</code></td></tr>')
+            entry = site.w.get("items", {}).get(i, {})
+            if record := entry.get("record"):
+                # These are model parts, names and block states from a
+                # wildcard. Keep their IDs searchable without an item slot.
+                label = f'<span class="registry-name">{esc(entry["t"])}</span><br><small class="sub">{esc(record)}</small>'
+            else:
+                label = site.item_link(i)
+                if sample := entry.get("pictured"):
+                    label += f'<br><small class="sub">Pictured · {esc(sample)}</small>'
+            rows.append(f'<tr id="member-{esc(i)}"><td>{label}</td><td><code>{esc(i)}</code></td></tr>')
         h.append(f'<h2>Members</h2><p class="meta">{n:,} entr{"y" if n == 1 else "ies"} belong to this group{shown}.</p>')
         h.append(book.members(p, rows) if book else
                  f'<div class="tw"><table class="wt"><thead><tr><th>Member</th><th>ID</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
@@ -211,6 +233,8 @@ def view_category(site: Site, c: str, book: Catalogues | None = None) -> str:
                "Materials": "materials", "Crafting stations": "crafting", "Rooms": "shelter"}
     guide = site.by_slug.get("guide-" + helpful.get(c, ""))
     intro = f'<p>{site.link(guide["s"], guide["t"])} · {esc(guide.get("blurb"))}</p>' if guide else ""
+    if group := site.w.get("catalogue_tags", {}).get(c):
+        intro += f'<p>{site.tag_link(group)}</p>'
     heading = site.category_label(c)
     prefix = f'{site.crumbs(site.link("all", "Categories"))}<h1>{esc(heading)}</h1>{intro}'
     if book and len(lst) > PAGE_SIZE:

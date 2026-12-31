@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "ars_nouveau:water_essence",
+      "required": false
+    },
+    {
+      "id": "botania:mana_pearl",
+      "required": false
+    }
+  ]
+}

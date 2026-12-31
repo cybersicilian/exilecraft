@@ -14,7 +14,7 @@ function beadImage(path){
   return Uint8Array.from(atob(gems[path.slice(9,-4)]),c=>c.charCodeAt(0));
 }
 export function bead(gem){
-  return `<img class="bead" src="/economy/${gem}.png" alt=" ${gem}" title="${gem}" width="16" height="16">`;
+  return `<img class="bead" src="/economy/${gem}.png" alt="" aria-hidden="true" title="${gem}" width="16" height="16">`;
 }
 // Coins.split / BeadText.format. Sort on the original total, largest denomination first for display.
 export function split(total){

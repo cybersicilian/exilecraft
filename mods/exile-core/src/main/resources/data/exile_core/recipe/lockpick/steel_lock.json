@@ -1,14 +1,15 @@
 {
-  "_comment": "Lockpicking (#1431): a tempered lock with spool pins, steel's temper. A shackle of the metal's nuggets over its ingot body (docs/progression/material-roles.md).",
+  "_comment": "Lockpicking (#1431): a tempered lock with spool pins, steel's temper. Bend a rod over the plate and pin both sides with nuggets.",
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "N N",
-    "NIN"
+    " R ",
+    "NPN"
   ],
   "key": {
     "N": { "tag": "c:nuggets/steel" },
-    "I": { "tag": "c:ingots/steel" }
+    "R": { "tag": "c:rods/steel" },
+    "P": { "tag": "c:plates/steel" }
   },
   "result": { "id": "exile_core:steel_lock", "count": 1 }
 }

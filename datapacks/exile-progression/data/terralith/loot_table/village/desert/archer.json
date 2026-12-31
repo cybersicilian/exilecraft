@@ -110,7 +110,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "exile_core:dry_leather",
           "weight": 1,
           "functions": [
             {
@@ -118,14 +118,14 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "exile_core:rock_salt",
           "weight": 3,
           "functions": [
             {
@@ -133,7 +133,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -162,7 +162,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "meadow:linen",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -363,7 +363,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "exile_core:wooden_peg",
           "weight": 3,
           "functions": [
             {
@@ -397,7 +397,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_core:hide_glue",
           "weight": 3,
           "functions": [
             {
@@ -405,7 +405,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -554,7 +554,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "exile_core:barked_hide",
           "weight": 1,
           "functions": [
             {
@@ -562,7 +562,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -604,7 +604,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "ars_nouveau:magebloom_fiber",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -618,7 +618,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "weight": 3,
           "functions": [
             {
@@ -626,7 +626,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -697,7 +697,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 1,
           "functions": [
             {
@@ -801,7 +801,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 1,
           "functions": [
             {
@@ -809,7 +809,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -851,7 +851,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1072,7 +1072,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 1,
           "functions": [
             {
@@ -1080,7 +1080,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -1102,7 +1102,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 3,
           "functions": [
             {

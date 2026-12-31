@@ -95,7 +95,9 @@ public final class HouseData extends SavedData {
         public List<Room> rooms = List.of();
         /** A room they rent ({@link Leases}), the first of {@link #rooms}: the building isn't theirs, only that room. */
         public boolean lodging;
+        final Map<String, BlockPos> seats = new HashMap<>();
         /** Front doors, packed as in {@link Room#plan}. */
+        public final HomeWatch watch = new HomeWatch();
         public int[] frontDoors = new int[0];
         /** What a Realtor made of its rooms, newest last. */
         private final List<Assessment> assessments = new ArrayList<>();
@@ -113,6 +115,11 @@ public final class HouseData extends SavedData {
         House(UUID owner) { this.owner = owner; }
 
         public boolean found() { return !rooms.isEmpty(); }
+
+        public boolean contains(String dim, BlockPos at) {
+            if (!dim.equals(dimension) || rooms.isEmpty()) return false;
+            return lodging ? rooms.getFirst().holds(at) : rooms.stream().anyMatch(room -> room.holds(at));
+        }
 
         /** What a Realtor last made of the room with these bounds, or null. */
         Assessment assessment(int[] bounds) {
@@ -141,7 +148,13 @@ public final class HouseData extends SavedData {
             t.putDouble("score", score);
             t.putIntArray("bounds", bounds);
             t.putIntArray("front", frontDoors);
+            if (watch.enabled()) t.put("watch", watch.save());
             if (lodging) t.putBoolean("lodging", true);
+            if (!seats.isEmpty()) {
+                CompoundTag saved = new CompoundTag();
+                seats.forEach((key, pos) -> saved.putLong(key, pos.asLong()));
+                t.put("seats", saved);
+            }
             ListTag r = new ListTag();
             rooms.forEach(room -> r.add(room.save()));
             t.put("rooms", r);
@@ -158,7 +171,11 @@ public final class HouseData extends SavedData {
             h.score = t.getDouble("score");
             h.bounds = t.getIntArray("bounds");
             h.frontDoors = t.getIntArray("front");
+            h.watch.load(t.getCompound("watch"));
             h.lodging = t.getBoolean("lodging");
+            CompoundTag saved = t.getCompound("seats");
+            for (String key : saved.getAllKeys())
+                if (saved.contains(key, Tag.TAG_LONG)) h.seats.put(key, BlockPos.of(saved.getLong(key)));
             List<Room> rooms = new ArrayList<>();
             ListTag r = t.getList("rooms", Tag.TAG_COMPOUND);
             for (int i = 0; i < r.size(); i++) rooms.add(Room.load(r.getCompound(i)));
@@ -241,6 +258,10 @@ public final class HouseData extends SavedData {
     }
 
     Collection<House> all() { return houses.values(); }
+
+    public List<UUID> ownersInRooms(String dim, BlockPos at) {
+        return candidates(dim, at).stream().filter(h -> h.contains(dim, at)).map(h -> h.owner).distinct().toList();
+    }
 
     /** The owner of the found home whose bounds hold {@code p} in dimension {@code dim}, if any (niche skills, #999). */
     public java.util.Optional<UUID> ownerAt(String dim, BlockPos p) {

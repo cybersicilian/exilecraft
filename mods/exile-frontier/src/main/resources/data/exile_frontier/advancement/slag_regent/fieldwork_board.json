@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "alexsmobs:straddlite"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "alexsmobs:straddleboard"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/fieldwork_straddler",
+  "display": {
+    "icon": {
+      "id": "alexsmobs:straddleboard"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.fieldwork_board"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.fieldwork_board.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "alexsmobs:straddleboard",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/fieldwork_straddler"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "minecraft:rabbit_foot"
+    },
+    {
+      "item": "botania:mana_pearl"
     }
   ],
   "output": {

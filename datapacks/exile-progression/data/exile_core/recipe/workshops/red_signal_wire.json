@@ -1,0 +1,40 @@
+{
+  "type": "create:mixing",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexalia"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:wires/copper"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "item": "botania:red_mystical_petal"
+    },
+    {
+      "item": "hexalia:tree_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:red_signal_wire",
+      "count": 8
+    }
+  ]
+}

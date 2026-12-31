@@ -197,7 +197,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:copper_ingot"
+          "name": "exile_core:brass_wire"
         },
         {
           "type": "minecraft:item",
@@ -366,7 +366,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:brown_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -566,7 +566,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -794,12 +794,12 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:copper_ingot"
+          "name": "ae2:cable_anchor"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:red_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",

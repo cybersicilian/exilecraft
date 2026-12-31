@@ -127,7 +127,12 @@ public final class BuildCrafts {
 
     /** One trip's work: what to take from the stores, and what the bench turns it into. */
     public record Batch(Item item, Map<Item, Integer> took, int gave, int batches, boolean fitting,
-                        ItemStack product, boolean whittle, int duration) {
+                        ItemStack product, boolean whittle, int duration, ItemStack remainder) {
+        public Batch(Item item, Map<Item, Integer> took, int gave, int batches, boolean fitting,
+                     ItemStack product, boolean whittle, int duration) {
+            this(item, took, gave, batches, fitting, product, whittle, duration, ItemStack.EMPTY);
+        }
+
         public Batch(Item item, Map<Item, Integer> took, int gave, int batches, boolean fitting) {
             this(item, took, gave, batches, fitting, ItemStack.EMPTY, false, 0);
         }

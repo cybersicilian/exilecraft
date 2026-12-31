@@ -18,14 +18,19 @@ public record Subject(Optional<Creature> creature, Set<Ground> ground) {
 
     /** A living thing: whom it sides with, what kind it is, how hurt it is (0 to 1) and what stains it carries. */
     public record Creature(boolean foe, boolean ally, boolean player, boolean undead, boolean arthropod,
-                           float health, Set<Stain> stains) {
+                           float health, Set<Stain> stains, boolean animal) {
+        public Creature(boolean foe, boolean ally, boolean player, boolean undead, boolean arthropod,
+                        float health, Set<Stain> stains) {
+            this(foe, ally, player, undead, arthropod, health, stains, false);
+        }
+
         public Creature {
             stains = stains.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(stains));
         }
     }
 
-    /** The block tags a check can ask about. */
-    public enum Ground { ORE, LOG, RIPE_CROP, LIQUID }
+    /** Facts about a block. An inactive switch is different from a block with no signal state. */
+    public enum Ground { ORE, LOG, RIPE_CROP, LIQUID, GROWING_CROP, WATER, LAVA, POWERED, UNPOWERED }
 
     public static Subject of(Creature c) { return new Subject(Optional.of(c), Set.of()); }
 

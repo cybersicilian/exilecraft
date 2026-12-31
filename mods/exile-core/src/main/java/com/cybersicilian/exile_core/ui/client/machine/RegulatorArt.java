@@ -21,11 +21,15 @@ final class RegulatorArt {
                 double x=50,y=37.2;
                 if (n<=6) for(int j=0;j<=n;j++) {
                     double a=toRadians(-150+120*b.position(0,j));
-                    ink.die(CROWN,x+27*cos(a)-3.36,y+26*sin(a)-3.36,6.72,6.72);
+                    ink.mounted(CROWN,x+28*cos(a)-3,y+24*sin(a)-3,6,6,4.1);
                     String label=switch(j) { case 0 -> "I"; case 1 -> "II"; case 2 -> "III"; default -> Integer.toString(j+1); };
-                    ink.text(label,x+37*cos(a),y+32.3*sin(a),11,6.85,CREAM);
+                    // The legend stays beyond the knob's projected sweep at either detent.
+                    ink.elevation(3.1);
+                    ink.text(label,x+43.5*cos(a),19+13.4*sin(a),15.2,8.2,CREAM);
                 } else ticks(ink,x,y,27,-150,120,min(n,28),4,CREAM);
-                rotate(ink,KNOB,x,y+.47*push,43,43,-60+120*position+push*2.5);
+                ink.pivot(x,y,-60+120*position+push*2.5);
+                ink.mounted(KNOB,x-20.2,y-20.2,40.4,40.4,11.8-.8*push);
+                ink.pop();
             }
             case FINE_TUNE -> {
                 ticks(ink,50,30,29,135,270,40,4,CREAM);
@@ -37,7 +41,9 @@ final class RegulatorArt {
             case VALVE -> {
                 ink.die(HOSE,0,19);
                 arc(ink,49,38,38,208,27,CREAM); arc(ink,51,38,38,-28,-27,CREAM);
-                rotate(ink,WHEEL,50,30+push*.8,58,58,position*660+2*push);
+                ink.pivot(50,28.7,position*660+2*push);
+                ink.mounted(WHEEL,24,2.7,52,52,11.6-push*.8);
+                ink.pop();
                 if (pending>=0) mark(ink,50,30,660*pending,27);
             }
             case THUMBWHEELS -> {
@@ -55,11 +61,9 @@ final class RegulatorArt {
                     String before=drum(h.previous(),divisor,b.main().max());
                     String after=drum(b.main().value(),divisor,b.main().max());
                     if (roll<1 && !before.equals(after)) {
-                        ink.clip(new InstrumentBook.Area((int)floor(x-w*.4),22,(int)ceil(w*.8),16));
-                        double dy=16*signum(b.main().value()-h.previous());
-                        ink.text(before,x,29.95-dy*roll,w*.61,10.4,CREAM);
-                        ink.text(after,x,29.95+dy*(1-roll),w*.61,10.4,CREAM);
-                        ink.unclip();
+                        double step=signum(b.main().value()-h.previous());
+                        CabinetType.reel(ink,before,x,29.95,w*.61,10.4,-step*roll,CREAM);
+                        CabinetType.reel(ink,after,x,29.95,w*.61,10.4,step*(1-roll),CREAM);
                     } else ink.text(after,x,29.95+offset,w*.61,10.4,CREAM);
                     divisor*=10;
                 }

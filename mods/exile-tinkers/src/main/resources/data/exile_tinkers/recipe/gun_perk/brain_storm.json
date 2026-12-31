@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "exile_frontier:storm_lens"
+    },
+    "W": {
+      "tag": "c:wires/electrum"
+    },
     "S": {
-      "item": "minecraft:amethyst_shard"
+      "tag": "c:springs/steel"
     },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:dusts/resonium"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

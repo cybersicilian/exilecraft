@@ -109,13 +109,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rabbit_hide",
+          "name": "exile_core:barked_hide",
           "weight": 1
         },
         {
@@ -124,13 +124,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "exile_wilderness:chalk",
           "weight": 3
         },
         {
@@ -161,13 +161,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -175,13 +175,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "exile_core:bandage",
           "weight": 3
         }
       ],
@@ -368,7 +368,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "create:shaft",
           "weight": 3
         },
         {
@@ -382,13 +382,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "meadow:climbing_rope"
         },
         {
           "type": "minecraft:item",
@@ -396,13 +396,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "exile_core:hide_glue",
           "weight": 3
         }
       ],
@@ -603,13 +603,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -696,7 +696,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 1,
           "functions": [
             {
@@ -800,13 +800,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 1
         },
         {
@@ -836,7 +836,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "exile_core:steel_foil",
           "weight": 3
         },
         {
@@ -850,13 +850,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -864,13 +864,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 3
         }
       ],
@@ -1086,13 +1086,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "ae2:quartz_fiber",
           "weight": 3
         },
         {
@@ -1107,7 +1107,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "ae2:cable_anchor",
           "weight": 3
         },
         {

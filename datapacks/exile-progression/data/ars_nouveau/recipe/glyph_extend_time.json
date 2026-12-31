@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:clock"
+      "item": "exile_core:timer_5s"
     },
     {
-      "tag": "c:storage_blocks/redstone"
+      "item": "botania:hovering_hourglass"
     }
   ],
   "output": {

@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "exile_core:congealed_blood"
+    },
+    "W": {
+      "tag": "c:wires/brass"
+    },
     "S": {
+      "tag": "c:springs/steel"
+    },
+    "P": {
       "item": "minecraft:blaze_powder"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

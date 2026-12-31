@@ -56,42 +56,42 @@
         {
           "id": "climb_for_a_look",
           "name": "Climb for a Look",
-          "text": "from a treetop, the nearest smoke or light shows",
+          "text": "spot the nearest local light or smoke signal from a treetop",
           "level": 10,
           "needs": "a treetop",
-          "how": "Alt + Use · Find the nearest light or smoke."
+          "how": "Alt + Use · Follow the nearest light or smoke pot on your compass for thirty seconds."
         },
         {
           "id": "bushwhack",
           "name": "Bushwhack",
-          "text": "while lost, brush, shallow water and snow don't slow you",
+          "text": "cross berry bushes and powder snow freely and wade faster off your maps",
           "level": 15,
-          "needs": "",
-          "how": "Works by itself: while lost, brush, shallow water and snow don't slow you."
+          "needs": "a map that leaves this ground blank",
+          "how": "Carry a map and walk beyond its drawn area. Shallow water slows you less. Thorns and freezing can still hurt."
         },
         {
           "id": "asking_for_directions",
           "name": "Asking for Directions",
-          "text": "any townsfolk points you to your nearest town",
+          "text": "ask a local to mark the nearest town on your compass",
           "level": 25,
-          "needs": "",
-          "how": "Talk to any townsperson to learn the way to your nearest town."
+          "needs": "a villager or townsperson",
+          "how": "Alt + Use · Ask for a compass bearing to the nearest town in this world for one day."
         },
         {
           "id": "lucky_find",
           "name": "Lucky Find",
-          "text": "a chest you find while lost is never empty",
+          "text": "find two extra loaves in newly opened treasure chests off your maps",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: a chest you find while lost is never empty."
+          "needs": "a map and an unopened treasure chest",
+          "how": "Open an untouched loot chest while off your maps. The bread fills one spare slot when the chest first rolls its loot."
         },
         {
           "id": "feral",
           "name": "Feral",
-          "text": "after a day lost, wild animals treat you as one of their own",
+          "text": "after a day off your maps you can calm and draw wild animals",
           "level": 65,
-          "needs": "",
-          "how": "Works by itself: after a day lost, wild animals treat you as one of their own."
+          "needs": "a map that leaves this ground blank",
+          "how": "Crouch with empty hands to draw a nearby wild animal. Provoked animals fight back. Returning to mapped ground resets the day."
         },
         {
           "id": "trail_gone_cold",

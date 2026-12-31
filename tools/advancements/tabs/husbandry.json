@@ -58,12 +58,12 @@
       "parent": "pen",
       "icon": "minecraft:egg",
       "title": "Eggs",
-      "description": "Hens lay an egg every few minutes wherever they stand. Pen them and the eggs pile up in one place.",
+      "description": "Collect four eggs. Pen hens together so the eggs stay in one place. Duck, goose and emu eggs also count.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:egg",
-          "say": "Gather 4 eggs",
+          "match": "minecraft:egg|#exile_core:ledger/farm_eggs",
+          "say": "Collect 4 poultry eggs",
           "count": 4
         }
       ]
@@ -89,12 +89,12 @@
       ],
       "icon": "minecraft:milk_bucket",
       "title": "Milk",
-      "description": "Use an empty bucket on a cow, a goat or a water buffalo.",
+      "description": "Fill a bucket with milk from a cow, a goat or a water buffalo. A wooden milk bucket works too.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:milk_bucket",
-          "say": "A bucket of milk"
+          "match": "minecraft:milk_bucket|#c:buckets/milk|#meadow:wooden_milk_bucket",
+          "say": "Carry a bucket of milk"
         }
       ]
     },
@@ -292,12 +292,12 @@
     "lead": {
       "icon": "exile_core:rope_hinge",
       "title": "Knot a Lead",
-      "description": "Tie four strings to a slimeball with a rope hinge to make two leads. Bring animals back to the pen and secure them to a fence.",
+      "description": "Tie four lengths of cordage to a slimeball with a rope hinge for two leads, or use four silk and a binder for a Silk Lead. Set a fence to tether the animals.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:lead",
-          "say": "Hold a lead"
+          "match": "minecraft:lead|#exile_core:ledger/leads",
+          "say": "Carry a lead or a Silk Lead"
         },
         {
           "kind": "hint",
@@ -308,6 +308,7 @@
       ],
       "recipe_items": [
         "minecraft:lead",
+        "crittersandcompanions:silk_lead",
         "exile_core:rope_hinge"
       ]
     },

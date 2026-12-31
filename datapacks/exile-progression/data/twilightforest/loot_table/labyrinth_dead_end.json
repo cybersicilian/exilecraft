@@ -18,18 +18,18 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "twilightforest:root",
           "weight": 75
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "twilightforest:red_thread",
           "weight": 75,
           "functions": [
             {
@@ -70,13 +70,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 75
         },
         {
@@ -112,13 +112,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -201,7 +201,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "twilightforest:liveroot"
         },
         {
           "type": "minecraft:item",

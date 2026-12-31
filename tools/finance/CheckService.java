@@ -31,7 +31,7 @@ public final class CheckService {
         String cmd="manage 5 "+form.instruction(new int[]{4});
         var draft=b.draft();
         draft.act(owner,0,b.revision,cmd);
-        assert TradingDesk.review(b,draft,owner,cmd,0,0).contains("Still due 8");
+        assert TradingDesk.review(b,draft,owner,cmd,0,0).contains("Still due "+DeskMoney.amount(8));
         try { draft.act(owner,0,b.revision,cmd); throw new AssertionError(); }
         catch(IllegalArgumentException expected) { assert due(draft,"f5")==8; }
         b=draft.draft();
@@ -79,7 +79,7 @@ public final class CheckService {
         var after=b.draft();
         id=b.next;
         after.act(owner,0,b.revision,command);
-        assert TradingDesk.review(b,after,owner,command,0,0).contains("next 1 on day 3");
+        assert TradingDesk.review(b,after,owner,command,0,0).contains("next "+DeskMoney.amount(1)+" on day 3");
         b=after.draft();
         take(b,HOARD,b.deals.get(id));
         long bank=b.cash(HOARD);

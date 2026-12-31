@@ -1,0 +1,32 @@
+{
+  "role": "#c:glass_blocks/colorless",
+  "stands_for": [
+    "minecraft:glass"
+  ],
+  "recipes": [
+    "*glass_table",
+    "*attic_roof",
+    "*garage_white_door",
+    "*alchemy_bench",
+    "mcwdoors:oak_bark_glass_door",
+    "furniture:*fish_tank",
+    "furniture:display",
+    "betterfishtanks:glass_container",
+    "fossilslegacy:*cultivator",
+    "*create_submarine*",
+    "*cyberspace*terminal_recipe",
+    "*window_base",
+    "mcwbridges:glass_bridge*",
+    "creategbd:*laser_turret",
+    "mcwholidays:*_ornament",
+    "alpinewhispers:*_window",
+    "alpinewhispers:snow_globe",
+    "hexalia:herb_jar",
+    "expandeddelight:glass_jar",
+    "spawn:ant_farm",
+    "meadow:pine_window",
+    "vinery:window",
+    "exile_core:working_part/*",
+    "create_things_and_misc:neon_tube_craft"
+  ]
+}

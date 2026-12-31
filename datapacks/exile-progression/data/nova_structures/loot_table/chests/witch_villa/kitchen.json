@@ -19,13 +19,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -77,15 +77,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_wilderness:chanterelle"
         },
         {
           "type": "minecraft:item",
@@ -228,13 +224,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -249,7 +245,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "vinery:red_grapejuice"
         },
         {
           "type": "minecraft:item",
@@ -286,30 +282,22 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom"
+          "name": "hexalia:witchweed"
         },
         {
           "type": "minecraft:item",
@@ -436,13 +424,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -494,15 +482,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "botania:mana_powder"
         },
         {
           "type": "minecraft:item",
@@ -671,13 +655,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -692,7 +676,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "brewery:dried_oat"
         },
         {
           "type": "minecraft:item",
@@ -722,22 +706,18 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -928,13 +908,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:lettuce"
         },
         {
           "type": "minecraft:item",
@@ -949,7 +929,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "vinery:red_grapejuice"
         },
         {
           "type": "minecraft:item",

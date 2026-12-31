@@ -44,6 +44,7 @@ public final class SettlementData extends SavedData {
         final StoreCount shelves = new StoreCount();
         final FinanceNotices notices = new FinanceNotices();
         final CounterEscrow counterEscrow = new CounterEscrow();
+        final TownAnthem anthem = new TownAnthem();
         com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
@@ -666,6 +667,7 @@ public final class SettlementData extends SavedData {
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
         t.counterEscrow.write(tag);
+        t.anthem.write(tag);
         if (t.notices.pending()) tag.putByteArray("financeNotices", t.notices.save());
         tag.putByteArray("finance", t.finance.save().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag returns = new CompoundTag();
@@ -782,6 +784,7 @@ public final class SettlementData extends SavedData {
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         t.counterEscrow.read(tag);
+        t.anthem.read(tag);
         if (tag.contains("financeNotices")) t.notices.restore(tag.getByteArray("financeNotices"));
         if (tag.contains("finance")) t.finance = com.cybersicilian.exile_commons.finance.Exchange.load(
                 new String(tag.getByteArray("finance"), java.nio.charset.StandardCharsets.UTF_8));
@@ -862,6 +865,7 @@ public final class SettlementData extends SavedData {
             pt.putBoolean("rested", routine.rested());
             pt.putBoolean("visited", routine.visited());
             if (routine.friend() != null) pt.putUUID("friend", routine.friend());
+            if (!routine.lesson().isEmpty()) pt.putString("lesson", routine.lesson());
         }
         if (p.workPlan.bits() != 0) pt.putInt("workPlan", p.workPlan.bits());
         p.skillXp.forEach(xp::putLong);
@@ -922,7 +926,7 @@ public final class SettlementData extends SavedData {
         CompoundTag xp = pt.getCompound("xp");
         if (pt.contains("routineDay")) p.routine.load(new com.cybersicilian.exile_commons.town.WorkerDay.State(
                 pt.getLong("routineDay"), pt.getInt("effort"), pt.getBoolean("rested"), pt.getBoolean("visited"),
-                pt.hasUUID("friend") ? pt.getUUID("friend") : null));
+                pt.hasUUID("friend") ? pt.getUUID("friend") : null, pt.getString("lesson")));
         p.workPlan = new com.cybersicilian.exile.rules.work.job.WorkPlan(pt.getInt("workPlan"));
         for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
         CompoundTag rel = pt.getCompound("rel");

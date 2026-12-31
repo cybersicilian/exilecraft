@@ -93,7 +93,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         }
       ],
       "conditions": [
@@ -262,7 +262,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         }
       ],
       "conditions": [
@@ -431,7 +431,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         }
       ],
       "conditions": [
@@ -627,7 +627,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         }
       ],
       "conditions": [

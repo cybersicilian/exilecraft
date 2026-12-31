@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
 import static com.cybersicilian.exile_core.defense.FortPlan.Effect.*;
 import static com.cybersicilian.exile_core.defense.FortPlan.Job.*;
+import com.cybersicilian.exile_core.multiblock.service.BatchFuel;
 import com.cybersicilian.exile_core.progress.Acts;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -37,6 +38,7 @@ public final class Fortification {
     private final List<GraveWarden> defenders=new ArrayList<>();
     void summon(Vec3 at, Mob target) { if (defenders.size()<8) defenders.add(new GraveWarden(at,target)); }
     final FortPanel.Readings readings=new FortPanel.Readings();
+    final BatchFuel.Reserve reserve = new BatchFuel.Reserve();
     private boolean needsFuel;
     private boolean active;
 
@@ -83,6 +85,7 @@ public final class Fortification {
         var site = new CompoundTag();
         site.putString("id",id.toString());
         site.putInt("turn",turn);
+        reserve.save(site);
         repairs.save(site);
         tag.put("fortification",site);
     }
@@ -102,6 +105,7 @@ public final class Fortification {
         var site=tag.getCompound("fortification");
         id=site.contains("id")?ResourceLocation.tryParse(site.getString("id")):null;
         turn=site.getInt("turn") & 3;
+        reserve.load(site);
         repairs.load(site);
         plan=null;
         survey=null;
@@ -154,10 +158,14 @@ public final class Fortification {
             var fault=pos.offset(survey.firstFault());
             info=survey.missing()+" missing · repair at "+fault.toShortString();
         } else {
-            String mode=be.settings().stoodDown()?"Stand down":needsFuel && plan.fuel()!=null
-                    ?"Needs "+plan.fuel().getPath().replace('_',' '):"Ready";
+            var mode=be.settings().stoodDown()?Component.translatable("exile_core.machine.post.hold")
+                    :needsFuel && plan.fuel()!=null?Component.translatable("exile_core.machine.post.supply",plan.fuel().label())
+                    :Component.translatable("exile_core.machine.post.ready");
+            if (reserve.left()>0) mode.append(" · ").append(Component.translatable("exile_core.machine.post.reserve"))
+                    .append(" ×"+reserve.left());
             var upgrades=survey.effects().stream().map(e -> e.name().toLowerCase(Locale.ROOT)).sorted().toList();
-            info=mode+" · "+radius()+" blocks"+(upgrades.isEmpty()?"":" · "+String.join(", ",upgrades));
+            label.append(" · ").append(mode);
+            info=radius()+" blocks"+(upgrades.isEmpty()?"":" · "+String.join(", ",upgrades));
         }
         player.displayClientMessage(label.append(" · "+info),true);
         return true;
@@ -201,7 +209,11 @@ public final class Fortification {
 
     private void survey(TurretBlockEntity be, ServerLevel level) {
         var current=FortPlan.get(id);
-        if (plan!=current) { readings.clear();needsFuel=false; }
+        if (plan!=current) {
+            readings.clear();
+            needsFuel=false;
+            if (current!=null && reserve.reconcile(current.fuel())) be.setChanged();
+        }
         plan=current;
         if(repairs.braced()){
             var raid=level.getRaidAt(be.getBlockPos());

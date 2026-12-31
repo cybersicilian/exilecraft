@@ -12,13 +12,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 20
         },
         {
@@ -100,13 +100,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 20
         },
         {
@@ -114,15 +114,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "exile_core:parchment",
           "weight": 20
         },
         {
@@ -187,13 +183,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 20
         },
         {
@@ -301,13 +297,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 20
         },
         {
@@ -336,7 +332,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 10
         }
       ],
@@ -438,13 +434,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 20
         },
         {
@@ -473,7 +469,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 10
         }
       ],

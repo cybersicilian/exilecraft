@@ -199,14 +199,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 2,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod",
+          "name": "brewery:sausage",
           "quality": 4,
           "type": "minecraft:item"
         },
@@ -287,14 +287,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 1,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:brass_wire",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -602,14 +602,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 1,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:bronze_foil",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -799,14 +799,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 2,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod",
+          "name": "exile_wilderness:dried_sunmelon",
           "quality": 4,
           "type": "minecraft:item"
         },
@@ -1126,14 +1126,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 2,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod",
+          "name": "farmersdelight:cooked_rice",
           "quality": 4,
           "type": "minecraft:item"
         },
@@ -1142,14 +1142,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 2,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_salmon",
+          "name": "farm_and_charm:farmers_bread",
           "type": "minecraft:item"
         }
       ],
@@ -1280,14 +1280,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 1,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "create_submarine:steel_cable",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1347,7 +1347,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "create_submarine:steel_cable",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -1447,14 +1447,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 2,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod",
+          "name": "farm_and_charm:farmers_bread",
           "quality": 4,
           "type": "minecraft:item"
         },
@@ -1463,14 +1463,14 @@
             {
               "add": false,
               "count": {
-                "max": 4,
+                "max": 3,
                 "min": 2,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_salmon",
+          "name": "farmersdelight:cooked_rice",
           "type": "minecraft:item"
         }
       ],

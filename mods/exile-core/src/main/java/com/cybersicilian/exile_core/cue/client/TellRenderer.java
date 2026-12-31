@@ -32,7 +32,7 @@ public final class TellRenderer {
     static final float MARK_SCALE = 0.72f;
 
     /** The tell on screen: the reading, when it popped in, when it was last sent, the needle it settled from. */
-    private record Live(Tells.Show show, long born, long seen, float from, boolean folding) {
+    private record Live(Tells.Show show, long born, long seen, float from, boolean folding, boolean dial) {
         float needle(long now) {
             return Mth.lerp(Mth.clamp((now - seen) / (float) CueRenderer.SETTLE_MS, 0f, 1f), from, show.share());
         }
@@ -73,11 +73,12 @@ public final class TellRenderer {
         boolean same = was != null && was.show.pos().equals(s.pos()) && !was.folding;
         if (!s.on()) {
             if (last != null && last.pos().equals(s.pos())) last = null;
-            if (same) live = new Live(was.show, was.born, now, was.needle(now), true);
+            if (same) live = new Live(was.show, was.born, now, was.needle(now), true, was.dial);
             return;
         }
         last = s;
-        live = same ? new Live(s, was.born, now, was.needle(now), false) : new Live(s, now, now, 0f, false);
+        boolean dial = s.dialed() && !CueRenderer.hasCabinet(Minecraft.getInstance(), s.pos());
+        live = new Live(s, same ? was.born : now, now, same ? was.needle(now) : 0f, false, dial);
     }
 
     static void render(RenderLevelStageEvent e) {
@@ -92,6 +93,7 @@ public final class TellRenderer {
             return;
         }
         Vec3 at = Vec3.atCenterOf(l.show.pos());
+        if (!l.dial && l.show.slip().isEmpty() && l.show.reason() == null && l.show.mark() == null) return;
         if (clicked(at)) return;
         float scale = age < CueRenderer.POP_MS ? age / (float) CueRenderer.POP_MS
                 : since > life - CueRenderer.POP_MS * 2 ? (life - since) / (CueRenderer.POP_MS * 2f) : 1f;
@@ -115,8 +117,8 @@ public final class TellRenderer {
         Why why = s.reason();
         Verb verb = s.mark();
         ResourceLocation mark = why != null ? why.sprite() : verb != null ? verb.sprite() : null;
-        boolean both = s.dialed() && mark != null;
-        if (s.dialed()) {
+        boolean both = l.dial && mark != null;
+        if (l.dial) {
             pose.pushPose();
             pose.translate(both ? -SPREAD : 0, 0, 0);
             CueRenderer.dial(pose, buffers, mc, s.tint(), s.holds(), age, l.needle(now));

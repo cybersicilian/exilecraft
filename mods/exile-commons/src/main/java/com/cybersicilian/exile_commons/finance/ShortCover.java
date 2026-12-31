@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static java.lang.Math.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
@@ -40,9 +42,9 @@ final class ShortCover {
     record Fill(long size,long price) {}
     record Quote(List<Fill> fills,long units,long cost,long posted) {
         String terms(Deal d) {
-            return "Buy "+units+" "+d.asset()+" across "+fills.size()+" asks for "+cost+" beads, up to "+
-                fills.getLast().price()+" each. Use "+min(cost,posted)+" margin"+
-                (cost>posted?" and "+(cost-posted)+" free cash.":". Release "+(posted-cost)+" excess.")+
+            return "Buy "+units+" "+d.asset()+" across "+fills.size()+" asks for "+amount(cost)+", up to "+
+                amount(fills.getLast().price())+" each. Use "+amount(min(cost,posted))+" margin"+
+                (cost>posted?" and "+amount((cost-posted))+" free cash.":". Release "+amount((posted-cost))+" excess.")+
                 " Return "+d.units()+" shares now and close the loan. The fee is spent.";
         }
     }

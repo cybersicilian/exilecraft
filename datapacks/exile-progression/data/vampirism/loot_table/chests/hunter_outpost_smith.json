@@ -25,12 +25,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
+          "name": "create:cogwheel",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_copper",
+          "name": "exile_wilderness:flinty_chalk",
           "weight": 5
         },
         {
@@ -106,7 +106,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "exile_core:wooden_peg",
           "weight": 20
         }
       ],
@@ -158,12 +158,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_iron",
+          "name": "create:shaft",
           "weight": 30
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "create:zinc_nugget",
           "weight": 10
         },
         {
@@ -301,37 +301,37 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_iron",
+          "name": "create:brass_nugget",
           "weight": 30
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "exile_core:lead_foil",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
+          "name": "exile_core:brass_wire",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_copper",
+          "name": "exile_core:bronze_dust",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_gold",
+          "name": "tconstruct:amethyst_bronze_nugget",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:bronze_foil",
           "weight": 5
         }
       ],
@@ -389,7 +389,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 20
         }
       ],
@@ -473,12 +473,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:cobalt_nugget",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
+          "name": "tconstruct:steel_shard",
           "weight": 5
         },
         {
@@ -493,12 +493,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_gold",
+          "name": "tconstruct:cobalt_shard",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:steel_foil",
           "weight": 5
         }
       ],
@@ -555,7 +555,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 20
         }
       ],
@@ -657,7 +657,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_iron",
+          "name": "exile_core:nickel_wire",
           "weight": 30
         },
         {
@@ -667,17 +667,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
+          "name": "ae2:cable_anchor",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_copper",
+          "name": "oritech:small_nickel_dust",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:steel_foil",
           "weight": 10
         },
         {
@@ -744,7 +744,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "ae2:cable_anchor",
           "weight": 20
         }
       ],

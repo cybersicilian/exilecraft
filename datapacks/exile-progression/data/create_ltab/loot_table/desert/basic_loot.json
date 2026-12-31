@@ -811,7 +811,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 2,
           "functions": [
             {

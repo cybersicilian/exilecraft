@@ -134,7 +134,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "twilightforest:liveroot"
         },
         {
           "type": "minecraft:tag",

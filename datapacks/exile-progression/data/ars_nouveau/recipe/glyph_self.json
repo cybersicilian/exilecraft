@@ -2,10 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "minecraft:wooden_pressure_plates"
+      "item": "minecraft:armor_stand"
     },
     {
-      "item": "minecraft:armor_stand"
+      "item": "ars_nouveau:magebloom_fiber"
     }
   ],
   "output": {

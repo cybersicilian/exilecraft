@@ -356,7 +356,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -994,7 +994,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 1
         },
         {
@@ -1662,7 +1662,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 1
         },
         {
@@ -1981,7 +1981,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 1,
           "functions": [
             {
@@ -2049,7 +2049,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 1,
           "functions": [
             {
@@ -2264,7 +2264,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 1,
           "functions": [
             {
@@ -2463,7 +2463,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 1,
           "functions": [
             {

@@ -90,7 +90,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:copper_nugget",
           "weight": 20
         },
         {
@@ -115,7 +115,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 20
         },
         {
@@ -160,13 +160,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "supplementaries:flint_shard",
           "weight": 10
         },
         {
@@ -176,13 +176,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "supplementaries:rope",
           "weight": 10
         }
       ],
@@ -285,15 +285,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_core:rock_salt",
           "weight": 25
         },
         {
@@ -309,7 +305,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:crushed_raw_copper",
           "weight": 20
         },
         {
@@ -505,15 +501,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:amber",
           "weight": 25
         },
         {
@@ -529,7 +521,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:amethyst_bronze_nugget",
           "weight": 20
         },
         {
@@ -555,7 +547,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 20
         },
         {
@@ -599,13 +591,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "botania:livingwood_twig",
           "weight": 10
         },
         {
@@ -615,13 +607,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "botania:manaweave_cloth",
           "weight": 10
         }
       ],
@@ -691,7 +683,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "weight": 5,
           "functions": [
             {
@@ -699,7 +691,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               }
             }
           ]
@@ -711,13 +703,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:amethyst_bronze_nugget",
           "weight": 15
         },
         {
@@ -750,15 +742,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "goety:detritus_dust",
           "weight": 25
         },
         {
@@ -774,7 +762,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:steel_shard",
           "weight": 20
         },
         {
@@ -859,13 +847,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "weight": 10
         }
       ],
@@ -1018,15 +1006,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "oritech:quartz_dust",
           "weight": 25
         },
         {
@@ -1042,7 +1026,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "oritech:small_copper_dust",
           "weight": 20
         },
         {
@@ -1068,7 +1052,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 20
         },
         {
@@ -1127,13 +1111,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:chill_fabric",
           "weight": 10
         }
       ],

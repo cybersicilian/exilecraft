@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "amount": 0,
+  "operation": "set",
+  "validators": ["accessories:tag", "accessories:component"]
+}

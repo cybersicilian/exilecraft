@@ -19,6 +19,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class RoadsData extends SavedData {
     private static final String NAME = "exile_legends_roads";
 
+    final RoadMemory memory = new RoadMemory();
     public final List<Traveler> travelers = new ArrayList<>();
     /** The travelling merchants who work the roads, on a leg or at a stay. */
     public final List<Merchant> merchants = new ArrayList<>();
@@ -75,6 +76,7 @@ public final class RoadsData extends SavedData {
             c.put("folk", folk);
             list.add(c);
         }
+        memory.save(tag);
         tag.put("travelers", list);
         ListTag merchants = new ListTag();
         for (Merchant m : this.merchants) merchants.add(saveMerchant(m));
@@ -88,6 +90,7 @@ public final class RoadsData extends SavedData {
 
     private static RoadsData load(CompoundTag tag, HolderLookup.Provider registries) {
         RoadsData d = new RoadsData();
+        d.memory.load(tag);
         for (Tag raw : tag.getList("travelers", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) raw;
             Traveler.Role role;

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import net.minecraft.network.chat.HoverEvent;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
@@ -141,11 +142,15 @@ public final class MachinePanels {
         void send(ServerPlayer viewer, Common common, boolean opens, int sight) {
             skills.send(viewer);
             var frame = trace.observe(common.sample());
+            boolean detailed = ToClient.canReceive(viewer, ResourceFrame.TYPE);
+            if (!detailed) frame = frame.withoutContents();
             PanelBands current = common.forViewer(viewer).withSignals(MachinePanelCodec.signals(viewer.registryAccess(),frame));
             PanelBands changes = current.since(sent);
             if (changes.mask() == 0) return;
             var message = new Show(changes, opens);
-            if (ToClient.send(viewer, sight == 0 ? message : new PlateSight.Frame(sight, message))) sent = current;
+            CustomPacketPayload packet = detailed ? new ResourceFrame(sight, message)
+                    : sight == 0 ? message : new PlateSight.Frame(sight, message);
+            if (ToClient.send(viewer, packet)) sent = current;
         }
     }
 
@@ -163,16 +168,9 @@ public final class MachinePanels {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             PanelKnowledge.register(r);
-            e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
-                if (msg.bands.mask() == 0) {
-                    received = null;
-                    onRemoved.run();
-                    return;
-                }
-                received = msg.bands.applyTo(received);
-                onShow.accept(MachinePanelCodec.decode(ctx.player().registryAccess(), received, msg.opens));
-            }));
+            ResourceFrame.register(e.registrar("1"));
+            e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() ->
+                    accept(msg,ctx.player().registryAccess())));
             r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) act(player, msg);
             }));
@@ -221,6 +219,8 @@ public final class MachinePanels {
     public static boolean usePlate(FormedMasterBlockEntity master, BlockPos pos, Player player, InteractionHand hand,
                                    ItemStack stack, @javax.annotation.Nullable BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty() || player.isShiftKeyDown()) return false;
+        // Modular builds expose their paid cabinets only through PanelWall.
+        if (!master.frameOffsets().isEmpty()) return false;
         var plate = MachinePlates.of(master.data());
         if (plate.isEmpty() || !pos.subtract(master.controllerPos()).equals(plate.get().control())) return false;
         if (player instanceof ServerPlayer sp) {
@@ -236,7 +236,15 @@ public final class MachinePanels {
                 && plate.hitsLever(hit.getDirection(), hit.getLocation().subtract(Vec3.atCenterOf(cell)))
                 && host.settings().contains(MachineSettings.RUN)) {
             if (player.isSpectator() || !player.isAlive() || !player.getMainHandItem().isEmpty()
-                    || !player.canInteractWithBlock(cell, 1.0) || !player.level().mayInteract(player, cell)) return;
+                    || host instanceof MachineHost.Monitor || !player.canInteractWithBlock(cell, 1.0)
+                    || !player.level().mayInteract(player, cell)
+                    || !player.serverLevel().mayInteract(player, host.controllerPos())) return;
+            // Desk gestures use the validated sight channel. A native use over the old lever
+            // region belongs to the visible drawer, reading or bezel.
+            if (PlateSight.covers(player, host.controllerPos(), plate)) {
+                open(player, host);
+                return;
+            }
             int next = 1 - MachineSettings.get(host, MachineSettings.RUN);
             MachineSettings.set(host, MachineSettings.RUN, next);
             host.refreshPlate();
@@ -294,8 +302,14 @@ public final class MachinePanels {
         if (player.distanceToSqr(Vec3.atCenterOf(pos)) <= REACH * REACH) return true;
         var level = player.level();
         if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof FormedMasterBlockEntity master)) return false;
-        return MachinePlates.of(master.data()).map(plate ->
-                player.distanceToSqr(Vec3.atCenterOf(pos.offset(plate.control()))) <= REACH * REACH).orElse(false);
+        var base = MachinePlates.of(master.data());
+        if (base.isEmpty()) return false;
+        if (player.distanceToSqr(Vec3.atCenterOf(pos.offset(base.get().control()))) <= REACH * REACH) return true;
+        for (var tile : PanelWall.tiles(master)) {
+            BlockPos cell = pos.offset(tile.offset());
+            if (player.distanceToSqr(Vec3.atCenterOf(cell)) <= REACH * REACH && level.mayInteract(player, cell)) return true;
+        }
+        return false;
     }
 
     private static void act(ServerPlayer player, Act msg) {
@@ -541,5 +555,16 @@ public final class MachinePanels {
             case CRANK -> IN.equals(msg.arg()) && msg.value() == 0 && buffer.allows(MachinePanel.Buffer.STROKE);
             default -> false;
         };
+    }
+
+    static void accept(Show msg, RegistryAccess access) {
+        // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
+        if (msg.bands.mask() == 0) {
+            received = null;
+            onRemoved.run();
+            return;
+        }
+        received = msg.bands.applyTo(received);
+        onShow.accept(MachinePanelCodec.decode(access, received, msg.opens));
     }
 }

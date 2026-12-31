@@ -171,7 +171,7 @@
     {"id": "stranger_s_welcome", "name": "Stranger's Welcome", "text": "The first house you knock at in a new town gives you a bed for the night. Alt + Use · Knock at your first door in town."},
     {"id": "guest_right", "name": "Guest Right", "text": "Under a roof where you have eaten, no one may lay a hand on you."},
     {"id": "hearth_friend", "name": "Hearth Friend", "text": "Any lit hearth counts as your own for warming, drying and resting. Alt + Use · Rest at a lit hearth."},
-    {"id": "borrower", "name": "Borrower", "text": "Tools lent to you by a townsperson are never asked back while you use them."},
+    {"id": "borrower", "name": "Borrower", "text": "Take one tool on credit. Keep it in hand at the lender’s counter to delay payment. Alt + Use · Ask a merchant empty-handed and choose the quoted tool."},
     {"id": "free_sample", "name": "Free Sample", "text": "Try one eligible food, drink or piece of gear per merchant each day. Alt + Use · Sample one merchant’s wares before buying."},
     {"id": "good_tipper", "name": "Good Tipper", "text": "Reserve the keeper’s most expensive offer and earn favour. Alt + Use · Tip a keeper one garnet bead to reserve the best."},
     {"id": "regular", "name": "Regular", "text": "At your usual tavern seat, dry off and refill stamina by day or sleep there at night. Alt + Use · Find your seat after three visits. Use again there to rest."},

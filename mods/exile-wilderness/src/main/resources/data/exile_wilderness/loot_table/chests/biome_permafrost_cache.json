@@ -20,6 +20,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "brewery:sausage",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -35,6 +46,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "naturalist:fur",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -65,6 +87,17 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "immersive_weathering:tallow",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 sys.path.insert(0, str(HERE.parent / "lang"))
-from power_terms import display  # noqa: E402
+from power_terms import display, prose  # noqa: E402
 from advancements import Atlas  # noqa: E402
 import icons  # noqa: E402
 import layout  # noqa: E402
@@ -67,8 +67,29 @@ def _textures_of(spec: dict, quads: dict[str, list]) -> list[str]:
         return sorted({q[0] for q in quads.get(spec["q"]) or []})
     if "p" in spec:
         return [icons.PORTRAIT + spec["p"]]
+    if "l" in spec:
+        return list(spec["l"])
     v = next(iter(spec.values()))
     return [x for x in (v if isinstance(v, list) else [v]) if x]
+
+
+def icon_name(spec: dict, tex: dict[str, bytes], quads: dict[str, list]) -> str:
+    """Reuse existing files unless their inputs or decoding have changed."""
+    h = hashlib.sha1(json.dumps(spec, sort_keys=True).encode())
+    for t in _textures_of(spec, quads):
+        raw = tex.get(t, b"")
+        h.update(t.encode() + b"\0" + hashlib.sha1(raw).digest())
+        # Pages also caches .none markers. Discard earlier misses for
+        # interlaced PNGs and layers wider than a single frame is tall.
+        if raw[28:29] == b"\x01":
+            h.update(b"adam7")
+        if "l" in spec and raw[16:20] > raw[20:24]:
+            h.update(b"wide-layer")
+        if icons.uses_atlas(spec) and raw[20:24] > raw[16:20]:
+            h.update(b"full-atlas")
+    if "q" in spec:
+        h.update(json.dumps(quads.get(spec["q"])).encode())
+    return h.hexdigest()[:16] + ".png"
 
 
 def render_icons(specs: list[dict], tex: dict[str, bytes], quads: dict[str, list], out: Path) -> dict[str, str]:
@@ -78,36 +99,35 @@ def render_icons(specs: list[dict], tex: dict[str, bytes], quads: dict[str, list
     store.mkdir(parents=True, exist_ok=True)
     (out / "icons").mkdir(parents=True, exist_ok=True)
     names: dict[str, str] = {}
-    jobs = []
+    cached = set(os.listdir(store))
+    present = set(os.listdir(out / "icons"))
+    jobs = {}
     for spec in specs:
-        h = hashlib.sha1(json.dumps(spec, sort_keys=True).encode())
-        for t in _textures_of(spec, quads):
-            h.update(t.encode() + b"\0" + hashlib.sha1(tex.get(t, b"")).digest())
-        if "q" in spec:
-            h.update(json.dumps(quads.get(spec["q"])).encode())
-        name = h.hexdigest()[:16] + ".png"
+        name = icon_name(spec, tex, quads)
         names[icons.key(spec)] = name
-        miss = store / (name + ".none")
-        if not (store / name).exists() and not miss.exists():
-            jobs.append((name, spec, str(store / name)))
+        if name not in cached and name + ".none" not in cached:
+            jobs[name] = (name, spec, str(store / name))
     t0 = time.time()
     if jobs:
         workers = max(1, (os.cpu_count() or 2) - 1)
         with ProcessPoolExecutor(workers, initializer=_init, initargs=(tex, quads)) as ex:
-            for name, ok in ex.map(_draw, jobs, chunksize=16):
-                if not ok:
+            for name, ok in ex.map(_draw, jobs.values(), chunksize=16):
+                if ok:
+                    cached.add(name)
+                else:
                     (store / (name + ".none")).touch()
     print(f"icons: {len(names)} specs, {len(jobs)} drawn in {time.time() - t0:.0f}s, the rest cached", file=sys.stderr)
     done: dict[str, str] = {}
     for k, name in names.items():
         src = store / name
-        if src.exists():
+        if name in cached:
             dst = out / "icons" / name
-            if not dst.exists():
+            if name not in present:
                 try:
                     os.link(src, dst)
                 except OSError:
                     shutil.copyfile(src, dst)
+                present.add(name)
             done[k] = name
     return done
 
@@ -146,8 +166,10 @@ def player_page(page: str) -> str:
     def span(match):
         text = match[0]
         if not text.startswith("<"):
-            return display(text)
-        return _LABEL.sub(lambda m: m[1] + display(m[2]) + '"' if m[1] else m[3] + display(m[4]) + "'", text)
+            return prose(text)
+        # Accessible tag names include the unchanged registry identifier
+        # beside the player-facing material name, just like tag previews.
+        return _LABEL.sub(lambda m: m[1] + prose(m[2]) + '"' if m[1] else m[3] + display(m[4]) + "'", text)
 
     return _SPAN.sub(span, page)
 
@@ -268,6 +290,8 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     for g in data["guides"]:
         emit = write_table if g["s"] == "removed-content" else write
         emit(site.href(g["s"]), f'{g["t"]} · {title}', layout.view_guide(site, g), g.get("blurb") or "")
+    from inventory_pages import write_records
+    write_records(site, write, title)
     for c in site.cats:
         cls = "directory" if len(site.cats[c]) > PAGE_SIZE else ""
         write(site.href(cat_slug(c)), f"{site.category_label(c)} · {title}",
@@ -286,7 +310,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     # Topic words are separate from registry IDs used by the in-game lookup.
     idx += [[g["t"], g["s"], "Guide", "", "", g.get("topics", "")] for g in data["guides"]]
-    idx += atlas.write(write, title)
+    idx += atlas.write(write, title, out)
     idx += field.write(write_table, title, out)
     from recipe_chain import publish
     idx.append(publish(site, book.recipes, write, out, title))

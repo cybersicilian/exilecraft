@@ -266,7 +266,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "brewery:dried_oat",
           "weight": 1
         },
         {
@@ -422,12 +422,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "brewery:dried_oat",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 1,
           "functions": [
             {
@@ -600,12 +600,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "farm_and_charm:yeast",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 1,
           "functions": [
             {

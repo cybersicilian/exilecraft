@@ -62,13 +62,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farmersdelight:cabbage",
           "weight": 5
         },
         {
@@ -151,13 +151,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "exile_tinkers:cordage",
           "weight": 4
         },
         {
@@ -353,13 +353,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farmersdelight:onion",
           "weight": 5
         },
         {
@@ -369,13 +369,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "weight": 5
         }
       ],
@@ -635,7 +635,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "weight": 7
         },
         {
@@ -734,13 +734,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "botania:manaweave_cloth",
           "weight": 4
         },
         {
@@ -909,7 +909,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -953,7 +953,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "weight": 7
         },
         {
@@ -963,13 +963,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "weight": 5
         },
         {
@@ -1052,13 +1052,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:chill_fabric",
           "weight": 4
         },
         {
@@ -1394,13 +1394,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "weight": 4
         },
         {
@@ -1448,7 +1448,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "oritech:small_nickel_dust",
           "weight": 3
         },
         {

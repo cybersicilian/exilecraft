@@ -67,13 +67,13 @@
       "pillar": "store",
       "parent": "outer_end",
       "icon": "minecraft:shulker_box",
-      "title": "A chest that travels full",
-      "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
+      "title": "A Chest That Travels Full",
+      "description": "Put a chest between two shulker shells to make a box. It keeps its contents when picked up. Any dye colour counts.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:shulker_box",
-          "say": "A shulker box"
+          "match": "minecraft:shulker_box|#minecraft:shulker_boxes",
+          "say": "Carry a shulker box of any colour"
         }
       ],
       "required": false
@@ -941,7 +941,7 @@
       "required": false,
       "icon": "minecraft:baked_potato",
       "title": "A Lunar Pantry",
-      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
       "criteria": [
         {
           "kind": "hint",
@@ -949,6 +949,10 @@
           "match": "moon_food",
           "say": "Replenish a lunar pantry"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_breath": {
@@ -1007,12 +1011,12 @@
       "icon": "minecraft:bundle",
       "title": "A shulker box",
       "frame": "task",
-      "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
+      "description": "Put a chest between two shulker shells to make a box. It keeps its contents when picked up. Any dye colour counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/shulker",
-          "say": "A chest that travels full"
+          "say": "A Chest That Travels Full"
         }
       ],
       "parent": "route_outer"
@@ -1217,7 +1221,7 @@
       "icon": "magnumtorch:diamond_magnum_torch",
       "title": "Keep the Colony Supplied or Guarded",
       "frame": "task",
-      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1339,6 +1343,63 @@
         }
       ],
       "parent": "route_lure"
+    },
+    "fieldwork_wire": {
+      "pillar": "explore",
+      "parent": "moon",
+      "after": [
+        "moon",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "tfmg:aluminum_wire",
+      "title": "Surveyor Salvage",
+      "description": "Collect two lengths of Aluminum Wire. Recover loose wire from lunar surveyors or cut aluminum plates with wire cutters.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tfmg:aluminum_wire",
+          "say": "Carry 2 Aluminum Wire",
+          "count": 2
+        }
+      ],
+      "exists": [
+        "tfmg:aluminum_wire"
+      ],
+      "requires": [
+        "rocketnautics"
+      ]
+    },
+    "fieldwork_spring": {
+      "pillar": "make",
+      "parent": "fieldwork_wire",
+      "after": [
+        "fieldwork_wire"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "exile_core:aluminum_spring",
+      "title": "A Spare for the Workshop",
+      "description": "Carry an Aluminum Spring. Wind the two wires around a wooden peg at the workbench, or feed the pair to mechanical crafters.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:aluminum_spring",
+          "say": "Carry an Aluminum Spring"
+        }
+      ],
+      "exists": [
+        "tfmg:aluminum_wire"
+      ],
+      "requires": [
+        "rocketnautics",
+        "tfmg"
+      ],
+      "recipe_items": [
+        "exile_core:aluminum_spring",
+        "tfmg:aluminum_wire"
+      ]
     }
   }
 }

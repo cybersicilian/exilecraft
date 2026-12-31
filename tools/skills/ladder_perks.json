@@ -614,15 +614,15 @@
   },
   "helm": {
     "seamanship": [
-      {"id": "heave_to", "name": "Heave To", "text": "bring a ship to a stop in open water without dropping anchor"},
-      {"id": "read_the_wind", "name": "Read the Wind", "text": "wet a finger and hold it up, and a streamer on your bow shows the wind"},
+      {"id": "heave_to", "name": "Heave To", "text": "hold a boat still for three seconds, even with the oars out"},
+      {"id": "read_the_wind", "name": "Read the Wind", "text": "a streamer at the bow shows the local wind"},
       "steady_deck", "ice_run", "man_overboard", "hard_about", "dark_running"
     ]
   },
   "history": {
     "annals": [
-      {"id": "ask_the_elders", "name": "Ask the Elders", "text": "the oldest townsperson in a town tells you who founded it"},
-      {"id": "date_it", "name": "Date It", "text": "look at a ruin's stonework to tell which age it was built in"},
+      {"id": "ask_the_elders", "name": "Ask the Elders", "text": "the eldest resident names the founder of a town"},
+      {"id": "date_it", "name": "Date It", "text": "read the building season of a landmark or learn the oldest nearby record"},
       "ground_sense", "oral_history", "annalist", "cold_trail", "lecture"
     ]
   },
@@ -971,7 +971,7 @@
   "emberskin": {
     "kindling": [
       {"id": "blow_on_it", "name": "Blow on It", "text": "blow on embers and they come to flame, with no tinder"},
-      {"id": "singe", "name": "Singe", "text": "pass a hand through flame to burn off the webs, leeches or burrs stuck to you"},
+      {"id": "singe", "name": "Singe", "text": "trade a small burn to clear Slowness, Poison, Weaving, Infested and Oozing"},
       "pat_it_out", "hot_hands", "flare", "trailblazer", "forged"
     ]
   },
@@ -985,34 +985,34 @@
   "firemaking": {
     "hearth": [
       {"id": "feather_stick", "name": "Feather Stick", "text": "shave a stick into curls that light from one spark"},
-      {"id": "read_the_smoke", "name": "Read the Smoke", "text": "the way a fire's smoke leans tells you tomorrow's weather"},
+      {"id": "read_the_smoke", "name": "Read the Smoke", "text": "watch an outdoor campfire to read tomorrow’s weather once a day"},
       "bank_the_fire", "fire_walk", "firebreak", "ember_eyes", "tame_the_blaze"
     ]
   },
   "forgery": {
     "scrivener": [
-      {"id": "trace", "name": "Trace", "text": "trace a signature through thin paper"},
-      {"id": "blot", "name": "Blot", "text": "lift fresh ink off a page with bread, leaving it blank"},
+      {"id": "trace", "name": "Trace", "text": "trace an author’s signature to forge without an ink sac"},
+      {"id": "blot", "name": "Blot", "text": "lift the last changed page with bread while the ink is wet"},
       "aged_ink", "copyist", "trade_writ", "pin_it_on_them", "masterwork"
     ]
   },
   "gardening": {
     "green_fingers": [
-      {"id": "weed_mat", "name": "Weed Mat", "text": "lay old sacking round a plant and no weeds come up beside it"},
-      {"id": "stake", "name": "Stake", "text": "tie a tall flower to a stick and neither wind nor feet can flatten it"},
+      {"id": "weed_mat", "name": "Weed Mat", "text": "cover a planting with wool and turn nearby weeds into bone meal"},
+      {"id": "stake", "name": "Stake", "text": "stake a bed to ward off livestock and stop trampling in a three-by-three patch"},
       "deadhead", "trellis", "cutting", "hedge_maze", "evergreen"
     ]
   },
   "gift_giving": {
     "generous": [
-      {"id": "wrap", "name": "Wrap", "text": "wrap an item in paper so its receiver cannot tell what it is until they open it"},
+      {"id": "wrap", "name": "Wrap", "text": "hide a stack in a parcel until someone unwraps it"},
       {"id": "gift_card", "name": "Gift Card", "text": "write a line that the receiver sees when they open your gift"},
       "gift_horse", "care_package", "ribbon", "token", "keepsake"
     ]
   },
   "gliding": {
     "aerialist": [
-      {"id": "wind_sock", "name": "Wind Sock", "text": "toss a pinch of dust and see the updrafts near you"},
+      {"id": "wind_sock", "name": "Wind Sock", "text": "scatter dust to find nearby columns that can lift your paraglider"},
       {"id": "flare_out", "name": "Flare Out", "text": "pull up just before the ground and you land on your feet at a walk"},
       "barrel_roll", "strafe", "dive_bomb", "slipstream", "flying_v"
     ]
@@ -1020,21 +1020,21 @@
   "grave_robbing": {
     "resurrection_man": [
       {"id": "read_the_stone", "name": "Read the Stone", "text": "a headstone tells you how rich its grave was dug"},
-      {"id": "sound_the_lid", "name": "Sound the Lid", "text": "tap a coffin and hear whether it is empty"},
+      {"id": "sound_the_lid", "name": "Sound the Lid", "text": "tap a coffin or chest to tell empty, full and unopened lids apart"},
       "quiet_spade", "witching_hour", "fill_it_in", "restless_help", "let_them_lie"
     ]
   },
   "grounding": {
     "current": [
-      {"id": "wet_finger", "name": "Wet Finger", "text": "touch a wire with a wet finger and you know if it is live, unhurt"},
+      {"id": "wet_finger", "name": "Wet Finger", "text": "check a redstone output or energy store with a wet, empty hand"},
       {"id": "earth_stake", "name": "Earth Stake", "text": "drive a copper rod into the ground and shocks near it go to earth"},
       "rubber_soles", "jump_start", "arc", "lightning_rod", "overload"
     ]
   },
   "highway_robbery": {
     "road_agent": [
-      {"id": "mask_up", "name": "Mask Up", "text": "tie a cloth over your face and what you do on the road is not laid to your name"},
-      {"id": "stand_and_deliver", "name": "Stand and Deliver", "text": "step into the road and call, and a lone traveller stops to hear you"},
+      {"id": "mask_up", "name": "Mask Up", "text": "tie a cloth mask to keep road witnesses from naming you for a minute"},
+      {"id": "stand_and_deliver", "name": "Stand and Deliver", "text": "stop a lone traveller for five seconds while you stand in the road"},
       "lie_in_wait", "spook_the_horses", "toll_collector", "over_the_hedge", "legend_of_the_road"
     ]
   },
@@ -1298,21 +1298,21 @@
   "doing_time": {
     "old_lag": [
       {"id": "tally_marks", "name": "Tally Marks", "text": "scratch the days on a cell wall and you know when you will be out"},
-      {"id": "tin_cup", "name": "Tin Cup", "text": "rattle a cup on the bars and the jailer comes"},
+      {"id": "tin_cup", "name": "Tin Cup", "text": "rattle your cell bars with a cup to call an idle guard from the holding town"},
       "commissary", "cellmate", "yard_rules", "file_in_a_cake", "connections"
     ]
   },
   "falling": {
     "pratfall": [
       {"id": "tuck", "name": "Tuck", "text": "curl up as you fall and only your legs are hurt"},
-      {"id": "look_out_below", "name": "Look Out Below", "text": "yell on the way down and allies below step aside"},
+      {"id": "look_out_below", "name": "Look Out Below", "text": "warn party members directly below you and help them step aside"},
       "soft_target", "spring_heels", "cannonball", "walk_it_off", "comet"
     ]
   },
   "fasting": {
     "ascetic": [
-      {"id": "tighten_the_belt", "name": "Tighten the Belt", "text": "pull your belt in a notch and your stomach stops growling"},
-      {"id": "water_fast", "name": "Water Fast", "text": "water alone quiets the pangs of a fast"},
+      {"id": "tighten_the_belt", "name": "Tighten the Belt", "text": "once a day, shake off the low-calorie slowdown for one hour"},
+      {"id": "water_fast", "name": "Water Fast", "text": "drink water while hungry to sprint and swim at resting calorie cost for two minutes"},
       "grumbling", "break_fast", "light_on_your_feet", "hollow", "vision_quest"
     ]
   },
@@ -1326,28 +1326,28 @@
   "getting_ambushed": {
     "paranoid": [
       {"id": "over_the_shoulder", "name": "Over the Shoulder", "text": "glance behind you without turning"},
-      {"id": "one_eye_open", "name": "One Eye Open", "text": "wake at the first footstep near your bed"},
+      {"id": "one_eye_open", "name": "One Eye Open", "text": "wake at a hostile’s or stranger’s footstep within eight blocks"},
       "check_corners", "back_to_the_wall", "counter_ambush", "jumpy", "i_knew_it"
     ]
   },
   "getting_lost": {
     "wanderer": [
       {"id": "retrace", "name": "Retrace", "text": "your own footprints show for a few minutes"},
-      {"id": "climb_for_a_look", "name": "Climb for a Look", "text": "from a treetop, the nearest smoke or light shows"},
+      {"id": "climb_for_a_look", "name": "Climb for a Look", "text": "spot the nearest local light or smoke signal from a treetop"},
       "bushwhack", "asking_for_directions", "lucky_find", "feral", "trail_gone_cold"
     ]
   },
   "gossip": {
     "grapevine": [
       {"id": "did_you_hear", "name": "Did You Hear", "text": "pass one rumour on and get one back"},
-      {"id": "over_the_fence", "name": "Over the Fence", "text": "neighbours talk to you while they work"},
+      {"id": "over_the_fence", "name": "Over the Fence", "text": "ask a worker about their product, town stock and daily wage"},
       "eavesdrop", "name_drop", "tall_tales", "snitch", "spin_doctor"
     ]
   },
   "hats": {
     "milliner": [
       {"id": "feather_in_your_cap", "name": "Feather in Your Cap", "text": "stick a feather in your hat and your group picks you out in a crowd"},
-      {"id": "hat_trick", "name": "Hat Trick", "text": "catch a thrown item in your hat"},
+      {"id": "hat_trick", "name": "Hat Trick", "text": "hold out a hat to catch a passing throw"},
       "doff", "thinking_cap", "boomerang_brim", "hats_off", "mad_hatter"
     ]
   },

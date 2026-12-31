@@ -60,6 +60,7 @@ def ledger_items(spec, reserved=None):
     """{(act, group): [item ids]} for the items the technologies teach: a ledger family, or the act's small families
     together under spec["small"]. Items reserved for an act's capstone stay out of the regular family tech."""
     stations, changes, exclude = set(spec["stations"]), set(spec["changes"]), set(spec["exclude"])
+    capstone_stations = set(spec.get("capstone_stations", ()))
     reserved = reserved or {}
     found = {}
     all_by_act = {}
@@ -68,13 +69,18 @@ def ledger_items(spec, reserved=None):
         with open(path, newline="") as f:
             for row in csv.DictReader(f):
                 act = row.get("act", "")
-                if (row.get("station") in stations and row.get("change") in changes and act.isdigit()
-                        and 1 <= int(act) <= 9 and row.get("kind") in ("item", "block") and ID.match(row["item"])
+                if not (act.isdigit() and 1 <= int(act) <= 9 and row.get("change") in changes
+                        and row.get("kind") in ("item", "block") and ID.match(row["item"])
                         and row["item"] not in exclude):
-                    a = int(act)
-                    all_by_act.setdefault(a, set()).add(row["item"])
-                    if row["item"] not in reserved.get(a, ()):
-                        found.setdefault((a, family), set()).add(row["item"])
+                    continue
+                a, item = int(act), row["item"]
+                is_reserved = item in reserved.get(a, ())
+                # A capstone's assembly station does not make every part built there a workshop unlock.
+                if row.get("station") not in stations and not (is_reserved and row.get("station") in capstone_stations):
+                    continue
+                all_by_act.setdefault(a, set()).add(item)
+                if not is_reserved:
+                    found.setdefault((a, family), set()).add(item)
     for act_str, items in spec.get("kitchen_unlocks", {}).items():
         a = int(act_str)
         for item in items:

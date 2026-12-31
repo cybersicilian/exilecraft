@@ -40,32 +40,32 @@ heading; climb speed, reach and the like rise with the act as that act's grade, 
 
 | Piece | Act | Its verb | Climb, blocks a second | Stamina a second | Made of | After |
 |---|---|---|---|---|---|---|
-| Waxwing Pinions (`exile_core:waxwing_pinions`) | 2 | The plain pair: climbs and glides, nothing more | 5.2 | 34 | Feathers and honeycomb on a stick frame | Terraria's first wings; Icarus |
-| Duskmoth Wings (`exile_core:duskmoth_wings`) | 3 | In the dark, a climb costs half the stamina | 5.6 | 32 | Phantom membrane strung on a stick frame | Hollow Knight's Mothwing Cloak |
-| Samara Wings (`exile_core:samara_wings`) | 3 | No fall harms you, wings spread or not | 5.6 | 32 | Leaves strung on a stick frame | Terraria's Leaf Wings; the Deku Leaf |
+| Waxwing Pinions (`exile_core:waxwing_pinions`) | 2 | The plain pair: climbs and glides, nothing more | 5.2 | 34 | Feathers sealed with Beeswax or Amberwax on a wooden rod | Terraria's first wings; Icarus |
+| Duskmoth Wings (`exile_core:duskmoth_wings`) | 3 | In the dark, a climb costs half the stamina | 5.6 | 32 | Phantom membranes bound with Magebloom Fiber on a wooden rod | Hollow Knight's Mothwing Cloak |
+| Samara Wings (`exile_core:samara_wings`) | 3 | No fall harms you, wings spread or not | 5.6 | 32 | Leaves tied to a Livingwood Twig with cordage | Terraria's Leaf Wings; the Deku Leaf |
 | Cavebat Wings (`exile_core:cavebat_wings`) | 4 | Sneak in the air to hang in place | 6 | 30 | Leather on bone fingers, with a steel pin | Terraria's hovering wings |
 | Cinder Wings (`exile_core:cinder_wings`) | 5 | Each beat sheds sparks: foes up to 5 blocks under you catch fire | 6.4 | 28 | Blaze rods and feathers around magma cream, on cobalt | Terraria's Flame Wings; Hades' Daedalus boons |
-| Petrel Wings (`exile_core:petrel_wings`) | 6 | In rain or storm, a climb costs no stamina | 6.8 | 26 | Feathers on a nautilus shell and prismarine | Terraria's Fishron Wings |
+| Petrel Wings (`exile_core:petrel_wings`) | 6 | In rain or storm, a climb costs no stamina | 6.8 | 26 | Feathers, prismarine and a nautilus shell on a Dreamwood Twig with Pixie Dust (5×5 engineering bench or mechanical crafters) | Terraria's Fishron Wings |
 | Dragonfly Wings (`exile_core:dragonfly_wings`) | 7 | A climb drives you the way you look, not straight up | 7.6 | 24 | Amethyst panes on a nickel harness | Terraria's dash wings; Celeste's dash |
-| Aurora Wings (`exile_core:aurora_wings`) | 9 | A glide rests you: stamina comes back on the wing | 8.4 | 20 | A wing membrane, amethyst and an echo shard on platinum | Terraria's endgame wings |
+| Aurora Wings (`exile_core:aurora_wings`) | 9 | A glide rests you: stamina comes back on the wing | 8.4 | 20 | A wing membrane and echo shard below platinum spars, with amethyst tips and Stardust (6×6 grand assembly table or mechanical crafters) | Terraria's endgame wings |
 
 ### Jetpacks
 
 | Piece | Act | Its verb | Thrust, blocks a second | One piece of fuel gives | Made of | After |
 |---|---|---|---|---|---|---|
-| Kettle Pack (`exile_core:kettle_pack`) | 3 | Hold jump in the air to rise on steam. It burns coal or charcoal from your bag | 7.2 | 8 s | A copper boiler round a bucket, on leather, with bronze jets | Terraria's Jetpack; Create's backtank |
-| Powder Harness (`exile_core:powder_harness`) | 5 | Jump in the air for one blast upward. Each blast takes one gunpowder from your bag | 25 (one blast) | 1 blast | Two steel tubes on a leather harness, primed with gunpowder | Terraria's Rocket Boots; Team Fortress 2's rocket jump |
+| Kettle Pack (`exile_core:kettle_pack`) | 3 | Hold jump in the air to rise on steam. It burns the first coal, charcoal or Bio-Pellet in your bag | 7.2 | 8 s | A copper boiler round a bucket, on leather, with bronze jets | Terraria's Jetpack; Create's backtank |
+| Powder Harness (`exile_core:powder_harness`) | 5 | Jump in the air for one blast upward. Each blast takes one gunpowder from your bag | 25 (one blast) | 1 blast | A Cinderslime Ingot between Dry Leather straps, with two steel tubes over gunpowder | Terraria's Rocket Boots; Team Fortress 2's rocket jump |
 | Arc Pack (`exile_core:arc_pack`) | 7 | Hold jump in the air to fly the way you look. It draws on the charge cells you carry | 12.4 | 3 s | A charge cell and a redstone block cased in nickel | Tribes' and Titanfall's jump kits |
 
 ### Grappling hooks
 
 | Piece | Act | Its verb | Reach at Agility 50 | Draws at, blocks a second | Made of | After |
 |---|---|---|---|---|---|---|
-| Hemp Grapnel (`exile_core:hemp_grapnel`) | 1 | It draws you to where it holds and hangs you there. Jump lets go | 12 | 11 | Three iron prongs on string | Terraria's Grappling Hook; Zelda's Hookshot |
-| Silk Line (`exile_core:silk_line`) | 3 | The line keeps its length: you swing on it. Jump lets go with your speed | 16 |  | An iron hook on a long coil of string | Worms' Ninja Rope; Spider-Man |
+| Hemp Grapnel (`exile_core:hemp_grapnel`) | 1 | It draws you to where it holds and hangs you there. Jump lets go | 12 | 11 | A Tide Fishing Hook between two iron prongs, tied to plant cordage | Terraria's Grappling Hook; Zelda's Hookshot |
+| Silk Line (`exile_core:silk_line`) | 3 | The line keeps its length: you swing on it. Jump lets go with your speed | 16 |  | An iron hook and a spool wound with six lengths of cordage (4×4 workbench or mechanical crafters) | Worms' Ninja Rope; Spider-Man |
 | Barbed Grapnel (`exile_core:barbed_grapnel`) | 4 | It bites creatures too: small ones are drawn to you, and you to large ones | 16 | 14 | A steel head with flint barbs, on string | Zelda's Hookshot; Just Cause's grapple |
-| Sinew Sling (`exile_core:sinew_sling`) | 5 | It flings you toward where it holds and lets go as you pass | 18 | 30 | An iron hook on a band of leather and slime | Terraria's Slime Hook; Titanfall's grapple |
-| Reel Winch (`exile_core:reel_winch`) | 6 | A winch: jump winds in, sneak pays out, and you hang where you stop. Use lets go | 24 | 6 | A brass drum wound with chain, and an iron hook | Deep Rock Galactic's zipline and grapple; Sekiro |
+| Sinew Sling (`exile_core:sinew_sling`) | 5 | It flings you toward where it holds and lets go as you pass | 18 | 30 | A Queen's Slime hook on a band of leather and slime | Terraria's Slime Hook; Titanfall's grapple |
+| Reel Winch (`exile_core:reel_winch`) | 6 | A winch: jump winds in, sneak pays out, and you hang where you stop. Use lets go | 24 | 6 | An iron hook above a brass drum with Steel Cable at the centre and chain at both ends (5×5 engineering bench or mechanical crafters) | Deep Rock Galactic's zipline and grapple; Sekiro |
 | Void Anchor (`exile_core:void_anchor`) | 8 | It holds in open air at the end of its reach | 24 | 18 | Ender pearls on a platinum anchor, on string | Terraria's Static Hook and Anti-Gravity Hook |
 <!-- gadgets:end -->
 
@@ -105,22 +105,22 @@ Core's `trinket/` package, and the words and recipes come from `tools/accessorie
 <!-- trinkets:begin -->
 | Piece | Act | Its verb | Made of | After | Leans on |
 |---|---|---|---|---|---|
-| Hearth Pebble (`exile_core:hearth_pebble`) | 1 | It holds what it sat by: worn near a fire it warms you for 5 minutes after, worn in snow it cools you | Cobblestone packed round a flint | Don't Starve's Thermal Stone | body temperature |
-| Pitcher's Mitt (`exile_core:pitchers_mitt`) | 1 | What you throw leaves your hand a quarter faster: flatter, and half again as far | Four leathers laced with string | Spelunky's Pitcher's Mitt | Throwing |
-| Hobnail Stompers (`exile_core:hobnail_stompers`) | 2 | Land on a creature and it takes your fall. You bounce off unharmed | Leather soles shod with iron nuggets | Mario; Spelunky's Spike Shoes | fall damage |
-| Dancer's Charm (`exile_core:dancers_charm`) | 2 | The emptier your bag, the faster you swing: up to a quarter faster with nothing in it | A feather and a copper weight on a string | Elden Ring's Blue Dancer Charm | the bag |
-| Tracker's Nosegay (`exile_core:trackers_nosegay`) | 2 | Creatures near you leave a trail only you can see: green for beasts, red for foes | Flowers tied to a bone | Majora's Mask of Scents | hunting |
-| Fallclimber's Fins (`exile_core:fallclimbers_fins`) | 3 | Hold jump in falling water to swim up it | Dried kelp fins on leather, sealed with slime | Breath of the Wild's Zora Armor | waterfalls, streams, the Welkin's falls |
-| Flank Bracer (`exile_core:flank_bracer`) | 3 | Blows from the front harm a quarter less. Blows from behind harm a quarter more | Two bronze plates on a leather strap | Hades' Myrmidon Bracer | none |
-| Mender's Cap (`exile_core:menders_cap`) | 3 | Stand still for 2 seconds and you, your party and your animals within 4 blocks mend half a heart a second | A wool cap grown over with mushrooms | Risk of Rain 2's Bustling Fungus | the body, parties |
-| Listener's Earring (`exile_core:listeners_earring`) | 3 | Speech and writing in a tongue you know less than half of read half clear | An amethyst drop on a gold ring | Majora's Mask of Truth | tongues |
-| Coil-Spring Greaves (`exile_core:coil_spring_greaves`) | 4 | Hold sneak on the ground to coil, let go to leap: up to 6 blocks after a second and a half. The leap's own fall doesn't harm you | Steel shins on chain springs, strapped with leather | Castlevania's Gravity Boots | stamina |
-| Spinneret Belt (`exile_core:spinneret_belt`) | 4 | Sneak while falling to spin a web floor under you. It frays after 20 seconds | A leather belt with a spider's eye and string | Deep Rock Galactic's Platform Gun | stamina |
-| Blast Boots (`exile_core:blast_boots`) | 5 | Blasts you set off throw you but don't harm you | Leather boots plated in steel, proofed with gunpowder | Team Fortress 2's Gunboats | explosives, the Powder Harness |
+| Hearth Pebble (`exile_core:hearth_pebble`) | 1 | It holds what it sat by: worn near a fire it warms you for 5 minutes after, worn in snow it cools you | Cobblestone packed around a Seared Brick | Don't Starve's Thermal Stone | body temperature |
+| Pitcher's Mitt (`exile_core:pitchers_mitt`) | 1 | What you throw leaves your hand a quarter faster: flatter, and half again as far | Four pieces of leather laced with cordage and rubbed with Pine Resin or Tree Resin | Spelunky's Pitcher's Mitt | Throwing |
+| Hobnail Stompers (`exile_core:hobnail_stompers`) | 2 | Land on a creature and it takes your fall. You bounce off unharmed | Leather soles with electrum springs above iron studs | Mario; Spelunky's Spike Shoes | fall damage |
+| Dancer's Charm (`exile_core:dancers_charm`) | 2 | The emptier your bag, the faster you swing: up to a quarter faster with nothing in it | A feather and a copper plate on silver wire | Elden Ring's Blue Dancer Charm | the bag |
+| Tracker's Nosegay (`exile_core:trackers_nosegay`) | 2 | Creatures near you leave a trail only you can see: green for beasts, red for foes | A night-picked Starheath Flower tied between two small flowers | Majora's Mask of Scents | hunting |
+| Fallclimber's Fins (`exile_core:fallclimbers_fins`) | 3 | Hold jump in falling water to swim up it | Dried kelp and leather fitted with a Fin or Water Essence | Breath of the Wild's Zora Armor | waterfalls, streams, the Welkin's falls |
+| Flank Bracer (`exile_core:flank_bracer`) | 3 | Blows from the front harm a quarter less. Blows from behind harm a quarter more | Two bronze ingots on a Dry Leather strap | Hades' Myrmidon Bracer | none |
+| Mender's Cap (`exile_core:menders_cap`) | 3 | Stand still for 2 seconds and you, your party and your animals within 4 blocks mend half a heart a second | Mushrooms seeded with Infestation Spores on a wool cap | Risk of Rain 2's Bustling Fungus | the body, parties |
+| Listener's Earring (`exile_core:listeners_earring`) | 3 | Speech and writing in a tongue you know less than half of read half clear | Gold wire above an amethyst, with Resonium Dust beneath | Majora's Mask of Truth | tongues |
+| Coil-Spring Greaves (`exile_core:coil_spring_greaves`) | 4 | Hold sneak on the ground to coil, let go to leap: up to 6 blocks after a second and a half. The leap's own fall doesn't harm you | Steel shins on steel springs, strapped with leather | Castlevania's Gravity Boots | stamina |
+| Spinneret Belt (`exile_core:spinneret_belt`) | 4 | Sneak while falling to spin a web floor under you. It frays after 20 seconds | Cordage and a spider eye above two spools and a steel spring on a leather belt | Deep Rock Galactic's Platform Gun | stamina |
+| Blast Boots (`exile_core:blast_boots`) | 5 | Blasts you set off throw you but don't harm you | Leather boots lined with cobalt plates and proofed with gunpowder | Team Fortress 2's Gunboats | explosives, the Powder Harness |
 | Aegis Phylactery (`exile_core:aegis_phylactery`) | 5 | A blow takes your mana before your health: 3 mana for each point of harm | Amethyst in a cobalt case, over lapis | Path of Exile's Mind over Matter | the mana bar |
-| Bloodletter's Cuff (`exile_core:bloodletters_cuff`) | 5 | When your mana is nearly gone, the cuff takes a heart and gives a quarter of the bar back | A steel cuff set with a fermented spider eye | Path of Exile's Blood Magic | the mana bar |
-| Stride-Air Soles (`exile_core:stride_air_soles`) | 6 | Walk off a ledge and you keep walking on air for a second and a half. Jump or sneak to drop | Phantom membrane and feathers on leather soles | Ocarina of Time's Hover Boots | none |
-| Mourner's Mask (`exile_core:mourners_mask`) | 6 | A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead | A bone mask packed with soul sand, on string | Risk of Rain 2's Happiest Mask | Summoning |
+| Bloodletter's Cuff (`exile_core:bloodletters_cuff`) | 5 | When your mana is nearly gone, the cuff takes a heart and gives a quarter of the bar back | A steel plate cuff set with Congealed Blood from the Ara Vitae | Path of Exile's Blood Magic | the mana bar |
+| Stride-Air Soles (`exile_core:stride_air_soles`) | 6 | Walk off a ledge and you keep walking on air for a second and a half. Jump or sneak to drop | A Rune of Air between two Cloudcloth soles with leather straps, feathers and Elementium heels (5×5 engineering bench or mechanical crafters) | Ocarina of Time's Hover Boots | none |
+| Mourner's Mask (`exile_core:mourners_mask`) | 6 | A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead | A bone mask tied with cordage, with Soul Dust above soul sand (5×5 engineering bench or mechanical crafters) | Risk of Rain 2's Happiest Mask | Summoning |
 <!-- trinkets:end -->
 
 The seventeenth proposal, the worn flask, was already built: a flask in the pool drinks one of its own charges when

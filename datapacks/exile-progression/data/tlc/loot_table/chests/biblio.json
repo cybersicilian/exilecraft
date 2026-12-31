@@ -23,12 +23,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -58,7 +58,7 @@
               }
             }
           ],
-          "name": "minecraft:paper"
+          "name": "dustydecorations:ink_and_quill"
         },
         {
           "type": "minecraft:item",
@@ -68,12 +68,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:ink_sac"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -83,12 +83,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:dry_leather"
         },
         {
           "type": "empty",
@@ -210,12 +210,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "empty",
@@ -339,7 +339,7 @@
               }
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -364,12 +364,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "empty",
@@ -493,7 +493,7 @@
               }
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -518,12 +518,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:hide_glue"
         },
         {
           "type": "empty",
@@ -670,7 +670,7 @@
               }
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -680,12 +680,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:ink_sac"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",

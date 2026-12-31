@@ -38,7 +38,6 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.food.*;
 import com.cybersicilian.exile_core.hunt.pelt.SaltRecipe;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
-import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.world.item.alchemy.*;
 import net.minecraft.util.Unit;
 import net.neoforged.neoforge.items.*;
@@ -147,14 +146,10 @@ public final class FieldCraft {
                 c -> c.block && c.off("unfired_.*|clay_ball") && StreamStones.sample(c)!=null, StreamStones::streak);
         add("gemcutting.pan_for_chips", "twelve gravel, an off-hand bowl and flowing water", "Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine.",
                 StreamStones::canPan, StreamStones::pan);
-        add("improvised_weapons.chair_leg", "a wooden chair", "Break the chair into a club.",
-                c -> c.hand(".*chair"), c -> c.make(named(Items.WOODEN_SWORD,"Chair leg")));
-        add("improvised_weapons.fling_a_drink", "a bottle and a foe", "Splash your drink in its face.",
-                c -> c.h.is(Items.POTION) && c.mob!=null && !c.town(), c -> {
-            fx(c.mob,MobEffects.BLINDNESS,60); c.mob.setTarget(null); c.mob.clearFire();
-            Cue.motes(c.l,c.mob.getEyePosition(),ParticleTypes.SPLASH,15,.2);
-            return c.make(new ItemStack(Items.GLASS_BOTTLE));
-        });
+        add("improvised_weapons.chair_leg", "a wooden chair", "Break a held chair into a club with extra knockback.",
+                c -> Makeshift.chair(c.h), c -> c.make(Makeshift.club()));
+        add("improvised_weapons.fling_a_drink", "a potion or honey bottle and a foe", "Splash a visible foe to break its pursuit for three seconds. Keep the bottle.",
+                Makeshift::canSplash, Makeshift::splash);
         add("licking.salt_lick", "stone", "Taste the rock for salt.",
                 c -> c.block && c.s.isSolid(), c -> c.say(name(c.s).contains("salt")?"Salty":"Plain"));
         add("pottery.wedge_the_clay", "three clay balls on a board", "Knead a flowerpot blank. Join two wedged blanks to fire immediately.",
@@ -172,17 +167,8 @@ public final class FieldCraft {
                     c.o.shrink(1);
                     return c.make(pot);
                 });
-        add("preserving.hang_to_dry", "herbs or peppers and a wooden beam", "Hang to dry. Collect after a day.",
-                c -> c.edit() && (c.s.is(BlockTags.LOGS) || c.at(".*beam")) && (c.hand(".*(herb|pepper|herbs)") || c.h.isEmpty()), c -> dry(c));
-        add("preserving.pot_in_fat", "cooked meat and off-hand dripping or fat", "Pack a portion under fat.",
-                c -> c.hand("cooked_.*") && (marked(c.o,"fat") || c.off(".*fat")) && !c.h.has(ExileFood.CURED.get()), c -> cure(c,true));
-        add("salvage.pull_nails", "four planks and an off-hand hammer", "Salvage nails from planks.",
-                c -> c.h.is(ItemTags.PLANKS) && c.h.getCount()>=4 && c.off(".*hammer") && c.o.isDamageableItem(), c -> {
-            c.h.shrink(3); c.o.hurtAndBreak(1,c.p,EquipmentSlot.OFFHAND);
-            return c.make(TradePerks.reclaimed(named(Items.IRON_NUGGET,"Reclaimed nails")));
-        });
-        add("salvage.strip_wire", "a broken machine", "Salvage one length of wire.",
-                c -> BrokenGear.isBroken(c.h) || c.hand("broken_.*(motor|machine|generator)"), c -> c.make(TradePerks.reclaimed(item("createaddition:copper_wire","immersiveengineering:wire_copper","exile_core:red_wire"))));
+        PreservingWork.init();
+        SalvageWork.actions();
         add("survivor.make_do", "a stick, bone or flint", "Use one piece for an axe, shovel, pick or shears stroke at a station.",
                 c -> c.edit() && c.hand("stick|bone|flint") && c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.work.Workable.Station, c -> {
             var station=(com.cybersicilian.exile_core.work.Workable.Station)c.l.getBlockEntity(c.b);
@@ -239,17 +225,23 @@ public final class FieldCraft {
         }
     }
     static boolean cure(PerkAction c,boolean fat) {
-        ItemStack piece=c.h.copyWithCount(1);
+        var piece=portion(c,fat);
+        if(piece.isEmpty())return false;
+        c.o.shrink(1);
+        return c.make(piece);
+    }
+    static ItemStack portion(PerkAction c,boolean fat) {
+        ItemStack piece=GiftDelivery.stamped(c.l,c.h.copyWithCount(1));
         var food = FoodStacks.food(piece);
         long day = FoodStacks.today(c.l);
         if (food == null || FoodStacks.stage(piece, day).ordinal() > com.cybersicilian.exile.rules.Spoilage.Stage.GOOD.ordinal()
-                || !FoodStacks.shelf(piece,food).rots()) return false;
+                || !FoodStacks.shelf(piece,food).rots()) return ItemStack.EMPTY;
         var stamp = piece.get(ExileFood.STAMP.get());
         piece.set(fat?ExileFood.CURED.get():Pelts.SALTED.get(),Unit.INSTANCE);
         var next = FoodStacks.shelf(piece, FoodStacks.food(piece));
         if (stamp != null) piece.set(ExileFood.STAMP.get(), stamp.afterSmoking(next,day));
         FoodStacks.preserved(c.p,piece);
-        c.o.shrink(1); return c.make(piece);
+        return piece;
     }
     static boolean seal(PerkAction c) {
         if(marked(c.h,"sealed")) { // Open portions kept from older saves.
@@ -267,15 +259,7 @@ public final class FieldCraft {
         Cue.burst(c.l,c.b.getCenter().add(0,.4,0),SoundEvents.HONEYCOMB_WAX_ON,1f,1f,ParticleTypes.WAX_ON,8);
         return true;
     }
-    public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed")); }
-    static boolean dry(PerkAction c) {
-        if(c.data.contains("beam")) {
-            if(!c.data.getString("beamWorld").equals(c.l.dimension().location().toString()) || c.data.getLong("beam")!=c.b.asLong() || active(c.p,"drying")) return false;
-            c.data.remove("beam"); give(c.p,item("exile_core:dried_herbs")); return true;
-        }
-        if(c.h.isEmpty() || c.hand("dried_herbs")) return false;
-        c.data.putString("beamWorld",c.l.dimension().location().toString()); c.h.shrink(1); c.data.putLong("beam",c.b.asLong()); return c.buff("drying",24000);
-    }
+    public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed") || marked(h,"dried")); }
     static boolean load(PerkAction c) {
         var inputs=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b,Direction.UP);
         if(inputs==null) return false;

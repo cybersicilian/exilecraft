@@ -78,7 +78,7 @@
           "text": "spit a mouthful on bare dirt and it all sprouts as grass and flowers",
           "level": 40,
           "needs": "",
-          "how": "Spit a seed onto bare dirt: the dirt round it turns to grass, and a flower or two comes up."
+          "how": "Spit onto bare dirt to grow a flowering patch of grass."
         },
         {
           "id": "sticky_pit",
@@ -94,7 +94,7 @@
           "text": "once a day, spit a storm of seeds that pelts every foe in front of you",
           "level": 90,
           "needs": "",
-          "how": "Spit with a foe in front of you: once a day the spit is a storm of 12 seeds."
+          "how": "After eating fruit, crouch-use an empty hand facing a group of foes. Once per day, each visible foe in the cone gets hit."
         }
       ]
     }

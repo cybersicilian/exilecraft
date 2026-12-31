@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.character.RescuePolicy;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.ArrayList;
 import java.util.List;
@@ -105,7 +106,7 @@ public final class WardBonds {
 
     /** Rekindle. */
     private static void onDeath(LivingDeathEvent e) {
-        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer ally)) return;
+        if (!RescuePolicy.rescuable(e) || !(e.getEntity() instanceof ServerPlayer ally)) return;
         List<ServerPlayer> near = new ArrayList<>(ally.level().getEntitiesOfClass(ServerPlayer.class, ally.getBoundingBox().inflate(REKINDLE_REACH),
                 w -> w != ally && w.isAlive() && w.distanceToSqr(ally) <= REKINDLE_REACH * REKINDLE_REACH && SentinelPerks.ally(w, ally) && NicheActs.real(w) && ExileSkills.has(w, REKINDLE)));
         for (ServerPlayer warder : near) {

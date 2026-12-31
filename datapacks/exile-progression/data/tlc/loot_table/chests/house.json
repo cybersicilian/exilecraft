@@ -13,12 +13,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -130,12 +130,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farm_and_charm:strawberry_tea"
         },
         {
           "type": "minecraft:item",
@@ -295,7 +295,7 @@
               }
             }
           ],
-          "name": "minecraft:charcoal"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:item",
@@ -320,12 +320,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:hide_glue"
         },
         {
           "type": "minecraft:item",
@@ -419,12 +419,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:bread"
+          "name": "meadow:sausage_with_cheese"
         },
         {
           "type": "minecraft:item",
@@ -464,12 +464,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -606,7 +606,7 @@
               }
             }
           ],
-          "name": "minecraft:charcoal"
+          "name": "oritech:coal_dust"
         },
         {
           "type": "minecraft:tag",
@@ -632,12 +632,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 3.0,
+                "max": 2,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",

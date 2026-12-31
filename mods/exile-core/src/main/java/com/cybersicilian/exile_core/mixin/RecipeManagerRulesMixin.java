@@ -65,6 +65,9 @@ abstract class RecipeManagerRulesMixin {
                         return BuiltInRegistries.ITEM.get(id).getDefaultInstance().getMaxDamage();
                     });
         }
+        if (mods.isLoaded("create")) {
+            com.cybersicilian.exile_core.crafting.rules.LargeGridRecipes.apply(kept, ResourceLocation::parse, rules::removesById);
+        }
         return kept;
     }
 

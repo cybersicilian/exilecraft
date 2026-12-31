@@ -37,13 +37,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -67,13 +67,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_tinkers:cordage",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -112,7 +112,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
+          "name": "hexalia:mandrake",
           "functions": [
             {
               "add": false,
@@ -214,13 +214,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -229,13 +229,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ink_sac",
+          "name": "exile_core:parchment",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -259,13 +259,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "candlelight:note_paper",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
@@ -304,7 +304,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "hexalia:witchweed",
           "functions": [
             {
               "add": false,
@@ -421,13 +421,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -466,7 +466,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
+          "name": "botania:mana_powder",
           "functions": [
             {
               "add": false,
@@ -481,7 +481,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_wilderness:duskthorn",
           "functions": [
             {
               "add": false,
@@ -625,13 +625,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "functions": [
             {
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"

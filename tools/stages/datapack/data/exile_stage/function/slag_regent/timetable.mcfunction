@@ -11,7 +11,6 @@ advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s only exile_frontier:slag_regent/root
 advancement grant @s until exile_frontier:slag_regent/scorchsteel
-advancement grant @s until exile_frontier:slag_regent/scorchsteel
 exile trial skill all 30
 give @s exile_frontier:keepers_crucible 1
 give @s exile_frontier:scorchsteel_ingot 1

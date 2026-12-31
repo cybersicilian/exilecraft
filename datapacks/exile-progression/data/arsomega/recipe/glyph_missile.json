@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:firework_rocket"
+      "item": "create:propeller"
     },
     {
       "item": "minecraft:firework_rocket"

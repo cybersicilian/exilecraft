@@ -110,7 +110,8 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     @Override
     public AABB getRenderBoundingBox(CraftingStumpBlockEntity be) {
         var box = BlockEntityRenderer.super.getRenderBoundingBox(be);
-        if (be.kind()==StationKind.HEARTBLOOD_ALTAR) box = box.inflate(1,0,1).expandTowards(0,3.3,0);
+        // Keep the fork in view when the camera follows its tip above the basin.
+        if (be.kind()==StationKind.HEARTBLOOD_ALTAR) box = box.inflate(4,0,2).expandTowards(0,7,0);
         return skyBeam(be) ? box.expandTowards(0, BeaconRenderer.MAX_RENDER_Y, 0) : box;
     }
 

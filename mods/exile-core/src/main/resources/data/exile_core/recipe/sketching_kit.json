@@ -3,7 +3,7 @@
   "category": "equipment",
   "ingredients": [
     {"item": "minecraft:feather"},
-    {"item": "minecraft:stick"},
+    {"tag": "c:rods/wooden"},
     {"item": "minecraft:paper"}
   ],
   "result": {"id": "exile_core:sketching_kit", "count": 1}

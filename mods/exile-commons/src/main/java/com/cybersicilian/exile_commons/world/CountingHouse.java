@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.finance.Exchange;
 import com.cybersicilian.exile_commons.finance.PostalNetwork;
 import com.cybersicilian.exile_commons.finance.TradingDesk;
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
 import com.cybersicilian.exile_commons.finance.MarketDay;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Workforce;
@@ -210,7 +211,7 @@ final class CountingHouse {
                     w.purchase=null;
                     offer.buy(p,t);
                     data.setDirty();
-                    statement(p,w,t.finance,t.settlement.name,balance,"Paid "+offer.terms().price()+" · shop right acquired","");
+                    statement(p,w,t.finance,t.settlement.name,balance,"Paid "+amount(offer.terms().price())+" · shop right acquired","");
                     return 1;
                 }
                 input=sig.order;
@@ -265,7 +266,8 @@ final class CountingHouse {
             if(!book.writs.carries(who) && draft.writs.carries(who))
                 for(var other:data.towns()) Exchange.require(other==t || !other.finance.writs.carries(who),
                         "Report your other expedition first");
-            String result="Ledger "+balance+" → "+after+" · free vault "+book.receipt(spotActor)+" → "+draft.receipt(spotActor);
+            String title=TradingDesk.summary(order.startsWith("will ")?input:order);
+            String result="Ledger "+amount(balance)+" → "+amount(after)+" · free vault "+book.receipt(spotActor)+" → "+draft.receipt(spotActor);
             String seal=who+"|"+order+"|"+result+"|"+cost+"|"+draft.day+
                 (recipient==null?"":"|"+recipient.character+"|"+recipient.invitation);
             if(!signing) {
@@ -276,7 +278,7 @@ final class CountingHouse {
                         order.startsWith("will ")?input:order,balance,after),nonce.toString());
                     return 1;
                 }
-                p.sendSystemMessage(Component.literal(input+"\n"+result+"\n"+draft.warning(order)));
+                p.sendSystemMessage(Component.literal(title+"\n"+result+"\n"+draft.warning(order)));
                 var original=new HashSet<>(book.page(who));
                 for(String line:draft.page(who)) if(!original.contains(line)) p.sendSystemMessage(Component.literal(line));
                 action(p,"✎ Sign Within 30 Seconds","sign "+nonce,true);
@@ -294,7 +296,7 @@ final class CountingHouse {
             data.setDirty();
             if(w!=null) {
                 if(w.account!=0 && !draft.manages(who,w.account)) w.account=0;
-                statement(p,w,draft,t.settlement.name,after,"Sealed · "+input,"");
+                statement(p,w,draft,t.settlement.name,after,"Sealed · "+title,"");
             } else p.sendSystemMessage(Component.literal("Sealed · "+result));
             return 1;
         } catch(IllegalArgumentException|ArithmeticException ex) {
@@ -487,6 +489,7 @@ final class CountingHouse {
                 boolean thunder=day==server.overworld().getDayTime()/24_000L && server.overworld().isThundering();
                 m.run(new MarketDay.Conditions(day,(long)s.safetyWithGuards(),thunder,
                         Settlement.SHUT.test(s),roads,s.id.getLeastSignificantBits()));
+                var rents = RentDay.stage(server, t, day, b.day, m, duplicates, transfers.keySet());
                 EconomyLink.financeAccess().requireSettlement();
                 s.market.addTreasury(m.treasury-s.market.treasury());
                 before.replaceAll((g,n)->m.stock.get(g)-n);
@@ -494,6 +497,7 @@ final class CountingHouse {
                 post.register(s.id,m);
                 for(var q:s.people) if(!duplicates.contains(q.id)) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 bequests.run();
+                rents.run();
                 t.finance=b;
                 changed=true;
                 data.setDirty();

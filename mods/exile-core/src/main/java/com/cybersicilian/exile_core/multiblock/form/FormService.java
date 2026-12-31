@@ -60,7 +60,7 @@ public final class FormService {
      */
     public static final String FORMED_HINT = "exile_core:formed";
 
-    private record Candidate(ResourceLocation id, MultiblockDefinition def, FormSpec spec, boolean anchored, int size) {
+    private record Candidate(ResourceLocation id, MultiblockDefinition def, FormSpec spec, boolean anchored, int size, boolean modular) {
         Optional<FormSearch.Result> search(ServerLevel level, BlockPos at, BlockLookup around) {
             if (!anchored) {
                 int r = 2 * def.reach();
@@ -154,7 +154,10 @@ public final class FormService {
                 var pattern = def.pattern();
                 var key = pattern.keys().get(pattern.controller());
                 if (anchored && (key == null || !BlockMatcher.anyMatches(key, around.at(0,0,0)))) return;
-                out.add(new Candidate(id, def, spec, anchored, pattern.cells(0).size()));
+                int size = pattern.cells(0).size();
+                out.add(new Candidate(id, def, spec, anchored, size, false));
+                var modular = FramePlans.alternative(def, spec);
+                if (modular != null) out.add(new Candidate(id, modular, spec, anchored, size, true));
             });
         });
         out.sort(Comparator.comparingInt(Candidate::size).reversed().thenComparing(c -> c.id().toString()));
@@ -170,6 +173,8 @@ public final class FormService {
             ExileCore.LOGGER.error("Multiblock {} can't form: {}", c.id(), ex.getMessage());
             return false;
         }
+        var plan = c.modular() ? FramePlans.get(c.id(), c.spec()) : null;
+        if (c.modular() && plan == null) return false;
         Map<BlockPos, BlockState> originals = new LinkedHashMap<>();
         Map<BlockPos, CompoundTag> saved = new LinkedHashMap<>();
         for (FormLayout.PartCell cell : layout.cells()) {
@@ -177,7 +182,15 @@ public final class FormService {
             BlockPos at = controller.offset(offset);
             BlockState state = level.getBlockState(at);
             if (FormedParts.isFormed(state)) return false;   // already part of a machine
+            if ((state.getBlock() instanceof MachineFrame) != (plan != null && cell.key() == plan.frame().charAt(0))) return false;
             if (state.isAir() && !offset.equals(BlockPos.ZERO)) continue;
+            if (MachineFrame.staged(state)) {
+                if (plan==null || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
+                        || !FrameAssembly.fits(part,plan,offset,p.rotation())) return false;
+                // The same physical part and its rack survive binding. Never nest paid items in originalData.
+                originals.put(offset,MachineFrame.loose(state));
+                continue;
+            }
             originals.put(offset, state);
             BlockEntity be = level.getBlockEntity(at);
             if (be != null) saved.put(offset, be.saveWithId(level.registryAccess()));
@@ -186,9 +199,14 @@ public final class FormService {
         originals.forEach((offset, state) -> {
             if (offset.equals(BlockPos.ZERO)) return;
             BlockPos at = controller.offset(offset);
-            level.removeBlockEntity(at);   // so a chest in the frame doesn't spill as it goes
-            level.setBlock(at, FormedBlock.formedFrom(FormRegistry.PART.get().defaultBlockState(), state, level, at), QUIET);
-            if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part) part.set(controller, state, saved.get(offset));
+            if (!MachineFrame.staged(level.getBlockState(at))) level.removeBlockEntity(at); // do not spill a chest
+            var bound = state.getBlock() instanceof MachineFrame ? state.setValue(MachineFrame.BOUND,true)
+                    : FormedBlock.formedFrom(FormRegistry.PART.get().defaultBlockState(),state,level,at);
+            level.setBlock(at,bound,QUIET);
+            if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part) {
+                part.set(controller,state,saved.get(offset));
+                if (part.fitted()) level.invalidateCapabilities(at);
+            }
         });
         BlockState controllerWas = originals.get(BlockPos.ZERO);
         level.removeBlockEntity(controller);
@@ -242,6 +260,7 @@ public final class FormService {
 
     /** A use on a formed cell: the behaviour gets the part under the crosshair; no behaviour, the use passes. */
     public static ItemInteractionResult use(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (hit != null && FrameSocket.preview(stack)) return FrameSocket.showFit(level,pos,player,hit.getDirection());
         Optional<FormedMasterBlockEntity> found = FormedParts.master(level, pos);
         if (found.isPresent() && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.usePlate(found.get(), pos, player, hand, stack, hit))
             return ItemInteractionResult.SUCCESS;   // the control part's plate opens the machine panel (#2552)

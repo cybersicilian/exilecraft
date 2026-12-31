@@ -1009,7 +1009,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:steel_shard",
           "weight": 1,
           "functions": [
             {
@@ -1184,7 +1184,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 5,
           "functions": [
             {

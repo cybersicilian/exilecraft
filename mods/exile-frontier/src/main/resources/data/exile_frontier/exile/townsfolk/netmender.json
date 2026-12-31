@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "exile_tinkers:cordage",
+      "farmersdelight:safety_net",
       "minecraft:string",
       "minecraft:cobweb",
       "minecraft:lead"
@@ -21,14 +23,31 @@
   "goods": [],
   "wares": [
     {
-      "item": "minecraft:string",
-      "count": 8,
-      "copper": 20
+      "item": "exile_tinkers:cordage",
+      "count": 4,
+      "copper": 24
     },
     {
-      "item": "minecraft:lead",
+      "item": "farmersdelight:safety_net",
       "count": 1,
-      "copper": 40
+      "copper": 46
+    },
+    {
+      "item": "tide:fishing_line",
+      "copper": 35,
+      "per_day": 1
+    },
+    {
+      "item": "supplementaries:rope",
+      "count": 2,
+      "copper": 60,
+      "per_day": 1
+    },
+    {
+      "item": "meadow:climbing_rope",
+      "count": 2,
+      "copper": 84,
+      "per_day": 1
     }
   ],
   "likes": [

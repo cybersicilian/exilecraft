@@ -8,6 +8,10 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.purse.Purse;
 import io.netty.buffer.ByteBuf;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.Hitchhiking;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -56,10 +60,11 @@ public final class Coaches {
     }
 
     /** Server to client: the board at a stop, with the purse's coin so the client lights what it can pay. */
-    public record Stop(BlockPos sign, long purse, List<Fare> fares) implements CustomPacketPayload {
+    public record Stop(BlockPos sign, long purse, List<Fare> fares, UUID quote) implements CustomPacketPayload {
         public static final Type<Stop> TYPE = new Type<>(ExileCommons.id("coach_stop"));
         public static final StreamCodec<FriendlyByteBuf, Stop> CODEC = StreamCodec.of((buf, s) -> {
             buf.writeBlockPos(s.sign);
+            buf.writeUUID(s.quote);
             buf.writeVarLong(s.purse);
             buf.writeVarInt(s.fares.size());
             for (Fare f : s.fares) {
@@ -70,11 +75,12 @@ public final class Coaches {
             }
         }, buf -> {
             BlockPos sign = buf.readBlockPos();
+            UUID quote = buf.readUUID();
             long purse = buf.readVarLong();
             int n = Math.min(buf.readVarInt(), MOST_STOPS);
             List<Fare> fares = new ArrayList<>(n);
             for (int i = 0; i < n; i++) fares.add(new Fare(buf.readUUID(), buf.readUtf(64), buf.readVarInt(), buf.readVarLong()));
-            return new Stop(sign, purse, fares);
+            return new Stop(sign, purse, fares, quote);
         });
 
         @Override
@@ -84,10 +90,11 @@ public final class Coaches {
     }
 
     /** Client to server: ride from the stop at {@code sign} to {@code town}. */
-    public record Ride(BlockPos sign, UUID town) implements CustomPacketPayload {
+    public record Ride(BlockPos sign, UUID town, UUID quote) implements CustomPacketPayload {
         public static final Type<Ride> TYPE = new Type<>(ExileCommons.id("coach_ride"));
         public static final StreamCodec<ByteBuf, Ride> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, Ride::sign, net.minecraft.core.UUIDUtil.STREAM_CODEC, Ride::town, Ride::new);
+                BlockPos.STREAM_CODEC, Ride::sign, net.minecraft.core.UUIDUtil.STREAM_CODEC, Ride::town,
+                net.minecraft.core.UUIDUtil.STREAM_CODEC, Ride::quote, Ride::new);
 
         @Override
         public Type<Ride> type() {
@@ -96,22 +103,35 @@ public final class Coaches {
     }
 
     /** A rider in the dark, and where and when they step down. */
-    private record Riding(ServerLevel level, double x, double z, long due) {
+    private record Riding(ServerLevel level, double x, double z, long due, UUID owner, UUID start, UUID end, boolean paid) {
     }
 
     private static final Map<UUID, Riding> RIDING = new HashMap<>();
+
+    static final String COMPANY="hitchhiking.good_company";
+    private record Arrival(UUID owner, UUID prior, UUID town, BlockPos door, long expires, String dimension) {
+        boolean valid(ServerPlayer p) {
+            return Characters.is(p,owner) && p.level().dimension().location().toString().equals(dimension)
+                    && p.level().getGameTime()<expires && door.closerToCenterThan(p.position(),REACH)
+                    && ExileSkills.has(p,COMPANY);
+        }
+    }
+    private record Offer(UUID id, UUID owner, BlockPos door, UUID from, List<Fare> choices, Arrival story, long expires) {}
+    private static final Map<ServerPlayer,Arrival> arrivals=new java.util.WeakHashMap<>();
+    private static final Map<ServerPlayer,Offer> offers=new java.util.WeakHashMap<>();
 
     private Coaches() {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var r = event.registrar("1");
+        var r = event.registrar("2");
         r.playToClient(Stop.TYPE, Stop.CODEC, (stop, ctx) -> ctx.enqueueWork(
                 () -> com.cybersicilian.exile_commons.client.CoachBoard.open(stop)));
         r.playToServer(Ride.TYPE, Ride.CODEC, Coaches::onRide);
     }
 
     public static void init() {
+        Hitchhiking.coach=Coaches::story;
         NeoForge.EVENT_BUS.addListener(Coaches::onUse);
         NeoForge.EVENT_BUS.addListener(Coaches::onTick);
     }
@@ -185,36 +205,82 @@ public final class Coaches {
         if (fares.isEmpty()) {
             Cue.no(p, sign, Why.EMPTY);
         } else {
-            PacketDistributor.sendToPlayer(p, new Stop(sign.immutable(), Purse.spendable(p), fares));
-            for (Fare fare : fares) TownBook.mention(p, fare.town());
+            show(p,sign,at.get().town().settlement.id,fares,null);
         }
+        return true;
+    }
+
+    private static void show(ServerPlayer p,BlockPos point,UUID town,List<Fare> choices,Arrival story) {
+        var quote=new Offer(UUID.randomUUID(),Characters.id(p),point.immutable(),town,choices,story,p.level().getGameTime()+1200);
+        if (!ToClient.send(p,new Stop(quote.door,Purse.spendable(p),choices,quote.id))) return;
+        offers.put(p,quote);
+        for (Fare fare:choices) TownBook.mention(p,fare.town());
+    }
+
+    /** One adjoining stop, never a return or a second story ride. Road law and tolls still apply. */
+    static boolean onward(UUID prior,UUID here,CoachFares.Trip trip) {
+        return !trip.town().equals(prior) && !trip.town().equals(here)
+                && departure(trip).equals(here);
+    }
+
+    static UUID departure(CoachFares.Trip trip) {
+        var road=trip.last();
+        return road.a.equals(trip.town()) ? road.b : road.a;
+    }
+
+    private static boolean story(ServerPlayer p,boolean apply) {
+        var arrived=arrivals.get(p);
+        if (arrived==null || !arrived.valid(p) || RIDING.containsKey(p.getUUID())) return false;
+        if (!apply) return true;
+        var data=SettlementData.get(p.server);
+        var town=data.town(arrived.town).orElse(null);
+        if (town==null) return false;
+        var choices=new ArrayList<Fare>();
+        for (var e:fares(data,town)) if (onward(arrived.prior,arrived.town,e.getValue())) {
+            var full=e.getKey();
+            choices.add(new Fare(full.town(),full.name(),full.blocks(),e.getValue().toll()));
+        }
+        if (choices.isEmpty()) return false;
+        show(p,arrived.door,arrived.town,choices,arrived);
         return true;
     }
 
     private static void onRide(Ride ride, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (!(ctx.player() instanceof ServerPlayer p) || RIDING.containsKey(p.getUUID())) return;
-            ServerLevel level = p.serverLevel();
-            if (p.distanceToSqr(ride.sign().getCenter()) > REACH * REACH) return;
-            Optional<At> at = stop(level, ride.sign());
-            if (at.isEmpty()) return;
-            Optional<CoachFares.Trip> go = fares(at.get().data(), at.get().town()).stream().map(Map.Entry::getValue)
-                    .filter(t -> t.town().equals(ride.town())).findFirst();
+            if (!(ctx.player() instanceof ServerPlayer p) || RIDING.containsKey(p.getUUID()) || !p.isAlive() || p.isSpectator()) return;
+            ServerLevel level=p.serverLevel();
+            var offer=offers.get(p);
+            if (offer==null || !offer.id.equals(ride.quote()) || !offer.door.equals(ride.sign())
+                    || !Characters.is(p,offer.owner) || level.getGameTime()>=offer.expires
+                    || !offer.door.closerToCenterThan(p.position(),REACH)) return;
+            offers.remove(p);
+            var data=SettlementData.get(p.server);
+            var from=data.town(offer.from).orElse(null);
+            if (from==null || !from.dimension.equals(level.dimension().location().toString())) return;
+            Arrival story=offer.story;
+            if (story!=null) {
+                if (arrivals.get(p)!=story || !story.valid(p)) return;
+            } else if (stop(level,ride.sign()).filter(s->s.town()==from).isEmpty()) return;
+            var go=fares(data,from).stream().map(Map.Entry::getValue)
+                    .filter(t->t.town().equals(ride.town()) && (story==null || onward(story.prior,story.town,t))).findFirst();
             if (go.isEmpty()) return;
-            if (!Purse.pay(p, go.get().price())) {
-                Cue.no(p, ride.sign(), Why.EMPTY);
+            long cost=story==null ? go.get().price() : go.get().toll();
+            if (offer.choices.stream().noneMatch(f -> f.town().equals(ride.town()) && f.copper()==cost)) return;
+            if (!CountingHouse.local() || !Purse.pay(p,cost)) {
+                Cue.no(p,ride.sign(),Why.EMPTY);
                 return;
             }
-            at.get().town().settlement.market.addTreasury(go.get().fare()); // the town runs the coach
-            go.get().tolls().forEach(t -> t.keeper().addTreasury(t.copper())); // where the realms' tolls go
-            at.get().data().setDirty();
+            arrivals.remove(p);
+            if (story==null) from.settlement.market.addTreasury(go.get().fare());
+            go.get().tolls().forEach(t -> t.keeper().addTreasury(t.copper()));
+            data.setDirty();
             Transport.Link l = go.get().last();
             int end = l.b.equals(ride.town()) ? l.route.size() - 1 : 0;
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, RIDE_TICKS + 30, 0, false, false));
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, RIDE_TICKS, 6, false, false));
             level.playSound(null, p.blockPosition(), SoundEvents.HORSE_GALLOP, SoundSource.NEUTRAL, 0.8f, 0.9f);
             RIDING.put(p.getUUID(), new Riding(level, l.route.x(end) + 0.5, l.route.z(end) + 0.5,
-                    level.getGameTime() + RIDE_TICKS));
+                    level.getGameTime() + RIDE_TICKS, offer.owner, departure(go.get()), ride.town(), story==null && !Purse.free(p)));
         });
     }
 
@@ -224,13 +290,18 @@ public final class Coaches {
         RIDING.entrySet().removeIf(r -> {
             ServerPlayer p = e.getServer().getPlayerList().getPlayer(r.getKey());
             Riding ride = r.getValue();
-            if (p == null) return true;
+            if (p == null || !p.isAlive() || !Characters.is(p,ride.owner) || ride.level()!=p.level()) return true;
             if (ride.level().getGameTime() < ride.due()) return false;
             int x = (int) Math.floor(ride.x()), z = (int) Math.floor(ride.z());
             ride.level().getChunk(x >> 4, z >> 4); // load the far end before reading its ground
             int y = ride.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             p.stopRiding();
             p.teleportTo(ride.level(), ride.x(), y, ride.z(), p.getYRot(), p.getXRot());
+            if (ride.paid && ExileSkills.has(p,COMPANY) && p.position().distanceToSqr(ride.x,y,ride.z)<4) {
+                arrivals.put(p,new Arrival(ride.owner,ride.start,ride.end,p.blockPosition(),p.level().getGameTime()+2400,
+                        p.level().dimension().location().toString()));
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("Good Company · Alt + Use for one more stop"),true);
+            }
             ride.level().playSound(null, BlockPos.containing(ride.x(), y, ride.z()), SoundEvents.HORSE_BREATHE,
                     SoundSource.NEUTRAL, 0.8f, 1f);
             return true;

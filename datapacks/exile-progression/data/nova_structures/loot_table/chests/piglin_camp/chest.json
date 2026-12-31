@@ -85,7 +85,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -104,13 +104,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:nether_grout"
         },
         {
           "type": "minecraft:item",
@@ -177,45 +177,33 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "tconstruct:scorched_soul_glass"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 12.0,
-                "min": 5.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "immersiveengineering:slag_glass"
         },
         {
           "type": "minecraft:item",

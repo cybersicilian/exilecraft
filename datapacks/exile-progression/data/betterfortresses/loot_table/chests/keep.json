@@ -40,7 +40,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:item",
@@ -270,7 +270,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:scorched_soul_glass",
           "weight": 10,
           "functions": [
             {
@@ -333,7 +333,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "immersiveengineering:slag_glass",
           "weight": 20,
           "functions": [
             {
@@ -459,7 +459,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:blazing_bone",
           "weight": 10,
           "functions": [
             {

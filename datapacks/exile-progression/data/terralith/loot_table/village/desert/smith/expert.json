@@ -484,15 +484,11 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6,
-                "min": 3
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:brass_wire",
           "weight": 10
         },
         {
@@ -515,30 +511,22 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10,
-                "min": 3
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "create:brass_nugget",
           "weight": 15
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6,
-                "min": 3
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "create:cogwheel",
           "weight": 15
         }
       ],
@@ -897,7 +885,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:steel_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1112,15 +1100,11 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10,
-                "min": 3
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 15
         },
         {
@@ -1430,15 +1414,11 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10,
-                "min": 3
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "oritech:small_nickel_dust",
           "weight": 15
         },
         {
@@ -1460,15 +1440,11 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6,
-                "min": 3
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "create_submarine:steel_cable",
           "weight": 15
         }
       ],

@@ -27,14 +27,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:potato",
+          "name": "farmersdelight:onion",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -43,14 +43,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_mutton_chops",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               },
               "add": false
             }
@@ -74,7 +74,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "exile_commons:coins",
@@ -161,39 +161,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:potato",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 5
-              },
-              "add": false
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:bread",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              },
-              "add": false
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:lettuce",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -201,6 +169,38 @@
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 4
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 10,
+          "name": "farm_and_charm:strawberry_tea",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 10,
+          "name": "farmersdelight:fried_egg",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
               },
               "add": false
             }
@@ -279,7 +279,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:rose_gold_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -311,14 +311,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               },
               "add": false
             }
@@ -327,14 +327,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:apple",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -342,7 +342,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "exile_commons:coins",
@@ -440,7 +440,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cobalt_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -456,14 +456,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:potato",
+          "name": "farmersdelight:onion",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 4
               },
               "add": false
             }
@@ -488,14 +488,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:apple",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -503,7 +503,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "exile_commons:coins",
@@ -624,7 +624,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:nickel_wire",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -656,14 +656,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farmersdelight:apple_pie",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               },
               "add": false
             }
@@ -672,14 +672,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:apple",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -687,7 +687,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "exile_commons:coins",

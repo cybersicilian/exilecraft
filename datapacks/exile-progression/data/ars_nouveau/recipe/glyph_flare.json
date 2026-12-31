@@ -5,19 +5,10 @@
       "item": "ars_nouveau:fire_essence"
     },
     {
-      "item": "minecraft:flint"
-    },
-    {
-      "item": "minecraft:flint"
+      "item": "create:cinder_flour"
     },
     {
       "item": "minecraft:fire_charge"
-    },
-    {
-      "item": "minecraft:fire_charge"
-    },
-    {
-      "item": "minecraft:blaze_rod"
     },
     {
       "tag": "irons_spellbooks:fire_focus"

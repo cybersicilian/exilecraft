@@ -104,6 +104,23 @@ class HeartbloodAltar(unittest.TestCase):
                     self.assertTrue(hi[0] < .01 or lo[0] > 15.99 or hi[2] < .01 or lo[2] > 15.99,
                                     (piece["model"], lo, hi, "keep the altar accessible"))
 
+    def test_cairn_feedback_assets(self):
+        sounds = read(ASSETS / "sounds.json")
+        lang = read(ASSETS / "lang/en_us.json")
+        for name in ("chalice", "tempest_pulse", "tempest_release"):
+            event = sounds["ritual."+name]
+            self.assertTrue(lang[event["subtitle"]])
+            self.assertEqual(event["sounds"], ["exile_core:ritual/"+name])
+            data = (ASSETS / "sounds/ritual" / (name+".ogg")).read_bytes()
+            self.assertEqual(data[:4], b"OggS")
+            header = data.index(b"\x01vorbis")
+            self.assertEqual(data[header+11], 1, "positional effects must be mono")
+            self.assertEqual(int.from_bytes(data[header+12:header+16], "little"), 48000)
+        dress = read(DATA / "exile/multiblocks/heartblood_circle.json")["form"]["dress"]
+        for i in range(4):
+            cup = next(d for d in dress if d["model"].endswith(f"_cup_{i}"))
+            self.assertEqual(cup["when"], [f"key:cup_{i}", f"!until:pour_until_{i}"])
+
     def test_chalice_surfaces_fit_the_four_bowls(self):
         body = read(DATA / "exile/multiblocks/heartblood_circle.json")["form"]["body"]
         models = ASSETS / "models/formed"

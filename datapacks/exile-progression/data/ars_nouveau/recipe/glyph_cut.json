@@ -9,6 +9,9 @@
     },
     {
       "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "minecraft:wool"
     }
   ],
   "output": {

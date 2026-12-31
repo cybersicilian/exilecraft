@@ -300,8 +300,9 @@ public final class SinteringFurnace implements StockMachine {
 
     @Override public MachinePanel.Recipe recipe(FormedMachine m) {
         var input = stock(m).kind();
-        return match(input).map(job -> PanelReadings.batch(input.copyWithCount(job.inCount()), job.output(),
-                PanelReadings.period(m, baseTicks()), PanelReadings.stats(m).jobs(), job.fe(), job.argonMb(), "argon"))
+        return match(input).map(job -> PanelReadings.inlet(
+                PanelReadings.batch(input.copyWithCount(job.inCount()), job.output(), PanelReadings.period(m, baseTicks()),
+                        PanelReadings.stats(m).jobs(), job.fe(), job.argonMb(), "argon"), gasTank(m), List.of(ARGON)))
                 .orElse(MachinePanel.Recipe.NONE);
     }
 }

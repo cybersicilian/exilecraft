@@ -3,7 +3,16 @@
   "with": "giver",
   "goods": [
     "ore",
-    "ingots"
+    "ingots",
+    "raw_copper",
+    "copper",
+    "zinc_ore",
+    "zinc",
+    "brass",
+    "raw_gold",
+    "gold",
+    "copper_rods",
+    "brass_rods"
   ],
   "days": 5,
   "days_of_use": 4,

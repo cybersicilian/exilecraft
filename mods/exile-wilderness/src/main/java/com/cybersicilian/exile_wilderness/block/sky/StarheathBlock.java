@@ -108,7 +108,10 @@ public class StarheathBlock extends BaseEntityBlock {
     }
 
     private boolean eligible(Level level, BlockPos pos) {
-        return level.isNight() && place(level, pos) && level.canSeeSky(pos.above())
+        // The skylight cache can still describe open sky in the tick a solid lid was set on the plant.
+        BlockPos above = pos.above();
+        return level.isNight() && place(level, pos) && level.canSeeSky(above)
+                && level.getBlockState(above).getLightBlock(level, above) < level.getMaxLightLevel()
                 && level.getBlockEntity(pos) instanceof StarheathBlockEntity plant
                 && plant.available(level.getDayTime());
     }

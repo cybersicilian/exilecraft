@@ -5,14 +5,12 @@ import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
 import static java.lang.Math.*;
 
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.network.chat.Component;
 
 /** The carcass, sight glass and engraved state strip. A passer-by reads these without a panel request. */
 final class PlateFrame {
@@ -24,6 +22,7 @@ final class PlateFrame {
     private PlateFrame() {}
 
     static void cabinet(WorldInk ink,Era era,Kind state,double share,boolean near) {
+        CabinetCase.mount(ink,era);
         var die=ink.stock;
         int rim=die.rim(),face=die.face(),bright=die.accent();
         double z=12*ink.finish.relief();
@@ -41,7 +40,7 @@ final class PlateFrame {
             return;
         }
         if (ink.close) {
-            for(int y:new int[]{5,H-5}) for(int x:new int[]{6,W-6}) {
+            if (ink.shell.fasteners()) for(int y:new int[]{5,H-5}) for(int x:new int[]{6,W-6}) {
                 ink.plane(z+.6);
                 ink.die(InstrumentSprite.SCREW,x-7,y-7,14,14);
             }
@@ -49,7 +48,20 @@ final class PlateFrame {
         }
         ink.slab(11,11,W-22,41,1,4,rim,0x33261c);
         ink.slab(11,304,W-22,H-315,1,3,rim,0x241b15);
-        ink.solid(13,305,W-26,1.6,4,0xff000000|bright,ink.print);
+        if (ink.close) {
+            // A fixed, replaceable enamel strip with an inset legend, pilot lamp and scale.
+            ink.mould.shoe(12,305,504,66,3,6.1,rim,bright);
+            ink.mould.shoe(66,306.4,444,46.5,6,9.3,0x251b15,face);
+            ink.mould.band(68,308.2,440,43,3.5,9.34,.8,9.43,rim);
+            if (ink.shell.fasteners()) for(int x:new int[]{75,501}) {
+                ink.plane(9.51);
+                ink.die(InstrumentSprite.SCREW,x-4,325.5,8,8);
+            }
+            ink.mould.shoe(15,308,48,59,6,8.5,face,bright);
+            ink.mould.band(16,309,46,57,4,8.52,1.5,9.45,rim);
+            ink.mould.band(70,353.6,433,14.1,3.7,6.2,1.5,8,bright);
+            ink.mould.band(71.5,355.1,430,11.1,2.4,8,1.2,6.4,rim);
+        }
         lamp(ink,39,336,state,.93);
         progress(ink,76,356,421,9,share,state);
         if (era==Era.STAR) projection(ink,state,share);
@@ -91,15 +103,25 @@ final class PlateFrame {
         glyph(ink,x,y,4.25*factor,0x211610,symbol.rows(),14);
     }
     static void glyph(WorldInk ink,double x,double y,double em,int rgb,int[] rows,double depth) {
-        for(int j=0;j<5;j++) for(int i=0;i<5;i++) if ((rows[j]&(16>>i))!=0)
+        for(int j=0;j<5;j++) for(int i=0;i<5;i++) if ((rows[j]&(1<<i))!=0)
             ink.solid(x+em*(i-2.5),y+em*(j-2.5),em+.03,em+.03,depth,0xff000000|rgb,LightTexture.FULL_BRIGHT);
     }
     static void progress(WorldInk ink,double x,double y,double width,double h,double fraction,Kind state) {
         double filled=clamp(fraction,0,1)*width;
-        ink.solid(x,y,width,h,5,0xff655441,ink.light);
-        ink.solid(x,y,filled,h,6,shade(state==Kind.WORKING?ink.finish.light():MachineKit.colour(state),1.15),ink.print);
-        for (int i=1;i<10;i++) ink.solid(x+width*i/10,y,1.3,h,6.6,0xff332721,ink.light);
-        ink.solid(x+filled-1.5,y-2,3.1,h+4,8,0xffffe7a6,LightTexture.FULL_BRIGHT);
+        int signal=state==Kind.WORKING?ink.finish.light():MachineKit.colour(state);
+        ink.solid(x,y,width,h,6.5,shade(ink.stock.rim(),.64),ink.light);
+        if (filled>0) {
+            ink.solid(x,y,filled,h,6.7,shade(signal,1.06),ink.print);
+            ink.solid(x,y,filled,h*.22,6.9,shade(signal,1.41),ink.print);
+            ink.solid(x,y+h*.79,filled,h*.21,6.9,shade(signal,.62),ink.print);
+        }
+        for (int i=1;i<20;i++) {
+            double length=i%5==0?h:i%2==0?h*.58:h*.3;
+            ink.solid(x+width*i/20,y,.95,length,7,0xff382816,ink.light);
+        }
+        double pos=x+filled;
+        ink.mould.shoe(pos-2.9,y-1.8,5.8,h+3.6,7.1,10.6,ink.stock.face(),ink.stock.accent());
+        ink.solid(pos-.86,y-.5,1.72,h+1,10.7,0xffffe7a6,LightTexture.FULL_BRIGHT);
     }
 
     /** The three planes carry the live state and completion, with a translucent volume between. */
@@ -118,6 +140,11 @@ final class PlateFrame {
     static void engine(WorldInk ink,InstrumentBook.Rig spec,Area box,double turn,
                        boolean moving,boolean loaded,boolean output,boolean fault) {
         ink.slab(box.x(),box.y(),box.w(),box.h(),1,2,ink.stock.rim(),0x160f0a);
+        if (ink.close) {
+            ink.mould.band(box.x(),box.y(),box.w(),box.h(),6,2,1.55,7,ink.stock.face());
+            ink.mould.band(box.x()+1.55,box.y()+1.55,box.w()-3.1,box.h()-3.1,4.5,7,1.15,7.25,ink.stock.accent());
+            ink.mould.band(box.x()+2.7,box.y()+2.7,box.w()-5.4,box.h()-5.4,3.85,7.25,2,2,ink.stock.rim());
+        }
         ink.plane(3);
         if (spec.firebox() && moving)
             ink.shade(InstrumentSprite.HALO,box.x(),box.y(),box.w(),box.h(),ink.finish.light(),ink.finish.glow());
@@ -130,22 +157,10 @@ final class PlateFrame {
         ink.heat(false,turn);
     }
 
-    static void gauge(WorldInk ink,Area box,MachinePanel.Gauge gauge,double share) {
-        ink.recess(box);
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        double r=min(box.w()*.405,box.h()*.37);
-        double x=box.cx(),y=box.cy()-4;
-        ink.die(InstrumentSprite.DIAL,x-r,y-r,2*r,2*r);
-        double angle=154+232*clamp(share,0,1)-180;
-        ink.pivot(x,y,angle);
-        ink.die(InstrumentSprite.POINTER,x-.849*r,y-.065*r,.94*r,.13*r);
-        ink.pop();
-        ink.die(InstrumentSprite.HUB,x-.13*r,y-.13*r,r*.26,r*.26);
-        ink.pane(x-r*.78,y-r*.71,r*1.56,r*1.45,ink.depth()+.8);
-        ink.plane(ink.depth()+1);
-        Component reading=Component.literal(gauge.figure());
-        if (!gauge.unit().isBlank()) reading=reading.copy().append(" ").append(Component.translatable(gauge.unit()));
-        ink.text(reading,x,box.bottom()-11,box.w()-8,13,CREAM);
+    /** Clear the lamp above and the progress strip below, even with three gauges. */
+    static Area distantGauge(int count,int index) {
+        int size=min(196,(W-32)/count-8);
+        return new Area((W-count*(size+8))/2+4+index*(size+8),210-size/2,size,size);
     }
 
     static void lever(WorldInk ink,MachinePlates.Lever lever,double position,boolean small) {

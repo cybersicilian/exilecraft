@@ -1,4 +1,6 @@
 {
+  "windows": {"upper": ["meter.load", "gauge.0"], "lower": ["control.redstone", "control.feed", "meter.outlet"], "auxiliary": ["control.eject", "control.feed_rate", "meter.cycle"], "tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "housing": {"hearth":{"depth":1.35, "lip":14, "hinges":true}},
   "machines": ["exile_core:gravel_riddle"],
   "signatures": ["sieve"],
   "material": "timber",

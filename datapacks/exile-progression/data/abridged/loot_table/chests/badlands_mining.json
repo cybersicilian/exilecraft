@@ -312,7 +312,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -895,7 +895,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tconstruct:cobalt_shard"
         },
         {
           "type": "minecraft:tag",
@@ -1239,7 +1239,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",

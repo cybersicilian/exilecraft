@@ -18,7 +18,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:quartz",
+          "name": "tconstruct:scorched_soul_glass",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -50,7 +50,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "create:cinder_flour",
           "type": "minecraft:item",
           "weight": 15
         },

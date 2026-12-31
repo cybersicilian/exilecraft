@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/resonance_rune"
+    },
+    "lit=true": {
+      "model": "exile_core:block/resonance_rune_lit"
+    }
+  }
+}

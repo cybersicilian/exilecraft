@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.progress.ProgressTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -38,11 +39,13 @@ public final class RightClickHarvestXpGameTest {
         BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
         level.setBlockAndUpdate(pos.below(), Blocks.FARMLAND.defaultBlockState());
         long[] xp = {ExileXp.of(p).xp(Skill.FARMING)};
+        int[] replanted = {0};
         Runnable harvestPays = () -> {
             long now = ExileXp.of(p).xp(Skill.FARMING);
             if (now <= xp[0]) MockPlayers.leave(p);
             helper.assertTrue(now > xp[0], "a right-click harvest paid no Farming XP (" + xp[0] + " -> " + now + ")");
             xp[0] = now;
+            assertCrops(helper, p, ++replanted[0]);
         };
         helper.startSequence()
                 .thenExecute(() -> harvest(level, pos, p, true)).thenIdle(2).thenExecute(harvestPays)
@@ -63,10 +66,20 @@ public final class RightClickHarvestXpGameTest {
                 .thenExecute(() -> harvest(level, pos, p, false)).thenIdle(2)
                 .thenExecute(() -> {
                     long now = ExileXp.of(p).xp(Skill.FARMING);
+                    assertCrops(helper, p, 0);
                     MockPlayers.leave(p);
                     helper.assertTrue(now == start, "a refused harvest paid Farming XP (" + start + " -> " + now + ")");
                 })
                 .thenSucceed();
+    }
+
+    private static void assertCrops(GameTestHelper helper, ServerPlayer p, int expected) {
+        var tallies = p.getData(ProgressTriggers.TALLIES);
+        int replanted = tallies.get("hint|exile_core:replant|minecraft:wheat");
+        int placed = tallies.get("hint|place|#minecraft:crops");
+        if (replanted != expected || placed != 0) MockPlayers.leave(p);
+        helper.assertTrue(replanted == expected, "expected " + expected + " replants, got " + replanted);
+        helper.assertTrue(placed == 0, "a harvest permission check counted as planting a crop");
     }
 
     /** A ripe wheat harvested as RightClickHarvest does it; {@code allowed} false stands for a refused place check. */

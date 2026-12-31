@@ -58,6 +58,19 @@ class SurfaceTest {
         assertEquals(0,mesh.quads());
     }
 
+    @Test void distantDialsClearTheLampProgressAndEachOther() {
+        for (int count=1;count<=com.cybersicilian.exile_core.multiblock.panel.MachinePlates.MAX_GAUGES;count++) {
+            int edge=12;
+            for (int i=0;i<count;i++) {
+                var box=PlateFrame.distantGauge(count,i);
+                assertTrue(box.x()>=edge && box.end()<=PlateFrame.W-12);
+                assertTrue(box.y()>=112 && box.bottom()<325);
+                assertEquals(box.w(),box.h());
+                edge=box.end()+1;
+            }
+        }
+    }
+
     @Test void drawersAndCaptionsStayInsideBothFramesAtEveryDensity() {
         for(var bay:new RackLayout.Bay[]{RackLayout.Bay.SCREEN,RackLayout.Bay.PLATE}) {
             for(int total=1;total<=45;total++) {

@@ -8,5 +8,6 @@
   "furniture": {
     "rug": 1
   },
-  "reward": "minecraft:howl_pottery_sherd"
+  "reward": "minecraft:howl_pottery_sherd",
+  "furnishing": "dustydecorations:cowhide_rug"
 }

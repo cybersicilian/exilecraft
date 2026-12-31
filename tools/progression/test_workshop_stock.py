@@ -46,7 +46,7 @@ class WorkshopStock(unittest.TestCase):
 
     def test_hand_grid_keeps_the_right_tool(self):
         tools = entries(CORE / "tags/item/tools.json")
-        work = [("exile_core:stock/hand/pegs", "saws", {"item": "minecraft:stick"}, stock.PEG, 2),
+        work = [("exile_core:stock/hand/pegs", "saws", {"tag": "c:rods/wooden"}, stock.PEG, 2),
                 (stock.SCREWS, "files", {"tag": stock.METAL_RODS}, stock.SCREWS, 2)]
         for form, source, tool, items in (("rod", "ingots", "files", stock.RODS),
                                          ("wire", "plates", "wire_cutters", stock.WIRES)):

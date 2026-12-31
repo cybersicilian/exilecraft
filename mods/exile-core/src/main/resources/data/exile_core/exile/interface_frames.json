@@ -1,0 +1,121 @@
+{
+  "exile_core:machine_shop": {
+    "controller": "S",
+    "layers": [
+      [
+        "  E  ",
+        "BBSTT",
+        "FFPFF"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "ports": {
+      "input": "rack",
+      "output": "bins",
+      "receiver": "power"
+    }
+  },
+  "exile_core:lumber_factory": {
+    "controller": "S",
+    "layers": [
+      [
+        "  E  ",
+        "DDSTT",
+        "FFPFF"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "ports": {
+      "input": "deck",
+      "output": "tables",
+      "receiver": "power"
+    }
+  },
+  "exile_core:sintering_furnace": {
+    "controller": "C",
+    "layers": [
+      [
+        "BBBBB",
+        "BHHHB",
+        "BHHHB",
+        "BHHHB",
+        "BBBBB"
+      ],
+      [
+        "FVVVF",
+        "B   B",
+        "G   O",
+        "B   B",
+        "FVCVF"
+      ],
+      [
+        "FVVVF",
+        "B   B",
+        "E P B",
+        "B   B",
+        "FVVVF"
+      ],
+      [
+        "FFFFF",
+        "FBBBF",
+        "FBABF",
+        "FBBBF",
+        "FFFFF"
+      ]
+    ],
+    "frame": "F",
+    "required": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        4
+      ]
+    ],
+    "ports": {
+      "input": "press",
+      "output": "output",
+      "receiver": "power",
+      "fluid": "gas"
+    }
+  },
+  "exile_core:fusion_reactor": {
+    "controller": "L",
+    "layers": [
+      [
+        "mgFgm",
+        "w   w",
+        "T   O",
+        "w   w",
+        "FsLsF"
+      ]
+    ],
+    "frame": "F",
+    "required": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "ports": {
+      "generator": "power_port"
+    }
+  }
+}

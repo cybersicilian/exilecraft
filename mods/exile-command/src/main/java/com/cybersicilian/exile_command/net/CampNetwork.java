@@ -65,13 +65,13 @@ public final class CampNetwork {
     }
 
     /** Never export an unseen location, even when the number of usable yards is known. */
-    public record Yard(int usable, boolean marked, boolean canAdd, boolean visible, long at) {
-        static final Yard NONE = new Yard(0, false, false, false, 0);
+    public record Yard(int usable, boolean marked, boolean canAdd, boolean visible, long at, boolean planned) {
+        static final Yard NONE = new Yard(0, false, false, false, 0, false);
         public Yard {
             if (!visible) at = 0L;
         }
         static final StreamCodec<ByteBuf, Yard> CODEC = StreamCodec.composite(N, Yard::usable, FLAG, Yard::marked,
-                FLAG, Yard::canAdd, FLAG, Yard::visible, ByteBufCodecs.VAR_LONG, Yard::at, Yard::new);
+                FLAG, Yard::canAdd, FLAG, Yard::visible, ByteBufCodecs.VAR_LONG, Yard::at, FLAG, Yard::planned, Yard::new);
     }
 
     public record Watch(int guards, int target, int reserved) {

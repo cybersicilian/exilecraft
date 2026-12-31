@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:raw_clam_meat"
+    }
+  ],
+  "parent": "exile_core:landfall/fire",
+  "display": {
+    "icon": {
+      "id": "crabbersdelight:clam"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.fieldwork_tideline"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.fieldwork_tideline.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "crabbersdelight:clam",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "crabbersdelight:raw_clam_meat",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire",
+          "exile_core:landfall/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

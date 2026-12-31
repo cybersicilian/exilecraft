@@ -24,7 +24,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:item",
@@ -51,12 +51,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 4.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:blazing_bone"
         },
         {
           "type": "minecraft:item",
@@ -72,7 +72,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "exile_core:bronze_dust"
         },
         {
           "type": "minecraft:item",
@@ -80,15 +80,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 8.0
-              },
+              "count": 3.0,
               "add": false
             }
           ],
-          "name": "minecraft:quartz"
+          "name": "tconstruct:scorched_soul_glass"
         }
       ]
     },

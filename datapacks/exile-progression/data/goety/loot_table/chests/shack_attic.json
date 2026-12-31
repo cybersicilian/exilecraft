@@ -43,7 +43,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "hexalia:witchweed",
           "weight": 75
         },
         {
@@ -159,13 +159,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:copperleaf",
           "weight": 75
         },
         {
@@ -175,13 +175,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "exile_wilderness:chanterelle",
           "weight": 75
         }
       ],
@@ -206,13 +206,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "weight": 75
         },
         {
@@ -336,7 +336,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "farmersdelight:milk_bottle",
           "weight": 75
         },
         {
@@ -362,13 +362,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 5,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 75
         },
         {
@@ -378,13 +378,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:oat",
           "weight": 75
         },
         {
@@ -484,13 +484,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "hexalia:witchweed",
           "weight": 75
         }
       ],
@@ -515,13 +515,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "vinery:red_grape",
           "weight": 75
         },
         {
@@ -647,7 +647,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "vinery:wine_bottle",
           "weight": 75
         },
         {
@@ -663,7 +663,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "weight": 75
         },
         {
@@ -689,13 +689,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:oat",
           "weight": 75
         },
         {
@@ -705,13 +705,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "weight": 75
         },
         {
@@ -747,13 +747,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 75
         },
         {
@@ -795,13 +795,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 75
         }
       ],
@@ -826,13 +826,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "weight": 75
         },
         {
@@ -1001,7 +1001,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "weight": 75
         },
         {
@@ -1027,13 +1027,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "weight": 75
         },
         {
@@ -1043,13 +1043,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:lettuce",
           "weight": 75
         },
         {
@@ -1059,13 +1059,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 75
         },
         {
@@ -1085,13 +1085,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sweet_berries",
+          "name": "vinery:red_grape",
           "weight": 75
         },
         {
@@ -1117,13 +1117,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:brown_mushroom",
+          "name": "exile_core:gravebell_bloom",
           "weight": 75
         },
         {
@@ -1164,13 +1164,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry",
           "weight": 75
         },
         {
@@ -1362,7 +1362,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:spider_eye",
+          "name": "exile_core:gravebell_bloom",
           "weight": 75
         },
         {
@@ -1404,13 +1404,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 4,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "weight": 75
         },
         {
@@ -1420,13 +1420,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 75
         },
         {
@@ -1494,13 +1494,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:red_mushroom",
+          "name": "botania:mana_powder",
           "weight": 75
         }
       ],
@@ -1525,13 +1525,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "hexalia:chillberries",
           "weight": 75
         },
         {

@@ -27,7 +27,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "eat",
-        "match": "minecraft:beetroot_soup",
+        "match": "minecraft:beetroot_soup|#c:foods/soup",
         "count": 1
       }
     },
@@ -35,7 +35,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "eat",
-        "match": "minecraft:apple",
+        "match": "minecraft:apple|#c:foods/fruit",
         "count": 1
       }
     },

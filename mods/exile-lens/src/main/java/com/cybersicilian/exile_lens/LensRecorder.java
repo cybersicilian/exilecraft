@@ -37,6 +37,9 @@ import org.lwjgl.system.MemoryUtil;
  * "@mark <label>" notes the time of a moment (a phase starting) in recordings/&lt;name&gt;.marks.tsv on the same
  * clock. Needs ffmpeg: Homebrew's, or -Dexile.lens.ffmpeg=&lt;path&gt;. ffmpeg's own messages go to
  * recordings/&lt;name&gt;.log.
+ *
+ * <p>With the optional private Wave setup (tools/lens/README.md), a separate clock.tsv
+ * relates these same pictures and marks to real mixer progress and played sound events.
  */
 final class LensRecorder {
     /** Frame buffers in flight between the render thread and a recording's writer; a full pool skips the frame. */
@@ -107,6 +110,7 @@ final class LensRecorder {
         private final Process ffmpeg;
         private final Path out;
         private final BufferedWriter times;
+        private final LensCaptureClock.Take take;
         private final int width;
         private final int height;
         private final long period;
@@ -118,7 +122,9 @@ final class LensRecorder {
         private volatile int written;
         private boolean warnedSize;
 
-        private Recording(Process ffmpeg, Path out, BufferedWriter times, int width, int height, int fps) {
+        private Recording(Process ffmpeg, Path out, BufferedWriter times, int width, int height, int fps,
+                          LensCaptureClock.Take take) {
+            this.take = take;
             this.ffmpeg = ffmpeg;
             this.out = out;
             this.times = times;
@@ -143,18 +149,40 @@ final class LensRecorder {
             Path dir = mc.gameDirectory.toPath().resolve("recordings");
             Path out = dir.resolve(name + ".mp4");
             String vf = w > 1920 ? "vflip,scale=w=1920:h=-2:flags=lanczos,format=yuv420p" : "vflip,format=yuv420p";
-            List<String> cmd = List.of(ffmpegPath(), "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", w + "x" + h,
+            List<String> cmd = List.of(ffmpegPath(), LensEffects.enabled() ? "-n" : "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", w + "x" + h,
                     "-framerate", String.valueOf(fps), "-i", "-", "-vf", vf, "-sws_flags", "fast_bilinear",
                     "-c:v", "h264_videotoolbox", "-b:v", "16M", "-movflags", "+faststart", out.toString());
+            LensCaptureClock.Take take = null;
+            BufferedWriter times = null;
             try {
                 Files.createDirectories(dir);
-                Files.deleteIfExists(dir.resolve(name + ".marks.tsv"));
-                BufferedWriter times = Files.newBufferedWriter(dir.resolve(name + ".frames.tsv"), StandardCharsets.UTF_8);
-                Process p = new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(dir.resolve(name + ".log").toFile()).start();
+                take = LensEffects.open(mc, dir, name, fps);
+                Path log = dir.resolve(name + ".log");
+                Path marks = dir.resolve(name + ".marks.tsv");
+                Path frames = dir.resolve(name + ".frames.tsv");
+                var encoder = new ProcessBuilder(cmd).redirectErrorStream(true);
+                if (take == null) {
+                    Files.deleteIfExists(marks);
+                    times = Files.newBufferedWriter(frames, StandardCharsets.UTF_8);
+                    encoder.redirectOutput(log.toFile());
+                } else {
+                    Files.createFile(marks);
+                    Files.createFile(log);
+                    times = Files.newBufferedWriter(frames, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW);
+                    encoder.redirectOutput(ProcessBuilder.Redirect.appendTo(log.toFile()));
+                }
+                Process p = encoder.start();
                 ExileLens.LOGGER.info("Exile Lens: recording {}x{}, at most {} fps, to {}", w, h, fps, out);
-                return new Recording(p, out, times, w, h, fps);
+                return new Recording(p, out, times, w, h, fps, take);
             } catch (IOException e) {
-                ExileLens.LOGGER.error("Exile Lens: can't start ffmpeg for {} (set -Dexile.lens.ffmpeg)", out, e);
+                if (times != null) {
+                    try { times.close(); } catch (IOException close) { e.addSuppressed(close); }
+                }
+                if (take != null) {
+                    LensEffects.detach(take);
+                    take.failed(e);
+                }
+                ExileLens.LOGGER.error("Exile Lens: can't start recording {} (check the capture settings and -Dexile.lens.ffmpeg)", out, e);
                 return null;
             }
         }
@@ -183,12 +211,23 @@ final class LensRecorder {
                 skipped++; // the encoder is behind: this moment is held by the frame before it
                 return;
             }
+            if (take != null) {
+                try {
+                    take.frame(now);
+                } catch (IOException e) {
+                    take.failed(e);
+                    ExileLens.LOGGER.error("Exile Lens: lost the mixer clock for {}", out, e);
+                    stop();
+                    return;
+                }
+            }
             target.bindWrite(false);
             pixels.clear();
             GL11.glReadPixels(0, 0, width, height, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, pixels);
             try {
                 times.write(String.format(Locale.ROOT, "%.4f%n", seconds(now)));
             } catch (IOException e) {
+                if (take != null) take.failed(e);
                 ExileLens.LOGGER.error("Exile Lens: can't write the frame times for {}", out, e);
             }
             queue.add(pixels);
@@ -197,10 +236,13 @@ final class LensRecorder {
 
         void mark(String label) {
             Path marks = out.resolveSibling(out.getFileName().toString().replace(".mp4", ".marks.tsv"));
-            String row = String.format(Locale.ROOT, "%.3f\t%s%n", seconds(System.nanoTime()), label);
+            long now = System.nanoTime();
+            String row = String.format(Locale.ROOT, "%.3f\t%s%n", seconds(now), label);
             try {
+                if (take != null) take.anchor(now, "MARK", label);
                 Files.writeString(marks, row, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
             } catch (IOException e) {
+                if (take != null) take.failed(e);
                 ExileLens.LOGGER.error("Exile Lens: can't write {}", marks, e);
             }
         }
@@ -231,9 +273,11 @@ final class LensRecorder {
         /** Render thread: no more frames. Returns the thread that drains the writer and waits for ffmpeg. */
         Thread finish() {
             queue.add(END); // always room: at most POOL frames are queued, one per buffer
-            try {
-                times.close();
+            if (take != null) LensEffects.detach(take);
+            try (times) {
+                if (take != null) take.anchor(System.nanoTime(), "END", Integer.toString(taken));
             } catch (IOException e) {
+                if (take != null) take.failed(e);
                 ExileLens.LOGGER.error("Exile Lens: can't close the frame times for {}", out, e);
             }
             double length = seconds(System.nanoTime());
@@ -241,10 +285,15 @@ final class LensRecorder {
                 try {
                     writer.join();
                     owned.forEach(MemoryUtil::memFree);
-                    if (!ffmpeg.waitFor(5, TimeUnit.MINUTES)) ExileLens.LOGGER.warn("Exile Lens: ffmpeg still finishing {}", out);
+                    boolean done = ffmpeg.waitFor(5, TimeUnit.MINUTES);
+                    if (!done) ExileLens.LOGGER.warn("Exile Lens: ffmpeg still finishing {}", out);
+                    if (take != null) take.finish(done && ffmpeg.exitValue() == 0 && written == taken, written);
                     ExileLens.LOGGER.info("Exile Lens: recorded {} ({} s): {} frames taken, {} written, {} skipped while the encoder caught up",
                             out, String.format(Locale.ROOT, "%.1f", length), taken, written, skipped);
+                } catch (IOException e) {
+                    ExileLens.LOGGER.error("Exile Lens: can't complete the capture clock for {}", out, e);
                 } catch (InterruptedException e) {
+                    if (take != null) take.failed(e);
                     Thread.currentThread().interrupt();
                 }
             }, "Exile Lens recorder finish");

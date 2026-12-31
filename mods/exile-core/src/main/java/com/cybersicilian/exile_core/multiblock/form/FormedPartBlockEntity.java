@@ -19,6 +19,32 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @KeepsState.Exempt("Breaking it unforms the machine and puts back the block it was, with that block's own data (FormedBlock).")
 public final class FormedPartBlockEntity extends BlockEntity {
+    @Nullable private FaceRack rack;
+    private long fitRevision;
+    public boolean fitted() { return rack!=null; }
+    public FaceRack rack() {
+        if (rack==null) rack=new FaceRack(this);
+        return rack;
+    }
+    public long fitRevision() { return fitRevision; }
+    void refitted() { fitRevision++; }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        if (level instanceof net.minecraft.server.level.ServerLevel world && !MachineFrame.staged(getBlockState()))
+            PendingUnforms.get(world).loaded(world,this);
+        // Demand is ephemeral. A saved relay cannot enable a controller before its circuit is revalidated.
+        if (rack!=null && level instanceof net.minecraft.server.level.ServerLevel server &&
+                rack.faces().stream().anyMatch(side->rack.role(side)==FrameSocket.Role.RELAY))
+            server.scheduleTick(worldPosition,getBlockState().getBlock(),1);
+    }
+
+    @Override public boolean triggerEvent(int id,int value) {
+        if (id!=FaceRack.MOVE) return super.triggerEvent(id,value);
+        if (rack!=null) rack.move(net.minecraft.core.Direction.from3DDataValue(value));
+        return true;
+    }
+
     private BlockPos toMaster = BlockPos.ZERO;
     private BlockState original = Blocks.AIR.defaultBlockState();
     @Nullable private CompoundTag originalData;
@@ -46,6 +72,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         writeShared(tag);
+        if (rack!=null) rack.write(tag,registries,false);
         if (originalData != null) tag.put("data", originalData.copy());
     }
 
@@ -55,12 +82,17 @@ public final class FormedPartBlockEntity extends BlockEntity {
         toMaster = BlockPos.of(tag.getLong("master"));
         original = FormedParts.readState(registries, tag.getCompound("original"));
         originalData = FormedParts.optional(tag, "data");
+        boolean previous=rack!=null;
+        rack=FaceRack.read(this,tag,registries);
+        fitRevision++;
+        if (previous && level!=null && !level.isClientSide && !isRemoved()) level.invalidateCapabilities(worldPosition);
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         writeShared(tag);
+        if (rack!=null) rack.write(tag,registries,true);
         return tag;
     }
 

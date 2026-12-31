@@ -82,7 +82,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "candlelight:note_paper",
           "weight": 5
         },
         {
@@ -92,13 +92,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "create:copper_nugget",
           "weight": 5
         },
         {
@@ -203,13 +203,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 10
         },
         {
@@ -241,7 +241,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "dustydecorations:ink_and_quill",
           "weight": 20
         }
       ],
@@ -365,7 +365,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 5
         },
         {
@@ -509,7 +509,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac",
+          "name": "exile_core:parchment",
           "weight": 10
         },
         {
@@ -525,7 +525,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "candlelight:note_paper",
           "weight": 20
         }
       ],
@@ -754,13 +754,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "weight": 10
         },
         {
@@ -770,13 +770,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 10
         },
         {
@@ -808,7 +808,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 20
         }
       ],
@@ -957,7 +957,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 5
         },
         {
@@ -967,13 +967,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:steel_shard",
           "weight": 5
         },
         {
@@ -997,15 +997,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:steel_foil",
           "weight": 10
         },
         {
@@ -1063,13 +1059,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 10
         },
         {
@@ -1101,7 +1097,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 10
         },
         {
@@ -1117,7 +1113,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 20
         }
       ],
@@ -1290,7 +1286,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 5
         },
         {
@@ -1300,13 +1296,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:cobalt_shard",
           "weight": 5
         },
         {
@@ -1380,13 +1376,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 10
         },
         {
@@ -1434,7 +1430,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac",
+          "name": "create:pulp",
           "weight": 10
         },
         {
@@ -1450,7 +1446,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "weight": 20
         }
       ],

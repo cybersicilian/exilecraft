@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "reactor", "beam", "power", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:fusion_reactor"],
   "signatures": ["coil"],
   "material": "ceramic",

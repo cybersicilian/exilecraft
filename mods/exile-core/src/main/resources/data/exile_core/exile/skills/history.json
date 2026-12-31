@@ -43,18 +43,18 @@
         {
           "id": "ask_the_elders",
           "name": "Ask the Elders",
-          "text": "the oldest townsperson in a town tells you who founded it",
+          "text": "the eldest resident names the founder of a town",
           "level": 5,
-          "needs": "a town elder",
-          "how": "Alt + Use · Ask who founded the town."
+          "needs": "an adult townsperson",
+          "how": "Alt + Use · Ask about the founder. Younger residents point you to their eldest."
         },
         {
           "id": "date_it",
           "name": "Date It",
-          "text": "look at a ruin's stonework to tell which age it was built in",
+          "text": "read the building season of a landmark or learn the oldest nearby record",
           "level": 10,
-          "needs": "ruin stone",
-          "how": "Alt + Use · Inspect the age of its masonry."
+          "needs": "masonry",
+          "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 blocks."
         },
         {
           "id": "ground_sense",
@@ -67,10 +67,10 @@
         {
           "id": "oral_history",
           "name": "Oral History",
-          "text": "once a day, a townsperson you ask for news tells you one thing that happened round their town",
+          "text": "learn one new local event each day from a townsperson",
           "level": 25,
           "needs": "a townsperson",
-          "how": "Ask a townsperson for news; once a day each tells you one thing that happened near their town."
+          "how": "Ask for news. Only a new tale uses your daily turn, shared across towns."
         },
         {
           "id": "annalist",

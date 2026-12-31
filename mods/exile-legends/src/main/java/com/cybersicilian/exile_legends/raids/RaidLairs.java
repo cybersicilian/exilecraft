@@ -46,6 +46,8 @@ public final class RaidLairs {
             for (ServerPlayer p : level.players()) {
                 double dx = p.getX() - l.lairX, dz = p.getZ() - l.lairZ;
                 if (p.isSpectator() || dx * dx + dz * dz > LAIR_SIGHT * LAIR_SIGHT) continue;
+                if (l.lairBuilt && p.isAlive() && dx*dx+dz*dz <= 24*24)
+                    com.cybersicilian.exile_core.skills.TownGossip.scout(p,l.id);
                 seen = true;
                 dreaded |= p.isAlive() && p.isPassenger() && CampCrimes.dreads(p, l.force);
             }
@@ -162,6 +164,17 @@ public final class RaidLairs {
      */
     public static boolean inLeaderCamp(ServerLevel level, BlockPos pos) {
         return leaderOfCamp(level, pos).isPresent();
+    }
+
+    /** No structure lookup or chunk load for a camp already recorded in this world. */
+    static Optional<BlockPos> nearestCamp(ServerLevel level,BlockPos at) {
+        var data=RaidData.get(level.getServer());
+        var towns=SettlementData.get(level.getServer());
+        String dim=level.dimension().location().toString();
+        return data.leaders.values().stream().filter(l->l.hasLair && l.lairBuilt)
+                .filter(l->towns.town(l.town).map(t->t.dimension).orElse("minecraft:overworld").equals(dim))
+                .map(l->new BlockPos(l.lairX,at.getY(),l.lairZ))
+                .min(java.util.Comparator.comparingDouble(pos->pos.distSqr(at)));
     }
 
     /** The raid leader whose built camp {@code pos} lies in, alive or dead (the crime perks on camps, #1553). */

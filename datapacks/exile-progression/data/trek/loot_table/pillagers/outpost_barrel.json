@@ -861,7 +861,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "exile_core:steel_spring",
           "weight": 4,
           "functions": [
             {
@@ -1185,7 +1185,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:nickel_wire",
           "weight": 3
         },
         {

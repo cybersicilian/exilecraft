@@ -44,6 +44,7 @@ final class FolkDay {
     private final int offset;
     @Nullable private BlockPos work;
     private DayPlan.Phase phase;
+    private TownAnthem.Voice voice;
     private long workFoundDay = -1;
     /** Whether the vehicle mod's goals that freeze a mob while it draws a cart are gone (they come with joining the level). */
     private boolean accustomed;
@@ -54,6 +55,7 @@ final class FolkDay {
     }
 
     void tick(ServerLevel level) {
+        if (voice!=null && !voice.sing(level,person)) voice=null;
         if (!accustomed) {
             com.cybersicilian.exile_core.vehicle.Vehicles.accustom(person);
             accustomed = true;
@@ -103,6 +105,12 @@ final class FolkDay {
             person.getNavigation().moveTo(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5, 0.6);
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
+        if (own!=null && voice==null && own.anthem.learned()) {
+            boolean working=now==DayPlan.Phase.WORK && !watch && hall.isEmpty() && errand.isEmpty()
+                    && (work!=null || Payroll.station(level,person).isPresent())
+                    && anchor.closerToCenterThan(person.position(),5);
+            voice=own.anthem.begin(level,person,watch,working);
+        }
         if (now == DayPlan.Phase.SLEEP && !watch && !called) trySleep(level);
     }
 

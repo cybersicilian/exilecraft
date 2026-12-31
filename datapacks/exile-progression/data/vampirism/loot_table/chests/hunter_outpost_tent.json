@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "exile_core:ash_flatbread",
           "weight": 10
         },
         {
@@ -43,7 +43,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "weight": 10
         },
         {
@@ -53,7 +53,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry",
           "weight": 10
         },
         {
@@ -127,7 +127,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 10
         },
         {
@@ -157,22 +157,22 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:barley",
           "weight": 15
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farmersdelight:cabbage",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry",
           "weight": 10
         },
         {
@@ -182,7 +182,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "create:cogwheel",
           "weight": 5
         },
         {
@@ -245,7 +245,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 10
         },
         {
@@ -280,12 +280,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:oat",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "weight": 10
         },
         {
@@ -390,7 +390,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 10
         },
         {
@@ -430,7 +430,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:onion",
           "weight": 10
         },
         {
@@ -557,7 +557,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "weight": 10
         },
         {
@@ -587,17 +587,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:barley",
           "weight": 15
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:corn",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "weight": 10
         },
         {

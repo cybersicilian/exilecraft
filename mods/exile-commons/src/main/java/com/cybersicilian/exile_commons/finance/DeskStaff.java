@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import java.util.*;
 import static java.lang.Math.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
@@ -23,7 +25,7 @@ public final class DeskStaff {
         final String title,terms,notice;
         Role(String title,String terms,String notice) { this.title=title; this.terms=terms; this.notice=notice; }
         String review(long cost,long through) {
-            return title+" · up to "+cost+" beads including wages. One assignment through day "+through+
+            return title+" · up to "+amount(cost)+" including wages. One assignment through day "+through+
                 ". No money held or paid until filled. "+terms;
         }
     }
@@ -139,7 +141,7 @@ public final class DeskStaff {
                 // poor odds. A sure spread and a screened loan use other tests.
                 var work=new Placements(b,market,c,desk,clerk,wage,limit-wage);
                 if(!work.fill(role,hands)) continue;
-                b.pay(desk.key(),clerk.id(),wage);
+                b.payShift(desk.key(),clerk.id(),wage);
                 desk.wages=addExact(desk.wages,wage);
                 desk.staff=null;
                 desk.shift=new Shift(role,b.day);

@@ -32,13 +32,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "exile_tinkers:cordage",
           "weight": 6
         },
         {
@@ -252,13 +252,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "exile_core:hide_glue",
           "weight": 6
         },
         {
@@ -284,13 +284,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "exile_wilderness:pine_resin",
           "weight": 6
         }
       ],
@@ -368,7 +368,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 2,
           "functions": [
             {
@@ -420,13 +420,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "tconstruct:blazing_bone",
           "weight": 6
         }
       ],
@@ -580,13 +580,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint",
+          "name": "goety:detritus_dust",
           "weight": 6
         }
       ],

@@ -13,10 +13,10 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.Map;
 import java.util.Optional;
+import com.cybersicilian.exile_core.skills.FieldSociety;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
@@ -71,14 +71,18 @@ public final class LawPerks {
     /** Back Room: how long the watch looks away at most, and how far from the fence you may stray before it ends. */
     public static final long BACK_ROOM_TICKS = 2400;
     static final double BACK_ROOM_REACH = 10;
-    static final int EVERY = 20;
 
-    /** Who is hidden in a back room: the town, where the fence stood, and when it ends. */
-    private record Hidden(UUID town, BlockPos at, long until) {}
+    /** A room protects one awake character on this visit. It never writes a guard's independent stand-down. */
+    private record Hidden(UUID character, UUID town, ServerLevel level, BlockPos at, long until) {
+        boolean covers(ServerPlayer p) {
+            return p.isAlive() && Characters.is(p, character) && p.serverLevel() == level
+                    && level.getGameTime() < until && p.blockPosition().distSqr(at) <= BACK_ROOM_REACH * BACK_ROOM_REACH
+                    && ExileSkills.has(p, BACK_ROOM);
+        }
+    }
 
     private static final Map<UUID, Hidden> HIDDEN = new ConcurrentHashMap<>();
-    /** Tall Tale: the day each character last told one in each town ("town/character"). */
-    private static final Map<String, Long> TOLD = new ConcurrentHashMap<>();
+
 
     private LawPerks() {}
 
@@ -87,18 +91,22 @@ public final class LawPerks {
         TownActions.init();
         NeoForge.EVENT_BUS.addListener(LawPerks::onTick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> HIDDEN.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> HIDDEN.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> HIDDEN.remove(e.getEntity().getUUID()));
     }
 
     // ---- Lying -------------------------------------------------------------------------------------------------------
 
     /**
-     * Lost My Way: a guard who saw {@code offender} trespass says the way out instead of reporting it. True when the
+     * Lost My Way: a guard who saw {@code offender} trespass leads them back through the door instead of reporting it. True when the
      * report is not made.
      */
-    static boolean lostMyWay(Crime crime, Townsperson witness, @Nullable Entity seen, @Nullable ServerPlayer offender) {
+    static boolean lostMyWay(Crime crime, Townsperson witness, @Nullable Entity seen, @Nullable ServerPlayer offender, BlockPos door) {
         if (crime.kind() != CrimeKind.TRESPASS || offender == null || !Duties.GUARD.equals(witness.profession)
                 || !ExileSkills.has(offender, LOST_MY_WAY)) return false;
-        if (seen != null) Cue.say(seen, Component.translatable("exile_commons.law.lost_my_way"));
+        if (!(seen instanceof com.cybersicilian.exile_commons.world.TownspersonEntity guard)
+                || !guard.escort(offender,door)) return false;
+        Cue.say(guard, Component.translatable("exile_commons.law.lost_my_way"));
         return true;
     }
 
@@ -128,32 +136,70 @@ public final class LawPerks {
 
     /** Tall Tale: whether {@code me} may tell one in {@code town} now: they have heat there and haven't told one today. */
     public static boolean canTellTale(ServerLevel level, UUID town, UUID me) {
-        Long told = TOLD.get(town + "/" + me);
-        return (told == null || told < Law.today(level)) && !Law.standing(level, town, me).clean();
+        var news=LawData.get(level.getServer()).rumours.getCompound(town.toString());
+        return (!news.contains("tale/"+me) || news.getLong("tale/"+me)<Law.today(level))
+                && !Law.standing(level,town,me).clean();
     }
 
-    /** Tall Tale told: the town's watch looks the wrong way for {@link #TALL_TALE_TICKS}. */
-    public static void tellTale(ServerLevel level, UUID town, UUID me) {
-        TOLD.put(town + "/" + me, Law.today(level));
-        Watch.lookAway(level, town, me, level.getGameTime() + TALL_TALE_TICKS);
+    public static Optional<Component> tale(ServerLevel level,UUID town,UUID who) {
+        var news=LawData.get(level.getServer()).rumours.getCompound(town.toString());
+        if (!news.contains("tale/"+who) || news.getLong("tale/"+who)!=Law.today(level)) return Optional.empty();
+        BlockPos where=BlockPos.of(news.getLong("place/"+who));
+        return Optional.of(Component.translatableWithFallback("exile_commons.law.trail",
+                "Someone spotted the culprit near %s, %s. The watch went that way.",where.getX(),where.getZ()));
+    }
+
+    public static boolean tellTale(ServerPlayer p,SettlementData.Town town,
+                                   com.cybersicilian.exile_commons.world.TownspersonEntity speaker) {
+        var level=p.serverLevel();
+        UUID id=town.settlement.id, who=Characters.id(p);
+        if (!canTellTale(level,id,who) || !ExileSkills.has(p,TALL_TALE)) return false;
+        // Pick a walkable, loaded destination away from the speaker and the real suspect.
+        for (int attempt=0;attempt<4;attempt++) {
+            var point=net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(speaker,16,5,p.position());
+            if (point==null || point.distanceToSqr(p.position())<36) continue;
+            var at=BlockPos.containing(point);
+            if (!level.hasChunkAt(at)) continue;
+            var route=speaker.getNavigation().createPath(at,1);
+            if (route==null || !route.canReach()) continue;
+            var data=LawData.get(level.getServer());
+            var news=data.rumours.getCompound(id.toString());
+            news.putLong("tale/"+who,Law.today(level));
+            news.putLong("place/"+who,at.asLong());
+            data.rumours.put(id.toString(),news);
+            data.setDirty();
+            Watch.followTale(p,town,at,TALL_TALE_TICKS);
+            tale(level,id,who).ifPresent(line->Cue.say(speaker,line));
+            return true;
+        }
+        return false;
     }
 
     // ---- Tax Evasion -------------------------------------------------------------------------------------------------
 
-    /** Bankruptcy: whether {@code p} may go bankrupt with {@code town}: more heat there than the mark it leaves, and not yet this calendar year. */
+    private static Optional<UUID> localAccount(ServerPlayer p,UUID town) {
+        return FieldSociety.creditor(p).filter(id->SettlementData.get(p.server).town(town)
+                .filter(t->t.settlement.person(id).isPresent()).isPresent());
+    }
+
+    /** Bankruptcy: whether {@code p} may go bankrupt with {@code town}: a fine or local debt, once per calendar year. */
     public static boolean canGoBankrupt(ServerPlayer p, UUID town) {
         ServerLevel level = p.serverLevel();
         UUID me = Characters.id(p);
         CompoundTag years = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(BANKRUPT);
         long year = WorldCalendar.date(level.getServer()).year();
         return (!years.contains(me.toString()) || years.getLong(me.toString()) < year)
-                && Law.standing(level, town, me).heat() > Heat.SUSPECT;
+                && (Law.standing(level,town,me).heat()>Heat.SUSPECT || localAccount(p,town).isPresent()
+                    || CrimePerks.iou(p).filter(i->i.town().equals(town)).isPresent());
     }
 
     /** Bankruptcy: wipes {@code p}'s heat and warrants with {@code town}, leaves the mark (Suspect) and notes the year. */
     public static void goBankrupt(ServerPlayer p, UUID town) {
         ServerLevel level = p.serverLevel();
         UUID me = Characters.id(p);
+        if (!ExileSkills.has(p,BANKRUPTCY) || !canGoBankrupt(p,town)) return;
+        localAccount(p,town).ifPresent(resident->FieldSociety.discharge(p,resident));
+        if (CrimePerks.iou(p).filter(i->i.town().equals(town)).isPresent()) CrimePerks.tearUp(p);
         Law.clear(level, town, me, LawEnds.Clearance.PARDONED);
         Law.addHeat(level, town, me, Heat.SUSPECT, Optional.empty());
         CompoundTag kept = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
@@ -175,12 +221,11 @@ public final class LawPerks {
         return artifact(stack) && !ExileSkills.has(seller, NO_QUESTIONS);
     }
 
-    /** Tax Evasion's Cash Only (Ian, 2026-12-14): a fence pays in coin, and keeps no cut of a sale it pays so. */
+    /** Cash Only pays loose gem beads on a fence sale. The purse takes overflow. */
     public static final String CASH_ONLY = "tax_evasion.cash_only";
 
     /**
-     * The share of the fence's cut taken off: all of it with Made or with Cash Only (every fence sale is paid in
-     * coin), else the seller's Fence's Cut bonus.
+     * The share of the fence's cut taken off: all of it with Made or with Cash Only, else the seller's Fence's Cut bonus.
      */
     public static double cutOff(ServerPlayer seller) {
         return ExileSkills.has(seller, MADE) || ExileSkills.has(seller, CASH_ONLY) ? 1
@@ -227,24 +272,29 @@ public final class LawPerks {
     /** Back Room: hides {@code p} by the fence standing at {@code at}; the town's watch looks away while they stay. */
     public static void hide(ServerPlayer p, UUID town, BlockPos at) {
         ServerLevel level = p.serverLevel();
-        long until = level.getGameTime() + BACK_ROOM_TICKS;
-        Watch.lookAway(level, town, Characters.id(p), until);
-        HIDDEN.put(p.getUUID(), new Hidden(town, at.immutable(), until));
+        UUID who = Characters.id(p);
+        Hidden cover = new Hidden(who, town, level, at.immutable(), level.getGameTime() + BACK_ROOM_TICKS);
+        if (!cover.covers(p)) return;
+        HIDDEN.put(p.getUUID(), cover);
+        Watch.unhunt(town, who);
     }
 
-    /** Ends a hiding when its player steps out of the back room; the watch looks again at once. */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % EVERY != 0 || !NicheActs.real(p)) return;
+    public static boolean hidden(ServerLevel level, UUID town, UUID who) {
+        if (HIDDEN.isEmpty()) return false;
+        var p = Characters.awake(level.getServer(), who);
+        if (p == null) return false;
+        Hidden h = cover(p);
+        return h != null && h.level() == level && h.town().equals(town);
+    }
+
+    private static Hidden cover(ServerPlayer p) {
         Hidden h = HIDDEN.get(p.getUUID());
-        if (h == null) return;
-        long now = p.level().getGameTime();
-        if (now >= h.until()) {
-            HIDDEN.remove(p.getUUID());
-            return;
-        }
-        if (p.blockPosition().distSqr(h.at()) > BACK_ROOM_REACH * BACK_ROOM_REACH) {
-            HIDDEN.remove(p.getUUID());
-            Watch.lookAway(p.serverLevel(), h.town(), Characters.id(p), now);
-        }
+        if (h == null || h.covers(p)) return h;
+        HIDDEN.remove(p.getUUID(), h);
+        return null;
+    }
+
+    private static void onTick(PlayerTickEvent.Post e) {
+        if (!HIDDEN.isEmpty() && e.getEntity() instanceof ServerPlayer p) cover(p);
     }
 }

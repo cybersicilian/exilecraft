@@ -24,7 +24,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ender_pearl",
+          "name": "tide:soulscale",
           "weight": 3
         },
         {
@@ -40,7 +40,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "oritech:small_platinum_dust"
         },
         {
           "type": "minecraft:item",
@@ -283,7 +283,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:platinum_wire",
           "weight": 3
         }
       ],

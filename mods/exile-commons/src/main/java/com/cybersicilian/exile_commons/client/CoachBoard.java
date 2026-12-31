@@ -49,7 +49,7 @@ public final class CoachBoard extends WorldBoard {
     @Override
     protected boolean pick(int i, boolean many) {
         if (!lit(i)) return true;
-        PacketDistributor.sendToServer(new Coaches.Ride(stop.sign(), stop.fares().get(i).town()));
+        PacketDistributor.sendToServer(new Coaches.Ride(stop.sign(), stop.fares().get(i).town(), stop.quote()));
         return false;
     }
 

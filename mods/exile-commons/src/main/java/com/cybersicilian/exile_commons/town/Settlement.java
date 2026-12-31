@@ -274,6 +274,11 @@ public final class Settlement {
      */
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
                           Supplier<Optional<String>> specialistArrival) {
+        return step(goods,professions,ids,specialistArrival,() -> false);
+    }
+
+    public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
+                          Supplier<Optional<String>> specialistArrival, java.util.function.BooleanSupplier rations) {
         day++;
         for (var p : people) if (p.grownOn == day) p.skills.prepare(p.skillXp);
         // A town the economy's database runs (docs/economy.md § What runs where) makes, eats, buys and pays there:
@@ -291,6 +296,11 @@ public final class Settlement {
         }
         // Run there, the town's fed share is the database's; the local meal above only gives its variety and meals.
         double fed = simulated && !Double.isNaN(simFed) ? simFed : food[0];
+        if (!simulated && fed < 1 && rations.getAsBoolean()) {
+            food[1]++;
+            food[2] = food[2] * fed + (1 - fed);
+            fed = 1;
+        }
         boolean dayRun = simulated && DAY_RUN.test(this);
         mealVariety = (int) food[1];
         mealShare = food[2];

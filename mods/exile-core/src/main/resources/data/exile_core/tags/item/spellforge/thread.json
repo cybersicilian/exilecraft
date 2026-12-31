@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:mana_string",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:magic_cloth",
+      "required": false
+    }
+  ]
+}

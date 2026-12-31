@@ -5,19 +5,25 @@ import com.cybersicilian.exile.rules.world.MineAir.Canary;
 import com.cybersicilian.exile.rules.world.MineAir.Pocket;
 import com.cybersicilian.exile.rules.world.MineAir.Rules;
 import com.cybersicilian.exile_core.ExileCore;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -127,13 +133,17 @@ public final class DeepMineGameTest {
                     Pocket p = gas(h, r, 2);
                     h.assertTrue(MineAir.canary(p, r) == Canary.QUIET, "two coal faces in still air quiet the canary: " + p);
                     CompoundTag cage = new CompoundTag(), mob = new CompoundTag(), data = new CompoundTag();
-                    data.putString("id", "naturalist:canary");
+                    // Naturalist 2 uses a variant of the shared bird type. Older releases used separate ids.
+                    boolean legacy = BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.parse("naturalist:canary"));
+                    data.putString("id", legacy ? "naturalist:canary" : "naturalist:bird");
                     ListTag list = new ListTag();
                     list.add(data);
                     mob.put("entities", list);
                     cage.put("MobHolder", mob);
                     boolean naturalist = ModList.get().isLoaded("naturalist");
-                    h.assertTrue(Canaries.holds(cage) == naturalist, "a cage holding Naturalist's canary is read as one");
+                    h.assertTrue(Canaries.holds(cage) == naturalist, "a cage holding a Naturalist songbird is read as one");
+                    data.putString("id", "minecraft:rabbit");
+                    h.assertFalse(Canaries.holds(cage), "a caged rabbit is not a songbird");
                 })
                 .thenSucceed();
     }
@@ -150,10 +160,11 @@ public final class DeepMineGameTest {
                     ServerLevel level = h.getLevel();
                     BlockPos torch = new BlockPos(1, 2, 1);
                     h.setBlock(torch, Blocks.TORCH.defaultBlockState());
-                    ServerPlayer miner = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+                    ServerPlayer miner = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "DeepMiner"));
                     miner.setGameMode(GameType.SURVIVAL);
-                    h.assertTrue(MineGas.flameAt(level, miner, h.absolutePos(FACE)) != null, "the torch is found within reach");
-                    MineGas.ignite(level, h.absolutePos(FACE), MineGas.flameAt(level, miner, h.absolutePos(FACE)), p, r);
+                    Vec3 flame = MineGas.flameAt(level, miner, h.absolutePos(FACE));
+                    h.assertTrue(Vec3.atCenterOf(h.absolutePos(torch)).equals(flame), "the placed torch was not the ignition point: " + flame);
+                    MineGas.ignite(level, h.absolutePos(FACE), flame, p, r);
                     h.assertTrue(GasPockets.get(level).at(level, h.absolutePos(FACE)).empty(), "the blast spends the pocket");
                     h.assertTrue(!h.getBlockState(torch).is(Blocks.TORCH), "the blast takes the torch");
                 })
@@ -189,7 +200,7 @@ public final class DeepMineGameTest {
         ServerLevel level = h.getLevel();
         BlockPos face = h.absolutePos(FACE);
         Rules r = deep(h);
-        ServerPlayer miner = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        ServerPlayer miner = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "DeepMiner"));
         miner.setGameMode(GameType.SURVIVAL);
         var hand = net.minecraft.world.InteractionHand.OFF_HAND;
         var lamp = new net.minecraft.world.item.ItemStack(DeepMine.DAVY_LAMP.get());
@@ -338,9 +349,8 @@ public final class DeepMineGameTest {
                     Rules r = deep(h);
                     Pocket p = gas(h, r, (int) Math.ceil(r.explodeAt() / r.seamMethane()) + 1);
                     ServerLevel level = h.getLevel();
-                    // A fake player, not one joined through the player list: a join sends every mod's login payloads down the mock
-                    // connection, and Iron's Spellbooks' config sync is refused there, failing the test before it starts.
-                    ServerPlayer miner = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+                    // Keep this torch off the shared fake player's hands. It would ignite another test's pocket.
+                    ServerPlayer miner = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "DeepMiner"));
                     miner.setGameMode(GameType.SURVIVAL);
                     miner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(Blocks.TORCH));
                     BlockPos face = h.absolutePos(FACE);

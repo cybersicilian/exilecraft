@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "craft", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:soul_winnower"],
   "signatures": [],
   "material": "ceramic",

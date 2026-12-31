@@ -8,13 +8,7 @@
       "item": "minecraft:dragon_breath"
     },
     {
-      "tag": "c:storage_blocks/diamond"
-    },
-    {
-      "tag": "c:rods/blaze"
-    },
-    {
-      "tag": "c:rods/blaze"
+      "item": "botania:hovering_hourglass"
     }
   ],
   "output": {

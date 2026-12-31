@@ -29,13 +29,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:feather",
+          "name": "aether:quicksoil_glass",
           "weight": 40
         },
         {
@@ -82,7 +82,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:aechor_petal",
           "weight": 15,
           "functions": [
             {
@@ -145,7 +145,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:ambrosium_shard",
           "weight": 15,
           "functions": [
             {
@@ -280,13 +280,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "aether:golden_amber",
           "weight": 5
         },
         {

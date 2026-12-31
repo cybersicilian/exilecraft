@@ -1,0 +1,169 @@
+package com.cybersicilian.exile_core.multiblock.form;
+
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.wiring.ChargeCircuit;
+import com.mojang.serialization.MapCodec;
+import java.util.Locale;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+
+/** A face is an attachment point, never the structure itself. The old fitted block and properties
+ * stay registered so their single existing fitting can be read into a rack on first load. */
+public class FrameSocket extends FormedBlock {
+    public enum Role implements StringRepresentable {
+        FRAME(""), INPUT("input_hatch"), OUTPUT("output_hatch"), FLUID("fluid_hatch"),
+        RECEIVER("power_receiver"), GENERATOR("generator_module"), PANEL("operator_panel"),
+        METER("charge_meter"), RELAY("charge_relay");
+        final String id;
+        Role(String id) { this.id=id; }
+        public boolean rated() { return this==INPUT || this==OUTPUT || this==FLUID || this==RECEIVER || this==GENERATOR; }
+        public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
+    }
+
+    private static final MapCodec<FrameSocket> CODEC=simpleCodec(FrameSocket::new);
+    public static final EnumProperty<Role> ROLE=EnumProperty.create("role",Role.class);
+
+    public FrameSocket(Properties props) {
+        super(props);
+        if (defaultBlockState().hasProperty(ROLE)) registerDefaultState(defaultBlockState().setValue(ROLE,Role.FRAME));
+    }
+    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new FormedPartBlockEntity(pos,state); }
+    @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ROLE,BlockStateProperties.HORIZONTAL_FACING);
+    }
+
+    public static boolean allows(FormedMasterBlockEntity m,BlockPos pos,Role role,Direction face) {
+        var plan=FramePlans.get(m.definition(),m.spec());
+        var offset=pos.subtract(m.controllerPos());
+        return plan!=null && face!=null && m.originalAt(offset).getBlock() instanceof MachineFrame
+                && plan.allows(FramePlans.offset(offset),m.rotation(),role.getSerializedName(),face.getStepX(),face.getStepZ());
+    }
+
+    /** Validate synchronously before charging the player. Existing cables may remain after installation. */
+    static boolean clear(Level level,BlockPos pos,Direction face) {
+        var near=pos.relative(face);
+        return level.isLoaded(near) && level.getBlockState(near).getCollisionShape(level,near).isEmpty();
+    }
+
+    static boolean mount(FormedMasterBlockEntity m,BlockPos pos,Direction side,ItemStack next) {
+        var level=m.level();
+        if (level.isClientSide || side==null || FormedParts.loadedMaster(level,pos).orElse(null)!=m
+                || !(level.getBlockEntity(pos) instanceof FormedPartBlockEntity part)
+                || !(part.getBlockState().getBlock() instanceof FrameSocket)) return false;
+        var rack=part.rack();
+        if (next.isEmpty()) {
+            if (rack.role(side)==Role.FRAME) return false;
+        } else if (!(next.getItem() instanceof FacadeItem item) || !allows(m,pos,item.role,side)
+                || !clear(level,pos,side) || ItemStack.isSameItemSameComponents(next,rack.item(side))) return false;
+        rack.replace(side,next);
+        return true;
+    }
+
+    static boolean preview(ItemStack stack) {
+        return stack.getItem() instanceof FacadeItem ||
+                stack.getItem() instanceof net.minecraft.world.item.BlockItem item && item.getBlock() instanceof MachineFrame;
+    }
+
+    static ItemInteractionResult showFit(Level level,BlockPos pos,Player player,Direction face) {
+        if (!(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
+        var m=FormedParts.loadedMaster(level,pos).orElse(null);
+        if (m==null || !sp.canInteractWithBlock(pos,1) || !level.mayInteract(sp,pos)) return ItemInteractionResult.FAIL;
+        var message=Component.empty();
+        boolean found=false;
+        if (level.getBlockState(pos).getBlock() instanceof FrameSocket) {
+            for (var role:Role.values()) if (allows(m,pos,role,face)) {
+                if (found) message.append(" · ");
+                message.append(Component.translatable("exile_core.frame."+role.getSerializedName()));
+                found=true;
+            }
+        }
+        sp.displayClientMessage(!found ? Component.translatable("exile_core.frame.fixed")
+                : !clear(level,pos,face) ? Component.translatable("exile_core.frame.clearance") : message,true);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,
+            Player player,InteractionHand hand,BlockHitResult hit) {
+        if (!FormedParts.isFormed(state))
+            return FrameAssembly.use(stack,state,level,pos,player,hand,hit.getDirection());
+        boolean install=stack.getItem() instanceof FacadeItem;
+        var side=hit.getDirection();
+        if (!install && preview(stack)) return showFit(level,pos,player,side);
+        if (hand!=InteractionHand.MAIN_HAND || !install && !stack.isEmpty() && !FormService.isTool(stack))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
+        var master=FormedParts.loadedMaster(level,pos).orElse(null);
+        if (master==null || sp.isSpectator() || !sp.isAlive() || !sp.canInteractWithBlock(pos,1)
+                || !level.mayInteract(sp,pos) || !level.mayInteract(sp,master.controllerPos())
+                || !(level.getBlockEntity(pos) instanceof FormedPartBlockEntity part)) return ItemInteractionResult.FAIL;
+        var rack=part.rack();
+        var role=rack.role(side);
+        if (!stack.isEmpty()) {
+            if (sp.isShiftKeyDown() || !install && role==Role.FRAME) return showFit(level,pos,player,side);
+            if (!sp.mayBuild() || sp.getItemInHand(hand)!=stack) return ItemInteractionResult.FAIL;
+            var previous=rack.item(side);
+            if (!mount(master,pos,side,install?stack:ItemStack.EMPTY)) return showFit(level,pos,player,side);
+            FrameAssembly.pay(sp,pos,stack,previous,install);
+            describe(sp,master,pos,side,rack);
+        } else if (role==Role.PANEL && allows(master,pos,role,side)) {
+            PanelWall.useExtension(sp,master,hit);
+        } else describe(sp,master,pos,side,rack);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override protected boolean isSignalSource(BlockState state) { return FormedParts.isFormed(state); }
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return FormedParts.isFormed(state); }
+    @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos) {
+        return FrameTelemetry.demand(level,pos) ? 15 : 0;
+    }
+
+    @Override protected void tick(BlockState state,ServerLevel level,BlockPos pos,net.minecraft.util.RandomSource random) {
+        if (!(level.getBlockEntity(pos) instanceof FormedPartBlockEntity part) || !part.fitted()) return;
+        var rack=part.rack();
+        boolean listen=false;
+        for (var face:rack.faces()) if (rack.role(face)==Role.RELAY) {
+            var master=FormedParts.loadedMaster(level,pos).orElse(null);
+            boolean active=master!=null && allows(master,pos,Role.RELAY,face)
+                    && ChargeCircuit.read(level,pos,face).demand(rack.demand(face),20,80);
+            rack.demand(face,active);
+            listen=true;
+        }
+        if (listen) level.scheduleTick(pos,this,5);
+    }
+
+    private static void describe(ServerPlayer who,FormedMasterBlockEntity master,BlockPos pos,Direction face,FaceRack rack) {
+        var role=rack.role(face);
+        var label=Component.translatable("exile_core.frame."+role.getSerializedName());
+        if (role.rated()) label.append("  "+"ⅠⅡⅢ".charAt(rack.units(face)-1)+FrameRates.rating(role,rack.units(face)));
+        var level=master.level();
+        if (role==Role.METER || role==Role.RELAY) {
+            var local=role==Role.METER ? FrameTelemetry.sample(level,pos,face) : null;
+            var signal=role==Role.RELAY ? ChargeCircuit.read(level,pos,face)
+                    : local==null ? com.cybersicilian.exile.rules.wiring.ChargeSignal.NONE : local.charge();
+            label.append(signal.sources()==0 ? "  ∅" : "  "+signal.joules()+" / "+signal.capacity()+" J  ×"+signal.sources());
+            if (role==Role.RELAY) label.append(rack.demand(face) ? "  ▶" : "  ‖");
+        }
+        who.displayClientMessage(label,true);
+    }
+}

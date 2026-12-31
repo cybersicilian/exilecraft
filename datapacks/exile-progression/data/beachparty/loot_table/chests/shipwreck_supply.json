@@ -642,7 +642,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tide:lavaproof_hook",
           "weight": 1
         },
         {

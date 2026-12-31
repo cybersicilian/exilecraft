@@ -4,6 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "candlelight:note_paper",
+      "exile_core:parchment",
       "exile_legends:chronicle",
       "minecraft:writable_book"
     ]
@@ -39,8 +41,19 @@
       "per_day": 1
     },
     {
-      "item": "exile_core:seal_kit",
-      "copper": 150,
+      "item": "candlelight:note_paper",
+      "copper": 42,
+      "per_day": 1,
+      "count": 3
+    },
+    {
+      "item": "dustydecorations:ink_and_quill",
+      "copper": 34,
+      "per_day": 1
+    },
+    {
+      "item": "botania:phantom_ink",
+      "copper": 175,
       "per_day": 1
     }
   ],
@@ -55,5 +68,5 @@
   "verb": {
     "id": "exile_commons:town_record"
   },
-  "_note": "History, letters and notices: parchment, ink, the seal kit and the notice board. Needs an archive."
+  "_note": "Writing, notices and letters. Needs an archive. The Seal Research Kit stays on the assembly line."
 }

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "AGA",
+    " S "
+  ],
+  "key": {
+    "R": {
+      "item": "ars_nouveau:glyph_rune"
+    },
+    "G": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "A": {
+      "tag": "exile_core:rune/lenses"
+    },
+    "S": {
+      "tag": "exile_core:rune/bases"
+    }
+  },
+  "result": {
+    "id": "exile_core:resonance_rune",
+    "count": 1
+  }
+}

@@ -94,3 +94,25 @@ def recruit_receipt(town, filings, report, project, put):
     assert put([factory|dict(fees=0)])==400
     assert put(firms)==204
     print("PASS paid vacancy, actual outside hire, bounded wages and hidden home town and family",flush=True)
+
+
+def factory_receipt(town, filings, report, project, put):
+    def visible(rows):
+        branch=dict(town,filings=rows)
+        return project(dict(day=9,towns=[branch]),report,{}).get("finance",[])
+    snapshot,put=market(town,filings,report,project,put)
+    firms=snapshot["finance"]
+    factory=next(f for f in firms if f.get("batch"))
+    r=factory["batch"]
+    assert len(firms)==2 and r==dict(day=7,lots=1,bought=1,inputs=8,wages=1,sold=1,gross=21,rent=0)
+    assert factory["cash"]==12 and factory["debt"]==0 and factory["events"][0]["result"]=="REPAID"
+    assert not any(k in json.dumps(snapshot) for k in ("p-subscriber","p-owner","n-free","n-roster","hidden"))
+    for fields in (dict(day=10),dict(wages=2),dict(inputs=9),dict(bought=0),dict(lots=0),dict(lots=2),
+                   dict(sold=0),dict(gross=22),dict(rent=2),dict(sold=False),dict(account="private")):
+        bad=dict(batch=r|fields)
+        assert put([factory|bad])==400,fields
+        assert not visible([filings[1]|bad]),fields
+    assert put([factory|dict(fees=0)])==400
+    assert put([firms[0]|dict(batch=r)])==400
+    assert put(firms)==204
+    print("PASS dated factory slip, funded shift, bond repayment, undiscovered branch and invalid shift suppression",flush=True)

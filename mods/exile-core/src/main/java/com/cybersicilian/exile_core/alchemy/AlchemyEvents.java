@@ -2,11 +2,13 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.workshop.TextileRoom;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -14,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -24,9 +27,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -98,6 +103,25 @@ public final class AlchemyEvents {
         }
     }
 
+    /** A dye on plain iron water belongs to the textile vat. An active brew and a clay pot stay in alchemy. */
+    private static boolean mixingDye(PlayerInteractEvent.RightClickBlock e) {
+        return e.getItemStack().getItem() instanceof DyeItem && !e.getEntity().isSecondaryUseActive()
+                && BuiltInRegistries.BLOCK.getTagOrEmpty(TextileRoom.VATS).iterator().hasNext();
+    }
+
+    /** Let the normal dye interaction see the same measure of water even after placement converted the iron pot. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onDyeWater(PlayerInteractEvent.RightClickBlock e) {
+        if (e.isCanceled() || e.getUseBlock() == TriState.FALSE || e.getUseItem() == TriState.FALSE
+                || !(e.getLevel() instanceof ServerLevel level) || e.getEntity().isSpectator()
+                || !level.getBlockState(e.getPos()).is(AlchemyRegistry.CAULDRON.get()) || !mixingDye(e)
+                || !level.mayInteract(e.getEntity(), e.getPos())
+                || !(level.getBlockEntity(e.getPos()) instanceof AlchemistCauldronBlockEntity be)
+                || !be.plainWater()) return;
+        level.setBlockAndUpdate(e.getPos(), Blocks.WATER_CAULDRON.defaultBlockState()
+                .setValue(LayeredCauldronBlock.LEVEL, be.waterLevels()));
+    }
+
     /**
      * Vanilla brewing is removed (Materials tab: one brewing method, the cauldron map). A vanilla cauldron (from an
      * old world, a structure or another mod) becomes the pack's Cauldron the first time it is used, keeping its water,
@@ -112,7 +136,8 @@ public final class AlchemyEvents {
             if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, e.getPos(), Why.PLACE);   // brewing is the cauldron's
             return;
         }
-        if (!state.is(BlockTags.CAULDRONS)) return;
+        if (!state.is(BlockTags.CAULDRONS) || state.is(TextileRoom.VATS)) return;
+        if (state.is(Blocks.WATER_CAULDRON) && mixingDye(e)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer player)) return;
@@ -126,7 +151,8 @@ public final class AlchemyEvents {
     /** A vanilla cauldron placed by anything becomes the pack's Cauldron. */
     @SubscribeEvent
     public void onPlace(BlockEvent.EntityPlaceEvent e) {
-        if (e.getLevel() instanceof ServerLevel level && e.getPlacedBlock().is(BlockTags.CAULDRONS)) {
+        if (e.getLevel() instanceof ServerLevel level && e.getPlacedBlock().is(BlockTags.CAULDRONS)
+                && !e.getPlacedBlock().is(TextileRoom.VATS)) {
             convert(level, e.getPos(), e.getPlacedBlock(), e.getEntity() instanceof ServerPlayer p ? p : null);
         }
     }

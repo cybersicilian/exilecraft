@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks,List<long[]> daily,List<long[]> premiums,Long weekCash) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance,Long probate,MarketGround.Report ground,DeskStaff.Shift shift,long[] meeting,EstateMarket.Receipt transfer,long[] bridge,Recruitment.Receipt recruitment) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance,Long probate,MarketGround.Report ground,DeskStaff.Shift shift,long[] meeting,EstateMarket.Receipt transfer,long[] bridge,Recruitment.Receipt recruitment,ShiftReceipt batch) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -69,7 +69,7 @@ final class Gazette {
                     f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null,
                     Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()},f.association,f.proceeds>0?f.proceeds:null,
                     f.failed || parent==null?null:parent.id,b.branches.report(f.id),f.probate>0?f.probate:null,f.id==1?b.ground.report(b):null,f.shift,
-                    f.failed || f.votes.isEmpty() && !f.retain?null:new long[]{Ballot.turnout(f,b.owners("c"+f.id)),f.retain?1:0},f.transfer,Refinancing.publicTerms(b,f,bridge),f.recruitment));
+                    f.failed || f.votes.isEmpty() && !f.retain?null:new long[]{Ballot.turnout(f,b.owners("c"+f.id)),f.retain?1:0},f.transfer,Refinancing.publicTerms(b,f,bridge),f.recruitment,f.batch));
         }
         return JSON.toJson(out);
     }

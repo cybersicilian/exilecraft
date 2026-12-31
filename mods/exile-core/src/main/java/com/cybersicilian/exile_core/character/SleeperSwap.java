@@ -161,7 +161,7 @@ final class SleeperSwap {
      */
     static void clear(ServerPlayer p) {
         CharacterVerbs.clearTransient(p);
-        com.cybersicilian.exile_core.net.PrivateGlow.clear(p);
+        com.cybersicilian.exile_core.net.PrivateGlow.leaveBody(p);
         p.getInventory().clearContent();
         p.getEnderChestInventory().clearContent();
         p.removeAllEffects();

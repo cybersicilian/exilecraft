@@ -1,4 +1,5 @@
 {
+  "windows": {"upper": ["meter.tank", "meter.pressure", "gauge.0"], "lower": ["control.redstone", "meter.flow", "gauge.1"], "tabs": ["work", "input", "wash", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:gas_wash_plant"],
   "signatures": ["wheel"],
   "material": "era",

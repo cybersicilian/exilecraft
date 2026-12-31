@@ -264,7 +264,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chain",
+          "name": "create:cogwheel",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -545,7 +545,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 1,
           "functions": [
             {
@@ -610,7 +610,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chain",
+          "name": "tconstruct:cobalt_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -820,7 +820,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chain",
+          "name": "oritech:small_nickel_dust",
           "functions": [
             {
               "function": "minecraft:set_count",

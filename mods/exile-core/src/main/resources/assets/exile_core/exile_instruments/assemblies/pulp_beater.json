@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "stroke", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:pulp_beater"],
   "signatures": ["drum"],
   "material": "timber",

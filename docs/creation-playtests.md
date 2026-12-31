@@ -51,6 +51,7 @@ Use a disposable account with two sleepers. Log the character ID, remaining time
 
 | First Character | Control on Second Character | Return to First Character |
 |---|---|---|
+| Let a Last Stand expire with Never Alone and a party member with Rekindle in range. Repeat with Lifeline, a fresh Aegis, a held totem and Ashen drunk during the stand. Disconnect instead of waiting on another run. | One death event and one death statistic. No second hit, lost party rescue, ward payment, ally damage or delayed death after reconnect. | Check normal nonterminal rescues separately. Repeat with First Aid present and on a matched hearts-only control when available. |
 | At a handover point, take a lethal fall with Last Stand and no recent attacker. Try Wake and Create during the six seconds. | Both attempts must be refused. After resolution, B has no protection or delayed death and keeps a separate daily use. | Compare killing a foe, a cancelled kill, timeout, logout and reconnect. Check the expiry tick and a second lethal hit that day. With the single rescue rule active, try after spending another rescue. |
 | Trigger Switch Jitters on a crafting table and a longer recovery penalty. | Check full reach and normal recovery. Neither the short reach penalty nor the longer strain should transfer. | Resume only the time remaining. Reconnect during recovery and check the original expiry. |
 | Mark a target, track it through cover and stand still. | Look for stale outlines or an immediate stillness bonus at the same spot. | Acquire a new mark and wait the usual time to count as still. |
@@ -281,7 +282,7 @@ Use a disposable account with two sleepers. Log the character ID, remaining time
 | Stranger's Welcome | `stranger_s_welcome` | Knock at your first door in town. Compare with the control character. The first house you knock at in a new town gives you a bed for the night. |
 | Guest Right | `guest_right` | Compare both characters under the same conditions. Under a roof where you have eaten, no one may lay a hand on you. |
 | Hearth Friend | `hearth_friend` | Rest at a lit hearth. Compare with the control character. Any lit hearth counts as your own for warming, drying and resting. |
-| Borrower | `borrower` | Compare both characters under the same conditions. Tools lent to you by a townsperson are never asked back while you use them. |
+| Borrower | `borrower` | Start without Tally Stick. Pick a quoted tool with an empty hand. Compare a refusal and a changed price. Leave, return with the loan in hand, then switch to an identical tool. Count purse, loose beads, stock and treasury on issue, payment and discharge. Check an older debt separately. |
 | Free Sample | `free_sample` | Sample one item. Compare stock and gem beads, then request another sample that day. |
 | Good Tipper | `good_tipper` | Compare stock and purse before and after one tip. Try an empty purse. |
 | Regular | `regular` | Visit the same tavern three times. Follow the seat guide. Return wet by day and try sleeping there at night. |

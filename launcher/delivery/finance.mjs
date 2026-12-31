@@ -1,4 +1,4 @@
-import {period, claimsTable, validLoss, validGround, groundReport, validShift, validTransfer, validRecruitment, validBridge, bridgeSchedule, deskWork, validIndemnity, validTrial, trialResult} from "./finance_reports.mjs";
+import {period, claimsTable, validLoss, validGround, groundReport, validShift, validTransfer, validRecruitment, validBatch, batchReport, validBridge, bridgeSchedule, deskWork, validIndemnity, validTrial, trialResult} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions, optionFields, optionChains, filterChains} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -44,7 +44,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift","meeting","transfer","bridge","recruitment"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift","meeting","transfer","bridge","recruitment","batch"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -54,6 +54,7 @@ export function validFinance(e,{list,row,integer}){
       if(f.failed||!Array.isArray(m)||m.length!==2||!integer(m[0],0,10)||!integer(m[1],0,1)||
          !m.some(Boolean)||m[0]>f.common?.issued)return false;
     }
+    if(Object.hasOwn(f,"batch")&&!validBatch(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"recruitment")&&!validRecruitment(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"transfer")&&!validTransfer(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"shift")&&!validShift(f,e.day,integer,row))return false;
@@ -543,7 +544,7 @@ function board(f,filings){
     [`<button type="button" data-open="${i}">${nameOf(p)} №${p.id} ↗</button>`]:[]);
   return links.length?`<p><b>${f.parent?"Elected Director":"Directs"}</b> · ${links.join(" · ")}<br>“The chair has changed hands. The debts prefer to sit where they are.”</p>`:"";
 }
-function filing(f,day,market,rank,filings){
+function filing(f,day,market,rank,filings,rows){
   const q=f.common,last=close(q),profit=f.income-f.wages-f.inputs-f.fees;
   const work=deskWork(f,deskHead(f,news[f.news]),fmt);
   return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${work.day}">
@@ -554,6 +555,7 @@ function filing(f,day,market,rank,filings){
     <span class="earn deskValue"><span class="compact">Net </span>${money(profit)}<small>${money(f.dividends)} paid</small></span>
     <span class="dispatch">${seal(f.news)}${work.headline}<small>Day ${work.day}</small></span></summary>
    <div class="report">${groundReport(f.ground,fmt)}${publicWorks(f,filings,market)}<p class="mobileNews">Day ${work.day} · ${work.headline}</p>${work.detail}
+   ${batchReport(f,schedule,(title,asset)=>assetLink("Commodities",title,asset,market,rows.some(r=>r.index===f.market&&r.good===asset)),market)}
    ${board(f,filings)}${voyage(f.voyage)}
    ${f.proceeds?`<p><b>Receiver Sales</b> · ${money(f.proceeds)} included in revenue through day ${fmt(day)}.<br>
      Debt remaining · ${money(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
@@ -583,7 +585,7 @@ export function financePanel(e,rows){
   return `<section id="filings" hidden aria-label="Finance">
     <div class="totals" aria-label="All Reported Markets"><b>${seal("DATE")}Day ${fmt(e.day)}</b> · ${filings.filter(f=>!f.failed).length} active · ${filings.filter(f=>f.failed).length} closed · ${money(filings.reduce((n,f)=>n+f.dividends,0))} paid</div>
     <div class="ruling"><b>Issuer / Branch</b><b>Common</b><b>Bid / Ask</b><b>Earnings</b><b class="dispatch">Latest Notice</b></div>
-    <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
+    <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings,rows)).join("")}</div>
     ${instruments(filings,markets,rows)}
     ${optionChains(filings,markets,e.day,fmt,nameOf)}
     ${worksTable(filings,markets)}

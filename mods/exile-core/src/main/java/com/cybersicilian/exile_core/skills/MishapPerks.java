@@ -1,9 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -87,7 +84,7 @@ public final class MishapPerks {
     static final int CHAIN_STEPS = 10, CHAIN_EVERY = 60;
     /** Thirteen: the count of creature blows, in the player's saved data. */
     static final String BLOWS = "exile_cursed_blows";
-    private static final Map<ServerPlayer, Long> ambushed = new WeakHashMap<>();
+    private static final String COUNTER_READY = "counterAmbush";
 
     private MishapPerks() {}
 
@@ -118,12 +115,11 @@ public final class MishapPerks {
             return;
         }
         if (!ExileSkills.has(p, SOFT_TARGET)) return;
-        List<LivingEntity> under = p.level().getEntitiesOfClass(LivingEntity.class,
-                p.getBoundingBox().expandTowards(0, -0.6, 0), le -> le != p && le.isAlive());
-        if (under.isEmpty()) return;
+        var under = p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().expandTowards(0,-0.6,0),
+                m -> m.getY()<p.getY() && foe(p,m)).stream()
+                .min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         float damage = (e.getDistance() - SAFE_FALL) * e.getDamageMultiplier();
-        under.get(0).hurt(p.damageSources().playerAttack(p), damage);
-        e.setCanceled(true);
+        if (under!=null && damage>0 && under.hurt(p.damageSources().playerAttack(p),damage)) e.setCanceled(true);
     }
 
     /** A shallow nine-block impact bowl in exposed terrain, using normal player breaking and claim checks. */
@@ -180,12 +176,10 @@ public final class MishapPerks {
             e.setAmount(e.getAmount() * DECK);
         }
         Entity from = source.getDirectEntity() != null ? source.getDirectEntity() : source.getEntity();
-        if (from != null && from != p && fromBehind(p, from) && wallAtBack(p) && ExileSkills.has(p, BACK_TO_THE_WALL)) {
+        if (from != null && from != p && fromBehind(p, from) && wallAtBack(p) && GiftPerks.has(p, BACK_TO_THE_WALL)) {
             e.setCanceled(true);
             return;
         }
-        if (from != null && from != p && fromBehind(p, from) && ExileSkills.has(p, COUNTER_AMBUSH))
-            ambushed.put(p, p.level().getGameTime());
         if (e.getAmount()<=0 || e.isCanceled() || !counts(p,source) || PerkAction.state(p).getInt(BLOWS)<12) return;
         PerkAction.state(p).putInt(BLOWS,0);
         e.setCanceled(true);
@@ -201,10 +195,10 @@ public final class MishapPerks {
 
     /** Counter-Ambush: a melee blow soon after one from behind is a critical. */
     private static void onCrit(CriticalHitEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.isCriticalHit()) return;
-        Long at = ambushed.get(p);
-        if (at == null || p.level().getGameTime() - at > COUNTER || !ExileSkills.has(p, COUNTER_AMBUSH)) return;
-        ambushed.remove(p);
+        if (!(e.getEntity() instanceof ServerPlayer p) || !ExileSkills.has(p, COUNTER_AMBUSH)
+                || !PerkAction.active(p, COUNTER_READY)) return;
+        PerkAction.state(p).remove(COUNTER_READY);
+        if (e.isCriticalHit()) return;
         e.setCriticalHit(true);
         e.setDamageMultiplier(Math.max(e.getDamageMultiplier(), 1.5F));
     }
@@ -212,9 +206,10 @@ public final class MishapPerks {
     /** Jumpy: an unseen hostile near you rustles where it stands; only you hear it. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % JUMPY_EVERY != 0 || !NicheActs.real(p)
-                || !ExileSkills.has(p, JUMPY)) return;
+                || !GiftPerks.has(p, JUMPY)) return;
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(JUMPY_REACH),
-                m -> m instanceof Enemy && m.isAlive() && (fromBehind(p, m) || !p.hasLineOfSight(m)))) {
+                m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= JUMPY_REACH * JUMPY_REACH
+                        && (fromBehind(p, m) || !p.hasLineOfSight(m)))) {
             p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AZALEA_LEAVES_STEP),
                     SoundSource.HOSTILE, m.getX(), m.getY(), m.getZ(), 0.8F, 0.8F, p.getRandom().nextLong()));
         }
@@ -237,6 +232,10 @@ public final class MishapPerks {
     /** Bad Luck Charm and Clumsiness's Chain of Events. */
     private static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || !NicheActs.real(p)) return;
+        Entity from = e.getSource().getDirectEntity() != null ? e.getSource().getDirectEntity() : e.getSource().getEntity();
+        if (from != null && from != p && e.getSource().getEntity() instanceof LivingEntity
+                && fromBehind(p, from) && ExileSkills.has(p, COUNTER_AMBUSH))
+            PerkAction.start(p, COUNTER_READY, COUNTER);
         if (counts(p,e.getSource())) {
             var d=PerkAction.state(p);
             int blows=Math.min(12,d.getInt(BLOWS)+1);

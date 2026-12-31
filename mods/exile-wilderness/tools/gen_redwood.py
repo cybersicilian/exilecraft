@@ -8,6 +8,8 @@ reproduces the shipped files exactly (#472), so change TEX, names or TREES here 
 import json
 import pathlib
 
+from camp_supplies import stock
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources"
 NS = "exile_wilderness"
 W = "redwood"
@@ -263,7 +265,16 @@ w(f"data/{NS}/loot_table/blocks/{L}.json", {"type": "minecraft:block", "pools": 
     "random_sequence": f"{NS}:blocks/{L}"})
 
 # Elder redwood loot: the hollow's chamber and the root cellar.
-w(f"data/{NS}/loot_table/chests/elder_redwood_chamber.json", {"type": "minecraft:chest", "pools": [
+def chest(name, table):
+    # Only the supply pool belongs to this generator. Preserve the pack's later bead and treatise rolls.
+    path = f"data/{NS}/loot_table/chests/{name}.json"
+    stock(name, table["pools"][0])
+    if (ROOT / path).is_file():
+        table["pools"].extend(json.loads((ROOT / path).read_text())["pools"][1:])
+    w(path, table)
+
+
+chest("elder_redwood_chamber", {"type": "minecraft:chest", "pools": [
     {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 6}, "entries": [
         {"type": "minecraft:item", "name": f"{NS}:{SA}", "weight": 6, "functions": [
             {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 6}}]},
@@ -277,7 +288,7 @@ w(f"data/{NS}/loot_table/chests/elder_redwood_chamber.json", {"type": "minecraft
             {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 8}}]},
         {"type": "minecraft:item", "name": "minecraft:sweet_berries", "weight": 3, "functions": [
             {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 8}}]}]}]})
-w(f"data/{NS}/loot_table/chests/elder_redwood_cellar.json", {"type": "minecraft:chest", "pools": [
+chest("elder_redwood_cellar", {"type": "minecraft:chest", "pools": [
     {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [
         {"type": "minecraft:item", "name": f"{NS}:{SA}", "weight": 8, "functions": [
             {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 10}}]},

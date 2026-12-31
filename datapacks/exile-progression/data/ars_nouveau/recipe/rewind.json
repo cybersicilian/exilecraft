@@ -5,13 +5,10 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
-      "item": "minecraft:clock"
+      "item": "botania:hovering_hourglass"
     },
     {
-      "item": "minecraft:clock"
-    },
-    {
-      "item": "minecraft:clock"
+      "item": "create:gearshift"
     },
     {
       "tag": "irons_spellbooks:eldritch_focus"

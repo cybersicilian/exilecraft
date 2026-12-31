@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -20,7 +20,7 @@ public final class BlockSense {
     private BlockSense() {}
 
     /** Up to {@code most} blocks matching {@code kind} within a cube of half-width {@code r} round {@code at}, nearest first. */
-    public static List<BlockPos> near(ServerLevel level, BlockPos at, int r, Predicate<BlockState> kind, int most) {
+    public static List<BlockPos> near(Level level, BlockPos at, int r, Predicate<BlockState> kind, int most) {
         List<BlockPos> found = new ArrayList<>();
         int minY = Math.max(level.getMinBuildHeight(), at.getY() - r), maxY = Math.min(level.getMaxBuildHeight() - 1, at.getY() + r);
         for (int cx = SectionPos.blockToSectionCoord(at.getX() - r); cx <= SectionPos.blockToSectionCoord(at.getX() + r); cx++) {

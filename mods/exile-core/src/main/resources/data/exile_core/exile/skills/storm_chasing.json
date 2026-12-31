@@ -50,7 +50,7 @@
           "text": "you know rain is coming before the clouds do",
           "level": 5,
           "needs": "",
-          "how": "Nothing; you smell it."
+          "how": "Stand outside to hear the first drops before the rain arrives."
         },
         {
           "id": "count_the_seconds",
@@ -58,7 +58,7 @@
           "text": "count from flash to thunder and know how far the strike was",
           "level": 10,
           "needs": "",
-          "how": "Watch a strike."
+          "how": "Watch a flash. When the thunder reaches you, read the time and distance."
         },
         {
           "id": "rain_dance",
@@ -98,7 +98,7 @@
           "text": "once a storm, call a strike down on the block you look at",
           "level": 90,
           "needs": "",
-          "how": "Once a storm, call a strike down on the block you look at."
+          "how": "Under open sky, crouch-use an empty hand toward a block up to 64 blocks away. Once per storm."
         }
       ]
     }

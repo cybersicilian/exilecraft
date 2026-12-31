@@ -8,10 +8,7 @@
       "item": "minecraft:sponge"
     },
     {
-      "item": "minecraft:sponge"
-    },
-    {
-      "item": "minecraft:sponge"
+      "item": "create:encased_fan"
     }
   ],
   "output": {

@@ -55,6 +55,14 @@ final class PlateOperator {
         this.plate=plate;
     }
 
+    /** Carry a service tab through vanilla block use only for this same client, level and controller. */
+    static MachinePage selected(Minecraft mc,BlockPos origin) {
+        var t=current;
+        if (t==null || t.level!=mc.level || !t.origin.equals(origin) || t.desk==null
+                || t.desk.book()!=InstrumentAssets.current()) return MachinePage.WORK;
+        return t.desk.page();
+    }
+
     static void install() {
         var bus=NeoForge.EVENT_BUS;
         PlateSight.onSight=PlateOperator::receive;
@@ -91,10 +99,11 @@ final class PlateOperator {
         var camera=mc.gameRenderer.getMainCamera();
         var eye=camera.getPosition().subtract(Vec3.atCenterOf(cell));
         var ray=new Vec3(camera.getLookVector());
-        var surface=plate.aim(eye,ray,0);
-        if (surface.isEmpty()) return false;
-        // Aim on the upper surface of the hardware. At the outer rim keep the bezel pickable.
-        var aim=plate.aim(eye,ray,.016).orElse(surface.get());
+        // Hover the projected controls, falling back to their face around the bezel.
+        var shell=desk==null?InstrumentAssets.current().housing().select(plate.era(),
+                InstrumentAssets.resolve(InstrumentAssets.current(),mc,origin,plate.glance().title()).id()):desk.shell();
+        var aim=plate.aim(eye,ray,shell.pick()).orElseGet(()->plate.aim(eye,ray,shell.offset()).orElse(null));
+        if (aim==null) return false;
         x=aim.u()*PlateFrame.W;
         y=aim.v()*PlateFrame.H;
         return true;
@@ -151,6 +160,10 @@ final class PlateOperator {
     private void send(MachinePanels.Act command) {
         if (this==current && origin.equals(command.at()) && aligned(Minecraft.getInstance()))
             PacketDistributor.sendToServer(new PlateSight.Request(session,command));
+    }
+
+    static boolean operating(ClientLevel level,BlockPos origin) {
+        return current!=null && current.level==level && current.origin.equals(origin) && current.desk!=null;
     }
 
     static void play(ClientLevel level,BlockPos at,InstrumentBook.Clip clip) {

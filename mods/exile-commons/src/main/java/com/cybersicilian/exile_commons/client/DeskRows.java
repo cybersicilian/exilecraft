@@ -12,7 +12,8 @@ final class DeskRows {
         return switch(label) {
             case "Bond Sales" -> "Sales";
             case "My Deeds" -> "Deeds";
-            case "Positions" -> "Holdings";
+            case "Positions" -> "Held";
+            case "Receipts" -> "Slips";
             default -> label;
         };
     }

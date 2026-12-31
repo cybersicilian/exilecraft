@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SPS","PCP","SWS"],"key":{"P":{"tag":"c:plates/brass"},"C":{"item":"exile_core:brass_machine_core"},"S":{"tag":"c:screws/brass"},"W":{"item":"create:redstone_contact"}},"result":{"id":"exile_core:charge_relay","count":1}}

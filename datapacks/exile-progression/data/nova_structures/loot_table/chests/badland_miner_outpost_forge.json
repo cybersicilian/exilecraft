@@ -133,7 +133,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:wooden_peg"
         }
       ],
       "conditions": [
@@ -265,7 +265,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "create:brass_nugget"
         },
         {
           "type": "minecraft:item",
@@ -329,7 +329,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:brass_wire"
         }
       ],
       "conditions": [
@@ -462,7 +462,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "exile_core:bronze_foil"
         },
         {
           "type": "minecraft:item",
@@ -510,7 +510,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "create:zinc_nugget"
         },
         {
           "type": "minecraft:item",
@@ -629,7 +629,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "exile_core:steel_spring",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -701,7 +701,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:steel_spring"
         },
         {
           "type": "minecraft:item",
@@ -717,7 +717,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "tconstruct:cobalt_shard"
         },
         {
           "type": "minecraft:item",
@@ -749,7 +749,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "tconstruct:cobalt_nugget"
         }
       ],
       "conditions": [
@@ -932,7 +932,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:item",
@@ -996,7 +996,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:coal"
+          "name": "ae2:cable_anchor"
         }
       ],
       "conditions": [

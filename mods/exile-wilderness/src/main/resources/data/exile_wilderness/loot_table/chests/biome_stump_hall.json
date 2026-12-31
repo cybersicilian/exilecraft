@@ -35,6 +35,21 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_wilderness:peat",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -50,6 +65,17 @@
                 "min": 2,
                 "max": 6
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:dried_herbs",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },

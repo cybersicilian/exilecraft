@@ -57,6 +57,11 @@ public final class RaidsInit {
     }
 
     public static void init(IEventBus modBus) {
+        com.cybersicilian.exile_commons.world.SiegeStores.source((level,town) -> {
+            var active = com.cybersicilian.exile_legends.raids.invasion.InvasionData.get(level.getServer()).active;
+            return active != null && active.isSiege() && active.town.equals(town)
+                    && active.dimension.equals(level.dimension().location().toString()) ? active.runId : null;
+        });
         RaidDirector.addSource(ThreatPressure.POLLUTION);
         RaidDirector.addSource(ThreatPressure.EVOLUTION);
         ITEMS.register(modBus);
@@ -78,6 +83,7 @@ public final class RaidsInit {
         // Plundering and Arson read a leader's camp as a hostile camp (#1501).
         com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidLairs::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
+        com.cybersicilian.exile_core.crime.Looting.provideCaptains(RaidManager::isLeader,RaidLairs::nearestCamp);
         // The crime perks on leaders' camps: Trophy, Dread Name, First Pick and Stakeout (#1553).
         CampCrimes.register(game);
         // A delve is a tomb: its graves and hoard are grave goods to Grave Robbing (#1553).

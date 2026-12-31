@@ -51,7 +51,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "immersiveengineering:slag_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -123,15 +123,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 9.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:cobalt_nugget",
           "type": "minecraft:item"
         },
         {
@@ -306,14 +302,14 @@
             {
               "add": false,
               "count": {
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item"
         },
         {
@@ -336,14 +332,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:nether_grout",
           "type": "minecraft:item"
         },
         {
@@ -351,14 +347,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "type": "minecraft:item"
         }
       ],

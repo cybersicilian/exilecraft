@@ -35,6 +35,21 @@
                 "min": 1,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "complicated_bees:beeswax",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 2
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -125,6 +140,17 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farm_and_charm:strawberry_seeds",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

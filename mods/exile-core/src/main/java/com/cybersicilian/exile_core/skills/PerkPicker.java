@@ -24,6 +24,7 @@ final class PerkPicker extends Screen {
         if (mc.level == null || mc.options.hideGui || mc.player == null) return;
         if (mc.player.isCrouching()) signal(e, "Cairn", "▲", 0xcc594221);
         signal(e, "Charge", "!", 0xcc9a1919);
+        for (String key:pins.keySet()) if (key.startsWith("Tag·")) signal(e,key,"◆",0xcc733040);
     }
 
     private static void signal(net.neoforged.neoforge.client.event.RenderLevelStageEvent e,
@@ -47,7 +48,16 @@ final class PerkPicker extends Screen {
     }
 
     static void register(net.neoforged.bus.api.IEventBus bus) {
+        ThunderCount.register();
         bus.addListener(CampRenderer::register);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,
+                (net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles e) -> {
+            var p = Minecraft.getInstance().player;
+            if (p != null && e.getCamera().getEntity() == p && HelmPerks.aboard(p) && FightSync.clientHas(HelmPerks.STEADY_DECK)
+                    && !com.cybersicilian.exile_core.scene.client.SceneClient.active()
+                    && !com.cybersicilian.exile_core.killcam.client.KillCamClient.active()
+                    && !com.cybersicilian.exile_core.scene.client.DreamView.active()) e.setRoll(0);
+        });
         NeoForge.EVENT_BUS.addListener(PerkPicker::flag);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
             if (ContainerHide.seated(e.getEntity())) e.setCanceled(true);
@@ -88,6 +98,7 @@ final class PerkPicker extends Screen {
                                 case "Charge" -> net.minecraft.world.item.Items.RED_BANNER;
                                 case "Pack" -> net.minecraft.world.item.Items.CHEST;
                                 case "Cairn" -> net.minecraft.world.item.Items.COBBLESTONE;
+                                case "Destination" -> net.minecraft.world.item.Items.MINECART;
                                 case "Crossing" -> net.minecraft.world.item.Items.ENDER_PEARL;
                                 default -> key.startsWith("Blaze·") ? net.minecraft.world.item.Items.FLINT
                                         : net.minecraft.world.item.Items.BELL;
@@ -219,8 +230,8 @@ final class PerkPicker extends Screen {
         if(rows.getFirst().equals("#pins")) {
             pins.clear();
             for(String row:rows.subList(1,rows.size())) {
-                var parts=row.split(" ");
-                pins.put(parts[0],net.minecraft.core.BlockPos.of(Long.parseLong(parts[1])));
+                int split=row.lastIndexOf(' ');
+                pins.put(row.substring(0,split),net.minecraft.core.BlockPos.of(Long.parseLong(row.substring(split+1))));
             }
             return;
         }
@@ -258,7 +269,11 @@ final class PerkPicker extends Screen {
             String base=id.substring(id.indexOf('.')+1);
             if (fields.length != 4) continue;
             String name=fields[1];
-            icons.add(new Icon(id.startsWith("feast.")?"cooking.feastmaker":id.startsWith("feat.")?base:id,left-19,y+2));
+            icons.add(new Icon(id.startsWith(HoardStock.LOT)?OddJobsWaveFivePerks.BULK_LOT:
+                    id.startsWith(CounterCredit.PREFIX)?"borrower":
+                    id.startsWith(Moonsworn.ACCEPT)?WerewolfHunt.MOONSWORN:
+                    id.startsWith(RescueLine.PREFIX)?HelmPerks.MAN_OVERBOARD:
+                    id.startsWith("hats.mad_hatter.")?"hats.mad_hatter":id.startsWith("feast.")?"cooking.feastmaker":id.startsWith("feat.")?base:id,left-19,y+2));
             String help=fields[2].isEmpty()?fields[3]:fields[2]+"\n"+fields[3];
             addRenderableWidget(Button.builder(Component.literal(name),b->{
                 onClose();

@@ -150,7 +150,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         }
       ],
       "rolls": {
@@ -395,7 +395,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farmersdelight:cabbage_seeds"
         }
       ],
       "rolls": {
@@ -641,7 +641,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:pumpkin_seeds"
+          "name": "farm_and_charm:kernels"
         }
       ],
       "rolls": {
@@ -810,7 +810,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 5
         }
       ],
@@ -1110,7 +1110,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_slice",
+          "name": "hexalia:chillberries",
           "weight": 5
         }
       ],

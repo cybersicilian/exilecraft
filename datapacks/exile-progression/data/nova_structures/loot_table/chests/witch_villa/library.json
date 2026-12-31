@@ -19,13 +19,28 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -40,7 +55,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac"
+          "name": "hexalia:mandrake"
         },
         {
           "type": "minecraft:item",
@@ -49,28 +64,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:feather"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "exile_core:copperleaf"
         },
         {
           "type": "minecraft:item",
@@ -182,13 +182,28 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "create:pulp"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -203,7 +218,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -212,28 +227,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:feather"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "hexalia:mandrake"
         },
         {
           "type": "minecraft:item",
@@ -241,7 +241,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
@@ -345,13 +345,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -390,21 +390,21 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -534,13 +534,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -593,11 +593,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 3
         },
         {
@@ -745,13 +745,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -790,17 +790,17 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",

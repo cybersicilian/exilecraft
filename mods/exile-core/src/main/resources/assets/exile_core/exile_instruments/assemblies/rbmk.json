@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "reactor", "power", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["hbm:rbmk_10", "hbm:rbmk_11", "hbm:rbmk_12", "hbm:rbmk_13", "hbm:rbmk_14", "hbm:rbmk_15", "hbm:rbmk_16", "hbm:rbmk_17", "hbm:rbmk_18", "hbm:rbmk_19", "hbm:rbmk_3", "hbm:rbmk_4", "hbm:rbmk_5", "hbm:rbmk_6", "hbm:rbmk_7", "hbm:rbmk_8", "hbm:rbmk_9"],
   "signatures": [],
   "material": "iron",

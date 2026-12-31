@@ -59,7 +59,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "aether:quicksoil_glass",
           "weight": 6,
           "functions": [
             {
@@ -67,7 +67,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]
@@ -243,7 +243,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "aether:quicksoil_glass",
           "weight": 3
         }
       ]

@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "C": {
+      "item": "create_submarine:steel_cable"
+    },
+    "H": {
+      "item": "minecraft:chain"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "  I  ",
+    "HBCBH",
+    "  B  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:reel_winch"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_submarine"
+    }
+  ]
+}

@@ -16,7 +16,6 @@ advancement grant @s only exile_frontier:warden/root
 advancement grant @s until exile_frontier:warden/deep_dark
 advancement grant @s until exile_frontier:warden/cinderite
 advancement grant @s until exile_frontier:warden/gimbal
-advancement grant @s until exile_frontier:warden/deep_dark
 advancement grant @s until exile_frontier:warden/echo_shards
 advancement grant @s until exile_frontier:warden/tuning_bell
 advancement grant @s until exile_frontier:warden/route_soundproof

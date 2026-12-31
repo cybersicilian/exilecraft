@@ -63,7 +63,9 @@
     "exile_frontier:hollow_star/frame_prism_veil",
     "exile_frontier:hollow_star/frame_starfire_temper",
     "exile_frontier:hollow_star/frame_cloning_vat",
-    "exile_frontier:hollow_star/frame_rift_stabilizer"
+    "exile_frontier:hollow_star/frame_rift_stabilizer",
+    "exile_frontier:hollow_star/fieldwork_grist",
+    "exile_frontier:hollow_star/fieldwork_insanium"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",

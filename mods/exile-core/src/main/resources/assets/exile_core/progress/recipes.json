@@ -179,7 +179,8 @@
   ],
   "exile_core:construction/glass": [
     "chipped:glassblower",
-    "minecraft:white_stained_glass"
+    "minecraft:white_stained_glass",
+    "tconstruct:white_clear_stained_glass"
   ],
   "exile_core:construction/glaze": [
     "minecraft:glass_pane",
@@ -203,6 +204,7 @@
   ],
   "exile_core:construction/paper": [
     "minecraft:paper",
+    "exile_core:parchment",
     "exile_core:wooden_frame"
   ],
   "exile_core:construction/plant_pot": [
@@ -315,6 +317,8 @@
   ],
   "exile_core:engineering/cart": [
     "minecraft:minecart",
+    "create:cart_assembler",
+    "botania:mana_pool_minecart",
     "create:iron_sheet",
     "createaddition:iron_rod"
   ],
@@ -348,6 +352,7 @@
   ],
   "exile_core:engineering/freight": [
     "minecraft:chest_minecart",
+    "create:cart_assembler",
     "create:chute"
   ],
   "exile_core:engineering/goggles": [
@@ -416,8 +421,9 @@
     "mysticalagriculture:inferium_essence"
   ],
   "exile_core:fields/meal": [
-    "minecraft:composter",
-    "minecraft:bone_meal"
+    "minecraft:bone_meal",
+    "mysticalagriculture:fertilized_essence",
+    "minecraft:composter"
   ],
   "exile_core:fields/packet": [
     "exile_genomics:seed_packet"
@@ -739,6 +745,7 @@
   ],
   "exile_core:husbandry/lead": [
     "minecraft:lead",
+    "crittersandcompanions:silk_lead",
     "exile_core:rope_hinge"
   ],
   "exile_core:husbandry/loupe": [
@@ -902,7 +909,11 @@
   ],
   "exile_core:landfall/basic_medicine": [
     "exile_core:bandage",
-    "exile_core:splint"
+    "exile_core:splint",
+    "exile_tinkers:cordage",
+    "farmersdelight:canvas",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_core:landfall/basket": [
     "exile_core:basket"
@@ -984,6 +995,14 @@
   "exile_core:landfall/field_water": [
     "exile_core:dew_cairn",
     "exile_core:rain_cistern"
+  ],
+  "exile_core:landfall/fieldwork_clambake": [
+    "crabbersdelight:cooked_clam_meat"
+  ],
+  "exile_core:landfall/fieldwork_tideline": [
+    "crabbersdelight:crab_trap",
+    "farmersdelight:cutting_board",
+    "crabbersdelight:raw_clam_meat"
   ],
   "exile_core:landfall/fire": [
     "exile_core:bow_drill"
@@ -1334,7 +1353,8 @@
   "exile_core:landfall/trail_paper": [
     "minecraft:paper",
     "exile_core:wooden_frame",
-    "exile_core:sketching_kit"
+    "exile_core:sketching_kit",
+    "exile_core:parchment"
   ],
   "exile_core:landfall/trail_press": [
     "exile_core:yarrow",
@@ -1346,7 +1366,9 @@
   ],
   "exile_core:landfall/trail_under": [
     "minecraft:ladder",
-    "exile_tinkers:cordage"
+    "exile_tinkers:cordage",
+    "create:copper_ladder",
+    "create:andesite_ladder"
   ],
   "exile_core:landfall/turning": [
     "create:millstone",
@@ -1360,7 +1382,11 @@
   "exile_core:landfall/watch_cloth": [
     "exile_core:bandage",
     "exile_core:splint",
-    "exile_core:basket"
+    "exile_core:basket",
+    "exile_tinkers:cordage",
+    "farmersdelight:canvas",
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_core:landfall/watch_door": [
     "minecraft:oak_door",
@@ -1393,7 +1419,8 @@
   ],
   "exile_core:landfall/yard_barracks": [
     "minecraft:red_bed",
-    "minecraft:glass_pane"
+    "minecraft:glass_pane",
+    "create:framed_glass_pane"
   ],
   "exile_core:landfall/yard_bench": [
     "exile_core:workbench",
@@ -1645,6 +1672,13 @@
   "exile_frontier:above_the_sky/factory_building": [
     "exile_core:factory_controller"
   ],
+  "exile_frontier:above_the_sky/fieldwork_spring": [
+    "exile_core:aluminum_spring",
+    "tfmg:aluminum_wire"
+  ],
+  "exile_frontier:above_the_sky/fieldwork_wire": [
+    "tfmg:aluminum_wire"
+  ],
   "exile_frontier:above_the_sky/frame_daylight_breeder": [
     "exile_core:solar_collector",
     "exile_core:silver_bricks",
@@ -1708,6 +1742,10 @@
   ],
   "exile_frontier:above_the_sky/lumen": [
     "exile_core:lumen_lens"
+  ],
+  "exile_frontier:above_the_sky/moon_food": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:above_the_sky/nebula_condenser": [
     "celestech:nebula_condenser"
@@ -1780,6 +1818,8 @@
     "rocketnautics:titanium_alloy"
   ],
   "exile_frontier:above_the_sky/route_ward": [
+    "exile_core:parchment",
+    "minecraft:paper",
     "magnumtorch:diamond_magnum_torch"
   ],
   "exile_frontier:above_the_sky/selenarch": [
@@ -1809,6 +1849,7 @@
     "oritech:atomic_forge_block"
   ],
   "exile_frontier:ender_dragon/autocraft": [
+    "exile_core:parchment",
     "minecraft:paper",
     "ae2:molecular_assembler",
     "ae2:pattern_provider",
@@ -1848,6 +1889,12 @@
   ],
   "exile_frontier:ender_dragon/eyes": [
     "minecraft:ender_eye"
+  ],
+  "exile_frontier:ender_dragon/fieldwork_lamps": [
+    "alexscaves:radon_lamp_blue"
+  ],
+  "exile_frontier:ender_dragon/fieldwork_vents": [
+    "alexscaves:radon_bottle"
   ],
   "exile_frontier:ender_dragon/frame_charge_retort": [
     "exile_core:retort_throat",
@@ -1940,6 +1987,7 @@
     "irons_spellbooks:netherite_spell_book"
   ],
   "exile_frontier:ender_dragon/route_autocraft": [
+    "exile_core:parchment",
     "minecraft:paper",
     "ae2:molecular_assembler",
     "ae2:pattern_provider",
@@ -2074,6 +2122,14 @@
     "create:mechanical_harvester",
     "create:mechanical_plough",
     "createaddition:portable_energy_interface"
+  ],
+  "exile_frontier:first_spark/fieldwork_holocoder": [
+    "alexscaves:holocoder",
+    "alexscaves:azure_neodymium_ingot",
+    "alexscaves:hologram_projector"
+  ],
+  "exile_frontier:first_spark/fieldwork_telecore": [
+    "alexscaves:telecore"
   ],
   "exile_frontier:first_spark/floating_track": [
     "alexscaves:magnetic_activator",
@@ -2234,6 +2290,10 @@
     "create:smart_chute",
     "create:brass_funnel"
   ],
+  "exile_frontier:first_spark/regulated": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:first_spark/relay_oven": [
     "exile_core:timer_3s",
     "exile_core:blue_signal_wire",
@@ -2264,6 +2324,10 @@
   ],
   "exile_frontier:first_spark/route_library": [
     "exile_core:arcana_bench"
+  ],
+  "exile_frontier:first_spark/route_logic": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:first_spark/route_magnet": [
     "alexscaves:scarlet_magnet",
@@ -2392,6 +2456,13 @@
     "offroad:borehead_bearing",
     "offroad:rockcutting_wheel"
   ],
+  "exile_frontier:foundry_keeper/fieldwork_berries": [
+    "undergarden:rotten_blisterberry",
+    "undergarden:twistytwig"
+  ],
+  "exile_frontier:foundry_keeper/fieldwork_blisterbomb": [
+    "undergarden:blisterbomb"
+  ],
   "exile_frontier:foundry_keeper/frame_abattoir": [
     "exile_core:oak_chest"
   ],
@@ -2411,7 +2482,8 @@
     "create:package_frogport",
     "create:packager",
     "create:chain_conveyor",
-    "minecraft:paper"
+    "minecraft:paper",
+    "exile_core:parchment"
   ],
   "exile_frontier:foundry_keeper/froststeel": [
     "undergarden:froststeel_ingot"
@@ -2457,7 +2529,8 @@
     "create:package_frogport",
     "create:packager",
     "create:chain_conveyor",
-    "minecraft:paper"
+    "minecraft:paper",
+    "exile_core:parchment"
   ],
   "exile_frontier:foundry_keeper/route_gatling": [
     "cgs:gatling",
@@ -2485,8 +2558,11 @@
     "alloyed:steel_ingot"
   ],
   "exile_frontier:foundry_keeper/route_superheat_press": [
-    "minecraft:diamond_block",
-    "minecraft:emerald_block"
+    "undergarden:regalium_block",
+    "undergarden:utherium_block",
+    "minecraft:emerald_block",
+    "hexalia:celestial_crystal_block",
+    "minecraft:diamond_block"
   ],
   "exile_frontier:foundry_keeper/steel": [
     "alloyed:steel_ingot"
@@ -2504,8 +2580,11 @@
     "undergarden:regalium_crystal"
   ],
   "exile_frontier:foundry_keeper/superheat_press": [
-    "minecraft:diamond_block",
-    "minecraft:emerald_block"
+    "undergarden:regalium_block",
+    "undergarden:utherium_block",
+    "minecraft:emerald_block",
+    "hexalia:celestial_crystal_block",
+    "minecraft:diamond_block"
   ],
   "exile_frontier:foundry_keeper/turtle": [
     "computercraft:turtle_normal",
@@ -2532,6 +2611,14 @@
   ],
   "exile_frontier:hollow_star/draconic_reactor": [
     "draconicevolution:reactor_core"
+  ],
+  "exile_frontier:hollow_star/fieldwork_grist": [
+    "mysticalagriculture:supremium_essence",
+    "oritech:prometheum_ingot"
+  ],
+  "exile_frontier:hollow_star/fieldwork_insanium": [
+    "mysticalagradditions:insanium_essence",
+    "mysticalagradditions:insanium_farmland"
   ],
   "exile_frontier:hollow_star/foreman_core": [
     "exile_frontier:foreman_core"
@@ -2708,6 +2795,7 @@
   "exile_frontier:shards_and_steam/amber_pool": [
     "alexscaves:trilocaris_bucket",
     "minecraft:glass",
+    "create:framed_glass",
     "alexscaves:limestone_slab"
   ],
   "exile_frontier:shards_and_steam/amber_survey": [
@@ -2830,8 +2918,19 @@
     "farmersdelight:shepherds_pie_block",
     "farmersdelight:rice_roll_medley_block"
   ],
+  "exile_frontier:shards_and_steam/fieldwork_den_map": [
+    "irons_spellbooks:furled_map_ice_spider_den",
+    "irons_spellbooks:magic_cloth"
+  ],
+  "exile_frontier:shards_and_steam/fieldwork_winter_watch": [
+    "irons_spellbooks:frozen_bone"
+  ],
   "exile_frontier:shards_and_steam/frame_fish_weir": [
     "minecraft:oak_fence"
+  ],
+  "exile_frontier:shards_and_steam/gap": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:shards_and_steam/graft": [
     "exile_core:bayberry_seed",
@@ -2927,6 +3026,10 @@
   "exile_frontier:shards_and_steam/route_alloys": [
     "tconstruct:rose_gold_ingot",
     "tconstruct:slimesteel_ingot"
+  ],
+  "exile_frontier:shards_and_steam/route_arm": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:shards_and_steam/route_backpack": [
     "sophisticatedbackpacks:backpack"
@@ -3098,12 +3201,22 @@
     "garnished:wrapped_crimson_tangle",
     "garnished:wrapped_warped_tangle"
   ],
+  "exile_frontier:slag_regent/fieldwork_board": [
+    "alexsmobs:straddleboard"
+  ],
+  "exile_frontier:slag_regent/fieldwork_straddler": [
+    "alexsmobs:straddlite"
+  ],
   "exile_frontier:slag_regent/fiery": [
     "twilightforest:fiery_ingot"
   ],
   "exile_frontier:slag_regent/fireproof": [
+    "tconstruct:bloodshroom_planks",
     "minecraft:crimson_planks",
-    "minecraft:warped_planks"
+    "minecraft:warped_planks",
+    "tconstruct:greenheart_planks",
+    "tconstruct:skyroot_planks",
+    "goety:haunted_planks"
   ],
   "exile_frontier:slag_regent/forgotten_ingot": [
     "undergarden:forgotten_ingot",
@@ -3176,6 +3289,10 @@
   "exile_frontier:slag_regent/manyullyn": [
     "tconstruct:manyullyn_ingot"
   ],
+  "exile_frontier:slag_regent/nether_depot": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:slag_regent/netherite": [
     "minecraft:netherite_ingot"
   ],
@@ -3213,8 +3330,14 @@
     "goety:dark_altar"
   ],
   "exile_frontier:slag_regent/route_fireproof": [
+    "exile_core:parchment",
+    "minecraft:paper",
+    "tconstruct:bloodshroom_planks",
     "minecraft:crimson_planks",
-    "minecraft:warped_planks"
+    "minecraft:warped_planks",
+    "tconstruct:greenheart_planks",
+    "tconstruct:skyroot_planks",
+    "goety:haunted_planks"
   ],
   "exile_frontier:slag_regent/route_foundry": [
     "tconstruct:foundry_controller"
@@ -3360,6 +3483,12 @@
   "exile_frontier:tolling_ring/fan": [
     "create:encased_fan"
   ],
+  "exile_frontier:tolling_ring/fieldwork_silk": [
+    "create:dough"
+  ],
+  "exile_frontier:tolling_ring/fieldwork_tether": [
+    "crittersandcompanions:silk_lead"
+  ],
   "exile_frontier:tolling_ring/filter": [
     "create:filter",
     "create:attribute_filter"
@@ -3427,13 +3556,17 @@
     "create:mechanical_press"
   ],
   "exile_frontier:tolling_ring/press_goods": [
+    "farmersdelight:rice_bag",
     "minecraft:hay_block",
+    "supplementaries:sugar_cube",
+    "minecraft:bone_block",
+    "create:brass_block",
+    "create:zinc_block",
+    "minecraft:iron_block",
     "minecraft:coal_block",
     "minecraft:dried_kelp_block",
     "minecraft:redstone_block",
-    "minecraft:bone_block",
     "minecraft:lapis_block",
-    "minecraft:iron_block",
     "minecraft:copper_block",
     "minecraft:gold_block",
     "minecraft:raw_iron_block",
@@ -3577,12 +3710,16 @@
   "exile_frontier:tolling_ring/ring_roadside": [
     "exile_commons:trade_post",
     "minecraft:chain",
-    "minecraft:lantern"
+    "minecraft:lantern",
+    "exile_core:brass_lantern",
+    "quark:paper_lantern"
   ],
   "exile_frontier:tolling_ring/ring_safe_exit": [
     "minecraft:ladder",
+    "create:copper_ladder",
     "minecraft:stone_bricks",
     "minecraft:lantern",
+    "exile_core:brass_lantern",
     "minecraft:glass_pane"
   ],
   "exile_frontier:tolling_ring/ring_seam": [
@@ -3675,6 +3812,10 @@
     "tfmg:fireclay_ball",
     "tfmg:fireclay"
   ],
+  "exile_frontier:tolling_ring/route_fluids": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:tolling_ring/route_fork": [
     "exile_frontier:cracked_tuning_fork"
   ],
@@ -3682,13 +3823,17 @@
     "tconstruct:pickaxe"
   ],
   "exile_frontier:tolling_ring/route_pack_goods": [
+    "farmersdelight:rice_bag",
     "minecraft:hay_block",
+    "supplementaries:sugar_cube",
+    "minecraft:bone_block",
+    "create:brass_block",
+    "create:zinc_block",
+    "minecraft:iron_block",
     "minecraft:coal_block",
     "minecraft:dried_kelp_block",
     "minecraft:redstone_block",
-    "minecraft:bone_block",
     "minecraft:lapis_block",
-    "minecraft:iron_block",
     "minecraft:copper_block",
     "minecraft:gold_block",
     "minecraft:raw_iron_block",
@@ -3740,6 +3885,10 @@
     "exile_core:survey_chain",
     "exile_core:brass_compass"
   ],
+  "exile_frontier:tolling_ring/water": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:tolling_ring/wire": [
     "createaddition:rolling_mill",
     "createaddition:copper_wire"
@@ -3776,6 +3925,13 @@
     "satiscraftory:resource_scanner",
     "immersiveengineering:bucket_wheel"
   ],
+  "exile_frontier:warden/fieldwork_sky_pool": [
+    "aether:golden_aercloud",
+    "aether:healing_stone"
+  ],
+  "exile_frontier:warden/fieldwork_sky_samples": [
+    "botania:mana_pool"
+  ],
   "exile_frontier:warden/frame_field_gantry": [
     "create:andesite_casing"
   ],
@@ -3806,6 +3962,10 @@
   ],
   "exile_frontier:warden/listening_shelf": [
     "exile_core:listening_shelf"
+  ],
+  "exile_frontier:warden/quiet": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:warden/rich_ground": [
     "satiscraftory:resource_scanner"
@@ -3852,6 +4012,10 @@
   ],
   "exile_frontier:warden/route_skyroot": [
     "aether:skyroot_planks"
+  ],
+  "exile_frontier:warden/route_soundproof": [
+    "exile_core:parchment",
+    "minecraft:paper"
   ],
   "exile_frontier:warden/route_terrasteel": [
     "botania:terrasteel_ingot"
@@ -3905,6 +4069,10 @@
   "exile_frontier:wither/certus": [
     "ae2:certus_quartz_crystal"
   ],
+  "exile_frontier:wither/clean_delivery": [
+    "exile_core:parchment",
+    "minecraft:paper"
+  ],
   "exile_frontier:wither/crafting_terminal": [
     "ae2:crafting_terminal"
   ],
@@ -3935,6 +4103,14 @@
   "exile_frontier:wither/extruder": [
     "create_mechanical_extruder:mechanical_extruder",
     "create_mechanical_extruder:mechanical_brass_extruder"
+  ],
+  "exile_frontier:wither/fieldwork_planes": [
+    "ae2:formation_plane",
+    "ae2:annihilation_plane"
+  ],
+  "exile_frontier:wither/fieldwork_quartz": [
+    "ae2:formation_core",
+    "ae2:annihilation_core"
   ],
   "exile_frontier:wither/fluix": [
     "ae2:fluix_crystal"
@@ -4043,6 +4219,8 @@
     "oritech:foundry_block"
   ],
   "exile_frontier:wither/route_engine": [
+    "exile_core:parchment",
+    "minecraft:paper",
     "createdieselgenerators:diesel_engine",
     "createdieselgenerators:large_diesel_engine"
   ],

@@ -90,7 +90,10 @@ def kit(hint_id, entry):
         for selector, yaw, words in HEADINGS:
             snbt = ",".join(f'{w}:"{c}"' for w, c in words.items())
             args = f" {{{snbt},rot:{yaw}}}" if uses_args else ""
-            head.append(f"execute if entity @s[y_rotation={selector}] rotated {yaw} 0 "
+            # Rotation selectors include both ends. Let the next heading own the shared diagonal.
+            stop = selector.split("..")[1]
+            head.append(f"execute if entity @s[y_rotation={selector}] unless entity @s[y_rotation={stop}] "
+                        f"rotated {yaw} 0 "
                         f"run function diegetics:process/setup/{k}{args}")
         files[os.path.join("setup", k + ".mcfunction")] = "\n".join(
             [f"# Builds {hint_id} before the player; called by process/{k} turned to their heading."] + build) + "\n"

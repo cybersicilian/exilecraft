@@ -100,7 +100,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "create:cinder_flour",
           "weight": 2,
           "functions": [
             {

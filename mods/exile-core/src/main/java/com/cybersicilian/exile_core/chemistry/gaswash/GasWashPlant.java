@@ -339,8 +339,9 @@ public final class GasWashPlant implements StockMachine {
         var gas = available(supply(m), graded);
         int per = yieldFor(gas, graded);
         var out = per > 0 ? metal(m.level(), ore).copyWithCount(per) : ItemStack.EMPTY;
-        return PanelReadings.batch(ore, out, PanelReadings.period(m, BASE_TICKS),
+        var batch = PanelReadings.batch(ore, out, PanelReadings.period(m, BASE_TICKS),
                 BATCH * PanelReadings.stats(m).jobs(), fePerOre(), gasPerOre(),
                 gas.isEmpty() ? "gas" : gas.getFluid().defaultFluidState().is(ACID) ? "acid" : "oxygen");
+        return PanelReadings.inlet(batch, manifold(m), graded ? List.of(OXYGEN, ACID) : List.of(OXYGEN));
     }
 }

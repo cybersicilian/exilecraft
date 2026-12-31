@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.spellcraft.client;
 
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckLaying;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
+import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
 import java.util.List;
@@ -31,6 +34,12 @@ public final class ComponentTooltip {
 
     private static void onTooltip(ItemTooltipEvent event) {
         pages(event);
+        ItemStack held = event.getItemStack();
+        if (DeckRuntime.card(held).orElse(null) instanceof Card.Payload spell) {
+            var detail = Component.translatable("exile_core.spellcraft.circle", spell.circle());
+            DeckLaying.charges(held).ifPresent(line -> detail.append(" · ").append(line));
+            event.getToolTip().add(detail.withStyle(ChatFormatting.GRAY));
+        }
         Set<School> schools = Spellcraft.body().focusSchools(event.getItemStack());
         List<Component> lines = event.getToolTip();
         if (schools.isEmpty() || lines.isEmpty()) return;
@@ -48,7 +57,7 @@ public final class ComponentTooltip {
         for (int place = 0; place < cards.size(); place++) {
             if (cards.get(place).isEmpty()) continue;
             event.getToolTip().add(Component.translatable("exile_core.spellcraft.tome_page", place + 1,
-                    cards.get(place).getHoverName()).withStyle(ChatFormatting.GRAY));
+                    DeckLaying.cardName(cards.get(place))).withStyle(ChatFormatting.GRAY));
         }
     }
 

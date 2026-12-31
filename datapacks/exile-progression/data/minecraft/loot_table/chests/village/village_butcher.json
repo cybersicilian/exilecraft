@@ -87,7 +87,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "supplementaries:ash",
           "weight": 3
         }
       ],
@@ -213,7 +213,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:pine_resin",
           "weight": 3
         }
       ],
@@ -339,7 +339,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_core:bronze_dust",
           "weight": 3
         }
       ],
@@ -444,7 +444,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "weight": 6
         },
         {
@@ -620,7 +620,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "weight": 6
         },
         {

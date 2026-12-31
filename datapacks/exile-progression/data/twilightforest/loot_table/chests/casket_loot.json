@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "twilightforest:liveroot",
           "weight": 3
         }
       ],

@@ -304,13 +304,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "create:pulp"
         },
         {
           "type": "exile_commons:coins",
@@ -690,13 +690,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "exile_commons:coins",
@@ -920,13 +920,13 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "create:pulp"
         },
         {
           "type": "exile_commons:coins",

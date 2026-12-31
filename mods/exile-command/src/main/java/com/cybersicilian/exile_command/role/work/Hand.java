@@ -272,6 +272,8 @@ public final class Hand extends Work {
         active.gaveUp();
     }
 
+    @Override public boolean onSupplyTrip() { return active != null && active.onSupplyTrip(); }
+
     @Override
     public Task task() {
         return active.task();

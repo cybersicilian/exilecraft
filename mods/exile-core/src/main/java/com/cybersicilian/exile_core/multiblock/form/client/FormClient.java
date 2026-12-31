@@ -21,8 +21,10 @@ public final class FormClient {
     public static void init(IEventBus modBus) {
         com.cybersicilian.exile_core.ui.client.machine.MachinePanelScreen.install();   // machine panels (#2552)
         FormPlayback.install();   // unforming played back (#2547)
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
-                e.registerBlockEntityRenderer(FormRegistry.MASTER_BE.get(), FormedMasterRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerBlockEntityRenderer(FormRegistry.MASTER_BE.get(), FormedMasterRenderer::new);
+            e.registerBlockEntityRenderer(FormRegistry.PART_BE.get(), FacadeRenderer::new);
+        });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> Minecraft.getInstance().getResourceManager()
                 .listResources(FOLDER, file -> file.getPath().endsWith(".json")).keySet().forEach(file -> {
                     String path = file.getPath();

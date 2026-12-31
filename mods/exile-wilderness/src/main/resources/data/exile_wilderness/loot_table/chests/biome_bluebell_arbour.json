@@ -50,6 +50,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:parchment",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -65,6 +76,21 @@
                 "min": 1,
                 "max": 3
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "complicated_bees:beeswax",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 2
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

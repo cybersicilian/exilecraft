@@ -198,12 +198,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
@@ -240,12 +240,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.5
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:hide_glue"
         }
       ],
       "conditions": [
@@ -289,7 +289,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create:brass_nugget"
         },
         {
           "type": "exile_commons:coins",
@@ -378,12 +378,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:item",
@@ -402,7 +402,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:paper"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
@@ -420,12 +420,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.5
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:leather"
+          "name": "ars_nouveau:magebloom_fiber"
         }
       ],
       "conditions": [
@@ -454,7 +454,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:amethyst_bronze_nugget"
         },
         {
           "type": "minecraft:item",
@@ -609,7 +609,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -627,12 +627,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 4.5
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:leather"
+          "name": "ars_nouveau:magebloom_fiber"
         }
       ],
       "conditions": [
@@ -661,7 +661,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:cobalt_nugget"
         },
         {
           "type": "minecraft:item",
@@ -707,7 +707,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -838,7 +838,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:paper"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",

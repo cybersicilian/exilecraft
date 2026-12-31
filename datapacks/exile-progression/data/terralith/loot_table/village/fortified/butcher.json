@@ -35,15 +35,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:charcoal",
+          "name": "exile_wilderness:black_sand",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5,
-                "max": 8
-              }
+              "count": 4
             }
           ]
         }
@@ -214,7 +210,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "exile_core:barked_hide",
           "weight": 3,
           "functions": [
             {
@@ -222,7 +218,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -848,7 +844,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 3,
           "functions": [
             {
@@ -856,7 +852,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -1191,7 +1187,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_hide",
+          "name": "tconstruct:silky_cloth",
           "weight": 3,
           "functions": [
             {
@@ -1199,7 +1195,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -1379,15 +1375,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:charcoal",
+          "name": "oritech:coal_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5,
-                "max": 8
-              }
+              "count": 4
             }
           ]
         }

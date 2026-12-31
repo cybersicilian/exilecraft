@@ -123,6 +123,28 @@ public final class WireGameTest {
         });
     }
 
+    /** Two cables reaching the same last 37 FE of space must not withdraw 74 FE. */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void twoFacesOneStore(GameTestHelper h) {
+        var red = WireColour.RED;
+        var source = TestBatteries.put(h.absolutePos(W.west()), 1000, 500);
+        var target = TestBatteries.put(h.absolutePos(M.north()), 100, 63);
+        TestBatteries.put(h.absolutePos(E.north()), target);
+        for (var p : List.of(W.west(), M.north(), E.north())) h.setBlock(p, Blocks.LODESTONE);
+        var w = tile(h, W, red);
+        var m = tile(h, M, red);
+        var e = tile(h, E, red);
+        w.setMode(red, Direction.WEST, WireMode.EXTRACT);
+        m.setMode(red, Direction.NORTH, WireMode.INSERT);
+        e.setMode(red, Direction.NORTH, WireMode.INSERT);
+        for (var be : List.of(w, m, e)) be.relink();
+        h.runAfterDelay(5, () -> {
+            h.assertValueEqual(100, target.getEnergyStored(), "shared sink");
+            h.assertValueEqual(463, source.getEnergyStored(), "source overcharged");
+            h.succeed();
+        });
+    }
+
     /** A side's mode reaches the look the client draws, so the socket plate shows it at rest (#1301). */
     @GameTest(template = "empty")
     public static void aSocketShowsItsSidesMode(GameTestHelper h) {

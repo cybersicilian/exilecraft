@@ -38,6 +38,19 @@ public enum Task {
     /** A shared shift can include errands outside its ordinary trade. */
     FORAGING, REPLANTING;
 
+    /** Shared duty in the Camp and Workers rows. This is a contract, not a task ordinal on the wire. */
+    public static final String DAY_HIRE = "day_hire";
+
+    /** A returned tool or an old hauling task must not hide a new commitment. */
+    public String activityKey(String duty) {
+        return switch (duty) {
+            case DAY_HIRE, "sleeping", "away", "arriving" -> "town.exile_command.now." + duty;
+            case "available" -> langKey();
+            case "off_shift" -> this == IDLE ? "town.exile_command.now.off_shift" : langKey();
+            default -> showActivity() ? langKey() : "town.exile_command.now." + duty;
+        };
+    }
+
     public boolean showActivity() {
         return this == FETCHING || this == HAULING || this == FORAGING || this == REPLANTING
                 || this == EATING || this == CHATTING || this == RESTING;

@@ -1,0 +1,80 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:formation_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:annihilation_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:annihilation_plane"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:formation_plane"
+    }
+  ],
+  "parent": "exile_frontier:wither/fieldwork_quartz",
+  "display": {
+    "icon": {
+      "id": "ae2:annihilation_plane"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.fieldwork_planes"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.fieldwork_planes.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "ae2:formation_plane",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "ae2:annihilation_plane",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/fieldwork_quartz"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

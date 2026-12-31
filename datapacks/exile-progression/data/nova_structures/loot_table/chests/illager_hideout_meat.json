@@ -94,12 +94,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "twilightforest:beef_jerky"
         },
         {
           "type": "minecraft:item",
@@ -109,12 +109,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_mutton"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -124,12 +124,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_beef"
+          "name": "exile_core:ash_flatbread"
         },
         {
           "type": "minecraft:item",
@@ -139,12 +139,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_chicken"
+          "name": "farmersdelight:cooked_bacon"
         },
         {
           "type": "minecraft:item",
@@ -281,12 +281,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -326,12 +326,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_chicken"
+          "name": "farmersdelight:cooked_rice"
         },
         {
           "type": "minecraft:item",
@@ -483,12 +483,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_mutton"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -498,12 +498,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_beef"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -513,12 +513,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_chicken"
+          "name": "twilightforest:beef_jerky"
         },
         {
           "type": "minecraft:item",
@@ -712,12 +712,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_beef"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -742,12 +742,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_rabbit"
+          "name": "farmersdelight:cooked_rice"
         }
       ],
       "conditions": [
@@ -934,12 +934,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_mutton"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -949,12 +949,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_beef"
+          "name": "farmersdelight:cooked_bacon"
         },
         {
           "type": "minecraft:item",

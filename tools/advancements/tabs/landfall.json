@@ -98,12 +98,12 @@
       "required": false,
       "icon": "minecraft:rotten_flesh",
       "title": "First Kill",
-      "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Save the Garnet Beads that monsters drop to unlock more cells on your stump.",
+      "description": "Defeat a zombie, husk, skeleton, stray, spider or creeper. Beach and birch creepers count too. Save Garnet Beads for more cells on your stump.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper",
-          "say": "Kill a night monster"
+          "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper|#c:creepers",
+          "say": "Defeat a common night monster"
         }
       ]
     },
@@ -113,13 +113,21 @@
       "required": false,
       "icon": "exile_core:bandage",
       "title": "Basic Medicine",
-      "description": "Look for bandages in the barrels by the pod. At a crafting stump, combine 2 paper and 1 string for 2 bandages, or 2 sticks and 1 string for a splint. Legs need splints.",
+      "description": "Look in the pod barrels. At a stump, tie two pieces of canvas, parchment or paper with cordage or string for two bandages. Tie two wooden rods the same way for a leg splint.",
       "criteria": [
         {
           "kind": "have",
           "match": "exile_core:bandage|exile_core:splint",
           "say": "Carry a bandage or a splint"
         }
+      ],
+      "recipe_items": [
+        "exile_core:bandage",
+        "exile_core:splint",
+        "exile_tinkers:cordage",
+        "farmersdelight:canvas",
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "bandage": {
@@ -825,13 +833,14 @@
       "parent": "fire",
       "icon": "exile_core:raw_hide",
       "title": "The Hunt",
-      "description": "Kill two grazing animals such as cows, sheep or goats. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
+      "description": "Hunt two grazers, such as deer, bison or sheep. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel",
+          "match": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel|#exile_core:grazers",
           "count": 2,
-          "say": "Kill 2 grazing animals"
+          "say": "Hunt 2 grazing animals",
+          "tally": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel"
         },
         {
           "kind": "have",
@@ -1537,7 +1546,7 @@
       "required": false,
       "icon": "exile_core:sketching_kit",
       "title": "The Surveyor’s Pack",
-      "description": "Plant cane along the bank. Put three cut canes in a row over a wooden frame to make paper. Add a feather and a stick for a sketching kit.",
+      "description": "Plant cane along the bank. Lay three cut canes over a wooden frame for paper. Combine paper or parchment with a feather and a wooden rod for a Sketching Kit.",
       "frame": "task",
       "criteria": [
         {
@@ -1557,7 +1566,8 @@
       "recipe_items": [
         "minecraft:paper",
         "exile_core:wooden_frame",
-        "exile_core:sketching_kit"
+        "exile_core:sketching_kit",
+        "exile_core:parchment"
       ]
     },
     "trail_under": {
@@ -1566,15 +1576,16 @@
       "required": false,
       "icon": "minecraft:ladder",
       "title": "The Dark Stair",
-      "description": "Lash seven sticks with two lengths of cordage for three ladders. Lay six ladders down to the deep slate and bring up stone from below.",
+      "description": "Set six ladder sections down to the deepslate and bring up four cobbled deepslate. Try copper or andesite ladders, or lash seven sticks with two lengths of cordage for three wooden sections.",
       "frame": "task",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "say": "Place 6 ladders",
-          "match": "minecraft:ladder",
-          "count": 6
+          "match": "minecraft:ladder|#exile_core:ledger/ladders",
+          "count": 6,
+          "tally": "minecraft:ladder"
         },
         {
           "kind": "have",
@@ -1585,7 +1596,9 @@
       ],
       "recipe_items": [
         "minecraft:ladder",
-        "exile_tinkers:cordage"
+        "exile_tinkers:cordage",
+        "create:copper_ladder",
+        "create:andesite_ladder"
       ]
     },
     "trail_geode": {
@@ -1641,9 +1654,9 @@
       "pillar": "survive",
       "parent": "watch_twist",
       "required": false,
-      "icon": "minecraft:paper",
+      "icon": "exile_core:parchment",
       "title": "First Aid Post",
-      "description": "Use paper and string for bandages, keep a splint to hand and leave a basket for supplies.",
+      "description": "Bind canvas, parchment or paper with cordage for bandages. Keep a splint handy and leave a basket for supplies.",
       "frame": "goal",
       "criteria": [
         {
@@ -1663,6 +1676,15 @@
           "say": "Place a supply basket",
           "match": "exile_core:basket"
         }
+      ],
+      "recipe_items": [
+        "exile_core:bandage",
+        "exile_core:splint",
+        "exile_core:basket",
+        "exile_tinkers:cordage",
+        "farmersdelight:canvas",
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "watch_door": {
@@ -1671,14 +1693,14 @@
       "required": false,
       "icon": "minecraft:bone",
       "title": "At the Gate",
-      "description": "On a 3×3 stump, lay out hinge, plank, peg / frame, plank, plank / hinge, plank, rawhide strip. Use oak or birch planks. Hang the door and kill a zombie and a skeleton. Nearby friends can help.",
+      "description": "Hang a wooden door and defeat a zombie and a skeleton. On a 3×3 stump, an oak door takes hinge, plank, peg / frame, plank, plank / hinge, plank, rawhide strip. Nearby friends can help.",
       "frame": "goal",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "say": "Place an oak or birch door",
-          "match": "minecraft:oak_door|minecraft:birch_door"
+          "say": "Hang a wooden door",
+          "match": "minecraft:oak_door|minecraft:birch_door|#minecraft:wooden_doors"
         },
         {
           "kind": "kill",
@@ -1721,7 +1743,7 @@
       "required": false,
       "icon": "tconstruct:javelin",
       "title": "Keep Your Distance",
-      "description": "Take a javelin into the field. Try it against a creeper and recover gunpowder for the settlement.",
+      "description": "Take a javelin to a beach or birch forest. Keep your distance from the local creepers and bring back gunpowder for the settlement.",
       "frame": "goal",
       "criteria": [
         {
@@ -1731,7 +1753,7 @@
         },
         {
           "kind": "kill",
-          "match": "minecraft:creeper",
+          "match": "minecraft:creeper|#c:creepers",
           "say": "Defeat a creeper"
         },
         {
@@ -1903,7 +1925,7 @@
       "required": false,
       "icon": "minecraft:glass_pane",
       "title": "The Bunkhouse",
-      "description": "Give three arrivals a place to sleep. Place three beds, two hinged doors and glass panes for daylight. Keep repair parts packed.",
+      "description": "Give three arrivals a place to sleep. Fit three beds and two wooden doors, then let the light in through four clear panes. Framed panes work too.",
       "frame": "challenge",
       "criteria": [
         {
@@ -1924,8 +1946,9 @@
           "kind": "hint",
           "trigger": "place",
           "say": "Fit 4 clear panes",
-          "match": "minecraft:glass_pane",
-          "count": 4
+          "match": "minecraft:glass_pane|#c:glass_panes/colorless",
+          "count": 4,
+          "tally": "minecraft:glass_pane"
         }
       ],
       "after": [
@@ -1933,7 +1956,8 @@
       ],
       "recipe_items": [
         "minecraft:red_bed",
-        "minecraft:glass_pane"
+        "minecraft:glass_pane",
+        "create:framed_glass_pane"
       ]
     },
     "field_rows": {
@@ -1942,26 +1966,26 @@
       "required": false,
       "icon": "minecraft:carrot",
       "title": "Three Rows",
-      "description": "Grow grain, carrots and potatoes side by side. The barrels at the Hall can start the roots.",
+      "description": "Plant three crops. Start with wheat, rice or corn. Add a row of carrots, onions, cabbage or lettuce, then potatoes, sweet potatoes or cave carrots. Rice needs shallow water.",
       "frame": "goal",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "say": "Sow wheat",
-          "match": "minecraft:wheat"
+          "say": "Plant grain",
+          "match": "minecraft:wheat|#exile_core:ledger/grain_rows"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "say": "Plant a carrot",
-          "match": "minecraft:carrots"
+          "say": "Plant carrots, onions or greens",
+          "match": "minecraft:carrots|#exile_core:ledger/market_rows"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "say": "Plant a potato",
-          "match": "minecraft:potatoes"
+          "say": "Plant potatoes or cave carrots",
+          "match": "minecraft:potatoes|#exile_core:ledger/tuber_rows"
         }
       ]
     },
@@ -1971,20 +1995,21 @@
       "required": false,
       "icon": "minecraft:wheat",
       "title": "Save the Seed",
-      "description": "Right-click ripe wheat to harvest and replant in one motion. Bring six ears back to the farmhouse.",
+      "description": "Right-click four ripe grain crops to harvest and replant. Try corn, wheat or the panicles on a rice stalk. Bring six grain back to the farmhouse.",
       "frame": "task",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:replant",
-          "say": "Replant 4 ripe wheat crops",
-          "match": "minecraft:wheat",
-          "count": 4
+          "say": "Harvest and replant 4 grain crops",
+          "match": "minecraft:wheat|#exile_core:ledger/ripe_grain",
+          "count": 4,
+          "tally": "minecraft:wheat"
         },
         {
           "kind": "have",
-          "match": "minecraft:wheat",
-          "say": "Carry 6 wheat",
+          "match": "minecraft:wheat|#exile_core:ledger/harvest_grain",
+          "say": "Carry 6 grain",
           "count": 6
         }
       ]
@@ -1995,7 +2020,7 @@
       "required": false,
       "icon": "exile_core:dew_cairn",
       "title": "Water from the Air",
-      "description": "Pile cobblestone into a dew cairn for dawn. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
+      "description": "Set one cobblestone above two rows of three for a Dew Cairn. Cobbled slate works too. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
       "frame": "task",
       "criteria": [
         {
@@ -2042,7 +2067,7 @@
       "required": false,
       "icon": "minecraft:egg",
       "title": "The Barnyard",
-      "description": "Fence a pen and feed a breeding pair. Look after chickens for eggs and clip wool for the house.",
+      "description": "Fence a pen and feed a breeding pair. Collect a chicken, duck, goose or emu egg and clip three wool for the house.",
       "frame": "goal",
       "criteria": [
         {
@@ -2052,8 +2077,8 @@
         },
         {
           "kind": "have",
-          "match": "minecraft:egg",
-          "say": "Collect an egg"
+          "match": "minecraft:egg|#exile_core:ledger/farm_eggs",
+          "say": "Collect a poultry egg"
         },
         {
           "kind": "have",
@@ -2069,7 +2094,7 @@
       "required": false,
       "icon": "minecraft:baked_potato",
       "title": "Supper at Harvest",
-      "description": "Bring the garden through its growing season. Harvest six crops in season and eat both a carrot and a potato baked on the fire.",
+      "description": "Harvest six crops in season. Eat a fresh vegetable such as a carrot or tomato, then a baked potato. A baked cave carrot or baked sweet potato also counts.",
       "frame": "challenge",
       "criteria": [
         {
@@ -2081,14 +2106,14 @@
         {
           "kind": "hint",
           "trigger": "eat",
-          "say": "Eat a carrot",
-          "match": "minecraft:carrot"
+          "say": "Eat a vegetable",
+          "match": "minecraft:carrot|#c:foods/vegetable"
         },
         {
           "kind": "hint",
           "trigger": "eat",
-          "say": "Eat a baked potato",
-          "match": "minecraft:baked_potato"
+          "say": "Eat a baked root or potato",
+          "match": "minecraft:baked_potato|#exile_core:ledger/cooked_roots"
         }
       ],
       "after": [
@@ -2363,7 +2388,7 @@
       "required": false,
       "icon": "minecraft:beetroot_soup",
       "title": "Lean Season",
-      "description": "Hang a salted cut in a cool larder and take it down once cured. Cook beetroot soup and eat an apple. Finish the lined waste pit.",
+      "description": "Hang a salted cut in a cool larder and take it down once cured. Eat a soup and a fruit. Try beetroot soup with a strawberry, or bone broth with an apple. Finish the lined waste pit.",
       "frame": "challenge",
       "criteria": [
         {
@@ -2374,14 +2399,14 @@
         {
           "kind": "hint",
           "trigger": "eat",
-          "say": "Eat beetroot soup",
-          "match": "minecraft:beetroot_soup"
+          "say": "Eat a soup or stew",
+          "match": "minecraft:beetroot_soup|#c:foods/soup"
         },
         {
           "kind": "hint",
           "trigger": "eat",
-          "say": "Eat an apple",
-          "match": "minecraft:apple"
+          "say": "Eat a fruit",
+          "match": "minecraft:apple|#c:foods/fruit"
         }
       ],
       "after": [
@@ -3308,6 +3333,68 @@
       "recipe_items": [
         "minecraft:bowl",
         "exile_core:wooden_peg"
+      ]
+    },
+    "fieldwork_tideline": {
+      "pillar": "explore",
+      "parent": "fire",
+      "after": [
+        "fire",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "crabbersdelight:clam",
+      "title": "At Low Tide",
+      "description": "Gather a clam from a tide flat or bait a crab trap with cod. Open the shell with a knife on a cutting board and save the raw meat.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "crabbersdelight:clam",
+          "say": "Collect a clam"
+        },
+        {
+          "kind": "have",
+          "match": "crabbersdelight:raw_clam_meat",
+          "say": "Carry raw clam meat"
+        }
+      ],
+      "exists": [
+        "crabbersdelight:clam",
+        "crabbersdelight:raw_clam_meat"
+      ],
+      "recipe_items": [
+        "crabbersdelight:crab_trap",
+        "farmersdelight:cutting_board",
+        "crabbersdelight:raw_clam_meat"
+      ]
+    },
+    "fieldwork_clambake": {
+      "pillar": "survive",
+      "parent": "fieldwork_tideline",
+      "after": [
+        "fieldwork_tideline"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "crabbersdelight:cooked_clam_meat",
+      "title": "Clambake",
+      "description": "Eat the cooked clam meat. Lay it on the campfire while you check the traps.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "crabbersdelight:cooked_clam_meat",
+          "say": "Eat cooked clam meat"
+        }
+      ],
+      "exists": [
+        "crabbersdelight:clam",
+        "crabbersdelight:raw_clam_meat",
+        "crabbersdelight:cooked_clam_meat"
+      ],
+      "requires": [
+        "crabbersdelight"
       ]
     }
   }

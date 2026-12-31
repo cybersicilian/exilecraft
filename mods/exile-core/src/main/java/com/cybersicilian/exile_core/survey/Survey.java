@@ -59,6 +59,9 @@ public final class Survey {
     public static final DeferredItem<Item> THEODOLITE = ITEMS.registerSimpleItem("resonance_theodolite", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> STAR_CHART = ITEMS.registerSimpleItem("star_chart", new Item.Properties().stacksTo(1));
 
+    /** Maps that a traveller can consult, independent of the paper and charcoal used to survey. */
+    public static final TagKey<Item> MAPS = part("maps");
+
     /** The tag parts each tool needs, all of them. */
     static final Map<Tool, List<TagKey<Item>>> PARTS = Map.of(
             Tool.CHARCOAL_AND_PAPER, List.of(part("charcoal"), part("paper")),

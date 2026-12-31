@@ -121,6 +121,9 @@ def profile_bills(inv, reclaim, problems, count):
                 for part in route.bill:
                     if isinstance(part, dict) and part.get("tag", "").startswith("exile_core:tools/"):
                         continue
+                    if isinstance(part, dict) and part.get("tag") == "exile_core:mortar":
+                        # The joint may be prepared mortar or grout. No clay or seared refund is guaranteed.
+                        continue
                     if isinstance(part, dict) and part.get("item") == "minecraft:clay_ball":
                         paid += values.get("minecraft:clay_ball", 0)
                         continue
@@ -157,6 +160,8 @@ def amounts_paid(inv, reclaim):
         values["iron"]["minecraft:" + k] = n
     values["glass"].update(GLASS)
     values["clay"].update(CLAY)
+    for ball in inv.tags.items("exile_core:pottery/clay"):
+        values["clay"][ball] = CLAY["minecraft:clay_ball"]
     for tag in inv.pack.tags:
         m = re.fullmatch(r"c:item/(ingots|nuggets|storage_blocks|plates|rods|wires|gears)/([a-z_]+)", tag)
         # Nine ingots make a metal block. Gems and clay use different casting units.

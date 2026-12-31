@@ -6,10 +6,10 @@
       "item": "minecraft:writable_book"
     },
     {
-      "item": "minecraft:leather"
+      "tag": "exile_core:hides"
     },
     {
-      "item": "minecraft:copper_ingot"
+      "tag": "c:ingots/copper"
     }
   ],
   "result": {

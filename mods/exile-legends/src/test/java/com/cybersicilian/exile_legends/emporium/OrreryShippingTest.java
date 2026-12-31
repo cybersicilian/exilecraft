@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.world.Caravans.Caravan;
 import com.cybersicilian.exile_commons.world.Caravans.Traffic;
+import com.cybersicilian.exile_commons.world.FreightView;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -26,7 +27,7 @@ class OrreryShippingTest {
         lane.route=Route.of(List.of(new int[]{0,100},new int[]{100,100},new int[]{100,200}));
     }
     private ListTag sample(Set<UUID> ports,Traffic freight,long dayTime) {
-        return OrreryShipping.sample(FRAME,ports,List.of(lane),freight,dayTime,9000);
+        return OrreryShipping.sample(FRAME,ports,List.of(lane),FreightView.fromTraffic(freight),dayTime,9000);
     }
     @Test void samplesTheBendInBothDirectionsAndSendsNoManifest() {
         var back=new Caravan(2,B,A,"iron",7,0,400);

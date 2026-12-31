@@ -85,7 +85,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:brook_trout"
         },
         {
           "type": "minecraft:item",
@@ -125,12 +125,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -273,7 +273,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:brook_trout"
         }
       ],
       "conditions": [
@@ -313,12 +313,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_salmon"
+          "name": "farm_and_charm:farmers_bread"
         }
       ],
       "conditions": [
@@ -471,12 +471,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -560,7 +560,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -645,7 +645,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:sturgeon"
         }
       ],
       "conditions": [
@@ -685,12 +685,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_salmon"
+          "name": "exile_wilderness:dried_sunmelon"
         }
       ],
       "conditions": [
@@ -853,7 +853,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:cod"
+          "name": "tide:mooneye"
         },
         {
           "type": "minecraft:item",
@@ -893,12 +893,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -908,12 +908,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:cooked_salmon"
+          "name": "farmersdelight:cooked_rice"
         }
       ],
       "conditions": [

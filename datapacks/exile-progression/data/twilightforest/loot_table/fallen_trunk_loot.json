@@ -16,14 +16,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "twilightforest:duskberry",
           "type": "minecraft:item",
           "weight": 75
         },
@@ -32,14 +32,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "twilightforest:maloberry",
           "type": "minecraft:item",
           "weight": 75
         },
@@ -80,14 +80,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds",
+          "name": "twilightforest:blightberry",
           "type": "minecraft:item",
           "weight": 75
         },
@@ -224,14 +224,14 @@
             {
               "add": false,
               "count": {
-                "max": 12.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:apple",
+          "name": "twilightforest:maloberry",
           "type": "minecraft:item",
           "weight": 75
         },

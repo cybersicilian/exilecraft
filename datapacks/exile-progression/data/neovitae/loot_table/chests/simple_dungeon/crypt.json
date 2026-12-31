@@ -30,15 +30,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "supplementaries:flint_shard",
           "weight": 10
         },
         {
@@ -154,15 +150,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_core:rock_salt",
           "weight": 10
         },
         {
@@ -431,29 +423,21 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "goety:grave_dust",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "weight": 15,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              }
+              "count": 2
             }
           ]
         },
@@ -605,15 +589,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:moth_dust",
           "weight": 10
         },
         {

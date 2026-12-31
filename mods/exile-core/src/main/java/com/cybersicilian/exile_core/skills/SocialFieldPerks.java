@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.SicknessSources;
+import com.cybersicilian.exile_core.character.RescuePolicy;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
@@ -80,7 +81,7 @@ public final class SocialFieldPerks {
 
     /** Never Alone. */
     private static void onDeath(LivingDeathEvent e) {
-        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !ExileSkills.has(p, NEVER_ALONE) || !NicheActs.real(p)) return;
+        if (!RescuePolicy.rescuable(e) || !(e.getEntity() instanceof ServerPlayer p) || !ExileSkills.has(p, NEVER_ALONE) || !NicheActs.real(p)) return;
         boolean mateNear = p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(NEAR),
                 o -> o != p && o.isAlive() && !o.isSpectator() && Fellows.sameParty(p, o)).stream().findAny().isPresent();
         if (!mateNear || !NicheActs.rationed(p, "never_alone", DAY)) return;

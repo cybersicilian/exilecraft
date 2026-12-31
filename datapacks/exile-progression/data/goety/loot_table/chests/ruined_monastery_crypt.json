@@ -289,12 +289,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "supplementaries:flint_shard"
         },
         {
           "type": "minecraft:item",
@@ -316,15 +316,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_core:bandage"
         },
         {
           "type": "minecraft:tag",
@@ -451,15 +447,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "create:zinc_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -899,15 +891,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              },
+              "count": 2.0,
               "add": false
             }
           ],
-          "name": "minecraft:string"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -1000,7 +988,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1032,30 +1020,22 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              },
+              "count": 3,
               "add": false
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "exile_core:steel_foil"
         },
         {
           "type": "minecraft:empty"

@@ -27,6 +27,7 @@ final class InstrumentMotion {
     final InstrumentBook book;
     final Layout layout;
     final Rig rig;
+    final WindowBook.Plan windows;
     final Material body;
     final EraKit.Pattern style;
     final InspectionNotes notes;
@@ -47,6 +48,7 @@ final class InstrumentMotion {
         this.book = book;
         this.layout = book.layouts().get(rig.layout());
         this.rig = rig;
+        windows=book.windows().forRig(rig.id());
         this.audio = audio;
         style=book.craft().select(panel.era(),rig.id());
         body=material(book,rig,panel.era());
@@ -229,6 +231,15 @@ final class InstrumentMotion {
                 }
             }
         }
+        // Extra wall instruments share a travel calibration, never the previous gauge's value.
+        for (int i=2;i<p.gauges().size();i++) {
+            var part=PlateMotion.gaugePart(layout,i);
+            String key="gauge."+i;
+            double amount=bounded(p.gauges().get(i).share());
+            var response=responses.get(key);
+            if (first || response==null) responses.put(key,new InstrumentResponse(part,material(part),amount));
+            else response.to(amount);
+        }
         double peak=Math.max(1,p.record().stream().mapToInt(Integer::intValue).max().orElse(0));
         double tip=last(p.record())/peak;
         if (first) responses.put("record",new InstrumentResponse(layout.get("record"),material(layout.get("record")),tip));
@@ -254,6 +265,10 @@ final class InstrumentMotion {
     double seat() { return 1-smooth((frameAt-lastSeat)/(double)layout.get("inventory").travel().ms()); }
     double fitting(int slot) {
         return fittedSlot==slot?1-smooth((frameAt-lastFitting)/(double)layout.get("upgrades").travel().ms()):0;
+    }
+    double gauge(int index) {
+        var response=responses.get("gauge."+index);
+        return response==null?0:bounded(response.x);
     }
     double value(Part part) {
         var response=responses.get(part.bind());

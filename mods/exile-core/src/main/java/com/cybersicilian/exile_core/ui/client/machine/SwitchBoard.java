@@ -25,6 +25,7 @@ final class SwitchBoard {
     private final RackLayout.Bay bay;
     private final LongSupplier clock;
     private final Consumer<MachinePanels.Act> send;
+    private final Map<String,MediumSurface> windows=new HashMap<>();
     private final Map<String,SwitchMotion> handles=new LinkedHashMap<>();
     private final Map<Hit,SwitchGesture> regions=new IdentityHashMap<>();
     private final Map<String,Request> pending=new HashMap<>();
@@ -43,6 +44,7 @@ final class SwitchBoard {
     }
 
     void observe(MachinePanel p,boolean audible) {
+        windows.clear();
         var order=new LinkedHashMap<String,SwitchMotion>();
         long now=clock.getAsLong();
         for (var spec:motion.fittings) {
@@ -58,6 +60,9 @@ final class SwitchBoard {
             if (h==null) h=new SwitchMotion(motion,binding);
             else h.observe(binding,now,audible && visible(h));
             order.put(spec.id(),h);
+            var surface=motion.book.media().select(p.era(),motion.rig.id(),spec.shape().id(),spec.id(),"");
+            if (!surface.source().isEmpty())
+                windows.put(spec.id(),MediumSurface.resolve(surface,p,true));
         }
         handles.clear();
         handles.putAll(order);
@@ -80,7 +85,7 @@ final class SwitchBoard {
         return false;
     }
     void arrange(int requested) {
-        panel=RackLayout.arrange(List.copyOf(handles.values()),h->h.binding.spec().span(),requested,bay);
+        panel=RackLayout.arrange(List.copyOf(handles.values()),h->h.binding.spec().span(),requested,bay,motion.windows.grid(bay));
         regions.clear();
     }
     void cancel() {
@@ -130,11 +135,14 @@ final class SwitchBoard {
         RackPlate.print(ink,tile,b.title(),line,drag || h.armed(now)?CabinetInk.LIT:CabinetInk.CREAM);
         RackPlate.annotation(ink,tile,motion.notes.forDevice(b.spec().shape().id()));
         plane.enter(ink);
+        MediumArt.witness(ink,windows.get(b.spec().id()));
         SwitchArt.draw(ink,h,drag?grip.gesture().axis():-1,ghost);
         ink.pop();
         for (var g:SwitchGesture.regions(h,plane)) {
             var a=g.channel();
             var label=b.title().copy().append(" · ").append(a.label()).append(" · ").append(a.reading());
+            var medium=windows.get(b.spec().id());
+            if (medium!=null && medium.known()) label.append(" · ").append(medium.name());
             var hint=motion.notes.with(hint(g,now),g.shape().id());
             var cell=new Cell(g.box().w(),label,hint,b.enabled()?()->tap(g,false,false):null,
                     b.enabled() && !a.moment() && b.spec().target()<0?()->tap(g,true,false):null,
@@ -148,6 +156,9 @@ final class SwitchBoard {
     private static Component caption(SwitchMotion h,long now) {
         var b=h.binding;
         return switch(b.spec().shape()) {
+            // An individual fixed button carries its destination. The two pilot lamps
+            // and the expanded reading show which command the server has accepted.
+            case START,STOP -> b.main().format().apply(b.spec().target());
             case RESET -> h.armed(now)?tr("switch.confirm"):b.main().reading();
             case LIMITS -> tr("switch.bounds",b.main().value(),b.axes().get(1).value());
             case MIXTURE -> tr("switch.mix",b.main().value(),b.axes().get(1).value(),b.axes().get(2).value());

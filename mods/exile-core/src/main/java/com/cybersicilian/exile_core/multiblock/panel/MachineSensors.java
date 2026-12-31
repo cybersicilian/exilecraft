@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.PortContents;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.PollutionAccess;
@@ -21,6 +22,7 @@ final class MachineSensors {
     private static final String KEY="exile_core.machine.dial.";
     private static final Pattern AMOUNT=Pattern.compile("([-+]?[0-9]{1,16}(?:\\.[0-9]{1,6})?)(?:/([0-9]{1,16}))?(%)?");
     private final Map<String,Point> points=new LinkedHashMap<>();
+    private final Map<String,PanelResource> contents=new LinkedHashMap<>();
     private final MachinePanel panel;
     private int stored=-1;
 
@@ -30,6 +32,7 @@ final class MachineSensors {
         var s=new MachineSensors(p);
         var level=h.level();
         for (var extra:h.instruments()) s.add(extra);
+        for (var value:h.panelContents()) s.channel(value);
         if (h instanceof FormedHost formed) {
             var m=formed.machine();
             if (m instanceof FormedMasterBlockEntity master)
@@ -39,6 +42,9 @@ final class MachineSensors {
                 var ports=stock.ports(m);
                 var bed=ports.read().get();
                 s.stored=bed.count();
+                if (bed.count()==0 || !bed.kind().isEmpty())
+                    s.channel(PanelResource.item("load",-1,0,bed.count()==0?ItemStack.EMPTY:bed.kind(),
+                            bed.count(),ports.capacity().getAsInt()));
                 s.add(new Point("load",bed.count(),ports.capacity().getAsInt(),0,"",KEY+"inlet_load"));
                 if (!ports.outlet().isEmpty()) {
                     var batch=p.recipe().batch();
@@ -49,17 +55,13 @@ final class MachineSensors {
                     }
                 }
             }
+            PortContents.read(m,p.ports(),s::channel);
         }
         var signal=p.settings().stream().filter(a->a.id().equals(MachineSettings.REDSTONE.id())).findFirst();
         if (signal.isPresent()) {
-            int strongest=0;
-            for (var cell:h.signalCells()) {
-                if (level.isLoaded(cell)) strongest=Math.max(strongest,level.getBestNeighborSignal(cell));
-                if (strongest==15) break;
-            }
-            s.add(new Point("signal",strongest,15,0,"",KEY+"signal"));
-            int policy=signal.get().chosen();
-            s.gate("signal",policy==0 || (policy==1)==(strongest>0));
+            var sample=MachineSettings.signal(h);
+            s.add(new Point("signal",sample.strength(),15,0,"",KEY+"signal"));
+            s.add(signalGate(sample,signal.get().chosen()));
         }
         // Prefer a machine's actual working pressure. Environmental pressure is a different, explicitly labelled fallback.
         s.collect();
@@ -72,13 +74,22 @@ final class MachineSensors {
         return new SignalTrace.Sample(level.getGameTime(),level.getDayTime(),p.state(),s.signals());
     }
 
+    static Point signalGate(MachineSettings.Signal input,int mode) {
+        var label=mode!=0 && input.relayOnly()?"exile_core.frame.relay":KEY+"signal";
+        return new Point("gate.signal",input.admits(mode)?1:0,1,1,"",label);
+    }
+
     static PanelSignals readings(MachinePanel p) {
         var s=new MachineSensors(p);
         s.collect();
         return s.signals();
     }
 
-    private PanelSignals signals() { return new PanelSignals(List.copyOf(points.values()),List.of()); }
+    private PanelSignals signals() { return new PanelSignals(List.copyOf(points.values()),List.of(),List.copyOf(contents.values())); }
+
+    private void channel(PanelResource c) {
+        if (contents.size()<PanelResource.MAX) contents.putIfAbsent(c.key(),c);
+    }
 
     private void add(Point p) {
         if (points.size()<PanelSignals.MAX_POINTS-2) points.putIfAbsent(p.key(),p);
@@ -99,9 +110,20 @@ final class MachineSensors {
         int n=0;
         for (var slot:panel.flow().in()) {
             var stack=slot.stack();
-            if (slot.allows(Buffer.TAKE)) Point.durability(stack).ifPresent(this::add);
+            if (slot.allows(Buffer.TAKE)) Point.durability(stack).ifPresent(wear->{
+                if (!points.containsKey(wear.key()))
+                    channel(PanelResource.item("wear",-1,panel.flow().in().indexOf(slot),stack,stack.getCount(),0));
+                add(wear);
+            });
             if (n++==0 && (slot.allows(Buffer.PUT) || !stack.isEmpty()) && Float.isFinite(slot.fill()))
                 add(new Point("load",100*slot.fill(),100,0,KEY+"unit.percent",KEY+"inlet_load"));
+        }
+        // Only an actual single public medium may supply a generic numeric channel.
+        // Always keep distinct per-port readings for resource-pack bindings.
+        var observed=signals();
+        for (var key:List.of("tank","charge")) {
+            var medium=observed.content(key);
+            if (medium!=null) reading(key,medium);
         }
         var batch=panel.recipe().batch();
         if (batch!=null) {
@@ -125,14 +147,26 @@ final class MachineSensors {
             boolean closed=eject.isPresent() && eject.get().chosen()!=0;
             add(new Point("outlet",blocked?2:closed?1:0,2,0,"",KEY+"outlet"));
         }
+        for (var value:contents.values()) reading(value.key(),value);
+    }
+
+    private void reading(String key,PanelResource c) {
+        boolean liquid=c.kind()==PanelResource.Kind.FLUID;
+        if (liquid || c.kind()==PanelResource.Kind.ENERGY)
+            add(new Point(key,c.amount(),c.capacity(),0,"exile_core.machine.unit."+(liquid?"mb":"fe"),KEY+(liquid?"tank":"charge")));
     }
 
     private void cost(int index,MachinePanel.Quantity q) {
         if (q.amount()<=0 || q.channel().isEmpty()) return;
         if (q.channel().equals("items")) {
+            if (q.icon().isEmpty()) return;
             long amount=0;
-            for (var b:panel.flow().in()) if (ItemStack.isSameItemSameComponents(b.stack(),q.icon()))
-                amount+=stored>=0?stored:b.stack().getCount();
+            if (stored>=0) {
+                // A stock bed may have several views of the same inlet. Count it once.
+                var bed=contents.get("load");
+                if (bed!=null && !bed.empty() && ItemStack.isSameItemSameComponents(bed.item(),q.icon())) amount=stored;
+            } else for (var b:panel.flow().in()) if (ItemStack.isSameItemSameComponents(b.stack(),q.icon()))
+                amount+=b.stack().getCount();
             add(new Point("supply."+index,amount,q.amount(),q.amount(),"",KEY+"stock"));
         } else {
             var source=points.get(q.channel());

@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +27,7 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.block.entity.*;
@@ -39,6 +39,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 final class FieldObjects {
     static void init() {
         NeoForge.EVENT_BUS.addListener(CollectionBook::collect);
+        NeoForge.EVENT_BUS.addListener(DocumentWork::tooltip);
         NeoForge.EVENT_BUS.addListener(FieldObjects::use);
         NeoForge.EVENT_BUS.addListener(FieldObjects::enchant);
         NeoForge.EVENT_BUS.addListener(FieldObjects::grind);
@@ -69,49 +70,60 @@ final class FieldObjects {
                 c -> c.edit() && c.at(".*bookshelf"), BookWork::spines);
         add("enchanting.dog_ear", "an enchanted book and compatible off-hand gear", "Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear.",
                 c -> c.h.is(Items.ENCHANTED_BOOK) && c.h.getCount() == 1 && mayStrip(c.p,c.h), BookWork::dogEar);
-        add("forgery.trace", "paper and a signed book in the off hand", "Trace the author’s signature.",
-                c -> c.h.is(Items.PAPER) && c.o.has(DataComponents.WRITTEN_BOOK_CONTENT), c -> c.make(named(Items.PAPER,c.o.get(DataComponents.WRITTEN_BOOK_CONTENT).author())));
-        add("forgery.blot", "quill book and off-hand bread", "Lift the ink.",
-                c -> c.h.has(DataComponents.WRITABLE_BOOK_CONTENT) && c.o.is(Items.BREAD), c -> { c.h.set(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY); c.o.shrink(1); return true; });
-        add("gift_giving.wrap", "one stack and off-hand paper", "Wrap a stack. Anyone can use the parcel to open it.",
-                c -> !c.h.isEmpty() && c.o.is(Items.PAPER) && packable(c.h), c -> wrap(c));
-        add("gift_giving.gift_card", "a wrapped gift and off-hand named paper", "Add the paper’s line to the gift.",
-                c -> gift(c.h) && c.o.is(Items.PAPER) && c.o.has(DataComponents.CUSTOM_NAME), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
+        add("forgery.trace", "blank paper or parchment and an unmarked signed book in the off hand", "Trace the signature. Crouch and use the tracing at a desk with your other hand empty.",
+                c -> !DocumentWork.tracing(c.h,c.o).isEmpty(), c -> c.make(DocumentWork.tracing(c.h,c.o)));
+        add("forgery.blot", "a recently edited book and quill and off-hand bread", "Check the wet page number on the book. Blot that page within a minute of saving.",
+                DocumentWork::canBlot, c -> DocumentWork.blot(c.h,c.o,c.now));
+        add("forgery.copyist", "a lawful filled map or signed book and off-hand blank paper or parchment", "Spend one sheet to copy it. A second-generation book cannot be copied.",
+                c -> !DocumentWork.copy(c.h,c.o).isEmpty(), DocumentWork::copy);
+        add("gift_giving.wrap", "one stack and off-hand blank paper or parchment", "Wrap a stack. Anyone can use the parcel to open it.",
+                c -> !c.h.isEmpty() && GiftDelivery.wraps(c.o) && packable(c.h), FieldObjects::wrap);
+        add("gift_giving.gift_card", "a wrapped gift and off-hand named paper or parchment", "Add the sheet’s line to the gift.",
+                c -> gift(c.h) && !marked(c.h,"card") && GiftDelivery.card(c.o), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
         add("grave_robbing.read_the_stone", "a headstone or grave", "Read the grave goods.",
                 c -> c.block && c.l.getBlockEntity(c.b) instanceof Undertaking.Grave, Undertaking::appraise);
-        add("grave_robbing.sound_the_lid", "a coffin or chest", "Listen for contents.",
-                c -> c.at(".*(coffin|chest|grave|sarcophagus).*"), c -> { boolean full=!items(c).isEmpty(); sound(c.p,SoundEvents.WOOD_HIT,full?.5f:1.7f); return true; });
-        add("hoarding.sit_on_it", "a store", "Count your hoard.",
-                c -> c.edit() && c.l.getBlockEntity(c.b) instanceof Container, c -> contents(c));
-        add("hoarding.squirrel_away", "soil", "Bury a stack. Return empty-handed to dig it up.",
-                c -> c.edit() && c.s.is(BlockTags.DIRT), c -> cache(c,"soil"));
-        add("logistics.manifest", "a parcel", "View its manifest.",
-                c -> c.h.has(DataComponents.CONTAINER) || gift(c.h), c -> manifest(c));
-        add("logistics.fragile", "a package", "Mark a single parcel fragile.",
-                c -> c.h.getCount()==1 && (c.hand(".*(crate|package|parcel|box).*") || gift(c.h)), c -> { mark(c.h,"fragile","1"); c.h.set(DataComponents.MAX_STACK_SIZE,1); return true; });
+        add("grave_robbing.sound_the_lid", "an accessible coffin, grave or chest", "Listen for a hollow, heavy or sealed lid without opening it.",
+                c -> c.block && c.at(".*(coffin|chest|grave|sarcophagus).*") && !Locks.keepsOut(c.l,c.b,c.p)
+                        && !Undertaking.reserved(c.l.getBlockEntity(c.b),c.p), c -> {
+            var answer = lid(c.l.getBlockEntity(c.b));
+            if (answer == null) return false;
+            sound(c.p,SoundEvents.WOOD_HIT,answer.pitch);
+            return c.say(answer.message);
+        });
+        HoardStock.register();
+        add("hoarding.sit_on_it", "a store within two blocks", "Sit on the store and count each kind of item. Crouch to get up.",
+                c -> c.block && HomeChests.accessible(c.p,c.b,false), FieldObjects::contents);
+        add("hoarding.squirrel_away", "soil", "Bury one stack. Return empty-handed to that patch of soil to dig it up.",
+                c -> c.edit() && c.s.is(BlockTags.DIRT) && (c.data.contains("soil") ? atCache(c,"soil") : !c.h.isEmpty()),
+                c -> cache(c,"soil"));
+        FreightPerks.actions();
         add("overachiever.gold_star", "an item made at mastery", "Affix a gold star.",
                 c -> marked(c.h,"master") && !marked(c.h,"star")
                         && read(c.h,"maker").equals(Characters.id(c.p).toString()), c -> { mark(c.h,"star","1"); sign(c.h,"★ "+label(c.h)); return true; });
         add("percussive_maintenance.kick_the_tyres", "a machine", "Hear whether it contains items.",
                 c -> c.edit() && c.l.getBlockEntity(c.b)!=null, c -> { sound(c.p,SoundEvents.ANVIL_HIT,items(c).isEmpty()?1.8f:.5f); return true; });
-        add("percussive_maintenance.dislodge", "a chute or funnel", "Shake one trapped item into the outlet.",
-                c -> c.edit() && c.at(".*(chute|funnel|hopper)"), c -> dislodge(c));
-        add("programming.comment", "named paper", "Attach a comment to this program.",
-                c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s) && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> comment(c));
-        add("programming.step_through", "a program with an adjacent button", "Pulse the clock by one step.",
-                c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s), c -> step(c));
-        add("property.inventory", "your house", "List furnishings in the Ledger.",
-                c -> Houses.inHome(c.p,c.b), c -> inventory(c));
-        add("reading.flick_through", "a book", "Read its first page.",
-                c -> book(c.h), c -> readBook(c,c.h));
-        add("reading.read_upside_down", "a reader", "Read what they hold.",
-                c -> c.living!=null && book(c.living.getMainHandItem()), c -> readBook(c,c.living.getMainHandItem()));
+        add("percussive_maintenance.dislodge", "a jammed Create chute or funnel and a fist or blunt weapon",
+                "Thump to release a stalled load or knock a parcel clear of a funnel mouth. A left click also works.",
+                c -> c.edit() && net.neoforged.fml.ModList.get().isLoaded("create")
+                        && com.cybersicilian.exile_core.compat.Thump.obstructed(c.p,c.b),
+                c -> com.cybersicilian.exile_core.compat.Thump.clear(c.p,c.b));
+        ProgrammingPerks.actions();
+        PropertyPerks.actions();
+        add("vandalism.kick_over", "a pot, sign or lantern", "Kick over the block in front of you.",
+                c -> c.block && c.p.onGround() && c.p.distanceToSqr(c.b.getCenter())<=6.25 && StancePerks.kickable(c.s),
+                c -> StancePerks.kickOver(c.p,c.l,c.b));
+        add("reading.flick_through", "a book", "Skim the opening, middle and end.",
+                c -> book(c.h), c -> readBook(c,c.h,true));
+        add("reading.read_upside_down", "a nearby reader", "Read a book or paper held across the table.",
+                c -> c.living!=null && c.p.hasLineOfSight(c.living) && !reading(c.living).isEmpty(),
+                c -> c.p.hasLineOfSight(c.living) && readBook(c,reading(c.living),false));
         add("smuggling.false_bottom", "a barrel or crate and off-hand planks", "Fit a private compartment. Use empty-handed to retrieve.",
                 c -> c.edit() && c.at(".*(barrel|crate)") && !Locks.keepsOut(c.l,c.b,c.p), c -> bottom(c));
         add("tidying.sweep", "a broom or brush", "Sweep loose items into one place.",
                 c -> c.hand(".*(broom|brush)") && c.edit(), c -> sweep(c));
-        add("tidying.straighten", "a frame or sign", "Square it up.",
-                c -> c.target instanceof ItemFrame || c.edit() && c.s.hasProperty(BlockStateProperties.ROTATION_16), c -> straighten(c));
+        HomeChests.actions();
+        add("tidying.straighten", "a crooked frame, painting or sign", "Square it up.",
+                FieldObjects::canStraighten, FieldObjects::straighten);
         add("warding.keepsake", "a keepsake and a party member", "Give one to the ally. It signals their fall.",
                 c -> c.ally() && !c.h.isEmpty(), c -> {
             var token=c.h.split(1); mark(token,"keeper",Characters.id(c.p).toString()); give((ServerPlayer)c.target,token); return true;
@@ -141,7 +153,7 @@ final class FieldObjects {
         }
         if(c.h.isEmpty()) return false;
         var box=new CompoundTag(); box.putLong("where",c.b.asLong()); box.putString("world",c.l.dimension().location().toString());
-        box.put("item",c.h.save(c.l.registryAccess())); c.data.put(key,box); c.h.setCount(0);
+        box.put("item",GiftDelivery.stamped(c.l,c.h).save(c.l.registryAccess())); c.data.put(key,box); c.h.setCount(0);
         FieldWays.note(c,"◆"); return true;
     }
     private static boolean bottom(PerkAction c) {
@@ -187,10 +199,11 @@ final class FieldObjects {
     static boolean wrap(PerkAction c) {
         var box=named(Items.KNOWLEDGE_BOOK,"Wrapped gift");
         box.set(DataComponents.MAX_STACK_SIZE,1);
-        CustomData.update(DataComponents.CUSTOM_DATA,box,t->t.put("exile_gift",c.h.save(c.l.registryAccess())));
+        var item = GiftDelivery.stamped(c.l,c.h);
+        CustomData.update(DataComponents.CUSTOM_DATA,box,t->t.put("exile_gift",item.save(c.l.registryAccess())));
         c.o.shrink(1); c.h.setCount(0); give(c.p,box); return true;
     }
-    private static ItemStack unwrap(ServerPlayer p,ItemStack s) {
+    static ItemStack unwrap(ServerPlayer p,ItemStack s) {
         return ItemStack.parse(p.registryAccess(),tag(s).get("exile_gift")).orElse(ItemStack.EMPTY);
     }
     static void use(PlayerInteractEvent.RightClickItem e) {
@@ -201,12 +214,29 @@ final class FieldObjects {
         gift.shrink(1); give(p,contents);
         e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
-    static boolean manifest(PerkAction c) {
-        if(gift(c.h)) return c.show(unwrap(c.p,c.h));
-        var list=c.h.getOrDefault(DataComponents.CONTAINER,ItemContainerContents.EMPTY).stream().filter(s->!s.isEmpty()).limit(16).toList();
-        if(list.isEmpty()) return false;
-        Cue.showLoad(c.p,c.b,list); return true;
+    static List<ItemStack> heldCargo(PerkAction c) {
+        if (gift(c.h)) {
+            ItemStack wrapped = unwrap(c.p, c.h);
+            return wrapped.isEmpty() ? List.of() : List.of(wrapped);
+        }
+        return c.h.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+                .stream().filter(item -> !item.isEmpty()).toList();
     }
+    enum Lid {
+        HOLLOW(1.7f,"Empty"), LOADED(.5f,"Goods inside"), SEALED(1f,"Unopened");
+        final float pitch;
+        final String message;
+        Lid(float pitch, String message) { this.pitch = pitch; this.message = message; }
+    }
+
+    /** Reading the lid must never be the first action to generate or award loot. */
+    static Lid lid(BlockEntity be) {
+        if (be instanceof net.minecraft.world.RandomizableContainer chest && chest.getLootTable() != null) return Lid.SEALED;
+        if (be instanceof Undertaking.Grave grave) return grave.goods().stream().allMatch(ItemStack::isEmpty) ? Lid.HOLLOW : Lid.LOADED;
+        if (be instanceof Container c) return c.isEmpty() ? Lid.HOLLOW : Lid.LOADED;
+        return null;
+    }
+
     static List<ItemStack> items(PerkAction c) {
         if(!c.block || Locks.keepsOut(c.l,c.b,c.p)) return List.of();
         List<ItemStack> out=new ArrayList<>();
@@ -221,52 +251,55 @@ final class FieldObjects {
         return out;
     }
     static boolean contents(PerkAction c) {
-        var view=items(c);
-        if(view.isEmpty()) return c.say("∅");
+        if (!HomeChests.accessible(c.p,c.b,false) || !(c.l.getBlockEntity(c.b) instanceof Container chest)) return false;
+        if (!Naps.onStore(c)) return false;
+        var view = new ArrayList<ItemStack>();
+        for (int i=0; i<HomeChests.size(chest); i++) if (!chest.getItem(i).isEmpty()) view.add(chest.getItem(i));
+        if (view.isEmpty()) return c.say("∅");
         Map<String,Integer> counts=new TreeMap<>();
         for(var stack:view) counts.merge(label(stack),stack.getCount(),Integer::sum);
         Cue.read(c.p,counts.entrySet().stream().map(e->Component.literal(e.getKey()+" × "+e.getValue())).toList());
         return true;
     }
-    static boolean dislodge(PerkAction c) {
-        if(Locks.keepsOut(c.l,c.b,c.p) || Locks.keepsOut(c.l,c.b.below(),c.p) || !allowed(c.p,c.b.below())) return false;
-        var from=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b,Direction.DOWN);
-        var to=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b.below(),Direction.UP);
-        if(from==null || to==null || from==to) return false;
-        for(int i=0;i<from.getSlots();i++) {
-            var one=from.extractItem(i,1,true);
-            if(one.isEmpty() || !ItemHandlerHelper.insertItemStacked(to,one,true).isEmpty()) continue;
-            var left=ItemHandlerHelper.insertItemStacked(to,from.extractItem(i,1,false),false);
-            if(!left.isEmpty()) Block.popResource(c.l,c.b,left);
-            return true;
-        } return false;
-    }
-    static boolean comment(PerkAction c) {
-        if(c.l.getBlockEntity(c.b)==null) return false;
-        var be=c.l.getBlockEntity(c.b); be.getPersistentData().putString("exile_comment",label(c.h)); be.setChanged(); c.h.shrink(1); return true;
-    }
-    static boolean step(PerkAction c) {
-        for(var dir:Direction.values()) {
-            var at=c.b.relative(dir); var s=c.l.getBlockState(at);
-            if(s.getBlock() instanceof ButtonBlock button && allowed(c.p,at)) { button.press(s,c.l,at,c.p); return true; }
-        } return false;
-    }
-    static boolean inventory(PerkAction c) {
-        Map<String,Integer> furniture=new TreeMap<>();
-        for(var pos:BlockPos.betweenClosed(c.p.blockPosition().offset(-6,-2,-6),c.p.blockPosition().offset(6,3,6))) {
-            var s=c.l.getBlockState(pos);
-            if((s.hasBlockEntity() || name(s).matches(".*(chair|carpet|table|sofa|shelf|bed|painting).*")) && Houses.inHome(c.p,pos))
-                furniture.merge(s.getBlock().getName().getString(),1,Integer::sum);
-        }
-        return FieldWays.note(c,String.join(", ",furniture.entrySet().stream().limit(24).map(e->e.getKey()+" × "+e.getValue()).toList()));
-    }
     static boolean book(ItemStack s) { return s.has(DataComponents.WRITTEN_BOOK_CONTENT) || s.has(DataComponents.WRITABLE_BOOK_CONTENT) || s.is(Items.PAPER); }
-    static boolean readBook(PerkAction c,ItemStack s) {
-        var book=s.get(DataComponents.WRITTEN_BOOK_CONTENT);
-        var draft=s.get(DataComponents.WRITABLE_BOOK_CONTENT);
-        if(book!=null && !book.pages().isEmpty()) Cue.read(c.p,List.of(book.pages().getFirst().get(c.p.isTextFilteringEnabled())));
-        else if(draft!=null && !draft.pages().isEmpty()) return c.say(draft.pages().getFirst().get(c.p.isTextFilteringEnabled()));
-        else return c.say(label(s));
+    private static ItemStack reading(LivingEntity reader) {
+        if (book(reader.getMainHandItem())) return reader.getMainHandItem();
+        return book(reader.getOffhandItem()) ? reader.getOffhandItem() : ItemStack.EMPTY;
+    }
+
+    static List<String> excerpts(List<String> pages) {
+        var plain = pages.stream().map(String::strip).filter(t -> !t.isEmpty()).toList();
+        if (plain.isEmpty()) return List.of();
+        var lines = new LinkedHashSet<String>();
+        for (int i : new int[]{0, plain.size()/2, plain.size()-1}) {
+            String part = plain.get(i).replaceAll("\\s+", " ");
+            int count = part.codePointCount(0,part.length());
+            if (count>120) part = part.substring(0,part.offsetByCodePoints(0,120))+"…";
+            lines.add(part);
+        }
+        return List.copyOf(lines);
+    }
+
+    static boolean readBook(PerkAction c,ItemStack s,boolean skim) {
+        if (!book(s) || marked(s,"seal") && !mayStrip(c.p,s)) return false;
+        var written = s.get(DataComponents.WRITTEN_BOOK_CONTENT);
+        var draft = s.get(DataComponents.WRITABLE_BOOK_CONTENT);
+        boolean filter = c.p.isTextFilteringEnabled();
+        var pages = new ArrayList<String>();
+        if (written!=null) for(var page:written.pages()) pages.add(page.get(filter).getString());
+        else if (draft!=null) for(var page:draft.pages()) pages.add(page.get(filter));
+        var lore=s.get(DataComponents.LORE);
+        if (lore!=null) for(var line:lore.lines()) pages.add(line.getString());
+        var lines=new ArrayList<Component>();
+        lines.add(Component.literal(label(s)));
+        if (written!=null && !written.author().isBlank()) lines.add(Component.literal(written.author()));
+        if (skim) for(var sample:excerpts(pages)) lines.add(Component.literal(sample));
+        else {
+            // The shared reading window holds 64 rows. Keep all 100 book pages and strip click actions.
+            for(int i=0;i<pages.size() && lines.size()<64;i+=2)
+                lines.add(Component.literal(pages.get(i)+(i+1<pages.size()?"\n\n"+pages.get(i+1):"")));
+        }
+        Cue.read(c.p,lines);
         return true;
     }
     static boolean sweep(PerkAction c) {
@@ -304,11 +337,39 @@ final class FieldObjects {
         }
         return moved;
     }
-    static boolean straighten(PerkAction c) {
-        if(c.target instanceof ItemFrame frame && allowed(c.p,frame.blockPosition())) { frame.setRotation(0); return true; }
-        return c.edit() && c.l.setBlockAndUpdate(c.b,c.s.setValue(BlockStateProperties.ROTATION_16,
-                Math.round(c.s.getValue(BlockStateProperties.ROTATION_16)/4f)*4%16));
+    private static boolean canStraighten(PerkAction c) {
+        if (c.target instanceof ItemFrame frame) {
+            if (frame.getRotation() == 0 || !allowed(c.p, frame.getPos())) return false;
+            var data = new CompoundTag();
+            frame.addAdditionalSaveData(data);
+            return !data.getBoolean("Fixed") && !Locks.keepsOut(c.l, frame.getPos(), c.p);
+        }
+        if (c.target instanceof Painting painting) {
+            var anchor = painting.getPos();
+            var back = anchor.relative(painting.getDirection().getOpposite());
+            return allowed(c.p, anchor) && allowed(c.p, back) && !Locks.keepsOut(c.l, back, c.p) && painting.survives();
+        }
+        return c.edit() && c.l.getBlockEntity(c.b) instanceof SignBlockEntity sign && !sign.isWaxed()
+                && c.s.hasProperty(BlockStateProperties.ROTATION_16) && c.s.getValue(BlockStateProperties.ROTATION_16) % 4 != 0;
     }
+
+    /** Re-anchor the same painting using its own dimensions and wall. No respawn, variant draw or item drop. */
+    static void square(Painting painting) {
+        var pos = painting.getPos();
+        painting.setYRot(painting.getDirection().toYRot());
+        painting.setXRot(0);
+        painting.setPos(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    static boolean straighten(PerkAction c) {
+        if (!canStraighten(c)) return false;
+        if (c.target instanceof ItemFrame frame) frame.setRotation(0);
+        else if (c.target instanceof Painting painting) square(painting);
+        else return c.l.setBlockAndUpdate(c.b,c.s.setValue(BlockStateProperties.ROTATION_16,
+                Math.round(c.s.getValue(BlockStateProperties.ROTATION_16)/4f)*4%16));
+        return true;
+    }
+
     static void tick(ServerPlayer p) {
         if(p.tickCount%20!=0) return;
         var hit=(BlockHitResult)p.pick(4,1,false);

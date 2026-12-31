@@ -1,11 +1,11 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.house.HouseData;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -15,7 +15,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -30,8 +29,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Carousing's Belch</b>: finishing a drink clears your nausea, and the chickens within 6 blocks run.</li>
  *   <li><b>Hats' Doff</b>: take your hat off with a boss within 16 blocks and it stops to look, three seconds (once a
  *       minute).</li>
- *   <li><b>Hosting's Doorbell</b>: when another player walks into your home, a bell rings for you wherever you are in
- *       its world.</li>
+ *   <li><b>Hosting's Doorbell</b>: when another player walks into your home, a bell rings for you even across dimensions.</li>
  *   <li>Construction's Creaky Boards follows the placed planks in {@link BuiltWork}.</li>
  * </ul>
  */
@@ -41,8 +39,9 @@ public final class MannersPerks {
     static final double CHICKENS = 6, BOSS_RANGE = 16;
     static final int LOOK = 60, DOFF_EVERY = 1200;
 
-    /** Doorbell: for each host, who was inside their home at the last check. */
-    private static final Map<UUID, Set<UUID>> INSIDE = new ConcurrentHashMap<>();
+    /** Compare room membership at the visitor. The person listening can be anywhere. */
+    private record Rooms(UUID visitor, Set<UUID> homes) {}
+    private static final Map<ServerPlayer,Rooms> INSIDE = new java.util.WeakHashMap<>();
     private MannersPerks() {}
 
     public static void init() {
@@ -50,7 +49,7 @@ public final class MannersPerks {
         NeoForge.EVENT_BUS.addListener(MannersPerks::onEquip);
         ServerPerkTicks.add(MannersPerks::onTick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
-            INSIDE.remove(e.getEntity().getUUID());
+            if (e.getEntity() instanceof ServerPlayer p) INSIDE.remove(p);
         });
     }
 
@@ -71,8 +70,8 @@ public final class MannersPerks {
         if (e.getSlot() != EquipmentSlot.HEAD || e.getFrom().isEmpty() || !e.getTo().isEmpty()
                 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, DOFF)) return;
         var bosses = p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(BOSS_RANGE),
-                m -> m.isAlive() && m.getType().is(Tags.EntityTypes.BOSSES) && m.hasLineOfSight(p));
-        if (bosses.isEmpty() || !NicheActs.rationed(p, "doff", DOFF_EVERY)) return;
+                m -> m.isAlive() && m.getType().is(Tags.EntityTypes.BOSSES) && m.distanceToSqr(p) <= BOSS_RANGE * BOSS_RANGE && m.hasLineOfSight(p));
+        if (bosses.isEmpty() || !OddJobsWaveFourPerks.isHat(e.getFrom()) || !PerkAction.ready(p, "doff", DOFF_EVERY)) return;
         for (Mob boss : bosses) {
             boss.getNavigation().stop();
             boss.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, LOOK, 9), p);
@@ -81,19 +80,30 @@ public final class MannersPerks {
         }
     }
 
-    /** Doorbell: a host's check, every two seconds. */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer host) || host.tickCount % 40 != 0 || !NicheActs.real(host) || !Houses.homeHere(host)) return;
-        if (!ExileSkills.has(host, DOORBELL)) return;
-        Set<UUID> was = INSIDE.computeIfAbsent(host.getUUID(), k -> ConcurrentHashMap.newKeySet());
-        Set<UUID> now = ConcurrentHashMap.newKeySet();
-        for (Player other : host.level().players()) {
-            if (other == host || other.isSpectator() || !Houses.inHome(host, other.blockPosition())) continue;
-            now.add(other.getUUID());
-            if (!was.contains(other.getUUID())) {
-                host.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.8F, 1.2F);
-            }
+    static void doorbell(ServerPlayer other) {
+        var visitor = Characters.id(other);
+        var prior = INSIDE.remove(other);
+        if (other.isSpectator() || !other.isAlive()) return;
+        var level = other.serverLevel();
+        var at = other.blockPosition();
+        var dim = level.dimension().location().toString();
+        var now = HouseData.get(other.server).ownersInRooms(dim,at);
+        if (now.isEmpty()) return;
+        for (var id : now) {
+            if (id.equals(visitor) || prior != null && visitor.equals(prior.visitor) && prior.homes.contains(id)) continue;
+            var host = Characters.awake(other.server,id);
+            ring(host,other);
         }
-        INSIDE.put(host.getUUID(), now);
+        INSIDE.put(other,new Rooms(visitor,Set.copyOf(now)));
+    }
+
+    static void ring(ServerPlayer host,net.minecraft.world.entity.Entity guest) {
+        if (host==null || !ExileSkills.has(host,DOORBELL)) return;
+        host.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(),SoundSource.PLAYERS,.8F,1.2F);
+        host.displayClientMessage(net.minecraft.network.chat.Component.literal("Doorbell · ").append(guest.getDisplayName()),true);
+    }
+
+    private static void onTick(PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 4 == 0 && NicheActs.real(p)) doorbell(p);
     }
 }

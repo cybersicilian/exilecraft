@@ -10,21 +10,24 @@ Each is a verb (rule 2), made at the workbench, thrown with use, lit as it leave
 the ledger's (`docs/progression/ledger/explosives.csv`); fuse, size and throw speed are data
 (`data/exile_core/exile/explosives/charges.json`).
 
+Fire Tinkers’ grout for seared shells. Press combs for Beeswax or take Amberwax from the Thrummother for Honey Bombs and Beenades. The Magma Bomb takes a
+TFMG fireproof brick fired from fireclay. Paper casings can use parchment made from raw hide and slaked lime.
+
 | Charge | Act | Made from | Does |
 |---|---|---|---|
-| Clay grenade | 1 | gunpowder, flint, brick (two) | hurts and knocks back what is near; breaks no blocks. The pack's one grenade: CGS's frag grenade and Superb Warfare's grenades are cut to it |
-| Powder bomb | 1 | two gunpowder, brick, string | heaves soft rock, as hard as stone (hardness 2), and drops every block it breaks |
-| Fill bomb | 1 | gunpowder, brick, four dirt | fills every open cell in a ball of 2.5 with dirt, except where a head is |
-| Wet bomb | 1 | gunpowder, brick, water bottle | puts out fire and burning creatures, turns lava to obsidian (source) or cobblestone (flow), wets farmland, douses campfires and candles, hurts what water hurts |
-| Smoke bomb | 1 | saltpeter, sugar, paper (two) | a cloud of 4 for 10 s that no sight passes: Stealth's noticing (`WorldSight`) and mobs' targets |
-| Confetti popper | 1 | gunpowder, paper, two dyes (four) | a bang and a burst of colour. Harmless |
+| Clay grenade | 1 | gunpowder, flint, seared brick (two) | hurts and knocks back what is near; breaks no blocks. The pack's one grenade: CGS's frag grenade and Superb Warfare's grenades are cut to it |
+| Powder bomb | 1 | two gunpowder, seared brick, cordage | heaves soft rock, as hard as stone (hardness 2), and drops every block it breaks |
+| Fill bomb | 1 | gunpowder, seared brick, four dirt | fills every open cell in a ball of 2.5 with dirt, except where a head is |
+| Wet bomb | 1 | gunpowder, seared brick, water bottle | puts out fire and burning creatures, turns lava to obsidian (source) or cobblestone (flow), wets farmland, douses campfires and candles, hurts what water hurts |
+| Smoke bomb | 1 | saltpeter, sugar, parchment or paper (two) | a cloud of 4 for 10 s that no sight passes: Stealth's noticing (`WorldSight`) and mobs' targets |
+| Confetti popper | 1 | gunpowder, parchment or paper, two dyes (four) | a bang and a burst of colour. Harmless |
 | Bomb fish | 1 | a rare Tide catch in overworld water | thrown, a powder bomb's blast. Not made |
 | Bore charge | 2 | two gunpowder, two iron plates, clay (two) | cuts a tunnel two high and 12 long into the face it sticks to, or the way it flew; a shaft when it points up or down. Stops at liquid or anything harder than stone |
-| Honey bomb | 2 | gunpowder, brick, honey bottle | hostiles in 4 slowed for 6 s; everyone else heals for 5 s |
-| Dry bomb | 2 | gunpowder, brick, two quicklime | its quicklime drinks every liquid in 4 and unwaterlogs blocks |
-| Beenade | 2 | gunpowder, glass bottle, two honeycomb | four angry bees that go for the nearest hostiles in 12 and leave after 20 s |
-| Dynamite | 3 | nitric acid, fat, clay, paper (two) | a big blast that breaks hard rock and ore up to deepslate (hardness 5); some blocks shatter to nothing |
-| Magma bomb | 4 | gunpowder, brick, two magma cream | sets all within reach alight for 8 s and splashes lava on the ground that cools to stone in 10 s |
+| Honey bomb | 2 | gunpowder, Beeswax or Amberwax, honey bottle | hostiles in 4 slowed for 6 s; everyone else heals for 5 s |
+| Dry bomb | 2 | gunpowder, seared brick, two quicklime | its quicklime drinks every liquid in 4 and unwaterlogs blocks |
+| Beenade | 2 | gunpowder, glass bottle, two pieces of Beeswax or Amberwax | four angry bees that go for the nearest hostiles in 12 and leave after 20 s |
+| Dynamite | 3 | nitric acid, fat, clay, parchment or paper (two) | a big blast that breaks hard rock and ore up to deepslate (hardness 5); some blocks shatter to nothing |
+| Magma bomb | 4 | gunpowder, fireproof brick, two magma cream | sets all within reach alight for 8 s and splashes lava on the ground that cools to stone in 10 s |
 
 **Dynamite's chemistry** (rule: element names are real chemistry): nitric acid is the retort's aqua fortis,
 saltpeter distilled with green vitriol over a fire (`exile_core:lab/aqua_fortis`, Chemistry, Act 2, iron oxide

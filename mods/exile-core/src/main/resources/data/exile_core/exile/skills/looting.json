@@ -60,7 +60,7 @@
           "text": "look in a body's boots for what a search would miss",
           "level": 10,
           "needs": "",
-          "how": "Crouch and search a body."
+          "how": "Search a fallen enemy that wore boots. Find an extra small item in the lining."
         },
         {
           "id": "quick_hands",
@@ -76,7 +76,7 @@
           "text": "a fallen captain always carries a map to a hostile camp",
           "level": 25,
           "needs": "",
-          "how": "Search a fallen captain; it carries a map to a hostile camp."
+          "how": "Search a patrol or raid captain for a chart of a built camp or a nearby hostile stronghold."
         },
         {
           "id": "ammo_belt",
@@ -92,7 +92,7 @@
           "text": "a search rolls once more for each teammate within 8 blocks, each roll to its own player",
           "level": 65,
           "needs": "a group",
-          "how": "Search a fallen foe with groupmates within 8 blocks; each gets a roll of their own."
+          "how": "Search with party members or teammates within eight blocks. Each gets a separate roll."
         },
         {
           "id": "vulture",
@@ -100,7 +100,7 @@
           "text": "the first body after each fight gives its best roll",
           "level": 90,
           "needs": "",
-          "how": "Search the first body after each fight; it gives its best roll."
+          "how": "Search the first body from your fight. Take the highest-value eligible drop in each pool."
         }
       ]
     }

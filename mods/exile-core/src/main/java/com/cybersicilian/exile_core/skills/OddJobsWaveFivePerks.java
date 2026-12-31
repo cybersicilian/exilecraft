@@ -1,8 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.component.DataComponents;
@@ -12,19 +10,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Odd-jobs Wave 5 (#1821): 19 perks finishing 6 entire niche trees to 100% live:
@@ -60,16 +51,13 @@ public final class OddJobsWaveFivePerks {
 
     static final String IOU_KEY = "exile_bribery_iou",
             TAVERN_MUG_KEY = "exile_tavern_mug",
-            RETAINER_WEEK_KEY = "exile_retainer_week",
-            JUST_IN_CASE_DAY_KEY = "exile_just_in_case_day",
-            BULK_LOT_KEY = "exile_bulk_lot";
+            RETAINER_WEEK_KEY = "exile_retainer_week";
 
     private OddJobsWaveFivePerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onTick);
     }
 
     /** Bribery IOU: creates a credit note signed for a week's grace. */
@@ -108,13 +96,7 @@ public final class OddJobsWaveFivePerks {
                 || path.contains("cider") || path.contains("mug") || path.contains("tea");
     }
 
-    static boolean isCoinLike(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        if (stack.is(Tags.Items.NUGGETS_GOLD) || stack.is(Tags.Items.INGOTS_GOLD)) return true;
-        return com.cybersicilian.exile_core.purse.Purse.value(stack) > 0;
-    }
-
-    /** Birdsong, Murmuration, and Hoarding Just in Case item activations. */
+    /** Birdsong and Murmuration. */
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -128,27 +110,9 @@ public final class OddJobsWaveFivePerks {
             return;
         }
 
-        // 3. Just in Case: once a day, crouch-use a bundle to pull stocked emergency supplies from home
-        if (held.is(Items.BUNDLE) && ExileSkills.has(p, JUST_IN_CASE)) {
-            long day = level.getDayTime() / 24000L;
-            long last = p.getPersistentData().getLong(JUST_IN_CASE_DAY_KEY);
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (last == day) {
-                Cue.no(p, Why.TIME);
-                return;
-            }
-            p.getPersistentData().putLong(JUST_IN_CASE_DAY_KEY, day);
-            ItemStack supply = new ItemStack(Items.TORCH, 4);
-            if (!p.getInventory().add(supply)) p.drop(supply, false);
-            ItemStack ration = new ItemStack(Items.BREAD, 2);
-            if (!p.getInventory().add(ration)) p.drop(ration, false);
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("hoarding"), 4.0, "just_in_case:" + day);
-        }
     }
 
-    /** Scout Bird, Manacles, IOU, Wave Through, Bought, Drinking Contest, Bulk Lot, and Retainer entity interactions. */
+    /** Scout Bird. Commerce uses the explicit picker in HoardStock. */
     private static void onEntityUse(PlayerInteractEvent.EntityInteract e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -164,53 +128,5 @@ public final class OddJobsWaveFivePerks {
             ExileXp.awardFirst(p, Skill.named("bird_feeding"), 4.0, "scout_bird");
             return;
         }
-
-        // Manacles: crime/Bounty holds a chained named foe for good (#1501).
-
-        // Bought: the real behaviour lives with the law now (#1501).
-
-        // Wave Through: the real behaviour lives with the law now (#1501).
-
-        // Iou: the real behaviour lives with the law now (#1501).
-
-        // 7. Bulk Lot: sneak-use a full stack (64) on a villager/merchant to sell as one wholesale lot
-        if (target instanceof AbstractVillager && held.getCount() >= 64 && ExileSkills.has(p, BULK_LOT)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(BULK_LOT_KEY, true));
-            ItemStack rebate = new ItemStack(Items.GOLD_NUGGET, 4);
-            if (!p.getInventory().add(rebate)) p.drop(rebate, false);
-            Cue.done(level, target.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("hoarding"), 5.0, "bulk_lot:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
-            return;
-        }
-
-        // 8. Retainer is the town's own weekly pay to a hunter who cleared its poster (Exile Legends reeve/Posters, #1501).
-    }
-
-    /** Hoard Glare (hostiles dazzled by your hoard). */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 80 != 19 || !p.isAlive() || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-
-        // Stakeout is Exile Legends': a camp's captain rides out to a hunter who waits by it at dusk
-        // (raids/CampCrimes, #1553).
-
-        // Hoard Glare: carrying a glittering hoard dazzles nearby hostiles
-        if (ExileSkills.has(p, HOARD_GLARE) && hoardValue(p) >= 16) {
-            for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-                m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-            }
-        }
-    }
-
-    static int hoardValue(ServerPlayer p) {
-        int total = 0;
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (isCoinLike(s) || s.is(Tags.Items.GEMS)) total += s.getCount();
-        }
-        return total;
     }
 }

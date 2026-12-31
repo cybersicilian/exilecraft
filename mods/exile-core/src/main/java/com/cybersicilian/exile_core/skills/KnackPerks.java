@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class KnackPerks {
     public static final String CUT_LOOSE = "trapfinding.cut_loose", STALACTITE_DROP = "spelunking.stalactite_drop",
             SWATTER = "pest_control.swatter", DOWN_THE_COLLAR = "snowball_fights.down_the_collar", ICE_CORE = "snowball_fights.ice_core", CAVE_IN = "spelunking.cave_in";
-    /** Cave-In: the most of a loose ceiling one strike brings down. */
+    /** Maximum loose blocks released in one server tick. */
     static final int CAVE_IN_MAX = 32;
     static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "vermin"));
@@ -57,8 +57,10 @@ public final class KnackPerks {
         NeoForge.EVENT_BUS.addListener(KnackPerks::escape);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onStrike);
+        ServerPerkTicks.add(e -> release((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(KnackPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(KnackPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,KnackPerks::pack);
     }
 
     // Only a snare applied by a known source may be cut. Do not clear potions or ordinary cold.
@@ -103,41 +105,108 @@ public final class KnackPerks {
         if (e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         if (!hanging(e.getLevel().getBlockState(e.getPos()))) { caveIn(p, e.getPos(), e); return; }
-        if (!ExileSkills.has(p, STALACTITE_DROP)) return;
-        ServerLevel level = p.serverLevel();
-        BlockPos top = e.getPos();
-        while (hanging(level.getBlockState(top.above()))) top = top.above();
-        BlockPos.MutableBlockPos at = top.mutable();
-        BlockState s = level.getBlockState(at);
-        // As vanilla drops a stalactite that lost its hold: each piece falls, and the tip hurts by the column's length.
-        while (hanging(s)) {
-            FallingBlockEntity piece = FallingBlockEntity.fall(level, at, s);
-            DripstoneThickness thick = s.getValue(PointedDripstoneBlock.THICKNESS);
-            if (thick == DripstoneThickness.TIP || thick == DripstoneThickness.TIP_MERGE) {
-                piece.setHurtsEntities(Math.max(1 + top.getY() - at.getY(), 6), 40);
-                break;
-            }
-            at.move(Direction.DOWN);
-            s = level.getBlockState(at);
-        }
+        if (!ExileSkills.has(p, STALACTITE_DROP) || !BuilderPlans.mayEdit(p,e.getPos())) return;
+        DROPS.put(p,new Drop(com.cybersicilian.exile_core.character.Characters.id(p),p.level().dimension(),
+                e.getPos().immutable(),p.level().getGameTime()+12));
+        com.cybersicilian.exile_core.cue.Cue.mark(p,e.getPos());
         e.setCanceled(true);
     }
 
-    /**
-     * Cave-In: a strike on a loose ceiling (sand, gravel, anything that falls) with open air under it brings the
-     * struck block and every loose block stacked above it down at once.
-     */
-    private static void caveIn(ServerPlayer p, BlockPos struck, PlayerInteractEvent.LeftClickBlock e) {
-        ServerLevel level = p.serverLevel();
-        BlockState s = level.getBlockState(struck);
-        if (!(s.getBlock() instanceof FallingBlock) || !FallingBlock.isFree(level.getBlockState(struck.below()))
-                || !ExileSkills.has(p, CAVE_IN)) return;
-        BlockPos.MutableBlockPos at = struck.mutable();
-        for (int n = 0; n < CAVE_IN_MAX && s.getBlock() instanceof FallingBlock; n++) {
-            FallingBlockEntity.fall(level, at, s);
-            at.move(Direction.UP);
-            s = level.getBlockState(at);
+    private record Drop(java.util.UUID owner, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
+                        BlockPos origin,long at) {}
+    private static final java.util.WeakHashMap<ServerPlayer,Drop> DROPS=new java.util.WeakHashMap<>();
+    private static final java.util.WeakHashMap<ServerPlayer,Collapse> CAVES=new java.util.WeakHashMap<>();
+
+    /** Vanilla falling blocks subtract .04 and damp the motion by .98 per tick. */
+    static double horizontalTime(double height) {
+        double speed=0, horizontal=0, weight=1;
+        for (int i=0;i<600 && height>0;i++) {
+            speed+=.04;
+            horizontal+=weight*Math.min(1,height/speed);
+            height-=speed;
+            speed*=.98;
+            weight*=.98;
         }
+        return Math.max(1,horizontal);
+    }
+
+    private static void release(ServerPlayer p) {
+        var cave=CAVES.get(p);
+        if (cave!=null && !cave.advance(p)) CAVES.remove(p);
+        var drop=DROPS.get(p);
+        if (drop==null || drop.at()>p.level().getGameTime()) return;
+        DROPS.remove(p);
+        var level=p.serverLevel();
+        if (!p.isAlive() || !com.cybersicilian.exile_core.character.Characters.is(p,drop.owner())
+                || level.dimension()!=drop.world() || !ExileSkills.has(p,STALACTITE_DROP)
+                || !drop.origin().closerThan(p.blockPosition(),10) || !level.hasChunkAt(drop.origin())
+                || !hanging(level.getBlockState(drop.origin()))) return;
+        var top=drop.origin();
+        while (hanging(level.getBlockState(top.above()))) top=top.above();
+        var aim=p.pick(20,1,false).getLocation();
+        for (var at=top;hanging(level.getBlockState(at));at=at.below()) {
+            if (!BuilderPlans.mayEdit(p,at)) break;
+            var state=level.getBlockState(at);
+            if (NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level,at,state,p)).isCanceled()
+                    || level.getBlockState(at)!=state) break;
+            var piece=FallingBlockEntity.fall(level,at,state);
+            if (aim.y<at.getY()) {
+                double time=horizontalTime(at.getY()-aim.y);
+                var v=aim.subtract(at.getCenter()).multiply(1/time,0,1/time);
+                piece.setDeltaMovement(v.lengthSqr()>1 ? v.normalize() : v);
+            }
+            var thick=state.getValue(PointedDripstoneBlock.THICKNESS);
+            if (thick==DripstoneThickness.TIP || thick==DripstoneThickness.TIP_MERGE) {
+                piece.setHurtsEntities(Math.max(1+top.getY()-at.getY(),6),40);
+                break;
+            }
+        }
+    }
+
+    private static boolean loose(BlockState state) {
+        return state.is(net.minecraft.tags.BlockTags.SAND) || state.is(Blocks.GRAVEL);
+    }
+
+    /** Traverse connected ceiling cells and their overburden. Never tunnel into a supported side wall. */
+    private static final class Collapse {
+        final java.util.UUID who;
+        final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world;
+        final java.util.ArrayDeque<BlockPos> next=new java.util.ArrayDeque<>();
+        final java.util.Set<BlockPos> visited=new java.util.HashSet<>();
+
+        Collapse(ServerPlayer p,BlockPos start) {
+            who=com.cybersicilian.exile_core.character.Characters.id(p);
+            world=p.level().dimension();
+            next.add(start);
+        }
+
+        boolean advance(ServerPlayer p) {
+            var l=p.serverLevel();
+            if (!p.isAlive() || l.dimension()!=world || !com.cybersicilian.exile_core.character.Characters.is(p,who)
+                    || !ExileSkills.has(p,CAVE_IN)) return false;
+            for(int n=0;n<CAVE_IN_MAX && !next.isEmpty();n++) {
+                var at=next.removeFirst();
+                if (visited.contains(at) || !l.hasChunkAt(at) || !loose(l.getBlockState(at))
+                        || !FallingBlock.isFree(l.getBlockState(at.below())) || !BuilderPlans.mayEdit(p,at)) continue;
+                var state=l.getBlockState(at);
+                if (NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(l,at,state,p)).isCanceled()
+                        || l.getBlockState(at)!=state) continue;
+                visited.add(at);
+                var piece=FallingBlockEntity.fall(l,at,state);
+                piece.setHurtsEntities(2,40);
+                next.add(at.above());
+                for (var d:Direction.Plane.HORIZONTAL) next.add(at.relative(d));
+            }
+            return !next.isEmpty();
+        }
+    }
+
+    private static void caveIn(ServerPlayer p,BlockPos struck,PlayerInteractEvent.LeftClickBlock e) {
+        var level=p.serverLevel();
+        if (!loose(level.getBlockState(struck)) || struck.getY()<=p.getY()
+                || !FallingBlock.isFree(level.getBlockState(struck.below())) || !ExileSkills.has(p,CAVE_IN)
+                || !BuilderPlans.mayEdit(p,struck)) return;
+        CAVES.putIfAbsent(p,new Collapse(p,struck.immutable()));
         e.setCanceled(true);
     }
 
@@ -154,16 +223,22 @@ public final class KnackPerks {
         e.setAmount(Math.max(e.getAmount(), hit.getHealth() + hit.getAbsorptionAmount()));
     }
 
+    private static void pack(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.isCanceled() || e.loadedFromDisk() || !(e.getEntity() instanceof Snowball ball)
+                || !(ball.getOwner() instanceof ServerPlayer p) || !ball.getItem().is(Items.SNOWBALL)
+                || !NicheActs.real(p) || !ExileSkills.has(p,ICE_CORE)) return;
+        var ice = p.getOffhandItem();
+        if ((ice.is(Items.ICE) || ice.is(Items.PACKED_ICE) || ice.is(Items.BLUE_ICE))
+                && ball.addTag("exile_ice_core") && !p.getAbilities().instabuild) ice.shrink(1);
+    }
+
     /** Down the Collar: a snowball thrown by a player with it leaves the player it hits frosted and shivering. */
     private static void onImpact(ProjectileImpactEvent e) {
-        if (!(e.getProjectile() instanceof Snowball ball) || !(ball.getOwner() instanceof ServerPlayer p)
+        if (e.isCanceled() || !(e.getProjectile() instanceof Snowball ball) || !(ball.getOwner() instanceof ServerPlayer p)
                 || !(e.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof Player friend)
                 || friend == p) return;
-        // Ice Core: thrown with ice in the off hand, the snowball has a core that slows.
-        var core = p.getOffhandItem();
-        if (core.is(net.minecraft.world.item.Items.ICE) || core.is(net.minecraft.world.item.Items.PACKED_ICE) || core.is(net.minecraft.world.item.Items.BLUE_ICE)) {
-            if (ExileSkills.has(p, ICE_CORE)) friend.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1), p);
-        }
+        if (ball.getTags().contains("exile_ice_core"))
+            friend.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1), p);
         if (!ExileSkills.has(p, DOWN_THE_COLLAR)) return;
         friend.setTicksFrozen(Math.max(friend.getTicksFrozen(), SHIVER));
         p.serverLevel().sendParticles(ParticleTypes.SNOWFLAKE, friend.getX(), friend.getY(1.0), friend.getZ(), 10, 0.2, 0.1, 0.2, 0.01);

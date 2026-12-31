@@ -10,7 +10,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:corn"
         }
       ],
       "conditions": [
@@ -292,7 +292,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:oat"
         }
       ],
       "conditions": [
@@ -460,7 +460,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:oat"
         }
       ],
       "conditions": [
@@ -651,7 +651,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato"
+          "name": "farm_and_charm:barley"
         }
       ],
       "conditions": [

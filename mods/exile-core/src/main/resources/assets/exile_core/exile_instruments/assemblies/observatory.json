@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "site", "routing", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:observatory"],
   "signatures": ["telescope"],
   "material": "era",

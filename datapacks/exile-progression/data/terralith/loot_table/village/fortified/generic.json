@@ -26,7 +26,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "weight": 7,
           "functions": [
             {
@@ -42,7 +42,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "weight": 7,
           "functions": [
             {
@@ -74,7 +74,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         },
         {
@@ -166,7 +166,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "weight": 7,
           "functions": [
             {
@@ -182,7 +182,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:melon_juice",
           "weight": 7,
           "functions": [
             {
@@ -214,12 +214,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "exile_core:hide_glue",
           "weight": 2
         },
         {
@@ -306,7 +306,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "weight": 7,
           "functions": [
             {
@@ -322,7 +322,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "weight": 7,
           "functions": [
             {
@@ -338,7 +338,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:apple_pie",
           "weight": 7,
           "functions": [
             {
@@ -354,12 +354,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 2
         },
         {
@@ -458,14 +458,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -473,7 +473,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:oat",
           "weight": 7,
           "functions": [
             {
@@ -521,12 +521,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "tconstruct:silky_cloth",
           "weight": 2
         },
         {
@@ -663,7 +663,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "weight": 7,
           "functions": [
             {
@@ -679,7 +679,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 7,
           "functions": [
             {
@@ -695,7 +695,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:apple_pie",
           "weight": 7,
           "functions": [
             {
@@ -711,12 +711,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 2
         },
         {

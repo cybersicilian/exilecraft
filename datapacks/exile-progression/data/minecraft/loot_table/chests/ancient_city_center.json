@@ -445,12 +445,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "exile_wilderness:flinty_chalk"
         },
         {
           "type": "minecraft:empty",
@@ -579,12 +579,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:chalk"
         }
       ],
       "conditions": [
@@ -1061,7 +1061,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "minecraft:tag",
@@ -1186,7 +1186,7 @@
         {
           "type": "minecraft:item",
           "weight": 25,
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         }
       ],
       "conditions": [
@@ -1315,7 +1315,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 8
         }
       ],
@@ -1385,7 +1385,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "botania:livingwood_twig",
           "weight": 5
         },
         {
@@ -1538,7 +1538,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:blazing_bone",
           "weight": 1,
           "functions": [
             {
@@ -1759,7 +1759,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:tag",
@@ -1818,12 +1818,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:steel_shard"
         },
         {
           "type": "minecraft:empty",
@@ -1838,12 +1838,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -1883,7 +1883,7 @@
         {
           "type": "minecraft:item",
           "weight": 25,
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         }
       ],
       "conditions": [
@@ -1952,12 +1952,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "alexscaves:amber"
         }
       ],
       "conditions": [
@@ -2010,7 +2010,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 8
         }
       ],
@@ -2454,7 +2454,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -2533,12 +2533,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:glow_berries"
+          "name": "farm_and_charm:strawberry"
         },
         {
           "type": "minecraft:item",
@@ -3176,7 +3176,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
@@ -3235,12 +3235,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:empty",
@@ -3301,7 +3301,7 @@
         {
           "type": "minecraft:item",
           "weight": 25,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         }
       ],
       "conditions": [
@@ -3368,12 +3368,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 15.0
+                "max": 2
               },
               "add": false
             }
           ],
-          "name": "minecraft:bone"
+          "name": "oritech:quartz_dust"
         }
       ],
       "conditions": [

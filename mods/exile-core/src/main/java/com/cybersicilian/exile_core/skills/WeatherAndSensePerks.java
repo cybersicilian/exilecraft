@@ -24,8 +24,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -48,8 +46,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       feel the first drops, though the sky is clear.</li>
  *   <li><b>Count the Seconds</b> ({@code storm_chasing.count_the_seconds}): a lightning strike in sight shows how far
  *       off it fell on a dial, and a near one is marked.</li>
- *   <li><b>One Eye Open</b> ({@code getting_ambushed.one_eye_open}): asleep, you wake as soon as a hostile comes near
- *       the bed.</li>
+ *   <li><b>One Eye Open</b> ({@code getting_ambushed.one_eye_open}): a hostile or a stranger stepping near the bed wakes you.</li>
  *   <li><b>Soul Sight</b> ({@code lich.soul_sight}): a faint soul light hangs over every creature near death.</li>
  *   <li><b>Dark Eyes</b> ({@code vampire.dark_eyes}): in darkness your eyes open to it.</li>
  *   <li><b>Sniff Powder</b> ({@code bomb_squad.sniff_powder}): gunpowder, TNT and lit charges a few blocks off, in the
@@ -66,7 +63,7 @@ public final class WeatherAndSensePerks {
             SNIFF_POWDER = "bomb_squad.sniff_powder", DOWSE = "hydrology.dowse", READ_THE_SMOKE = "firemaking.read_the_smoke";
 
     /** Smell Rain: how far ahead rain is smelled (two minutes). Count the Seconds: how far a strike is judged. */
-    static final int RAIN_AHEAD = 2400, STRIKE_REACH = 192, STRIKE_MARK = 64;
+    static final int RAIN_AHEAD = 2400, STRIKE_REACH = 192;
     /** One Eye Open: how near a hostile wakes you. Soul Sight: how far it shows and below what share of health. */
     static final double WAKE_REACH = 8, SOUL_REACH = 24, NEAR_DEATH = 0.25;
     /** Dark Eyes: the light at or under which the eyes open, and how long each opening lasts (over vanilla's flicker). */
@@ -82,14 +79,32 @@ public final class WeatherAndSensePerks {
     /** Transient per-player state: the last dowsed column, the last powder sniffed and when, seconds of watching. */
     private static final class Senses {
         long dowsed = Long.MIN_VALUE, sniffed = Long.MIN_VALUE, sniffedAt;
+        final UUID owner;
+        final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world;
+        BlockPos fire;
         int watching;
+
+        Senses(ServerPlayer p, UUID owner) {
+            this.owner = owner;
+            this.world = p.level().dimension();
+        }
     }
 
     private static final Map<UUID, Senses> SENSES = new ConcurrentHashMap<>();
 
+    private static Senses senses(ServerPlayer p) {
+        UUID id = com.cybersicilian.exile_core.character.Characters.id(p);
+        Senses old = SENSES.get(p.getUUID());
+        if (old != null && old.owner.equals(id) && old.world.equals(p.level().dimension())) return old;
+        var fresh = new Senses(p,id);
+        SENSES.put(p.getUUID(),fresh);
+        return fresh;
+    }
+
     private WeatherAndSensePerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AmbushSense::step);
         NeoForge.EVENT_BUS.addListener(WeatherAndSensePerks::onTick);
         NeoForge.EVENT_BUS.addListener(WeatherAndSensePerks::onJoin);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
@@ -100,16 +115,15 @@ public final class WeatherAndSensePerks {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
         int t = p.tickCount;
-        if (t % 10 == 0 && p.isSleeping() && ExileSkills.has(p, ONE_EYE_OPEN)) oneEyeOpen(p, level);
         if (t % 20 == 0) {
-            Senses s = SENSES.computeIfAbsent(p.getUUID(), k -> new Senses());
+            Senses s = senses(p);
             if (ExileSkills.has(p, SOUL_SIGHT)) soulSight(p, level);
             if (ExileSkills.has(p, DOWSE)) dowse(p, level, s);
             if (ExileSkills.has(p, READ_THE_SMOKE)) readTheSmoke(p, level, s);
         }
         if (t % 40 == 0) {
             if (ExileSkills.has(p, DARK_EYES)) darkEyes(p, level);
-            if (ExileSkills.has(p, SNIFF_POWDER)) sniffPowder(p, level, SENSES.computeIfAbsent(p.getUUID(), k -> new Senses()));
+            if (ExileSkills.has(p, SNIFF_POWDER)) sniffPowder(p, level, senses(p));
         }
         if (t % 100 == 0 && ExileSkills.has(p, SMELL_RAIN)) smellRain(p, level);
     }
@@ -118,32 +132,37 @@ public final class WeatherAndSensePerks {
     private static void smellRain(ServerPlayer p, ServerLevel level) {
         if (!level.canSeeSky(p.blockPosition().above())) return;
         Forecast.Outlook sky = Sky.outlook(level, p.blockPosition());
-        if (sky.raining() || sky.next() == Forecast.Change.NONE || sky.inTicks() > RAIN_AHEAD) return;
+        if (!incoming(sky) || level.getBiome(p.blockPosition()).value().getPrecipitationAt(p.blockPosition())
+                !=net.minecraft.world.level.biome.Biome.Precipitation.RAIN) return;
         long comes = level.getGameTime() + sky.inTicks();
-        if (Math.abs(p.getPersistentData().getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
-        p.getPersistentData().putLong(RAIN_SMELLED, comes);
+        if (PerkAction.state(p).contains(RAIN_SMELLED)
+                && Math.abs(PerkAction.state(p).getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
+        PerkAction.state(p).putLong(RAIN_SMELLED, comes);
         p.playNotifySound(SoundEvents.WEATHER_RAIN, SoundSource.WEATHER, 0.12f, 1.4f);
         level.sendParticles(p, ParticleTypes.DRIPPING_WATER, false, p.getX(), p.getY() + 2.5, p.getZ(), 6, 1.2, 0.3, 1.2, 0.0);
         ExileXp.awardFirst(p, Skill.named("storm_chasing"), 3.0, "smell_rain");
     }
 
-    /** Count the Seconds: each fresh strike is judged by everyone near who holds the perk. */
+    static boolean incoming(Forecast.Outlook sky) {
+        return !sky.raining() && sky.inTicks()>0 && sky.inTicks()<=RAIN_AHEAD &&
+                (sky.next()==Forecast.Change.RAIN || sky.next()==Forecast.Change.STORM);
+    }
+
+    /** Vanilla distance-delayed local sounds travel forty blocks per second. */
+    static int travel(double distance) { return Math.max(1,(int)Math.round(distance/2)); }
+
+    /** The private client timer starts on the bolt sound, never on a disk load. */
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof LightningBolt bolt) || !(e.getLevel() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
             double far = p.distanceTo(bolt);
             if (far > STRIKE_REACH || !NicheActs.real(p) || !ExileSkills.has(p, COUNT_THE_SECONDS)) continue;
-            Cue.glance(p, Cue.hands(p), Cue.Gauge.TIME, far / STRIKE_REACH);
-            if (far <= STRIKE_MARK) Cue.mark(p, bolt.blockPosition());
             ExileXp.awardFirst(p, Skill.named("storm_chasing"), 3.0, "count_the_seconds");
         }
     }
 
-    /** One Eye Open: a hostile within reach of the bed wakes the sleeper at once. */
-    private static void oneEyeOpen(ServerPlayer p, ServerLevel level) {
-        if (FeatKit.feat(p, "heavy_sleeper")) return;
-        AABB near = p.getBoundingBox().inflate(WAKE_REACH);
-        if (level.getEntitiesOfClass(Mob.class, near, m -> m instanceof Enemy && m.isAlive()).isEmpty()) return;
+    static void oneEyeOpen(ServerPlayer p) {
+        if (!p.isSleeping() || FeatKit.feat(p, "heavy_sleeper") || !ExileSkills.has(p, ONE_EYE_OPEN)) return;
         p.stopSleepInBed(true, true);
         p.playNotifySound(SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 0.8f, 1.3f);
         ExileXp.awardFirst(p, Skill.named("getting_ambushed"), 4.0, "one_eye_open");
@@ -257,9 +276,13 @@ public final class WeatherAndSensePerks {
             return;
         }
         long day = level.getDayTime() / DAY;
-        if (++s.watching < SMOKE_WATCH || p.getPersistentData().getLong(SMOKE_READ_DAY) == day + 1) return;
+        if (!fire.equals(s.fire)) {
+            s.fire = fire.immutable();
+            s.watching = 0;
+        }
+        if (++s.watching < SMOKE_WATCH || PerkAction.state(p).getLong(SMOKE_READ_DAY) == day + 1) return;
         s.watching = 0;
-        p.getPersistentData().putLong(SMOKE_READ_DAY, day + 1);
+        PerkAction.state(p).putLong(SMOKE_READ_DAY, day + 1);
         ItemStack sign = new ItemStack(forecast(level, fire, DAY));
         boolean foul = !sign.is(Items.SUNFLOWER);
         for (int i = 0; i < 6; i++) {

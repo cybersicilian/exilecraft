@@ -62,17 +62,31 @@ public final class SewingTableGameTest {
         List<int[]> places = RecipeRack.layout(recipe, table);
         if (places == null) throw new GameTestAssertException("the carpet's makings don't fit the tray");
         List<Ingredient> ings = RecipeRack.ingredients(recipe);
-        for (int k = 0; k < ings.size(); k++) {
-            int[] p = places.get(k);
-            ItemStack here = table.at(p[0], p[1]);
-            if (here.isEmpty()) table.setAt(p[0], p[1], new ItemStack(Items.WHITE_WOOL));
-            else table.setAt(p[0], p[1], here.copyWithCount(here.getCount() + 1));
-        }
-        TrayWork.Fit fit = TrayWork.match(table);
-        if (fit == null) throw new GameTestAssertException("the tray doesn't read the carpet from its places");
-        h.assertTrue(fit.holder().id().equals(CARPET), "the tray reads the carpet, not " + fit.holder().id());
         ServerPlayer tailor = MockPlayers.join(h, "seamstress");
         try {
+            BlockPos pos = h.absolutePos(at);
+            tailor.moveTo(pos.above().north().getBottomCenter());
+            tailor.getInventory().clearContent();
+            RackPayloads.Pick pick = new RackPayloads.Pick(pos, CARPET, false, Items.AIR);
+            RecipeRack.pick(tailor, pick);
+            h.assertTrue(table.gridEmpty(), "an empty inventory supplied wool");
+            // The workshop rules add a tie to the two pieces of wool. A partial set must stay in hand.
+            int last = ings.size() - 1;
+            for (int i = 0; i <= last; ++i) {
+                ItemStack part = new ItemStack(i < 2 ? Items.WHITE_WOOL : Items.STRING);
+                h.assertTrue(ings.get(i).test(part), "unexpected carpet ingredient at " + i);
+                if (i == last) {
+                    RecipeRack.pick(tailor, pick);
+                    h.assertTrue(table.gridEmpty() && tailor.getInventory().countItem(Items.WHITE_WOOL) == last,
+                            "a short set should take nothing");
+                }
+                tailor.getInventory().add(part);
+            }
+            RecipeRack.pick(tailor, pick);
+            h.assertTrue(CARPET.equals(table.last()), "the carpet card was not selected");
+            TrayWork.Fit fit = TrayWork.match(table);
+            if (fit == null) throw new GameTestAssertException("the tray doesn't read the carpet from its places");
+            h.assertTrue(fit.holder().id().equals(CARPET), "the selected carpet became " + fit.holder().id());
             long before = ExileXp.of(tailor).xp(Skill.TAILORING);
             int strokes = TrayWork.strokesFor(table, fit);
             for (int s = 1; s < strokes; s++) {
@@ -80,7 +94,10 @@ public final class SewingTableGameTest {
                 h.assertTrue(count(tailor) == 0, "the carpet is not done after " + s + " of " + strokes + " strokes");
             }
             table.craft(tailor, false);
-            h.assertTrue(count(tailor) > 0, "the carpet comes off the tray after " + strokes + " strokes");
+            int expected = recipe.getResultItem(h.getLevel().registryAccess()).getCount();
+            h.assertTrue(expected > 0 && count(tailor) == expected, "expected " + expected + " carpet after " + strokes + " strokes");
+            h.assertTrue(table.gridEmpty() && tailor.getInventory().countItem(Items.WHITE_WOOL) == 0
+                    && tailor.getInventory().countItem(Items.STRING) == 0, "unspent carpet materials");
             long after = ExileXp.of(tailor).xp(Skill.TAILORING);
             h.assertTrue(after > before, "sewing pays Tailoring: " + before + " -> " + after);
             h.succeed();

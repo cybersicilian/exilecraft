@@ -114,6 +114,8 @@ public final class CrewWork extends Work {
     public Optional<WorkGoal> goal() { return Optional.ofNullable(goal); }
     public Duty assignment() { return assignment; }
     @Override public boolean tick() { return active != null && active.tick(); }
+    @Override public boolean onSupplyTrip() { return active != null && active.onSupplyTrip(); }
+
     @Override public Task task() { return active == null ? Task.IDLE : active.task(); }
     @Override public int finished() { return active == null ? 0 : active.finished(); }
     @Override public void gaveUp() { if (active != null) active.gaveUp(); }

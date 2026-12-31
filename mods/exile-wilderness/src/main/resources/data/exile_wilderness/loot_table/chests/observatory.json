@@ -35,6 +35,17 @@
                 "min": 3,
                 "max": 9
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:parchment",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -80,6 +91,21 @@
                 "min": 2,
                 "max": 7
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "createaddition:copper_wire",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -101,7 +127,24 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:ink_sac",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "irons_spellbooks:common_ink",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
+            }
+          ]
         }
       ]
     },

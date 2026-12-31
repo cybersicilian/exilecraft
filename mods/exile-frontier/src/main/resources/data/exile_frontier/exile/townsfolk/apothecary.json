@@ -50,6 +50,18 @@
       "copper": 300,
       "after": "boss/foundry_keeper",
       "per_day": 1
+    },
+    {
+      "item": "exile_core:bandage",
+      "count": 2,
+      "copper": 22,
+      "per_day": 3
+    },
+    {
+      "item": "exile_core:hide_glue",
+      "count": 2,
+      "copper": 28,
+      "per_day": 2
     }
   ],
   "likes": [

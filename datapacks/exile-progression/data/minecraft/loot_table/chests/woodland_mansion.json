@@ -56,7 +56,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -112,7 +112,7 @@
           ]
         },
         {
-          "name": "minecraft:bread",
+          "name": "twilightforest:beef_jerky",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -128,7 +128,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -165,7 +165,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:black_sand",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -273,14 +273,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "supplementaries:rope",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -445,7 +445,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -501,7 +501,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -554,7 +554,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_wilderness:pine_resin",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -586,7 +586,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farm_and_charm:kernels",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -900,14 +900,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "exile_core:bronze_foil",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -965,7 +965,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "exile_core:bronze_dust",
           "type": "minecraft:item",
           "weight": 15
         },
@@ -997,7 +997,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farmersdelight:tomato_seeds",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1041,14 +1041,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:amber",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1073,14 +1073,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1287,7 +1287,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1331,19 +1331,19 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:steel_shard",
           "type": "minecraft:item",
           "weight": 5
         },
         {
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1359,7 +1359,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1412,7 +1412,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:melon_seeds",
+          "name": "farmersdelight:cabbage_seeds",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1444,7 +1444,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:beetroot_seeds",
+          "name": "farm_and_charm:kernels",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1504,14 +1504,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:chill_fabric",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1535,7 +1535,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1693,7 +1693,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1749,7 +1749,7 @@
           "weight": 5
         },
         {
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1765,7 +1765,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1834,7 +1834,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farmersdelight:cabbage_seeds",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1910,14 +1910,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "goety:dark_fabric",
           "type": "minecraft:item",
           "weight": 10
         }

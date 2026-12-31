@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.ars;
 
+import com.cybersicilian.exile_core.compat.ars.WixieAssemblies;
 import com.hollingsworth.arsnouveau.api.recipe.MultiRecipeWrapper;
 import com.hollingsworth.arsnouveau.common.block.tile.WixieCauldronTile;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = WixieCauldronTile.class, remap = false)
 abstract class WixieNoBrewMixin {
+    @Inject(method = "getRecipesForStack", at = @At("RETURN"), cancellable = true)
+    private void exile$assemblies(ItemStack sample, CallbackInfoReturnable<MultiRecipeWrapper> cir) {
+        if (!sample.isEmpty() && !sample.is(Items.POTION))
+            cir.setReturnValue(WixieAssemblies.add((WixieCauldronTile) (Object) this, sample, cir.getReturnValue()));
+    }
+
     @Inject(method = "getRecipesForStack", at = @At("HEAD"), cancellable = true)
     private void exile$noBrewing(ItemStack stack, CallbackInfoReturnable<MultiRecipeWrapper> cir) {
         if (stack.is(Items.POTION)) cir.setReturnValue(new MultiRecipeWrapper());

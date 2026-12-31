@@ -5,13 +5,13 @@
       "item": "ars_nouveau:air_essence"
     },
     {
-      "item": "minecraft:anvil"
+      "item": "tconstruct:tinkers_anvil"
     },
     {
-      "item": "minecraft:anvil"
+      "item": "tconstruct:tinkers_anvil"
     },
     {
-      "tag": "c:feathers"
+      "item": "botania:rune_of_air"
     },
     {
       "tag": "c:feathers"

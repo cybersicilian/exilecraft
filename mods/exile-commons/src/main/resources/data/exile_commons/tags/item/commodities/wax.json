@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    {
+      "id": "complicated_bees:beeswax",
+      "required": false
+    }
   ]
 }

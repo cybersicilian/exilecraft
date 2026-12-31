@@ -57,6 +57,18 @@
       "count": 2,
       "copper": 30,
       "native": "#c:is_desert"
+    },
+    {
+      "item": "hexalia:chillberries",
+      "count": 3,
+      "copper": 24,
+      "per_day": 2
+    },
+    {
+      "item": "farm_and_charm:strawberry",
+      "count": 3,
+      "copper": 24,
+      "per_day": 2
     }
   ],
   "likes": [

@@ -11,13 +11,7 @@
       "item": "minecraft:chain"
     },
     {
-      "item": "minecraft:chain"
-    },
-    {
-      "item": "minecraft:lapis_block"
-    },
-    {
-      "item": "minecraft:redstone_block"
+      "item": "exile_core:blue_signal_wire"
     },
     {
       "item": "ars_nouveau:source_gem_block"

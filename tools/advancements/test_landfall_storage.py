@@ -111,7 +111,7 @@ class FirstStorage(unittest.TestCase):
                 self.assertIn(self.recipes[key][0], variants)
                 for item, recipe in matching.items():
                     self.assertEqual(recipe["pattern"], pattern, item)
-                    self.assertEqual(recipe["key"]["I"], {"tag": "c:ingots/copper"}, item)
+                    self.assertEqual(recipe["key"]["I"], {"tag": "c:rods/copper"}, item)
                     wood = item.split(":")[1].removesuffix(kind)
                     crate = read(CORE / "recipe" / (wood + "crate.json"))
                     self.assertEqual(recipe["key"]["P"], crate["key"]["P"], item)

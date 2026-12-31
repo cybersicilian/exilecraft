@@ -23,12 +23,12 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:book"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:tag",
@@ -266,14 +266,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_core:rock_salt"
         },
         {
           "type": "minecraft:item",
@@ -592,14 +588,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "minecraft:item",
@@ -671,12 +663,12 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:tag",
@@ -930,14 +922,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "botania:livingwood_twig"
         }
       ],
       "conditions": [
@@ -1020,7 +1008,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:item",
@@ -1155,7 +1143,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "weight": 1,
           "functions": [
             {
@@ -1261,14 +1249,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "tconstruct:blazing_bone"
         },
         {
           "type": "minecraft:item",
@@ -1633,14 +1617,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone"
+          "name": "oritech:quartz_dust"
         },
         {
           "type": "minecraft:item",
@@ -1648,14 +1628,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:bone_meal"
+          "name": "alexscaves:moth_dust"
         }
       ],
       "conditions": [

@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:crimson_planks|minecraft:warped_planks",
+        "match": "minecraft:crimson_planks|minecraft:warped_planks|#exile_core:ledger/fireproof_planks",
         "count": 8
       }
     }

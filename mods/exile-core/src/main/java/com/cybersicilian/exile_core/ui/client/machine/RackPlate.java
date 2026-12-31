@@ -14,15 +14,8 @@ final class RackPlate {
     static void print(InstrumentCanvas ink,Area box,Component title,Component value,int color) {
         ink.recess(box);
         ink.die(FASCIA,box.x(),box.y(),box.w(),box.h());
-        double em=clamp(box.h()*.088,8,11.3);
-        double w=min(box.w()-28,max(52,ink.font.width(title)*em/8+18));
-        double y=box.y()+8;
-        ink.die(LABEL,box.cx()-w*.5,y-7.3,w,14.6);
-        ink.text(title,box.cx(),y-.15,w-14,em,CREAM);
-        y=box.bottom()-8.25;
-        w=min(box.w()-25,max(53,ink.font.width(value)*em/8+18));
-        ink.die(NUMBER,box.cx()-w*.5,y-7.48,w,14.96);
-        ink.text(value,box.cx(),y,w-13,em,color);
+        CabinetType.badge(ink,box,true,title,CREAM);
+        CabinetType.badge(ink,box,false,value,color);
     }
 
     static void rotate(InstrumentCanvas ink,RackSprite cut,double x,double y,double width,double height,double degrees) {

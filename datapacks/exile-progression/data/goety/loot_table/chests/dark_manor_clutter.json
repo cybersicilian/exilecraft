@@ -42,7 +42,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal"
+          "name": "supplementaries:flint_shard"
         }
       ],
       "conditions": [
@@ -210,13 +210,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_core:rock_salt",
           "weight": 20
         },
         {
@@ -242,13 +242,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "exile_tinkers:cordage",
           "weight": 20
         },
         {
@@ -348,7 +348,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "minecraft:item",
@@ -356,7 +356,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal"
+          "name": "exile_core:rock_salt"
         }
       ],
       "conditions": [
@@ -411,7 +411,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "weight": 20
         },
         {
@@ -427,7 +427,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "weight": 20
         },
         {
@@ -456,15 +456,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 15
         },
         {
@@ -525,13 +521,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:chalk",
           "weight": 20
         },
         {
@@ -664,7 +660,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint"
+          "name": "alexscaves:heavy_bone"
         },
         {
           "type": "minecraft:item",
@@ -672,7 +668,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal"
+          "name": "botania:livingwood_twig"
         }
       ],
       "conditions": [
@@ -700,13 +696,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:amethyst_bronze_nugget",
           "weight": 10
         },
         {
@@ -727,7 +723,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "weight": 20
         },
         {
@@ -772,15 +768,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 15
         },
         {
@@ -841,13 +833,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "alexscaves:heavy_bone",
           "weight": 20
         },
         {
@@ -1007,7 +999,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint"
+          "name": "tconstruct:blazing_bone"
         },
         {
           "type": "minecraft:item",
@@ -1128,7 +1120,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 10,
           "functions": [
             {
@@ -1372,7 +1364,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint"
+          "name": "oritech:quartz_dust"
         },
         {
           "type": "minecraft:item",
@@ -1435,7 +1427,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_rice",
           "weight": 20
         },
         {
@@ -1480,15 +1472,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
+              "count": 2.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "weight": 15
         },
         {
@@ -1581,13 +1569,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "alexscaves:shadow_silk",
           "weight": 20
         },
         {

@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "process_heat", "tools", "input", "output", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/tconstruct:tinkers_anvil", "block/tconstruct:scorched_anvil"],
   "signatures": [],

@@ -19,7 +19,7 @@ final class Household {
         for (int i = 0; i < 2; i++) {
             if (!b.material(i).equals("#c:" + colour + "_dyes")) continue;
             b.hand = b.source.deepCopy();
-            b.hand.getAsJsonArray("ingredients").set(i, ingredient("#c:dyes/" + colour));
+            b.hand.getAsJsonArray("ingredients").set(i, ingredient("#exile_core:finishes/" + colour));
             return true;
         }
         return false;
@@ -51,6 +51,12 @@ final class Household {
         if (out.equals("framedblocks:framed_pane")) return b.tool(CHISEL);
         if (out.equals("mcwwindows:window_base")) return b.pair("J0J/GFG/J0J", "000/010/000");
         if ((out.endsWith("_window") || out.endsWith("_glass_pane")) && b.stock.size() == 2) {
+            // A plank surrounded by eight full glass blocks. Split the hand batch to leave
+            // space for the frame and seal. Power keeps the original eight blocks for eight windows.
+            if (out.endsWith("_window") && b.quantities(8, 1) && b.count == 8
+                    && (stock.equals("minecraft:glass") || stock.equals("#c:glass_blocks/colorless"))
+                    && b.material(1).endsWith("_planks"))
+                return b.with("#exile_core:seals").batch(4).fit("0F0/ 1 /0X0");
             if (b.parts.size() == 4 && b.material(1).contains("glass_blocks")) {
                 // Window panes wash back to clear panes. Each pair of windows needs
                 // two blocks of glass even when the driven crafter makes the joints.

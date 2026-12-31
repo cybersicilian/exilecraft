@@ -136,14 +136,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -151,14 +151,14 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "twilightforest:beef_jerky",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -334,14 +334,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -349,14 +349,14 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_beef",
+          "name": "farm_and_charm:farmers_bread",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -532,14 +532,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "exile_wilderness:dried_sunmelon",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -644,7 +644,7 @@
         {
           "type": "minecraft:item",
           "weight": 7,
-          "name": "minecraft:gold_nugget",
+          "name": "immersiveengineering:wirecoil_copper",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -875,7 +875,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:iron_ingot",
+          "name": "ae2:cable_anchor",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -891,7 +891,7 @@
         {
           "type": "minecraft:item",
           "weight": 7,
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:nickel_wire",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1003,14 +1003,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:farmers_bread",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 3
               },
               "add": false
             }

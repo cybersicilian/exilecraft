@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "creosote", "output", "yard", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/immersiveengineering:coke_oven"],
   "signatures": [],

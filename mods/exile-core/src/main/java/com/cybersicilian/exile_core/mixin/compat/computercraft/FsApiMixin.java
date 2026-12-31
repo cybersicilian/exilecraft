@@ -35,6 +35,11 @@ abstract class FsApiMixin {
         CcPrograms.carried(environment.getComputerID(), from, to, true);
     }
 
+    @Inject(method = "delete(Ljava/lang/String;)V", at = @At("RETURN"), require = 1)
+    private void exile$deleted(String path, CallbackInfo ci) {
+        CcPrograms.deleted(environment.getComputerID(), path);
+    }
+
     @Inject(method = "copy(Ljava/lang/String;Ljava/lang/String;)V", at = @At("RETURN"), require = 0)
     private void exile$copied(String from, String to, CallbackInfo ci) {
         CcPrograms.carried(environment.getComputerID(), from, to, false);

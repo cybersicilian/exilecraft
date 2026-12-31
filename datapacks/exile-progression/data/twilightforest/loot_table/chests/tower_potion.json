@@ -73,13 +73,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
+                "max": 3,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle"
+          "name": "botania:managlass"
         },
         {
           "type": "minecraft:item",
@@ -103,13 +103,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "farmersdelight:milk_bottle"
         },
         {
           "type": "minecraft:item",
@@ -167,15 +167,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:redstone"
+          "name": "tconstruct:scorched_glass"
         },
         {
           "type": "minecraft:item",
@@ -258,7 +254,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:root",
           "weight": 25
         },
         {

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:blaze_cake",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:scorchsteel_ingot",
+      "required": false
+    }
+  ]
+}

@@ -309,12 +309,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "aether:aechor_petal",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "aether:quicksoil_glass",
           "weight": 2
         },
         {

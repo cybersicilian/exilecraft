@@ -316,7 +316,7 @@ public final class CommandNetwork {
         }
     }
 
-    private static final String PROTOCOL = "13";
+    private static final String PROTOCOL = "15";
 
     public static void register(RegisterPayloadHandlersEvent event) {
         CampNetwork.register(event.registrar(PROTOCOL));

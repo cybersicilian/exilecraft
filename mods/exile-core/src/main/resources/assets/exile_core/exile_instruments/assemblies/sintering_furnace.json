@@ -1,4 +1,7 @@
 {
+  "windows": {"left": 132, "split": 124, "upper": ["meter.tank", "meter.charge", "gauge.0"], "lower": ["control.redstone", "meter.power_reserve", "gauge.1"], "tabs": ["work", "input", "power", "gas", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
+  "housing": {"foundry":{"depth":1.7}, "star":{"depth":1.32}},
+  "media": [{"device":"tank","travel":0.72},{"device":"flow","speed":0.92}],
   "machines": ["exile_core:sintering_furnace"],
   "signatures": [],
   "material": "iron",

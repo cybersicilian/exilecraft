@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.form.FormSearch;
 import com.cybersicilian.exile.rules.multiblock.form.FormSpec;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -14,6 +15,8 @@ import com.cybersicilian.exile_core.multiblock.form.FormTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.world.FieldWater;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -76,6 +79,9 @@ public final class GreenhouseGameTest {
         Holder<Biome> before = level.getBiome(stove);
         var player = MockPlayers.join(h, "glass_frost");
         try {
+            // The fill is all-or-nothing across chunk edges, even when the house itself fits.
+            for (var chunk : net.minecraft.world.level.ChunkPos.rangeClosed(new net.minecraft.world.level.ChunkPos(from),
+                    new net.minecraft.world.level.ChunkPos(to)).toList()) level.getChunk(chunk.x, chunk.z);
             FillBiomeCommand.fill(level, from, to, level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.FROZEN_PEAKS));
             build(level, pattern, stove);
             BlockPos inside = stove.offset(1, 0, -2), outside = stove.offset(9, 0, -2);
@@ -92,6 +98,11 @@ public final class GreenhouseGameTest {
             behaviour.formed(machine);
             h.assertTrue(Greenhouses.climate(level, inside).isPresent(), "the beds read the greenhouse's climate");
             h.assertTrue(Greenhouses.climate(level, outside).isEmpty(), "outside reads the open air");
+            h.assertTrue(level.getBiome(inside).is(Biomes.FROZEN_PEAKS) && level.getBiome(outside).is(Biomes.FROZEN_PEAKS),
+                    "frost fixture missed a bed");
+            h.assertTrue(FieldWater.frostHolds(level, inside, wheat) && FieldWater.frostHolds(level, outside, wheat),
+                    "no starting frost in " + Greenhouses.climate(level, inside) + ", outdoors " + RoomClimates.outdoor(level, outside)
+                            + ", hardy " + wheat.is(FieldWater.FROST_HARDY));
             h.assertTrue(grows(level, inside, wheat) == 0, "a cold stove lets the frost stop the wheat inside");
 
             ItemStack coal = new ItemStack(Items.COAL, 4);
@@ -129,7 +140,14 @@ public final class GreenhouseGameTest {
         level.setBlockAndUpdate(crop.below(), Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
         BlockState wheat = Blocks.WHEAT.defaultBlockState();
         level.setBlockAndUpdate(crop, wheat);
-        return wheat;
+        // Unrecorded wheat gets a local landrace on first inspection. This comparison needs
+        // two frost-sensitive plants. A hardy plant can grow in either bed without a stove.
+        var traits = ExileServices.cropTraits();
+        for (int i = 0; i < 32; i++) {
+            if (!traits.frostHardy(level, crop, wheat)) return wheat;
+            traits.planted(level, crop, wheat, new ItemStack(Items.WHEAT_SEEDS));
+        }
+        throw new AssertionError("could not plant frost-sensitive wheat at " + crop);
     }
 
     /** How often of {@link #TRIES} the crop's growth hooks say it grows (as vanilla's crops ask them). */

@@ -30,11 +30,14 @@ public final class HermitCrabGameTest {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NAUTILUS_SHELL, 2));
         SeaVerbs.used(crab, player, InteractionHand.MAIN_HAND);
         h.assertTrue(player.getMainHandItem().getCount() == 1 && crab.flag(SeaCreature.LOADED), "one shell is accepted and worn");
-        int gifts = h.getLevel().getEntitiesOfClass(ItemEntity.class, crab.getBoundingBox().inflate(3)).size();
-        h.assertTrue(gifts > 0, "the crab leaves gathered items");
+        var gifts = h.getLevel().getEntitiesOfClass(ItemEntity.class, crab.getBoundingBox().inflate(3));
+        h.assertTrue(!gifts.isEmpty(), "the crab leaves gathered items");
+        h.assertTrue(gifts.stream().map(ItemEntity::getItem).noneMatch(s -> s.is(Items.PRISMARINE_SHARD)
+                || s.is(Items.PRISMARINE_CRYSTALS) || s.is(Items.GOLD_NUGGET) || s.is(Items.LAPIS_LAZULI)),
+                "a fresh hunter cannot trade a shell for later stock");
         SeaVerbs.used(crab, player, InteractionHand.MAIN_HAND);
         h.assertTrue(player.getMainHandItem().getCount() == 1, "a second shell is refused on the same day");
-        h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, crab.getBoundingBox().inflate(3)).size() == gifts, "refusal creates no extra gifts");
+        h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, crab.getBoundingBox().inflate(3)).size() == gifts.size(), "refusal creates no extra gifts");
         CompoundTag saved = crab.saveWithoutId(new CompoundTag());
         SeaCreature restored = type.create(h.getLevel());
         h.assertTrue(restored != null, "the crab can be recreated");

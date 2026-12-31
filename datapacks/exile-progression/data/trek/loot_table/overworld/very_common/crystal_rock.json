@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "weight": 1
         },
         {
@@ -35,7 +35,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "vinery:red_grape",
           "weight": 20
         }
       ],
@@ -218,7 +218,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry",
           "weight": 20
         }
       ],
@@ -400,7 +400,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 20
         }
       ],
@@ -581,7 +581,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 1
         },
         {
@@ -609,7 +609,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 20
         }
       ],
@@ -813,7 +813,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         },
         {

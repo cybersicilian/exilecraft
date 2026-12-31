@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.client;
 import com.cybersicilian.exile.rules.district.Cells;
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.Districts;
+import com.cybersicilian.exile.rules.work.WorkPriority;
 import com.cybersicilian.exile_command.net.DistrictNetwork;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,15 +19,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * The district tray (docs/plans/districts.md § 4, #2442): K lays a wooden tray with one peg per kind, each its tint
- * and initial, and a width peg for roads. Pick a kind and drag a box on the ground to paint it; over a district of the
- * same kind it grows. Shift-drag erases. A road is clicked point by point and ends on a double-click (or Enter). While
- * the tray is out (or, with it closed, while T shows the town edge), each district's edge is drawn in its tint with its
- * name at its middle, and a table on the left lists them (name, kind, cells); a row's click flies the camera there.
- */
+/** The K tray. Drag to paint, hold Shift to erase and click waypoints to lay a road.
+ * A row and its map boundary share a seal. Hover to inspect, click to locate. */
 final class DistrictTray {
-    private static final int CELL = 20, PAD = 3, NONE = -1, ROW = 11, TABLE_W = 150, MAX_EDGES = 6000;
+    private static final int CELL = 20, PAD = 3, NONE = -1, ROW = 11, TABLE_W = 150, TOP = 40;
     private static final int WOOD = 0xE0402A18, PARCHMENT = 0xF0E8D8B0, PICKED = 0xFFFFD27F, INK = 0xFF3A2A18, ERASE = 0xE0FF5555;
     private static final DistrictKind[] KINDS = DistrictKind.values();
 
@@ -36,11 +32,28 @@ final class DistrictTray {
 
     static java.util.UUID town() { return town; }
 
-    record Shown(DistrictNetwork.View view, DistrictKind kind, Cells cells, int[] middle) {}
+    record Shown(DistrictNetwork.View view, DistrictKind kind, ZoneShape plot) implements ZoneDraft.Area {
+        public Cells cells() { return plot.cells(); }
+        int[] middle() { return plot.anchor(); }
+        ZoneMark mark() { return plot.mark(); }
+    }
 
     /** The town's districts, as the roster's Districts tab lists them. */
     static List<Shown> book() {
         return book;
+    }
+
+    /** Roads can overlap a working area. Prefer the latter when pointing at the ground. */
+    static int plotAt(@Nullable BlockPos hit) {
+        if (hit == null) return NONE;
+        int road = NONE;
+        for (int i = 0; i < book.size(); i++) {
+            var d = book.get(i);
+            if (!d.cells().contains(hit.getX(), hit.getZ())) continue;
+            if (!d.kind().crosses()) return i;
+            road = i;
+        }
+        return road;
     }
 
     /** Flies the camera to a district's middle. */
@@ -53,10 +66,13 @@ final class DistrictTray {
 
     static void received(DistrictNetwork.Book msg) {
         List<Shown> out = new ArrayList<>();
+        var plots = new ArrayList<ZoneShape>();
         for (DistrictNetwork.View v : msg.districts()) {
             DistrictKind.of(v.kind()).ifPresent(k -> {
                 Cells c = Cells.unpack(v.cells());
-                out.add(new Shown(v, k, c, c.middle()));
+                var plot = ZoneShape.of(c, k, v.id(), plots);
+                plots.add(plot);
+                out.add(new Shown(v, k, plot));
             });
         }
         town = msg.town();
@@ -69,6 +85,7 @@ final class DistrictTray {
     int width = Districts.NARROW;
     @Nullable private BlockPos dragFrom;
     private boolean erasing;
+    private final ZoneBrush brush = new ZoneBrush();
     private final List<BlockPos> road = new ArrayList<>();
     private long lastClick;
 
@@ -103,6 +120,7 @@ final class DistrictTray {
         fromJobs = false;
         picked = null;
         dragFrom = null;
+        brush.clear();
         road.clear();
     }
 
@@ -140,7 +158,8 @@ final class DistrictTray {
             fly(book.get(row));
             return true;
         }
-        if (picked == null || button != 0) return false;
+        if (contains(x, y)) return true;
+        if (picked == null || button != 0 || !screen.overGround(x, y)) return false;
         BlockPos at = screen.input.groundAt(x, y);
         if (at == null) return true;
         if (picked == DistrictKind.ROAD && !Screen.hasShiftDown()) {
@@ -157,13 +176,24 @@ final class DistrictTray {
 
     boolean released(double x, double y, int button) {
         if (button == 0 && dragFrom != null) {
-            BlockPos to = screen.input.groundAt(x, y);
-            if (to == null) to = dragFrom;
-            if (picked != null && Minecraft.getInstance().getConnection() != null) {
+            BlockPos to = screen.overGround(x, y) ? screen.input.groundAt(x, y) : null;
+            if (to == null) {
+                Component message = ZoneBrush.text("cancelled");
+                screen.toast(message);
+                TownInk.announce(List.of(message));
+            } else if (picked != null && Minecraft.getInstance().getConnection() != null) {
+                var mask = brush.preview(screen, dragFrom, to, picked, erasing);
                 PacketDistributor.sendToServer(new DistrictNetwork.Paint(picked.id(), dragFrom, to, erasing));
-                screen.mark(Vec3.atBottomCenterOf(to).add(0, 0.05, 0), erasing ? ERASE : 0xFF000000 | picked.rgb);
+                if (mask != null) {
+                    var hint = ZoneBrush.hint(mask);
+                    TownInk.announce(List.of(hint));
+                    if (mask.clipped()) screen.toast(hint);
+                    if (mask.included().cells().contains(to.getX(), to.getZ()))
+                        screen.mark(Vec3.atBottomCenterOf(to).add(0, 0.05, 0), erasing ? ERASE : 0xFF000000 | picked.rgb);
+                }
             }
             dragFrom = null;
+            brush.clear();
             return true;
         }
         if (button == 1 && picked != null && !screen.input.turned()) {
@@ -174,7 +204,8 @@ final class DistrictTray {
     }
 
     boolean contains(double x, double y) {
-        return open && (pegAt(x, y) != NONE || rowAt(x, y) != NONE);
+        return open && (x >= trayX() && x < screen.width - trayX() && y >= trayY() && y < trayY() + CELL + 2 * PAD
+                || overTable(x, y));
     }
 
     private void sendRoad() {
@@ -187,70 +218,98 @@ final class DistrictTray {
     // --- drawing ---
 
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
-        if (!open) {
-            if (TerritoryLayer.shown() || screen.townPage.zoning()) edges(g, font);       // T shows the district layer with the town edge (#2463)
-            return;
-        }
-        edges(g, font);
-        if (picked != null && dragFrom != null) {
+        if (!open && !TerritoryLayer.shown() && !screen.townPage.zoning()) return;
+        int hovered = open ? rowAt(mouseX, mouseY) : NONE;
+        if (open && hovered == NONE && picked == null && screen.overGround(mouseX, mouseY))
+            hovered = plotAt(screen.input.groundAt(mouseX, mouseY));
+        int active = hovered != NONE ? book.get(hovered).view().id() : screen.townPage.zoneFocus(mouseX, mouseY);
+        var layer = new ZoneLayer(g, screen.width, screen.height);
+        ZoneDraft mask = null;
+        if (open && picked != null && dragFrom != null && screen.overGround(mouseX, mouseY)) {
             BlockPos to = screen.input.groundAt(mouseX, mouseY);
-            if (to != null) outline(g, dragFrom, to, erasing ? ERASE : 0xFF000000 | picked.rgb);
+            if (to != null) mask = brush.preview(screen, dragFrom, to, picked, erasing);
         }
-        for (int i = 1; i < road.size(); i++) {
-            Draw.path(g, screen.width, screen.height, top(road.get(i - 1)), top(road.get(i)), 0xFF000000 | DistrictKind.ROAD.rgb);
-        }
+        var focus = new Focus(active, mask != null && mask.joins() ? mask.overlaps() : List.of());
+        // Show both sides of a join in the map and the list before the mouse is released.
+        for (var d : book) if (focus.has(d)) layer.mesh.add(d.plot(), true, d.view().priority() == 0, false);
+        for (var d : book) if (!focus.has(d)) layer.mesh.add(d.plot(), false, d.view().priority() == 0, focus.on());
+        layer.mesh.finish();
+        if (mask != null) mask.draw(layer.mesh);
+        if (open) for (int i = 1; i < road.size(); i++)
+            layer.road(road.get(i - 1), road.get(i), 0xFF000000 | DistrictKind.ROAD.rgb);
+        g.flush();
+        names(g, font, layer.mesh, focus);
+        if (!open) return;
         if (picked != null) {
-            String key = Screen.hasShiftDown() ? "screen.exile_command.district_erase"
-                    : picked == DistrictKind.ROAD ? "screen.exile_command.district_road" : "screen.exile_command.district_hint";
-            g.drawCenteredString(font, Component.translatable(key, Component.translatable(kindKey(picked)), width),
-                    screen.width / 2, screen.height / 2 + 12, PICKED);
+            boolean drawing = dragFrom != null;
+            String key = Screen.hasShiftDown() ? "erase" : picked == DistrictKind.ROAD ? "road" : "hint";
+            Component message = !drawing ? ZoneBrush.text(key, Component.translatable(kindKey(picked)), width)
+                    : mask == null ? ZoneBrush.text("release") : ZoneBrush.hint(mask);
+            TownInk.planningHint(g, font, screen.width, trayY() - 16, message,
+                    drawing && (mask == null || mask.clipped()), mask != null && mask.joins());
         }
         tray(g, font, mouseX, mouseY);
-        table(g, font, mouseX, mouseY);
+        table(g, font, focus);
     }
 
-    /** Each district's border, in its tint, standing on the ground; its name at its middle. */
-    private void edges(GuiGraphics g, Font font) {
-        int w = screen.width, h = screen.height, drawn = 0;
+    private record Focus(int id, List<Cells> joining) {
+        boolean has(Shown area) { return id == area.view().id() || joining.contains(area.cells()); }
+        boolean on() { return id != NONE || !joining.isEmpty(); }
+    }
+
+    /** Names and their keys sit above the map. A covered name can collapse to just the seal and item. */
+    private void names(GuiGraphics g, Font font, ZoneMesh mesh, Focus focus) {
+        int w = screen.width, h = screen.height;
+        var anchors = new ArrayList<Anchor>();
         for (Shown d : book) {
-            boolean focus = screen.townPage.zoneSelected(d.view().id());
-            int color = focus ? TownInk.GOLD : d.view().priority() == 0 ? TownInk.DIM : 0xFF000000 | d.kind().rgb;
-            int[] n = {drawn};
-            d.cells().forEach((x, z) -> {
-                if (n[0] >= MAX_EDGES) return;
-                Vec3 base = top(new BlockPos(x, 0, z));
-                if (!d.cells().contains(x, z - 1)) { Draw.path(g, w, h, base, base.add(1, 0, 0), color); n[0]++; }
-                if (!d.cells().contains(x, z + 1)) { Draw.path(g, w, h, base.add(0, 0, 1), base.add(1, 0, 1), color); n[0]++; }
-                if (!d.cells().contains(x - 1, z)) { Draw.path(g, w, h, base, base.add(0, 0, 1), color); n[0]++; }
-                if (!d.cells().contains(x + 1, z)) { Draw.path(g, w, h, base.add(1, 0, 0), base.add(1, 0, 1), color); n[0]++; }
-            });
-            drawn = n[0];
-            double[] p = TacticalView.project(top(new BlockPos(d.middle()[0], 0, d.middle()[1])).add(0.5, 1.5, 0.5), w, h);
-            if (p != null) {
-                int x = (int) p[0], y = (int) p[1], rank = d.view().priority();
-                if (screen.townPage.contains(x, y)) continue;
-                String caption = (rank == 0 ? "Ⅱ " : rank > 0 && screen.townPage.zoning() ? rank + " " : "") + d.view().name();
-                int wLabel = font.width(caption) / 2 + 4;
-                g.fill(x - wLabel, y - 2, x + wLabel, y + 10, 0xCE120D0A);
-                g.drawCenteredString(font, caption, x, y, focus ? TownInk.GOLD : TownInk.INK);
+            if (d.cells().isEmpty()) continue;
+            var p = mesh.centre(d.middle()[0], d.middle()[1]);
+            if (p != null) anchors.add(new Anchor(d, (int) p.x(), (int) p.y(), focus.has(d), d.mark().color()));
+        }
+        var captions = new MapCaptions(w, h);
+        captions.reserve(0, 0, w, TownGrid.TOP);
+        int foot = open ? h - trayY() + (picked == null ? 2 : 18) : TableWindow.STRIP;
+        captions.reserve(0, h - foot, w, foot);
+        screen.townPage.reserve(captions);
+        if (open) captions.reserve(4, TOP, TABLE_W, ROW * (rows() + 1) + 2);
+        anchors.sort(java.util.Comparator.comparingInt(Anchor::order).thenComparingInt(a -> a.d.view().id()));
+        var placed = new ArrayList<Caption>();
+        for (var a : anchors) {
+            int rank = a.d.view().priority();
+            boolean priority = rank == 0 || rank > 0 && screen.townPage.zoning()
+                    && (rank != WorkPriority.NORMAL.number || a.focus);
+            int extra = priority ? 14 : 0;
+            String text = font.plainSubstrByWidth(a.d.view().name(), Math.min(150, w / 3));
+            var label = captions.at(a.x, a.y, font.width(text) + 33 + extra, 16);
+            if (label.isPresent()) placed.add(new Caption(a, label.get(), text, priority));
+            else captions.at(a.x, a.y, 30 + extra, 16).ifPresent(b -> placed.add(new Caption(a, b, "", priority)));
+        }
+        // Draw connectors first, so they can never strike through another name.
+        for (var c : placed) {
+            if (c.b.mid() != c.a.y) {
+                int x = c.a.x, y = c.a.y;
+                g.fill(x - 1, Math.min(y, c.b.mid()), x + 2, Math.max(y, c.b.mid()) + 1, ZoneMark.INK);
+                g.fill(x, Math.min(y, c.b.mid()), x + 1, Math.max(y, c.b.mid()) + 1, c.a.color);
+                g.fill(x - 1, y - 1, x + 2, y + 2, c.a.color);
             }
+        }
+        for (var c : placed) {
+            var b = c.b;
+            int x = b.x(), y = b.y();
+            g.fill(x, y, x + b.w(), y + b.h(), c.a.focus ? TownInk.SELECT : 0xE5120D0A);
+            ZoneLayer.seal(g, c.a.d.mark(), x + 22, b.mid());
+            if (c.priority) TownInk.priority(g, font, x + b.w() - 15, y, 14, b.h(),
+                    WorkPriority.fromNumber(c.a.d.view().priority()), true, false);
+            if (c.a.focus) g.renderOutline(x, y, b.w(), b.h(), TownInk.GOLD);
+            TownInk.icon(g, ZonesTab.iconFor(c.a.d.kind()), x + 9, b.mid());
+            g.drawString(font, c.text, x + 29, b.mid() - 4, c.a.focus ? TownInk.GOLD : TownInk.INK, false);
         }
     }
 
-    /** The ground's top at a column, a little above it, as the client sees it. */
-    private static Vec3 top(BlockPos column) {
-        Minecraft mc = Minecraft.getInstance();
-        int y = mc.level == null ? 64 : mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
-        return new Vec3(column.getX(), y + 0.05, column.getZ());
+    private record Anchor(Shown d, int x, int y, boolean focus, int color) {
+        int order() { return focus ? 0 : d.view().priority() == 0 ? 1 : 2; }
     }
-
-    private void outline(GuiGraphics g, BlockPos a, BlockPos b, int color) {
-        int x0 = Math.min(a.getX(), b.getX()), x1 = Math.max(a.getX(), b.getX()) + 1;
-        int z0 = Math.min(a.getZ(), b.getZ()), z1 = Math.max(a.getZ(), b.getZ()) + 1;
-        double y = top(a).y;
-        Vec3[] c = {new Vec3(x0, y, z0), new Vec3(x1, y, z0), new Vec3(x1, y, z1), new Vec3(x0, y, z1)};
-        for (int i = 0; i < 4; i++) Draw.path(g, screen.width, screen.height, c[i], c[(i + 1) % 4], color);
-    }
+    private record Caption(Anchor a, MapCaptions.Bounds b, String text, boolean priority) {}
 
     // --- the tray and the table ---
 
@@ -259,7 +318,7 @@ final class DistrictTray {
     }
 
     private int trayY() {
-        return screen.height - CELL - PAD * 2 - 6;
+        return TableWindow.trayTop(screen.height, CELL, PAD);
     }
 
     /** A kind's peg (its index), the width peg ({@code KINDS.length}), or {@link #NONE}. */
@@ -291,25 +350,49 @@ final class DistrictTray {
         }
     }
 
-    private int rowAt(double x, double y) {
-        int top = 40;
-        if (x < 4 || x >= 4 + TABLE_W || y < top + ROW) return NONE;
-        int row = (int) ((y - top - ROW) / ROW);
-        return row < book.size() ? row : NONE;
+    private int offset;
+
+    private TableWindow window() {
+        return TableWindow.aboveTray(book.size(), trayY(), TOP, ROW);
     }
 
-    private void table(GuiGraphics g, Font font, int mouseX, int mouseY) {
-        int top = 40, x = 4;
-        g.fill(x, top, x + TABLE_W, top + ROW * (book.size() + 1) + 2, WOOD);
-        g.drawString(font, Component.translatable("screen.exile_command.districts", book.size()), x + 3, top + 2, PICKED, false);
-        int hovered = rowAt(mouseX, mouseY);
-        for (int i = 0; i < book.size(); i++) {
+    private int rows() { return book.isEmpty() ? 0 : window().rows(); }
+    private int first() { return window().clamp(offset); }
+
+    private boolean overTable(double x, double y) {
+        return x >= 4 && x < 4 + TABLE_W && y >= TOP && y < TOP + ROW * (rows() + 1) + 2;
+    }
+
+    boolean scroll(double x, double y, double amount) {
+        if (!open || !overTable(x, y) || rows() >= book.size() || amount == 0) return false;
+        offset = window().clamp(first() - (int) Math.signum(amount));
+        return true;
+    }
+
+    private int rowAt(double x, double y) {
+        return x < 4 || x >= 4 + TABLE_W ? NONE : window().hit(offset, y, TOP + ROW, ROW);
+    }
+
+    private void table(GuiGraphics g, Font font, Focus focus) {
+        int top = TOP, x = 4;
+        int count = rows(), begin = first();
+        g.fill(x, top, x + TABLE_W, top + ROW * (count + 1) + 2, TownInk.BG);
+        if (count < book.size()) {
+            int h = count * ROW, y = top + ROW + begin * h / book.size();
+            g.fill(x + TABLE_W - 2, y, x + TABLE_W, y + Math.max(1, count * h / book.size()), TownInk.GOLD);
+        }
+        String span = count < book.size() ? (begin + 1) + "–" + (begin + count) + "/" + book.size() : Integer.toString(book.size());
+        TownInk.label(g, font, Component.translatable("screen.exile_command.districts", span).getString(),
+                x + 3, top + 2, TABLE_W - 6, PICKED);
+        for (int i = begin; i < begin + count; i++) {
             Shown d = book.get(i);
-            int y = top + ROW * (i + 1) + 1;
-            if (i == hovered) g.fill(x + 1, y, x + TABLE_W - 1, y + ROW, 0x40FFFFFF);
-            g.fill(x + 3, y + 2, x + 9, y + 8, 0xFF000000 | d.kind().rgb);
-            g.drawString(font, font.plainSubstrByWidth(d.view().name(), TABLE_W - 50), x + 12, y + 1, 0xFFEEDDBB, false);
-            g.drawString(font, Integer.toString(d.cells().size()), x + TABLE_W - 30, y + 1, 0xFFBBAA88, false);
+            int y = top + ROW * (i - begin + 1);
+            if (focus.has(d)) g.fill(x + 1, y, x + TABLE_W - 1, y + ROW, 0x40FFFFFF);
+            ZoneLayer.seal(g, d.mark(), x + 6, y + 5);
+            String size = Integer.toString(d.cells().size());
+            int right = x + TABLE_W - 5 - font.width(size);
+            TownInk.label(g, font, d.view().name(), x + 13, y + 1, right - x - 17, focus.has(d) ? PICKED : TownInk.INK);
+            g.drawString(font, size, right, y + 1, TownInk.DIM, false);
         }
     }
 

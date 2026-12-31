@@ -15,24 +15,35 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** The body of {@link ManifoldResearchGameTest}; loaded only with Manifold and Exile Core. */
 final class ManifoldResearchChecks {
-    /** A vanilla crafting recipe, so the unlock resolves without the pack's data. */
-    private static final ResourceLocation UNLOCK = ResourceLocation.withDefaultNamespace("piston");
+    /** The complete pack can replace a vanilla hand recipe with a machine operation. Test an actual pattern. */
+    private static ResourceLocation unlearned(MinecraftServer server) {
+        UUID learner = UUID.randomUUID();
+        return server.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
+                .filter(holder -> !holder.value().isSpecial())
+                .map(RecipeHolder::id)
+                .sorted()
+                .filter(id -> !Patterns.knows(server, learner, id))
+                .findFirst().orElseThrow(() -> new IllegalStateException("no unlearned crafting pattern"));
+    }
 
     private ManifoldResearchChecks() {}
 
     static void brassKitsInALabTeachTheWorldAPattern(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
+        ResourceLocation unlock = unlearned(server);
         // A two-unit Act 1 technology (the pack's live in data/exile/technology, which a GameTest run does not load),
         // new each run, since the research is saved with the world.
         ResourceLocation tech = ResourceLocation.fromNamespaceAndPath("exile_compat", "test/brass_lab_" + System.nanoTime());
         ResourceLocation brass = BuiltInRegistries.ITEM.getKey(ResearchKits.BRASS.get());
         ManifoldTechnologies.define(tech, new Technology(List.of(), List.of(new Technology.Kit(brass, 1)), 2, 5,
-                List.of(UNLOCK), 0));
+                List.of(unlock), 0));
         ManifoldResearch research = ManifoldResearch.get(server);
         research.enqueue(server, tech);
         if (!ManifoldResearch.wants(brass)) {
@@ -54,7 +65,7 @@ final class ManifoldResearchChecks {
             helper.assertTrue(stone.getCount() == 1, "the lab took stone");
             helper.succeedWhen(() -> {
                 helper.assertTrue(research.state().isDone(tech), tech + " is not done");
-                helper.assertTrue(Patterns.knows(server, UUID.randomUUID(), UNLOCK), "the world does not know " + UNLOCK);
+                helper.assertTrue(Patterns.knows(server, UUID.randomUUID(), unlock), "the world does not know " + unlock);
             });
         });
     }
@@ -66,7 +77,7 @@ final class ManifoldResearchChecks {
         ResourceLocation tech = ResourceLocation.fromNamespaceAndPath("exile_compat", "act1/ledger_tech_" + tag);
         ResourceLocation brass = BuiltInRegistries.ITEM.getKey(ResearchKits.BRASS.get());
         ManifoldTechnologies.define(pre, new Technology(List.of(), List.of(new Technology.Kit(brass, 1)), 2, 5,
-                List.of(UNLOCK), 101));
+                List.of(unlearned(server)), 101));
         ManifoldTechnologies.define(tech, new Technology(List.of(pre), List.of(new Technology.Kit(brass, 1)), 2, 5,
                 List.of(), 102));
 

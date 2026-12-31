@@ -130,7 +130,7 @@ public final class CheckContagion {
         var draft=x.draft();
         draft.act("p-manager",0,draft.revision,"manage 2 branch 8");
         String preview=TradingDesk.review(x,draft,"p-manager","manage 2 branch 8",0,0);
-        assert preview.contains("today 8") && preview.contains("depositors unpaid");
+        assert preview.contains("today "+DeskMoney.amount(8)) && preview.contains("depositors unpaid");
     }
     public static void main(String[] args) {
         noCredit();

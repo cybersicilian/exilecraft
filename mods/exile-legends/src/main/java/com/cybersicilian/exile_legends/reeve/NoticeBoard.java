@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.world.ErrandBoard;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownBook;
 import com.cybersicilian.exile_commons.world.TownWaste;
+import com.cybersicilian.exile_commons.law.fence.FenceJob;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
@@ -87,6 +88,10 @@ public final class NoticeBoard {
             if(ReeveRules.hasReeve(town.settlement)) GreatHunts.pick(level, pos, player, town, id);
         } else if (id.startsWith(LairAsks.PREFIX)) {
             LairAsks.pick(level, pos, player, town, id, false);
+        } else if (id.equals(FenceJob.ID)) {
+            if (!deliver) return;
+            if (FenceJob.take(player,town.settlement.id)) Cue.took(level,pos);
+            else Cue.no(player,pos,Why.MISSING);
         } else if (id.equals(TownWaste.HAUL)) {
             if (!deliver) return;
             if (TownWaste.take(player, town)) Cue.took(level, pos);
@@ -143,6 +148,14 @@ public final class NoticeBoard {
             all.addAll(Bounties.posters(level, s, player, today, shift));
             all.addAll(GreatHunts.posters(level, town, player));   // one per monster, by act (#1472)
         }
+        if (FenceJob.posted(player,s.id)) {
+            boolean taken = FenceJob.taken(player);
+            all.add(new Poster(FenceJob.ID,Poster.Kind.ERRAND,Component.literal("A Fence’s Job"),
+                    Component.literal("Sell marked goods or contraband to this town’s fence for four extra garnet beads."),
+                    Component.literal(s.name),Component.literal(taken ? "Visit the Fence" : "Take Job"),
+                    new ItemStack(net.minecraft.world.item.Items.TRIPWIRE_HOOK),ItemStack.EMPTY,
+                    "",1,FenceJob.BONUS,1,taken,false));
+        }
         var load=TownWaste.request(player,town);
         if (load!=null) {
             var icon=new ItemStack(com.cybersicilian.exile_core.garbage.GarbageRegistry.GARBAGE_ITEM.get());
@@ -162,8 +175,8 @@ public final class NoticeBoard {
         }
         all.addAll(TownNotices.of(server, town));
         all.sort(Comparator.comparing(Poster::kind));   // stable: each sort keeps its own order
-        List<Poster> out = new ArrayList<>(all.stream().filter(p -> p.taken() || TownWaste.HAUL.equals(p.id())).toList());
-        all.removeIf(p -> p.taken() || TownWaste.HAUL.equals(p.id()));
+        List<Poster> out = new ArrayList<>(all.stream().filter(p -> p.taken() || FenceJob.ID.equals(p.id()) || TownWaste.HAUL.equals(p.id())).toList());
+        all.removeIf(p -> p.taken() || FenceJob.ID.equals(p.id()) || TownWaste.HAUL.equals(p.id()));
         out.addAll(Spread.of(all, Poster::kind, NoticePayloads.MOST, Math.max(0, NoticePayloads.MOST - out.size())));
         // Crouching remains a free review on the rack and the wall.
         for (BuildAsks.Posting p : orders) {
@@ -191,7 +204,7 @@ public final class NoticeBoard {
         if (visible.size() == NoticePayloads.MOST) {
             int drop = visible.size() - 1;
             while (drop >= 0 && (visible.get(drop).taken() || visible.get(drop).kind() == Poster.Kind.BUILD
-                    || TownWaste.HAUL.equals(visible.get(drop).id()))) drop--;
+                    || FenceJob.ID.equals(visible.get(drop).id()) || TownWaste.HAUL.equals(visible.get(drop).id()))) drop--;
             if (drop < 0) return;
             visible.remove(drop);
             if (drop < order) order--;

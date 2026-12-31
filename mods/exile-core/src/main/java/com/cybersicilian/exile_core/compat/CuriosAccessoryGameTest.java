@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile.rules.Accessories;
 import com.cybersicilian.exile.rules.spellcraft.Concentration.Kind;
 import com.cybersicilian.exile.rules.spellcraft.Concentration.Sustained;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.accessory.AccessoryRegistry;
 import com.cybersicilian.exile_core.accessory.Fused;
+import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
@@ -39,6 +41,51 @@ import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 public final class CuriosAccessoryGameTest {
     private CuriosAccessoryGameTest() {}
 
+    /** The Accessories bridge can offer a pool tag even when the player has no actual places. */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
+    public static void threePlacesTakeFlasksAndRefuseAmmo(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        List<AccessorySlots.Place> pool = AccessorySlots.column(player).stream()
+                .filter(place -> place.type().equals(AccessoryPool.POOL) && place.open()).toList();
+        helper.assertTrue(pool.size() == Accessories.POOL_START, "open accessory places on a new player: " + pool);
+        ItemStack flask = new ItemStack(AlchemyRegistry.FLASK.get());
+        ItemStack arrow = new ItemStack(Items.ARROW);
+        helper.assertFalse(AccessoryPool.wear(player, arrow), "arrows cannot be worn in the pool");
+        helper.assertTrue(arrow.getCount() == 1 && AccessoryPool.worn(player).isEmpty(), "refusal spent an arrow");
+        for (var place : AccessorySlots.column(player)) {
+            if (!place.open() || place.type().equals(AccessoryPool.POOL)) continue;
+            Slot slot = AccessorySlots.slot(player, place, 0, 0);
+            helper.assertTrue(slot != null && !slot.mayPlace(flask), "the flask cannot take over " + place);
+            if (place.type().equals("back")) helper.assertTrue(slot.mayPlace(new ItemStack(Items.ELYTRA)), "wings fit the back");
+            if (place.type().equals("ammo")) helper.assertTrue(slot.mayPlace(arrow), "the quiver accepts arrows");
+            if (place.type().equals(Accessories.SHIELD))
+                helper.assertTrue(slot.mayPlace(new ItemStack(Items.SHIELD)), "the shield fits its own slot");
+        }
+        for (var place : pool) {
+            Slot slot = AccessorySlots.slot(player, place, 0, 0);
+            helper.assertTrue(slot != null && slot.mayPlace(flask), "the column accepts a flask in " + place);
+            helper.assertFalse(slot.mayPlace(arrow), "arrows belong in the quiver");
+            if (place.index() == 0) {
+                ExileInventoryMenu menu = new ExileInventoryMenu(0, player.getInventory(), AccessorySlots.column(player));
+                player.getInventory().setItem(0, flask.copy());
+                menu.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
+                helper.assertTrue(player.getInventory().getItem(0).isEmpty() && slot.getItem().is(flask.getItem()),
+                        "shift-click should move one flask into the first pool slot");
+                continue;
+            }
+            ItemStack in = flask.copy();
+            helper.assertTrue(AccessoryPool.wear(player, in) && in.isEmpty() && slot.getItem().is(flask.getItem()),
+                    "wearing one flask should move it into " + place);
+        }
+        helper.assertFalse(AccessoryPool.wear(player, flask), "a fourth flask cannot fit");
+        ExileInventoryMenu full = new ExileInventoryMenu(0, player.getInventory(), AccessorySlots.column(player));
+        player.getInventory().setItem(0, flask.copy());
+        full.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
+        helper.assertTrue(player.getInventory().countItem(flask.getItem()) == 1, "a fourth flask stays in the bag");
+        helper.assertTrue(flask.getCount() == 1 && AccessoryPool.worn(player).size() == pool.size(), "no flask lost");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, timeoutTicks = 1200, batch = "wearables")
     public static void obtainableWearablesHaveAWorkingSlot(GameTestHelper helper) {
         new WearableAudit(helper).scan();
@@ -53,7 +100,9 @@ public final class CuriosAccessoryGameTest {
         ICurioStacksHandler parts = curios.getStacksHandler(AccessoryPool.FUSED).orElse(null);
         helper.assertTrue(pool != null && pool.getSlots() > 0, "the player has the pool");
         helper.assertTrue(parts != null && parts.getSlots() == 0, "the player has the parts slot, empty");
-        helper.assertFalse(parts.isVisible(), "no screen shows the parts slot");
+        // The bridge reports every handler visible. Check what a player can actually reach below.
+        if (!net.neoforged.fml.ModList.get().isLoaded("accessories_compat_layer"))
+            helper.assertFalse(parts.isVisible(), "native Curios keeps the parts slot hidden");
 
         ItemStack host = new ItemStack(Items.LEATHER_BOOTS);
         host.set(AccessoryRegistry.FUSED.get(), new Fused(AccessoryRegistry.FUSED.getId(),
@@ -62,6 +111,10 @@ public final class CuriosAccessoryGameTest {
         CuriosFusedMirrors.sync(player);
         parts = curios.getStacksHandler(AccessoryPool.FUSED).orElseThrow();
         helper.assertTrue(parts.getSlots() == 2, "both parts are worn");
+        helper.assertFalse(AccessorySlots.column(player).stream().anyMatch(p -> AccessoryPool.FUSED.equals(p.type())),
+                "the inventory column exposes a part");
+        var hidden = new AccessorySlots.Place(AccessoryPool.FUSED, 0, true);
+        helper.assertTrue(AccessorySlots.slot(player, hidden, 0, 0) == null, "a part could be removed through a menu slot");
         ItemStack worn = parts.getStacks().getStackInSlot(0);
         helper.assertTrue(worn.is(Items.FEATHER) && worn.has(AccessoryRegistry.MIRROR.get()), "the feather is worn as a mirror");
         helper.assertFalse(CuriosPool.fits(worn), "a mirror never fits the pool");
@@ -151,7 +204,7 @@ public final class CuriosAccessoryGameTest {
         Sustained held = new Sustained(Kind.ZONE, java.util.UUID.randomUUID().toString()); // a zone id is its entity's UUID (Ars reads it)
         ICurioStacksHandler slot = CuriosApi.getCuriosInventory(p).orElseThrow().getCurios().entrySet().stream()
                 .filter(e -> e.getValue().getSlots() > 0
-                        && CuriosApi.isStackValid(new SlotContext(e.getKey(), p, 0, false, true), charm.get()))
+                        && CuriosAccessories.accepts(new SlotContext(e.getKey(), p, 0, false, true), charm.get()))
                 .map(java.util.Map.Entry::getValue).findFirst().orElse(null);
         helper.assertTrue(slot != null, "a slot takes the Spellguard charm");
 

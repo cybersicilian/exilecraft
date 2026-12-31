@@ -11,7 +11,6 @@ import com.cybersicilian.exile_commons.world.TownTopics;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Talk;
-import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.history.History;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.annals.Recall;
@@ -215,11 +214,9 @@ public final class TalkActions {
         else c.say("work.ask", ReeveHooks.what(open.get(0)));
     }
 
-    /** Oral History (docs/history-skill.md): once a day each, something that happened round their town. */
+    /** A listener spends the day's tale only when given actual news. */
     private static boolean tale(Ctx c) {
-        if (!ExileSkills.has(c.player(), "history.oral_history")
-                || !NicheActs.oncePerDay(c.target(), "tale:" + Characters.id(c.player()))) return false;
-        Optional<String> line = History.tale(c.player(), c.found().town().center, Recall.HERE);
+        Optional<String> line = History.oralHistory(c.player(),c.found().town().center,Recall.HERE);
         line.ifPresent(l -> c.voice().accept(Component.literal(l)));
         return line.isPresent();
     }

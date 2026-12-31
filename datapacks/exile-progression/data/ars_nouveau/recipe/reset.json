@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "minecraft:target"
+    },
+    {
+      "item": "exile_core:brass_compass"
     }
   ],
   "output": {

@@ -256,7 +256,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "aether:quicksoil_glass",
           "weight": 5
         }
       ]

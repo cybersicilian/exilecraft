@@ -6,12 +6,12 @@ import appeng.util.inv.AppEngInternalInventory;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.cybersicilian.exile_core.compat.PatternSlot;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Unique;
@@ -23,6 +23,7 @@ import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import com.cybersicilian.exile_core.compat.MachineRuns;
 import com.cybersicilian.exile_core.compat.ae2.Ae2Patterns;
+import com.cybersicilian.exile_core.compat.ae2.AssemblyPattern;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -40,7 +41,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *   <li>{@code tickingRequest}'s call to {@code assemble}, where it crafts, which also covers a pattern placed in its own
  *   slot and fed by hoppers: refused, the ingredients stay in its grid and it tries again later.</li>
  * </ul>
- * Only {@code AECraftingPattern} is asked (its recipe is a crafting recipe); smithing and stonecutting patterns pass, as
+ * Both regular and expanded grids require the learned recipe; smithing and stonecutting patterns pass, as
  * {@code Patterns} gates crafting recipes only. {@code require = 0}: an AE2 update leaves the assembler ungated.
  */
 @Mixin(value = MolecularAssemblerBlockEntity.class, remap = false)
@@ -71,7 +72,7 @@ abstract class AssemblerPatternMixin implements PatternSlot {
             spare = hand.copyWithCount(1);
             be.getPersistentData().put(EXILE$SPARE, spare.save(p.registryAccess()));
             if (!p.getAbilities().instabuild) hand.shrink(1);
-        } else if (hand.is(Items.PAPER)) {
+        } else if (RoleMaterials.writingSurface(hand)) {
             be.getPersistentData().remove(EXILE$SPARE);
             if (!p.getInventory().add(spare)) p.drop(spare, false);
         } else if (hand.isEmpty()) {
@@ -108,7 +109,14 @@ abstract class AssemblerPatternMixin implements PatternSlot {
     @Inject(method = "pushPattern", at = @At("HEAD"), cancellable = true, require = 0)
     private void exile$patternOnPush(IPatternDetails details, KeyCounter[] inputs, Direction ejectionDirection,
                                      CallbackInfoReturnable<Boolean> cir) {
-        if (!exile$may(details)) cir.setReturnValue(false);
+        if (!Ae2Patterns.mayPush((BlockEntity) (Object) this, details, inputs)) cir.setReturnValue(false);
+    }
+
+    // A locally inserted pattern can be supplied by hoppers. Restore single-item slots on removal.
+    @Inject(method = "recalculatePlan", at = @At("RETURN"))
+    private void exile$inputLimits(CallbackInfo ci) {
+        for (int i = 0; i < 9; i++)
+            gridInv.setMaxStackSize(i, myPlan instanceof AssemblyPattern assembly ? assembly.slotLimit(i) : 1);
     }
 
     @Inject(method = "tickingRequest", require = 0, cancellable = true, at = @At(value = "INVOKE",

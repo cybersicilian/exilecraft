@@ -161,7 +161,9 @@
       "minecraft:copper_block",
       "minecraft:exposed_copper",
       "minecraft:weathered_copper",
-      "minecraft:oxidized_copper"
+      "minecraft:oxidized_copper",
+      "create:brass_block",
+      "ae2:fluix_block"
     ],
     "M": [
       "exile_core:oak_barrel",
@@ -170,6 +172,9 @@
     ],
     "O": [
       "minecraft:glass",
+      "botania:managlass",
+      "exile_wilderness:crystal_glass",
+      "ae2:quartz_glass",
       "minecraft:tinted_glass"
     ],
     "Q": [
@@ -187,10 +192,12 @@
     ],
     "f": [
       "minecraft:stone_bricks",
+      "alloyed:steel_block",
       "minecraft:obsidian"
     ],
     "r": [
       "minecraft:quartz_block",
+      "ars_nouveau:source_gem_block",
       "minecraft:amethyst_block"
     ]
   },
@@ -205,10 +212,19 @@
       "interval": 50,
       "motion": "crystal",
       "fuel": "minecraft:snowball",
+      "batch": {
+        "item": "hexalia:frost_sac",
+        "uses": 8
+      },
       "upgrades": {
         "O": {
           "effect": "lens",
-          "block": "minecraft:tinted_glass"
+          "block": "botania:managlass",
+          "also": [
+            "exile_wilderness:crystal_glass",
+            "ae2:quartz_glass",
+            "minecraft:tinted_glass"
+          ]
         },
         "K": {
           "effect": "capacitor",
@@ -220,16 +236,24 @@
             "minecraft:copper_block",
             "minecraft:exposed_copper",
             "minecraft:weathered_copper",
-            "minecraft:oxidized_copper"
+            "minecraft:oxidized_copper",
+            "create:brass_block",
+            "ae2:fluix_block"
           ]
         },
         "f": {
           "effect": "foundation",
-          "block": "minecraft:obsidian"
+          "block": "alloyed:steel_block",
+          "also": [
+            "minecraft:obsidian"
+          ]
         },
         "r": {
           "effect": "rune",
-          "block": "minecraft:amethyst_block"
+          "block": "ars_nouveau:source_gem_block",
+          "also": [
+            "minecraft:amethyst_block"
+          ]
         },
         "c": {
           "effect": "cooling",

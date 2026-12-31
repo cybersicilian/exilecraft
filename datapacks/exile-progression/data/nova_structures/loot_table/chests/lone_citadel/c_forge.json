@@ -156,7 +156,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal"
+          "name": "create:shaft"
         },
         {
           "type": "minecraft:tag",
@@ -425,7 +425,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "create:brass_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -455,7 +455,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create:andesite_alloy"
         },
         {
           "type": "minecraft:tag",
@@ -666,7 +666,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
@@ -696,7 +696,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "tconstruct:amethyst_bronze_nugget"
         },
         {
           "type": "minecraft:item",
@@ -711,7 +711,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:bronze_foil"
         },
         {
           "type": "minecraft:item",
@@ -726,7 +726,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -803,7 +803,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:steel_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -862,7 +862,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "exile_core:steel_spring",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -947,7 +947,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:steel_foil"
         },
         {
           "type": "minecraft:item",
@@ -1011,7 +1011,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "tconstruct:cinderslime_nugget"
         }
       ],
       "rolls": {
@@ -1252,7 +1252,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:item",
@@ -1297,7 +1297,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create_submarine:steel_cable"
         },
         {
           "type": "minecraft:item",
@@ -1312,7 +1312,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "ae2:cable_anchor"
         },
         {
           "type": "minecraft:item",

@@ -10,6 +10,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[path = "factory_frame.rs"]
+pub mod frame;
+
 #[path = "factory_belt.rs"]
 pub mod belt;
 pub use belt::{Belt, Body, Drive, Grade, Lane, Parcel};

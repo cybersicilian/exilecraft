@@ -8,6 +8,7 @@ import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.cybersicilian.exile_core.recipes.Patterns;
+import com.cybersicilian.exile_core.storage.StorageConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,6 +21,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.DropperBlockEntity;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -29,15 +31,15 @@ import javax.annotation.Nullable;
 /**
  * The body of {@link Ae2BeamGameTest#assemblerStopsOnASignal} (#1355, {@code AssemblerStopSignalMixin}); only loaded
  * when AE2 is. A creative cell powers the assembler, a planks pattern is pushed to it the way a grid would, and a
- * chest to its east takes what it makes. A redstone block set on it mid-craft stands in for any wiring signal: the
- * progress freezes and nothing reaches the chest until the block is taken away, then the planks arrive. Also the body
+ * dropper to its east takes what it makes. A redstone block set on it mid-craft stands in for any wiring signal: the
+ * progress freezes and nothing reaches the dropper until the block is taken away, then the planks arrive. Also the body
  * of {@link Ae2BeamGameTest#assemblerNeedsItsOwnersPattern} (#2575, {@code AssemblerPatternMixin}) and
  * {@link Ae2BeamGameTest#assemblerMatrixNeedsItsOwnersPattern} (#2595, {@code MatrixPatternMixin}).
  */
 final class Ae2AssemblerChecks {
     private static final BlockPos CELL = new BlockPos(1, 2, 1);
     private static final BlockPos ASSEMBLER = new BlockPos(2, 2, 1);
-    private static final BlockPos CHEST = new BlockPos(3, 2, 1);
+    private static final BlockPos OUTPUT = new BlockPos(3, 2, 1);
     private static final BlockPos SIGNAL = ASSEMBLER.above();
     private static final ResourceLocation PLANKS = ResourceLocation.withDefaultNamespace("oak_planks");
 
@@ -70,15 +72,28 @@ final class Ae2AssemblerChecks {
         return details != null && assembler.pushPattern(details, oneLog(), Direction.EAST);
     }
 
+    private static void placeOutput(GameTestHelper helper) {
+        // A dropper can receive building blocks without pulling from the assembler.
+        ItemStack planks = new ItemStack(Items.OAK_PLANKS, 4);
+        if (StorageConfig.itemsOnly()) {
+            helper.setBlock(OUTPUT, Blocks.CHEST);
+            ChestBlockEntity chest = helper.getBlockEntity(OUTPUT);
+            helper.assertFalse(chest.canPlaceItem(0, planks), "An items-only chest accepted planks");
+        }
+        helper.setBlock(OUTPUT, Blocks.DROPPER);
+        DropperBlockEntity output = helper.getBlockEntity(OUTPUT);
+        helper.assertTrue(output.isEmpty() && output.canPlaceItem(0, planks), "The dropper cannot receive planks");
+    }
+
     private static int planks(GameTestHelper helper) {
-        ChestBlockEntity chest = helper.getBlockEntity(CHEST);
-        return chest.countItem(Items.OAK_PLANKS);
+        DropperBlockEntity output = helper.getBlockEntity(OUTPUT);
+        return output.countItem(Items.OAK_PLANKS);
     }
 
     static void assemblerStopsOnASignal(GameTestHelper helper) {
+        placeOutput(helper);
         helper.setBlock(CELL, AEBlocks.CREATIVE_ENERGY_CELL.block());
         helper.setBlock(ASSEMBLER, AEBlocks.MOLECULAR_ASSEMBLER.block());
-        helper.setBlock(CHEST, Blocks.CHEST);
         MolecularAssemblerBlockEntity assembler = helper.getBlockEntity(ASSEMBLER);
         // an owner who knows the planks pattern, or the assembler refuses it (#2575)
         UUID owner = UUID.randomUUID();
@@ -98,7 +113,7 @@ final class Ae2AssemblerChecks {
                     helper.assertTrue(planks(helper) == 0, "A signalled assembler finished its craft");
                     helper.setBlock(SIGNAL, Blocks.AIR);
                 })
-                .thenWaitUntil(() -> helper.assertTrue(planks(helper) == 4, "The assembler never resumed"))
+                .thenWaitUntil(() -> helper.assertTrue(planks(helper) == 4, "The assembler did not deliver four planks after the signal cleared"))
                 .thenSucceed();
     }
 
@@ -108,9 +123,9 @@ final class Ae2AssemblerChecks {
      */
     static void assemblerNeedsItsOwnersPattern(GameTestHelper helper) {
         if (Patterns.rule(PLANKS).crafts() <= 0) { helper.fail("the pattern rules ask no hand crafts of " + PLANKS); return; }
+        placeOutput(helper);
         helper.setBlock(CELL, AEBlocks.CREATIVE_ENERGY_CELL.block());
         helper.setBlock(ASSEMBLER, AEBlocks.MOLECULAR_ASSEMBLER.block());
-        helper.setBlock(CHEST, Blocks.CHEST);
         MolecularAssemblerBlockEntity assembler = helper.getBlockEntity(ASSEMBLER);
         UUID owner = UUID.randomUUID();
         assembler.setData(CompatAttachments.MACHINE_OWNER, owner);
@@ -121,7 +136,7 @@ final class Ae2AssemblerChecks {
                     Patterns.learn(helper.getLevel().getServer(), owner, PLANKS);
                     helper.assertTrue(pushPlanks(helper, assembler), "The assembler refused a pattern its owner knows");
                 })
-                .thenWaitUntil(() -> helper.assertTrue(planks(helper) == 4, "The learned pattern never crafted"))
+                .thenWaitUntil(() -> helper.assertTrue(planks(helper) == 4, "The learned pattern did not deliver four planks"))
                 .thenSucceed();
     }
 

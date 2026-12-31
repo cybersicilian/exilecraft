@@ -38,9 +38,27 @@
       "copper": 120
     },
     {
-      "item": "exile_core:pickling_crock",
+      "item": "exile_core:crock",
       "copper": 150,
       "after": "boss/tolling_ring"
+    },
+    {
+      "item": "create:wheat_flour",
+      "count": 3,
+      "copper": 19,
+      "per_day": 3
+    },
+    {
+      "item": "farm_and_charm:yeast",
+      "count": 2,
+      "copper": 24,
+      "per_day": 2
+    },
+    {
+      "item": "farm_and_charm:butter",
+      "count": 2,
+      "copper": 42,
+      "per_day": 2
     }
   ],
   "likes": [
@@ -54,5 +72,5 @@
   "verb": {
     "id": "exile_commons:read_table"
   },
-  "_note": "The kitchen by hand and food variety: salt, spice, a pepper cutting, the pot and the pickling crock. Needs a dining room."
+  "_note": "Kitchen provisions and the fired crock for pickling."
 }

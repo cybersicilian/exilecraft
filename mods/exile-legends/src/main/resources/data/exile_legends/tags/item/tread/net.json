@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:safety_net",
+      "required": false
+    },
+    {
+      "id": "exile_core:riddle_mesh",
+      "required": false
+    }
+  ]
+}

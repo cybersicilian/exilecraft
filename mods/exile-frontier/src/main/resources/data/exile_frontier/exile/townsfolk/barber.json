@@ -4,7 +4,8 @@
   "arrival": {
     "kind": "holding",
     "items": [
-      "minecraft:shears"
+      "tconstruct:kama",
+      "exile_core:alum"
     ]
   },
   "slim": true,
@@ -19,9 +20,10 @@
   "goods": [],
   "wares": [
     {
-      "item": "minecraft:shears",
-      "copper": 60,
-      "per_day": 1
+      "item": "exile_core:dry_leather",
+      "copper": 36,
+      "per_day": 1,
+      "count": 2
     },
     {
       "item": "exile_core:alum",

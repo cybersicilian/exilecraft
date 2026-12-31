@@ -28,8 +28,14 @@ abstract class FireSpreadMixin {
             target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
     private boolean exile$catch(Level level, BlockPos to, BlockState s, int flags, Operation<Boolean> write,
             @Local(argsOnly = true) Direction face) {
+        var fuel = level.getBlockState(to);
         boolean placed = write.call(level, to, s, flags);
-        if (placed && level instanceof ServerLevel server) FireSpread.spread(server, to.relative(face), to);
+        if (placed && level instanceof ServerLevel server) {
+            FireSpread.spread(server, to.relative(face), to);
+            if (s.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock
+                    && (fuel.is(net.minecraft.tags.BlockTags.LOGS) || fuel.is(net.minecraft.tags.BlockTags.PLANKS)))
+                FireSpread.burned(server,to);
+        }
         return placed;
     }
 }

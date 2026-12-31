@@ -7,14 +7,12 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.event.NicheActs;
-import com.cybersicilian.exile_core.house.RoomUses;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -52,9 +50,7 @@ public final class EatingPerks {
     static final int SPREAD_SERVINGS = 4;
     static final long SPREAD_LIFE_TICKS = 6000L;
 
-    private record Spread(List<Cuisine.TableEffect> effects, double calories, int servings, long expiresAt) {}
-
-    private static final Map<GlobalPos, Spread> SPREADS = new ConcurrentHashMap<>();
+    private static final Map<ServerLevel,Map<BlockPos,TableSpread>> SPREADS = new WeakHashMap<>();
 
     private EatingPerks() {}
 
@@ -65,6 +61,7 @@ public final class EatingPerks {
         NeoForge.EVENT_BUS.addListener(EatingPerks::bowl);
         EatingContest.init();
         NeoForge.EVENT_BUS.addListener(EatingPerks::onUseTable);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,EatingPerks::breakTable);
     }
 
     /** Whether {@code stack} is a saved half-portion from {@link #LEFTOVERS}. */
@@ -130,66 +127,73 @@ public final class EatingPerks {
         p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.6F, 1.2F);
     }
 
-    /** Spread: sneak-use a dish on a table to lay it out; right-click with empty hand to take a serving. */
+    /** One place setting per character. Both eating and packing spend the same serving. */
     private static void onUseTable(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !NicheActs.real(p)) return;
-        BlockPos pos = e.getPos();
-        ServerLevel level = p.serverLevel();
-        GlobalPos key = GlobalPos.of(level.dimension(), pos.immutable());
-        long now = level.getGameTime();
-
-        if (p.isShiftKeyDown() && ExileSkills.has(p, SPREAD)) {
-            BlockState state = level.getBlockState(pos);
-            ItemStack held = p.getMainHandItem();
-            if (!isTable(state) || held.isEmpty()) return;
-            Food food = FoodStacks.food(held);
-            if (food == null || !food.tier().isDish()) return;
-            List<Cuisine.TableEffect> effects = extractEffects(held, food, now);
-            if (effects.isEmpty()) return;
-            SPREADS.put(key, new Spread(List.copyOf(effects), food.calories() * 0.5, SPREAD_SERVINGS, now + SPREAD_LIFE_TICKS));
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            Cue.burst(level, pos.getCenter().add(0, 0.6, 0), SoundEvents.WOOD_PLACE, 0.8F, 1.1F, ParticleTypes.WAX_ON, 6);
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            return;
-        }
-
-        if (!p.isShiftKeyDown() && p.getMainHandItem().isEmpty()) {
-            Spread spread = SPREADS.get(key);
-            if (spread == null) return;
-            if (now > spread.expiresAt() || spread.servings() <= 0) {
-                SPREADS.remove(key);
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand()!=InteractionHand.MAIN_HAND
+                || !NicheActs.real(p) || p.isSpectator()) return;
+        BlockPos pos=e.getPos();
+        ServerLevel level=p.serverLevel();
+        var block=level.getBlockState(pos);
+        if (!isTable(block)) return;
+        var held=p.getMainHandItem();
+        boolean laying=p.isShiftKeyDown() && ExileSkills.has(p,SPREAD) && !held.isEmpty();
+        if (!laying && (p.isShiftKeyDown() || !held.isEmpty() && !held.is(Items.BOWL))) return;
+        var spread=at(level,pos);
+        if (laying) {
+            if (spread!=null && FoodStacks.food(held)!=null) {
+                Cue.no(p,pos);
+                e.setCancellationResult(InteractionResult.FAIL);
+                e.setCanceled(true);
                 return;
             }
-            ExileXp.of(p).calories().eat(spread.calories());
-            com.cybersicilian.exile_core.skills.RestPerks.ate(p);
-            FoodState state = p.getData(ExileFood.STATE);
-            for (Cuisine.TableEffect effect : spread.effects()) {
-                state.addTableEffect(RoomUses.dine(p, effect, now));
+            if (!p.mayBuild() || !level.mayInteract(p,pos)
+                    || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)) return;
+            var food=FoodStacks.food(held);
+            if (!TableSpread.shareable(held,food,level) || extractEffects(held,food,0).isEmpty()) return;
+            var tables=SPREADS.computeIfAbsent(level,k -> new java.util.HashMap<>());
+            tables.values().removeIf(meal -> meal.expired(level.getGameTime()));
+            tables.put(pos.immutable(),new TableSpread(p,held,block.getBlock(),level.getGameTime()+SPREAD_LIFE_TICKS));
+            if (!p.hasInfiniteMaterials()) {
+                var meal=held.getFoodProperties(p);
+                ItemStack dish=meal==null ? held.getCraftingRemainingItem() : meal.usingConvertsTo().orElseGet(held::getCraftingRemainingItem);
+                held.shrink(1);
+                if (!dish.isEmpty()) p.getInventory().placeItemBackInInventory(dish.copy());
             }
-            int left = spread.servings() - 1;
-            if (left <= 0) SPREADS.remove(key);
-            else SPREADS.put(key, new Spread(spread.effects(), spread.calories(), left, spread.expiresAt()));
-            Cue.burst(level, pos.getCenter().add(0, 0.6, 0), SoundEvents.GENERIC_EAT, 0.7F, 1.0F,
-                    ParticleTypes.HAPPY_VILLAGER, 4);
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
+            Cue.burst(level,pos.getCenter().add(0,.6,0),SoundEvents.WOOD_PLACE,.8F,1.1F,ParticleTypes.WAX_ON,6);
+        } else {
+            if (spread==null || !spread.take(p,held)) return;
+            if (spread.expired(level.getGameTime())) SPREADS.get(level).remove(pos);
+            Cue.burst(level,pos.getCenter().add(0,.6,0),SoundEvents.GENERIC_EAT,.7F,1F,ParticleTypes.HAPPY_VILLAGER,4);
         }
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
     }
 
-    /** Whether a spread is currently laid at {@code pos}. */
-    public static boolean hasSpread(ServerLevel level, BlockPos pos) {
-        Spread s = SPREADS.get(GlobalPos.of(level.dimension(), pos));
-        return s != null && s.servings() > 0 && level.getGameTime() <= s.expiresAt();
+    private static void breakTable(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
+        if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level)) return;
+        var tables=SPREADS.get(level);
+        if (tables!=null) tables.remove(e.getPos());
     }
 
-    private static boolean isTable(BlockState state) {
+    private static TableSpread at(ServerLevel level,BlockPos pos) {
+        var tables=SPREADS.get(level);
+        if (tables==null || !level.hasChunkAt(pos)) return null;
+        var meal=tables.get(pos);
+        if (meal==null) return null;
+        if (!meal.expired(level.getGameTime()) && level.getBlockState(pos).is(meal.table())) return meal;
+        tables.remove(pos);
+        return null;
+    }
+
+    public static boolean hasSpread(ServerLevel level,BlockPos pos) { return at(level,pos)!=null; }
+
+    public static boolean isTable(BlockState state) {
         if (state.is(ExileFood.COOKS_TABLE.get()) || state.is(BlockTags.SLABS) || state.is(BlockTags.PLANKS)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return path.contains("table") || path.contains("counter") || path.contains("bench");
     }
 
-    private static List<Cuisine.TableEffect> extractEffects(ItemStack stack, Food food, long now) {
+    static List<Cuisine.TableEffect> extractEffects(ItemStack stack, Food food, long now) {
         List<Cuisine.TableEffect> out = new ArrayList<>(2);
         SignatureDish sig = stack.get(ExileFood.SIGNATURE.get());
         if (sig != null) {

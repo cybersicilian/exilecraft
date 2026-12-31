@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "process_heat", "drive", "tools", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:trip_hammer_forge"],
   "signatures": ["hammer"],
   "material": "era",

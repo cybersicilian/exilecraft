@@ -50,7 +50,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -327,7 +327,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -337,7 +337,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -509,7 +509,7 @@
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -664,12 +664,12 @@
           "weight": 3
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item",
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item",
           "weight": 2
         },

@@ -1,0 +1,25 @@
+{
+  "role": "#exile_core:finishes/lime",
+  "stands_for": [
+    "#c:dyes/lime",
+    "minecraft:lime_dye"
+  ],
+  "recipes": [
+    "ae2:network/cables/*",
+    "create:crafting/*",
+    "railways:crafting/palettes/*",
+    "simulated:*",
+    "tfmg:crafting/materials/*",
+    "dndecor:crafting/*",
+    "dndesires:crafting/*",
+    "farmersdelight:*canvas_sign",
+    "hearth_and_timber:*_plaster",
+    "wok_and_bowl:*",
+    "mcwholidays:*",
+    "mcwroofs:gutter_*",
+    "tide:bobbers/*",
+    "modulargolems:*_config_card",
+    "fossilslegacy:*_cultivator",
+    "exile_core:paint/*"
+  ]
+}

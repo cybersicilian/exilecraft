@@ -43,6 +43,7 @@ public final class ExileCommons {
                 .get(p.getServer()).townAt(p.serverLevel(), p.blockPosition())
                 .filter(t -> t.member(p) || t.accounts.containsKey(p.getUUID())) // a citizen: charter holder, housemate or account holder
                 .map(t -> t.settlement.id.toString())); // shared nodes (#262)
+        com.cybersicilian.exile_commons.world.Tenancies.init();
         com.cybersicilian.exile_commons.world.RefusalNotes.init(); // refusals as Ledger objectives (#26)
         com.cybersicilian.exile_commons.world.HiredHands.init();   // hired hands follow, fight and report their death (#2508)
         com.cybersicilian.exile_commons.world.Escorts.init();   // townsfolk hired to lead you somewhere and walk home (#2764)

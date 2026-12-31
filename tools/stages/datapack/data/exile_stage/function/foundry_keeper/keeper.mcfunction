@@ -10,7 +10,6 @@ advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s only exile_frontier:foundry_keeper/root
 advancement grant @s until exile_frontier:foundry_keeper/sealed_door
 advancement grant @s until exile_frontier:foundry_keeper/gearwork_heart
-advancement grant @s until exile_frontier:foundry_keeper/sealed_door
 advancement grant @s until exile_frontier:foundry_keeper/steel
 advancement grant @s until exile_frontier:foundry_keeper/frogport
 advancement grant @s until exile_frontier:foundry_keeper/route_hv

@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Museum prestige opens a specialist's later wares (#1178): a ware asking prestige 5 is not carried by a town that has
  * exhibited four species and is from the fifth. With Exile Frontier's Zoologist loaded and the ware's item present, her
- * shop gains the prestige-5 row (the tinted jar) at the fifth species.
+ * shop gains the prestige-5 row (the box trap) at the fifth species.
  */
 @GameTestHolder(ExileCommons.MOD_ID)
 @PrefixGameTestTemplate(false)

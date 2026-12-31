@@ -90,7 +90,7 @@ def rolled(stock, result):
 
 
 def recipes():
-    yield "hand/pegs", worked("saws", {"item": "minecraft:stick"}, PEG, 2)
+    yield "hand/pegs", worked("saws", {"tag": "c:rods/wooden"}, PEG, 2)
     for metal, rod in RODS.items():
         stock = f"c:ingots/{metal}"
         yield f"hand/rod/{metal}", worked("files", {"tag": stock}, rod, 1)

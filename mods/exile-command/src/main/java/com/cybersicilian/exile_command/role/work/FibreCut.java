@@ -48,7 +48,7 @@ final class FibreCut extends DistrictJob {
         lot.cells.forEach((x, z) -> {
             if (!level.hasChunk(x >> 4, z >> 4)) return;
             var at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
-            if (plant(level, at)) spots.add(at);
+            if (plant(level, at) && !Prospecting.skip(level, lot, at)) spots.add(at);
         });
         spots.sort(Comparator.comparingDouble(from::distSqr));
         return spots.isEmpty() ? Optional.empty()
@@ -65,14 +65,19 @@ final class FibreCut extends DistrictJob {
                 && !CommonsBuilding.protectedGround(level, pos.above());
     }
 
+    @Override boolean cutsFibre() { return true; }
+
     @Override BlockPos at() { return stems.get(Math.min(cursor, stems.size() - 1)); }
 
     @Override Stroke stroke(ServerLevel level, PathfinderMob hand) {
-        if (harvest == null || cursor == stems.size()) return Stroke.NONE;
-        BlockPos p = stems.get(cursor++);
+        if (harvest == null || lot.paused() || cursor == stems.size()) return Stroke.NONE;
+        BlockPos p = stems.get(cursor);
+        if (hand.distanceToSqr(p.getCenter()) > 16) return Stroke.WALK;
+        cursor++;
         if (!lot.cells.contains(p.getX(), p.getZ()) || !plant(level, p)) return Stroke.NONE;
         var drops = Block.getDrops(level.getBlockState(p), level, p, null, hand, hand.getMainHandItem());
         if (!level.destroyBlock(p, false, hand)) return Stroke.NONE;
+        FieldTrace.record(hand, "cut", p, hand.getMainHandItem(), 1);
         for (var stack : drops) {
             made(stack);
             harvest.collect(level, p, stack);

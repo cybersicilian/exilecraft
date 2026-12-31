@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:rice_panicles",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:barley_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:corn_crop",
+      "required": false
+    }
+  ]
+}

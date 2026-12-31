@@ -65,7 +65,7 @@ public final class JobsTab {
         var rows = msg.rows().stream().sorted(java.util.Comparator.comparingInt((JobNetwork.Row row) ->
                 positions.getOrDefault(row.trade(), JobNetwork.MAX_ROWS + (row.posts() > 0 || row.pinned() > 0 ? 0
                         : row.people() > 0 ? 1 : 2)))).toList();
-        book = new JobNetwork.Book(msg.town(), msg.jobless(), rows, msg.mayEdit(), msg.changed());
+        book = new JobNetwork.Book(msg.town(), msg.jobless(), rows, msg.mayEdit(), msg.changed(), msg.pinVersion());
     }
 
     public static void received(com.cybersicilian.exile_command.net.SkillNetwork.Book msg) {
@@ -248,7 +248,7 @@ public final class JobsTab {
                     return;
                 }
                 if (units.size() > JobNetwork.MAX_UNITS) units = units.subList(0, JobNetwork.MAX_UNITS);
-                send(new JobNetwork.Order(JobNetwork.Act.PIN, shift ? "" : row.trade(), 0, units, book.town(), 0));
+                send(new JobNetwork.Order(JobNetwork.Act.PIN, shift ? "" : row.trade(), 0, units, book.town(), book.pinVersion()));
             }
             case POSTS -> {
                 if (row.duty() || row.closed()) return;

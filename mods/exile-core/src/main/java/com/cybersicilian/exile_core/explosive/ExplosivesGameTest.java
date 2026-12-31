@@ -7,12 +7,15 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.gametest.Arena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
@@ -51,15 +54,18 @@ public final class ExplosivesGameTest {
     public static void capsBreakByHardness(GameTestHelper h) {
         ServerLevel l = h.getLevel();
         BlockPos at = h.absolutePos(BlockPos.ZERO);
+        // Other mods ask the event about its source even for a resistance query. No explosion is executed.
+        Explosion event = new Explosion(l, null, null, null, at.getX(), at.getY(), at.getZ(), 1F, false,
+                Explosion.BlockInteraction.DESTROY, ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE);
         Blasts.Cap heave = new Blasts.Cap(Blasts.HEAVE_HARDNESS, false), shatter = new Blasts.Cap(Blasts.SHATTER_HARDNESS, true);
         BlockState deep = Blocks.DEEPSLATE.defaultBlockState();
-        h.assertTrue(heave.shouldBlockExplode(null, l, at, Blocks.STONE.defaultBlockState(), 1), "powder heaves stone");
-        h.assertTrue(heave.shouldBlockExplode(null, l, at, Blocks.COBBLESTONE.defaultBlockState(), 1), "powder heaves cobble");
-        h.assertFalse(heave.shouldBlockExplode(null, l, at, deep, 1), "powder leaves deepslate");
-        h.assertTrue(shatter.shouldBlockExplode(null, l, at, deep, 1), "dynamite takes deepslate");
-        h.assertTrue(shatter.shouldBlockExplode(null, l, at, Blocks.DEEPSLATE_IRON_ORE.defaultBlockState(), 1), "dynamite takes ore");
-        h.assertFalse(shatter.shouldBlockExplode(null, l, at, Blocks.OBSIDIAN.defaultBlockState(), 1), "dynamite leaves obsidian");
-        float resist = shatter.getBlockExplosionResistance(null, l, at, deep, deep.getFluidState()).orElse(99F);
+        h.assertTrue(heave.shouldBlockExplode(event, l, at, Blocks.STONE.defaultBlockState(), 1), "powder heaves stone");
+        h.assertTrue(heave.shouldBlockExplode(event, l, at, Blocks.COBBLESTONE.defaultBlockState(), 1), "powder heaves cobble");
+        h.assertFalse(heave.shouldBlockExplode(event, l, at, deep, 1), "powder leaves deepslate");
+        h.assertTrue(shatter.shouldBlockExplode(event, l, at, deep, 1), "dynamite takes deepslate");
+        h.assertTrue(shatter.shouldBlockExplode(event, l, at, Blocks.DEEPSLATE_IRON_ORE.defaultBlockState(), 1), "dynamite takes ore");
+        h.assertFalse(shatter.shouldBlockExplode(event, l, at, Blocks.OBSIDIAN.defaultBlockState(), 1), "dynamite leaves obsidian");
+        float resist = shatter.getBlockExplosionResistance(event, l, at, deep, deep.getFluidState()).orElse(99F);
         h.assertTrue(resist <= 1.5F, "deepslate stops dynamite no more than stone (" + resist + ")");
         h.succeed();
     }

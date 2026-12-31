@@ -11,6 +11,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
 import java.util.List;
@@ -59,8 +60,8 @@ final class ErrandRewards {
         long pay = Math.min(e.pay(), p.purse);   // never money from nowhere: only what they hold now
         p.purse -= pay;
         if (pay > 0) Purse.add(player, pay);
-        ItemStack gift = gift(level, town.get(), p, e.gift());
-        if (!gift.isEmpty() && !player.getInventory().add(gift.copy())) player.drop(gift.copy(), false);
+        ItemStack gift = gift(level, town.get(), p, e.gift(), Acts.of(player));
+        if (!gift.isEmpty()) player.getInventory().placeItemBackInInventory(gift.copy());
         double roll = ThreadLocalRandom.current().nextDouble();
         p.relationships.put(who, Regard.move(p.relationship(who), e.regard(), Relationship.warmth.applyAsDouble(who), roll));
         Relationship.witness.felt(p, who, Relationship.Event.WORK_ORDER_DONE);
@@ -100,28 +101,28 @@ final class ErrandRewards {
      * The giver's gift worth up to {@code budget} copper, taken from the town's storage: the first of their own goods
      * the town holds (their trade's product, then the town's best-stocked good), as many as the budget buys.
      */
-    static ItemStack gift(ServerLevel level, SettlementData.Town town, Townsperson p, long budget) {
+    static ItemStack gift(ServerLevel level, SettlementData.Town town, Townsperson p, long budget, int act) {
         if (budget <= 0) return ItemStack.EMPTY;
         Settlement s = town.settlement;
-        for (String good : giftGoods(s, p)) {
+        for (String good : giftGoods(s, p, act)) {
             Optional<Commodity> c = DailyTick.goods.get(good);
-            if (c.isEmpty()) continue;
+            if (c.isEmpty() || !c.get().canSupply(s.tier, act)) continue;
             long unit = Math.max(1, s.market.price(c.get(), s.target(c.get())));
             int units = (int) Math.min(64, budget / unit);
             if (units < 1) continue;
-            ItemStack taken = TownStock.takeStack(level, town, good, units);
+            ItemStack taken = TownStock.takeStack(level, town, good, units, act);
             if (!taken.isEmpty()) return taken;
         }
         return ItemStack.EMPTY;
     }
 
     /** What a giver gives from: what their trade makes, then the goods the town holds most of past its needs. */
-    private static List<String> giftGoods(Settlement s, Townsperson p) {
+    private static List<String> giftGoods(Settlement s, Townsperson p, int act) {
         List<String> out = new ArrayList<>();
         Profession trade = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (trade != null && trade.product() != null) out.add(trade.product());
         DailyTick.goods.all().stream()
-                .filter(c -> s.market.stock(c.id()) > s.target(c))
+                .filter(c -> c.canSupply(s.tier, act) && s.market.stock(c.id()) > s.target(c))
                 .sorted((a, b) -> Double.compare(s.market.stock(b.id()) - s.target(b), s.market.stock(a.id()) - s.target(a)))
                 .limit(3).map(Commodity::id).filter(id -> !out.contains(id)).forEach(out::add);
         return out;

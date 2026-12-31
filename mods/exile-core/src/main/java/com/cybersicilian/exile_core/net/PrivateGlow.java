@@ -26,7 +26,39 @@ public final class PrivateGlow {
     private static final byte GLOWING = 1 << 6;
     private static final Map<UUID, Set<Integer>> LIT = new HashMap<>();
 
+    private record Flash(UUID viewer,UUID entity,int id,long until) {}
+    private static final Map<ServerPlayer,Map<UUID,Flash>> FLASHES = new java.util.WeakHashMap<>();
     private PrivateGlow() {}
+
+    /** Temporary highlights can overlap Soulsight and scent without changing shared effect flags. */
+    public static synchronized void flash(ServerPlayer viewer,Entity subject,int ticks) {
+        if (subject.level()!=viewer.level() || !subject.isAlive()) return;
+        var owner=com.cybersicilian.exile_core.character.Characters.id(viewer);
+        var notices = FLASHES.computeIfAbsent(viewer,k->new HashMap<>());
+        var old = notices.get(subject.getUUID());
+        long until = viewer.level().getGameTime() + ticks;
+        if (old != null && old.viewer().equals(owner) && old.id() == subject.getId()) until = Math.max(until,old.until());
+        notices.put(subject.getUUID(),new Flash(owner,subject.getUUID(),subject.getId(),until));
+        send(viewer,subject,(byte)(flags(subject)|GLOWING));
+    }
+
+    public static synchronized void tick(ServerPlayer viewer) {
+        if (FLASHES.isEmpty()) return;
+        var current=FLASHES.get(viewer);
+        if (current==null) return;
+        current.values().removeIf(f -> {
+            var e=viewer.serverLevel().getEntity(f.id());
+            if (e==null || !e.getUUID().equals(f.entity())) return true;
+            if (!e.isAlive() || viewer.level().getGameTime()>=f.until()
+                    || !com.cybersicilian.exile_core.character.Characters.is(viewer,f.viewer())) {
+                if (!LIT.getOrDefault(viewer.getUUID(),Set.of()).contains(f.id())) send(viewer,e,flags(e));
+                return true;
+            }
+            if (viewer.tickCount%10==0) send(viewer,e,(byte)(flags(e)|GLOWING));
+            return false;
+        });
+        if (current.isEmpty()) FLASHES.remove(viewer);
+    }
 
     /** Outlines {@code lit} for {@code viewer} alone, and un-outlines what it lit last time and isn't in {@code lit}. */
     public static synchronized void show(ServerPlayer viewer, Collection<? extends Entity> lit) {
@@ -39,25 +71,45 @@ public final class PrivateGlow {
         if (before != null) restore(viewer, before, now);
     }
 
-    /** Gives back the true flags of everything {@code viewer} sees outlined through this. */
+    /** Releases continuous outlines. Timed disclosures may still be active. */
     public static synchronized void clear(ServerPlayer viewer) {
         Set<Integer> before = LIT.remove(viewer.getUUID());
         if (before != null) restore(viewer, before, Set.of());
     }
 
+    /** Retire both continuous and timed outlines while the old player and tracked entities still exist. */
+    public static synchronized void leaveBody(ServerPlayer viewer) {
+        var notices = FLASHES.remove(viewer);
+        clear(viewer);
+        if (notices == null) return;
+        for (var f : notices.values()) {
+            var e = viewer.serverLevel().getEntity(f.id());
+            if (e != null && e.getUUID().equals(f.entity())) send(viewer,e,flags(e));
+        }
+    }
+
     /** The ids of what {@code viewer} sees outlined through this now (empty when nothing). */
     public static synchronized Set<Integer> lit(ServerPlayer viewer) {
-        return Set.copyOf(LIT.getOrDefault(viewer.getUUID(), Set.of()));
+        Set<Integer> visible = new HashSet<>(LIT.getOrDefault(viewer.getUUID(), Set.of()));
+        var notices = FLASHES.get(viewer);
+        if (notices != null) {
+            for (var f : notices.values()) if (viewer.level().getGameTime() < f.until()
+                    && com.cybersicilian.exile_core.character.Characters.is(viewer,f.viewer())) visible.add(f.id());
+        }
+        return Set.copyOf(visible);
     }
 
     /** Forgets a player who left (their client is gone, so there is nothing to give back). */
-    public static synchronized void forget(UUID player) { LIT.remove(player); }
+    public static synchronized void forget(UUID player) {
+        LIT.remove(player);
+        FLASHES.keySet().removeIf(p -> p.getUUID().equals(player));
+    }
 
     private static void restore(ServerPlayer viewer, Set<Integer> before, Set<Integer> keep) {
         for (int id : before) {
             if (keep.contains(id)) continue;
             Entity e = viewer.serverLevel().getEntity(id);
-            if (e != null) send(viewer, e, flags(e));
+            if (e != null && !FLASHES.getOrDefault(viewer,Map.of()).containsKey(e.getUUID())) send(viewer, e, flags(e));
         }
     }
 

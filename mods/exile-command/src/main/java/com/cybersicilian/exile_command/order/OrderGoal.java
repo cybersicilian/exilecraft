@@ -60,6 +60,7 @@ public final class OrderGoal extends Goal {
     @Override
     public boolean canUse() {
         return mob.hasData(CommandRegistries.ORDER)
+                && Roles.permitsOrder(mob, mob.getData(CommandRegistries.ORDER).by().orElse(null))
                 && (!mob.isPassenger() || com.cybersicilian.exile_command.squad.GunCrew.isGun(mob.getVehicle()));
     }
 

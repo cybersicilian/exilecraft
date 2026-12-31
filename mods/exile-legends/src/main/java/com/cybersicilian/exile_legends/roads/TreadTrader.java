@@ -1,19 +1,23 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_commons.resident.StockActs;
 import com.cybersicilian.exile_wilderness.world.tread.FloorRoute;
 import com.cybersicilian.exile_wilderness.world.tread.TreadFloor;
 import com.cybersicilian.exile_wilderness.world.tread.TreadRoutes;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -68,10 +72,22 @@ public final class TreadTrader extends TravelerEntity {
     }
 
     @Override protected void updateTrades() {
-        getOffers().add(new MerchantOffer(RoadsManager.coinCost(18), Optional.empty(), new ItemStack(Items.SEA_PICKLE, 2), 8, 0, 0F));
-        getOffers().add(new MerchantOffer(RoadsManager.coinCost(30), Optional.empty(), new ItemStack(Items.PRISMARINE_SHARD, 3), 8, 0, 0F));
-        getOffers().add(new MerchantOffer(RoadsManager.coinCost(80), Optional.empty(), new ItemStack(Items.NAUTILUS_SHELL), 2, 0, 0F));
+        // One saved stock per trader. Only coastal supplies any traveller can use, never a buyer's personal tier.
+        supply("bait", 18, 4, 8);
+        supply("net", 30, 1, 8);
+        supply("line", 60, 1, 2);
     }
+
+    private void supply(String slot, long price, int count, int uses) {
+        var tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("exile_legends", "tread/" + slot));
+        for (var item : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
+            if (!StockActs.open(item.value(), 0)) continue;
+            getOffers().add(new MerchantOffer(RoadsManager.coinCost(price), Optional.empty(),
+                    new ItemStack(item.value(), count), uses, 0, 0F));
+            return;
+        }
+    }
+
     @Override protected void rewardTradeXp(MerchantOffer offer) {} // no vanilla XP
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {

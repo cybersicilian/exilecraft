@@ -69,6 +69,43 @@ public final class FavourGameTest {
     }
 
     @GameTest(template = "empty", batch = "legends_neighbours")
+    public static void onlyTheEldestGivesTheFoundersName(GameTestHelper h) {
+        var p = MockPlayers.join(h,"historian");
+        MockPlayers.check(h,List.of(p),() -> {
+            var towns = SettlementData.get(p.server);
+            var town = towns.found(h.getLevel(),h.absolutePos(new BlockPos(2,2,2)),"Alder Ford");
+            var early = new Townsperson(UUID.randomUUID(),null);
+            var elder = new Townsperson(UUID.randomUUID(),null);
+            early.founder = true;
+            var a = resident(h,town,early);
+            var b = resident(h,town,elder);
+            var folk = FolkData.get(p.server).folk;
+            try {
+                var young = com.cybersicilian.exile_legends.folk.FolkHooks.ensure(p.server,town.settlement,early);
+                var old = com.cybersicilian.exile_legends.folk.FolkHooks.ensure(p.server,town.settlement,elder);
+                young.name = "Tern";
+                young.age = 34;
+                old.name = "Larch";
+                old.age = 69;
+                p.moveTo(b.position().add(1,0,0));
+                if (!Founders.ask(p,a).startsWith("Ask Larch")) return "first resident was mistaken for the eldest";
+                if (!Founders.ask(p,b).contains("Tern helped found " + town.settlement.name)) return "elder did not name the founder";
+                town.charteredBy = Characters.id(p);
+                if (!Founders.ask(p,b).contains(Characters.name(p)+" chartered")) return "charter holder lost";
+                young.age = old.age;
+                if (!Founders.ask(p,a).contains(" chartered ")) return "eldest age tie refused";
+                return null;
+            } finally {
+                a.discard();
+                b.discard();
+                folk.remove(early.id);
+                folk.remove(elder.id);
+                towns.forget(town.settlement.id);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = "legends_neighbours")
     public static void chalkAndCopper(GameTestHelper h) {
         ServerPlayer first = MockPlayers.join(h, "chalk_first");
         ServerPlayer second = MockPlayers.join(h, "chalk_second");

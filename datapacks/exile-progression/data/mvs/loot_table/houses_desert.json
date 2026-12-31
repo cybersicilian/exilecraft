@@ -37,14 +37,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 5
               },
               "add": false
             }
@@ -68,7 +68,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "exile_commons:coins",
@@ -147,14 +147,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 5
               },
               "add": false
             }
@@ -163,14 +163,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:strawberry_tea",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -178,7 +178,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "exile_commons:coins",
@@ -257,14 +257,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 5
               },
               "add": false
             }
@@ -273,14 +273,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -288,7 +288,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "exile_commons:coins",
@@ -554,14 +554,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 7
+                "max": 5
               },
               "add": false
             }
@@ -570,14 +570,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -585,7 +585,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "complicated_bees:smooth_wax"
         },
         {
           "type": "exile_commons:coins",

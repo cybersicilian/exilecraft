@@ -7,7 +7,9 @@ import com.cybersicilian.exile_core.soil.SoilTable;
 import com.cybersicilian.exile_core.world.capture.CaptureBlockEntity;
 import com.cybersicilian.exile_core.world.capture.CaptureKind;
 import com.cybersicilian.exile_core.world.capture.WaterCaptureBlocks;
+import com.cybersicilian.exile_core.world.irrigation.ClayLining;
 import com.cybersicilian.exile_core.world.irrigation.DitchBlock;
+import com.cybersicilian.exile_core.world.irrigation.Ditches;
 import com.cybersicilian.exile_core.world.irrigation.Irrigators;
 import com.cybersicilian.exile_core.world.irrigation.WatererBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -110,4 +112,36 @@ public final class IrrigatorsGameTest {
         });
         h.succeed();
     }
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aClayBankStopsSeepageButKeepsTheOtherBankWet(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(2, 1, 2));
+        var side = net.minecraft.core.Direction.NORTH;
+        var bank = at.relative(side);
+        var dry = bank.relative(side);
+        var other = at.south();
+        var ditch = Irrigators.DITCH.get().defaultBlockState().setValue(DitchBlock.WET, true);
+        level.setBlockAndUpdate(at.west(), WaterCaptureBlocks.BLOCK.get(CaptureKind.CISTERN).get().defaultBlockState());
+        var tank = (CaptureBlockEntity) level.getBlockEntity(at.west());
+        tank.handler().fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+        level.setBlockAndUpdate(bank, Blocks.DIRT.defaultBlockState());
+        for (var pos : java.util.List.of(dry, other)) {
+            level.setBlockAndUpdate(pos, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 0));
+            level.setBlockAndUpdate(pos.above(), Blocks.WHEAT.defaultBlockState());
+        }
+        level.setBlockAndUpdate(at, ClayLining.seal(ditch, side));
+        h.assertTrue(Ditches.waterBanks(level, at)
+                && level.getBlockState(dry).getValue(FarmBlock.MOISTURE) == 0
+                && level.getBlockState(other).getValue(FarmBlock.MOISTURE) == 7, "water crossed the clay or stopped on both sides");
+        int before = tank.stored();
+        h.assertTrue(Ditches.draw(level, dry, 11) == 0 && tank.stored() == before
+                && Ditches.draw(level, other, 11) == 11 && tank.stored() == before - 11,
+                "moisture and the finite debit disagreed");
+        level.removeBlock(bank, false);
+        h.assertTrue(ClayLining.open(level.getBlockState(at), side) && Ditches.waterBanks(level, at)
+                && level.getBlockState(dry).getValue(FarmBlock.MOISTURE) == 7, "the missing bank still blocked water");
+        h.succeed();
+    }
+
 }

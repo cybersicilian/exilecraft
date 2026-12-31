@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "hexalia:frost_sac"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "S": {
-      "item": "minecraft:packed_ice"
+      "tag": "c:springs/steel"
     },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:plates/copper"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " F ",
+    "WSW",
+    " P "
   ],
   "result": {
     "count": 1,

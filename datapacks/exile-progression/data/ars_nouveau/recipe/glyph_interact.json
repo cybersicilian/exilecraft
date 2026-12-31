@@ -5,13 +5,10 @@
       "item": "ars_nouveau:manipulation_essence"
     },
     {
+      "item": "create:brass_hand"
+    },
+    {
       "item": "minecraft:lever"
-    },
-    {
-      "tag": "minecraft:wooden_pressure_plates"
-    },
-    {
-      "tag": "minecraft:buttons"
     }
   ],
   "output": {

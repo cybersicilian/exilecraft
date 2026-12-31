@@ -67,13 +67,19 @@ public final class PollutionGameTest {
     public static void coldCampfireDoesNotPollute(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
-        helper.setBlock(new BlockPos(1, 1, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
-        double emitted = PollutionService.INSTANCE.emission(level).getOrDefault(net.minecraft.world.level.ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4), 0.0);
-        helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
-        if (emitted > 0) {
-            helper.fail("An unlit campfire emitted " + emitted);
-            return;
+        long chunk = new net.minecraft.world.level.ChunkPos(at).toLong();
+        var service = PollutionService.INSTANCE;
+        double before = service.emission(level).getOrDefault(chunk, 0.0);
+        try {
+            level.setBlockAndUpdate(at, Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
+            double cold = service.emission(level).getOrDefault(chunk, 0.0);
+            helper.assertTrue(cold == before, "cold campfire changed the chunk's emission from " + before + " to " + cold);
+            level.setBlockAndUpdate(at, Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
+            helper.assertTrue(service.emission(level).getOrDefault(chunk, 0.0) > before, "lighting it should increase emission");
+        } finally {
+            level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
         }
+        helper.assertTrue(service.emission(level).getOrDefault(chunk, 0.0) == before, "emission survived removal");
         helper.succeed();
     }
 

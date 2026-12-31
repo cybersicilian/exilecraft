@@ -22,7 +22,7 @@
               }
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "create:copper_nugget"
         },
         {
           "type": "exile_commons:coins",
@@ -73,7 +73,7 @@
               }
             }
           ],
-          "name": "minecraft:cooked_mutton"
+          "name": "exile_core:ash_flatbread"
         },
         {
           "type": "minecraft:item",
@@ -118,7 +118,7 @@
               }
             }
           ],
-          "name": "minecraft:apple"
+          "name": "hexalia:chillberries"
         },
         {
           "type": "minecraft:item",
@@ -138,7 +138,7 @@
               }
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -163,12 +163,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 4.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "vinery:red_grapejuice"
         },
         {
           "type": "minecraft:tag",
@@ -420,7 +420,7 @@
               }
             }
           ],
-          "name": "minecraft:torch"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -445,12 +445,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 4.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "vinery:red_grapejuice"
         },
         {
           "type": "minecraft:tag",
@@ -613,7 +613,7 @@
               }
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "tconstruct:steel_shard"
         },
         {
           "type": "exile_commons:coins",
@@ -664,7 +664,7 @@
               }
             }
           ],
-          "name": "minecraft:cooked_mutton"
+          "name": "brewery:sausage"
         },
         {
           "type": "minecraft:item",
@@ -679,7 +679,7 @@
               }
             }
           ],
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",
@@ -729,7 +729,7 @@
               }
             }
           ],
-          "name": "minecraft:torch"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -930,7 +930,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 8,
           "functions": [
             {
@@ -1002,7 +1002,7 @@
               }
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
@@ -1017,7 +1017,7 @@
               }
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -1037,7 +1037,7 @@
               }
             }
           ],
-          "name": "minecraft:torch"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -1062,12 +1062,12 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 1.0,
-                "max": 4.0,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
           ],
-          "name": "minecraft:sugar"
+          "name": "brewery:dried_oat"
         },
         {
           "type": "minecraft:tag",
@@ -1119,7 +1119,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "weight": 2,
           "functions": [
             {
@@ -1252,7 +1252,7 @@
               }
             }
           ],
-          "name": "minecraft:amethyst_shard"
+          "name": "oritech:small_copper_dust"
         },
         {
           "type": "exile_commons:coins",
@@ -1304,7 +1304,7 @@
               }
             }
           ],
-          "name": "minecraft:cooked_mutton"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",
@@ -1334,7 +1334,7 @@
               }
             }
           ],
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",

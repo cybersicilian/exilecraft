@@ -210,7 +210,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "the_sift:siftite_nugget",
           "weight": 2
         }
       ]

@@ -454,7 +454,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "brewery:dried_oat",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -1347,7 +1347,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "vinery:red_grapejuice",
           "type": "minecraft:item",
           "weight": 20
         },

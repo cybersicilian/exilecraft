@@ -31,7 +31,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "create:cinder_flour",
           "functions": [
             {
               "function": "minecraft:set_count",

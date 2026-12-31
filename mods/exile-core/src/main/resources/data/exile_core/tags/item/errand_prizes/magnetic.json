@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "tide:magnetic_bait",
+      "required": false
+    }
+  ]
+}

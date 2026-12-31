@@ -43,7 +43,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian"
+          "name": "tconstruct:nether_grout"
         },
         {
           "type": "minecraft:empty"
@@ -237,7 +237,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:blazing_bone",
           "weight": 200,
           "functions": [
             {

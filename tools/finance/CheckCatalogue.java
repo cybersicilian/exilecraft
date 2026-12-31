@@ -98,7 +98,7 @@ public final class CheckCatalogue {
                 String order="manage 2 "+defaults(selected.form());
                 copy.act(chief,0,b.revision,order);
                 String review=TradingDesk.review(b,copy,chief,order,0,0);
-                assert !review.contains(client) && review.contains("vault");
+                assert !review.contains(client) && review.contains("Firm Cash "+DeskMoney.amount(b.cash("f2")));
                 if(k==Kind.MORTGAGE) assert review.contains("pledged 1 c5");
                 if(k==Kind.CONVERTIBLE) assert review.contains("pledged 1 p2");
                 if(k==Kind.FUTURE) assert review.contains("held 1 ore");
@@ -145,7 +145,7 @@ public final class CheckCatalogue {
         b.act(client,0,b.revision,"manage 5 list "+id+" 15");
         var buyer=open(b,chief,0);
         var listed=buyer.claims().getFirst();
-        assert listed.terms().contains("-20.00%") && listed.terms().contains("interest 2");
+        assert listed.terms().contains("-20.00%") && listed.terms().contains("interest "+DeskMoney.amount(2));
         var draft=b.draft();
         draft.act(chief,0,b.revision,listed.instruction());
         assert review(b,draft,chief,listed.instruction(),0,0).contains("-20.00%");
@@ -169,7 +169,7 @@ public final class CheckCatalogue {
         var paid=open(b,client,5);
         var fixed=paid.claims().stream().filter(d->d.id()==future).findFirst().orElseThrow();
         assert actions(paid,fixed).stream().noneMatch(f->f.label().equals("Add Margin"));
-        assert fixed.terms().contains("10 beads in escrow");
+        assert fixed.terms().contains(DeskMoney.amount(10)+" in escrow");
         System.out.println("PASS lender recipients exclude self and issuer, losing term return preview, funded delivery cannot post duplicate margin");
     }
     static void emptyBook() {

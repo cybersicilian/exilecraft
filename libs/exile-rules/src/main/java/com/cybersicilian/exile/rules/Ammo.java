@@ -21,7 +21,9 @@ public final class Ammo {
         ARROWS("ammo"),
         /** Bullets, rounds, nails and gun rockets, for guns, and the charge cells a cell-fed gun draws on
          * ({@link ChargeCell}; {@code #curios:bullets}). */
-        BULLETS("bullets");
+        BULLETS("bullets"),
+        /** Dedicated rocket capacity. Existing ammunition rows retain their old contents. */
+        ROCKETS("rockets");
 
         private final String slot;
 

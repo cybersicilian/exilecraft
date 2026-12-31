@@ -25,7 +25,7 @@ import net.neoforged.fml.ModList;
  * lid sample gets topped up to a stack of it from the stores (docs/station-work.md, #691), after whatever its station's
  * next step is short of: the rest of one batch, every input of a multi-input order (#2809), each want's whole count in
  * one trip with its ghost shown over the station as the hauler sets off (#2813), and every want of one station in
- * the same trip, of as many kinds as each takes (bowls and pots for one kiln, #2824). A coin as the sample keeps
+ * the same trip, of as many kinds as each takes (bowls and pots for one kiln, #2824). A gem bead as the sample keeps
  * a worker's wages stocked. A turret whose card says "fed" (#1924) has the container touching it kept in rounds, before
  * any crate. What doesn't fit is set down and marked, so no hauler picks it up again.
  */
@@ -42,7 +42,6 @@ public final class Hauler extends Work {
     /** The stores right at the drop-off, filled before any further out (#784). */
     public static final int NEAR_STORES = 4;
     public static final String UNSTORED = "exile_command.unstored";
-    /** Items and crates another hauler is already on its way to. */
     /** A vanished hauler cannot keep a crate or bundle reserved across a reload or in a different dimension. */
     private static final java.util.Map<Hauler, Boolean> CLAIMED = new java.util.WeakHashMap<>();
 
@@ -75,6 +74,7 @@ public final class Hauler extends Work {
     private final List<ItemStack> carried = new ArrayList<>();
     @Nullable private CommonsRoles.Home harvest;
     private long retry;
+    private final BlockedStops pickups = new BlockedStops(), stores = new BlockedStops();
     @Nullable private CrewDepot.Stop destination;
 
     public Hauler(PathfinderMob mob) {
@@ -84,14 +84,16 @@ public final class Hauler extends Work {
     /** Only this town's interrupted loads and outputs in its marked districts. Never a player's dropped item. */
     boolean findHarvest(CommonsRoles.Home home) {
         ServerLevel level = (ServerLevel) mob.level();
-        if (level.getGameTime() < retry || !level.hasChunkAt(home.hall())) return false;
+        long wait = retry - level.getGameTime();
+        if (wait > 0 && wait <= 200 || !level.hasChunkAt(home.hall())) return false;
+        retry = 0;
         var around = new net.minecraft.world.phys.AABB(home.hall()).inflate(HaulBoard.REACH);
         var loose = level.getEntitiesOfClass(ItemEntity.class, around,
                 e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !taken(e, null)
                         && WorkLoad.belongsTo(e, home.town()));
         loose.sort(Comparator.comparingDouble(mob::distanceToSqr));
         for (var e : loose) {
-            if (!fits(level, home, e.getItem())) continue;
+            if (pickups.skip(e.blockPosition(), level.getGameTime()) || !fits(level, home, e.getItem())) continue;
             trip = Trip.LOOSE;
             target = e;
             CLAIMED.put(this, true);
@@ -100,7 +102,7 @@ public final class Hauler extends Work {
         }
         if (CoreWork.loaded()) for (CoreWork.Crate c : HaulBoard.of(level, home.hall()).crates(home.hall(), HaulBoard.REACH)) {
             if (!c.out() || !c.holds() || !level.hasChunkAt(c.pos()) || taken(null, c.pos())) continue;
-            if (!Harvest.output(level, home, c.pos())) continue;
+            if (pickups.skip(c.pos(), level.getGameTime()) || !Harvest.output(level, home, c.pos())) continue;
             harvest = home;
             return claim(Trip.EMPTY, c.pos(), List.of());
         }
@@ -108,8 +110,12 @@ public final class Hauler extends Work {
         return false;
     }
 
-    private static boolean fits(ServerLevel level, CommonsRoles.Home home, ItemStack stack) {
-        return CrewDepot.route(level, home, stack).isPresent();
+    private Optional<CrewDepot.Stop> route(ServerLevel level, CommonsRoles.Home home, ItemStack stack) {
+        return CrewDepot.route(level, home, stack, s -> !stores.skip(s.at(), level.getGameTime()));
+    }
+
+    private boolean fits(ServerLevel level, CommonsRoles.Home home, ItemStack stack) {
+        return route(level, home, stack).isPresent();
     }
 
     @Override
@@ -286,9 +292,16 @@ public final class Hauler extends Work {
             hold(carried.get((int) (level.getGameTime() / SHOW_EACH % carried.size())).copyWithCount(1));
         }
         if (harvest != null) {
-            if (destination == null) destination = CrewDepot.route(level, harvest, carried.getFirst()).orElse(null);
-            if (destination == null || !destination.ready(level)) return false;
-            if (!walk(destination.at(), destination.reach())) return !lost();
+            if (destination == null || !destination.ready(level))
+                destination = route(level, harvest, carried.getFirst()).orElse(null);
+            if (destination == null) return false;
+            if (!walk(destination.at(), destination.reach())) {
+                if (lost()) {
+                    stores.fail(destination.at(), level.getGameTime());
+                    destination = null;
+                }
+                return true; // Keep the load while trying a second store. No route ends the shift next tick.
+            }
             for (var stack : carried) {
                 var rest = destination.put(level, stack, false);
                 accepted -= rest.getCount();
@@ -336,7 +349,10 @@ public final class Hauler extends Work {
         return false;
     }
 
-    /** A hauler that fell where it can't climb out hops beside its work when nobody is near to see it, as a mender does. */
+    /** Only the real pickup opens a fresh return leg. Failed navigation or changing the destination buys no time. */
+    @Override public int finished() { return harvest != null && !carried.isEmpty() ? 1 : 0; }
+
+    /** Ordinary crate service retains its original recovery. Public harvests stay on foot. */
     @Override
     protected boolean hops() {
         return true;
@@ -368,14 +384,24 @@ public final class Hauler extends Work {
         destination = null;
     }
 
+    @Override public void gaveUp() {
+        if (harvest == null) return;
+        if (target != null) pickups.fail(target.blockPosition(), mob.level().getGameTime());
+        else if (carried.isEmpty() && crate != null) pickups.fail(crate, mob.level().getGameTime());
+        else if (destination != null) stores.fail(destination.at(), mob.level().getGameTime());
+    }
+
     @Override
     public void stop() {
+        if (lost()) gaveUp();
         super.stop();
         for (var stack : carried) WorkLoad.putDown(mob, stack, harvest == null ? null : harvest.town());
         carried.clear();
-        if (harvest != null) retry = mob.level().getGameTime() + 40;
+        if (harvest != null) retry = Math.max(retry, mob.level().getGameTime() + 40);
         release();
     }
+
+    @Override public boolean onSupplyTrip() { return harvest != null; }
 
     @Override
     public Task task() {

@@ -8,6 +8,18 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class DistrictsTest {
+    @Test
+    void sharedBoxKeepsTheSameOriginAndBoundAtCoordinateLimits() {
+        int hi = Integer.MAX_VALUE, lo = Integer.MIN_VALUE;
+        int[] calls = {0};
+        Districts.box(hi, hi, lo, hi - 1, (x, z) -> {
+            assertTrue(x < lo + Districts.MAX_SIDE);
+            assertTrue(z >= hi - 1);
+            assertTrue(++calls[0] <= Districts.MAX_SIDE * 2);
+        });
+        assertEquals(Districts.MAX_SIDE * 2, calls[0]);
+    }
+
     private static final Districts.Ground ANYWHERE = (x, z) -> true;
 
     @Test

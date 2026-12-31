@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.work.DayHire;
+import com.cybersicilian.exile_commons.town.Absences;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
@@ -23,6 +24,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -49,6 +51,12 @@ public final class HiredHands extends SavedData {
     }
 
     public static void init() {
+        // Both ordinary work and the Counting House consult the same absence.
+        // Consult the saved contract, even for an unloaded hand or a sleeping employer.
+        Absences.register((town, person) -> {
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            return server != null && server.isSameThread() && serving(server, person.id);
+        });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             if (e.getServer().getTickCount() % EVERY == 0) tick(e.getServer());
         });
@@ -57,8 +65,12 @@ public final class HiredHands extends SavedData {
 
     /** Whether {@code hand} is serving a contract now (the day not yet over). */
     static boolean serving(MinecraftServer server, UUID hand) {
-        DayHire.Contract c = get(server).contracts.get(hand);
-        return c != null && !c.over(now(server));
+        return get(server).serving(hand, now(server));
+    }
+
+    boolean serving(UUID hand, long tick) {
+        DayHire.Contract c = contracts.get(hand);
+        return c != null && !c.over(tick);
     }
 
     /** Game time contracts count by: the overworld's, the same in every dimension. */
@@ -151,7 +163,7 @@ public final class HiredHands extends SavedData {
         return tag;
     }
 
-    private static HiredHands load(CompoundTag tag, HolderLookup.Provider registries) {
+    static HiredHands load(CompoundTag tag, HolderLookup.Provider registries) {
         HiredHands h = new HiredHands();
         CompoundTag all = tag.getCompound("contracts");
         for (String key : all.getAllKeys()) {

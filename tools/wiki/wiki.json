@@ -1,5 +1,7 @@
 {
   "title": "Starfall Wiki",
+  "catalogue_tags": {"Food": "c:foods"},
+  "article_tags": {"loose": "exile_tinkers:loose_rocks"},
   "tagline": "A field guide to Exilecraft",
   "design_doc": "https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm",
   "compendium": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m",
@@ -305,9 +307,6 @@
     },
     "neovitae:foreman": {
       "entity": "neovitae:entity/daemonium_doloris"
-    },
-    "ae2:annihilation_plane": {
-      "item": "ae2:annihilation_core"
     },
     "ars_nouveau:novice_spell_book": {
       "item": "ars_nouveau:worn_notebook"
@@ -968,6 +967,30 @@
       "blurb": "Choose between scrolls, glyphs and mana flowers.",
       "section": "Beyond Landfall",
       "topics": "wizard spellcraft spells scroll forge mana source botany ars nouveau glyph magic pixie dust resonant village ambrosia gaia pylon guardian crown"
+    },
+    {
+      "slug": "guide-spellbuilding",
+      "player_only": true,
+      "title": "Spellbuilding",
+      "blurb": "Write a bolt, test its flight and share a spell as a runic inscription.",
+      "section": "Beyond Landfall",
+      "topics": "spell editor spell order amplify augment ledger precision spellbuilding spell building spells glyphs spellcraft channeling arcana resonance novice spell book ars nouveau scribe table parchment harm projectile scroll tome magic circle spellforging forge ward echo resonance rune wand spell flights runic inscription seed recall live preview trajectory forms modifiers cosmetics dragonfly black sun winter fireworks thunderloom wisp"
+    },
+    {
+      "slug": "guide-glyph-recipes",
+      "player_only": true,
+      "title": "Glyph Recipes",
+      "blurb": "Look up ingredients, schools and acts for every tier at the Scribe’s Table.",
+      "section": "Beyond Landfall",
+      "topics": "glyph recipe ingredients glyphs spellbuilding spell building book tier novice apprentice archmage scribe table harm projectile amplify conjure resonance schools focus"
+    },
+    {
+      "slug": "guide-wand-decks",
+      "player_only": true,
+      "title": "Wands, Staves and Decks",
+      "blurb": "Cut a focus, lay cards safely and combine spells with timing and logic.",
+      "section": "Beyond Landfall",
+      "topics": "spellbuilding spell building wand staff staves deck cards magic focus crystal shaft binding starglass arcana bench twin cast timer trigger expiry echo divide fan branch seek repeat logic school charges liquid resonance unravel logic card when ripe crop growing crop is not powered lever switch harvest wheat field grow creature foe ally player undead arthropod wounded stained animal sheep shear seek foe when wet stain oiled chilled burning shocked bloody hallowed cursed ore log block water lava gather timber freeze crossing drain pool cut wool dispel leap"
     },
     {
       "slug": "guide-automation",

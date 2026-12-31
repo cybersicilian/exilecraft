@@ -24,6 +24,13 @@ public final class HireTalk implements TownTopics.Provider {
 
     @Override
     public List<Talk.Option> options(ServerPlayer player, TownspersonEntity e) {
+        var options = new ArrayList<Talk.Option>();
+        ManagementTalk.options(player, e, options);
+        options.addAll(contract(player, e));
+        return options;
+    }
+
+    private static List<Talk.Option> contract(ServerPlayer player, TownspersonEntity e) {
         Optional<DayHire.Contract> c = Payroll.contract(player.serverLevel(), e);
         if (c.isPresent() && !c.get().employer().equals(Characters.id(player))) return List.of();
         Optional<Payroll.DayWage> w = Payroll.dayWage(player, e);
@@ -47,11 +54,12 @@ public final class HireTalk implements TownTopics.Provider {
 
     @Override
     public boolean handles(String option) {
-        return MINE.contains(option);
+        return MINE.contains(option) || ManagementTalk.handles(option);
     }
 
     @Override
     public Optional<Component> answer(ServerPlayer player, TownspersonEntity e, String option) {
+        if (ManagementTalk.handles(option)) return Optional.of(ManagementTalk.answer(player, e, option));
         return Optional.of(switch (option) {
             case HIRE, EXTEND -> Payroll.hireForDay(player, e).map(why -> {
                 Cue.no(player, e, Why.TURNED);

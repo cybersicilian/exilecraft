@@ -18,7 +18,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
@@ -51,7 +50,7 @@ public final class RestPerks {
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.cybersicilian.exile_core.ExileCore.MODID, "hunts_by_scent"));
     static final String KEY = "exile_rest";
     /** Break Fast: a whole day without a meal (ticks). */
-    static final long FAST = 24000;
+    static final int FAST = 24000;
     /** Light on Your Feet: hungry at this share of calories or less. */
     static final double HUNGRY = 0.25;
     /** Walk It Off: how long after the fall (ticks) and what a walked second knits. */
@@ -78,7 +77,7 @@ public final class RestPerks {
     }
 
     private static CompoundTag data(ServerPlayer p) {
-        CompoundTag root = p.getPersistentData();
+        CompoundTag root = PerkAction.state(p);
         if (!root.contains(KEY)) root.put(KEY, new CompoundTag());
         return root.getCompound(KEY);
     }
@@ -90,14 +89,51 @@ public final class RestPerks {
 
     /** Placed foods, portions and table servings bypass the normal finish-use event. */
     public static void ate(ServerPlayer p) {
-        CompoundTag d = data(p);
-        long now = p.level().getGameTime(), last = d.getLong("ate");
-        d.putLong("ate", now);
-        PerkAction.state(p).remove("fastTicks");
-        if (last > 0 && now - last >= FAST && NicheActs.real(p) && ExileSkills.has(p, BREAK_FAST)) {
+        var quest = PerkAction.state(p);
+        boolean fullDay = quest.getInt("fastDay") >= FAST;
+        quest.remove("fastDay");
+        quest.remove("fastTicks");
+        quest.remove("waterFast");
+        quest.remove("belt");
+        if (fullDay && NicheActs.real(p) && ExileSkills.has(p,BREAK_FAST)) {
             ExileBody.knit(p, 1000F);
             p.serverLevel().sendParticles(ParticleTypes.HEART, p.getX(), p.getY(1.2), p.getZ(), 4, 0.3, 0.2, 0.3, 0);
         }
+    }
+
+    static boolean low(ServerPlayer p) {
+        double fraction = ExileXp.of(p).calories().fraction();
+        return fraction > 0 && fraction < HUNGRY;
+    }
+
+    static boolean tighten(ServerPlayer p) {
+        if (!low(p) || !ExileSkills.has(p,"fasting.tighten_the_belt") || !PerkAction.ready(p,"nextBelt",FAST)) return false;
+        PerkAction.start(p,"belt",1000);
+        com.cybersicilian.exile_core.cue.Cue.done(p.serverLevel(),p.blockPosition());
+        return true;
+    }
+
+    public static boolean steady(ServerPlayer p) {
+        return low(p) && PerkAction.active(p,"belt") && ExileSkills.has(p,"fasting.tighten_the_belt");
+    }
+
+    public static boolean onWater(ServerPlayer p) {
+        return low(p) && PerkAction.active(p,"waterFast") && ExileSkills.has(p,"fasting.water_fast");
+    }
+
+    /** Count played ticks independently. A completed vision must never spend the next meal's healing. */
+    static void countFast(ServerPlayer p) {
+        if (!p.isAlive() || p.isSpectator() || p.isCreative() || !com.cybersicilian.exile_core.character.Characters.created(p)
+                || com.cybersicilian.exile_core.body.Needs.off(p)) return;
+        boolean vision = ExileSkills.has(p,OddJobsWaveFourPerks.VISION_QUEST);
+        if (!vision && !ExileSkills.has(p,BREAK_FAST)) return;
+        var quest = PerkAction.state(p);
+        int day = quest.getInt("fastDay");
+        if (day<FAST) quest.putInt("fastDay",day+1);
+        if (!vision) return;
+        int ticks = quest.getInt("fastTicks");
+        if (ticks<3*FAST) quest.putInt("fastTicks",++ticks);
+        if (fasted(ticks) && p.tickCount%100==0) FeatRest.seek(p,true);
     }
 
     static boolean fasted(int ticks) {
@@ -118,11 +154,12 @@ public final class RestPerks {
         if (hungry(p) && ExileSkills.has(p, LIGHT_FEET)) e.setDamageMultiplier(e.getDamageMultiplier() * 0.5F);
         if (e.getDistance()>0 && ExileSkills.has(p,WALK_IT_OFF)) {
             BodyHealth body = ExileBody.health(p);
-            if (body!=null) impacts.put(p,body.copy());
+            if (body!=null) impacts.put(p,new Impact(com.cybersicilian.exile_core.character.Characters.id(p),body.copy()));
         }
     }
 
-    private static final WeakHashMap<ServerPlayer,BodyHealth> impacts = new WeakHashMap<>();
+    private record Impact(java.util.UUID owner, BodyHealth health) {}
+    private static final WeakHashMap<ServerPlayer,Impact> impacts = new WeakHashMap<>();
 
     // Fall events precede damage. Record actual health lost, not height, and never mend pre-existing loss.
     private static void measureFall(ServerPlayer p, CompoundTag data, BodyHealth before) {
@@ -169,14 +206,10 @@ public final class RestPerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         CompoundTag d = data(p);
-        if (ExileSkills.has(p,OddJobsWaveFourPerks.VISION_QUEST)) {
-            var quest = PerkAction.state(p);
-            int ticks = quest.getInt("fastTicks");
-            if (ticks < 3*FAST) quest.putInt("fastTicks",++ticks);
-            if (fasted(ticks) && p.tickCount%100==0) FeatRest.seek(p,true);
-        }
-        BodyHealth before = impacts.remove(p);
-        if (before!=null) measureFall(p,d,before);
+        countFast(p);
+        Impact before = impacts.remove(p);
+        if (before!=null && com.cybersicilian.exile_core.character.Characters.is(p,before.owner()))
+            measureFall(p,d,before.health());
         // Cannonball: the tick the faller meets the water
         boolean wet = p.isInWater();
         if (wet && !d.getBoolean("wet") && d.getFloat("drop") > 0 && ExileSkills.has(p, CANNONBALL)) splash(p);

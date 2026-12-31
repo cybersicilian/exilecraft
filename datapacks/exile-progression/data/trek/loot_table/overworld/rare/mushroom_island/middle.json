@@ -307,7 +307,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farm_and_charm:kernels",
           "weight": 1
         }
       ],
@@ -1010,7 +1010,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 1
         }
       ],
@@ -1261,7 +1261,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 1,
           "functions": [
             {
@@ -1762,7 +1762,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin_seeds",
+          "name": "farmersdelight:rice",
           "weight": 1
         }
       ],

@@ -355,7 +355,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "create:pulp"
         }
       ],
       "conditions": [
@@ -1017,7 +1017,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         }
       ],
       "conditions": [

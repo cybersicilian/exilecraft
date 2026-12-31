@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "undergarden:regalium_block",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_block",
+      "required": false
+    },
+    {
+      "id": "hexalia:celestial_crystal_block",
+      "required": false
+    }
+  ]
+}

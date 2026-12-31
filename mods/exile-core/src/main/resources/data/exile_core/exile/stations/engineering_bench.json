@@ -18,7 +18,9 @@
       "count": 2
     }
   },
-  "recipes": ["exile_core:working_part/engineering_bench/*", "exile_core:survey/resonance_theodolite", "exile_core:nullium_bin"],
+  "recipes": [
+    "exile_core:cobalt_machine_frame",
+    "exile_core:working_part/engineering_bench/*", "exile_core:survey/resonance_theodolite", "exile_core:nullium_bin"],
   "also": [
     "exile_core:workbench",
     "exile_core:crafting_stump"

@@ -14,6 +14,7 @@ changed in them, the rest is left byte for byte.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 import csv
 import io
 import json
@@ -22,6 +23,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/progression"))
+import big_recipes as grids  # noqa: E402
+
 RULES = ROOT / "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/gadget"
 RES = ROOT / "mods/exile-core/src/main/resources"
 LANG = RES / "assets/exile_core/lang/en_us.json"
@@ -35,14 +39,15 @@ Piece = tuple[str, str, str, list[str], dict[str, str], str]
 
 WINGS: dict[str, Piece] = {
     "waxwing_pinions": ("Waxwing Pinions", "", "Terraria's first wings; Icarus",
-                        ["FHF", "FSF", "F F"], {"F": "#c:feathers", "H": "minecraft:honeycomb", "S": "#c:rods/wooden"},
-                        "Feathers and honeycomb on a stick frame"),
+                        ["FHF", "FSF", "F F"], {"F": "#c:feathers", "H": "#exile_core:comb_wax", "S": "#c:rods/wooden"},
+                        "Feathers sealed with Beeswax or Amberwax on a wooden rod"),
     "duskmoth_wings": ("Duskmoth Wings", "In the dark, a climb costs half the stamina", "Hollow Knight's Mothwing Cloak",
-                       ["PSP", "PTP"], {"P": "minecraft:phantom_membrane", "S": "#c:strings", "T": "#c:rods/wooden"},
-                       "Phantom membrane strung on a stick frame"),
+                       ["PSP", "PTP"],
+                       {"P": "minecraft:phantom_membrane", "S": "ars_nouveau:magebloom_fiber", "T": "#c:rods/wooden"},
+                       "Phantom membranes bound with Magebloom Fiber on a wooden rod"),
     "samara_wings": ("Samara Wings", "No fall harms you, wings spread or not", "Terraria's Leaf Wings; the Deku Leaf",
-                     ["LSL", "LTL", "L L"], {"L": "#minecraft:leaves", "S": "#c:strings", "T": "#c:rods/wooden"},
-                     "Leaves strung on a stick frame"),
+                     ["LSL", "LTL", "L L"], {"L": "#minecraft:leaves", "S": "#c:strings", "T": "#c:rods/livingwood"},
+                     "Leaves tied to a Livingwood Twig with cordage"),
     "cavebat_wings": ("Cavebat Wings", "Sneak in the air to hang in place", "Terraria's hovering wings",
                       ["LBL", "LIL"], {"L": "#c:leathers", "B": "minecraft:bone", "I": "#c:ingots/steel"},
                       "Leather on bone fingers, with a steel pin"),
@@ -51,55 +56,64 @@ WINGS: dict[str, Piece] = {
                      ["RMR", "FCF"], {"R": "minecraft:blaze_rod", "M": "minecraft:magma_cream", "F": "#c:feathers", "C": "#c:ingots/cobalt"},
                      "Blaze rods and feathers around magma cream, on cobalt"),
     "petrel_wings": ("Petrel Wings", "In rain or storm, a climb costs no stamina", "Terraria's Fishron Wings",
-                     ["FNF", "FPF"], {"F": "#c:feathers", "N": "minecraft:nautilus_shell", "P": "minecraft:prismarine_shard"},
-                     "Feathers on a nautilus shell and prismarine"),
+                     ["FF FF", " PNP ", "  W  ", "  D  "],
+                     {"F": "#c:feathers", "N": "minecraft:nautilus_shell", "P": "minecraft:prismarine_shard",
+                      "W": "#c:rods/dreamwood", "D": "#c:dusts/pixie"},
+                     "Feathers, prismarine and a nautilus shell on a Dreamwood Twig with Pixie Dust"),
     "dragonfly_wings": ("Dragonfly Wings", "A climb drives you the way you look, not straight up",
                         "Terraria's dash wings; Celeste's dash",
                         ["AIA", "A A"], {"A": "minecraft:amethyst_shard", "I": "#c:ingots/nickel"},
                         "Amethyst panes on a nickel harness"),
     "aurora_wings": ("Aurora Wings", "A glide rests you: stamina comes back on the wing", "Terraria's endgame wings",
-                     ["AMA", "PEP"], {"A": "minecraft:amethyst_shard", "M": "exile_tinkers:wing_membrane", "P": "#c:ingots/platinum", "E": "minecraft:echo_shard"},
-                     "A wing membrane, amethyst and an echo shard on platinum"),
+                     ["A    A", " APPA ", "  ME  ", "  DD  "],
+                     {"A": "minecraft:amethyst_shard", "M": "exile_tinkers:wing_membrane", "P": "#c:ingots/platinum", "E": "minecraft:echo_shard", "D": "celestech:stardust"},
+                     "A wing membrane and echo shard below platinum spars, with amethyst tips and Stardust"),
 }
 
 PACKS: dict[str, Piece] = {
-    "kettle_pack": ("Kettle Pack", "Hold jump in the air to rise on steam. It burns coal or charcoal from your bag",
+    "kettle_pack": ("Kettle Pack", "Hold jump in the air to rise on steam. It burns the first coal, charcoal or Bio-Pellet in your bag",
                     "Terraria's Jetpack; Create's backtank",
                     ["CLC", "CBC", "Z Z"], {"C": "#c:ingots/copper", "L": "#c:leathers", "B": "minecraft:bucket", "Z": "#c:ingots/bronze"},
                     "A copper boiler round a bucket, on leather, with bronze jets"),
     "powder_harness": ("Powder Harness", "Jump in the air for one blast upward. Each blast takes one gunpowder from your bag",
                        "Terraria's Rocket Boots; Team Fortress 2's rocket jump",
-                       ["LSL", "GSG"], {"L": "#c:leathers", "S": "#c:ingots/steel", "G": "#c:gunpowders"},
-                       "Two steel tubes on a leather harness, primed with gunpowder"),
+                       ["LCL", "S S", "G G"],
+                       {"L": "exile_core:dry_leather", "S": "#c:ingots/steel", "G": "#c:gunpowders", "C": "#c:ingots/cinderslime"},
+                       "A Cinderslime Ingot between Dry Leather straps, with two steel tubes over gunpowder"),
     "arc_pack": ("Arc Pack", "Hold jump in the air to fly the way you look. It draws on the charge cells you carry",
                  "Tribes' and Titanfall's jump kits",
                  ["NCN", "NRN"], {"N": "#c:ingots/nickel", "C": "exile_core:charge_cell", "R": "#c:storage_blocks/redstone"},
                  "A charge cell and a redstone block cased in nickel"),
 }
 FUEL_LINE = {"kettle_pack": "Steam: %s of %s seconds", "powder_harness": "Blasts: %s of %s", "arc_pack": "Charge: %s of %s seconds"}
-FUEL = {"kettle_pack": ["minecraft:coal", "minecraft:charcoal"], "powder_harness": ["#c:gunpowders"], "arc_pack": []}
+FUEL = {
+    "kettle_pack": ["minecraft:coal", "minecraft:charcoal", {"id": "createbiomass:bio_pellet", "required": False}],
+    "powder_harness": ["#c:gunpowders"],
+    "arc_pack": [],
+}
 
 HOOKS: dict[str, Piece] = {
     "hemp_grapnel": ("Hemp Grapnel", "It draws you to where it holds and hangs you there. Jump lets go",
                      "Terraria's Grappling Hook; Zelda's Hookshot",
-                     ["III", " S ", " S "], {"I": "#c:ingots/iron", "S": "#c:strings"},
-                     "Three iron prongs on string"),
+                     ["IHI", " S ", " S "], {"I": "#c:ingots/iron", "H": "tide:fishing_hook", "S": "exile_tinkers:cordage"},
+                     "A Tide Fishing Hook between two iron prongs, tied to plant cordage"),
     "silk_line": ("Silk Line", "The line keeps its length: you swing on it. Jump lets go with your speed",
                   "Worms' Ninja Rope; Spider-Man",
-                  ["I  ", " SS", " SS"], {"I": "#c:ingots/iron", "S": "#c:strings"},
-                  "An iron hook on a long coil of string"),
+                  ["I SS", " SRS", "  SS"], {"I": "#c:ingots/iron", "S": "#c:strings", "R": "createaddition:spool"},
+                  "An iron hook and a spool wound with six lengths of cordage"),
     "barbed_grapnel": ("Barbed Grapnel", "It bites creatures too: small ones are drawn to you, and you to large ones",
                        "Zelda's Hookshot; Just Cause's grapple",
                        ["FIF", " S ", " S "], {"F": "minecraft:flint", "I": "#c:ingots/steel", "S": "#c:strings"},
                        "A steel head with flint barbs, on string"),
     "sinew_sling": ("Sinew Sling", "It flings you toward where it holds and lets go as you pass",
                     "Terraria's Slime Hook; Titanfall's grapple",
-                    ["I  ", " SL", " LS"], {"I": "#c:ingots/iron", "S": "#c:slime_balls", "L": "#c:leathers"},
-                    "An iron hook on a band of leather and slime"),
+                    ["I  ", " SL", " LS"], {"I": "#c:ingots/queens_slime", "S": "#c:slime_balls", "L": "#c:leathers"},
+                    "A Queen's Slime hook on a band of leather and slime"),
     "reel_winch": ("Reel Winch", "A winch: jump winds in, sneak pays out, and you hang where you stop. Use lets go",
                    "Deep Rock Galactic's zipline and grapple; Sekiro",
-                   ["IH ", "BBB", " H "], {"I": "#c:ingots/iron", "H": "minecraft:chain", "B": "#c:ingots/brass"},
-                   "A brass drum wound with chain, and an iron hook"),
+                   ["  I  ", "HBCBH", "  B  "],
+                   {"I": "#c:ingots/iron", "H": "minecraft:chain", "B": "#c:ingots/brass", "C": "create_submarine:steel_cable"},
+                   "An iron hook above a brass drum with Steel Cable at the centre and chain at both ends"),
     "void_anchor": ("Void Anchor", "It holds in open air at the end of its reach",
                     "Terraria's Static Hook and Anti-Gravity Hook",
                     ["EPE", " P ", " S "], {"E": "minecraft:ender_pearl", "P": "#c:ingots/platinum", "S": "#c:strings"},
@@ -126,20 +140,49 @@ def rules(java: str, record: str) -> dict[str, dict[str, str]]:
     return out
 
 
-def ingredient(ref: str) -> dict[str, str]:
-    return {"tag": ref[1:]} if ref.startswith("#") else {"item": ref}
+def station(piece: Piece) -> str:
+    return grids.STATIONS.get(grids.ring_of(piece[3]), "exile:workbench")
+
+
+def spec(pid: str, piece: Piece) -> dict:
+    return {"item": f"exile_core:{pid}", "category": "equipment", "pattern": piece[3], "key": piece[4]}
 
 
 def recipe(pid: str, piece: Piece) -> str:
+    if grids.ring_of(piece[3]) > 3:
+        return grids.dump(grids.build_override(spec(pid, piece)))
     out: dict = {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": piece[3],
-                 "key": {k: ingredient(v) for k, v in piece[4].items()}, "result": {"id": f"exile_core:{pid}", "count": 1}}
-    other = sorted({v.split(":")[0] for v in piece[4].values() if not v.startswith("#")} - {"minecraft", "exile_core"})
-    if other:  # a part from another of the pack's mods: the recipe waits for that mod
-        out = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": m} for m in other], **out}
+                 "key": {k: grids.ingredient(v) for k, v in piece[4].items()}, "result": {"id": f"exile_core:{pid}", "count": 1}}
+    guards = grids.conditions(grids.mods_needed(spec(pid, piece)))
+    if guards:
+        out = {"neoforge:conditions": guards, **out}
     return json.dumps(out, indent=2) + "\n"
 
 
-def tag(values: list[str]) -> str:
+def recipe_files(family: str, pid: str, piece: Piece) -> dict[Path, str]:
+    """Generate a matching mechanical layout whenever the hand recipe needs a larger grid."""
+    root = RES / "data/exile_core/recipe"
+    out = {root / family / f"{pid}.json": recipe(pid, piece)}
+    if grids.ring_of(piece[3]) > 3:
+        drive = grids.build_mechanical(spec(pid, piece))
+        out[root / "mechanical" / family / f"{pid}.json"] = grids.dump(drive)
+    return out
+
+
+def check_powered(family: str, want: dict[Path, str]) -> None:
+    for path in (RES / "data/exile_core/recipe/mechanical" / family).glob("*.json"):
+        if path not in want:
+            sys.exit(f"Obsolete powered recipe, review before removal: {path.relative_to(ROOT)}")
+
+
+def cost(piece: Piece) -> str:
+    ring = grids.ring_of(piece[3])
+    if ring <= 3:
+        return piece[5]
+    return f"{piece[5]} ({ring}×{ring} {grids.STATION_WORDS[station(piece)]} or mechanical crafters)"
+
+
+def tag(values: Sequence[str | dict[str, str | bool]]) -> str:
     return json.dumps({"replace": False, "values": values}, indent=2) + "\n"
 
 
@@ -154,7 +197,7 @@ def files() -> dict[Path, str]:
                 {"parent": "minecraft:item/handheld" if family == "hooks" else "minecraft:item/generated",
                  "textures": {"layer0": f"minecraft:item/{STANDIN[pid]}" if pid in STANDIN else f"exile_core:item/{pid}"}},
                 indent=2) + "\n"
-            out[RES / f"data/exile_core/recipe/gadget/{pid}.json"] = recipe(pid, piece)
+            out.update(recipe_files("gadget", pid, piece))
     for family in ids:
         out[RES / f"data/exile_core/tags/item/gadget/{family}.json"] = tag(ids[family])
     for pid, fuel in FUEL.items():
@@ -201,8 +244,8 @@ def ledger_rows() -> list[list[str]]:
             where = {"wings": "worn on the back (fly or carry)", "packs": "worn on the back (fly or carry)",
                      "hooks": "held in either hand"}[family]
             verb = piece[1] or "the plain pair: hold jump in the air to climb on stamina, keep it held to glide"
-            rows.append(["exile_core", f"exile_core:{pid}", piece[0], "item", act, f"{piece[5]}, at the workbench",
-                         "exile:workbench", skill, str(int(act) * 5), "keep", "none", "",
+            rows.append(["exile_core", f"exile_core:{pid}", piece[0], "item", act, f"{piece[5]}, at the {grids.STATION_WORDS[station(piece)]}",
+                         station(piece), skill, str(int(act) * 5), "keep", "none", "",
                          f"verb: {verb[0].lower() + verb[1:]}; {where} (gadget/Gadgets, rules gadget/{java[:-5]}, "
                          f"docs/accessories-catalogue.md); after {piece[2]}"])
     return rows
@@ -255,7 +298,8 @@ def tables() -> str:
             else:
                 x, y = f"{first:g}", ("" if second == 0 else f"{second * 20:g}")
             verb = piece[1] or "The plain pair: climbs and glides, nothing more"
-            out.append(f"| {piece[0]} (`exile_core:{pid}`) | {n['act']} | {verb} | {x} | {y} | {piece[5]} | {piece[2]} |")
+            bill = cost(piece)
+            out.append(f"| {piece[0]} (`exile_core:{pid}`) | {n['act']} | {verb} | {x} | {y} | {bill} | {piece[2]} |")
         out.append("")
     return "\n".join(out).rstrip() + "\n"
 
@@ -273,6 +317,13 @@ def problems() -> list[str]:
         numbers = rules(java, record)
         if list(numbers) != list(table):
             out.append(f"{family}: the rules have {list(numbers)}, the table {list(table)}")
+        for pid, piece in table.items():
+            pattern, key = piece[3:5]
+            if len(set(map(len, pattern))) != 1 or set("".join(pattern)) - {" "} != set(key):
+                out.append(f"{pid}: malformed pattern or key")
+            ring = grids.ring_of(pattern)
+            if ring > 3 and pid in numbers and ring != grids.ring_for_act(int(numbers[pid]["act"])):
+                out.append(f"{pid}: grid {ring} does not match its act")
         verbs = [n["verb"] for n in numbers.values()]
         if len(set(verbs)) != len(verbs):
             out.append(f"{family}: a verb is used twice")
@@ -290,6 +341,7 @@ def main() -> None:
     if bad:
         sys.exit("\n".join(bad))
     want = files()
+    check_powered("gadget", want)
     want[LANG] = with_lang(LANG.read_text())
     want[LEDGER] = with_ledger(LEDGER.read_text())
     want[PROGRESSION] = with_progression(PROGRESSION.read_text())

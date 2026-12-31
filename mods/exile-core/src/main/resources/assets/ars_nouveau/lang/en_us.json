@@ -1,4 +1,9 @@
 {
+  "ars_nouveau.augment_desc.glyph_arc_projectile_glyph_extract": "For an intact block, put Extract after Break in the spell. Arc Projectile sets the flight path.",
+  "ars_nouveau.augment_desc.glyph_filter_dark_glyph_amplify": "Raises the block light limit. The spell can continue in a brighter spot. Sky light has no effect.",
+  "ars_nouveau.augment_desc.glyph_filter_dark_glyph_dampen": "Lowers the block light limit. The spell needs a darker spot. Sky light has no effect.",
+  "ars_nouveau.augment_desc.glyph_filter_light_glyph_amplify": "Raises the minimum sky light. The spell needs more daylight. Lamps and torches have no effect.",
+  "ars_nouveau.augment_desc.glyph_filter_light_glyph_dampen": "Lowers the minimum sky light. The spell can continue in deeper shade. Lamps and torches have no effect.",
   "ars_nouveau.glyph_name.glyph_amplify": "Empowered",
   "ars_nouveau.glyph_name.glyph_extend_time": "Extended",
   "ars_nouveau.glyph_name.glyph_split": "Twinned",

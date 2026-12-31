@@ -81,7 +81,10 @@ final class TownBar {
             if (selected) g.fill(x, y + TownGrid.TABS - 2, x + w - 1, y + TownGrid.TABS, GOLD);
             var title = Component.translatable("town_page.exile_command.tab." + tab.id);
             String text = title.getString();
-            if (font.width(text) > w - 4) text = word("short." + tab.id).getString();
+            if (font.width(text) + 18 > w) {
+                String shortName = word("short." + tab.id).getString();
+                if (font.width(shortName) + 18 <= w || font.width(text) > w - 4) text = shortName;
+            }
             int length = font.width(text);
             if (length + 18 <= w) {
                 icon(g, symbol(tab), x + (w - length) / 2 - 1, y + 8);

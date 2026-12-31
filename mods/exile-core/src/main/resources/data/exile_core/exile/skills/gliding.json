@@ -55,10 +55,10 @@
         {
           "id": "wind_sock",
           "name": "Wind Sock",
-          "text": "toss a pinch of dust and see the updrafts near you",
+          "text": "scatter dust to find nearby columns that can lift your paraglider",
           "level": 5,
-          "needs": "dust or sand",
-          "how": "Alt + Use · Scatter dust to reveal rising air."
+          "needs": "dust, redstone or sand",
+          "how": "Alt + Use · Show up to four updrafts at your height. Still air costs nothing."
         },
         {
           "id": "flare_out",
@@ -74,7 +74,7 @@
           "text": "roll mid-glide to dodge projectiles",
           "level": 15,
           "needs": "wings or a paraglider",
-          "how": "Tap crouch in flight to roll past an incoming projectile."
+          "how": "Tap crouch while gliding to dodge incoming projectiles for one second. Roll again after three seconds."
         },
         {
           "id": "strafe",

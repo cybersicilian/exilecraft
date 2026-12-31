@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.curios;
 
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
+import com.cybersicilian.exile_core.compat.CuriosAccessories;
 import com.cybersicilian.exile_core.gear.KitSwap;
 import java.util.List;
 import java.util.function.Predicate;
@@ -62,6 +63,6 @@ public final class CuriosKit implements KitSwap.Slots {
 
     @Override
     public boolean fits(Player player, String kind, int index, ItemStack stack) {
-        return CuriosApi.isStackValid(new SlotContext(kind, player, index, false, true), stack);
+        return CuriosAccessories.accepts(new SlotContext(kind, player, index, false, true), stack);
     }
 }

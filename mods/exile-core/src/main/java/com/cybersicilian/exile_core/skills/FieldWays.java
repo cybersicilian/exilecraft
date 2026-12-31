@@ -14,18 +14,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -34,7 +28,6 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.sky.LocalSky;
-import net.minecraft.world.level.LightLayer;
 
 final class FieldWays {
     private static final Map<ServerPlayer,Deque<Step>> tracks=new WeakHashMap<>();
@@ -43,6 +36,9 @@ final class FieldWays {
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p) sync(p);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e)->{
+            if (e.getEntity() instanceof ServerPlayer p) sync(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p) {
@@ -114,10 +110,14 @@ final class FieldWays {
                 if (q != c.p && q.level() == c.l) pin(q, "Crossing", arrival);
             return true;
         });
-        add("getting_lost.climb_for_a_look", "a treetop", "Find the nearest light or smoke.",
+        add("getting_lost.asking_for_directions", "a villager or townsperson", "Ask for a compass bearing to the nearest town in this world for one day.",
+                c -> c.town() && FieldSociety.host != null, OffMap::ask);
+        add("getting_lost.climb_for_a_look", "a treetop", "Follow the nearest light or smoke pot on your compass for thirty seconds.",
                 c -> c.l.getBlockState(c.p.getOnPos()).is(BlockTags.LEAVES), c -> light(c));
-        add("history.date_it", "ruin stone", "Inspect the age of its masonry.",
-                c -> c.at(".*(stone|brick|ruin|pillar).*"), c -> c.say(c.at(".*(mossy|cracked|weathered).*")?"Weathered":c.at(".*(ancient|ruin|chiseled).*")?"Ancient":"Dressed"));
+        add("history.date_it", "masonry", "Inspect the masonry for a date. Without a building date, look for a record within 24 blocks.",
+                c -> c.at(".*(stone|brick|ruin|pillar|deepslate|tuff|basalt|andesite|granite|diorite).*"),
+                c -> c.say(com.cybersicilian.exile_core.history.SiteHistory.inspect(c.p,c.b)
+                        .orElse("No date survives here.")));
         add("navigation.thumb_a_bearing", "", "Take a distant bearing.",
                 c -> true, c -> { NavigationPerks.lead(c.p,BlockPos.containing(c.p.pick(128,1,false).getLocation()),12000); return true; });
         add("navigation.follow_the_water", "a stream", "Read the flow.",
@@ -164,8 +164,9 @@ final class FieldWays {
             if(away.isEmpty()) return c.say("✓");
             Cue.read(c.p,away); return true;
         });
-        add("social.rendezvous", "", "Mark a meeting place on party maps.",
-                c -> c.block, c -> { party(c,c.b); return true; });
+        add("social.rendezvous", "a named item and a party", "Use the name in your hand for a meeting place on party maps.",
+                c -> c.block && c.h.has(DataComponents.CUSTOM_NAME) && Fellows.party(c.p).isPresent(),
+                c -> partyMark(c.p,c.b,label(c.h),false));
         add("spelunking.guide_string", "string", "Tie a guide line at the entrance.",
                 c -> c.h.is(Items.STRING) && c.block, c -> { c.h.shrink(1); c.data.putLong("entrance",c.b.asLong()); NavigationPerks.lead(c.p,c.b,12000); return c.buff("thread",12000); });
         add("stargazing.name_a_star", "named paper at night", "Name the star you face.",
@@ -223,9 +224,11 @@ final class FieldWays {
         } return false;
     }
     static boolean light(PerkAction c) {
-        for(BlockPos b:BlockPos.withinManhattan(c.p.blockPosition(),10,12,10)) if(c.l.hasChunkAt(b) && c.l.getBlockState(b).getLightEmission()>0) {
-            Cue.mark(c.p,b); NavigationPerks.lead(c.p,b,600); return true;
-        } return false;
+        var b = OffMap.beacon(c.l,c.p.blockPosition());
+        if (b == null) return false;
+        Cue.mark(c.p,b);
+        NavigationPerks.lead(c.p,b,600);
+        return true;
     }
     static void pin(ServerPlayer p,String key,BlockPos pos) {
         state(p).putLong("pin"+key,pos.asLong());
@@ -262,11 +265,37 @@ final class FieldWays {
         return true;
     }
 
+    private static final Map<ServerPlayer,UUID> SHOWN = new WeakHashMap<>();
+    static boolean partyMark(ServerPlayer p,BlockPos pos,String label,boolean tag) {
+        var company = Fellows.party(p).orElse(null);
+        if (company==null) return false;
+        var data = FieldMarks.get(p.serverLevel());
+        var pin = data.partyPins.computeIfAbsent(company.id(),id -> new CompoundTag());
+        pin.putUUID("party",company.id());
+        String key = tag ? "Tag" : "Meeting";
+        String title = label.replaceAll("\\s+"," ").strip();
+        if (title.isEmpty()) return false;
+        pin.putString(key,title.substring(0,title.offsetByCodePoints(0,Math.min(32,title.codePointCount(0,title.length())))));
+        pin.putLong(key+"At",pos.asLong());
+        data.setDirty();
+        sync(p);
+        for (ServerPlayer q:Fellows.partyAwake(p)) if (q.level()==p.level()) sync(q);
+        return true;
+    }
+
     static void sync(ServerPlayer p) {
         var d=state(p);
         var rows=new ArrayList<String>(); rows.add("#pins");
-        for(String key:List.of("Cairn","Pack","Meeting","Charge","Crossing")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
+        for(String key:List.of("Cairn","Pack","Meeting","Charge","Crossing","Destination")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
             rows.add(key+" "+d.getLong("pin"+key));
+        var team = Fellows.party(p).orElse(null);
+        if (team==null) SHOWN.remove(p);
+        else {
+            SHOWN.put(p,team.id());
+            var pins = FieldMarks.get(p.serverLevel()).partyPins.get(team.id());
+            if (pins!=null) for (String key:List.of("Meeting","Tag")) if (pins.contains(key))
+                rows.add(key+"·"+pins.getString(key)+" "+pins.getLong(key+"At"));
+        }
         int number = 0;
         for (long point : d.getLongArray(trailKey(p))) rows.add("Blaze·" + (++number) + " " + point);
         com.cybersicilian.exile_core.net.ToClient.send(p,new PerkAction.Choices(rows));
@@ -274,6 +303,7 @@ final class FieldWays {
     static void tick(ServerPlayer p) {
         if(p.tickCount%10!=0) return;
         var d=state(p); var l=p.serverLevel();
+        if (p.tickCount%20==0 && !Objects.equals(SHOWN.get(p),Fellows.party(p).map(c->c.id()).orElse(null))) sync(p);
         if (d.contains("pinCharge") && d.getString("worldCharge").equals(l.dimension().location().toString())) {
             var pos = BlockPos.of(d.getLong("pinCharge"));
             if (l.hasChunkAt(pos) && (!ChargeMarks.banner(l,pos) || !ChargeMarks.near(l,pos))) {
@@ -305,15 +335,7 @@ final class FieldWays {
                 if(has(p,"getting_lost.retrace") || active(p,"thread")) l.sendParticles(p,ParticleTypes.END_ROD,true,v.x,v.y,v.z,1,0,0,0,0);
             }
         }
-        if(has(p,"sneaking.shadow_step") && p.isShiftKeyDown()) {
-            BlockPos at=p.blockPosition().relative(p.getDirection(),2);
-            int min=16; BlockPos best=null;
-            for(var b:BlockPos.betweenClosed(at.offset(-2,0,-2),at.offset(2,0,2))) {
-                int light=l.getMaxLocalRawBrightness(b);
-                if(light<min && l.isEmptyBlock(b) && !l.isEmptyBlock(b.below())) { best=b.immutable(); min=light; }
-            }
-            if(best!=null) Cue.mark(p,best);
-        }
+        if (p.isShiftKeyDown() && p.onGround() && has(p,"sneaking.shadow_step")) ShadowRoute.show(p);
         if(p.tickCount%40!=0) return;
         if(has(p,"stargazing.name_a_star") && d.contains("star") && LocalSky.nightAt(l,p.blockPosition()) && !l.isRaining() && p.getXRot()<0) {
             var v=star(p); l.sendParticles(p,ParticleTypes.END_ROD,true,v.x,v.y,v.z,4,.05,.05,.05,0);

@@ -312,15 +312,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "exile_core:hide_glue",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -545,15 +541,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -808,15 +800,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "tconstruct:silky_cloth",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -1061,15 +1049,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item",
           "weight": 2
         },

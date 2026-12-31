@@ -93,7 +93,7 @@ final class FortPanel extends BlockEntityHost<TurretBlockEntity> implements Mach
         if (cycle()) return problem(Kind.WORKING,"recover");
         if (gun() && readings.rounds==0) return problem(Kind.STARVED,"empty").pointing(controllerPos().below(),ItemStack.EMPTY);
         if (shortage && plan.fuel()!=null)
-            return State.of(Kind.STARVED,Component.translatable(KEY+"supply",plan.fuel().getPath().replace('_',' ')))
+            return State.of(Kind.STARVED,Component.translatable(KEY+"supply",plan.fuel().label()))
                     .pointing(controllerPos().below(),ItemStack.EMPTY);
         return problem(Kind.IDLE,"ready");
     }
@@ -107,6 +107,13 @@ final class FortPanel extends BlockEntityHost<TurretBlockEntity> implements Mach
         if (gun() && readings.rounds>=0)
             result.add(new Gauge(Cue.Gauge.FILL,Items.CHEST,Math.min(1,readings.rounds/(float)TurretBlockEntity.FULL),
                     Integer.toString(readings.rounds),"",KEY+"rounds"));
+        if (plan.fuel()!=null && plan.fuel().prepared()!=null) {
+            var fuel=plan.fuel();
+            int left=be.fort().reserve.left();
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(fuel.prepared()).ifPresent(item ->
+                    result.add(new Gauge(Cue.Gauge.FILL,item,left/(float)fuel.uses(),
+                            left+"/"+fuel.uses(),"",KEY+"reserve")));
+        }
         // Last survey, before the live drum count, line-of-sight and targeting filters.
         int radius=frame.range(plan.range());
         result.add(new Gauge(Cue.Gauge.PROGRESS,Items.SPYGLASS,Math.min(1,radius/(float)Math.max(1,plan.range())),

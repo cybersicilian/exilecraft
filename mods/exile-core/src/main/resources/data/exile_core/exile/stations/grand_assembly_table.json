@@ -22,7 +22,9 @@
       "count": 1
     }
   },
-  "recipes": [],
+  "recipes": [
+    "exile_core:duratium_machine_frame"
+  ],
   "also": [
     "exile_core:engineering_bench",
     "exile_core:workbench",

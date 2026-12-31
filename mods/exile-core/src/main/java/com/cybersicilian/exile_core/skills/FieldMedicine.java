@@ -1,31 +1,21 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -46,8 +36,9 @@ public final class FieldMedicine {
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
         WitherCare.init();
+        add(HugLickPerks.LICK_WOUNDS,"an empty hand","Lick a bleeding cut to close it.",
+                c -> c.h.isEmpty() && WardBonds.bleeding(c.p), c -> WardBonds.staunch(c.p));
         NeoForge.EVENT_BUS.addListener(FieldMedicine::wound);
-        NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::drink);
         SicknessSources.ward(Sickness.PRESSURE_SICKNESS,p -> has(p,"under_pressure.slow_rise") && p.isInWater()
                 && is(p.getMainHandItem(),"string|lead|.*rope") && p.getDeltaMovement().y<=0.12);
@@ -100,8 +91,8 @@ public final class FieldMedicine {
             start(c.p,"cough",200);
             sound(c.p,SoundEvents.PANDA_SNEEZE,0.7f); return true;
         });
-        add("fasting.tighten_the_belt", "", "Tighten your belt to quiet hunger for an hour.",
-                c -> !active(c.p,"belt"), c -> c.buff("belt",1000));
+        add("fasting.tighten_the_belt", "some calories left, below a quarter full", "Tighten your belt to walk at full speed for one game hour. Eating ends it. Starvation still hurts.",
+                c -> RestPerks.low(c.p) && !active(c.p,"nextBelt"), c -> RestPerks.tighten(c.p));
         add("recovery.splint", "stick and off-hand string", "Splint your worst wound.",
                 c -> c.h.is(Items.STICK) && c.o.is(Items.STRING), c -> {
             if(ExileBody.treatNeediest(c.p,Treatment.SPLINT).isEmpty()) return false;
@@ -125,12 +116,9 @@ public final class FieldMedicine {
             for(BodyPart part:BodyPart.values()) lines.add(ExileBody.name(part).copy().append("  "+(int)health.health(part)+"/"+health.max(part)));
             Cue.read(c.p,lines); return true;
         });
-        add("spellshock.ground_out", "", "Ground one lingering spell while standing on solid earth.",
-                c -> c.p.onGround(), c -> {
-            for(var m:List.of(MobEffects.WEAKNESS,MobEffects.BLINDNESS,MobEffects.LEVITATION,MobEffects.CONFUSION,MobEffects.DIG_SLOWDOWN))
-                if(c.p.removeEffect(m)) return true;
-            return false;
-        });
+        add("spellshock.ground_out", "a lingering hostile spell and solid footing",
+                "Drain one spell effect through your feet. Ordinary ailments stay.",
+                c -> SpellContact.lingering(c.p)!=null, SpellContact::ground);
         add("vampire.clot", "an empty hand", "Close a bleeding wound.",
                 c -> c.h.isEmpty() && WardBonds.bleeding(c.p), c -> WardBonds.staunch(c.p));
         com.cybersicilian.exile_core.character.CharacterVerbs.sight(p ->
@@ -218,9 +206,10 @@ public final class FieldMedicine {
         return false;
     }
     private static void drink(LivingEntityUseItemEvent.Finish e) {
-        if(e.getEntity() instanceof ServerPlayer p && has(p,"fasting.water_fast") && e.getItem().getOrDefault(DataComponents.POTION_CONTENTS,
+        if(e.getEntity() instanceof ServerPlayer p && has(p,"fasting.water_fast") && RestPerks.low(p)
+                && e.getItem().is(Items.POTION) && e.getItem().getOrDefault(DataComponents.POTION_CONTENTS,
                 net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)) {
-            start(p,"belt",2400); p.removeEffect(MobEffects.HUNGER);
+            start(p,"waterFast",2400); p.removeEffect(MobEffects.HUNGER);
         }
     }
     private static void wound(LivingDamageEvent.Post e) {
@@ -245,23 +234,12 @@ public final class FieldMedicine {
                 poison.isInfiniteDuration() ? "Persistent poison" : "Poison · "+(poison.getDuration()+19)/20+" s"));
     }
 
-    private static void hit(LivingIncomingDamageEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer p)) return;
-
-        if(e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)
-                && has(p,"spellshock.hackles")) sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
-    }
     private static void tick(ServerPlayer p) {
         if(p.tickCount%10!=0) return;
         if(state(p).contains("biteUntil") && !active(p,"biteUntil")) {
             for (String key:new String[]{"bite","bittenBy","biteWorld","biteUntil"}) state(p).remove(key);
         }
         if(!p.isShiftKeyDown() && state(p).getBoolean("sneeze")) { state(p).remove("sneeze"); NicheTicks.sneeze(p); }
-        if(has(p,"spellshock.hackles")) for(Projectile bolt:near(p,Projectile.class,12))
-            if((bolt instanceof AbstractHurtingProjectile || bolt instanceof ThrownPotion)
-                    && bolt.getDeltaMovement().dot(p.position().subtract(bolt.position()))>0
-                    && p.getLookAngle().dot(bolt.position().subtract(p.position()))<0 && ready(p,"hackles",30))
-                sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
         if(p.tickCount%40!=0) return;
         if(has(p,"afterglow.count_the_ticks") && p.getDeltaMovement().horizontalDistanceSqr()<.001) {
             int units=GeigerCounterItem.units(GeigerCounterItem.dose(p));

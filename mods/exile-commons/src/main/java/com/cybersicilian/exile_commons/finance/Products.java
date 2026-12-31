@@ -65,7 +65,7 @@ public final class Products {
             case SWAP -> "Both post face. Local fixing less strike times units moves to the buyer, capped at face in either direction.";
         };
     }
-    private static String label(Kind k) {
+    static String label(Kind k) {
         return switch(k) {
             case CALL -> "Write Call";
             case PUT -> "Write Put";
@@ -179,6 +179,27 @@ public final class Products {
             return order(statement,stock,form.verb().startsWith("buy "),desk.equals("best")?0:Integer.parseInt(desk));
         }
         public String hint() { return routed?quote().hint():form.hint(); }
+        /** Live ticket arithmetic only. The server quotes actual fills, escrow
+         * and available funds after checking this branch and the current day. */
+        public String effect() {
+            String verb=form.verb();
+            if(verb.startsWith("buy ") || verb.startsWith("sell ")) {
+                if(values[1]<=0) return "";
+                long face=(long)values[0]*values[1];
+                return (verb.startsWith("buy ")?"Spend at Most ":"Gross at Limit ")+DeskMoney.amount(face);
+            }
+            if(verb.equals("found")) return "Pay "+DeskMoney.amount(2L*values[1]+1)+" · Charter Gets "+DeskMoney.amount(2L*values[1]);
+            if(!verb.startsWith("offer ") || verb.indexOf(' ',6)>=0 || values.length<5) return "";
+            Kind kind=Kind.valueOf(verb.substring(6).toUpperCase(Locale.ROOT));
+            long face=(long)values[1]*values[2];
+            if(kind.debt()) return "If Funded  +"+DeskMoney.amount(face)+"   →   Owe "+DeskMoney.amount(face+values[3]);
+            return switch(kind) {
+                case CREDIT,POLICY,PUT,SWAP,WRIT,CALAMITY -> "Lock "+DeskMoney.amount(face)+" · Fee if Taken "+DeskMoney.amount(values[3]);
+                case CALL,SHORT -> "Lock "+values[1]+" Shares · Fee if Taken "+DeskMoney.amount(values[3]);
+                case FUTURE,FORWARD -> "Delivery Value "+DeskMoney.amount(face)+" · Fee "+DeskMoney.amount(values[3]);
+                default -> "";
+            };
+        }
         public int get(int index) { return values[index]; }
         public int size() { return values.length; }
         public String instruction() { return form.instruction(values); }

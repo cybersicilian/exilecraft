@@ -61,7 +61,7 @@
               }
             }
           ],
-          "name": "minecraft:feather"
+          "name": "hexalia:mandrake"
         },
         {
           "type": "minecraft:tag",
@@ -92,7 +92,7 @@
               }
             }
           ],
-          "name": "minecraft:bone"
+          "name": "hexalia:dreamshroom"
         },
         {
           "type": "minecraft:tag",
@@ -200,7 +200,7 @@
               }
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_tinkers:cordage"
         }
       ],
       "conditions": [
@@ -255,7 +255,7 @@
               }
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "minecraft:item",
@@ -295,7 +295,7 @@
               }
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:item",
@@ -325,7 +325,7 @@
               }
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:tag",
@@ -542,7 +542,7 @@
               }
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -557,7 +557,7 @@
               }
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -802,7 +802,7 @@
               }
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "twilightforest:beef_jerky"
         },
         {
           "type": "minecraft:item",
@@ -1100,7 +1100,7 @@
               }
             }
           ],
-          "name": "minecraft:feather"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -1130,7 +1130,7 @@
               }
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:duskthorn"
         },
         {
           "type": "minecraft:tag",
@@ -1240,7 +1240,7 @@
               }
             }
           ],
-          "name": "minecraft:torch"
+          "name": "ars_nouveau:magebloom_fiber"
         }
       ],
       "conditions": [

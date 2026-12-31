@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -238,9 +239,10 @@ public final class FeatAnimals {
             return;
         if (feat(p, "horse_whisper") && !h.isTamed()) {
             if (e.isDismounting() && !p.isShiftKeyDown())
-                state(h).putUUID("thrown", p.getUUID());
-            if (e.isMounting() && state(h).hasUUID("thrown") && p.getUUID().equals(state(h).getUUID("thrown")))
-                h.tameWithName(p);
+                state(h).putUUID("thrownRider", Characters.id(p));
+            if (e.isMounting() && state(h).hasUUID("thrownRider")
+                    && Characters.is(p, state(h).getUUID("thrownRider")) && h.tameWithName(p))
+                state(h).remove("thrownRider");
         }
         if (e.isMounting() && p.isSprinting() && feat(p, "mounting_leap"))
             push(h, p.getDeltaMovement());
@@ -260,7 +262,9 @@ public final class FeatAnimals {
                 if (a.hasLineOfSight(e.getEntity())) {
                     a.getNavigation().moveTo(e.getEntity(), 1.3);
                     start(e.getEntity(), "retrieve", 200);
-                    state(e.getEntity()).putUUID("back", p.getUUID());
+                    var delivery = state(e.getEntity());
+                    delivery.putUUID("returnTo", Characters.id(p));
+                    delivery.putUUID("retriever", a.getUUID());
                     break;
                 }
     }
@@ -315,12 +319,18 @@ public final class FeatAnimals {
             }
         }
         if (feat(p, "allay_friend"))
-            for (ItemEntity i : near(p, ItemEntity.class, 16))
-                if (active(i, "retrieve") && p.getUUID().equals(state(i).getUUID("back"))
-                        && !near(i, net.minecraft.world.entity.animal.allay.Allay.class, 3).isEmpty()) {
+            for (ItemEntity i : near(p, ItemEntity.class, 16)) {
+                if (!active(i, "retrieve")) continue;
+                var delivery = state(i);
+                if (delivery.hasUUID("returnTo") && Characters.is(p, delivery.getUUID("returnTo"))
+                        && delivery.hasUUID("retriever")
+                        && p.serverLevel().getEntity(delivery.getUUID("retriever")) instanceof net.minecraft.world.entity.animal.allay.Allay helper
+                        && helper.isAlive() && helper.distanceToSqr(i) <= 9) {
+                    delivery.remove("retrieve");
                     i.teleportTo(p.getX(), p.getY(), p.getZ());
                     i.playerTouch(p);
                 }
+            }
         if (!any(p, "frog_friend", "fox_friend", "crow_friend", "bat_friend", "cat_friend", "dog_friend", "owl_friend",
                     "toad_friend", "axolotl_friend", "armadillo_friend", "llama_friend", "scarecrow"))
             return;

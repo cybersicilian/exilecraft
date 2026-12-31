@@ -39,9 +39,19 @@
       "copper": 900
     },
     {
-      "item": "minecraft:echo_shard",
-      "count": 1,
-      "copper": 400
+      "item": "exile_tinkers:echo_glass",
+      "count": 2,
+      "copper": 490
+    },
+    {
+      "item": "alexscaves:shadow_silk",
+      "copper": 625,
+      "per_day": 1
+    },
+    {
+      "item": "tide:echo_bobber",
+      "copper": 340,
+      "per_day": 1
     }
   ],
   "verb": {

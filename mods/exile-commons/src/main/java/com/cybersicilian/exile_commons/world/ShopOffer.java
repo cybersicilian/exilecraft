@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.finance.DeskStaff;
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
 import com.cybersicilian.exile_commons.finance.Exchange;
 import com.cybersicilian.exile_commons.finance.TradingDesk;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -21,8 +22,7 @@ import static com.cybersicilian.exile_commons.world.SettlementData.Town;
 record ShopOffer(Terms terms,ItemStack coin) {
     record Terms(UUID customer,UUID keeper,long price,int owned,int issued) {
         String review(String name) {
-            return "Shop Receipts · "+name+"\nPay one gem bead from your hand worth "+price+
-                (price==1?" garnet.":" garnets.")+" The town keeps it.\nYour share of this keeper’s gross sales "+
+            return "Shop Receipts · "+name+"\nPay "+amount(price)+" from your hand. The town keeps it.\nYour share of this keeper’s gross sales "+
                 owned+"% → "+(owned+1)+"% · "+(issued+1)+" of 10 sold.\n"+
                 "Use an empty hand while crouching to collect whole beads. No votes, resale or refund. "+
                 "No sales means no income. Payments end if the keeper dies.";

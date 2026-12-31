@@ -61,6 +61,7 @@ public final class Gossip {
     public static Component nameDrop(MinecraftServer server, ServerPlayer player, Entity listenerEntity, Settlement town,
                                      Townsperson listener, Folk listenerFolk) {
         UUID me = Characters.id(player);
+        if (!ExileSkills.has(player, NAME_DROP)) return line("name_drop.none");
         Optional<Townsperson> friend = friend(server, town, listener.id, me);
         if (friend.isEmpty()) return line("name_drop.none");
         String name = FolkData.get(server).name(friend.get().id);
@@ -86,15 +87,20 @@ public final class Gossip {
 
     // --- Spin Doctor ---
 
+    static Optional<Word> hearsay(List<Folk> town, UUID who, long day) {
+        return Grapevine.worst(town.stream().map(f -> f.words.stream().filter(w -> !w.firstHand()).toList()).toList(),who,day);
+    }
+
     /** Spin Doctor said in {@code town}: the worst word about the player is dropped there. What the listener answers. */
     public static Component spin(MinecraftServer server, ServerPlayer player, Settlement town) {
         UUID me = Characters.id(player);
+        if (!ExileSkills.has(player, SPIN_DOCTOR)) return line("spin.none");
         FolkData data = FolkData.get(server);
         long day = Towns.day(server);
         List<Folk> folk = town.people.stream().map(p -> data.folk.get(p.id)).filter(Objects::nonNull).toList();
-        Optional<Word> worst = Grapevine.worst(folk.stream().map(f -> f.words).toList(), me, day);
+        Optional<Word> worst = hearsay(folk,me,day);
         if (worst.isEmpty()) return line("spin.none");
-        if (!NicheActs.rationed(player, SPIN_DOCTOR, WEEK)) return line("spin.enough");
+        if (!com.cybersicilian.exile_core.skills.TownGossip.spin(player, WEEK)) return line("spin.enough");
         boolean moved = false;
         for (Folk f : folk) {
             Optional<Word> held = f.words.stream().filter(w -> w.sameDeed(worst.get())).findFirst();

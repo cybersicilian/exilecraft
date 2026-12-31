@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.spellcraft;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile.rules.spellcraft.Mastery;
 import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile.rules.spellcraft.SpellTags;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -57,6 +58,7 @@ public final class Spellcraft {
         com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.init();
         com.cybersicilian.exile_core.spellcraft.deck.Sentries.init(modBus);   // sentries play a deck (#3398)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> { e.addListener(GlyphSchools.INSTANCE); e.addListener(StainReactions.INSTANCE); });
+        NeoForge.EVENT_BUS.addListener(SchoolCommands::register);
         StainTicks.init();
         StainReaders.init();
         Concentrating.init();
@@ -68,7 +70,11 @@ public final class Spellcraft {
             com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();
             com.cybersicilian.exile_core.compat.irons.IronsTomes.register(modBus);   // tomes hold cards as pages (#735)
         }
-        if (mods.isLoaded("ars_nouveau")) com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
+        if (mods.isLoaded("ars_nouveau")) {
+            com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
+            com.cybersicilian.exile_core.compat.ars.Spellforge.init(modBus);
+            com.cybersicilian.exile_core.compat.ars.runes.Runes.init(modBus);
+        }
         if (mods.isLoaded("neovitae")) com.cybersicilian.exile_core.compat.vitae.SigilConcentration.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             com.cybersicilian.exile_core.spellcraft.client.ComponentTooltip.init();
@@ -84,10 +90,15 @@ public final class Spellcraft {
 
     /** Banks a cast's marks: one in each school its words belong to (a two-school spell banks in both). */
     public static void mark(Player p, Collection<School> schools) {
-        if (!(p instanceof ServerPlayer) || schools.isEmpty()) return;
+        if (p instanceof ServerPlayer player && !schools.isEmpty())
+            mark(player, new SpellTags(Set.copyOf(schools), "utility"));
+    }
+
+    static void mark(ServerPlayer p, SpellTags tags) {
         Mastery m = p.getData(MASTERY);
-        for (School s : schools) m = m.add(s, 1);
+        for (School s : tags.schools()) m = m.add(s, 1);
         p.setData(MASTERY, m);
+        SchoolSkills.activate(p, tags);
     }
 
     /**

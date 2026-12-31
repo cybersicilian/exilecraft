@@ -4,6 +4,13 @@
   "arrival": {
     "kind": "holding",
     "items": [
+      "tide:bluegill",
+      "tide:brook_trout",
+      "tide:carp",
+      "tide:mooneye",
+      "tide:sturgeon",
+      "tide:arapaima",
+      "tide:frostbite_flounder",
       "minecraft:cod",
       "minecraft:salmon",
       "minecraft:tropical_fish",
@@ -38,6 +45,26 @@
       "copper": 600,
       "after": "boss/foundry_keeper",
       "per_day": 1
+    },
+    {
+      "item": "tide:fishing_line",
+      "copper": 24,
+      "per_day": 3
+    },
+    {
+      "item": "tide:copper_line",
+      "copper": 45,
+      "per_day": 1
+    },
+    {
+      "item": "tide:twilight_hook",
+      "copper": 580,
+      "per_day": 1
+    },
+    {
+      "item": "tide:void_hook",
+      "copper": 1400,
+      "per_day": 1
     }
   ],
   "likes": [
@@ -54,20 +81,40 @@
     "copper": 60,
     "rewards": [
       {
+        "item": "exile_core:cut_bait",
+        "count": 4
+      },
+      {
+        "item": "tide:fishing_line",
+        "count": 1
+      },
+      {
         "item": "tide:bait",
-        "count": 8
+        "count": 5
+      },
+      {
+        "item": "exile_core:glow_bait",
+        "count": 3
       },
       {
         "item": "tide:lucky_bait",
-        "count": 4
+        "count": 3
+      },
+      {
+        "item": "tide:permafrost_hook",
+        "count": 1
       },
       {
         "item": "tide:magnetic_bait",
-        "count": 4
+        "count": 3
       },
       {
-        "item": "tide:wooden_crate",
-        "count": 1
+        "item": "tide:incandescent_bait",
+        "count": 2
+      },
+      {
+        "item": "tide:abyss_bait",
+        "count": 2
       }
     ]
   }

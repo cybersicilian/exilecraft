@@ -16,6 +16,7 @@ final class SignalTrace {
     private final ArrayDeque<Change> tape = new ArrayDeque<>();
     private final Rate liquid = new Rate("tank","flow","mb_tick");
     private final Rate energy = new Rate("charge","balance","fe_tick");
+    private final java.util.Map<String,Rate> channels=new java.util.HashMap<>();
     private long previous = Long.MIN_VALUE;
     private String last = "";
 
@@ -24,6 +25,7 @@ final class SignalTrace {
             tape.clear();
             liquid.reset();
             energy.reset();
+            channels.clear();
             last = "";
         }
         previous = sample.tick;
@@ -31,28 +33,37 @@ final class SignalTrace {
         var why = state.why();
         // Countdown numbers, deficits and item counts change frequently. Record a change of cause or location.
         String cause = why.getContents() instanceof TranslatableContents t ? t.getKey() : why.getString();
-        String key = state.kind().name()+"/"+cause+"/"+state.at();
-        if (!key.equals(last)) {
+        String reasonKey = state.kind().name()+"/"+cause+"/"+state.at();
+        if (!reasonKey.equals(last)) {
             if (tape.size()==PanelSignals.MAX_CHANGES) tape.removeFirst();
             tape.addLast(new Change(sample.tick,sample.day,state.kind(),why.copy()));
-            last=key;
+            last=reasonKey;
         }
         var points = new ArrayList<>(sample.values.points());
         liquid.accept(sample,points);
         energy.accept(sample,points);
-        return new PanelSignals(points,List.copyOf(tape));
+        channels.keySet().removeIf(key->sample.values.get(key)==null);
+        for (var c:sample.values.contents()) {
+            var key=c.key();
+            boolean liquid=key.startsWith("tank.");
+            if (!liquid && !key.startsWith("charge.") || key.length()>62 || sample.values.get(key)==null) continue;
+            channels.computeIfAbsent(key,k->new Rate(k,liquid?"flow"+k.substring(4):"balance"+k.substring(6),
+                    liquid?"mb_tick":"fe_tick")).accept(sample,points);
+        }
+        return new PanelSignals(points,List.copyOf(tape),sample.values.contents());
     }
 
     /** Signed net change over server ticks. A change in capacity or fluid identity starts a fresh interval. */
     private static final class Rate {
         final String source,key,unit;
         private Point baseline;
+        private PanelResource contents;
         private long at;
         private Point result;
         Rate(String source, String key, String unit) {
             this.source=source; this.key=key; this.unit=unit;
         }
-        void reset() { baseline=null; result=null; }
+        void reset() { baseline=null;result=null;contents=null; }
         void accept(Sample sample, List<Point> points) {
             var point=sample.values.get(source);
             if (point==null || sample.values.get(key)!=null) {
@@ -60,7 +71,9 @@ final class SignalTrace {
                 return;
             }
             long ticks=sample.tick-at;
-            if (baseline==null || !baseline.label().equals(point.label()) || !baseline.unit().equals(point.unit())
+            var next=sample.values.content(source);
+            boolean same=contents==null?next==null:next!=null && contents.sameChannel(next);
+            if (baseline==null || !same || !baseline.label().equals(point.label()) || !baseline.unit().equals(point.unit())
                     || point.capacity()!=baseline.capacity() || ticks>40) {
                 baseline=point;
                 at=sample.tick;
@@ -71,6 +84,7 @@ final class SignalTrace {
                 baseline=point;
                 at=sample.tick;
             }
+            if (!same || ticks>0) contents=next;
             // A setting and a transfer may arrive on the same tick. Keep the earlier baseline until time advances.
             if (result!=null && points.size()<PanelSignals.MAX_POINTS) points.add(result);
         }

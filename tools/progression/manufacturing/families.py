@@ -73,7 +73,7 @@ FAMILIES = {
     "pottery": family("Pottery and Tableware",
         "clay|brick|bowl|pot|jug|mug|vase|cups?|plate|plates|saucer|jar|crock|earthenware|pottery|"
         "teapot|terracotta|flowerpot|kettle|tableware|pottery_sherd|porcelain|spoon|fork|unfired_.*",
-        "clay bricks pots bowls", "minecraft:flower_pot", "minecraft:clay_ball"),
+        "clay bricks pots bowls", "minecraft:flower_pot", "#exile_core:pottery/clay"),
     "signs": family("Signs and Displays",
         "sign|signpost|sign_post|notice_board|item_frame|display|display_board|display_case|display_link|"
         "billboard|chalkboard|blackboard|hanging_board|hanging_sign|placard|label|way_sign_.*|canvas_board",

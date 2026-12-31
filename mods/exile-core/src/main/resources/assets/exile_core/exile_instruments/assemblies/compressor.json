@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/avaritia:neutron_compressor", "block/avaritia:dense_neutron_compressor", "block/avaritia:denser_neutron_compressor", "block/avaritia:densest_neutron_compressor"],
   "source": "gauge.1",

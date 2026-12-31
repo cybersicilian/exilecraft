@@ -27,7 +27,22 @@
           ],
           "name": "minecraft:iron_nugget",
           "type": "minecraft:item",
-          "weight": 10
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "alloyed:steel_nugget",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -59,7 +74,22 @@
           ],
           "name": "minecraft:string",
           "type": "minecraft:item",
-          "weight": 20
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "butterflies:silk",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -101,7 +131,22 @@
         {
           "name": "minecraft:fire_charge",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:cinder_flour",
+          "weight": 24,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -117,7 +162,22 @@
           ],
           "name": "minecraft:leather",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:parchment",
+          "weight": 25,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -149,23 +209,42 @@
           ],
           "name": "minecraft:nether_brick",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 15
         },
         {
+          "type": "minecraft:item",
+          "name": "tconstruct:scorched_brick",
+          "weight": 25,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 12.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:spectral_arrow",
+          ]
+        },
+        {
           "type": "minecraft:item",
-          "weight": 40
+          "name": "goety:grave_dust",
+          "weight": 24,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:arcane_essence",
+          "weight": 16
         },
         {
           "functions": [
@@ -181,7 +260,22 @@
           ],
           "name": "minecraft:gravel",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 18
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:crushed_warped_fungus",
+          "weight": 22,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -197,7 +291,22 @@
           ],
           "name": "minecraft:blackstone",
           "type": "minecraft:item",
-          "weight": 40
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "goety:detritus_dust",
+          "weight": 25,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

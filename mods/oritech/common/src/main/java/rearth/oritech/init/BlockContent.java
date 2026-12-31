@@ -9,6 +9,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -471,11 +472,13 @@ public class BlockContent implements ArchitecturyBlockRegistryContainer {
             targetGroup = field.getAnnotation(ItemContent.ItemGroupTarget.class).value();
         }
         var rarity = getItemRarity(field);
+        ItemLike tabEntry = value;
         
         if (value == SUPERCONDUCTOR) {
             // pack change 13 (#1104, late-tech call 9): a crafting part only; the late carrier is the laser beam, so the
             // item no longer places the cable
-            Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, identifier), new Item(new Item.Properties().rarity(rarity)));
+            // It has no BlockItem. The creative tab must publish the registered part, not an empty stack.
+            tabEntry = Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, identifier), new Item(new Item.Properties().rarity(rarity)));
         } else if (field.isAnnotationPresent(UseGeoBlockItem.class)) {
             Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, identifier), getGeoBlockItem(value, identifier, field.getAnnotation(UseGeoBlockItem.class).scale(), rarity));
         } else if (FluidApi.ITEM != null && (value instanceof SmallFluidTank)) {
@@ -507,7 +510,7 @@ public class BlockContent implements ArchitecturyBlockRegistryContainer {
             Oritech.COMPOSTABLES_DATA.add(new Pair<>(value, field.getAnnotation(Compostable.class).value()));
         }
         
-        ItemGroups.add(targetGroup, value);
+        ItemGroups.add(targetGroup, tabEntry);
     }
     
     private Rarity getItemRarity(Field field) {

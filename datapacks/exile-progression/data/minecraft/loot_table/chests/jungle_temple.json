@@ -489,14 +489,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "create:brass_nugget",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -545,15 +545,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "botania:mana_powder",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -608,7 +604,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "type": "minecraft:item"
         }
       ],
@@ -735,14 +731,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:steel_foil",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -791,15 +787,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone",
+          "name": "botania:mana_powder",
           "type": "minecraft:item",
           "weight": 20
         },
@@ -853,7 +845,7 @@
           ]
         },
         {
-          "name": "minecraft:book",
+          "name": "complicated_bees:smooth_wax",
           "type": "minecraft:item"
         }
       ],
@@ -1003,14 +995,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
+          "name": "create_submarine:steel_cable",
           "type": "minecraft:item",
           "weight": 10
         },

@@ -29,7 +29,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:salmon",
+          "name": "tide:bluegill",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -193,7 +193,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:salmon",
+          "name": "tide:mooneye",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -273,14 +273,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:ink_sac",
+          "name": "exile_core:parchment",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               },
               "add": false
             }
@@ -437,14 +437,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:ink_sac",
+          "name": "create:pulp",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               },
               "add": false
             }
@@ -532,7 +532,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:cod",
+          "name": "tide:bluegill",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -548,7 +548,7 @@
         {
           "type": "minecraft:item",
           "weight": 6,
-          "name": "minecraft:salmon",
+          "name": "tide:carp",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -628,14 +628,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:ink_sac",
+          "name": "botania:phantom_ink",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 2
               },
               "add": false
             }
@@ -746,7 +746,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:cod",
+          "name": "tide:carp",
           "functions": [
             {
               "function": "minecraft:set_count",

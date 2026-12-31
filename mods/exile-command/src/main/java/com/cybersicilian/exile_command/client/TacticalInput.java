@@ -333,7 +333,10 @@ final class TacticalInput {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
         if (ray == null || mc.level == null) return null;
-        BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true, Footprint.NONE);
+        double depth = screen.range + 16;
+        if (screen.lookout() != null && (screen.planning || screen.townPage.zoning() || screen.districts.open || screen.stamps.open))
+            depth = ZoneDraft.depth(screen.range, ray[0].distanceTo(screen.lookout().eye()));
+        BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(depth)), true, Footprint.NONE);
         if (ground == null) return null;
         return ground.getDirection() == Direction.UP ? ground.getBlockPos().above() : ground.getBlockPos().relative(ground.getDirection());
     }

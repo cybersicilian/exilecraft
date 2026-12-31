@@ -4,7 +4,9 @@ import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentResponse.bounded;
 import static java.lang.Math.*;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Gauge;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates.Lever;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates.Plate;
 import java.util.function.Consumer;
@@ -14,9 +16,12 @@ import java.util.function.Consumer;
 final class PlateMotion {
     final Rig rig;
     final InstrumentBook book;
+    final int tileIndex;
     private final Material body;
     private final Layout layout;
-    private final InstrumentResponse[] needles=new InstrumentResponse[3];
+    private final InstrumentResponse[] needles=new InstrumentResponse[MachinePlates.MAX_GAUGES];
+    private final Gauge[] readings=new Gauge[MachinePlates.MAX_GAUGES];
+    private final PanelMeters.Faceplate[] scales=new PanelMeters.Faceplate[MachinePlates.MAX_GAUGES];
     private final InstrumentResponse lever,progress;
     private Kind state;
     private Lever run;
@@ -28,6 +33,11 @@ final class PlateMotion {
     private double corrected;
 
     PlateMotion(InstrumentBook book,Rig rig,Plate plate,double now) {
+        this(book,rig,plate,now,0);
+    }
+
+    PlateMotion(InstrumentBook book,Rig rig,Plate plate,double now,int tileIndex) {
+        this.tileIndex=tileIndex;
         this.book=book;
         this.rig=rig;
         layout=book.layouts().get(rig.layout());
@@ -46,6 +56,19 @@ final class PlateMotion {
         return new InstrumentResponse(part,book.materials().getOrDefault(part.travel().material(),body),value);
     }
 
+    // The third public reading shares the second instrument's calibrated travel.
+    static Part gaugePart(Layout layout,int i) { return layout.get(i==0?"gauge.0":"gauge.1"); }
+
+    PanelMeters.Faceplate scale(int i,Gauge gauge) {
+        if (!gauge.equals(readings[i])) {
+            readings[i]=gauge;
+            scales[i]=PanelMeters.faceplate(gauge,0);
+        }
+        return scales[i];
+    }
+
+    private Part part(int i) { return gaugePart(layout,i); }
+    Travel travel(int i) { return part(i).travel(); }
     double needle(int i) { return bounded(needles[i].x); }
     double progress() { return bounded(progress.x); }
     double lever() { return bounded(lever.x); }
@@ -64,7 +87,7 @@ final class PlateMotion {
         if (moving && !wasMoving) started=now;
         for (int i=0;i<min(needles.length,plate.gauges().size());i++) {
             double v=bounded(plate.gauges().get(i).share());
-            if (needles[i]==null) needles[i]=response(layout.get("gauge."+min(1,i)),v);
+            if (needles[i]==null) needles[i]=response(part(i),v);
             needles[i].to(v);
             needles[i].advance(dt);
         }
@@ -76,9 +99,13 @@ final class PlateMotion {
         if (sample.stroke()<stroke && moving) progress.x=progress.target=sample.stroke()/255.;
         if (moving && rig.clock()==Clock.BATCH && sample.stroke()!=stroke)
             corrected=IEEEremainder(sample.stroke()/255.*rig.speed()-turn,1);
-        stroke=sample.stroke();
-        progress.to(stroke/255.);
-        progress.advance(dt);
+        // A scheduled check can expire under Hold without a single item moving.
+        // Catch up on a real restart only. Do not run the strip while the drive is at rest.
+        if (moving) {
+            stroke=sample.stroke();
+            progress.to(stroke/255.);
+            progress.advance(dt);
+        }
         wasMoving=moving;
         at=now;
         if (!moving) return false;

@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:lead",
+        "match": "minecraft:lead|#exile_core:ledger/leads",
         "count": 1
       }
     },

@@ -172,27 +172,59 @@ restore();
 (() => {
 "use strict";
 const $ = (selector, root) => root.querySelector(selector);
+// Shared inventory lists work under file:// too. This only runs when a
+// reader asks for further rows, keeping the graph off ordinary articles.
+const pendingLists = new Map();
+window.inventoryUses = (key, rows) => {
+  const resolve = pendingLists.get(key);
+  pendingLists.delete(key);
+  resolve?.(rows);
+};
+function inventoryRows(key) {
+  return new Promise((resolve, reject) => {
+    if (!/^[0-9a-f]{20}$/.test(key)) return reject(new Error("Unknown inventory list"));
+    const script = document.createElement("script");
+    pendingLists.set(key, resolve);
+    script.src = "uses/" + key + ".js";
+    script.onload = script.onerror = () => {
+      script.remove();
+      if (pendingLists.delete(key)) reject(new Error("Missing inventory list"));
+    };
+    document.head.append(script);
+  });
+}
 /* A local search covers every page of a long table. Keep native paging usable if the index is unavailable. */
 function lookup(section) {
-  const scope = $(".scope", section), results = $(".matches", section), original = $(".unfiltered", section);
-  if (!results || location.protocol === "file:") return;
+  const extra = section.dataset.uses;
+  const scope = $(".scope", section), results = extra ? section : $(".matches", section);
+  const original = $(".unfiltered", section);
+  if (!results || (!extra && results.dataset.rows && location.protocol === "file:")) return;
   const key = section.id || "find";
   const input = $("input", scope), clear = $(".reset", scope), more = $(".more", results);
   const body = $("tbody", results), status = $("[role=status]", results);
   const normalize = text => text.toLowerCase().replace(/[-_]/g, " ").replace(/\s+/g, " ").trim();
   let matching = [], pending, sequence = 0, count = 0;
-  async function load() {
+  async function download() {
+    if (extra) return inventoryRows(extra);
     const response = await fetch(results.dataset.rows, {mode: "same-origin"});
     if (!response.ok) throw new Error("Missing table");
-    const template = document.createElement("template");
-    template.innerHTML = "<table><tbody>" + (await response.json()).join("") + "</tbody></table>";
-    const rows = template.content.querySelector("tbody").rows;
+    return response.json();
+  }
+  async function load() {
+    let rows;
+    if (extra || results.dataset.rows) {
+      const template = document.createElement("template");
+      template.innerHTML = "<table><tbody>" + (await download()).join("") + "</tbody></table>";
+      rows = template.content.querySelector("tbody").rows;
+    } else {
+      // Short reference tables have every row on the page. Keep the grouped originals for Clear.
+      rows = Array.from(original.querySelectorAll("tbody > tr"), row => row.cloneNode(true));
+    }
     return Array.from(rows, row => {
       const text = [...row.cells].map(cell => cell.textContent);
       for (const tag of row.querySelectorAll("[data-tag]")) {
-        text.push("#" + tag.dataset.tag);
-        const name = tag.querySelector("strong");
-        if (name) text.push("#" + name.textContent);
+        const label = tag.querySelector("strong")?.textContent || "";
+        text.push(RecipeChoices.tagTerms({id: tag.dataset.tag, label}));
       }
       return {row, text: normalize(text.join(" "))};
     });
@@ -200,7 +232,7 @@ function lookup(section) {
   function append() {
     for (const {row} of matching.slice(count, count + 24)) body.append(row);
     count = body.rows.length;
-    status.textContent = count ? "Showing " + count + " of " + matching.length + " matches" : "No matches. Try a shorter name.";
+    status.textContent = count ? "Showing " + count + " of " + matching.length + (matching.length === 1 ? " match" : " matches") : "No matches. Try a shorter name.";
     more.hidden = count >= matching.length;
     $(".tw", results).hidden = !count;
   }
@@ -210,17 +242,21 @@ function lookup(section) {
     if (q) url.searchParams.set(key, input.value);
     else url.searchParams.delete(key);
     try { history.replaceState(history.state, "", url); } catch { /* Back still works without a saved query. */ }
-    results.hidden = clear.hidden = !q;
-    original.hidden = Boolean(q);
-    if (!q) return;
+    clear.hidden = !q;
+    if (!extra) {
+      results.hidden = !q;
+      original.hidden = Boolean(q);
+      if (!q) return;
+      body.replaceChildren();
+      $(".tw", results).hidden = true;
+    }
     more.hidden = true;
-    status.textContent = "Searching…";
-    body.replaceChildren();
-    $(".tw", results).hidden = true;
+    status.textContent = q ? "Searching…" : "Loading recipes…";
     try {
       pending ??= load();
       const rows = await pending;
       if (request !== sequence) return;
+      if (extra) body.replaceChildren();
       const terms = q.split(" ");
       matching = rows.filter(entry => terms.every(term => entry.text.includes(term)));
       count = 0;
@@ -228,14 +264,25 @@ function lookup(section) {
     } catch {
       if (request !== sequence) return;
       pending = null;
-      status.textContent = "Filter unavailable. Browse the table below.";
-      original.hidden = false;
+      if (extra) {
+        status.textContent = "Couldn’t load the recipes.";
+        more.textContent = "Retry";
+        more.hidden = false;
+      } else {
+        status.textContent = "Filter unavailable. Browse the table below.";
+        original.hidden = false;
+      }
     }
   }
   scope.hidden = false;
   input.addEventListener("input", filter);
   clear.addEventListener("click", () => { input.value = ""; filter(); input.focus(); });
-  more.addEventListener("click", append);
+  more.addEventListener("click", () => {
+    if (extra && !pending) {
+      more.textContent = "Show More";
+      filter();
+    } else append();
+  });
   input.value = new URLSearchParams(location.search).get(key) || "";
   if (input.value) filter();
 }

@@ -1,12 +1,13 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -97,9 +99,8 @@ public final class OddJobsWaveSixPerks {
             PINNED_KEY = "exile_curating_pinned",
             LOANED_FROM_KEY = "exile_curating_loaned_from",
             BLENDED_KEY = "exile_ferment_blended",
-            CONDITIONED_DAY_KEY = "exile_ferment_bottled_day",
-            HOUSE_STYLE_KEY = "exile_ferment_house_style",
             CAKE_FILE_KEY = "exile_cake_file";
+    private static final String BAKER = "exile_cake_baker", PARTY = "exile_cake_party";
 
     private OddJobsWaveSixPerks() {}
 
@@ -155,7 +156,43 @@ public final class OddJobsWaveSixPerks {
     }
 
     public static boolean hasFileInCake(ItemStack stack) {
-        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CAKE_FILE_KEY);
+        return stack.is(Items.CAKE) && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                .copyTag().getBoolean(CAKE_FILE_KEY);
+    }
+
+    /** Cakes from earlier saves had only the file marker. New ones need the original party and a different eater. */
+    public static boolean bakedFor(ServerPlayer prisoner, ItemStack cake) {
+        if (!hasFileInCake(cake)) return false;
+        var tag = cake.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!tag.contains(BAKER) && !tag.contains(PARTY)) return true;
+        if (!tag.hasUUID(BAKER) || !tag.hasUUID(PARTY)) return false;
+        var baker = tag.getUUID(BAKER);
+        return !Characters.is(prisoner,baker) && Fellows.party(prisoner)
+                .filter(party -> party.id().equals(tag.getUUID(PARTY)) && party.has(baker)).isPresent();
+    }
+
+    /** The prisoner knows the trick. A companion outside supplies the cake and the metal. */
+    static boolean bake(ServerPlayer p, BlockPos pos) {
+        var held = p.getMainHandItem();
+        var level = p.serverLevel();
+        var state = level.getBlockState(pos);
+        if (!held.is(Items.IRON_NUGGET) || !state.is(Blocks.CAKE) || state.getValue(CakeBlock.BITES)!=0
+                || !BuilderPlans.mayEdit(p,pos)) return false;
+        var party = Fellows.party(p).orElse(null);
+        if (party==null || party.members().stream().map(m -> Characters.awake(p.server,m.character()))
+                .noneMatch(q -> q!=null && q!=p && ExileSkills.has(q, FILE_IN_A_CAKE))) return false;
+        if (!level.removeBlock(pos,false)) return false;
+        if (!p.getAbilities().instabuild) held.shrink(1);
+        var cake = new ItemStack(Items.CAKE);
+        bakeFileInCake(cake);
+        CustomData.update(DataComponents.CUSTOM_DATA,cake,tag -> {
+            tag.putUUID(BAKER, Characters.id(p));
+            tag.putUUID(PARTY, party.id());
+        });
+        if (!p.getInventory().add(cake)) p.drop(cake, false);
+        Cue.done(level, pos);
+        ExileXp.awardFirst(p, Skill.named("doing_time"), 5.0, "file_in_a_cake");
+        return true;
     }
 
     /** Whether a helmet item counts as a mob head disguise. */
@@ -183,62 +220,12 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Doing Time: File in a Cake — crouch-use iron bars/shears on cake or holding cake with iron nugget
-        if (p.isSecondaryUseActive() && state.is(Blocks.CAKE) && ExileSkills.has(p, FILE_IN_A_CAKE)) {
-            ItemStack fileCake = new ItemStack(Items.CAKE);
-            bakeFileInCake(fileCake);
-            if (!p.getInventory().add(fileCake)) p.drop(fileCake, false);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("doing_time"), 5.0, "file_in_a_cake");
+        if (p.isSecondaryUseActive() && state.is(Blocks.CAKE) && bake(p,pos)) {
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
             return;
         }
 
-        // Fermentation: Skim / Cellar Sense / Bottle Conditioning / Blend / House Style on kegs/barrels
-        if (p.isSecondaryUseActive() && isFermentBlock(state)) {
-            if (ExileSkills.has(p, SKIM) && held.isEmpty()) {
-                level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.7f, 1.3f);
-                level.sendParticles(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.2, 0.2, 0.2, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 4.0, "skim:" + (level.getDayTime() / 24000L));
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, CELLAR_SENSE) && !level.canSeeSky(pos.above())) {
-                level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 10, 0.4, 0.3, 0.4, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 4.0, "cellar_sense");
-            }
-            if (ExileSkills.has(p, BOTTLE_CONDITIONING) && (held.is(Items.GLASS_BOTTLE) || held.is(Items.POTION) || held.is(Items.HONEY_BOTTLE))) {
-                long day = level.getDayTime() / 24000L;
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putLong(CONDITIONED_DAY_KEY, day));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 5.0, "bottle_conditioning:" + day);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, BLEND) && !held.isEmpty() && !p.getOffhandItem().isEmpty()) {
-                String offId = BuiltInRegistries.ITEM.getKey(p.getOffhandItem().getItem()).toString();
-                markBlended(held, offId);
-                p.getOffhandItem().shrink(1);
-                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.1f);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 6.0, "blend");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, HOUSE_STYLE) && !held.isEmpty()) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putString(HOUSE_STYLE_KEY, p.getScoreboardName()));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("fermentation"), 7.0, "house_style");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-            }
-        }
     }
 
     private static void onBlockBreak(BlockEvent.BreakEvent event) {

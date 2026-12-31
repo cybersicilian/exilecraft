@@ -207,7 +207,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "weight": 1,
           "functions": [
             {

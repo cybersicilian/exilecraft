@@ -38,6 +38,7 @@ final class LawData extends SavedData {
     private final Map<UUID, Map<UUID, Record>> heat = new HashMap<>();
     private final Map<UUID, Charter.Temper> tempers = new HashMap<>();
     private final List<Carrying> carrying = new ArrayList<>();
+    final CompoundTag rumours=new CompoundTag();
     private final Map<UUID, Long> beds = new HashMap<>();
     /** Which heat records are a court's warrants rather than a town's (docs/crime/realm.md). */
     private final java.util.Set<UUID> courts = new java.util.HashSet<>();
@@ -215,6 +216,7 @@ final class LawData extends SavedData {
             bl.add(t);
         });
         tag.put("beds", bl);
+        tag.put("rumours",rumours.copy());
         ListTag cl = new ListTag();
         for (UUID c : courts) cl.add(net.minecraft.nbt.NbtUtils.createUUID(c));
         tag.put("courts", cl);
@@ -240,6 +242,7 @@ final class LawData extends SavedData {
 
     private static LawData load(CompoundTag tag, HolderLookup.Provider registries) {
         LawData d = new LawData();
+        d.rumours.merge(tag.getCompound("rumours"));
         ListTag h = tag.getList("heat", Tag.TAG_COMPOUND);
         for (int i = 0; i < h.size(); i++) {
             CompoundTag t = h.getCompound(i);

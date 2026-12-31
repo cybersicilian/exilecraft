@@ -25,7 +25,6 @@ advancement grant @s until exile_frontier:ender_dragon/essence_seeds
 advancement grant @s until exile_frontier:ender_dragon/autocraft
 advancement grant @s until exile_frontier:ender_dragon/eyes
 advancement grant @s until exile_frontier:ender_dragon/stronghold
-advancement grant @s until exile_frontier:ender_dragon/the_end
 exile trial skill all 55
 give @s minecraft:nether_star 1
 give @s minecraft:nether_star 1

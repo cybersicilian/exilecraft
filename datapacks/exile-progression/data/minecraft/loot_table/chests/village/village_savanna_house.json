@@ -165,7 +165,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "exile_wilderness:crude_glass_pane",
           "type": "minecraft:item"
         },
         {
@@ -183,14 +183,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:cooked_mutton_chops",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -251,7 +251,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "exile_tinkers:cordage",
           "type": "minecraft:item"
         },
         {
@@ -312,7 +312,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tconstruct:clear_glass_pane",
           "type": "minecraft:item"
         },
         {
@@ -330,14 +330,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -346,14 +346,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "farm_and_charm:kernels",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -398,7 +398,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "exile_wilderness:dried_sunmelon",
           "type": "minecraft:item"
         },
         {
@@ -520,14 +520,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "farmersdelight:rice",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -717,14 +717,14 @@
             {
               "add": false,
               "count": {
-                "max": 5.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "farm_and_charm:kernels",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -769,7 +769,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:torch",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item"
         },
         {

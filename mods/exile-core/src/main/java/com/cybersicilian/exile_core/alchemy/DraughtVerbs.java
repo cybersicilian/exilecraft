@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.character.RescuePolicy;
 import com.cybersicilian.exile_core.combat.RangedGear;
 import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.body.Sickness;
@@ -150,7 +151,7 @@ public final class DraughtVerbs {
     /** First, so no other death listener (drops, kill cams, meters) acts on a death the ashen flask takes back. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onDeath(LivingDeathEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && AlchemyEffects.level(p, ASHEN) > 0) {
+        if (e.getEntity() instanceof ServerPlayer p && RescuePolicy.rescuable(e) && AlchemyEffects.level(p, ASHEN) > 0) {
             e.setCanceled(true);   // once: alight at one heart instead
             AlchemyEffects.data(p).end(ASHEN);
             p.setHealth(2f);

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:chest_minecart_contraption",
+      "required": false
+    }
+  ]
+}

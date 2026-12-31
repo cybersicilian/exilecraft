@@ -15,6 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = Schedule.class, remap = false)
 abstract class ScheduleMixin implements ScheduleAuthor {
     @Unique private UUID exile$author;
+    @Unique private boolean exile$milk;
+
+    @Override
+    public boolean exile$milkRun() { return exile$milk; }
 
     @Override
     public UUID exile$writer() {
@@ -23,12 +27,16 @@ abstract class ScheduleMixin implements ScheduleAuthor {
 
     @Inject(method = "fromTag", at = @At("RETURN"), require = 1)
     private static void exile$read(HolderLookup.Provider lookup, CompoundTag tag, CallbackInfoReturnable<Schedule> cir) {
-        if (tag.hasUUID("ExileAuthor") && cir.getReturnValue() != null)
-            ((ScheduleMixin) (Object) cir.getReturnValue()).exile$author = tag.getUUID("ExileAuthor");
+        if (tag.hasUUID("ExileAuthor") && cir.getReturnValue() != null) {
+            var route = (ScheduleMixin) (Object) cir.getReturnValue();
+            route.exile$author = tag.getUUID("ExileAuthor");
+            route.exile$milk = tag.getBoolean("ExileMilkRun");
+        }
     }
 
     @Inject(method = "write", at = @At("RETURN"), require = 1)
     private void exile$save(HolderLookup.Provider lookup, CallbackInfoReturnable<CompoundTag> cir) {
         if (exile$author != null) cir.getReturnValue().putUUID("ExileAuthor", exile$author);
+        if (exile$milk) cir.getReturnValue().putBoolean("ExileMilkRun", true);
     }
 }

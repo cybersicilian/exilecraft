@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
-/** The same knapping, whittling, two-cord binding and bench plans used by hand. No bare tool shells or metal grants. */
+/** The same knapping, whittling, binding recipes and bench plans used by hand. No bare tool shells or metal grants. */
 @EventBusSubscriber(modid = ExileTinkers.MODID)
 public final class FieldTools {
     private FieldTools() {}
@@ -52,8 +52,9 @@ public final class FieldTools {
         }
         var handle = cut("tool_handle", Items.STICK);
         if (handle.isEmpty()) return;
-        var cord = Act0.CORDAGE.get();
-        var input = CraftingInput.of(1, 2, List.of(new ItemStack(cord), new ItemStack(cord)));
+        var tie = request.binding == null ? Act0.CORDAGE.get() : request.binding;
+        if (tie != Act0.CORDAGE.get() && tie != Act0.BARK_STRIP.get()) return;
+        var input = CraftingInput.of(1, 2, List.of(new ItemStack(tie), new ItemStack(tie)));
         var level = request.level;
         for (var recipe : level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level)) {
             var binding = recipe.value().assemble(input, level.registryAccess());

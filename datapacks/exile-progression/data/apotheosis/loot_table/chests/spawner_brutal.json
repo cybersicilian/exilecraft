@@ -51,16 +51,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:chalk",
           "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 6
-              }
+              "count": 2
             }
           ]
         },
@@ -233,22 +229,18 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "exile_wilderness:pine_resin",
           "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 6
-              }
+              "count": 2
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "farmersdelight:canvas",
           "weight": 20,
           "functions": [
             {
@@ -256,7 +248,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               }
             }
           ]
@@ -389,7 +381,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:amethyst_bronze_nugget",
           "weight": 10,
           "functions": [
             {
@@ -428,7 +420,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "botania:manaweave_cloth",
           "weight": 20,
           "functions": [
             {
@@ -436,7 +428,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 6
+                "max": 3
               }
             }
           ]

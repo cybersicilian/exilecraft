@@ -83,7 +83,9 @@ def main():
             if first and "icon" in st:
                 # Changing the artwork must not leave a route waiting on an absent mod.
                 owner = first["icon"].split(":")[0]
-                if owner not in ("minecraft", t["mod"], node["icon"].split(":")[0]):
+                # A single supplier must not hide a choice with other working solutions.
+                shared = all(n["icon"].split(":")[0] == owner for _, _, n in ways)
+                if (shared or st.get("all")) and owner not in ("minecraft", t["mod"], node["icon"].split(":")[0]):
                     node["requires"] = [owner]
             if ways:
                 if len(ways) > 1 and not st.get("description"):

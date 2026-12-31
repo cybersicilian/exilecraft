@@ -91,7 +91,7 @@ final class Receivers {
             long paid=target-allocated;
             allocated=target;
             b.pay(borrower,d.holder(),paid);
-            String receipt=d.kind()+" #"+d.id()+" · "+(paid<owed?"default":"repaid")+" "+paid+" of "+owed+
+            String receipt=d.kind()+" #"+d.id()+" · "+(paid<owed?"default":"repaid")+" "+DeskMoney.amount(paid)+" of "+DeskMoney.amount(owed)+
                 (paid<owed && b.get(lock(d.id()),d.asset())>0?" · seized "+d.units()+" "+d.asset():"");
             b.entry(borrower,receipt);
             b.entry(d.holder(),receipt);

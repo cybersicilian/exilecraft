@@ -46,8 +46,9 @@
     "c3": {
       "trigger": "exile_core:slain",
       "conditions": {
-        "match": "minecraft:creeper",
-        "count": 2
+        "match": "minecraft:creeper|#c:creepers",
+        "count": 2,
+        "tally": "minecraft:creeper"
       }
     },
     "after": {

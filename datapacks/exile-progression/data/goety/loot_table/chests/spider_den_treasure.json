@@ -70,15 +70,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "exile_wilderness:flinty_chalk"
         }
       ],
       "conditions": [
@@ -347,15 +343,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "create:crushed_raw_copper"
         }
       ],
       "conditions": [
@@ -566,15 +558,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 24.0,
-                "min": 20.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "exile_core:silver_foil"
         }
       ],
       "conditions": [
@@ -596,15 +584,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "create:brass_nugget"
         }
       ],
       "conditions": [
@@ -872,15 +856,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 24.0,
-                "min": 20.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "tconstruct:steel_shard"
         }
       ],
       "conditions": [
@@ -902,15 +882,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "tconstruct:cobalt_shard"
         }
       ],
       "conditions": [
@@ -932,15 +908,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "tconstruct:cobalt_shard"
         }
       ],
       "conditions": [
@@ -1042,15 +1014,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
+              "count": 2
             }
           ]
         }
@@ -1199,15 +1167,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 24.0,
-                "min": 20.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "oritech:small_copper_dust"
         }
       ],
       "conditions": [
@@ -1229,15 +1193,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_gold"
+          "name": "oritech:small_copper_dust"
         }
       ],
       "conditions": [
@@ -1259,15 +1219,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 12.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_copper"
+          "name": "oritech:small_copper_dust"
         }
       ],
       "conditions": [

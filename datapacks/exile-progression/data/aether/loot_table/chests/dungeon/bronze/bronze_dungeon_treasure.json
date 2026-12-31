@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "aether:ambrosium_shard"
         },
         {
           "type": "minecraft:tag",

@@ -72,15 +72,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:dry_leather"
         },
         {
           "type": "minecraft:item",
@@ -103,13 +99,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "supplementaries:rope"
         },
         {
           "type": "minecraft:item",
@@ -131,15 +127,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "farmersdelight:cooked_bacon"
         },
         {
           "type": "minecraft:tag",
@@ -405,15 +397,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "exile_core:hide_glue"
         },
         {
           "type": "minecraft:tag",
@@ -437,13 +425,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "meadow:linen"
         },
         {
           "type": "minecraft:item",
@@ -465,15 +453,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "farmersdelight:cooked_rice"
         },
         {
           "type": "minecraft:tag",
@@ -774,13 +758,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -862,30 +846,22 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "immersiveengineering:wirecoil_copper"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 12.0,
-                "min": 5.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "tconstruct:amethyst_bronze_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -907,15 +883,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 19.0,
-                "min": 9.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "exile_core:lead_foil"
         }
       ],
       "conditions": [
@@ -1118,7 +1090,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1165,15 +1137,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "farmersdelight:cooked_rice"
         },
         {
           "type": "minecraft:item",
@@ -1240,15 +1208,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 12.0,
-                "min": 5.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget"
+          "name": "exile_core:steel_spring"
         },
         {
           "type": "minecraft:item",
@@ -1263,7 +1227,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:netherite_scrap"
+          "name": "goety:dark_fabric"
         },
         {
           "type": "minecraft:item",
@@ -1490,15 +1454,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 2,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:tag",
@@ -1522,13 +1482,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
+                "max": 3,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "alexscaves:shadow_silk"
         },
         {
           "type": "minecraft:item",
@@ -1550,15 +1510,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_porkchop"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -1610,15 +1566,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "oritech:small_nickel_dust"
         },
         {
           "type": "minecraft:item",
@@ -1648,22 +1600,18 @@
               "add": false
             }
           ],
-          "name": "minecraft:netherite_scrap"
+          "name": "oritech:polymer_resin"
         },
         {
           "type": "minecraft:item",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 19.0,
-                "min": 9.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget"
+          "name": "exile_core:nickel_wire"
         }
       ],
       "conditions": [

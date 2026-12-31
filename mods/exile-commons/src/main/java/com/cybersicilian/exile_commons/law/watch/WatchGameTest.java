@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.town.Duties;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_commons.law.LawPerks;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.lockpick.Locks;
@@ -44,6 +45,39 @@ public final class WatchGameTest {
     private static final BlockPos BASE = new BlockPos(0, 40, 0);
 
     private WatchGameTest() {}
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void backRoomNeverOverwritesAPaidStandDown(GameTestHelper h) {
+        var p = MockPlayers.join(h, "room_guest");
+        var level = h.getLevel();
+        UUID who = Characters.id(p), town = UUID.randomUUID(), guard = UUID.randomUUID();
+        var at = h.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        try {
+            MockPlayers.trained(p, at, Skill.named("fencing"), 99, LawPerks.BACK_ROOM);
+            long now = level.getGameTime();
+            Watch.hunt(town, who, now);
+            LawPerks.hide(p, town, at);
+            h.assertTrue(Watch.looksAway(level, town, guard, who) && !Watch.hunted(town, who, now)
+                    && !Watch.looksAway(level, UUID.randomUUID(), guard, who)
+                    && !Watch.looksAway(level, town, guard, UUID.randomUUID())
+                    && !WatchData.get(p.server).standingDown(town, who, now), "only the guest is covered in this town");
+            p.moveTo(at.offset(11, 0, 0).getCenter());
+            h.assertTrue(!Watch.looksAway(level, town, guard, who), "outside the room the watch looks again");
+            p.moveTo(at.getCenter());
+            h.assertTrue(!Watch.looksAway(level, town, guard, who), "returning is not a new request");
+            Watch.lookAway(level, town, who, now + 4800);
+            LawPerks.hide(p, town, at);
+            p.moveTo(at.offset(11, 0, 0).getCenter());
+            h.assertTrue(!LawPerks.hidden(level, town, who) && WatchData.get(p.server).standingDown(town, who, now + 3000),
+                    "leaving cover must preserve a longer agreement");
+            p.moveTo(at.getCenter());
+            LawPerks.hide(p, town, at);
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.assertTrue(!LawPerks.hidden(level, town, who), "the room cannot shelter a sleeping guest");
+        h.succeed();
+    }
 
     /** A town with one guard, and a wanted player standing two blocks from it. */
     private record Scene(SettlementData.Town town, TownspersonEntity guard, ServerPlayer player) {
@@ -214,6 +248,36 @@ public final class WatchGameTest {
         WatchData.get(level.getServer()).free(s.who());
         done(s);
         if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aSentenceKeepsOnlyDeliveredNews(GameTestHelper h) {
+        var door = cell(h);
+        var scene = scene(h,"News Test");
+        var p = scene.player();
+        var data = WatchData.get(p.server);
+        var old = Watch.cellmate;
+        String error = null;
+        try {
+            if (!Jail.arrest(p,scene.guard(),scene.town())) { h.fail("No cell for news trial"); return; }
+            var sentence = data.sentence(scene.who()).orElseThrow();
+            MockPlayers.trained(p,sentence.inside,Skill.named("doing_time"),65,Jail.CELLMATE);
+            Watch.cellmate = (reader,spot) -> reader==p ? Optional.empty() : old.apply(reader,spot);
+            if (Jail.rumour(p,sentence) || sentence.cellmateTold) error = "An empty feed spent the rumour";
+            Watch.cellmate = (reader,spot) -> reader==p ? Optional.of(net.minecraft.network.chat.Component.literal("Test news"))
+                    : old.apply(reader,spot);
+            if (!Jail.rumour(p,sentence) || Jail.rumour(p,sentence)) error = "News must arrive exactly once";
+            var restored = WatchData.Sentence.load(sentence.save());
+            if (!restored.cellmateTold || Jail.rumour(p,restored)) error = "Rumour repeated after reload";
+            p.moveTo(door.south(3).getCenter());
+            if (restored.holds(p) || Watch.callJailer(p,door.east())) error = "Free player called a jailer";
+        } finally {
+            Watch.cellmate = old;
+            data.free(scene.who());
+            done(scene);
+        }
+        if (error!=null) h.fail(error);
         else h.succeed();
     }
 

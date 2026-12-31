@@ -125,7 +125,8 @@ public final class DailyTick {
             town.settlement.rebuilding.freeRepair = TownRooms.builder(server,town,
                     com.cybersicilian.exile_core.skills.ConstructionCraftPerks.BREACH_MENDER);
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
-                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
+                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)),
+                    () -> world.isPresent() && SiegeStores.feed(world.get(),town));
             town.shelves.afterWork(materials, town.settlement.market.stockView());
             if (!Settlement.SIMULATED.test(town.settlement)) {
                 crops.put(town.settlement.id, report.produced());

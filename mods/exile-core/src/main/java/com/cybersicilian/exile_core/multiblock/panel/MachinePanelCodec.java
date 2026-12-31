@@ -299,6 +299,7 @@ final class MachinePanelCodec {
             b.writeEnum(entry.kind());
             text(b,entry.reason());
         }
+        ResourceFrame.write(b,signals.contents());
     }
 
     private static PanelSignals readSignals(RegistryFriendlyByteBuf b) {
@@ -312,6 +313,6 @@ final class MachinePanelCodec {
         var log=new ArrayList<PanelSignals.Change>(entries);
         for (int i=0;i<entries;i++) log.add(new PanelSignals.Change(b.readVarLong(),b.readVarLong(),
                 b.readEnum(MachinePanel.Kind.class),readText(b)));
-        return new PanelSignals(points,log);
+        return new PanelSignals(points,log,ResourceFrame.read(b));
     }
 }

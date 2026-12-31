@@ -12,7 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "exile_core:platinum_wire",
           "weight": 35,
           "functions": [
             {
@@ -28,7 +28,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "tide:soulscale",
           "weight": 25,
           "functions": [
             {
@@ -60,7 +60,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:end_stone",
+          "name": "oritech:small_platinum_dust",
           "weight": 20,
           "functions": [
             {
@@ -68,7 +68,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               },
               "add": false
             }
@@ -92,16 +92,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 1
-              },
+              "count": 1,
               "add": false
             }
           ]

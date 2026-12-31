@@ -149,6 +149,7 @@ public final class FieldLab {
             ItemStack grains=c.h.copyWithCount(1); sign(grains,"Corned powder");
             mark(grains,"corned","1"); return c.make(grains);
         });
+        CellarActions.init();
         add("fermentation.sniff_the_bung", "a working keg", "Smell the batch to read days remaining.",
                 c -> c.block && KegWork.remaining(c.l,c.b)>0, c -> c.say(String.format(Locale.ROOT,"%.2f d",KegWork.remaining(c.l,c.b)/24000.0)));
         add("fermentation.top_up", "matching fresh must", "Top up the running keg.",

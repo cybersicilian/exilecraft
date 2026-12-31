@@ -38,7 +38,7 @@ import org.joml.Vector3f;
  *   <li><b>Pounce</b>: a sprinting jump that lands on a foe strikes it for half again your blow and bowls it over.</li>
  *   <li><b>Run Them Down</b>: a creature within 16 blocks running from you (farther each second, not after you) is
  *       slowed.</li>
- *   <li><b>Moonsworn</b>: use an empty hand on a crouching friend and your bite passes the curse to them.</li>
+ *   <li><b>Moonsworn</b>: offer a bite to a party member. They accept the curse in their own picker.</li>
  *   <li><b>Lord of the Hunt</b>: the wolves you've tamed within 24 blocks share your beast's strength and speed.</li>
  *   <li><b>Silverscar</b> (any time): once a silver wound has struck you and you live, silver bites you no harder than
  *       anyone.</li>
@@ -71,6 +71,7 @@ public final class WerewolfHunt {
                     && Forms.has(p, Werewolf.FORM) && ExileSkills.has(p, POUNCE)) LEAPING.put(p.getUUID(), true);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
+            forget(e.getEntity().getUUID());
             SCENTS.remove(e.getEntity().getUUID());
             LEAPING.remove(e.getEntity().getUUID());
         });
@@ -100,6 +101,7 @@ public final class WerewolfHunt {
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Moonsworn.tick(p);
         if (LEAPING.containsKey(p.getUUID())) pounce(p);
         if (p.tickCount % 20 != 0 || !NicheActs.real(p)) return;
         if (SCENTS.containsKey(p.getUUID())) {
@@ -165,13 +167,13 @@ public final class WerewolfHunt {
         }
     }
 
-    /** Moonsworn. */
+    public static void forget(UUID account) { Moonsworn.forget(account); }
+
     private static void onUsePlayer(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.getMainHandItem().isEmpty()
-                || !(e.getTarget() instanceof ServerPlayer friend) || !friend.isShiftKeyDown() || !beast(p) || !ExileSkills.has(p, MOONSWORN)) return;
+        if (e.isCanceled() || e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
+                || p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || !(e.getTarget() instanceof ServerPlayer friend)
+                || !Moonsworn.offer(p, friend)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (!Forms.afflict(friend, Werewolf.FORM)) return;
-        p.level().playSound(null, friend.blockPosition(), SoundEvents.WOLF_HOWL, SoundSource.PLAYERS, 1F, 0.9F);
     }
 }

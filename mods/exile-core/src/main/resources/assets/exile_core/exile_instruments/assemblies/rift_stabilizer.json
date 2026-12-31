@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "beam", "site", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_frontier:rift_stabilizer"],
   "signatures": ["astrolabe"],
   "material": "ceramic",

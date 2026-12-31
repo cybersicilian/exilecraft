@@ -5,7 +5,7 @@
       "item": "minecraft:lantern"
     },
     {
-      "item": "minecraft:torch"
+      "item": "exile_core:sunwort_bloom"
     }
   ],
   "output": {

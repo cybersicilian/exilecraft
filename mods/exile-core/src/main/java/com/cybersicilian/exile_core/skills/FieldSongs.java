@@ -41,7 +41,7 @@ public final class FieldSongs {
     private FieldSongs() {}
     static boolean instrument(PerkAction c) { return OddJobsWaveEightPerks.isInstrument(c.h); }
     static void init() {
-        NeoForge.EVENT_BUS.addListener(FieldSongs::note);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,FieldSongs::note);
         NeoForge.EVENT_BUS.addListener(FieldSongs::use);
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
         add("carousing.bar_song", "an instrument and a tavern audience", "Play for at least one awake patron. Allies in the room within ten blocks join in and recover for five seconds. Wait a minute to play again.",
@@ -74,7 +74,9 @@ public final class FieldSongs {
                 c -> LocalSky.nightAt(c.l,c.b) && c.h.isEmpty(), c -> hour(c,false));
     }
     static void note(NoteBlockEvent.Play e) {
-        if(e.getLevel() instanceof ServerLevel l) for(var p:l.players())
+        if(e.isCanceled() || !(e.getLevel() instanceof ServerLevel l)) return;
+        HandPlayed.sounded(l,e.getPos(),e.getVanillaNoteId());
+        for(var p:l.players())
             if(p.isShiftKeyDown() && p.blockPosition().closerThan(e.getPos(),12) && has(p,"musicianship.hum_a_few_bars"))
                 remember(p,SongPerks.noteName(e.getVanillaNoteId()));
     }
@@ -90,7 +92,7 @@ public final class FieldSongs {
     }
     static boolean play(PerkAction c) {
         sound(c.p,SoundEvents.NOTE_BLOCK_HARP.value(),1);
-        heard(c.p,null); SongPerks.songStarted(c.p); return true;
+        heard(c.p,null); return true;
     }
     static boolean hat(PerkAction c) {
         var sites=FieldMarks.get(c.l);

@@ -163,7 +163,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "aether:aechor_petal",
           "weight": 3
         }
       ]
@@ -225,7 +225,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "aether:aechor_petal",
           "weight": 6,
           "functions": [
             {
@@ -233,7 +233,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]

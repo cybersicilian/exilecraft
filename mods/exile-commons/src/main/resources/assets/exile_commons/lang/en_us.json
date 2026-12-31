@@ -1,4 +1,10 @@
 {
+  "exile_commons.management.move": "Move %s",
+  "exile_commons.management.speech": "Give a Pep Talk",
+  "exile_commons.management.heard": "You lifted the spirits of %s nearby workers.",
+  "exile_commons.management.hire": "Hire %1$s from %2$s for a Day · %3$s",
+  "exile_commons.management.agreed": "%1$s from %2$s has taken the job for a day.",
+  "exile_commons.management.expired": "Things have changed. Ask again for the current offer.",
   "exile_commons.gesture.hint": "%1$s + %2$s   ·   Stick at feet → pass   ·   Hands → work   ·   Bandage → heal",
   "exile_commons.errand.carry_spare_goods": "%4$s is short of %2$s and we've some to spare. Take these %1$s to %5$s there within %3$s days; they'll pay you.",
   "exile_commons.errand.carry_to": "to %s, %s",
@@ -36,6 +42,7 @@
   "item.exile_commons.forged_paper.writ": "A toll writ, good at any post",
   "item.exile_commons.forged_paper.patent": "A writ of title, in a lord's hand",
   "item.exile_commons.forged_paper.confession": "A confession, in a stranger's name",
+  "item.exile_commons.forged_paper.aged": "The ink has faded with the years",
   "item.exile_commons.forged_paper.sealed": "Sealed in wax",
   "item.exile_commons.road_tamper.tip": "Build one road tile per use with stone or gravel, starting with your off hand. Without either, you make a dirt path.",
   "message.exile_commons.no_town_here": "You're not in a town.",

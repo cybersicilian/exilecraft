@@ -1,0 +1,8 @@
+{
+  "_doc": "A ripe fruit harvested as a whole plant through Survival break events.",
+  "replace": false,
+  "values": [
+    { "id": "fruitsdelight:pineapple", "required": false },
+    { "id": "fishofthieves:pineapple_crop", "required": false }
+  ]
+}

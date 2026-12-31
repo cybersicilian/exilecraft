@@ -43,7 +43,9 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         Level level = be.getLevel();
         if (level == null) return;
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
-        BakedModel model = FrameMaterials.apply(be, model(be.model()));
+        FacadeRenderer.draw(be,partial,pose,buffers,blocks,light);
+        // A modular build shows its physical blocks. A solid shell over it could hide paid hatches.
+        BakedModel model = be.frameOffsets().isEmpty() ? FrameMaterials.apply(be, model(be.model())) : null;
         float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
         light = surfaceLight(level, be.getBlockPos(), light);
         int glow = FormedBodyRenderer.light(be.body(), light);
@@ -77,7 +79,8 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         boolean hot = com.cybersicilian.exile_core.multiblock.form.FormedGlow.glows(be.definition());   // a kiln's bricks (#2305)
         for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
             BlockState state = cell.getValue();
-            if (state.getRenderShape() == RenderShape.INVISIBLE) continue;
+            if (state.getRenderShape() == RenderShape.INVISIBLE
+                    || state.getBlock() instanceof com.cybersicilian.exile_core.multiblock.form.MachineFrame) continue;
             BlockPos o = cell.getKey();
             pose.pushPose();
             pose.translate(o.getX() + 0.5, o.getY() + 0.5, o.getZ() + 0.5);
@@ -122,7 +125,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
     // A camera beside the far stack may be looking away from the controller's chunk.
     @Override
     public boolean shouldRenderOffScreen(FormedMasterBlockEntity be) {
-        return be.originals().size() > 128;
+        return !be.frameOffsets().isEmpty() || be.originals().size() > 128;
     }
 
     @Override

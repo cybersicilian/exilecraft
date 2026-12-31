@@ -29,6 +29,8 @@ final class PlateDesk {
     private final InstrumentDeck deck;
     private final List<Hit> hits=new ArrayList<>();
     private final List<Hit> tabs=new ArrayList<>();
+    private final java.util.Set<String> fitted=new java.util.HashSet<>();
+    private List<MachinePage> order;
     private MachinePage page=WORK;
     private MachinePanel data;
     private PanelMeters meters;
@@ -42,6 +44,7 @@ final class PlateDesk {
         this.clock=clock;
         input=new CabinetInput(motion,send);
         deck=new InstrumentDeck(input,clock,initial,RackLayout.Bay.PLATE);
+        order=deck.order(TABS);
         meters=new PanelMeters(initial);
         data=initial;
     }
@@ -49,6 +52,7 @@ final class PlateDesk {
     MachinePanel data() { return data; }
     MachinePage page() { return page; }
     InstrumentBook book() { return input.motion.book; }
+    HousingBook.Shell shell() { return book().housing().select(data.era(),input.motion.rig.id()); }
     boolean gripped() { return deck.switches.gripped(); }
     void cancel() { deck.leave();input.cancel();hits.clear();tabs.clear();selected=null; }
 
@@ -57,6 +61,7 @@ final class PlateDesk {
         input.motion.accept(next,clock.getAsLong(),false);
         // The work bay contains a subset of the very same physical controls.
         deck.observe(next,page==WORK?TUNE:page);
+        order=deck.order(TABS);
         input.sync(next);
         meters=new PanelMeters(next);
         data=next;
@@ -79,20 +84,29 @@ final class PlateDesk {
     }
 
     private void head(WorldInk ink) {
-        int at=14;
-        for(var tab:TABS) {
+        int count=(int)order.stream().filter(t->t==WORK || deck.has(t)).count();
+        int index=0;
+        for(var tab:order) {
             if (tab!=WORK && !deck.has(tab)) continue;
-            Area box=new Area(at,11,100,41);
+            int at=14+400*index/count;
+            int width=14+400*++index/count-at;
+            Area box=new Area(at,11,width,41);
             boolean current=page==tab;
-            double depth=current?7:12;
-            ink.slab(at,13,98,37,4,depth,ink.stock.rim(),current?0x281d13:ink.stock.face());
+            // Leave an uninterrupted sightline over adjacent buttons at grazing angles.
+            double depth=current?(width>=88?7:10.45):12;
+            ink.slab(at,13,width-2,37,4,depth,ink.stock.rim(),current?0x281d13:ink.stock.face());
             ink.plane(depth+.4);
-            ink.die(current?InstrumentSprite.DOWN:InstrumentSprite.TAB,at,12,98,39);
+            ink.die(current?InstrumentSprite.DOWN:InstrumentSprite.TAB,at,12,width-2,39);
             int colour=current?CREAM:0x321d10;
-            glyph(ink,at+17,32,3.2,colour,tab.mark.rows(),depth+1);
-            ink.text(tab.label(),at+60,32,65,14.5,colour);
+            Component label=width>=88?tab.label():tab.compact();
+            int letters=ink.font.width(label);
+            if (width>=88) {
+                glyph(ink,at+15,32,2.9,colour,tab.mark.rows(),depth+1);
+                ink.text(label,box.cx()+9,32,width-31,14.5,colour);
+            } else if (letters<=width-11 || current) {
+                CabinetType.pair(ink,label,box.cx()-1,32,width-9,19,colour);
+            } else glyph(ink,box.cx()-1,32,3.3,colour,tab.mark.rows(),depth+1);
             tabs.add(new Hit(box,cell(box,tab.label(),tab.description(data),()->change(tab)),null,-1));
-            at+=100;
         }
         // The unclaimed copper badge is the original empty-hand use route into the full panel.
         ink.plane(7);
@@ -102,11 +116,8 @@ final class PlateDesk {
 
     private void meter(WorldInk ink,int index,Area box) {
         if (index>=meters.count()) return;
-        ink.recess(box);
-        ink.die(RackSprite.FASCIA,box.x(),box.y(),box.w(),box.h());
-        var face=new Area(box.x()+5,box.y()+3,box.w()-10,box.h()-7);
-        meters.dial(ink,input.motion,input.motion.layout.get("gauge."+index),index,face,true);
-        ink.pane(face.x()+10,face.y()+11,face.w()-20,face.h()-24,ink.depth()+.77);
+        var part=PlateMotion.gaugePart(input.motion.layout,index);
+        PanelMeters.mounted(ink,box,meters.plate(index),part.travel(),input.motion.gauge(index));
         var name=Component.translatable(data.gauges().get(index).label()).append(" · ").append(meters.plate(index).figure());
         Runnable more=deck.has(METERS)?()->change(METERS):null;
         hits.add(new Hit(box,cell(box,name,input.motion.notes.gauge(null,data.gauges().get(index)),more),null,-1));
@@ -118,38 +129,43 @@ final class PlateDesk {
         deck.switches.show(ink,hits,now,part,box);
         return true;
     }
-    private boolean control(WorldInk ink,Area box,long now,String... names) {
-        for(var key:names) if (control(ink,key,box,now)) return true;
-        return false;
+    private void window(WorldInk ink,Area box,List<String> sources,long now) {
+        for (String source:sources) {
+            if (fitted.contains(source)) continue;
+            if (source.startsWith("meter.")) {
+                if (!deck.front(ink,box,source.substring(6),hits,this::change)) continue;
+            } else if (source.startsWith("control.")) {
+                if (!control(ink,source.substring(8),box,now)) continue;
+            } else {
+                int index=source.charAt(6)-'0';
+                if (index>=meters.count()) continue;
+                meter(ink,index,box);
+            }
+            fitted.add(source);
+            return;
+        }
+        stamp(ink,box);
     }
 
     private void work(WorldInk ink,long now) {
         var motion=input.motion;
+        var plan=motion.windows;
         var switches=deck.switches;
-        switches.beginFront();
+        deck.beginFront();
+        fitted.clear();
         var glance=data.flow();
         boolean drive=switches.control("drive")!=null;
         boolean two=switches.control("halt")!=null;
-        boolean canRun=switches.control("run")!=null;
-        var motor=drive?new Area(130,60,256,120):ENGINE;
-        engine(ink,motion.rig,motor,motion.phase(),motion.moving(),stocked(glance.in()),stocked(glance.out()),
+        engine(ink,motion.rig,plan.engine(drive),motion.phase(),motion.moving(),stocked(glance.in()),stocked(glance.out()),
                 InstrumentMotion.fault(data));
-        if (meters.count()>0) meter(ink,0,UPPER);
-        else if (!control(ink,UPPER,now,"feed","lock","plan","vent","pace","ignition")) stamp(ink,UPPER);
-        if (!control(ink,LOWER,now,"redstone","direction","eject","press","take")) {
-            if (meters.count()>1) meter(ink,1,LOWER);
-            else stamp(ink,LOWER);
-        }
+        window(ink,plan.first(),plan.upper(),now);
+        window(ink,plan.second(),plan.lower(),now);
         if (drive) {
-            if (!control(ink,new Area(130,180,128,121),now,"eject","feed_rate","take_size")) stamp(ink,new Area(130,180,128,121));
-            control(ink,"drive",STROKE,now);
+            window(ink,plan.feed(),plan.auxiliary(),now);
+            control(ink,"drive",plan.stroke(),now);
         }
-        if (two) {
-            control(ink,"run",new Area(388,60,128,120),now);
-            control(ink,"halt",new Area(388,180,128,121),now);
-        } else if (canRun) control(ink,"run",HANDLE,now);
-        else if (meters.count()>1 && switches.control("direction")!=null) meter(ink,1,new Area(388,118,128,128));
-        else stamp(ink,HANDLE);
+        if (!control(ink,"run",plan.run(two),now)) window(ink,plan.run(two),plan.end(),now);
+        if (two) control(ink,"halt",plan.stop(),now);
     }
 
     private static boolean stocked(List<MachinePanel.Buffer> items) {
@@ -170,6 +186,7 @@ final class PlateDesk {
         var motion=input.motion;
         long now=clock.getAsLong();
         lastRender=now;
+        ink.mount(shell());
         ink.style(motion.style);
         motion.notes.observe(data);
         motion.advance(now);
@@ -200,17 +217,8 @@ final class PlateDesk {
             if (study!=null) line=study;
         }
         if (line==null || line.getString().isBlank()) line=tr("surface.help");
-        ink.plane(16);
-        var sentences=line.getString();
-        int split=sentences.lastIndexOf('\n');
-        if (split>0) {
-            ink.text(label,288,314,434,14.1,CREAM);
-            ink.text(sentences.substring(0,split).replace('\n',' '),288,330,432,12.7,LETTER);
-            ink.text(sentences.substring(split+1),288,346,432,12.9,LIT);
-        } else {
-            ink.text(label,288,320,434,16.8,CREAM);
-            ink.text(line,288,341,432,14.5,LETTER);
-        }
+        ink.plane(9.55);
+        CabinetType.footer(ink,label,line);
     }
 
     private int shift() { return page==WORK || tabs.contains(selected)?0:BANK_TOP; }

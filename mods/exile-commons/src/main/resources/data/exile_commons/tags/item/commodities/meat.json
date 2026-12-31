@@ -5,6 +5,14 @@
     "minecraft:porkchop",
     "minecraft:chicken",
     "minecraft:mutton",
-    "minecraft:rabbit"
+    "minecraft:rabbit",
+    {
+      "id": "farmersdelight:ham",
+      "required": false
+    },
+    {
+      "id": "meadow:raw_buffalo_meat",
+      "required": false
+    }
   ]
 }

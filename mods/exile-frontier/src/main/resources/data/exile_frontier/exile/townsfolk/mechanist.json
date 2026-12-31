@@ -51,6 +51,23 @@
       "count": 8,
       "copper": 120,
       "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "createaddition:spool",
+      "count": 2,
+      "copper": 90,
+      "per_day": 1
+    },
+    {
+      "item": "createaddition:electrum_spool",
+      "copper": 340,
+      "per_day": 1
+    },
+    {
+      "item": "ae2:quartz_glass",
+      "count": 2,
+      "copper": 305,
+      "per_day": 1
     }
   ]
 }

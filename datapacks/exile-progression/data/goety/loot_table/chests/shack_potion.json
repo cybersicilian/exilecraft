@@ -12,7 +12,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:wine_bottle"
         },
         {
           "type": "minecraft:tag",
@@ -21,7 +21,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar"
+          "name": "vinery:white_grapejuice"
         },
         {
           "type": "minecraft:item",
@@ -46,7 +46,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "hexalia:witchweed"
         },
         {
           "type": "minecraft:item",
@@ -230,7 +230,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "vinery:wine_bottle"
         },
         {
           "type": "minecraft:tag",
@@ -317,7 +317,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "farm_and_charm:yeast",
           "functions": [
             {
               "add": false,
@@ -347,7 +347,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "exile_core:copperleaf",
           "functions": [
             {
               "add": false,
@@ -534,7 +534,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "farm_and_charm:yeast",
           "functions": [
             {
               "add": false,
@@ -564,7 +564,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "functions": [
             {
               "add": false,
@@ -693,7 +693,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:hops"
         },
         {
           "type": "minecraft:item",
@@ -725,7 +725,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -805,7 +805,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "botania:mana_powder",
           "functions": [
             {
               "add": false,
@@ -957,7 +957,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle"
+          "name": "brewery:hops"
         },
         {
           "type": "minecraft:item",
@@ -965,7 +965,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar"
+          "name": "farm_and_charm:yeast"
         },
         {
           "type": "minecraft:item",
@@ -989,7 +989,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye"
+          "name": "exile_core:gravebell_bloom"
         },
         {
           "type": "minecraft:item",
@@ -1039,7 +1039,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar",
+          "name": "vinery:wine_bottle",
           "functions": [
             {
               "add": false,
@@ -1069,7 +1069,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
+          "name": "exile_wilderness:duskthorn",
           "functions": [
             {
               "add": false,
@@ -1084,7 +1084,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "farm_and_charm:yeast",
           "functions": [
             {
               "add": false,

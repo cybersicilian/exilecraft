@@ -57,10 +57,10 @@
         {
           "id": "sound_the_lid",
           "name": "Sound the Lid",
-          "text": "tap a coffin and hear whether it is empty",
+          "text": "tap a coffin or chest to tell empty, full and unopened lids apart",
           "level": 10,
-          "needs": "a coffin or chest",
-          "how": "Alt + Use · Listen for contents."
+          "needs": "an accessible coffin, grave or chest",
+          "how": "Alt + Use · Listen for a hollow, heavy or sealed lid without opening it."
         },
         {
           "id": "quiet_spade",
@@ -81,10 +81,10 @@
         {
           "id": "fill_it_in",
           "name": "Fill It In",
-          "text": "a grave you fill back in looks untouched: no grudge, no report",
+          "text": "cover a robbed grave with dirt to prevent outstanding reports and clear its theft grudge",
           "level": 40,
-          "needs": "a shovel",
-          "how": "Within five minutes of robbing a grave, crouch-use dirt on it: it looks untouched, with no grudge and no report."
+          "needs": "dirt",
+          "how": "Within five minutes of the theft, crouch-use dirt at the same grave. Reports already delivered stand."
         },
         {
           "id": "restless_help",

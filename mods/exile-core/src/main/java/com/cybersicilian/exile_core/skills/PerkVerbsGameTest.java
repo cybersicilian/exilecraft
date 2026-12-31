@@ -114,6 +114,57 @@ public final class PerkVerbsGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void aWalkerAvoidsContactWithoutCuringAnOldBurn(GameTestHelper h) {
+        var plain = player(h,"walk_plain",new BlockPos(1,1,3),"firemaking");
+        var walker = player(h,"walk_fire",new BlockPos(3,1,3),"firemaking",FirePerks.FIRE_WALK);
+        MockPlayers.check(h,List.of(plain,walker),() -> {
+            var level = h.getLevel();
+            var pos = h.absolutePos(new BlockPos(2,1,2));
+            var flame = Blocks.FIRE.defaultBlockState();
+            plain.setRemainingFireTicks(-1);
+            walker.setRemainingFireTicks(-1);
+            flame.entityInside(level,pos,plain);
+            flame.entityInside(level,pos,walker);
+            if (!plain.isOnFire() || walker.getRemainingFireTicks()!=-1) return "Fire contact did not distinguish the walker";
+            walker.setRemainingFireTicks(40);
+            flame.entityInside(level,pos,walker);
+            if (walker.getRemainingFireTicks()!=40) return "Fire Walk changed a pre-existing burn";
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void hotHandsRecoversOneRealServing(GameTestHelper h) {
+        var plain = player(h,"lift_plain",new BlockPos(1,1,3),"emberskin");
+        var cook = player(h,"lift_cook",new BlockPos(3,1,3),"emberskin",FirePerks.HOT_HANDS);
+        var at = new BlockPos(2,1,2);
+        MockPlayers.check(h,List.of(plain,cook),() -> {
+            h.setBlock(at,campfire(true));
+            var pos = h.absolutePos(at);
+            if (!(h.getLevel().getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity fire))
+                return "Missing hearth";
+            var meal = new ItemStack(Items.SALMON);
+            meal.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Catch"));
+            var expected = meal.copy();
+            var items = fire.getItems();
+            items.set(1,meal);
+            items.set(3,new ItemStack(Items.BEEF));
+            use(h,plain,at,ItemStack.EMPTY,false);
+            if (!plain.getMainHandItem().isEmpty() || !ItemStack.matches(expected,items.get(1))) return "Untrained lift";
+            use(h,cook,at,ItemStack.EMPTY,false);
+            if (!ItemStack.matches(expected,cook.getMainHandItem()) || !items.get(1).isEmpty()) return "Lost or duplicated dinner";
+            if (FirePerks.lift(cook,pos) || !items.get(3).is(Items.BEEF) || !CampfireBlock.isLitCampfire(h.getBlockState(at)))
+                return "Changed second slot, occupied hand or heat";
+            items.set(3,ItemStack.EMPTY);
+            cook.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            use(h,cook,at,ItemStack.EMPTY,false);
+            if (!cook.getMainHandItem().isEmpty() || cook.getInventory().countItem(Items.CHARCOAL)!=0)
+                return "An empty fire yielded free goods";
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
     public static void blowOnItRelightsADeadCampfire(GameTestHelper h) {
         ServerPlayer plain = player(h, "blow_plain", new BlockPos(1, 1, 3), "emberskin");
         ServerPlayer sharp = player(h, "blow_sharp", new BlockPos(3, 1, 3), "emberskin", HandVerbPerks.BLOW_ON_IT);

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.inventory;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.HomeChests;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BooleanSupplier;
@@ -101,7 +102,16 @@ public final class HandGrid {
 
             @Override
             public void onTake(Player p, ItemStack stack) {
-                batch(() -> super.onTake(p, stack));
+                batch(() -> {
+                    if (!(p instanceof ServerPlayer sp) || !HomeChests.draws(sp, sp.blockPosition())) {
+                        super.onTake(p, stack);
+                        return;
+                    }
+                    var before = new java.util.ArrayList<ItemStack>(craft.getContainerSize());
+                    for (int i = 0; i < craft.getContainerSize(); i++) before.add(craft.getItem(i).copy());
+                    super.onTake(p, stack);
+                    HomeChests.refill(sp, craft, before);
+                });
                 worked.set(0);   // the next one is worked from the start, even when it is the same thing
             }
         };

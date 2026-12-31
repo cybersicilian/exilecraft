@@ -505,7 +505,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:rose_gold_nugget",
           "weight": 3
         },
         {

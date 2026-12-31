@@ -82,6 +82,8 @@ public final class InstrumentAssets extends SimpleJsonResourceReloadListener {
                 sheets.add(candidate.craft().select(era,rig.id()).sheet());
             for(var sheet:sheets) if (resources.getResource(sheet).isEmpty())
                 throw new IllegalArgumentException("Missing instrument sheet "+sheet);
+            for (var image:candidate.media().textures()) if (resources.getResource(image).isEmpty())
+                throw new IllegalArgumentException("Missing medium texture "+image);
             ReliefProfile.reload(resources);
             book = candidate;
         } catch (RuntimeException ex) {

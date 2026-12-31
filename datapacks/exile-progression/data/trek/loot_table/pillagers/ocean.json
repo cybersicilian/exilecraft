@@ -44,13 +44,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5,
+                "max": 4,
                 "min": 3
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "weight": 5
         }
       ],
@@ -263,13 +263,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5,
+                "max": 4,
                 "min": 3
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:barley",
           "weight": 5
         }
       ],
@@ -334,13 +334,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6,
+                "max": 3,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "tide:copper_line",
           "weight": 4
         },
         {
@@ -372,7 +372,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tide:iron_line",
           "weight": 3
         },
         {
@@ -467,13 +467,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5,
+                "max": 3,
                 "min": 2
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "farm_and_charm:yeast",
           "weight": 5
         },
         {
@@ -483,13 +483,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5,
+                "max": 4,
                 "min": 3
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farm_and_charm:oat",
           "weight": 5
         }
       ],
@@ -735,13 +735,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5,
+                "max": 4,
                 "min": 3
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:carrot",
+          "name": "farmersdelight:cabbage",
           "weight": 5
         }
       ],
@@ -806,13 +806,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6,
+                "max": 3,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
+          "name": "tide:echo_bobber",
           "weight": 4
         },
         {
@@ -844,7 +844,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "tide:lavaproof_hook",
           "weight": 3
         },
         {
@@ -994,13 +994,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5,
+                "max": 3,
                 "min": 2
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:glass_bottle",
+          "name": "farm_and_charm:yeast",
           "weight": 5
         },
         {

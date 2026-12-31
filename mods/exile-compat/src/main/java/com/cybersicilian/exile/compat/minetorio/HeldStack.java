@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.logistics.depot.DepotBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +20,10 @@ final class HeldStack implements IItemHandlerModifiable {
     private final ServerLevel level;
     private final BlockPos pos;
 
-    HeldStack(ServerLevel level, BlockPos pos) {
+    private final Predicate<ItemStack> accepts;
+
+    HeldStack(ServerLevel level, BlockPos pos, Predicate<ItemStack> accepts) {
+        this.accepts = accepts;
         this.level = level;
         this.pos = pos;
     }
@@ -51,7 +55,7 @@ final class HeldStack implements IItemHandlerModifiable {
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (slot != 0 || stack.isEmpty()) return stack;
+        if (slot != 0 || stack.isEmpty() || !accepts.test(stack)) return stack;
         DepotBehaviour depot = depot();
         if (depot == null) return stack;
         ItemStack on = depot.getHeldItemStack();
@@ -80,6 +84,6 @@ final class HeldStack implements IItemHandlerModifiable {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return slot == 0;
+        return slot == 0 && accepts.test(stack);
     }
 }

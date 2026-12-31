@@ -24,7 +24,9 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * for, #1634) so the structure, its lore book, the discovery title and the map all agree. A landmark on no ledger site
  * has no account, and its book names no one (docs/lore-generation.md rule 4).
  */
-public final class LandmarkPiece extends StructurePiece {
+public final class LandmarkPiece extends StructurePiece implements com.cybersicilian.exile_core.history.SiteHistory.Recorded {
+    @Override public Optional<SiteAccount> siteAccount() { return account; }
+
     final LandmarkKind kind;
     final BlockPos origin;
     final long seed;

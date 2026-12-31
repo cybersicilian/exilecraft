@@ -153,7 +153,7 @@ public final class CheckRefinancing {
         var draft=b.draft();
         draft.act("p-chair",0,b.revision,command);
         String review=TradingDesk.review(b,draft,"p-chair",command,0,0);
-        assert review.contains("Repay 8") && review.contains("day 12") && review.contains("Deposits rank first");
+        assert review.contains("Repay "+DeskMoney.amount(8)) && review.contains("day 12") && review.contains("Deposits rank first");
         assert TradingDesk.view(b,"p-other",0,"Ford",0,List.of()).gap()==null;
         var offer=draft.deals.get(draft.firm(2).bill.serial());
         var paid=draft.draft();

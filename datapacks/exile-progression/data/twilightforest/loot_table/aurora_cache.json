@@ -146,14 +146,14 @@
             {
               "add": false,
               "count": {
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:leather",
+          "name": "exile_core:hide_glue",
           "type": "minecraft:item"
         }
       ],
@@ -180,7 +180,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "twilightforest:liveroot",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:red_thread",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:root",
           "weight": 25
         },
         {
@@ -189,17 +199,7 @@
           "weight": 25
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "weight": 25
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "weight": 25
-        },
-        {
-          "name": "minecraft:book",
+          "name": "twilightforest:raven_feather",
           "type": "minecraft:item",
           "weight": 25
         },

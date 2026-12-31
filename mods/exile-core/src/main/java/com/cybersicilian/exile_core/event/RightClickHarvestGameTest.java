@@ -67,7 +67,7 @@ public final class RightClickHarvestGameTest {
 
     static boolean covered(BlockState s) {
         Block b = s.getBlock();
-        if (s.is(HarvestEvents.ON_USE) || s.is(HarvestEvents.LOWER_HALF)) return true;
+        if (s.is(HarvestEvents.ON_USE) || s.is(HarvestEvents.WHOLE) || s.is(HarvestEvents.LOWER_HALF)) return true;
         if (b instanceof CropBlock) return !s.is(RCH_BLACKLIST);
         return b instanceof NetherWartBlock || b instanceof SweetBerryBushBlock;
     }

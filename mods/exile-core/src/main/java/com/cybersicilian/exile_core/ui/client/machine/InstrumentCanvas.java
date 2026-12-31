@@ -83,18 +83,15 @@ abstract class InstrumentCanvas {
     }
     /** Prefer two real lines to squeezing a long material name across a single narrow well. */
     void pair(Component name,double x,double y,double width,double height,int ink) {
-        if (font.width(name)*height/16 <= width) {
-            text(name,x,y,width,height*.62,ink);
-            return;
-        }
-        String t=name.getString();
-        int closest=-1;
-        for (int i=1;i<t.length()-1;i++) if (Character.isSpaceChar(t.charAt(i))
-                && (closest<0 || abs(i-t.length()/2)<abs(closest-t.length()/2))) closest=i;
-        if (closest<0) text(name,x,y,width,height*.7,ink);
-        else {
-            text(t.substring(0,closest),x,y-height*.25,width,height*.465,ink);
-            text(t.substring(closest+1),x,y+height*.25,width,height*.465,ink);
-        }
+        CabinetType.pair(this,name,x,y,width,height,ink);
+    }
+
+    void beginBadge(double x,double y,double w,double h) {}
+    void endBadge() {}
+
+    /** Normalized region of an atlas sprite or a standalone resource-pack texture. */
+    void sample(MediumSurface.Tile tile,double x,double y,double w,double h,
+                double a,double b,double width,double height,int colour,int light) {
+        tile(x,y,w,h,colour);
     }
 }

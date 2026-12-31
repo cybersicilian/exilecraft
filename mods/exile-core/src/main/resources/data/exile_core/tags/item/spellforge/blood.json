@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "botania:redstone_root",
+      "required": false
+    },
+    "exile_core:congealed_blood"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "create:electron_tube",
+      "required": false
+    },
+    "exile_core:starglass_shard"
+  ]
+}

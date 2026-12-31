@@ -24,6 +24,8 @@ class Pin(NamedTuple):
 
 
 PINS = [
+    Pin("config/accessories_compat.json5", "addPocketSlot", True,
+        "Keep the three Curios accessory slots available for flasks and fused gear."),
     Pin("config/supplementaries-common.toml", "building.blackboard.enabled", True,
         "Draw in colour on the board or edit connected boards with an empty hand."),
     Pin("config/supplementaries-common.toml", "building.blackboard.colored_blackboard", True,

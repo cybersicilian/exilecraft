@@ -2,25 +2,16 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:foods"
+      "item": "farmersdelight:cabbage_leaf"
     },
     {
-      "tag": "c:foods"
+      "item": "farmersdelight:kelp_roll"
     },
     {
-      "tag": "c:foods"
+      "item": "create:sweet_roll"
     },
     {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
-      "tag": "c:foods"
-    },
-    {
-      "item": "ars_nouveau:conjuration_essence"
+      "item": "ars_nouveau:earth_essence"
     }
   ],
   "output": {

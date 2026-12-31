@@ -34,7 +34,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds"
+          "name": "twilightforest:duskberry"
         },
         {
           "type": "minecraft:item",
@@ -49,7 +49,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:flint"
+          "name": "twilightforest:root"
         },
         {
           "type": "minecraft:item",
@@ -87,7 +87,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal"
+          "name": "tconstruct:blazing_bone"
         }
       ],
       "rolls": 1.0

@@ -399,7 +399,7 @@ public final class NicheActs {
         } else if (emptyHanded(e) && rationed(e.getEntity(), "lick", LICK_GAP)) {
             pay(e.getEntity(), LICK, block(state), 0);
             OddJobs.licked((ServerPlayer) e.getEntity(), state);
-            com.cybersicilian.exile_core.skills.HugLickPerks.licked((ServerPlayer) e.getEntity(), state);
+            com.cybersicilian.exile_core.skills.HugLickPerks.licked((ServerPlayer) e.getEntity(), e.getPos(), state);
         }
     }
 
@@ -410,7 +410,7 @@ public final class NicheActs {
         Entity target = e.getTarget();
         if (emptyHanded(e)) {
             if (target instanceof Animal && oncePerDay(target, "petted")) pay(e.getEntity(), PET, type(target), 0);
-            else if (real(target) && rationed(e.getEntity(), "hug:" + target.getUUID(), HOUR)) {
+            else if (real(target) && rationed(e.getEntity(), "hug:" + Characters.idOf(target), HOUR)) {
                 pay(e.getEntity(), HUG, null, 0);
                 OddJobs.hugged((ServerPlayer) e.getEntity(), (ServerPlayer) target);
                 com.cybersicilian.exile_core.skills.HugLickPerks.hugged((ServerPlayer) e.getEntity(), (ServerPlayer) target);

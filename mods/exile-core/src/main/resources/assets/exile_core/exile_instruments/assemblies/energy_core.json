@@ -1,4 +1,5 @@
 {
+  "windows": {"upper": ["meter.charge", "gauge.0"], "lower": ["meter.balance", "control.redstone", "gauge.1"], "tabs": ["work", "power", "site", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "hosts": ["block/draconicevolution:energy_core"],
   "signatures": [],

@@ -122,7 +122,19 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+// Optional client QA sources run against the pack's own five data packs.
+// Keep the standalone tour's fallback terrain out of full-profile test jars.
+def lensFixture = providers.gradleProperty('lensFixture')
+if (lensFixture.isPresent()) {
+    sourceSets.main.java.srcDir(file(lensFixture.get()))
+    tasks.named('jar') { exclude 'data/**' }
+}
+
 dependencies {
+    if (lensFixture.isPresent()) {
+        compileOnly project(':exile-command')
+        compileOnly project(':exile-commons')
+    }
     // Exile Core, for the "@recipes" tour step (LensRecipes). Optional: Lens only names it behind
     // ModList.isLoaded("exile_core").
     compileOnly project(':exile-core')

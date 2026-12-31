@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "I I",
-    "IBI",
+    "P P",
+    "RBR",
     "SSS"
   ],
   "key": {
-    "I": {
-      "tag": "c:ingots/iron"
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "tag": "c:rods/iron"
     },
     "B": {
       "tag": "c:storage_blocks/iron"

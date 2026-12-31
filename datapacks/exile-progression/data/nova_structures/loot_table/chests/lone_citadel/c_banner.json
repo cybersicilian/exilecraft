@@ -56,7 +56,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:blue_dye",
+          "name": "botania:blue_mystical_petal",
           "weight": 4
         },
         {
@@ -268,7 +268,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:blue_dye",
+          "name": "botania:red_mystical_petal",
           "weight": 4
         },
         {
@@ -479,7 +479,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:blue_dye",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 4
         },
         {
@@ -976,7 +976,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:blue_dye",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 4
         },
         {
@@ -1066,7 +1066,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool",
+          "name": "goety:chill_fabric",
           "weight": 4
         },
         {

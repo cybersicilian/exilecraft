@@ -20,6 +20,17 @@
                 "min": 3,
                 "max": 7
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "supplementaries:ash",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -80,6 +91,17 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "chemlib:sodium_carbonate_dust",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

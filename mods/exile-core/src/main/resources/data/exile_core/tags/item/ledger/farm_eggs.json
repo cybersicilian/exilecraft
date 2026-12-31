@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "duckling:duck_egg",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:goose_egg",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:emu_egg",
+      "required": false
+    }
+  ]
+}

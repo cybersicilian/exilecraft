@@ -140,14 +140,8 @@ final class CabinetInk extends InstrumentCanvas {
         if (width<1 || height<1) return;
         int length=font.width(value);
         if (length==0) return;
-        double scale=min(height/8,width/length);
-        if (scale<.65 && width>15) {
-            value=MachineRows.fit(font,value,(int)(width/.65));
-            length=font.width(value);
-            if (length==0) return;
-            scale=min(height/8,width/length);
-        }
-        push(cx-length*scale*.5,cy-3.7*scale,scale,scale);
+        var line=CabinetType.fit(length,cx,cy,width,height,shadow);
+        push(line.left(),line.top(),line.scale(),line.scale());
         g.drawString(font,value,0,0,rgb|0xff000000,shadow);
         pop();
     }
@@ -161,5 +155,22 @@ final class CabinetInk extends InstrumentCanvas {
     private static String grouped(String s) {
         if (s.length()<4 || s.length()>18 || !s.chars().allMatch(c -> c>='0' && c<='9')) return s;
         return number(Long.parseLong(s));
+    }
+
+    @Override void sample(MediumSurface.Tile tile,double x,double y,double w,double h,
+                          double a,double b,double width,double height,int colour,int brightness) {
+        if (w<=0 || h<=0) return;
+        blend();
+        push(x,y,w,h);
+        g.setColor((colour>>16&255)/255f,(colour>>8&255)/255f,(colour&255)/255f,(colour>>>24)/255f);
+        try {
+            // Subpixel normalized UVs, including the current frame of an animated atlas sprite.
+            int size=32768;
+            g.blit(tile.atlas(),0,0,1,1,(float)((tile.u()+a*tile.width())*size),(float)((tile.v()+b*tile.height())*size),
+                    max(1,(int)round(width*tile.width()*size)),max(1,(int)round(height*tile.height()*size)),size,size);
+        } finally {
+            g.setColor(1,1,1,1);
+            pop();
+        }
     }
 }

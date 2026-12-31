@@ -23,7 +23,7 @@ public final class PocketNet {
 
     /**
      * Server to client: a mark's pocket. {@code items} holds each pocket, then the hands; a pocket the thief can't see
-     * into (no Light Touch) is sent empty with its bit set in {@code full}. {@code ticks} is how long a lift takes.
+     * into (no Light Touch) is sent empty with occupancy and optional Window Shop shape in {@code full}. {@code ticks} is how long a lift takes.
      */
     public record View(int entity, Component name, List<ItemStack> items, int full, int hands, boolean plant, int ticks)
             implements CustomPacketPayload {

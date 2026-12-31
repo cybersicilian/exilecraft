@@ -62,11 +62,11 @@ public final class HazardPerks {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, HazardPerks::onTaken);
         NeoForge.EVENT_BUS.addListener(HazardPerks::onHit);
         ServerPerkTicks.add(HazardPerks::onTick);
-        NeoForge.EVENT_BUS.addListener(HazardPerks::onKill);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,HazardPerks::onKill);
     }
 
     private static CompoundTag tag(ServerPlayer p) {
-        CompoundTag root = p.getPersistentData();
+        CompoundTag root = PerkAction.state(p);
         if (!root.contains(KEY)) root.put(KEY, new CompoundTag());
         return root.getCompound(KEY);
     }
@@ -79,7 +79,9 @@ public final class HazardPerks {
         if (passing || e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         Resist r = Resistances.against(e.getSource());
         if (r == Resist.LIGHTNING) {
-            if (e.getSource().getEntity() instanceof LivingEntity foe && foe != p && ExileSkills.has(p, OVERLOAD)) {
+            if (e.getSource().getEntity() instanceof LivingEntity foe && foe != p && !p.isAlliedTo(foe)
+                    && !(foe instanceof ServerPlayer ally && com.cybersicilian.exile_core.company.Fellows.sameParty(p,ally))
+                    && ExileSkills.has(p, OVERLOAD)) {
                 pass(p, foe, e.getSource(), e.getAmount());
             }
             if (ExileSkills.has(p, ARC)) {
@@ -118,9 +120,10 @@ public final class HazardPerks {
         }
     }
 
-    private static Mob nearestFoe(ServerPlayer p, double range) {
+    static Mob nearestFoe(ServerPlayer p, double range) {
         Mob best = null;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(range), m -> m instanceof Enemy && m.isAlive())) {
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(range), m -> m instanceof Enemy
+                && m.isAlive() && !p.isAlliedTo(m) && m.distanceToSqr(p) <= range * range && p.hasLineOfSight(m))) {
             if (best == null || m.distanceToSqr(p) < best.distanceToSqr(p)) best = m;
         }
         return best;
@@ -144,7 +147,7 @@ public final class HazardPerks {
         }
         if (t.getBoolean("forged")) {
             t.remove("forged");
-            foe.igniteForSeconds(FORGED_FIRE);
+            if (ExileSkills.has(p,FORGED)) foe.igniteForSeconds(FORGED_FIRE);
         }
         if (p.getMainHandItem().isEmpty() && p.hasEffect(MobEffects.POISON) && ExileSkills.has(p, VENOMOUS)) {
             foe.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), p);
@@ -166,8 +169,13 @@ public final class HazardPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0 || !NicheActs.real(p)) return;
         CompoundTag t = tag(p);
         boolean burning = p.isOnFire();
+        if (!p.isAlive()) {
+            t.remove("burned");
+            t.remove("forged");
+            return;
+        }
         if (burning) {
-            t.putBoolean("burned", true);
+            if (ExileSkills.has(p,FORGED)) t.putBoolean("burned", true);
             if (ExileSkills.has(p, TRAILBLAZER)) {
                 Vec3 ahead = p.getLookAngle().multiply(1, 0, 1);
                 for (Mob m : MovePerks.chasers(p)) {
@@ -189,6 +197,7 @@ public final class HazardPerks {
 
     /** Milking: killing a venomous beast drops a vial of its venom. */
     private static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer dead) PerkAction.state(dead).remove(KEY);
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, MILKING)) return;
         LivingEntity prey = e.getEntity();
         if (!venomous(prey)) return;

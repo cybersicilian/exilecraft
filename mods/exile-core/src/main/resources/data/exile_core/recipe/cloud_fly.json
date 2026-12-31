@@ -1,19 +1,33 @@
 {
-  "_comment": "Made bait, Act 3 (sky lakes): a white feather fly tied on a gold hook. Wears out after 32 fish.",
+  "_comment": "The Cloud Fly draws sky fish and lasts for 32 catches.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:gold_nugget"
+      "item": "tide:fishing_hook"
     },
     {
-      "item": "minecraft:feather"
+      "tag": "c:feathers"
     },
     {
-      "item": "minecraft:feather"
+      "item": "exile_wilderness:cloudcloth"
     },
     {
-      "item": "minecraft:string"
+      "item": "ars_nouveau:magebloom_fiber"
     }
   ],
   "result": {

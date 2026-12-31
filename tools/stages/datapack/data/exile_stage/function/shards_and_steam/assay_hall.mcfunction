@@ -5,7 +5,6 @@ advancement grant @s from exile_core:landfall/root
 advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s only exile_frontier:shards_and_steam/root
 advancement grant @s until exile_frontier:shards_and_steam/assay_lock
-advancement grant @s until exile_frontier:shards_and_steam/assay_lock
 exile trial skill all 10
 give @s exile_core:silver_bars 4
 give @s minecraft:tinted_glass 2

@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "stock", "drive", "tools", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:field_gantry_13", "exile_core:field_gantry_5", "exile_core:field_gantry_9"],
   "signatures": ["winch"],
   "material": "era",

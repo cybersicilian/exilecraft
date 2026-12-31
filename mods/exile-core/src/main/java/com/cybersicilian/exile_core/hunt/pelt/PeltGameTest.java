@@ -31,6 +31,10 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -75,11 +79,25 @@ public final class PeltGameTest {
                 }
                 victim.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5)));
                 helper.getLevel().addFreshEntity(victim);
-                victim.hurt(hunter.damageSources().playerAttack(hunter), 100000f);
+                // The Hunting yield passive may add a copy of the first drop at LOWEST. Count the guaranteed
+            // species pelt before that roll, then check the items that actually reached the ground too.
+            var base = new BeforeYield(victim);
+            NeoForge.EVENT_BUS.register(base);
+            try {
+                helper.assertTrue(victim.hurt(hunter.damageSources().playerAttack(hunter), 100000f)
+                        && victim.isDeadOrDying(), "the pelted animal survived");
+            } finally {
+                NeoForge.EVENT_BUS.unregister(base);
+            }
+            helper.assertTrue(base.count == 1, "expected exactly one guaranteed pelt, got " + base.count);
                 ResourceLocation species = BuiltInRegistries.ENTITY_TYPE.getKey(type.get());
                 List<ItemEntity> pelts = helper.getLevel().getEntitiesOfClass(ItemEntity.class,
                         new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(8), d -> d.getItem().is(Pelts.PELT.get()));
-                helper.assertTrue(pelts.size() == 1, "a Hunting 99 kill of " + species + " should drop one pelt, found " + pelts.size());
+                int total = pelts.stream().mapToInt(d -> d.getItem().getCount()).sum();
+            helper.assertTrue(total >= 1 && total <= 2, species + " dropped " + total + " pelts after the yield roll");
+            for (ItemEntity d : pelts) {
+                helper.assertTrue(species.equals(d.getItem().get(Pelts.SPECIES.get())), "wrong pelt for " + species);
+            }
                 ItemStack pelt = pelts.get(0).getItem();
                 helper.assertTrue(species.equals(pelt.get(Pelts.SPECIES.get())), "the pelt should carry " + species + ", got " + pelt.getComponents());
                 helper.assertTrue(pelt.getHoverName().getString().contains(type.get().getDescription().getString()),
@@ -149,5 +167,22 @@ public final class PeltGameTest {
                 "a laid rug should read as a trophy of " + species);
         helper.assertFalse(HuntTrophies.wards(level.getBlockState(helper.absolutePos(at))), "a rug should not ward");
         helper.succeed();
+    }
+
+    /** A per-kill observation. Do not change the drop list or the player's skill. */
+    public static final class BeforeYield {
+        private final LivingEntity target;
+        private int count;
+
+        BeforeYield(LivingEntity target) {
+            this.target = target;
+        }
+
+        @SubscribeEvent(priority = EventPriority.LOW)
+        public void inspect(LivingDropsEvent event) {
+            if (event.getEntity() != target) return;
+            count += event.getDrops().stream().map(ItemEntity::getItem).filter(s -> s.is(Pelts.PELT.get()))
+                    .mapToInt(ItemStack::getCount).sum();
+        }
     }
 }

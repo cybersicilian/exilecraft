@@ -183,7 +183,7 @@ public final class WorkshopRecipes {
                 case 'N' -> "#c:nuggets/iron";
                 case 'B' -> "#c:plates/iron";
                 case 'G' -> "#c:glass_panes";
-                case 'M' -> "minecraft:clay_ball";
+                case 'M' -> CLAY;
                 case 'A' -> "minecraft:minecart";
                 case 'K' -> "create:shaft";
                 case 'L' -> "#minecraft:wooden_slabs";

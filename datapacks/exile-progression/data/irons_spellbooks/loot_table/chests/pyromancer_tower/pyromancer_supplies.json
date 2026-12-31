@@ -28,12 +28,12 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "dustydecorations:ink_and_quill"
         },
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:tag",
@@ -170,7 +170,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
@@ -324,12 +324,12 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:pumpkin"
+          "name": "farmersdelight:onion"
         },
         {
           "type": "minecraft:tag",
@@ -707,17 +707,17 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:paper"
+          "name": "botania:phantom_ink"
         },
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:pumpkin"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:obsidian"
+          "name": "ae2:quartz_glass"
         },
         {
           "type": "minecraft:item",

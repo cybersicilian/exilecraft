@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    " N ",
-    "NBN",
+    " W ",
+    "WBW",
     " C "
   ],
   "key": {
-    "N": {
-      "tag": "c:nuggets/iron"
+    "W": {
+      "tag": "c:wires/iron"
     },
     "B": {
       "item": "minecraft:iron_bars"
     },
     "C": {
-      "tag": "c:ingots/copper"
+      "tag": "c:plates/copper"
     }
   },
   "result": {

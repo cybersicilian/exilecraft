@@ -8,6 +8,19 @@ import static com.cybersicilian.exile.rules.work.job.WorkRota.Duty.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WorkRotaTest {
+    @Test void onlyARunningSupplyTaskDefersRecovery() {
+        boolean[] carrying = {false};
+        WorkRota.SupplyTrip trip = () -> carrying[0];
+        WorkRota.SupplyTrip role = () -> WorkRota.SupplyTrip.active(true, trip);
+        assertFalse(WorkRota.SupplyTrip.active(true, role));
+        assertFalse(WorkRota.SupplyTrip.active(true, null));
+        carrying[0] = true;
+        assertTrue(WorkRota.SupplyTrip.active(true, role));
+        assertFalse(WorkRota.SupplyTrip.active(false, role));
+        carrying[0] = false;
+        assertFalse(WorkRota.SupplyTrip.active(true, role));
+    }
+
     private final Demand empty = new Demand(0, 0, true);
     private final Demand paid = new Demand(64, 0, true);
     private final Demand billed = new Demand(100, 8, true);

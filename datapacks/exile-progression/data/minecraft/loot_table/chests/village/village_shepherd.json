@@ -11,14 +11,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool",
+          "name": "supplementaries:rope",
           "type": "minecraft:item",
           "weight": 6
         },
@@ -157,14 +157,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool",
+          "name": "supplementaries:rope",
           "type": "minecraft:item",
           "weight": 6
         },
@@ -246,14 +246,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 5,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "brewery:dried_wheat",
           "type": "minecraft:item",
           "weight": 6
         }
@@ -405,14 +405,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 5,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "create:wheat_flour",
           "type": "minecraft:item",
           "weight": 6
         }
@@ -601,14 +601,14 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
+                "max": 5,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:barley",
           "type": "minecraft:item",
           "weight": 6
         }
@@ -709,14 +709,14 @@
             {
               "add": false,
               "count": {
-                "max": 8.0,
+                "max": 3,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:white_wool",
+          "name": "alexscaves:shadow_silk",
           "type": "minecraft:item",
           "weight": 6
         },

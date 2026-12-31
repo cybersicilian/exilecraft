@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.hints.GameplayDiscovery;
@@ -24,23 +25,24 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
- * Copying a town's prices onto paper (#2125): with a book and quill in hand at the town's market, a sheet of plain paper
- * from the pack becomes a {@link PriceSlip}: the town's name, today, and each good the town deals in at today's price
+ * Copying prices (#2125). With a book and quill in hand at the town's market, one blank sheet of parchment or paper
+ * from the pack becomes a {@link PriceSlip} with the town, date and current prices
  * ({@link Market#price} at its {@code target}). Read on the Ledger's Plan page in another town. The market stall calls
  * it, and so does the market board (#2123, {@code world/MarketBoard}), which lists the same goods.
  */
 public final class PriceSlips {
     private PriceSlips() {}
 
-    /** Copies {@code town}'s prices for {@code p} at {@code at}; false, with a paper shown over it, when they carry none. */
+    /** Show both available writing materials above the stall if the customer lacks a blank sheet. */
     public static boolean copy(ServerLevel level, ServerPlayer p, SettlementData.Town town, BlockPos at) {
         Inventory inv = p.getInventory();
         IItemHandler pack = PackRows.of(p);
-        if (!takePaper(inv, pack)) {
-            Cue.want(p, at, new ItemStack(Items.PAPER));
+        ItemStack sheet = takeSheet(inv, pack);
+        if (sheet.isEmpty()) {
+            Cue.want(p, at, RoleMaterials.PARCHMENT.get(), Items.PAPER);
             return false;
         }
-        ItemStack slip = slip(level, town).write();
+        ItemStack slip = slip(level, town).writeOn(sheet);
         if (!inv.add(slip) && !slip.isEmpty()) {
             if (pack != null) slip = ItemHandlerHelper.insertItemStacked(pack, slip, false);
             if (!slip.isEmpty()) p.drop(slip, false);
@@ -50,26 +52,21 @@ public final class PriceSlips {
         return true;
     }
 
-    /** Prefer loose paper. Only the handler may withdraw a sheet from the worn pack. */
-    static boolean takePaper(Inventory inv, IItemHandler pack) {
+    /** Prefer loose sheets. Only the handler may withdraw a sheet from the worn pack. */
+    static ItemStack takeSheet(Inventory inv, IItemHandler pack) {
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack stack = inv.getItem(i);
-            if (blank(stack)) {
-                inv.removeItem(i, 1);
-                return true;
-            }
+            if (RoleMaterials.blankSheet(stack)) return inv.removeItem(i, 1);
         }
         if (pack != null) {
             for (int i = 0; i < pack.getSlots(); i++) {
-                if (blank(pack.getStackInSlot(i)) && blank(pack.extractItem(i, 1, true))
-                        && !pack.extractItem(i, 1, false).isEmpty()) return true;
+                if (!RoleMaterials.blankSheet(pack.getStackInSlot(i)) || !RoleMaterials.blankSheet(pack.extractItem(i, 1, true)))
+                    continue;
+                var sheet = pack.extractItem(i, 1, false);
+                if (!sheet.isEmpty()) return sheet;
             }
         }
-        return false;
-    }
-
-    private static boolean blank(ItemStack stack) {
-        return stack.is(Items.PAPER) && !stack.has(PriceSlip.SLIP.get());
+        return ItemStack.EMPTY;
     }
 
     /** Today's slip for {@code town}: each good its tier deals in that has an item, at today's price. */

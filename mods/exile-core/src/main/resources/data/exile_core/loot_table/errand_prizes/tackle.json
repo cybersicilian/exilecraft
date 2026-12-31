@@ -35,12 +35,42 @@
               "function": "minecraft:set_count",
               "count": 3
             }
+          ],
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 1
+            }
           ]
         },
         {
           "type": "minecraft:item",
           "name": "exile_core:lure",
-          "weight": 1
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 5
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/line",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "exile_core:errand_prizes/lucky",
+          "expand": true,
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "exile_core:player_act",
+              "act": 1
+            }
+          ]
         }
       ]
     }

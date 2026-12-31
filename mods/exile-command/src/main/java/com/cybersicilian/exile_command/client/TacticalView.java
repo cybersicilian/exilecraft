@@ -35,6 +35,7 @@ public final class TacticalView {
     private static final Matrix4f VIEW_PROJ = new Matrix4f();
     private static Vec3 camera = Vec3.ZERO;
     private static boolean captured;
+    private static double verticalScale = 1;
     private static BlockPos post = BlockPos.ZERO;
     private static int range;
     private static double focusX, focusZ, groundY;
@@ -98,6 +99,16 @@ public final class TacticalView {
         focusZ = f[1];
     }
 
+    static ZoneFrame frame() { return new ZoneFrame(focusX, focusZ, lift, yaw, pitch); }
+    static double verticalScale() { return verticalScale; }
+
+    static void frame(ZoneFrame f) {
+        yaw = f.yaw();
+        pitch = BirdsEye.clampPitch(f.pitch());
+        lift = BirdsEye.clampLift(f.lift());
+        lookAt(new Vec3(f.x(), groundY, f.z()));
+    }
+
     /** Pans by {@code right} and {@code forward} screens' worth of blocks scaled by height, so it feels the same zoomed in or out. */
     static void pan(double right, double forward) {
         double[] f = BirdsEye.pan(focusX, focusZ, yaw, right * lift, forward * lift, post.getX() + 0.5, post.getZ() + 0.5, range);
@@ -155,6 +166,7 @@ public final class TacticalView {
     @SubscribeEvent
     public static void onStage(RenderLevelStageEvent e) {
         if (!active || e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
+        verticalScale = Math.abs(e.getProjectionMatrix().m11());
         VIEW_PROJ.set(e.getProjectionMatrix()).mul(e.getModelViewMatrix());
         camera = e.getCamera().getPosition();
         captured = true;

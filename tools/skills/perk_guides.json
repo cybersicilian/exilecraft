@@ -1129,19 +1129,19 @@
  },
  "doing_time.cellmate": {
   "needs": "",
-  "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
+  "how": "Talk to your cellmate or wait half a minute. If there is no news, try again later."
  },
  "doing_time.commissary": {
-  "needs": "beads",
-  "how": "While serving a sentence, talk to the jailer to buy food."
+  "needs": "four garnet beads",
+  "how": "While serving time, talk to a guard of the town holding you."
  },
  "doing_time.connections": {
   "needs": "",
-  "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
+  "how": "Serve your sentence. Follow the compass to the fence’s town and accept the board job. Sell marked goods or contraband to that fence for four extra garnet beads."
  },
  "doing_time.file_in_a_cake": {
-  "needs": "a groupmate and a kitchen",
-  "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
+  "needs": "a party member, a whole cake and an iron nugget",
+  "how": "While you are awake, have a party member crouch-use an iron nugget on a whole placed cake. Use the returned cake in your cell. Leaving counts as an escape."
  },
  "doing_time.yard_rules": {
   "needs": "",
@@ -1184,20 +1184,20 @@
   "how": "Pick up or hold food to smell spoilage or contamination. Check the tooltip for days remaining."
  },
  "eating.spread": {
-  "needs": "a dish and a table",
-  "how": "Set a dish on a table; everyone who eats from it gets its table effect."
+  "needs": "a fresh dish with a table effect and a table",
+  "how": "Crouch and use a dish with a table effect on a table. For five minutes each guest can use an empty hand to take a share."
  },
  "emberskin.flare": {
   "needs": "",
-  "how": "Works by itself: a foe that hits you while you burn catches fire."
+  "how": "While burning, take a direct hit. Arrows do not ignite the archer."
  },
  "emberskin.forged": {
   "needs": "",
-  "how": "Come out of a fire alive and your next hit burns."
+  "how": "Catch fire, put it out and land a direct hit. The stored heat is spent once."
  },
  "emberskin.hot_hands": {
-  "needs": "",
-  "how": "Take a lit log or a pot off a fire bare-handed."
+  "needs": "an empty main hand",
+  "how": "Use an empty main hand on a burning log, a pot over heat or an item cooking on a campfire. Keep it empty to cross magma."
  },
  "emberskin.pat_it_out": {
   "needs": "",
@@ -1205,7 +1205,7 @@
  },
  "emberskin.trailblazer": {
   "needs": "",
-  "how": "Works by itself: while you burn, embers fall behind you and burn whoever follows."
+  "how": "Face away from pursuing mobs while burning to ignite those close behind you."
  },
  "enchanting.arcane_mending": {
   "needs": "enchanted gear",
@@ -1421,11 +1421,11 @@
  },
  "falling.soft_target": {
   "needs": "",
-  "how": "Land on a mob and it takes the fall."
+  "how": "Aim for a vulnerable foe below you. If it takes no damage you still take the fall."
  },
  "falling.spring_heels": {
   "needs": "a bed, hay, wool or slime",
-  "how": "Land on a bed, hay bale, wool or slime to bounce most of the way back up."
+  "how": "Land upright on a bed, hay bale, wool or slime. Hold crouch to stay down."
  },
  "falling.walk_it_off": {
   "needs": "",
@@ -1493,11 +1493,11 @@
  },
  "fasting.break_fast": {
   "needs": "a meal",
-  "how": "Eat a meal after a day's fast to heal every limb."
+  "how": "Play a full day without eating, then eat. Skipping the night or logging out does not advance the fast."
  },
  "fasting.grumbling": {
   "needs": "",
-  "how": "Below a quarter of your calories, a townsperson within 8 blocks gives you bread, once a day."
+  "how": "Below a quarter of your calories, an awake townsperson who can see you within eight blocks offers bread once a day."
  },
  "fasting.hollow": {
   "needs": "",
@@ -1532,7 +1532,7 @@
  },
  "fencing.back_room": {
   "needs": "a fence",
-  "how": "Ask the town's fence to hide you; the watch stops hunting you while you stay near it, two minutes at most."
+  "how": "Ask the fence for cover. Stay within ten blocks. Moving away, changing bodies or leaving the world ends cover."
  },
  "fencing.far_from_home": {
   "needs": "marked goods",
@@ -1551,24 +1551,24 @@
   "how": "Fences buy stolen artifacts from you; they turn them away from anyone else."
  },
  "fermentation.blend": {
-  "needs": "two finished batches of one kind",
-  "how": "Mix two finished batches of one kind in a keg to carry both effects."
+  "needs": "two different wines or two keg drinks with distinct benefits",
+  "how": "Alt + Use · Hold one in each hand at a keg or fermentation barrel. Spend both for one drink with both benefits."
  },
  "fermentation.bottle_conditioning": {
-  "needs": "bottles",
-  "how": "Fill bottles from a batch and they keep improving on the shelf for a week."
+  "needs": "a finished drink with a timed benefit",
+  "how": "Take a finished drink from a keg or fermentation barrel by hand. Its timed benefits last 10% longer per day, up to 70%."
  },
  "fermentation.cellar_sense": {
-  "needs": "",
-  "how": "Look at a keg to see which room suits its ferment."
+  "needs": "a home or keg",
+  "how": "Alt + Use · Use an empty hand at home to compare rooms and recipes. At a keg, hold a sample to find a suitable vessel."
  },
  "fermentation.house_style": {
-  "needs": "",
-  "how": "Sell batches to a tavern and it asks for yours by name as a standing order."
+  "needs": "a tavern merchant and a drink you bottled",
+  "how": "Alt + Use · Sell your own drink to start a daily order. Return empty-handed to ask which drink the keeper wants."
  },
  "fermentation.skim": {
-  "needs": "a keg or wine barrel",
-  "how": "Right-click a spoiling keg to lift the batch out before it sours."
+  "needs": "an empty hand and a spoiling batch",
+  "how": "Alt + Use · Rescue a spoiling stack before it rots. Each stack gains one extra day, once."
  },
  "firemaking.bank_the_fire": {
   "needs": "a campfire",
@@ -1576,11 +1576,11 @@
  },
  "firemaking.ember_eyes": {
   "needs": "",
-  "how": "Works by itself: fires, lit furnaces and campfires, and lava glint within 16 blocks, through walls."
+  "how": "Look for the glow of nearby fires, lit furnaces and lava through walls."
  },
  "firemaking.fire_walk": {
   "needs": "",
-  "how": "Works by itself: you cross fire and campfires without burning.",
+  "how": "Walk across the flames. Existing burns and lava still hurt.",
   "effects": [
    {
     "kind": "harm",
@@ -1596,11 +1596,11 @@
  },
  "firemaking.firebreak": {
   "needs": "",
-  "how": "Put a fire out and it spreads no further, and its burnt blocks drop charcoal."
+  "how": "Break a flame or smother it with a shovel. Nearby flames go out and wood they consumed yields charcoal."
  },
  "firemaking.tame_the_blaze": {
-  "needs": "",
-  "how": "Point at a spreading fire and it stops spreading."
+  "needs": "an empty main hand",
+  "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within four blocks resists new fires for a minute."
  },
  "fishing.abyssal": {
   "needs": "a voidproof fishing rod",
@@ -1719,12 +1719,12 @@
   "how": "Works by itself: wild crops you forage drop seed of a fresh line for the breeder."
  },
  "forgery.aged_ink": {
-  "needs": "ink and paper",
-  "how": "Works by itself: a forged paper looks years old, and is taken a little more readily."
+  "needs": "a blank sheet and ink or a traced signature",
+  "how": "Look for faded ink on your forged papers and toll writs. It helps both pass inspection."
  },
  "forgery.copyist": {
-  "needs": "a map or book and paper",
-  "how": "Copy a map or book in one go; it's lawful."
+  "needs": "a lawful filled map or signed book and off-hand blank paper or parchment",
+  "how": "Alt + Use · Spend one sheet to copy it. A second-generation book cannot be copied."
  },
  "forgery.masterwork": {
   "needs": "",
@@ -1732,51 +1732,51 @@
  },
  "forgery.pin_it_on_them": {
   "needs": "a forged confession",
-  "how": "Works by itself: the papers you forge are confessions in a stranger's name. Taken at a guard's stop, one clears your heat however grave."
+  "how": "A guard who accepts your confession blames a stranger. At Forgery 99, Letters Patent take precedence."
  },
  "forgery.trade_writ": {
   "needs": "a forged toll writ",
-  "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of beads, once; seen through, it is fraud."
+  "how": "With no town after you, forge at a desk. A staffed post takes one writ for a toll. If exposed, you still owe the toll and face fraud."
  },
  "freeloading.dine_and_dash": {
-  "needs": "a tavern tab",
-  "how": "Walk out on a tavern tab, once a day."
+  "needs": "a tavern merchant",
+  "how": "Alt + Use · Open a tab or use this merchant’s tab, then leave the tavern within one minute before it is settled."
  },
  "freeloading.doggy_bag": {
-  "needs": "a friend's dish",
-  "how": "Take a portion of a friend's dish to go."
+  "needs": "an empty bowl and a party member’s spread",
+  "how": "Use an empty bowl at a party member’s spread. Packing a serving counts as taking it."
  },
  "freeloading.guilt_trip": {
-  "needs": "a friend cooking nearby",
-  "how": "Works by itself: a friend who cooks while you're near makes one more portion, for you."
+  "needs": "an empty bowl and a party cook",
+  "how": "Hold an empty bowl in sight of a party cook within six blocks. When a dish is ready the nearest waiting guest gets a portion."
  },
  "freeloading.seconds": {
-  "needs": "a friend's dish",
-  "how": "Eat twice from a friend's spread."
+  "needs": "a party member’s spread",
+  "how": "Use an empty hand twice on a party member’s spread while at least two servings remain."
  },
  "freeloading.sob_story": {
-  "needs": "a townsfolk who likes you",
-  "how": "Tell a townsfolk who likes you a sob story; they lend you beads you never repay."
+  "needs": "a friendly resident with two garnets",
+  "how": "Alt + Use · Ask for two garnet beads. Once a day, with no repayment."
  },
  "gardening.cutting": {
-  "needs": "shears",
-  "how": "Clip a flower or bush with shears to take a cutting you can plant elsewhere."
+  "needs": "shears and a garden flower or shrub",
+  "how": "Alt + Use · Take one cutting a day. Clip the lower half of a tall flower or a ripe berry bush."
  },
  "gardening.deadhead": {
-  "needs": "shears",
-  "how": "Clip a spent flower with shears and it blooms again sooner."
+  "needs": "shears and a seasonal seed head",
+  "how": "Alt + Use · Clip the spent head. Pick the new bloom by hand after a minute for two flowers."
  },
  "gardening.evergreen": {
-  "needs": "a garden",
-  "how": "Works by itself: a garden you keep stays in bloom through winter."
+  "needs": "one honeycomb and a winter wildflower",
+  "how": "Alt + Use · Protect the seasonal flowers in a five-by-five bed through the local winter."
  },
  "gardening.hedge_maze": {
-  "needs": "shrubs",
-  "how": "Works by itself: mobs that wander into a hedge maze you planted lose their way."
+  "needs": "shears and two planted hedges",
+  "how": "Alt + Use · Trim the middle of a three-block row facing another across a one-block path. Pursuers lose you here for four days."
  },
  "gardening.trellis": {
-  "needs": "climbing flower seeds",
-  "how": "Plant a climbing flower beside a wall or fence and it grows up it."
+  "needs": "a flowering azalea and off-hand bone meal",
+  "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to four blocks high."
  },
  "gemcutting.bezel": {
   "needs": "a socketed gem",
@@ -1844,63 +1844,63 @@
  },
  "getting_ambushed.check_corners": {
   "needs": "",
-  "how": "Peek round a corner to see what's behind it for a moment."
+  "how": "Face along the wall toward an open corner. Only you see the outline, out to ten blocks."
  },
  "getting_ambushed.counter_ambush": {
   "needs": "a weapon",
-  "how": "Strike within a second of being ambushed for a critical hit."
+  "how": "Turn and strike after taking damage from behind. A blocked blow gives no opening."
  },
  "getting_ambushed.i_knew_it": {
   "needs": "",
-  "how": "Works by itself: once a day, whatever ambushed you is marked for every ally."
+  "how": "Take a hit from behind or out of sight. Your party in this world can see the attacker’s outline for thirty seconds."
  },
  "getting_ambushed.jumpy": {
   "needs": "",
   "how": "Works by itself: any unseen hostile within 6 blocks makes a sound you can hear."
  },
  "getting_lost.asking_for_directions": {
-  "needs": "",
-  "how": "Talk to any townsperson to learn the way to your nearest town."
+  "needs": "a villager or townsperson",
+  "how": "Alt + Use · Ask for a compass bearing to the nearest town in this world for one day."
  },
  "getting_lost.bushwhack": {
-  "needs": "",
-  "how": "Works by itself: while lost, brush, shallow water and snow don't slow you."
+  "needs": "a map that leaves this ground blank",
+  "how": "Carry a map and walk beyond its drawn area. Shallow water slows you less. Thorns and freezing can still hurt."
  },
  "getting_lost.feral": {
-  "needs": "",
-  "how": "Works by itself: after a day lost, wild animals treat you as one of their own."
+  "needs": "a map that leaves this ground blank",
+  "how": "Crouch with empty hands to draw a nearby wild animal. Provoked animals fight back. Returning to mapped ground resets the day."
  },
  "getting_lost.lucky_find": {
-  "needs": "",
-  "how": "Works by itself: a chest you find while lost is never empty."
+  "needs": "a map and an unopened treasure chest",
+  "how": "Open an untouched loot chest while off your maps. The bread fills one spare slot when the chest first rolls its loot."
  },
  "getting_lost.trail_gone_cold": {
   "needs": "",
   "how": "Works by itself: whatever hunts you loses your trail at every river you cross."
  },
  "gift_giving.care_package": {
-  "needs": "a wrapped bundle and a friend's bed",
-  "how": "Leave a wrapped bundle on a friend's bed; its food does not turn."
+  "needs": "a wrapped perishable meal and a party member’s home bed",
+  "how": "Alt + Use · Leave the meal on the bed. It stops ageing there. Your friend collects it with an empty hand."
  },
  "gift_giving.gift_horse": {
-  "needs": "a tamed animal",
-  "how": "Give a tamed animal to a friend; it stays tame for them."
+  "needs": "a party member and one tamed animal on a lead",
+  "how": "Alt + Use · Offer your leashed animal. Your friend accepts at the animal. Crouch to withdraw."
  },
  "gift_giving.keepsake": {
-  "needs": "a gift",
-  "how": "A gift its receiver wears lends them one of your perks."
+  "needs": "a party member and a helmet, breastplate or boots",
+  "how": "Alt + Use · Lend Jumpy by helmet, Back to the Wall by breastplate or Bushwhack by boots. Give them the signed piece to wear."
  },
  "gift_giving.ribbon": {
-  "needs": "a gift and a friend's chest",
-  "how": "Leave a gift in a friend's chest; a ribbon shows on the chest until they find it."
+  "needs": "a wrapped gift and a party member’s unlocked home chest",
+  "how": "Alt + Use · Put the gift in a free slot. A ribbon marks the chest until that parcel leaves."
  },
  "gift_giving.token": {
-  "needs": "a token",
-  "how": "Sneak and drop a single item for an ally; while they carry it, your place shows on their compass card."
+  "needs": "a single item",
+  "how": "Alt + Use · Sign a token for party members to carry. Crouch with your token to erase the mark."
  },
  "gliding.barrel_roll": {
   "needs": "wings or a paraglider",
-  "how": "Tap crouch in flight to roll past an incoming projectile."
+  "how": "Tap crouch while gliding to dodge incoming projectiles for one second. Roll again after three seconds."
  },
  "gliding.dive_bomb": {
   "needs": "wings",
@@ -1924,23 +1924,23 @@
  },
  "gossip.name_drop": {
   "needs": "",
-  "how": "Mention a townsperson who likes you and the listener warms to you."
+  "how": "Name a friend to an adult resident once a day. Their rivals are unmoved."
  },
  "gossip.snitch": {
-  "needs": "",
-  "how": "Report a raider camp to a town guard and the guards march on it."
+  "needs": "an idle guard of a town whose raider camp you scouted",
+  "how": "Alt + Use · Approach a built camp within 24 blocks. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider."
  },
  "gossip.spin_doctor": {
   "needs": "",
-  "how": "Once a week, talk a town out of its grudge against you."
+  "how": "Talk to an adult resident about a bad rumour. First-hand witnesses keep their opinion."
  },
  "gossip.tall_tales": {
-  "needs": "",
-  "how": "Tell a quest-giver about a boss you beat and they offer more."
+  "needs": "a reeve and a nether star, dragon egg or dragon head in hand",
+  "how": "Alt + Use · Show proof to post one extra supply request for a real town need. Once a day."
  },
  "grave_robbing.fill_it_in": {
-  "needs": "a shovel",
-  "how": "Within five minutes of robbing a grave, crouch-use dirt on it: it looks untouched, with no grudge and no report."
+  "needs": "dirt",
+  "how": "Within five minutes of the theft, crouch-use dirt at the same grave. Reports already delivered stand."
  },
  "grave_robbing.let_them_lie": {
   "needs": "",
@@ -1959,24 +1959,24 @@
   "how": "Rob a crypt between midnight and dawn; its grave goods roll twice."
  },
  "grounding.arc": {
-  "needs": "a foe nearby",
-  "how": "Works by itself: half of a shock you take jumps to the nearest foe."
+  "needs": "",
+  "how": "Stand within six blocks of a visible enemy to split the shock."
  },
  "grounding.jump_start": {
-  "needs": "a stopped machine",
-  "how": "Touch a stopped machine after a shock and it runs for a minute."
+  "needs": "an empty hand and a drained energy input",
+  "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world."
  },
  "grounding.lightning_rod": {
-  "needs": "a metal blade",
-  "how": "Hold up a metal blade in a storm; the next strike comes to you."
+  "needs": "a conductive blade",
+  "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 blocks."
  },
  "grounding.overload": {
   "needs": "",
-  "how": "Works by itself: a foe that shocks you is shocked back."
+  "how": "Return the shock to a living attacker. Allies and party members are safe."
  },
  "grounding.rubber_soles": {
   "needs": "",
-  "how": "Works by itself: a shock can't slow you."
+  "how": "After taking shock damage you shed Slowness for two seconds, even if you spend the charge."
  },
  "gunnery.backblast": {
   "needs": "a launcher",
@@ -2099,64 +2099,64 @@
   "how": "Alt + Use · Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds."
  },
  "hats.boomerang_brim": {
-  "needs": "a hat",
-  "how": "Throw your hat and it comes back."
+  "needs": "a hat in hand",
+  "how": "Crouch-use a hat to throw it. It strikes for one heart and returns to your feet on impact."
  },
  "hats.doff": {
-  "needs": "a hat",
-  "how": "Take your hat off in front of a boss and it stops to look."
+  "needs": "a worn hat",
+  "how": "Remove your hat in view of a boss within sixteen blocks to distract it for three seconds. Once a minute."
  },
  "hats.hats_off": {
-  "needs": "",
-  "how": "Works by itself: townsfolk wearing hats you gave them like you more."
+  "needs": "a hat and a bareheaded adult resident",
+  "how": "Alt + Use · Give the resident your hat for five points of regard."
  },
  "hats.mad_hatter": {
-  "needs": "",
-  "how": "Once a day, pull any hat you have worn out of thin air, with a small surprise."
+  "needs": "an empty hand and a hat you’ve worn",
+  "how": "Open Alt + Use and choose a fresh hat of a familiar kind or retrieve the original from your Ender Chest. Either choice brings a surprise once a day."
  },
  "hats.thinking_cap": {
-  "needs": "a hat you have never crafted in",
-  "how": "Craft the first item of the day in a new hat and it spares one ingredient."
+  "needs": "a new hat and a crafting grid or stump",
+  "how": "Wear a new kind of hat for a craft that uses two or more ingredients. Reversible crafts, reusable tools and returned containers do not qualify."
  },
  "helm.dark_running": {
-  "needs": "a boat or ship",
-  "how": "Works by itself: at night, with no light in anyone's hand aboard, nothing more than 32 blocks off can see you."
+  "needs": "an unlit boat",
+  "how": "Pilot at night beyond 32 blocks. Keep the hull and every passenger out of light. Fire, glow or a held light reveals everyone to mobs and other players."
  },
  "helm.hard_about": {
-  "needs": "a ship",
-  "how": "Turn a ship on the spot."
+  "needs": "at the helm of a boat",
+  "how": "Alt + Use · Stop and turn your boat around."
  },
  "helm.ice_run": {
   "needs": "a boat",
-  "how": "Steer a boat on ice and it turns as sharp as on water."
+  "how": "Steer on ice to turn as on water while keeping your speed."
  },
  "helm.man_overboard": {
-  "needs": "a lead and a boat",
-  "how": "Aboard, use a lead on a player in the water: they're hauled into a free seat, or pulled to your side."
+  "needs": "a lead, a boat and a party member in the water",
+  "how": "On a boat, hold a lead and press Alt + Use to choose a swimmer. They have ten seconds to press Alt + Use and take the line. If full, pull them alongside."
  },
  "helm.steady_deck": {
   "needs": "a boat or ship",
-  "how": "Works by itself: nausea and seasickness wear off while you're aboard."
+  "how": "Board a boat or ship to steady the horizon and clear nausea or seasickness."
  },
  "highway_robbery.legend_of_the_road": {
   "needs": "a mask",
-  "how": "Wear your mask; that region's caravans hand over without a fight but ride with twice the escort."
+  "how": "Cover your face to force a handover. For seven days, new caravans within 1,024 blocks travel with twice the escort, at least one."
  },
  "highway_robbery.lie_in_wait": {
   "needs": "",
-  "how": "Crouch beside a road to hear caravans coming from 64 blocks."
+  "how": "Crouch within eight blocks of a town road. Listen for cart chains from the direction of approaching cargo."
  },
  "highway_robbery.over_the_hedge": {
   "needs": "",
-  "how": "Works by itself: a pursuing escort loses your trail once you leave the road."
+  "how": "Within a minute, get more than 24 blocks off the road you robbed before the witnesses report you."
  },
  "highway_robbery.spook_the_horses": {
-  "needs": "a bow or gun",
-  "how": "Land a shot within five blocks of a laden peddler and a quarter of the load spills on the road."
+  "needs": "a bow, crossbow or gun",
+  "how": "Shoot just over a caravan mule or hit the ground within five blocks of the peddler. A quarter of each good spills once per trip, up to one stack."
  },
  "highway_robbery.toll_collector": {
   "needs": "a toll sign",
-  "how": "Crouch-use a sign by a road with a weapon drawn to make it your toll sign for a day; peddlers who pass leave a little of their goods. Use it empty-handed to collect."
+  "how": "Crouch and use a weapon on a roadside sign. While you are in that world and the sign is loaded, passing peddlers leave goods. Use an empty hand to collect."
  },
  "history.annalist": {
   "needs": "the Chronicle",
@@ -2176,87 +2176,87 @@
  },
  "history.oral_history": {
   "needs": "a townsperson",
-  "how": "Ask a townsperson for news; once a day each tells you one thing that happened near their town."
+  "how": "Ask for news. Only a new tale uses your daily turn, shared across towns."
  },
  "hitchhiking.are_we_there_yet": {
-  "needs": "a passenger seat",
-  "how": "Ask the driver and the vehicle's destination marks your map."
+  "needs": "a passenger train or minecart",
+  "how": "Alt + Use · Mark the next station, brake or end of track."
  },
  "hitchhiking.backseat": {
-  "needs": "a seat",
-  "how": "As a passenger, nudge the steering once."
+  "needs": "a party boat or stopped minecart",
+  "how": "Alt + Use · Look to one side to nudge the tiller or along a rail to push off once per ride."
  },
  "hitchhiking.lookout": {
   "needs": "a passenger seat",
-  "how": "Works by itself: from a passenger seat, hostiles ahead on the route show."
+  "how": "Travel as a passenger to see threats along the route. Only you see their outlines."
  },
  "hitchhiking.nap_in_transit": {
   "needs": "a seat",
-  "how": "Works by itself: a ride counts as rest."
+  "how": "Spend a minute moving in a passenger seat to rest. Stopping pauses the nap. Changing rides ends it."
  },
  "hitchhiking.roof_rider": {
-  "needs": "a train or ship",
-  "how": "Ride on top of a train or ship as if in a seat."
+  "needs": "a train roof or ship deck",
+  "how": "Alt + Use · Sit where you stand on a train or ship. Crouch to dismount. From a seat, change to a passing cart or party boat."
  },
  "hoarding.bulk_lot": {
-  "needs": "",
-  "how": "Sell a pile of a thousand of one thing to a merchant as one lot."
+  "needs": "a resident, matching goods and town storage",
+  "how": "Hold a plain sample, face a town buyer and use Alt + Use. Check the count and bead payment before selling."
  },
  "hoarding.guard_dog": {
-  "needs": "a tamed animal",
-  "how": "Leave a tamed animal sitting by a container in your home; when someone takes from it, it gets up and bites them."
+  "needs": "an empty hand and a sitting guard pet beside a bed at home",
+  "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within eight blocks."
  },
  "hoarding.hoard_glare": {
-  "needs": "",
-  "how": "Works by itself: hostiles that see your hoard go for it."
+  "needs": "a chest with 16 loose gem beads",
+  "how": "Alt + Use · Draw up to six nearby monsters to the chest for ten seconds."
  },
  "hoarding.jealous": {
   "needs": "",
-  "how": "Works by itself: when anyone takes from a container in your home, you are told who and what."
+  "how": "When a visitor closes storage, see what they took. Your home saves the latest 16 reports while you sleep."
  },
  "hoarding.just_in_case": {
-  "needs": "",
-  "how": "Once a day, pull one item you've stockpiled at home out of your bag."
+  "needs": "an item at home or an empty hand",
+  "how": "Alt + Use · Set aside one item at home. Retrieve it anywhere once a day."
  },
  "hosting.dinner_party": {
-  "needs": "",
-  "how": "Invite up to four townsfolk by name; they walk over at dusk."
+  "needs": "an adult townsperson near home",
+  "how": "Alt + Use · Invite this guest for dusk. Repeat to withdraw the invitation."
  },
  "hosting.doorbell": {
   "needs": "",
-  "how": "Works by itself: you hear when anyone walks into your home, wherever you are."
+  "how": "Hear a bell and see the visitor’s name when a player or townsperson enters a room of your home, even while you’re away."
  },
  "hosting.next_day_stew": {
-  "needs": "a pot",
-  "how": "Works by itself: food left after a meal at your table becomes a pot of stew by morning."
+  "needs": "a spare root vegetable or leftover and a plain bowl off hand",
+  "how": "Alt + Use · After eating a dish, set aside food at a home table. Return empty-handed after sunrise."
  },
  "hosting.regulars": {
-  "needs": "",
-  "how": "Works by itself: a guest who has eaten at your table three times fights beside you once."
+  "needs": "a fresh dish and an adult guest at a home table",
+  "how": "Alt + Use · Serve the same guest on three days. They will help against one monster nearby."
  },
  "hosting.welcome_mat": {
   "needs": "",
-  "how": "Works by itself: townsfolk who visit your home leave liking you more."
+  "how": "Works by itself. Host a townsperson for five seconds. They like you more when they leave, once per guest each day."
  },
  "hugging.bear_hug": {
-  "needs": "",
-  "how": "Hug a foe and hold it for two seconds."
+  "needs": "an empty hand",
+  "how": "Crouch and use an empty hand on a foe to slow and weaken it for two seconds. Recover for ten seconds."
  },
  "hugging.don_t_let_go": {
-  "needs": "a friend's hand",
-  "how": "Hold a friend's hand; if one of you falls, the other catches them."
+  "needs": "a party member and two empty main hands",
+  "how": "Crouch and use an empty hand on each other within 10 seconds. Stay within four blocks. A friend on firm ground can catch one fall. Repeat the gesture or hold an item to release."
  },
  "hugging.long_embrace": {
-  "needs": "a friend",
-  "how": "Hug a friend for a long time to heal a limb."
+  "needs": "a party member",
+  "how": "Crouch and use an empty hand on a party member. Stay together and still for two seconds. Taking damage breaks the hold."
  },
  "hugging.pep_talk": {
-  "needs": "a friend",
-  "how": "Hug a friend to refill their stamina."
+  "needs": "a party member",
+  "how": "Crouch and use an empty hand on a party member to refill their stamina."
  },
  "hugging.shoulder_to_cry_on": {
-  "needs": "a friend",
-  "how": "Hug a friend to clear fear and quiet their wound pain for a minute."
+  "needs": "a party member",
+  "how": "Crouch and use an empty hand on a party member to lift fear and quiet wound pain for a minute."
  },
  "hunting.apex": {
   "needs": "",
@@ -2404,7 +2404,7 @@
  },
  "improvised_armour.dented": {
   "needs": "junk armour",
-  "how": "Works by itself: taking a blow in junk armour stores the dent and your next melee hit bangs it back out."
+  "how": "Wear junk armour to take a hit, then land a melee blow while still wearing it. A miss or a fully blocked blow saves the charge."
  },
  "improvised_armour.full_bucket": {
   "needs": "a water bucket worn on your head",
@@ -2420,23 +2420,23 @@
  },
  "improvised_weapons.broken_bottle": {
   "needs": "a glass bottle",
-  "how": "Smash a glass bottle on a foe and it becomes a dagger that lasts a few hits."
+  "how": "Land a melee hit on a foe with an empty glass bottle. The dagger lasts four landed melee hits."
  },
  "improvised_weapons.haymaker": {
   "needs": "a tool",
-  "how": "Charge a swing with a tool to knock the foe's held item away."
+  "how": "Land a charged tool blow on a foe to knock away one held stack. A shielded or missed blow leaves it in hand."
  },
  "improvised_weapons.pan_block": {
-  "needs": "a pan or pot",
-  "how": "Sneak with a pan or pot in either hand and face the incoming blow."
+  "needs": "a pan, pot, skillet or empty bowl",
+  "how": "Crouch with a pan, pot, skillet or empty bowl in either hand. Face the blow to block it."
  },
  "improvised_weapons.table_flip": {
   "needs": "a table",
   "how": "Sneak and use an empty hand on a table or wooden slab. Arrows crossing the raised tabletop stop for five seconds."
  },
  "improvised_weapons.tavern_legend": {
-  "needs": "a tavern",
-  "how": "Brawl in a tavern; townsfolk cheer and each hit heals you."
+  "needs": "a tavern and an adult patron",
+  "how": "Fight a foe in a tavern where an adult patron can see both of you. Land a melee hit to heal and hear a cheer."
  },
  "industrialist.controlled_blast": {
   "needs": "",
@@ -2488,7 +2488,7 @@
  },
  "intimidation.bogeyman": {
   "needs": "",
-  "how": "Works by itself: your name in a town's rumours keeps every witness there quiet."
+  "how": "Scare a witness into silence. For a week, the town repeats your name and witnesses there keep quiet."
  },
  "intimidation.good_cop": {
   "needs": "a groupmate",
@@ -2608,23 +2608,23 @@
  },
  "licking.acquired_taste": {
   "needs": "a mob's drop",
-  "how": "Lick a mob's drop to learn what dropped it and where it lives."
+  "how": "Crouch-use a drop from your kill to identify the creature, its habitat and where it fell."
  },
  "licking.frozen_pole": {
   "needs": "ice",
-  "how": "Lick ice and stick fast; nothing can move you either."
+  "how": "Crouch-use ice empty-handed to stick in place for three seconds."
  },
  "licking.lick_your_wounds": {
-  "needs": "",
-  "how": "Lick a wound to stop a cut bleeding."
+  "needs": "an empty hand",
+  "how": "Alt + Use · Lick a bleeding cut to close it."
  },
  "licking.tastes_like_victory": {
   "needs": "a weapon",
-  "how": "Lick your weapon after a kill; the next hit is a critical."
+  "how": "Crouch-use your weapon in the air within ten seconds of a kill. Your next hit is critical."
  },
  "licking.toad_lick": {
-  "needs": "a frog",
-  "how": "Lick a frog for a short vision in which hostiles glow."
+  "needs": "a Ribbit",
+  "how": "Crouch-use an empty hand on a Ribbit. Nearby hostiles glow for you for ten seconds."
  },
  "linguistics.cognates": {
   "needs": "",
@@ -2751,24 +2751,24 @@
   "how": "Plant a line of three trees upwind. Mature trees protect the space behind them for eight blocks."
  },
  "logistics.consolidate": {
-  "needs": "two packages",
-  "how": "Merge two half-full packages bound for one place."
+  "needs": "two plain Create packages with the same address, one in each hand",
+  "how": "Alt + Use · Pack them together if all stacks fit. Sealed mail and linked orders stay separate."
  },
  "logistics.cross_dock": {
-  "needs": "a station you mark",
-  "how": "Mark a station; a package passing it is readdressed by what it holds."
+  "needs": "a train station, a sample and off-hand paper named for the destination",
+  "how": "Alt + Use · Forward plain parcels addressed to this station that contain only this item. Crouch to clear."
  },
  "logistics.just_in_time": {
-  "needs": "a station and a depot",
-  "how": "Supply a station; it holds only what it needs and the rest waits at the depot."
+  "needs": "a train station on a barrel with one Create depot beside the barrel",
+  "how": "Alt + Use · Hold the desired stock and mark the station. The depot tops up the barrel to that count. Crouch to stop."
  },
  "logistics.milk_run": {
-  "needs": "a schedule",
-  "how": "Write a schedule that stops only at stations with something waiting."
+  "needs": "a Create schedule you wrote",
+  "how": "Alt + Use · Toggle skipping empty mail stops. Save edits first. Editing resets this choice."
  },
  "logistics.sealed": {
-  "needs": "a package",
-  "how": "Seal a package so it opens for its addressee only."
+  "needs": "one plain Create package and its recipient in sight",
+  "how": "Alt + Use · Seal this delivery for the character you face. Only they can open it."
  },
  "looting.ammo_belt": {
   "needs": "a quiver or pouch holding ammunition",
@@ -2776,7 +2776,7 @@
  },
  "looting.keys_and_notes": {
   "needs": "",
-  "how": "Search a fallen captain; it carries a map to a hostile camp."
+  "how": "Search a patrol or raid captain for a chart of a built camp or a nearby hostile stronghold."
  },
  "looting.quick_hands": {
   "needs": "",
@@ -2784,15 +2784,15 @@
  },
  "looting.share_the_spoils": {
   "needs": "a group",
-  "how": "Search a fallen foe with groupmates within 8 blocks; each gets a roll of their own."
+  "how": "Search with party members or teammates within eight blocks. Each gets a separate roll."
  },
  "looting.vulture": {
   "needs": "",
-  "how": "Search the first body after each fight; it gives its best roll."
+  "how": "Search the first body from your fight. Take the highest-value eligible drop in each pool."
  },
  "lying.lost_my_way": {
   "needs": "",
-  "how": "Works by itself: a guard who sees you trespass tells you the way out and makes no report."
+  "how": "Cross a door you picked. Follow the guard back out before the escort ends."
  },
  "lying.seeds_of_doubt": {
   "needs": "",
@@ -2800,7 +2800,7 @@
  },
  "lying.tall_tale": {
   "needs": "a townsperson who doesn't dislike you",
-  "how": "In a town where you have heat, tell a townsperson a story: the watch looks the wrong way for two minutes. Once a day in each town."
+  "how": "When you have heat, tell a resident a story. The watch searches the false trail for two minutes. Once per day in each town."
  },
  "lying.wasn_t_me": {
   "needs": "a witness and a mob nearby",
@@ -2860,23 +2860,23 @@
  },
  "middle_management.casual_friday": {
   "needs": "",
-  "how": "Once per player per week, sneak-use a villager with your main hand. The villager gains Regeneration I for 20 seconds."
+  "how": "Crouch and use an injured villager or town worker to give Regeneration I for 20 seconds. Once per character each week."
  },
  "middle_management.hostile_takeover": {
-  "needs": "",
-  "how": "Hire a worker away from another town without its grudge."
+  "needs": "a station employee in a town you belong to",
+  "how": "Ask your employee to hire a worker you know from another town for a day. Available workers cost the full displayed wage and keep their home and standing."
  },
  "middle_management.pep_rally": {
-  "needs": "",
-  "how": "Give a speech to lift every worker's mood in earshot."
+  "needs": "a worker with colleagues in earshot",
+  "how": "Talk to a worker and choose Give a Pep Talk. Workers within sight and 16 blocks gain morale once a day."
  },
  "middle_management.restructuring": {
-  "needs": "a worker",
-  "how": "Move a worker to another station without them quitting."
+  "needs": "a nearby worker at your station",
+  "how": "Open Setup on the destination machine. In Crew choose Move beside your worker to keep their paid shift and any missed pay."
  },
  "middle_management.team_building": {
   "needs": "a villager",
-  "how": "Sneak-use a villager with your main hand. The villager gains Haste I for 20 seconds."
+  "how": "Crouch and use a villager or a town worker. They get Haste I for 20 seconds. Town workers also gain 10 work satisfaction."
  },
  "mining.assayer": {
   "needs": "",
@@ -2964,11 +2964,11 @@
  },
  "musicianship.campfire_song": {
   "needs": "an instrument and a lit campfire",
-  "how": "Play an instrument by a lit campfire with another player near; everyone there warms and heals a little. Once every two minutes."
+  "how": "Play by a lit campfire with a player or resident within eight blocks. Warm the group, restore stamina and lift residents’ mood once every two minutes."
  },
  "musicianship.encore": {
   "needs": "an instrument",
-  "how": "Works by itself: a crowd that heard you once comes back, bringing friends."
+  "how": "Play to two or more residents. Play in town again after a minute to call back available listeners and their friends."
  },
  "musicianship.perfect_pitch": {
   "needs": "a note block",
@@ -2976,11 +2976,11 @@
  },
  "musicianship.serenade": {
   "needs": "an instrument and a townsfolk's window",
-  "how": "Play under a townsfolk's window; they like you more."
+  "how": "Play just below the glass while the resident is inside by their bed. Their regard rises once a day."
  },
  "musicianship.town_song": {
-  "needs": "an instrument and a town",
-  "how": "Compose and play a song before a whole town; it becomes its anthem."
+  "needs": "note blocks and the whole town",
+  "how": "Strike 4 to 24 notes by hand with all residents awake within 32 blocks. Pause a moment to finish. Listen for your tune on the job and along the walls."
  },
  "napping.catnap": {
   "needs": "a bed",
@@ -3295,8 +3295,8 @@
   "how": "Crouch and look at a block to read how many blocks away it is."
  },
  "preserving.brine": {
-  "needs": "a pail of salt water",
-  "how": "Put fish in a pail of salt water to cure them."
+  "needs": "a brine bucket, raw fish in the other hand and an empty cauldron",
+  "how": "Alt + Use · Soak one fish. Return empty-handed after three days for the cured fish."
  },
  "preserving.cut_away": {
   "needs": "a knife",
@@ -3308,51 +3308,51 @@
  },
  "preserving.siege_stores": {
   "needs": "a full larder",
-  "how": "Works by itself: a full larder you stocked feeds the town through a siege."
+  "how": "Stock all four hooks of a town larder yourself with ready portions. The first shortage during a realm siege uses the rack to feed everyone for that siege. Keep the larder loaded."
  },
  "preserving.waxed_rind": {
-  "needs": "wax",
-  "how": "Wax cheese and sausage so they keep hung in any room."
+  "needs": "honeycomb and off-hand cheese or sausage",
+  "how": "Alt + Use · Wax one portion. Hang it on a larder hook to pause spoilage in any room."
  },
  "programming.puppet_show": {
-  "needs": "an animatronic running your program",
-  "how": "Run a program on an animatronic and townsfolk gather to watch and like you for it."
+  "needs": "your program and an adjacent Animatronic",
+  "how": "Type puppet FILE. End in a new pose within two minutes. Nearby townsfolk gather and can thank you once a day."
  },
  "programming.remote_hands": {
-  "needs": "a turtle",
-  "how": "Once a day, take a turtle's view and drive it yourself for a minute."
+  "needs": "a powered-down turtle you placed",
+  "how": "Alt + Use · Drive from its camera for a minute once a day. Use movement keys to drive and turn, jump and crouch for height, Esc to leave."
  },
  "programming.rubber_duck": {
-  "needs": "an animatronic",
-  "how": "Talk a program through to an animatronic and it points at the wrong line."
+  "needs": "your program and an adjacent Animatronic",
+  "how": "Type duck FILE to run it. On an error the Animatronic points and the terminal shows the line."
  },
  "programming.turtle_recall": {
-  "needs": "a turtle",
-  "how": "Call your turtles home from wherever they are, with what they carry."
+  "needs": "one compass and a turtle you placed and started",
+  "how": "Alt + Use · Bind the compass to your turtle. Use it on a clear landing face to call that turtle with its cargo. Crouch to unlink."
  },
  "programming.watchdog": {
-  "needs": "a program",
-  "how": "Works by itself: a program of yours that crashes restarts itself once."
+  "needs": "a program you wrote",
+  "how": "While you are awake, the shell retries your program once if it crashes. A deliberate stop stays stopped."
  },
  "property.boarding_house": {
-  "needs": "a big house",
-  "how": "Works by itself: a big house you built takes four tenants and they become friends."
+  "needs": "four separate bedrooms you built",
+  "how": "Alt + Use · Welcome four local tenants and introduce them to one another."
  },
  "property.fix_it": {
-  "needs": "a tenant's broken bed, door or light",
-  "how": "Mend a tenant's broken bed, door or light and their mood lifts."
+  "needs": "a tenant’s broken bed, door or light",
+  "how": "Replace the damaged fixture in its original place to lift the tenant’s mood. Damage you caused yourself earns no credit."
  },
  "property.notice": {
-  "needs": "a tenant",
-  "how": "Ask a tenant to leave without the town holding a grudge."
+  "needs": "your tenant",
+  "how": "Alt + Use · Move this tenant to a suitable vacant bedroom in another house in town."
  },
  "property.rent_holiday": {
-  "needs": "a tenant",
-  "how": "Waive a week's rent and the tenant's liking jumps."
+  "needs": "your tenant with a marked rent chest",
+  "how": "Alt + Use · Forgive the next seven days of rent."
  },
  "property.show_round": {
-  "needs": "a newcomer",
-  "how": "Walk a newcomer through a house to see whether it suits them."
+  "needs": "a prospective tenant",
+  "how": "Alt + Use · Walk together into your vacant bedroom to hear what they think. Choose again to end the tour."
  },
  "pyrotechnics.crowd_pleaser": {
   "needs": "fireworks and townsfolk watching",
@@ -3483,23 +3483,23 @@
  },
  "rummaging.grab_bag": {
   "needs": "a container",
-  "how": "Shift-click in a container to take everything worth having and leave the junk."
+  "how": "Shift-click a storage slot in a chest or barrel. Take what fits, leaving junk behind."
  },
  "rummaging.jackpot": {
   "needs": "a container",
-  "how": "Once a day, open a container to get its best roll."
+  "how": "Open a fresh loot chest. Once a day, each pool gives its most valuable eligible draw before your wishes are used."
  },
  "rummaging.junk_sense": {
   "needs": "a container",
-  "how": "Works by itself: junk in a container shows grey."
+  "how": "Look for grey slots marked with a dash. Grab Bag leaves these items behind."
  },
  "rummaging.nose_for_it": {
   "needs": "",
   "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 blocks."
  },
  "rummaging.pawn": {
-  "needs": "a tavern keeper",
-  "how": "Sell loot to any tavern keeper, no questions asked."
+  "needs": "loot and a tavern keeper",
+  "how": "Alt + Use · Sell one held item to a tavern keeper for gem beads, even if marked."
  },
  "running_away.distraction": {
   "needs": "an item",
@@ -3543,23 +3543,23 @@
  },
  "salvage.jury_rig": {
   "needs": "a broken tool",
-  "how": "Use a broken tool one more time when you need it."
+  "how": "Alt + Use · Brace it for one more use. Repair it properly before another brace."
  },
  "salvage.parts_catalogue": {
   "needs": "",
-  "how": "Open the Ledger to see every part you have salvaged and what it fits."
+  "how": "Open the Ledger to see each recovered part and what it fits."
  },
  "salvage.pick_clean": {
-  "needs": "a crowbar or tool",
-  "how": "Strip a shipwreck or ruin to get its nails, hinges and fittings."
+  "needs": "a shipwreck or ruin",
+  "how": "Strip the original boards or masonry for hinges and iron fittings. Pull nails from salvaged boards with a hammer."
  },
  "salvage.rebuilt": {
-  "needs": "a salvaged machine",
-  "how": "Rebuild a machine you salvaged from its own parts, nothing new needed."
+  "needs": "an empty machine or its recovered parts at an anvil",
+  "how": "Alt + Use · Dismantle one machine. To rebuild, hold the assembly with its matching copper wire off hand."
  },
  "salvage.sort_the_scrap": {
   "needs": "",
-  "how": "Works by itself: salvage sorts itself by metal as it comes off."
+  "how": "Recovered parts group by material in your pack. Your hotbar stays in place."
  },
  "scholar.known_quantity": {
   "needs": "a spyglass",
@@ -3579,11 +3579,11 @@
  },
  "seed_spitting.seed_bomb": {
   "needs": "",
-  "how": "Spit a seed onto bare dirt: the dirt round it turns to grass, and a flower or two comes up."
+  "how": "Spit onto bare dirt to grow a flowering patch of grass."
  },
  "seed_spitting.seedstorm": {
   "needs": "",
-  "how": "Spit with a foe in front of you: once a day the spit is a storm of 12 seeds."
+  "how": "After eating fruit, crouch-use an empty hand facing a group of foes. Once per day, each visible foe in the cone gets hit."
  },
  "seed_spitting.sticky_pit": {
   "needs": "",
@@ -3819,7 +3819,7 @@
  },
  "smithing.differential_hardening": {
   "needs": "a forge, an anvil and water",
-  "how": "Quench at straw temper for a hard edge without the usual cracking risk. A fold can still carry a separate trait."
+  "how": "Quench at straw heat to keep the hard edge and gain a springy blue back without cracking. The extra trait stays with the part."
  },
  "smithing.draw_out": {
   "needs": "a hammer and an anvil",
@@ -3882,8 +3882,8 @@
   "how": "Pour a crucible holding twice a mould's metal: it casts two parts at once."
  },
  "smuggling.dead_drop": {
-  "needs": "a barrel and contraband",
-  "how": "Place a barrel in a town that has a fence and leave banned goods in it: at the turn of the day, while you're about, the fence's runner takes them and leaves beads."
+  "needs": "a town with a fence",
+  "how": "Place a barrel outside a cove. Leave banned goods inside. The runner leaves gem beads at dawn while you and the drop are present."
  },
  "smuggling.mule": {
   "needs": "a pack animal",
@@ -3898,8 +3898,8 @@
   "how": "At night, aboard a boat, a town's guards neither stop nor shadow you."
  },
  "smuggling.smuggler_s_cove": {
-  "needs": "a barrel in your home",
-  "how": "Place a barrel under cover in your own home: it works as a dead drop anywhere, paying the fence's premium for any banned good."
+  "needs": "a covered cellar or sea cave",
+  "how": "Place a barrel between walls under a double roof, beneath your home bed or by ocean water. Crouch and use banned goods twice to quote and sell the held stack."
  },
  "sneaking.cling": {
   "needs": "a wall",
@@ -3931,7 +3931,7 @@
  },
  "snowball_fights.ice_core": {
   "needs": "a snowball and ice",
-  "how": "Pack ice into a snowball; it slows the friend it hits."
+  "how": "Throw a snowball with ice in your off hand. Each throw uses one ice block."
  },
  "snowball_fights.snowman_decoy": {
   "needs": "snow blocks",
@@ -3983,7 +3983,7 @@
  },
  "spellshock.hold_the_thought": {
   "needs": "",
-  "how": "Works by itself: a spell that hits you can't break yours."
+  "how": "Keep casting through a spell hit or counterspell. A heavy physical blow can still interrupt you."
  },
  "spellshock.read_it": {
   "needs": "",
@@ -3991,7 +3991,7 @@
  },
  "spellshock.return_to_sender": {
   "needs": "",
-  "how": "Works by itself: a spell that just misses you turns on its caster."
+  "how": "Let an enemy spell fly just past you. It turns toward the caster after it misses."
  },
  "spelunking.cave_ears": {
   "needs": "",
@@ -4007,11 +4007,11 @@
  },
  "spelunking.glow_smear": {
   "needs": "glow lichen",
-  "how": "Rub glow lichen on a wall to leave a lasting trail mark."
+  "how": "Crouch-use glow lichen on a wall to plant a lasting trail mark."
  },
  "spelunking.stalactite_drop": {
   "needs": "pointed dripstone",
-  "how": "Strike pointed dripstone and it falls where you look."
+  "how": "Strike hanging dripstone, then quickly look where you want it to land."
  },
  "sprinting.barge": {
   "needs": "",
@@ -4059,11 +4059,11 @@
  },
  "stargazing.make_a_wish": {
   "needs": "a spyglass",
-  "how": "Wish on a falling star and your next catch, harvest or chest gives its best."
+  "how": "Watch the clear night sky through a spyglass for two seconds. Your next catch, ripe crop or treasure chest draws the most valuable eligible loot. Bank up to three wishes."
  },
  "stargazing.meteor_watch": {
   "needs": "a spyglass",
-  "how": "Watch the night sky for a night and one more falling star may come."
+  "how": "Watch a clear night sky through a spyglass for ten seconds. Another falling star grants a wish once per night."
  },
  "stargazing.north_star": {
   "needs": "",
@@ -4071,7 +4071,7 @@
  },
  "stargazing.star_crossed": {
   "needs": "a spyglass and a friend",
-  "how": "Stargaze together with another player and each of you gets a wish."
+  "how": "Both look up through spyglasses for two seconds on a clear night within twelve blocks of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
  },
  "storm_chasing.charged_up": {
   "needs": "",
@@ -4091,7 +4091,7 @@
  },
  "storm_chasing.thunderclap": {
   "needs": "",
-  "how": "Once a storm, call a strike down on the block you look at."
+  "how": "Under open sky, crouch-use an empty hand toward a block up to 64 blocks away. Once per storm."
  },
  "summoning.baton_mark": {
   "needs": "a whip",
@@ -4215,7 +4215,7 @@
  },
  "tailoring.quivers": {
   "needs": "",
-  "how": "Arrows and crossbow rockets share a row. Bullets, gun rockets and cells use the other. Quivers and Pouches together open three slots in each row."
+  "how": "Carry an extra stack each of arrows, rockets and bullets. With Pouches, each row holds three stacks."
  },
  "tailoring.resonant_weave": {
   "needs": "Resonium dust, string and cloth gear",
@@ -4247,11 +4247,11 @@
  },
  "tax_evasion.bankruptcy": {
   "needs": "a guard",
-  "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
+  "how": "Ask a guard to clear this holding’s fines, bribe IOU and shop or tavern credit once per year. You become Suspect. Bank contracts remain due."
  },
  "tax_evasion.cash_only": {
   "needs": "",
-  "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
+  "how": "Sell to a fence. You keep the full price in hotbar beads. Overflow goes to your purse."
  },
  "tax_evasion.charitable_foundation": {
   "needs": "beads on the town's ledger",
@@ -4346,8 +4346,8 @@
   "how": "Throw two spears at once."
  },
  "tidying.assigned_seating": {
-  "needs": "a chest",
-  "how": "Name a chest for one item and that item goes nowhere else in your home."
+  "needs": "an item and a chest at home",
+  "how": "Alt + Use · Send this kind of item here at home. Repeat to release it."
  },
  "tidying.dust_off": {
   "needs": "a chest that holds the item's kind",
@@ -4358,8 +4358,8 @@
   "how": "Craft at home and it takes what it needs straight from nearby chests."
  },
  "tidying.matching_set": {
-  "needs": "chests of a kind standing together",
-  "how": "Place chests of a kind together and they sort as one."
+  "needs": "touching chests of one kind",
+  "how": "Alt + Use · Sort the whole row together."
  },
  "tidying.stocktake": {
   "needs": "",
@@ -4577,8 +4577,8 @@
   "how": "Works by itself: a mount or cart you drive smashes crates and fences."
  },
  "vandalism.tag": {
-  "needs": "paint",
-  "how": "Paint a mark on any wall that only your group sees, as a waypoint."
+  "needs": "dye and a party",
+  "how": "Crouch-use dye on a wall to set a waypoint only your party can see."
  },
  "vandalism.tip_over": {
   "needs": "a bookshelf, barrel or crate",
@@ -4805,8 +4805,8 @@
   "how": "Stand in beast shape under the open night sky with a visible moon and no rain."
  },
  "werewolf.moonsworn": {
-  "needs": "a willing friend",
-  "how": "Bite a willing friend who crouches to accept it, passing on the curse."
+  "needs": "a nearby party member and an empty hand",
+  "how": "In beast form, use an empty hand on your party member. Within ten seconds they must face you, crouch empty-handed, press Alt + Use and choose Accept Werewolf Curse."
  },
  "werewolf.pack_tactics": {
   "needs": "a wolf or werewolf beside you",
@@ -5421,28 +5421,28 @@
   "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
  },
  "helm.heave_to": {
-  "needs": "aboard a vessel",
-  "how": "Alt + Use · Stop your vessel."
+  "needs": "at the helm of a boat",
+  "how": "Alt + Use · Hold your boat still for three seconds."
  },
  "helm.read_the_wind": {
   "needs": "aboard a vessel",
   "how": "Alt + Use · Read the wind from the bow."
  },
  "history.ask_the_elders": {
-  "needs": "a town elder",
-  "how": "Alt + Use · Ask who founded the town."
+  "needs": "an adult townsperson",
+  "how": "Alt + Use · Ask about the founder. Younger residents point you to their eldest."
  },
  "history.date_it": {
-  "needs": "ruin stone",
-  "how": "Alt + Use · Inspect the age of its masonry."
+  "needs": "masonry",
+  "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 blocks."
  },
  "hydrology.dowse": {
   "needs": "a stick",
   "how": "Walk with a stick in hand; it dips over water hidden under the ground."
  },
  "hydrology.puddle_clay": {
-  "needs": "clay",
-  "how": "Alt + Use · Line a water channel bank."
+  "needs": "a clay ball and a bank beside a dug ditch",
+  "how": "Alt + Use · Pack one side of the ditch. Water still runs along it and seeps through the open banks."
  },
  "lich.speak_with_the_dead": {
   "needs": "",
@@ -5485,12 +5485,12 @@
   "how": "Alt + Use · Rake the simplest town lock in one loud pass."
  },
  "logistics.manifest": {
-  "needs": "a parcel",
-  "how": "Alt + Use · View its manifest."
+  "needs": "a parcel, gift or filled container",
+  "how": "Alt + Use · Read the address and full tally without opening it. Only the recipient can read sealed mail."
  },
  "logistics.fragile": {
-  "needs": "a package",
-  "how": "Alt + Use · Mark a single parcel fragile."
+  "needs": "one Create package",
+  "how": "Alt + Use · Protect it against crushing, water and rough handling. Other parcels cannot rest on it."
  },
  "masonry.scribe_a_line": {
   "needs": "chisel or flint",
@@ -5533,28 +5533,28 @@
   "how": "Alt + Use · Join with slip. Let the seam dry for 30 seconds unless both pots were wedged."
  },
  "preserving.hang_to_dry": {
-  "needs": "herbs or peppers and a wooden beam",
-  "how": "Alt + Use · Hang to dry. Collect after a day."
+  "needs": "herbs or peppers and a clear space beneath a log or beam",
+  "how": "Alt + Use · Hang one bunch. Return empty-handed after a day to take it down."
  },
  "preserving.pot_in_fat": {
-  "needs": "cooked meat and off-hand dripping or fat",
-  "how": "Alt + Use · Pack a portion under fat."
+  "needs": "cooked meat, off-hand fat and an empty crock",
+  "how": "Alt + Use · Pack one portion under fat in the crock."
  },
  "programming.comment": {
-  "needs": "named paper",
-  "how": "Alt + Use · Attach a comment to this program."
+  "needs": "a local program you wrote",
+  "how": "Type note FILE LINE WORDS at the terminal. Use - for the words to erase a note. Anyone using edit FILE sees the notes."
  },
  "programming.step_through": {
-  "needs": "a program with an adjacent button",
-  "how": "Alt + Use · Pulse the clock by one step."
+  "needs": "a local Lua program",
+  "how": "Type step FILE. Press Enter for each line or Q to stop."
  },
  "property.to_let": {
-  "needs": "a sign",
-  "how": "Alt + Use · Offer a vacant home for inspection."
+  "needs": "a placed sign by the door or a chest at Property 45",
+  "how": "Alt + Use · Invite newcomers from inside. At a chest, mark it for one garnet bead per eligible tenant each week, or collect into the Ledger. Crouch to stop."
  },
  "property.inventory": {
   "needs": "your house",
-  "how": "Alt + Use · List furnishings in the Ledger."
+  "how": "Alt + Use · Record the furnishings in every room in your Ledger."
  },
  "resilience.set_your_feet": {
   "needs": "",
@@ -5573,12 +5573,12 @@
   "how": "Crouch as you dismount."
  },
  "salvage.pull_nails": {
-  "needs": "four planks and an off-hand hammer",
-  "how": "Alt + Use · Salvage nails from planks."
+  "needs": "a nailed wreck plank and an off-hand hammer",
+  "how": "Alt + Use · Pull a reusable nail and keep the bare plank."
  },
  "salvage.strip_wire": {
-  "needs": "a broken machine",
-  "how": "Alt + Use · Salvage one length of wire."
+  "needs": "a failed electric motor or alternator",
+  "how": "Alt + Use · Hold the dropped machine and aim at the face beside its failure to recover the copper wire and shaft."
  },
  "sneaking.snuff": {
   "needs": "",
@@ -5866,51 +5866,51 @@
  },
  "emberskin.singe": {
   "needs": "a flame",
-  "how": "Use an empty hand on fire while webs, leeches or burrs cling to you."
+  "how": "Use an empty hand on a flame or the block supporting it."
  },
  "fencing.chalk_sign": {
   "needs": "chalk or white dye",
   "how": "Alt + Use · Leave a sign by the fence."
  },
  "fencing.hand_sign": {
-  "needs": "a fence",
-  "how": "Alt + Use · Signal for the back shelf."
+  "needs": "a town’s resident fence",
+  "how": "Alt + Use · Ask for ink and paper from the back shelf or sell marked goods without washing them."
  },
  "firemaking.feather_stick": {
   "needs": "stick and off-hand knife or axe",
   "how": "Alt + Use · Shave instant tinder. Use on a campfire."
  },
  "firemaking.read_the_smoke": {
-  "needs": "a lit fire in the open",
-  "how": "Watch a fire's smoke."
+  "needs": "a lit campfire under open sky",
+  "how": "Watch the same lit campfire under open sky for three seconds. Look for sun, rain, snow or lightning."
  },
  "forgery.trace": {
-  "needs": "paper and a signed book in the off hand",
-  "how": "Alt + Use · Trace the author’s signature."
+  "needs": "blank paper or parchment and an unmarked signed book in the off hand",
+  "how": "Alt + Use · Trace the signature. Crouch and use the tracing at a desk with your other hand empty."
  },
  "forgery.blot": {
-  "needs": "quill book and off-hand bread",
-  "how": "Alt + Use · Lift the ink."
+  "needs": "a recently edited book and quill and off-hand bread",
+  "how": "Alt + Use · Check the wet page number on the book. Blot that page within a minute of saving."
  },
  "gardening.weed_mat": {
-  "needs": "sacking or wool",
-  "how": "Alt + Use · Suppress weeds at a plant."
+  "needs": "wool and a crop or flower",
+  "how": "Alt + Use · Cover a bed for four days. Two nearby weeds make one bone meal."
  },
  "gardening.stake": {
-  "needs": "stick",
-  "how": "Alt + Use · Stake a flower upright."
+  "needs": "a stick and a crop or flower",
+  "how": "Alt + Use · Stake a bed for four days. Keep animals back and protect the surrounding farmland."
  },
  "gift_giving.wrap": {
-  "needs": "one stack and off-hand paper",
+  "needs": "one stack and off-hand blank paper or parchment",
   "how": "Alt + Use · Wrap a stack. Anyone can use the parcel to open it."
  },
  "gift_giving.gift_card": {
-  "needs": "a wrapped gift and off-hand named paper",
-  "how": "Alt + Use · Add the paper’s line to the gift."
+  "needs": "a wrapped gift and off-hand named paper or parchment",
+  "how": "Alt + Use · Add the sheet’s line to the gift."
  },
  "gliding.wind_sock": {
-  "needs": "dust or sand",
-  "how": "Alt + Use · Scatter dust to reveal rising air."
+  "needs": "dust, redstone or sand",
+  "how": "Alt + Use · Show up to four updrafts at your height. Still air costs nothing."
  },
  "gliding.flare_out": {
   "needs": "",
@@ -5921,12 +5921,12 @@
   "how": "Alt + Use · Read the grave goods."
  },
  "grave_robbing.sound_the_lid": {
-  "needs": "a coffin or chest",
-  "how": "Alt + Use · Listen for contents."
+  "needs": "an accessible coffin, grave or chest",
+  "how": "Alt + Use · Listen for a hollow, heavy or sealed lid without opening it."
  },
  "grounding.wet_finger": {
-  "needs": "wet empty hand",
-  "how": "Alt + Use · Check a wire without touching it."
+  "needs": "a wet empty hand and a signal source or energy storage",
+  "how": "Alt + Use · Read the actual signal strength or stored FE without taking power."
  },
  "grounding.earth_stake": {
   "needs": "a lightning rod",
@@ -5934,23 +5934,23 @@
  },
  "highway_robbery.mask_up": {
   "needs": "cloth",
-  "how": "Alt + Use · Mask your face on the road."
+  "how": "Alt + Use · Tie a mask for one minute. It conceals you on the road."
  },
  "highway_robbery.stand_and_deliver": {
-  "needs": "a lone traveller",
-  "how": "Alt + Use · Halt them for a moment."
+  "needs": "a lone traveller on the road",
+  "how": "Alt + Use · Stop a lone traveller for five seconds."
  },
  "hosting.lay_the_table": {
-  "needs": "a bowl",
-  "how": "Alt + Use · Set a place for a guest."
+  "needs": "a plain bowl",
+  "how": "Alt + Use · Set a place at a home table for one visiting guest."
  },
  "hosting.light_in_the_window": {
-  "needs": "a candle",
-  "how": "Alt + Use · Invite visitors at a window."
+  "needs": "a candle at a glass window",
+  "how": "Alt + Use · Call nearby townsfolk inside while you are home."
  },
  "intimidation.loom": {
   "needs": "a seated resident",
-  "how": "Alt + Use · Command their attention."
+  "how": "Alt + Use · Stand over the resident to hold their attention until you move away."
  },
  "intimidation.break_something": {
   "needs": "a pot",
@@ -5970,15 +5970,15 @@
  },
  "looting.boot_check": {
   "needs": "",
-  "how": "Crouch and search a body."
+  "how": "Search a fallen enemy that wore boots. Find an extra small item in the lining."
  },
  "lying.straight_face": {
   "needs": "a friendly townsperson",
   "how": "Alt + Use · Give them a convincing explanation before they report you."
  },
  "lying.change_the_subject": {
-  "needs": "a guard",
-  "how": "Alt + Use · Distract a questioning guard with the weather."
+  "needs": "a guard questioning you",
+  "how": "Alt + Use · Talk about the weather to end this stop. Your heat stays."
  },
  "middle_management.open_door": {
   "needs": "",
@@ -6022,7 +6022,7 @@
  },
  "pickpocketing.window_shop": {
   "needs": "",
-  "how": "Look at a mark from behind."
+  "how": "Sneak behind a mark and open their pockets. Read the silhouettes before choosing what to lift."
  },
  "pickpocketing.cutpurse": {
   "needs": "a knife",
@@ -6046,11 +6046,11 @@
  },
  "reading.flick_through": {
   "needs": "a book",
-  "how": "Alt + Use · Read its first page."
+  "how": "Alt + Use · Skim the opening, middle and end."
  },
  "reading.read_upside_down": {
-  "needs": "a reader",
-  "how": "Alt + Use · Read what they hold."
+  "needs": "a nearby reader",
+  "how": "Alt + Use · Read a book or paper held across the table."
  },
  "recovery.splint": {
   "needs": "stick and off-hand string",
@@ -6110,11 +6110,11 @@
  },
  "spellshock.hackles": {
   "needs": "",
-  "how": "Nothing; you feel it."
+  "how": "A private chime warns you when an unseen caster targets you."
  },
  "spellshock.ground_out": {
-  "needs": "",
-  "how": "Alt + Use · Ground one lingering spell while standing on solid earth."
+  "needs": "a lingering hostile spell and solid footing",
+  "how": "Alt + Use · Drain one spell effect through your feet. Ordinary ailments stay."
  },
  "spelunking.drop_a_stone": {
   "needs": "a pebble",
@@ -6249,28 +6249,28 @@
   "how": "Alt + Use · Count the time remaining."
  },
  "doing_time.tin_cup": {
-  "needs": "a bowl or cup",
-  "how": "Alt + Use · Rattle the bars."
+  "needs": "a bowl or cup and reachable cell bars",
+  "how": "Alt + Use · Call a jailer to the outside of your cell bars."
  },
  "falling.tuck": {
   "needs": "",
-  "how": "Hold crouch while falling."
+  "how": "Crouch and fall straight down. If you know Breakfall, moving sideways while crouched favours a roll."
  },
  "falling.look_out_below": {
-  "needs": "",
-  "how": "Alt + Use · Shout to warn allies below."
+  "needs": "a fall of over two blocks and a party member below",
+  "how": "Alt + Use · Warn allies in your landing path. Crouching allies hold their ground."
  },
  "fasting.tighten_the_belt": {
-  "needs": "",
-  "how": "Alt + Use · Tighten your belt to quiet hunger for an hour."
+  "needs": "some calories left, below a quarter full",
+  "how": "Alt + Use · Tighten your belt to walk at full speed for one game hour. Eating ends it. Starvation still hurts."
  },
  "fasting.water_fast": {
-  "needs": "water",
-  "how": "Drink water while fasting."
+  "needs": "a water bottle and some calories left",
+  "how": "Drink water while hungry to quiet your stomach and travel at resting calorie cost for two minutes."
  },
  "freeloading.hover": {
-  "needs": "a cook",
-  "how": "Alt + Use · Ask for a taste."
+  "needs": "an awake cook or baker",
+  "how": "Alt + Use · Ask the cook for a taste. A cook offers one each day."
  },
  "freeloading.borrow_a_cup": {
   "needs": "a door with someone home",
@@ -6282,7 +6282,7 @@
  },
  "getting_ambushed.one_eye_open": {
   "needs": "",
-  "how": "Sleep."
+  "how": "Sleep normally. Quiet steps and party members do not wake you. Heavy Sleeper still wins."
  },
  "getting_lost.retrace": {
   "needs": "",
@@ -6290,51 +6290,51 @@
  },
  "getting_lost.climb_for_a_look": {
   "needs": "a treetop",
-  "how": "Alt + Use · Find the nearest light or smoke."
+  "how": "Alt + Use · Follow the nearest light or smoke pot on your compass for thirty seconds."
  },
  "gossip.did_you_hear": {
   "needs": "a neighbour",
   "how": "Alt + Use · Exchange a named paper or news you heard for a different story."
  },
  "gossip.over_the_fence": {
-  "needs": "a working neighbour",
-  "how": "Alt + Use · Chat while they work."
+  "needs": "an awake adult with a trade",
+  "how": "Alt + Use · Check the local supply and the wage for hiring this worker."
  },
  "hats.feather_in_your_cap": {
-  "needs": "feather and off-hand hat",
-  "how": "Alt + Use · Add a plume to your hat."
+  "needs": "a feather and one off-hand hat",
+  "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 blocks."
  },
  "hats.hat_trick": {
-  "needs": "a hat",
-  "how": "Alt + Use · Catch a tossed item."
+  "needs": "a hat in hand",
+  "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within three blocks."
  },
  "hitchhiking.thumb": {
   "needs": "an empty hand",
-  "how": "Alt + Use · Signal a passing boat or cart."
+  "how": "Alt + Use · Slow an empty cart or a party boat. Signal other pilots."
  },
  "hitchhiking.good_company": {
-  "needs": "a ride with a driver",
-  "how": "Alt + Use · Tell the driver a story to extend your ride."
+  "needs": "a paid coach arrival",
+  "how": "Alt + Use · Tell the driver a story within two minutes. Choose one adjoining town. Only border tolls apply."
  },
  "hoarding.sit_on_it": {
-  "needs": "a store",
-  "how": "Alt + Use · Count your hoard."
+  "needs": "a store within two blocks",
+  "how": "Alt + Use · Sit on the store and count each kind of item. Crouch to get up."
  },
  "hoarding.squirrel_away": {
   "needs": "soil",
-  "how": "Alt + Use · Bury a stack. Return empty-handed to dig it up."
+  "how": "Alt + Use · Bury one stack. Return empty-handed to that patch of soil to dig it up."
  },
  "hugging.group_hug": {
-  "needs": "two friends",
-  "how": "Alt + Use · Embrace two nearby party members."
+  "needs": "an empty hand and two party members",
+  "how": "Alt + Use · Hug the two nearest visible party members. Group Hug and Open Arms share a minute of recovery."
  },
  "hugging.open_arms": {
-  "needs": "empty arms",
-  "how": "Alt + Use · Invite a running friend to hug."
+  "needs": "empty hands",
+  "how": "Alt + Use · Invite a sprinting friend for ten seconds. Keep both hands empty. Group Hug and Open Arms share a minute of recovery."
  },
  "improvised_armour.pot_lid": {
-  "needs": "a lid or bowl",
-  "how": "Crouch holding a pot lid or bowl."
+  "needs": "a lid or empty bowl",
+  "how": "Crouch with a lid or empty bowl. Meet a frontal melee blow in the first half second to knock the attacker back."
  },
  "improvised_armour.straw_stuffing": {
   "needs": "straw",
@@ -6342,11 +6342,11 @@
  },
  "improvised_weapons.chair_leg": {
   "needs": "a wooden chair",
-  "how": "Alt + Use · Break the chair into a club."
+  "how": "Alt + Use · Break a held chair into a club with extra knockback."
  },
  "improvised_weapons.fling_a_drink": {
-  "needs": "a bottle and a foe",
-  "how": "Alt + Use · Splash your drink in its face."
+  "needs": "a potion or honey bottle and a foe",
+  "how": "Alt + Use · Splash a visible foe to break its pursuit for three seconds. Keep the bottle."
  },
  "insomnia.night_owl": {
   "needs": "",
@@ -6385,8 +6385,8 @@
   "how": "Alt + Use · Hear whether it contains items."
  },
  "percussive_maintenance.dislodge": {
-  "needs": "a chute or funnel",
-  "how": "Alt + Use · Shake one trapped item into the outlet."
+  "needs": "a jammed Create chute or funnel and a fist or blunt weapon",
+  "how": "Alt + Use · Thump to release a stalled load or knock a parcel clear of a funnel mouth. A left click also works."
  },
  "pest_control.bait": {
   "needs": "cheese",
@@ -6478,11 +6478,11 @@
  },
  "storm_chasing.smell_rain": {
   "needs": "",
-  "how": "Nothing; you smell it."
+  "how": "Stand outside to hear the first drops before the rain arrives."
  },
  "storm_chasing.count_the_seconds": {
   "needs": "",
-  "how": "Watch a strike."
+  "how": "Watch a flash. When the thunder reaches you, read the time and distance."
  },
  "tax_evasion.not_in": {
   "needs": "shelter and a closed door",
@@ -6497,7 +6497,7 @@
   "how": "Alt + Use · Sweep loose items into one place."
  },
  "tidying.straighten": {
-  "needs": "a frame or sign",
+  "needs": "a crooked frame, painting or sign",
   "how": "Alt + Use · Square it up."
  },
  "undertaking.lay_out": {
@@ -6509,12 +6509,12 @@
   "how": "Alt + Use · Protect the grave."
  },
  "vandalism.kick_over": {
-  "needs": "",
-  "how": "Sprint into it."
+  "needs": "a pot, sign or lantern",
+  "how": "Alt + Use · Kick over the block in front of you."
  },
  "vandalism.egg_the_door": {
   "needs": "an egg",
-  "how": "Throw an egg at a door."
+  "how": "Throw an egg at a claimed door. Its owner can crouch-use an empty hand on the stain to clean it."
  },
  "overachiever.gold_star": {
   "needs": "an item made at mastery",
@@ -6529,7 +6529,7 @@
   "how": "Alt + Use · See which party members are away."
  },
  "social.rendezvous": {
-  "needs": "",
-  "how": "Alt + Use · Mark a meeting place on party maps."
+  "needs": "a named item and a party",
+  "how": "Alt + Use · Use the name in your hand for a meeting place on party maps."
  }
 }

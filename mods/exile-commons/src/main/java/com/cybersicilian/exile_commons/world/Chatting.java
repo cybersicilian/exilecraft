@@ -26,6 +26,7 @@ public final class Chatting extends Goal {
 
     /** Stops to talk to {@code other} for {@code ticks}. */
     public void begin(TownspersonEntity other, int ticks) {
+        if (person.heldFrom(null) || other.heldFrom(null)) return;
         with = other;
         until = person.level().getGameTime() + ticks;
     }
@@ -51,7 +52,7 @@ public final class Chatting extends Goal {
     }
 
     private boolean holds(TownspersonEntity other) {
-        return person.level().getGameTime() < until && other.isAlive() && !other.isRemoved() && !person.isSleeping()
+        return !person.heldFrom(null) && !other.heldFrom(null) && person.level().getGameTime() < until && other.isAlive() && !other.isRemoved() && !person.isSleeping()
                 && !other.isSleeping() && person.getTarget() == null && person.distanceToSqr(other) <= (REACH + 1) * (REACH + 1);
     }
 

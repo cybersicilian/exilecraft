@@ -6,7 +6,6 @@ advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s only exile_frontier:shards_and_steam/root
 advancement grant @s until exile_frontier:shards_and_steam/precision
 advancement grant @s until exile_frontier:shards_and_steam/root
-advancement grant @s until exile_frontier:shards_and_steam/precision
 exile trial skill all 10
 give @s create:precision_mechanism 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Pit Tram"}]

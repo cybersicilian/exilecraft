@@ -35,7 +35,7 @@ public final class RoomOffersGameTest {
     private RoomOffersGameTest() {}
 
     /** A 5x5 room, 3 high, walled in stone with a door on its south side and a lantern; returns its bed's head. */
-    private static BlockPos room(ServerLevel level, BlockPos corner) {
+    static BlockPos room(ServerLevel level, BlockPos corner) {
         for (BlockPos p : BlockPos.betweenClosed(corner, corner.offset(6, 4, 6))) {
             boolean inside = p.getX() > corner.getX() && p.getX() < corner.getX() + 6 && p.getZ() > corner.getZ()
                     && p.getZ() < corner.getZ() + 6 && p.getY() > corner.getY() && p.getY() < corner.getY() + 4;
@@ -52,14 +52,14 @@ public final class RoomOffersGameTest {
         return bed;
     }
 
-    private static void standIn(ServerPlayer player, ServerLevel level, BlockPos corner) {
+    static void standIn(ServerPlayer player, ServerLevel level, BlockPos corner) {
         player.teleportTo(level, corner.getX() + 3.5, corner.getY() + 1, corner.getZ() + 3.5, 0, 0);
     }
 
     /** A town founded at {@code at} with one grown townsperson of it standing there. */
-    private record Folk(SettlementData.Town town, Townsperson person, TownspersonEntity body) {}
+    record Folk(SettlementData.Town town, Townsperson person, TownspersonEntity body) {}
 
-    private static Folk folk(GameTestHelper helper, BlockPos at, String name) {
+    static Folk folk(GameTestHelper helper, BlockPos at, String name) {
         ServerLevel level = helper.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, at, name);
         Townsperson person = new Townsperson(UUID.randomUUID(), null);

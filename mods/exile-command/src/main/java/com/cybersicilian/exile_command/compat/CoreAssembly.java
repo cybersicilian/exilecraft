@@ -11,7 +11,11 @@ public final class CoreAssembly {
     private CoreAssembly() {}
 
     public static ItemStack form(ServerLevel level, Item output, Item blank) {
+        return form(level, output, blank, null);
+    }
+
+    public static ItemStack form(ServerLevel level, Item output, Item blank, @javax.annotation.Nullable Item binding) {
         if (!CoreWork.loaded()) return ItemStack.EMPTY;
-        return NeoForge.EVENT_BUS.post(new FieldAssembly(level, output, blank)).result();
+        return NeoForge.EVENT_BUS.post(new FieldAssembly(level, output, blank, binding)).result();
     }
 }

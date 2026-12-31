@@ -17,7 +17,6 @@ advancement grant @s from exile_frontier:warden/root
 advancement grant @s from exile_frontier:wither/root
 advancement grant @s only exile_frontier:ender_dragon/root
 advancement grant @s until exile_frontier:ender_dragon/nether_star
-advancement grant @s until exile_frontier:ender_dragon/nether_star
 exile trial skill all 55
 give @s minecraft:nether_star 1
 give @s minecraft:nether_star 1

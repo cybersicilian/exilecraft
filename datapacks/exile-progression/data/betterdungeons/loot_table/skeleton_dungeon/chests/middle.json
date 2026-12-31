@@ -45,14 +45,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:torch"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -113,7 +109,7 @@
               }
             }
           ],
-          "name": "minecraft:charcoal"
+          "name": "create:crushed_raw_copper"
         },
         {
           "type": "minecraft:item",
@@ -205,7 +201,7 @@
               }
             }
           ],
-          "name": "minecraft:charcoal"
+          "name": "exile_core:bronze_dust"
         },
         {
           "type": "minecraft:item",
@@ -213,14 +209,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:coal"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -332,14 +324,10 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:coal"
+          "name": "exile_core:hide_glue"
         },
         {
           "type": "minecraft:item",
@@ -347,18 +335,14 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 2.0
             }
           ],
-          "name": "minecraft:torch"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "weight": 10
         }
       ],

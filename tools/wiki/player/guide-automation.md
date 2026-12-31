@@ -39,6 +39,36 @@ Put a gold sheet on a depot. Set deployers to add **a small cogwheel, a large co
 
 To [[guide-mining|crush ore]], build a wall of 21 powered [[adv:exile_frontier:shards_and_steam/route_crafter|Mechanical Crafters]]. Surround a Grinding Hub with four planks and sixteen pieces of andesite alloy for a pair of Crushing Wheels. Turn them inward.
 
+## Run a Torch Workshop
+
+**Act 4 · Arcana 22.** Keep torches ready for a mining trip. A Wixie makes them and a Starbuncle puts them away. Take the batch to order another. Supply coal, sticks and a charged Source Jar. Keep the workshop in an active chunk.
+
+### What to Bring
+
+Bring two wooden chests, an empty iron Alchemist’s Cauldron, a Source Jar, an Arcane Pedestal and a sample torch. Make the following at the Enchanting Apparatus.
+
+| Tool | Central Reagent | Pedestal Ingredients |
+| --- | --- | --- |
+| Wixie Charm | Wixie Shards | A sapling, a gold ingot and a crafting stump |
+| Starbuncle Charm | A Source Gem | Four gold ingots |
+| Dominion Wand | A stick | Two Source Gems and a gold ingot |
+
+To get Wixie Shards, cast Dispel on a witch below half health. The sample torch stays on the pedestal.
+
+### Set Up the Workers
+
+1. Put the empty iron cauldron alongside an empty wooden chest. Use the Wixie Charm on the cauldron. Give the Wixie room to fly.
+2. Place the ingredient chest two blocks from the cauldron on its other side. Put six sticks and six coal inside. Keep the two chests separate.
+3. Use the Dominion Wand on the ingredient chest first and the Wixie Cauldron second. Place a charged Source Jar near the cauldron.
+4. Use the Starbuncle Charm on a clear floor tile. Link the Starbuncle first and the empty chest second. Leave a clear path around the cauldron.
+5. Put the Arcane Pedestal directly on the empty chest, one block over and one up from the cauldron. Put the sample torch on the pedestal last.
+
+### Collect an Order
+
+One stick and one coal make four torches. Leave the torches in the output chest to pause the order. Empty the chest to resume. Any item in the chest pauses new orders, so keep it dedicated to this recipe.
+
+If nothing arrives, check the jar, the two wand links and the sample. A powered pedestal pauses its recipe. Look for loose goods at the cauldron or in the courier’s paws. Keep other workshops away from the pickup area. A pedestal on an ordinary building block runs continuously while supplies last.
+
 ## When the Line Stops
 
 | Symptom | Check |

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import io.wispforest.accessories.api.AccessoriesAPI;
 import io.wispforest.accessories.api.slot.SlotType;
 import io.wispforest.accessories.data.SlotTypeLoader;
+import io.wispforest.accessories.menu.ArmorSlotTypes;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.MinecraftServer;
@@ -37,7 +38,10 @@ public final class PoolKinds {
         ASKING.set(true);
         try {
             for (SlotType slot : SlotTypeLoader.INSTANCE.getSlotTypes(client).values()) {
-                if (Accessories.otherKind(slot.name()) && fits(slot, level, stack)) return true;
+                // The loader also exposes vanilla equipment. Its boot and chest predicates accept armour and wings.
+                String name = slot.name();
+                if (ArmorSlotTypes.isArmorType(name) || name.equals(ArmorSlotTypes.animalBody().slotName())) continue;
+                if (Accessories.otherKind(name) && fits(slot, level, stack)) return true;
             }
             return false;
         } finally {

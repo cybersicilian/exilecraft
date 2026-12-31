@@ -4,7 +4,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * The nine schools of magic, Iron's Spells' own (docs/progression/magic-by-act.md, fix 2), with the act each opens at
+ * The nine Iron's schools and Exilecraft's utility school Artifice (docs/progression/magic-by-act.md, fix 2), with the act each opens at
  * (the scroll forge's reagent tags) and the stain its words leave (docs/progression/spellcraft.md, Stains). Ars
  * Nouveau's glyphs map onto these through the one glyph-school table ({@code exile_core/spellcraft/glyph_schools.json},
  * generated from {@code tools/progression/generators/ars/ars_data.py}).
@@ -18,7 +18,8 @@ public enum School {
     FIRE(4, Stain.BURNING),
     BLOOD(5, Stain.BLOODY),
     ELDRITCH(6, Stain.CURSED),
-    ENDER(8, null);
+    ENDER(8, null),
+    ARTIFICE(1, null);
 
     private final int openAct;
     private final Stain leaves;
@@ -34,7 +35,7 @@ public enum School {
     /** The stain this school's words leave on what they hit, if any. */
     public Optional<Stain> leaves() { return Optional.ofNullable(leaves); }
 
-    /** Iron's Spells' school id path ({@code irons_spellbooks:<id>}), also our lowercase id. */
+    /** Lowercase id, also the native schools' path ({@code irons_spellbooks:<id>}), also our lowercase id. */
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
     /** The school with this id ({@code fire}, or {@code irons_spellbooks:fire}), if any. */

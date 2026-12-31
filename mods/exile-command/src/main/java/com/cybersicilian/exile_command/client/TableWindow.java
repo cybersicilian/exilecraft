@@ -5,6 +5,16 @@ record TableWindow(int size, int capacity) {
     // Leave both the command strip and its click area clear, including at 320 by 180.
     static final int STRIP = 28;
 
+    /** Keep the entire row of planning tools, including its border, above the persistent command strip. */
+    static int trayTop(int screen, int cell, int pad) {
+        return screen - STRIP - 8 - cell - 2 * pad;
+    }
+
+    static TableWindow aboveTray(int size, int tray, int top, int row) {
+        // Header and two border pixels, fourteen-pixel hint above the palette and breathing room.
+        return fit(size, tray - 20 - top - row, row, Integer.MAX_VALUE);
+    }
+
     static TableWindow aboveTools(int size, int screen, int fixed, int row, int limit) {
         return fit(size, screen - fixed - STRIP - 2, row, limit);
     }

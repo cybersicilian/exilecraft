@@ -8,6 +8,18 @@
     "farmersdelight:brown_mushroom_colony": "colonies are cut with a knife by design (Farmer's Delight)",
     "farmersdelight:red_mushroom_colony": "colonies are cut with a knife by design (Farmer's Delight)",
     "farmersdelight:budding_tomatoes": "a growth stage that becomes the tomato vine, which picks on use",
-    "garnished:sepia_fungus_colony": "a colony, cut with a knife like Farmer's Delight's (#101)"
+    "garnished:sepia_fungus_colony": "a colony, cut with a knife like Farmer's Delight's (#101)",
+    "autumnity:foul_berry_bush": "only the tall plant bears pickable berries",
+    "culturaldelights:budding_beans": "grows into the harvestable bean plant",
+    "fruitsdelight:hamimelon_stem": "the hamimelon beside it is the crop",
+    "goetydelight:ectoplasmic_melon_stem": "the ectoplasmic melon grows next to its stem",
+    "spawn:sunflower_plant": "grows into the two-block sunflower",
+    "species:trooper": "hatches into a living Trooper",
+    "trailandtales_delight:budding_crystal_crabapple": "grows into a crystal sapling",
+    "trailandtales_delight:budding_lantern_fruit": "grows into the lantern fruit crop",
+    "twilightdelight:fiddlehead_clump": "a colony cut with a knife at the base",
+    "twilightdelight:fiddlehead_clump_upper": "part of the same colony, forwards cutting to the base",
+    "twilightdelight:mushgloom_colony": "a mushroom colony cut with a knife",
+    "undergarden:gloomgourd_stem": "grows a gloomgourd next to the stem, like a pumpkin"
   }
 }

@@ -28,7 +28,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 20,
           "functions": [
             {
@@ -44,7 +44,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "exile_core:platinum_wire",
           "weight": 20,
           "functions": [
             {
@@ -92,7 +92,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "tide:soulscale",
           "weight": 15,
           "functions": [
             {

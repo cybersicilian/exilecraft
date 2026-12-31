@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:copper_lantern",
+      "required": false
+    },
+    {
+      "id": "exile_core:cast_iron_lantern",
+      "required": false
+    },
+    {
+      "id": "exile_core:tin_lantern",
+      "required": false
+    },
+    {
+      "id": "exile_core:zinc_lantern",
+      "required": false
+    },
+    {
+      "id": "exile_core:brass_lantern",
+      "required": false
+    },
+    {
+      "id": "meadow:oil_lantern",
+      "required": false
+    },
+    {
+      "id": "quark:paper_lantern",
+      "required": false
+    }
+  ]
+}

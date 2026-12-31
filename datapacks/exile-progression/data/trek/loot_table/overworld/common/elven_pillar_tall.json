@@ -773,7 +773,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "weight": 1
         },
         {
@@ -796,7 +796,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 1,
           "functions": [
             {
@@ -869,7 +869,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 15
         }
       ],
@@ -1049,7 +1049,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:blank_parchment",
           "weight": 1
         },
         {
@@ -1146,7 +1146,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 15
         }
       ],

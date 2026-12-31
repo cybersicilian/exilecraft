@@ -161,6 +161,7 @@ public final class BenchCraft extends Work {
                     carried.add(new ItemStack(batch.item(), n));
                     left -= n;
                 }
+                if (!batch.remainder().isEmpty()) carried.add(batch.remainder().copy());
                 if (!knife.isEmpty()) carried.add(knife);
                 hold(carried.get(0).copyWithCount(1));
                 receipt(carried, false, townId);

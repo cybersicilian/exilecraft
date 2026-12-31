@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#exile_core:comb_wax",
+    {
+      "id": "ars_nouveau:fire_essence",
+      "required": false
+    }
+  ]
+}

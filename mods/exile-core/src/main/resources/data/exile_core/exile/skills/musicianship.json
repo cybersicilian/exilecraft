@@ -62,7 +62,7 @@
           "text": "play by a lit campfire with others around, and everyone warms and cheers up",
           "level": 15,
           "needs": "an instrument and a lit campfire",
-          "how": "Play an instrument by a lit campfire with another player near; everyone there warms and heals a little. Once every two minutes."
+          "how": "Play by a lit campfire with a player or resident within eight blocks. Warm the group, restore stamina and lift residents’ mood once every two minutes."
         },
         {
           "id": "serenade",
@@ -70,7 +70,7 @@
           "text": "play under a townsfolk's window and they like you more",
           "level": 25,
           "needs": "an instrument and a townsfolk's window",
-          "how": "Play under a townsfolk's window; they like you more."
+          "how": "Play just below the glass while the resident is inside by their bed. Their regard rises once a day."
         },
         {
           "id": "encore",
@@ -78,7 +78,7 @@
           "text": "a crowd that heard you once comes back, bringing friends",
           "level": 40,
           "needs": "an instrument",
-          "how": "Works by itself: a crowd that heard you once comes back, bringing friends."
+          "how": "Play to two or more residents. Play in town again after a minute to call back available listeners and their friends."
         },
         {
           "id": "perfect_pitch",
@@ -93,8 +93,8 @@
           "name": "Town Song",
           "text": "a song you compose and play before a whole town becomes its anthem, sung at work and on the walls",
           "level": 90,
-          "needs": "an instrument and a town",
-          "how": "Compose and play a song before a whole town; it becomes its anthem."
+          "needs": "note blocks and the whole town",
+          "how": "Strike 4 to 24 notes by hand with all residents awake within 32 blocks. Pause a moment to finish. Listen for your tune on the job and along the walls."
         }
       ]
     }

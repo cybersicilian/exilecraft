@@ -25,6 +25,7 @@ public final class CcPrograms {
             else {
                 UUID author = atTerminal(server, id);
                 if (author != null) ProgramAuthors.written(server, id, path, author);
+                else ProgramAuthors.get(server).deleted(id, path);
             }
         });
     }
@@ -39,13 +40,24 @@ public final class CcPrograms {
      * turtle's or pocket computer's screen).
      */
     static @Nullable UUID atTerminal(MinecraftServer server, int id) {
+        var p = editor(server, id);
+        return p == null ? null : Characters.id(p);
+    }
+
+    /** A shared keyboard does not establish who typed. Never credit an arbitrary first viewer. */
+    static @Nullable ServerPlayer editor(MinecraftServer server, int id) {
+        ServerPlayer editor = null;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (!(p instanceof FakePlayer) && p.containerMenu instanceof AbstractComputerMenu menu
-                    && menu.getComputer() != null && menu.getComputer().getID() == id) {
-                return Characters.id(p);
-            }
+            if (!(p.containerMenu instanceof AbstractComputerMenu menu) || menu.getComputer() == null
+                    || menu.getComputer().getID() != id || p instanceof FakePlayer) continue;
+            if (editor != null) return null;
+            editor = p;
         }
-        return null;
+        return editor != null && editor.isAlive() && !editor.isSpectator() ? editor : null;
+    }
+
+    public static void deleted(int id, String path) {
+        onServer(server -> ProgramAuthors.get(server).deleted(id, path));
     }
 
     private static void onServer(java.util.function.Consumer<MinecraftServer> task) {

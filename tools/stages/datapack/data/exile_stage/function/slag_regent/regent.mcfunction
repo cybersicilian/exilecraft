@@ -21,7 +21,6 @@ advancement grant @s until exile_frontier:slag_regent/apprentice
 advancement grant @s until exile_frontier:slag_regent/cobalt
 advancement grant @s until exile_frontier:slag_regent/netherite
 advancement grant @s until exile_frontier:slag_regent/timetable
-advancement grant @s until exile_frontier:slag_regent/kindled
 exile trial skill all 30
 give @s exile_frontier:kindled_crucible 1
 give @s exile_frontier:keepers_crucible 1

@@ -6,6 +6,7 @@ content in all the mods ... reconfigure everything to work into our cohesive pro
 source of truth; `tools/progression/build.py` turns it into the data the game reads.
 
 - `ledger/<family>.csv`: the rows, one file per mod family (below).
+- [Pack Materials and Progression](pack-materials.md) traces supply choices, the grid audit and checks for early or missing ingredients.
 - `cuts.md`: every cut and merge, one line each, with what replaces it (generated).
 - `signatures.md`: each act's signature technological challenge and the kind of problem it poses (generated; see § Acts).
 - `DESIGN-CALLS.md`: the calls that need Ian, each with the default we applied (collected from the families); long topics have their own `design-calls-*.md`. The 1 Dec tightening pass's defaults are in [design-calls-tightening-1201.md](design-calls-tightening-1201.md), and its plan and scoreboard in [TIGHTENING.md](TIGHTENING.md).

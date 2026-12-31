@@ -1,0 +1,232 @@
+{
+  "biome_alpine_bothy": {
+    "minecraft:bread": {"item": "exile_core:ash_flatbread", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:white_wool": {"item": "alpinewhispers:homespun_wool", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_basalt_assay_camp": {
+    "minecraft:coal": {"item": "create:cinder_flour", "limit": 3, "act": 4, "chance": 0.65},
+    "minecraft:raw_iron": {"item": "create:crushed_raw_iron", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_berry_press_shed": {
+    "minecraft:sugar": {"item": "expandeddelight:cinnamon", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:bowl": {"item": "vinery:red_grape", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:sweet_berries": {"item": "farm_and_charm:strawberry", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_bluebell_arbour": {
+    "minecraft:paper": {"item": "exile_core:parchment", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:honeycomb": {"item": "complicated_bees:beeswax", "limit": 2, "act": 2, "chance": 0.65}
+  },
+  "biome_bone_scavengers_blind": {
+    "minecraft:leather": {"item": "exile_core:raw_hide", "limit": 1, "act": 0, "chance": 0.65},
+    "minecraft:raw_iron": {"item": "create:crushed_raw_iron", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_charcoal_hearth": {
+    "minecraft:coal": {"item": "immersive_weathering:soot", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:charcoal": {"item": "supplementaries:ash", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_cider_press": {
+    "minecraft:sugar": {"item": "expandeddelight:cinnamon", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:glass_bottle": {"item": "vinery:wine_bottle", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:oak_planks": {"item": "vinery:white_grape", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_clam_diggers_stage": {
+    "minecraft:string": {"item": "tide:fishing_line", "limit": 1, "act": 0, "chance": 0.65},
+    "minecraft:bone_meal": {"item": "crabbersdelight:shrimp", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:bowl": {"item": "exile_core:cut_bait", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_cochineal_arbour": {
+    "minecraft:string": {"item": "butterflies:silk", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:terracotta": {"item": "farmersdelight:canvas", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_dead_hold": {
+    "minecraft:prismarine_crystals": {"item": "alexscaves:sea_glass_shards", "limit": 2, "act": 4, "chance": 0.65},
+    "minecraft:glow_ink_sac": {"item": "tide:glowfish", "limit": 1, "act": 2, "chance": 0.65}
+  },
+  "biome_dead_hold_stores": {
+    "minecraft:dried_kelp_block": {"item": "garnished:dried_dulse_kelp", "limit": 4, "act": 0, "chance": 0.65},
+    "minecraft:calcite": {"item": "exile_core:rock_salt", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_deep_one_warren": {
+    "minecraft:raw_copper": {"item": "alexscaves:mussel", "limit": 2, "act": 4, "chance": 0.65},
+    "minecraft:iron_ingot": {"item": "alloyed:steel_nugget", "limit": 3, "act": 4, "chance": 0.65},
+    "minecraft:lantern": {"item": "tide:abyss_angler", "limit": 1, "act": 2, "chance": 0.65}
+  },
+  "biome_einhars_moot_stone": {
+    "minecraft:bread": {"item": "exile_core:ash_flatbread", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_fish_weir": {
+    "minecraft:cod": {"item": "fishofthieves:islehopper", "limit": 3, "act": 0, "chance": 0.85},
+    "minecraft:salmon": {"item": "fishofthieves:splashtail", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "tide:fishing_line", "limit": 1, "act": 0, "chance": 0.65},
+    "minecraft:bone_meal": {"item": "tide:fish_bone", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_flint_knappers_pit": {
+    "minecraft:calcite": {"item": "exile_wilderness:flinty_chalk", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:stick": {"item": "exile_tinkers:loose_stone", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_fog_lantern_post": {
+    "minecraft:brown_mushroom": {"item": "immersive_weathering:tallow", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:glow_lichen": {"item": "exile_wilderness:glowworm", "limit": 1, "act": 1, "chance": 0.65}
+  },
+  "biome_fulgurite_rod": {
+    "minecraft:raw_copper": {"item": "createaddition:copper_wire", "limit": 3, "act": 1, "chance": 0.65},
+    "minecraft:redstone": {"item": "createaddition:electrum_wire", "limit": 1, "act": 2, "chance": 0.65}
+  },
+  "biome_glasswort_burners_pit": {
+    "minecraft:charcoal": {"item": "supplementaries:ash", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:bone_meal": {"item": "chemlib:sodium_carbonate_dust", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_gorse_kiln": {
+    "minecraft:charcoal": {"item": "immersive_weathering:soot", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:yellow_dye": {"item": "supplementaries:ash", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_hay_rick": {
+    "minecraft:wheat_seeds": {"item": "farm_and_charm:barley_seeds", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:wheat": {"item": "farmersdelight:straw", "limit": 3, "act": 0, "chance": 0.85},
+    "minecraft:bread": {"item": "farm_and_charm:corn", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_hedgers_stile": {
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:apple": {"item": "vinery:red_grape", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:stick": {"item": "farmersdelight:straw", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_herbalists_drying_frame": {
+    "minecraft:dandelion": {"item": "exile_core:dried_herbs", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:poppy": {"item": "expandeddelight:cinnamon", "limit": 1, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_herders_corral": {
+    "minecraft:wheat": {"item": "farm_and_charm:horse_fodder", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:white_wool": {"item": "alpinewhispers:homespun_wool", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:leather": {"item": "exile_core:raw_hide", "limit": 1, "act": 0, "chance": 0.65}
+  },
+  "biome_hot_spring_bathhouse": {
+    "minecraft:coal": {"item": "immersive_weathering:tallow", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:glass_bottle": {"item": "exile_core:herb_tea", "limit": 1, "act": 0, "chance": 0.65},
+    "minecraft:white_wool": {"item": "farmersdelight:canvas", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_hurdle_makers_yard": {
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 4, "act": 0, "chance": 0.65},
+    "minecraft:stick": {"item": "farmersdelight:straw", "limit": 4, "act": 0, "chance": 0.65}
+  },
+  "biome_ice_fishers_camp": {
+    "minecraft:salmon": {"item": "spawn:bluefish", "limit": 2, "act": 0, "chance": 0.85},
+    "minecraft:cod": {"item": "fishofthieves:stormfish", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "tide:permafrost_hook", "limit": 1, "act": 1, "chance": 0.65},
+    "minecraft:bone": {"item": "tide:fish_bone", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_inkmakers_bench": {
+    "minecraft:paper": {"item": "exile_core:parchment", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:ink_sac": {"item": "immersive_weathering:soot", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:glass_bottle": {"item": "irons_spellbooks:common_ink", "limit": 1, "act": 1, "chance": 0.65}
+  },
+  "biome_iron_sand_sluice": {
+    "minecraft:raw_iron": {"item": "create:crushed_raw_iron", "limit": 2, "act": 1, "chance": 0.65},
+    "minecraft:iron_nugget": {"item": "chemlib:tin_nugget", "limit": 3, "act": 1, "chance": 0.65},
+    "minecraft:flint": {"item": "chemlib:iron_oxide_dust", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_kelp_cutters_raft": {
+    "minecraft:dried_kelp": {"item": "garnished:dried_dulse_kelp", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:cod": {"item": "tide:mackerel", "limit": 2, "act": 5, "chance": 0.65},
+    "minecraft:string": {"item": "tide:fishing_line", "limit": 1, "act": 0, "chance": 0.65}
+  },
+  "biome_lamp_garden": {
+    "minecraft:bone_meal": {"item": "tide:fish_bone", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:glow_ink_sac": {"item": "tide:glowfish", "limit": 1, "act": 2, "chance": 0.65}
+  },
+  "biome_leviathan_fall": {
+    "minecraft:bone": {"item": "tide:fish_bone", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:prismarine_shard": {"item": "alexscaves:baleen_bone", "limit": 1, "act": 4, "chance": 0.65}
+  },
+  "biome_lighthouse": {
+    "minecraft:paper": {"item": "exile_core:parchment", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:coal": {"item": "immersive_weathering:tallow", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:copper_ingot": {"item": "createaddition:copper_wire", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_loess_dugout": {
+    "minecraft:wheat": {"item": "farm_and_charm:corn", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:bowl": {"item": "farmersdelight:onion", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_loggers_sawpit": {
+    "minecraft:stick": {"item": "createdieselgenerators:wood_chip", "limit": 4, "act": 1, "chance": 0.65},
+    "minecraft:charcoal": {"item": "exile_wilderness:pine_resin", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_long_fall_wreck": {
+    "minecraft:string": {"item": "farmersdelight:canvas", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:paper": {"item": "exile_core:parchment", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:iron_ingot": {"item": "create:brass_nugget", "limit": 3, "act": 1, "chance": 0.65}
+  },
+  "biome_mammoth_shelter": {
+    "minecraft:leather": {"item": "exile_core:raw_hide", "limit": 1, "act": 0, "chance": 0.65},
+    "minecraft:white_wool": {"item": "naturalist:fur", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_peat_stack": {
+    "minecraft:coal": {"item": "exile_wilderness:peat", "limit": 4, "act": 1, "chance": 0.65},
+    "minecraft:stick": {"item": "farmersdelight:straw", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_permafrost_cache": {
+    "minecraft:cooked_beef": {"item": "brewery:sausage", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:leather": {"item": "naturalist:fur", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:coal": {"item": "immersive_weathering:tallow", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_reed_cutters_jetty": {
+    "minecraft:sugar_cane": {"item": "farmersdelight:straw", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:string": {"item": "supplementaries:flax", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:dried_kelp": {"item": "garnished:dried_vermilion_kelp", "limit": 3, "act": 0, "chance": 0.65}
+  },
+  "biome_resin_tappers_camp": {
+    "minecraft:slime_ball": {"item": "exile_wilderness:pine_resin", "limit": 3, "act": 1, "chance": 1.0},
+    "minecraft:charcoal": {"item": "exile_wilderness:pitch", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_salt_boiler_shed": {
+    "minecraft:calcite": {"item": "exile_core:rock_salt", "limit": 4, "act": 0, "chance": 1.0},
+    "minecraft:dried_kelp": {"item": "garnished:dried_dulse_kelp", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:charcoal": {"item": "supplementaries:ash", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_sargasso_drift_wreck": {
+    "minecraft:dried_kelp": {"item": "garnished:dulse_kelp", "limit": 4, "act": 0, "chance": 0.65},
+    "minecraft:raw_copper": {"item": "exile_wilderness:manganese_nodule", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_scree_cairn_shelter": {
+    "minecraft:raw_iron": {"item": "create:crushed_raw_zinc", "limit": 2, "act": 1, "chance": 0.65},
+    "minecraft:leather": {"item": "farmersdelight:canvas", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_sluice_rocker": {
+    "minecraft:raw_copper": {"item": "create:crushed_raw_copper", "limit": 3, "act": 1, "chance": 0.65},
+    "minecraft:gold_nugget": {"item": "create:crushed_raw_gold", "limit": 1, "act": 2, "chance": 0.65},
+    "minecraft:flint": {"item": "chemlib:iron_oxide_dust", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_stump_hall": {
+    "minecraft:brown_mushroom": {"item": "exile_core:dried_herbs", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:moss_block": {"item": "exile_wilderness:peat", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_sunk_bell": {
+    "minecraft:raw_copper": {"item": "create:brass_nugget", "limit": 3, "act": 1, "chance": 0.65},
+    "minecraft:copper_ingot": {"item": "exile_core:brass_wire", "limit": 2, "act": 1, "chance": 0.65}
+  },
+  "biome_tread_waystation": {
+    "minecraft:dried_kelp": {"item": "garnished:dried_dulse_kelp", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:sea_pickle": {"item": "exile_core:cut_bait", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "biome_trench_whale_cache": {
+    "minecraft:bone_block": {"item": "alexscaves:baleen_bone", "limit": 2, "act": 4, "chance": 0.65},
+    "minecraft:amethyst_shard": {"item": "garnished:lustrous_pearl", "limit": 1, "act": 0, "chance": 0.65}
+  },
+  "biome_windbreak_bivouac": {
+    "minecraft:cooked_mutton": {"item": "brewery:sausage", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:leather": {"item": "farmersdelight:canvas", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:coal": {"item": "immersive_weathering:tallow", "limit": 2, "act": 0, "chance": 0.65}
+  },
+  "elder_redwood_cellar": {
+    "minecraft:potato": {"item": "farmersdelight:onion", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:raw_iron": {"item": "exile_wilderness:pine_resin", "limit": 3, "act": 1, "chance": 0.65}
+  },
+  "elder_redwood_chamber": {
+    "minecraft:paper": {"item": "exile_core:parchment", "limit": 2, "act": 0, "chance": 0.65},
+    "minecraft:candle": {"item": "immersive_weathering:tallow", "limit": 3, "act": 0, "chance": 0.65},
+    "minecraft:dried_kelp": {"item": "exile_core:dried_herbs", "limit": 2, "act": 0, "chance": 0.65}
+  }
+}

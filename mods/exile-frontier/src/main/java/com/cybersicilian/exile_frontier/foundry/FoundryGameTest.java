@@ -123,8 +123,14 @@ public final class FoundryGameTest {
         });
         helper.runAtTickTime(10, () -> {
             ResourceKey<Level> below = Below.dimension(level.getServer());
-            helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == below,
-                    "the Descent did not send the player to " + below.location() + " after the Keeper fell");
+            if (town.descentOpen()) {
+                // A see-through bridge opens a floor. The player still has to walk into the opening.
+                helper.assertTrue(player.lastTeleport == null && town.landingIn(below) != null
+                        && level.getBlockState(town.descentPos()).isAir(), "no open drop to the recorded landing");
+            } else {
+                helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == below,
+                        "the Descent did not send the player to " + below.location() + " after the Keeper fell");
+            }
             TestPlayers.remove(player);
             KeepersHallCools.Census hot = KeepersHallCools.census(level, town);
             helper.assertTrue(hot.warmWorks() > 0 && hot.litFires() > 0 && hot.molten() > 0,
@@ -157,9 +163,14 @@ public final class FoundryGameTest {
         BlockPos ascent = landing.offset(-2, 0, 0);
         TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))),
                 "ascent_test");
-        useGate(below, ascent, FrontierRegistries.ASCENT_GATE.get(), player);
-        helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == Level.OVERWORLD,
-                "the Ascent gate in the landing did not take the player back up");
+        if (town.ascentOpen()) {
+            helper.assertTrue(town.descentOpen() && below.getBlockState(ascent).isAir()
+                    && below.getBlockState(ascent.above()).isAir(), "the return doorway is blocked");
+        } else {
+            useGate(below, ascent, FrontierRegistries.ASCENT_GATE.get(), player);
+            helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == Level.OVERWORLD,
+                    "the Ascent gate in the landing did not take the player back up");
+        }
 
         TestPlayer stranger = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))),
                 "stale_ascent_test");

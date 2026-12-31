@@ -19,7 +19,6 @@ advancement grant @s until exile_frontier:wither/three_skulls
 advancement grant @s until exile_frontier:wither/heart_of_the_deep
 advancement grant @s until exile_frontier:wither/otherside
 advancement grant @s until exile_frontier:wither/tithe_court
-advancement grant @s until exile_frontier:wither/three_skulls
 advancement grant @s until exile_frontier:wither/certus
 advancement grant @s until exile_frontier:wither/fluix
 advancement grant @s until exile_frontier:wither/current

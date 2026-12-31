@@ -2,20 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "minecraft:glowstone_dust"
+    "C": {
+      "item": "create:cinder_flour"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "P": {
+      "tag": "c:plates/steel"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "F": {
+      "tag": "c:gunpowders"
+    },
+    "B": {
+      "tag": "c:foils/brass"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    " C ",
+    "PFP",
+    " B "
   ],
   "result": {
     "count": 1,

@@ -189,7 +189,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "twilightforest:raven_feather",
           "weight": 25
         },
         {

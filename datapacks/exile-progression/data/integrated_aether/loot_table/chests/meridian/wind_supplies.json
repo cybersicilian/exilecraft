@@ -59,7 +59,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "aether:golden_amber",
           "weight": 6,
           "functions": [
             {
@@ -67,7 +67,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]

@@ -3,6 +3,25 @@ import assert from "node:assert/strict";
 // Check statements from the public site. Private parties and destination
 // addresses should have disappeared before the snapshot reached the Worker.
 export async function eventWalk(p,flags,out,width){
+  if(flags.FACTORY){
+    const factory=p.locator('details[data-sector="FACTORY"]');
+    await factory.locator("summary").click();
+    const shift=factory.locator(".batch");
+    assert(await shift.isVisible());
+    assert.match(await shift.innerText(),/Production · Day 7/);
+    const links=await shift.getByRole("link").evaluateAll(list=>list.map(a=>a.getAttribute("href")));
+    assert.deepEqual(links,["?market=Salt%20Bay&good=ore","?view=routes&market=Salt%20Bay"]);
+    assert(await shift.getByRole("link").evaluateAll(list=>list.every(a=>a.offsetHeight>=44)));
+    assert(await shift.locator(".batchRoute").evaluate(a=>getComputedStyle(a).flexDirection==="row"));
+    const slip=shift.getByRole("table",{name:"Last Shift"});
+    const values=await slip.getByRole("img").evaluateAll(rows=>rows.map(r=>r.getAttribute("aria-label")));
+    assert.deepEqual(values,["21 garnet beads","minus 8 garnet beads","minus 1 garnet bead","minus 1 garnet bead","11 garnet beads"]);
+    assert(await shift.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await shift.scrollIntoViewIfNeeded();
+    if(out)await shift.screenshot({path:out+"/shift-"+width+".png"});
+    return;
+  }
   if(flags.RECRUIT){
     await p.locator("[name=book]").selectOption("News");
     await p.locator("[name=q]").fill("Outside Hire");

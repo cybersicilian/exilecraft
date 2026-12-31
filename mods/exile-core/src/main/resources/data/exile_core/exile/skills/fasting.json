@@ -48,16 +48,16 @@
           "name": "Tighten the Belt",
           "text": "pull your belt in a notch and your stomach stops growling",
           "level": 5,
-          "needs": "",
-          "how": "Alt + Use · Tighten your belt to quiet hunger for an hour."
+          "needs": "some calories left, below a quarter full",
+          "how": "Alt + Use · Tighten your belt to walk at full speed for one game hour. Eating ends it. Starvation still hurts."
         },
         {
           "id": "water_fast",
           "name": "Water Fast",
           "text": "water alone quiets the pangs of a fast",
           "level": 10,
-          "needs": "water",
-          "how": "Drink water while fasting."
+          "needs": "a water bottle and some calories left",
+          "how": "Drink water while hungry to quiet your stomach and travel at resting calorie cost for two minutes."
         },
         {
           "id": "grumbling",
@@ -65,15 +65,15 @@
           "text": "your stomach growls, and nearby townsfolk feed you",
           "level": 15,
           "needs": "",
-          "how": "Below a quarter of your calories, a townsperson within 8 blocks gives you bread, once a day."
+          "how": "Below a quarter of your calories, an awake townsperson who can see you within eight blocks offers bread once a day."
         },
         {
           "id": "break_fast",
           "name": "Break Fast",
-          "text": "the first meal after a day's fast heals every limb",
+          "text": "the first food after a day of fasting heals every limb",
           "level": 25,
           "needs": "a meal",
-          "how": "Eat a meal after a day's fast to heal every limb."
+          "how": "Play a full day without eating, then eat. Skipping the night or logging out does not advance the fast."
         },
         {
           "id": "light_on_your_feet",

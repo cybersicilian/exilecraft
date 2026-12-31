@@ -175,7 +175,7 @@
         {
           "weight": 4,
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot"
+          "name": "create:cogwheel"
         },
         {
           "type": "exile_commons:coins",
@@ -191,7 +191,7 @@
         {
           "weight": 1,
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget"
+          "name": "farmersdelight:safety_net"
         },
         {
           "weight": 1,
@@ -303,7 +303,7 @@
         {
           "weight": 1,
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget"
+          "name": "tide:magnetic_bait"
         },
         {
           "weight": 1,
@@ -381,7 +381,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tide:echo_bobber",
           "weight": 3
         },
         {
@@ -420,7 +420,7 @@
         {
           "weight": 5,
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:cinderslime_nugget"
         },
         {
           "weight": 4,
@@ -435,12 +435,12 @@
         {
           "weight": 1,
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget"
+          "name": "tide:lavaproof_hook"
         },
         {
           "weight": 1,
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget"
+          "name": "tide:echo_bobber"
         },
         {
           "weight": 1,
@@ -580,7 +580,7 @@
         {
           "weight": 5,
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot"
+          "name": "ae2:cable_anchor"
         },
         {
           "weight": 4,

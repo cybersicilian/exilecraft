@@ -51,10 +51,10 @@
         {
           "id": "singe",
           "name": "Singe",
-          "text": "pass a hand through flame to burn off the webs, leeches or burrs stuck to you",
+          "text": "trade a small burn to clear Slowness, Poison, Weaving, Infested and Oozing",
           "level": 10,
           "needs": "a flame",
-          "how": "Use an empty hand on fire while webs, leeches or burrs cling to you."
+          "how": "Use an empty hand on a flame or the block supporting it."
         },
         {
           "id": "pat_it_out",
@@ -69,32 +69,32 @@
           "name": "Hot Hands",
           "text": "take a lit log or a pot off a fire bare-handed",
           "level": 25,
-          "needs": "",
-          "how": "Take a lit log or a pot off a fire bare-handed."
+          "needs": "an empty main hand",
+          "how": "Use an empty main hand on a burning log, a pot over heat or an item cooking on a campfire. Keep it empty to cross magma."
         },
         {
           "id": "flare",
           "name": "Flare",
-          "text": "a foe that hits you while you burn catches fire",
+          "text": "a melee attacker that hurts you while you burn catches fire for four seconds",
           "level": 40,
           "needs": "",
-          "how": "Works by itself: a foe that hits you while you burn catches fire."
+          "how": "While burning, take a direct hit. Arrows do not ignite the archer."
         },
         {
           "id": "trailblazer",
           "name": "Trailblazer",
-          "text": "while you burn, embers fall behind you and burn whoever follows",
+          "text": "while you burn, pursuers behind you catch fire",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: while you burn, embers fall behind you and burn whoever follows."
+          "how": "Face away from pursuing mobs while burning to ignite those close behind you."
         },
         {
           "id": "forged",
           "name": "Forged",
-          "text": "come out of a fire alive and your next hit burns",
+          "text": "survive a burn and your next melee hit sets the target on fire for four seconds",
           "level": 90,
           "needs": "",
-          "how": "Come out of a fire alive and your next hit burns."
+          "how": "Catch fire, put it out and land a direct hit. The stored heat is spent once."
         }
       ]
     }

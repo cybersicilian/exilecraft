@@ -25,14 +25,14 @@
             {
               "add": false,
               "count": {
-                "max": 7.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:lettuce",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -41,14 +41,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farmersdelight:fried_egg",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -69,7 +69,7 @@
           "weight": 10
         },
         {
-          "name": "minecraft:book",
+          "name": "exile_core:parchment",
           "type": "minecraft:item"
         },
         {
@@ -155,7 +155,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
+          "name": "create:framed_glass_pane",
           "type": "minecraft:item"
         },
         {
@@ -163,14 +163,14 @@
             {
               "add": false,
               "count": {
-                "max": 7.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:oat",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -179,14 +179,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "farm_and_charm:strawberry_tea",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -211,7 +211,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:feather",
+          "name": "exile_core:ash_flatbread",
           "type": "minecraft:item"
         },
         {
@@ -301,14 +301,14 @@
             {
               "add": false,
               "count": {
-                "max": 7.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -349,7 +349,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item"
         },
         {
@@ -654,14 +654,14 @@
             {
               "add": false,
               "count": {
-                "max": 7.0,
+                "max": 4,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
+          "name": "farm_and_charm:barley",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -670,14 +670,14 @@
             {
               "add": false,
               "count": {
-                "max": 4.0,
+                "max": 2,
                 "min": 1.0,
                 "type": "minecraft:uniform"
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -698,11 +698,11 @@
           "weight": 10
         },
         {
-          "name": "minecraft:book",
+          "name": "botania:phantom_ink",
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:feather",
+          "name": "ars_nouveau:magebloom_fiber",
           "type": "minecraft:item"
         },
         {

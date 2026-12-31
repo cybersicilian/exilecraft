@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.ToDoubleFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.ClipContext;
@@ -38,10 +38,12 @@ public final class GlidePerks {
     public static void gliders(java.util.function.Predicate<ServerPlayer> provider) { canopy = provider; }
     public static boolean gliding(ServerPlayer p) { return p.isFallFlying() || canopy.test(p); }
 
-    /** Barrel Roll: game time each roll lasts until; whether the glider was crouched last tick. */
-    private static final Map<UUID, Long> ROLLING = new ConcurrentHashMap<>();
-    private static final Map<UUID, Boolean> CROUCHED = new ConcurrentHashMap<>();
+    // The optional canopy provider samples its wind field once per use. No dependency on it in skills.
+    private static Function<ServerPlayer, ToDoubleFunction<BlockPos>> updrafts = p -> pos -> 0;
+    public static void updrafts(Function<ServerPlayer, ToDoubleFunction<BlockPos>> provider) { updrafts = provider; }
+    static ToDoubleFunction<BlockPos> updrafts(ServerPlayer p) { return updrafts.apply(p); }
 
+    private static final java.util.Set<ServerPlayer> CROUCHED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     private static final java.util.Set<ServerPlayer> AIMING = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     private GlidePerks() {}
 
@@ -57,16 +59,23 @@ public final class GlidePerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         if (strafing(p) ? AIMING.add(p) : AIMING.remove(p)) FightSync.send(p,false);
-        boolean crouched = p.isShiftKeyDown(), was = Boolean.TRUE.equals(CROUCHED.put(p.getUUID(), crouched));
-        if (!crouched || was || !gliding(p) || !NicheActs.real(p) || !ExileSkills.has(p, BARREL_ROLL)
-                || !NicheActs.rationed(p, "barrel_roll", ROLL_EVERY)) return;
-        ROLLING.put(p.getUUID(), p.level().getGameTime() + ROLL);
+        if (!p.isShiftKeyDown()) {
+            CROUCHED.remove(p);
+            return;
+        }
+        if (!CROUCHED.add(p) || !gliding(p) || !NicheActs.real(p) || !ExileSkills.has(p, BARREL_ROLL)
+                || !PerkAction.ready(p, "barrel_roll", ROLL_EVERY)) return;
+        PerkAction.start(p, "rolling", ROLL);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.4F, 1.6F);
+    }
+
+    static boolean rolling(ServerPlayer p) {
+        return PerkAction.active(p, "rolling") && ExileSkills.has(p, BARREL_ROLL) && gliding(p);
     }
 
     private static void onImpact(ProjectileImpactEvent e) {
         if (e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof ServerPlayer p
-                && p.level().getGameTime() < ROLLING.getOrDefault(p.getUUID(), 0L)) e.setCanceled(true);
+                && rolling(p)) e.setCanceled(true);
     }
 
     /** Waive flight costs only. Switching chestplates or taking damage in flight must never repair gear. */

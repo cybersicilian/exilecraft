@@ -9,5 +9,6 @@
     "desk": 1,
     "shelf": 2
   },
-  "reward": "minecraft:globe_banner_pattern"
+  "reward": "minecraft:globe_banner_pattern",
+  "furnishing": "handcrafted:stackable_book"
 }

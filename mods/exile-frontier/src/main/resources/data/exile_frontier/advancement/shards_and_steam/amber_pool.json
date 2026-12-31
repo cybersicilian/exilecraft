@@ -33,8 +33,9 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:glass",
-        "count": 8
+        "match": "minecraft:glass|#c:glass_blocks/colorless",
+        "count": 8,
+        "tally": "minecraft:glass"
       }
     },
     "c2": {

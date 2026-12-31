@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "farmersdelight:canvas"
+    },
+    {
+      "tag": "c:nuggets/brass"
+    },
+    {
+      "tag": "c:nuggets/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:attribute_filter",
+      "count": 1
+    }
+  ]
+}

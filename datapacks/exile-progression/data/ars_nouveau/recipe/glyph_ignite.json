@@ -8,10 +8,7 @@
       "tag": "minecraft:coals"
     },
     {
-      "tag": "minecraft:coals"
-    },
-    {
-      "tag": "minecraft:coals"
+      "item": "create:cinder_flour"
     },
     {
       "tag": "irons_spellbooks:fire_focus"

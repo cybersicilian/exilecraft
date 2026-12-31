@@ -1,8 +1,15 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
     "SES",
+    "PRP",
     "LLL"
   ],
   "key": {
@@ -11,6 +18,12 @@
     },
     "E": {
       "item": "minecraft:spider_eye"
+    },
+    "P": {
+      "item": "createaddition:spool"
+    },
+    "R": {
+      "tag": "c:springs/steel"
     },
     "L": {
       "tag": "c:leathers"

@@ -276,11 +276,11 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper"
+          "name": "exile_core:parchment"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         }
       ],
       "conditions": [
@@ -490,7 +490,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "botania:phantom_ink"
         }
       ],
       "conditions": [

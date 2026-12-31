@@ -7,6 +7,9 @@
     },
     {
       "item": "minecraft:map"
+    },
+    {
+      "item": "exile_core:parchment"
     }
   ],
   "result": {

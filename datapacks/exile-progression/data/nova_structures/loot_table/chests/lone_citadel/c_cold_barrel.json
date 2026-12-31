@@ -24,7 +24,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:lettuce",
           "weight": 5
         },
         {
@@ -76,7 +76,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon",
+          "name": "tide:mooneye",
           "weight": 5
         },
         {
@@ -153,7 +153,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:oat",
           "weight": 5
         },
         {
@@ -206,7 +206,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon",
+          "name": "tide:frostbite_flounder",
           "weight": 5
         },
         {
@@ -283,7 +283,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:barley",
           "weight": 5
         },
         {
@@ -440,7 +440,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farm_and_charm:barley",
           "weight": 5
         },
         {
@@ -498,7 +498,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cobalt_shard",
           "weight": 5,
           "functions": [
             {
@@ -619,7 +619,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin",
+          "name": "farmersdelight:onion",
           "weight": 5
         },
         {

@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.crime.Standing;
 import com.cybersicilian.exile.rules.crime.WatchRules;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.law.LawPerks;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownTopics;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -104,7 +105,7 @@ public final class Watch {
     }
 
     /** Ends a hunt: the player gave themselves up, paid or served. */
-    static void unhunt(UUID town, UUID who) {
+    public static void unhunt(UUID town, UUID who) {
         HUNTS.remove(WatchData.key(town, who));
     }
 
@@ -130,7 +131,8 @@ public final class Watch {
     /** Whether {@code guard}, of {@code town}, leaves {@code who} be: the watch stood down, or the guard is paid. */
     static boolean looksAway(ServerLevel level, UUID town, UUID guard, UUID who) {
         WatchData data = WatchData.get(level.getServer());
-        return data.standingDown(town, who, level.getGameTime()) || data.onPayroll(guard, who, day(level));
+        return data.standingDown(town, who, level.getGameTime()) || LawPerks.hidden(level, town, who)
+                || data.onPayroll(guard, who, day(level));
     }
 
     /** Whether {@code guard} is on {@code who}'s payroll today (Bribery's On the Payroll; Bought reads it). */
@@ -176,6 +178,55 @@ public final class Watch {
                 g -> g.isAlive() && g.isGuard() && town.settlement.person(g.getUUID()).isPresent());
         out.sort(java.util.Comparator.comparingDouble(g -> g.distanceToSqr(around)));
         return out;
+    }
+
+    public static boolean questioning(ServerPlayer p,TownspersonEntity g) {
+        return Challenge.questioning(p,g);
+    }
+
+    public static boolean changeSubject(ServerPlayer p,TownspersonEntity g) {
+        var reply=Challenge.weather(p,g);
+        reply.ifPresent(line->com.cybersicilian.exile_core.cue.Cue.say(g,line));
+        return reply.isPresent();
+    }
+
+    /** Send the watch down a false trail without shortening a prior agreement. */
+    public static void followTale(ServerPlayer p,SettlementData.Town town,net.minecraft.core.BlockPos at,long ticks) {
+        var level=p.serverLevel();
+        UUID id=town.settlement.id, who=Characters.id(p);
+        long until=level.getGameTime()+ticks;
+        unhunt(id,who);
+        var data=WatchData.get(p.server);
+        if (!data.standingDown(id,who,until)) data.standDown(id,who,until);
+        for (var guard : guards(level,town,p.position(),64)) guard.investigate(p,at,ticks);
+    }
+
+    /** Tin Cup calls a guard from the holding town to a reachable spot outside the bars. */
+    public static boolean callJailer(ServerPlayer p, net.minecraft.core.BlockPos bars) {
+        ServerLevel level = p.serverLevel();
+        var s = WatchData.get(p.server).sentence(Characters.id(p)).orElse(null);
+        if (s == null || !s.holds(p) || !s.wall(bars) || bars.getY() < s.min.getY() || bars.getY() > s.max.getY()
+                || !level.getBlockState(bars).is(net.minecraft.world.level.block.Blocks.IRON_BARS)) return false;
+        var town = SettlementData.get(p.server).town(s.keeper).orElse(null);
+        if (town == null) return false;
+        var feet = bars.atY(s.min.getY());
+        for (var guard : guards(level, town, feet.getCenter(), Jail.JAILER_RANGE)) {
+            if (guard.getTarget()!=null || guard.getLastHurtByMob()!=null) continue;
+            for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                var outside = feet.relative(side);
+                if (s.holds(outside) || !level.hasChunkAt(outside)) continue;
+                if (guard.blockPosition().equals(outside)) {
+                    guard.getLookControl().setLookAt(p);
+                    return true;
+                }
+                var route = guard.getNavigation().createPath(outside, 0);
+                if (route != null && route.canReach() && guard.getNavigation().moveTo(route, 1.2)) {
+                    guard.getLookControl().setLookAt(p);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** A niche skill's level by id ({@code bribery}, {@code doing_time}); 0 when the skill isn't loaded. */

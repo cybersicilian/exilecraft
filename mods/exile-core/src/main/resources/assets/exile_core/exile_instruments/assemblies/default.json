@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "input", "output", "power", "fluids", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": [],
   "signatures": [],
   "material": "era",

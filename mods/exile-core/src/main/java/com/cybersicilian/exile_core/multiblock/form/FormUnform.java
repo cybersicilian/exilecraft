@@ -31,7 +31,8 @@ final class FormUnform {
         if (found.isPresent() && found.get().unforming()) return false;
         Cell was = cell(level, pos, found.orElse(null));
         if (was == null) return false;
-        found.ifPresent(master -> unform(level, master, pos));
+        if (found.isPresent()) unform(level,found.get(),pos);
+        else releaseOrphan(level,pos);
         swapping = true;
         try {
             level.setBlock(pos, was.state(), FormService.QUIET);   // the block itself, so it drops what it holds its own way
@@ -52,26 +53,53 @@ final class FormUnform {
         if (found.isPresent() && found.get().unforming()) return;
         Cell was = cell(level, pos, found.orElse(null));
         if (was == null) return;
-        found.ifPresent(master -> unform(level, master, pos));
+        if (found.isPresent()) unform(level,found.get(),pos);
+        else releaseOrphan(level,pos);
         BlockEntity be = was.data() == null ? null : BlockEntity.loadStatic(pos, was.state(), was.data(), level.registryAccess());
         if (be != null) be.setLevel(level);
         Block.dropResources(was.state(), level, pos, be);
         if (be instanceof Container c && !(was.state().getBlock() instanceof ShulkerBoxBlock)) Containers.dropContents(level, pos, c);
     }
 
+    private static void releaseOrphan(ServerLevel level,BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof FormedPartBlockEntity part && part.fitted())
+            part.rack().drop(level);
+    }
+
     /** Gives back every replaced cell but {@code broken}, the controller last. */
     private static void unform(ServerLevel level, FormedMasterBlockEntity master, BlockPos broken) {
         master.markUnforming();
+        for (var offset:master.frameOffsets()) {
+            var pos=master.controllerPos().offset(offset);
+            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof FormedPartBlockEntity part && part.fitted()
+                    && part.masterPos().equals(master.controllerPos())) part.rack().drop(level);
+        }
         FormedBody.dust(level, master.controllerPos(), master.originals());   // comes apart; the client plays it back (#2547)
         FormBehaviours.of(master.definition()).ifPresent(b -> b.unforming(master));
         BlockPos controller = master.controllerPos();
         for (BlockPos offset : master.originals().keySet()) {
             BlockPos at = controller.offset(offset);
             if (at.equals(broken) || at.equals(controller)) continue;
+            if (!level.isLoaded(at)) {
+                PendingUnforms.get(level).defer(at,controller);
+                continue;
+            }
             if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part && part.masterPos().equals(controller))
                 restore(level, at, part.original(), part.originalData());
         }
         if (!controller.equals(broken)) restore(level, controller, master.originalAt(BlockPos.ZERO), master.ownData());
+    }
+
+    /** Called only for the exact part of a controller already unformed in a different chunk. */
+    static void releasePart(ServerLevel level,FormedPartBlockEntity part) {
+        boolean previous=swapping;
+        swapping=true;
+        try {
+            if (part.fitted()) part.rack().drop(level);
+            restore(level,part.getBlockPos(),part.original(),part.originalData());
+        } finally {
+            swapping=previous;
+        }
     }
 
     private static void restore(ServerLevel level, BlockPos at, BlockState state, @Nullable CompoundTag data) {
@@ -95,7 +123,8 @@ final class FormUnform {
     @Nullable
     private static Cell cell(ServerLevel level, BlockPos pos, @Nullable FormedMasterBlockEntity master) {
         if (master != null && master.controllerPos().equals(pos)) return new Cell(master.originalAt(BlockPos.ZERO), master.ownData());
-        if (level.getBlockEntity(pos) instanceof FormedPartBlockEntity part) return new Cell(part.original(), part.originalData());
+        if (level.getBlockEntity(pos) instanceof FormedPartBlockEntity part && !MachineFrame.staged(part.getBlockState()))
+            return new Cell(part.original(), part.originalData());
         return null;
     }
 }

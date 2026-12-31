@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.LookAtRules;
 import com.cybersicilian.exile.rules.LookAtRules.Line;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.WorkPreview;
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import java.util.ArrayList;
 import java.util.BitSet;
@@ -13,8 +15,10 @@ import java.util.Optional;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -26,8 +30,10 @@ import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
+import snownee.jade.api.JadeIds;
 import snownee.jade.api.TooltipPosition;
 import snownee.jade.api.config.IPluginConfig;
+import snownee.jade.api.theme.IThemeHelper;
 import snownee.jade.api.ui.IElement;
 import snownee.jade.api.ui.IElementHelper;
 
@@ -51,6 +57,13 @@ public final class LookAtMask {
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            // Any formed cell shares its control panel's title. Keep Jade's fallback until the master syncs.
+            if (FormedParts.isFormed(accessor.getBlockState())) {
+                FormedParts.loadedMaster(accessor.getLevel(), accessor.getPosition())
+                        .map(MachinePanels::name)
+                        .filter(name -> !(name.getContents() instanceof TranslatableContents t) || I18n.exists(t.getKey()))
+                        .ifPresent(name -> tooltip.replace(JadeIds.CORE_OBJECT_NAME, IThemeHelper.get().title(name)));
+            }
             ObservationJade.Glance.BLOCK.show(tooltip, accessor);
             mask(tooltip, accessor, LookAtJade.Reads.BLOCK.decodeFromData(accessor));
             // The player's chosen output is always readable. Keep its name off the cells they aim at.

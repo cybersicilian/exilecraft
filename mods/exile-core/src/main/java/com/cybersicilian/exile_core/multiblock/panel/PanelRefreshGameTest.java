@@ -2,14 +2,27 @@ package com.cybersicilian.exile_core.multiblock.panel;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.CrewAccess;
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.FrameSocket;
+import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -42,6 +55,54 @@ public final class PanelRefreshGameTest {
         h.assertTrue(shown.ports().equals(List.of(new MachinePanel.Port(MachinePanel.Link.ITEM_IN, BlockPos.ZERO.east()))),
                 "connection moved during refresh");
         h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "exile_recovery")
+    public static void reloadingAFrameEndsTheOldGrip(GameTestHelper h) {
+        var shop = FormGameTest.build(h, ResourceLocation.parse("exile_core:machine_shop"), FormGameTest.hammer());
+        var c = shop.controller();
+        var frame = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        for (int x : new int[]{-2, -1, 1, 2}) h.setBlock(c.offset(x, 0, 1), frame);
+        h.assertTrue(FormGameTest.strikeAt(h, c, shop.hammer()) == FormService.Outcome.FORMED, "shop did not form");
+
+        var level = h.getLevel();
+        var offset = new BlockPos(-2, 0, 1);
+        var at = h.absolutePos(c.offset(offset));
+        var part = (FormedPartBlockEntity) level.getBlockEntity(at);
+        var actor = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "PanelFitter"));
+        actor.getAbilities().mayBuild = true;
+        actor.getAbilities().instabuild = false;
+        var face = Direction.SOUTH;
+        installPanel(actor, at, face);
+        h.assertTrue(part.rack().role(face) == FrameSocket.Role.PANEL, "front panel missing");
+        var plate = new MachinePlates.Plate(offset, face, MachinePanel.Era.MILL, List.of(), MachinePlates.Mount.FULL);
+        var held = PlateSight.Target.of(plate, part);
+        installPanel(actor, at, Direction.WEST);
+        h.assertTrue(part.rack().role(Direction.WEST) == FrameSocket.Role.PANEL, "side panel missing");
+        h.assertTrue(held.equals(PlateSight.Target.of(plate, part)), "side installation dislodged front grip");
+
+        // Both loads restart the front counter at zero on the same block entity.
+        var registries = level.registryAccess();
+        var save = part.saveWithId(registries);
+        part.loadWithComponents(save, registries);
+        var first = PlateSight.Target.of(plate, part);
+        h.assertTrue(first.equals(PlateSight.Target.of(plate, part)), "unchanged grip expired");
+        part.loadWithComponents(save, registries);
+        var next = PlateSight.Target.of(plate, part);
+        h.assertTrue(level.getBlockEntity(at) == part && part.rack().role(face) == FrameSocket.Role.PANEL
+                && first.revision() == 0 && next.revision() == 0, "failed to restore the same panel twice");
+        h.assertTrue(!first.equals(next), "old grip survived a replaced rack");
+        h.succeed();
+    }
+
+    private static void installPanel(ServerPlayer actor, BlockPos pos, Direction face) {
+        var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("exile_core:operator_panel")));
+        var hand = InteractionHand.MAIN_HAND;
+        actor.setPos(Vec3.atCenterOf(pos.relative(face, 2)));
+        actor.setItemInHand(hand, stack);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos).relative(face, .5), face, pos, false);
+        var level = actor.serverLevel();
+        level.getBlockState(pos).useItemOn(stack, level, actor, hand, hit);
     }
 
     private static MachinePanel panel(ItemStack stack, float progress) {

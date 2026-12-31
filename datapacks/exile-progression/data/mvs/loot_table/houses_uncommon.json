@@ -12,12 +12,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:charcoal"
+          "name": "exile_wilderness:black_sand"
         },
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:coal"
+          "name": "supplementaries:ash"
         },
         {
           "type": "minecraft:item",
@@ -37,14 +37,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:bread",
+          "name": "brewery:sausage",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -103,7 +103,7 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:coal"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "minecraft:item",
@@ -185,17 +185,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:charcoal"
+          "name": "exile_core:bronze_dust"
         },
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:coal"
+          "name": "create:crushed_raw_copper"
         },
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:iron_ingot",
+          "name": "tconstruct:rose_gold_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -211,14 +211,14 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "minecraft:bread",
+          "name": "meadow:sausage_with_cheese",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 2
               },
               "add": false
             }
@@ -436,12 +436,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:charcoal"
+          "name": "oritech:coal_dust"
         },
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:coal"
+          "name": "create:cinder_flour"
         },
         {
           "type": "minecraft:item",

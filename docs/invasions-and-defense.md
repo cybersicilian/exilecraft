@@ -492,8 +492,8 @@ the lure bell and the gleaner's cowl; see `docs/progression/DESIGN-CALLS.md`, in
   (Bells call stars down in this world, and the Hush comes to them.)
 - **The gate is Macaw's wooden portcullis** (Act 1, already gated, #570), not a new block. The alarm bell's wired
   switch drops it shut; guards hold it, since breachers can break wood.
-- **Barbed coping** (Act 2, built 2026-12-03, #1907). Exile Core's `exile_core:barbed_coping`, three from three iron
-  nuggets over three stone bricks: a stone top course whose cap hangs a barbed lip a quarter block out, the way you
+- **Barbed Coping** (Act 2, #1907). To make three sections of `exile_core:barbed_coping`, place Superb Warfare barbed
+  wire between two iron rods over three stone bricks. Its barbed lip projects a quarter block in the direction you
   face as you set it. A climber can't climb past the lip, and one whose head meets it is cut (4, `exile_core:barbs`)
   and thrown down and out. The wall survey reads it as a lip where the lip leans out (`#exile_legends:overhangs`).
 - **Listening drum** (Act 3, built 2026-12-03, #1907). `exile_core:listening_drum`: a rumble sac stretched over a

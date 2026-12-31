@@ -1,0 +1,37 @@
+{
+  "type": "create:filling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "ars_nouveau:magebloom"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "create_enchantment_industry:experience",
+      "amount": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "botania:mana_powder",
+      "count": 1
+    }
+  ]
+}

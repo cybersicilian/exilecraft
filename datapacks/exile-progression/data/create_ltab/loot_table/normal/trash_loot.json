@@ -38,7 +38,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "candlelight:note_paper",
           "weight": 1
         }
       ],
@@ -110,7 +110,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "create:pulp",
           "weight": 1
         }
       ],
@@ -155,7 +155,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "tconstruct:silky_cloth",
           "weight": 5
         }
       ],
@@ -254,7 +254,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 5
         }
       ],
@@ -281,7 +281,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "botania:phantom_ink",
           "weight": 1
         }
       ],
@@ -376,7 +376,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "alexscaves:shadow_silk",
           "weight": 5
         }
       ],

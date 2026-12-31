@@ -23,7 +23,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         },
         {
           "type": "minecraft:tag",
@@ -465,7 +465,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:runic_chalk"
         },
         {
           "type": "minecraft:item",
@@ -713,7 +713,7 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:item",

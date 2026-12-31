@@ -403,7 +403,7 @@
     },
     "vault": {
       "pillar": "store",
-      "parent": "drawers",
+      "parent": "spark",
       "icon": "create:item_vault",
       "title": "Stock a Vault",
       "description": "Feed two kinds of goods into an item vault with a funnel or hopper. Use the stocked vault to inspect it.",
@@ -2093,7 +2093,7 @@
       "required": false,
       "icon": "minecraft:paper",
       "title": "Enough Is Enough",
-      "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+      "description": "Crouch and use parchment or paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
       "criteria": [
         {
           "kind": "hint",
@@ -2101,6 +2101,10 @@
           "match": "regulated",
           "say": "Hold the stock target after a draw"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_core": {
@@ -2236,9 +2240,6 @@
       "icon": "create:brass_funnel",
       "title": "Stock a warehouse",
       "frame": "task",
-      "requires": [
-        "storagedrawers"
-      ],
       "description": "Put two kinds of goods into one storage system. Use a drawer controller, an item vault or a formed storehouse controller while the goods are inside.",
       "criteria": [
         {
@@ -2257,7 +2258,7 @@
       "icon": "exile_core:and_gate",
       "title": "Enough Is Enough",
       "frame": "task",
-      "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+      "description": "Crouch and use parchment or paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2444,6 +2445,68 @@
       "after": [
         "route_shrine",
         "route_monument"
+      ]
+    },
+    "fieldwork_telecore": {
+      "pillar": "fight",
+      "parent": "magnetic",
+      "after": [
+        "magnetic",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "alexscaves:telecore",
+      "title": "The Floating Blade",
+      "description": "Defeat a Teletor in the Magnetic Caves and recover a Telecore. Watch the weapon hovering over its head.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexscaves:teletor",
+          "say": "Defeat a Teletor"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:telecore",
+          "say": "Recover a Telecore"
+        }
+      ],
+      "exists": [
+        "alexscaves:telecore"
+      ],
+      "requires": [
+        "alexscaves"
+      ]
+    },
+    "fieldwork_holocoder": {
+      "pillar": "make",
+      "parent": "fieldwork_telecore",
+      "after": [
+        "fieldwork_telecore"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "alexscaves:holocoder",
+      "title": "The Holocoder",
+      "description": "Carry a Holocoder. Recover a gizmo from a Notor and set it above the Telecore with an Azure Neodymium Ingot below. Keep the device for a hologram projector.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alexscaves:holocoder",
+          "say": "Carry a Holocoder"
+        }
+      ],
+      "exists": [
+        "alexscaves:telecore",
+        "alexscaves:holocoder"
+      ],
+      "requires": [
+        "alexscaves"
+      ],
+      "recipe_items": [
+        "alexscaves:holocoder",
+        "alexscaves:azure_neodymium_ingot",
+        "alexscaves:hologram_projector"
       ]
     }
   }

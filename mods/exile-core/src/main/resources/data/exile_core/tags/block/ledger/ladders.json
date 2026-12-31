@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:andesite_ladder",
+      "required": false
+    },
+    {
+      "id": "create:copper_ladder",
+      "required": false
+    },
+    {
+      "id": "create:brass_ladder",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:sturdy_ladder",
+      "required": false
+    },
+    {
+      "id": "quark:birch_ladder",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_ladder",
+      "required": false
+    },
+    {
+      "id": "quark:blossom_ladder",
+      "required": false
+    }
+  ]
+}

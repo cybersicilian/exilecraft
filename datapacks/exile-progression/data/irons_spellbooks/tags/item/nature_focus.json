@@ -2,6 +2,14 @@
   "replace": true,
   "values": [
     "minecraft:spore_blossom",
-    "minecraft:flowering_azalea"
+    "minecraft:flowering_azalea",
+    {
+      "id": "botania:livingwood_twig",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:organic_compost",
+      "required": false
+    }
   ]
 }

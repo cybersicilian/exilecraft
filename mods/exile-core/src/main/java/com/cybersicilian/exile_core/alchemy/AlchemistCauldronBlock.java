@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.cue.Why;
@@ -57,7 +58,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The cauldron, the pack's only one (Alchemy tab, the rig; Ian, 29 Nov 2026: one cauldron, not a vanilla one beside an
  * alchemist's one). Set over a fire, filled with a base, its liquid surface is the
  * brew map. Everything is done with things in hand: an ingredient (used, or dropped in), the paddle to stir, the
- * ladle, a salt, the bellows to heat, a vial or flask body to bottle, paper to write a recipe card, a recipe card to
+ * ladle, a salt, the bellows to heat, a vial or flask body to bottle, a blank sheet to write a recipe card, a recipe card to
  * repeat one; an empty hand on a fresh pot follows a bookmarked brew from memory (#1220). Take its rim (the top band of its wall,
  * {@link #rim}) with an empty hand to tip it out (#1842: a part, not a sneak mode). Plain water still does what the vanilla cauldron did (bottles,
  * buckets, washing dye off), and vanilla cauldrons met in the world become this block (see AlchemyEvents).
@@ -237,7 +238,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                 }
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.8f);
             }
-        } else if (stack.is(Items.PAPER)) {
+        } else if (RoleMaterials.blankSheet(stack)) {
             ItemStack card = be.writeCard();
             if (card.isEmpty()) msg = Component.translatable("exile_core.alchemy.nothing_brewed");
             else {

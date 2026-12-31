@@ -37,81 +37,112 @@ to building, then takes a permanent job when the town recognizes the room.
 
 ### Start With One Citizen
 
-1. **Set the Charter.** Use five paper around a book with three planks across the
-   bottom. Place the Charter more than 192 blocks from another town center. Leave standing room around it.
-   Use it normally for the Town Book. Crouch and use it with an empty main hand to
-   open **Camp**. The founder and authorized house officers can plan locally, within
-   sight and at most 48 blocks from the Charter.
-2. **Choose ground.** Leave a flat, clear, dry 6 × 6 for a public Stockpile. Keep the
-   two blocks above its floor clear, including the rope border. In Camp select
-   **Woodlot** and mark mature trees and grass. Select **Open Pit** on stone near coal. Keep the
-   southeast approach clear. The test settlement used an 11 × 11 first cut.
-   Leave walking space between the beds, the tool chest, the yard and the sites.
-3. **Place the first order.** Pick **Builder’s Shed** in Camp or press **N** for
-   Build. Use **[** and **]** to choose local timber, **R** to turn the door and a
-   ground click to place. Drag to repeat a plan up to eight times per row. Hold
-   **Shift** on release to draft. A rejected row reserves nothing. In **O → Works**,
-   select the first draft and press **P** to start it. **I** sets Build First.
-4. **Equip the camp.** Put a working axe and pickaxe in an accessible public chest
-   or barrel within eight blocks of the Charter, or in a toolbox on the appropriate
-   district. With the pack’s fibre drops, grass in the Woodlot supplies cordage.
-   The worker makes sticks from planks and can dig coal from the marked pit for
-   lighting. If the site lacks those resources, supply string and coal in the barrel.
-   Leave extra trees for fittings and carry replacement tools if yours are worn.
-5. **Invite a hand.** Place a spare bed within 12 blocks. Keep your own respawn bed.
-   Carry two plain meals together, such as bread. In Camp select **Invite**, check the
-   terms and confirm. Each invitation reserves one bed and spends two meals. The first
-   opens a Builder post if that trade is open and lacks a post. There are at most four
-   founding invitations, limited by existing population. Recalling the crew does not
-   refund invitations.
-6. **Follow the worker.** Pick a visible resident in Camp to find them. Compare
-   people in **Jobs → Skills** and reserve their future trade. On shift the
-   hand hauls, fills paid gaps, crafts and gathers. A chalked Out crate lets one worker
-   leave goods for another. Without one the cutter or miner can walk the load home.
-   Stay near enough to keep the work and town survey loaded. Workers sleep and resume.
-7. **Open the workplace.** A complete, enclosed and lit shed surveys as a Joinery
-   with Workshop seats. The open Builder post can then fill. Check **O → Rooms** and
-   **O → Jobs**. A trade may also need a district, equipment or a working station.
-   Invite more hands to share the load. Build a Crew Lodge for permanent housing.
+The **Settle** order is for an empty town. Begin with the placed Charter and plans.
+The first worker brings no tools, food or bedding. Choose a site with grass, loose
+stone or gravel, mature trees, dry rock and a walkable route back to stores. Keep
+enough ground loaded for the residents to travel. Full-pack acceptance of this
+route remains open on [#3833](https://github.com/cybersicilian/exilecraft/issues/3833).
 
-### What the First Buildings Cost
+1. **Place the Charter.** Leave more than 192 blocks from another town center and
+   standing room around the block. Ordinary use opens the Town Book. Crouch and
+   use it with an empty main hand to open **Camp**. The founder and eligible house
+   officers can plan from the Charter. Reach follows the person standing there,
+   up to 48 blocks. Raising the camera gives a wider view. The sight line stays
+   at the player’s eyes.
+2. **Draw districts.** In the ledger press **Z** for **Zones**. Choose an icon and
+   drag to mark a Stockpile, Woodlot, Mine and Field. Allow a dry 6 × 6 for a yard,
+   including a safe rim. Leave grass in the Woodlot, mark accessible stone near
+   coal, and keep a way out of the pit. Multiple patches can serve the same trade.
+   Start or end the drag in sight. The brush counts the blocks inside the allowed
+   footprint. A diagonal hatch marks excluded ground. Each side stops at 64 blocks.
+3. **Plan shelter and work.** Press **N** for **Build**. Give a Camp Lodge first
+   claim on supplies. Leave walking space between its door, the yard, a Croft
+   beside the Field and two Joiner’s Shops. **R** rotates the entrance. The
+   timber icons or **[** and **]** select a species. **M** changes the wall type.
+   **Home** returns to the recommendation. It takes local timber and stone into
+   account. A saved site keeps the material you chose. A cross on a lot warns
+   that the center is out of sight or the row is too long. Move the plan, shorten
+   the row or stand elsewhere beside the Charter and reopen the view.
+4. **Decide what starts.** Click to place or drag a row. Release with **Shift** to
+   reserve drafts. In **Works**, **P** starts the selected draft and **I** marks
+   Build First. Commission each lot that should proceed without another order.
+5. **Bring the first resident.** In **Camp** choose **Settle** and confirm once.
+   A blank Jobs list requests a Builder, Farmer, Woodcutter and Miner. Existing
+   orders stay in force. A requested post can wait for a room, person or tools.
+6. **Follow a load.** The pioneer looks for a usable public yard, clears light
+   cover and can trim small rises. A pile of goods beside the Charter does not
+   count as stored stock. Watch the deposit, the public balance and the bill in
+   **Works**. A worker may travel through several pickup and assembly steps
+   before the next building block appears. A worker on an active public supply
+   trip can keep walking beyond the normal recall distance. An unreachable
+   pickup waits while the hauler considers another one. If the way to a store
+   is blocked, the worker can try another public stop with the same load.
+7. **Grow the crew.** The first resident claims a bunk after the lodge survey.
+   Each of the next three arrivals needs another free bunk and two public meals.
+   Pause arrivals in **Camp** to conserve food. Compare the room survey in
+   **Rooms**, the people in **Workers** and the actual appointments in **Jobs**.
+   Use **Invite** for the separate bed-and-meals invitation.
 
-| Plan | Footprint | Structural bill | Other pieces | Result |
+### Compare the First Buildings
+
+The table counts placed pieces for each plan in the same species. A door or bed
+counts once. Each row includes a paid floor and fittings. The two wall options
+trade the supply of mature timber against the cost of digging and hauling stone.
+
+| Plan | Timber Walls | Masonry Walls | Fittings | Survey |
 | --- | --- | --- | --- | --- |
-| Builder’s Shed | 5 × 5 | 49 matching logs, 47 cobblestone | One door, one Workbench, one torch | A Workshop for the first Builder |
-| Crew Lodge | 7 × 6 | 72 matching logs, 76 cobblestone | One door, four white beds, one torch | A Bunkroom with four indoor beds |
+| Camp Lodge · 7 × 7 | 59 logs, 86 planks, 29 cobblestone | 4 logs, 41 planks, 28 stairs, 81 cobblestone | 4 white beds, 1 door, 2 torches | Bunkroom |
+| Croft · 5 × 7 | 49 logs, 45 planks, 30 cobblestone | 4 logs, 17 planks, 28 stairs, 63 cobblestone | 1 composter, 1 door, 2 torches | Farmhouse |
+| Joiner’s Shop · 5 × 5 | 39 logs, 15 planks, 34 cobblestone | 15 planks, 20 stairs, 53 cobblestone | 1 workbench, 1 door, 1 torch | Joinery |
 
-These are placed pieces. Turning logs into boards, doors and workbenches uses more wood.
-Oak and birch start at Act 0. Six more timbers unlock at Act 1. A saved site keeps its
-timber. Review a shortage before opening the next street.
+A lodge, a croft and two shops in timber use 186 logs, 161 planks and 127
+cobblestone. In masonry they use 8 logs, 88 planks, 96 stairs and 250 cobblestone.
+Both need four beds, four doors, six torches, two workbenches and one composter.
+Keep wood for the fittings and tools. Under the four-plank cut and the six-plank
+batch for four stairs, the structures alone use at least 227 or 66 matching raw
+logs respectively when all the boards and stairs must be made from scratch.
 
-### Run a Four-Person Neighborhood
+### Direct the Work
 
-Start with four free camp beds, eight bread, a working pickaxe, two axes, two string,
-a stick, coal and a hoe for the field. Plan two oak sheds, a Crew Lodge and a Farmhouse. The Farmhouse
-requires its own unlocked plan. Open one post each for Builder, Woodcutter, Miner
-and Farmer. Count the Builder post from the first invitation. In the tested street,
-supply **four white beds, four glass panes, two hay bales and one oak crate** against
-the bills. The four new beds go inside the lodge. Existing outdoor beds stay in use
-until residents move indoors.
-
-The four sites together call for 195 logs and 205 cobblestone in their structures.
-Plan a larger forest for boards and joinery. In the test the first pit ran out with
-40 cobblestone still due. Widening the mark to fresh stone restarted supply. The
-crew made the planks, slabs, stairs, doors, torches, workbenches and composter.
-All four jobs filled and the residents released the outdoor beds. A Farmer also
-needs working ground to produce food. Mark a Field, put seed in season on the
-plot and provide a working hoe.
+- **Zones** sets the place. Hover a row to trace its ground. Point at a plot to
+  highlight its row. The item shows the use and the geometric mark links the
+  matching name and boundary. Adjacent plots each keep a colored edge against
+  a dark divider. Dashed borders indicate paused work. Press **Z** in Zones for
+  a north-up District Overview. **Z** again restores the previous view. In a
+  narrow window use **Restore View** to bring back the table.
+- **Keep two Woodlots separate** by drawing their edges side by side. Drag
+  through both interiors to join them. Both outlines and table rows light up
+  together before release. The first plot reached by the survey keeps its name
+  and settings. **Esc** during the drag cancels. **Shift** at the start of a drag
+  erases every district and road on the covered ground inside the allowed area.
+- **Workers** sets a person’s priorities for hauling, construction, making supplies,
+  felling, mining, farming and their trade. Arrows select a cell. Use **1** for
+  first, **2** for normal, **3** for last or **0** for off. Hold **Shift** to compare
+  levels. A resident can finish the task in hand before changing duties. Watch,
+  paid shifts, explicit orders and the workday still matter.
+- **Jobs** requests permanent posts. A pin reserves a trade even while the worker
+  waits for a seat. A stale pin from another commander calls for a refreshed
+  choice. A room survey and a filled job are separate steps.
+- **Works** controls the order of projects. Follow an unpaid line to the appropriate
+  district, then check which workers have that task enabled. **Camp → Gathering**
+  lets the crew search eligible open ground within 80 blocks when a source runs
+  out. **Limit** confines the search to the marked areas.
+- A worker can borrow a cutter, use it on grass and return it with wear. Spare
+  wheat seeds can restore grass on suitable bright turf after the food and sowing
+  reserve. An alternative tool binding uses two bark strips. Peeling returns
+  stripped wood. Replanting consumes a real seed or sapling. A new tree needs time
+  to grow before it can pay another bill.
 
 ### When Work Stops
 
 | What You See | What to Do |
 | --- | --- |
 | A draft is quiet | Select it in Works and press P. Clear new obstructions and try again if the survey fails. |
-| Supply an axe or pickaxe | Replace worn tools in public storage. A district toolbox must be accessible on site. |
-| No matching trees | Mark mature trees of the exact requested species. A different wood cannot pay that line. |
-| No usable cut | Extend the pit onto fresh stone or start a second one. Check access and protected land. |
-| No public yard | Mark clear ground, clear the obstruction or repair a yard. A barrel alone cannot hold bulk building blocks. |
+| No usable axe or pickaxe | Check the supply of cutting stone, handles and bindings. The crew can make replacements. A district toolbox must be accessible on site. |
+| No matching trees | Check Search and look for reachable mature trees of the chosen species. Allow time for replanted trees to grow. |
+| A load waits | Check both the approach and a public destination with space. A tagged bundle belongs to its town. Another shift can retrieve it while it remains in the world. |
+| No usable cut | Check the exit, protected land and the Gathering policy. Search can find exposed rock. A new Mine can order another cut. |
+| No public yard | Check the marked area for dry, accessible ground. Watch the pioneer prepare the footprint. A barrel alone cannot hold bulk building blocks. |
 | A fitting is missing | Expand the bill. Give ingredients to the stores or select the shortage and choose Give, then Confirm. Escape cancels. |
 | Hands are idle | Check time of day, task switches, jobs, alarms and explicit assignments. Start the Work Crew again if recalled. |
 | A building stands empty | Check the room survey, posted count, available adults, equipment and district. Complete the roof, light and entrance. |
@@ -131,7 +162,9 @@ Inside the overhead view the following controls apply.
 | Entry | Interaction | Result |
 | --- | --- | --- |
 | Crouch and use the Charter | Leave the main hand empty. Use Up, Down and Enter on the Camp page. | Open Camp directly. Press R to refresh or pick a district, a resident or the next plan. |
-| O · Camp | Select Invite to check the cost, then Confirm to pay. Recall or restart the crew. | See arrivals, temporary duties, tools, remaining shortages and the town watch. |
+| O · Camp | Confirm Settle for an empty town. Pause arrivals, change Gathering, recall or restart the crew. | See arrivals, temporary duties, tools, remaining shortages and the town watch. |
+| O · Zones | Use Z for the overview, F to locate, F2 to rename and P to pause. Use + or − for crop, species or depth. | Hover to trace a plot. Change its priority with 0–3. |
+| O · Workers | Select tasks with arrows. Use 0–3, or click a cell. Hold Shift to compare levels. | See the resident’s current duty and how the same skill varies across people. |
 | N · Build | Pick a building. R turns the entrance. Click for one or drag a row. | One to eight footprints separated by two blocks. Release to propose the whole street. Hold Shift on release to reserve drafts. The brush stays ready. |
 | O · Works · Drafts | Press P or select ▶ to start one lot. X or × asks to erase a draft. Enter or ✔ confirms. Escape keeps it. | A draft reserves land only. Starting it surveys the site again. Once started, a project can be paused and resumed. |
 | N · Site Markers | With the brush down, select a visible project. | Works opens at that site. Expand the bill or find it again with F. |
@@ -144,7 +177,7 @@ Inside the overhead view the following controls apply.
 | O · Goods | Select a row for Trade or Next for the constraint. Enter follows Next. | Follow a missing input, job, room or physical station. Escape returns to the good. |
 | M · Trade | Use Cover or Enter to protect a shift. Use + or − for 16. Hold Shift for all or clear. | Apply the export floor to every road. Stock still has to arrive by ordinary means. Outside this view M opens the Atlas by default. |
 
-Use Left and Right in Town to switch tabs. In Goods and Trade, press / or Ctrl+F or select
+Use Tab and Shift+Tab in Town to switch tabs. In Goods and Trade, press / or Ctrl+F or select
 the first column heading to filter. Enter finishes typing. Escape or right-click on the
 heading clears the filter. Use Enter again on a row for Next or Cover.
 
@@ -223,7 +256,43 @@ covers obstruction and recovery, including a serialized load. The calendar case
 uses the ordinary town survey and holds the surrounding ground loaded. The other
 cases hold working hours open to isolate the construction path.
 
-For the next combined run see `StampGameTest`, `TradePostGameTest`, `ManufacturingGameTest`
+Keep the distant carry separate from the original near-hall spill. In
+`SupplyWalkGameTest` (batch `pioneer_walk`), a sealed parcel of two flints
+stays in place. A worker goes 78 blocks to retrieve five marked flints and
+returns them to public storage once. Three unmarked flints remain untouched.
+Verify the far walk without a nearby observer, then check recall with the
+crew stood down. The controlled test supplies the parcels and fixes working
+hours. It cannot demonstrate founding from an empty town.
+
+For the combined check, use the same matched Command 15, Rules, Commons, Legends, Core,
+Tinkers and pack resources. On a fresh private normal Overworld at seed 35173, record
+the eight Alderwick zones and four commissioned lots before Settle. Compare the
+overview and the Northwest Woodlot highlight without moving the camera. Check both
+the Central Woodlot seam and the North Pit seam. Keep the original captures. After
+Settle, let the daylight cycle run with no grants, new orders or terrain corrections.
+Check the paid yard and first deposit before crediting work. Follow actual felling,
+mining, tool wear, replanting, loads, assembly, construction and four distinct beds,
+residents and filled posts. Verify held goods across a reload in the authorized
+recovery check. Preserve the original failed save.
+
+The original setup writes district rectangles and sites directly. Repeat it to
+compare worker behavior. Verify the player controls on fresh ground separately.
+Use the actual Charter and count the accepted cells and signed lots before
+Settle. From the original eye at (84.5, 65.62, 564.5), a 48-block radius alone
+excludes 29 of the Northeast and 93 of the Northwest Woodlot cells. Sight and
+terrain can exclude more. Try a second shop center at (77, 64, 569) if the
+original center at (101, 67, 575) stays hidden. This is a surveyed alternative.
+Only an accepted order proves placement. Check both touching Woodlots, the Pit
+and the join preview. Cancel before release and compare both original plot IDs.
+Release over a panel and verify the district book and site count stay unchanged.
+
+In a separate local Commons world on those same binaries, follow one paid ingot
+delivery and the factory bond through a later Council release, freight loss, a paid
+Toolsmith shift and the original player’s purchase. Keep the same actors and save
+through the reconnect. Compare observed balances, pay and stock with the actual
+receipts. The price, wage and route can change with conditions.
+
+For related checks see `StampGameTest`, `TradePostGameTest`, `ManufacturingGameTest`
 and `RealmOrdersGameTest`. Follow a single street through the survival test in #3833,
 then follow one shortage through #3828. Include two commanders, a reload with drafts and held work,
 a history-free world and a season with a recorded ruling. Leave both acceptance issues

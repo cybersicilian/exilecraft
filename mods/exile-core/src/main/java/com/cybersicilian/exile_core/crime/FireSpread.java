@@ -37,7 +37,21 @@ public final class FireSpread {
         sources.computeIfAbsent(level.getChunkAt(fire), ignored -> new HashMap<>()).put(fire.asLong(), incident);
     }
 
+    private static final Map<LevelChunk,java.util.Set<Long>> charred = new WeakHashMap<>();
+
+    /** A piece of fuel was destroyed by this particular flame, not just adjacent to it. */
+    public static void burned(ServerLevel level,BlockPos at) {
+        charred.computeIfAbsent(level.getChunkAt(at), k -> new java.util.HashSet<>()).add(at.asLong());
+    }
+
+    public static boolean charred(ServerLevel level,BlockPos at) {
+        var cells = charred.get(level.getChunkAt(at));
+        return cells != null && cells.contains(at.asLong());
+    }
+
     public static void removed(LevelChunk chunk, BlockPos fire) {
+        var cells = charred.get(chunk);
+        if (cells != null) cells.remove(fire.asLong());
         var map = sources.get(chunk);
         if (map != null) map.remove(fire.asLong());
     }

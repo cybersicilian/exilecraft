@@ -168,6 +168,7 @@ public final class CharacterVerbs {
         STOOD.remove(account);
         STILL.remove(account);
         SCENTING.remove(account);
+        com.cybersicilian.exile_core.skills.WerewolfHunt.forget(account);
         OddVerbs.forget(account);
         PeopleVerbs.forget(account);
         CreatureFeatVerbs.forget(account);

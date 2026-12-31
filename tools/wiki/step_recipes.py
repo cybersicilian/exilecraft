@@ -46,7 +46,7 @@ class StepRecipes:
         qty = slot.get("n") or 1
         if slot.get("fl"):
             fluid = slot["fl"]
-            name = self.site.w["fluids"].get(fluid, fluid)
+            name = tag_name(slot["ft"]) if slot.get("ft") else self.site.w["fluids"].get(fluid, fluid)
             return f"{qty} mB {name}" if slot.get("n") else name
         if slot.get("tag"):
             name = " or ".join(tag_name(t) for t in slot.get("tags", [slot["tag"]]))
@@ -63,8 +63,9 @@ class StepRecipes:
             station += f" · {esc(time)}" + ("" if str(time).endswith("s") else " ticks")
         ingredients = self.site.ingredients.parts(r["in"])
         results = " + ".join(map(self.label, r["out"]))
+        outputs = " + ".join(self.site.slot_for(slot) for slot in r["out"])
         return ('<figure class="step-recipe"><figcaption>'
-                f'<strong>{esc(results)}</strong> · {station} {link(r, item, results)}'
+                f'<strong>{outputs}</strong> · {station} {link(r, item, results)}'
                 f'<div aria-label="{esc(" + ".join(map(self.label, r["in"])))}">{ingredients}</div></figcaption>'
                 f'<div class="step-diagram">{self.site.craft_ui(r)}</div></figure>')
 

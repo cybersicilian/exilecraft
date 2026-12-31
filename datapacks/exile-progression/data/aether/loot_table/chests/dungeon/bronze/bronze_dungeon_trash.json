@@ -40,17 +40,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "aether:quicksoil_glass",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:feather",
+          "name": "aether:golden_amber",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "aether:aechor_petal",
           "weight": 2
         },
         {

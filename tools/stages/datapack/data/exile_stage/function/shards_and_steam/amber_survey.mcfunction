@@ -6,7 +6,6 @@ advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s only exile_frontier:shards_and_steam/root
 advancement grant @s until exile_frontier:shards_and_steam/deep_map
 advancement grant @s until exile_frontier:shards_and_steam/root
-advancement grant @s until exile_frontier:shards_and_steam/deep_map
 exile trial skill all 10
 locate biome alexscaves:primordial_caves
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Beneath the Canopy"}]

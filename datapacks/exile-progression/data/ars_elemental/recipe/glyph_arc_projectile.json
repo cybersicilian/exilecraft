@@ -2,16 +2,16 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:arrow"
+      "tag": "minecraft:arrows"
+    },
+    {
+      "item": "tconstruct:sky_slime"
     },
     {
       "item": "minecraft:snowball"
     },
     {
-      "item": "minecraft:slime_ball"
-    },
-    {
-      "item": "minecraft:ender_pearl"
+      "item": "botania:gravity_lens"
     }
   ],
   "output": {

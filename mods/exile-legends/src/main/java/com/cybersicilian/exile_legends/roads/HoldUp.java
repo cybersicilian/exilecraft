@@ -60,7 +60,7 @@ final class HoldUp {
     private static final long TOPAZ = 100;
 
     /** Who holds up which walker (by entity id), and since when. */
-    private record Hold(UUID robber, long since) {}
+    private record Hold(UUID robber, UUID character, long since) {}
 
     private static final Map<UUID, Hold> HOLDS = new HashMap<>();
 
@@ -91,8 +91,8 @@ final class HoldUp {
         boolean envoy = t.get().role == Traveler.Role.ENVOY;
         if (envoy ? !RealmEnvoys.laden(t.get()) : t.get().cargoUnits() <= 0) return false;
         Hold held = HOLDS.get(e.getUUID());
-        if (held != null && held.robber().equals(p.getUUID())) return true;   // already at weapon-point
-        HOLDS.put(e.getUUID(), new Hold(p.getUUID(), level.getGameTime()));
+        if (held != null && held.robber().equals(p.getUUID()) && Characters.is(p,held.character())) return true;   // already at weapon-point
+        HOLDS.put(e.getUUID(), new Hold(p.getUUID(), Characters.id(p), level.getGameTime()));
         Cue.say(e, Component.translatable(envoy ? "message.exile_legends.envoy.held_up"
                 : "message.exile_legends.peddler.held_up"));
         return true;
@@ -106,7 +106,8 @@ final class HoldUp {
             ServerPlayer p = server.getPlayerList().getPlayer(h.robber());
             TravelerEntity walker = p == null ? null
                     : p.serverLevel().getEntity(en.getKey()) instanceof TravelerEntity w ? w : null;
-            if (walker == null || !walker.isAlive() || !armed(p) || walker.distanceTo(p) > REACH) {
+            if (walker == null || !walker.isAlive() || !Characters.is(p,h.character()) || !p.isAlive() || p.isSpectator()
+                    || !armed(p) || walker.distanceTo(p) > REACH || !p.hasLineOfSight(walker)) {
                 HOLDS.remove(en.getKey());   // broken off
                 continue;
             }
@@ -141,13 +142,11 @@ final class HoldUp {
         int pieces = 0;
         long worth = 0;
         for (Map.Entry<String, Integer> c : List.copyOf(t.cargo.entrySet())) {
-            int took = t.take(c.getKey(), c.getKey().equals(best) ? c.getValue() : RoadAgent.share(p, c.getValue()));
+            int took = RoadAgent.spill(walker,t,c.getKey(),c.getKey().equals(best) ? c.getValue() : RoadAgent.share(p,c.getValue()),false);
             if (took <= 0) continue;
             pieces += took;
             Optional<Commodity> good = DailyTick.goods.get(c.getKey());
             worth += good.map(Commodity::baseValue).orElse(1L) * took;
-            RoadGoods.INSTANCE.item(c.getKey())
-                    .ifPresent(item -> walker.spawnAtLocation(new ItemStack(item, Math.min(RoadsManager.MAX_DROP, took))));
         }
         if (pieces == 0) return 0;
         if (t.caravan != null) Caravans.lost(t.caravan, pieces);
@@ -157,7 +156,8 @@ final class HoldUp {
         UUID who = Characters.id(p);
         // Masked (70): they can only say "a highwayman": no town thinks the worse of the robber and no report names
         // them. Gentleman Thief (99): its people remember the robber fondly, so no grudge either way.
-        boolean nameless = masked && skill >= RoadAgent.MASKED;
+        boolean nameless = masked && (skill >= RoadAgent.MASKED
+                || com.cybersicilian.exile_core.skills.FieldSociety.roadMask(p));
         if (!nameless && skill < RoadAgent.GENTLEMAN_THIEF) {
             SettlementData towns = SettlementData.get(level.getServer());
             towns.town(t.from).ifPresent(f -> RoadsManager.feel(f.settlement, who, Relationship.Event.THEFT));
@@ -173,8 +173,9 @@ final class HoldUp {
         List<UUID> seenBy = new ArrayList<>();
         for (LivingEntity w : ExileServices.sight().witnesses(level, p, WITNESS_RADIUS)) if (!(w instanceof Player)) seenBy.add(w.getUUID());
         Crime crime = Crime.of(CrimeKind.THEFT, who, t.from, Math.max(1, worth));
+        var prior = RoadAgent.pending(p);
         ExileServices.crimes().report(level, p.blockPosition(), crime, seenBy);
-        if (!seenBy.isEmpty()) RoadAgent.robbed(p, t, crime);   // Over the Hedge: the trail is warm
+        if (!seenBy.isEmpty()) RoadAgent.robbed(p,t,prior);
         return pieces;
     }
 

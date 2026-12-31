@@ -2,20 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
+    "F": {
       "item": "minecraft:echo_shard"
     },
-    "I": {
-      "tag": "c:ingots/iron"
+    "W": {
+      "tag": "c:ingots/cobalt"
     },
-    "G": {
-      "item": "minecraft:gunpowder"
+    "P": {
+      "tag": "c:plates/steel"
     }
   },
   "pattern": [
-    " S ",
-    "SIS",
-    "IGI"
+    "WFW",
+    " P ",
+    " P "
   ],
   "result": {
     "count": 1,

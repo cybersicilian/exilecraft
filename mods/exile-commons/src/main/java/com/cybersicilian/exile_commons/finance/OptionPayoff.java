@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import static java.lang.Math.*;
 
 /** Per contract, in whole beads. The premium covers the entire lot.
@@ -25,19 +27,19 @@ public record OptionPayoff(boolean call,boolean writer,long units,long strike,lo
     }
     public String point(long price) {
         long value=net(price);
-        return "Share "+price+" · "+(writer?"writer":"buyer")+" net "+(value>0?"+":"")+value;
+        return "Share "+amount(price)+" · "+(writer?"writer":"buyer")+" net "+(value>0?"+":"")+amount(value);
     }
     public String threshold() {
         long face=strike*units;
         long total=call?face+premium:face-premium;
         if(total<0) return "Premium exceeds put proceeds. Buyer cannot break even.";
-        if(total%units==0) return "Break-even "+total/units+" per share.";
-        return "Buyer first profits "+(call?"at or above "+ceilDiv(total,units):"at or below "+total/units)+" per share.";
+        if(total%units==0) return "Break-even "+amount(total/units)+" per share.";
+        return "Buyer first profits "+(call?"at or above "+amount(ceilDiv(total,units)):"at or below "+amount(total/units))+" per share.";
     }
     public String delivery() {
         long total=strike*units;
-        return call?(writer?"Deliver "+units+" shares for "+total:"Pay "+total+" for "+units+" shares"):
-                (writer?"Pay "+total+" for "+units+" shares":"Deliver "+units+" shares for "+total);
+        return call?(writer?"Deliver "+units+" shares for "+amount(total):"Pay "+amount(total)+" for "+units+" shares"):
+                (writer?"Pay "+amount(total)+" for "+units+" shares":"Deliver "+units+" shares for "+amount(total));
     }
     public String summary() {
         return threshold()+" "+point(0)+". "+point(upper())+". If exercised, "+delivery().toLowerCase(java.util.Locale.ROOT)+

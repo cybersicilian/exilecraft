@@ -4,6 +4,25 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TableWindowTest {
+    @Test void paletteAndScrollTargetsStayClearOfTheCommandStrip() {
+        for (int height : new int[]{180, 220, 240, 270, 360, 720, 1080}) {
+            int tray = TableWindow.trayTop(height, 20, 3);
+            assertTrue(tray + 26 < height - TableWindow.STRIP);
+            for (int count : new int[]{0, 1, 8, 10, 12, 256}) {
+                var table = TableWindow.aboveTray(count, tray, 40, 11);
+                assertTrue(40 + (1 + table.rows()) * 11 + 2 < tray - 16);
+                int first = table.clamp(Integer.MAX_VALUE);
+                assertEquals(-1, table.hit(first, 50.9, 51, 11));
+                assertEquals(-1, table.hit(first, 51 + 11 * table.rows(), 51, 11));
+                if (count == 0) assertEquals(-1, table.hit(first, 51, 51, 11));
+                else {
+                    assertEquals(first, table.hit(first, 51, 51, 11));
+                    assertEquals(count - 1, table.hit(first, 50.99 + table.rows() * 11, 51, 11));
+                }
+            }
+        }
+    }
+
     @Test void rowsMatchClicksAtCompactAndWideScales() {
         for (int height : new int[] {180, 220, 270, 360, 720, 1080}) {
             for (int count : new int[] {0, 1, 11, 24, 25, 64, 128, 141, 256}) {

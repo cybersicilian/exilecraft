@@ -32,7 +32,7 @@ public final class CheckCapital {
         assert Products.create(ticket,"c2").stream().anyMatch(a->a.verb().equals("expand"));
         var draft=b.draft();
         draft.act("p-chief",0,b.revision,"expand 2");
-        assert TradingDesk.review(b,draft,"p-chief","expand 2",0,0).contains("Hold 17");
+        assert TradingDesk.review(b,draft,"p-chief","expand 2",0,0).contains("Hold "+DeskMoney.amount(17));
         b=draft.draft();
         assert b.cash("f2")==83 && b.cash(HOARD)==1 && b.firm(2).scale==1;
         assert Products.create(TradingDesk.view(b,"p-chief",0,"Town",0,List.of()),"c2")

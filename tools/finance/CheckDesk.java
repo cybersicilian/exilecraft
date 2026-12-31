@@ -18,7 +18,7 @@ public final class CheckDesk {
         var draft=book.draft();
         draft.act(who,0,book.revision,action);
         String result=review(book,draft,who,action,0,0);
-        assert !result.contains("p-private") && result.contains("vault");
+        assert !result.contains("p-private") && result.contains(action.startsWith("manage ")?"Firm Cash ":"Vault ");
         assert draft.census()==book.census();
         book=draft;
         return result;
@@ -77,7 +77,7 @@ public final class CheckDesk {
         for(boolean call:List.of(true,false)) {
             var longSide=new OptionPayoff(call,false,3,10,5);
             var shortSide=new OptionPayoff(call,true,3,10,5);
-            assert longSide.threshold().contains(call?"above 12":"below 8");
+            assert longSide.threshold().contains(call?"above "+DeskMoney.amount(12):"below "+DeskMoney.amount(8));
             for(long price=0;price<=20;price++) assert longSide.net(price)==-shortSide.net(price);
             assert longSide.net(call?12:8)==1 && longSide.net(call?11:9)==-2;
             assert longSide.move(0,1)==1 && longSide.move(20,1)==20;

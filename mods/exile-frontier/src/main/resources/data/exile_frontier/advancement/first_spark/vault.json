@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/drawers",
+  "parent": "exile_frontier:first_spark/spark",
   "display": {
     "icon": {
       "id": "create:item_vault"

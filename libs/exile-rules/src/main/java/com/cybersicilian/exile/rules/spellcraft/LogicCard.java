@@ -6,6 +6,7 @@ package com.cybersicilian.exile.rules.spellcraft;
  *
  * <ul>
  *   <li>Branch takes two units: the first plays if the subject passes, the second if it fails.</li>
+ *   <li>When is a Branch without a fallback. It takes one unit and skips it if the test fails.</li>
  *   <li>Seek takes one unit and moves its origin to the nearest thing that passes, aimed at it.</li>
  *   <li>Repeat takes one unit and plays it again each beat while the subject still passes, up to {@code count}.</li>
  * </ul>
@@ -15,7 +16,10 @@ public record LogicCard(Kind kind, Check check, boolean inverted, int count) imp
     public static final int MAX_REPEAT = 5;
 
     public enum Kind {
-        BRANCH(6), SEEK(6), REPEAT(7);
+        BRANCH(6), SEEK(6), REPEAT(7), WHEN(6);
+
+        /** Branch and When are two settings of the same physical card. */
+        public Kind family() { return this == WHEN ? BRANCH : this; }
 
         private final int openAct;
 
@@ -29,6 +33,13 @@ public record LogicCard(Kind kind, Check check, boolean inverted, int count) imp
             throw new IllegalArgumentException("Repeat plays 2 to " + MAX_REPEAT + " times; Branch and Seek count 1");
     }
 
+    /** A write can change the choice, but cannot turn e.g. a Seek into a later-act Repeat. */
+    public boolean canWrite(LogicCard choice) {
+        return kind.family() == choice.kind.family();
+    }
+
+    public LogicCard withCheck(Check test) { return new LogicCard(kind, test, inverted, count); }
+
     /** A fresh card of this kind: Foe, plain, and Repeat at two. */
     public static LogicCard blank(Kind kind) {
         return new LogicCard(kind, Check.FOE, false, kind == Kind.REPEAT ? 2 : 1);
@@ -39,7 +50,7 @@ public record LogicCard(Kind kind, Check check, boolean inverted, int count) imp
     public boolean passes(Subject s) { return check.passes(s, inverted); }
 
     /** The same card with its next check. */
-    public LogicCard nextCheck() { return new LogicCard(kind, check.next(), inverted, count); }
+    public LogicCard nextCheck() { return withCheck(check.next()); }
 
     /**
      * The same card with its next setting: Branch and Seek flip plain and inverted; Repeat steps its count 2 to 5,

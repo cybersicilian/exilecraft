@@ -23,6 +23,7 @@ Safe to re-run. Writes:
   - fit_harvestcraft.json beside this file: every file written, for staging by path.
 """
 import csv, glob, io, json, os, re, sys
+from functools import cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../../.."))
@@ -241,7 +242,7 @@ def orchard_rows(T):
             rows.append(row(TREES, orchard.vine_block(stem), name + " Vine", "block", act, f"Planted from {rb}",
                             skill="farming", level=LEVEL[act], notes=f"Trellis crop; fruits in {season} (Serene Seasons)"))
         elif habit == "tree":
-            stock_seed = orchard.stock_seed(stock)
+            stock_seed = orchard.stock_seed(stock, rootstocks()["species"])
             ga = max(act, orchard.GRAFT_ACT)
             rows.append(row(TREES, orchard.leaves_block(stem), name + " Leaves", "block", act,
                             f"Wild {name.lower()} trees; shears or Silk Touch take a leaf as a scion", skill="farming",
@@ -489,7 +490,7 @@ def write_gardens():
 
 # ---- trees --------------------------------------------------------------------------------------------------------
 def write_trees():
-    write(DT_WOODS, orchard.dt_woods(IDS[TREES]["items"]))
+    write(DT_WOODS, orchard.dt_woods(IDS[TREES]["items"], rootstocks()["species"]))
     mark = "HarvestCraft 2's fruit trees"
     text = "\n".join(l for l in open(DT_GEN, encoding="utf-8").read().rstrip().split("\n") if mark not in l)
     body = text.rstrip().removesuffix("]").rstrip().removesuffix(",")
@@ -512,7 +513,7 @@ def write_trees():
 
 def write_orchard():
     """The orchard's own files (#2521): leaves and vine blocks' data, grafts, recipe skill, picking XP, tags."""
-    recipes = orchard.grafts()
+    recipes = orchard.grafts(rootstocks()["species"])
     for rid, r in recipes.items():
         ns, p = rid.split(":")
         write(os.path.join(DP, ns, "recipe", p + ".json"), r)
@@ -526,18 +527,27 @@ def write_orchard():
     return recipes
 
 
-def orchard_problems(recipes):
+@cache
+def rootstocks():
+    """Read the independent species before generating the orchard, its recipes and the ledger."""
     woods = {}
     for path in sorted(glob.glob(os.path.join(os.path.dirname(DT_WOODS), "*.json"))):
         if path == DT_WOODS:
             continue
-        for section, entries in json.load(open(path)).items():
-            if not section.startswith("_"):
-                woods.setdefault(section, {}).update(entries)
+        with open(path, encoding="utf-8") as source:
+            for section, entries in json.load(source).items():
+                if not section.startswith("_"):
+                    woods.setdefault(section, {}).update(entries)
+    return woods
+
+
+def orchard_problems(recipes):
+    woods = rootstocks()
     sys.path.insert(0, os.path.join(ROOT, "tools/wood"))
     import gen_woods  # noqa: E402
     java = open(ORCHARD_JAVA).read() if os.path.exists(ORCHARD_JAVA) else ""
-    return orchard.problems(orchard.dt_woods(IDS[TREES]["items"]), woods, java, gen_woods.WOODS, recipes)
+    return orchard.problems(orchard.dt_woods(IDS[TREES]["items"], woods["species"]),
+                            woods, java, gen_woods.WOODS, recipes)
 
 
 # ---- main ---------------------------------------------------------------------------------------------------------

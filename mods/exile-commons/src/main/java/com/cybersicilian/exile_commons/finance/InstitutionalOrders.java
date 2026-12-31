@@ -210,7 +210,11 @@ final class InstitutionalOrders {
     }
     private Firm supplier(Firm trader,long face) {
         if(spot("produce")!=face || b.get(trader.key(),"produce")>0) return null;
-        for(var seller:b.firms.values()) if(seller.kind==Trade.TRADER && independent(trader,seller.key()) && b.get(seller.key(),"produce")>1) return seller;
+        // A spontaneous counter sale requires a willing merchant. A player's
+        // store has to make its own offer. Leave the seller a full shift.
+        for(var seller:b.firms.values()) if(seller.kind==Trade.TRADER && CorporateControl.resident(b,seller) &&
+                independent(trader,seller.key()) && seller.missed==0 &&
+                b.get(seller.key(),"produce")>seller.scale) return seller;
         return null;
     }
     private boolean isSupplier(Firm f,long value) { return supplier(f,value)!=null; }

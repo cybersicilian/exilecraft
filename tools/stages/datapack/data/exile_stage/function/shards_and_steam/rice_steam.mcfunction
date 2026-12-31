@@ -5,7 +5,6 @@ advancement grant @s from exile_core:landfall/root
 advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s only exile_frontier:shards_and_steam/root
 advancement grant @s until exile_frontier:shards_and_steam/rice_kitchen
-advancement grant @s until exile_frontier:shards_and_steam/rice_kitchen
 exile trial skill all 10
 give @s wok_and_bowl:ingredient_cubby 1
 give @s wok_and_bowl:rattan_basket 1

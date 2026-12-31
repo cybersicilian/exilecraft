@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "alexscaves:telecore"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "alexscaves:holocoder"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/fieldwork_telecore",
+  "display": {
+    "icon": {
+      "id": "alexscaves:holocoder"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.fieldwork_holocoder"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.fieldwork_holocoder.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "alexscaves:holocoder",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/fieldwork_telecore"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

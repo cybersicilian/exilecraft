@@ -211,8 +211,11 @@ by `CabinetInk` and `WorldInk`. Reuse `InstrumentDeck`, `SwitchGesture` and the 
 interfaces. Keep item transfer and inventory slots in the full or native menu.
 
 `world` on the root selects `detail` in blocks (2–8), `mechanisms` (at least `detail`, up to 16)
-and `zoom` (0.3–1 times configured FOV). The shipped settings are 5.5, 10 and 0.44. At longer range
-the existing distant plate is used. Each of `hearth`, `mill`, `foundry` and `star` can select
+and `zoom` (0.3–1 times configured FOV). The shipped settings are 5.5, 10 and 0.44. Walking past and operating the cabinet use the same
+Work dials. Beyond the mechanism range, the frame keeps its state lamp, progress strip and up to
+three calibrated pointers. This view omits lettering, glass and moving machinery. A synced cabinet
+replaces floating look and click gauges on its machine. Next-step marks, refusals, item requests
+and crouch readings stay available. Each of `hearth`, `mill`, `foundry` and `star` can select
 `relief` (0.35–1.7), `light` (six hex digits), `polish`, `glass`, `glow`, `heat` and `projection`
 (0–1). The renderer uses Minecraft's textured and translucent passes. Relief, contact shadows and
 the view-dependent glass highlight work without a shader pack. Heat displaces firebox strips only.
@@ -222,6 +225,162 @@ The block update carries the public glance. `PlateSight` asks for details only w
 is targeted. The server checks reach, session, both block positions, line of sight, permissions
 and command type. It reuses the open panel's authoritative operation. The shared v4 bands have an
 independent baseline per sight session. Use matching Core versions. `MachineHost.Monitor` is read-only.
+
+### Fit an Operator Wall
+
+On machines enabled by `interface_frames.json`, fit panels to eligible outward faces.
+Each connected group on one face has a working cabinet at its upper left as seen by the player.
+The next cells enlarge individual public readings in order. Extra cells show the mechanism,
+then the public dials beyond the mechanism range. Hold, failures and calibration follow the
+original controller. Aim at the operator for direct controls. Use an empty hand on another
+panel to open the full interface. An installation change cancels an active grip.
+
+Locate shows each loaded transport hatch on its fitted side. The primary store owns the
+reading and transfer limits. A matching hatch can show that reading on hover. An ambiguous
+or unavailable store has no borrowed reading. A Charge Relay can request work without
+emitting local redstone. The Signal dial shows measured strength from 0 to 15. The interlock
+uses both sources, identifies a relay-only request and always respects Hold.
+
+## Arrange the Cabinet Windows
+
+Put common defaults in `assets/exile_core/exile_instruments/cabinet.json`. An assembly can
+replace individual keys without duplicating the rest of the cabinet. This example puts the
+tank above the selector, gives a narrower remote panel two columns and leaves room for the
+hand drive on a machine that has one.
+
+```json
+{
+  "windows": {
+    "left": 132, "right": 128, "split": 124, "drive": 128,
+    "upper": ["meter.tank", "meter.charge", "gauge.0"],
+    "lower": ["control.redstone", "meter.power_reserve", "gauge.1"],
+    "tabs": ["work", "tune", "meters", "checks"],
+    "plate": {"columns": 2, "rows": 3},
+    "screen": {"columns": 0, "rows": 2}
+  },
+  "housing": {
+    "all": {"corner": 11, "lip": 10, "projection": 1.16, "fasteners": true},
+    "foundry": {"depth": 1.7, "roundness": 0.91, "hinges": true, "ears": true}
+  },
+  "media": [
+    {"device": "valve", "bind": "tank.3.0"},
+    {"device": "tank", "travel": 0.72},
+    {"kind": "fluid", "tag": "c:oil", "speed": 0.55},
+    {"era": "star", "device": "flow", "resource": "example:coolant",
+     "texture": "example:textures/machine/coolant.png", "tint": "d3fafa", "light": 6}
+  ]
+}
+```
+
+The viewport is 528 by 384 on the block. Left and right widths are 98–162 and 106–158.
+The split is 90–151 units below the work area top. A hand drive uses 96–160 units of the
+lower row. Keep at least 96 for its adjacent service window. Choose up to 16 options per
+window, in priority order. Use the first supported binding that has not already been fitted.
+`upper` and `lower` occupy the left rail. `auxiliary` sits beside a manual drive.
+`end` occupies the right rail on machines without a run control. A binding can be a
+`gauge.0` through `gauge.2`, a `meter.<id>` or a `control.<id>`. The port model needs a full
+drawer. The run, halt and drive controls have protected coordinates. An empty list leaves
+the state indicator in the recess.
+
+The screen and world drawers support 1–4 columns or 0 for automatic packing, and 1–3 rows.
+Spanning instruments retain their width. Overflow continues in another drawer. Work stays
+first. The other named tabs take priority, then remaining applicable tabs follow. The full
+screen retains its native player, Tinkers and upgrade interactions. The two projections
+share the control plane and the measured name and value plates. Keep text clear of the
+ferrules. Use `CabinetType` for line breaks, signed quantities, shadow space and drum travel.
+
+Housing depth is in sixteenths of a block (0.35–2). Lip and corner widths are drawing units.
+Projection (0.75–1.75) scales the fittings. Roundness (0–1) controls the turned shoulders.
+The block mount and the case depth determine where the operating hand meets the panel.
+Check the registration from above and below as well as head on.
+
+## Configure Working Tabs
+
+Set `windows.tabs` in each assembly. The Sintering Furnace uses Input, Power, Gas, Output
+and Automation. The Blast Furnace uses separate input and fuel wells. The Gravel Riddle
+puts the crank beside its cycle instruments on Drive. The built-in pages are `work`, `process`,
+`meters`, `checks`, `tune`, `ports`, `jobs` and `setup`. Names in the configuration are IDs.
+Use the shared sections in `cabinet.json` or define a local section. A local definition of
+the same ID replaces that section only for this assembly.
+
+```json
+{
+  "windows": {
+    "tabs": ["work", "ore", "bunker", "output", "auto"],
+    "sections": {
+      "bunker": {
+        "title": "Fuel Bunker", "short": "Fuel",
+        "help": "Insert fuel in the second well. Check the remaining burn.",
+        "icon": ["..#..",".##..",".###.","#####",".###."],
+        "parts": ["input.1", "gauge.fuel", "port.fuel"],
+        "require": ["input.1"], "inventory": true,
+        "screen": {"columns": 2, "rows": 2}, "plate": {"columns": 0, "rows": 1}
+      }
+    }
+  }
+}
+```
+
+| Binding | Source |
+| --- | --- |
+| `input`, `output`, `input.1` | Every well on that side or one original zero-based index. |
+| `gauge`, `gauge.1`, `gauge.fuel` | The host's native gauges, one index or one gauge kind. |
+| `control.feed`, `meter.load` | An existing control or dial ID. Only a bound device can appear. |
+| `port`, `port.fluid_in` | All connections or one link kind. Keep each slot or tank separate. |
+| `channel.tank.2.0` | One exact, reported resource key. No recipe substitution. |
+
+Use 1–48 distinct parts in display order. An optional `require` list names parts from
+that section. At least one must be available. Unsupported parts disappear and a task with
+no remaining parts disappears. An all-slots selector and a matching single-slot selector
+still show just one copy of that well. The order cannot renumber the operation. You may
+choose up to eight task tabs per assembly. Work and any supported standard pages remain
+reachable. The optional translation key defaults to `exile_core.machine.tab.<id>`.
+Provide `.short` and `.help` variants for translated compact labels and tooltips.
+
+With `inventory` enabled, the close-up reserves room for the native inventory, upgrades
+and location model. Click a permitted well to collect, right-click to insert from the
+main hand. An empty hand or Alt operates the world controls. Use Alt and the wheel for
+adjustments. Inventory transfers always use the normal opened panel. A connection targets
+its actual block. A pack cannot grant another operation or bypass server permission.
+Left and Right move between tabs, Tab moves between actions, Ctrl+Tab includes readouts.
+Enter activates the focused action. Space invokes its alternate action when available.
+
+## Bind Real Materials
+
+Declare the dial's numeric source in the instrument definition. Examples include `tank.3.0`
+and its signed net rate `flow.3.0`, or `charge.2.0` and `balance.2.0`. Indices count from zero
+in the authoritative port list and the handler's own slots. Sorting the port table is local.
+A control can have an independent, read-only witness glass. It never rebinds the command.
+A media rule cannot replace an instrument's numeric source. Scope rules by era, device, ID,
+kind, registered resource or tag. Setting a binding and selecting a resource are separate
+steps. A resource-pack texture must be a PNG under `textures/` and must resolve at reload.
+
+Resolve registered stacks with their components. Apply common rules and then assembly rules
+in declaration order. Later matching values override earlier ones. Optional surface fields are
+`texture`, RGB `tint`, `light` (0–15), `viscosity`, Kelvin `temperature`, `phase` (auto, liquid,
+vapour, molten, solid or electric), `speed`, `travel`, `opacity` and `shimmer`. These change
+appearance only. A tank rises with the measured volume. A gas occupies the glass and keeps
+its level marker. Changes in the stored amount disturb the surface. A different fluid or
+component starts a fresh flow interval. The flow meter reports net change over server ticks.
+It cannot measure two equal and opposite transfers in one interval.
+
+The server reads public, direct, loaded faces of the same controller. Implement
+`MachinePanelSource.panelContents` or `MachineHost.panelContents` for extra channels. Provide
+the port index, slot, capacity and a detached one-item exemplar plus the exact count, a
+component-bearing fluid stack, or an energy ID and quantity. Use port −1 for an internal
+reading. Send no entry for concealed or unknown contents. A present zero is an observed
+empty vessel. A recipe icon is only a ghost. An empty reagent inlet can list up to eight
+registered inputs after its own acceptance test. It cannot fill a sight glass. A generic
+tank or charge needs a single unambiguous matching channel or an explicit channel from its host.
+
+The optional `exile_core:panel_contents` message adds a bounded tail to the v4 readings
+band. Quantity, components and slot identity travel in the same delta. A peer without this
+channel receives the original v4 band. Each view keeps its own baseline. Preserve the
+permission check and the private inspection channel. Limit the inventory to 64 public
+channels, each at most 8 KiB and the material extension at most 96 KiB. Larger records are
+omitted. A later empty snapshot clears prior details. Test mixed contents, identity swaps,
+held work, a blocked outlet, stale rates, denied actions and two viewers on a paired client
+and server.
 
 ## Add an Interpretation
 

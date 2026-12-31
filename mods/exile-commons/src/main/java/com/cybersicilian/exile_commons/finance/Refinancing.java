@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import static java.lang.Math.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static com.cybersicilian.exile_commons.finance.Contracts.*;
@@ -11,10 +13,10 @@ import static com.cybersicilian.exile_commons.finance.Contracts.*;
 public final class Refinancing {
     private Refinancing() {}
     public record Need(long draw,long withdrawal,long collection,long end) {
-        public String label() { return "Deposit gap "+draw+" · day "+withdrawal; }
+        public String label() { return "Deposit gap "+amount(draw)+" · day "+withdrawal; }
         String terms() {
-            return label()+". Branch payment expected day "+collection+". Seek "+draw+
-                " now. Repay "+(draw+1)+" by day "+end+" even if the road shuts or the borrower fails.";
+            return label()+". Branch payment expected day "+collection+". Seek "+amount(draw)+
+                " now. Repay "+amount((draw+1))+" by day "+end+" even if the road shuts or the borrower fails.";
         }
     }
     record Bill(int serial,Need need) {}

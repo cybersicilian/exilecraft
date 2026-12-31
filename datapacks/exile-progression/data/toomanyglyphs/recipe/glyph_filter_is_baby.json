@@ -2,6 +2,9 @@
   "exp": 0,
   "inputs": [
     {
+      "item": "create:attribute_filter"
+    },
+    {
       "tag": "c:eggs"
     }
   ],

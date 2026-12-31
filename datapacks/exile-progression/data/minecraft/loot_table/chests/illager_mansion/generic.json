@@ -251,15 +251,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:brass_wire",
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 3.0
-              },
+              "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
@@ -283,7 +279,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:amethyst_shard",
+          "name": "exile_wilderness:flinty_chalk",
           "functions": [
             {
               "add": false,
@@ -591,7 +587,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "minecraft:item",
@@ -769,7 +765,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:steel_shard",
           "functions": [
             {
               "add": false,
@@ -847,7 +843,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "minecraft:item",
@@ -904,7 +900,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1047,7 +1043,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:amethyst_shard",
+          "name": "tconstruct:cobalt_shard",
           "functions": [
             {
               "add": false,
@@ -1125,7 +1121,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:beetroot"
+          "name": "farm_and_charm:corn"
         },
         {
           "type": "minecraft:item",

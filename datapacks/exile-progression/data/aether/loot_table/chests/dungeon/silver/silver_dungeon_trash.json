@@ -50,7 +50,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "aether:quicksoil_glass",
           "weight": 2
         },
         {

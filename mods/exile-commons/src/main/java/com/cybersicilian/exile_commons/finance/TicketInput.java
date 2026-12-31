@@ -33,8 +33,8 @@ public final class TicketInput {
         return n<=field.max()?n:0;
     }
     public String prompt() {
-        return field.label()+" · "+field.caption(original)+" → "+display()+
-            (field.tender() && value()>0?" garnets · "+DeskMoney.amount(value()):"")+
+        String input=field.tender()?"Enter Garnets · "+display():field.caption(original)+" → "+display();
+        return field.label()+" · "+input+(field.tender() && value()>=100?" · "+DeskMoney.amount(value()):"")+
             ((overflow || !digits.isEmpty() && value()==0)?" · Out of range":"");
     }
     public String choice(Statement s,int index) {

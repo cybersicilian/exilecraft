@@ -13,6 +13,9 @@ public final class Annals implements INBTSerializable<CompoundTag> {
 
     private final LongSet known = new LongOpenHashSet(), glimpsed = new LongOpenHashSet();
 
+    long heardOn = Long.MIN_VALUE;
+    long studiedOn = Long.MIN_VALUE;
+
     public boolean knows(long id) { return known.contains(id); }
 
     public boolean glimpsed(long id) { return glimpsed.contains(id); }
@@ -39,6 +42,8 @@ public final class Annals implements INBTSerializable<CompoundTag> {
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag t = new CompoundTag();
+        if (heardOn != Long.MIN_VALUE) t.putLong("heardOn",heardOn);
+        if (studiedOn != Long.MIN_VALUE) t.putLong("studiedOn",studiedOn);
         t.putLongArray("known", known.toLongArray());
         t.putLongArray("glimpsed", glimpsed.toLongArray());
         return t;
@@ -46,6 +51,8 @@ public final class Annals implements INBTSerializable<CompoundTag> {
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
+        heardOn = tag.contains("heardOn") ? tag.getLong("heardOn") : Long.MIN_VALUE;
+        studiedOn = tag.contains("studiedOn") ? tag.getLong("studiedOn") : Long.MIN_VALUE;
         known.clear();
         glimpsed.clear();
         for (long id : tag.getLongArray("known")) known.add(id);

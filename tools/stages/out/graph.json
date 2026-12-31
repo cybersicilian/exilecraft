@@ -334,17 +334,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "A chest that travels full",
-   "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
+   "title": "A Chest That Travels Full",
+   "description": "Put a chest between two shulker shells to make a box. It keeps its contents when picked up. Any dye colour counts.",
    "pillar": "store",
    "criteria": [
-    "A shulker box"
+    "Carry a shulker box of any colour"
    ],
    "parent": "exile_frontier:above_the_sky/outer_end",
    "after": [],
    "stage": "/function exile_stage:above_the_sky/shulker",
    "commands": [
-    "# A chest that travels full (exile_frontier:above_the_sky/shulker), act 9",
+    "# A Chest That Travels Full (exile_frontier:above_the_sky/shulker), act 9",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -367,7 +367,7 @@
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
     "give @s minecraft:shulker_shell 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A chest that travels full\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Chest That Travels Full\"}]"
    ]
   },
   {
@@ -2523,7 +2523,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Lunar Pantry",
-   "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+   "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
    "pillar": "settle",
    "criteria": [
     "Replenish a lunar pantry"
@@ -2555,6 +2555,105 @@
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Lunar Pantry\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/fieldwork_wire",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "fieldwork_wire",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Surveyor Salvage",
+   "description": "Collect two lengths of Aluminum Wire. Recover loose wire from lunar surveyors or cut aluminum plates with wire cutters.",
+   "pillar": "explore",
+   "criteria": [
+    "Carry 2 Aluminum Wire"
+   ],
+   "parent": "exile_frontier:above_the_sky/moon",
+   "after": [
+    "exile_frontier:above_the_sky/moon",
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/fieldwork_wire",
+   "commands": [
+    "# Surveyor Salvage (exile_frontier:above_the_sky/fieldwork_wire), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/moon",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Surveyor Salvage\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/fieldwork_spring",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "fieldwork_spring",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "A Spare for the Workshop",
+   "description": "Carry an Aluminum Spring. Wind the two wires around a wooden peg at the workbench, or feed the pair to mechanical crafters.",
+   "pillar": "make",
+   "criteria": [
+    "Carry an Aluminum Spring"
+   ],
+   "parent": "exile_frontier:above_the_sky/fieldwork_wire",
+   "after": [
+    "exile_frontier:above_the_sky/fieldwork_wire"
+   ],
+   "stage": "/function exile_stage:above_the_sky/fieldwork_spring",
+   "commands": [
+    "# A Spare for the Workshop (exile_frontier:above_the_sky/fieldwork_spring), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/fieldwork_wire",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s tfmg:aluminum_wire 2",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Spare for the Workshop\"}]"
    ]
   },
   {
@@ -4329,12 +4428,12 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Stained glass",
-   "description": "Place a Glassblower’s Bench and collect stained glass. Use dye on glass at the bench to colour it.",
+   "title": "Stained Glass",
+   "description": "Place a Glassblower’s Bench. Colour glass with dye at the bench or bring back clear stained glass from the smeltery.",
    "pillar": "",
    "criteria": [
     "Place a glassblower",
-    "Stained glass"
+    "Carry stained glass"
    ],
    "parent": "exile_core:construction/masonry",
    "after": [
@@ -4342,14 +4441,14 @@
    ],
    "stage": "/function exile_stage:construction/glass",
    "commands": [
-    "# Stained glass (exile_core:construction/glass), act 1",
+    "# Stained Glass (exile_core:construction/glass), act 1",
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s until exile_core:construction/masonry",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "give @s chipped:mason_table 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stained glass\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stained Glass\"}]"
    ]
   },
   {
@@ -4636,6 +4735,526 @@
     "exile trial skill all 30",
     "exile trial skill construction 98",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Signed\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/timber",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "timber",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Half a Board",
+   "description": "Use a hand saw on two matching planks for four slabs. A powered saw turns a single plank into two slabs. Keep some for steps, tracks and composters.",
+   "pillar": "",
+   "criteria": [
+    "Hold a wooden slab"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/timber",
+   "commands": [
+    "# Half a Board (exile_core:construction/timber), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Half a Board\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/steps",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "steps",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fit the Treads",
+   "description": "Pin three matching planks to a frame with two pegs for four stairs. On a powered saw, select the stair you want and feed one matching plank per step.",
+   "pillar": "",
+   "criteria": [
+    "Place a wooden stair"
+   ],
+   "parent": "exile_core:construction/timber",
+   "after": [
+    "exile_core:construction/timber"
+   ],
+   "stage": "/function exile_stage:construction/steps",
+   "commands": [
+    "# Fit the Treads (exile_core:construction/steps), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/timber",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fit the Treads\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/fence",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "fence",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fence the Yard",
+   "description": "Set a plank between two sticks at top and bottom. Pin the sides with two wooden pegs for four fences. A powered saw cuts one fence per plank.",
+   "pillar": "",
+   "criteria": [
+    "Place a wooden fence"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/fence",
+   "commands": [
+    "# Fence the Yard (exile_core:construction/fence), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fence the Yard\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/gate",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "gate",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Swing the Gate",
+   "description": "Hang two matching planks and a frame on two rope hinges. Set a peg on the latch side. Place the gate in the fence line.",
+   "pillar": "",
+   "criteria": [
+    "Place a fence gate"
+   ],
+   "parent": "exile_core:construction/fence",
+   "after": [
+    "exile_core:construction/fence"
+   ],
+   "stage": "/function exile_stage:construction/gate",
+   "commands": [
+    "# Swing the Gate (exile_core:construction/gate), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/fence",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Swing the Gate\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/dress",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "dress",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Dress the Stone",
+   "description": "Fit a small blade, binding and handle into a chisel. Cut a stone block into two slabs or cut it at the side of a Masonry Table. Keep the slabs to cap a wall.",
+   "pillar": "",
+   "criteria": [
+    "Hold a dressed stone slab"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/dress",
+   "commands": [
+    "# Dress the Stone (exile_core:construction/dress), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Dress the Stone\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/cap_wall",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "cap_wall",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cap the Wall",
+   "description": "Chisel four stone brick blocks and two matching slabs with a ball of clay to make six wall sections. Place a section to start the course.",
+   "pillar": "",
+   "criteria": [
+    "Place a wall section"
+   ],
+   "parent": "exile_core:construction/dress",
+   "after": [
+    "exile_core:construction/dress"
+   ],
+   "stage": "/function exile_stage:construction/cap_wall",
+   "commands": [
+    "# Cap the Wall (exile_core:construction/cap_wall), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/dress",
+    "exile trial skill all 1",
+    "give @s minecraft:stone_slab 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cap the Wall\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/glaze",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "glaze",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cut the Glazing",
+   "description": "Chisel six glass blocks into sixteen panes. A mechanical crafter can divide the glass without a hand tool. Save two panes for a lantern.",
+   "pillar": "",
+   "criteria": [
+    "Hold glass panes"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/glaze",
+   "commands": [
+    "# Cut the Glazing (exile_core:construction/glaze), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cut the Glazing\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/lantern",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "lantern",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Light the Doorstep",
+   "description": "Put a torch between two panes, with three iron nuggets above and three below. Hang the lantern over a doorway.",
+   "pillar": "",
+   "criteria": [
+    "Place a lantern"
+   ],
+   "parent": "exile_core:construction/glaze",
+   "after": [
+    "exile_core:construction/glaze"
+   ],
+   "stage": "/function exile_stage:construction/lantern",
+   "commands": [
+    "# Light the Doorstep (exile_core:construction/lantern), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/glaze",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Light the Doorstep\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/notice",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "notice",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Post a Notice",
+   "description": "Pin six matching planks to a stick with two wooden pegs. Put up a sign to mark a path or label a store.",
+   "pillar": "",
+   "criteria": [
+    "Hold a sign"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/notice",
+   "commands": [
+    "# Post a Notice (exile_core:construction/notice), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Post a Notice\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/hanging",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "hanging",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Hang a Sign",
+   "description": "Set a peg between two chains over six matching stripped logs. Hang the sign where passers-by can see it.",
+   "pillar": "",
+   "criteria": [
+    "Hold a hanging sign"
+   ],
+   "parent": "exile_core:construction/notice",
+   "after": [
+    "exile_core:construction/notice"
+   ],
+   "stage": "/function exile_stage:construction/hanging",
+   "commands": [
+    "# Hang a Sign (exile_core:construction/hanging), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/notice",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hang a Sign\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/weave_floor",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "weave_floor",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bind the Edge",
+   "description": "Put cordage under two blocks of matching wool to bind three lengths of carpet. Lay one beside a bed.",
+   "pillar": "",
+   "criteria": [
+    "Lay a wool carpet"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/weave_floor",
+   "commands": [
+    "# Bind the Edge (exile_core:construction/weave_floor), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bind the Edge\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/banner",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "banner",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fly Your Colours",
+   "description": "Bind six matching wool blocks to a stick with cordage and an iron nugget. Raise the banner above the door.",
+   "pillar": "",
+   "criteria": [
+    "Hold a banner"
+   ],
+   "parent": "exile_core:construction/weave_floor",
+   "after": [
+    "exile_core:construction/weave_floor"
+   ],
+   "stage": "/function exile_stage:construction/banner",
+   "commands": [
+    "# Fly Your Colours (exile_core:construction/banner), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/weave_floor",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fly Your Colours\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/paper",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "paper",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Writing Sheets",
+   "description": "Make a writing sheet. Lay three canes over a wooden frame for paper, or use slaked lime on raw hide for parchment. Either works in a book.",
+   "pillar": "",
+   "criteria": [
+    "Carry paper or parchment"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/paper",
+   "commands": [
+    "# Writing Sheets (exile_core:construction/paper), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Writing Sheets\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/bind_book",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "bind_book",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bind a Book",
+   "description": "Sew three sheets to a leather cover with cordage. A mechanical crafter can bind the cover directly.",
+   "pillar": "",
+   "criteria": [
+    "Hold a book"
+   ],
+   "parent": "exile_core:construction/paper",
+   "after": [
+    "exile_core:construction/paper"
+   ],
+   "stage": "/function exile_stage:construction/bind_book",
+   "commands": [
+    "# Bind a Book (exile_core:construction/bind_book), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/paper",
+    "exile trial skill all 1",
+    "give @s minecraft:paper 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bind a Book\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/shelve",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "shelve",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Shelf of Your Own",
+   "description": "Set three books between rows of planks. Brace the shelf with a frame and a peg, then put it in a reading room.",
+   "pillar": "",
+   "criteria": [
+    "Hold a bookshelf"
+   ],
+   "parent": "exile_core:construction/bind_book",
+   "after": [
+    "exile_core:construction/bind_book"
+   ],
+   "stage": "/function exile_stage:construction/shelve",
+   "commands": [
+    "# A Shelf of Your Own (exile_core:construction/shelve), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/bind_book",
+    "exile trial skill all 1",
+    "give @s minecraft:book 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Shelf of Your Own\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/pottery",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "pottery",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fire the Clay",
+   "description": "Fire clay balls into bricks. Set aside three bricks and a fresh ball of clay for a pot.",
+   "pillar": "",
+   "criteria": [
+    "Hold a fired brick"
+   ],
+   "parent": "exile_core:construction/root",
+   "after": [],
+   "stage": "/function exile_stage:construction/pottery",
+   "commands": [
+    "# Fire the Clay (exile_core:construction/pottery), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fire the Clay\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/plant_pot",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "plant_pot",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Place for a Cutting",
+   "description": "Put a clay ball between two bricks with a third brick below. Place the flower pot on a sill.",
+   "pillar": "",
+   "criteria": [
+    "Place a flower pot"
+   ],
+   "parent": "exile_core:construction/pottery",
+   "after": [
+    "exile_core:construction/pottery"
+   ],
+   "stage": "/function exile_stage:construction/plant_pot",
+   "commands": [
+    "# A Place for a Cutting (exile_core:construction/plant_pot), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/pottery",
+    "exile trial skill all 1",
+    "give @s minecraft:brick 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Place for a Cutting\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:construction/display",
+   "tab": "construction",
+   "tabTitle": "Construction",
+   "node": "display",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Show the Goods",
+   "description": "Pin a peg between two sticks. Set leather between two frames in the middle row and cordage between two sticks below. Mount the item frame beside a sign.",
+   "pillar": "",
+   "criteria": [
+    "Hold an item frame"
+   ],
+   "parent": "exile_core:construction/notice",
+   "after": [
+    "exile_core:construction/notice"
+   ],
+   "stage": "/function exile_stage:construction/display",
+   "commands": [
+    "# Show the Goods (exile_core:construction/display), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:construction/notice",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Show the Goods\"}]"
    ]
   },
   {
@@ -5769,7 +6388,7 @@
    "exists": false,
    "hidden": false,
    "title": "Replace What You Use",
-   "description": "Crouch and use paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
+   "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
    "pillar": "store",
    "criteria": [
     "Restore parts and gain products",
@@ -5799,7 +6418,6 @@
     "advancement grant @s from exile_frontier:warden/root",
     "advancement grant @s from exile_frontier:wither/root",
     "advancement grant @s only exile_frontier:ender_dragon/root",
-    "advancement grant @s until exile_frontier:ender_dragon/nether_star",
     "advancement grant @s until exile_frontier:ender_dragon/nether_star",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
@@ -6435,7 +7053,6 @@
     "advancement grant @s until exile_frontier:ender_dragon/autocraft",
     "advancement grant @s until exile_frontier:ender_dragon/eyes",
     "advancement grant @s until exile_frontier:ender_dragon/stronghold",
-    "advancement grant @s until exile_frontier:ender_dragon/the_end",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
     "give @s minecraft:nether_star 1",
@@ -7418,6 +8035,104 @@
    ]
   },
   {
+   "id": "exile_frontier:ender_dragon/fieldwork_vents",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "fieldwork_vents",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Vents in the Toxic Caves",
+   "description": "Fill four bottles with radon above geothermal vents in the Toxic Caves. Take your Geiger counter and check the route for radiation.",
+   "pillar": "explore",
+   "criteria": [
+    "Carry 4 bottles of radon"
+   ],
+   "parent": "exile_frontier:ender_dragon/geiger",
+   "after": [
+    "exile_frontier:ender_dragon/geiger",
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/fieldwork_vents",
+   "commands": [
+    "# Vents in the Toxic Caves (exile_frontier:ender_dragon/fieldwork_vents), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/geiger",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s exile_core:geiger_counter 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Vents in the Toxic Caves\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/fieldwork_lamps",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "fieldwork_lamps",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Light for the Return",
+   "description": "Bring back a Radon Lamp of any colour. Place glowstone in the centre, four radon bottles against its sides and matching dyes in the corners.",
+   "pillar": "build",
+   "criteria": [
+    "Carry a Radon Lamp of any colour"
+   ],
+   "parent": "exile_frontier:ender_dragon/fieldwork_vents",
+   "after": [
+    "exile_frontier:ender_dragon/fieldwork_vents"
+   ],
+   "stage": "/function exile_stage:ender_dragon/fieldwork_lamps",
+   "commands": [
+    "# Light for the Return (exile_frontier:ender_dragon/fieldwork_lamps), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/fieldwork_vents",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s alexscaves:radon_bottle 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Light for the Return\"}]"
+   ]
+  },
+  {
    "id": "exile_core:engineering/crank",
    "tab": "engineering",
    "tabTitle": "Engineering",
@@ -7619,7 +8334,7 @@
    "exists": false,
    "hidden": false,
    "title": "Mechanical crafters",
-   "description": "Make mechanical crafters at the workbench with electron tubes and brass casings. Place a crafter and connect shaft power. Build a grid of 21 to make a pair of crushing wheels.",
+   "description": "Power a grid of mechanical crafters. Let the drive seat a gear on its rod or bolt a chute together without a hand tool. A grid of 21 makes a pair of crushing wheels.",
    "pillar": "",
    "criteria": [
     "Place a mechanical crafter"
@@ -8005,6 +8720,327 @@
     "exile trial skill all 46",
     "exile trial skill engineering 98",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"One more slot\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/hull",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "hull",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Launch a Boat",
+   "description": "Lash two sticks with cordage, fit a frame between two planks and close the bottom with three more planks. Use matching planks for the hull.",
+   "pillar": "",
+   "criteria": [
+    "Hold a boat or raft"
+   ],
+   "parent": "exile_core:engineering/root",
+   "after": [],
+   "stage": "/function exile_stage:engineering/hull",
+   "commands": [
+    "# Launch a Boat (exile_core:engineering/hull), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Launch a Boat\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/cargo",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "cargo",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cargo Afloat",
+   "description": "Fit a chest to a finished boat or raft. Use it to carry building supplies across the water.",
+   "pillar": "",
+   "criteria": [
+    "Hold a boat or raft with a chest"
+   ],
+   "parent": "exile_core:engineering/hull",
+   "after": [
+    "exile_core:engineering/hull"
+   ],
+   "stage": "/function exile_stage:engineering/cargo",
+   "commands": [
+    "# Cargo Afloat (exile_core:engineering/cargo), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/hull",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cargo Afloat\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/tracks",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "tracks",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Set the Sleepers",
+   "description": "Lay six iron ingots down the sides. Set a peg, stick and wooden slab down the middle for sixteen rails. Place the first stretch.",
+   "pillar": "",
+   "criteria": [
+    "Lay a rail"
+   ],
+   "parent": "exile_core:engineering/root",
+   "after": [],
+   "stage": "/function exile_stage:engineering/tracks",
+   "commands": [
+    "# Set the Sleepers (exile_core:engineering/tracks), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Set the Sleepers\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/cart",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "cart",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fit an Axle",
+   "description": "Fit two ingots over three iron sheets and pin an iron rod between two nuggets underneath. A packed cart contraption or a minecart with a mana pool works too.",
+   "pillar": "",
+   "criteria": [
+    "Carry a minecart or cart contraption"
+   ],
+   "parent": "exile_core:engineering/tracks",
+   "after": [
+    "exile_core:engineering/tracks"
+   ],
+   "stage": "/function exile_stage:engineering/cart",
+   "commands": [
+    "# Fit an Axle (exile_core:engineering/cart), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/tracks",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fit an Axle\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/freight",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "freight",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Freight by Rail",
+   "description": "Fit a chest to a minecart or pack a contraption on a chest minecart. Stop the cart beneath a chute to load it with supplies.",
+   "pillar": "",
+   "criteria": [
+    "Carry a freight cart"
+   ],
+   "parent": "exile_core:engineering/cart",
+   "after": [
+    "exile_core:engineering/cart"
+   ],
+   "stage": "/function exile_stage:engineering/freight",
+   "commands": [
+    "# Freight by Rail (exile_core:engineering/freight), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/cart",
+    "exile trial skill all 1",
+    "give @s minecraft:minecart 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Freight by Rail\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/switch",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "switch",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Hand Switch",
+   "description": "Peg a stick to cobblestone. Place the lever next to a powered rail or a lamp to control it by hand.",
+   "pillar": "",
+   "criteria": [
+    "Place a lever"
+   ],
+   "parent": "exile_core:engineering/root",
+   "after": [],
+   "stage": "/function exile_stage:engineering/switch",
+   "commands": [
+    "# A Hand Switch (exile_core:engineering/switch), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Hand Switch\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/contact",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "contact",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Underfoot",
+   "description": "Set two planks over a peg and an iron nugget to make a pressure plate. Place it by a door so a footstep opens it.",
+   "pillar": "",
+   "criteria": [
+    "Place a pressure plate"
+   ],
+   "parent": "exile_core:engineering/switch",
+   "after": [
+    "exile_core:engineering/switch"
+   ],
+   "stage": "/function exile_stage:engineering/contact",
+   "commands": [
+    "# Underfoot (exile_core:engineering/contact), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/switch",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Underfoot\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/note",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "note",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Sound the Signal",
+   "description": "Put redstone dust between two wooden frames. Add five planks and cordage. Place the note block beside your lever and tune it with Use.",
+   "pillar": "",
+   "criteria": [
+    "Place a note block"
+   ],
+   "parent": "exile_core:engineering/switch",
+   "after": [
+    "exile_core:engineering/switch"
+   ],
+   "stage": "/function exile_stage:engineering/note",
+   "commands": [
+    "# Sound the Signal (exile_core:engineering/note), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/switch",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sound the Signal\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/play",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "play",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Record Player",
+   "description": "Fit an iron rod over a note block and an amethyst shard below it. Enclose the sides in six planks and place the jukebox.",
+   "pillar": "",
+   "criteria": [
+    "Place a jukebox"
+   ],
+   "parent": "exile_core:engineering/note",
+   "after": [
+    "exile_core:engineering/note"
+   ],
+   "stage": "/function exile_stage:engineering/play",
+   "commands": [
+    "# A Record Player (exile_core:engineering/play), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/note",
+    "exile trial skill all 1",
+    "give @s minecraft:note_block 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Record Player\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/woodwind",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "woodwind",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Simple Air",
+   "description": "Bind two sticks and a bone with cordage to make a flute. Hold it to play the first notes.",
+   "pillar": "",
+   "criteria": [
+    "Hold a flute"
+   ],
+   "parent": "exile_core:engineering/root",
+   "after": [],
+   "stage": "/function exile_stage:engineering/woodwind",
+   "commands": [
+    "# A Simple Air (exile_core:engineering/woodwind), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Simple Air\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:engineering/ensemble",
+   "tab": "engineering",
+   "tabTitle": "Engineering",
+   "node": "ensemble",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Play Together",
+   "description": "String a framed wooden lute with steel wire, stretch leather over a frame for a drum, or bend brass around a rod for a triangle.",
+   "pillar": "",
+   "criteria": [
+    "Hold a lute, drum or triangle"
+   ],
+   "parent": "exile_core:engineering/woodwind",
+   "after": [
+    "exile_core:engineering/woodwind"
+   ],
+   "stage": "/function exile_stage:engineering/ensemble",
+   "commands": [
+    "# Play Together (exile_core:engineering/ensemble), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:engineering/woodwind",
+    "exile trial skill all 1",
+    "give @s immersive_melodies:flute 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Play Together\"}]"
    ]
   },
   {
@@ -8573,6 +9609,67 @@
    ]
   },
   {
+   "id": "exile_core:fields/compost",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "compost",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Return the Straw",
+   "description": "Fit seven wooden slabs around a frame and a peg. Place the composter beside your field and fill it with spare seeds or leaves.",
+   "pillar": "",
+   "criteria": [
+    "Place a composter"
+   ],
+   "parent": "exile_core:fields/sow",
+   "after": [
+    "exile_core:fields/sow"
+   ],
+   "stage": "/function exile_stage:fields/compost",
+   "commands": [
+    "# Return the Straw (exile_core:fields/compost), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:fields/sow",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Return the Straw\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/meal",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "meal",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Feed the Next Crop",
+   "description": "Collect bone meal from a full composter or save fertilizer from ripe resource crops. Spread it on a young crop to speed up the next harvest.",
+   "pillar": "",
+   "criteria": [
+    "Collect crop fertilizer"
+   ],
+   "parent": "exile_core:fields/compost",
+   "after": [
+    "exile_core:fields/compost"
+   ],
+   "stage": "/function exile_stage:fields/meal",
+   "commands": [
+    "# Feed the Next Crop (exile_core:fields/meal), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:fields/compost",
+    "exile trial skill all 1",
+    "give @s minecraft:composter 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Feed the Next Crop\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:first_spark/splinter_core",
    "tab": "first_spark",
    "tabTitle": "First Spark",
@@ -8925,7 +10022,6 @@
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/magnet",
     "advancement grant @s until exile_frontier:first_spark/spark",
-    "advancement grant @s until exile_frontier:first_spark/magnet",
     "exile trial skill all 15",
     "give @s alexscaves:scarlet_magnet 1",
     "give @s createaddition:capacitor 1",
@@ -9305,7 +10401,7 @@
    "criteria": [
     "Use a vault holding two kinds of goods"
    ],
-   "parent": "exile_frontier:first_spark/drawers",
+   "parent": "exile_frontier:first_spark/spark",
    "after": [],
    "stage": "/function exile_stage:first_spark/vault",
    "commands": [
@@ -9317,8 +10413,9 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/drawers",
+    "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
+    "give @s createaddition:capacitor 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stock a Vault\"}]"
    ]
   },
@@ -9976,7 +11073,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/computer",
-    "advancement grant @s until exile_frontier:first_spark/computer",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "give @s computercraft:computer_normal 1",
@@ -10017,7 +11113,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/courier_disk",
-    "advancement grant @s until exile_frontier:first_spark/courier_disk",
     "exile trial skill all 15",
     "give @s computercraft:disk_drive 1",
     "give @s computercraft:disk 1",
@@ -10057,7 +11152,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/press_room",
     "advancement grant @s until exile_frontier:first_spark/press_room",
     "exile trial skill all 15",
     "give @s computercraft:printer 1",
@@ -10100,7 +11194,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/computer",
-    "advancement grant @s until exile_frontier:first_spark/computer",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "give @s computercraft:computer_normal 1",
@@ -10142,7 +11235,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/factory_bell",
     "advancement grant @s until exile_frontier:first_spark/factory_bell",
     "advancement grant @s until exile_frontier:first_spark/town_manual",
     "exile trial skill all 15",
@@ -10190,7 +11282,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/overhead",
-    "advancement grant @s until exile_frontier:first_spark/overhead",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Line Crew\"}]"
@@ -10229,7 +11320,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/line_crew",
     "advancement grant @s until exile_frontier:first_spark/line_crew",
     "exile trial skill all 15",
     "give @s immersiveengineering:connector_lv_relay 1",
@@ -10272,7 +11362,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/pump_house",
     "advancement grant @s until exile_frontier:first_spark/pump_house",
     "advancement grant @s until exile_frontier:first_spark/bronze",
     "exile trial skill all 15",
@@ -10317,7 +11406,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/line_crew",
-    "advancement grant @s until exile_frontier:first_spark/line_crew",
     "exile trial skill all 15",
     "give @s immersiveengineering:connector_lv_relay 1",
     "give @s immersiveengineering:voltmeter 1",
@@ -10360,7 +11448,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/wire_kiln",
     "advancement grant @s until exile_frontier:first_spark/wire_kiln",
     "advancement grant @s until exile_frontier:first_spark/machine_kitchen",
     "exile trial skill all 15",
@@ -10405,7 +11492,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/wheels",
-    "advancement grant @s until exile_frontier:first_spark/wheels",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "give @s simulated:physics_assembler 1",
@@ -10447,7 +11533,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/drive_train",
-    "advancement grant @s until exile_frontier:first_spark/drive_train",
     "exile trial skill all 15",
     "give @s simulated:throttle_lever 1",
     "give @s simulated:directional_gearshift 1",
@@ -10487,7 +11572,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/suspension",
     "advancement grant @s until exile_frontier:first_spark/suspension",
     "exile trial skill all 15",
     "give @s simulated:swivel_bearing 1",
@@ -10530,7 +11614,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/drive_train",
-    "advancement grant @s until exile_frontier:first_spark/drive_train",
     "exile trial skill all 15",
     "give @s simulated:throttle_lever 1",
     "give @s simulated:directional_gearshift 1",
@@ -10571,7 +11654,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/road_survey",
     "advancement grant @s until exile_frontier:first_spark/road_survey",
     "exile trial skill all 15",
     "give @s simulated:navigation_table 1",
@@ -10614,7 +11696,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/magnetic",
-    "advancement grant @s until exile_frontier:first_spark/magnetic",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Opposite Poles\"}]"
@@ -10653,7 +11734,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/opposite_poles",
     "advancement grant @s until exile_frontier:first_spark/opposite_poles",
     "exile trial skill all 15",
     "give @s alexscaves:scarlet_magnet 1",
@@ -10696,7 +11776,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/swarf_yard",
-    "advancement grant @s until exile_frontier:first_spark/swarf_yard",
     "exile trial skill all 15",
     "give @s alexscaves:ferrouslime_ball 1",
     "give @s alexscaves:metal_swarf 1",
@@ -10737,7 +11816,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/magnetic",
     "advancement grant @s until exile_frontier:first_spark/magnetic",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
@@ -10780,7 +11858,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/notor_beacon",
     "advancement grant @s until exile_frontier:first_spark/notor_beacon",
     "advancement grant @s until exile_frontier:first_spark/floating_track",
     "exile trial skill all 15",
@@ -10829,7 +11906,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/frozen_sea",
-    "advancement grant @s until exile_frontier:first_spark/frozen_sea",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Above and Below\"}]"
@@ -10868,7 +11944,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/ice_garden",
     "advancement grant @s until exile_frontier:first_spark/ice_garden",
     "exile trial skill all 15",
     "give @s aquamirae:wisteria_niveis 1",
@@ -10909,7 +11984,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/ice_garden",
     "advancement grant @s until exile_frontier:first_spark/ice_garden",
     "exile trial skill all 15",
     "give @s aquamirae:wisteria_niveis 1",
@@ -10953,7 +12027,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/ice_shelter",
     "advancement grant @s until exile_frontier:first_spark/ice_shelter",
     "advancement grant @s until exile_frontier:first_spark/ice_supper",
     "exile trial skill all 15",
@@ -11002,7 +12075,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/cannon",
-    "advancement grant @s until exile_frontier:first_spark/cannon",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "give @s createbigcannons:cannon_mount 1",
@@ -11045,7 +12117,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/bronze_gun",
-    "advancement grant @s until exile_frontier:first_spark/bronze_gun",
     "exile trial skill all 15",
     "give @s createbigcannons:cannon_drill 1",
     "give @s createbigcannons:bronze_cannon_barrel 1",
@@ -11086,7 +12157,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/powder_room",
     "advancement grant @s until exile_frontier:first_spark/powder_room",
     "exile trial skill all 15",
     "give @s exile_core:munitions_rack 1",
@@ -11132,7 +12202,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/cannon",
-    "advancement grant @s until exile_frontier:first_spark/cannon",
     "advancement grant @s until exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/monument",
     "exile trial skill all 15",
@@ -11176,7 +12245,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/novice",
-    "advancement grant @s until exile_frontier:first_spark/novice",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "give @s ars_nouveau:novice_spell_book 1",
@@ -11215,7 +12283,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/mana_loom",
     "advancement grant @s until exile_frontier:first_spark/mana_loom",
     "exile trial skill all 15",
     "give @s botania:mana_string 1",
@@ -11258,7 +12325,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/rain_garden",
-    "advancement grant @s until exile_frontier:first_spark/rain_garden",
     "exile trial skill all 15",
     "give @s botania:teru_teru_bozu 1",
     "give @s botania:pasture_seeds 1",
@@ -11300,7 +12366,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/novice",
-    "advancement grant @s until exile_frontier:first_spark/novice",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "give @s ars_nouveau:novice_spell_book 1",
@@ -11340,7 +12405,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/mana_clock",
     "advancement grant @s until exile_frontier:first_spark/mana_clock",
     "exile trial skill all 15",
     "give @s botania:mana_detector 1",
@@ -11384,7 +12448,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/drawer_controller",
-    "advancement grant @s until exile_frontier:first_spark/drawer_controller",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Every Part in Place\"}]"
@@ -11423,7 +12486,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/parts_wall",
     "advancement grant @s until exile_frontier:first_spark/parts_wall",
     "exile trial skill all 15",
     "give @s storagedrawers:oak_full_drawers_2 1",
@@ -11466,7 +12528,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/receiving_dock",
-    "advancement grant @s until exile_frontier:first_spark/receiving_dock",
     "exile trial skill all 15",
     "give @s storagedrawers:controller_io 1",
     "give @s create:smart_chute 1",
@@ -11508,7 +12569,6 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/vault",
-    "advancement grant @s until exile_frontier:first_spark/vault",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Moving Stock\"}]"
@@ -11548,7 +12608,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/mobile_store",
     "advancement grant @s until exile_frontier:first_spark/mobile_store",
     "advancement grant @s until exile_frontier:first_spark/receiving_dock",
     "exile trial skill all 15",
@@ -11751,7 +12810,7 @@
    "exists": false,
    "hidden": false,
    "title": "Enough Is Enough",
-   "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+   "description": "Crouch and use parchment or paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
    "pillar": "power",
    "criteria": [
     "Hold the stock target after a draw"
@@ -11772,6 +12831,83 @@
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Enough Is Enough\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/fieldwork_telecore",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "fieldwork_telecore",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "The Floating Blade",
+   "description": "Defeat a Teletor in the Magnetic Caves and recover a Telecore. Watch the weapon hovering over its head.",
+   "pillar": "fight",
+   "criteria": [
+    "Defeat a Teletor",
+    "Recover a Telecore"
+   ],
+   "parent": "exile_frontier:first_spark/magnetic",
+   "after": [
+    "exile_frontier:first_spark/magnetic",
+    "exile_frontier:first_spark/root"
+   ],
+   "stage": "/function exile_stage:first_spark/fieldwork_telecore",
+   "commands": [
+    "# The Floating Blade (exile_frontier:first_spark/fieldwork_telecore), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/magnetic",
+    "advancement grant @s until exile_frontier:first_spark/root",
+    "exile trial skill all 15",
+    "summon alexscaves:teletor ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Floating Blade\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/fieldwork_holocoder",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "fieldwork_holocoder",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "The Holocoder",
+   "description": "Carry a Holocoder. Recover a gizmo from a Notor and set it above the Telecore with an Azure Neodymium Ingot below. Keep the device for a hologram projector.",
+   "pillar": "make",
+   "criteria": [
+    "Carry a Holocoder"
+   ],
+   "parent": "exile_frontier:first_spark/fieldwork_telecore",
+   "after": [
+    "exile_frontier:first_spark/fieldwork_telecore"
+   ],
+   "stage": "/function exile_stage:first_spark/fieldwork_holocoder",
+   "commands": [
+    "# The Holocoder (exile_frontier:first_spark/fieldwork_holocoder), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/fieldwork_telecore",
+    "exile trial skill all 15",
+    "give @s alexscaves:telecore 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Holocoder\"}]"
    ]
   },
   {
@@ -12963,10 +14099,10 @@
    "exists": false,
    "hidden": false,
    "title": "Superheated Press",
-   "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
+   "description": "Feed a blaze cake to the burner beneath the basin. Press nine Regalium or Utherium crystals from the Undergarden. Nine emeralds, nine diamonds or four Celestial Crystals also work.",
    "pillar": "make",
    "criteria": [
-    "A diamond or emerald block"
+    "Carry a superheated gem block"
    ],
    "parent": "exile_frontier:foundry_keeper/root",
    "after": [
@@ -13043,7 +14179,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Right Destination",
-   "description": "Catch a parcel at a Frogport. Or put a different sample in each of two boxes. Crouch and use paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
+   "description": "Catch a parcel at a Frogport. Or put different samples in two boxes. Crouch and use parchment or paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
    "pillar": "store",
    "criteria": [
     "Catch a parcel with a Frogport",
@@ -13639,7 +14775,6 @@
     "advancement grant @s only exile_frontier:foundry_keeper/root",
     "advancement grant @s until exile_frontier:foundry_keeper/sealed_door",
     "advancement grant @s until exile_frontier:foundry_keeper/gearwork_heart",
-    "advancement grant @s until exile_frontier:foundry_keeper/sealed_door",
     "advancement grant @s until exile_frontier:foundry_keeper/steel",
     "advancement grant @s until exile_frontier:foundry_keeper/frogport",
     "advancement grant @s until exile_frontier:foundry_keeper/route_hv",
@@ -14579,6 +15714,87 @@
     "exile trial skill all 22",
     "give @s alloyed:steel_ingot 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Take the Blow\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/fieldwork_berries",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "fieldwork_berries",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "A Rotten Harvest",
+   "description": "Gather six Rotten Blisterberries in the Undergarden and a Twistytwig from Wigglewood. Keep these berries out of the kitchen.",
+   "pillar": "explore",
+   "criteria": [
+    "Collect 6 Rotten Blisterberries",
+    "Collect a Twistytwig"
+   ],
+   "parent": "exile_frontier:foundry_keeper/undergarden",
+   "after": [
+    "exile_frontier:foundry_keeper/undergarden",
+    "exile_frontier:foundry_keeper/root"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/fieldwork_berries",
+   "commands": [
+    "# A Rotten Harvest (exile_frontier:foundry_keeper/fieldwork_berries), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/undergarden",
+    "advancement grant @s until exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Rotten Harvest\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/fieldwork_blisterbomb",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "fieldwork_blisterbomb",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "A Cloud of Blight",
+   "description": "Carry a Blisterbomb. Pack the berries into two full rows with the Twistytwig above the middle. Keep clear of the gas when it bursts.",
+   "pillar": "fight",
+   "criteria": [
+    "Carry a Blisterbomb"
+   ],
+   "parent": "exile_frontier:foundry_keeper/fieldwork_berries",
+   "after": [
+    "exile_frontier:foundry_keeper/fieldwork_berries"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/fieldwork_blisterbomb",
+   "commands": [
+    "# A Cloud of Blight (exile_frontier:foundry_keeper/fieldwork_blisterbomb), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/fieldwork_berries",
+    "exile trial skill all 22",
+    "give @s undergarden:rotten_blisterberry 6",
+    "give @s undergarden:twistytwig 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Cloud of Blight\"}]"
    ]
   },
   {
@@ -18052,6 +19268,116 @@
    ]
   },
   {
+   "id": "exile_frontier:hollow_star/fieldwork_grist",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "fieldwork_grist",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Seed Stock for the Reaches",
+   "description": "Reach Farming level 75. Gather four Pure Grist and a Prometheum Ingot for the richest soil. Grow and harvest essence crops to train Farming.",
+   "pillar": "settle",
+   "criteria": [
+    "Reach Farming level 75",
+    "Gather 4 Pure Grist",
+    "Carry a Prometheum Ingot"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/fieldwork_grist",
+   "commands": [
+    "# Seed Stock for the Reaches (exile_frontier:hollow_star/fieldwork_grist), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "exile trial skill farming 74",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Seed Stock for the Reaches\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/fieldwork_insanium",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "fieldwork_insanium",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "A Bed for Rare Seeds",
+   "description": "Place Insanium Farmland. Set four Pure Grist around a Prometheum Ingot for Insanium Essence. Combine the essence with dirt and a hoe to prepare the bed.",
+   "pillar": "settle",
+   "criteria": [
+    "Carry Insanium Essence",
+    "Place Insanium Farmland"
+   ],
+   "parent": "exile_frontier:hollow_star/fieldwork_grist",
+   "after": [
+    "exile_frontier:hollow_star/fieldwork_grist"
+   ],
+   "stage": "/function exile_stage:hollow_star/fieldwork_insanium",
+   "commands": [
+    "# A Bed for Rare Seeds (exile_frontier:hollow_star/fieldwork_insanium), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/fieldwork_grist",
+    "exile trial skill all 75",
+    "give @s mysticalagriculture:supremium_essence 4",
+    "give @s oritech:prometheum_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Bed for Rare Seeds\"}]"
+   ]
+  },
+  {
    "id": "exile_core:hunting/pelt",
    "tab": "hunting",
    "tabTitle": "Hunting",
@@ -18503,10 +19829,10 @@
    "exists": false,
    "hidden": false,
    "title": "Eggs",
-   "description": "Hens lay an egg every few minutes wherever they stand. Pen them and the eggs pile up in one place.",
+   "description": "Collect four eggs. Pen hens together so the eggs stay in one place. Duck, goose and emu eggs also count.",
    "pillar": "",
    "criteria": [
-    "Gather 4 eggs"
+    "Collect 4 poultry eggs"
    ],
    "parent": "exile_core:husbandry/pen",
    "after": [],
@@ -18559,10 +19885,10 @@
    "exists": false,
    "hidden": false,
    "title": "Milk",
-   "description": "Use an empty bucket on a cow, a goat or a water buffalo.",
+   "description": "Fill a bucket with milk from a cow, a goat or a water buffalo. A wooden milk bucket works too.",
    "pillar": "",
    "criteria": [
-    "A bucket of milk"
+    "Carry a bucket of milk"
    ],
    "parent": "exile_core:husbandry/pen",
    "after": [
@@ -18917,6 +20243,65 @@
     "advancement grant @s until exile_frontier:hollow_star/root",
     "exile trial skill all 75",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"From a genome\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:husbandry/lead",
+   "tab": "husbandry",
+   "tabTitle": "Husbandry",
+   "node": "lead",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Knot a Lead",
+   "description": "Tie four lengths of cordage to a slimeball with a rope hinge for two leads, or use four silk and a binder for a Silk Lead. Set a fence to tether the animals.",
+   "pillar": "",
+   "criteria": [
+    "Carry a lead or a Silk Lead",
+    "Place a fence for the lead"
+   ],
+   "parent": "exile_core:husbandry/root",
+   "after": [],
+   "stage": "/function exile_stage:husbandry/lead",
+   "commands": [
+    "# Knot a Lead (exile_core:husbandry/lead), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Knot a Lead\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:husbandry/water_trough",
+   "tab": "husbandry",
+   "tabTitle": "Husbandry",
+   "node": "water_trough",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Water at the Pen",
+   "description": "Brace two planks and three wooden slabs with a wooden frame to make two troughs. Set one inside the pen.",
+   "pillar": "",
+   "criteria": [
+    "Place a water trough"
+   ],
+   "parent": "exile_core:husbandry/lead",
+   "after": [
+    "exile_core:husbandry/lead"
+   ],
+   "stage": "/function exile_stage:husbandry/water_trough",
+   "commands": [
+    "# Water at the Pen (exile_core:husbandry/water_trough), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:husbandry/lead",
+    "exile trial skill all 1",
+    "give @s minecraft:lead 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Water at the Pen\"}]"
    ]
   },
   {
@@ -19792,10 +21177,10 @@
    "exists": false,
    "hidden": false,
    "title": "First Kill",
-   "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Save the Garnet Beads that monsters drop to unlock more cells on your stump.",
+   "description": "Defeat a zombie, husk, skeleton, stray, spider or creeper. Beach and birch creepers count too. Save Garnet Beads for more cells on your stump.",
    "pillar": "fight",
    "criteria": [
-    "Kill a night monster"
+    "Defeat a common night monster"
    ],
    "parent": "exile_core:landfall/awake",
    "after": [],
@@ -19822,7 +21207,7 @@
    "exists": false,
    "hidden": false,
    "title": "Basic Medicine",
-   "description": "Look for bandages in the barrels by the pod. At a crafting stump, combine 2 paper and 1 string for 2 bandages, or 2 sticks and 1 string for a splint. Legs need splints.",
+   "description": "Look in the pod barrels. At a stump, tie two pieces of canvas, parchment or paper with cordage or string for two bandages. Tie two wooden rods the same way for a leg splint.",
    "pillar": "survive",
    "criteria": [
     "Carry a bandage or a splint"
@@ -20403,7 +21788,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Little Joinery",
-   "description": "Sneak and use a stick on solid ground. Sneak and use the untouched wood to cycle to pegs. Sweep a knife around the outline to cut four pegs.",
+   "description": "Sneak and use a stick on solid ground. Cycle the untouched wood to pegs and trace the outline with a knife for four. A hand saw cuts two pegs from a stick. A powered saw cuts four.",
    "pillar": "settle",
    "criteria": [
     "Wooden Peg"
@@ -20844,10 +22229,10 @@
    "exists": false,
    "hidden": false,
    "title": "The Hunt",
-   "description": "Kill two grazing animals such as cows, sheep or goats. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
+   "description": "Hunt two grazers, such as deer, bison or sheep. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
    "pillar": "fight",
    "criteria": [
-    "Kill 2 grazing animals",
+    "Hunt 2 grazing animals",
     "2 rawhide strips",
     "A hide sack"
    ],
@@ -21616,7 +23001,7 @@
    "exists": false,
    "hidden": false,
    "title": "Round the Corner",
-   "description": "A shaft only turns straight on. A gearbox (andesite casing and cogwheels) takes the turning round a corner or splits it four ways.",
+   "description": "Pin four cogwheels around an andesite casing with two wooden pegs. Place the gearbox between shafts to turn a corner or split the drive.",
    "pillar": "power",
    "criteria": [
     "Place a gearbox"
@@ -21645,7 +23030,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Belt Between Shafts",
-   "description": "Dry six kelp and lay them in two rows of three at the workbench. Take the belt connector and use it on two parallel shafts to carry goods between them.",
+   "description": "Lay three dried kelp across the top and bottom. Tie the rows together with cordage at both ends. Use the belt connector on two parallel shafts to carry goods between them.",
    "pillar": "store",
    "criteria": [
     "A belt connector"
@@ -21889,7 +23274,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Surveyor’s Pack",
-   "description": "Plant cane along the bank. Turn the cut cane into paper and put it with a feather and a stick for a sketching kit.",
+   "description": "Plant cane along the bank. Lay three cut canes over a wooden frame for paper. Combine paper or parchment with a feather and a wooden rod for a Sketching Kit.",
    "pillar": "settle",
    "criteria": [
     "Plant cane along water",
@@ -21920,7 +23305,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Dark Stair",
-   "description": "Mark a way down to the deep slate. Lay six ladders for the climb out and bring up stone from below.",
+   "description": "Set six ladder sections down to the deepslate and bring up four cobbled deepslate. Try copper or andesite ladders, or lash seven sticks with two lengths of cordage for three wooden sections.",
    "pillar": "explore",
    "criteria": [
     "Place 6 ladders",
@@ -22016,7 +23401,7 @@
    "exists": false,
    "hidden": false,
    "title": "First Aid Post",
-   "description": "Use paper and string for bandages, keep a splint to hand and leave a basket for supplies.",
+   "description": "Bind canvas, parchment or paper with cordage for bandages. Keep a splint handy and leave a basket for supplies.",
    "pillar": "survive",
    "criteria": [
     "Make bandages",
@@ -22048,10 +23433,10 @@
    "exists": false,
    "hidden": false,
    "title": "At the Gate",
-   "description": "On a 3×3 stump, lay out hinge, plank, peg / frame, plank, plank / hinge, plank, rawhide strip. Use oak or birch planks. Hang the door and kill a zombie and a skeleton. Nearby friends can help.",
+   "description": "Hang a wooden door and defeat a zombie and a skeleton. On a 3×3 stump, an oak door takes hinge, plank, peg / frame, plank, plank / hinge, plank, rawhide strip. Nearby friends can help.",
    "pillar": "fight",
    "criteria": [
-    "Place an oak or birch door",
+    "Hang a wooden door",
     "Defeat a zombie",
     "Defeat a skeleton"
    ],
@@ -22112,7 +23497,7 @@
    "exists": false,
    "hidden": false,
    "title": "Keep Your Distance",
-   "description": "Take a javelin into the field. Try it against a creeper and recover gunpowder for the settlement.",
+   "description": "Take a javelin to a beach or birch forest. Keep your distance from the local creepers and bring back gunpowder for the settlement.",
    "pillar": "fight",
    "criteria": [
     "Arm yourself with a javelin",
@@ -22345,7 +23730,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Bunkhouse",
-   "description": "Give three arrivals a place to sleep. Place three beds, two hinged doors and glass panes for daylight. Keep repair parts packed.",
+   "description": "Give three arrivals a place to sleep. Fit three beds and two wooden doors, then let the light in through four clear panes. Framed panes work too.",
    "pillar": "build",
    "criteria": [
     "Install 3 beds",
@@ -22384,12 +23769,12 @@
    "exists": false,
    "hidden": false,
    "title": "Three Rows",
-   "description": "Grow grain, carrots and potatoes side by side. The barrels at the Hall can start the roots.",
+   "description": "Plant three crops. Start with wheat, rice or corn. Add a row of carrots, onions, cabbage or lettuce, then potatoes, sweet potatoes or cave carrots. Rice needs shallow water.",
    "pillar": "settle",
    "criteria": [
-    "Sow wheat",
-    "Plant a carrot",
-    "Plant a potato"
+    "Plant grain",
+    "Plant carrots, onions or greens",
+    "Plant potatoes or cave carrots"
    ],
    "parent": "exile_core:landfall/sown",
    "after": [],
@@ -22415,11 +23800,11 @@
    "exists": false,
    "hidden": false,
    "title": "Save the Seed",
-   "description": "Right-click ripe wheat to harvest and replant in one motion. Bring six ears back to the farmhouse.",
+   "description": "Right-click four ripe grain crops to harvest and replant. Try corn, wheat or the panicles on a rice stalk. Bring six grain back to the farmhouse.",
    "pillar": "settle",
    "criteria": [
-    "Replant 4 ripe wheat crops",
-    "Carry 6 wheat"
+    "Harvest and replant 4 grain crops",
+    "Carry 6 grain"
    ],
    "parent": "exile_core:landfall/field_rows",
    "after": [],
@@ -22448,7 +23833,7 @@
    "exists": false,
    "hidden": false,
    "title": "Water from the Air",
-   "description": "Pile cobblestone into a dew cairn for dawn. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
+   "description": "Set one cobblestone above two rows of three for a Dew Cairn. Cobbled slate works too. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
    "pillar": "build",
    "criteria": [
     "Set a dew cairn",
@@ -22513,11 +23898,11 @@
    "exists": false,
    "hidden": false,
    "title": "The Barnyard",
-   "description": "Fence a pen and feed a breeding pair. Look after chickens for eggs and clip wool for the house.",
+   "description": "Fence a pen and feed a breeding pair. Collect a chicken, duck, goose or emu egg and clip three wool for the house.",
    "pillar": "settle",
    "criteria": [
     "Breed a pair of animals",
-    "Collect an egg",
+    "Collect a poultry egg",
     "Carry 3 wool"
    ],
    "parent": "exile_core:landfall/field_turn",
@@ -22545,12 +23930,12 @@
    "exists": false,
    "hidden": false,
    "title": "Supper at Harvest",
-   "description": "Bring the garden through its growing season. Harvest six crops in season and eat both a carrot and a potato baked on the fire.",
+   "description": "Harvest six crops in season. Eat a fresh vegetable such as a carrot or tomato, then a baked potato. A baked cave carrot or baked sweet potato also counts.",
    "pillar": "survive",
    "criteria": [
     "Harvest 6 crops in season",
-    "Eat a carrot",
-    "Eat a baked potato"
+    "Eat a vegetable",
+    "Eat a baked root or potato"
    ],
    "parent": "exile_core:landfall/field_lambs",
    "after": [
@@ -22938,12 +24323,12 @@
    "exists": false,
    "hidden": false,
    "title": "Lean Season",
-   "description": "Hang a salted cut in a cool larder and take it down once cured. Cook beetroot soup and eat an apple. Finish the lined waste pit.",
+   "description": "Hang a salted cut in a cool larder and take it down once cured. Eat a soup and a fruit. Try beetroot soup with a strawberry, or bone broth with an apple. Finish the lined waste pit.",
    "pillar": "survive",
    "criteria": [
     "Take down a cured cut",
-    "Eat beetroot soup",
-    "Eat an apple"
+    "Eat a soup or stew",
+    "Eat a fruit"
    ],
    "parent": "exile_core:landfall/pantry_salt",
    "after": [
@@ -23173,7 +24558,7 @@
    "exists": false,
    "hidden": false,
    "title": "By Hand",
-   "description": "Stack two andesite alloy at the workbench for eight shafts. Set three planks over one alloy to make a hand crank. Place the crank and connect two shafts.",
+   "description": "Pin a peg between two andesite alloy for eight shafts. Set three planks over a peg on the left and alloy on the right for a crank. Place the crank and connect two shafts.",
    "pillar": "power",
    "criteria": [
     "Place a hand crank",
@@ -23205,7 +24590,7 @@
    "exists": false,
    "hidden": false,
    "title": "Two Speeds",
-   "description": "Combine a shaft with one plank for a small cogwheel and another with two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
+   "description": "Fit a peg and a plank to a shaft for a small cogwheel. Use two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
    "pillar": "power",
    "criteria": [
     "Place a large cogwheel",
@@ -23237,7 +24622,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Turning Floor",
-   "description": "Set four cogwheels against the sides of an andesite casing to make a gearbox. Craft it into a vertical gearbox to send power upstairs. Fit a wooden slab over a shaft for a turntable and mount it on top.",
+   "description": "Pin four cogwheels around an andesite casing with two pegs. Set the cogs in the corners for a vertical gearbox. Mount a turntable on top to carry the turning upstairs.",
    "pillar": "move",
    "criteria": [
     "Hold a vertical gearbox",
@@ -23331,7 +24716,7 @@
    "exists": false,
    "hidden": false,
    "title": "Craft Eight Sails",
-   "description": "To power the second millstone, shear sheep for four wool. At the workbench, put wool and a stick in the top row, then a stick and andesite alloy below. Each batch makes two sails. Craft four batches.",
+   "description": "Bind wool, two sticks and andesite alloy together with cordage. Each batch makes two sails. Craft four batches to drive the second millstone.",
    "pillar": "power",
    "criteria": [
     "Craft 8 sails"
@@ -23362,7 +24747,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Hub for the Sails",
-   "description": "Stack a wooden slab, stone and a shaft from top to bottom at the workbench. Take the windmill bearing. Its front holds the sails and the shaft behind it drives the mill.",
+   "description": "Set a slab above a stone and a Sail Boss below it. Pin the stone on both sides with wooden pegs. Mount the sails on the front of the bearing and drive the mill from the back.",
    "pillar": "power",
    "criteria": [
     "Craft a windmill bearing"
@@ -23506,6 +24891,193 @@
     "exile trial skill all 1",
     "give @s exile_core:bow_drill 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Supper Under Cover\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/hand_file",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "hand_file",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A File for the Stump",
+   "description": "Set a small blade, tool binding and handle on the stump. Cycle the tool plan to File. Use the file with a metal ingot for a rod, then with the rod to cut screws.",
+   "pillar": "settle",
+   "criteria": [
+    "Hold a file"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/hand_file",
+   "commands": [
+    "# A File for the Stump (exile_core:landfall/hand_file), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A File for the Stump\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/rope_hinge",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "rope_hinge",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Flexible Joint",
+   "description": "Set a wooden peg above cordage to make a rope hinge. Make two for a gate or a door.",
+   "pillar": "settle",
+   "criteria": [
+    "Make a rope hinge"
+   ],
+   "parent": "exile_core:landfall/pegs",
+   "after": [],
+   "stage": "/function exile_stage:landfall/rope_hinge",
+   "commands": [
+    "# A Flexible Joint (exile_core:landfall/rope_hinge), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/pegs",
+    "exile trial skill all 1",
+    "give @s exile_core:wooden_peg 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Flexible Joint\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/ladder",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "ladder",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Over the Eaves",
+   "description": "Lash seven sticks with two lengths of cordage for three ladders, or brace bamboo scaffolding with a peg. Place a section to reach the roof.",
+   "pillar": "settle",
+   "criteria": [
+    "Place a ladder or scaffolding"
+   ],
+   "parent": "exile_core:landfall/twist",
+   "after": [],
+   "stage": "/function exile_stage:landfall/ladder",
+   "commands": [
+    "# Over the Eaves (exile_core:landfall/ladder), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/twist",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Over the Eaves\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/bowl",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "bowl",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bowls for Supper",
+   "description": "Put a peg between two planks and one plank underneath for four bowls. Fill one with stew or use it to fit out a cook’s table.",
+   "pillar": "settle",
+   "criteria": [
+    "Hold a wooden bowl"
+   ],
+   "parent": "exile_core:landfall/pegs",
+   "after": [],
+   "stage": "/function exile_stage:landfall/bowl",
+   "commands": [
+    "# Bowls for Supper (exile_core:landfall/bowl), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/pegs",
+    "exile trial skill all 1",
+    "give @s exile_core:wooden_peg 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bowls for Supper\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/fieldwork_tideline",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "fieldwork_tideline",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "At Low Tide",
+   "description": "Gather a clam from a tide flat or bait a crab trap with cod. Open the shell with a knife on a cutting board and save the raw meat.",
+   "pillar": "explore",
+   "criteria": [
+    "Collect a clam",
+    "Carry raw clam meat"
+   ],
+   "parent": "exile_core:landfall/fire",
+   "after": [
+    "exile_core:landfall/fire",
+    "exile_core:landfall/root"
+   ],
+   "stage": "/function exile_stage:landfall/fieldwork_tideline",
+   "commands": [
+    "# At Low Tide (exile_core:landfall/fieldwork_tideline), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/fire",
+    "advancement grant @s until exile_core:landfall/root",
+    "exile trial skill all 1",
+    "give @s exile_core:bow_drill 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"At Low Tide\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/fieldwork_clambake",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "fieldwork_clambake",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Clambake",
+   "description": "Eat the cooked clam meat. Lay it on the campfire while you check the traps.",
+   "pillar": "survive",
+   "criteria": [
+    "Eat cooked clam meat"
+   ],
+   "parent": "exile_core:landfall/fieldwork_tideline",
+   "after": [
+    "exile_core:landfall/fieldwork_tideline"
+   ],
+   "stage": "/function exile_stage:landfall/fieldwork_clambake",
+   "commands": [
+    "# Clambake (exile_core:landfall/fieldwork_clambake), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/fieldwork_tideline",
+    "exile trial skill all 1",
+    "give @s crabbersdelight:clam 1",
+    "give @s crabbersdelight:raw_clam_meat 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clambake\"}]"
    ]
   },
   {
@@ -25731,7 +27303,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/matriarch",
-    "advancement grant @s until exile_frontier:shards_and_steam/matriarch",
     "exile trial skill all 10",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Harmonizer\"}]"
    ]
@@ -25832,7 +27403,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/steam",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/steam",
     "exile trial skill all 10",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Read the Shaft\"}]"
    ]
@@ -25867,7 +27437,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/engine_dials",
     "advancement grant @s until exile_frontier:shards_and_steam/engine_dials",
     "exile trial skill all 10",
     "give @s create:speedometer 1",
@@ -25908,7 +27477,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/engine_isolation",
-    "advancement grant @s until exile_frontier:shards_and_steam/engine_isolation",
     "exile trial skill all 10",
     "give @s create:clutch 1",
     "give @s create_connected:overstress_clutch 1",
@@ -25946,7 +27514,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/engine_drives",
     "advancement grant @s until exile_frontier:shards_and_steam/engine_drives",
     "exile trial skill all 10",
     "give @s create_connected:freewheel_clutch 1",
@@ -25987,7 +27554,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/engine_lift",
     "advancement grant @s until exile_frontier:shards_and_steam/engine_lift",
     "exile trial skill all 10",
     "exile trial skill engineering 14",
@@ -26031,7 +27597,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/precision",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/precision",
     "exile trial skill all 10",
     "give @s create:precision_mechanism 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Pit Tram\"}]"
@@ -26067,7 +27632,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/pit_track",
     "advancement grant @s until exile_frontier:shards_and_steam/pit_track",
     "exile trial skill all 10",
     "give @s create:controller_rail 1",
@@ -26109,7 +27673,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/pit_loading",
-    "advancement grant @s until exile_frontier:shards_and_steam/pit_loading",
     "exile trial skill all 10",
     "give @s create:cart_assembler 1",
     "give @s create:portable_storage_interface 2",
@@ -26147,7 +27710,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/pit_sort",
     "advancement grant @s until exile_frontier:shards_and_steam/pit_sort",
     "exile trial skill all 10",
     "give @s create:smart_chute 2",
@@ -26190,7 +27752,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/pit_crush",
-    "advancement grant @s until exile_frontier:shards_and_steam/pit_crush",
     "exile trial skill all 10",
     "give @s create:crushing_wheel 2",
     "give @s create:crushed_raw_lead 1",
@@ -26232,7 +27793,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
     "exile trial skill all 10",
     "give @s chemlib:lead_ingot 1",
     "give @s chemlib:silver_ingot 1",
@@ -26270,7 +27830,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/assay_draw",
     "advancement grant @s until exile_frontier:shards_and_steam/assay_draw",
     "exile trial skill all 10",
     "give @s createaddition:rolling_mill 1",
@@ -26312,7 +27871,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/assay_lab",
-    "advancement grant @s until exile_frontier:shards_and_steam/assay_lab",
     "exile trial skill all 10",
     "exile trial skill engineering 9",
     "give @s exile_core:alchemy_bench 1",
@@ -26353,7 +27911,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/assay_cast",
-    "advancement grant @s until exile_frontier:shards_and_steam/assay_cast",
     "exile trial skill all 10",
     "give @s exile_core:lead_gear 1",
     "give @s exile_core:silver_gear 1",
@@ -26393,7 +27950,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/assay_lock",
     "advancement grant @s until exile_frontier:shards_and_steam/assay_lock",
     "exile trial skill all 10",
     "give @s exile_core:silver_bars 4",
@@ -26436,7 +27992,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/deep_map",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/deep_map",
     "exile trial skill all 10",
     "locate biome alexscaves:primordial_caves",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Beneath the Canopy\"}]"
@@ -26474,7 +28029,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/amber_survey",
-    "advancement grant @s until exile_frontier:shards_and_steam/amber_survey",
     "exile trial skill all 10",
     "give @s minecraft:spyglass 1",
     "give @s alexscaves:pine_nuts 1",
@@ -26493,11 +28047,11 @@
    "exists": false,
    "hidden": false,
    "title": "A Living Fossil",
-   "description": "Bucket a Trilocaris in a cave pool. Build a viewing tank with eight glass blocks and a rim of limestone slabs.",
+   "description": "Bucket a Trilocaris in a cave pool. Build a viewing tank with eight blocks of clear glass and a rim of limestone slabs. Try framed glass for the sides.",
    "pillar": "explore",
    "criteria": [
     "Bucket a Trilocaris",
-    "Place 8 glass blocks",
+    "Place 8 clear glass blocks",
     "Place 4 limestone slabs"
    ],
    "parent": "exile_frontier:shards_and_steam/amber_grove",
@@ -26512,7 +28066,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/amber_grove",
     "advancement grant @s until exile_frontier:shards_and_steam/amber_grove",
     "exile trial skill all 10",
     "give @s alexscaves:pewen_sapling 1",
@@ -26553,7 +28106,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/amber_pool",
-    "advancement grant @s until exile_frontier:shards_and_steam/amber_pool",
     "exile trial skill all 10",
     "give @s alexscaves:trilocaris_bucket 1",
     "give @s minecraft:glass 8",
@@ -26593,7 +28145,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/amber_hunt",
     "advancement grant @s until exile_frontier:shards_and_steam/amber_hunt",
     "exile trial skill all 10",
     "give @s alexscaves:heavy_bone 1",
@@ -26636,7 +28187,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/backpack",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/backpack",
     "exile trial skill all 10",
     "give @s sophisticatedbackpacks:backpack 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Time and Depth\"}]"
@@ -26673,7 +28223,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/angler_clock",
     "advancement grant @s until exile_frontier:shards_and_steam/angler_clock",
     "exile trial skill all 10",
     "give @s tide:pocket_watch 1",
@@ -26713,7 +28262,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/angler_tributary",
-    "advancement grant @s until exile_frontier:shards_and_steam/angler_tributary",
     "exile trial skill all 10",
     "exile trial skill fishing 9",
     "give @s tide:golden_line 1",
@@ -26752,7 +28300,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/angler_dark",
-    "advancement grant @s until exile_frontier:shards_and_steam/angler_dark",
     "exile trial skill all 10",
     "locate biome minecraft:dripstone_caves",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Life in the Dripstone\"}]"
@@ -26790,7 +28337,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/angler_limestone",
     "advancement grant @s until exile_frontier:shards_and_steam/angler_limestone",
     "exile trial skill all 10",
     "exile trial skill fishing 14",
@@ -26832,7 +28378,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/feast",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/feast",
     "exile trial skill all 10",
     "give @s farmersdelight:roast_chicken_block 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Counter for the Wok\"}]"
@@ -26869,7 +28414,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/rice_kitchen",
     "advancement grant @s until exile_frontier:shards_and_steam/rice_kitchen",
     "exile trial skill all 10",
     "give @s wok_and_bowl:ingredient_cubby 1",
@@ -26910,7 +28454,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/rice_steam",
-    "advancement grant @s until exile_frontier:shards_and_steam/rice_steam",
     "exile trial skill all 10",
     "give @s wok_and_bowl:steamed_rice 1",
     "give @s wok_and_bowl:steamed_sticky_rice 1",
@@ -26949,7 +28492,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/rice_fry",
-    "advancement grant @s until exile_frontier:shards_and_steam/rice_fry",
     "exile trial skill all 10",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Table for Four\"}]"
    ]
@@ -26987,7 +28529,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/rice_service",
-    "advancement grant @s until exile_frontier:shards_and_steam/rice_service",
     "exile trial skill all 10",
     "exile trial skill cooking 14",
     "give @s wok_and_bowl:rattan_table 1",
@@ -27008,12 +28549,12 @@
    "exists": false,
    "hidden": false,
    "title": "The Winter Granary",
-   "description": "Build a round timber silo on cobblestone and form it with a hammer. Harvest and replant eight wheat plants by hand. Keep a dozen wheat for seed.",
+   "description": "Form a round timber silo on cobblestone with a hammer. Harvest and replant eight grain crops by hand. Bring a dozen wheat, rice, corn, oats or barley for the stores.",
    "pillar": "store",
    "criteria": [
     "Form a grain silo",
-    "Harvest and replant 8 wheat",
-    "12 wheat"
+    "Harvest and replant 8 grain crops",
+    "Carry 12 grain"
    ],
    "parent": "exile_frontier:shards_and_steam/bellbronze",
    "after": [
@@ -27030,7 +28571,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
     "exile trial skill all 10",
     "give @s exile_frontier:bellbronze_ingot 1",
     "give @s exile_frontier:tuned_core 1",
@@ -27069,7 +28609,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/stores_silo",
-    "advancement grant @s until exile_frontier:shards_and_steam/stores_silo",
     "exile trial skill all 10",
     "give @s minecraft:wheat 12",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Down in the Cellar\"}]"
@@ -27107,7 +28646,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/stores_cellar",
-    "advancement grant @s until exile_frontier:shards_and_steam/stores_cellar",
     "exile trial skill all 10",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Ploughman\\u2019s Lunch\"}]"
    ]
@@ -27142,7 +28680,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/stores_counter",
     "advancement grant @s until exile_frontier:shards_and_steam/stores_counter",
     "exile trial skill all 10",
     "give @s expandeddelight:cheese_slice 1",
@@ -27180,7 +28717,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/stores_orders",
     "advancement grant @s until exile_frontier:shards_and_steam/stores_orders",
     "exile trial skill all 10",
     "give @s numismatics:salepoint 1",
@@ -27221,7 +28757,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/ward_ring",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/ward_ring",
     "exile trial skill all 10",
     "give @s irons_spellbooks:frostward_ring 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Day and Night\"}]"
@@ -27259,7 +28794,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/ward_blooms",
     "advancement grant @s until exile_frontier:shards_and_steam/ward_blooms",
     "exile trial skill all 10",
     "exile trial skill alchemy 9",
@@ -27302,7 +28836,6 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/ward_apothecary",
-    "advancement grant @s until exile_frontier:shards_and_steam/ward_apothecary",
     "exile trial skill all 10",
     "give @s exile_core:flask 1",
     "give @s exile_core:mortar_and_pestle 1",
@@ -27341,7 +28874,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/ward_perimeter",
     "advancement grant @s until exile_frontier:shards_and_steam/ward_perimeter",
     "exile trial skill all 10",
     "give @s minecraft:iron_door 1",
@@ -27383,7 +28915,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/ward_patrol",
     "advancement grant @s until exile_frontier:shards_and_steam/ward_patrol",
     "exile trial skill all 10",
     "give @s irons_spellbooks:poisonward_ring 1",
@@ -27437,7 +28968,7 @@
    "exists": false,
    "hidden": false,
    "title": "Mind the Gap",
-   "description": "Crouch and use paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+   "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
    "pillar": "make",
    "criteria": [
     "Move goods between the marked stores"
@@ -27456,6 +28987,81 @@
     "exile trial skill all 10",
     "give @s create:precision_mechanism 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Mind the Gap\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:shards_and_steam/fieldwork_den_map",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "fieldwork_den_map",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Tracks in the Snow",
+   "description": "Find a furled map to an ice spider den or make one. Hunt strays for two Frozen Bones, put Magic Cloth in the middle and fill the four edges with cobwebs. Set the bones at top left and bottom right.",
+   "pillar": "explore",
+   "criteria": [
+    "Carry a furled ice spider den map"
+   ],
+   "parent": "exile_frontier:shards_and_steam/bellbronze",
+   "after": [
+    "exile_frontier:shards_and_steam/bellbronze",
+    "exile_frontier:shards_and_steam/root"
+   ],
+   "stage": "/function exile_stage:shards_and_steam/fieldwork_den_map",
+   "commands": [
+    "# Tracks in the Snow (exile_frontier:shards_and_steam/fieldwork_den_map), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
+    "advancement grant @s until exile_frontier:shards_and_steam/root",
+    "exile trial skill all 10",
+    "give @s exile_frontier:bellbronze_ingot 1",
+    "give @s exile_frontier:tuned_core 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Tracks in the Snow\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:shards_and_steam/fieldwork_winter_watch",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "fieldwork_winter_watch",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Winter Watch",
+   "description": "Defeat an Ice Spider and bring back a Frozen Bone. Follow the map to a den or watch for spiders in the snowfall. Search the den or hunt strays for the bone.",
+   "pillar": "fight",
+   "criteria": [
+    "Defeat an Ice Spider",
+    "Carry a Frozen Bone"
+   ],
+   "parent": "exile_frontier:shards_and_steam/fieldwork_den_map",
+   "after": [
+    "exile_frontier:shards_and_steam/fieldwork_den_map"
+   ],
+   "stage": "/function exile_stage:shards_and_steam/fieldwork_winter_watch",
+   "commands": [
+    "# Winter Watch (exile_frontier:shards_and_steam/fieldwork_winter_watch), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/fieldwork_den_map",
+    "exile trial skill all 10",
+    "give @s irons_spellbooks:furled_map_ice_spider_den 1",
+    "summon irons_spellbooks:ice_spider ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Winter Watch\"}]"
    ]
   },
   {
@@ -27863,17 +29469,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Wood that won't burn",
-   "description": "Cut crimson or warped stems from the Nether's fungus forests into planks. They don't burn. Gather 8.",
+   "title": "Wood That Will Not Burn",
+   "description": "Carry eight planks that resist fire. Saw Bloodshroom, Greenheart, Skyroot or Haunted wood, or cut crimson or warped stems in the Nether.",
    "pillar": "build",
    "criteria": [
-    "8 crimson or warped planks"
+    "Carry 8 fireproof planks"
    ],
    "parent": "exile_frontier:slag_regent/nether",
    "after": [],
    "stage": "/function exile_stage:slag_regent/fireproof",
    "commands": [
-    "# Wood that won't burn (exile_frontier:slag_regent/fireproof), act 5",
+    "# Wood That Will Not Burn (exile_frontier:slag_regent/fireproof), act 5",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -27887,7 +29493,7 @@
     "advancement grant @s only exile_frontier:slag_regent/root",
     "advancement grant @s until exile_frontier:slag_regent/nether",
     "exile trial skill all 30",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Wood that won't burn\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Wood That Will Not Burn\"}]"
    ]
   },
   {
@@ -28082,7 +29688,6 @@
     "advancement grant @s from exile_frontier:foundry_keeper/root",
     "advancement grant @s only exile_frontier:slag_regent/root",
     "advancement grant @s until exile_frontier:slag_regent/scorchsteel",
-    "advancement grant @s until exile_frontier:slag_regent/scorchsteel",
     "exile trial skill all 30",
     "give @s exile_frontier:keepers_crucible 1",
     "give @s exile_frontier:scorchsteel_ingot 1",
@@ -28265,7 +29870,6 @@
     "advancement grant @s until exile_frontier:slag_regent/cobalt",
     "advancement grant @s until exile_frontier:slag_regent/netherite",
     "advancement grant @s until exile_frontier:slag_regent/timetable",
-    "advancement grant @s until exile_frontier:slag_regent/kindled",
     "exile trial skill all 30",
     "give @s exile_frontier:kindled_crucible 1",
     "give @s exile_frontier:keepers_crucible 1",
@@ -28375,7 +29979,6 @@
     "advancement grant @s until exile_frontier:slag_regent/cobalt",
     "advancement grant @s until exile_frontier:slag_regent/netherite",
     "advancement grant @s until exile_frontier:slag_regent/timetable",
-    "advancement grant @s until exile_frontier:slag_regent/lens",
     "exile trial skill all 30",
     "give @s exile_frontier:storm_lens 1",
     "give @s exile_frontier:keepers_crucible 1",
@@ -29143,7 +30746,7 @@
    "exists": false,
    "hidden": false,
    "title": "Nether Supply Post",
-   "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+   "description": "Crouch and mark a single-item store in the Nether twice with parchment or paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
    "pillar": "store",
    "criteria": [
     "Restore a supply in the Nether"
@@ -29167,6 +30770,91 @@
     "advancement grant @s until exile_frontier:slag_regent/nether",
     "exile trial skill all 30",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Nether Supply Post\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/fieldwork_straddler",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "fieldwork_straddler",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Basalt Deltas",
+   "description": "Hunt a Straddler in the basalt deltas. Recover four pieces of Straddlite for a board that can ride on lava.",
+   "pillar": "fight",
+   "criteria": [
+    "Defeat a Straddler",
+    "Collect 4 Straddlite"
+   ],
+   "parent": "exile_frontier:slag_regent/nether",
+   "after": [
+    "exile_frontier:slag_regent/nether",
+    "exile_frontier:slag_regent/root"
+   ],
+   "stage": "/function exile_stage:slag_regent/fieldwork_straddler",
+   "commands": [
+    "# Basalt Deltas (exile_frontier:slag_regent/fieldwork_straddler), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/nether",
+    "advancement grant @s until exile_frontier:slag_regent/root",
+    "exile trial skill all 30",
+    "summon alexsmobs:straddler ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Basalt Deltas\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/fieldwork_board",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "fieldwork_board",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Ride the Lava",
+   "description": "Bring a Straddleboard to the lava shore. Set three Netherite Ingots diagonally from bottom left to top right and fit Straddlite against both sides.",
+   "pillar": "move",
+   "criteria": [
+    "Carry a Straddleboard"
+   ],
+   "parent": "exile_frontier:slag_regent/fieldwork_straddler",
+   "after": [
+    "exile_frontier:slag_regent/fieldwork_straddler"
+   ],
+   "stage": "/function exile_stage:slag_regent/fieldwork_board",
+   "commands": [
+    "# Ride the Lava (exile_frontier:slag_regent/fieldwork_board), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/fieldwork_straddler",
+    "exile trial skill all 30",
+    "give @s alexsmobs:straddlite 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ride the Lava\"}]"
    ]
   },
   {
@@ -29790,6 +31478,303 @@
    ]
   },
   {
+   "id": "exile_core:smithing/rods",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "rods",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Straight Stock",
+   "description": "File one ingot for a rod. For two, draw it in a bench vise or feed it to a rolling mill. Keep iron rods for handles, links and axles.",
+   "pillar": "",
+   "criteria": [
+    "Hold a metal rod"
+   ],
+   "parent": "exile_core:smithing/root",
+   "after": [],
+   "stage": "/function exile_stage:smithing/rods",
+   "commands": [
+    "# Straight Stock (exile_core:smithing/rods), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Straight Stock\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/screws",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "screws",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cut a Thread",
+   "description": "File a metal rod for two sets of screws. Four file strokes on a clamped rod or one pass through a powered saw give four sets.",
+   "pillar": "",
+   "criteria": [
+    "Hold a set of screws"
+   ],
+   "parent": "exile_core:smithing/rods",
+   "after": [
+    "exile_core:smithing/rods"
+   ],
+   "stage": "/function exile_stage:smithing/screws",
+   "commands": [
+    "# Cut a Thread (exile_core:smithing/screws), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/rods",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cut a Thread\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/fasten",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "fasten",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bolt It Together",
+   "description": "Cycle the blade, binding and handle plan on the stump to Screwdriver. Tighten screws between two iron sheets for four chutes, or add andesite alloy to fit brackets.",
+   "pillar": "",
+   "criteria": [
+    "Hold chutes or metal brackets"
+   ],
+   "parent": "exile_core:smithing/screws",
+   "after": [
+    "exile_core:smithing/screws"
+   ],
+   "stage": "/function exile_stage:smithing/fasten",
+   "commands": [
+    "# Bolt It Together (exile_core:smithing/fasten), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/screws",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bolt It Together\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/pail",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "pail",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bend a Handle",
+   "description": "Set an iron rod across the open top of three iron ingots to make a bucket. A mechanical crafter bends the handle from the same three ingots.",
+   "pillar": "",
+   "criteria": [
+    "Hold an empty bucket"
+   ],
+   "parent": "exile_core:smithing/rods",
+   "after": [
+    "exile_core:smithing/rods"
+   ],
+   "stage": "/function exile_stage:smithing/pail",
+   "commands": [
+    "# Bend a Handle (exile_core:smithing/pail), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/rods",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bend a Handle\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/links",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "links",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Links and Bars",
+   "description": "Pair two iron rods with two nuggets to form a chain. For bars, fit four iron rods around four ingots. Hang a sign from chains or guard an opening with bars.",
+   "pillar": "",
+   "criteria": [
+    "Hold a chain or bars"
+   ],
+   "parent": "exile_core:smithing/rods",
+   "after": [
+    "exile_core:smithing/rods"
+   ],
+   "stage": "/function exile_stage:smithing/links",
+   "commands": [
+    "# Links and Bars (exile_core:smithing/links), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/rods",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Links and Bars\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/stock_press",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "stock_press",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Beat Out a Sheet",
+   "description": "Lay a cold copper or iron ingot on the stone anvil and strike it six times with a hammer. A powered press makes a sheet in one pass.",
+   "pillar": "",
+   "criteria": [
+    "Hold a metal sheet"
+   ],
+   "parent": "exile_core:smithing/root",
+   "after": [],
+   "stage": "/function exile_stage:smithing/stock_press",
+   "commands": [
+    "# Beat Out a Sheet (exile_core:smithing/stock_press), act 0",
+    "gamemode survival @s",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Beat Out a Sheet\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/cut_wire",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "cut_wire",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Draw Wire",
+   "description": "Cycle the blade, binding and handle plan to Wire Cutters. Snip one copper sheet for one wire. Draw it at the vise or roll it under power for two.",
+   "pillar": "",
+   "criteria": [
+    "Hold copper wire"
+   ],
+   "parent": "exile_core:smithing/stock_press",
+   "after": [
+    "exile_core:smithing/stock_press"
+   ],
+   "stage": "/function exile_stage:smithing/cut_wire",
+   "commands": [
+    "# Draw Wire (exile_core:smithing/cut_wire), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/stock_press",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Draw Wire\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/seat_gear",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "seat_gear",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Seat the Hub",
+   "description": "Fit a hammer head to a handle for a soft mallet. Seat a rod in four plates of the same metal with the mallet, or let a mechanical crafter seat it.",
+   "pillar": "",
+   "criteria": [
+    "Hold a fitted metal gear"
+   ],
+   "parent": "exile_core:smithing/stock_press",
+   "after": [
+    "exile_core:smithing/stock_press"
+   ],
+   "stage": "/function exile_stage:smithing/seat_gear",
+   "commands": [
+    "# Seat the Hub (exile_core:smithing/seat_gear), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/stock_press",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Seat the Hub\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/vise",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "vise",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Second Pair of Hands",
+   "description": "Set four copper ingots and a stick over three cobblestones. Place the vise. Clamp an iron ingot or a copper sheet and pull the side plate five times for two rods or two wires.",
+   "pillar": "",
+   "criteria": [
+    "Place a bench vise"
+   ],
+   "parent": "exile_core:smithing/cast",
+   "after": [
+    "exile_core:smithing/cast"
+   ],
+   "stage": "/function exile_stage:smithing/vise",
+   "commands": [
+    "# A Second Pair of Hands (exile_core:smithing/vise), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/cast",
+    "exile trial skill all 1",
+    "give @s exile_core:ingot_mould 1",
+    "give @s minecraft:copper_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Second Pair of Hands\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:smithing/draw_bench",
+   "tab": "smithing",
+   "tabTitle": "Smithing",
+   "node": "draw_bench",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "From Pulls to Turns",
+   "description": "Build a second vise into a drawing bench. Feed ingots through the rolls for plates or plates through the die for wire. Turn the crank three times per piece.",
+   "pillar": "",
+   "criteria": [
+    "Place a drawing bench"
+   ],
+   "parent": "exile_core:smithing/vise",
+   "after": [
+    "exile_core:smithing/vise"
+   ],
+   "stage": "/function exile_stage:smithing/draw_bench",
+   "commands": [
+    "# From Pulls to Turns (exile_core:smithing/draw_bench), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:smithing/vise",
+    "exile trial skill all 1",
+    "give @s exile_core:bench_vise 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"From Pulls to Turns\"}]"
+   ]
+  },
+  {
    "id": "exile_core:spellcraft/scroll",
    "tab": "spellcraft",
    "tabTitle": "Spellcraft",
@@ -30229,7 +32214,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Chest for Odds and Ends",
-   "description": "Place a chest for mixed supplies. On a 3×3 workbench grid, leave the centre empty. Put a copper ingot at the top middle and seven matching planks around it. Below Construction level 5 the craft can fail.",
+   "description": "Place a chest for mixed supplies. On the workbench put a rope hinge in the centre and a copper ingot above it. Fill the other seven slots with matching planks. Below Construction level 5 the craft can fail.",
    "pillar": "store",
    "criteria": [
     "Place any wooden chest"
@@ -30589,12 +32574,12 @@
    "exists": false,
    "hidden": false,
    "title": "Pressed Goods",
-   "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+   "description": "Run a basin under a mechanical press three ways. Pack rice or hay cold, add water for a sugar cube or bone block, then heat the basin over a lit blaze burner for brass, zinc or iron.",
    "pillar": "make",
    "criteria": [
-    "A cold-pressed block (hay, coal)",
-    "A wet-pressed block (cinnabar)",
-    "A hot-pressed block (iron, copper)"
+    "Cold press, such as a rice bag",
+    "Wet press, such as a sugar cube",
+    "Hot press, such as a brass block"
    ],
    "parent": "exile_frontier:tolling_ring/press",
    "after": [],
@@ -31425,7 +33410,7 @@
    "exists": false,
    "hidden": false,
    "title": "Mechanical Saw",
-   "description": "A mechanical saw fells a tree in front of it as it turns. Face it up under a belt and it cuts logs into planks and stone into its cut forms instead.",
+   "description": "Fit a blade above an iron rod, with a sheet on each side and a casing below. Face the powered saw up. Select stairs to cut one per plank, or feed it rods to cut screws.",
    "pillar": "make",
    "criteria": [
     "Place a mechanical saw"
@@ -31613,7 +33598,7 @@
    "exists": false,
    "hidden": false,
    "title": "Chute",
-   "description": "Place a Chute to drop items straight down. To move items upward, put an Encased Fan underneath and blow air up through the chute.",
+   "description": "Tighten screws between two iron sheets with a screwdriver to make four chutes. Place one to drop goods. Blow air up through it with an Encased Fan to lift them.",
    "pillar": "store",
    "criteria": [
     "Place a chute"
@@ -31724,7 +33709,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/press",
-    "advancement grant @s until exile_frontier:tolling_ring/press",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "give @s create:mechanical_press 1",
@@ -31760,7 +33744,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_cutoff",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_cutoff",
     "exile trial skill all 5",
     "give @s create:clutch 1",
     "give @s minecraft:lever 1",
@@ -31795,7 +33778,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_reverse",
     "advancement grant @s until exile_frontier:tolling_ring/ring_reverse",
     "exile trial skill all 5",
     "give @s create:gearshift 1",
@@ -31833,7 +33815,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_parallel",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_parallel",
     "exile trial skill all 5",
     "give @s create:encased_chain_drive 2",
     "give @s create:speedometer 1",
@@ -31869,7 +33850,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/pipes",
     "advancement grant @s until exile_frontier:tolling_ring/pipes",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
@@ -31907,7 +33887,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_sump",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_sump",
     "exile trial skill all 5",
     "give @s create:hose_pulley 1",
     "give @s create:fluid_pipe 4",
@@ -31944,7 +33923,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_isolate",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_isolate",
     "exile trial skill all 5",
     "give @s create:fluid_valve 1",
     "give @s create:hand_crank 1",
@@ -31980,7 +33958,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_decant",
     "advancement grant @s until exile_frontier:tolling_ring/ring_decant",
     "exile trial skill all 5",
     "give @s create:item_drain 1",
@@ -32019,7 +33996,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/brass",
-    "advancement grant @s until exile_frontier:tolling_ring/brass",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Quarry Hoist\"}]"
@@ -32053,7 +34029,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_hoist",
     "advancement grant @s until exile_frontier:tolling_ring/ring_hoist",
     "exile trial skill all 5",
     "give @s create:rope_pulley 1",
@@ -32089,7 +34064,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_traverse",
     "advancement grant @s until exile_frontier:tolling_ring/ring_traverse",
     "exile trial skill all 5",
     "give @s create:gantry_shaft 4",
@@ -32127,7 +34101,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_landing",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_landing",
     "exile trial skill all 5",
     "give @s create:portable_storage_interface 2",
     "give @s create:chute 1",
@@ -32164,7 +34137,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/route_delve",
-    "advancement grant @s until exile_frontier:tolling_ring/route_delve",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Watch the Flame\"}]"
@@ -32182,7 +34154,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Second Way Out",
-   "description": "Build a ladder on a stone brick wall out of the mine. Hang a lantern at the surface exit.",
+   "description": "Set six sections of ladder on stone bricks and hang a lantern at the exit. Try copper ladders and a brass lantern. A plain lantern takes a torch, two panes and six iron nuggets.",
    "pillar": "build",
    "criteria": [
     "Place 6 ladder sections",
@@ -32199,7 +34171,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_gas_watch",
     "advancement grant @s until exile_frontier:tolling_ring/ring_gas_watch",
     "exile trial skill all 5",
     "give @s exile_core:davy_lamp 1",
@@ -32236,7 +34207,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_safe_exit",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_safe_exit",
     "exile trial skill all 5",
     "give @s minecraft:ladder 6",
     "give @s minecraft:stone_bricks 1",
@@ -32256,7 +34226,7 @@
    "exists": false,
    "hidden": false,
    "title": "Pithead Loading Bay",
-   "description": "Lay eight rails at the pithead. Install a Cart Assembler and fit an Item Hatch for loading the cart workshop.",
+   "description": "Make sixteen rails from six iron ingots, a stick, a wooden peg and a slab. Lay eight at the pithead. Install a Cart Assembler and an Item Hatch to load the cart workshop.",
    "pillar": "build",
    "criteria": [
     "Lay 8 rails",
@@ -32273,7 +34243,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_seam",
     "advancement grant @s until exile_frontier:tolling_ring/ring_seam",
     "exile trial skill all 5",
     "give @s create:raw_zinc 1",
@@ -32312,7 +34281,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/smeltery",
-    "advancement grant @s until exile_frontier:tolling_ring/smeltery",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "give @s tconstruct:smeltery_controller 1",
@@ -32348,7 +34316,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_twin_pours",
     "advancement grant @s until exile_frontier:tolling_ring/ring_twin_pours",
     "exile trial skill all 5",
     "give @s tconstruct:seared_basin 1",
@@ -32386,7 +34353,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_broad_forge",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_broad_forge",
     "exile trial skill all 5",
     "give @s tconstruct:hammer_head 1",
     "give @s tconstruct:sledge_hammer 1",
@@ -32422,7 +34388,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_rescue",
     "advancement grant @s until exile_frontier:tolling_ring/ring_rescue",
     "exile trial skill all 5",
     "give @s tconstruct:repair_kit 1",
@@ -32460,7 +34425,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/route_survey",
-    "advancement grant @s until exile_frontier:tolling_ring/route_survey",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Casting Bank\"}]"
@@ -32495,7 +34459,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_casting_bank",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_casting_bank",
     "exile trial skill all 5",
     "give @s tide:iron_line 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Warm Water\"}]"
@@ -32529,7 +34492,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_warm_survey",
     "advancement grant @s until exile_frontier:tolling_ring/ring_warm_survey",
     "exile trial skill all 5",
     "give @s tide:climate_gauge 1",
@@ -32567,7 +34529,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_cold_survey",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_cold_survey",
     "exile trial skill all 5",
     "give @s tide:depth_meter 1",
     "give @s tide:pike 1",
@@ -32603,7 +34564,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/stove",
     "advancement grant @s until exile_frontier:tolling_ring/stove",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
@@ -32642,7 +34602,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_breakfast",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_breakfast",
     "exile trial skill all 5",
     "give @s farmersdelight:skillet 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Back to the Soil\"}]"
@@ -32677,7 +34636,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_kitchen_garden",
     "advancement grant @s until exile_frontier:tolling_ring/ring_kitchen_garden",
     "exile trial skill all 5",
     "give @s farmersdelight:organic_compost 1",
@@ -32716,7 +34674,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_soup",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_soup",
     "exile trial skill all 5",
     "give @s farmersdelight:cutting_board 1",
     "give @s exile_core:cooks_table 1",
@@ -32735,7 +34692,7 @@
    "exists": false,
    "hidden": false,
    "title": "Show the Prices",
-   "description": "Make a market board with planks, paper and a sign. Put it beside a market stall where buyers can compare offers.",
+   "description": "Put a Garnet Bead between two cobbled deepslate blocks, with three planks above and two sticks at the bottom corners. Place the Market Board beside a stall to compare offers.",
    "pillar": "settle",
    "criteria": [
     "Place a market board",
@@ -32752,7 +34709,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/route_market",
     "advancement grant @s until exile_frontier:tolling_ring/route_market",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
@@ -32788,7 +34744,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_exchange",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_exchange",
     "exile trial skill all 5",
     "give @s exile_commons:market_board 1",
     "give @s exile_commons:market_stall 1",
@@ -32807,7 +34762,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Roadside Post",
-   "description": "Place an Export Post to send goods to a nearby town. Hang two lanterns from chains so the post can be seen after dark.",
+   "description": "Place an Export Post to send goods to a nearby town. Hang two lanterns from chains so the post can be seen after dark. Brass and paper lanterns work well here.",
    "pillar": "settle",
    "criteria": [
     "Place an Export Post",
@@ -32824,7 +34779,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_merchant",
     "advancement grant @s until exile_frontier:tolling_ring/ring_merchant",
     "exile trial skill all 5",
     "give @s exile_commons:town_ledger 1",
@@ -32861,7 +34815,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_roadside",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_roadside",
     "exile trial skill all 5",
     "give @s exile_commons:trade_post 1",
     "give @s minecraft:chain 2",
@@ -32881,7 +34834,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Iron Pot",
-   "description": "Forge a cauldron from seven iron ingots. Set it above a campfire and shape a glass flask body on the stump.",
+   "description": "At the Forge, bend seven iron plates into a U and fit an iron rod across the top. Set the cauldron above a campfire. Shape six clear glass blocks into two flask bodies at a stump.",
    "pillar": "magic",
    "criteria": [
     "Place an iron cauldron",
@@ -32898,7 +34851,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/route_draught",
     "advancement grant @s until exile_frontier:tolling_ring/route_draught",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
@@ -32933,7 +34885,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_iron_pot",
     "advancement grant @s until exile_frontier:tolling_ring/ring_iron_pot",
     "exile trial skill all 5",
     "give @s exile_core:cauldron 1",
@@ -32970,7 +34921,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_tannery",
     "advancement grant @s until exile_frontier:tolling_ring/ring_tannery",
     "exile trial skill all 5",
     "give @s exile_core:leaching_tub 1",
@@ -33009,7 +34959,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_fixative",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_fixative",
     "exile trial skill all 5",
     "give @s exile_core:retort 1",
     "give @s chemlib:potassium_carbonate_dust 1",
@@ -33047,7 +34996,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/route_arms",
-    "advancement grant @s until exile_frontier:tolling_ring/route_arms",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "summon minecraft:skeleton ~4 ~ ~",
@@ -33066,12 +35014,12 @@
    "exists": false,
    "hidden": false,
    "title": "Clear the Rafters",
-   "description": "Hunt spiders near the surface and cave spiders in old mineshafts. Keep a little string for repairs.",
+   "description": "Hunt spiders near the surface and cave spiders in old mineshafts. Save three lengths of string or cordage, or collect silk from moth cocoons or jumping spiders.",
    "pillar": "fight",
    "criteria": [
     "Defeat 2 spiders",
     "Defeat a cave spider",
-    "Save 3 string"
+    "Save 3 string, cordage or silk"
    ],
    "parent": "exile_frontier:tolling_ring/ring_guard",
    "after": [
@@ -33083,7 +35031,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_guard",
     "advancement grant @s until exile_frontier:tolling_ring/ring_guard",
     "exile trial skill all 5",
     "give @s tconstruct:plate_shield 1",
@@ -33121,7 +35068,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_spider",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_spider",
     "exile trial skill all 5",
     "give @s minecraft:string 3",
     "summon minecraft:pillager ~4 ~ ~",
@@ -33140,7 +35086,7 @@
    "exists": false,
    "hidden": false,
    "title": "All Roads Home",
-   "description": "Finish your watch with plate boots and leggings. Clear the river crossing of drowned and the road of creepers.",
+   "description": "Finish your watch with plate boots and leggings. Clear the river crossing of drowned and the road of creepers. Watch for the swamp variety near the water.",
    "pillar": "fight",
    "criteria": [
     "Make plate boots",
@@ -33158,7 +35104,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_patrol",
     "advancement grant @s until exile_frontier:tolling_ring/ring_patrol",
     "exile trial skill all 5",
     "give @s tconstruct:longbow 1",
@@ -33197,7 +35142,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/route_fork",
-    "advancement grant @s until exile_frontier:tolling_ring/route_fork",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Bell Tower\"}]"
@@ -33231,7 +35175,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_stage",
     "advancement grant @s until exile_frontier:tolling_ring/ring_stage",
     "exile trial skill all 5",
     "give @s create:brass_ladder 3",
@@ -33269,7 +35212,6 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/ring_gate",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_gate",
     "exile trial skill all 5",
     "give @s create:brass_door 1",
     "give @s create:brass_bars 2",
@@ -33305,7 +35247,6 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/ring_recovery",
     "advancement grant @s until exile_frontier:tolling_ring/ring_recovery",
     "exile trial skill all 5",
     "give @s exile_core:basket 1",
@@ -33454,7 +35395,7 @@
    "exists": false,
    "hidden": false,
    "title": "Water Where It’s Needed",
-   "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+   "description": "Crouch and use parchment or paper on the top of a dry block in the open. Bring flowing water over it. Or mark damp, planted farmland the same way.",
    "pillar": "make",
    "criteria": [
     "Bring water to a mark or irrigate a crop"
@@ -33471,6 +35412,75 @@
     "exile trial skill all 5",
     "give @s create:mechanical_press 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Water Where It\\u2019s Needed\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/fieldwork_silk",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "fieldwork_silk",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Silk Gatherers",
+   "description": "Gather four silk and a binder. Look for silk moth cocoons or jumping spiders in the forest. Dough will hold the strands together.",
+   "pillar": "explore",
+   "criteria": [
+    "Collect 4 silk",
+    "Carry a binder such as dough"
+   ],
+   "parent": "exile_frontier:tolling_ring/ring_spider",
+   "after": [
+    "exile_frontier:tolling_ring/ring_spider",
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:tolling_ring/fieldwork_silk",
+   "commands": [
+    "# Silk Gatherers (exile_frontier:tolling_ring/fieldwork_silk), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/ring_spider",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "give @s minecraft:string 3",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Silk Gatherers\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/fieldwork_tether",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "fieldwork_tether",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "A Gentler Lead",
+   "description": "Bring a Silk Lead to the pasture. Put a binder in the middle of the workbench with silk above, to the left and in the top left and bottom right corners.",
+   "pillar": "settle",
+   "criteria": [
+    "Carry a Silk Lead"
+   ],
+   "parent": "exile_frontier:tolling_ring/fieldwork_silk",
+   "after": [
+    "exile_frontier:tolling_ring/fieldwork_silk"
+   ],
+   "stage": "/function exile_stage:tolling_ring/fieldwork_tether",
+   "commands": [
+    "# A Gentler Lead (exile_frontier:tolling_ring/fieldwork_tether), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/fieldwork_silk",
+    "exile trial skill all 5",
+    "give @s butterflies:silk 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Gentler Lead\"}]"
    ]
   },
   {
@@ -34309,7 +36319,6 @@
     "advancement grant @s from exile_frontier:slag_regent/root",
     "advancement grant @s only exile_frontier:warden/root",
     "advancement grant @s until exile_frontier:warden/cinderite",
-    "advancement grant @s until exile_frontier:warden/cinderite",
     "exile trial skill all 38",
     "give @s exile_frontier:cinderite_ingot 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Strike a Seam\"}]"
@@ -34496,7 +36505,6 @@
     "advancement grant @s until exile_frontier:warden/deep_dark",
     "advancement grant @s until exile_frontier:warden/cinderite",
     "advancement grant @s until exile_frontier:warden/gimbal",
-    "advancement grant @s until exile_frontier:warden/deep_dark",
     "advancement grant @s until exile_frontier:warden/echo_shards",
     "advancement grant @s until exile_frontier:warden/tuning_bell",
     "advancement grant @s until exile_frontier:warden/route_soundproof",
@@ -35164,7 +37172,7 @@
    "exists": false,
    "hidden": false,
    "title": "Without a Sound",
-   "description": "Crouch and use paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+   "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
    "pillar": "build",
    "criteria": [
     "Keep the marked shrieker silent"
@@ -35192,6 +37200,98 @@
     "exile trial skill all 38",
     "give @s minecraft:echo_shard 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Without a Sound\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/fieldwork_sky_samples",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "fieldwork_sky_samples",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Stone and Cloud",
+   "description": "Collect Holystone and Cold Aercloud in the Aether. Take both samples back to a mana pool.",
+   "pillar": "explore",
+   "criteria": [
+    "Collect Holystone",
+    "Collect Cold Aercloud"
+   ],
+   "parent": "exile_frontier:warden/aether",
+   "after": [
+    "exile_frontier:warden/aether",
+    "exile_frontier:warden/root"
+   ],
+   "stage": "/function exile_stage:warden/fieldwork_sky_samples",
+   "commands": [
+    "# Stone and Cloud (exile_frontier:warden/fieldwork_sky_samples), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/aether",
+    "advancement grant @s until exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stone and Cloud\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/fieldwork_sky_pool",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "fieldwork_sky_pool",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Clouds of Gold",
+   "description": "Drop the Cold Aercloud into a mana pool for Golden Aercloud. Infuse Holystone in the same pool to make Healing Stone. Carry the cloud and eat the stone to regenerate.",
+   "pillar": "magic",
+   "criteria": [
+    "Carry Golden Aercloud",
+    "Eat a Healing Stone"
+   ],
+   "parent": "exile_frontier:warden/fieldwork_sky_samples",
+   "after": [
+    "exile_frontier:warden/fieldwork_sky_samples"
+   ],
+   "stage": "/function exile_stage:warden/fieldwork_sky_pool",
+   "commands": [
+    "# Clouds of Gold (exile_frontier:warden/fieldwork_sky_pool), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/fieldwork_sky_samples",
+    "exile trial skill all 38",
+    "give @s aether:holystone 1",
+    "give @s aether:cold_aercloud 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clouds of Gold\"}]"
    ]
   },
   {
@@ -36154,7 +38254,6 @@
     "advancement grant @s until exile_frontier:wither/heart_of_the_deep",
     "advancement grant @s until exile_frontier:wither/otherside",
     "advancement grant @s until exile_frontier:wither/tithe_court",
-    "advancement grant @s until exile_frontier:wither/three_skulls",
     "advancement grant @s until exile_frontier:wither/certus",
     "advancement grant @s until exile_frontier:wither/fluix",
     "advancement grant @s until exile_frontier:wither/current",
@@ -37173,7 +39272,7 @@
    "exists": false,
    "hidden": false,
    "title": "Clean Delivery",
-   "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+   "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
    "pillar": "power",
    "criteria": [
     "Deliver into a clean room"
@@ -37202,6 +39301,102 @@
     "advancement grant @s until exile_frontier:wither/clean_room",
     "exile trial skill all 46",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clean Delivery\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/fieldwork_quartz",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "fieldwork_quartz",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Two Kinds of Quartz",
+   "description": "Bring a Formation Core and an Annihilation Core to the network. Pair Fluix Dust and a Logic Processor with Certus Quartz for the first core and Nether Quartz for the second.",
+   "pillar": "make",
+   "criteria": [
+    "Carry a Formation Core",
+    "Carry an Annihilation Core"
+   ],
+   "parent": "exile_frontier:wither/processor",
+   "after": [
+    "exile_frontier:wither/processor",
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/fieldwork_quartz",
+   "commands": [
+    "# Two Kinds of Quartz (exile_frontier:wither/fieldwork_quartz), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/processor",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Two Kinds of Quartz\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/fieldwork_planes",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "fieldwork_planes",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "In and Out of Storage",
+   "description": "Build a pair of ME planes. Fit each core between iron plates with a row of Fluix Crystals above. The Formation Plane places blocks and the Annihilation Plane takes them back into storage.",
+   "pillar": "store",
+   "criteria": [
+    "Carry an ME Formation Plane",
+    "Carry an ME Annihilation Plane"
+   ],
+   "parent": "exile_frontier:wither/fieldwork_quartz",
+   "after": [
+    "exile_frontier:wither/fieldwork_quartz"
+   ],
+   "stage": "/function exile_stage:wither/fieldwork_planes",
+   "commands": [
+    "# In and Out of Storage (exile_frontier:wither/fieldwork_planes), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/fieldwork_quartz",
+    "exile trial skill all 46",
+    "give @s ae2:formation_core 1",
+    "give @s ae2:annihilation_core 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"In and Out of Storage\"}]"
    ]
   }
  ],
@@ -39971,7 +42166,7 @@
      }
     ],
     "icon": "minecraft:crimson_fungus",
-    "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+    "description": "In the Nether, crouch and mark one store twice with parchment or paper. Draw and restore stock while it stays closed. Or gather eight fireproof planks such as Bloodshroom, crimson or warped wood.",
     "needs": [
      "5/nether"
     ]
@@ -40681,7 +42876,7 @@
      }
     ],
     "icon": "createdieselgenerators:engine_piston",
-    "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+    "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
     "needs": [
      "7/oil"
     ],
@@ -41352,7 +43547,7 @@
      }
     ],
     "icon": "magnumtorch:diamond_magnum_torch",
-    "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+    "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
     "needs": [
      "9/moon_home"
     ]

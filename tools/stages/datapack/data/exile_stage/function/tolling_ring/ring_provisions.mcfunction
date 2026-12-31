@@ -3,7 +3,6 @@ gamemode survival @s
 advancement grant @s from exile_core:landfall/root
 advancement grant @s only exile_frontier:tolling_ring/root
 advancement grant @s until exile_frontier:tolling_ring/ring_soup
-advancement grant @s until exile_frontier:tolling_ring/ring_soup
 exile trial skill all 5
 give @s farmersdelight:cutting_board 1
 give @s exile_core:cooks_table 1

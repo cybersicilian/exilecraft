@@ -7,7 +7,7 @@
       "tag": "c:gunpowders"
     },
     {
-      "item": "minecraft:brick"
+      "item": "tconstruct:seared_brick"
     },
     {
       "type": "neoforge:components",

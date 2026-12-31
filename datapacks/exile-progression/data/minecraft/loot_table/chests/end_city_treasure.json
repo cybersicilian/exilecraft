@@ -114,7 +114,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "tconstruct:ender_slime_ball",
           "functions": [
             {
               "function": "minecraft:set_count",

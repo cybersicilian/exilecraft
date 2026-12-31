@@ -2,7 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:lily_of_the_valley"
+      "item": "create:attribute_filter"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
     }
   ],
   "output": {

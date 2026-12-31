@@ -53,8 +53,8 @@
           "name": "Puddle Clay",
           "text": "pack clay into a channel's bank and it stops seeping into the ground beside it",
           "level": 10,
-          "needs": "clay",
-          "how": "Alt + Use · Line a water channel bank."
+          "needs": "a clay ball and a bank beside a dug ditch",
+          "how": "Alt + Use · Pack one side of the ditch. Water still runs along it and seeps through the open banks."
         },
         {
           "id": "cut_a_ditch",

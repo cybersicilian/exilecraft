@@ -171,7 +171,7 @@
         {
           "type": "minecraft:item",
           "weight": 90,
-          "name": "minecraft:iron_ingot",
+          "name": "create:andesite_alloy",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -401,14 +401,14 @@
         {
           "type": "minecraft:item",
           "weight": 50,
-          "name": "minecraft:iron_nugget",
+          "name": "immersiveengineering:wirecoil_copper",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
@@ -417,14 +417,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:gold_nugget",
+          "name": "exile_core:lead_foil",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
@@ -534,7 +534,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:gold_ingot",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -558,7 +558,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:dark_fabric",
           "weight": 5
         },
         {
@@ -603,14 +603,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:cinderslime_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
@@ -727,7 +727,7 @@
         {
           "type": "minecraft:item",
           "weight": 90,
-          "name": "minecraft:iron_ingot",
+          "name": "exile_core:nickel_wire",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -796,14 +796,14 @@
         {
           "type": "minecraft:item",
           "weight": 50,
-          "name": "minecraft:iron_nugget",
+          "name": "create_submarine:steel_cable",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 3
               },
               "add": false
             }
@@ -812,14 +812,14 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:gold_nugget",
+          "name": "oritech:small_nickel_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 5
+                "max": 3
               },
               "add": false
             }

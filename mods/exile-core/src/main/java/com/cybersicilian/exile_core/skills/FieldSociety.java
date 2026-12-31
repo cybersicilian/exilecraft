@@ -1,31 +1,27 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.skills.passive.OddJobs;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -46,19 +42,29 @@ import com.cybersicilian.exile_core.event.CrimeActs;
 public final class FieldSociety {
     public interface Town {
         String story(ServerPlayer p,Mob person,String topic);
+        default boolean guest(ServerPlayer host, Mob resident, int regard) { return false; }
+        default boolean worker(ServerPlayer manager, Mob resident, boolean apply) { return false; }
         boolean favour(ServerPlayer p,Mob m,int amount);
         default void encourage(ServerPlayer bard, Mob listener) {}
         boolean deal(ServerPlayer p,Mob m,String kind);
         default boolean stall(ServerPlayer p,Mob customer,ItemStack item) { return false; }
         default boolean dispatch(ServerPlayer p,net.minecraft.world.entity.animal.horse.AbstractChestedHorse animal) { return false; }
+        default boolean callJailer(ServerPlayer p,BlockPos bars) { return false; }
         default boolean cellWall(ServerPlayer p,BlockPos wall) { return false; }
         default boolean guard(Mob entity) { return false; }
+        default boolean isFence(ServerPlayer player, Mob person) { return false; }
         default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
+        default HoardStock.Quote bulk(ServerPlayer p, Mob customer, HoardStock.Quote agreed) { return null; }
         default boolean road(ServerPlayer p) { return false; }
         default boolean guild(ServerPlayer p,BlockPos station) { return false; }
+        default Optional<BlockPos> nearestTown(ServerPlayer p, Mob speaker) { return Optional.empty(); }
         boolean memo(ServerPlayer p,BlockPos station);
     }
     public static Town host;
+    /** The roads module supplies the current trip, including unseen members of an escort. */
+    public static java.util.function.Predicate<Mob> roadWalker = m -> false;
+    public static java.util.function.BiFunction<ServerPlayer,Mob,String> elders =
+            (p,m) -> host == null ? "" : host.story(p,m,"founder");
     static boolean speaker(PerkAction c) { return c.town() && host!=null; }
     static boolean talk(PerkAction c,String topic) {
         String answer=host.story(c.p,c.mob,topic);
@@ -114,30 +120,52 @@ public final class FieldSociety {
                 c -> c.block && Disguises.head(c.p.getItemBySlot(EquipmentSlot.HEAD)), Disguises::call);
         add("doing_time.tally_marks", "a cell wall", "Count the time remaining.",
                 c -> c.block && host!=null && host.cellWall(c.p,c.b), c -> talk(c,"sentence"));
-        add("doing_time.tin_cup", "a bowl or cup", "Rattle the bars.",
-                c -> c.at(".*bars") && c.hand("bowl|.*cup|.*mug"), c -> summon(c));
-        add("fencing.hand_sign", "a fence", "Signal for the back shelf.",
-                c -> speaker(c), c -> host.deal(c.p,c.mob,"fence"));
-        add("freeloading.hover", "a cook", "Ask for a taste.",
-                c -> speaker(c), c -> handout(c,true));
+        add("doing_time.tin_cup", "a bowl or cup and reachable cell bars", "Call a jailer to the outside of your cell bars.",
+                c -> c.at(".*bars") && c.hand("bowl|.*cup|.*mug") && host!=null && host.cellWall(c.p,c.b),
+                FieldSociety::summon);
+        add("fencing.hand_sign", "a town’s resident fence", "Ask for ink and paper from the back shelf or sell marked goods without washing them.",
+                c -> speaker(c) && host.isFence(c.p,c.mob), c -> host.deal(c.p,c.mob,"fence"));
+        add("freeloading.hover", "an awake cook or baker", "Ask the cook for a taste. A cook offers one each day.",
+                c -> speaker(c) && !active(c.mob,"sample") && !host.story(c.p,c.mob,"sample").isEmpty(),
+                c -> {
+            if (!ready(c.mob,"sample",24000)) return false;
+            if (!host.deal(c.p,c.mob,"sample")) { state(c.mob).remove("sample"); return false; }
+            give(c.p,new ItemStack(Items.BREAD));
+            return true;
+        });
+        add("freeloading.sob_story", "a friendly resident with two garnets", "Ask for two garnet beads. Once a day, with no repayment.",
+                c -> speaker(c) && !active(c.p,"sobStory") && !host.story(c.p,c.mob,"sob").isEmpty(), c -> {
+            if (active(c.p,"sobStory") || !host.deal(c.p,c.mob,"sob")) return false;
+            start(c.p,"sobStory",24000);
+            return c.say("+"+Purse.format(2));
+        });
         add("freeloading.borrow_a_cup", "a door with someone home", "Knock for sugar or hold a bucket offhand for milk.",
                 c -> c.block && c.s.getBlock() instanceof DoorBlock, c -> FieldVisits.knock(c,false));
+        TownGossip.init();
         add("gossip.did_you_hear", "a neighbour", "Exchange a named paper or news you heard for a different story.",
                 c -> speaker(c), FieldNews::exchange);
-        add("gossip.over_the_fence", "a working neighbour", "Chat while they work.",
-                c -> speaker(c), c -> talk(c,"job"));
-        add("highway_robbery.mask_up", "cloth", "Mask your face on the road.",
+        add("gossip.over_the_fence", "an awake adult with a trade", "Check the local supply and the wage for hiring this worker.",
+                c -> speaker(c) && !host.story(c.p,c.mob,"work_quote").isBlank(), c -> talk(c,"work_quote"));
+        add("highway_robbery.mask_up", "cloth", "Tie a mask for one minute. It conceals you on the road.",
                 c -> c.hand(".*(cloth|wool)"), c -> { c.h.shrink(1); return c.buff("roadMask",1200); });
-        add("highway_robbery.stand_and_deliver", "a lone traveller", "Halt them for a moment.",
-                c -> speaker(c) && near(c.p,Mob.class,8).stream().filter(PerkAction::town).count()==1, c -> halt(c));
-        add("history.ask_the_elders", "a town elder", "Ask who founded the town.",
-                c -> speaker(c), c -> talk(c,"founder"));
-        add("hugging.group_hug", "two friends", "Embrace two nearby party members.",
-                c -> c.h.isEmpty(), c -> hug(c.p,2));
-        add("hugging.open_arms", "empty arms", "Invite a running friend to hug.",
-                c -> c.h.isEmpty() && c.o.isEmpty(), c -> c.buff("arms",200));
-        add("intimidation.loom", "a seated resident", "Command their attention.",
-                c -> speaker(c) && (c.mob.isPassenger() || c.mob.getPose()==Pose.SITTING), c -> halt(c));
+        add("highway_robbery.stand_and_deliver", "a lone traveller on the road", "Stop a lone traveller for five seconds.",
+                c -> speaker(c) && host.road(c.p) && (roadWalker.test(c.mob) || c.mob instanceof net.minecraft.world.entity.npc.WanderingTrader)
+                        && near(c.p,Mob.class,8).stream().noneMatch(m -> m != c.mob && town(m)), FieldSociety::halt);
+        add("history.ask_the_elders", "an adult townsperson", "Ask about the founder. Younger residents point you to their eldest.",
+                c -> speaker(c) && !c.mob.isBaby() && !c.mob.isSleeping(), c -> {
+            String answer = elders.apply(c.p,c.mob);
+            return !answer.isBlank() && c.say(answer);
+        });
+        add("hugging.group_hug", "an empty hand and two party members", "Hug the two nearest visible party members. Group Hug and Open Arms share a minute of recovery.",
+                c -> c.h.isEmpty() && !active(c.p,"hug") && partners(c.p,false).size() >= 2,
+                c -> hug(c.p,false));
+        add("hugging.open_arms", "empty hands", "Invite a sprinting friend for ten seconds. Keep both hands empty. Group Hug and Open Arms share a minute of recovery.",
+                c -> c.h.isEmpty() && c.o.isEmpty() && !active(c.p,"hug") && !active(c.p,"arms"),
+                c -> c.buff("arms",200));
+        add("intimidation.loom", "a seated resident", "Stand over the resident to hold their attention until you move away.",
+                c -> speaker(c) && (c.mob.isPassenger() || c.mob.getPose()==Pose.SITTING)
+                        && !c.p.isShiftKeyDown() && c.p.distanceToSqr(c.mob)<=9 && c.p.hasLineOfSight(c.mob),
+                c -> host.deal(c.p,c.mob,"loom"));
         add("linguistics.phrasebook", "a book and a foreign speaker", "Record two phrases. Use the book to greet or crouch-use to give thanks.",
                 c -> speaker(c) && c.h.is(Items.BOOK) && Tongues.of(c.mob).isPresent(), c -> {
             var tongue=Tongues.of(c.mob).orElseThrow();
@@ -150,8 +178,8 @@ public final class FieldSociety {
                 c -> c.block && allowed(c.p,c.b) && c.s.is(BlockTags.WOODEN_DOORS) && c.hand(".*(lockpick|lock_pick).*"), c -> rake(c));
         add("lying.straight_face","a friendly townsperson","Give them a convincing explanation before they report you.",
                 c -> speaker(c), c -> { c.data.putUUID("excuse",c.mob.getUUID()); return c.buff("straight",200); });
-        add("lying.change_the_subject", "a guard", "Distract a questioning guard with the weather.",
-                c -> speaker(c) && guard(c.mob), c -> { c.data.putUUID("story",c.mob.getUUID()); c.say(c.l.isRaining()?"☂":"☀"); return c.buff("change",200); });
+        add("lying.change_the_subject", "a guard questioning you", "Talk about the weather to end this stop. Your heat stays.",
+                c -> speaker(c) && !host.story(c.p,c.mob,"weather").isEmpty(), c -> host.deal(c.p,c.mob,"weather"));
         add("middle_management.memo", "named paper at an employee’s station", "Pin a Hold or Work order.",
                 c -> host!=null && c.edit() && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> host.memo(c.p,c.b));
         add("overachiever.hand_up", "an empty hand", "Signal a teacher for attention.",
@@ -243,22 +271,26 @@ public final class FieldSociety {
         }
     }
 
-    static boolean borrow(PerkAction c,boolean drink) {
-        if(c.data.getLong("debt")>0 || !(c.mob instanceof Merchant trader) || trader.getTradingPlayer()!=null) return false;
-        for(var offer:trader.getOffers()) {
-            long due=ShopPrice.coins(offer);
-            if(due<=0 || due>128 || !ShopPrice.goods(offer).isEmpty() || offer.isOutOfStock() || ShopPrice.buysFromPlayer(offer)) continue;
-            if(drink && !TavernPerks.round(offer.getResult())) continue;
-            c.data.putLong("debt",due); c.data.putUUID("creditor",c.mob.getUUID());
-            c.data.putBoolean("tab",drink); start(c.p,"grace",200);
-            if(!drink) {
-                c.data.remove("leftCounter");
-                state(c.mob).putLong("tally"+Characters.id(c.p),due);
-                c.h.shrink(1); c.data.putString("onLoan",name(offer.getResult())); }
-            give(c.p,offer.getResult().copy()); trader.notifyTrade(offer);
-            return c.say("−"+Purse.format(due));
-        } return false;
+    /** Only the current character's trade tally or tavern tab. Bank contracts live separately. */
+    public static Optional<UUID> creditor(ServerPlayer p) {
+        var d=state(p);
+        return d.getLong("debt")>0 && d.hasUUID("creditor") ? Optional.of(d.getUUID("creditor")) : Optional.empty();
     }
+
+    public static void discharge(ServerPlayer p,UUID resident) {
+        if (creditor(p).filter(resident::equals).isEmpty()) return;
+        var d=state(p);
+        var keeper=p.serverLevel().getEntity(resident);
+        if (!d.getBoolean("tab") && keeper!=null) state(keeper).remove("tally"+Characters.id(p));
+        CounterCredit.clear(p,d);
+        for (String key:List.of("debt","creditor","leftCounter","tab","grace","dashUntil","dashRoom",
+                "dashHost","dashWorld","dashDebt")) d.remove(key);
+    }
+
+    static boolean borrow(PerkAction c, boolean drink) {
+        return CounterCredit.borrow(c, drink);
+    }
+
     static boolean wave(PerkAction c) {
         c.mob.swing(InteractionHand.MAIN_HAND); c.mob.getLookControl().setLookAt(c.p);
         if(!state(c.mob).getBoolean("met"+Characters.id(c.p))) {
@@ -266,27 +298,31 @@ public final class FieldSociety {
         }
         return true;
     }
-    static boolean handout(PerkAction c,boolean taste) {
-        for(Mob m:near(c.p,Mob.class,6)) if(town(m) && (!taste || kind(m).contains("cook") || tavern(c)) && ready(m,"sample",24000)) {
-            give(c.p,new ItemStack(taste?Items.BREAD:Items.SUGAR)); return true;
-        } return false;
-    }
     static boolean guard(Mob m) { return kind(m).contains("guard") || m.getMainHandItem().is(ItemTags.SWORDS); }
     static boolean summon(PerkAction c) {
+        if (host==null || !host.callJailer(c.p,c.b)) return false;
         sound(c.p,SoundEvents.IRON_TRAPDOOR_CLOSE,1.7f);
-        for(Mob m:near(c.p,Mob.class,24)) if(town(m) && guard(m)) {
-            m.getLookControl().setLookAt(c.p); m.getNavigation().moveTo(c.p,1.2); return true;
-        }
-        return false;
+        return true;
     }
     static boolean halt(PerkAction c) { c.mob.getNavigation().stop(); start(c.mob,"listening",100); fx(c.mob,MobEffects.MOVEMENT_SLOWDOWN,100); c.mob.getLookControl().setLookAt(c.p); return true; }
     static boolean toggle(PerkAction c,String key) { c.data.putBoolean(key,!c.data.getBoolean(key)); return true; }
-    static boolean hug(ServerPlayer p,int n) {
-        var friends=Fellows.partyNear(p,p.position(),2).stream().filter(q->q!=p).limit(n).toList();
-        if(friends.size()<n || !ready(p,"hug",100)) return false;
-        for(var q:friends) { HugLickPerks.hugged(p,q); Cue.motes(p.serverLevel(),q.getEyePosition(),ParticleTypes.HEART,3,.25); }
+    static List<ServerPlayer> partners(ServerPlayer p, boolean runners) {
+        return Fellows.partyNear(p,p.position(),2).stream()
+                .filter(q -> (!runners || q.isSprinting()) && HugLickPerks.friend(p,q))
+                .sorted(Comparator.comparingDouble(q -> p.distanceToSqr(q))).limit(runners ? 1 : 2).toList();
+    }
+
+    static boolean hug(ServerPlayer p,boolean runners) {
+        var friends = partners(p,runners);
+        if (friends.size() != (runners ? 1 : 2) || !ready(p,"hug",1200)) return false;
+        for (var q : friends) {
+            OddJobs.hugged(p,q);
+            HugLickPerks.hugged(p,q);
+            Cue.motes(p.serverLevel(),q.getEyePosition(),ParticleTypes.HEART,3,.25);
+        }
         return true;
     }
+
     static boolean rake(PerkAction c) {
         var lock=Locks.at(c.l,c.b).orElse(null);
         if(lock==null || lock.player() || !lock.tier().id().equals("iron")) return false;
@@ -300,14 +336,15 @@ public final class FieldSociety {
         return true;
     }
     public static boolean hasStory(ServerPlayer p,UUID id) {
-        return FeatTown.believed(p) || active(p,"straight") && state(p).hasUUID("excuse") && id.equals(state(p).getUUID("excuse"))
-                || active(p,"change") && state(p).hasUUID("story") && id.equals(state(p).getUUID("story"));
+        return FeatTown.believed(p) || active(p,"straight") && state(p).hasUUID("excuse") && id.equals(state(p).getUUID("excuse"));
     }
     public static boolean unrecognised(ServerPlayer p,Entity seen) {
         if(FeatTown.anonymous(p,seen))return true;
         if(FieldNews.elsewhere(p,seen)) return true;
-        if(active(p,"roadMask") && host!=null && host.road(p)) return true;
-        return seen instanceof Mob m && guard(m) && active(p,"change") && hasStory(p,m.getUUID()) && ready(p,"distracted",1200);
+        return roadMask(p);
+    }
+    public static boolean roadMask(ServerPlayer p) {
+        return active(p,"roadMask") && has(p,"highway_robbery.mask_up") && host!=null && host.road(p);
     }
     static boolean masked(ServerPlayer p) { return active(p,"roadMask") || has(p,"criminal.hood_up") && FieldSignals.covered(p,p.getItemBySlot(EquipmentSlot.HEAD),"hood"); }
     public static boolean quiet(ServerPlayer p) {
@@ -326,25 +363,41 @@ public final class FieldSociety {
         if(e.getProjectile() instanceof ThrownEgg egg && egg.getOwner() instanceof ServerPlayer p && has(p,"vandalism.egg_the_door")
                 && e.getRayTraceResult() instanceof BlockHitResult hit && p.level().getBlockState(hit.getBlockPos()).is(BlockTags.DOORS)) {
             var pos=hit.getBlockPos();
-            var frame=new net.minecraft.world.entity.decoration.ItemFrame(p.level(),pos.relative(hit.getDirection()),hit.getDirection());
-            if(hit.getDirection().getAxis().isHorizontal() && frame.survives()) {
-                frame.setInvisible(true); frame.setItem(new ItemStack(Items.EGG)); p.level().addFreshEntity(frame);
-            }
+            var level=p.serverLevel();
+            if (e.isCanceled() || !hit.getDirection().getAxis().isHorizontal() || !level.mayInteract(p,pos)) return;
+            var owner=com.cybersicilian.exile_core.api.ExileServices.crimes().ownerOf(level,pos)
+                    .or(() -> com.cybersicilian.exile_core.lockpick.Locks.at(level,pos)
+                            .filter(lock -> lock.player()).map(lock -> lock.owner()));
+            var marks=FieldMarks.get(level);
+            if (owner.isEmpty() || marks.sites.size()>=4096 || marks.sites.containsKey(pos.asLong())) return;
+            var stain=new CompoundTag();
+            stain.putString("kind","egg");
+            stain.putLong("pos",pos.asLong());
+            stain.putLong("end",Long.MAX_VALUE);
+            stain.putUUID("owner",owner.get());
+            stain.putString("block",name(level.getBlockState(pos)));
+            stain.putInt("side",hit.getDirection().get3DDataValue());
+            marks.sites.put(pos.asLong(),stain);
+            marks.setDirty();
+            e.setCanceled(true);
+            egg.discard();
         }
     }
     public static boolean invited(ServerPlayer p, BlockPos pos, com.cybersicilian.exile_core.lockpick.LockRecord lock) {
         return FieldVisits.invited(p, pos, lock);
     }
     static void tick(ServerPlayer p) {
+        if (active(p,"arms") && (!has(p,"hugging.open_arms") || !p.getMainHandItem().isEmpty()
+                || !p.getOffhandItem().isEmpty() || hug(p,true))) state(p).remove("arms");
         if(p.tickCount%20!=0) return;
         var d=state(p);
         if(active(p,"nap") && !p.isSprinting() && p.getDeltaMovement().horizontalDistanceSqr()<.001) {
             com.cybersicilian.exile_core.stamina.Stamina.refill(p);
             p.resetStat(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.TIME_SINCE_REST));
         }
-        if(active(p,"arms") && near(p,ServerPlayer.class,2).stream().anyMatch(q->q.isSprinting() && Fellows.sameParty(p,q)) && hug(p,1)) d.remove("arms");
         if(active(p,"watchHome")) FieldVisits.observe(p);
         TavernPerks.morning(p,d);
+        TavernPerks.leave(p,d);
         if(d.getLong("debt")>0) {
             boolean tab = d.getBoolean("tab");
             Entity keeper = d.hasUUID("creditor") ? p.serverLevel().getEntity(d.getUUID("creditor")) : null;
@@ -352,10 +405,14 @@ public final class FieldSociety {
             if (!tab && !atCounter) d.putBoolean("leftCounter", true);
             boolean due = tab ? !active(p,"grace") && LocalSky.nightAt(p.serverLevel(),p.blockPosition())
                     : atCounter && d.getBoolean("leftCounter")
-                    && !(FeatKit.feat(p,"borrower") && d.getString("onLoan").equals(name(p.getMainHandItem())));
-            if (due && Purse.pay(p,d.getLong("debt"))) {
+                    && !CounterCredit.inUse(p,d);
+            if (due && CounterCredit.pay(p,d)) {
+                CounterCredit.clear(p,d);
                 if (!tab) state(keeper).remove("tally"+Characters.id(p));
-                if (tab) p.displayClientMessage(Component.literal("Tab paid · " + Purse.format(d.getLong("debt"))), true);
+                if (tab) {
+                    d.remove("dashUntil");
+                    p.displayClientMessage(Component.literal("Tab paid · " + Purse.format(d.getLong("debt"))), true);
+                }
                 d.remove("debt");
                 d.remove("leftCounter");
             }

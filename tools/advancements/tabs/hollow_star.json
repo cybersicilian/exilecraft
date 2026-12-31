@@ -1346,6 +1346,75 @@
       "after": [
         "route_landing"
       ]
+    },
+    "fieldwork_grist": {
+      "pillar": "settle",
+      "after": [
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:prometheum_ingot",
+      "title": "Seed Stock for the Reaches",
+      "description": "Reach Farming level 75. Gather four Pure Grist and a Prometheum Ingot for the richest soil. Grow and harvest essence crops to train Farming.",
+      "criteria": [
+        {
+          "kind": "skill",
+          "skill": "farming",
+          "level": 75,
+          "say": "Reach Farming level 75"
+        },
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:supremium_essence",
+          "say": "Gather 4 Pure Grist",
+          "count": 4
+        },
+        {
+          "kind": "have",
+          "match": "oritech:prometheum_ingot",
+          "say": "Carry a Prometheum Ingot"
+        }
+      ],
+      "exists": [
+        "oritech:prometheum_ingot",
+        "mysticalagriculture:supremium_essence"
+      ]
+    },
+    "fieldwork_insanium": {
+      "pillar": "settle",
+      "parent": "fieldwork_grist",
+      "after": [
+        "fieldwork_grist"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "mysticalagradditions:insanium_farmland",
+      "title": "A Bed for Rare Seeds",
+      "description": "Place Insanium Farmland. Set four Pure Grist around a Prometheum Ingot for Insanium Essence. Combine the essence with dirt and a hoe to prepare the bed.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagradditions:insanium_essence",
+          "say": "Carry Insanium Essence"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "mysticalagradditions:insanium_farmland",
+          "say": "Place Insanium Farmland"
+        }
+      ],
+      "exists": [
+        "oritech:prometheum_ingot",
+        "mysticalagriculture:supremium_essence",
+        "mysticalagradditions:insanium_farmland",
+        "mysticalagradditions:insanium_essence"
+      ],
+      "requires": [
+        "mysticalagriculture",
+        "oritech"
+      ]
     }
   }
 }

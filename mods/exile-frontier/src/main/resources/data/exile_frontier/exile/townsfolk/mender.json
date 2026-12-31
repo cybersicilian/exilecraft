@@ -3,9 +3,11 @@
   "order": 20,
   "arrival": {
     "items": [
+      "exile_core:parts_pouch",
+      "exile_core:dry_leather",
       "exile_core:flask",
       "minecraft:potion",
-      "minecraft:splash_potion"
+      "exile_tinkers:file"
     ],
     "kind": "holding"
   },

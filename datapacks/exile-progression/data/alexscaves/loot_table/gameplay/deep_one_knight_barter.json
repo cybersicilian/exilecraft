@@ -3,51 +3,51 @@
     {
       "entries": [
         {
-          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
           "name": "minecraft:obsidian",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "weight": 5
         },
         {
-          "type": "minecraft:tag",
+          "expand": true,
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
           "name": "c:rods/blaze",
-          "expand": true,
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:tag",
+          "weight": 10
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/steel",
           "expand": true,
-          "weight": 10,
           "functions": [
             {
-              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
+                "max": 2,
                 "min": 1,
-                "max": 2
-              }
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "c:nuggets/steel",
+          "type": "minecraft:tag",
+          "weight": 10
         },
         {
           "name": "minecraft:nautilus_shell",
@@ -85,13 +85,12 @@
           ],
           "name": "minecraft:prismarine_crystals",
           "type": "item",
-          "weight": 80
+          "weight": 36
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 1,
+          "type": "minecraft:item",
+          "name": "exile_wilderness:manganese_nodule",
+          "weight": 31,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -105,50 +104,71 @@
         },
         {
           "type": "minecraft:item",
+          "name": "tide:iron_line",
+          "weight": 13
+        },
+        {
+          "expand": true,
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "c:ingots/steel",
+          "type": "minecraft:tag",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
           "name": "minecraft:obsidian",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "weight": 1
         },
         {
-          "type": "minecraft:tag",
+          "expand": true,
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
           "name": "c:rods/blaze",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:tag",
+          "weight": 1
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/steel",
           "expand": true,
-          "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
+                "max": 2,
                 "min": 1,
-                "max": 2
-              }
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "c:nuggets/steel",
+          "type": "minecraft:tag",
+          "weight": 1
         },
         {
           "functions": [
@@ -162,7 +182,37 @@
           ],
           "name": "minecraft:prismarine_shard",
           "type": "item",
-          "weight": 70
+          "weight": 36
+        },
+        {
+          "type": "minecraft:item",
+          "name": "alloyed:bronze_nugget",
+          "weight": 21,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:brass_nugget",
+          "weight": 13,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -176,7 +226,22 @@
           ],
           "name": "minecraft:bone",
           "type": "item",
-          "weight": 20
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tide:fish_bone",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "functions": [

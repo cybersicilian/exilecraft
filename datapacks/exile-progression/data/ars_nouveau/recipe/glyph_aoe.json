@@ -3,6 +3,9 @@
   "inputs": [
     {
       "item": "minecraft:firework_star"
+    },
+    {
+      "item": "create:propeller"
     }
   ],
   "output": {

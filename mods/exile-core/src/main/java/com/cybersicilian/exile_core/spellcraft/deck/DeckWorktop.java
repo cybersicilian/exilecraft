@@ -61,8 +61,9 @@ public final class DeckWorktop {
         } else {
             Optional<Card> card = DeckRuntime.card(held);
             if (card.isEmpty()) return false;   // anything else is laid on the cell as usual
-            if (!DeckLaying.takes(vessel, stats, card.get(), act)) {
-                Cue.no(p, at, Why.FULL);   // the vessel won't take this card; it stays in hand
+            var refusal = DeckLaying.refusal(cards, stats, card.get(), act);
+            if (refusal.isPresent()) {
+                Cue.no(p, at, refusal.get());
                 return true;
             }
             cards.add(p.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1));

@@ -34,6 +34,18 @@
       "item": "exile_frontier:fulgurium_ingot",
       "count": 1,
       "copper": 2400
+    },
+    {
+      "item": "immersiveengineering:wirecoil_copper",
+      "count": 2,
+      "copper": 135,
+      "per_day": 1
+    },
+    {
+      "item": "ae2:fluix_covered_cable",
+      "count": 2,
+      "copper": 435,
+      "per_day": 1
     }
   ],
   "verb": {

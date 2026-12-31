@@ -33,7 +33,7 @@
     "c1": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:*_stained_glass",
+        "match": "minecraft:*_stained_glass|#c:stained_glass",
         "count": 1
       }
     },

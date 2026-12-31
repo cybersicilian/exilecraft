@@ -72,7 +72,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bread",
+          "name": "aether:white_apple",
           "weight": 6,
           "functions": [
             {
@@ -87,7 +87,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 5,
           "functions": [
             {
@@ -95,7 +95,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 4
               }
             }
           ]
@@ -147,7 +147,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:quicksoil_glass",
           "weight": 1
         }
       ]

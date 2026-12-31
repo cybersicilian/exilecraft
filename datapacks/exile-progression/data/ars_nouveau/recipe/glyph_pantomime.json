@@ -2,28 +2,10 @@
   "exp": 0,
   "inputs": [
     {
-      "tag": "c:glass_blocks"
+      "item": "exile_core:focus_lens"
     },
     {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
+      "item": "botania:managlass"
     }
   ],
   "output": {

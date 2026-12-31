@@ -243,8 +243,8 @@ public final class ForgeEvents {
             temper = Temper.BRONZE;
         }
         ForgeQuality quality = forged.quality();
-        boolean cracked = false;
-        if (temper == Temper.STRAW && Smith.canCrack(player) && player.getRandom().nextDouble() < bath.crackChance()
+        boolean differential = temper == Temper.STRAW && !Smith.canCrack(player);
+        if (temper == Temper.STRAW && !differential && player.getRandom().nextDouble() < bath.crackChance()
                 && quality != ForgeQuality.ROUGH) {
             quality = ForgeQuality.values()[quality.ordinal() - 1];
             level.playSound(null, at, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);
@@ -253,7 +253,7 @@ public final class ForgeEvents {
             int up = Math.min(ForgeQuality.SUPERIOR.ordinal(), quality.ordinal() + bath.qualityBonus());
             quality = ForgeQuality.values()[Math.max(quality.ordinal(), up)];
         }
-        held.set(Forge.FORGED.get(), forged.withTemper(temper).withQuality(quality));
+        held.set(Forge.FORGED.get(), forged.quenched(temper, differential).withQuality(quality));
         if (temper != Temper.SOFT) {
             ExileXp.award(player, Skill.SMITHING, 4.0);
         }

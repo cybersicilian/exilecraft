@@ -1,4 +1,5 @@
 {
+  "windows": {"upper": ["meter.wear", "gauge.0", "meter.load"], "lower": ["control.redstone", "meter.outlet"], "tabs": ["work", "input", "tools", "stock", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:milking_parlour"],
   "signatures": ["pail"],
   "material": "era",

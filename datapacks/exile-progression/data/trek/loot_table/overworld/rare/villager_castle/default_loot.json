@@ -77,7 +77,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farm_and_charm:strawberry_tea",
           "weight": 1
         },
         {
@@ -174,7 +174,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "meadow:sausage_with_cheese",
           "weight": 1
         },
         {
@@ -391,7 +391,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "farmersdelight:chocolate_pie",
           "weight": 1
         },
         {

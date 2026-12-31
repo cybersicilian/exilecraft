@@ -49,6 +49,15 @@ tasks.register('buildMods') {
     dependsOn mods.collect { "${it.path}:build" }
 }
 
+// Opt in when a private playtest needs a matching save-local adapter and restart checks.
+tasks.register('verifyLocalAnnal', Exec) {
+    group = 'verification'
+    description = 'Tests the local Annal adapter and its release executable for disposable worlds.'
+    mustRunAfter 'buildMods', ':exile-rules:test'
+    workingDir file('libs/annal')
+    commandLine 'cargo', 'test', '--locked', '--offline', '--release', '-p', 'annal-exile'
+}
+
 tasks.register('cleanMods') {
     group = 'build'
     description = 'Cleans every mod in mods/.'

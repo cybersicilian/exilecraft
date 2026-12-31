@@ -344,7 +344,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book"
+          "name": "candlelight:note_paper"
         }
       ],
       "rolls": 2.0,

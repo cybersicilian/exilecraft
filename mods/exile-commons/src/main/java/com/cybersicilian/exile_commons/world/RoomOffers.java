@@ -39,7 +39,7 @@ final class RoomOffers {
     static final double WORSE = HomeScore.WORSE_ROOM;
 
     /** A free bed in the room the player stands in, and what that room would be worth to them. */
-    private record Offer(BlockPos bed, double value) {}
+    record Offer(BlockPos bed, double value) {}
 
     private RoomOffers() {}
 
@@ -58,17 +58,8 @@ final class RoomOffers {
             Cue.no(player, e, Why.TURNED);
             return Component.translatable("exile_commons.talk.offer_room_worse");
         }
-        BlockPos bed = offer.get().bed();
-        if (level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> p.equals(bed), bed, 1).isEmpty()) {
-            return Component.translatable("exile_commons.talk.offer_room_gone");
-        }
-        e.setBed(bed);   // frees the bed they had
-        BedBuilders.movedIn(level, bed, e);
-        person.ownsBedroom = true;   // a grown child leaves their parents' room for it
-        person.housed = true;
-        person.homeValue = offer.get().value();
-        Law.roomsChanged(town.settlement.id);
-        SettlementData.get(level.getServer()).setDirty();
+        if (!reserve(level, offer.get().bed())) return Component.translatable("exile_commons.talk.offer_room_gone");
+        move(level, town, e, person, offer.get());
         return Component.translatable(atHome ? "exile_commons.talk.offer_room_moved_out" : "exile_commons.talk.offer_room_done");
     }
 
@@ -78,6 +69,21 @@ final class RoomOffers {
      */
     static boolean turnsDown(boolean atHome, boolean housed, boolean hasBed, double offered, double current) {
         return HomeScore.turnsDown(atHome, housed, hasBed, offered, current);
+    }
+
+    static boolean reserve(ServerLevel level, BlockPos bed) {
+        return level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> p.equals(bed), bed, 1).isPresent();
+    }
+
+    /** Only after reserving the new ticket. Release the previous bed through the normal resident path. */
+    static void move(ServerLevel level, SettlementData.Town town, TownspersonEntity e, Townsperson person, Offer offer) {
+        e.setBed(offer.bed());
+        BedBuilders.movedIn(level, offer.bed(), e);
+        person.ownsBedroom = true;
+        person.housed = true;
+        person.homeValue = offer.value();
+        Law.roomsChanged(town.settlement.id);
+        SettlementData.get(level.getServer()).setDirty();
     }
 
     private static Optional<Offer> offer(ServerPlayer player, TownspersonEntity e) {
@@ -93,9 +99,16 @@ final class RoomOffers {
         List<RoomScan.Room> rooms = house.rooms();
         int j = -1;
         for (int i = 0; i < rooms.size(); i++) if (rooms.get(i).interior().contains(here)) j = i;
+        return assess(level, town, rooms, j, person, e.bed());
+    }
+
+    /** Identical room score and eligibility for a conversation, tour or actual letting. */
+    static Optional<Offer> assess(ServerLevel level, SettlementData.Town town, List<RoomScan.Room> rooms, int j,
+                                  Townsperson person, BlockPos mine) {
         if (j < 0 || !HomeScore.bedroomProblems(rooms.get(j)).isEmpty()) return Optional.empty();
         RoomScan.Room room = rooms.get(j);
-        BlockPos mine = e.bed();
+        if (town.settlement.people.stream().anyMatch(p -> p.bed != null && !p.id.equals(person.id)
+                && room.interior().contains(pos(BlockPos.of(p.bed))))) return Optional.empty();
         if (mine != null && room.interior().contains(pos(mine))) return Optional.empty();   // theirs already
         BlockPos free = null;
         for (RoomScan.Placed f : room.furniture()) {

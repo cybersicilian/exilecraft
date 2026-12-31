@@ -26,7 +26,7 @@
       "required": false,
       "icon": "exile_core:oak_chest",
       "title": "A Chest for Odds and Ends",
-      "description": "Place a chest for mixed supplies. On a 3×3 workbench grid, leave the centre empty. Put a copper ingot at the top middle and seven matching planks around it. Below Construction level 5 the craft can fail.",
+      "description": "Place a chest for mixed supplies. On the workbench put a rope hinge in the centre and a copper ingot above it. Fill the other seven slots with matching planks. Below Construction level 5 the craft can fail.",
       "criteria": [
         {
           "kind": "hint",
@@ -220,23 +220,41 @@
       "required": false,
       "icon": "minecraft:hay_block",
       "title": "Pressed Goods",
-      "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+      "description": "Run a basin under a mechanical press three ways. Pack rice or hay cold, add water for a sugar cube or bone block, then heat the basin over a lit blaze burner for brass, zinc or iron.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:hay_block|minecraft:coal_block|minecraft:dried_kelp_block",
-          "say": "A cold-pressed block (hay, coal)"
+          "match": "minecraft:hay_block|minecraft:coal_block|minecraft:dried_kelp_block|#exile_core:ledger/cold_press",
+          "say": "Cold press, such as a rice bag"
         },
         {
           "kind": "have",
-          "match": "minecraft:redstone_block|minecraft:bone_block|minecraft:lapis_block",
-          "say": "A wet-pressed block (cinnabar)"
+          "match": "minecraft:redstone_block|minecraft:bone_block|minecraft:lapis_block|#exile_core:ledger/wet_press",
+          "say": "Wet press, such as a sugar cube"
         },
         {
           "kind": "have",
-          "match": "minecraft:iron_block|minecraft:copper_block|minecraft:gold_block|minecraft:raw_iron_block|minecraft:raw_copper_block|minecraft:raw_gold_block",
-          "say": "A hot-pressed block (iron, copper)"
+          "match": "minecraft:iron_block|minecraft:copper_block|minecraft:gold_block|minecraft:raw_iron_block|minecraft:raw_copper_block|minecraft:raw_gold_block|#exile_core:ledger/hot_press",
+          "say": "Hot press, such as a brass block"
         }
+      ],
+      "recipe_items": [
+        "farmersdelight:rice_bag",
+        "minecraft:hay_block",
+        "supplementaries:sugar_cube",
+        "minecraft:bone_block",
+        "create:brass_block",
+        "create:zinc_block",
+        "minecraft:iron_block",
+        "minecraft:coal_block",
+        "minecraft:dried_kelp_block",
+        "minecraft:redstone_block",
+        "minecraft:lapis_block",
+        "minecraft:copper_block",
+        "minecraft:gold_block",
+        "minecraft:raw_iron_block",
+        "minecraft:raw_copper_block",
+        "minecraft:raw_gold_block"
       ]
     },
     "brass": {
@@ -1356,14 +1374,15 @@
       "frame": "challenge",
       "icon": "minecraft:ladder",
       "title": "A Second Way Out",
-      "description": "Lash seven sticks with two lengths of cordage for three ladders. Set a ladder on stone bricks. Hang a lantern made with a torch, two panes and six iron nuggets at the exit.",
+      "description": "Set six sections of ladder on stone bricks and hang a lantern at the exit. Try copper ladders and a brass lantern. A plain lantern takes a torch, two panes and six iron nuggets.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "minecraft:ladder",
+          "match": "minecraft:ladder|#exile_core:ledger/ladders",
           "count": 6,
-          "say": "Place 6 ladder sections"
+          "say": "Place 6 ladder sections",
+          "tally": "minecraft:ladder"
         },
         {
           "kind": "hint",
@@ -1374,14 +1393,16 @@
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "minecraft:lantern",
+          "match": "minecraft:lantern|#exile_core:ledger/lanterns",
           "say": "Hang a lantern"
         }
       ],
       "recipe_items": [
         "minecraft:ladder",
+        "create:copper_ladder",
         "minecraft:stone_bricks",
         "minecraft:lantern",
+        "exile_core:brass_lantern",
         "minecraft:glass_pane"
       ]
     },
@@ -1811,7 +1832,7 @@
       "frame": "task",
       "icon": "exile_commons:market_board",
       "title": "Show the Prices",
-      "description": "Make a market board with planks, paper and a sign. Put it beside a market stall where buyers can compare offers.",
+      "description": "Put a Garnet Bead between two cobbled deepslate blocks, with three planks above and two sticks at the bottom corners. Place the Market Board beside a stall to compare offers.",
       "criteria": [
         {
           "kind": "hint",
@@ -1863,7 +1884,7 @@
       "frame": "challenge",
       "icon": "exile_commons:trade_post",
       "title": "The Roadside Post",
-      "description": "Place an Export Post to send goods to a nearby town. Hang two lanterns from chains so the post can be seen after dark.",
+      "description": "Place an Export Post to send goods to a nearby town. Hang two lanterns from chains so the post can be seen after dark. Brass and paper lanterns work well here.",
       "criteria": [
         {
           "kind": "hint",
@@ -1881,10 +1902,18 @@
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "minecraft:lantern",
+          "match": "minecraft:lantern|#exile_core:ledger/lanterns",
           "count": 2,
-          "say": "Place 2 lanterns"
+          "say": "Place 2 lanterns",
+          "tally": "minecraft:lantern"
         }
+      ],
+      "recipe_items": [
+        "exile_commons:trade_post",
+        "minecraft:chain",
+        "minecraft:lantern",
+        "exile_core:brass_lantern",
+        "quark:paper_lantern"
       ]
     },
     "ring_supplier": {
@@ -1929,7 +1958,7 @@
       "frame": "task",
       "icon": "exile_core:cauldron",
       "title": "The Iron Pot",
-      "description": "Forge a cauldron from seven iron ingots. Set it above a campfire and shape a glass flask body on the stump.",
+      "description": "At the Forge, bend seven iron plates into a U and fit an iron rod across the top. Set the cauldron above a campfire. Shape six clear glass blocks into two flask bodies at a stump.",
       "criteria": [
         {
           "kind": "hint",
@@ -2070,7 +2099,7 @@
       "frame": "challenge",
       "icon": "minecraft:string",
       "title": "Clear the Rafters",
-      "description": "Hunt spiders near the surface and cave spiders in old mineshafts. Keep a little string for repairs.",
+      "description": "Hunt spiders near the surface and cave spiders in old mineshafts. Save three lengths of string or cordage, or collect silk from moth cocoons or jumping spiders.",
       "criteria": [
         {
           "kind": "kill",
@@ -2085,9 +2114,9 @@
         },
         {
           "kind": "have",
-          "match": "minecraft:string",
+          "match": "minecraft:string|#exile_core:cordage|#exile_core:ledger/silk",
           "count": 3,
-          "say": "Save 3 string"
+          "say": "Save 3 string, cordage or silk"
         }
       ]
     },
@@ -2126,7 +2155,7 @@
       "frame": "challenge",
       "icon": "tconstruct:plate_boots",
       "title": "All Roads Home",
-      "description": "Finish your watch with plate boots and leggings. Clear the river crossing of drowned and the road of creepers.",
+      "description": "Finish your watch with plate boots and leggings. Clear the river crossing of drowned and the road of creepers. Watch for the swamp variety near the water.",
       "criteria": [
         {
           "kind": "have",
@@ -2145,9 +2174,10 @@
         },
         {
           "kind": "kill",
-          "match": "minecraft:creeper",
+          "match": "minecraft:creeper|#c:creepers",
           "count": 2,
-          "say": "Defeat 2 creepers"
+          "say": "Defeat 2 creepers",
+          "tally": "minecraft:creeper"
         }
       ]
     },
@@ -2363,7 +2393,7 @@
       "required": false,
       "icon": "minecraft:water_bucket",
       "title": "Water Where It’s Needed",
-      "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+      "description": "Crouch and use parchment or paper on the top of a dry block in the open. Bring flowing water over it. Or mark damp, planted farmland the same way.",
       "criteria": [
         {
           "kind": "hint",
@@ -2371,6 +2401,10 @@
           "match": "water",
           "say": "Bring water to a mark or irrigate a crop"
         }
+      ],
+      "recipe_items": [
+        "exile_core:parchment",
+        "minecraft:paper"
       ]
     },
     "route_coke": {
@@ -2473,7 +2507,7 @@
       "icon": "minecraft:iron_block",
       "title": "Press goods into blocks (cold, wet, hot)",
       "frame": "task",
-      "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+      "description": "Run a basin under a mechanical press three ways. Pack rice or hay cold, add water for a sugar cube or bone block, then heat the basin over a lit blaze burner for brass, zinc or iron.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2598,7 +2632,7 @@
       "icon": "create:fluid_tank",
       "title": "Water Where It’s Needed",
       "frame": "task",
-      "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+      "description": "Crouch and use parchment or paper on the top of a dry block in the open. Bring flowing water over it. Or mark damp, planted farmland the same way.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2797,6 +2831,64 @@
       "parent": "route_fork",
       "after": [
         "route_arms"
+      ]
+    },
+    "fieldwork_silk": {
+      "pillar": "explore",
+      "parent": "ring_spider",
+      "after": [
+        "ring_spider",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "butterflies:silk",
+      "title": "Silk Gatherers",
+      "description": "Gather four silk and a binder. Look for silk moth cocoons or jumping spiders in the forest. Dough will hold the strands together.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "butterflies:silk",
+          "say": "Collect 4 silk",
+          "count": 4
+        },
+        {
+          "kind": "have",
+          "match": "#exile_core:binders",
+          "say": "Carry a binder such as dough"
+        }
+      ],
+      "exists": [
+        "butterflies:silk"
+      ],
+      "recipe_items": [
+        "create:dough"
+      ]
+    },
+    "fieldwork_tether": {
+      "pillar": "settle",
+      "parent": "fieldwork_silk",
+      "after": [
+        "fieldwork_silk"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "crittersandcompanions:silk_lead",
+      "title": "A Gentler Lead",
+      "description": "Bring a Silk Lead to the pasture. Put a binder in the middle of the workbench with silk above, to the left and in the top left and bottom right corners.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "crittersandcompanions:silk_lead",
+          "say": "Carry a Silk Lead"
+        }
+      ],
+      "exists": [
+        "butterflies:silk",
+        "crittersandcompanions:silk_lead"
+      ],
+      "requires": [
+        "butterflies"
       ]
     }
   }

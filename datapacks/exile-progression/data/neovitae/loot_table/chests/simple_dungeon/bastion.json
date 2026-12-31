@@ -18,7 +18,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "create:cinder_flour",
           "weight": 15,
           "functions": [
             {
@@ -26,7 +26,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
-                "max": 5
+                "max": 3
               }
             }
           ]

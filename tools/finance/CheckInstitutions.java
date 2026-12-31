@@ -108,6 +108,53 @@ public final class CheckInstitutions {
         assert b.cash(seller.key())==24 && b.cash(buyer.key())==15;
         System.out.println("PASS undercapitalized Hoard refuses, funded credit pays the supplier for one existing lot");
     }
+    /** Stock held by another charter is not an offer to sell. The buyer
+     * must still find a willing seller at the moment of exchange. */
+    private static void supplierConsent() {
+        for(String change:List.of("player","election","missed","expanded")) {
+            start();
+            var seller=firm(TRADER,10);
+            var buyer=firm(TRADER,10);
+            b.change(seller.key(),"produce",2);
+            b.quotes.put("meals",10L);
+            b.change(Exchange.HOARD,CASH,30);
+            boolean before=change.equals("player");
+            Deal letter=null;
+            if(!before) {
+                day(false);
+                letter=signed(Kind.CREDIT);
+                assert letter.holder().equals(buyer.key()) && b.cash(lock(letter.id()))==8;
+            }
+            switch(change) {
+                case "player","election" -> {
+                    b.change("p-chair",CASH,30);
+                    b.order("p-chair","c"+seller.id,true,3,10);
+                    b.elect("p-chair",seller,"p-chair");
+                    assert b.manages("p-chair",seller.id);
+                }
+                case "missed" -> seller.missed=1;
+                case "expanded" -> seller.scale=2;
+            }
+            long held=b.cash(seller.key()),total=b.census();
+            b=Exchange.load(b.save());
+            b.day++;
+            day(false);
+            assert b.get(seller.key(),"produce")==2 && b.cash(seller.key())==held:change;
+            assert b.get(buyer.key(),"produce")==0 && b.census()==total:change;
+            if(before) {
+                assert b.deals.values().stream().noneMatch(Deal::live) && b.cash(buyer.key())==20;
+            } else {
+                assert letter.equals(b.deals.get(letter.id())) && b.cash(lock(letter.id()))==8;
+                close(letter);
+                assert b.cash(buyer.key())==19 && b.cash(seller.key())==held;
+                assert b.cash(lock(letter.id()))==0 && b.get(seller.key(),"produce")==2;
+                String saved=b.save();
+                settle(b);
+                assert b.save().equals(saved) && b.census()==total;
+            }
+        }
+        System.out.println("PASS supplier consent at subscription and payment, genuine election, arrears, production reserve, reload, expiry and retry");
+    }
     private static void options() {
         start();
         var issuer=firm(SHOP,4);
@@ -200,6 +247,6 @@ public final class CheckInstitutions {
     }
     public static void main(String[] args) {
         if(!CheckInstitutions.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        physical(); letters(); options(); capital();
+        physical(); letters(); supplierConsent(); options(); capital();
     }
 }

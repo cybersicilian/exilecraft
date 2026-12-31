@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -59,6 +60,8 @@ public final class DeepGameTest {
         ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), DIVER);
         BlockPos at = helper.absolutePos(rel);
         player.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        // FakePlayer.tick is empty. Sample the eyes after moving, before measuring the pressure drain.
+        player.baseTick();
         player.setAirSupply(player.getMaxAirSupply());
         return player;
     }
@@ -81,6 +84,7 @@ public final class DeepGameTest {
             helper.setBlock(open, Blocks.WATER);
             helper.setBlock(open.above(), Blocks.WATER);
             ServerPlayer diver = at(helper, open);
+            helper.assertTrue(diver.isEyeInFluid(FluidTags.WATER), "open water covers the diver's eyes");
             helper.assertTrue(AreaExposure.bands(diver, s) == 2, "two bands down, got " + AreaExposure.bands(diver, s));
             int air = diver.getAirSupply();
             AreaExposure.breathe(diver, s, 2);
@@ -95,11 +99,14 @@ public final class DeepGameTest {
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) helper.setBlock(room.offset(dx, 4, dz), Blocks.WATER);
             Source r = from(helper, lit, room, lit.where().area().band());
             ServerPlayer housed = at(helper, room);
+            helper.assertFalse(housed.isEyeInFluid(FluidTags.WATER), "the room has air at eye level");
             helper.assertTrue(AreaExposure.bands(housed, r) == 0, "a sealed room at depth holds air");
             AreaExposure.breathe(housed, r, AreaExposure.bands(housed, r));
             helper.assertTrue(housed.getAirSupply() == housed.getMaxAirSupply(), "no breath squeezed in the room");
 
             box(helper, room, Blocks.WATER);
+            housed.baseTick();
+            helper.assertTrue(housed.isEyeInFluid(FluidTags.WATER), "flooding reaches the diver's eyes");
             helper.assertTrue(AreaExposure.bands(housed, r) == 2, "a flooded room is no diving bell");
         });
         helper.assertFalse(AreaExposure.in(at(helper, open), s), "no Deep outside deep water's biomes");

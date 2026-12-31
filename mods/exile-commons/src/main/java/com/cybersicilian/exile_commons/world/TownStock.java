@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.resident.StockActs;
 import com.cybersicilian.exile_core.api.ExileServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -112,9 +113,15 @@ public final class TownStock {
 
     /** Takes up to {@code count} items of {@code commodity} from the town's storage, as the stack it took (2026-12-07). */
     public static ItemStack takeStack(ServerLevel level, SettlementData.Town town, String commodity, int count) {
+        return takeStack(level, town, commodity, count, Integer.MAX_VALUE);
+    }
+
+    /** A tag can mix acts. Filter before removing the exact stack, even when the staple itself opens early. */
+    static ItemStack takeStack(ServerLevel level, SettlementData.Town town, String commodity, int count, int act) {
         StoreKeeping.observeOpening(level, town);
         ItemStack took = ExileServices.stockpiles().takeFixed(level, min(level, town), max(level, town),
-                s -> EconomyData.commodityFor(s).filter(c -> c.id().equals(commodity)).isPresent(), count, false);
+                s -> EconomyData.commodityFor(s).filter(c -> c.id().equals(commodity)).isPresent()
+                        && StockActs.open(s, act), count, false);
         StoreKeeping.moved(level, town, commodity, -took.getCount());
         return took;
     }

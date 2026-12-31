@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.command.FieldSupplies;
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile_command.compat.CommonsBuilding;
 import com.cybersicilian.exile_command.compat.CommonsDistricts;
@@ -18,6 +19,7 @@ public record CampNeeds(boolean camp, boolean knife, boolean axe, boolean pick, 
                         boolean hammer, boolean sticks, boolean fibre, int meals, boolean grain) {
     private static final CampNeeds NONE = new CampNeeds(false, false, false, false, false, false, false, false, false, 0, false);
 
+    public static final String BARK = "exile_tinkers:bark_strip";
     public static final String BLADE = "tconstruct:small_blade", CORD = "exile_tinkers:cordage",
             FIBRE = "exile_tinkers:plant_fibre", BREAD = "exile_core:ash_flatbread";
     public static final java.util.List<String> EDGES = java.util.List.of("minecraft:flint", "exile_tinkers:loose_granite",
@@ -29,9 +31,36 @@ public record CampNeeds(boolean camp, boolean knife, boolean axe, boolean pick, 
         return stock.getOrDefault(ResourceLocation.parse(id), 0L);
     }
 
+    /** Only a log the game's axe mapping can actually strip yields bark. The wood travels back too. */
+    public static Item stripped(Item raw) {
+        if (!(raw instanceof net.minecraft.world.item.BlockItem block)
+                || !raw.builtInRegistryHolder().is(net.minecraft.tags.ItemTags.LOGS)) return Items.AIR;
+        var state = block.getBlock().defaultBlockState();
+        if (!state.is(net.minecraft.tags.BlockTags.LOGS)) return Items.AIR;
+        var peeled = net.minecraft.world.item.AxeItem.getAxeStrippingState(state);
+        return peeled == null || peeled.is(block.getBlock()) ? Items.AIR : peeled.getBlock().asItem();
+    }
+
+    public static FieldSupplies.Binding binding(Map<ResourceLocation, Long> stock) {
+        long cord = count(stock, CORD), bark = count(stock, BARK), fibre = count(stock, FIBRE);
+        long raw = cord >= 2 || bark >= 2 || fibre >= 3 || item(BARK) == Items.AIR ? 0 : stock.entrySet().stream()
+                .filter(e -> e.getValue() > 0 && stripped(BuiltInRegistries.ITEM.get(e.getKey())) != Items.AIR)
+                .mapToLong(Map.Entry::getValue).sum();
+        return FieldSupplies.binding(cord, bark, fibre, raw);
+    }
+
     public static boolean blade(ItemStack held) {
         return !held.isEmpty() && held.is(item(BLADE)) && !held.getComponentsPatch().isEmpty()
                 && (!held.isDamageableItem() || held.getDamageValue() < held.getMaxDamage());
+    }
+
+    private static final net.minecraft.tags.TagKey<Item> CUTTERS = net.minecraft.tags.ItemTags.create(
+            ResourceLocation.parse("exile_tinkers:fibre_cutters"));
+
+    /** The camp may lend a cutting part or a sickle. Never borrow a guard's sword for mowing. */
+    static boolean cutter(ItemStack stack) {
+        return stack.is(CUTTERS) && (blade(stack)
+                || stack.is(item("tconstruct:kama")) && WorkGoals.usable(stack, DistrictKind.FIELD));
     }
 
     /** Apply the pack's bare-blade wear to the actual borrowed part, preserving material and prior damage. */
@@ -66,7 +95,7 @@ public record CampNeeds(boolean camp, boolean knife, boolean axe, boolean pick, 
         boolean knife = count(stock, BLADE) == 0 && !CommonsBuilding.carrying(l, home.town(), CampNeeds::blade);
         long edges = EDGES.stream().mapToLong(id -> count(stock, id)).sum();
         long stones = Hand.count(stock, "#exile_tinkers:hammerstones");
-        boolean needsCord = equipment && count(stock, CORD) < 2;
+        boolean needsCord = equipment && binding(stock) == FieldSupplies.Binding.WAIT;
         boolean furnishing = wanted.getOrDefault(item("meadow:straw_bed"), 0) > 0
                 || wanted.getOrDefault(item("exile_core:wattle_door"), 0) > 0;
         boolean gather = needsCord || furnishing || FibreCut.needed(wanted, stock);

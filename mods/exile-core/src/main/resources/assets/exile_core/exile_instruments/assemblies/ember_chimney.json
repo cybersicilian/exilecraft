@@ -1,4 +1,5 @@
 {
+  "windows": {"tabs": ["work", "process_heat", "input", "burn", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:ember_chimney"],
   "signatures": ["fan"],
   "material": "timber",

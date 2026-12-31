@@ -23,7 +23,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cod",
+          "name": "tide:brook_trout",
           "weight": 2
         },
         {
@@ -83,7 +83,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "tide:copper_line",
           "weight": 3
         },
         {
@@ -99,7 +99,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "create:white_sail",
           "weight": 2
         }
       ],
@@ -161,7 +161,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cod",
+          "name": "tide:frostbite_flounder",
           "weight": 2
         },
         {
@@ -177,7 +177,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:sturgeon"
         },
         {
           "type": "minecraft:item",
@@ -222,7 +222,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "supplementaries:rope",
           "weight": 3
         },
         {
@@ -316,7 +316,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:mooneye"
         },
         {
           "type": "minecraft:item",
@@ -361,7 +361,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:wheat_seeds",
+          "name": "tide:magnetic_bait",
           "weight": 3
         },
         {
@@ -466,7 +466,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cod",
+          "name": "tide:mooneye",
           "weight": 2
         },
         {
@@ -482,7 +482,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:salmon"
+          "name": "tide:bluegill"
         },
         {
           "type": "minecraft:item",
@@ -501,7 +501,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tide:echo_bobber",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -542,7 +542,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:coal",
+          "name": "tide:lavaproof_hook",
           "weight": 2
         }
       ],
@@ -654,7 +654,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cod",
+          "name": "tide:sturgeon",
           "weight": 2
         },
         {

@@ -47,6 +47,22 @@
       "copper": 8000,
       "after": "killed/minecraft:wither",
       "per_day": 1
+    },
+    {
+      "item": "ars_nouveau:runic_chalk",
+      "copper": 155,
+      "per_day": 1
+    },
+    {
+      "item": "botania:mana_powder",
+      "copper": 148,
+      "per_day": 1
+    },
+    {
+      "item": "botania:alfglass",
+      "count": 2,
+      "copper": 490,
+      "per_day": 1
     }
   ],
   "likes": [

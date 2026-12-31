@@ -5,6 +5,10 @@
     {
       "id": "naturalist:canary",
       "required": false
+    },
+    {
+      "id": "naturalist:bird",
+      "required": false
     }
   ]
 }

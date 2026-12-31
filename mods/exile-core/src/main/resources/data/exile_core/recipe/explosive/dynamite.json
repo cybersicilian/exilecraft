@@ -13,7 +13,7 @@
       "item": "minecraft:clay_ball"
     },
     {
-      "item": "minecraft:paper"
+      "tag": "exile_core:writing_surfaces"
     }
   ],
   "result": {

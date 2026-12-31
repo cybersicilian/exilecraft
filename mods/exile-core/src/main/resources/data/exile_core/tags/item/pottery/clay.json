@@ -1,5 +1,25 @@
 {
   "values": [
-    "minecraft:clay_ball"
+    "minecraft:clay_ball",
+    {
+      "id": "lilis_pottery:black_clay_ball",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:blue_clay_ball",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:red_clay_ball",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:white_clay_ball",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:yellow_clay_ball",
+      "required": false
+    }
   ]
 }

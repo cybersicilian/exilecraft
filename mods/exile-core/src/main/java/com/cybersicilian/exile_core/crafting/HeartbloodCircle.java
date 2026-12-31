@@ -110,6 +110,8 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
     }
 
     static void fill(FormedMachine m, int i, boolean filled) {
+        if (filled && (cups(m) & 1<<i)==0)
+            HeartbloodEffects.poured(m,1<<i,RitualRules.firstCup(cups(m),false),partialCup(m));
         m.data().putBoolean("cup_"+i, filled);
         m.data().putBoolean("awakened", cups(m) != 0);
         m.changed();
@@ -138,8 +140,6 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
 
     private static void collect(ServerPlayer sp, FormedMachine m, int i) {
         fill(m, i, true);
-        Cue.burst(sp.serverLevel(), Vec3.atCenterOf(cupPos(m,i)).add(0,.25,0), SoundEvents.BOTTLE_FILL,
-                .8f, .9f, ParticleTypes.CRIMSON_SPORE, 14);
         Cue.glance(sp, cupPos(m,i), Cue.Gauge.PROGRESS, Integer.bitCount(cups(m))/4.0);
     }
 
@@ -322,7 +322,8 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
             m.data().putString("cairn_cast",match.key());
             m.changed();
             state = State.CHANNEL;
-            stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
+            if (match==Action.TEMPEST) HeartbloodEffects.channel(p.serverLevel(),pos,match,0,spell.ticks());
+            else stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
         }
         int mana = p.isCreative() ? 1000 : (int)Spellcraft.body().mana(p);
         ToClient.send(p,new Panel(pos,open,rites,p.isCreative() ? 10 : Acts.of(p),result == null ? state : result,match,
@@ -395,7 +396,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         }
         if (sound) sound = c.draw.advance(p,c.spell,age);
         if (sound && !finish) {
-            HeartbloodEffects.channel(p.serverLevel(),pos,c.action,age,c.spell.ticks());
+            if (age>0) HeartbloodEffects.channel(p.serverLevel(),pos,c.action,age,c.spell.ticks());
             if (age%5 == 0) panel(p,pos,false,null,null);
             return;
         }
@@ -459,6 +460,8 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         if (c.spell.count()>0) p.getOffhandItem().consume(c.spell.count(),p);
         for (int i=0; i<4; i++) if (((before ^ after) & 1<<i)!=0) c.master.data().putBoolean("cup_"+i,false);
         c.master.data().putBoolean("awakened",after!=0);
+        if (c.action==Action.TEMPEST)
+            c.master.data().putLong("tempest_until",p.serverLevel().getGameTime()+CairnMotion.FLASH_TICKS);
         c.master.changed();
         if (c.action.star()) StarAura.pulse(p.serverLevel(),c.master,c.tier);
         Spellcraft.mark(p,List.of(c.spell.school()));

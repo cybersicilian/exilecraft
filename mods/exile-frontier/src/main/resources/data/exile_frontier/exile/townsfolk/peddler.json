@@ -66,6 +66,17 @@
       "copper": 60,
       "after": "boss/foundry_keeper",
       "per_day": 1
+    },
+    {
+      "item": "farm_and_charm:strawberry",
+      "count": 3,
+      "copper": 24,
+      "per_day": 2
+    },
+    {
+      "item": "vinery:red_grapejuice",
+      "copper": 28,
+      "per_day": 2
     }
   ]
 }

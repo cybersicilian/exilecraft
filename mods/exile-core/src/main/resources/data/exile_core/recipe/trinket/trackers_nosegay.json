@@ -1,19 +1,25 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
     "FSF",
-    " B "
+    " C "
   ],
   "key": {
     "F": {
       "tag": "minecraft:small_flowers"
     },
     "S": {
-      "tag": "c:strings"
+      "item": "exile_wilderness:starheath_flower"
     },
-    "B": {
-      "item": "minecraft:bone"
+    "C": {
+      "tag": "c:strings"
     }
   },
   "result": {

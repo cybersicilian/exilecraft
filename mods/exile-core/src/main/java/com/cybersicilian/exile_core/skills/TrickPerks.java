@@ -8,7 +8,6 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -18,7 +17,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -36,7 +34,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -61,7 +58,7 @@ public final class TrickPerks {
     static final double FLEE = 48;
     static final float BRIM_HARM = 2F, TIP_HARM = 4F;
     private static final String BRIM_TAG = "exile_brim";
-    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PACK_CRATES =
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PACK_CRATES =
             BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "pack_wood_crates")),
             FRUIT_CRATES = BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "fruit_wood_crates"));
 
@@ -78,7 +75,7 @@ public final class TrickPerks {
         NeoForge.EVENT_BUS.addListener(TrickPerks::onTouch);
         NeoForge.EVENT_BUS.addListener(TrickPerks::onServerTick);
         NeoForge.EVENT_BUS.addListener(TrickPerks::onUseItem);
-        NeoForge.EVENT_BUS.addListener(TrickPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, TrickPerks::onImpact);
 
         NeoForge.EVENT_BUS.addListener(TrickPerks::onUseBlock);
     }
@@ -119,16 +116,24 @@ public final class TrickPerks {
 
     private static void onUseItem(PlayerInteractEvent.RightClickItem e) {
         ItemStack hat = e.getItemStack();
-        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || p.getEquipmentSlotForItem(hat) != EquipmentSlot.HEAD
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !OddJobsWaveFourPerks.isHat(hat)
                 || hat.isEmpty() || !NicheActs.real(p) || !ExileSkills.has(p, BRIM)) return;
         Snowball thrown = new Snowball(p.level(), p);
         thrown.setItem(hat.copyWithCount(1));
+        thrown.getPersistentData().putUUID(BRIM_TAG,com.cybersicilian.exile_core.character.Characters.id(p));
         thrown.addTag(BRIM_TAG);
         thrown.shootFromRotation(p, p.getXRot(), p.getYRot(), 0F, 1.3F, 0.5F);
-        p.level().addFreshEntity(thrown);
+        if (!p.level().addFreshEntity(thrown)) return;
         hat.shrink(1);
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    static ServerPlayer thrower(Snowball s) {
+        if (!(s.getOwner() instanceof ServerPlayer p) || !p.isAlive() || p.level() != s.level()) return null;
+        var tag = s.getPersistentData();
+        if (!tag.hasUUID(BRIM_TAG) || !com.cybersicilian.exile_core.character.Characters.is(p,tag.getUUID(BRIM_TAG))) return null;
+        return p;
     }
 
     /** The brim strikes, then flies home: the hat lands at its thrower's feet. */
@@ -139,11 +144,12 @@ public final class TrickPerks {
             struck.hurt(s.damageSources().thrown(s, s.getOwner()), BRIM_HARM);
         }
         ItemStack hat = s.getItem().copy();
-        LivingEntity home = s.getOwner() instanceof LivingEntity o && o.isAlive() && o.level() == s.level() ? o : null;
+        ServerPlayer home = thrower(s);
         Vec3 at = home != null ? home.position() : s.position();
         ItemEntity back = new ItemEntity(s.level(), at.x, at.y + 0.5, at.z, hat);
+        if (home != null) back.setTarget(home.getUUID());
         back.setNoPickUpDelay();
-        s.level().addFreshEntity(back);
+        if (!s.level().addFreshEntity(back) && home != null) home.getInventory().placeItemBackInInventory(hat);
     }
 
     /** Count a single local show for this character, excluding boosts, bolts and unloaded rockets. */

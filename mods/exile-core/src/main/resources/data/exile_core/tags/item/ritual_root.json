@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:redstone_root",
+      "required": false
+    },
+    "exile_core:flickerroot_bloom"
+  ]
+}

@@ -70,7 +70,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farmersdelight:cabbage"
         },
         {
           "type": "exile_commons:coins",
@@ -240,7 +240,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "exile_commons:coins",
@@ -411,7 +411,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:oat"
         },
         {
           "type": "exile_commons:coins",
@@ -426,15 +426,11 @@
           "functions": [
             {
               "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 4.0
-              },
+              "count": 3,
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "exile_core:lead_foil"
         },
         {
           "type": "minecraft:item",
@@ -552,7 +548,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:haunted_glass",
           "weight": 2,
           "functions": [
             {
@@ -829,7 +825,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:pumpkin"
+          "name": "farm_and_charm:barley"
         },
         {
           "type": "exile_commons:coins",

@@ -9,6 +9,17 @@ import java.util.List;
 public final class WorkRota {
     public static final int RESERVE = 64;
 
+    /** A live supply journey, including the empty outward walk. Only a running job can defer stray recovery.
+     * This is a query on the current task. Nothing about the trip is stored on the resident. */
+    @FunctionalInterface
+    public interface SupplyTrip {
+        boolean onSupplyTrip();
+
+        static boolean active(boolean running, SupplyTrip task) {
+            return running && task != null && task.onSupplyTrip();
+        }
+    }
+
     public enum Duty {
         HAUL("", ""), BUILD("builder", ""), MAKE("mason", "make_building_goods"),
         FELL("woodcutter", "fell_woodlot"), DIG("miner", "dig_pit");

@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "minecraft:coal",
-    "minecraft:charcoal"
+    "minecraft:charcoal",
+    {
+      "id": "createbiomass:bio_pellet",
+      "required": false
+    }
   ]
 }

@@ -201,10 +201,11 @@ public final class NicheMakesGameTest {
     public static void ccFileHooksAreApplied(GameTestHelper helper) {
         if (!ModList.get().isLoaded("computercraft")) { helper.succeed(); return; }
         try {
-            boolean hooked = java.util.Arrays.stream(Class.forName("dan200.computercraft.core.apis.FSAPI").getDeclaredMethods())
-                    .filter(m -> m.getName().contains("exile$")).count() == 3;
-            if (hooked) helper.succeed();
-            else helper.fail("FsApiMixin's three hooks aren't in FSAPI");
+            var hooks = java.util.Arrays.stream(Class.forName("dan200.computercraft.core.apis.FSAPI").getDeclaredMethods())
+                    .map(java.lang.reflect.Method::getName).filter(name -> name.contains("exile$")).toList();
+            if (hooks.size() == 4 && java.util.List.of("opened", "moved", "copied", "deleted").stream()
+                    .allMatch(id -> hooks.stream().anyMatch(name -> name.contains("exile$" + id)))) helper.succeed();
+            else helper.fail("Missing file hooks in FSAPI " + hooks);
         } catch (ClassNotFoundException e) {
             helper.fail("no FSAPI: " + e);
         }

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.compat.movement;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -22,26 +24,42 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class SoaringGameTest {
     private SoaringGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 100)
     public static void openSkyLiftsAGlider(GameTestHelper helper) {
         if (!ModList.get().isLoaded("paraglider")) {
             helper.succeed();
             return;
         }
-        ServerPlayer p = FakePlayerFactory.getMinecraft(helper.getLevel());
-        BlockPos open = helper.absolutePos(new BlockPos(1, 2, 1));
-        p.moveTo(open.getX() + 0.5, open.getY(), open.getZ() + 0.5);
-        p.setDeltaMovement(0, -0.1, 0);
-        helper.assertTrue(GliderGusts.soar(p) && p.getDeltaMovement().y == GliderGusts.SOAR_LIFT, "open sky didn't lift the glider");
-
-        p.setDeltaMovement(0, 0.8, 0);
-        helper.assertTrue(!GliderGusts.soar(p) && p.getDeltaMovement().y == 0.8, "a faster climb was slowed to the lift");
-
-        BlockPos roofed = helper.absolutePos(new BlockPos(3, 2, 3));
-        helper.setBlock(new BlockPos(3, 5, 3), Blocks.STONE);
-        p.moveTo(roofed.getX() + 0.5, roofed.getY(), roofed.getZ() + 0.5);
-        p.setDeltaMovement(Vec3.ZERO);
-        helper.assertTrue(!GliderGusts.soar(p), "a glider under a roof was lifted");
-        helper.succeed();
+        BlockPos roof = new BlockPos(3, 5, 3);
+        BlockPos feet = helper.absolutePos(roof.below(3));
+        ServerPlayer p = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.fromString("f1e7c400-0000-4000-8000-000000002704"), "soaring_test"));
+        p.moveTo(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5);
+        // canSeeSky reads sky light. Wait for each block change to reach the light engine.
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(helper.getLevel().canSeeSky(feet.above()), "the column starts open"))
+                .thenExecute(() -> {
+                    p.setDeltaMovement(0, -0.1, 0);
+                    helper.assertTrue(GliderGusts.soar(p) && p.getDeltaMovement().y == GliderGusts.SOAR_LIFT,
+                            "open sky didn't lift the glider");
+                    p.setDeltaMovement(0, 0.8, 0);
+                    helper.assertTrue(!GliderGusts.soar(p) && p.getDeltaMovement().y == 0.8,
+                            "a faster climb was slowed to the lift");
+                    helper.setBlock(roof, Blocks.STONE);
+                })
+                .thenWaitUntil(() -> helper.assertFalse(helper.getLevel().canSeeSky(feet.above()), "the roof casts a shadow"))
+                .thenExecute(() -> {
+                    helper.assertBlockPresent(Blocks.STONE, roof);
+                    p.setDeltaMovement(Vec3.ZERO);
+                    helper.assertTrue(!GliderGusts.soar(p) && p.getDeltaMovement().y == 0, "a glider under a roof was lifted");
+                    helper.setBlock(roof, Blocks.AIR);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(helper.getLevel().canSeeSky(feet.above()), "the opening admits sky light"))
+                .thenExecute(() -> {
+                    p.setDeltaMovement(Vec3.ZERO);
+                    helper.assertTrue(GliderGusts.soar(p) && p.getDeltaMovement().y == GliderGusts.SOAR_LIFT,
+                            "removing the roof did not restore lift");
+                })
+                .thenSucceed();
     }
 }

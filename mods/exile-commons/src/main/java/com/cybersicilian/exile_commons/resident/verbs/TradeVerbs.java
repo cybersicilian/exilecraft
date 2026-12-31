@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_commons.resident.verbs;
 
+import com.cybersicilian.exile_commons.resident.StockActs;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -92,7 +94,9 @@ public final class TradeVerbs {
 
         private static com.cybersicilian.exile_commons.resident.ResidentDefinition.Ware made(Context c, ItemStack stack) {
             int i = stack.isEmpty() ? -1 : c.spec().items().indexOf(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-            return i >= 0 && i < c.spec().rewards().size() ? c.spec().rewards().get(i) : null;
+            if (i < 0 || i >= c.spec().rewards().size()) return null;
+            var output = c.spec().rewards().get(i);
+            return StockActs.open(output.item(), Acts.of(c.player())) ? output : null;
         }
     }
 

@@ -71,14 +71,14 @@ public final class CommonsBuilding {
                 : !("builder".equals(person.profession) && s.crew.holds(person.id) && Roles.role(mob) == RoleKind.MENDER))
             return java.util.Optional.empty();
         if (!s.crew.holds(person.id)) {
+            // A paid enterprise hand cannot take another slot, or crowd out the next volunteer.
+            if (!CommonsRoles.canWork(level, mob)) return java.util.Optional.empty();
             int places = com.cybersicilian.exile_commons.town.FoundingCrew.LIMIT;
             for (var p : s.people) if (s.crew.holds(p.id) && (p.profession == null || "builder".equals(p.profession))) places--;
             for (var p : s.people) {
                 if (p == person || places <= 0) break;
                 if (!s.crew.holds(p.id) && p.profession == null && free(s, p, TownClock.dayTime(level, town))
-                        && level.getEntity(p.id) instanceof TownspersonEntity other && other.isAlive() && !other.isPassenger()
-                        && !other.hasData(CommandRegistries.ORDER) && !other.hasData(CommandRegistries.ROLE)
-                        && Roles.hint(other) == null && Roles.role(other) == RoleKind.CIVILIAN) places--;
+                        && volunteer(level, p)) places--;
             }
             if (places <= 0) return java.util.Optional.empty();
         }
@@ -148,6 +148,13 @@ public final class CommonsBuilding {
         }).isPresent();
     }
 
+    private static boolean volunteer(ServerLevel level, Townsperson person) {
+        return level.getEntity(person.id) instanceof TownspersonEntity mob && mob.isAlive()
+                && !mob.isPassenger() && !mob.isSleeping() && !mob.hasData(CommandRegistries.ORDER)
+                && !mob.hasData(CommandRegistries.ROLE) && Roles.hint(mob) == null && Roles.station(mob).isEmpty()
+                && Roles.role(mob) == RoleKind.CIVILIAN && CommonsRoles.canWork(level, mob);
+    }
+
     /** Stable roster order, with no reassignment or new paid job. Explicit orders, roles and posts win. */
     public static List<UUID> helpers(ServerLevel level, UUID town) {
         var entry = SettlementData.get(level.getServer()).town(town).orElse(null);
@@ -155,11 +162,7 @@ public final class CommonsBuilding {
         long time = TownClock.dayTime(level, entry);
         List<UUID> hands = new ArrayList<>(PARTY);
         for (var resident : entry.settlement.people) {
-            if (available(entry.settlement, resident, time)
-                    && level.getEntity(resident.id) instanceof TownspersonEntity mob && mob.isAlive()
-                    && !mob.isPassenger() && !mob.isSleeping() && !mob.hasData(CommandRegistries.ORDER)
-                    && !mob.hasData(CommandRegistries.ROLE) && Roles.hint(mob) == null
-                    && Roles.role(mob) == RoleKind.CIVILIAN) hands.add(resident.id);
+            if (available(entry.settlement, resident, time) && volunteer(level, resident)) hands.add(resident.id);
             if (hands.size() == PARTY) break;
         }
         return List.copyOf(hands);
@@ -195,7 +198,7 @@ public final class CommonsBuilding {
         int count = 0;
         for (var resident : s.people) {
             if (!resident.isChild(s.day) && level.getEntity(resident.id) instanceof PathfinderMob mob
-                    && mob.isAlive() && Roles.role(mob) == RoleKind.MENDER) count++;
+                    && mob.isAlive() && Roles.role(mob) == RoleKind.MENDER && !Absences.away(s, resident)) count++;
         }
         return count;
     }

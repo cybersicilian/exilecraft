@@ -29,6 +29,64 @@ skill target.
   the larger shape does. Run `python3 -B tools/progression/big_recipes.py --check --index pack-run/content-index`
   with a current index to check the hand recipe, Create pattern, ingredients and Ledger station.
 
+## Mechanical Crafters
+
+Learn the pattern at the bench, then lay out its ingredients on a connected wall of Mechanical Crafters.
+Use Crafter Slot Covers for empty cells inside the shape. Point the rows toward one column and feed
+that column to a single output. Both horizontal orientations work. The machine makes the base batch.
+For example, the Duratium Machine Frame uses a 6×6 wall with four covers in the centre and yields 12 frames.
+
+When Create loads, [LargeGridRecipes](../../mods/exile-core/src/main/java/com/cybersicilian/exile_core/crafting/rules/LargeGridRecipes.java)
+fills in missing mechanical recipes for ordinary `exile_core:shaped` grids spanning four to six cells
+on either axis. This runs after stock adjustments. It preserves authored partners, recipe cuts and
+conditions. Both routes use the hand recipe ID for learning and first-run credit, including when Create
+tries its mechanical lookup after declining a regular craft. Keep custom assembly logic in its own serializer.
+
+Run `LargeGridRecipesTest` for dimension boundaries and `expandedGridsRunInMechanicalCrafters` with
+Create in the combined pack for loaded shapes, mirrors, owner checks and 6×6 results.
+
+## AE2 Autocrafting
+
+At an ME Pattern Encoding Terminal, leave the output slot empty and choose the expanded recipe in
+the Ledger. Encoding takes one Blank Pattern from the terminal or network. Put the resulting Assembly
+Pattern in a Pattern Provider facing a Molecular Assembler or use an ExtendedAE Assembler Matrix.
+The machine owner must know the original hand recipe. The ME Crafting Terminal still uses a 3×3 grid.
+
+The Ledger can encode one recipe or a batch. For each ingredient the terminal chooses the most
+abundant stored option, then a craftable option, then the first valid option. That choice stays fixed
+until you encode a new pattern. Repeated parts share stacks up to each item's stack limit. A layout
+that needs more than nine stacks leaves the blank untouched.
+
+The pattern records every cell of the loaded `exile_core:shaped` recipe, including gaps and fitted
+parts. The assembler checks the full layout and makes the hand recipe's base batch, including container
+returns. Run `PackedGridTest` for slot and quantity checks and `expandedPatternsReachTheAssembler` in
+the combined pack for saved patterns, loaded recipes, owner checks and powered 6×6 crafting.
+
+## Workshop Autocrafting
+
+The Wixie, Create logistics and Oritech use the same expanded hand patterns as the benches. Learn
+the hand recipe first. The summoner owns the Wixie’s cauldron. The builder owns the Assembler.
+
+| System | How to Run a Batch |
+| --- | --- |
+| Wixie | Put a sample on a linked pedestal. Supply Source and all the parts in linked stores. The Wixie gathers the parts and drops the result and empty containers. Use a Wixie Charm on an older, unowned cauldron to bind it. |
+| Stock Keeper | Start with an empty order. Choose the expanded recipe in the Ledger and use Fill. Check the destination and send the order. |
+| Factory Gauge | Connect the ingredient gauges to the output gauge. Enable crafting and set the delivery address. Each linked ingredient can supply multiple cells. |
+| Repackager | Combine split deliveries before feeding a machine. Each package carries one whole layout, including gaps, with repeated parts stacked together. |
+| Mechanical Crafters | Unpack into a connected wall the size of the pattern. Cover the gaps. |
+| Oritech Assembler | Feed the sealed crafting package directly into an input. Keep it sealed until the machine consumes it. The machine uses its normal power and upgrades, puts the product in its output and drops empty containers above the machine. |
+
+The Assembler requires the order and the exact contents of one batch. It leaves partial, surplus,
+ambiguous and unlearned orders intact. Ordinary loose-input recipes retain their own timings.
+Expanded batches take 144 base ticks, the same as the Flux Gate. Package capacity is nine physical
+stacks. The current 268 layouts fit. Dedicated machine recipes and disabled machines keep their
+existing progression rules.
+
+Run `AssemblyStockTest`, `wixieLearnsExpandedRecipes`, `torchWorkshop` and `expandedOrdersKeepEveryPart`.
+In the combined pack, send a narrow order and a 6×6 order through the Repackager. Check a powered
+Assembler with and without the pattern, with a blocked output and with power cut midway. Check the
+gauge preview and the Ledger order before sending.
+
 ## Machinery and Assemblies
 
 The machinery pass expands 140 small crafting recipes for 138 items. The two additional paths are

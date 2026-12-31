@@ -10,27 +10,19 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Small perks on everyday things (#2421):
  * <ul>
- *   <li><b>Salvage's Jury Rig</b>: a tool that would break holds together on its last point, once; mend it past nine
- *       tenths worn and it can be rigged again ({@code PassiveWork.wear}).</li>
+ *   <li><b>Salvage's Jury Rig</b>: brace a broken tool for a single use between repairs.</li>
  *   <li><b>Gardening's Cutting</b>: use shears on a flower to take a cutting (the flower itself) and leave the plant
  *       standing.</li>
  *   <li><b>Shivering's Brain Freeze</b>: a cold drink (iced, chilled, frozen) clears nausea and drunkenness.</li>
@@ -41,42 +33,48 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class OddmentPerks {
     public static final String JURY_RIG = "salvage.jury_rig", CUTTING = "gardening.cutting", BRAIN_FREEZE = "shivering.brain_freeze",
             COFFEE_RUN = "insomnia.coffee_run";
-    static final int CUTTING_EVERY = 10;
-    static final double MENDED = 0.9;
     private static final String RIGGED = "exile_jury_rigged";
+    private static java.util.function.BiPredicate<ItemStack,Boolean> modTool = (stack,apply) -> false;
+
+    public static void registerRig(java.util.function.BiPredicate<ItemStack,Boolean> rig) { modTool=rig; }
 
     private OddmentPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(OddmentPerks::onUseBlock);
         NeoForge.EVENT_BUS.addListener(OddmentPerks::onDrink);
     }
 
-    /** Jury Rig: the wear a use costs {@code stack}, held back from its last point the first time. */
-    public static int juryRig(ServerPlayer p, ItemStack stack, int amount) {
-        if (amount <= 0 || !stack.isDamageableItem()) return amount;
-        CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        boolean rigged = data.contains(RIGGED);
-        if (stack.getDamageValue() + amount < stack.getMaxDamage()) {
-            if (rigged && stack.getDamageValue() < stack.getMaxDamage() * MENDED) CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.remove(RIGGED));
-            return amount;
-        }
-        if (rigged || !ExileSkills.has(p, JURY_RIG)) return amount;
-        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putBoolean(RIGGED, true));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.6F, 1.3F);
-        return Math.max(0, stack.getMaxDamage() - 1 - stack.getDamageValue());
+    static boolean canRig(ItemStack stack) {
+        if (stack.getCount()!=1) return false;
+        if (!com.cybersicilian.exile_core.gear.BrokenGear.managed(stack)) return modTool.test(stack,false);
+        return stack.has(DataComponents.TOOL) && stack.isDamageableItem()
+                && com.cybersicilian.exile_core.gear.BrokenGear.isBroken(stack)
+                && !stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(RIGGED);
     }
 
-    /** Cutting. */
-    private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getItemStack().is(Tags.Items.TOOLS_SHEAR)) return;
-        BlockState s = e.getLevel().getBlockState(e.getPos());
-        if (!s.is(BlockTags.SMALL_FLOWERS) || !ExileSkills.has(p, CUTTING) || !NicheActs.real(p) || !NicheActs.rationed(p, "cutting", CUTTING_EVERY)) return;
-        e.setCanceled(true);
-        e.setCancellationResult(InteractionResult.SUCCESS);
-        Block.popResource(e.getLevel(), e.getPos(), new ItemStack(s.getBlock().asItem()));
-        e.getItemStack().hurtAndBreak(1, p, e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-        e.getLevel().playSound(null, e.getPos(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6F, 1.4F);
+    static boolean rig(ServerPlayer player,ItemStack stack) {
+        if (!canRig(stack)) return false;
+        if (com.cybersicilian.exile_core.gear.BrokenGear.managed(stack)) {
+            stack.remove(com.cybersicilian.exile_core.gear.BrokenGear.BROKEN);
+            stack.setDamageValue(stack.getMaxDamage()-1);
+            CustomData.update(DataComponents.CUSTOM_DATA,stack,t -> t.putBoolean(RIGGED,true));
+        } else if (!modTool.test(stack,true)) return false;
+        player.level().playSound(null, player.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, .6F, 1.3F);
+        return true;
+    }
+
+    public static void repaired(ItemStack stack) {
+        if (stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(RIGGED))
+            CustomData.update(DataComponents.CUSTOM_DATA,stack,t -> t.remove(RIGGED));
+    }
+
+    /** A brace is spent on the first wear event, even when Unbreaking or a passive would save wear. */
+    public static boolean spend(ItemStack stack,int amount) {
+        if (amount<=0 || !stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(RIGGED)
+                || com.cybersicilian.exile_core.gear.BrokenGear.isBroken(stack)) return false;
+        if (stack.getDamageValue()<stack.getMaxDamage()-1) { repaired(stack); return false; }
+        com.cybersicilian.exile_core.gear.BrokenGear.breakItem(stack);
+        return true;
     }
 
     private static String path(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath(); }

@@ -1,11 +1,15 @@
 package com.cybersicilian.exile_core.fishing;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.ask.ErrandPrizes;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.skills.Fishing;
 import com.cybersicilian.exile_core.skills.FishingPerksGameTest;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +30,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class TackleGameTest {
     private TackleGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void firstErrandsGiveOnlyOpenTackle(GameTestHelper h) {
+        ServerPlayer player = FishingPerksGameTest.angler(h, "first_tackle");
+        h.assertTrue(Acts.of(player) == 0, "a fresh angler must start at Landfall");
+        var allowed = Set.of("exile_core:dough_ball", "exile_core:cut_bait", "tide:fishing_line", "tide:copper_line");
+        for (int i = 0; i < 24; i++) {
+            var gifts = ErrandPrizes.roll(player, List.of("errands:fished_for_town", "errands:anglers_due",
+                    "errands:anglers_due"));
+            h.assertTrue(gifts.size() == 3, "one basic and two fine rolls, once per table");
+            for (var gift : gifts)
+                h.assertTrue(allowed.contains(BuiltInRegistries.ITEM.getKey(gift.getItem()).toString()),
+                        "out-of-act first catch reward " + gift);
+        }
+        h.succeed();
+    }
 
     /** Fly Casting aims at the water looked at; without the node Tide casts as it always has. */
     @GameTest(template = "empty")

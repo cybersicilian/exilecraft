@@ -154,7 +154,7 @@ public final class CheckStaff {
         Exchange signed=b.draft();
         signed.act("p-president",0,b.revision,order);
         String quote=TradingDesk.review(b,signed,"p-president",order,0,0);
-        assert quote.contains("7 beads including wages") && quote.contains("worthless") && quote.contains("day 17"):quote;
+        assert quote.contains(DeskMoney.amount(7)+" including wages") && quote.contains("worthless") && quote.contains("day 17"):quote;
         assert b.census()==signed.census();
         var next=TradingDesk.read(work(signed,desk));
         assert next.assignment().limit()==7 && Products.staffing(next).size()==1;

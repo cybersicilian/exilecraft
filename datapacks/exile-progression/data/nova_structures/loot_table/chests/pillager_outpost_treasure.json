@@ -144,7 +144,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:cherry"
         },
         {
           "type": "minecraft:item",
@@ -394,12 +394,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 6.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:iron_ingot"
+          "name": "create:zinc_nugget"
         },
         {
           "type": "minecraft:tag",
@@ -429,7 +429,7 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "create:pulp"
         },
         {
           "type": "minecraft:tag",
@@ -461,7 +461,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "vinery:red_grape"
         },
         {
           "type": "minecraft:item",
@@ -484,12 +484,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",
@@ -559,7 +559,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "create:pulp",
           "weight": 4
         },
         {
@@ -802,12 +802,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:gold_ingot"
+          "name": "tconstruct:rose_gold_nugget"
         },
         {
           "type": "exile_commons:coins",
@@ -876,12 +876,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",
@@ -951,7 +951,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "ars_nouveau:runic_chalk",
           "weight": 4
         },
         {
@@ -1239,7 +1239,7 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:tag",
@@ -1271,7 +1271,7 @@
               "add": false
             }
           ],
-          "name": "minecraft:apple"
+          "name": "exile_wilderness:sunmelon_slice"
         },
         {
           "type": "minecraft:item",
@@ -1294,12 +1294,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "farm_and_charm:farmers_bread"
         },
         {
           "type": "minecraft:item",
@@ -1681,7 +1681,7 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:book"
+          "name": "ars_nouveau:blank_parchment"
         },
         {
           "type": "minecraft:tag",
@@ -1736,12 +1736,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2.0,
-                "max": 5.0
+                "max": 3
               },
               "add": false
             }
           ],
-          "name": "minecraft:bread"
+          "name": "exile_wilderness:dried_sunmelon"
         },
         {
           "type": "minecraft:item",

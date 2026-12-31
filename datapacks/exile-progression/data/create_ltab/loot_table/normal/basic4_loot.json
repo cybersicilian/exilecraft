@@ -82,13 +82,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "weight": 1,
           "quality": 0,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 9
+              "count": 5
             }
           ]
         }
@@ -481,13 +481,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "farm_and_charm:oat",
           "weight": 1,
           "quality": 0,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 9
+              "count": 5
             }
           ]
         }
@@ -655,13 +655,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat",
+          "name": "farmersdelight:rice",
           "weight": 1,
           "quality": 0,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": 9
+              "count": 5
             }
           ]
         }

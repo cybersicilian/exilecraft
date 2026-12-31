@@ -58,6 +58,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.dusk.CardInk.init();   // link translated terms before tinting their text
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
         com.cybersicilian.exile_core.skills.client.PreciseCards.init();   // figures on cards read at your Precision
+        com.cybersicilian.exile_core.skills.client.EmberEyes.init();
         com.cybersicilian.exile_core.skills.client.RuleOfThumb.init();   // sneak-look distances, Precision (#2141)
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
@@ -103,6 +104,8 @@ public final class ExileClient {
             com.cybersicilian.exile_core.recipes.RecipeBook.add(com.cybersicilian.exile_core.compat.weathering.WeatheringPages::write);
         }
         if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            com.cybersicilian.exile_core.recipes.RecipeBook.screens(
+                    new com.cybersicilian.exile_core.compat.client.StockKeeperOrders());
             com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
             com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
             com.cybersicilian.exile_core.compat.belt.client.DrivePulleyRenderer.register(modBus);   // the drive pulley's drums (#2680)

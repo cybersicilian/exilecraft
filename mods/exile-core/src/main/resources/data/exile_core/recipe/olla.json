@@ -3,12 +3,15 @@
   "category": "misc",
   "pattern": [
     "T T",
-    "T T",
+    "TWT",
     "TTT"
   ],
   "key": {
     "T": {
       "item": "minecraft:terracotta"
+    },
+    "W": {
+      "tag": "exile_core:straw"
     }
   },
   "result": {

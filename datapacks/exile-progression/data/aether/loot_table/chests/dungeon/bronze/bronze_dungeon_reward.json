@@ -50,7 +50,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:ambrosium_shard",
           "weight": 2
         },
         {
@@ -73,7 +73,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:quicksoil_glass",
           "weight": 2
         },
         {
@@ -98,7 +98,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:aechor_petal",
           "weight": 4
         },
         {

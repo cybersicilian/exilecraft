@@ -37,13 +37,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Weather, water, wolves and wreckage (#2421):
  * <ul>
  *   <li><b>Storm Chasing's Eye of the Storm</b>: lightning nobody called never lands within 8 blocks of you.</li>
- *   <li><b>Storm Chasing's Static</b>: in a thunderstorm under the sky, your blows stagger (slowed, shoved back).</li>
+ *   <li><b>Storm Chasing's Static</b>: in a thunderstorm, your blows stagger (slowed, shoved back).</li>
  *   <li><b>Swimming's Gills</b>: a drink of water lets you breathe underwater for a minute.</li>
  *   <li><b>Werewolf's Wolf Kin</b>: wild wolves never turn on you.</li>
  *   <li><b>Werewolf's Hamstring</b>: a bite from behind leaves a foe limping for five seconds.</li>
  *   <li><b>Vandalism's Bull in a China Shop</b>: sprinting, every pot and pane you run into breaks, and each heals you
  *       a little.</li>
- *   <li><b>Intimidation's Warning Shot</b>: an arrow that lands beside a hostile (within 2 blocks, missing it) makes it
+ *   <li><b>Intimidation's Warning Shot</b>: an arrow or gunshot passing a charging foe within two blocks makes it
  *       back down from its mark.</li>
  * </ul>
  */
@@ -62,11 +62,14 @@ public final class WildPerks {
         NeoForge.EVENT_BUS.addListener(WildPerks::onDrink);
         NeoForge.EVENT_BUS.addListener(WildPerks::onTarget);
         ServerPerkTicks.add(WildPerks::onTick);
-        NeoForge.EVENT_BUS.addListener(WildPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,WildPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener(WarningShots::tick);
     }
 
     /** Eye of the Storm: a natural bolt near a perk holder never lands. */
     private static void onJoin(EntityJoinLevelEvent e) {
+        if (!e.loadedFromDisk() && e.getEntity() instanceof AbstractArrow a && a.getOwner() instanceof ServerPlayer shooter)
+            WarningShots.launch(shooter,a);
         if (e.loadedFromDisk() || !(e.getEntity() instanceof LightningBolt bolt) || bolt.getCause() != null
                 || !(e.getLevel() instanceof ServerLevel level)) return;
         Vec3 at = bolt.position();
@@ -79,7 +82,7 @@ public final class WildPerks {
         if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
         LivingEntity foe = e.getEntity();
         if (foe.getType().is(Tags.EntityTypes.BOSSES)) return;
-        if (ExileSkills.has(p, STATIC) && p.level().canSeeSky(p.blockPosition()) && Sky.thunderingNear(p.level(), p.blockPosition())) {
+        if (e.getNewDamage()>0 && ExileSkills.has(p, STATIC) && Sky.thunderingNear(p.level(), p.blockPosition())) {
             CombatBalance.stagger(foe, 30, 2, 0);
             foe.knockback(0.6, p.getX() - foe.getX(), p.getZ() - foe.getZ());
             p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, foe.getX(), foe.getY(0.6), foe.getZ(), 8, 0.3, 0.3, 0.3, 0.1);
@@ -102,6 +105,11 @@ public final class WildPerks {
 
     /** Wolf Kin: a wild wolf won't take you as its mark. */
     private static void onTarget(LivingChangeTargetEvent e) {
+        if (e.getEntity() instanceof Mob mob && e.getNewAboutToBeSetTarget() instanceof ServerPlayer target
+                && WarningShots.retreats(mob,target)) {
+            e.setCanceled(true);
+            return;
+        }
         if (e.getEntity() instanceof Wolf w && !w.isTame() && e.getNewAboutToBeSetTarget() instanceof ServerPlayer p
                 && WolfKin.knows(w, p)) e.setNewAboutToBeSetTarget(null);
     }
@@ -121,17 +129,8 @@ public final class WildPerks {
         }
     }
 
-    /** Warning Shot: an arrow into the ground beside a hostile. */
     private static void onImpact(ProjectileImpactEvent e) {
-        if (!(e.getRayTraceResult() instanceof BlockHitResult hit) || !(e.getProjectile() instanceof AbstractArrow arrow)
-                || !(arrow.getOwner() instanceof ServerPlayer p) || !ExileSkills.has(p, WARNING_SHOT)) return;
-        Vec3 at = hit.getLocation();
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, new AABB(at, at).inflate(NEAR_MISS),
-                m -> m instanceof Enemy && m.getTarget() != null && !m.getType().is(Tags.EntityTypes.BOSSES))) {
-            m.setTarget(null);
-            Vec3 away = m.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(6);
-            m.getNavigation().moveTo(m.getX() + away.x, m.getY(), m.getZ() + away.z, 1.1);
-            p.level().playSound(null, m.blockPosition(), SoundEvents.ARROW_HIT, SoundSource.HOSTILE, 0.6F, 0.6F);
-        }
+        if (!e.isCanceled() && e.getProjectile() instanceof AbstractArrow arrow && !arrow.level().isClientSide())
+            WarningShots.impact(arrow,e.getRayTraceResult());
     }
 }

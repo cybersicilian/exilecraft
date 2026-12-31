@@ -7,7 +7,6 @@ advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s from exile_frontier:shards_and_steam/root
 advancement grant @s only exile_frontier:first_spark/root
 advancement grant @s until exile_frontier:first_spark/bronze_gun
-advancement grant @s until exile_frontier:first_spark/bronze_gun
 exile trial skill all 15
 give @s createbigcannons:cannon_drill 1
 give @s createbigcannons:bronze_cannon_barrel 1

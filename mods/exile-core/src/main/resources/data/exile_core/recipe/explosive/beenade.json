@@ -10,10 +10,10 @@
       "item": "minecraft:glass_bottle"
     },
     {
-      "item": "minecraft:honeycomb"
+      "tag": "exile_core:comb_wax"
     },
     {
-      "item": "minecraft:honeycomb"
+      "tag": "exile_core:comb_wax"
     }
   ],
   "result": {

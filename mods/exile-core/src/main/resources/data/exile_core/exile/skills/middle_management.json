@@ -61,8 +61,8 @@
           "name": "Pep Rally",
           "text": "a speech lifts every worker's mood in earshot",
           "level": 15,
-          "needs": "",
-          "how": "Give a speech to lift every worker's mood in earshot."
+          "needs": "a worker with colleagues in earshot",
+          "how": "Talk to a worker and choose Give a Pep Talk. Workers within sight and 16 blocks gain morale once a day."
         },
         {
           "id": "team_building",
@@ -70,7 +70,7 @@
           "text": "sneak-use a villager to give them Haste I for 20 seconds",
           "level": 25,
           "needs": "a villager",
-          "how": "Sneak-use a villager with your main hand. The villager gains Haste I for 20 seconds."
+          "how": "Crouch and use a villager or a town worker. They get Haste I for 20 seconds. Town workers also gain 10 work satisfaction."
         },
         {
           "id": "casual_friday",
@@ -78,23 +78,23 @@
           "text": "once per week, sneak-use a villager to give them Regeneration I for 20 seconds",
           "level": 40,
           "needs": "",
-          "how": "Once per player per week, sneak-use a villager with your main hand. The villager gains Regeneration I for 20 seconds."
+          "how": "Crouch and use an injured villager or town worker to give Regeneration I for 20 seconds. Once per character each week."
         },
         {
           "id": "restructuring",
           "name": "Restructuring",
           "text": "move a worker to another station without them quitting",
           "level": 65,
-          "needs": "a worker",
-          "how": "Move a worker to another station without them quitting."
+          "needs": "a nearby worker at your station",
+          "how": "Open Setup on the destination machine. In Crew choose Move beside your worker to keep their paid shift and any missed pay."
         },
         {
           "id": "hostile_takeover",
           "name": "Hostile Takeover",
           "text": "hire a worker away from another town without its grudge",
           "level": 90,
-          "needs": "",
-          "how": "Hire a worker away from another town without its grudge."
+          "needs": "a station employee in a town you belong to",
+          "how": "Ask your employee to hire a worker you know from another town for a day. Available workers cost the full displayed wage and keep their home and standing."
         }
       ]
     }

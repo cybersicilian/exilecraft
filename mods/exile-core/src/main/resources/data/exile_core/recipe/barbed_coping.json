@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "NNN",
+    "RWR",
     "SSS"
   ],
   "key": {
-    "N": {
-      "tag": "c:nuggets/iron"
+    "R": {
+      "tag": "c:rods/iron"
+    },
+    "W": {
+      "item": "superbwarfare:barbed_wire"
     },
     "S": {
       "tag": "minecraft:stone_bricks"

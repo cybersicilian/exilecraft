@@ -3,7 +3,6 @@ gamemode survival @s
 advancement grant @s from exile_core:landfall/root
 advancement grant @s only exile_frontier:tolling_ring/root
 advancement grant @s until exile_frontier:tolling_ring/route_arms
-advancement grant @s until exile_frontier:tolling_ring/route_arms
 advancement grant @s until exile_frontier:tolling_ring/root
 exile trial skill all 5
 summon minecraft:skeleton ~4 ~ ~

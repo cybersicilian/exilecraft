@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "expandeddelight:sweet_potato_crop",
+      "required": false
+    },
+    {
+      "id": "minersdelight:cave_carrots",
+      "required": false
+    }
+  ]
+}

@@ -21,7 +21,8 @@ public final class Households {
         return clamp(10+floorMod(p.id().hashCode()+p.trade().hashCode()+p.regard(),31)
                 +appetite.getOrDefault(p.id(),0)-3*min(5,dependents.getOrDefault(p.id(),0)),5,45);
     }
-    long reserve(Resident p) {
+    /** The protected balance after local food pricing and household support. */
+    public long reserve(Resident p) {
         long basic=max(6,3*max(staple,min(1_000_000,p.wage())));
         return addExact(basic,multiplyExact(3*staple,dependents.getOrDefault(p.id(),0)));
     }

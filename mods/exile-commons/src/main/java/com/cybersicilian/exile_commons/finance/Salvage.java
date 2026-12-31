@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.finance;
 
+import static com.cybersicilian.exile_commons.finance.DeskMoney.amount;
+
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static com.cybersicilian.exile_commons.finance.Contracts.*;
 import static java.lang.Math.*;
@@ -21,8 +23,8 @@ final class Salvage {
         return other!=null && !other.failed;
     }
     static String terms(long award,long fee) {
-        return "Lock "+award+" beads. The venture pays "+fee+" on signing. Next staffed trip before expiry supplies "+
-            LOT+" fresh ore after guild claims. Crew bonus "+award/4+". Venture keeps "+(award-award/4-fee)+
+        return "Lock "+amount(award)+". The venture pays "+amount(fee)+" on signing. Next staffed trip before expiry supplies "+
+            LOT+" fresh ore after guild claims. Crew bonus "+amount(award/4)+". Venture keeps "+amount((award-award/4-fee))+
             " before shift costs. Loss or no trip refunds the bounty. The fee stays with the patron.";
     }
     static boolean commission(Exchange b,Firm forge,LocalLots lots) {

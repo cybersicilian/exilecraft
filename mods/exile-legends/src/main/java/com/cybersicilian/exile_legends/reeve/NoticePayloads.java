@@ -21,6 +21,7 @@ public final class NoticePayloads {
 
     /** Both notice views use the same explicit handover. Sneak-use inspects an order or a physical shipment. */
     public static boolean transfer(String id, boolean ready, boolean secondary, boolean otherwise) {
+        if (com.cybersicilian.exile_commons.law.fence.FenceJob.ID.equals(id)) return !secondary;
         if (com.cybersicilian.exile_commons.world.TownWaste.HAUL.equals(id)) return !secondary;
         if (id.startsWith(com.cybersicilian.exile_commons.world.BuildAsks.PREFIX)) return ready && !secondary;
         if (com.cybersicilian.exile_commons.world.ErrandBoard.shipment(id)) return !secondary;

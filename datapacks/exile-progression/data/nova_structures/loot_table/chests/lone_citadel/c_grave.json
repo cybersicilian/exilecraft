@@ -239,7 +239,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "exile_tinkers:cordage"
         },
         {
           "type": "minecraft:item",
@@ -577,13 +577,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone"
+          "name": "exile_wilderness:pine_resin"
         },
         {
           "type": "minecraft:tag",
@@ -906,7 +906,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "tconstruct:silky_cloth"
         },
         {
           "type": "minecraft:item",
@@ -915,13 +915,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone"
+          "name": "botania:livingwood_twig"
         },
         {
           "type": "minecraft:tag",
@@ -1046,7 +1046,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:detritus_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1105,7 +1105,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1164,7 +1164,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:blazing_bone",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1268,7 +1268,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "ars_nouveau:magebloom_fiber"
         },
         {
           "type": "minecraft:item",
@@ -1310,7 +1310,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:grave_dust",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -1654,7 +1654,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "alexscaves:shadow_silk"
         },
         {
           "type": "minecraft:item",
@@ -1663,13 +1663,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
+                "max": 2,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bone"
+          "name": "oritech:quartz_dust"
         },
         {
           "type": "minecraft:tag",

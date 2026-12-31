@@ -13,14 +13,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:cod",
+          "name": "tide:carp",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               }
             }
           ]
@@ -28,7 +28,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:salmon",
+          "name": "tide:frostbite_flounder",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -157,7 +157,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:salmon",
+          "name": "tide:mooneye",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -270,14 +270,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:cod",
+          "name": "tide:brook_trout",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               }
             }
           ]
@@ -285,7 +285,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:salmon",
+          "name": "tide:carp",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -440,7 +440,7 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:salmon",
+          "name": "tide:mooneye",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -602,14 +602,14 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "name": "minecraft:cod",
+          "name": "tide:brook_trout",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 3
               }
             }
           ]

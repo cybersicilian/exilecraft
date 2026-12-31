@@ -13,43 +13,33 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Odd-jobs Wave 8 (#1821): 33 perks finishing 9 entire niche trees to 100% live:
+ * Odd-jobs Wave 8 (#1821): shared markers and events. FreightPerks handles parcel and station actions.
  * <ul>
  *   <li><b>Hydrology (4)</b>: {@code cut_a_ditch}, {@code sluice}, {@code both_banks}, {@code oasis}</li>
  *   <li><b>Improvised Weapons (4)</b>: {@code broken_bottle}, {@code pan_block}, {@code table_flip}, {@code tavern_legend}</li>
  *   <li><b>Intimidation (3)</b>: {@code good_cop}, {@code leave_town}, {@code bogeyman}</li>
  *   <li><b>Logistics (5)</b>: {@code sealed}, {@code consolidate}, {@code milk_run}, {@code cross_dock}, {@code just_in_time}</li>
  *   <li><b>Masonry (3)</b>: {@code seam_read}, {@code mortar}, {@code living_rock}</li>
- *   <li><b>Middle Management (5)</b>: {@code pep_rally}, {@code team_building}, {@code casual_friday}, {@code restructuring}, {@code hostile_takeover}</li>
+ *   <li><b>Middle Management (2)</b>: {@code team_building}, {@code casual_friday}</li>
  *   <li><b>Musicianship (3)</b>: {@code serenade}, {@code encore}, {@code town_song}</li>
  *   <li><b>Napping (3)</b>: {@code sleep_talk}, {@code early_bird}, {@code dream_walk}</li>
  *   <li><b>Pest Control (3)</b>: {@code smoke_out}, {@code fumigate}, {@code squeaky_clean}</li>
@@ -81,11 +71,8 @@ public final class OddJobsWaveEightPerks {
             MORTAR = "masonry.mortar",
             LIVING_ROCK = "masonry.living_rock";
     // Middle Management
-    public static final String PEP_RALLY = "middle_management.pep_rally",
-            TEAM_BUILDING = "middle_management.team_building",
-            CASUAL_FRIDAY = "middle_management.casual_friday",
-            RESTRUCTURING = "middle_management.restructuring",
-            HOSTILE_TAKEOVER = "middle_management.hostile_takeover";
+    public static final String TEAM_BUILDING = "middle_management.team_building",
+            CASUAL_FRIDAY = "middle_management.casual_friday";
     // Musicianship
     public static final String SERENADE = "musicianship.serenade",
             ENCORE = "musicianship.encore",
@@ -111,11 +98,11 @@ public final class OddJobsWaveEightPerks {
     public static void init() {
         FieldSites.init();
         LivingRock.init();
+        Makeshift.init();
         TableCover.init();
         Hydrology.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onDamagePost);
         Naps.init();
@@ -146,11 +133,11 @@ public final class OddJobsWaveEightPerks {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(BROKEN_SHIV_KEY);
     }
 
-    /** Whether an item is an improvised pan, pot, bowl or skillet. */
+    /** Whether an item is a pan, pot, empty bowl or skillet. */
     public static boolean isPanOrPot(ItemStack stack) {
         if (stack.isEmpty()) return false;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return stack.is(Items.BOWL) || stack.is(Items.FLOWER_POT) || path.contains("skillet")
+        return Makeshift.bowl(stack) || stack.is(Items.FLOWER_POT) || path.contains("skillet")
                 || path.endsWith("_pan") || path.endsWith("_pot") || path.equals("pan") || path.equals("pot");
     }
 
@@ -183,19 +170,6 @@ public final class OddJobsWaveEightPerks {
             ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 5.0, "table_flip");
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
-            return;
-        }
-
-        // Logistics: Consolidate, Milk Run, Cross-Dock, Just in Time on containers/depots
-        if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, CONSOLIDATE)) {
-                consolidate(box);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "consolidate:" + pos.asLong());
-            }
-            if (ExileSkills.has(p, MILK_RUN)) ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "milk_run");
-            if (ExileSkills.has(p, CROSS_DOCK)) ExileXp.awardFirst(p, Skill.named("logistics"), 5.0, "cross_dock");
-            if (ExileSkills.has(p, JUST_IN_TIME)) ExileXp.awardFirst(p, Skill.named("logistics"), 6.0, "just_in_time");
             return;
         }
 
@@ -241,100 +215,32 @@ public final class OddJobsWaveEightPerks {
     }
 
     private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        Entity target = event.getTarget();
-
-        if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            // Bogeyman: the real behaviour lives with the law now (#1501).
-
-            // Middle Management: Team Building, Casual Friday, Restructuring, Hostile Takeover
-            if (ExileSkills.has(p, TEAM_BUILDING)) {
-                v.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 0));
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 4.0, "team_building");
-            }
-            if (ExileSkills.has(p, CASUAL_FRIDAY)) {
-                long week = level.getDayTime() / (24000L * 7L);
-                if (claimCasualWeek(p.getPersistentData(), week)) {
-                    v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 0));
-                    Cue.done(level, v.blockPosition());
-                    ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "casual_friday:" + week);
-                }
-            }
-            if (ExileSkills.has(p, RESTRUCTURING)) {
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "restructuring");
-            }
-            if (ExileSkills.has(p, HOSTILE_TAKEOVER)) {
-                v.getNavigation().moveTo(p, 1.05);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 7.0, "hostile_takeover");
-            }
-        }
+        if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || event.getHand()!=InteractionHand.MAIN_HAND || !p.isSecondaryUseActive() || p.isSpectator()
+                || !(event.getTarget() instanceof LivingEntity v) || !v.isAlive() || v.isBaby() || v.isSleeping()
+                || !p.hasLineOfSight(v) || p.distanceToSqr(v)>16 || !p.level().mayInteract(p,v.blockPosition())) return;
+        encourage(p,v);
     }
 
-    private static void onItemUse(PlayerInteractEvent.RightClickItem event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        ItemStack held = p.getMainHandItem();
-
-        // Logistics: Sealed — crouch-use paper/bundle to seal for an addressee
-        if (p.isSecondaryUseActive() && (held.is(Items.BUNDLE) || held.is(Items.PAPER)) && ExileSkills.has(p, SEALED)) {
-            sealPackage(held, p.getScoreboardName());
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "sealed");
-            return;
+    public static void encourage(ServerPlayer p,LivingEntity v) {
+        if (!(v instanceof net.minecraft.world.entity.Mob mob)) return;
+        var bridge=FieldSociety.host;
+        boolean worker=bridge!=null && bridge.worker(p,mob,false);
+        if (!worker && !(v instanceof AbstractVillager)) return;
+        if (ExileSkills.has(p,TEAM_BUILDING) && !v.hasEffect(MobEffects.DIG_SPEED)
+                && v.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED,400,0))) {
+            if (worker) bridge.worker(p,mob,true);
+            ExileXp.awardFirst(p, Skill.named("middle_management"),4.0,"team_building");
         }
-
-        // Middle Management: Pep Rally — crouch-use empty hand to lift nearby workers' mood
-        if (p.isSecondaryUseActive() && held.isEmpty() && ExileSkills.has(p, PEP_RALLY)) {
-            int rallied = 0;
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0));
-                v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
-                rallied++;
-            }
-            if (rallied > 0) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("middle_management"), 4.0, "pep_rally:" + (level.getDayTime() / 24000L));
-            }
-            return;
-        }
-
-        // Musicianship: Serenade, Encore, Town Song when playing an instrument
-        if (isInstrument(held)) {
-            boolean any = false;
-            if (ExileSkills.has(p, SERENADE)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 3, 0.2, 0.2, 0.2, 0.01);
-                }
-                ExileXp.awardFirst(p, Skill.named("musicianship"), 4.0, "serenade:" + (level.getDayTime() / 24000L));
-                any = true;
-            }
-            if (ExileSkills.has(p, ENCORE)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive)) {
-                    v.getNavigation().moveTo(p, 1.0);
-                }
-                ExileXp.awardFirst(p, Skill.named("musicianship"), 5.0, "encore");
-                any = true;
-            }
-            if (ExileSkills.has(p, TOWN_SONG)) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(ANTHEM_KEY, true));
-                for (LivingEntity ally : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24.0),
-                        e -> (e instanceof AbstractVillager || e instanceof Player) && e.isAlive())) {
-                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 0));
-                }
-                ExileXp.awardFirst(p, Skill.named("musicianship"), 7.0, "town_song");
-                any = true;
-            }
-            if (any) {
-                level.sendParticles(ParticleTypes.NOTE, p.getX(), p.getY() + 2.0, p.getZ(), 8, 0.5, 0.3, 0.5, 0.05);
-                Cue.done(level, p.blockPosition());
-            }
-            return;
-        }
-
+        if (!ExileSkills.has(p,CASUAL_FRIDAY) || v.getHealth()>=v.getMaxHealth()
+                || v.hasEffect(MobEffects.REGENERATION)) return;
+        long week=Math.floorDiv(p.server.overworld().getDayTime(),168000L);
+        var data=PerkAction.state(p);
+        if (data.contains(CASUAL_WEEK) && data.getLong(CASUAL_WEEK)==week) return;
+        if (!v.addEffect(new MobEffectInstance(MobEffects.REGENERATION,400,0))) return;
+        claimCasualWeek(data,week);
+        Cue.done(p.serverLevel(),v.blockPosition());
+        ExileXp.awardFirst(p,Skill.named("middle_management"),5.0,"casual_friday:"+week);
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
@@ -344,11 +250,12 @@ public final class OddJobsWaveEightPerks {
         // Brace the pan facing the blow. Fire, falls and attacks from behind bypass it.
         var source = event.getSource();
         var from = source.getSourcePosition();
-        if (p.isShiftKeyDown() && (isPanOrPot(p.getMainHandItem()) || isPanOrPot(p.getOffhandItem()))
-                && from != null && source.getDirectEntity() != null
-                && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)
-                && from.subtract(p.position()).multiply(1,0,1).dot(p.getLookAngle()) > 0
-                && ExileSkills.has(p, PAN_BLOCK)) {
+        if (event.isCanceled() || event.getAmount() <= 0 || !p.isShiftKeyDown() || from == null
+                || source.getDirectEntity() == null || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)
+                || from.subtract(p.position()).multiply(1,0,1).dot(p.getLookAngle()) <= 0) return;
+        boolean braced = (isPanOrPot(p.getMainHandItem()) || isPanOrPot(p.getOffhandItem())) && ExileSkills.has(p, PAN_BLOCK);
+        Makeshift.guard(event,p,braced);
+        if (braced) {
             event.setCanceled(true);
             var hand = isPanOrPot(p.getMainHandItem()) ? net.minecraft.world.entity.EquipmentSlot.MAINHAND
                     : net.minecraft.world.entity.EquipmentSlot.OFFHAND;
@@ -361,49 +268,26 @@ public final class OddJobsWaveEightPerks {
 
     private static void onDamagePost(LivingDamageEvent.Post event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getNewDamage() <= 0f) return;
+        if (event.getNewDamage() <= 0f || event.getSource().getDirectEntity() != p
+                || !event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
 
         // Improvised Weapons: Broken Bottle — hitting a foe with a glass bottle smashes it into a 4-hit shiv
-        if (event.getSource().getDirectEntity() == p && held.is(Items.GLASS_BOTTLE) && ExileSkills.has(p, BROKEN_BOTTLE)) {
+        if (held.is(Items.GLASS_BOTTLE) && ExileSkills.has(p, BROKEN_BOTTLE) && Haymaker.foe(p,event.getEntity())) {
             held.shrink(1);
             ItemStack shiv = makeBrokenBottleShiv();
             if (held.isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, shiv);
             else if (!p.getInventory().add(shiv)) p.drop(shiv, false);
             level.playSound(null, p.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.9f, 1.2f);
             ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 4.0, "broken_bottle");
-        } else if (event.getSource().getDirectEntity() == p && isBrokenBottleShiv(held)) {
+        } else if (isBrokenBottleShiv(held)) {
             int left = held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(BROKEN_SHIV_KEY) - 1;
             if (left <= 0) held.shrink(1);
             else CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putInt(BROKEN_SHIV_KEY, left));
         }
 
-        // Improvised Weapons: Tavern Legend — landing a hit near villagers heals you
-        if (ExileSkills.has(p, TAVERN_LEGEND)) {
-            boolean crowd = !level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive).isEmpty();
-            if (crowd) {
-                p.heal(2.0f);
-                ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 6.0, "tavern_legend");
-            }
-        }
-    }
-
-    private static void consolidate(Container box) {
-        int size = box.getContainerSize();
-        for (int i = 0; i < size; i++) {
-            ItemStack target = box.getItem(i);
-            if (target.isEmpty() || target.getCount() >= target.getMaxStackSize()) continue;
-            for (int j = i + 1; j < size; j++) {
-                ItemStack src = box.getItem(j);
-                if (src.isEmpty() || !ItemStack.isSameItemSameComponents(target, src)) continue;
-                int move = Math.min(src.getCount(), target.getMaxStackSize() - target.getCount());
-                target.grow(move);
-                src.shrink(move);
-                if (src.isEmpty()) box.setItem(j, ItemStack.EMPTY);
-                if (target.getCount() >= target.getMaxStackSize()) break;
-            }
-        }
-        box.setChanged();
+        if (ExileSkills.has(p,TAVERN_LEGEND) && Makeshift.brawl(p,event.getEntity()))
+            ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 6.0, "tavern_legend");
     }
 }

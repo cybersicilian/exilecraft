@@ -9,7 +9,9 @@
   "goods": [
     "wool",
     "cloth",
-    "hides"
+    "hides",
+    "thread",
+    "straps"
   ],
   "days": 7,
   "days_of_use": 14,

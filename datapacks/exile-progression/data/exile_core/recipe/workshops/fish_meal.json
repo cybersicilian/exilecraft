@@ -1,0 +1,25 @@
+{
+  "type": "create:milling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "tide:fish_bone"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:fish_meal",
+      "count": 1
+    }
+  ],
+  "processing_time": 100
+}

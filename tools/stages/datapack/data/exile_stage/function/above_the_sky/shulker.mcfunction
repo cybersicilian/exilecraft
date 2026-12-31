@@ -1,4 +1,4 @@
-# A chest that travels full (exile_frontier:above_the_sky/shulker), act 9
+# A Chest That Travels Full (exile_frontier:above_the_sky/shulker), act 9
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -21,4 +21,4 @@ advancement grant @s until exile_frontier:above_the_sky/outer_end
 exile trial skill all 65
 give @s minecraft:dragon_breath 4
 give @s minecraft:shulker_shell 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"A chest that travels full"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"A Chest That Travels Full"}]

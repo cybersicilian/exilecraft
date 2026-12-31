@@ -3,14 +3,14 @@
   "category": "equipment",
   "pattern": [
     "L L",
-    "SGS"
+    "PGP"
   ],
   "key": {
     "L": {
       "tag": "c:leathers"
     },
-    "S": {
-      "tag": "c:ingots/steel"
+    "P": {
+      "tag": "c:plates/cobalt"
     },
     "G": {
       "tag": "c:gunpowders"

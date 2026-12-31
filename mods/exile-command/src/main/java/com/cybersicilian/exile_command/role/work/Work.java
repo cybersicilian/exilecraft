@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.role.work;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile.rules.work.WorkerSkills;
 import com.cybersicilian.exile.rules.work.goal.Stuck;
+import com.cybersicilian.exile.rules.work.job.WorkRota.SupplyTrip;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
@@ -21,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * One role's job, driven by {@code RoleGoal}: look for work about once a second, then tick it until it is done or
  * the unit is ordered, sheltered or given another role. Shared walking and lookup helpers live here.
  */
-public abstract class Work {
+public abstract class Work implements SupplyTrip {
     protected final PathfinderMob mob;
     /** What the town's alarm asks of the unit now (#1922), set by {@code RoleGoal} before each {@link #find}. */
     protected Alarm.Duty duty = Alarm.Duty.USUAL;
@@ -101,6 +102,9 @@ public abstract class Work {
         return 0.9 * WorkerSkills.carryFactor(CommonsRoles.level(level, mob, "agility"));
     }
 
+    /** The same live task decides both stray recovery and whether stuck movement may skip terrain. */
+    @Override public boolean onSupplyTrip() { return false; }
+
     public abstract Task task();
 
     /** What the roster shows while there is nothing to do. */
@@ -141,7 +145,12 @@ public abstract class Work {
             stuck.reset();
             return true;
         }
-        switch (stuck.travel(mob.level().getGameTime(), Math.sqrt(mob.distanceToSqr(c)))) {
+        boolean trip = onSupplyTrip();
+        long now = mob.level().getGameTime();
+        double distance = Math.sqrt(mob.distanceToSqr(c));
+        if (trip && FieldTrace.ENABLED && (!to.equals(walkingTo) || mob.tickCount % 100 == 0))
+            FieldTrace.walk(mob, to, loaded, false);
+        switch (trip ? stuck.onFoot(now, distance) : stuck.travel(now, distance)) {
             case GOING -> { }
             case REPATH -> searchAgain();
             case HOP -> {
@@ -149,7 +158,7 @@ public abstract class Work {
                 else if (!hop(to)) lost = true;
             }
             case GIVE_UP -> {
-                if (hops()) lost = true;
+                if (trip || hops()) lost = true;
                 else {      // roles without the watch keep re-pathing, as they always did
                     searchAgain();
                     stuck.reset();
@@ -157,6 +166,7 @@ public abstract class Work {
             }
         }
         if (lost) {
+            if (trip && FieldTrace.ENABLED) FieldTrace.walk(mob, to, loaded, true);
             mob.getNavigation().stop();
             walkingTo = to;
             return false;

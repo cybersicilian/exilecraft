@@ -250,7 +250,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "tide:soulscale",
           "weight": 5
         }
       ],

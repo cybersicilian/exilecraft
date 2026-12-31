@@ -155,10 +155,10 @@
         {
           "id": "quivers",
           "name": "Quivers",
-          "text": "carry one extra stack of bow ammo and one extra stack of gun ammo",
+          "text": "one more ammo slot of each kind (arrows, rockets, bullets), up to three",
           "level": 40,
           "needs": "",
-          "how": "Arrows and crossbow rockets share a row. Bullets, gun rockets and cells use the other. Quivers and Pouches together open three slots in each row."
+          "how": "Carry an extra stack each of arrows, rockets and bullets. With Pouches, each row holds three stacks."
         },
         {
           "id": "saddler",

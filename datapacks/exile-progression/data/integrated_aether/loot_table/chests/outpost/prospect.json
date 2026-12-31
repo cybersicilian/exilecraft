@@ -57,7 +57,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "aether:aechor_petal",
           "weight": 2
         },
         {
@@ -77,7 +77,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_iron",
+          "name": "aether:golden_amber",
           "weight": 4,
           "functions": [
             {

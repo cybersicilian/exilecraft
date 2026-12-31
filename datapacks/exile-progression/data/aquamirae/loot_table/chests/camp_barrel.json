@@ -76,12 +76,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cod",
+          "name": "tide:sturgeon",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:salmon",
+          "name": "tide:mooneye",
           "weight": 3
         },
         {
@@ -148,12 +148,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:salmon",
+          "name": "tide:carp",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather",
+          "name": "ars_nouveau:magebloom_fiber",
           "weight": 2
         },
         {
@@ -240,12 +240,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:salmon",
+          "name": "tide:carp",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather",
+          "name": "tconstruct:silky_cloth",
           "weight": 2
         },
         {
@@ -350,12 +350,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cod",
+          "name": "tide:sturgeon",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:salmon",
+          "name": "tide:frostbite_flounder",
           "weight": 3
         },
         {

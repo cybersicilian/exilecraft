@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:dyes/pink",
+    {
+      "id": "exile_tinkers:pink_gem_powder",
+      "required": false
+    }
+  ]
+}

@@ -522,7 +522,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 3
         },
         {
@@ -731,7 +731,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 3
         },
         {

@@ -53,12 +53,19 @@ public final class FieldMarks extends SavedData {
     final Map<Long,CompoundTag> sites=new HashMap<>();
     final Map<Long,Long> walls = new HashMap<>();
     final Map<UUID,CompoundTag> zones=new HashMap<>();
+    long thunderStart;
+    final Map<UUID,CompoundTag> partyPins=new HashMap<>();
     static FieldMarks get(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(new Factory<>(FieldMarks::new,FieldMarks::load,null),"exile_perk_sites");
     }
-    private static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
+    static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
         var data=new FieldMarks();
+        data.thunderStart=n.getLong("thunderStart");
         for(long pos:n.getLongArray("cracks"))data.cracks.add(pos);
+        for (var entry:n.getList("partyPins",10)) {
+            var pin=(CompoundTag)entry;
+            if (pin.hasUUID("party")) data.partyPins.put(pin.getUUID("party"),pin);
+        }
         for(var entry:n.getList("sites",10)) {
             CompoundTag t=(CompoundTag)entry;
             data.sites.put(t.getLong("pos"),t);
@@ -75,7 +82,11 @@ public final class FieldMarks extends SavedData {
         return data;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider reg) {
+        if(thunderStart!=0)n.putLong("thunderStart",thunderStart);
         if(!cracks.isEmpty())n.putLongArray("cracks",cracks.stream().mapToLong(Long::longValue).toArray());
+        var pins = new ListTag();
+        partyPins.values().forEach(pin -> pins.add(pin.copy()));
+        n.put("partyPins",pins);
         var savedZones = new ListTag();
         zones.values().forEach(zone -> savedZones.add(zone.copy()));
         n.put("raidZones", savedZones);
@@ -159,22 +170,26 @@ public final class FieldMarks extends SavedData {
                         || c.s.is(TreeFellPerks.BRANCHES) || c.s.is(BlockTags.BASE_STONE_OVERWORLD)), WildSurvey::track);
         add("foraging.pitch_glue", "knife or axe, then damaged gear", "Tap spruce, pine or fir. Return a day later with worn gear.",
                 c -> c.edit() && WildSurvey.conifer(c.s), FieldMarks::pitch);
-        add("gardening.weed_mat", "sacking or wool", "Suppress weeds at a plant.",
-                c -> c.edit() && c.hand(".*(sack|wool|burlap)") && (c.s.is(BlockTags.CROPS) || c.s.is(BlockTags.FLOWERS)), c -> place(c,"mat",1,96000));
-        add("gardening.stake", "stick", "Stake a flower upright.",
-                c -> c.edit() && c.h.is(Items.STICK) && c.s.is(BlockTags.FLOWERS), c -> place(c,"stake",1,96000));
-        add("grounding.wet_finger", "wet empty hand", "Check a wire without touching it.",
-                c -> c.h.isEmpty() && c.at(".*(wire|cable|redstone).*") && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c)), c -> c.show(new ItemStack(c.l.hasNeighborSignal(c.b) || c.s.getSignal(c.l,c.b,Direction.UP)>0 ? Items.REDSTONE_TORCH:Items.STICK)));
+        GardenBeds.init();
+        add("grounding.wet_finger", "a wet empty hand and a signal source or energy storage", "Read the actual signal strength or stored FE without taking power.",
+                c -> c.h.isEmpty() && c.block && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c))
+                        && JumpStart.sense(c) != null, c -> c.say(JumpStart.sense(c)));
+        add("grounding.jump_start", "an empty hand and a drained energy input",
+                "Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world.",
+                JumpStart::ready,JumpStart::connect);
         add("grounding.earth_stake", "a lightning rod", "Ground the area.",
                 c -> c.edit() && c.h.is(Items.LIGHTNING_ROD), c -> place(c,"ground",1,168000));
-        add("hosting.lay_the_table", "a bowl", "Set a place for a guest.",
-                c -> c.edit() && c.h.is(Items.BOWL), c -> place(c,"seat",1,12000));
-        add("hosting.light_in_the_window", "a candle", "Invite visitors at a window.",
-                c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*"), c -> place(c,"window",1,12000));
+        Hosting.register();
+        add("hosting.lay_the_table", "a plain bowl", "Set a place at a home table for one visiting guest.",
+                c -> HomeMeals.table(c) && HomeMeals.bowl(c.h), c -> place(c,"seat",1,12000));
+        add("hosting.light_in_the_window", "a candle at a glass window", "Call nearby townsfolk inside while you are home.",
+                c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*") && Hosting.window(c.p,c.b),
+                c -> place(c,"window",1,12000));
         add("husbandry.bait_hive", "honeycomb and empty hive", "Bait an empty hive with honeycomb for the local spring.",
                 c -> c.edit() && c.h.is(Items.HONEYCOMB) && c.l.getBlockEntity(c.b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty(), c -> place(c,"hive",1,4800000));
-        add("hydrology.puddle_clay", "clay", "Line a water channel bank.",
-                c -> c.edit() && c.h.is(Items.CLAY_BALL) && FieldCraft.byWater(c) && c.s.is(BlockTags.DIRT), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
+        add("hydrology.puddle_clay", "a clay ball and a bank beside a dug ditch",
+                "Pack one side of the ditch. Water still runs along it and seeps through the open banks.",
+                c -> Hydrology.line(c, false), c -> Hydrology.line(c, true));
         add("licking.lick_and_stick", "paper", "Stick a note to a wall.",
                 c -> c.edit() && c.h.is(Items.PAPER), c -> place(c,"paper",1,240000));
         add("masonry.scribe_a_line", "chisel or flint", "Score a line. Mine its center with a pick to split the matching stone on either side.",
@@ -183,8 +198,6 @@ public final class FieldMarks extends SavedData {
                 c -> Naps.wall(c.p), Naps::sit);
         add("napping.hammock", "two strings and two trees", "Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down.",
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STRING) && c.h.getCount()>=2, Hammocks::sling);
-        add("property.to_let", "a sign", "Offer a vacant home for inspection.",
-                c -> c.edit() && c.hand(".*sign") && Houses.inHome(c.p,c.b), c -> place(c,"vacant",1,24000));
         add("siegecraft.sponge_the_bore", "wet sponge", "Swab a cannon for its next charge.",
                 c -> c.edit() && com.cybersicilian.exile_core.compat.cbc.CbcMounts.isMount(c.s) && c.h.is(Items.WET_SPONGE), Artillery::sponge);
         add("siegecraft.lay_the_gun", "an assembled cannon mount", "Sight along the barrel.",
@@ -413,12 +426,13 @@ public final class FieldMarks extends SavedData {
         for(var i:e.getDrops()) if(is(i.getItem(),".*seed.*|potato|carrot")) sign(i.getItem(),t.getString("label"));
     }
     static void trample(BlockEvent.FarmlandTrampleEvent e) {
-        if(e.getLevel() instanceof ServerLevel l && (markedAt(l,e.getPos(),"mulch") || markedAt(l,e.getPos().above(),"stake"))) e.setCanceled(true);
+        if(e.getLevel() instanceof ServerLevel l && (markedAt(l,e.getPos(),"mulch") || GardenBeds.staked(l,e.getPos().above()))) e.setCanceled(true);
     }
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
+        if (t != null && GiftDelivery.BED.equals(t.getString("kind"))) return;
+        if(t==null || PreservingWork.batch(t.getString("kind")) || FlowerCare.planted(t) || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -429,6 +443,18 @@ public final class FieldMarks extends SavedData {
         var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
         if(t==null) return;
         switch(t.getString("kind")) {
+            case GiftDelivery.BED -> GiftDelivery.collect(e,p,t);
+            case "egg" -> {
+                if (!p.isShiftKeyDown() || !e.getItemStack().isEmpty()) return;
+                var marks = get(p.serverLevel());
+                if (Characters.is(p,t.getUUID("owner"))) {
+                    marks.sites.remove(e.getPos().asLong());
+                    marks.setDirty();
+                    Cue.done(p.serverLevel(),e.getPos());
+                } else Cue.no(p);
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
             case CampSkills.BAG -> {
                 if(p.isShiftKeyDown() && e.getItemStack().isEmpty() && CampSkills.take(p,e.getPos(),t)) {
                     e.setCanceled(true);
@@ -451,11 +477,15 @@ public final class FieldMarks extends SavedData {
     static void tick(LevelTickEvent.Post e) {
         if(!(e.getLevel() instanceof ServerLevel l) || l.getGameTime()%10!=0) return;
         var m=get(l);
+        if (m.thunderStart!=0 && !l.isThundering()) {
+            m.thunderStart=0;
+            m.setDirty();
+        }
         BuiltWork.repair(l,m);
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
-                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece","timer").contains(t.getString("kind"))) {
+                if(l.getGameTime()>=t.getLong("end") && !PreservingWork.batch(t.getString("kind")) && !Set.of("hat","snow","root","resin","glimmer","piece","timer",GiftDelivery.BED).contains(t.getString("kind"))) {
                     m.sites.remove(pos.asLong()); m.setDirty();
                 }
                 continue;
@@ -466,8 +496,20 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (PreservingWork.batch(k)) return PreservingWork.tick(l,b,t);
+        if (JumpStart.SITE.equals(k)) return JumpStart.pulse(l,b,s,t);
+        if (FlowerCare.planted(t)) return FlowerCare.tick(l,b,s,t);
         if (CampSkills.BAG.equals(k)) return CampSkills.bag(l,b,s,t);
+        if (GiftDelivery.BED.equals(k) || GiftDelivery.RIBBON.equals(k)) return GiftDelivery.tick(l,b,s,t);
         if (GemAdornments.SITE.equals(k)) return GemAdornments.tick(l,b,t);
+        if (k.equals("egg")) {
+            if (!s.is(BlockTags.DOORS) || !name(s).equals(t.getString("block"))) return false;
+            var side=Direction.from3DDataValue(t.getInt("side"));
+            var pt=b.getCenter().add(Vec3.atLowerCornerOf(side.getNormal()).scale(.51));
+            l.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.EGG)),
+                    pt.x,pt.y,pt.z,3,.11,.13,.11,.01);
+            return true;
+        }
         if (k.equals("bones")) return !end && name(s).equals(t.getString("block"));
         if (k.equals("orchard")) return !FarmPerks.orchard() || OrchardWork.tick(l, b, t);
         if(k.equals(FieldClamp.SITE)){
@@ -535,22 +577,16 @@ public final class FieldMarks extends SavedData {
             case "prune" -> {
                 if(!winter(l)) { Block.popResource(l,b,new ItemStack(Items.APPLE,2)); return false; }
             }
-            case "mat" -> {
-                if(l.getGameTime()%200==0) for(Direction d:Direction.Plane.HORIZONTAL)
-                    if(l.getBlockState(b.relative(d)).is(Blocks.SHORT_GRASS)) l.removeBlock(b.relative(d),false);
-            }
+            case "mat" -> GardenBeds.weed(l,b,t);
             case "stake" -> {
-                if(!s.canSurvive(l,b)) return false;
-                for(Mob mob:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(.6)))
-                    if(mob instanceof Animal) push(mob,mob.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.25));
+                if (!s.canSurvive(l,b)) return false;
+                GardenBeds.protect(l,b);
             }
-            case "window","seat","vacant" -> {
-                if(l.getGameTime()%60==0) for(Mob m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(12),PerkAction::town)) {
-                    if(m.distanceToSqr(b.getCenter())<3) { if(k.equals("seat")) { m.getNavigation().stop(); m.setPose(Pose.SITTING); start(m,"seated",120); } }
-                    else m.getNavigation().moveTo(b.getX()+.5,b.getY()+1,b.getZ()+.5,1);
-                    if(k.equals("seat")) break;
-                }
+            case "hedge" -> { return GardenBeds.turn(l,b,t); }
+            case "vacant" -> {
+                if (!PropertyPerks.inspect(l, b, t)) return false;
             }
+            case "window","seat" -> Hosting.welcome(l,b,t,k.equals("seat"));
             case "salt" -> SaltThreshold.show(l,b,s);
             case "trefoil","ground" -> {
                 for(ServerPlayer p:l.players()) if(p.blockPosition().closerThan(b,5)) {

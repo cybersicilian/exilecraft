@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.multiblock.MultiblockPattern.Cell;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
+import com.cybersicilian.exile_core.multiblock.service.BatchFuel;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * only commissioned sites. Never read a partial footprint as battle damage. */
 @EventBusSubscriber(modid = ExileCore.MODID)
 public record FortPlan(MultiblockDefinition definition, Job job, int range, int interval, Motion motion,
-                       ResourceLocation fuel, Map<Character, Socket> sockets, List<Map<String, BlockPos>> surfaces,
+                       BatchFuel fuel, Map<Character, Socket> sockets, List<Map<String, BlockPos>> surfaces,
                        List<List<Cell>> rotations, List<com.cybersicilian.exile.rules.multiblock.MultiblockPattern.Bounds> bounds) {
     enum Job { VOLLEY, SALVO, GATE, WATCH, SEISMIC, BOLT, CANNON, FROST, GRAVE, STORM, FLAK, SHIELD, COMMAND }
     public enum Motion { BOW, SLIDE, WINCH, SCOPE, NEEDLE, TORSION, LIFT, CRYSTAL, BELL, COIL, RADAR, HALO, DISH }
@@ -80,7 +81,7 @@ public record FortPlan(MultiblockDefinition definition, Job job, int range, int 
         if (!pattern.keys().containsKey(pattern.controller()) || pattern.cellsOf('!',0).size()!=1
                 || pattern.cellsOf('M',0).size()!=1 || !pattern.cellsOf('M',0).getFirst().equals(new Cell(0,-1,0,'M')))
             throw new IllegalArgumentException("Need one drive and one magazine below the controller");
-        var fuel = config.has("fuel") ? ResourceLocation.parse(config.get("fuel").getAsString()) : null;
+        var fuel = BatchFuel.read(config);
         boolean powered = switch (job) {
             case FROST, GRAVE, STORM, SHIELD, COMMAND -> true;
             default -> false;

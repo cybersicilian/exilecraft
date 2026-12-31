@@ -12,16 +12,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tide:soulscale",
           "weight": 12,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              },
+              "count": 3,
               "add": false
             }
           ]
@@ -175,7 +171,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chorus_fruit",
+          "name": "exile_core:platinum_wire",
           "weight": 4,
           "functions": [
             {
@@ -221,7 +217,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
+          "name": "tconstruct:ender_slime_ball",
           "weight": 1,
           "functions": [
             {
@@ -241,7 +237,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "oritech:small_platinum_dust",
           "weight": 3,
           "functions": [
             {

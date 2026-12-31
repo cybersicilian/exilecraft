@@ -2,7 +2,13 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:oxeye_daisy"
+      "item": "create:attribute_filter"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "create:gearshift"
     }
   ],
   "output": {

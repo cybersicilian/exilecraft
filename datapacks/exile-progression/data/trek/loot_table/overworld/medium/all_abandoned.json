@@ -253,7 +253,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "create:brass_nugget",
           "weight": 2
         }
       ],
@@ -465,7 +465,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "immersiveengineering:wirecoil_copper",
           "weight": 2
         }
       ],
@@ -685,7 +685,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
+          "name": "exile_wilderness:sunmelon_slice",
           "weight": 1
         },
         {
@@ -764,7 +764,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "tconstruct:cinderslime_nugget",
           "weight": 1,
           "functions": [
             {

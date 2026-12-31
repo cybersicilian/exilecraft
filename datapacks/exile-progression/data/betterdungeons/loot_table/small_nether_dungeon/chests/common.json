@@ -40,17 +40,13 @@
           ]
         },
         {
-          "name": "minecraft:iron_ingot",
+          "name": "immersiveengineering:slag_glass",
           "type": "minecraft:item",
           "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 4.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 3
             }
           ]
         },
@@ -323,11 +319,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "tconstruct:nether_grout",
           "weight": 2
         },
         {
-          "name": "minecraft:book",
+          "name": "tconstruct:blazing_bone",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -371,17 +367,13 @@
           ]
         },
         {
-          "name": "minecraft:gold_nugget",
+          "name": "tconstruct:blazing_bone",
           "type": "minecraft:item",
           "weight": 15,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 4.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 3
             }
           ]
         },

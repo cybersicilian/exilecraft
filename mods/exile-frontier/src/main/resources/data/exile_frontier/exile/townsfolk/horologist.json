@@ -29,6 +29,17 @@
       "item": "exile_core:tensium_dust",
       "count": 1,
       "copper": 1200
+    },
+    {
+      "item": "create:cogwheel",
+      "count": 2,
+      "copper": 45,
+      "per_day": 1
+    },
+    {
+      "item": "create:electron_tube",
+      "copper": 185,
+      "per_day": 1
     }
   ],
   "verb": {

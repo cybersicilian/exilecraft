@@ -9,6 +9,8 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
+from tag_names import tag_label
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
 from power_terms import display  # noqa: E402
 
@@ -39,7 +41,7 @@ def results(row: dict) -> list[str]:
 
 
 def for_article(site, key: str, owner: str) -> bool:
-    return bool(owner) and site.info(key.partition("|")[0].lstrip("~"))["s"] == owner
+    return bool(owner) and site.info(key.partition("|")[0])["s"] == owner
 
 
 def link(recipe=None, item=None, title: str = "") -> str:
@@ -94,9 +96,15 @@ class RecipeIndex:
         self.tags: list = []
         self.slots: list = []
         self.item_ids: dict[str, int] = {}
+        self.rows: dict[int, str] = {}
         self.tag_ids: dict[str, int] = {}
         self.slot_ids: dict[tuple, int] = {}
         self.tools = set(site.w.get("tools", ()))
+        # Membership is independent of the in-game recipe viewer's visibility.
+        self.hidden = set(site.w.get("hidden_items", ()))
+
+    def hidden_item(self, index: int) -> bool:
+        return self.items[index][0].partition("|")[0] in self.hidden
 
     def item(self, key: str) -> int:
         if key in self.item_ids:
@@ -106,7 +114,7 @@ class RecipeIndex:
         fluid = key.startswith("~")
         if fluid:
             name = site.w.get("fluids", {}).get(key[1:]) or key.split(":")[-1].replace("_", " ").title()
-            info = site.info(key[1:])
+            info = site.info(key)
             page = info["s"] if info["s"] in site.by_slug else ""
             icon = site.icon(site.w.get("fluid_icons", {}).get(key[1:]) or info.get("sp")) or ""
         else:
@@ -126,6 +134,10 @@ class RecipeIndex:
                     if len(sources) == 2:
                         break
         idx = self.item_ids[key] = len(self.items)
+        if hasattr(site, "item_url"):
+            url = site.item_url(base, info if fluid else it)
+            if "#" in url:
+                self.rows[idx] = url
         self.items.append((key, label(name), icon, page, int(resource(key)), int(key in self.tools), *([sources] if sources else [])))
         return idx
 
@@ -168,8 +180,13 @@ class RecipeIndex:
     def export(self, targets: dict) -> dict:
         public = self.site.w["recipes"]
         rows = [self.recipe(r, targets.get(i, "")) for i, r in enumerate(public)]
-        rows.extend(self.recipe(r, "") for r in self.site.w.get("intermediates", ()))
+        rows.extend(self.recipe(r, targets.get(i, "")) for i, r in
+                    enumerate(self.site.w.get("intermediates", ()), len(public)))
+        for name in self.site.w.get("catalogue_tags", {}).values():
+            self.tag(name, self.site.w["tags"][name])
         return {"version": 1, "items": self.items, "tags": self.tags, "slots": self.slots, "public": len(public),
+                "rows": self.rows, "hidden": [i for i in range(len(self.items)) if self.hidden_item(i)],
+                "tagLabels": {name: tag_label(name) for name, _ in self.tags},
                 "recipes": rows}
 
 
@@ -178,15 +195,77 @@ class RecipeIndex:
 # fallback where pagination no longer produces that URL. The item index stays
 # canonical, and a surviving recipe fragment can still find its grid.
 EARLIER_PAGES = {
-    2: ("alfglass--uses bifrost-block--uses bifrost-pane--uses brick-stairs-block "
+    2: ("process-neo-tinkers-ore-melting "
+        "flint--uses alfglass--uses bifrost-block--uses bifrost-pane--uses brick-stairs-block "
         "brick-wall-block brown-mushroom-brick cobbled-cragstone--uses cobbled-laterit--uses "
         "cobbled-marlstone--uses cobbled-slate--uses draconium-core--uses fluid-tank-create--uses "
         "layered-alpine-gneiss managlass--uses managlass-pane--uses mossy-alpine-gneiss "
         "mossy-cobbled-limestone mossy-layered-alpine-gneiss mossy-limestone polished-petrified-wood "
-        "rebar--uses wooden-bucket-of-milk--uses"),
-    3: "alpine-gneiss-block mossy-laterit mossy-marlstone-block mossy-slate-block mossy-travertin-block rebar--uses",
-    6: "mossy-cobbled", 7: "mossy-cobbled",
+        "rebar--uses wooden-bucket-of-milk--uses empty-fan-catalyst--uses"),
+    3: "alpine-gneiss-block mossy-laterit mossy-marlstone-block mossy-slate-block mossy-travertin-block rebar--uses "
+       "empty-fan-catalyst process-create-item-application",
+    4: "empty-fan-catalyst torch--uses", 5: "gunpowder--uses",
+    6: "mossy-cobbled lead", 7: "mossy-cobbled platinum",
+    8: "process-neo-tinkers-melting", 9: "cat-mods",
+    58: "process-stonecutter", 59: "process-stonecutter",
 }
+
+
+# Preserve saved catalogue URLs when corrected mod names change their slug.
+CATEGORY_MOVES = {
+    "aeronautics": "create-aeronautics", "alexscaves": "alex-s-caves-continued",
+    "avaritia-integration": "avaritiaintegration", "createaddition": "create-crafts-additions",
+    "createdeco": "create-deco", "deep-aether": "deep-aether-ids", "dtquark": "dynamic-trees-for-quark",
+    "dtterralith": "dynamic-trees-terralith", "mcwdoors": "macaw-s-doors", "mcwtrpdoors": "macaw-s-trapdoors",
+    "modulargolems": "modular-golems", "mysticalagradditions": "mystical-agradditions",
+    "ntgl": "nukateam-s-gun-lib", "railways": "create-steam-n-rails-1-21-1",
+    "simulated": "create-simulated", "starbunclemania": "starbuncle-mania-ids",
+}
+
+# A pack without an optional recipe provider has no process to display.
+# Retain the station article where it exists, otherwise open the active book.
+PROCESS_MOVES = {
+    "twilightforest-drying": "drying-rack",
+    "lab": "process-laboratory", "part-builder": "process-part-builder-wood",
+    "apothic-enchanting-infusion-keep-nbt": "apothic-enchanting",
+    "dark-altar": "inventory-goety-dark-altar", "farmersrespite-brewing": "recipe-chain",
+    "framing-table": "inventory-storagedrawers-framing-table",
+    "mekanism-crushing": "recipe-chain", "mekanism-enriching": "recipe-chain",
+    "oak-drying-rack": "inventory-twilightforest-oak-drying-rack", "oak-sign": "inventory-minecraft-oak-sign",
+    "stone-altar": "inventory-werewolves-stone-altar",
+}
+
+
+# A handful of mods had both a manifest article and a second namespace
+# entry. Keep the namespace slug, with one search result for each mod.
+MOD_MOVES = {
+    "create-aeronautics": "aeronautics",
+    "create-let-the-adventure-begin": "create-ltab",
+    "dungeons-and-taverns-ancient-city-overhaul": "mr-dungeons-andtavernsancientcityoverhaul",
+    "mes-moog-s-end-structures": "mes",
+}
+
+
+def moved_pages():
+    yield "traced-signature-of-s", "skill-forgery"
+    yield from MOD_MOVES.items()
+    for old, new in CATEGORY_MOVES.items():
+        yield "cat-" + old, "cat-" + new
+    for number in range(2, 6):
+        yield f"cat-alexscaves--p{number}", f"cat-alex-s-caves-continued--p{number}"
+    for old, new in PROCESS_MOVES.items():
+        yield "process-" + old, new
+        if old == "twilightforest-drying":
+            yield f"process-{old}--p2", new + "--p2"
+        elif old in {"dark-altar", "mekanism-crushing", "mekanism-enriching"}:
+            yield f"process-{old}--p2", new
+    for number in range(16, 26):
+        yield f"copper--uses--p{number}", "copper"
+    for number in range(6, 16):
+        yield f"coral-fragments--p{number}", "coral-fragments"
+    for number, slugs in EARLIER_PAGES.items():
+        for slug in slugs.split():
+            yield f"{slug}--p{number}", slug.removesuffix("--uses")
 
 
 def bookmarks(out: Path, targets: dict) -> None:
@@ -197,15 +276,14 @@ def bookmarks(out: Path, targets: dict) -> None:
         if fragment:
             routes[fragment] = path
     (out / "recipe-routes.json").write_text(json.dumps(routes, separators=(",", ":")), encoding="utf-8")
-    for number, slugs in EARLIER_PAGES.items():
-        for slug in slugs.split():
-            target = slug.removesuffix("--uses") + ".html"
-            page = out / f"{slug}--p{number}.html"
-            if not page.exists() and (out / target).is_file():
-                page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Recipes</title>'
-                                f'<script>location.replace("{target}" + location.hash)</script>'
-                                f'<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>'
-                                f'<a href="{target}">View Recipes</a></html>', encoding="utf-8")
+    for old, new in moved_pages():
+        target = new + ".html"
+        page = out / (old + ".html")
+        if not page.exists() and (new == "recipe-chain" or (out / target).is_file()):
+            page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Starfall Wiki</title>'
+                            f'<script>location.replace("{target}" + location.hash)</script>'
+                            f'<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>'
+                            f'<a href="{target}">Open Wiki Page</a></html>', encoding="utf-8")
 
 
 ARTICLE_ASSETS = ("recipe-chain.css", "recipe-wiki.css", "recipe-hints.js", "recipe-choices.js", "recipe-wiki.js")
@@ -216,15 +294,16 @@ def asset(name: str, raw: bytes) -> str:
     return f'<link rel="stylesheet" href="{url}">' if name.endswith(".css") else f'<script defer src="{url}"></script>'
 
 
-@lru_cache(maxsize=2)
-def article_assets(interactive: bool) -> str:
-    names = ARTICLE_ASSETS if interactive else ("recipe-wiki.css",)
-    return "".join(asset(name, (WEB / name).read_bytes()) for name in names)
+@lru_cache(maxsize=1)
+def article_assets() -> str:
+    return "".join(asset(name, (WEB / name).read_bytes()) for name in ARTICLE_ASSETS)
 
 
 def publish(site, book, write, out: Path, title: str):
     site.stations.publish(book)
     site.ingredients.write(out)
+    from paging import illustrate_rows
+    illustrate_rows(out, site.references)
     bookmarks(out, book.targets)
     data = RecipeIndex(site).export(book.targets)
     # A plain external script makes a downloaded wiki usable over file:// too.

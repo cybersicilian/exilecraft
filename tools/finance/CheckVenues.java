@@ -49,7 +49,7 @@ public final class CheckVenues {
         System.out.println("PASS desk-specific suggested limits, empty venues, own orders and preserved manual price");
         Exchange after=b.draft();
         after.act("p-buyer",0,b.revision,directed);
-        assert TradingDesk.review(b,after,"p-buyer",directed,0,0).contains("fee on these fills 1");
+        assert TradingDesk.review(b,after,"p-buyer",directed,0,0).contains("fee on these fills "+DeskMoney.amount(1));
         assert after.cash("p-buyer")==950 && after.cash("p-owner")==729;
         assert after.orders.get(sale).units()==1 && after.orders.get(cheap).units()==2;
         assert after.firm(desk).commissions==1 && after.cash("f"+desk)==12;

@@ -1,14 +1,15 @@
 {
-  "_comment": "Lockpicking (#1431): a warded lock, iron's plain baseline. A shackle of the metal's nuggets over its ingot body (docs/progression/material-roles.md).",
+  "_comment": "Lockpicking (#1431): a warded lock, iron's plain baseline. Bend a rod over the plate and pin both sides with nuggets.",
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "N N",
-    "NIN"
+    " R ",
+    "NPN"
   ],
   "key": {
     "N": { "tag": "c:nuggets/iron" },
-    "I": { "tag": "c:ingots/iron" }
+    "R": { "tag": "c:rods/iron" },
+    "P": { "tag": "c:plates/iron" }
   },
   "result": { "id": "exile_core:iron_lock", "count": 1 }
 }

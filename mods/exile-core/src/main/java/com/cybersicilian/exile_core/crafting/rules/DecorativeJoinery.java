@@ -13,7 +13,7 @@ final class DecorativeJoinery {
     private DecorativeJoinery() {}
 
     static JsonObject bridge(JsonObject r) {
-        return fasten(r, 6, text(r.get("group")).equals("stone_stairs") ? "minecraft:clay_ball" : PEG);
+        return fasten(r, 6, text(r.get("group")).equals("stone_stairs") ? MORTAR : PEG);
     }
 
     static JsonObject fit(JsonObject r, String out, JsonObject key, String metalFastener) {
@@ -39,7 +39,7 @@ final class DecorativeJoinery {
             if (inputs.stream().anyMatch(i -> i.startsWith("#c:ingots/")))
                 return fasten(r, 4, "minecraft:copper_ingot");
             if (inputs.stream().anyMatch(i -> i.contains("nether_brick")))
-                return fasten(r, 6, "minecraft:clay_ball");
+                return fasten(r, 6, MORTAR);
             // Thread metal mesh, wiring and sheet to their posts with the same stock as the brackets.
             if (inputs.stream().anyMatch(i -> i.startsWith("#c:plates/") || i.startsWith("#c:wires/")
                     || i.endsWith("_metal_sheet"))) return fasten(r, 4, metalFastener, metalFastener);
@@ -48,7 +48,7 @@ final class DecorativeJoinery {
         if (out.endsWith("_plank_wall") && inputs.stream().noneMatch(i -> i.endsWith("_wall")))
             return fasten(r, 4, PEG, PEG);
         if (out.endsWith("_wall") && (out.startsWith("mcwfences:") || out.startsWith("everycomp:")))
-            return fasten(r, 6, "minecraft:clay_ball");
+            return fasten(r, 6, MORTAR);
         if (out.endsWith("_stairs") && (out.startsWith("mcwstairs:") || out.startsWith("everycomp:")))
             return fasten(r, 4, FRAME, PEG, PEG);
         if ((out.endsWith("_railing") || out.endsWith("_banister")) &&

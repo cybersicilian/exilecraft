@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:minecart|minecraft:*_minecart",
+        "match": "minecraft:minecart|minecraft:*_minecart|#exile_core:ledger/rail_carts|#exile_core:ledger/freight_carts",
         "count": 1
       }
     },

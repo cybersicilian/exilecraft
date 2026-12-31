@@ -1,15 +1,22 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.company.CompanyGameTest;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.EatingPerks;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.implant.CyberneticsPerks;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -19,6 +26,44 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class OddJobsWaveGameTest {
     private OddJobsWaveGameTest() {}
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aCompanionPaysForOneFile(GameTestHelper h) {
+        var baker = MockPlayers.join(h,"cake_baker");
+        var prisoner = MockPlayers.join(h,"cake_prisoner");
+        var base = new BlockPos(2,1,2);
+        h.setBlock(base,Blocks.STONE);
+        var at = h.absolutePos(base.above());
+        MockPlayers.check(h,List.of(baker,prisoner),() -> {
+            var level = h.getLevel();
+            baker.moveTo(at.west().getCenter());
+            MockPlayers.trained(prisoner,at.east(),Skill.named("doing_time"),65,OddJobsWaveSixPerks.FILE_IN_A_CAKE);
+            baker.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_NUGGET,2));
+            var whole = Blocks.CAKE.defaultBlockState();
+            level.setBlockAndUpdate(at,whole);
+            if (OddJobsWaveSixPerks.bake(baker,at)) return "Cake accepted without a party";
+            CompanyGameTest.party(baker,prisoner);
+            ItemStack result = ItemStack.EMPTY;
+            try {
+                level.setBlockAndUpdate(at,whole.setValue(CakeBlock.BITES,1));
+                if (OddJobsWaveSixPerks.bake(baker,at) || baker.getMainHandItem().getCount()!=2)
+                    return "Partly eaten cake spent a nugget";
+                level.setBlockAndUpdate(at,whole);
+                if (!OddJobsWaveSixPerks.bake(baker,at) || !level.isEmptyBlock(at)
+                        || baker.getMainHandItem().getCount()!=1 || OddJobsWaveSixPerks.bake(baker,at))
+                    return "One cake and one nugget must make one file";
+                for (var stack : baker.getInventory().items) if (OddJobsWaveSixPerks.hasFileInCake(stack)) {
+                    if (!result.isEmpty() || stack.getCount()!=1) return "Duplicate file";
+                    result = stack;
+                }
+                if (!OddJobsWaveSixPerks.bakedFor(prisoner,result) || OddJobsWaveSixPerks.bakedFor(baker,result))
+                    return "Cake not restricted to a different party member";
+            } finally {
+                CompanyGameTest.part(baker,prisoner);
+            }
+            return OddJobsWaveSixPerks.bakedFor(prisoner,result) ? "Cake survived departure from the party" : null;
+        });
+    }
 
     @GameTest(template = "empty", batch = "perk_verbs")
     public static void exhibitHistory(GameTestHelper h) {
@@ -152,9 +197,6 @@ public final class OddJobsWaveGameTest {
         ItemStack writ = new ItemStack(Items.PAPER);
         OddJobsWaveSevenPerks.forgePaper(writ, true, true);
         h.assertTrue(OddJobsWaveSevenPerks.isForged(writ), "Forged trade writ marker sticks");
-        ItemStack gift = new ItemStack(Items.BREAD);
-        OddJobsWaveSevenPerks.wrapGift(gift, "Maren", true, true);
-        h.assertTrue(OddJobsWaveSevenPerks.isGiftWrapped(gift), "Wrapped gift marker sticks");
         ItemStack pkg = new ItemStack(Items.PAPER);
         OddJobsWaveEightPerks.sealPackage(pkg, "Bram");
         h.assertTrue(OddJobsWaveEightPerks.isSealedPackage(pkg), "Logistics sealed package marker sticks");

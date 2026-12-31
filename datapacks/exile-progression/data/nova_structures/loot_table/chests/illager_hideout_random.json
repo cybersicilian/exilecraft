@@ -447,7 +447,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "goety:chill_fabric",
           "functions": [
             {
               "function": "minecraft:set_count",

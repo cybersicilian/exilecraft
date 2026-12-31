@@ -10,15 +10,18 @@ import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
@@ -45,11 +48,19 @@ public final class ZigguratGameTest {
         return TestPlayers.spawn(helper, Vec3.atBottomCenterOf(zg.at(0, 1, ZigguratPlan.interiorHalf(1) - 2)), name);
     }
 
+    private static void pressStone(ServerLevel level, BlockPos pos, TestPlayer player) {
+        Vec3 spot = Vec3.atBottomCenterOf(pos.south(2));
+        player.moveTo(spot.x, spot.y, spot.z, 180, 0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0.499, 0), Direction.UP, pos, false);
+        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+    }
+
     @GameTest(template = "empty", batch = "ziggurat", timeoutTicks = 3600)
     public static void protectedSealedClearedAndLeft(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Ziggurat zg = ZigguratSites.raiseAt(level, FAR, FAR);
-        TestPlayer[] who = new TestPlayer[2];
+        TestPlayer[] who = new TestPlayer[3];
         BlockPos[] wallAt = new BlockPos[1]; // known once the builder has sited the plinth (baseY)
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(zg.built, "the ziggurat was not raised"))
@@ -58,6 +69,7 @@ public final class ZigguratGameTest {
                     BlockState before = level.getBlockState(wall);
                     helper.assertFalse(before.isAir(), "floor 1 has no wall at " + wall);
                     who[0] = enter(helper, zg, "zig_climber");
+                    who[2] = enter(helper, zg, "zig_companion");
                     helper.assertFalse(who[0].gameMode.destroyBlock(wall), "a player broke the standing ziggurat's wall");
                     level.explode(null, wall.getX() + 0.5, wall.getY() + 0.5, wall.getZ() + 0.5, 4.0F, Level.ExplosionInteraction.TNT);
                     helper.assertTrue(level.getBlockState(wall).equals(before), "an explosion broke the wall");
@@ -69,11 +81,13 @@ public final class ZigguratGameTest {
                 .thenWaitUntil(() -> helper.assertTrue(zg.run.state() == State.RUNNING, "the gate never sealed"))
                 .thenExecute(() -> {
                     helper.assertTrue(zg.party.contains(who[0].getUUID()), "the climber is not in the party");
+                    helper.assertTrue(zg.party.contains(who[2].getUUID()), "the companion missed the gathering");
                     for (BlockPos p : zg.gate()) {
                         helper.assertTrue(level.getBlockState(p).is(ZigguratRegistry.ZIGGURAT_SEAL.get()), "the gate is open at " + p);
                     }
                     helper.assertTrue(ZigguratMonsters.alive(level, zg, 1) > 0, "floor 1 woke with no monsters");
-                    ZigguratRuns.egress(level, who[0], zg.egress(1));
+                    helper.assertFalse(level.getBlockState(zg.egress(1)).getValue(EgressStoneBlock.LIT), "stone lit too early");
+                    pressStone(level, zg.egress(1), who[0]);
                     helper.assertTrue(zg.run.state() == State.RUNNING, "the party left before clearing the floor");
                     who[1] = enter(helper, zg, "zig_latecomer");
                 })
@@ -102,14 +116,22 @@ public final class ZigguratGameTest {
                     helper.assertTrue(level.getBlockState(zg.egress(1)).getValue(EgressStoneBlock.LIT), "the Egress Stone did not light");
                     helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity c
                             && ZigguratRuns.loot(1).equals(c.getLootTable()), "no reward coffer with floor 1's band");
-                    ZigguratRuns.egress(level, who[0], zg.egress(1));
+                    pressStone(level, zg.egress(1), who[0]);
                     helper.assertTrue(zg.run.state() == State.ABANDONED, "the lit Egress Stone did not let the party out");
+                    for (var member : List.of(who[0], who[2])) {
+                        helper.assertTrue(member.lastTeleport != null
+                                && member.blockPosition().getX() == zg.foot().getX()
+                                && member.blockPosition().getZ() == zg.foot().getZ(), "a party member was left behind");
+                    }
+                    helper.assertTrue(level.getBlockState(zg.egress(1)).is(Blocks.CHISELED_SANDSTONE),
+                            "the spent stone was still usable");
                     helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity c
                             && !c.holdsAnything(), "loot was left behind in an abandoned ziggurat");
                     helper.assertFalse(level.getBlockState(zg.gate().get(0)).is(ZigguratRegistry.ZIGGURAT_SEAL.get()), "the gate stayed sealed");
                     helper.assertTrue(who[0].gameMode.destroyBlock(wallAt[0]), "the abandoned ruin can't be quarried");
                     TestPlayers.remove(who[0]);
                     TestPlayers.remove(who[1]);
+                    TestPlayers.remove(who[2]);
                 })
                 .thenSucceed();
     }

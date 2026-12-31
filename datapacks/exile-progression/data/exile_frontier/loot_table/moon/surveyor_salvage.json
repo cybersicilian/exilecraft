@@ -31,6 +31,22 @@
                 "min": 1,
                 "max": 2
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "tfmg:aluminum_wire",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 9,
+                  "killer": true
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.25
+                }
+              ]
             }
           ]
         }

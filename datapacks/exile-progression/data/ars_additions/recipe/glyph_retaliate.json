@@ -6,6 +6,9 @@
     },
     {
       "item": "minecraft:enchanted_book"
+    },
+    {
+      "item": "ars_nouveau:spell_sensor"
     }
   ],
   "output": {

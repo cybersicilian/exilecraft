@@ -75,7 +75,8 @@ public final class Commanding {
     @Nullable
     public static ServerPlayer giver(@Nullable Entity e) {
         if (!(e instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel level) || !m.hasData(CommandRegistries.ORDER)) return null;
-        return m.getData(CommandRegistries.ORDER).by().map(level.getServer().getPlayerList()::getPlayer).orElse(null);
+        return m.getData(CommandRegistries.ORDER).by().filter(by -> Roles.permitsOrder(m, by))
+                .map(level.getServer().getPlayerList()::getPlayer).orElse(null);
     }
 
     /** Read the Raid (20): whether this commander's weak-points layer marks what each raider goes for. Always without Core. */
@@ -176,7 +177,7 @@ public final class Commanding {
     public static int rally(ServerLevel level, BlockPos bell, ServerPlayer p) {
         int n = 0;
         for (PathfinderMob m : level.getEntitiesOfClass(PathfinderMob.class, new AABB(bell).inflate(RALLY_REACH), Roles::unit)) {
-            if (!p.equals(giver(m)) && Roles.role(m) != RoleKind.GUARD) continue;
+            if (!p.equals(giver(m)) && (Roles.role(m) != RoleKind.GUARD || !Roles.permitsOrder(m, p.getUUID()))) continue;
             m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, RALLY_TICKS));
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, RALLY_TICKS));
             n++;

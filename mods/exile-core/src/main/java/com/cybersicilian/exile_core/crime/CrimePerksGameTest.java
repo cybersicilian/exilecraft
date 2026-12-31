@@ -9,11 +9,14 @@ import com.cybersicilian.exile_core.event.CrimeActs;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
@@ -33,6 +36,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -114,6 +118,16 @@ public final class CrimePerksGameTest {
         });
     }
 
+    @GameTest(template="empty",batch="perk_verbs")
+    public static void anOrdinaryNameIsNotACommand(GameTestHelper h) {
+        var foe=still(h,EntityType.PILLAGER,1,1);
+        foe.setCustomName(Component.literal("Captain"));
+        h.assertTrue(!Looting.captain(foe),"a renamed enemy is not a captain");
+        foe.setPatrolLeader(true);
+        h.assertTrue(Looting.captain(foe),"an actual patrol leader counts");
+        h.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void turnOutTheirPocketsTakesWhatTheyCarried(GameTestHelper h) {
         ServerPlayer p = player(h, "cp_turn", "looting", Looting.TURN_OUT);
@@ -133,11 +147,42 @@ public final class CrimePerksGameTest {
         h.runAfterDelay(1, () -> {
             ServerLevel level = h.getLevel();
             Pillager dead = still(h, EntityType.PILLAGER, 1, 1);
-            dead.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
-            Looting.fell(level, dead, level.damageSources().playerAttack(p), p);
+            // Only the drops event can tell what the first kill left to strip. Mark the weapon so a
+            // lookalike from the first pocket roll cannot count as taking it on the second search.
+            ItemStack weapon = new ItemStack(Items.CROSSBOW);
+            if (weapon.is(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS)) {
+                dead.setItemSlot(EquipmentSlot.MAINHAND, weapon);
+                if (!Looting.gear(dead).isEmpty()) {
+                    done(h, "stripping bypassed the gear filter", p);
+                    return;
+                }
+                weapon = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:crossbow")));
+            }
+            if (weapon.isEmpty() || weapon.is(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS)) {
+                done(h, "no eligible crossbow", p);
+                return;
+            }
+            weapon.set(DataComponents.CUSTOM_NAME, Component.literal("Fallen Guard"));
+            dead.setItemSlot(EquipmentSlot.MAINHAND, weapon.copy());
+            dead.setDropChance(EquipmentSlot.MAINHAND, 0);
             BlockPos at = dead.blockPosition().below();
-            hold(h, p, at, () -> h.runAfterDelay(20, () -> hold(h, p, at,
-                    () -> done(h, has(p, Items.CROSSBOW) ? null : "the second search took no weapon", p))));
+            if (!dead.hurt(level.damageSources().playerAttack(p), 10000) || !dead.isDeadOrDying()) {
+                done(h, "the pillager survived", p);
+                return;
+            }
+            ItemStack marked = weapon;
+            java.util.function.IntSupplier taken = () -> p.getInventory().items.stream()
+                    .filter(s -> s.is(marked.getItem()) && marked.get(DataComponents.CUSTOM_NAME).equals(s.get(DataComponents.CUSTOM_NAME)))
+                    .mapToInt(ItemStack::getCount).sum();
+            hold(h, p, at, () -> {
+                if (taken.getAsInt() != 0) {
+                    done(h, "the weapon was already taken before stripping", p);
+                    return;
+                }
+                h.runAfterDelay(20, () -> hold(h, p, at, () -> done(h,
+                        taken.getAsInt() != 1 ? "the second search recovered " + taken.getAsInt() + " marked weapons"
+                                : Looting.search(p, level, at) ? "a stripped foe could be searched again" : null, p)));
+            });
         });
     }
 
