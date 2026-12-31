@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "amount": 0,
+  "operation": "set",
+  "order": 10000,
+  "drop_rule": "destroy",
+  "validators": ["exile_core:mirror"]
+}

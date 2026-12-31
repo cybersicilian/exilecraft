@@ -1,11 +1,15 @@
 package com.cybersicilian.exile_core.compat.curios;
 
+import com.cybersicilian.exile.rules.Accessories;
 import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,6 +64,11 @@ final class AmmoSlotChecks {
                     + AmmoSlots.stacks(p, BULLETS).size() + " bullet slots, expected 1 each");
             return;
         }
+        for (Ammo.Kind kind : Ammo.Kind.values()) {
+            helper.assertTrue(Accessories.playerHas(kind.slot()) && !Accessories.poolTakes(kind.slot()),
+                    "Expected separate worn storage for " + kind);
+            helper.assertTrue(AmmoSlots.stacks(p, kind).size() == Ammo.BASE, "Missing initial row for " + kind);
+        }
         resize(p, 3);
         if (AmmoSlots.stacks(p, BULLETS).size() != 3) {
             helper.fail("Both growth perks gave " + AmmoSlots.stacks(p, BULLETS).size() + " bullet slots, expected 3");
@@ -105,14 +114,25 @@ final class AmmoSlotChecks {
             return;
         }
         p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
-        ammo(p, new ItemStack(Items.FIREWORK_ROCKET, 3));        // a bow can't shoot rockets: the bag's arrows instead
-        if (!p.getProjectile(bow).is(Items.SPECTRAL_ARROW)) {
-            helper.fail("With rockets in the ammo slot the bow drew " + p.getProjectile(bow));
-            return;
-        }
-        if (!p.getProjectile(new ItemStack(Items.CROSSBOW)).is(Items.FIREWORK_ROCKET)) {
-            helper.fail("The crossbow drew " + p.getProjectile(new ItemStack(Items.CROSSBOW)) + ", not the slot's rockets");
-            return;
+        ammo(p, ItemStack.EMPTY);
+        // Both the original ammo row and any dedicated row carrying fireworks must keep the stack intact.
+        ItemStack rockets = new ItemStack(Items.FIREWORK_ROCKET, 3);
+        for (Ammo.Kind kind : Ammo.Kind.values()) {
+            var tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", kind.slot()));
+            if (kind != ARROWS && !rockets.is(tag)) continue;
+            var row = handler(p, kind).getStacks();
+            helper.assertTrue(AmmoSlots.put(p, kind, 0, rockets) == 3
+                    && ItemStack.matches(row.getStackInSlot(0), rockets), "Three rockets must fit in " + kind);
+            var saved = row.serializeNBT(p.registryAccess());
+            row.setStackInSlot(0, ItemStack.EMPTY);
+            helper.assertTrue(row.getStackInSlot(0).isEmpty(), "Failed to clear " + kind);
+            row.deserializeNBT(p.registryAccess(), saved);
+            helper.assertTrue(rockets.getCount() == 3 && ItemStack.matches(row.getStackInSlot(0), rockets),
+                    "Expected three rockets after loading " + kind);
+            helper.assertTrue(p.getProjectile(bow).is(Items.SPECTRAL_ARROW), "A bow must ignore rockets in " + kind);
+            helper.assertTrue(p.getProjectile(new ItemStack(Items.CROSSBOW)).is(Items.FIREWORK_ROCKET),
+                    "A crossbow must draw from " + kind);
+            row.setStackInSlot(0, ItemStack.EMPTY);
         }
         helper.succeed();
     }

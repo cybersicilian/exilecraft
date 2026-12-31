@@ -100,7 +100,14 @@ public final class CuriosPool {
             for (int i = 0; i < stacks.getSlots(); i++) {
                 if (!stacks.getStackInSlot(i).isEmpty()) continue;
                 if (!CuriosApi.isStackValid(new SlotContext(AccessoryPool.POOL, player, i, false, true), stack)) continue;
-                if (!player.level().isClientSide) stacks.setStackInSlot(i, stack.split(1));
+                if (!player.level().isClientSide) {
+                    // A slot exposed by an inventory bridge can reject a write. Only spend what it stored.
+                    ItemStack piece = stack.copyWithCount(1);
+                    stacks.setStackInSlot(i, piece);
+                    ItemStack held = stacks.getStackInSlot(i);
+                    if (held.getCount() != 1 || !ItemStack.isSameItemSameComponents(held, stack)) continue;
+                    stack.shrink(1);
+                }
                 return true;
             }
             return false;

@@ -41,6 +41,10 @@ file = "config/accdelight.json"
 hash = "a1b31e07d9a68db706efc28a11a667543b8c166d41f4f18f1d6201c33c324658"
 
 [[files]]
+file = "config/accessories_compat.json5"
+hash = "9463c164ad5704c2f1b398ee1ace9cfe2dece718c743736cd98e2684ff1047e9"
+
+[[files]]
 file = "config/additionalstructures-client.toml"
 hash = "e3ab9abddb6cd6383ba955c1282b22f15f015856ffe8ef0e51d3ebdbe0e2cfa7"
 

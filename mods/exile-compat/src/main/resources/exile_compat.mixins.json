@@ -51,6 +51,7 @@
     "cctweaked.StartupTabsMixin",
     "cctweaked.ItemGroupsMixin",
     "accessories.PlayerSlotsMixin",
+    "accessories.StorageStackLimitMixin",
     "iris.ResourceLocationPathMixin",
     "unload.RegisterEventUnloadMixin",
     "unload.DeferredHolderAuditMixin",

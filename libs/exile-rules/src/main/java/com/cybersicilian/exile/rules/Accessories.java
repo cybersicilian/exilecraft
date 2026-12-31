@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules;
 
+import java.util.Arrays;
 import java.util.Set;
 
 /**
@@ -26,24 +27,28 @@ public final class Accessories {
     /** The worn shield ({@link WornShield}). */
     public static final String SHIELD = "shield";
 
+    /** Storage holds normal stacks. The same kinds survive the player filter and stay out of the wearable pool. */
+    public static final Set<String> STORAGE_SLOTS = with(SingleKind.SLOTS,
+            Arrays.stream(Ammo.Kind.values()).map(Ammo.Kind::slot).toArray(String[]::new));
+
     /**
      * Every slot kind a player has, by its Curios name: the pool, the back (pack or wings), Iron's spellbook (its mod
-     * reads only its own slot), the arrow and bullet rows ({@link Ammo}), the shield, and the hidden slot a combined
+     * reads only its own slot), every ammunition row ({@link Ammo}), the shield, and the hidden slot a combined
      * accessory's parts are worn in, and the single-kind slots perks open ({@link SingleKind#SLOTS}, #265). The
      * Linked Typewriter's slot is cut with its compat mod (Ian, 2026-11-30).
      */
     public static final Set<String> PLAYER_SLOTS =
-            with(SingleKind.SLOTS, POOL, "back", "spellbook", "ammo", "bullets", SHIELD, "fused");
+            with(STORAGE_SLOTS, POOL, "back", "spellbook", SHIELD, "fused");
 
     /**
      * Slot kinds whose items stay out of the pool (Ian, 2026-11-30: the pool takes "any non wing, non ammo,
-     * non-shield"): the back (packs and wings), the arrow and bullet rows, the shield, the hidden parts slot, and the
+     * non-shield"): the back (packs and wings), the ammunition rows, the shield, the hidden parts slot, and the
      * kinds whose mods read only their own slot (Iron's spellbook, Neo Vitae's sockets), where a
      * worn item would do nothing, and the single-kind slots (ore and blocks are no accessories). Blocking shields stay
      * out by what they do, whatever their tags.
      */
-    public static final Set<String> APART = with(SingleKind.SLOTS, "back", "spellbook", "ammo", "bullets", SHIELD,
-            "fused", "sentient_armour_socket");
+    public static final Set<String> APART = with(STORAGE_SLOTS, "back", "spellbook", SHIELD, "fused",
+            "sentient_armour_socket");
     /** The pool's own names: Curios' and the Accessories Compatibility Layer's ({@code pocket}, or {@code any}). */
     public static final Set<String> POOL_NAMES = Set.of(POOL, "pocket", "any");
 

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.Accessories;
+import com.cybersicilian.exile.rules.SingleKind;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BackSlot;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.ISlotType;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
@@ -27,7 +29,7 @@ import top.theillusivec4.curios.common.inventory.CurioSlot;
  * where right-clicking the elytra puts it), a worn {@link Concentrating#SPELLGUARD} charm holds concentration (#550),
  * and its slots are the inventory's accessory column: the back slot, the
  * {@code curio} pool shown at its full size ({@link Accessories#POOL_MAX}, the places not open yet blocked), then any
- * other visible slot types, in Curios' order.
+ * other visible slot types, with unlocked material slots first and ties in Curios' order.
  * The only common class that names Curios; loaded only with it.
  */
 public final class CuriosAccessories implements AccessorySlots.Source {
@@ -58,12 +60,25 @@ public final class CuriosAccessories implements AccessorySlots.Source {
                 .filter(s -> s.getSlots() > 0).map(s -> s.getStacks().getStackInSlot(0)).orElse(ItemStack.EMPTY);
     }
 
+    /**
+     * Curios treats a match for the generic curio kind as a match for every slot. Ask a dedicated slot's
+     * own validators directly, so a flask cannot occupy the back, shield or ammunition place.
+     */
+    public static boolean accepts(SlotContext context, ItemStack stack) {
+        String kind = context.identifier();
+        if (stack.isEmpty() || AccessoryPool.FUSED.equals(kind)) return false;
+        if (POOL.equals(kind)) return AccessoryPool.fits(stack) && CuriosApi.isStackValid(context, stack);
+        return CuriosApi.getSlot(kind, context.entity().level())
+                .map(type -> CuriosApi.testCurioPredicates(type.getValidators(), new SlotResult(context, stack)))
+                .orElse(false);
+    }
+
     /** One of the stack into the empty back slot, if Curios lets it go there (moved on the server only). */
     private static boolean wear(Player player, ItemStack stack) {
         return CuriosApi.getCuriosInventory(player).flatMap(h -> h.getStacksHandler(BACK)).map(handler -> {
             IDynamicStackHandler stacks = handler.getStacks();
             if (stacks.getSlots() == 0 || !stacks.getStackInSlot(0).isEmpty()) return false;
-            if (!CuriosApi.isStackValid(new SlotContext(BACK, player, 0, false, true), stack)) return false;
+            if (!accepts(new SlotContext(BACK, player, 0, false, true), stack)) return false;
             if (!player.level().isClientSide) stacks.setStackInSlot(0, stack.split(1));
             return true;
         }).orElse(false);
@@ -81,7 +96,9 @@ public final class CuriosAccessories implements AccessorySlots.Source {
         curios.values().stream()
                 .filter(s -> s.isVisible() && !s.getIdentifier().equals(BACK) && !s.getIdentifier().equals(POOL)
                         && !s.getIdentifier().equals(AccessoryPool.FUSED))
-                .sorted(Comparator.comparingInt((ICurioStacksHandler s) -> order(player, s.getIdentifier()))
+                // Cobblestone doubles as sling ammunition. Both inventory menus should fill an open hod first.
+                .sorted(Comparator.comparing((ICurioStacksHandler s) -> !SingleKind.SLOTS.contains(s.getIdentifier()))
+                        .thenComparingInt(s -> order(player, s.getIdentifier()))
                         .thenComparing(ICurioStacksHandler::getIdentifier))
                 .forEach(s -> {
                     for (int i = 0; i < s.getSlots(); i++) out.add(new AccessorySlots.Place(s.getIdentifier(), i, true));
@@ -95,11 +112,17 @@ public final class CuriosAccessories implements AccessorySlots.Source {
 
     @Override
     public Slot slot(Player player, AccessorySlots.Place place, int x, int y) {
+        if (AccessoryPool.FUSED.equals(place.type())) return null;
         ICurioStacksHandler stacks = CuriosApi.getCuriosInventory(player).flatMap(h -> h.getStacksHandler(place.type())).orElse(null);
         if (stacks == null || place.index() >= stacks.getSlots()) return null;
         // The constructor Curios' own menu uses: the shorter one leaves the slot's active states null, and
         // CurioSlot.set reads them, so a shift-click into the column crashed (#1094).
         return new CurioSlot(player, stacks.getStacks(), place.index(), place.type(), x, y, stacks.getRenders(),
-                stacks.getActiveStates(), stacks.canToggleRendering(), false, false);
+                stacks.getActiveStates(), stacks.canToggleRendering(), false, false) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return accepts(getSlotContext(), stack) && super.mayPlace(stack);
+            }
+        };
     }
 }

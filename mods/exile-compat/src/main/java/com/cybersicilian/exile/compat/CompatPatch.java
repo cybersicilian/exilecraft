@@ -103,7 +103,7 @@ public enum CompatPatch {
      * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}); and what the cut kinds
      * held goes in the pool instead ({@code accessories.PoolKinds}).
      */
-    ACCESSORIES_PLAYER_SLOTS("PlayerSlotsMixin", null, Mods.ACCESSORIES, Mods.EXILE_CORE),
+    ACCESSORIES_PLAYER_SLOTS(Set.of("PlayerSlotsMixin", "StorageStackLimitMixin"), Set.of(), Mods.ACCESSORIES, Mods.EXILE_CORE),
     /**
      * Manifold's factories pollute Exile Core's air, loaded or not ({@code manifold.ManifoldAir}, #1145). No mixin: the
      * bridge installs Manifold's pollution sink.
