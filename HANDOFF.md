@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 17:57 MST, by codex-mcp-client: Portable Item Filters landed on local main 9ede01be24 (#3851). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 18:10 MST, by codex-mcp-client: Glyph recipes c45b342700 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,17 +68,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Exile Compat applies programmed Create filters and Ars scrolls to routing and stock requests. Eight pinned jars and 17 adapters checked. Unbuilt.
 
-**2026-12-30 · [Spellforging](docs/progression/spellforging.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local main `4ad6164ca` adds Forge to the main-hand Ars book. Core includes the Weave rules. Keep matching client and server versions. Test two players, reload, disconnect and a configured Jev appraisal on the combined pack. The book uses local exponential Resonance fees without a key. The Ledger now has twelve Spellbuilding chapters.
-
-**2026-12-30 · Resonance Runes · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** `f944f921e9` adds Act 3 Runes to Core and exile-rules. [Setup and controls](tools/wiki/player/guide-spellbuilding.md#set-a-resonance-rune). Six triggers passed in a private Lens world with copied dependencies. Include in the combined .10 check with an offline owner, protected land and a second player. No standalone Rune JAR.
-
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Campfires and Gliders.** Keep empty lit fires ticking for fuel use. Only Lithium’s lit campfire sleep option changes. The glider check waits for open sky, roof shadow and returning light. Verify fuel exhaustion, regeneration range, rain and both lift transitions on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Pressure Checks.** The .9 test rider could never board and its diver read stale eye fluid. Verify empty-hand boarding, hull damage and repair, wet and dry eyes, two pressure bands and breath loss on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Keep the monument trial separate.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
 
-**2026-12-30 · Spellbuilding [#3850](https://github.com/cybersicilian/exilecraft/issues/3850).** Local main `d63d423813` adds 24 tests, When on Branch, a direct picker and 12 decks. `5a42827bea` indexes them. `19caf6806` and `0373c0f968` cover payments, glyph routes and Spell Order (#3843, #3844). [Play](http://exo/office/o-dc786914dc04) · [118 glyphs](http://exo/office/o-7438f5c78eb2) · [Evidence](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). Isolated checks passed 61 rules and 95 GameTests. Client covered 329 augment pairs, 16 chapters, harvesting and card writes. Pair Core, exile-rules, Tinkers, Progression and seven indexed Ars configs for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Combined .10 and multiplayer remain open. The four gilt bookmarks and removal of Discord and store buttons from the editor and guide passed offline checks only. Include them in #3838.
+**2026-12-30 · Spellbuilding [#3850](https://github.com/cybersicilian/exilecraft/issues/3850) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** `c45b342700` passed 118 scribing cases with supplied items. [Play](http://exo/office/o-dc786914dc04) · [Recipes](http://exo/office/o-7438f5c78eb2) · [Checks](http://exo/office/o-44bc464f5398) · [Steps](docs/progression/spellbuilding-checks.md). Pair .10 Core, exile-rules, Tinkers, Progression and seven Ars configs. Verify gathering, book UI, gilt tabs and removed links, decks, [Forge](docs/progression/spellforging.md) (main-hand book, local fees or configured Jev, reload and disconnect), [Act 3 Runes](tools/wiki/player/guide-spellbuilding.md#set-a-resonance-rune) (six triggers passed privately, no separate jar, test offline owner and protected land with two players).
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
 
@@ -507,6 +503,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 17:57 MST, December 30](docs/handoff/deltas-2026-12-30-through-1757.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 18:10 MST** · codex-mcp-client · `h-b3b073` — Glyph recipes c45b342700 (#3838). **Next:** Verify gathering and book selection in paired .10.
+- **2026-12-30 16:57 MST** · codex-mcp-client · `h-e19e6a` — Create Mechanical Crafters cover all expanded grids through 6×6 in 0148cf8f81 (#700, #2570, #3838). **Next:** Run expandedGridsRunInMechanicalCrafters with Create on the next combined #3838 build.
 <!-- /composite:deltas -->
 
 ## Updating this document
