@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 17:19 MST, by codex-mcp-client: Spellbuilding #3850 landed in d63d423813 and 5a42827bea. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 17:50 MST, by codex-mcp-client: AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -504,7 +504,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
+- **2026-12-30 17:50 MST** · codex-mcp-client · `h-968c50` — AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. **Next:** Use the combined #3838 run for expandedPatternsReachTheAssembler, single and batch terminal encoding, and a formed ExtendedAE Matrix job.
 <!-- /composite:deltas -->
 
 ## Updating this document
