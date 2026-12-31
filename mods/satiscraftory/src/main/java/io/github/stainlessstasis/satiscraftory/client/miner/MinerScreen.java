@@ -184,7 +184,7 @@ public class MinerScreen extends FactoryScreen<MinerMenu> {
                     PowerUnits.watts(menu.getRatedPowerConsumptionW())));
         }
         if (inside(lx, ly, BAR_X0, BAR_Y0, BAR_X1 - BAR_X0, BAR_Y1 - BAR_Y0)) {
-            long interval = menu.getProducer().getInterval();
+            long interval = menu.getIntervalTicks();
             double perMinute = menu.isActive() && interval > 0 ? 1200d / interval : 0;
             return List.of(Component.translatable(Satiscraftory.MODID + ".miner.rate", rate(perMinute)));
         }

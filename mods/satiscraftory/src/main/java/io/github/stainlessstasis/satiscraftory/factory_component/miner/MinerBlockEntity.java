@@ -2,10 +2,12 @@ package io.github.stainlessstasis.satiscraftory.factory_component.miner;
 
 import io.github.stainlessstasis.manifold.animation.AnimationPhase;
 import io.github.stainlessstasis.manifold.animation.AnimationPhaseTransition;
+import io.github.stainlessstasis.manifold.factory_component.machine.MachinePace;
 import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlockEntity;
 import io.github.stainlessstasis.manifold.factory_component.producer.Producer;
 import io.github.stainlessstasis.manifold.factory_power.CableAnchorProvider;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockControllerAccess;
+import io.github.stainlessstasis.manifold.multiblock.MultiblockFillerBlockEntity;
 import io.github.stainlessstasis.manifold.util.DirectionalOffset;
 import io.github.stainlessstasis.manifold.util.FactorySounds;
 import io.github.stainlessstasis.manifold.util.TickDebouncer;
@@ -61,6 +63,8 @@ public class MinerBlockEntity extends ProducerBlockEntity
     /** Sample windows on the panel: the richest kinds under the drill. */
     public static final int MAX_SAMPLES = 6;
     private static final int BUFFER_FULL_THRESHOLD_TICKS = 100;
+    // Filler changes need not reach the controller. Stagger the perimeter check separately from geology.
+    private static final int SITE_REFRESH_TICKS = 40;
     /** A loaded miner reads its ground again this often (a day), so ground a player has dug out counts. */
     private static final int RESCAN_INTERVAL_TICKS = 24000;
 
@@ -160,10 +164,36 @@ public class MinerBlockEntity extends ProducerBlockEntity
                 return;
             }
             producer.setItemId(next);
-            producer.setInterval(OreRichness.intervalTicks(vein.ore()));
+            refreshInterval(level, producer, vein);
             producer.setActive(true);
         }
         syncToClients();
+    }
+
+    /** Only the next interval changes. Keep the paid deadline and the ore in the output buffer. */
+    private void refreshInterval(ServerLevel level, Producer producer, GroundScan.Vein vein) {
+        long base = OreRichness.intervalTicks(vein.ore());
+        if (base <= 0) return;
+        long fastest = OreRichness.intervalTicks(Integer.MAX_VALUE);
+        long ticks = base;
+        if (base > fastest) {
+            double pace = installedPace(level);
+            if (Double.isFinite(pace) && pace > 0) ticks = Math.max(fastest, MachinePace.ticks(base, pace));
+        }
+        if (producer.getInterval() != ticks) producer.setInterval(ticks);
+    }
+
+    /** No chunk loads, no free speed from a partial or foreign multiblock, holes are excluded from the footprint. */
+    private double installedPace(ServerLevel level) {
+        var cells = getMultiblockFillerPositions();
+        for (var cell : cells) {
+            if (!level.isLoaded(cell) || !(level.getBlockEntity(cell) instanceof MultiblockFillerBlockEntity filler)
+                    || !getBlockPos().equals(filler.getControllerPos())) return 0;
+        }
+        var footprint = new java.util.ArrayList<BlockPos>(cells.size() + 1);
+        footprint.add(getBlockPos());
+        footprint.addAll(cells);
+        return MachinePace.site(level, footprint);
     }
 
     /**
@@ -290,6 +320,10 @@ public class MinerBlockEntity extends ProducerBlockEntity
         if (miner.awaitingDrain && producer.getBufferedCount() == 0) miner.applyScan(level);
         miner.tickPowerIndicator(level);
         if (level.getGameTime() - miner.lastScanTick >= RESCAN_INTERVAL_TICKS) miner.scanGround(level);
+        else if (!miner.awaitingDrain && Math.floorMod(level.getGameTime() + pos.asLong(), SITE_REFRESH_TICKS) == 0) {
+            var current = miner.vein();
+            if (current != null) miner.refreshInterval(level, producer, current);
+        }
     }
 
     @Override
