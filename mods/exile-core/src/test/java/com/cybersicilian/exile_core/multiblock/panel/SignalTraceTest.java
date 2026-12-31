@@ -66,7 +66,9 @@ final class SignalTraceTest {
                 assertEquals(accepted,MachineSettings.Signal.accepts(mode,active));
                 assertEquals(level,signal.strength());
                 assertEquals("gate.signal",gate.key());
-                assertEquals(mode!=0 && demand && level==0,"exile_core.frame.relay".equals(gate.label()));
+                var expectedLabel = mode != 0 && demand && level == 0
+                        ? "exile_core.panel.control.request" : "exile_core.machine.dial.signal";
+                assertEquals(expectedLabel, gate.label());
             }
         }
     }
