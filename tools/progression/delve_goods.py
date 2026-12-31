@@ -9,7 +9,7 @@ with no act; relics fall back to gear. The roll is seeded by the site and the go
 things: which items a kind is made of is data here, and whether there is anything is the history's.
 
 Rules kept (docs/progression/README.md): no vanilla gear (arms are Tinkers builds of the act's materials, as
-scrub_gear_loot.py builds them), no coins and no XP (keepsakes are sherds and candles, never copper), every item in
+scrub_gear_loot.py builds them), no money or XP (keepsakes are personal effects), every item in
 the progression ledger and not cut. A people's own tables (delve/goods/gear/<people>/act_<n>.json) may be added by
 hand beside these; this script writes only the shared ones and leaves other files alone.
 """
@@ -25,9 +25,9 @@ METALS = {0: ["rock", "flint", "bone"], 1: ["copper"], 2: ["iron", "pig_iron"], 
 ARMS = ["sword", "hand_axe"]   # a war dead's arms; both MWW (head, then two wood parts)
 KEEPSAKES = ["minecraft:heart_pottery_sherd", "minecraft:friend_pottery_sherd", "minecraft:mourner_pottery_sherd",
              "minecraft:heartbreak_pottery_sherd", "minecraft:skull_pottery_sherd", "minecraft:candle"]
-# An heirloom by its realm form (Artifact.Form); the blade is built per act below. Named in code by its title.
-REGALIA = {"crown": "simplehats:crown", "ring": "exile_tinkers:ring", "relic": "supplementaries:goblet",
-           "banner": "minecraft:white_banner"}
+# Only blades use grade-specific tool builds. Other regalia are the assembled heirloom item.
+REGALIA = ("crown", "ring", "relic", "banner")
+MEMENTOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "delve_keepsakes.json")
 
 
 def tool(name, metal, graded=False):
@@ -50,6 +50,23 @@ def table(entries, needs=()):
     return t
 
 
+def keepsakes(catalog):
+    """One roll per planned keepsake. A missing optional supplier leaves the original memento.
+    Director.Config.inPlay spans five rings through grade 8.
+    Grade zero uses candles as a base because archaeology opens in Act 1.
+    """
+    if set(catalog) != {str(a) for a in range(9)}:
+        raise ValueError("Expected one keepsake selection for each grave grade (0–8)")
+    for act, names in catalog.items():
+        if not names or len(names) > len(KEEPSAKES) or len(names) != len(set(names)):
+            raise ValueError(f"Invalid keepsake choices at Act {act}")
+        choices = KEEPSAKES if int(act) else ["minecraft:candle"] * len(KEEPSAKES)
+        entries = [item(i) for i in choices]
+        for entry, name in zip(entries, names):
+            entry["functions"] = [{"function": "exile_core:field_supply", "item": name, "limit": 1}]
+        yield "keepsake/act_" + act, table(entries)
+
+
 def tables():
     out = {}
     for act, metals in METALS.items():
@@ -57,10 +74,10 @@ def tables():
         out[f"heirloom/blade/act_{act}"] = table([tool("sword", m, True) for m in metals],
                                                  ("tconstruct", "exile_tinkers"))
     out["keepsake"] = table([item(k) for k in KEEPSAKES])
-    for form, name in REGALIA.items():
-        ns = name.split(":")[0]
-        out[f"heirloom/{form}"] = table([item(name)], () if ns == "minecraft" else (ns,))
-    out["heirloom"] = table([item(REGALIA["banner"])])   # any form with no table of its own
+    with open(MEMENTOS, encoding="utf-8") as book:
+        out.update(keepsakes(json.load(book)))
+    for form in (*REGALIA, ""):
+        out["heirloom/" + form if form else "heirloom"] = table([item("exile_legends:heirloom")])
     return out
 
 

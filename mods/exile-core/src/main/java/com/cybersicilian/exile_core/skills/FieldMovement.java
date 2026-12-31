@@ -63,7 +63,7 @@ final class FieldMovement {
         });
         add("falling.look_out_below", "a fall of over two blocks and a party member below", "Warn allies in your landing path. Crouching allies hold their ground.",
                 c -> c.p.fallDistance>2 && !below(c.p).isEmpty(), FieldMovement::warn);
-        add("gliding.wind_sock", "dust, redstone or sand", "Show up to four updrafts at your height. Still air costs nothing.",
+        add("gliding.wind_sock", "any dust, including Cinnabar Dust, or sand", "Show up to four updrafts at your height. Still air costs nothing.",
                 c -> c.hand(".*dust|sand|redstone"), c -> {
             var columns = currents(c.p.blockPosition(), GlidePerks.updrafts(c.p));
             if (columns.isEmpty()) return false;

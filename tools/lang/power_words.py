@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Power, not redstone signals (#1352): switches run on power since #405 (a charged cell or an FE block touching them,
-carried by Exile Core's wires), so the pack's text stops saying "redstone signal", "redstone pulse", "redstone control"
-or "signal strength". Comparators stay (they carry power); their signal strength reads as a power level.
+"""Player terminology for Cinnabar, signals and energy (#1352, #2498, #3427).
+Signal Wire carries on/off commands. Energy Wire carries FE. Local dials can give graded readings.
 
     python3 tools/lang/power_words.py [--check] [JAR_OR_DIR ...]
     python3 tools/lang/power_words.py --check-owned   # check Exile text directly, no installed jars needed
@@ -28,55 +27,20 @@ from repo_paths import PACK_RUN  # noqa: E402
 PACK = os.path.join(ROOT, "mods/exile-core/src/main/resources/resourcepacks/power_words")
 MCMETA = {"pack": {"description": "Exile: Signals and Power", "pack_format": 34}}
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "power_words_hand.json"), encoding="utf-8") as _f:
-    HAND = json.load(_f)  # {namespace: {key: text}}: Ian-reviewed prose that beats the rules
-NOT_SWITCH = r"(?!\s+(?:dust|ores?|torch|blocks?|lamp|comparator|repeater|links?|wires?|ingots?|alloy|crystals?)\b)"
-MARK = r"((?:_|\$\(\w+\))?)"  # Create's _underline_ or a Patchouli $(thing) between the article and the phrase
-# (pattern, replacement), in order; replacements are lower case and take the case of what they replace.
-RULES = [
-    (r"<power of (?:the |an? )?redstone signal>", "strength of the power"),
-    (r"<(powered) (?:with|by) (?:an? )?redstone (?:signals?|power)>", r"\1"),
-    (r"<(an?|any) " + MARK + r"redstone signals?>", lambda m: ("any " if m.group(1).lower() == "any" else "") + m.group(2) + "power"),
-    (r"<the " + MARK + r"redstone signals?>", r"the \1power"),
-    (r"<an? " + MARK + r"redstone pulse>", r"a \1pulse of power"),
-    (r"<redstone pulses>", "pulses of power"),
-    (r"<redstone signals?>", "power"),
-    (r"<redstone pulse>", "power pulse"),
-    (r"<redstone[- ](power|current)>", "power"),
-    (r"<redstone[- ]powered>", "powered"),
-    (r"<redstone[- ]control(led|lable)>", r"power-control\1"),
-    (r"<redstone[- ](control|input|output|i/o|io|mode|level|strength|state)>", r"power \1"),
-    (r"<(powered) (?:by|with|via) redstone>" + NOT_SWITCH, r"\1"),
-    (r"<(triggered|disabled|enabled|activated|controlled|controllable|toggled|held|locked|stopped|paused|out) "
-     r"(?:by|with|via) redstone>" + NOT_SWITCH, r"\1 by power"),
-    (r"<(emits?|emitting|outputs?|outputting|receives?|receiving|provides?|providing|produces?) redstone>"
-     + NOT_SWITCH, r"\1 power"),
-    (r"<redstone (is ignored|to activate)>", r"power \1"),
-    (r"<signal strengths>", "power levels"),
-    (r"<signal strength>", "power level"),
-]
-# `<` and `>` mark where a word starts and ends: at any non-letter, so Create's _underlined phrases_ match too.
-RULES = [(re.compile(p.replace("<", r"(?<![A-Za-z])").replace(">", r"(?![A-Za-z])"), re.I), r) for p, r in RULES]
+    HAND = json.load(_f)  # Explicit translations take priority over rules.
 BANNED = re.compile(r"(?i)redstone (signal|pulse|control|power)|signal strength")
-SMALL = {"a", "an", "of", "by", "the", "to"}
 BOOKS = re.compile(r"assets/[^/]+/(?:manual|ae2guide|patchouli_books|book|books|wiki|guide|[a-z_]+_guide)/.*\.(?:json|mdx?|txt)$")
 
 
-def _cased(src, new):
-    """`new` in the case of `src`: UPPER, Title Case, Capitalised or as written."""
-    if src.isupper() and len(src) > 1:
-        return new.upper()
-    words = re.findall(r"[A-Za-z]+", src)
-    if len(words) > 1 and all(w[0].isupper() for w in words if w.lower() not in SMALL):
-        return " ".join(w if w in SMALL else w[:1].upper() + w[1:] for w in new.split(" "))
-    return new[:1].upper() + new[1:] if src[:1].isupper() else new
-
-
 def rewrite(text):
-    if not power_terms.TERM.search(text) and "signal strength" not in text.lower():
-        return text
-    for pat, rep in RULES:
-        text = pat.sub(lambda m: _cased(m.group(0), rep(m) if callable(rep) else m.expand(rep)), text)
+    # Apply even the multi-word rules only to display spans. A path such
+    # as mod:redstone_control must survive in a book link unchanged.
     return power_terms.prose(text)
+
+
+def book_text(path, text):
+    import power_books
+    return power_terms.book(path, power_books.adapt(path, text), rewrite)
 
 
 def _jars(paths):
@@ -145,6 +109,8 @@ def check_owned():
             for key, text in json.load(handle).items():
                 if isinstance(text, str) and power_terms.prose(text) != text:
                     bad.append(f"{key}: {text}")
+    import power_audit
+    bad.extend(power_audit.issues(ROOT))
     for line in bad:
         print("Use pack terminology:", line)
     return int(bool(bad))
@@ -181,7 +147,7 @@ def main(argv):
     manual = "assets/celestech/wiki/en_us/canon.json"
     books.pop(manual, None)
     for path, text in sorted(books.items()):  # the one_resonance pack holds no books, so none is skipped
-        new = power_terms.book(path, text, rewrite)
+        new = book_text(path, text)
         if new != text:
             files[os.path.join(PACK, path)] = new
             books_out += 1

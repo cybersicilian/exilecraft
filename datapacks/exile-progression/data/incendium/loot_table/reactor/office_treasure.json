@@ -112,52 +112,19 @@
     {
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 2
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_nugget",
+          "weight": 2
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_ingot",
+          "weight": 2
         },
         {
           "type": "minecraft:item",

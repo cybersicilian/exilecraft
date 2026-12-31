@@ -19,52 +19,19 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 200,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 200
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
-          "weight": 40,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_nugget",
+          "weight": 40
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
-          "weight": 250,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_ingot",
+          "weight": 250
         },
         {
           "type": "minecraft:item",
@@ -123,52 +90,19 @@
           "weight": 60
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 200,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 200
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
-          "weight": 200,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_nugget",
+          "weight": 200
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
-          "weight": 200,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "tconstruct:cobalt_ingot",
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -252,20 +186,9 @@
           "weight": 200
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 45,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "alloyed:steel_ingot",
+          "weight": 45
         },
         {
           "name": "minecraft:ancient_debris",

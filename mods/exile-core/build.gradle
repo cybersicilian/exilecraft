@@ -166,7 +166,34 @@ def matchesPackPin = { File jarFile, String mod ->
     pin.contains('hash-format = "sha512"') && pin.contains('hash = "' + sha.digest().encodeHex() + '"')
 }
 
+// Keep optional integrations compile-only. Local release inputs must match the same pack pins.
+def pinnedApi = { String mod, String propertyName, String coordinate ->
+    def localJar = providers.gradleProperty(propertyName).orNull
+    if (!localJar) {
+        return project.dependencies.create("maven.modrinth:${coordinate}") { transitive = false }
+    }
+    def jarFile = file(localJar)
+    if (!jarFile.isFile() || !matchesPackPin(jarFile, mod))
+        throw new GradleException("${propertyName} does not match the pack pin")
+    return files(jarFile)
+}
+
+// RoofSeat needs both ServerSubLevel and the companion API shipped inside Sable.
+configurations { sableOuter { transitive = false } }
+def companionJar = layout.buildDirectory.file('sable-api/sable-companion.jar')
+tasks.register('sableCompanion', Copy) {
+    from({ zipTree(configurations.sableOuter.singleFile).matching { include 'META-INF/jarjar/sable-companion-common-*.jar' } })
+    into layout.buildDirectory.dir('sable-api')
+    eachFile { it.path = 'sable-companion.jar' }
+    includeEmptyDirs = false
+}
+
 dependencies {
+    compileOnly pinnedApi('vampirism', 'exileVampirismJar', 'jVZ0F1wn:8KCSZKt6')
+    sableOuter pinnedApi('sable', 'exileSableJar', 'T9PomCSv:fg9dTRz9')
+    compileOnly files(configurations.sableOuter)
+    compileOnly files(companionJar).builtBy('sableCompanion')
+
     // Compile the optional growth kit against the pack-pinned DT API; it is never bundled.
     compileOnly 'maven.modrinth:vdjF5PL5:G4uJ0UA0'
     // The writer's Claude adapter (exile-rules' ClaudeHttpWriter, on the JDK's HTTP client; no SDK, #1656) is in this
@@ -288,15 +315,7 @@ dependencies {
     compileOnly 'maven.modrinth:8aoMKplv:UdhuOSin'
     // Decocraft 3.0.11 model fields. Same optional client pin as pack/mods/decocraft.pw.toml.
     // A release host may already have the pack's exact jar. Avoid a second 89 MiB download.
-    def localDecocraft = providers.gradleProperty('exileDecocraftJar').orNull
-    if (localDecocraft) {
-        def jarFile = file(localDecocraft)
-        if (!matchesPackPin(jarFile, 'decocraft'))
-            throw new GradleException('exileDecocraftJar does not match the pack pin')
-        compileOnly files(jarFile)
-    } else {
-        compileOnly('maven.modrinth:IZJSgKZe:Z8xm2POI') { transitive = false }
-    }
+    compileOnly pinnedApi('decocraft', 'exileDecocraftJar', 'IZJSgKZe:Z8xm2POI')
     // Voltaic 1.21.1-1.2.2 (project kzF5itx6, version WLEjmMuR), as pack/mods/voltaic.pw.toml: compat/voltaic gives
     // Nuclear Science's kept machines an FE face behind ModList (#2889).
     compileOnly 'maven.modrinth:kzF5itx6:WLEjmMuR'

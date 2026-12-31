@@ -103,7 +103,7 @@
           "name": "Orchestra",
           "text": "your constructs fuse into one large construct for a while",
           "level": 90,
-          "needs": "redstone block and two or more of your constructs",
+          "needs": "a Cinnabar Block and two or more of your constructs",
           "how": "Alt + Use · Fuse nearby units into the chosen leader for 30 seconds."
         }
       ]

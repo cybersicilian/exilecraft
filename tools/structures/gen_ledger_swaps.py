@@ -37,6 +37,9 @@ DENY = [
 ]
 # Swaps the ledger names that would break what structures put there (judged against the templates, 2026-12-02).
 WRONG_IN_PLACE = {
+    'minecraft:redstone_wire': 'a bundle item cannot preserve a placed trace and its connections',
+    'minecraft:repeater': 'a periodic timer cannot preserve a directional delay in a structure',
+    'minecraft:comparator': 'a threshold switch cannot preserve a graded output in a structure',
     'supplementaries:sack': 'sacks hold their loot table; a backpack block would drop it',
     'twilightforest:keepsake_casket': 'a casket holds its contents; a gravestone does not',
     'supplementaries:cannon': 'a cannon mount is not a cannon',

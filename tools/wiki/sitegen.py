@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 sys.path.insert(0, str(HERE.parent / "lang"))
-from power_terms import display, prose  # noqa: E402
+from power_terms import display, needs_translation, prose  # noqa: E402
 from advancements import Atlas  # noqa: E402
 import icons  # noqa: E402
 import layout  # noqa: E402
@@ -160,7 +160,7 @@ _SPAN = re.compile(r"<[^>]*>|[^<]+")
 
 
 def player_page(page: str) -> str:
-    if "redstone" not in page.lower():
+    if not needs_translation(page):
         return page
 
     def span(match):

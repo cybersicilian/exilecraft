@@ -27,8 +27,7 @@ See [Ride Zipline](parcool:actions/ride_zipline.md)
 
 ## Powered Zipline
 
-When you input power to your hook, the zipline will be *powered zipline*.  
-Powered zipline give acceleration bigger than gravity, so it enable you to go upward by zipline.
+Run Signal Wire from a powered switch to the hook. Switch it on to ride the zipline uphill.
 
 As a point to note, you take damage if you use *powered zipline* without <item id="parcool:traceur_gloves"/>.  
 Please see [equipments](parcool:equipments.md) about how to make <item id="parcool:traceur_gloves"/>.

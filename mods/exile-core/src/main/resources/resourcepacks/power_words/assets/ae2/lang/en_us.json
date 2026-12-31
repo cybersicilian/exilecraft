@@ -1,13 +1,13 @@
 {
-  "gui.tooltips.ae2.CraftViaRedstone": "Emit Power to craft item.",
-  "gui.tooltips.ae2.EmitWhenCrafting": "Emit Power while item is crafting.",
-  "gui.tooltips.ae2.LockCraftingUntilRedstonePulse": "Until power pulse is received",
-  "gui.tooltips.ae2.LockCraftingWhileRedstoneHigh": "With power",
-  "gui.tooltips.ae2.LockCraftingWhileRedstoneLow": "Without power",
-  "gui.tooltips.ae2.RedstoneMode": "Power Mode",
+  "gui.tooltips.ae2.CraftViaRedstone": "Emit a Signal to craft item.",
+  "gui.tooltips.ae2.EmitWhenCrafting": "Emit a Signal while item is crafting.",
+  "gui.tooltips.ae2.LockCraftingUntilRedstonePulse": "Until signal pulse is received",
+  "gui.tooltips.ae2.LockCraftingWhileRedstoneHigh": "With signal",
+  "gui.tooltips.ae2.LockCraftingWhileRedstoneLow": "Without signal",
+  "gui.tooltips.ae2.RedstoneMode": "Signal Mode",
   "item.ae2.redstone_card": "Signal Card",
   "item.ae2.redstone_p2p_tunnel": "Signal P2P Tunnel",
-  "waila.ae2.CraftingLockedByLackOfRedstoneSignal": "Locked by lack of power",
-  "waila.ae2.CraftingLockedByRedstoneSignal": "Locked by power",
-  "waila.ae2.CraftingLockedUntilPulse": "Waiting for power pulse to unlock"
+  "waila.ae2.CraftingLockedByLackOfRedstoneSignal": "Locked by lack of signal",
+  "waila.ae2.CraftingLockedByRedstoneSignal": "Locked by signal",
+  "waila.ae2.CraftingLockedUntilPulse": "Waiting for signal pulse to unlock"
 }

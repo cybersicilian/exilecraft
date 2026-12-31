@@ -617,7 +617,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Readouts and signals: gauges, display links and boards, nixie tubes, observers, redstone links, Linked buttons and levers, dashboard, sequenced pulse generator, Biomass powder, bio-pellets, mec…"
+  "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links, Linked Buttons, Linked Levers and Dashboard, Biomass powder, bio-pellets, mec…"
  },
  {
   "id": "f8faf8a3-573c-4aca-ab58-37ba98cac55b",
@@ -1067,7 +1067,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper."
+  "text": "✓ Use Lua on a CC: Tweaked computer to control nearby machines and show their state on monitors. Make its boards with tin, Cinnabar Dust and copper."
  },
  {
   "id": "7a4e7958-525c-407d-92ea-25f44c86aa39",
@@ -1077,7 +1077,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "5 new: Computers, monitors, disks, printers, speakers and pocket computers, Networking cable, wired and wireless modems, redstone relay, peripherals, Neodymium magnets, cave materials and gadgets, Printer, Bronze and steel"
+  "text": "5 new: Computers, monitors, disks, printers, speakers and pocket computers, Networking Cable, Modems, Signal Relay and Peripherals, Neodymium magnets, cave materials and gadgets, Printer, Bronze and steel"
  },
  {
   "id": "bfc8b478-4f67-491a-8cb6-a8171479258f",

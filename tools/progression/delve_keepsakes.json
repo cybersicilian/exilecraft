@@ -1,0 +1,56 @@
+{
+  "0": [
+    "butterflies:silk",
+    "meadow:rustic_wool",
+    "exile_core:parchment",
+    "botania:white_mystical_petal"
+  ],
+  "1": [
+    "fishofthieves:kraken_pottery_sherd",
+    "quark:paper_lantern",
+    "fishofthieves:megalodon_pottery_sherd",
+    "meadow:plaid_wool"
+  ],
+  "2": [
+    "alexscaves:footprint_pottery_sherd",
+    "exile_wilderness:larvikite_vase",
+    "alexscaves:dinosaur_pottery_sherd",
+    "exile_core:gravebell_bloom"
+  ],
+  "3": [
+    "botania:cosmetic_red_ribbons",
+    "createaddition:copper_spool",
+    "exile_core:bronze_lantern",
+    "alloyed:bronze_bell"
+  ],
+  "4": [
+    "twilightforest:firefly_jar",
+    "twilightforest:cicada_jar",
+    "alexscaves:guardian_pottery_sherd",
+    "alexscaves:hero_pottery_sherd"
+  ],
+  "5": [
+    "goety:cross_pottery_sherd",
+    "goety:dead_pottery_sherd",
+    "goety:haunt_pottery_sherd",
+    "goety:night_pottery_sherd"
+  ],
+  "6": [
+    "aether:white_flower",
+    "aether:purple_flower",
+    "aether:carved_stone",
+    "botania:cosmetic_blue_butterfly"
+  ],
+  "7": [
+    "deeperdarker:brittle_gloomsherd",
+    "deeperdarker:listener_gloomsherd",
+    "deeperdarker:ward_gloomsherd",
+    "deeperdarker:temple_gloomsherd"
+  ],
+  "8": [
+    "quark:duskbound_lantern",
+    "alexscaves:radon_lamp_purple",
+    "tide:chorus_bobber",
+    "ae2:purple_paint_ball"
+  ]
+}

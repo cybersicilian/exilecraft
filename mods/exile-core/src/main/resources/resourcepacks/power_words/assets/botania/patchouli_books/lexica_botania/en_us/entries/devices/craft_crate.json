@@ -1,0 +1,25 @@
+{
+  "name": "botania.entry.craftCrate",
+  "category": "botania:devices",
+  "icon": "create:mechanical_crafter",
+  "entry_color": "aa00",
+  "advancement": "botania:main/elf_lexicon_pickup",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.craftCrate0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.craftCrate1"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.craftCrate4"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.craftCrate7"
+    }
+  ]
+}

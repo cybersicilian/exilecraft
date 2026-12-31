@@ -1,16 +1,15 @@
 {
-  "_comment": "Act 1 create-core (#1145): its 161 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 create-core (#1145): its 160 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 51,
+  "count": 50,
   "time": 5,
   "unlocks": [
     "create:adjustable_chain_gearshift",
-    "create:attribute_filter",
     "create:blaze_burner",
     "create:brass_belt_funnel",
     "create:brass_casing",

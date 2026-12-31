@@ -38,7 +38,7 @@ draconicevolution,draconicevolution:draconic_relay_crystal,Draconic Energy Relay
 draconicevolution,draconicevolution:draconic_io_crystal,Draconic Energy I/O Crystal,block,9,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,65,keep,,,a road beside wires and lasers (rule 13)
 draconicevolution,draconicevolution:draconic_wireless_crystal,Draconic Wireless Energy Crystal,block,9,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,65,keep,,,a road beside wires and lasers (rule 13)
 draconicevolution,draconicevolution:crystal_binder,Crystal Binder,item,8,Engineering 55,exile:engineering_bench,engineering,55,keep,,,
-draconicevolution,draconicevolution:flux_gate,Flux Gate,block,8,"Analog lever, stockpile switch and insulated redstone banks",exile:grand_assembly_table,engineering,55,keep,,,ring 6 recipe (#700)
+draconicevolution,draconicevolution:flux_gate,Flux Gate,block,8,"Analog Lever, Threshold Switch, copper wire and Cinnabar Blocks",exile:grand_assembly_table,engineering,55,keep,,,ring 6 recipe (#700)
 draconicevolution,draconicevolution:fluid_gate,Fluid Gate,block,8,Analog lever and stockpile switch on a two-bucket manifold,exile:grand_assembly_table,engineering,55,keep,,,ring 6 recipe (#700)
 draconicevolution,draconicevolution:energy_transfuser,Energy Transfuser,block,8,Engineering 55; draconium,exile:grand_assembly_table,engineering,55,keep,,,ring 6 recipe (#700)
 draconicevolution,draconicevolution:entity_detector,Entity Detector,block,8,Engineering 55; draconium,exile:grand_assembly_table,engineering,55,keep,,,ring 6 recipe (#700)

@@ -177,10 +177,7 @@
     {
       "id": "create:attribute_filter",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "create:bamboo_window",

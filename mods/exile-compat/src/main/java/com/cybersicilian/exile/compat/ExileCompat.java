@@ -17,6 +17,14 @@ public final class ExileCompat {
 
     public ExileCompat(IEventBus modBus) {
         modBus.addListener(Snuffed::register);
+        if (CompatPatch.FILTER_TIERS.active()) {
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_core"))
+                com.cybersicilian.exile.compat.filters.CoreSelectors.install(modBus);
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.filters.TieredFilterGameTest.class));
+            if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
+                com.cybersicilian.exile.compat.filters.FilterTabs.install();
+        }
         if (CompatPatch.ARS_ITEM_RULES.active())
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.filters.FilterRulesGameTest.class));

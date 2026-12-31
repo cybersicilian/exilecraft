@@ -116,14 +116,14 @@
           "takes": [
             {"from": "exile_core:ledger", "via": "hook", "what": "pages to point at"}
           ]},
-        "wiring": {"name": "Energy wires: red, blue, green, yellow", "pillar": "power", "act": 3,
-          "role": "The one FE cable inside a base (exile_core:wire_bundle, #1230): four colours share a tile and never join, so separate circuits run through one wall; a wrench sets each side; redstone into the tile breaks its circuit.",
+        "wiring": {"name": "Energy Wire in Four Colours", "pillar": "power", "act": 3,
+          "role": "Energy Wire carries FE. Four colours can share a block and stay separate. Set each face with a wrench. An incoming signal stops the wire taking in FE.",
           "takes": [
             {"from": "createaddition:power", "via": "power", "what": "FE from the first electricity"},
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire (#c:wires/copper)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
-            {"from": "minecraft:redstone", "via": "hook", "what": "a redstone signal into a wire tile stops it taking energy in"}
+            {"from": "minecraft:redstone", "via": "hook", "what": "a signal stops energy intake"}
           ]},
         "heater": {"name": "Electric Heater", "pillar": "power", "act": 3,
           "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; a laser beam on it gives Superheated (#1344); never a boiler heater.",

@@ -1,3 +1,5 @@
 {
-  "lootr.configuration.power": "Power"
+  "lootr.configuration.power": "Signal",
+  "lootr.configuration.power_comparators": "Allow Fill Readings",
+  "text.autoconfig.lootr.option.breaking.power_comparators": "Allow Fill Readings"
 }

@@ -24,7 +24,7 @@ Plan for **Act 3 and Arcana 15**. Start with the [[guide-magic|Mana Pool and Arc
 
 A bare Arcana Bench has four places. The book needs five stacks. Put the bench in an enclosed study with a floor, walls, a roof, a door and a light. A room **five blocks across, five deep and three high inside** works. Put a lectern on one side of the bench and a candle on another, both touching it. Keep the kitchen Prep Table in a separate room. Look for **six places** along the back of the tray.
 
-For Common Ink, take [[exile_core:tannin|Tannin]], [[chemlib:iron_ii_sulfate_dust|Iron(II) Sulfate Dust]] (Green Vitriol), redstone dust and an empty glass bottle to the Chemist’s Bench with a leaching tub. A batch takes 20 seconds before bonuses.
+For Common Ink, take [[exile_core:tannin|Tannin]], [[chemlib:iron_ii_sulfate_dust|Iron(II) Sulfate Dust]] (Green Vitriol), Cinnabar Dust and an empty glass bottle to the Chemist’s Bench with a leaching tub. A batch takes 20 seconds before bonuses.
 
 ## Cast Your First Bolt
 
@@ -151,7 +151,7 @@ Use the book you already carry so the upgrade keeps its spells. Group duplicate 
 
 | Book to Make | Add to the Previous Book | Where and When |
 | --- | --- | --- |
-| [[ars_nouveau:apprentice_spell_book|Mage’s Spell Book]] | Obsidian, two gold ingots, Epic Ink, two Source Gem Blocks and two blaze rods | Work the front edge three times at the six-place Arcana Bench. |
+| [[ars_nouveau:apprentice_spell_book|Mage’s Spell Book]] | Obsidian, two gold ingots, Rare Ink, two Source Gem Blocks and two blaze rods | Work the front edge three times at the six-place Arcana Bench. |
 | [[ars_nouveau:archmage_spell_book|Archmage Spell Book]] | Popped chorus fruit or a shulker shell, two gold ingots, Legendary Ink, a nether star, Wilden Tribute and two Source Gem Blocks | **At night**, on a tray with at least seven places. Keep the study and add a Scribe’s Table, Inscription Table or Scroll Forge touching the bench to reach nine. Work the front edge twice. |
 
 ## Copy a Spell to Parchment
@@ -171,7 +171,7 @@ A glyph filter applies within a spell. A logic card tests whether to play a whol
 
 ## Set a Resonance Rune
 
-A **Resonance Rune** holds one written spell. It can fire while you are away if its chunk stays active. For a guard at the gate, copy **Projectile → Harm → Amplify** onto parchment. Leave the space above the Rune clear.
+A **Resonance Rune** holds a written spell or one circuit instruction. It can fire while you are away if its chunk stays active. For a guard at the gate, copy **Projectile → Harm → Amplify** onto parchment. Leave the space above the Rune clear.
 
 1. Place a **Glyph of Rune** above a **Source Gem**, with an **amethyst shard** on either side of the gem and **chiseled stone bricks** below. This makes the block. Keep the trigger separate from the spell you write.
 2. Place the block and use a written **Circle 1** parchment on it. Start with Projectile or Touch. Use a clock to cycle triggers and a compass to set the direction you are facing.
@@ -183,13 +183,77 @@ A **Resonance Rune** holds one written spell. It can fire while you are away if 
 | --- | --- |
 | Hostile Enters | Targets the nearest enemy that comes into view within five blocks. |
 | On Contact | Targets a living creature on top of the Rune. The owner is safe from this trigger. |
-| Redstone Pulse | Fires when the signal turns on. Keep it on for at least four ticks. |
+| Signal Pulse | Fires when the signal turns on. Keep it on for at least four ticks. |
 | Every 10 Seconds | Fires once per interval. |
 | Dawn or Dusk | Fires at the chosen change of day. |
+| Turning | Watch a rotating machine behind the Rune. Use a cogwheel to select it. |
+| Resonant | Watch for liquid Resonance behind the Rune. Use a Source Jar. |
+| Powered | Watch energy storage behind the Rune. Use a capacitor. |
+| Ripe | Watch the crop ahead. Use a Harvest glyph or organic compost. |
 
 For a signal, timer or time of day, Projectile flies horizontally. Touch targets the block beside the Rune in the chosen direction. Leave a clear line of fire. A missed bolt still costs Resonance.
 
 The Rune holds **450 Resonance** and rests for **three seconds** after a cast. A creature that entered while the Rune was empty must leave and come back. A steady signal must switch off before it can trigger another cast.
+
+## Connect Runes Into a Circle
+
+Set Resonance Runes side by side at the same height. Face the direction you want to send the signal and use the item in the table on an empty Rune. Each Rune holds one item. Use a compass to turn an instruction. Look at it with Jade or use an empty hand to inspect it. Sneak and use an empty hand to recover the item.
+
+Follow the turquoise arrows. A flash shows which step ran. The gold ring follows a Fork's reachable paths to their Join. The violet ring follows a Call and its connected steps. The dotted violet line joins a Read to its stored condition. Only the arrows carry pulses. Removing or rotating a step changes the route, even when the surrounding ring stays the same size.
+
+| Instruction | Insert | What It Does |
+| --- | --- | --- |
+| Relay | Gold nugget | Pass the signal forward one block. |
+| Fork | Prismarine shard | Send the same scan left and right. |
+| Join | Nether quartz | Wait up to 48 ticks for the same scan from both sides, then continue forward. |
+| Seek | Permanent Seek card | Pass the closest matching subject forward. Stop if nothing matches. |
+| Branch | Permanent Branch card | Test the subject. Turn right for a match or left for a miss. Without a subject, a block check reads the block ahead. |
+| Repeat | Permanent Repeat card | Test before each of two to five attempts, 76 ticks apart. A failed test ends the sequence. |
+| Count | [[exile_core:timer_1s|1 Second Timer]] | Count each arrival and pass it on immediately. Use a Signal Torch to reset. |
+| Switch | Lever | Use a Signal Torch to toggle passage. Starts open. |
+| Store | Paper | Remember whether this Rune has an external signal when the scan arrives. |
+| Read | Book | Continue if the Rune immediately left holds a true Store, open Switch or positive Count. |
+| Call | Ender pearl | Enter a smaller program on the right. Resume forward after Return. |
+| Return | Echo shard | Resume the most recent Call. |
+| Gather | Wheat seeds | Finish the route by depositing fresh crop drops in a chest one step ahead. |
+| Cast | Written Circle 1 parchment | Cast at the selected subject or along the configured facing. A successful launch passes the signal forward even if the shot misses. |
+
+Run [[guide-signal-wiring|Signal Wire from a powered switch]] to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
+
+Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within ten blocks while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within five blocks of the casting point with a clear path. Keep both ends close to the crop.
+
+### Build a Wheat Harvester
+
+Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Make a level floor with the eleven Runes below. North is up. The arrows show which way to face when inserting each item. Leave the center empty.
+
+| West | Center | East |
+| --- | --- | --- |
+| | Chest | |
+| | Gather ↑ | |
+| | Count ↑ | |
+| | Touch → Harvest ↑ | |
+| Relay → | Join ↑ | Relay ← |
+| Switch ↑ | | Seek ↑ |
+| Count ↑ | Fork ↑ | Relay ↑ |
+
+1. Plant wheat on farmland one step east of the top-right Relay. Put another young plant beside it. Give the plants light and water.
+2. Put a **Seek** card set to **Ripe Crop** in the east side. Leave the west Switch open. Point both top Relays inward.
+3. Write **Touch → Harvest** on parchment. Insert it above Join, select Signal Pulse and place a filled Source Jar directly underneath it. Keep the jar supplied. Keep the block above each Rune clear.
+4. Face north and use wheat seeds on the Rune beyond the upper Count. Put a chest on the floor one block farther north. Its base should sit level with the top of Gather. Leave the lid clear.
+5. Use a clock once on Fork. Each scan increments the lower Count. Touch → Harvest spends 15 Resonance on a successful cast with the standard glyph costs. The upper Count advances only when a spell fires. Seek skips young crops. Follow the drops into the chest.
+6. Close the Switch with a Signal Torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
+
+### Collect the Harvest
+
+Gather follows drops created by the network's crop spell. Use **Seek → Ripe Crop** and **Touch → Harvest**. Keep the drops within six blocks of Gather and the whole path loaded. Gather leaves existing items alone. It ends the path, so put Count before it. Count measures casts, not the number of items stored.
+
+If the chest fills or goes missing, the remaining drops stay in the world. Make room or replace the chest within 30 seconds. Gather retries once per second without casting again. Check Gather with an empty hand to see how many stacks still need delivery. After the retry window, collect leftovers yourself before they despawn. Breaking Gather cancels any transfers still waiting.
+
+### Nest a Circle
+
+Place Repeat before Call. Put a Relay to the right of Call, turn the path through a spell and finish with Return. Put Count directly ahead of Call. The counter now records completed calls. For a ward, put Seek with **Foe** before Repeat and use the same check on Repeat to stop if the selected creature dies. Leave a clear path from the spell to its target.
+
+Only adjacent loaded Runes from the same owner connect. Signals travel one step in eight ticks. A route cannot revisit a Rune in the same pass. Each scan allows 96 steps and four nested calls. Busy Runes hold up to eight incoming events. A Join remembers one unmatched arrival, so keep scans apart. Stored conditions, switches, counts and timer settings survive a reload. In-flight signals do not.
 
 ## Put a Spell in a Tome
 

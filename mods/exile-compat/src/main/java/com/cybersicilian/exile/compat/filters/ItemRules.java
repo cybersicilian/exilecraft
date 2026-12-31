@@ -18,6 +18,7 @@ public final class ItemRules {
 
     public static boolean configured(ItemStack sample) {
         if (sample.isEmpty()) return false;
+        if (FilterMode.supported(sample)) return FilterMode.of(sample).configured(sample);
         if (sample.getItem() instanceof FilterItem filter) return sample.has(filter.getComponentType());
         return ARS && ScrollRules.configured(sample);
     }

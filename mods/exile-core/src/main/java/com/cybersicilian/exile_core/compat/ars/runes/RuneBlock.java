@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.ars.runes;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
@@ -14,13 +15,16 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class RuneBlock extends Block implements EntityBlock {
+    static final BooleanProperty ACTIVE=BooleanProperty.create("active");
+    static final IntegerProperty MARK=IntegerProperty.create("mark",0,Mark.values().length-1);
+    static final IntegerProperty LINKS=IntegerProperty.create("links",0,15);
     RuneBlock() {
         super(Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS).pushReaction(PushReaction.BLOCK)
-            .lightLevel(s->s.getValue(BlockStateProperties.LIT)?7:0));
-        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT,false));
+            .lightLevel(s->s.getValue(ACTIVE)?14:s.getValue(BlockStateProperties.LIT)?7:0));
+        registerDefaultState(defaultBlockState().setValue(ACTIVE,false).setValue(MARK,0).setValue(LINKS,0).setValue(BlockStateProperties.LIT,false));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
-        b.add(BlockStateProperties.LIT);
+        b.add(BlockStateProperties.LIT,ACTIVE,MARK,LINKS);
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new RuneEntity(pos,state); }
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState s,BlockEntityType<T> type) {

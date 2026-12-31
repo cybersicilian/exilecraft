@@ -31,7 +31,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `ars_additions:ender_jar` | `ars_nouveau:source` | a Source jar is its base | 10 recipes, e.g. `#c:gems/source`, `ars_nouveau:purple_archwood_log`, `ars_nouveau:smooth_sourcestone` |
 | OK | `ars_nouveau:glyphs` | `create:contraptions` | glyphs are built from Create parts: mechanical piston (Gust), deployer (Place Block), funnel (Toss), content observer (item detector) | `ars_nouveau:glyph_place_block` (Act 1 into Act 3) |
 | OK | `ars_nouveau:rituals` | `tconstruct:tools` | a Tinkers pick head in the burrowing tablet and a small blade in the harvest tablet; cobalt in the ritual brazier | 5 recipes, e.g. `#c:ingots/cobalt`, `tconstruct:pick_head`, `tconstruct:small_blade` |
-| OK | `autumnity:pumpkins` | `minecraft:redstone` | a redstone torch (Act 1) | 16 recipes, e.g. `minecraft:book`, `minecraft:bowl`, `minecraft:carved_pumpkin` |
+| OK | `autumnity:pumpkins` | `minecraft:redstone` | a Signal Torch (Act 1) | 16 recipes, e.g. `minecraft:book`, `minecraft:bowl`, `minecraft:carved_pumpkin` |
 | OK | `bellsandwhistles:train_dressing` | `create:processing` | brass and andesite alloy | 28 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `create:andesite_alloy` |
 | OK | `botania:mana` | `create:contraptions` | the spreader turntable turns on a sticky mechanical piston | `botania:spreader_turntable` (Act 1 into Act 3) |
 | OK | `botania:materials` | `mysticalagriculture:resource_crops` | manasteel, elementium and terrasteel grow as resource crops, mystical flower grist makes the sixteen flowers, and Gaia spirit grist makes life essence (Acts 7-10) | 20 recipes, e.g. `mysticalagriculture:elementium_essence`, `mysticalagriculture:gaia_spirit_essence`, `mysticalagriculture:manasteel_essence` |
@@ -105,7 +105,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `creategbd:turrets` | `create:kinetics` | a shaft | 2 recipes, e.g. `create:shaft`, `create:zinc_nugget` |
 | OK | `creategoggles:goggles` | `create:processing` | one pair of goggles fitted at the Tinkers worktable | `exile_tinkers:modifiers/goggles` |
 | OK | `createhorsepower:horse_crank` | `create:kinetics` | a cogwheel in the crank | `createhorsepower:horse_crank` |
-| OK | `createpropulsion:cockpit` | `simulated:sensors` | an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters | 9 recipes, e.g. `simulated:gyroscopic_mechanism`, `simulated:optical_sensor`, `simulated:redstone_magnet` |
+| OK | `createpropulsion:cockpit` | `simulated:sensors` | an optical sensor in the lidar; Simulated's gyroscopic mechanism and Signal Magnets in the vectoring and ion thrusters | 9 recipes, e.g. `simulated:gyroscopic_mechanism`, `simulated:optical_sensor`, `simulated:redstone_magnet` |
 | OK | `createrailwaysnavigator:navigator` | `create:trains` | railway casing, display board, precision mechanism | 5 recipes, e.g. `#c:ingots/zinc`, `#c:plates/obsidian`, `create:andesite_alloy` |
 | OK | `culturaldelights:kitchen` | `expandeddelight:pantry` | the cask's cheese in crackers, chips and wraps (one cheese maker, #1384) | 3 recipes, e.g. `#c:dusts/cinnamon` |
 | OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 9 recipes, e.g. `create:andesite_casing`, `create:shaft`, `create:wheat_flour` |

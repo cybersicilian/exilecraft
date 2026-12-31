@@ -1,0 +1,39 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 1.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "exile_core:agar",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:frozen_meat",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "fossilslegacy:relic_scrap",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:bucket",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "fossilslegacy:chests/lab_loot/failed_experiment",
+  "type": "minecraft:chest"
+}

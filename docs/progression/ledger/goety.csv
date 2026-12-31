@@ -419,7 +419,7 @@ goety,mob:goety:brood_mother,Brood Mother,boss,3,"the Spider Den, Frontier ring 
 goety,mob:goety:crone,Crone,boss,5,"the Blighted Shack's witch, Frontier taigas and swamps; level band 360-450",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:ender_keeper,Ender Keeper,boss,8,"the Final Terminal, outer End islands; level band 600-700",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:heresiarch,Heresiarch,boss,6,"the Black Assembly, Hardlands ring; level band 450-550",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
-goety,mob:goety:hostile_redstone_monstrosity,Redstone Monstrosity,boss,6,"the Ominous Blacksmith, Hardlands mountains (mini)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
+goety,mob:goety:hostile_redstone_monstrosity,Cinnabar Monstrosity,boss,6,"the Ominous Blacksmith, Hardlands mountains (mini)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:hurricane,Hurricane,boss,6,"the Wind Shrine, Hardlands and Outlands mountains (mini)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:malghast,Malghast,boss,6,Nether wastes (mini),,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566); paced: goety-second-lords
 goety,mob:goety:obsidian_monolith,Obsidian Monolith,boss,5,raised by the Vizier's waves (mini),,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
@@ -468,12 +468,12 @@ goety,mob:goety:ravaged,Ravaged,mob,5,Summoned: Goety's necromancy (Act 5),,,,ke
 goety,mob:goety:black_wolf,Black Wolf,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's hound, raised by the Hunting spell or the wolf totem"
 goety,mob:goety:stormhound,Stormhound,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's hound, raised by the Hunting spell or the wolf totem"
 goety,mob:goety:black_beast,Black Beast,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: the Howling Soul's beast
-goety,mob:goety:redstone_ministrosity,Redstone Ministrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ministrous spell
+goety,mob:goety:redstone_ministrosity,Cinnabar Ministrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ministrous spell
 goety,mob:goety:stone_ministrosity,Stone Ministrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ministrous spell
 goety,mob:goety:ice_golem,Ice Golem,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ice Golem spell or mold
 goety,mob:goety:grave_monstrosity,Grave Monstrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct built from its mold
 goety,mob:goety:grave_cube,Grave Cube,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: thrown out by a Grave Monstrosity
-goety,mob:goety:redstone_cube,Redstone Cube,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: thrown out by a Redstone Monstrosity
+goety,mob:goety:redstone_cube,Cinnabar Cube,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: thrown out by a Redstone Monstrosity
 goety,mob:goety:haunt,Haunt,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a Grave Golem's haunt
 goety,mob:goety:poison_quill_vine,Poison Quill Vine,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: grown by the Overgrowth spell or a quick-grow seed
 goety,mob:goety:quick_growing_vine,Quick Growing Vine,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: grown by the Overgrowth spell or a quick-grow seed

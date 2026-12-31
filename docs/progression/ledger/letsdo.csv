@@ -1936,7 +1936,7 @@ meadow,meadow:alpine_iron_ore,Alpine Iron Ore,block,0,"Act 0 carpentry bench, Co
 meadow,meadow:alpine_lapis_ore,Alpine Lapis Lazuli Ore,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:alpine_oak_log,Alpine Oak Log,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:alpine_poppy,Alpine Poppy,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-meadow,meadow:alpine_redstone_ore,Alpine Redstone Ore,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+meadow,meadow:alpine_redstone_ore,Alpine Cinnabar Ore,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:alpine_salt,Alpine Salt,item,0,Merged into chemlib:sodium_chloride_dust,,,,merge,datapack,chemlib:sodium_chloride_dust,Recipes off; recipes that took it take the pack's item
 meadow,meadow:alpine_salt_ore,Alpine Salt Ore,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:amethyst_cheese_slice,Amethyst Cheese Slice,item,0,Merged into expandeddelight:cheese_slice,,,,merge,datapack,expandeddelight:cheese_slice,Recipes off; recipes that took it take the pack's item

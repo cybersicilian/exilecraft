@@ -29,7 +29,7 @@
   },
   "avaritia:neutron_collector": {
     "recipe": "avaritia:neutron_collector",
-    "hint": "Fill the 9 × 9 Extreme table pattern with 21 iron blocks, 10 quartz blocks, 20 redstone blocks and 7 Crystal Matrix Ingots."
+    "hint": "Fill the 9 × 9 Extreme table pattern with 21 iron blocks, 10 quartz blocks, 20 Cinnabar Blocks and 7 Crystal Matrix Ingots."
   },
   "avaritia:neutron_compressor": {
     "recipe": "exile_core:endgame/neutron_compressor",
@@ -729,7 +729,7 @@
   },
   "exile_wilderness:dart_trap": {
     "action": "site",
-    "hint": "Inspect the walls of dungeon ruins and reliquaries. Approach the dart dispenser from the side."
+    "hint": "Inspect the walls of dungeon ruins and reliquaries. Approach the Dart Trap from the side."
   },
   "exile_wilderness:death_cap": {
     "action": "gather",
@@ -877,7 +877,7 @@
   },
   "hbm:rbmk_lever": {
     "recipe": "hbm:rbmk/lever",
-    "hint": "Fit a lever with 2 steel ingots and redstone. Bring it to the control column."
+    "hint": "Fit a lever with 2 steel ingots and Cinnabar Dust. Bring it to the control column."
   },
   "hbm:rtg": {
     "recipe": "hbm:cycle/rtg",

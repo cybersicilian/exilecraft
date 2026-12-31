@@ -107,10 +107,10 @@
             {"from": "ae2:network", "via": "material", "what": "silicon in the dimension gate"}
           ]},
         "signals": {"name": "Combinators, circuit wire, display panel and speaker", "pillar": "power", "act": 4,
-          "role": "Numeric signals: arithmetic, decider and constant combinators on red and green wire, shown on a panel or sounded by a speaker; the number road beside redstone's on-off and CC: Tweaked's programs.",
+          "role": "Combinators send numbers over red and green circuit wire to a panel or speaker. Use a Threshold Switch in the Decider Combinator. Signal Wire carries on or off.",
           "leaf": "Signals end in displays, speakers and the machines they switch.",
           "takes": [
-            {"from": "minecraft:redstone", "via": "material", "what": "redstone, a comparator and a torch"},
+            {"from": "minecraft:redstone", "via": "material", "what": "Cinnabar Dust and a Signal Torch"},
             {"from": "create:processing", "via": "material", "what": "electron tubes in the arithmetic and decider combinators"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"},

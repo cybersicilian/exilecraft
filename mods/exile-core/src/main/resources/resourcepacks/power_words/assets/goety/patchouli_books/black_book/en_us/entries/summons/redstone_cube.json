@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Using an $(l:crafts/cores)Animation Core$(), you're able to animate a Block of Cinnabar into a loyal servant. The Cube is immune to flames and lava and will headbutt any foes it detects."
+      "text": "Using an $(l:crafts/cores)Animation Core$(), you're able to animate a Cinnabar Block into a loyal servant. The Cube is immune to flames and lava and will headbutt any foes it detects."
     },
     {
       "type": "patchouli:entity",

@@ -1,20 +1,3 @@
-Signal Probe Connector
-Comparatively exciting
-Probe Connectors are a compact device with many functions of the §2signal comparator§r.<br>
-Comparator signal levels will be output on the signal wire connected. Additionally, a §lsignal thresholds§r can be set where the probe will only output if the signal is above the given threshold.<br>
-These probes can operate on two channels, sending their read signal on one while still receiving and outputting signals on another. All these settings are configured by using the Engineer's Screwdriver.<br>
-Note that many multiblocks feature comparator-support, as described on the following pages. Where available, the power control surface of the multiblock is the designated spot to connect a comparator or probe connector.<np>
-§lTank: §rAs detailed in its <link;tank;manual entry>
-§lSilo: §rAs detailed in its <link;silo;manual entry>
-§lAssembler: §rOutputs a signal relative to the fill of the inventory.
-§lAutomated Workbench: §rOutputs a signal relative to the fill of the inventory.
-§lCrusher: §rOutputs a signal relative to the fill of the inventory.
-§lSawmill: §rOutputs a signal relative to the integrity of the sawblade.<np>
-§lArc Furnace: §rOutputs a signal relative to the fill of the inventory.
-A comparator at the electrodes at the top will send a signal reflecting the integrity of the most damaged electrode.
-§lSqueezer: §rOutputs a signal relative to the fill of the inventory.
-§lFermenter: §rOutputs a signal relative to the fill of the inventory.
-§lMixer: §rOutputs a signal relative to the fill of the inventory.<np>
-§lExcavator: §rOutputs a signal relative to the remaining ore in the vein.<br>
-<br>
-For more detailed analysis of the various multiblocks, their inventories, energy- and fluid storages, consider using the <link;machine_interface;Machine Interface> instead.
+Reading a Machine
+Local Dials and Automatic Control
+Look at the machine panel first. With the Wet Finger perk, hold Alt and use a wet, empty hand on a part with a dial. Readings run from 0 to 15. Measuring a part leaves its neighbours alone.<br>For a storage alarm, fit a Threshold Switch to a supported inventory or tank. Put a charged cell or a block storing FE beside the switch. Set its high and low marks, then carry its output to the alarm with Signal Wire.

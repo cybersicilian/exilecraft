@@ -125,12 +125,12 @@
             {"from": "dndecor:palette", "via": "part", "what": "dyed cogwheels, flywheels and display boards wash back to Create's; its plating, ornate glass and containers cut back to Create's blocks"},
             {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "asurine, crimsite, ochrum, veridium and limestone grown from stone and metal grist (Act 7)", "optional": true}
           ]},
-        "signals": {"name": "Readouts and signals: gauges, display links and boards, nixie tubes, observers, redstone links", "pillar": "power", "act": 1,
-          "role": "Shows what a factory is doing (speed, stress, stock, text on boards) and sends signals between machines; redstone links wait for glowstone at Act 4.",
+        "signals": {"name": "Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links", "pillar": "power", "act": 1,
+          "role": "Gauges and displays show factory speed, stress and stock. Signal Links use Glowstone to send commands wirelessly in Act 4.",
           "leaf": "A view and switch layer over the other Create systems.",
           "takes": [
             {"from": "create:logistics", "via": "host", "what": "display links and observers read belts, vaults and stock"},
-            {"from": "create_connected:controls", "via": "host", "what": "linked buttons and levers send on redstone-link frequencies"},
+            {"from": "create_connected:controls", "via": "host", "what": "linked buttons and levers transmit on Signal Link frequencies"},
             {"from": "create_things_and_misc:access", "via": "host", "what": "card readers give a signal for the right card"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 to 22"}
           ]},
@@ -160,8 +160,8 @@
             {"from": "create:vaults", "via": "gate", "what": "the silo is converted from an item vault (bronze, Act 3)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 15"}
           ]},
-        "controls": {"name": "Linked buttons and levers, dashboard, sequenced pulse generator", "pillar": "power", "act": 1,
-          "role": "Hand controls on Create's redstone-link frequencies, so a lever across the base works a machine; the pulse generator waits for Core wiring's timers (#22).",
+        "controls": {"name": "Linked Buttons, Linked Levers and Dashboard", "pillar": "power", "act": 1,
+          "role": "A linked lever controls a remote machine on a matching Signal Link frequency. Use a 1, 3 or 5 Second Timer for regular pulses.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "electron tube and golden sheet in the control chip", "items": ["create:electron_tube", "create_connected:control_chip"]},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 to 22"}
@@ -312,7 +312,7 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},
         "depositors": {"name": "Andesite and Brass Depositors", "pillar": "move", "act": 2,
-          "role": "The Andesite Depositor charges one selected denomination for a redstone pulse. The Brass Depositor (Act 4) charges a set price in garnet beads. Both can collect train tolls or open paid gates (#507).",
+          "role": "The Andesite Depositor charges one selected denomination for a signal pulse. The Brass Depositor (Act 4) charges a set price in garnet beads. Both can collect train tolls or open paid gates (#507).",
           "leaf": "The toll goes from the traveller's purse to the owner's account.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "a sturdy sheet in the brass one", "items": ["create:sturdy_sheet", "numismatics:brass_depositor"]},

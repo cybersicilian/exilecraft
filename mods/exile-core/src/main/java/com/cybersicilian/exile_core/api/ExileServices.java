@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 public final class ExileServices {
     private static volatile JudgeService judge = JudgeService.NONE;
     private static volatile AiService ai = AiService.NONE;
+    private static volatile ItemSelectors itemSelectors = (level, stack) -> java.util.Optional.empty();
     private static volatile StockpileAccess stockpiles = StockpileAccess.NONE;
     private static volatile com.cybersicilian.exile.rules.RoomTyper roomTyper = com.cybersicilian.exile.rules.RoomTyper.HINTS;
     private static volatile TrophyWards trophyWards = TrophyWards.NONE;
@@ -73,6 +74,11 @@ public final class ExileServices {
 
     /** The writer service (#1656); {@link AiService#NONE} (templates) unless a server runs with a key and an adapter. */
     public static AiService ai() { return ai; }
+
+    public static ItemSelectors itemSelectors() { return itemSelectors; }
+    public static void installItemSelectors(ItemSelectors selectors) {
+        itemSelectors = java.util.Objects.requireNonNull(selectors);
+    }
 
     public static StockpileAccess stockpiles() { return stockpiles; }
 

@@ -28,12 +28,12 @@ to clone <ItemLink id="minecraft:netherite_upgrade_smithing_template" />s.
   </BoxAnnotation>
 
   <BoxAnnotation color="#dddddd" min="2.3 1 0.3" max="2.7 1.3 0.7">
-        (2) Level Emitter: Configured with "netherite smithing template", set to "Emit Power to craft item".
+        (2) Level Emitter: Configured with "netherite smithing template", set to "Emit a Signal to craft item".
         <Row><ItemImage id="minecraft:netherite_upgrade_smithing_template" scale="2" /> <ItemImage id="crafting_card" scale="2" /></Row>
   </BoxAnnotation>
 
   <BoxAnnotation color="#dddddd" min="2 0 0" max="2.3 1 1">
-        (3) Import Bus #1: Filtered to the items the Interface is stocking. Has a Signal Card. Power mode set to
+        (3) Import Bus #1: Filtered to the items the Interface is stocking. Has a Signal Card. Signal mode set to
         "Active with signal".
         <Row>
         <ItemImage id="minecraft:diamond" scale="2" />
@@ -73,8 +73,8 @@ to clone <ItemLink id="minecraft:netherite_upgrade_smithing_template" />s.
 ## Configurations
 
 * The <ItemLink id="interface" /> (1) is set to stock the required additional ingredients: diamond and netherrack.
-* The <ItemLink id="level_emitter" /> (2) is configured with "netherite smithing template", and set to "Emit Power to craft item".
-* The first <ItemLink id="import_bus" /> (3) is filtered to the items the Interface is stocking. It has a Signal Card. The power mode is set to "Active with signal".
+* The <ItemLink id="level_emitter" /> (2) is configured with "netherite smithing template", and set to "Emit a Signal to craft item".
+* The first <ItemLink id="import_bus" /> (3) is filtered to the items the Interface is stocking. It has a Signal Card. The signal mode is set to "Active with signal".
 * The first <ItemLink id="storage_bus" /> (4) is set to a *higher* [priority](../ae2-mechanics/import-export-storage.md#storage-priority) than the second storage bus.
 * The <ItemLink id="molecular_assembler" /> (5) has the pattern for duplicating the smithing template, and one smithing template already inserted manually.
 
@@ -86,7 +86,7 @@ to clone <ItemLink id="minecraft:netherite_upgrade_smithing_template" />s.
 ## How It Works
 
 1. The <ItemLink id="level_emitter" /> pretends to be a [pattern](../items-blocks-machines/patterns.md) due to the inserted
-   <ItemLink id="crafting_card" /> and being set to "Emit Power to craft item". Thus, "netherite smithing template" shows up in
+   <ItemLink id="crafting_card" /> and being set to "Emit a Signal to craft item". Thus, "netherite smithing template" shows up in
    [terminals](../items-blocks-machines/terminals.md) as a valid thing to [autocraft](../ae2-mechanics/autocrafting.md).
 2. When receiving a request to craft that item, either from a player or from the system itself, the level emitter turns on.
 3. The first <ItemLink id="import_bus" /> is activated by the level emitter, and pulls out the ingredients stocked in the <ItemLink id="interface" />.

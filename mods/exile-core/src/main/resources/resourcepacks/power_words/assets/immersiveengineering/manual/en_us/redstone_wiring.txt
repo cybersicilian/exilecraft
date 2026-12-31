@@ -1,8 +1,3 @@
-Signal Wiring
-Integration Takeover
-<&coil>§2Signal Wires§r are aluminium coated in cinnabar dust. The resulting cables provide an easy way to transfer power over long distance without losing power level.<np>
-<&connector>§2Signal Wire Connectors§r work as both relays and connectors: input and output connectors can have multiple wires connected.<br>
-With the Engineer's Screwdriver, the connectors can be configured between in- and output mode and set to one of 16 coloured frequencies.<np>
-<&bundled>§2Signal Interface Connectors§r are designed to be attached to other blocks that can make use of the coloured power.<br>
-The interface connector is inert and does not possess a colour, input- or output-state. Instead, it provides an interface to all 16 colors of the cinnabar grid.<br>
-Blocks such as the <link;item_batcher;Item Batcher> and <link;logic_unit;Logic Unit> use this to output on many signals based on internal thresholds.
+Signal Wire
+A Switched Door
+<&coil>Press nine Cinnabar Dust in a basin with 100 mB of water.<np><&connector>Mount a lever on the charged Cinnabar Block.<br>Place Red Signal Wire beside the lever, level with it. Lead the wire to an iron door. Flip the lever to open it.<np><&bundled>A wire touching the cell itself can stay on. Leave a gap between the line and the cell. Separate control lines by colour. Use Energy Wire to feed machines that need FE.

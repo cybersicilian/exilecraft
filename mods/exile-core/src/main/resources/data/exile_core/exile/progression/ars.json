@@ -651,9 +651,7 @@
     {
       "id": "ars_nouveau:allow_scroll",
       "act": 4,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 22
+      "change": "hide"
     },
     {
       "id": "ars_nouveau:alteration_apparatus",
@@ -1085,9 +1083,7 @@
     {
       "id": "ars_nouveau:deny_scroll",
       "act": 4,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 22
+      "change": "hide"
     },
     {
       "id": "ars_nouveau:dim_boundary",
@@ -2217,9 +2213,7 @@
     {
       "id": "ars_nouveau:mimic_scroll",
       "act": 4,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 22
+      "change": "hide"
     },
     {
       "id": "ars_nouveau:mirrorweave",

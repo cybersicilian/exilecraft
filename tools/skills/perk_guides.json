@@ -1320,8 +1320,8 @@
   "how": "Set a battery, or a wire taking energy in, beside a lightning rod; a strike on it while you are near charges them."
  },
  "engineering.logic": {
-  "needs": "redstone and two logic gates",
-  "how": "Place one gate. Crouch and use redstone on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
+  "needs": "Cinnabar Dust and two logic gates",
+  "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
  },
  "engineering.overclock": {
   "needs": "a wrench in your off hand, main hand empty",
@@ -1344,8 +1344,8 @@
   "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on a distant wire in the same dimension. Matching colours share power while both ends are loaded. Repeat to unlink."
  },
  "engineering.test_lamp": {
-  "needs": "a Light Bulb and a power wire",
-  "how": "Sneak and use the bulb on a power wire. Sparks show stored charge. Smoke means the line is empty or switched off."
+  "needs": "a Light Bulb and an Energy Wire",
+  "how": "Sneak and use the bulb on an Energy Wire. The gauge shows the stored charge. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty."
  },
  "engineering.tolerances": {
   "needs": "a Create mechanical crafter and a marked forging blank",
@@ -4114,7 +4114,7 @@
   "how": "Sneak and use a whip on a block; your constructs go and guard that spot."
  },
  "summoning.orchestra": {
-  "needs": "redstone block and two or more of your constructs",
+  "needs": "a Cinnabar Block and two or more of your constructs",
   "how": "Alt + Use · Fuse nearby units into the chosen leader for 30 seconds."
  },
  "summoning.pack_up": {
@@ -5909,7 +5909,7 @@
   "how": "Alt + Use · Add the sheet’s line to the gift."
  },
  "gliding.wind_sock": {
-  "needs": "dust, redstone or sand",
+  "needs": "any dust, including Cinnabar Dust, or sand",
   "how": "Alt + Use · Show up to four updrafts at your height. Still air costs nothing."
  },
  "gliding.flare_out": {
@@ -5925,8 +5925,8 @@
   "how": "Alt + Use · Listen for a hollow, heavy or sealed lid without opening it."
  },
  "grounding.wet_finger": {
-  "needs": "a wet empty hand and a signal source or energy storage",
-  "how": "Alt + Use · Read the actual signal strength or stored FE without taking power."
+  "needs": "a wet, empty hand and a signal source, dial or energy store",
+  "how": "Alt + Use · Read the signal or dial from 0 to 15, or check stored FE without drawing power."
  },
  "grounding.earth_stake": {
   "needs": "a lightning rod",

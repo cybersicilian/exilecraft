@@ -1,0 +1,99 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:rabbit_hide",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:rabbit_foot",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:chicken",
+          "type": "minecraft:item",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:chicken_cuts",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:feather",
+          "type": "minecraft:item",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "alexsmobs:cockroach_wing_fragment",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:rotten_flesh",
+          "type": "minecraft:item",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "crabbersdelight:raw_clam_meat",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "butterflies:silk",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:phantom_membrane",
+          "type": "minecraft:item",
+          "weight": 2
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:gameplay/cat_morning_gift",
+  "type": "minecraft:gift"
+}

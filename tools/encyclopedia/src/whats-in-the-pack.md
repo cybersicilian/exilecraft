@@ -128,7 +128,7 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Sodium, Iris, Iris & Oculus Flywheel Compat, Entity Culling, ImmediatelyFast, ModernFix, FerriteCore, Lithium, spark | In | Shaders and performance (#36) |
 | Dynamic Trees | In | Trees grow and fall whole: Eco-style felling, and wood that is truly finite |
 | Tectonic | In | Terrain shape only, so it leaves biomes to Frontier and ores to the ore pack |
-| Supplementaries and Amendments | In | Rope, jars, hanging signs and tactile vanilla blocks; their redstone bits are cut |
+| Supplementaries and Amendments | In | Rope, jars, hanging signs and tactile vanilla blocks. Use Signal Wire for control. |
 | Lootr | In | Loot chests are per player, so friends don't race each other for loot |
 | Simple Voice Chat | Dropped | Ian, 2 Dec 2026 |
 | Polymorph | In | Settles recipe conflicts that unification leaves |

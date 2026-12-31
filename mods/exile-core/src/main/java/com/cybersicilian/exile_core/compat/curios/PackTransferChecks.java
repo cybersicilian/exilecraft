@@ -51,10 +51,15 @@ final class PackTransferChecks {
             if (worn == null) { h.fail("missing worn pack"); return; }
             h.assertValueEqual(worn.getSlots(), slots, "tier capacity");
             h.assertTrue(!worn.insertItem(0, new ItemStack(ModItems.BACKPACK.get()), false).isEmpty(), "nested pack");
+            // The pack tops up matching stacks first. Fill each cell to the live limit so slot zero
+            // really is empty when we replace its contents with paper on the ground.
+            var stone = new ItemStack(Items.COBBLESTONE);
+            int perSlot = stone.getMaxStackSize();
             for (int i = 0; i < slots; i++) {
-                h.assertTrue(worn.insertItem(i, new ItemStack(Items.COBBLESTONE, 64), false).isEmpty(), "fill " + i);
+                h.assertTrue(worn.insertItem(i, stone.copyWithCount(perSlot), false).isEmpty(), "fill " + i);
+                h.assertValueEqual(worn.getStackInSlot(i).getCount(), perSlot, "short stack in slot " + i);
             }
-            h.assertValueEqual(cargo(p), slots * 64, "full pack counted once");
+            h.assertValueEqual(cargo(p), slots * perSlot, "full pack counted once");
             var menu = new ExileInventoryMenu(1, p.getInventory(), AccessorySlots.column(p));
             menu.broadcastChanges();
             h.assertValueEqual(menu.packSize(), slots, "worn menu capacity");
@@ -73,11 +78,13 @@ final class PackTransferChecks {
             placed.setBackpack(stack);
             var box = placed.getBackpackWrapper().getInventoryHandler();
             h.assertValueEqual(cargo(p), 0, "placed cargo still counted");
-            h.assertValueEqual(box.extractItem(0, 64, false).getCount(), 64, "existing cargo lost");
-            var stone = new ItemStack(Items.COBBLESTONE);
+            var removed = box.extractItem(0, perSlot, false);
+            h.assertTrue(removed.is(Items.COBBLESTONE) && removed.getCount() == perSlot, "existing cargo lost");
+            h.assertTrue(box.getStackInSlot(0).isEmpty(), "placed slot did not empty");
             h.assertTrue(!box.isItemValid(0, stone, p) && !box.isItemValid(0, stone), "placed pack accepts blocks");
             h.assertTrue(!box.insertItem(0, stone, false).isEmpty(), "automation inserted a block");
             h.assertTrue(box.insertItem(0, new ItemStack(Items.PAPER), false).isEmpty(), "ordinary item refused");
+            h.assertTrue(box.getStackInSlot(0).is(Items.PAPER), "wrong slot changed while placed");
             p.setShiftKeyDown(true);
             p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.STICK));
             var hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false);
@@ -90,8 +97,9 @@ final class PackTransferChecks {
             IItemHandler lifted = PackRows.of(p);
             if (lifted == null) { h.fail("missing lifted handler"); return; }
             h.assertTrue(lifted.extractItem(0, 1, false).is(Items.PAPER), "lost paper");
+            h.assertTrue(lifted.getStackInSlot(0).isEmpty(), "extra cargo after taking the paper");
             h.assertTrue(lifted.insertItem(0, stone, false).isEmpty(), "placed restriction followed the player");
-            h.assertValueEqual(cargo(p), (slots - 1) * 64 + 1, "pickup changed count");
+            h.assertValueEqual(cargo(p), (slots - 1) * perSlot + 1, "pickup changed count");
         } finally {
             MockPlayers.leave(p);
         }

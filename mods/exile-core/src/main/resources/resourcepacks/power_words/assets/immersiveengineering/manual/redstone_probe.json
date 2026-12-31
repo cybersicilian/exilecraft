@@ -1,0 +1,8 @@
+{
+  "start": {
+    "type": "item_display",
+    "id": {
+      "id": "create:stockpile_switch"
+    }
+  }
+}

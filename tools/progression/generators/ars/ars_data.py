@@ -293,8 +293,8 @@ REWRITE = {
 }
 # book upgrades (type ars_nouveau:book_upgrade): new ingredient lists, original kept otherwise
 BOOK_UPGRADE = {
-    "apprentice_book_upgrade": [I(f"{AN}:novice_spell_book"), T("c:obsidians"), T("c:ingots/cobalt"), T("c:ingots/cobalt"),
-                                T("c:ingots/cobalt"), T("c:storage_blocks/source"), T("c:storage_blocks/source"),
+    "apprentice_book_upgrade": [I(f"{AN}:novice_spell_book"), T("c:obsidians"), T("c:ingots/gold"), T("c:ingots/gold"),
+                                I("irons_spellbooks:rare_ink"), T("c:storage_blocks/source"), T("c:storage_blocks/source"),
                                 I("minecraft:blaze_rod"), I("minecraft:blaze_rod")],
     "archmage_book_upgrade": [I(f"{AN}:apprentice_spell_book"), T("irons_spellbooks:ender_focus"), T("c:ingots/platinum"),
                               T("c:ingots/platinum"), T("c:ingots/platinum"), I("minecraft:nether_star"), I(f"{AN}:wilden_tribute"),

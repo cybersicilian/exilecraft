@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.compat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_command.role.Task;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.work.StationWork;
@@ -147,7 +148,9 @@ public final class CoreWork {
     public static List<Want> wants(ServerLevel level, BlockPos inCrate) {
         Optional<BlockPos> station = WorkCrates.station(level, inCrate);
         if (station.isEmpty() || !crate(level, station.get(), WorkMark.IN).filter(inCrate::equals).isPresent()) return List.of();
-        return StationWork.shortOf(level, station.get()).stream().map(n -> new Want(n.takes(), n.ghost(), n.count(), n.oneKind())).toList();
+        var selector = WorkCrates.selector(level, inCrate);
+        return StationWork.shortOf(level, station.get()).stream().map(n -> new Want(
+                selector.map(rule -> rule.and(n.takes())).orElse(n.takes()), n.ghost(), n.count(), n.oneKind())).toList();
     }
 
     /**
@@ -170,9 +173,44 @@ public final class CoreWork {
             ItemStack sample = WorkCrates.sample(level, c.getBlockPos());
             int held = 0;
             for (int i = 0; i < c.getContainerSize(); i++) if (!sample.isEmpty() && c.getItem(i).is(sample.getItem())) held += c.getItem(i).getCount();
-            out.add(new Crate(c.getBlockPos(), c.mark() == WorkMark.OUT, !c.isEmpty(), sample, held));
+            boolean output = c.mark() == WorkMark.OUT;
+            boolean available = !c.isEmpty();
+            if (output && available) {
+                var selector = ExileServices.itemSelectors().compile(level, sample);
+                if (selector.isPresent()) available = c.hasAnyMatching(selector.get());
+            }
+            out.add(new Crate(c.getBlockPos(), output, available, sample, held));
         }
         return out;
+    }
+
+    /** A filtered refill sticks to the first matching variant already there, or previews one without withdrawing it. */
+    public static Optional<Want> refill(ServerLevel level, BlockPos stores, int radius, Crate crate,
+                                        Predicate<ItemStack> stocked) {
+        ItemStack sample = crate.sample();
+        if (crate.out() || sample.isEmpty()) return Optional.empty();
+        var selector = ExileServices.itemSelectors().compile(level, sample);
+        if (selector.isEmpty()) {
+            if (crate.missing() <= 0 || !stocked.test(sample)) return Optional.empty();
+            ItemStack literal = sample.copy();
+            return Optional.of(new Want(s -> ItemStack.isSameItem(s, literal), literal, crate.missing()));
+        }
+        if (!(level.getBlockEntity(crate.pos()) instanceof WorkCrateBlockEntity box)) return Optional.empty();
+        var match = selector.get();
+        ItemStack first = ItemStack.EMPTY;
+        int held = 0;
+        for (int i = 0; i < box.getContainerSize(); i++) {
+            ItemStack here = box.getItem(i);
+            if (first.isEmpty() && !here.isEmpty() && match.test(here)) first = here.copyWithCount(1);
+            if (!first.isEmpty() && ItemStack.isSameItemSameComponents(first, here)) held += here.getCount();
+        }
+        if (!first.isEmpty() && held >= first.getMaxStackSize()) return Optional.empty();
+        ItemStack chosen = first;
+        Predicate<ItemStack> accepts = chosen.isEmpty() ? match : s -> ItemStack.isSameItemSameComponents(chosen, s);
+        ItemStack preview = ExileServices.stockpiles().takeNear(level, stores, radius, accepts, 1, true);
+        if (preview.isEmpty()) return Optional.empty();
+        return Optional.of(new Want(s -> ItemStack.isSameItemSameComponents(preview, s), preview,
+                preview.getMaxStackSize() - held, true));
     }
 
     /** Whether the animal ate today (Core's husbandry gate); true without Core, where nothing is gated. */
@@ -273,8 +311,11 @@ public final class CoreWork {
     /** Takes the first stack out of a crate (a hauler's armful), past the lid's rules as a worker would. */
     public static ItemStack takeOut(ServerLevel level, BlockPos crate) {
         if (!(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return ItemStack.EMPTY;
+        var selector = WorkCrates.selector(level, crate);
         for (int i = 0; i < c.getContainerSize(); i++) {
-            if (!c.getItem(i).isEmpty()) return c.worker().extractItem(i, c.getItem(i).getCount(), false);
+            ItemStack here = c.getItem(i);
+            if (!here.isEmpty() && (selector.isEmpty() || selector.get().test(here)))
+                return c.worker().extractItem(i, here.getCount(), false);
         }
         return ItemStack.EMPTY;
     }
@@ -282,6 +323,8 @@ public final class CoreWork {
     /** Puts a stack into a crate; returns what didn't fit (all of it when the crate is gone). */
     public static ItemStack fill(ServerLevel level, BlockPos crate, ItemStack stack) {
         if (!(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return stack;
+        if (c.mark() == WorkMark.IN && WorkCrates.selector(level, crate).filter(rule -> !rule.test(stack)).isPresent())
+            return stack;
         return ItemHandlerHelper.insertItem(c.worker(), stack, false);
     }
 

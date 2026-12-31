@@ -42,6 +42,23 @@ def check(pack):
             acts[output] = max(acts.get(output, 99), acts.get(block, 99))
     if tuple(acts.get(k) for k in BOOKS) != (3, 5, 8):
         errors.append("unexpected book progression")
+    # Unlock labels alone cannot catch a later material in a required book or table.
+    paths = ("novice_spell_book", "apprentice_book_upgrade", "archmage_book_upgrade", "scribes_table")
+    for path, output in zip(paths, (*BOOKS, "ars_nouveau:scribes_table"), strict=True):
+        rid = "ars_nouveau:" + path
+        recipe = pack.recipes.get(rid)
+        if (not recipe or not pack.enabled(recipe) or rid in pack.disabled
+                or recipe.get("result", {}).get("id") != output or output not in pack.items):
+            errors.append(f"{rid} missing or disabled")
+            continue
+        act = acts.get(output, 99)
+        slots = recipe.get("ingredients") or list(recipe.get("key", {}).values())
+        if not slots or act == 99:
+            errors.append(f"{rid} missing ingredients or Act")
+        for slot in slots:
+            ids = {slot["item"]} if "item" in slot else pack.resolve(world.tag_key(slot["tag"]))
+            if not any(i in pack.items and i not in pack.cut and acts.get(i, 99) <= act for i in ids):
+                errors.append(f"{rid} Act {act} cannot use {slot}")
     if Counter(t for a, t in gates.values()) != {1: 55, 2: 39, 3: 24}:
         errors.append("unexpected glyph tiers")
     visiting = set()

@@ -45,7 +45,7 @@
 
 
 
-    It can also be used to craft the powerful §lConfection §lOven§r. When activated by power, this block will create a small army of Gingerbread Men, who will attack anything that is not a Gingerbread Man that has the same color frosting. The color of frosting can be determined by placing a Rock Candy block underneath the Confection Oven.
+    It can also be used to craft the powerful §lConfection §lOven§r. When activated by a signal, this block will create a small army of Gingerbread Men, who will attack anything that is not a Gingerbread Man that has the same color frosting. The color of frosting can be determined by placing a Rock Candy block underneath the Confection Oven.
     Gingerbread Men summoned by these ovens will pick up any item they encounter, including mob drops, and deposit them in Gingerbarrels.
 
 

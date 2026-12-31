@@ -43,7 +43,7 @@ item_ids:
 </Row>
 
 Upgrade cards change the behavior of AE2 [devices](../ae2-mechanics/devices.md) and machines, increasing their speed, improving their
-filter capacity, enabling power control, etc.
+filter capacity, enabling signal control, etc.
 
 ## Card Components
 
@@ -65,7 +65,7 @@ Cards are crafted with either basic or advanced card bases
 
 <ItemImage id="redstone_card" scale="2" />
 
-Signal cards add power control, adding a toggle button in the device's GUI to swap between various cinnabar conditions.
+Signal cards add signal control, adding a toggle button in the device's GUI to swap between various signal conditions.
 
 <RecipeFor id="redstone_card" />
 

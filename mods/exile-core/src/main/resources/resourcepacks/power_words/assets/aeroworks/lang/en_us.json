@@ -1,8 +1,8 @@
 {
   "aeroworks.ponder.console_control.text_3": "Each direction transmits on its own Signal Link Frequency",
-  "aeroworks.ponder.mechanical_servo.text_1": "Mechanical Servos relay a rotational angle based on the input power",
-  "aeroworks.ponder.mechanical_servo.text_3": "At full power level, the Servo rotates to the end of its range",
-  "aeroworks.ponder.mechanical_servo.text_4": "The Servo rotates to an angle proportional to the power level",
-  "aeroworks.ponder.stepper_servo.text_1": "Stepper Servos rotate to an angle proportional to the power level",
+  "aeroworks.ponder.mechanical_servo.text_1": "Mechanical Servos relay a rotational angle based on the input signal",
+  "aeroworks.ponder.mechanical_servo.text_3": "At full signal level, the Servo rotates to the end of its range",
+  "aeroworks.ponder.mechanical_servo.text_4": "The Servo rotates to an angle proportional to the signal level",
+  "aeroworks.ponder.stepper_servo.text_1": "Stepper Servos rotate to an angle proportional to the signal level",
   "tooltip.aeroworks.controls.module.channels": "Grants control over _Signal Link_ frequencies assigned to its _%1$s_."
 }

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "create:pulse_extender", "required": false},
+    {"id": "create:pulse_repeater", "required": false},
+    {"id": "create:pulse_timer", "required": false},
+    {"id": "create_connected:sequenced_pulse_generator", "required": false},
+    {"id": "createpropulsion:redstone_transmission", "required": false},
+    {"id": "petrolpark:shared/redstone_programmer", "required": false},
+    {"id": "simulated:redstone_accumulator", "required": false},
+    {"id": "simulated:redstone_inductor", "required": false}
+  ]
+}

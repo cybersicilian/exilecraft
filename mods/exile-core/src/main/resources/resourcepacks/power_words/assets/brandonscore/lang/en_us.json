@@ -1,4 +1,4 @@
 {
-  "gui_tkt.brandonscore.rs_mode.active_high": "Active with power",
-  "gui_tkt.brandonscore.rs_mode.active_low": "Active without power"
+  "gui_tkt.brandonscore.rs_mode.active_high": "Active with signal",
+  "gui_tkt.brandonscore.rs_mode.active_low": "Active without signal"
 }

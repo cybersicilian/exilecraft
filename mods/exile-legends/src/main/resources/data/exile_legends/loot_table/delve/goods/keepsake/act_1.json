@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heart_pottery_sherd",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "fishofthieves:kraken_pottery_sherd",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:friend_pottery_sherd",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "quark:paper_lantern",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mourner_pottery_sherd",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "fishofthieves:megalodon_pottery_sherd",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heartbreak_pottery_sherd",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "meadow:plaid_wool",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skull_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:candle"
+        }
+      ]
+    }
+  ]
+}

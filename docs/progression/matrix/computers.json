@@ -24,11 +24,11 @@
             {"from": "create:processing", "via": "part", "what": "an electron tube for the logic"},
             {"from": "chemlib:elements", "via": "material", "what": "tin plate as the solder (#c:plates/tin)"},
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire in speakers (#c:wires/copper)"},
-            {"from": "exile_core:wiring", "via": "hook", "what": "redstone output needs a powered neighbour (exile_core:needs_power)"},
+            {"from": "exile_core:wiring", "via": "hook", "what": "signal output needs a charged cell or FE store beside the computer (exile_core:needs_power)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
           ]},
-        "network": {"name": "Networking cable, wired and wireless modems, redstone relay, peripherals", "pillar": "make", "act": 3,
+        "network": {"name": "Networking Cable, Modems, Signal Relay and Peripherals", "pillar": "make", "act": 3,
           "role": "Puts other mods' blocks under a program: Create's speed controllers, gearshifts, gauges, display links, stations, signals and stock tickers through Create's own peripherals, and any FE, item or fluid block (Oritech, vaults, tanks) through CC's generic ones.",
           "leaf": "A control layer: it reads and drives other mods' blocks, and nothing is made from it.",
           "takes": [

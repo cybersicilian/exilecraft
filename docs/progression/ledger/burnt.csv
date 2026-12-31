@@ -54,7 +54,7 @@ burnt,burnt:*_flag,Flags,block,-,cut,,,,cut,config,"bannerflags (any banner as a
 burnt,burnt:extinguisher,Fire extinguisher,item,-,cut,,,,cut,config,water bucket,enable_fire_extinguisher=false; the TFMG extinguisher was cut for water too
 burnt,burnt:extinguisher_spray,Extinguisher spray,item,-,cut,,,,cut,config,water bucket,technical
 burnt,burnt:fire_barrel*,Fire barrel,block,-,cut,,,,cut,datapack,the explosives and warfare families' traps,"Incendiary trap; the explosives and warfare families own traps. Recipe removed (it used a fire charge, Act 4)"
-burnt,burnt:smoke_detector,Smoke Detector,block,3,"A brass casing, two redstone dust and charcoal",exile_core:workbench,construction,15,recipe,datapack,,"Verb: alarm. A redstone signal when smoke reaches it, a town's fire alarm. Burnt's recipe (sculk sensor, Act 6) is replaced at its own id by the pack's Act 3 one (data/burnt/recipe/smoke_detector.json, #3068)"
+burnt,burnt:smoke_detector,Smoke Detector,block,3,"A brass casing, two Cinnabar Dust and charcoal",exile_core:workbench,construction,15,recipe,datapack,,"Verb: alarm. A redstone signal when smoke reaches it, a town's fire alarm. Burnt's recipe (sculk sensor, Act 6) is replaced at its own id by the pack's Act 3 one (data/burnt/recipe/smoke_detector.json, #3068)"
 burnt,burnt:baked_apple,Baked Apple,item,1,Roast an apple at a campfire,minecraft:campfire,cooking,1,keep,none,,Food row: a small cooked food
 burnt,recipe:burnt:golden_apple,Golden apple from baked apple and gold,recipe,-,Cut,,,,cut,datapack,the golden apple's own recipe,A second vanilla route to a gated vanilla item
 burnt,burnt:ember_berries,Ember berries,item,0,Not offered,,,,hide,datapack,,Technical

@@ -183,7 +183,7 @@
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46 (Act 7 at the earliest, Ian 2026-11-29)"},
             {"from": "exile_core:stations", "via": "gate", "what": "every part at the engineering bench"},
-            {"from": "minecraft:terrain", "via": "material", "what": "coal, string, iron, copper, redstone and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)"}
+            {"from": "minecraft:terrain", "via": "material", "what": "coal, string, iron, copper, Cinnabar Dust and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)"}
           ]}
       }
     }

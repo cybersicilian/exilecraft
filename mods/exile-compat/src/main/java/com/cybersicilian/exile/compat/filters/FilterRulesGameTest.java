@@ -1,7 +1,9 @@
 package com.cybersicilian.exile.compat.filters;
 
 import com.cybersicilian.exile.compat.ExileCompat;
+import com.hollingsworth.arsnouveau.common.items.ItemScroll.SortPref;
 import com.hollingsworth.arsnouveau.common.items.data.ItemScrollData;
+import com.hollingsworth.arsnouveau.common.items.itemscrolls.MimicItemScroll;
 import com.hollingsworth.arsnouveau.setup.registry.DataComponentRegistry;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.logistics.filter.FilterItemStack;
@@ -55,6 +57,27 @@ public final class FilterRulesGameTest {
                 && wrapper.test(h.getLevel(), parcel), "deny a trait alongside an ordinary example");
         var allow = ScrollRules.asScroll(list);
         h.assertTrue(ItemRules.matches(allow, iron) && !ItemRules.matches(allow, named), "Starbuncle retains strictness");
+        FilterMode.MIMIC.select(address);
+        var mimic = ScrollRules.asScroll(address);
+        var destination = new net.neoforged.neoforge.items.ItemStackHandler(1);
+        destination.setStackInSlot(0, log);
+        h.assertTrue(mimic.getItem() instanceof MimicItemScroll, "Ars receives its live destination rule");
+        var live = (MimicItemScroll) mimic.getItem();
+        h.assertTrue(live.getSortPref(log, mimic, destination) == SortPref.HIGHEST, "destination has logs");
+        destination.setStackInSlot(0, iron);
+        h.assertTrue(live.getSortPref(log, mimic, destination) == SortPref.INVALID
+                && live.getSortPref(iron, mimic, destination) == SortPref.HIGHEST, "Mimic follows changes");
+        for (String tier : List.of("create:filter", "create:package_filter")) {
+            var sample = item(tier);
+            FilterMode.TRAITS.select(sample);
+            sample.set(AllDataComponents.ATTRIBUTE_FILTER_MATCHED_ATTRIBUTES,
+                    List.of(new ItemAttributeEntry(new InTagAttribute(ItemTags.LOGS), false)));
+            var jar = ScrollRules.asScroll(sample);
+            var ignore = ScrollRules.asExclusion(sample);
+            h.assertTrue(ItemRules.matches(jar, log) && !ItemRules.matches(jar, iron), "allay collects logs");
+            h.assertTrue(!ItemRules.matches(ignore, log) && ItemRules.matches(ignore, iron), "ignore logs once");
+            h.assertTrue(FilterMode.of(sample) == FilterMode.TRAITS, "teaching keeps the original");
+        }
         var nested = item("create:filter");
         nested.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(List.of(scroll)));
         var saved = nested.save(h.getLevel().registryAccess());

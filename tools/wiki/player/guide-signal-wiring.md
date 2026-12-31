@@ -1,0 +1,60 @@
+A lever clicks and the door stays shut. Check the block **under the lever** first. The switch needs a charged cell or a block storing FE against one of its six faces. A wire carries the command from there.
+
+## Open an Iron Door
+
+Bring a lever, an iron door, a [[minecraft:redstone_block|Cinnabar Block]] and a short run of [[exile_core:red_signal_wire|Red Signal Wire]].
+
+1. Set the charged block into the floor. Mount the lever **on top**.
+2. Stand the door a few blocks away. Start the wire **beside the lever**, level with it. Run the wire to the bottom half of the door.
+3. Flip the lever. The door should open. Switch it off to close the door.
+
+If the door stays open, check the first strand. Touching the charged block directly can keep the wire on even with the lever off.
+
+At **Act 1, Engineering 5**, combine a copper wire, two [[minecraft:redstone|Cinnabar Dust]] and red dye at a Workbench for eight strands. To make a cell, press nine dust with 100 mB of water in a basin. A cell loses charge over time and keeps its remaining charge when mined. Keep a charged cell at least three blocks from a spot where you work or sleep to avoid Hunger and Weakness.
+
+**Spent cell?** Use the side of a Mason Table to cut it into decorative bricks. Change their finish at the Tinkering Table. Cutting a cell spends any charge it has left. At the same Tinkering Table, put in Glowstone to make a Signal Lamp.
+
+A Framed Signal Source, a framed lever and a decorated Signal Torch all need a charged cell or FE store beside them.
+
+## Choose the Connection
+
+| Job | Connection | Check |
+| --- | --- | --- |
+| Start or stop a device | Signal Wire | A live input gives the whole connected colour a full signal. A wire is either on or off. |
+| Run an electric motor | [[exile_core:red_wire|Energy Wire]] | Set the supply end to **Extract** and the motor end to **Insert** with a wrench. Check the FE supply. |
+| Set a belt’s speed | [[create:analog_lever|Analog Lever]] | Put a charged cell or FE store beside the lever. Place the lever directly against the drive to keep the intermediate settings. |
+| Stop a shaft | [[create:clutch|Clutch]] | A signal disconnects the shaft. When the signal stops, the drive engages again. |
+
+At **Act 3, Engineering 15**, you can run all four colours. Different colours in one bundle stay separate. A switch touching that bundle can still trigger several colours at once. Give each input its own approach or close an unwanted connection with a wrench. Keep Energy Wire and Signal Wire in separate spaces.
+
+## Hold a Signal or Repeat a Pulse
+
+- **Two buttons, one door.** Mount two stone buttons on separate charged cells. Wire one to the back of a [[create:powered_latch|Powered Latch]] and one to its side. The back turns it on. The side turns it off. Lead the front to the door.
+- **Regular pulses.** Choose a [[exile_core:timer_1s|1 Second Timer]], [[exile_core:timer_3s|3 Second Timer]] or [[exile_core:timer_5s|5 Second Timer]]. Use it empty-handed to start or stop it. Each pulse lasts half a second. Run the wire from the timer to the device.
+- **A hidden passage.** Fit an [[exile_core:actuator|Actuator]] to an ordinary solid block beside Signal Wire. The block becomes passable while the wire is on. Use wire cutters to recover the actuator.
+- **A spell.** Run the wire to a [[guide-spellbuilding|Rune]]. Each change from off to on starts one scan.
+
+## Combine Inputs
+
+In **Act 4**, stack two [[exile_core:logic_gate_lamp|Logic Gate Lamps]] directly on a gate. Feed each lamp with its own Signal Wire. Take the output from the gate below the lamps, using a separate line. Test the two inputs one at a time and then together.
+
+| Gate | When the Output Is On |
+| --- | --- |
+| [[exile_core:and_gate|AND]] | Both lamps are lit. |
+| [[exile_core:or_gate|OR]] | At least one lamp is lit. |
+| [[exile_core:xor_gate|XOR]] | Exactly one lamp is lit. |
+| [[exile_core:nand_gate|NAND]] | At least one lamp is dark. |
+| [[exile_core:nor_gate|NOR]] | Both lamps are dark. |
+| [[exile_core:xnor_gate|XNOR]] | Both lamps match. |
+
+The small ring at a gate’s output marks an inverted result. A [[exile_core:faulty_logic_gate_lamp|Faulty Logic Gate Lamp]] makes the output a matter of chance each time an input changes. Keep it out of a safety shutoff.
+
+## Read a Level
+
+**For a local reading**, take Wet Finger at Grounding 5. Stand by water or in the rain. With an empty hand, hold **Alt** and use the block. A signal or dial reads from 0 to 15. An energy store shows its charge and capacity in FE. Reading a dial leaves the line alone.
+
+**For automatic control**, place a [[create:stockpile_switch|Threshold Switch]] against a supported tank or inventory. Put a charged cell or FE store beside the switch. Set the high and low marks. Run Signal Wire to a Clutch on the feed shaft. The switch changes state at the high mark and holds it until the level falls to the low mark.
+
+**For a wireless run**, put the same two items in the same order on a pair of [[create:redstone_link|Signal Links]]. Sneak and use one link to make it the receiver. Feed the other from your circuit.
+
+**For an energy supply**, take Test Lamp at Engineering 5. Once you have a [[light_bulb_addon_create_crafts_and__addions:light_bulb|Light Bulb]], sneak and use it on the Energy Wire. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty. The gauge shows the share of stored charge in the connected supplies.

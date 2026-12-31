@@ -169,7 +169,7 @@
       "parent": "breaker",
       "icon": "exile_core:and_gate",
       "title": "Logic",
-      "description": "Reach Engineering level 30. Build machines, connect wires or repair broken machines to unlock logic gates. Check your progress under Skills in the Ledger.",
+      "description": "Reach Engineering level 30. Build and repair machines to gain experience. Fit two Logic Gate Lamps above an AND Gate. Light both lamps to send a signal.",
       "criteria": [
         {
           "kind": "skill",
@@ -387,7 +387,7 @@
     "switch": {
       "icon": "minecraft:lever",
       "title": "A Hand Switch",
-      "description": "Peg a stick to cobblestone. Place the lever next to a powered rail or a lamp to control it by hand.",
+      "description": "Peg a stick to cobblestone. Mount the lever on a charged Cinnabar Block. Run Red Signal Wire from beside the lever to a door and flip the lever.",
       "criteria": [
         {
           "kind": "hint",
@@ -408,7 +408,7 @@
       ],
       "icon": "minecraft:oak_pressure_plate",
       "title": "Underfoot",
-      "description": "Set two planks over a peg and an iron nugget to make a pressure plate. Place it by a door so a footstep opens it.",
+      "description": "Set two planks over a peg and an iron nugget to make a pressure plate. Mount it on a charged Cinnabar Block beside a door so a footstep opens it.",
       "criteria": [
         {
           "kind": "hint",
@@ -429,7 +429,7 @@
       ],
       "icon": "minecraft:note_block",
       "title": "Sound the Signal",
-      "description": "Put redstone dust between two wooden frames. Add five planks and cordage. Place the note block beside your lever and tune it with Use.",
+      "description": "Put Cinnabar Dust between two wooden frames. Add five planks and cordage. Tune the Note Block with Use. Connect it to a powered lever with Signal Wire.",
       "criteria": [
         {
           "kind": "hint",

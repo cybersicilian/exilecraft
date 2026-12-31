@@ -1,3 +1,4 @@
 {
-  "config.jade.plugin_minecraft.redstone": "Signal Info"
+  "config.jade.plugin_minecraft.redstone": "Signal Info",
+  "tooltip.jade.mode_comparator": "Level Reader"
 }

@@ -22,6 +22,45 @@ public final class NetworkRulesGameTest {
     private NetworkRulesGameTest() {}
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID)
+    public static void filterReadouts(GameTestHelper h) {
+        var iron = AEItemKey.of(Items.IRON_INGOT);
+        var gold = AEItemKey.of(Items.GOLD_INGOT);
+        var copper = AEItemKey.of(Items.COPPER_INGOT);
+        for (var tier : List.of("create:filter", "create:package_filter")) {
+            var sample = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(tier)));
+            FilterMode.ITEMS.select(sample);
+            sample.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(List.of(
+                    new ItemStack(Items.IRON_INGOT), new ItemStack(Items.GOLD_INGOT))));
+            var rule = AEItemKey.of(sample);
+            var stock = new KeyCounter();
+            stock.add(iron, 3);
+            stock.add(gold, 5);
+            stock.add(copper, 19);
+            stock.add(rule, 1);
+            h.assertTrue(NetworkRules.reading(stock, rule).get(rule) == 8, "sum all matching stacks");
+            h.assertTrue(NetworkRules.reading(stock, iron) == stock && stock.get(rule) == 1, "preserve stock");
+            var bus = new BusSample();
+            bus.set(sample);
+            sample.set(AllDataComponents.FILTER_ITEMS_BLACKLIST, true);
+            var tag = new net.minecraft.nbt.CompoundTag();
+            bus.save(tag, h.getLevel().registryAccess());
+            var reloaded = new BusSample();
+            reloaded.load(tag, h.getLevel().registryAccess());
+            var partition = reloaded.partition();
+            h.assertTrue(partition.isListed(iron) && partition.isListed(gold)
+                    && !partition.isListed(copper) && !partition.isListed(rule), "independent bus copy after reload");
+            reloaded.set(sample);
+            h.assertTrue(!reloaded.partition().isListed(iron) && reloaded.partition().isListed(copper), "refresh on edit");
+            h.assertTrue(!reloaded.partition().isListed(AEItemKey.of(sample)), "a deny rule never selects itself");
+            reloaded.set(ItemStack.EMPTY);
+            h.assertTrue(!reloaded.active() && reloaded.partition() == null, "clear restores expression");
+            stock.add(iron, Long.MAX_VALUE - 3);
+            h.assertTrue(NetworkRules.total(stock, rule) == Long.MAX_VALUE, "readout never wraps");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID)
     public static void mixedPartitions(GameTestHelper h) {
         ItemStack list = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("create:filter")));
         list.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(List.of(new ItemStack(Items.IRON_INGOT))));

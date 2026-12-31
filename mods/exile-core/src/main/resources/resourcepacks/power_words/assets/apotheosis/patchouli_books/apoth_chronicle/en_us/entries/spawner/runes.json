@@ -65,7 +65,7 @@
             "type": "patchouli:crafting",
             "title": "Control",
             "recipe": "apotheosis:redstone_control_spawner_rune",
-            "text": "This rune gives a spawner power control. The spawner will not operate without power."
+            "text": "This rune gives a spawner signal control. The spawner will not operate without a signal."
         },
         {
             "type": "patchouli:crafting",

@@ -22,7 +22,7 @@ item_ids:
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
 
-P2P tunnels are a way to move things like items, fluids, power, power, light, and [channels](../ae2-mechanics/channels.md)
+P2P tunnels are a way to move things like items, fluids, signals, power, light, and [channels](../ae2-mechanics/channels.md)
 around a network without them directly interacting with the network. There are many variants of P2P tunnel but each
 only transports its specific type of thing. They essentially act like portals that directly connect
 two block faces at range. They are not bi-directional, there are defined inputs and outputs.

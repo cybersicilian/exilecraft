@@ -6,7 +6,7 @@
     "superbwarfare:cannon_core",
     "9 superbwarfare:small_battery_pack",
     "oritech:motor",
-    "minecraft:observer"
+    "create:content_observer"
   ],
   "result": {
     "entity": "superbwarfare:hpj_11"

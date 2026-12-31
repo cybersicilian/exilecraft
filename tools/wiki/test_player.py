@@ -12,6 +12,16 @@ from views import Site
 
 
 class PlayerWikiTests(unittest.TestCase):
+    def test_power_readings_keep_link_targets_and_raw_evidence(self):
+        from sitegen import player_page
+
+        raw = '<a href="minecraft-comparator.html" title="Comparator Signal">The lever cut the comparator signal.</a>'
+        shown = '<a href="minecraft-comparator.html" title="Output Signal">The lever cut the output signal.</a>'
+        self.assertEqual(player_page(raw), shown)
+        self.assertEqual(player_page(shown), shown)
+        self.assertEqual(player_page('<img src="redstone.png" alt="Redstone Dust">'),
+                         '<img src="redstone.png" alt="Cinnabar Dust">')
+
     def test_guide_references_keep_only_named_survivors(self):
         items = [{"id": "q:crate", "change": "keep", "act": 1, "station": "create:mechanical_press"},
                  {"id": "q:replaced", "change": "merge"}, {"id": "q:unused", "change": "keep"},

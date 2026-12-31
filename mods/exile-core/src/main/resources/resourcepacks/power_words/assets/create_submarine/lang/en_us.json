@@ -1,6 +1,6 @@
 {
-  "create_submarine.ponder.arresting_hook.text_2": "Give it power to lower its arm.",
+  "create_submarine.ponder.arresting_hook.text_2": "Give it a signal to lower its arm.",
   "create_submarine.ponder.ballast_vent.text_3": "Pipe it to the Ballast Tanks through a pump. Every face of the vent takes a pipe, and the vent itself needs no rotation or power.",
-  "create_submarine.ponder.oxygen_diffuser.text_3": "To activate the Oxygen Diffuser, provide it with power.",
-  "item.create_submarine.arresting_hook.tooltip.condition1": "When powered"
+  "create_submarine.ponder.oxygen_diffuser.text_3": "To activate the Oxygen Diffuser, provide it with a signal.",
+  "item.create_submarine.arresting_hook.tooltip.condition1": "When powered by a signal"
 }

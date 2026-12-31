@@ -84,6 +84,14 @@ public final class RuneLogic {
             }
         };
         if(!event) return Result.IDLE;
+        return spend(now,cost,cast);
+    }
+    public Result receive(long now,int cost,IntSupplier cast) {
+        if(casting)return Result.COOLING;
+        target=null;
+        return spend(now,cost,cast);
+    }
+    private Result spend(long now,int cost,IntSupplier cast) {
         if(now<ready) return Result.COOLING;
         if(cost<=0 || power<cost) return Result.DORMANT;
         casting=true;

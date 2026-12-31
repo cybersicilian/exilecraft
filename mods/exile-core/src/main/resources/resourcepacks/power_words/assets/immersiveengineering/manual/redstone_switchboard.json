@@ -1,0 +1,8 @@
+{
+  "start": {
+    "type": "item_display",
+    "id": {
+      "id": "exile_core:blue_signal_wire"
+    }
+  }
+}

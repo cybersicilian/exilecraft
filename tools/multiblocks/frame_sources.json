@@ -1962,7 +1962,7 @@
   },
   "exile_core:heartblood_altar": {
     "recipe": "exile_core:station/heartblood_altar",
-    "hint": "Set amethyst into 5 stone bricks. Put a Flickerroot Bloom or Redstone Root between 2 copper ingots. The finished Cairn sits above the centre."
+    "hint": "Set amethyst into 5 stone bricks. Put a Flickerroot Bloom or Cinnabar Root between 2 copper ingots. The finished Cairn sits above the centre."
   },
   "exile_core:ingot_mould": {
     "action": "fire",

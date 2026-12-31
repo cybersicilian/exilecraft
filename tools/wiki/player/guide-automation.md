@@ -27,6 +27,23 @@ A powered line can finish only part of a job. Mechanical Crafters mould two unfi
 - **Work Crate.** Place it against the station. Point the arrow **down for input** or **up for output**. Use an item on the lid as a sample. The input sample tells haulers what to stock. The output sample tells a crafting station what to make. Use chutes or belt funnels to feed and empty the crates.
 - **Mechanical Arm.** Select the pickup and delivery points **before** placing the [[adv:exile_frontier:shards_and_steam/arm|arm]].
 
+## Use a Filter
+
+Right-click a **Filter** to choose Items or Traits. Items lets you allow or deny a list and compare components. Traits lets you match tags and properties. A **Routing Filter** also matches package addresses or mimics an Ars destination. Without a destination inventory, Mimic uses the list on the Items tab. The selected tab controls the rule.
+
+For example, choose Traits, add the logs tag and put the filter on an input Work Crate. A hauler brings one kind of log at a time and tops up that stack. Put a filter on an output crate to choose what leaves. Put a product there to request its recipe.
+
+| Where | How to Apply It |
+| --- | --- |
+| Funnels, smart hoppers and machine controls | Set the filter as the sample. |
+| Backpacks, golems, ME buses and cells | Copy it into a filter slot. Replace the copy after editing. |
+| ME monitors and level emitters | Select the filter to count all matching stock. |
+| ExtendedAE Mod and Tag buses | Use it on the bus. Use a blank filter to restore the text settings. |
+| Hopperhocks, Rannuncarpuses and Ars destinations | Put the filter in an item frame where the machine reads its samples. |
+| Starbuncles and allay jars | Give the helper the programmed rule. |
+| Robot deliveries | Set it on the extracting funnel at the receiving depot. |
+| Salepoints | Use it to select goods from the sale buffer. |
+
 ## Check a Delivery
 
 For [[adv:exile_frontier:shards_and_steam/route_arm|Mind the Gap]], put two stores **at least eight blocks apart**. Stock each with just one kind of item, the same in both. Crouch and use paper on the source, then the destination. Keep both closed while the line moves goods from one to the other. Stay within 48 blocks of both.

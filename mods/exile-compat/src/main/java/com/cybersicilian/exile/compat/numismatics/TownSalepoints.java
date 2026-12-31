@@ -1,5 +1,7 @@
 package com.cybersicilian.exile.compat.numismatics;
 
+import com.cybersicilian.exile.compat.filters.FilterMode;
+import com.cybersicilian.exile.compat.filters.ItemRules;
 import com.cybersicilian.exile.compat.mixin.numismatics.ItemSalepointStateAccessor;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -96,7 +98,12 @@ public final class TownSalepoints {
 
         SimpleContainer buffer = ((ItemSalepointStateAccessor) state).exile_compat$buffer();
         int need = Math.max(1, filter.getCount());
-        if (!hasStock(buffer, filter, need)) return false;
+        // Price, debit and credit one real variant. A broad rule cannot turn a cheap item into premium stock.
+        boolean selected = FilterMode.supported(filter) && ItemRules.configured(filter);
+        if (selected) {
+            filter = resolveWare(buffer, filter, need);
+            if (filter.isEmpty()) return false;
+        } else if (!hasStock(buffer, filter, need, false)) return false;
 
         SettlementData.Town town = found.get();
         Settlement s = town.settlement;
@@ -109,7 +116,7 @@ public final class TownSalepoints {
             if (s.population() <= 0 || price > NON_COMMODITY_CAP * need) return false;
         }
 
-        takeStock(buffer, filter, need);
+        takeStock(buffer, filter, need, selected);
         salepoint.setChanged();
         s.market.addTreasury(-price);
         commodity.ifPresent(c -> s.market.addStock(c.id(), need));
@@ -121,11 +128,23 @@ public final class TownSalepoints {
         return true;
     }
 
-    private static boolean hasStock(SimpleContainer buffer, ItemStack filter, int need) {
+    private static ItemStack resolveWare(SimpleContainer buffer, ItemStack sample, int need) {
+        var rule = ItemRules.compile(sample);
+        var level = ItemRules.context();
+        for (int i = 0; i < buffer.getContainerSize(); i++) {
+            ItemStack stock = buffer.getItem(i);
+            if (!stock.isEmpty() && rule.test(level, stock) && hasStock(buffer, stock, need, true))
+                return stock.copyWithCount(need);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static boolean hasStock(SimpleContainer buffer, ItemStack filter, int need, boolean exact) {
         int have = 0;
         for (int i = 0; i < buffer.getContainerSize(); i++) {
             ItemStack stack = buffer.getItem(i);
-            if (!stack.isEmpty() && VendorBlockEntity.matchesFilterItem(filter, stack)) {
+            if (!stack.isEmpty() && (exact ? ItemStack.isSameItemSameComponents(filter, stack)
+                    : VendorBlockEntity.matchesFilterItem(filter, stack))) {
                 have += stack.getCount();
                 if (have >= need) return true;
             }
@@ -133,11 +152,12 @@ public final class TownSalepoints {
         return false;
     }
 
-    private static void takeStock(SimpleContainer buffer, ItemStack filter, int need) {
+    private static void takeStock(SimpleContainer buffer, ItemStack filter, int need, boolean exact) {
         int left = need;
         for (int i = 0; i < buffer.getContainerSize() && left > 0; i++) {
             ItemStack stack = buffer.getItem(i);
-            if (!stack.isEmpty() && VendorBlockEntity.matchesFilterItem(filter, stack)) {
+            if (!stack.isEmpty() && (exact ? ItemStack.isSameItemSameComponents(filter, stack)
+                    : VendorBlockEntity.matchesFilterItem(filter, stack))) {
                 int take = Math.min(left, stack.getCount());
                 stack.shrink(take);
                 buffer.setItem(i, stack);

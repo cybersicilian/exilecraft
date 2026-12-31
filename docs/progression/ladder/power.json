@@ -107,7 +107,7 @@
         "create_things_and_misc:sculk_gadgets"
       ],
       "status": "built",
-      "notes": "The Power pillar carries signals as well as energy (redstone, Create signals, wiring)."
+      "notes": "Signal Wire carries commands and Energy Wire carries FE."
     },
     "7": {
       "verb": "Throw power as light: the Enderic Laser turns FE into a beam that mirrors bend across a base to laser-only machines, the third grid, beside diesel engines for the Create floor.",

@@ -5,7 +5,7 @@ Arc furnaces can smelt batches of many items at once, but are little faster than
 As a consequence of the order of magnitude increase in speed from parallel smelting, the Arc Furnace is a complex machine that requires hand maintenance in the form of replacement of the electrodes. This maintenance cannot be performed automatically.<np>
 Once the electrodes are used for approximately four continuous days of smelting, they become degraded enough that they break.<br>
 To form the structure, assemble it as shown on the first page, then click the cauldron with an Engineer's Hammer.<br>
-Energy is input through the three connectors at the back, and supplying the control panel at the front with power will turn off the machine.<br>
+Energy is input through the three connectors at the back, and supplying the control panel at the front with a signal will turn off the machine.<br>
  Outputs are retrieved from the basin at the front of the structure, slag through the port at the center back. The Arc Furnace will automatically push outputs and slag to connected receptacles.<br>
 Right-clicking the panel, cauldron, or vat will open the interface.<np>
 §lInterface:§r

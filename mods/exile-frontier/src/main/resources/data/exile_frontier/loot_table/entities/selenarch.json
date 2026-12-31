@@ -72,6 +72,62 @@
       ]
     },
     {
+      "name": "first_keepsake",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/selenarch"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "rocketnautics:lunar_rock_smooth",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "rocketnautics:lunar_rock_spiky",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "furniture:telescope",
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "functions": [
+            {
+              "function": "exile_core:field_supply",
+              "item": "botania:white_glimmering_flower",
+              "limit": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "trophy_painting",
       "rolls": {
         "type": "exile_frontier:fighters"

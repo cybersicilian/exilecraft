@@ -52,7 +52,7 @@ rapid re-entry, boosted junctions, switching, braking, client interpolation and 
 3. Check steering and propeller direction at low speed. The Aeroworks Gyroscope can help hold the hull level
    once powered by rotation. Recheck the balance after unloading.
 4. Test a Solid Fuel Thruster with the hatch shut, a single piece of fuel and a clear flight path.
-   Pulse redstone to ignite it. Removing the signal leaves it burning. An open hatch can draw from storage
+   Send a signal pulse to ignite it. Removing the signal leaves it burning. An open hatch can draw from storage
    behind it and light the next item automatically.
 
 ### Moving deck checks
@@ -104,9 +104,8 @@ helmet -> the turret. Creative physics staff.
    `exile/fuels` in MJ; generate `railways_liquid_fuel` data from it; tooltips show engine power in W and fuel per km.
    Why: one fuel table, units in J and W. Where: Core fuels and a generated data file. Done when a train burns 4 MJ
    per coal and the engine tooltip reads in kW.
-4. **Cut Simulated's redstone logic blocks when wiring lands.** What: cut the redstone accumulator and inductor. Why:
-   wiring replaces redstone. Where: the two `hook` rows in vehicles.csv. Done when Core's logic gates exist and the
-   rows are `cut`.
+4. **Vehicle Logic (#2498).** Use the workshop logic gates and Signal Wire for control. The accumulator and
+   inductor are cut in vehicles.csv and the wiring rules. Use Energy Wire for FE.
 5. **Cut CBC's gas mask when the respirator lands.** What: cut `createbigcannons:gas_mask`. Why: helmets are Tinkers;
    gear is adding a respirator helmet modifier (toxins). Where: vehicles.csv `hook` row. Done when the modifier keeps
    out CBC gas and the mask is cut.
@@ -256,7 +255,7 @@ Consolidation against `consolidate/vehicles.md` (re-run after the changes: 3 loo
 **Requests (Wave 3):**
 
 - create-core: merge `create_things_and_misc:train_stop` into `railways:buffer`. They do the same job (a track-end stop). Steam 'n' Rails has the fuller family: narrow, wide and mono buffers, and headstocks. Disable train_stop's recipe and add a `merge` row with `replaced_by` `railways:buffer`.
-- decor: merge `bits_n_bobs:throttle_lever` into `simulated:throttle_lever`, if the Bits 'n' Bobs lever only sets a redstone or kinetic level. Simulated's lever is the one that drives vehicle engines, and vehicles owns vehicle controls. If the Bits 'n' Bobs lever does something Simulated's cannot, keep both with a note.
+- decor: merge `bits_n_bobs:throttle_lever` into `simulated:throttle_lever`, if the Bits 'n' Bobs lever only sets a signal or kinetic level. Simulated's lever is the one that drives vehicle engines, and vehicles owns vehicle controls. If the Bits 'n' Bobs lever does something Simulated's cannot, keep both with a note.
 
 ## Wave 3b
 

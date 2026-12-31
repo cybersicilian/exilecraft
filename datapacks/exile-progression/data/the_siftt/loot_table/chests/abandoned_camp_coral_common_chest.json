@@ -10,7 +10,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "the_sift:blubby_berries",
           "weight": 8,
           "functions": [
             {
@@ -25,18 +25,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather",
-          "weight": 7,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
+          "name": "the_sift:sifter_hide",
+          "weight": 7
         },
         {
           "type": "minecraft:item",

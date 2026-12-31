@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 248 882 647" width="882" height="647" role="img" aria-labelledby="map desc">
+<title id="map">CelesTech • Solar Build</title>
+<desc id="desc">Use the tier 1 solar blueprint. Bring an empty Structure Assembler and the seven materials below. QUANTITY / MATERIAL 24 Silicon 12 Containment Glass 8 Basic Circuit 8 Copper Coil 24 Cinnabar Dust 3 Daylight Detector 4 Steel Sheet</desc>
+<rect x="44" y="248" width="882" height="647" fill="#101721"/>
+<defs>
+<symbol id="i9c959d8a2e" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA40lEQVQ4jcWTwQqCQBCG/40OWahESSSLHgqsB+jU+9+6R0QHQSpRFF2zbtshXFrdPURBc5llmP/bmdlZwjnHN9b7Sv0LQF8VdGmg6ouco0M32J6BSwNuGCYmHpXi0WGvhEgtvIvt0QCL5csDAA3WqMqMW5ajBwDA0LTFOb2kmM6nArLabAFAKlk5xHvOUNweAnKNEhFvW2eINSsw8ahIvucMNStU93QrqMpMiIyxKcRD09ZC2hWQJA65A19U03gdRLUHEqQZas0KJHEIZ+YTKbm9B2/P1FmmRnw67vSAT+3/n+kJnsplnrEmoO0AAAAASUVORK5CYII="/></symbol>
+<symbol id="ide44672579" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1klEQVR42rWSIQ4CMRRE9zzgQCHYC5CQ4LEIXIPDoEHjkVwAheIEBMsNCKfo9jVM8tltgQo2mbT9++d1tt2q+tczGNbeqti43mz9bn+II/oKShjd5Xpz98czivpiuUqDKBxPZx8MSTNzakDoo6fXH/k3gOICEUg1RoyIFCgJCA2Ol8wFssbpbO5J1AGweMVTVKc0jDJKrJOAsLPT91tA+zw+AtRsr7F9mFmAzEpgATKzSRYgSBtgrtGN64nvAARBnLDM5hqjEakv+0eqwSb4yZgDFRtLnwZwDXWuaFC9agAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="ia34c944669" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArElEQVR42mNgoBbokOf5D8Iwfqow638QhomDMIiP0wCQ5N5K3f8wjSA2CM8KkwfT88wkCBsAUgxSCKPRMV4DjIzt/oOwlrYlnMaFcRpQWdeBFfsFxoA12tp5EzYApBikEIZh4iQZAHMqiE22ATCXwMRhbJyGoCuEGQBSnJpZRDgckA0AKUY2ACaO1wCYQpgzYZgkA2CBhp4OQF4gygCYrehRiewavAaQgqmWiwEQexgzma0ydwAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="ia008f6dc09" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR42mNgoBbQ0rb8b2RshxeD1MAwhgEgBbZ23v9TM4vg2C8wBi4GomEYqwEwQ7DZho5xesOSlfF/tSgvGE/SVgZjGB+GQWqwaoThPU66cAwz5Eaqyf+fPV74DQBpgCmE0SDNMD5IHq8BIEUwGtkF6N6BuRSrISBFyBphGOQKmItg4YTTEJhiZAxyFQjDXEPQK+jeQHYRcoDjDEx0TTCX4LQZOSHBYgDmZ5AmmGtAbLypEJRMkQMPW0LCmZRhyRSWjAklaarlYgBQJSZi5Uh1fwAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i6d0e6a1fd5" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEUAAAD/AACqDwFyAABcBwBBBQA0BgUtAAChZ6iRAAAAAXRSTlMAQObYZgAAAElJREFUeNpjwA9YHKAMZxWogKJqAZjhJGQYDhZQUlR1BQk5C5kKB6WDZIyETENAcqWKykGhIBH2IFPXMLC28tSwcgYwKC/HaiEAtf4MFvnbFVwAAAAASUVORK5CYII="/></symbol>
+<symbol id="i89b60535b6" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEXk287f1MXZy7jSwavKtpy+qo5lTzFHPSk8MyKDTTzpAAAAS0lEQVR42mPogAKGNuP0ZLMy4wyGZiZ3Q5ViJg+GZuVwI5Ni5QiGNtf0lLAy1wyG9nIwqEBRbMACU2xKUHG4AcRkZiTFbiDFMGcAAOZRLeuHll4gAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="i25be98e3aa" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAhUExURT87RIeEhnJrcaqnqM7Ky1tTWuXj4x0cIVFLUUpETAAAAHS8pcUAAAALdFJOU/////////////8ASk8B8gAAAAlwSFlzAAAOwwAADsMBx2+oZAAAAFhJREFUKFOljUsOgDAIRIePtuX+B3aAmhg3LpzFhPdIAPHKHwH0uBsQ1ZpZJDWyShoEXCxZWLkOHKeJUJq7jRSTJsnXQooyTWPUURqdq6i/sG5iSjzzJSIuIKEHwrLBSyUAAAAASUVORK5CYII="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="62" y="290.4" font-size="28" font-weight="bold" fill="#80D7DE">QUANTITY     /     MATERIAL</text>
+<use x="67" y="325" width="61" height="61" href="#i9c959d8a2e"/>
+<text x="163" y="368" font-size="35" font-weight="bold" fill="#F0C486">24</text>
+<text x="306" y="367" font-size="35" font-weight="bold" fill="#EDF1F7">Silicon</text>
+<rect x="60" y="399" width="785" height="2" rx="2" fill="#344659"/>
+<use x="67" y="407" width="61" height="61" href="#ide44672579"/>
+<text x="163" y="450" font-size="35" font-weight="bold" fill="#F0C486">12</text>
+<text x="306" y="449" font-size="35" font-weight="bold" fill="#EDF1F7">Containment Glass</text>
+<rect x="60" y="481" width="785" height="2" rx="2" fill="#344659"/>
+<use x="67" y="489" width="61" height="61" href="#ia34c944669"/>
+<text x="163" y="532" font-size="35" font-weight="bold" fill="#F0C486">8</text>
+<text x="306" y="531" font-size="35" font-weight="bold" fill="#EDF1F7">Basic Circuit</text>
+<rect x="60" y="563" width="785" height="2" rx="2" fill="#344659"/>
+<use x="67" y="571" width="61" height="61" href="#ia008f6dc09"/>
+<text x="163" y="614" font-size="35" font-weight="bold" fill="#F0C486">8</text>
+<text x="306" y="613" font-size="35" font-weight="bold" fill="#EDF1F7">Copper Coil</text>
+<rect x="60" y="645" width="785" height="2" rx="2" fill="#344659"/>
+<use x="67" y="653" width="61" height="61" href="#i6d0e6a1fd5"/>
+<text x="163" y="696" font-size="35" font-weight="bold" fill="#F0C486">24</text>
+<text x="306" y="695" font-size="35" font-weight="bold" fill="#EDF1F7">Cinnabar Dust</text>
+<rect x="60" y="727" width="785" height="2" rx="2" fill="#344659"/>
+<use x="67" y="735" width="61" height="61" href="#i89b60535b6"/>
+<text x="163" y="778" font-size="35" font-weight="bold" fill="#F0C486">3</text>
+<text x="306" y="777" font-size="35" font-weight="bold" fill="#EDF1F7">Daylight Detector</text>
+<rect x="60" y="809" width="785" height="2" rx="2" fill="#344659"/>
+<use x="67" y="817" width="61" height="61" href="#i25be98e3aa"/>
+<text x="163" y="860" font-size="35" font-weight="bold" fill="#F0C486">4</text>
+<text x="306" y="859" font-size="35" font-weight="bold" fill="#EDF1F7">Steel Sheet</text>
+</g></svg>

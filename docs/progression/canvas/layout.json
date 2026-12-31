@@ -473,7 +473,7 @@
    "column": 2,
    "row": 13,
    "kind": "sticky",
-   "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Readouts and signals: gauges, display links and boards, nixie tubes, observers, redstone links, Linked buttons and levers, dashboard, sequenced pulse generator, Biomass powder, bio-pellets, mec…"
+   "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links, Linked Buttons, Linked Levers and Dashboard, Biomass powder, bio-pellets, mec…"
   },
   {
    "key": "verb:store:1",
@@ -788,14 +788,14 @@
    "column": 4,
    "row": 10,
    "kind": "sticky",
-   "text": "✓ Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper."
+   "text": "✓ Use Lua on a CC: Tweaked computer to control nearby machines and show their state on monitors. Make its boards with tin, Cinnabar Dust and copper."
   },
   {
    "key": "parts:make:3",
    "column": 4,
    "row": 11,
    "kind": "sticky",
-   "text": "5 new: Computers, monitors, disks, printers, speakers and pocket computers, Networking cable, wired and wireless modems, redstone relay, peripherals, Neodymium magnets, cave materials and gadgets, Printer, Bronze and steel"
+   "text": "5 new: Computers, monitors, disks, printers, speakers and pocket computers, Networking Cable, Modems, Signal Relay and Peripherals, Neodymium magnets, cave materials and gadgets, Printer, Bronze and steel"
   },
   {
    "key": "verb:power:3",

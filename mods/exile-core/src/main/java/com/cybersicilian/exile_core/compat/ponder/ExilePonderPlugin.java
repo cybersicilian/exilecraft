@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.createmod.catnip.gui.ScreenOpener;
+import net.createmod.ponder.api.registration.IndexExclusionHelper;
 import net.createmod.ponder.api.registration.MultiTagBuilder;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -23,7 +24,10 @@ import net.createmod.ponder.foundation.PonderIndex;
 import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
@@ -38,6 +42,11 @@ import net.neoforged.fml.ModList;
  */
 public final class ExilePonderPlugin implements PonderPlugin {
     private static final List<String> PATHS = List.of("scenes", "forms", "rooms", "skills");
+
+    // Imported demonstrations can outlive the parts they teach. Leave the storyboards
+    // registered for shared references, but omit their retired item entry points.
+    private static final TagKey<Item> HIDDEN = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hidden_from_ponder"));
 
     private final List<ProcessScene> scenes;
 
@@ -57,15 +66,13 @@ public final class ExilePonderPlugin implements PonderPlugin {
         @Override
         public boolean open(@Nullable String process, BlockState at) {
             if (process != null && openFirst(process)) return true;
-            ResourceLocation item = BuiltInRegistries.ITEM.getKey(at.getBlock().asItem());
-            if (!PonderIndex.getSceneAccess().doScenesExistForId(item)) return false;
-            ScreenOpener.transitionTo(PonderUI.of(new ItemStack(BuiltInRegistries.ITEM.get(item))));
-            return true;
+            return openItem(new ItemStack(at.getBlock()));
         }
 
         @Override
         public boolean hasItem(ItemStack stack) {
-            return PonderIndex.getSceneAccess().doScenesExistForId(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+            return !stack.is(HIDDEN)
+                    && PonderIndex.getSceneAccess().doScenesExistForId(BuiltInRegistries.ITEM.getKey(stack.getItem()));
         }
 
         @Override
@@ -123,6 +130,11 @@ public final class ExilePonderPlugin implements PonderPlugin {
 
     @Override
     public String getModId() { return ExileCore.MODID; }
+
+    @Override
+    public void indexExclusions(IndexExclusionHelper helper) {
+        helper.exclude(item -> item.asItem().builtInRegistryHolder().is(HIDDEN));
+    }
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {

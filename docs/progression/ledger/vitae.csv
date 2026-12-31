@@ -78,7 +78,7 @@ neovitae,neovitae:blood_sweat_and_tears,"Music Disc (Blood, Sweat and Tears)",it
 neovitae,neovitae:tabula_rasa,Tabula Rasa (blank slate),item,3,deepslate in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,
 neovitae,neovitae:tabula_robur,Tabula Robur,item,3,Tabula Rasa in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,
 neovitae,neovitae:tabula_animata,Tabula Animata,item,3,Tabula Robur in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,
-neovitae,neovitae:sigil_divination,Divination Sigil,item,5,"slate, redstone, a blood vial (blood focus)",ars_nouveau:enchanting_apparatus,arcana,30,recipe,datapack,,Reads the altar and network; no drain
+neovitae,neovitae:sigil_divination,Divination Sigil,item,5,"slate, Cinnabar Dust, a blood vial (blood focus)",ars_nouveau:enchanting_apparatus,arcana,30,recipe,datapack,,Reads the altar and network; no drain
 neovitae,neovitae:sigil_frost,Sigil of the Frost Walker,item,5,"slate, ice, blood and ice foci",ars_nouveau:enchanting_apparatus,arcana,30,recipe,datapack,,Held toggle: water walking (ice school)
 neovitae,neovitae:sigil_magnetism,Sigil of Magnetism,item,-,none,,,,cut,datapack,sophisticatedbackpacks:magnet_upgrade,"Rule 1 (audit 2026-12-01): a held toggle that pulls items, the backpack magnet's verb; AE2's magnet card stays (it pulls into the network)"
 neovitae,neovitae:sigil_void,Void Sigil,item,-,"slate, bucket, string, blood focus",ars_nouveau:enchanting_apparatus,arcana,30,cut,datapack,ars_nouveau:glyph_evaporate,Rule 1 (#432): the Evaporate glyph voids fluids from Act 3
@@ -275,7 +275,7 @@ neovitae,neovitae:obsidian_tile_path,Obsidian Tile Path,block,7,"planks or stone
 neovitae,neovitae:stone_tile_path,Stone Tile Path,block,6,"planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)",exile:masonry_table,,,keep,datapack,,Split from neovitae:*_path: its materials open at Act 6 (#2512)
 neovitae,neovitae:wood_tile_path,Wood Tile Path,block,5,"planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)",exile:masonry_table,,,keep,datapack,,Split from neovitae:*_path: its materials open at Act 5 (#2512)
 neovitae,neovitae:worn_stone_tile_path,Worn Stone Tile Path,block,7,"planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)",exile:masonry_table,,,keep,datapack,,Split from neovitae:*_path: its materials open at Act 7 (#2512)
-neovitae,neovitae:guide_book,Scriptura Vitae (guide book),item,1,book + redstone,exile:workbench,,,keep,none,,Guide books stay until the Ledger (#45); vitae_guide.py drops its pages on cut content (#1366); paced: material-acts-2
+neovitae,neovitae:guide_book,Scriptura Vitae (guide book),item,1,book + Cinnabar Dust,exile:workbench,,,keep,none,,Guide books stay until the Ledger (#45); vitae_guide.py drops its pages on cut content (#1366); paced: material-acts-2
 neovitae,neovitae:guide_book_open,Scriptura Vitae (open model),item,0,model id,,,,hide,datapack,,
 neovitae,neovitae:book,Book model,item,0,model id,,,,hide,datapack,,
 neovitae,mechanic:guide_book_chapters,Scriptura Vitae chapters on cut content,mechanic,-,removed,,,,cut,datapack,The Ledger (#45),"vitae_guide.py overrides the book: every entry, page and chapter on cut content goes (#1366)"

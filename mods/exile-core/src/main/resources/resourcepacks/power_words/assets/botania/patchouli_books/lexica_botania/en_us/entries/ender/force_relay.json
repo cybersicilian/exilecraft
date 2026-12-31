@@ -1,0 +1,20 @@
+{
+  "name": "botania.entry.pistonRelay",
+  "category": "botania:ender",
+  "icon": "create:mechanical_piston",
+  "advancement": "botania:main/mana_pool_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.pistonRelay0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.pistonRelay1"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.pistonRelay2"
+    }
+  ]
+}

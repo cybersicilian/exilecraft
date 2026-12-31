@@ -2,26 +2,65 @@
 
 ## Portable Item Filters (#3851)
 
-Use the same programmed sample anywhere an item is selected for routing. Create owns
-list, component, attribute and address matching. Ars Allow and Deny Scrolls carry
-their own entries. Its Mimic Scroll reads the destination, so it stays with that
-inventory. Keep the Filter Upgrade as the backpack's input and output control.
+Right-click a **Filter** (Act 1, Engineering 5) to choose **Items** or **Traits**.
+Items allows or denies stacks and can compare components. Traits reads a sample's
+properties, including tags. Require any or all of them, or exclude matches.
 
-For example, put oak and birch logs on a List Filter. Fit it to an extracting
-funnel, copy it into a backpack or golem pickup slot, teach it to a Starbuncle,
-place it in an item frame on a destination or set it on an ME bus. A Deny slot
-reverses the match. A scroll can also carry the list as an entry. Ghost slots
-remember a copy, so replace the sample after editing it.
+A **Routing Filter** (Act 4, Engineering 22) adds **Address** for packages and
+**Mimic** for live Ars destinations. Where no Ars destination is supplied, Mimic
+uses the Items list shown in its editor. Both tabs edit the same list. Only the
+selected tab runs. Switching preserves the list, traits and address.
+
+Fit a programmed filter to a funnel, copy it into a backpack upgrade or golem
+pickup slot, teach it to a Starbuncle, frame it at a destination or set it on
+an ME bus. Deny slots invert the result. Replace ghost samples after editing.
+The backpack's Filter Upgrade still controls input and output.
 
 A depot or weighted ejector with an extracting funnel requests one matching
 stack across the robot network. Leave the source unfiltered. The request stays
 on one variant until the destination empties and outstanding deliveries arrive.
 ME export buses draw existing stock. Use a literal item for autocrafting.
-For a Vendor, put a programmed scroll inside a List Filter to sell matches.
+For a Vendor, put a programmed scroll on the Items tab of a Filter to sell matches.
 A scroll in the merchandise slot on its own stays merchandise.
 Precise limits and thresholds apply per matching variant. Recipes, sale prices,
 target cards, spell targets and remembered inventory contents keep their own
-identities. No item IDs, recipes, skill gates or save formats change.
+identities.
+
+Keep Create's filter and package_filter IDs so old lists and addresses open in
+their original editors. Existing Attribute Filters and Ars Allow, Deny and Mimic
+Scrolls retain their native data and behavior. Hide their recipes and use Filter
+for glyphs. The optional exile_filter_mode field selects an editor without
+replacing a held item or changing the sample returned when a machine breaks.
+
+### Item Selection Convention
+
+Every player-programmed selector for physical goods accepts both tiers. New Exile
+consumers call `ExileServices.itemSelectors().compile(level, sample)` once per
+scan. An empty optional delegates to the original literal test. Exile Compat
+installs the matcher and supplies thin adapters for third-party selectors.
+Use the actual candidate stack with components intact. Leave direction, amounts,
+simulation, priority, and outer inversion with the host.
+
+Work Crates filter sided transfer and hauling. Input lids preview one available
+variant without withdrawal. Haulers top up the same stack while it remains.
+Output rules restrict pickup and skip recipe selection. A literal product
+still requests crafting. Local station workers keep their internal access.
+
+Botania's framed flowers share Hopperhock's comparison. Ars adapters cover
+frames, Starbuncles, allay jars, detector counts, repository catalogs and
+Whirlisprig exclusions. ME partitions cover storage cells, buses, planes,
+vacuum interfaces and wireless magnets. Storage monitors and stock emitters
+sum matching positive quantities. Use either tier directly on Tag and Mod
+buses for a saved ghost rule. A blank filter restores the underlying text.
+Salepoints select actual goods. A town prices and withdraws one concrete
+variant, and a vendor's literal merchandise comparison stays local.
+
+For each new selector, check both tiers, mixed literal and programmed samples,
+empty inputs, inversion, reload, and removal. Add the owning method or
+delegation to `tools/tests/test_portable_filters.py` and exercise it in the
+combined pack. Exclude recipe results, equipment requirements, exact storage
+identities (including locked drawers and bulk cells), entity targeting, fluid
+selection, search boxes and disabled transport systems from item substitution.
 
 ## Pack Materials and Progression (#3838)
 
@@ -14171,8 +14210,8 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
   slot as the filtered depot. Create 6 (the pinned jar) gives neither the depot nor the ejector a filter: the ejector has
   only its stack-size scroll. So a depot or ejector with a **filtered brass funnel beside it, facing away and
   extracting**, requests one stack of that funnel's item; robots top it up and the funnel carries it on to the line.
-  Every other depot or ejector in a roboport's 25-block area **provides** what sits on it. A funnel holding a list or
-  attribute filter names no one item, so its depot stays off the network. No storage role: robots with leftover cargo
+  Every other depot or ejector in a roboport's 25-block area **provides** what sits on it. A programmed Filter requests one
+  matching variant at a time, keeping that choice until stock and orders clear. No storage role: robots with leftover cargo
   find no storage end and bring it home.
 - Robots stack their deliveries onto a requesting depot up to one stack (Create's own handler would refuse a second
   delivery). Exile Compat `minetorio/DepotEnd*`, two mixins; uncompiled until Ian's build.
@@ -14364,6 +14403,14 @@ points.
 - **No other system kept its own block ignite or melt numbers** (searched 2026-12-11; the crucible's melting table is
   item-to-fluid recipes, not block points). `tools/progression/check_block_heat.py` (CI) keeps it that way and checks
   the table's rows.
+
+## Signal Variants and Charge (#405, #3427, #3838)
+
+The Tinkering Table offers any member of a matching group as a fresh item. Keep cells outside that group so a
+spent cell cannot come back fully charged. Cut a cell into Cinnabar Block Bricks at the side of a Mason Table.
+Only the decorative finishes convert back and forth. Glowstone starts the decorative Signal Lamp group, matching
+other lamp ingredient substitutions. A Framed Signal Source lacks the cell’s charge property, so it needs a
+neighbouring supply just like a framed switch or a decorated Signal Torch.
 
 ## Wiring S4: the redstone hook rows (#2498, agent defaults, 2026-12-12; default, Ian may overrule)
 

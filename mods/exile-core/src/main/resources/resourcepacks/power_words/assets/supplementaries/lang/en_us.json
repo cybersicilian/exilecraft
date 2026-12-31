@@ -1,10 +1,10 @@
 {
   "block.supplementaries.redstone_illuminator": "Signal Illuminator",
   "block.supplementaries.redstone_lantern": "Signal Lantern",
-  "supplementaries.configuration.bellows.base_period.description": "bellows pushes air following this equation: \nair=(sin(2PI*ticks/period)<0), with period = base_period-(power_level-1)*power_scaling \nrepresents base period at 1 power",
+  "supplementaries.configuration.bellows.base_period.description": "bellows pushes air following this equation: \nair=(sin(2PI*ticks/period)<0), with period = base_period-(signal_level-1)*power_scaling \nrepresents base period at 1 power",
   "supplementaries.configuration.building.redstone_lantern": "Signal Lantern",
   "supplementaries.configuration.iron_gate.door-like_gates.description": "Makes iron (ang gold) gates behave like their door counterpart so for example iron gates will only be openable by power",
   "supplementaries.configuration.redstone": "Signals",
   "supplementaries.configuration.redstone.redstone_illuminator": "Signal Illuminator",
-  "supplementaries.configuration.wind_vane.power_scaling.description": "Wind vane animation swings according to this equation: \npitch(time) = max_angle_1*sin(2pi*time*pow/period_1) + <max_angle_2>*sin(2pi*time*pow/<period_2>)\nwhere:\n - pow = max(1,power_level*<power_scaling>)\n - time = time in ticks\n - power_level = block power\n<power_scaling> = how much frequency changes depending on power. 2 means it spins twice as fast each power level (2* for rain, 4* for thunder)\nincrease to have more distinct indication when weather changes"
+  "supplementaries.configuration.wind_vane.power_scaling.description": "Wind vane animation swings according to this equation: \npitch(time) = max_angle_1*sin(2pi*time*pow/period_1) + <max_angle_2>*sin(2pi*time*pow/<period_2>)\nwhere:\n - pow = max(1,signal_level*<power_scaling>)\n - time = time in ticks\n - signal_level = block signal\n<power_scaling> = how much frequency changes depending on power. 2 means it spins twice as fast each power level (2* for rain, 4* for thunder)\nincrease to have more distinct indication when weather changes"
 }

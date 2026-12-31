@@ -122,10 +122,10 @@
         {
           "id": "test_lamp",
           "name": "Test Lamp",
-          "text": "test a power wire with a light bulb",
+          "text": "check an Energy Wire with a Light Bulb",
           "level": 5,
-          "needs": "a Light Bulb and a power wire",
-          "how": "Sneak and use the bulb on a power wire. Sparks show stored charge. Smoke means the line is empty or switched off."
+          "needs": "a Light Bulb and an Energy Wire",
+          "how": "Sneak and use the bulb on an Energy Wire. The gauge shows the stored charge. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty."
         },
         {
           "id": "fuse_box",
@@ -148,8 +148,8 @@
           "name": "Logic",
           "text": "more gates per wiring block",
           "level": 25,
-          "needs": "redstone and two logic gates",
-          "how": "Place one gate. Crouch and use redstone on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
+          "needs": "Cinnabar Dust and two logic gates",
+          "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
         },
         {
           "id": "substations",

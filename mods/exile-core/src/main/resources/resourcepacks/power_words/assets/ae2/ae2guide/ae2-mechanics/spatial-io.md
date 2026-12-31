@@ -50,7 +50,7 @@ It shows
 - Efficiency of the pylon array
 - Size of the defined volume
 
-To perform a spatial IO operation, place a spatial storage cell in the input slot and give the spatial IO port a pulse of power.
+To perform a spatial IO operation, place a spatial storage cell in the input slot and give the spatial IO port a signal pulse.
 It will then *swap* the volume in the pylons with the volume in the spatial storage dimension. This means that if you send some
 set of blocks to the spatial storage dimension, *then put another set of blocks in the pylons*, put the cell back in the input slot,
 and trigger the IO port again, the 2nd set of blocks will disappear and the 1st set of blcks will reappear.

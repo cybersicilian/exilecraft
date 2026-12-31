@@ -1,0 +1,9 @@
+{
+  "_comment": "Retain existing components and placed filters. New crafting yields only Filter and Routing Filter (#3851).",
+  "remove_outputs": [
+    "create:attribute_filter",
+    "ars_nouveau:allow_scroll",
+    "ars_nouveau:deny_scroll",
+    "ars_nouveau:mimic_scroll"
+  ]
+}

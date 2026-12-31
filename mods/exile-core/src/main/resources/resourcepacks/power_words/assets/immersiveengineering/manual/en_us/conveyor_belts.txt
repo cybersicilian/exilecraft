@@ -7,11 +7,11 @@ Should items be pushed against an inventory that has space, the items will be in
 Backups of items that occur on belts can leave food to rot or other similar behaviors, and will be triggered by items left standing on belts with no space for new items to move<br>
 The Engineer's Hammer can be used to rotate the belts (rightclick) or adjust whether they should run up- or downwards (sneak + rightclick).<br>
 Rightclicking a conveyor with any dye will colour the walls of the conveyor for identification.<np>
-<&conveyor_redstone_recipe>Power-controlled Conveyor Belt are those that can be disabled with power.<br>
-These conveyor belts will move without power and cannot be changed with the Engineer's Screwdriver.<np>
+<&conveyor_redstone_recipe>Signal-controlled Conveyor Belt are those that can be disabled with a signal.<br>
+These conveyor belts will move without a signal and cannot be changed with the Engineer's Screwdriver.<np>
 <&conveyor_dropper_recipe>Dropping Conveyor Belts have a hatch in the middle and allow items to drop downwards.<br>
 Items will be inserted into inventories below or simply dropped if there is empty space below the conveyor.<br>
-The hatch can be shut with power.<np>
+The hatch can be shut with a signal.<np>
 <&conveyor_extract_recipe>Extracting Conveyor Belts extract items from an inventory in a similar fashion to hoppers.<br>
 Sneak + rightclick with an Engineer's Hammer to change its input side.<br>
 Use the Engineer's Screwdriver to adjust the extraction speed.<np>

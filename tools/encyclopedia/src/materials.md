@@ -39,7 +39,7 @@ Each ore block is a mineral, and its tooltip shows the formula. Processing frees
 | Iron | Hematite Fe₂O₃; in deepslate, magnetite Fe₃O₄ | 1 | Fe; reducing with coke gives CO₂ and slag | Magnetite feeds the first electric coils (Act 3) |
 | Zinc | Sphalerite ZnS | 1 | Zn, S | Brass |
 | Tin | Cassiterite SnO₂ | 1 | Sn | Bronze, bell metal, solder. Not placed yet: proposed in river gravel and granite |
-| Redstone | Cinnabar HgS | 1 | Redstone dust; roasting frees mercury (toxic) | The wiring carrier |
+| Cinnabar | HgS | 1 | Cinnabar Dust for electronics and charged cells. Roasting frees toxic mercury. | Signal Wire |
 | Gold | Native gold, Au with some Ag | 2 | Au, Ag | Contacts, electrum, rose gold |
 | Lead | Galena PbS | 2 | Pb, S; refining over bone ash yields silver | Not placed yet. The only silver source besides gold, so it is the Act 2 source of silver (money is gem beads, not metal coins) |
 | Amethyst | Amethyst, SiO₂ with Fe | 2 |  | Amethyst bronze, optics. From geodes |
@@ -133,7 +133,7 @@ Tinkers' pig iron stays replaced by cast iron, and nahuatl is cut. Every other T
 
 ## Fantasy elements
 
-The six Starfall elements at the centre of the Chemist's Chart, from the Design tab, with the materials each one makes. Minecraft's own fantasy substances (redstone, glowstone, blaze, soul, slime, ender) fold into them, as the Design tab's makeup table says.
+The six Starfall elements at the centre of the Chemist's Chart, from the Design tab, with the materials each one makes. Minecraft's own fantasy substances (cinnabar, glowstone, blaze, soul, slime, ender) fold into them, as the Design tab's makeup table says.
 
 | Element | Act | Source | Materials it makes | Smithing | Alchemy |
 | --- | --- | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ The six Starfall elements at the centre of the Chemist's Chart, from the Design 
 | Obsidian | 4 | Lava meeting water (finite) |  | Plates | Create's sturdy sheet |
 | Basalt and blackstone | 4 | The Nether | With quartz, scorched bricks for the foundry |  |  |
 | Certus quartz | 7 | Grown in Resonance-charged water |  |  | AE2 processors; charged certus makes fluix |
-| Fluix | 7 | Charged certus with redstone and quartz |  |  | AE2 and Oritech power parts; Oritech's fluxite merges into it |
+| Fluix | 7 | Charged certus with Cinnabar Dust and quartz |  |  | AE2 and Oritech power parts; Oritech's fluxite merges into it |
 | Silicon | 7 | Reduced from quartz |  |  | AE2 and Oritech processors |
 | Plastic | 7 | Refined from crude oil |  |  | Oritech parts |
 
@@ -280,7 +280,7 @@ Each of these is a case where two mods did one thing two ways. The audit rule de
 
 | What | Before | Now |
 | --- | --- | --- |
-| Electrum | Oritech makes it from gold and redstone | Au with Ag everywhere; the Oritech fork and Crafts and Additions use it |
+| Electrum | Oritech’s gold and cinnabar recipe | Au with Ag everywhere; the Oritech fork and Crafts and Additions use it |
 | Steel | Oritech makes it from iron and coal dust at its first tier | One recipe, Fe with C, at Act 4; Oritech's foundry runs it faster from Act 7 |
 | Fluxite and fluix | Two charged crystals, Oritech's and AE2's | One: AE2's fluix |
 | Ore processing | Create's chain and Oritech's clump-and-gem chain | One chain of five steps; Oritech is its third tier |

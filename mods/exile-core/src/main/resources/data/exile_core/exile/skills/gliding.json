@@ -57,7 +57,7 @@
           "name": "Wind Sock",
           "text": "scatter dust to find nearby columns that can lift your paraglider",
           "level": 5,
-          "needs": "dust, redstone or sand",
+          "needs": "any dust, including Cinnabar Dust, or sand",
           "how": "Alt + Use · Show up to four updrafts at your height. Still air costs nothing."
         },
         {

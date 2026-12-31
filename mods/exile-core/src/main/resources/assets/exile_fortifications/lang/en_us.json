@@ -18,7 +18,7 @@
   "exile_core.multiblock.fortifications/grave_bell": "Grave Bell",
   "exile_core.multiblock.use.fortifications/grave_bell": "Call spirits to hunt nearby enemies. Load Congealed Blood (8 pulses) or rotten flesh (1 pulse) below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/storm_coil": "Storm Coil",
-  "exile_core.multiblock.use.fortifications/storm_coil": "Strike visible enemies with lightning. Load Charged Certus Quartz Crystal (12 pulses) or redstone dust (1 pulse) below. Use the controller empty-handed to activate.",
+  "exile_core.multiblock.use.fortifications/storm_coil": "Strike visible enemies with lightning. Load Charged Certus Quartz Crystal (12 pulses) or Cinnabar Dust (1 pulse) below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/anti_air_battery": "Anti-Air Battery",
   "exile_core.multiblock.use.fortifications/anti_air_battery": "Track flying enemies. Load bullets or charged cells below. Use the controller empty-handed to activate.",
   "exile_core.multiblock.fortifications/arcane_shield_generator": "Arcane Shield Generator",

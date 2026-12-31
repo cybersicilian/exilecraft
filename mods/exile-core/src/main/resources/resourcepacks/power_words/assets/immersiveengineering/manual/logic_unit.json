@@ -1,0 +1,8 @@
+{
+  "unit": {
+    "type": "item_display",
+    "id": {
+      "id": "exile_core:and_gate"
+    }
+  }
+}

@@ -800,6 +800,14 @@
       "topics": "home straw bed health healing bandage splint broken leg death grave respawn medicine herbal tea illness infection"
     },
     {
+      "slug": "guide-signal-wiring",
+      "player_only": true,
+      "title": "Signals and Energy",
+      "blurb": "Open a door, time a pulse, connect a gate and check a machine’s supply.",
+      "section": "Camp and Workshop",
+      "topics": "cinnabar dust charged block circuit lever button wire signal contact powered latch actuator logic gates timer threshold switch energy FE lamp dial"
+    },
+    {
       "slug": "guide-stockpiles",
       "player_only": true,
       "title": "Stockpiles and Storage",

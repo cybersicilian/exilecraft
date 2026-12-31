@@ -19,19 +19,8 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/platinum",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "chemlib:platinum_ingot"
         }
       ],
       "conditions": [

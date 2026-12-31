@@ -37,7 +37,7 @@ Here is what happens:
 
 3.  The <ItemLink id="pattern_provider" /> with the relevant [pattern](../items-blocks-machines/patterns.md) pushes the ingredients specified in the pattern to any adjacent inventory.
     In the case of a crafting table recipe (a "crafting pattern") this will be a <ItemLink id="molecular_assembler" />.
-    In the case of a non-crafting recipe (a "processing pattern") this will be some other block or machine or elaborate power-controlled setup.
+    In the case of a non-crafting recipe (a "processing pattern") this will be some other block or machine or elaborate signal-controlled setup.
 
 4.  The result of the craft is returned to the system somehow, be it by import bus, interface, or pushing the result back into a pattern provider.
     **Note that an "item entering system" event must occur, you can't just pipe the result into a chest with a <ItemLink id="storage_bus" /> on it.**
@@ -95,8 +95,8 @@ your smelting setup every operation instead of one at a time.
 ## The Most General Form of "Pattern"
 
 There is actually an even more "general" form of "pattern" than a processing pattern. A <ItemLink id="level_emitter" /> with a crafting card can be set
-to emit power in order to craft something. This "pattern" does not define, or even care about ingredients.
-All it says is "If you emit power from this level emitter, the ME system will receive this item at some point in the
+to emit a signal in order to craft something. This "pattern" does not define, or even care about ingredients.
+All it says is "If you emit a signal from this level emitter, the ME system will receive this item at some point in the
 near or distant future". This is usually used to activate and deactivate infinite farms which require no input ingredients,
 or to activate a system that handles recursive recipes (which standard autocrafting cannot understand) like, for example, "1 cobblestone = 2 cobblestone"
 if you have a machine that duplicates cobblestone.
@@ -182,7 +182,7 @@ Pattern providers have a variety of modes:
 
 *   **Blocking Mode** stops the provider from pushing a new batch of ingredients if there are already
     ingredients in the machine.
-*   **Lock Crafting** can lock the provider under various cinnabar conditions, or until the result of the
+*   **Lock Crafting** can lock the provider under various signal conditions, or until the result of the
     previous craft is inserted into that specific pattern provider.
 *   The provider can be shown or hidden on <ItemLink id="pattern_access_terminal" />s.
 

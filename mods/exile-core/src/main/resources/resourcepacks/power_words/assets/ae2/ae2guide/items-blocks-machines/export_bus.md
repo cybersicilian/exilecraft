@@ -43,7 +43,7 @@ The import bus supports the following [upgrades](upgrade_cards.md):
 *   <ItemLink id="crafting_card" /> lets the bus send crafting requests to your [autocrafting](../ae2-mechanics/autocrafting.md)
     system to get the items it desires. Can be set to pull the items from storage if possible, or to always make a request
     for a new item to be crafted.
-*   <ItemLink id="redstone_card" /> adds power control, allowing active on high signal, low signal, or once per pulse
+*   <ItemLink id="redstone_card" /> adds signal control, allowing active on high signal, low signal, or once per pulse
 
 ## Speeds
 

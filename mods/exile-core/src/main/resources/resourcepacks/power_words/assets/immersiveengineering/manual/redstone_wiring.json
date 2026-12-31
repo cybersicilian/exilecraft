@@ -1,0 +1,20 @@
+{
+  "coil": {
+    "type": "item_display",
+    "id": {
+      "id": "exile_core:red_signal_wire"
+    }
+  },
+  "connector": {
+    "type": "item_display",
+    "id": {
+      "id": "minecraft:lever"
+    }
+  },
+  "bundled": {
+    "type": "item_display",
+    "id": {
+      "id": "exile_core:blue_signal_wire"
+    }
+  }
+}

@@ -2,6 +2,7 @@
   "railways.ponder.conductor_redstoning.header": "Remote Power with Conductors",
   "railways.ponder.conductor_redstoning.text_3": "Conductors do not activate power if a player is wearing a different-colored cap from them.",
   "railways.ponder.door_modes.text_3": "and signal operation works in normal mode and special mode",
-  "railways.ponder.train_switch.text_6": "Switch direction can also be set by power, and can be locked by powering the bottom",
+  "railways.ponder.train_switch.text_5": "The switch dial reads 1 for left, 0 for straight and 2 for right",
+  "railways.ponder.train_switch.text_6": "Switch direction can also be set by a signal, and can be locked by powering the bottom",
   "railways.schedule.instruction.redstone_link": "Power Signal Link"
 }

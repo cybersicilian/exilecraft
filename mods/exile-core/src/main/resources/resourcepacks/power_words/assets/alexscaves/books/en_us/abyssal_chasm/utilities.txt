@@ -39,7 +39,7 @@
 
 
 
-    Provided there is liquid above and empty space below when activated by power, this block will move all the fluids above it below it, making it convenient for aquatic construction.
+    Provided there is liquid above and empty space below when activated by a signal, this block will move all the fluids above it below it, making it convenient for aquatic construction.
     Deep Ones can exchange a large variety of items - some unique to only them. A common one is the §lInk §lBomb§r and §lGlow §lInk §lBomb§r, which create a pool of ink when thrown that can inflict blindness and glowing, respectively. The glowing variant can be useful to gain the attention of a nearby Hullbreaker.
     The Gazing Pearl can be a helpful novelty to keep track of the opinion held by the Deep Ones. It changes color depending on their mood towards the outsider gazing upon it.
     The Orthrolance is a melee weapon that can be held down to gain a powerful charge attack. This charge will leave a trail of waves behind it, which deal additional damage.

@@ -21,7 +21,7 @@ final class ConstructOrders {
     private ConstructOrders() {}
     static void init() {
         NeoForge.EVENT_BUS.addListener(ConstructOrders::tick);
-        add(ORCHESTRA, "redstone block and two or more of your constructs",
+        add(ORCHESTRA, "a Cinnabar Block and two or more of your constructs",
                 "Fuse nearby units into the chosen leader for 30 seconds.",
                 c -> c.h.is(Items.REDSTONE_BLOCK) && free(c.p, c.mob), ConstructOrders::fuse);
         add(CUSTOM_CHASSIS, "spyglass, sword or axe, chest or barrel",

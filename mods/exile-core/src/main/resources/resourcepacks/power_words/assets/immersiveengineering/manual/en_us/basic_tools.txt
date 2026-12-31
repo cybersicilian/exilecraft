@@ -9,4 +9,4 @@ They are used for precise configuration on certain pieces of machinery.<np>
 <&multimeter>§lMultimeters§r are used to measure connections.<br>
 Aiming it at any energy storage or rightclicking it will read its current storage.<br>
 Sneak+rightclick two connectors to calculate the average loss between them.<br>
-Multimeters can also be used to read signal levels of blocks such as signal connectors and cinnabar dust.
+For a local signal reading, take Wet Finger. Hold Alt and use a wet, empty hand on a signal source.

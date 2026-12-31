@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
     static final String KEY = "exile_core.belt_drive.";
     /** Forward (0) or reversed (1): which way the pulley runs its belt; the wrench flips it too. */
-    public static final MachineSettings.Def DIRECTION = new MachineSettings.Def("direction", Items.REPEATER, KEY + "setting.direction", 2);
+    public static final MachineSettings.Def DIRECTION = new MachineSettings.Def("direction", Items.ARROW, KEY + "setting.direction", 2);
     static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN, DIRECTION);
     /** The pulley belongs to Act 3, the Mill era; with a beam face, to Act 7. */
     static final int ACT = 3, BEAM_ACT = 7;
@@ -114,7 +114,7 @@ public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, AllItems.BELT_CONNECTOR.get(), cap <= 0 ? 0f : Math.min(1f, rpm / (float) cap),
                         String.valueOf(rpm), KEY + "unit.rpm", KEY + "gauge.speed"),
                 power(),
-                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.COMPARATOR, controlled ? pulley.signal() / (float) BeltDrive.SIGNAL_MAX : 1f,
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE_TORCH, controlled ? pulley.signal() / (float) BeltDrive.SIGNAL_MAX : 1f,
                         controlled ? String.valueOf(pulley.signal()) : "-", "", KEY + (controlled ? "gauge.signal" : "gauge.unsignalled")));
     }
 

@@ -1,0 +1,58 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "wake",
+                "settling",
+                "frontier"
+              ],
+              "default": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "goety:jade",
+          "weight": 20,
+          "conditions": [
+            {
+              "condition": "exile_wilderness:ring",
+              "rings": [
+                "hardlands",
+                "outlands"
+              ],
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "fossilslegacy:jade_ocelot",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "name": "fossilslegacy:jade_villager",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "name": "fossilslegacy:codex",
+          "type": "minecraft:item",
+          "weight": 6
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "fossilslegacy:chests/mayan_treasure",
+  "type": "minecraft:chest"
+}

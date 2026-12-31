@@ -64,13 +64,13 @@ Each live row of the role table and the cells that use it.
 | 1 | Bellbronze | gear | Fight 1 |
 | 1 | Brass | machine | Make 1, Store 2, Magic 3, Store 4 |
 | 1 | Cast iron | machine, world | Fight 1, Make 1, Survive 1 |
+| 1 | Cinnabar Dust | machine | Make 3 |
 | 1 | Coke | world | Power 1, Make 4 |
 | 1 | Concrete | world | Build 1 |
 | 1 | Fireclay (refractory) | world | Power 1 |
 | 1 | Fluorite | alchemy (reagent) | Power 8 |
 | 1 | Graphite | machine | Power 3, Move 7 |
 | 1 | Iron | world | Fight 1, Make 1, Store 1, Power 4, Move 5 |
-| 1 | Redstone | machine | Make 3 |
 | 1 | Starglass | magic | Magic 1 |
 | 1 | Sulfur, saltpeter | alchemy | Magic 1 |
 | 1 | Tin | machine | Make 3 |
@@ -247,7 +247,7 @@ Each live row of the role table and the cells that use it.
 | 4 also | Dress stone in bulk: a stoneworks yard, a crusher bed, saw and mason tables driven by rotation, cuts rubble into bricks, polished stone or tiles by the stack for towns and roads. |  | A bed, a mechanical saw and two mason tables on an andesite-casing frame, a shaft behind the saw, struck with any hammer | `minecraft:building`, `create:kinetics` | ◐ wired #2358 |
 | 5 | Build in the sky: skyroot and holystone are the Aether's palette, swet balls spread grass over bare dirt, and ambrosium torches are the only light that burns there. | skyroot, swet ball, ambrosium | The Gale Orrery opens the Aether | `aether:blocks`, `ascended_quark:blocks`, `aether_enhanced_extinguishing:extinguishing` | ● built |
 | 6 | Build silent: soundproof glass of glass and sculk stops vibrations, so the Warden and sculk sensors can't hear through a wall. _Gloomslate, sculk stone and echo wood are the act's palette._ | glass | The Warden; sculk from the Otherside | `deeperdarker:otherside` | ● built |
-| 6 also | Build what comes and goes: the Carminite Builder lays bridge blocks that vanish behind you. | carminite | the Dark Tower (Twilight Forest): borer essence, redstone and a ghast tear | `twilightforest:materials` | ● built |
+| 6 also | Build what comes and goes: the Carminite Builder lays bridge blocks that vanish behind you. | carminite | the Dark Tower (Twilight Forest): borer essence, Cinnabar Dust and a ghast tear | `twilightforest:materials` | ● built |
 | 7 | Pave roads: asphalt bound with heavy oil lays the pack's paved road surface, with road lines painted on it. |  | The Wither; Oritech heavy oil | `createdieselgenerators:asphalt` | ● built |
 | 7 also | Clad in light and dark: chromatic compound, charged in a mixer, splits into refined radiance and shadow steel, the glowing and the light-swallowing casings. | chromatic compound, refined radiance | Act 7; Create mixer | `create:processing`, `createcasing:encased` | ● built |
 | 8 | Print from the network: the schematicannon draws its blocks from the ME network and autocrafts the ones it lacks. _Purpur, end stone brick and myalite are the act's palette._ |  | The Ender Dragon; AE2 | `schematicenergistics:cannon_interface` | ● built |
@@ -262,7 +262,7 @@ Each live row of the role table and the cells that use it.
 | 1 | Process by rotation: Create's press, crusher, fan and heated mixer turn ore and stock into sheets and brass, the rolling mill draws copper into wire and spools, and the smeltery casts heavy bodies in cast iron. _Brass for mechanisms, copper wire for every later coil, iron for housings, cast iron for stoves, engine blocks and big pipes._ | brass, zinc, copper, iron, cast iron | The Tolling Ring (Act 1): iron and zinc ore; Engineering 5 | `create:processing`, `createaddition:rolling`, `tconstruct:smeltery`, `tfmg:industry` | ● built |
 | 1 also | Leach and boil: wood ash leached to lye at the alchemy bench, lye and fat boiled to soap, which clears dye off any item. | lye | the alchemy bench | `supplementaries:soap` | ● built |
 | 2 | Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step. _Silver has no source today: its crushing recipes wait on #c:ores/silver, which nothing places. Create's sequenced assembly (the precision mechanism) also opens here and is built._ | bone | Splinter Matriarch (Act 2); lead from TFMG's deposits; a heated mixer | `create:processing`, `tfmg:industry`, `exile_core:fire` | ● built #1078 |
-| 3 | Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper. _Bronze, the other Act 3 alloy, is placed on the Move ladder (ship fittings, the physics assembler)._ | tin, redstone, copper | Mossback Engine (Act 3); Engineering 15 at the engineering bench | `computercraft:computers`, `computercraft:network` | ● built |
+| 3 | Use Lua on a CC: Tweaked computer to control nearby machines and show their state on monitors. Make its boards with tin, Cinnabar Dust and copper. _Bronze, the other Act 3 alloy, is placed on the Move ladder (ship fittings, the physics assembler)._ | tin, cinnabar dust, copper | Mossback Engine (Act 3); Engineering 15 at the engineering bench | `computercraft:computers`, `computercraft:network` | ● built |
 | 3 also | Push and pull metal: neodymium magnets from the Magnetic Caves push or pull up to 27 metal blocks, a contraption with no shafts. | neodymium | the Magnetic Caves (Act 3) | `alexscaves:tech` | ● built |
 | 4 | Make steel in a blast furnace: a brick multiblock reduces iron with coke into the pack's one steel, the metal of every part under load from here on. _IE design call 2: the blast furnace is the one steel recipe. The Tinkers foundry alloys the Nether metals at the same act._ | steel, coke | Foundry Keeper (Act 4); Construction 22 at the masonry table | `immersiveengineering:steelworks`, `tconstruct:foundry` | ● built |
 | 5 | Upgrade in place: netherite, alloyed from ancient debris and gold at Blazing heat, upgrades a thing you already own (a Tinkers tool's netherite modifier, the bulk cell, the sightshelf) instead of replacing it. _Netherite's role per C7(a), as the gear family ships it._ | netherite | Overworld bosses (Act 5): ancient debris in the reworked Nether; Smithing 30 | `tconstruct:foundry`, `tconstruct:modifiers` | ● built |

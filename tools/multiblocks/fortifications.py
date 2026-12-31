@@ -346,7 +346,7 @@ USES={
 
 def supply_text(drawing):
     fuel=drawing.spec['fuel'].split(':')[1].replace('_',' ')
-    fuel={'redstone':'redstone dust'}.get(fuel,fuel)
+    fuel={'redstone':'Cinnabar Dust'}.get(fuel,fuel)
     if 'batch' not in drawing.spec: return fuel
     batch=drawing.spec['batch']
     name=batch['item'].split(':')[1].replace('_',' ').title()
@@ -419,7 +419,7 @@ magazine, and excludes the separate cannon and consumables.
   cycles a sliding breech. The Ballista Tower winds two torsion arms and shoots
   critical, heavier arrows. Fit the extra barrel for a second paid shot.
 - The Gatehouse winch covers a **three-wide** road. Its fence gates open when the
-  approach is clear and shut on hostiles. Redstone power overrides the automatic
+  approach is clear and shut on hostiles. A signal overrides the automatic
   close. Leave the approaches clear. The turret also fires arrows.
 - The Watchtower sweeps a telescope, marks visible enemies and rings the town
   alarm on a raid. Guards muster without luring the next wave. A lookout waits
@@ -475,7 +475,7 @@ plan positive X is east, positive Y is up and positive Z is south.
 | Barrel | Deployer | Fires a second shot after four ticks if ammunition and a target remain |
 | Cooling | Packed ice | Shortens the cycle by a quarter, rounded down to whole ticks |
 | Capacitor | Brass, Fluix or full copper block, including waxed or aged copper | Shortens the cycle by a fifth, rounded down to whole ticks |
-| Link | Redstone Link or target | Prioritizes marked enemies, extends designation or marks intercepted attackers |
+| Link | Signal Link or target | Prioritizes marked enemies, extends designation or marks intercepted attackers |
 | Rune | Source Gem Block or amethyst block | Doubles the targets or interceptions in a group |
 
 No cycle runs faster than four ticks.

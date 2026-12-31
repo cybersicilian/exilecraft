@@ -1,10 +1,184 @@
 {
   "variants": {
-    "lit=false": {
-      "model": "exile_core:block/resonance_rune"
+    "active=false,lit=false,mark=0": {
+      "model": "exile_core:block/sigil_0_0_0"
     },
-    "lit=true": {
-      "model": "exile_core:block/resonance_rune_lit"
+    "active=true,lit=false,mark=0": {
+      "model": "exile_core:block/sigil_0_0_1"
+    },
+    "active=false,lit=true,mark=0": {
+      "model": "exile_core:block/sigil_0_1_0"
+    },
+    "active=true,lit=true,mark=0": {
+      "model": "exile_core:block/sigil_0_1_1"
+    },
+    "active=false,lit=false,mark=1": {
+      "model": "exile_core:block/sigil_1_0_0"
+    },
+    "active=true,lit=false,mark=1": {
+      "model": "exile_core:block/sigil_1_0_1"
+    },
+    "active=false,lit=true,mark=1": {
+      "model": "exile_core:block/sigil_1_1_0"
+    },
+    "active=true,lit=true,mark=1": {
+      "model": "exile_core:block/sigil_1_1_1"
+    },
+    "active=false,lit=false,mark=2": {
+      "model": "exile_core:block/sigil_2_0_0"
+    },
+    "active=true,lit=false,mark=2": {
+      "model": "exile_core:block/sigil_2_0_1"
+    },
+    "active=false,lit=true,mark=2": {
+      "model": "exile_core:block/sigil_2_1_0"
+    },
+    "active=true,lit=true,mark=2": {
+      "model": "exile_core:block/sigil_2_1_1"
+    },
+    "active=false,lit=false,mark=3": {
+      "model": "exile_core:block/sigil_3_0_0"
+    },
+    "active=true,lit=false,mark=3": {
+      "model": "exile_core:block/sigil_3_0_1"
+    },
+    "active=false,lit=true,mark=3": {
+      "model": "exile_core:block/sigil_3_1_0"
+    },
+    "active=true,lit=true,mark=3": {
+      "model": "exile_core:block/sigil_3_1_1"
+    },
+    "active=false,lit=false,mark=4": {
+      "model": "exile_core:block/sigil_4_0_0"
+    },
+    "active=true,lit=false,mark=4": {
+      "model": "exile_core:block/sigil_4_0_1"
+    },
+    "active=false,lit=true,mark=4": {
+      "model": "exile_core:block/sigil_4_1_0"
+    },
+    "active=true,lit=true,mark=4": {
+      "model": "exile_core:block/sigil_4_1_1"
+    },
+    "active=false,lit=false,mark=5": {
+      "model": "exile_core:block/sigil_5_0_0"
+    },
+    "active=true,lit=false,mark=5": {
+      "model": "exile_core:block/sigil_5_0_1"
+    },
+    "active=false,lit=true,mark=5": {
+      "model": "exile_core:block/sigil_5_1_0"
+    },
+    "active=true,lit=true,mark=5": {
+      "model": "exile_core:block/sigil_5_1_1"
+    },
+    "active=false,lit=false,mark=6": {
+      "model": "exile_core:block/sigil_6_0_0"
+    },
+    "active=true,lit=false,mark=6": {
+      "model": "exile_core:block/sigil_6_0_1"
+    },
+    "active=false,lit=true,mark=6": {
+      "model": "exile_core:block/sigil_6_1_0"
+    },
+    "active=true,lit=true,mark=6": {
+      "model": "exile_core:block/sigil_6_1_1"
+    },
+    "active=false,lit=false,mark=7": {
+      "model": "exile_core:block/sigil_7_0_0"
+    },
+    "active=true,lit=false,mark=7": {
+      "model": "exile_core:block/sigil_7_0_1"
+    },
+    "active=false,lit=true,mark=7": {
+      "model": "exile_core:block/sigil_7_1_0"
+    },
+    "active=true,lit=true,mark=7": {
+      "model": "exile_core:block/sigil_7_1_1"
+    },
+    "active=false,lit=false,mark=8": {
+      "model": "exile_core:block/sigil_8_0_0"
+    },
+    "active=true,lit=false,mark=8": {
+      "model": "exile_core:block/sigil_8_0_1"
+    },
+    "active=false,lit=true,mark=8": {
+      "model": "exile_core:block/sigil_8_1_0"
+    },
+    "active=true,lit=true,mark=8": {
+      "model": "exile_core:block/sigil_8_1_1"
+    },
+    "active=false,lit=false,mark=9": {
+      "model": "exile_core:block/sigil_9_0_0"
+    },
+    "active=true,lit=false,mark=9": {
+      "model": "exile_core:block/sigil_9_0_1"
+    },
+    "active=false,lit=true,mark=9": {
+      "model": "exile_core:block/sigil_9_1_0"
+    },
+    "active=true,lit=true,mark=9": {
+      "model": "exile_core:block/sigil_9_1_1"
+    },
+    "active=false,lit=false,mark=10": {
+      "model": "exile_core:block/sigil_10_0_0"
+    },
+    "active=true,lit=false,mark=10": {
+      "model": "exile_core:block/sigil_10_0_1"
+    },
+    "active=false,lit=true,mark=10": {
+      "model": "exile_core:block/sigil_10_1_0"
+    },
+    "active=true,lit=true,mark=10": {
+      "model": "exile_core:block/sigil_10_1_1"
+    },
+    "active=false,lit=false,mark=11": {
+      "model": "exile_core:block/sigil_11_0_0"
+    },
+    "active=true,lit=false,mark=11": {
+      "model": "exile_core:block/sigil_11_0_1"
+    },
+    "active=false,lit=true,mark=11": {
+      "model": "exile_core:block/sigil_11_1_0"
+    },
+    "active=true,lit=true,mark=11": {
+      "model": "exile_core:block/sigil_11_1_1"
+    },
+    "active=false,lit=false,mark=12": {
+      "model": "exile_core:block/sigil_12_0_0"
+    },
+    "active=true,lit=false,mark=12": {
+      "model": "exile_core:block/sigil_12_0_1"
+    },
+    "active=false,lit=true,mark=12": {
+      "model": "exile_core:block/sigil_12_1_0"
+    },
+    "active=true,lit=true,mark=12": {
+      "model": "exile_core:block/sigil_12_1_1"
+    },
+    "active=false,lit=false,mark=13": {
+      "model": "exile_core:block/sigil_13_0_0"
+    },
+    "active=true,lit=false,mark=13": {
+      "model": "exile_core:block/sigil_13_0_1"
+    },
+    "active=false,lit=true,mark=13": {
+      "model": "exile_core:block/sigil_13_1_0"
+    },
+    "active=true,lit=true,mark=13": {
+      "model": "exile_core:block/sigil_13_1_1"
+    },
+    "active=false,lit=false,mark=14": {
+      "model": "exile_core:block/sigil_14_0_0"
+    },
+    "active=true,lit=false,mark=14": {
+      "model": "exile_core:block/sigil_14_0_1"
+    },
+    "active=false,lit=true,mark=14": {
+      "model": "exile_core:block/sigil_14_1_0"
+    },
+    "active=true,lit=true,mark=14": {
+      "model": "exile_core:block/sigil_14_1_1"
     }
   }
 }

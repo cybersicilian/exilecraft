@@ -150,6 +150,8 @@ dependencies {
     // Optional portable filters (#3851). Same versions as pack/mods/{ae2,ars-nouveau,sophisticated-core}.pw.toml.
     compileOnly('maven.modrinth:XxWD5pD3:7Ac6mXbf') { transitive = false }
     compileOnly('maven.modrinth:nmoqTijg:h272jVeM') { transitive = false }
+    // Ars Nouveau's RepositoryCatalogTile implements GeoBlockEntity (#3851).
+    compileOnly('maven.modrinth:8BmcQJ2H:fTQxFFMT') { transitive = false }
     compileOnly('maven.modrinth:TKB6INcv:ALmdjtiq') { transitive = false }
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"

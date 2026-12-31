@@ -124,10 +124,10 @@ chipped,chipped:*mushroom*,,block,0,Variant of mushrooms at the botanist workben
 chipped,chipped:*iron_bars*,,block,1,Variant of iron (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
 chipped,chipped:*iron_block*,,block,1,Variant of iron (Act 1) at any Chipped bench (the mason table is the first),chipped:mason_table,construction,5,gate,none,,
 chipped,chipped:*lantern*,,block,1,Variant of iron nuggets (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
-chipped,chipped:*redstone*,,block,1,Variant of redstone (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*redstone*,,block,1,"Cut a Cinnabar Block into bricks at a Mason Table, then change the finish at the Tinkering Table",chipped:tinkering_table,construction,5,gate,none,,
 chipped,chipped:*torch*,,block,0,Variant of torches at the carpenters table,chipped:carpenters_table,construction,1,keep,none,,
-chipped,chipped:*redstone_torch*,,block,1,Variant of redstone (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
-chipped,chipped:*redstone_wall_torch*,,block,1,Variant of redstone (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*redstone_torch*,,block,1,Signal Torch variants at the Tinkering Table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*redstone_wall_torch*,,block,1,Mount a decorated Signal Torch on a wall,chipped:tinkering_table,construction,5,gate,none,,
 chipped,chipped:*jack_o_lantern*,,block,0,Variant of pumpkins at the botanist workbench,chipped:botanist_workbench,construction,1,keep,none,,
 chipped,chipped:*gold_block*,,block,2,Variant of gold (Act 2) at the alchemy bench,chipped:alchemy_bench,construction,10,gate,none,,
 chipped,chipped:*amethyst*,,block,2,Variant of amethyst (Act 2) at the alchemy bench,chipped:alchemy_bench,construction,10,gate,none,,
@@ -137,7 +137,7 @@ chipped,chipped:*netherite*,,block,5,Variant of netherite (Act 5) at the alchemy
 chipped,chipped:*lodestone*,,block,5,Variant of netherite (Act 5) at the alchemy bench,chipped:alchemy_bench,construction,30,gate,none,,
 chipped,chipped:*ancient_debris*,,block,5,Variant of ancient debris (Act 5) at the mason table,chipped:mason_table,construction,30,gate,none,,
 chipped,chipped:*glowstone*,,block,4,"Variant of glowstone (Nether, Act 4) at the alchemy bench",chipped:alchemy_bench,construction,22,gate,none,,
-chipped,chipped:*redstone_lamp*,,block,4,"Variant of glowstone (Nether, Act 4) at the tinkering table",chipped:tinkering_table,construction,22,gate,none,,
+chipped,chipped:*redstone_lamp*,,block,4,Shape Glowstone into a Signal Lamp at the Tinkering Table (Act 4),chipped:tinkering_table,construction,22,gate,none,,
 chipped,chipped:*soul*,,block,4,"Variant of soul sand or soil (Nether, Act 4) at the tinkering table",chipped:tinkering_table,construction,22,gate,none,,
 chipped,chipped:*sea_lantern*,,block,5,"Variant of prismarine (ocean monuments, Act 5) at the tinkering table",chipped:tinkering_table,construction,30,gate,none,,
 chipped,chipped:*prismarine*,,block,5,"Variant of prismarine (ocean monuments, Act 5) at the mason table",chipped:mason_table,construction,30,gate,none,,
@@ -176,7 +176,7 @@ chipped,chipped:basalt_pointed_dripstone,,block,0,Variant of pointed dripstone (
 chipped,chipped:blackstone_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
 chipped,chipped:netherrack_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
 chipped,chipped:smooth_basalt_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
-chipped,chipped:crimson_redstone_torch,,block,1,Variant of redstone torch (Act 1),chipped:tinkering_table,construction,5,gate,none,,Per-id fix where a base glob overmatched
+chipped,chipped:crimson_redstone_torch,,block,1,Decorate a Signal Torch at the Tinkering Table,chipped:tinkering_table,construction,5,gate,none,,Per-id fix where a base glob overmatched
 chipped,chipped:crimson_torch,,block,0,Variant of torch (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
 chipped,chipped:warped_torch,,block,0,Variant of torch (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
 chipped,chipped:warped_vine,,block,0,Variant of vine (Act 0),chipped:botanist_workbench,construction,1,keep,none,,Per-id fix where a base glob overmatched
@@ -185,7 +185,7 @@ chipped,chipped:mason_table,,block,0,"Bricks, logs, a crafting table and two cob
 chipped,chipped:loom_table,,block,0,"Wool, logs and sticks, Tailoring 1",exile:workbench,tailoring,1,keep,none,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/"
 chipped,chipped:botanist_workbench,,block,0,"Flower pots and slabs, Farming 1",exile:workbench,farming,1,keep,none,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/"
 chipped,chipped:glassblower,,block,1,"Iron, glass, bricks and a blast furnace (Act 1), Construction 5",exile:workbench,construction,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
-chipped,chipped:tinkering_table,,block,1,"Iron and redstone (Act 1), Engineering 5",exile:workbench,engineering,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
+chipped,chipped:tinkering_table,,block,1,"Iron and Cinnabar Dust (Act 1), Engineering 5",exile:workbench,engineering,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
 chipped,chipped:alchemy_bench,,block,2,"Amethyst and gold (Act 2) instead of a brewing stand and an enchanting table, Alchemy 10",exile:workbench,alchemy,10,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
 chipped,recipe:chipped:alchemy_bench,,recipe,2,Alchemy bench variant group,chipped:alchemy_bench,alchemy,10,recipe,datapack,,"Emerald blocks are back in the group (emerald is a building gem, 2026-11-29)"
 chipped,chipped:saw,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:carpenters_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
@@ -224,7 +224,7 @@ framedblocks,framedblocks:framed_waterloggable_gold_*,,block,2,Needs gold (Act 2
 framedblocks,framedblocks:framed_obsidian_*,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
 framedblocks,framedblocks:framed_waterloggable_obsidian_*,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
 framedblocks,framedblocks:framed_soul_*,,block,4,Needs soul soil (Act 4),exile:carpentry_bench,construction,22,gate,none,,
-framedblocks,framedblocks:framed_redstone_*,,block,1,Needs redstone (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_redstone_*,,block,1,Needs Cinnabar Dust (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_glowing_*,,block,1,Needs a luminant or glow ink (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_reinforcement,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
 framedblocks,framedblocks:framed_lantern,,block,1,Needs iron nuggets (Act 1),exile:carpentry_bench,construction,5,gate,none,,
@@ -232,7 +232,7 @@ framedblocks,framedblocks:framed_chain,,block,1,Needs iron (Act 1),exile:carpent
 framedblocks,framedblocks:framed_bars,,block,1,Needs iron (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_key,,block,1,Needs iron nuggets (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_lightning_rod,,block,0,Needs copper (Act 0),exile:carpentry_bench,construction,1,gate,none,,
-framedblocks,framedblocks:framed_target,,block,1,Needs redstone (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_target,,block,1,Needs Cinnabar Dust (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_bouncy_cube,,block,1,Needs slime (Act 1),exile:carpentry_bench,construction,5,gate,none,,paced: material-acts
 framedblocks,framedblocks:framed_one_way_window,,block,0,Not offered: Macaw's one-way glass does this job,,,,hide,datapack,mcwwindows:one_way_glass,"#594: Ian, 2026-11-29, picked Macaw's one-way glass and pane; recipe off"
 framedblocks,framedblocks:framed_chest,Framed Chest,block,-,Cut,,,,cut,datapack,exile_core:oak_chest,"#3437: cut. A 27-slot chest at Act 0 beside graded storage (Rough 9 to Masterwork 17) undoes 'storage is a premium', and a look is not a second job; the pack's chest in each wood is the chest"
@@ -568,10 +568,10 @@ bits_n_bobs,bits_n_bobs:andesite_*,,block,0,Needs andesite alloy (Act 0),exile:w
 bits_n_bobs,bits_n_bobs:brass_*,,block,1,Needs brass (Act 1),exile:workbench,engineering,5,gate,none,,
 bits_n_bobs,bits_n_bobs:*_tile*,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
 bits_n_bobs,bits_n_bobs:*_tiles,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
-bits_n_bobs,bits_n_bobs:*nixie*,,block,1,"Needs glass, iron and redstone (Act 1)",exile:workbench,engineering,5,gate,none,,
-bits_n_bobs,bits_n_bobs:large_nixie_tube,Large Nixie Tube,block,4,"Needs glass, iron and redstone (Act 4)",exile:workbench,engineering,22,gate,none,,Split from bits_n_bobs:*nixie*: its materials open at Act 4 (#2512)
-bits_n_bobs,bits_n_bobs:nixie_board,Nixie Board,block,4,"Needs glass, iron and redstone (Act 4)",exile:workbench,engineering,22,gate,none,,Split from bits_n_bobs:*nixie*: its materials open at Act 4 (#2512)
-bits_n_bobs,bits_n_bobs:lightbulb,,block,3,"Needs redstone (Act 3), glass and a luminant",exile:workbench,engineering,15,gate,none,,paced: material-acts
+bits_n_bobs,bits_n_bobs:*nixie*,,block,1,"Needs glass, iron and Cinnabar Dust (Act 1)",exile:workbench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:large_nixie_tube,Large Nixie Tube,block,4,"Needs glass, iron and Cinnabar Dust (Act 4)",exile:workbench,engineering,22,gate,none,,Split from bits_n_bobs:*nixie*: its materials open at Act 4 (#2512)
+bits_n_bobs,bits_n_bobs:nixie_board,Nixie Board,block,4,"Needs glass, iron and Cinnabar Dust (Act 4)",exile:workbench,engineering,22,gate,none,,Split from bits_n_bobs:*nixie*: its materials open at Act 4 (#2512)
+bits_n_bobs,bits_n_bobs:lightbulb,,block,3,"Needs Cinnabar Dust (Act 3), glass and a luminant",exile:workbench,engineering,15,gate,none,,paced: material-acts
 bits_n_bobs,bits_n_bobs:headlamp,,block,3,Made from a lightbulb (Act 3),exile:workbench,engineering,15,gate,none,,paced: material-acts
 bits_n_bobs,bits_n_bobs:*scorchia*,,block,4,Needs scorchia (Act 4),exile:masonry_table,construction,22,gate,none,,
 bits_n_bobs,bits_n_bobs:*scoria*,,block,4,Needs scoria (Act 4),exile:masonry_table,construction,22,gate,none,,
@@ -2532,7 +2532,7 @@ fishofthieves,fishofthieves:stormfish_pottery_sherd,Stormfish Pottery Sherd,item
 terramity,terramity:*igneostone*,Igneostone family,item,2,"Mined in the Scorched Caves (Act 2), or cobblestone and netherrack; masonry table for cut forms",exile:masonry_table,construction,10,keep,none,,verb: build: the Scorched Caves' stone
 terramity,terramity:*moonstone*,Moonstone family,item,3,"Rained from the sky by the Moondrill Cannon at midnight or crafted from Moonstone Rocks (4 -> 4); masonry table for cut forms (#3263)",exile:masonry_table,construction,15,keep,none,,verb: build: the moon-quarried stone; the Moondrill Cannon is its one source
 terramity,terramity:moondrill_cannon,Moondrill Cannon,block,3,"Crafted from bronze, brass, amethyst and copper; consumes a Battery below it and fires at midnight to rain Moonstone (#3263)",exile:workbench,construction,15,keep,datapack,,verb: quarry the moon: consumes a Battery on redstone pulse and blasts the midnight sky to drop Moonstone
-terramity,terramity:battery,Battery,block,3,"Crafted from copper, iron and redstone; powers Trial Spire spikes and charges the Moondrill Cannon (#3263)",exile:workbench,construction,15,keep,datapack,,"verb: charge: powers redstone and spikes, and is consumed beneath the Moondrill Cannon to arm a shot"
+terramity,terramity:battery,Battery,block,3,"Crafted from copper, iron and Cinnabar Dust; powers Trial Spire spikes and charges the Moondrill Cannon (#3263)",exile:workbench,construction,15,keep,datapack,,"verb: charge: powers redstone and spikes, and is consumed beneath the Moondrill Cannon to arm a shot"
 terramity,terramity:moonstone_rock,Moonstone Rock,item,3,"Dropped across the surface by a midnight Moondrill Cannon shot; four craft into four Moonstone blocks (#3263)",exile:workbench,construction,15,keep,none,,verb: gather: lunar shards rained down by the Moondrill Cannon
 terramity,terramity:*reinforced*,Reinforced blackstone family,item,4,Blackstone and polished blackstone (Act 4); masonry table for cut forms,exile:masonry_table,construction,22,keep,none,,verb: build: a Nether building stone
 terramity,terramity:stone_tiles,Stone Tiles,block,0,Merged into supplementaries:stone_tile,,,,merge,datapack,supplementaries:stone_tile,"#1403, rule 1: one stone tile, Supplementaries' (Stoneworks' went to it too, #320); recipes off; block drops give the survivor"
@@ -2542,7 +2542,7 @@ terramity,terramity:*dungeon*,Dungeon blocks,item,5,Not a building set: the Tria
 terramity,terramity:amethyst_block,Polished Block of Amethyst,block,1,Nine amethyst shards,,,,keep,none,,"verb: build: polished amethyst, the port's stand-in for cut gem blocks"
 terramity,terramity:chthonic_crystal_block,Block of Chthonic Crystal,block,4,"Amethyst shards, blackstone and glowstone dust on the stump (four a craft); also the Chthonian breach",,,,recipe,datapack,,"verb: light: a glowing crystal block (recipe #3264)"
 terramity,terramity:brimslag,Brimslag,block,5,The Chthonian breach; a diamond-tier pick,,,,keep,none,,verb: build: a hard slag stone
-terramity,terramity:accursed_lamp,Accursed Lamp,block,3,"Four moonstone round a redstone torch; also Terramity's structures",,,,recipe,datapack,,"verb: light: a lamp (recipe #3264)"
+terramity,terramity:accursed_lamp,Accursed Lamp,block,3,Four moonstone round a Signal Torch; also Terramity's structures,,,,recipe,datapack,,verb: light: a lamp (recipe #3264)
 terramity,terramity:chthonic_lamp,Chthonic Lamp,block,4,"Four reinforced blackstone round a block of chthonic crystal; also the Chthonian breach",,,,recipe,datapack,,"verb: light: a lamp (recipe #3264)"
 terramity,terramity:omen_lamp,Omen Lamp,block,3,"Four moonstone round a lantern; also Terramity's structures",,,,recipe,datapack,,"verb: light: a lamp (recipe #3264)"
 terramity,terramity:soul_lamp,Soul Lamp,block,4,"Four reinforced blackstone round a soul lantern; also Terramity's structures",,,,recipe,datapack,,"verb: light: a soul-fire lamp (recipe #3264)"
