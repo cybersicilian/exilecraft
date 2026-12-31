@@ -164,7 +164,7 @@ record HallView(HallLayout a, HallSheet m, GuiGraphics g, Font f, int first, int
         if (y+18>a.tail() || m.trade()==null) return;
         y+=a.tight()?5:12;
         if (m.mode()==REVIEW) {
-            paragraph(y, say("no_transfer"), TEXT);
+            paragraph(y, open(m.role())==0 ? say("personal_hint",m.role().posts()) : say("no_transfer"), TEXT);
             return;
         }
         y=paragraph(y,say("skill_hint"),SOFT)+6;
@@ -234,7 +234,8 @@ record HallView(HallLayout a, HallSheet m, GuiGraphics g, Font f, int first, int
         var b=a.b();
         var view=m.mode();
         g.fill(0,b.top(),b.map(),b.bottom(),BLACK);
-        header(g,f,b,m.report(),a.tight() && view==REVIEW?say("short_assignment"):m.title(),b.fact(mx,my));
+        header(g,f,b,m.report(),a.tight() && view==REVIEW
+                ? say(open(m.role())==0 ? "review_name" : "short_assignment") : m.title(),b.fact(mx,my));
         navigation(search);
         g.fill(a.left(),a.head(),a.end(),a.start()-1,STROKE);
         int hover=a.column(view,mx);

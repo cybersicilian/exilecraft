@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** Optional stricter envelope for filling an existing vacancy. Underlying changes use the same pin and books. */
+/** A reviewed assignment to a free workplace. The same pin applies with or without an unfilled minimum. */
 public final class PostingNetwork {
     private PostingNetwork() {}
     private static final StreamCodec<ByteBuf, String> ID = ByteBufCodecs.stringUtf8(64);
@@ -25,11 +25,17 @@ public final class PostingNetwork {
     public record Opening(int people, int posts, int pinned, int revision, String skill) {
         static final StreamCodec<ByteBuf, Opening> CODEC = StreamCodec.composite(N, Opening::people, N, Opening::posts,
                 N, Opening::pinned, N, Opening::revision, ID, Opening::skill, Opening::new);
+        /** A seat can be staffed by name before raising the minimum, which would immediately draft someone.
+         * Leave a waiting reservation alone. Both sides separately check the availability of a real workplace. */
+        public static boolean canChoose(JobNetwork.Row row) {
+            return row != null && !row.duty() && !row.closed() && row.lack().isEmpty()
+                    && (row.pinned() <= row.people() || row.pinned() < row.posts());
+        }
+
         public boolean fits(JobNetwork.Book book, JobNetwork.Row row, String trade, String actualSkill) {
-            return !book.changed() && book.pinVersion() == revision && row.trade().equals(trade)
-                    && !row.duty() && !row.closed() && row.lack().isEmpty() && !skill.isBlank()
-                    && skill.equals(actualSkill) && row.people() == people && row.posts() == posts
-                    && row.pinned() == pinned && Math.max(people, pinned) < posts;
+            return canChoose(row) && !book.changed() && book.pinVersion() == revision && row.trade().equals(trade)
+                    && !skill.isBlank() && skill.equals(actualSkill) && row.people() == people
+                    && row.posts() == posts && row.pinned() == pinned;
         }
     }
 

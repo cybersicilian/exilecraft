@@ -227,7 +227,7 @@ final class WorkHall {
             if (people().bar()!=null && people().bar().free()) people().bar().toggle();
             reset();
         } else if (mode()==COMPARE) {
-            if (HallSheet.open(m.role())==0) { back();return; }
+            if (!m.clear()) { back();return; }
             if (!m.free()) { filter(); return; }
             var next=m.proposal();
             if (next==null) { details(); return; }

@@ -59,8 +59,10 @@ final class ShiftWatch {
         var trade = SkillTable.trade(request.trade()).getString();
         lines.add(new Line(say("trade"), trade, BLUE));
         var crew=latest.crew();
-        if (crew.posts()>=0 && crew.filled()>=0) lines.add(Line.detail(say("in_post"),
-                crew.filled()+" / "+crew.posts(),crew.filled()+"/"+crew.posts(),crew.filled()<crew.posts()?ORANGE:GREEN));
+        if (crew.posts()>=0 && crew.filled()>=0) {
+            var count = HallSheet.staffing(crew.filled(), crew.posts());
+            lines.add(Line.detail(say("in_post"), count, count.replace(" ",""), crew.filled()<crew.posts()?ORANGE:GREEN));
+        }
         lines.add(new Line(say("signed"), String.valueOf(signed), TEXT));
         lines.add(new Line(say("day"), String.valueOf(latest.day()), TEXT));
         output.ifPresent(y -> {

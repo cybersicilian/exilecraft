@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.client;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.work.job.WorkPlan;
 import com.cybersicilian.exile_command.net.JobNetwork;
+import com.cybersicilian.exile_command.net.PostingNetwork.Opening;
 import com.cybersicilian.exile_command.net.SkillNetwork;
 import com.cybersicilian.exile_command.net.SkillNetwork.Row;
 import com.cybersicilian.exile_command.net.WorkDirectory.*;
@@ -26,7 +27,10 @@ record HallSheet(HallLayout.View mode, Roll report, JobsTab jobs, List<JobNetwor
         return r == null || r.duty() || r.closed() ? 0 : Math.max(0,r.posts()-Math.max(r.people(),r.pinned()));
     }
     static String staffing(JobNetwork.Row r) {
-        return r.closed() ? say("closed") : r.people()+" / "+r.posts();
+        return r.closed() ? say("closed") : staffing(r.people(), r.posts());
+    }
+    static String staffing(int workers, int minimum) {
+        return minimum == 0 || workers > minimum ? Integer.toString(workers) : workers+" / "+minimum;
     }
     static String tradePriority(Row person) { return priority(person,WorkPlan.Work.TRADE.ordinal()); }
     static String priority(Row r, int col) {
@@ -56,7 +60,8 @@ record HallSheet(HallLayout.View mode, Roll report, JobsTab jobs, List<JobNetwor
         return trade == null ? Optional.empty() : trade.workplace().flatMap(Workplace::peer);
     }
     boolean clear() {
-        return open(role)>0 && role.lack().isEmpty() && trade!=null && trade.workplace().map(w->w.free()>0).orElse(false);
+        return Opening.canChoose(role) && trade != null && !trade.skill().isBlank()
+                && trade.workplace().map(w -> w.free() > 0).orElse(false);
     }
     boolean missing() {
         if (role == null || role.closed()) return false;
@@ -107,10 +112,11 @@ record HallSheet(HallLayout.View mode, Roll report, JobsTab jobs, List<JobNetwor
             lines.add(new Line(say("staffed"), staffing(role), open(role)>0 ? ORANGE : GREEN));
             String lack = role.lack();
             String sub = !lack.isEmpty() ? say("requires",JobsTab.missing(lack)) :
-                    role.closed() ? say("closed") : open(role)==0 ? say("no_vacancy") :
-                    !clear() ? say("no_space") : say("opening",open(role));
+                    role.closed() ? say("closed") : trade != null && trade.workplace().map(w -> w.free()==0).orElse(false) ?
+                    say("no_space") : !clear() ? say("no_vacancy") :
+                    open(role)==0 ? say("spare_seat") : say("opening",open(role));
             String action = missing() ? (lack.startsWith("no_room:") ? "choose_room" : "choose_land") :
-                    clear() ? "choose" : "posts";
+                    !clear() ? "posts" : open(role)==0 ? "choose_name" : "choose";
             return new Sheet(tradeName(role.trade()),sub,lines,
                     say(missing() ? "plan_hint" : clear() ? "compare_hint" : "posts_hint"),say(action));
         }
@@ -124,7 +130,7 @@ record HallSheet(HallLayout.View mode, Roll report, JobsTab jobs, List<JobNetwor
             lines.add(new Line(say("priority"),tradePriority(person),TEXT));
             lines.add(new Line(say("workplace"),room(trade.room()),TEXT));
             if (compact) lines.add(new Line(say("for"),tradeName(trade.id()),GOLD));
-            return new Sheet(say("confirm"),compact?name:name+" / "+tradeName(trade.id()),lines,"",
+            return new Sheet(say(open(role)==0 ? "personal" : "confirm"),compact?name:name+" / "+tradeName(trade.id()),lines,"",
                     compact || name.length()>16 ? say("assign_short") : say("assign",name));
         }
         if (mode == COMPARE && trade != null) {
@@ -138,9 +144,10 @@ record HallSheet(HallLayout.View mode, Roll report, JobsTab jobs, List<JobNetwor
             lines.add(new Line(say("workplace"),room(trade.room()),TEXT));
             lines.add(new Line(say("for"),tradeName(trade.id()),GOLD));
             boolean ready = proposal()!=null;
-            String hint=ready ? "inspect_hint" : open(role)==0 ? "no_vacancy" : "available_hint";
-            return new Sheet(name,status(person, free),lines,say(hint),
-                    say(ready?"review_post":open(role)==0?"back_jobs":free?"posts":"show_free"));
+            String hint=ready ? "inspect_hint" : !clear() ? "no_vacancy" : "available_hint";
+            String action=ready ? (open(role)==0 ? "review_name" : "review_post") :
+                    !clear() ? "back_jobs" : free ? "posts" : "show_free";
+            return new Sheet(name,status(person, free),lines,say(hint),say(action));
         }
         if (mode == CREW) {
             int work = Math.clamp(column,0,WorkerTable.WORK.length-1);

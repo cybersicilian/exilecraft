@@ -61,6 +61,33 @@ class ShiftWatchTest {
         assertFalse(watch.current(HOME,missed));
     }
 
+    @Test void aNamedWorkerCanGoFirstButNeverInheritAStaleApproval() {
+        var initial = new Row("toolsmith","",0,0,0,false,false,"",List.of());
+        var staffed = new Row("toolsmith","",1,1,0,false,false,"",List.of());
+        var vacant = new Row("toolsmith","",1,2,0,false,false,"",List.of());
+        var direct = new Opening(0,0,0,7,"smithing");
+        assertTrue(direct.fits(new Book(HOME,2,List.of(initial),true,false,7),initial,"toolsmith","smithing"));
+        var current = new Book(HOME,1,List.of(staffed),true,false,7);
+        assertTrue(new Opening(1,1,0,7,"smithing").fits(current,staffed,"toolsmith","smithing"));
+        assertFalse(direct.fits(current,staffed,"toolsmith","smithing"));
+        var before = new Opening(1,2,0,7,"smithing");
+        assertTrue(before.fits(new Book(HOME,1,List.of(vacant),true,false,7),vacant,"toolsmith","smithing"));
+        assertFalse(before.fits(current,staffed,"toolsmith","smithing"));
+        assertFalse(before.fits(new Book(HOME,1,List.of(vacant),true,false,8),vacant,"toolsmith","smithing"));
+        assertEquals("1",HallSheet.staffing(1,0));
+        assertEquals("2",HallSheet.staffing(2,1));
+        assertEquals("1 / 2",HallSheet.staffing(1,2));
+        for (var row : List.of(
+                new Row("toolsmith","",0,0,0,true,false,"",List.of()),
+                new Row("toolsmith","",0,0,0,false,true,"",List.of()),
+                new Row("toolsmith","",0,0,1,false,false,"",List.of()),
+                new Row("toolsmith","",0,1,1,false,false,"",List.of()),
+                new Row("toolsmith","",0,0,0,false,false,"no_room:workshop",List.of()),
+                new Row("miner","",0,0,0,false,false,"no_district:mine",List.of()))) {
+            assertFalse(Opening.canChoose(row));
+        }
+    }
+
     @Test void rejectChangedStaffingOrWorkshop() {
         var offer = new Opening(5,6,1,3,"smithing");
         for (int i=0;i<8;i++) {
