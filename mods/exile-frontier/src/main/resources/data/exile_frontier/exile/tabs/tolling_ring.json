@@ -120,7 +120,9 @@
     "exile_frontier:tolling_ring/frame_kiln",
     "exile_frontier:tolling_ring/frame_bloomery",
     "exile_frontier:tolling_ring/frame_spring_house",
-    "exile_frontier:tolling_ring/water"
+    "exile_frontier:tolling_ring/water",
+    "exile_frontier:tolling_ring/fieldwork_silk",
+    "exile_frontier:tolling_ring/fieldwork_tether"
   ],
   "required": [
     "exile_frontier:tolling_ring/brass",

@@ -150,7 +150,9 @@
     "exile_core:landfall/hand_file",
     "exile_core:landfall/rope_hinge",
     "exile_core:landfall/ladder",
-    "exile_core:landfall/bowl"
+    "exile_core:landfall/bowl",
+    "exile_core:landfall/fieldwork_tideline",
+    "exile_core:landfall/fieldwork_clambake"
   ],
   "required": [
     "exile_core:landfall/turning",

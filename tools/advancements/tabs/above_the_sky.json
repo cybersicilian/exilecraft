@@ -67,13 +67,13 @@
       "pillar": "store",
       "parent": "outer_end",
       "icon": "minecraft:shulker_box",
-      "title": "A chest that travels full",
-      "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
+      "title": "A Chest That Travels Full",
+      "description": "Put a chest between two shulker shells to make a box. It keeps its contents when picked up. Any dye colour counts.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:shulker_box",
-          "say": "A shulker box"
+          "match": "minecraft:shulker_box|#minecraft:shulker_boxes",
+          "say": "Carry a shulker box of any colour"
         }
       ],
       "required": false
@@ -1348,6 +1348,63 @@
         }
       ],
       "parent": "route_lure"
+    },
+    "fieldwork_wire": {
+      "pillar": "explore",
+      "parent": "moon",
+      "after": [
+        "moon",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "tfmg:aluminum_wire",
+      "title": "Surveyor Salvage",
+      "description": "Collect two lengths of Aluminum Wire. Recover loose wire from lunar surveyors or cut aluminum plates with wire cutters.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tfmg:aluminum_wire",
+          "say": "Carry 2 Aluminum Wire",
+          "count": 2
+        }
+      ],
+      "exists": [
+        "tfmg:aluminum_wire"
+      ],
+      "requires": [
+        "rocketnautics"
+      ]
+    },
+    "fieldwork_spring": {
+      "pillar": "make",
+      "parent": "fieldwork_wire",
+      "after": [
+        "fieldwork_wire"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "exile_core:aluminum_spring",
+      "title": "A Spare for the Workshop",
+      "description": "Carry an Aluminum Spring. Wind the two wires around a wooden peg at the workbench, or feed the pair to mechanical crafters.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:aluminum_spring",
+          "say": "Carry an Aluminum Spring"
+        }
+      ],
+      "exists": [
+        "tfmg:aluminum_wire"
+      ],
+      "requires": [
+        "rocketnautics",
+        "tfmg"
+      ],
+      "recipe_items": [
+        "exile_core:aluminum_spring",
+        "tfmg:aluminum_wire"
+      ]
     }
   }
 }

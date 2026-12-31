@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:egg",
+        "match": "minecraft:egg|#exile_core:ledger/farm_eggs",
         "count": 4
       }
     }

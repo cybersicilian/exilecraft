@@ -34,14 +34,15 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "exile_core:replant",
-        "match": "minecraft:wheat",
-        "count": 8
+        "match": "minecraft:wheat|#exile_core:ledger/ripe_grain",
+        "count": 8,
+        "tally": "minecraft:wheat"
       }
     },
     "c2": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:wheat",
+        "match": "minecraft:wheat|#exile_core:ledger/harvest_grain",
         "count": 12
       }
     },

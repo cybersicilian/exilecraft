@@ -20,7 +20,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:wheat",
+        "match": "minecraft:wheat|#exile_core:ledger/grain_rows",
         "count": 1
       }
     },
@@ -28,7 +28,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:carrots",
+        "match": "minecraft:carrots|#exile_core:ledger/market_rows",
         "count": 1
       }
     },
@@ -36,7 +36,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:potatoes",
+        "match": "minecraft:potatoes|#exile_core:ledger/tuber_rows",
         "count": 1
       }
     },

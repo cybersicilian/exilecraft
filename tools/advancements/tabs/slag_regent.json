@@ -233,17 +233,25 @@
       "pillar": "build",
       "parent": "nether",
       "icon": "minecraft:crimson_planks",
-      "title": "Wood that won't burn",
-      "description": "Cut crimson or warped stems from the Nether's fungus forests into planks. They don't burn. Gather 8.",
+      "title": "Wood That Will Not Burn",
+      "description": "Carry eight planks that resist fire. Saw Bloodshroom, Greenheart, Skyroot or Haunted wood, or cut crimson or warped stems in the Nether.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:crimson_planks|minecraft:warped_planks",
+          "match": "minecraft:crimson_planks|minecraft:warped_planks|#exile_core:ledger/fireproof_planks",
           "count": 8,
-          "say": "8 crimson or warped planks"
+          "say": "Carry 8 fireproof planks"
         }
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "tconstruct:bloodshroom_planks",
+        "minecraft:crimson_planks",
+        "minecraft:warped_planks",
+        "tconstruct:greenheart_planks",
+        "tconstruct:skyroot_planks",
+        "goety:haunted_planks"
+      ]
     },
     "apprentice": {
       "pillar": "magic",
@@ -1320,6 +1328,61 @@
         }
       ],
       "parent": "route_lens"
+    },
+    "fieldwork_straddler": {
+      "pillar": "fight",
+      "parent": "nether",
+      "after": [
+        "nether",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "alexsmobs:straddlite",
+      "title": "Basalt Deltas",
+      "description": "Hunt a Straddler in the basalt deltas. Recover four pieces of Straddlite for a board that can ride on lava.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexsmobs:straddler",
+          "say": "Defeat a Straddler"
+        },
+        {
+          "kind": "have",
+          "match": "alexsmobs:straddlite",
+          "say": "Collect 4 Straddlite",
+          "count": 4
+        }
+      ],
+      "exists": [
+        "alexsmobs:straddlite"
+      ]
+    },
+    "fieldwork_board": {
+      "pillar": "move",
+      "parent": "fieldwork_straddler",
+      "after": [
+        "fieldwork_straddler"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "alexsmobs:straddleboard",
+      "title": "Ride the Lava",
+      "description": "Bring a Straddleboard to the lava shore. Set three Netherite Ingots diagonally from bottom left to top right and fit Straddlite against both sides.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alexsmobs:straddleboard",
+          "say": "Carry a Straddleboard"
+        }
+      ],
+      "exists": [
+        "alexsmobs:straddlite",
+        "alexsmobs:straddleboard"
+      ],
+      "requires": [
+        "alexsmobs"
+      ]
     }
   }
 }

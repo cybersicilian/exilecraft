@@ -1,0 +1,65 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:carrot_crate",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage_crate",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion_crate",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice_bag",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomato_crate",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:barley_ball",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_ball",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:clam_barrel",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:shrimp_barrel",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry_crate",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_crate",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cucumber_crate",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:ginger_crate",
+      "required": false
+    },
+    {
+      "id": "quark:charcoal_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:coal_coke_block",
+      "required": false
+    }
+  ]
+}

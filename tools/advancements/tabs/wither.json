@@ -1285,6 +1285,73 @@
         }
       ],
       "parent": "route_skulls"
+    },
+    "fieldwork_quartz": {
+      "pillar": "make",
+      "parent": "processor",
+      "after": [
+        "processor",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:formation_core",
+      "title": "Two Kinds of Quartz",
+      "description": "Bring a Formation Core and an Annihilation Core to the network. Pair Fluix Dust and a Logic Processor with Certus Quartz for the first core and Nether Quartz for the second.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ae2:formation_core",
+          "say": "Carry a Formation Core"
+        },
+        {
+          "kind": "have",
+          "match": "ae2:annihilation_core",
+          "say": "Carry an Annihilation Core"
+        }
+      ],
+      "exists": [
+        "ae2:formation_core",
+        "ae2:annihilation_core"
+      ],
+      "requires": [
+        "ae2",
+        "exile_core"
+      ]
+    },
+    "fieldwork_planes": {
+      "pillar": "store",
+      "parent": "fieldwork_quartz",
+      "after": [
+        "fieldwork_quartz"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "ae2:annihilation_plane",
+      "title": "In and Out of Storage",
+      "description": "Build a pair of ME planes. Fit each core between iron plates with a row of Fluix Crystals above. The Formation Plane places blocks and the Annihilation Plane takes them back into storage.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ae2:formation_plane",
+          "say": "Carry an ME Formation Plane"
+        },
+        {
+          "kind": "have",
+          "match": "ae2:annihilation_plane",
+          "say": "Carry an ME Annihilation Plane"
+        }
+      ],
+      "exists": [
+        "ae2:formation_core",
+        "ae2:annihilation_core",
+        "ae2:annihilation_plane",
+        "ae2:formation_plane"
+      ],
+      "requires": [
+        "ae2",
+        "exile_core"
+      ]
     }
   }
 }

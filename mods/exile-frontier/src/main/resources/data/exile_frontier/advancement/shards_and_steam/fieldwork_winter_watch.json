@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "irons_spellbooks:furled_map_ice_spider_den"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "irons_spellbooks:frozen_bone"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/fieldwork_den_map",
+  "display": {
+    "icon": {
+      "id": "irons_spellbooks:frozen_bone"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.fieldwork_winter_watch"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.fieldwork_winter_watch.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "irons_spellbooks:ice_spider",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "irons_spellbooks:frozen_bone",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/fieldwork_den_map"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

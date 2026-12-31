@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:paper",
+        "match": "minecraft:paper|#exile_core:writing_surfaces",
         "count": 1
       }
     }

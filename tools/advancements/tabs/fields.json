@@ -293,17 +293,17 @@
       ],
       "icon": "minecraft:bone_meal",
       "title": "Feed the Next Crop",
-      "description": "Let the full composter settle. Use it again to collect bone meal. Spread it on a young crop to speed up the next harvest.",
+      "description": "Collect bone meal from a full composter or save fertilizer from ripe resource crops. Spread it on a young crop to speed up the next harvest.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:bone_meal",
-          "say": "Collect bone meal"
+          "match": "minecraft:bone_meal|#c:fertilizers",
+          "say": "Collect crop fertilizer"
         }
       ],
       "recipe_items": [
-        "minecraft:composter",
-        "minecraft:bone_meal"
+        "minecraft:bone_meal",
+        "mysticalagriculture:fertilized_essence"
       ]
     }
   }

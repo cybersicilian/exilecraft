@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:gunpowder_sack",
+      "required": false
+    },
+    {
+      "id": "supplementaries:sugar_cube",
+      "required": false
+    },
+    {
+      "id": "supplementaries:soap_block",
+      "required": false
+    },
+    {
+      "id": "spawn:mucus_block",
+      "required": false
+    }
+  ]
+}

@@ -20,7 +20,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:oak_door|minecraft:birch_door",
+        "match": "minecraft:oak_door|minecraft:birch_door|#minecraft:wooden_doors",
         "count": 1
       }
     },

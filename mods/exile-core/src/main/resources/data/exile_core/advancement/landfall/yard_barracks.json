@@ -36,8 +36,9 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:glass_pane",
-        "count": 4
+        "match": "minecraft:glass_pane|#c:glass_panes/colorless",
+        "count": 4,
+        "tally": "minecraft:glass_pane"
       }
     },
     "after": {

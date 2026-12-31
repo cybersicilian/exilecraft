@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "aether:cold_aercloud"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "aether:holystone"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "aether:healing_stone"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "aether:golden_aercloud"
+    }
+  ],
+  "parent": "exile_frontier:warden/fieldwork_sky_samples",
+  "display": {
+    "icon": {
+      "id": "aether:healing_stone"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.fieldwork_sky_pool"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.fieldwork_sky_pool.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "aether:golden_aercloud",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "aether:healing_stone",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/fieldwork_sky_samples"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

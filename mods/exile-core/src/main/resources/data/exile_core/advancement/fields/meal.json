@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:bone_meal",
+        "match": "minecraft:bone_meal|#c:fertilizers",
         "count": 1
       }
     },

@@ -1172,6 +1172,63 @@
         }
       ],
       "parent": "route_dragon"
+    },
+    "fieldwork_vents": {
+      "pillar": "explore",
+      "parent": "geiger",
+      "after": [
+        "geiger",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "alexscaves:radon_bottle",
+      "title": "Vents in the Toxic Caves",
+      "description": "Fill four bottles with radon above geothermal vents in the Toxic Caves. Take your Geiger counter and check the route for radiation.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alexscaves:radon_bottle",
+          "say": "Carry 4 bottles of radon",
+          "count": 4
+        }
+      ],
+      "exists": [
+        "alexscaves:radon_bottle"
+      ],
+      "requires": [
+        "exile_core"
+      ]
+    },
+    "fieldwork_lamps": {
+      "pillar": "build",
+      "parent": "fieldwork_vents",
+      "after": [
+        "fieldwork_vents"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "alexscaves:radon_lamp_blue",
+      "title": "Light for the Return",
+      "description": "Bring back a Radon Lamp of any colour. Place glowstone in the centre, four radon bottles against its sides and matching dyes in the corners.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#alexscaves:radon_lamps",
+          "say": "Carry a Radon Lamp of any colour"
+        }
+      ],
+      "exists": [
+        "alexscaves:radon_bottle",
+        "alexscaves:radon_lamp_blue"
+      ],
+      "requires": [
+        "alexscaves",
+        "exile_core"
+      ],
+      "recipe_items": [
+        "alexscaves:radon_lamp_blue"
+      ]
     }
   }
 }

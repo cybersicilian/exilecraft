@@ -2453,6 +2453,68 @@
         "route_shrine",
         "route_monument"
       ]
+    },
+    "fieldwork_telecore": {
+      "pillar": "fight",
+      "parent": "magnetic",
+      "after": [
+        "magnetic",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "alexscaves:telecore",
+      "title": "The Floating Blade",
+      "description": "Defeat a Teletor in the Magnetic Caves and recover a Telecore. Watch the weapon hovering over its head.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexscaves:teletor",
+          "say": "Defeat a Teletor"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:telecore",
+          "say": "Recover a Telecore"
+        }
+      ],
+      "exists": [
+        "alexscaves:telecore"
+      ],
+      "requires": [
+        "alexscaves"
+      ]
+    },
+    "fieldwork_holocoder": {
+      "pillar": "make",
+      "parent": "fieldwork_telecore",
+      "after": [
+        "fieldwork_telecore"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "alexscaves:holocoder",
+      "title": "The Holocoder",
+      "description": "Carry a Holocoder. Recover a gizmo from a Notor and set it above the Telecore with an Azure Neodymium Ingot below. Keep the device for a hologram projector.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alexscaves:holocoder",
+          "say": "Carry a Holocoder"
+        }
+      ],
+      "exists": [
+        "alexscaves:telecore",
+        "alexscaves:holocoder"
+      ],
+      "requires": [
+        "alexscaves"
+      ],
+      "recipe_items": [
+        "alexscaves:holocoder",
+        "alexscaves:azure_neodymium_ingot",
+        "alexscaves:hologram_projector"
+      ]
     }
   }
 }

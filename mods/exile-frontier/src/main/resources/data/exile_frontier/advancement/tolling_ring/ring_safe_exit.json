@@ -20,8 +20,9 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:ladder",
-        "count": 6
+        "match": "minecraft:ladder|#exile_core:ledger/ladders",
+        "count": 6,
+        "tally": "minecraft:ladder"
       }
     },
     "c1": {
@@ -36,7 +37,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:lantern",
+        "match": "minecraft:lantern|#exile_core:ledger/lanterns",
         "count": 1
       }
     },

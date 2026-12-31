@@ -25,8 +25,9 @@
     "c0": {
       "trigger": "exile_core:slain",
       "conditions": {
-        "match": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel",
-        "count": 2
+        "match": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel|#exile_core:grazers",
+        "count": 2,
+        "tally": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel"
       }
     },
     "c1": {

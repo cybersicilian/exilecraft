@@ -107,7 +107,9 @@
     "exile_frontier:shards_and_steam/ward_patrol",
     "exile_frontier:shards_and_steam/ward_return",
     "exile_frontier:shards_and_steam/frame_fish_weir",
-    "exile_frontier:shards_and_steam/gap"
+    "exile_frontier:shards_and_steam/gap",
+    "exile_frontier:shards_and_steam/fieldwork_den_map",
+    "exile_frontier:shards_and_steam/fieldwork_winter_watch"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:milk_bucket",
+        "match": "minecraft:milk_bucket|#c:buckets/milk|#meadow:wooden_milk_bucket",
         "count": 1
       }
     },

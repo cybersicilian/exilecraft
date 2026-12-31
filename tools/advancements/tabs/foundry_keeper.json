@@ -81,13 +81,20 @@
       "required": false,
       "icon": "minecraft:diamond_block",
       "title": "Superheated Press",
-      "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
+      "description": "Feed a blaze cake to the burner beneath the basin. Press nine Regalium or Utherium crystals from the Undergarden. Nine emeralds, nine diamonds or four Celestial Crystals also work.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:diamond_block|minecraft:emerald_block",
-          "say": "A diamond or emerald block"
+          "match": "minecraft:diamond_block|minecraft:emerald_block|#exile_core:ledger/crystal_press",
+          "say": "Carry a superheated gem block"
         }
+      ],
+      "recipe_items": [
+        "undergarden:regalium_block",
+        "undergarden:utherium_block",
+        "minecraft:emerald_block",
+        "hexalia:celestial_crystal_block",
+        "minecraft:diamond_block"
       ]
     },
     "packager": {
@@ -1230,6 +1237,66 @@
       "parent": "route_call",
       "after": [
         "route_gatling"
+      ]
+    },
+    "fieldwork_berries": {
+      "pillar": "explore",
+      "parent": "undergarden",
+      "after": [
+        "undergarden",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "undergarden:rotten_blisterberry",
+      "title": "A Rotten Harvest",
+      "description": "Gather six Rotten Blisterberries in the Undergarden and a Twistytwig from Wigglewood. Keep these berries out of the kitchen.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "undergarden:rotten_blisterberry",
+          "say": "Collect 6 Rotten Blisterberries",
+          "count": 6
+        },
+        {
+          "kind": "have",
+          "match": "undergarden:twistytwig",
+          "say": "Collect a Twistytwig"
+        }
+      ],
+      "exists": [
+        "undergarden:rotten_blisterberry",
+        "undergarden:twistytwig"
+      ],
+      "requires": [
+        "undergarden"
+      ]
+    },
+    "fieldwork_blisterbomb": {
+      "pillar": "fight",
+      "parent": "fieldwork_berries",
+      "after": [
+        "fieldwork_berries"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "undergarden:blisterbomb",
+      "title": "A Cloud of Blight",
+      "description": "Carry a Blisterbomb. Pack the berries into two full rows with the Twistytwig above the middle. Keep clear of the gas when it bursts.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "undergarden:blisterbomb",
+          "say": "Carry a Blisterbomb"
+        }
+      ],
+      "exists": [
+        "undergarden:rotten_blisterberry",
+        "undergarden:twistytwig",
+        "undergarden:blisterbomb"
+      ],
+      "requires": [
+        "undergarden"
       ]
     }
   }

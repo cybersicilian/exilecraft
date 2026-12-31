@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:raw_clam_meat"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:cooked_clam_meat"
+    }
+  ],
+  "parent": "exile_core:landfall/fieldwork_tideline",
+  "display": {
+    "icon": {
+      "id": "crabbersdelight:cooked_clam_meat"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.fieldwork_clambake"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.fieldwork_clambake.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "crabbersdelight:cooked_clam_meat",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fieldwork_tideline"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

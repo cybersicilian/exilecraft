@@ -27,7 +27,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "eat",
-        "match": "minecraft:carrot",
+        "match": "minecraft:carrot|#c:foods/vegetable",
         "count": 1
       }
     },
@@ -35,7 +35,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "eat",
-        "match": "minecraft:baked_potato",
+        "match": "minecraft:baked_potato|#exile_core:ledger/cooked_roots",
         "count": 1
       }
     },

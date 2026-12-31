@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:slain",
       "conditions": {
-        "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper",
+        "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper|#c:creepers",
         "count": 1
       }
     },

@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:shulker_box",
+        "match": "minecraft:shulker_box|#minecraft:shulker_boxes",
         "count": 1
       }
     }

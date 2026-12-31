@@ -72,7 +72,9 @@
     "exile_frontier:above_the_sky/frame_dissolving_plant",
     "exile_frontier:above_the_sky/frame_reclaimer",
     "exile_frontier:above_the_sky/frame_sintering_furnace",
-    "exile_frontier:above_the_sky/moon_food"
+    "exile_frontier:above_the_sky/moon_food",
+    "exile_frontier:above_the_sky/fieldwork_wire",
+    "exile_frontier:above_the_sky/fieldwork_spring"
   ],
   "required": [
     "exile_frontier:above_the_sky/rocket",

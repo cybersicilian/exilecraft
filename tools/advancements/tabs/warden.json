@@ -1161,6 +1161,77 @@
         }
       ],
       "parent": "route_warden"
+    },
+    "fieldwork_sky_samples": {
+      "pillar": "explore",
+      "parent": "aether",
+      "after": [
+        "aether",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "aether:cold_aercloud",
+      "title": "Stone and Cloud",
+      "description": "Collect Holystone and Cold Aercloud in the Aether. Take both samples back to a mana pool.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "aether:holystone",
+          "say": "Collect Holystone"
+        },
+        {
+          "kind": "have",
+          "match": "aether:cold_aercloud",
+          "say": "Collect Cold Aercloud"
+        }
+      ],
+      "exists": [
+        "aether:cold_aercloud",
+        "aether:holystone"
+      ],
+      "requires": [
+        "aether",
+        "botania"
+      ],
+      "recipe_items": [
+        "botania:mana_pool"
+      ]
+    },
+    "fieldwork_sky_pool": {
+      "pillar": "magic",
+      "parent": "fieldwork_sky_samples",
+      "after": [
+        "fieldwork_sky_samples"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "aether:healing_stone",
+      "title": "Clouds of Gold",
+      "description": "Drop the Cold Aercloud into a mana pool for Golden Aercloud. Infuse Holystone in the same pool to make Healing Stone. Carry the cloud and eat the stone to regenerate.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "aether:golden_aercloud",
+          "say": "Carry Golden Aercloud"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "aether:healing_stone",
+          "say": "Eat a Healing Stone"
+        }
+      ],
+      "exists": [
+        "aether:cold_aercloud",
+        "aether:holystone",
+        "aether:healing_stone",
+        "aether:golden_aercloud"
+      ],
+      "requires": [
+        "aether",
+        "botania"
+      ]
     }
   }
 }

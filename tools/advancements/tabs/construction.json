@@ -103,8 +103,8 @@
         "exile_frontier:tolling_ring/root"
       ],
       "icon": "minecraft:white_stained_glass",
-      "title": "Stained glass",
-      "description": "Place a Glassblower’s Bench and collect stained glass. Use dye on glass at the bench to colour it.",
+      "title": "Stained Glass",
+      "description": "Place a Glassblower’s Bench. Colour glass with dye at the bench or bring back clear stained glass from the smeltery.",
       "criteria": [
         {
           "kind": "hint",
@@ -114,9 +114,14 @@
         },
         {
           "kind": "have",
-          "match": "minecraft:*_stained_glass",
-          "say": "Stained glass"
+          "match": "minecraft:*_stained_glass|#c:stained_glass",
+          "say": "Carry stained glass"
         }
+      ],
+      "recipe_items": [
+        "chipped:glassblower",
+        "minecraft:white_stained_glass",
+        "tconstruct:white_clear_stained_glass"
       ]
     },
     "lift": {
@@ -479,18 +484,18 @@
     },
     "paper": {
       "icon": "minecraft:paper",
-      "title": "A Screen for Pulp",
-      "description": "Lay three canes in a row over a wooden frame for three sheets. The pulp beater and press can make paper in batches.",
+      "title": "Writing Sheets",
+      "description": "Make a writing sheet. Lay three canes over a wooden frame for paper, or use slaked lime on raw hide for parchment. Either works in a book.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:paper",
-          "say": "Hold paper"
+          "match": "minecraft:paper|#exile_core:writing_surfaces",
+          "say": "Carry paper or parchment"
         }
       ],
       "recipe_items": [
         "minecraft:paper",
-        "exile_core:wooden_frame"
+        "exile_core:parchment"
       ]
     },
     "bind_book": {

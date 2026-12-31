@@ -347,18 +347,18 @@
       ],
       "icon": "minecraft:minecart",
       "title": "Fit an Axle",
-      "description": "Set two ingots on three iron sheets and pin an iron rod between two nuggets underneath. A mechanical crafter forms the cart from five iron ingots.",
+      "description": "Fit two ingots over three iron sheets and pin an iron rod between two nuggets underneath. A packed cart contraption or a minecart with a mana pool works too.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:minecart|minecraft:*_minecart",
-          "say": "Hold a minecart"
+          "match": "minecraft:minecart|minecraft:*_minecart|#exile_core:ledger/rail_carts|#exile_core:ledger/freight_carts",
+          "say": "Carry a minecart or cart contraption"
         }
       ],
       "recipe_items": [
         "minecraft:minecart",
-        "create:iron_sheet",
-        "createaddition:iron_rod"
+        "create:cart_assembler",
+        "botania:mana_pool_minecart"
       ]
     },
     "freight": {
@@ -368,17 +368,17 @@
       ],
       "icon": "minecraft:chest_minecart",
       "title": "Freight by Rail",
-      "description": "Fit a chest to a finished minecart. Stop the cart beneath a chute to load it with supplies.",
+      "description": "Fit a chest to a minecart or pack a contraption on a chest minecart. Stop the cart beneath a chute to load it with supplies.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:chest_minecart",
-          "say": "Hold a freight cart"
+          "match": "minecraft:chest_minecart|#exile_core:ledger/freight_carts",
+          "say": "Carry a freight cart"
         }
       ],
       "recipe_items": [
         "minecraft:chest_minecart",
-        "create:chute"
+        "create:cart_assembler"
       ]
     },
     "switch": {

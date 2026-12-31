@@ -102,7 +102,9 @@
     "exile_frontier:first_spark/frame_milking_parlour",
     "exile_frontier:first_spark/frame_greenhouse",
     "exile_frontier:first_spark/storehouse",
-    "exile_frontier:first_spark/regulated"
+    "exile_frontier:first_spark/regulated",
+    "exile_frontier:first_spark/fieldwork_telecore",
+    "exile_frontier:first_spark/fieldwork_holocoder"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",

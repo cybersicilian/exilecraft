@@ -1396,7 +1396,7 @@
       "required": false,
       "frame": "goal",
       "title": "A Living Fossil",
-      "description": "Bucket a Trilocaris in a cave pool. Build a viewing tank with eight glass blocks and a rim of limestone slabs.",
+      "description": "Bucket a Trilocaris in a cave pool. Build a viewing tank with eight blocks of clear glass and a rim of limestone slabs. Try framed glass for the sides.",
       "icon": "alexscaves:trilocaris_bucket",
       "criteria": [
         {
@@ -1406,10 +1406,11 @@
         },
         {
           "kind": "hint",
-          "say": "Place 8 glass blocks",
+          "say": "Place 8 clear glass blocks",
           "trigger": "place",
-          "match": "minecraft:glass",
-          "count": 8
+          "match": "minecraft:glass|#c:glass_blocks/colorless",
+          "count": 8,
+          "tally": "minecraft:glass"
         },
         {
           "kind": "hint",
@@ -1418,6 +1419,12 @@
           "match": "alexscaves:limestone_slab",
           "count": 4
         }
+      ],
+      "recipe_items": [
+        "alexscaves:trilocaris_bucket",
+        "minecraft:glass",
+        "create:framed_glass",
+        "alexscaves:limestone_slab"
       ]
     },
     "amber_hunt": {
@@ -1819,7 +1826,7 @@
       "required": false,
       "frame": "goal",
       "title": "The Winter Granary",
-      "description": "Build a round timber silo on cobblestone and form it with a hammer. Harvest and replant eight wheat plants by hand. Keep a dozen wheat for seed.",
+      "description": "Form a round timber silo on cobblestone with a hammer. Harvest and replant eight grain crops by hand. Bring a dozen wheat, rice, corn, oats or barley for the stores.",
       "icon": "minecraft:hay_block",
       "criteria": [
         {
@@ -1830,15 +1837,16 @@
         },
         {
           "kind": "hint",
-          "say": "Harvest and replant 8 wheat",
+          "say": "Harvest and replant 8 grain crops",
           "trigger": "exile_core:replant",
-          "match": "minecraft:wheat",
-          "count": 8
+          "match": "minecraft:wheat|#exile_core:ledger/ripe_grain",
+          "count": 8,
+          "tally": "minecraft:wheat"
         },
         {
           "kind": "have",
-          "say": "12 wheat",
-          "match": "minecraft:wheat",
+          "say": "Carry 12 grain",
+          "match": "minecraft:wheat|#exile_core:ledger/harvest_grain",
           "count": 12
         }
       ]
@@ -2615,6 +2623,64 @@
       "after": [
         "route_hearts",
         "route_steam"
+      ]
+    },
+    "fieldwork_den_map": {
+      "pillar": "explore",
+      "parent": "bellbronze",
+      "after": [
+        "bellbronze",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "irons_spellbooks:furled_map_ice_spider_den",
+      "title": "Tracks in the Snow",
+      "description": "Find a furled map to an ice spider den or make one. Hunt strays for two Frozen Bones, put Magic Cloth in the middle and fill the four edges with cobwebs. Set the bones at top left and bottom right.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:furled_map_ice_spider_den",
+          "say": "Carry a furled ice spider den map"
+        }
+      ],
+      "exists": [
+        "irons_spellbooks:furled_map_ice_spider_den"
+      ],
+      "recipe_items": [
+        "irons_spellbooks:furled_map_ice_spider_den",
+        "irons_spellbooks:magic_cloth"
+      ]
+    },
+    "fieldwork_winter_watch": {
+      "pillar": "fight",
+      "parent": "fieldwork_den_map",
+      "after": [
+        "fieldwork_den_map"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "irons_spellbooks:frozen_bone",
+      "title": "Winter Watch",
+      "description": "Defeat an Ice Spider and bring back a Frozen Bone. Follow the map to a den or watch for spiders in the snowfall. Search the den or hunt strays for the bone.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "irons_spellbooks:ice_spider",
+          "say": "Defeat an Ice Spider"
+        },
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:frozen_bone",
+          "say": "Carry a Frozen Bone"
+        }
+      ],
+      "exists": [
+        "irons_spellbooks:furled_map_ice_spider_den",
+        "irons_spellbooks:frozen_bone"
+      ],
+      "requires": [
+        "irons_spellbooks"
       ]
     }
   }

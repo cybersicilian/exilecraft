@@ -33,7 +33,7 @@
     "c2": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:string",
+        "match": "minecraft:string|#exile_core:cordage|#exile_core:ledger/silk",
         "count": 3
       }
     },

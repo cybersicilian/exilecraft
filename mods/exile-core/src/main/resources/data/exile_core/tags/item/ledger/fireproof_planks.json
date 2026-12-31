@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:bloodshroom_planks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:greenheart_planks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:skyroot_planks",
+      "required": false
+    },
+    {
+      "id": "goety:haunted_planks",
+      "required": false
+    }
+  ]
+}

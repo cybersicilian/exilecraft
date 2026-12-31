@@ -65,7 +65,9 @@
     "exile_frontier:foundry_keeper/frame_biogas_digester",
     "exile_frontier:foundry_keeper/frame_machine_shop",
     "exile_frontier:foundry_keeper/frame_stoneworks_yard",
-    "exile_frontier:foundry_keeper/protected"
+    "exile_frontier:foundry_keeper/protected",
+    "exile_frontier:foundry_keeper/fieldwork_berries",
+    "exile_frontier:foundry_keeper/fieldwork_blisterbomb"
   ],
   "required": [
     "exile_frontier:foundry_keeper/frogport",

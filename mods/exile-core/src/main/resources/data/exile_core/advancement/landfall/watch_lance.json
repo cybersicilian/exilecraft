@@ -32,7 +32,7 @@
     "c1": {
       "trigger": "exile_core:slain",
       "conditions": {
-        "match": "minecraft:creeper",
+        "match": "minecraft:creeper|#c:creepers",
         "count": 1
       }
     },
