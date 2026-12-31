@@ -189,6 +189,10 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
         return limit > 0 && MachineSettings.running(BlockEntityHost.store(this)) ? limit : 0;
     }
 
+    @Override protected java.util.Set<String> buildingUpgradeKinds() {
+        return java.util.Set.of("capacity", "extender");
+    }
+
     @Override protected MachineHost panel() {
         return new BuildingPanel() {
             @Override public List<MachinePanel.Gauge> gauges() {

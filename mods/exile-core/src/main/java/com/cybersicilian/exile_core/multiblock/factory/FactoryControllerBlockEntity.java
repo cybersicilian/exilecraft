@@ -224,6 +224,10 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
         doorRotation = tag.contains("door_rotation") ? tag.getInt("door_rotation") : -1;
     }
 
+    @Override protected java.util.Set<String> buildingUpgradeKinds() {
+        return java.util.Set.of("speed", "extender");
+    }
+
     @Override protected MachineHost panel() { return new FactoryPanel(); }
 
     private final class FactoryPanel extends BuildingPanel {

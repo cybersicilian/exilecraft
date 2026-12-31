@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.cybersicilian.exile_core.part.Shows;
 import com.cybersicilian.exile_core.storage.Shelf;
@@ -68,6 +70,13 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         Shows, TableShelf.Host, com.cybersicilian.exile_core.part.Moves {
     /** The one moving part a table may have (#1842): the chemist's bench's retort, which hops as a batch starts. */
     public static final int RETORT = 0;
+    static final Set<String> UPGRADE_KINDS = Set.of("speed", "efficiency", "extender");
+
+    @Override
+    public UpgradeSearch.Result readUpgrades(ServerLevel level) {
+        return MachineUpgrades.read(level, upgradeFootprint(), upgradeSlots(), upgradeAct(), UPGRADE_KINDS::contains);
+    }
+
     private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
     static final int ANY_RING = 6;

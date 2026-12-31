@@ -1,7 +1,8 @@
 package com.cybersicilian.exile_core.crafting.tier;
 
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
-import com.cybersicilian.exile_core.api.MachineUpgradeHost;
+import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile.rules.station.StationLadder;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.Level;
  * a run of clicks scans once.
  */
 public final class StationTiers {
+    public static final java.util.Set<String> TRAY_UPGRADE_KINDS = java.util.Set.of("speed", "capacity", "extender");
     static final int KEEP_TICKS = 40;
     /** The part kind a formed machine beside a station counts as: {@code formed:<multiblock id>} (#2396). */
     public static final String FORMED = "formed:";
@@ -103,8 +105,11 @@ public final class StationTiers {
         boolean workroom = blockRank > 1 && Workrooms.dedicated(level, pos, ladder.family());
         java.util.Set<String> kinds = kinds(level, pos, ladder);
         int built = ladder.built(blockRank, kinds, workroom);
-        UpgradeStats ups = level instanceof ServerLevel sl
-                ? MachineUpgradeHost.block(pos, ladder.tier(built).act()).readUpgrades(sl).stats()
+        // Only trays spend strokes. Timed workshop batches read their own table and smoke costs.
+        StationKind kind = StationKind.of(station);
+        UpgradeStats ups = level instanceof ServerLevel sl && kind != null && kind.tray()
+                ? MachineUpgrades.read(sl, java.util.List.of(pos), MachineUpgrades.DEFAULT_SLOTS,
+                        ladder.tier(built).act(), TRAY_UPGRADE_KINDS::contains).stats()
                 : UpgradeStats.NONE;
         return Optional.of(new Standing(ladder, blockRank, built, workroom, ups));
     }

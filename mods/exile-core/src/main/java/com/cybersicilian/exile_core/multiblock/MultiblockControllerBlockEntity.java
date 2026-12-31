@@ -40,6 +40,9 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @KeepsState.Exempt("A controller is a fixture: what it holds is read back from the structure around it, so nothing travels on its item.")
 public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock, MachineHost.Hosted {
+    /** An empty restriction keeps the unrestricted search for third-party building controllers. */
+    protected java.util.Set<String> buildingUpgradeKinds() { return java.util.Set.of(); }
+
     private final ResourceLocation definitionId;
     private boolean formed;
     private final SavedMaterials installed = new SavedMaterials();
@@ -159,7 +162,10 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
             return;
         }
         MultiblockMatch now = m.get();
-        UpgradeSearch.Result ups = MachineUpgrades.read(sl, footprint(def.get(), now.rotation()), def.get().upgrades().slots(), def.get().upgrades().act());
+        var allowed = buildingUpgradeKinds();
+        var spec = def.get().upgrades();
+        UpgradeSearch.Result ups = MachineUpgrades.read(sl, footprint(def.get(), now.rotation()), spec.slots(),
+                spec.act(), kind -> allowed.isEmpty() || allowed.contains(kind));
         boolean upsChanged = !ups.found().equals(upgrades.found());
         boolean was = formed, changed = !was || now.rotation() != rotation || !now.addons().equals(addons) || upsChanged;
         if (upsChanged) {
