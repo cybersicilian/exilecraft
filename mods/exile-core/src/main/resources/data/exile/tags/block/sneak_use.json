@@ -5,6 +5,38 @@
     "exile_core:crucible",
     "exile_core:cauldron",
     "exile_core:clay_cauldron",
-    "exile_core:chemists_bench"
+    "exile_core:chemists_bench",
+    {
+      "id": "avaritia:dense_neutron_collector",
+      "required": false
+    },
+    {
+      "id": "avaritia:dense_neutron_compressor",
+      "required": false
+    },
+    {
+      "id": "avaritia:denser_neutron_collector",
+      "required": false
+    },
+    {
+      "id": "avaritia:denser_neutron_compressor",
+      "required": false
+    },
+    {
+      "id": "avaritia:densest_neutron_collector",
+      "required": false
+    },
+    {
+      "id": "avaritia:densest_neutron_compressor",
+      "required": false
+    },
+    {
+      "id": "avaritia:neutron_collector",
+      "required": false
+    },
+    {
+      "id": "avaritia:neutron_compressor",
+      "required": false
+    }
   ]
 }

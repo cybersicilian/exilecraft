@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.progress;
 
+import com.cybersicilian.exile_core.inventory.CarriedSlots;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -20,7 +21,8 @@ import net.minecraft.world.inventory.Slot;
  * may need the bow) but never drops it. Checked as each entity joins a level, so it covers templates, spawners and
  * chunk loads alike; a frame or stand a player fills afterwards is untouched, since no system hands a player a cut item
  * ({@link CutItems}). A chest a template filled with fixed contents (not a loot table) loses its cut items when a player
- * opens it: every slot of an opened menu that isn't the player's own inventory is cleared of them.
+ * opens it. Personal menus also expose equipped ammunition and worn packs through slots backed by separate
+ * handlers. Opening your inventory must leave those stacks alone.
  * Retired keepsakes survive storage and display in old worlds. Trade, recipes and mob drops still treat them as cut.
  */
 public final class CutGear {
@@ -40,6 +42,7 @@ public final class CutGear {
 
     static void onOpen(PlayerContainerEvent.Open event) {
         if (event.getEntity().level().isClientSide()) return;
+        if (event.getContainer() instanceof CarriedSlots) return;
         for (Slot slot : event.getContainer().slots) {
             if (slot.container != event.getEntity().getInventory() && clear(slot.getItem())) slot.set(ItemStack.EMPTY);
         }
