@@ -11,7 +11,7 @@ enum Mark {
     BLANK, BOLT, BRANCH, SEEK, REPEAT, RELAY(Items.GOLD_NUGGET),
     FORK(Items.PRISMARINE_SHARD), JOIN(Items.QUARTZ), COUNT,
     SWITCH(Items.LEVER), CALL(Items.ENDER_PEARL), RETURN(Items.ECHO_SHARD),
-    STORE(Items.PAPER), READ(Items.BOOK);
+    STORE(Items.PAPER), READ(Items.BOOK), GATHER(Items.WHEAT_SEEDS);
     final Item ingredient;
     Mark(){this(null);}
     Mark(Item ingredient){this.ingredient=ingredient;}

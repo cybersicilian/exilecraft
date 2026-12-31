@@ -215,18 +215,21 @@ Follow the turquoise arrows. A flash shows which step ran. The gold ring follows
 | Read | Book | Continue if the Rune immediately left holds a true Store, open Switch or positive Count. |
 | Call | Ender pearl | Enter a smaller program on the right. Resume forward after Return. |
 | Return | Echo shard | Resume the most recent Call. |
+| Gather | Wheat seeds | Finish the route by depositing fresh crop drops in a chest one step ahead. |
 | Cast | Written Circle 1 parchment | Cast at the selected subject or along the configured facing. A successful launch passes the signal forward even if the shot misses. |
 
-Run Signal Wire from a powered switch to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join and Return wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
+Run Signal Wire from a powered switch to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
 
 Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within ten blocks while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within five blocks of the casting point with a clear path. Keep both ends close to the crop.
 
 ### Build a Wheat Harvester
 
-Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Make a level floor with the ten Runes below. North is up. The arrows show which way to face when inserting each item. Leave the center empty.
+Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Make a level floor with the eleven Runes below. North is up. The arrows show which way to face when inserting each item. Leave the center empty.
 
 | West | Center | East |
 | --- | --- | --- |
+| | Chest | |
+| | Gather ↑ | |
 | | Count ↑ | |
 | | Touch → Harvest ↑ | |
 | Relay → | Join ↑ | Relay ← |
@@ -235,9 +238,16 @@ Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Ma
 
 1. Plant wheat on farmland one step east of the top-right Relay. Put another young plant beside it. Give the plants light and water.
 2. Put a **Seek** card set to **Ripe Crop** in the east side. Leave the west Switch open. Point both top Relays inward.
-3. Write **Touch → Harvest** on parchment. Insert it above Join, select Signal Pulse and charge it. Keep the block above each Rune clear.
-4. Use a clock once on Fork. Each scan increments the lower Count. Touch → Harvest spends 15 Resonance on a successful cast with the standard glyph costs. The upper Count advances only when a spell fires. Seek skips young crops. Pick up the drops or provide a separate collection system.
-5. Close the Switch with a Signal Torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
+3. Write **Touch → Harvest** on parchment. Insert it above Join, select Signal Pulse and place a filled Source Jar directly underneath it. Keep the jar supplied. Keep the block above each Rune clear.
+4. Face north and use wheat seeds on the Rune beyond the upper Count. Put a chest on the floor one block farther north. Its base should sit level with the top of Gather. Leave the lid clear.
+5. Use a clock once on Fork. Each scan increments the lower Count. Touch → Harvest spends 15 Resonance on a successful cast with the standard glyph costs. The upper Count advances only when a spell fires. Seek skips young crops. Follow the drops into the chest.
+6. Close the Switch with a Signal Torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
+
+### Collect the Harvest
+
+Gather follows drops created by the network's crop spell. Use **Seek → Ripe Crop** and **Touch → Harvest**. Keep the drops within six blocks of Gather and the whole path loaded. Gather leaves existing items alone. It ends the path, so put Count before it. Count measures casts, not the number of items stored.
+
+If the chest fills or goes missing, the remaining drops stay in the world. Make room or replace the chest within 30 seconds. Gather retries once per second without casting again. Check Gather with an empty hand to see the number of pending stacks. After the retry window, collect leftovers yourself before they despawn. Breaking Gather cancels its pending transfers.
 
 ### Nest a Circle
 

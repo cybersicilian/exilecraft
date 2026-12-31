@@ -167,6 +167,18 @@
     },
     "active=true,lit=true,mark=13": {
       "model": "exile_core:block/sigil_13_1_1"
+    },
+    "active=false,lit=false,mark=14": {
+      "model": "exile_core:block/sigil_14_0_0"
+    },
+    "active=true,lit=false,mark=14": {
+      "model": "exile_core:block/sigil_14_0_1"
+    },
+    "active=false,lit=true,mark=14": {
+      "model": "exile_core:block/sigil_14_1_0"
+    },
+    "active=true,lit=true,mark=14": {
+      "model": "exile_core:block/sigil_14_1_1"
     }
   }
 }

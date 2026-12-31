@@ -19,7 +19,7 @@ final class Circuit {
     private final RuneEntity node;
     private final BlockPos pos;
     private static final int STEP=8, PERIOD=240;
-    private static final class Budget {int left=96;}
+    private static final class Budget {int left=96; final Set<UUID> drops=new LinkedHashSet<>();}
     private record Frame(BlockPos caller,long version,Frame parent,int depth){}
     private record Signal(Budget run,Set<BlockPos> path,UUID entity,BlockPos block,Frame frame) {
         static Signal start(){return new Signal(new Budget(),Set.of(),null,null,null);}
@@ -35,19 +35,21 @@ final class Circuit {
     private Event waiting;
     private long version,fade,next;
     private boolean high,clock,enabled=true,stored;
+    private final Gather gather=new Gather();
     private int count;
     Circuit(RuneEntity node){this.node=node;pos=node.getBlockPos();}
     Mark mark(){return node.parchment.isEmpty()?BLANK:node.parchment.getItem() instanceof
         com.hollingsworth.arsnouveau.common.items.SpellParchment?BOLT:Mark.installed(node.parchment);}
     void reset(){
-        version++;queue.clear();waiting=null;count=0;clock=stored=high=false;enabled=true;next=0;fade=1;
+        gather.clear();version++;queue.clear();waiting=null;count=0;clock=stored=high=false;enabled=true;next=0;fade=1;
     }
     void save(CompoundTag t){
+        gather.save(t);
         t.putBoolean("Input",high);t.putInt("Count",count);t.putBoolean("Disabled",!enabled);
         t.putBoolean("Stored",stored);t.putBoolean("Timer",clock);t.putLong("Scan",next);
     }
     void load(CompoundTag t){
-        reset();high=t.getBoolean("Input");count=Math.max(0,t.getInt("Count"));enabled=!t.getBoolean("Disabled");
+        reset();gather.load(t);high=t.getBoolean("Input");count=Math.max(0,t.getInt("Count"));enabled=!t.getBoolean("Disabled");
         stored=t.getBoolean("Stored");clock=t.getBoolean("Timer");next=t.getLong("Scan");
     }
     void bind(){high=node.getLevel().hasNeighborSignal(pos);}
@@ -55,7 +57,7 @@ final class Circuit {
         if(stack.is(Items.COMPASS)){
             node.face=p.getDirection();version++;waiting=null;queue.clear();
         }
-        if(stack.is(Items.CLOCK) && mark()!=RETURN && mark()!=JOIN){
+        if(stack.is(Items.CLOCK) && mark()!=RETURN && mark()!=JOIN && mark()!=GATHER){
             clock=!clock;next=p.serverLevel().getGameTime()+PERIOD;
         }
         if(stack.is(Items.REDSTONE_TORCH)){
@@ -67,6 +69,7 @@ final class Circuit {
     }
     String summary(){
         var card=node.parchment.get(DeckItems.LOGIC.get());
+        if(mark()==GATHER)return "Gather · "+node.face+" · "+gather.size()+" pending";
         return mark()+" · "+node.face+(card==null?"":" · "+card.check()+(card.inverted()?" inverted":"")+" ×"+card.count())
             +(clock?" · 12 s":"")+(mark()==COUNT?" · "+count:mark()==SWITCH?" · "+enabled:mark()==STORE?" · "+stored:"");
     }
@@ -80,7 +83,7 @@ final class Circuit {
         return switch(mark()){
             case FORK,BRANCH -> bit(d.getClockWise())|bit(d.getCounterClockWise());
             case CALL -> bit(d)|bit(d.getClockWise());
-            case BLANK,RETURN -> 0;
+            case BLANK,RETURN,GATHER -> 0;
             default -> bit(d);
         };
     }
@@ -144,9 +147,10 @@ final class Circuit {
         if(Math.floorMod(now+pos.asLong(),5)==0)sync(l);
         if(fade!=0 && now>=fade){node.flash(false);fade=0;}
         if(node.owner==null)return;
+        if(gather.size()>0 && now%20==0 && gather.deliver(l,node,now))glow(l);
         if(waiting!=null&&waiting.due+48<now)waiting=null;
         Mark m=mark();
-        if(m!=BOLT && m!=RETURN && m!=JOIN && m!=BLANK){
+        if(m!=BOLT && m!=GATHER && m!=RETURN && m!=JOIN && m!=BLANK){
             boolean on=l.hasNeighborSignal(pos);
             boolean timer=clock&&now>=next;
             if(timer){next=now+PERIOD;node.setChanged();}
@@ -215,7 +219,12 @@ final class Circuit {
                 caller.add(new Event(now+STEP,null,new Signal(s.run,s.path,s.entity,s.block,f.parent),0,true));
                 glow(l);return;
             }
-            case BOLT -> {if(!node.receive(l,now,s.entity,s.block))return;}
+            case BOLT -> {if(!Gather.cast(l,node,now,s.entity,s.block,s.run.drops))return;}
+            case GATHER -> {
+                gather.accept(node,s.run.drops,now);
+                if(gather.deliver(l,node,now))glow(l);
+                return;
+            }
             case RELAY -> {}
         }
         glow(l);send(l,d,s);
